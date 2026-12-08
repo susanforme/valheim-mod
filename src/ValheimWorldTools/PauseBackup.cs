@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
@@ -11,6 +12,8 @@ namespace ValheimWorldTools;
 public sealed partial class BackupPlugin
 {
     private const string PauseButtonLabel = "世界维护 · 快捷命令";
+    private static readonly FieldInfo PauseDialog = AccessTools.Field(typeof(Menu), "m_menuDialog");
+    private static readonly FieldInfo PauseEntries = AccessTools.Field(typeof(Menu), "menuEntriesParent");
 
     private ConfigEntry<int> automaticBackupMinutes;
     private ZNet backupSession;
@@ -28,32 +31,50 @@ public sealed partial class BackupPlugin
             "默认关闭。填 60 表示游玩时每小时备份一次，最多保留 3 份自动备份。");
         harmony.Patch(AccessTools.Method(typeof(Menu), nameof(Menu.Show)), postfix:
             new HarmonyMethod(typeof(BackupPlugin), nameof(AddPauseBackupButton)) { priority = Priority.Last });
-        harmony.Patch(AccessTools.Method(typeof(Menu), "UpdateNavigation"), postfix:
-            new HarmonyMethod(typeof(BackupPlugin), nameof(UpdatePauseNavigation))
-            {
-                priority = Priority.Last,
-                after = new[] { "_shudnal.ConfigurationManager" }
-            });
+        if (AccessTools.Method(typeof(Menu), "UpdateNavigation") is { } navigation)
+            harmony.Patch(navigation, postfix:
+                new HarmonyMethod(typeof(BackupPlugin), nameof(UpdatePauseNavigation))
+                {
+                    priority = Priority.Last,
+                    after = new[] { "_shudnal.ConfigurationManager" }
+                });
     }
 
     private static void AddPauseBackupButton(Menu __instance)
     {
         var plugin = instance;
-        var entries = __instance.m_menuDialog?.Find("MenuEntries") as RectTransform ?? __instance.menuEntriesParent;
-        if (plugin == null || entries == null)
+        if (plugin == null)
+            return;
+
+        var dialog = PauseDialog?.GetValue(__instance);
+        var root = dialog as Transform ?? (dialog as GameObject)?.transform ?? __instance.transform;
+        var entries = root.Find("MenuEntries") as RectTransform ?? PauseEntries?.GetValue(__instance) as RectTransform;
+        if (entries == null)
+        {
+            foreach (var candidate in root.GetComponentsInChildren<RectTransform>(true))
+            {
+                if (candidate.name == "MenuEntries" && candidate.Find("Continue") != null)
+                {
+                    entries = candidate;
+                    break;
+                }
+            }
+        }
+        if (entries == null)
             return;
 
         if (plugin.pauseMenu != __instance || plugin.pauseBackupButton == null ||
             plugin.pauseBackupButton.transform.parent != entries)
         {
-            var template = entries.Find("Settings")?.GetComponent<Button>() ?? __instance.saveButton;
+            var continueEntry = entries.Find("Continue");
+            var template = entries.Find("Settings")?.GetComponentInChildren<Button>(true) ??
+                continueEntry?.GetComponentInChildren<Button>(true);
             if (template == null)
                 return;
 
             plugin.RemovePauseBackupButton();
             var button = Instantiate(template, entries, false);
             button.name = "ValheimWorldTools_PauseButton";
-            var continueEntry = entries.Find("Continue");
             if (continueEntry != null)
                 button.transform.SetSiblingIndex(continueEntry.GetSiblingIndex() + 1);
             button.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -166,8 +187,7 @@ public sealed partial class BackupPlugin
 
         double now = Time.realtimeSinceStartupAsDouble;
         var net = ZNet.instance;
-        if (net == null || Game.instance == null || Game.instance.IsShuttingDown() ||
-            ZNet.GetConnectionStatus() != ZNet.ConnectionStatus.Connected || string.IsNullOrEmpty(net.GetWorldName()))
+        if (!SessionBackup.CanBackup() || string.IsNullOrEmpty(net.GetWorldName()))
         {
             backupSession = null;
             nextBackup = double.PositiveInfinity;

@@ -18,8 +18,9 @@ internal static class SessionBackup
         Game game = Game.instance;
         ZNet network = ZNet.instance;
         return game != null && !game.IsShuttingDown() && network != null &&
-            ZNet.GetConnectionStatus() == ZNet.ConnectionStatus.Connected &&
-            Player.m_localPlayer != null && (!network.IsServer() || ZNet.GetWorldIfIsHost() != null);
+            Player.m_localPlayer != null && (network.IsServer()
+                ? ZNet.GetWorldIfIsHost() != null
+                : ZNet.GetConnectionStatus() == ZNet.ConnectionStatus.Connected);
     }
 
     internal static IEnumerator Run(bool automatic, Action<string, bool> completed)

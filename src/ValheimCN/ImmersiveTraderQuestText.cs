@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using HarmonyLib;
+using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace ValheimCN;
@@ -33,6 +36,27 @@ internal static class ImmersiveTraderQuestText
             var hud = assembly.GetType(QuestNamespace + "QuestHud");
             var patch = new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateDisplayText));
             var harmony = ValheimCNPlugin.HarmonyInstance;
+            if (assembly.GetType("HypnoCode.HubSettings") is { } hub && AccessTools.DeclaredMethod(hub, "SetText") is { } setText)
+                harmony.Patch(setText, prefix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateHubText)));
+            if (assembly.GetType("HypnoCode.HubSettingsPage") is { } page)
+            {
+                if (AccessTools.DeclaredMethod(page, "Label") is { } label)
+                    harmony.Patch(label, prefix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateHubText)));
+                if (AccessTools.DeclaredMethod(page, "Row") is { } row)
+                    harmony.Patch(row, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateHubRow)));
+                var displayValue = new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateName));
+                if (AccessTools.DeclaredMethod(page, "KeyName") is { } keyName)
+                    harmony.Patch(keyName, postfix: displayValue);
+                foreach (var nested in page.GetNestedTypes(BindingFlags.NonPublic))
+                {
+                    foreach (var method in AccessTools.GetDeclaredMethods(nested))
+                    {
+                        if (method.Name.StartsWith("<Steps>g__Shown|", StringComparison.Ordinal))
+                            harmony.Patch(method, postfix: displayValue);
+                    }
+                }
+            }
+            harmony.Patch(translate, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateNativeFallback)));
             foreach (string name in new[] { "AddRow", "ShowDetails", "ShowStrip", "ShowSteps", "ShowStory", "StoryPages" })
             {
                 if (window != null && AccessTools.DeclaredMethod(window, name) is { } method)
@@ -45,7 +69,7 @@ internal static class ImmersiveTraderQuestText
         }
         catch (Exception ex)
         {
-            ValheimCNPlugin.Warn("未能启用沉浸式商人任务日志汉化：" + ex.Message);
+            ValheimCNPlugin.Warn("未能启用沉浸式商人界面汉化：" + ex.Message);
         }
     }
 
@@ -79,14 +103,53 @@ internal static class ImmersiveTraderQuestText
 
     private static void TranslateName(ref string __result) => __result = Translate(__result);
 
+    private static void TranslateHubText(ref string __1)
+    {
+        if (LocEngine.ShouldTranslate() && !string.IsNullOrEmpty(__1))
+            __1 = LocEngine.ConfigSection(PluginGuid, __1) ?? Translate(__1);
+    }
+
+    private static void TranslateHubRow(RectTransform __0, ConfigEntryBase __1, object[] __2)
+    {
+        if (!LocEngine.ShouldTranslate() || __0.childCount == 0 || __2[0] as string != PluginGuid)
+            return;
+
+        var definition = __1.Definition;
+        var row = __0.GetChild(__0.childCount - 1);
+        if (row.name != "Row " + definition.Key || row.childCount < 2)
+            return;
+
+        var name = row.GetChild(0).GetComponent<TMP_Text>();
+        var description = row.GetChild(1).GetComponent<TMP_Text>();
+        if (name != null && LocEngine.ConfigNameAtPath(PluginGuid, definition.Section, definition.Key) is { } translatedName)
+            name.text = translatedName;
+        if (description == null || __1.Description?.Description is not { Length: > 0 } source ||
+            !description.text.StartsWith(source, StringComparison.Ordinal))
+            return;
+
+        string translated = LocEngine.ConfigDescriptionAtPath(PluginGuid, definition.Section, definition.Key) ?? Translate(source);
+        string notes = description.text.Substring(source.Length);
+        description.text = notes.Length == 0 ? translated : translated + " " + Translate(notes.Trim());
+    }
+
+    private static void TranslateNativeFallback(string __0, ref string __result)
+    {
+        if (__0 == __result && !string.IsNullOrEmpty(__0) && LocEngine.ShouldTranslate())
+            __result = FindDictionaryText(__0) ?? __result;
+    }
+
     private static string Translate(string text)
     {
         if (string.IsNullOrEmpty(text) || !LocEngine.ShouldTranslate())
             return text;
 
+        return FindDictionaryText(text) ?? nativeTranslation(text);
+    }
+
+    private static string FindDictionaryText(string text)
+    {
         var dictionary = LocEngine.Get(PluginGuid);
         return dictionary != null && dictionary.Active && dictionary.GlobalExact.TryGetValue(text, out string translated)
-            ? translated
-            : nativeTranslation(text);
+            ? translated : null;
     }
 }

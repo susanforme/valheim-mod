@@ -1,17 +1,23 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
+using TMPro;
 using UnityEngine;
 
 namespace ValheimCN;
 
 internal static class TextApiPatches
 {
+	private static Action<Localization, TMP_Text> removeTooltipTextFromCache;
+
 	internal static int Apply(Harmony harmony)
 	{
 		int num = 0;
 		num += PatchTextMesh(harmony);
 		num += PatchGameUi(harmony);
+		num += PatchTooltipLabels(harmony);
 		ValheimCNPlugin.Log("读端 hook 补全（world3d + game_ui）：新增 " + num + " 个拦截点。");
 		return num;
 	}
@@ -60,6 +66,51 @@ internal static class TextApiPatches
 	private static int PatchGameUi(Harmony harmony)
 	{
 		return 0 + PatchAllOverloads(harmony, "MessageHud", "ShowMessage") + PatchAllOverloads(harmony, "MessageHud", "MessageAll") + PatchAllOverloads(harmony, "MessageHud", "QueueUnlockMsg") + PatchAllOverloads(harmony, "MessageHud", "ShowBiomeFoundMsg") + PatchAllOverloads(harmony, "UITooltip", "Set");
+	}
+
+	private static int PatchTooltipLabels(Harmony harmony)
+	{
+		var type = FindGameType("UITooltip");
+		if (type == null)
+			return 0;
+		var update = AccessTools.DeclaredMethod(type, "UpdateTextElements");
+		var remove = AccessTools.Method(typeof(Localization), "RemoveTextFromCache", new[] { typeof(TMP_Text) });
+		if (update == null || remove == null)
+			return 0;
+		try
+		{
+			removeTooltipTextFromCache = (Action<Localization, TMP_Text>)remove.CreateDelegate(typeof(Action<Localization, TMP_Text>));
+			harmony.Patch(update, transpiler: new HarmonyMethod(typeof(TextApiPatches), nameof(UseDynamicTooltipLabels)));
+			return 1;
+		}
+		catch (Exception ex)
+		{
+			ValheimCNPlugin.Warn("未能保护动态悬停提示：" + ex.Message);
+			return 0;
+		}
+	}
+
+	private static IEnumerable<CodeInstruction> UseDynamicTooltipLabels(IEnumerable<CodeInstruction> instructions)
+	{
+		var setter = AccessTools.PropertySetter(typeof(TMP_Text), nameof(TMP_Text.text));
+		var dynamicSetter = AccessTools.Method(typeof(TextApiPatches), nameof(SetTooltipLabel));
+		foreach (var instruction in instructions)
+		{
+			if (instruction.Calls(setter))
+			{
+				instruction.opcode = OpCodes.Call;
+				instruction.operand = dynamicSetter;
+			}
+			yield return instruction;
+		}
+	}
+
+	private static void SetTooltipLabel(TMP_Text label, string text)
+	{
+		label.text = text;
+		// The tooltip owns these labels. A localization refresh must not restore the prefab text.
+		if (Localization.instance is { } localization)
+			removeTooltipTextFromCache(localization, label);
 	}
 
 	private static int PatchAllOverloads(Harmony harmony, string typeName, string methodName)
@@ -145,7 +196,8 @@ internal static class TextApiPatches
 					{
 						__args[i] = text2;
 					}
-					break;
+					if (face != "api:UITooltip.Set")
+						break;
 				}
 			}
 		}
