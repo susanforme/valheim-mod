@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using FileSource = FileHelpers.FileSource;
 
-namespace ValheimSaveBackup;
+namespace ValheimWorldTools;
 
 internal static class SessionBackup
 {

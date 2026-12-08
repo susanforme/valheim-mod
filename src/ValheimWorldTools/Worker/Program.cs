@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 
-namespace ValheimSaveBackup;
+namespace ValheimWorldTools;
 
 internal static class Program
 {

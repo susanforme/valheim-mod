@@ -71,7 +71,7 @@ pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 ```json
 {
   "configs": {
-    "Anonymous.ValheimSaveBackup.cfg": {
+    "Anonymous.ValheimWorldTools.cfg": {
       "备份": {
         "自动备份间隔（分钟）": 60
       }

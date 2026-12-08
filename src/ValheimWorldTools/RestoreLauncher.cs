@@ -5,11 +5,11 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace ValheimSaveBackup;
+namespace ValheimWorldTools;
 
 internal static class RestoreLauncher
 {
-    private const string WorkerResource = "ValheimSaveBackup.RestoreWorker.exe";
+    private const string WorkerResource = "ValheimWorldTools.RestoreWorker.exe";
     private const string PendingStatus = "等待 Valheim 完全退出后恢复。";
     private static readonly Encoding Utf8 = new UTF8Encoding(false, true);
     private static string ModpackDirectory => Path.Combine(

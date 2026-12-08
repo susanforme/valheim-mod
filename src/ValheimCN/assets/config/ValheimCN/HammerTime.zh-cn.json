@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.maxsch.valheim.HammerTime",
+    "targetName": "HammerTime",
+    "targetVersion": "0.3.11",
+    "displayName": "HammerTime - 工具锤整合",
+    "md5": "c299a80d235129ec17b5cbbb0b66a7eb",
+    "size": 22528
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "Vanilla _HammerPieceTable": "原版工具锤",
+      "OdinArchitect _HammerPieceTable2": "奥丁之锤",
+      "PlanBuild _PlanHammerPieceTable": "蓝图建造工具锤",
+      "PlanBuild _BlueprintPieceTable": "蓝图建造菜单"
+    },
+    "config": {
+      "1 - General::Disable Hammer Recipes": {
+        "name": "禁用已整合工具锤的配方",
+        "desc": {
+          "src": "Disables crafting recipes of custom hammers that are enabled in this mod. Only deactivates the recipes, existing items will not be removed. Can be changed at runtime.",
+          "zh": "禁用已整合到原版工具锤的自定义工具锤配方。玩家已有的工具锤会保留。可在游戏运行时调整。"
+        }
+      },
+      "Vanilla _HammerPieceTable::Enable Hammer": {
+        "name": "整合此工具锤",
+        "desc": {
+          "src": "Enables moving pieces from this custom hammer into the vanilla hammer. Can be changed at runtime.",
+          "zh": "将这把自定义工具锤的建造部件移入原版工具锤。可在游戏运行时调整。"
+        }
+      },
+      "Vanilla _HammerPieceTable::Combine Categories": {
+        "name": "合并建造分类",
+        "desc": {
+          "src": "Combines all categories from this custom hammer into one category. Can be changed at runtime.",
+          "zh": "将这把自定义工具锤上的所有建造分类合并为一项。可在游戏运行时调整。"
+        }
+      },
+      "Vanilla _HammerPieceTable::Combined Category Name": {
+        "name": "合并后的分类名称",
+        "desc": {
+          "src": "Used category name if categories are combined. A new category is getting created if it is not a vanilla value. If two categories have the same name the pieces will be combined, even from different hammers. Can be changed at runtime.",
+          "zh": "合并分类时使用的名称。填写原版分类名会加入该分类，填写其他名称会创建新分类。名称相同的分类会合并，即使来自不同的工具锤。可在游戏运行时调整。"
+        }
+      },
+      "Vanilla _HammerPieceTable::Category Name Misc": {
+        "name": "杂项分类的名称",
+        "desc": {
+          "src": "Used category name if categories are not combined. A new category is getting created if it is not a vanilla value. If two categories have the same name the pieces will be combined, even from different hammers. Can be changed at runtime.",
+          "zh": "未合并分类时使用的名称。填写原版分类名会加入该分类，填写其他名称会创建新分类。名称相同的分类会合并，即使来自不同的工具锤。可在游戏运行时调整。"
+        }
+      },
+      "Vanilla _HammerPieceTable::Category Name Crafting": {
+        "name": "制作分类的名称"
+      },
+      "Vanilla _HammerPieceTable::Category Name Building": {
+        "name": "建造分类的名称"
+      },
+      "Vanilla _HammerPieceTable::Category Name BuildingWorkbench": {
+        "name": "工作台建造分类的名称"
+      },
+      "Vanilla _HammerPieceTable::Category Name BuildingStonecutter": {
+        "name": "石材建造分类的名称"
+      },
+      "Vanilla _HammerPieceTable::Category Name Furniture": {
+        "name": "家具分类的名称"
+      }
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^Category Name (.+)$",
+      "replacement": "分类名称：$1"
+    }
+  ]
+}

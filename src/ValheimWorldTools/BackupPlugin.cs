@@ -9,13 +9,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace ValheimSaveBackup;
+namespace ValheimWorldTools;
 
-[BepInPlugin(PluginId, "Valheim Save Backup", "1.1.0")]
+[BepInPlugin(PluginId, "Valheim World Tools", "1.2.1")]
 public sealed partial class BackupPlugin : BaseUnityPlugin
 {
-    private const string PluginId = "Anonymous.ValheimSaveBackup";
-    private const string MenuButtonName = "ValheimSaveBackup_Button";
+    private const string PluginId = "Anonymous.ValheimWorldTools";
+    private const string MenuButtonName = "ValheimWorldTools_Button";
     private static readonly Color PanelColor = new Color(0.10f, 0.13f, 0.15f, 1f);
     private static readonly Color ButtonColor = new Color(0.20f, 0.31f, 0.33f, 1f);
     private static readonly Color SelectedColor = new Color(0.27f, 0.45f, 0.46f, 1f);
@@ -59,12 +59,13 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
                 harmony.Patch(target, prefix: new HarmonyMethod(typeof(BackupPlugin), nameof(AllowGameMenuInput)));
         }
         InitializePauseBackup();
+        InitializeWorldTools();
     }
 
     private void OnDestroy()
     {
-        RemovePauseBackupButton();
         ClosePanel();
+        RemovePauseBackupButton();
         if (menuButton != null)
             Destroy(menuButton.gameObject);
         if (font != null)
@@ -120,7 +121,9 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
     {
         UpdateAutomaticBackup();
 
-        if (overlay != null && (menuList == null || !menuList.activeInHierarchy))
+        if (overlay != null && (worldToolsPanel
+            ? !CanMaintainWorld() || !Menu.IsActive()
+            : menuList == null || !menuList.activeInHierarchy))
             ClosePanel();
 
         if (job?.IsCompleted == true)
@@ -147,7 +150,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
             }
         }
 
-        if (overlay != null && job == null &&
+        if (overlay != null && job == null && !sessionBackupRunning &&
             (ZInput.GetKeyDown(KeyCode.Escape) || ZInput.GetButtonDown("JoyButtonB")))
             ClosePanel();
     }
@@ -157,26 +160,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         if (overlay != null || job != null)
             return;
 
-        font ??= Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Arial" }, 20);
-        overlay = new GameObject("ValheimSaveBackup_Canvas", typeof(RectTransform), typeof(Canvas),
-            typeof(CanvasScaler), typeof(GraphicRaycaster));
-        var canvas = overlay.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 31000;
-        var scaler = overlay.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1280f, 720f);
-        scaler.matchWidthOrHeight = 0.5f;
-
-        var shade = MakeImage(overlay.transform, "Backdrop", new Color(0f, 0f, 0f, 0.72f));
-        Stretch(shade.rectTransform);
-        var panel = MakeImage(shade.transform, "Panel", PanelColor);
-        Position(panel.rectTransform, 0.10f, 0.08f, 0.90f, 0.92f, 0, 0, 0, 0);
-
-        var title = MakeText(panel.transform, "存档备份", 32, TextAnchor.MiddleLeft);
-        Position(title.rectTransform, 0, 1, 1, 1, 24, -58, -150, -10);
-        closeButton = MakeButton(panel.transform, "关闭", ClosePanel, out _);
-        Position((RectTransform)closeButton.transform, 1, 1, 1, 1, -128, -57, -24, -15);
+        var panel = CreatePanel("存档备份");
 
         backupsTab = MakeButton(panel.transform, "查看备份", () => LoadEntries(true), out _);
         Position((RectTransform)backupsTab.transform, 0, 1, 0.5f, 1, 24, -112, -5, -68);
@@ -207,13 +191,46 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         LoadEntries(true);
     }
 
+    private RectTransform CreatePanel(string heading)
+    {
+        font ??= Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Arial" }, 20);
+        overlay = new GameObject("ValheimWorldTools_Canvas", typeof(RectTransform), typeof(Canvas),
+            typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var canvas = overlay.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 31000;
+        var scaler = overlay.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1280f, 720f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        var shade = MakeImage(overlay.transform, "Backdrop", new Color(0f, 0f, 0f, 0.72f));
+        Stretch(shade.rectTransform);
+        var panel = MakeImage(shade.transform, "Panel", PanelColor);
+        Position(panel.rectTransform, 0.10f, 0.08f, 0.90f, 0.92f, 0, 0, 0, 0);
+
+        var title = MakeText(panel.transform, heading, 32, TextAnchor.MiddleLeft);
+        Position(title.rectTransform, 0, 1, 1, 1, 24, -58, -150, -10);
+        closeButton = MakeButton(panel.transform, "关闭", ClosePanel, out _);
+        Position((RectTransform)closeButton.transform, 1, 1, 1, 1, -128, -57, -24, -15);
+        return panel.rectTransform;
+    }
+
     private void ClosePanel()
     {
         if (overlay == null)
             return;
         Destroy(overlay);
         overlay = null;
-        if (menuButton != null && menuButton.gameObject.activeInHierarchy)
+        if (worldToolsPanel)
+        {
+            worldToolsPanel = false;
+            if (worldOperationRunning && pauseMenu != null && Menu.IsActive())
+                pauseMenu.Hide();
+            else if (pauseBackupButton != null && pauseBackupButton.gameObject.activeInHierarchy)
+                EventSystem.current?.SetSelectedGameObject(pauseBackupButton.gameObject);
+        }
+        else if (menuButton != null && menuButton.gameObject.activeInHierarchy)
             EventSystem.current?.SetSelectedGameObject(menuButton.gameObject);
     }
 

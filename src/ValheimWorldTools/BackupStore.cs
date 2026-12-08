@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.Win32;
 
-namespace ValheimSaveBackup;
+namespace ValheimWorldTools;
 
 internal sealed class SaveEntry
 {

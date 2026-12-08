@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace ValheimSaveBackup;
+namespace ValheimWorldTools;
 
 public sealed partial class BackupPlugin
 {
@@ -48,10 +48,16 @@ public sealed partial class BackupPlugin
             plugin.RemovePauseBackupButton();
             var save = __instance.saveButton;
             var button = Instantiate(save, save.transform.parent, false);
-            button.name = "ValheimSaveBackup_PauseButton";
+            button.name = "ValheimWorldTools_PauseButton";
             button.transform.SetSiblingIndex(save.transform.GetSiblingIndex() + 1);
             button.onClick = new Button.ButtonClickedEvent();
-            button.onClick.AddListener(() => plugin.StartSessionBackup(false));
+            button.onClick.AddListener(() =>
+            {
+                if (CanMaintainWorld())
+                    plugin.OpenWorldTools();
+                else
+                    plugin.StartSessionBackup(false);
+            });
             plugin.pauseMenu = __instance;
             plugin.pauseBackupButton = button;
         }
@@ -175,7 +181,7 @@ public sealed partial class BackupPlugin
 
         if (double.IsPositiveInfinity(nextBackup) && SessionBackup.CanBackup())
             nextBackup = now + minutes * 60d;
-        else if (now >= nextBackup && !sessionBackupRunning && SessionBackup.CanBackup())
+        else if (now >= nextBackup && !sessionBackupRunning && !worldOperationRunning && SessionBackup.CanBackup())
         {
             nextBackup = now + minutes * 60d;
             StartSessionBackup(true);
@@ -184,12 +190,17 @@ public sealed partial class BackupPlugin
 
     private void StartSessionBackup(bool automatic)
     {
-        if (sessionBackupRunning || !SessionBackup.CanBackup())
+        if (sessionBackupRunning || worldOperationRunning || !SessionBackup.CanBackup())
             return;
 
         sessionBackupRunning = true;
         pauseBackupResult = null;
         RefreshPauseBackupButton();
+        if (worldToolsPanel)
+        {
+            worldOperationStatus = "正在保存并备份当前世界与角色…";
+            RefreshWorldTools();
+        }
         StartCoroutine(SessionBackup.Run(automatic, (message, success) =>
         {
             sessionBackupRunning = false;
@@ -202,6 +213,11 @@ public sealed partial class BackupPlugin
                 Logger.LogWarning(message);
             if (MessageHud.instance != null && SessionBackup.CanBackup())
                 MessageHud.instance.ShowMessage(MessageHud.MessageType.TopLeft, message);
+            if (!automatic && worldToolsPanel)
+            {
+                worldOperationStatus = message;
+                RefreshWorldTools();
+            }
         }));
     }
 
@@ -217,7 +233,7 @@ public sealed partial class BackupPlugin
         if (button.interactable)
             LinkPauseNavigation();
 
-        string label = sessionBackupRunning ? "正在备份…" : pauseBackupResult ?? "立即备份";
+        string label = sessionBackupRunning ? "正在备份…" : CanMaintainWorld() ? "世界维护" : pauseBackupResult ?? "立即备份";
         if (button.GetComponentInChildren<TMP_Text>(true) is TMP_Text tmp)
             tmp.text = label;
         else if (button.GetComponentInChildren<Text>(true) is Text text)

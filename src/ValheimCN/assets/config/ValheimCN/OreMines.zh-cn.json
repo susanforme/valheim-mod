@@ -1,0 +1,1988 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "blacks7ar.OreMines",
+    "targetName": "OreMines",
+    "targetVersion": "1.2.1",
+    "displayName": "OreMines - 矿洞",
+    "md5": "6e9629905257cc472c285b3f1092fa28",
+    "size": 13633536
+  },
+  "objects": {
+    "config_section": {
+      "01- ServerSync": "01 - 服务器同步",
+      "02- General": "02 - 通用",
+      "03- Flint Mine": "03 - 燧石矿洞",
+      "04- Copper Mine": "04 - 铜矿洞",
+      "05- Tin Mine": "05 - 锡矿洞",
+      "06- Iron Mine": "06 - 铁矿洞",
+      "07- Coal Mine": "07 - 煤矿洞",
+      "08- Silver Mine": "08 - 银矿洞",
+      "09- BlackMetal Mine": "09 - 黑金属矿洞",
+      "10- Flametal Mine": "10 - 焰金属矿洞",
+      "BOM_FlintMine01": "燧石矿洞（方案 1）",
+      "BOM_FlintMine02": "燧石矿洞（方案 2）",
+      "BOM_CopperMine01": "铜矿洞（方案 1）",
+      "BOM_CopperMine02": "铜矿洞（方案 2）",
+      "BOM_TinMine01": "锡矿洞（方案 1）",
+      "BOM_TinMine02": "锡矿洞（方案 2）",
+      "BOM_CoalMine01": "煤矿洞（方案 1）",
+      "BOM_CoalMine02": "煤矿洞（方案 2）",
+      "BOM_IronMine01": "铁矿洞（方案 1）",
+      "BOM_IronMine02": "铁矿洞（方案 2）",
+      "BOM_SilverMine01": "银矿洞（方案 1）",
+      "BOM_SilverMine02": "银矿洞（方案 2）",
+      "BOM_BlackMetalMine01": "黑金属矿洞（方案 1）",
+      "BOM_BlackMetalMine02": "黑金属矿洞（方案 2）",
+      "BOM_FlametalMine01": "焰金属矿洞（方案 1）",
+      "BOM_FlametalMine02": "焰金属矿洞（方案 2）"
+    },
+    "config": {
+      "01- ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If On, the configuration is locked and can be changed by server admins only.",
+          "zh": "开启后锁定配置，仅服务器管理员可以修改。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "02- General::Enable Mine Reset": {
+        "name": "启用矿洞重置",
+        "desc": {
+          "src": "If On, mines contents will be reset according to Reset Day value.",
+          "zh": "开启后，矿洞内容会按重置间隔恢复。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "02- General::Reset Day": {
+        "name": "重置间隔（天）",
+        "desc": {
+          "src": "How many in-game days needed to reset the content of the mine.",
+          "zh": "每隔多少个游戏日重置一次矿洞内容。"
+        }
+      },
+      "02- General::Ore Veins Spawn Chance": {
+        "name": "矿脉生成概率",
+        "desc": {
+          "src": "Percentage chance that the ore veins will spawn upon mine generation and reset.",
+          "zh": "矿洞首次生成或重置时，生成矿脉的百分比概率。"
+        }
+      },
+      "02- General::Consumable Keys": {
+        "name": "消耗钥匙",
+        "desc": {
+          "src": "If On, keys are consumed when you open a mine.",
+          "zh": "开启后，打开矿洞入口会消耗钥匙。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "02- General::Stackable Keys": {
+        "name": "钥匙可堆叠",
+        "desc": {
+          "src": "If On, keys are stackable upto 10. (Requires a Logout)",
+          "zh": "开启后，每组最多可堆叠 10 把钥匙。需要退出并重新进入存档。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "03- Flint Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/Disables flint mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成燧石矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "03- Flint Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate flint mines at world generation.\nOnly applies at world generation.",
+          "zh": "燧石矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "03- Flint Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of flint mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中燧石矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "03- Flint Mine::Flint Deposit DropChance": {
+        "name": "燧石掉落概率",
+        "desc": {
+          "src": "Flint drop chance percentage.",
+          "zh": "采集矿点时掉落燧石的概率。"
+        }
+      },
+      "03- Flint Mine::Flint Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from flint deposits.",
+          "zh": "采集矿点时掉落燧石的最少数量。"
+        }
+      },
+      "03- Flint Mine::Flint Deposit DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from flint deposits.",
+          "zh": "采集矿点时掉落燧石的最多数量。"
+        }
+      },
+      "03- Flint Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "03- Flint Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "03- Flint Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "03- Flint Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "03- Flint Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Mininum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "04- Copper Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/Disables copper mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成铜矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "04- Copper Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate copper mines at world generation.\nOnly applies at world generation.",
+          "zh": "铜矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "04- Copper Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of copper mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中铜矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "04- Copper Mine::Copper Deposit DropChance": {
+        "name": "铜矿石掉落概率",
+        "desc": {
+          "src": "Copper ore drop chance percentage.",
+          "zh": "采集矿点时掉落铜矿石的概率。"
+        }
+      },
+      "04- Copper Mine::Copper Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from copper ore deposits.",
+          "zh": "采集矿点时掉落铜矿石的最少数量。"
+        }
+      },
+      "04- Copper Mine::Copper Deposit DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from copper ore deposits.",
+          "zh": "采集矿点时掉落铜矿石的最多数量。"
+        }
+      },
+      "04- Copper Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "04- Copper Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "04- Copper Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "04- Copper Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "04- Copper Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Minimum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "05- Tin Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/Disables tin mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成锡矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "05- Tin Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate tin mines at world generation.\nOnly applies at world generation.",
+          "zh": "锡矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "05- Tin Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of tin mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中锡矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "05- Tin Mine::Tin Deposit DropChance": {
+        "name": "锡矿石掉落概率",
+        "desc": {
+          "src": "Tin ore drop chance percentage.",
+          "zh": "采集矿点时掉落锡矿石的概率。"
+        }
+      },
+      "05- Tin Mine::Tin Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from tin ore deposits.",
+          "zh": "采集矿点时掉落锡矿石的最少数量。"
+        }
+      },
+      "05- Tin Mine::TinMine DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from tin deposits.",
+          "zh": "采集矿点时掉落锡矿石的最多数量。"
+        }
+      },
+      "05- Tin Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "05- Tin Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "05- Tin Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "05- Tin Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "05- Tin Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Minimum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "06- Iron Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/disables iron mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成铁矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "06- Iron Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate iron mine at world generation.\nOnly applies at world generation.",
+          "zh": "铁矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "06- Iron Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of iron mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中铁矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "06- Iron Mine::Iron Deposit DropChance": {
+        "name": "铁矿石掉落概率",
+        "desc": {
+          "src": "Iron ore drop chance percentage.",
+          "zh": "采集矿点时掉落铁矿石的概率。"
+        }
+      },
+      "06- Iron Mine::Iron Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from iron ore deposits.",
+          "zh": "采集矿点时掉落铁矿石的最少数量。"
+        }
+      },
+      "06- Iron Mine::Iron Deposit DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from iron ore deposits.",
+          "zh": "采集矿点时掉落铁矿石的最多数量。"
+        }
+      },
+      "06- Iron Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "06- Iron Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "06- Iron Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "06- Iron Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "06- Iron Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Minimum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "07- Coal Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/Disables coal mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成煤矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "07- Coal Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate coal mines at world generation.\nOnly applies at world generation.",
+          "zh": "煤矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "07- Coal Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of coal mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中煤矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "07- Coal Mine::Coal Deposit DropChance": {
+        "name": "煤炭掉落概率",
+        "desc": {
+          "src": "Coal ore drop chance percentage.",
+          "zh": "采集矿点时掉落煤炭的概率。"
+        }
+      },
+      "07- Coal Mine::Coal Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from coal deposits.",
+          "zh": "采集矿点时掉落煤炭的最少数量。"
+        }
+      },
+      "07- Coal Mine::Coal Deposit DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from coal deposits.",
+          "zh": "采集矿点时掉落煤炭的最多数量。"
+        }
+      },
+      "07- Coal Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "07- Coal Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "07- Coal Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "07- Coal Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "07- Coal Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Minimum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "08- Silver Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/Disables silver mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成银矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "08- Silver Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate silver mine at world generation.\nOnly applies at world generation.",
+          "zh": "银矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "08- Silver Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of silver mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中银矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "08- Silver Mine::Silver Deposit DropChance": {
+        "name": "银矿石掉落概率",
+        "desc": {
+          "src": "Silver ore drop chance percentage.",
+          "zh": "采集矿点时掉落银矿石的概率。"
+        }
+      },
+      "08- Silver Mine::Silver Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from silver ore deposits.",
+          "zh": "采集矿点时掉落银矿石的最少数量。"
+        }
+      },
+      "08- Silver Mine::Silver Deposit DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from silver ore deposits.",
+          "zh": "采集矿点时掉落银矿石的最多数量。"
+        }
+      },
+      "08- Silver Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "08- Silver Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "08- Silver Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "08- Silver Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "08- Silver Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Minimum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "09- BlackMetal Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/Disables blackmetal mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成黑金属矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "09- BlackMetal Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate blackmetal mine at world generation.\nOnly applies at world generation.",
+          "zh": "黑金属矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "09- BlackMetal Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of blackmetal mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中黑金属矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "09- BlackMetal Mine::BlackMetal Deposit DropChance": {
+        "name": "黑金属碎片掉落概率",
+        "desc": {
+          "src": "Blackmetal scrap drop chance percentage.",
+          "zh": "采集矿点时掉落黑金属碎片的概率。"
+        }
+      },
+      "09- BlackMetal Mine::BlackMetal Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from blackmetal scrap deposits.",
+          "zh": "采集矿点时掉落黑金属碎片的最少数量。"
+        }
+      },
+      "09- BlackMetal Mine::BlackMetal Deposit DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from blackmetal scrap deposits.",
+          "zh": "采集矿点时掉落黑金属碎片的最多数量。"
+        }
+      },
+      "09- BlackMetal Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "09- BlackMetal Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "09- BlackMetal Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "09- BlackMetal Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "09- BlackMetal Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Minimum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "10- Flametal Mine::Enable": {
+        "name": "启用生成",
+        "desc": {
+          "src": "Enable/Disables flametal mine from generating into the world.\nOnly applies at world generation.",
+          "zh": "控制是否生成焰金属矿洞。\n仅在生成世界时生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "10- Flametal Mine::Biome": {
+        "name": "生成群系",
+        "desc": {
+          "src": "Biome where to generate flametal mine at world generation.\nOnly applies at world generation.",
+          "zh": "焰金属矿洞可生成的生物群系。\n仅在生成世界时生效。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海",
+        "value:All": "全部"
+      },
+      "10- Flametal Mine::Max": {
+        "name": "最大生成数量",
+        "desc": {
+          "src": "Maximum amount of flametal mine to generate into the world.\nOnly applies at world generation.",
+          "zh": "世界中焰金属矿洞的最大生成数量。\n仅在生成世界时生效。"
+        }
+      },
+      "10- Flametal Mine::Flametal Deposit DropChance": {
+        "name": "焰金属矿石掉落概率",
+        "desc": {
+          "src": "Flametal ore drop chance percentage.",
+          "zh": "采集矿点时掉落焰金属矿石的概率。"
+        }
+      },
+      "10- Flametal Mine::Flametal Deposit DropMin": {
+        "name": "最小掉落量",
+        "desc": {
+          "src": "Minimum drops from flametal ore deposits.",
+          "zh": "采集矿点时掉落焰金属矿石的最少数量。"
+        }
+      },
+      "10- Flametal Mine::Flametal Deposit DropMax": {
+        "name": "最大掉落量",
+        "desc": {
+          "src": "Maximum drops from flametal ore deposits.",
+          "zh": "采集矿点时掉落焰金属矿石的最多数量。"
+        }
+      },
+      "10- Flametal Mine::Spawn Altitude Min": {
+        "name": "最低生成海拔",
+        "desc": {
+          "src": "Minimum altitude of the mine.",
+          "zh": "矿洞可以生成的最低海拔。"
+        }
+      },
+      "10- Flametal Mine::Spawn Altitude Max": {
+        "name": "最高生成海拔",
+        "desc": {
+          "src": "Maximum altitude of the mine.",
+          "zh": "矿洞可以生成的最高海拔。"
+        }
+      },
+      "10- Flametal Mine::Spawn Distance Min": {
+        "name": "距地图中心的最小距离",
+        "desc": {
+          "src": "Minimum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最小距离。"
+        }
+      },
+      "10- Flametal Mine::Spawn Distance Max": {
+        "name": "距地图中心的最大距离",
+        "desc": {
+          "src": "Maximum range from the center of the map.",
+          "zh": "矿洞与地图中心之间的最大距离。"
+        }
+      },
+      "10- Flametal Mine::Minimum Distance From Group": {
+        "name": "距其他矿洞的最小距离",
+        "desc": {
+          "src": "Minimum distance from other mines.",
+          "zh": "矿洞与其他矿洞之间的最小距离。"
+        }
+      },
+      "BOM_FlintMine01::Spawner_Neck spawns": {
+        "name": "洞内蜥蜴精生成点"
+      },
+      "BOM_FlintMine01::Spawner_Neck2 spawns": {
+        "name": "洞内蜥蜴精生成点（2）"
+      },
+      "BOM_FlintMine01::Spawner_Neck3 spawns": {
+        "name": "洞内蜥蜴精生成点（3）"
+      },
+      "BOM_FlintMine01::Spawner_Neck4 spawns": {
+        "name": "洞内蜥蜴精生成点（4）"
+      },
+      "BOM_FlintMine01::Spawner_Neck5 spawns": {
+        "name": "洞内蜥蜴精生成点（5）"
+      },
+      "BOM_FlintMine01::Spawner_Neck6 spawns": {
+        "name": "洞内蜥蜴精生成点（6）"
+      },
+      "BOM_FlintMine01::Spawner_Neck7 spawns": {
+        "name": "洞内蜥蜴精生成点（7）"
+      },
+      "BOM_FlintMine01::Spawner_Neck8 spawns": {
+        "name": "洞内蜥蜴精生成点（8）"
+      },
+      "BOM_FlintMine01::Spawner_Neck9 spawns": {
+        "name": "洞内蜥蜴精生成点（9）"
+      },
+      "BOM_FlintMine01::Spawner_Neck10 spawns": {
+        "name": "洞内蜥蜴精生成点（10）"
+      },
+      "BOM_FlintMine01::ExteriorSpawner_Neck spawns": {
+        "name": "洞外蜥蜴精生成点"
+      },
+      "BOM_FlintMine01::ExteriorSpawner_Neck (1) spawns": {
+        "name": "洞外蜥蜴精生成点（1）"
+      },
+      "BOM_FlintMine01::ExteriorSpawner_Neck (2) spawns": {
+        "name": "洞外蜥蜴精生成点（2）"
+      },
+      "BOM_FlintMine01::ExteriorSpawner_Neck (3) spawns": {
+        "name": "洞外蜥蜴精生成点（3）"
+      },
+      "BOM_FlintMine02::Spawner_Neck spawns": {
+        "name": "洞内蜥蜴精生成点"
+      },
+      "BOM_FlintMine02::Spawner_Neck2 spawns": {
+        "name": "洞内蜥蜴精生成点（2）"
+      },
+      "BOM_FlintMine02::Spawner_Neck3 spawns": {
+        "name": "洞内蜥蜴精生成点（3）"
+      },
+      "BOM_FlintMine02::Spawner_Neck4 spawns": {
+        "name": "洞内蜥蜴精生成点（4）"
+      },
+      "BOM_FlintMine02::Spawner_Neck5 spawns": {
+        "name": "洞内蜥蜴精生成点（5）"
+      },
+      "BOM_FlintMine02::Spawner_Neck6 spawns": {
+        "name": "洞内蜥蜴精生成点（6）"
+      },
+      "BOM_FlintMine02::Spawner_Neck7 spawns": {
+        "name": "洞内蜥蜴精生成点（7）"
+      },
+      "BOM_FlintMine02::Spawner_Neck8 spawns": {
+        "name": "洞内蜥蜴精生成点（8）"
+      },
+      "BOM_FlintMine02::Spawner_Neck9 spawns": {
+        "name": "洞内蜥蜴精生成点（9）"
+      },
+      "BOM_FlintMine02::Spawner_Neck10 spawns": {
+        "name": "洞内蜥蜴精生成点（10）"
+      },
+      "BOM_FlintMine02::ExteriorSpawner_Boar spawns": {
+        "name": "洞外野猪生成点"
+      },
+      "BOM_FlintMine02::ExteriorSpawner_Boar (1) spawns": {
+        "name": "洞外野猪生成点（1）"
+      },
+      "BOM_FlintMine02::ExteriorSpawner_Boar (2) spawns": {
+        "name": "洞外野猪生成点（2）"
+      },
+      "BOM_FlintMine02::ExteriorSpawner_Boar (3) spawns": {
+        "name": "洞外野猪生成点（3）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton spawns": {
+        "name": "洞内骷髅生成点"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton2 spawns": {
+        "name": "洞内骷髅生成点（2）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton3 spawns": {
+        "name": "洞内骷髅生成点（3）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton4 spawns": {
+        "name": "洞内骷髅生成点（4）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton5 spawns": {
+        "name": "洞内骷髅生成点（5）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton6 spawns": {
+        "name": "洞内骷髅生成点（6）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton7 spawns": {
+        "name": "洞内骷髅生成点（7）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton8 spawns": {
+        "name": "洞内骷髅生成点（8）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton9 spawns": {
+        "name": "洞内骷髅生成点（9）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton10 spawns": {
+        "name": "洞内骷髅生成点（10）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton11 spawns": {
+        "name": "洞内骷髅生成点（11）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton12 spawns": {
+        "name": "洞内骷髅生成点（12）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton13 spawns": {
+        "name": "洞内骷髅生成点（13）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton14 spawns": {
+        "name": "洞内骷髅生成点（14）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton15 spawns": {
+        "name": "洞内骷髅生成点（15）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton16 spawns": {
+        "name": "洞内骷髅生成点（16）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton17 spawns": {
+        "name": "洞内骷髅生成点（17）"
+      },
+      "BOM_CopperMine01::Spawner_Skeleton18 spawns": {
+        "name": "洞内骷髅生成点（18）"
+      },
+      "BOM_CopperMine01::ExteriorSpawner_Skeleton spawns": {
+        "name": "洞外骷髅生成点"
+      },
+      "BOM_CopperMine01::ExteriorSpawner_Skeleton (1) spawns": {
+        "name": "洞外骷髅生成点（1）"
+      },
+      "BOM_CopperMine01::ExteriorSpawner_Skeleton (2) spawns": {
+        "name": "洞外骷髅生成点（2）"
+      },
+      "BOM_CopperMine01::ExteriorSpawner_Skeleton (3) spawns": {
+        "name": "洞外骷髅生成点（3）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton spawns": {
+        "name": "洞内骷髅生成点"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton2 spawns": {
+        "name": "洞内骷髅生成点（2）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton3 spawns": {
+        "name": "洞内骷髅生成点（3）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton4 spawns": {
+        "name": "洞内骷髅生成点（4）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton5 spawns": {
+        "name": "洞内骷髅生成点（5）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton6 spawns": {
+        "name": "洞内骷髅生成点（6）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton7 spawns": {
+        "name": "洞内骷髅生成点（7）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton8 spawns": {
+        "name": "洞内骷髅生成点（8）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton9 spawns": {
+        "name": "洞内骷髅生成点（9）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton10 spawns": {
+        "name": "洞内骷髅生成点（10）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton11 spawns": {
+        "name": "洞内骷髅生成点（11）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton12 spawns": {
+        "name": "洞内骷髅生成点（12）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton13 spawns": {
+        "name": "洞内骷髅生成点（13）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton14 spawns": {
+        "name": "洞内骷髅生成点（14）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton15 spawns": {
+        "name": "洞内骷髅生成点（15）"
+      },
+      "BOM_CopperMine02::Spawner_Skeleton16 spawns": {
+        "name": "洞内骷髅生成点（16）"
+      },
+      "BOM_CopperMine02::ExteriorSpawner_Skeleton spawns": {
+        "name": "洞外骷髅生成点"
+      },
+      "BOM_CopperMine02::ExteriorSpawner_Skeleton (1) spawns": {
+        "name": "洞外骷髅生成点（1）"
+      },
+      "BOM_CopperMine02::ExteriorSpawner_Skeleton (2) spawns": {
+        "name": "洞外骷髅生成点（2）"
+      },
+      "BOM_CopperMine02::ExteriorSpawner_Skeleton (3) spawns": {
+        "name": "洞外骷髅生成点（3）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton spawns": {
+        "name": "洞内骷髅生成点"
+      },
+      "BOM_TinMine01::Spawner_Skeleton2 spawns": {
+        "name": "洞内骷髅生成点（2）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton3 spawns": {
+        "name": "洞内骷髅生成点（3）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton4 spawns": {
+        "name": "洞内骷髅生成点（4）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton5 spawns": {
+        "name": "洞内骷髅生成点（5）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton6 spawns": {
+        "name": "洞内骷髅生成点（6）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton7 spawns": {
+        "name": "洞内骷髅生成点（7）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton8 spawns": {
+        "name": "洞内骷髅生成点（8）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton9 spawns": {
+        "name": "洞内骷髅生成点（9）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton10 spawns": {
+        "name": "洞内骷髅生成点（10）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton11 spawns": {
+        "name": "洞内骷髅生成点（11）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton12 spawns": {
+        "name": "洞内骷髅生成点（12）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton13 spawns": {
+        "name": "洞内骷髅生成点（13）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton14 spawns": {
+        "name": "洞内骷髅生成点（14）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton15 spawns": {
+        "name": "洞内骷髅生成点（15）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton16 spawns": {
+        "name": "洞内骷髅生成点（16）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton17 spawns": {
+        "name": "洞内骷髅生成点（17）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton18 spawns": {
+        "name": "洞内骷髅生成点（18）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton19 spawns": {
+        "name": "洞内骷髅生成点（19）"
+      },
+      "BOM_TinMine01::Spawner_Skeleton20 spawns": {
+        "name": "洞内骷髅生成点（20）"
+      },
+      "BOM_TinMine01::ExteriorSpawner_Greydwarf spawns": {
+        "name": "洞外灰矮人生成点"
+      },
+      "BOM_TinMine01::ExteriorSpawner_Greydwarf (1) spawns": {
+        "name": "洞外灰矮人生成点（1）"
+      },
+      "BOM_TinMine01::ExteriorSpawner_Greydwarf (2) spawns": {
+        "name": "洞外灰矮人生成点（2）"
+      },
+      "BOM_TinMine01::ExteriorSpawner_GreydwarfElite(3) spawns": {
+        "name": "洞外灰矮人暴徒生成点（3）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton spawns": {
+        "name": "洞内骷髅生成点"
+      },
+      "BOM_TinMine02::Spawner_Skeleton2 spawns": {
+        "name": "洞内骷髅生成点（2）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton3 spawns": {
+        "name": "洞内骷髅生成点（3）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton4 spawns": {
+        "name": "洞内骷髅生成点（4）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton5 spawns": {
+        "name": "洞内骷髅生成点（5）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton6 spawns": {
+        "name": "洞内骷髅生成点（6）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton7 spawns": {
+        "name": "洞内骷髅生成点（7）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton8 spawns": {
+        "name": "洞内骷髅生成点（8）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton9 spawns": {
+        "name": "洞内骷髅生成点（9）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton10 spawns": {
+        "name": "洞内骷髅生成点（10）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton11 spawns": {
+        "name": "洞内骷髅生成点（11）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton12 spawns": {
+        "name": "洞内骷髅生成点（12）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton13 spawns": {
+        "name": "洞内骷髅生成点（13）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton14 spawns": {
+        "name": "洞内骷髅生成点（14）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton15 spawns": {
+        "name": "洞内骷髅生成点（15）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton16 spawns": {
+        "name": "洞内骷髅生成点（16）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton17 spawns": {
+        "name": "洞内骷髅生成点（17）"
+      },
+      "BOM_TinMine02::Spawner_Skeleton18 spawns": {
+        "name": "洞内骷髅生成点（18）"
+      },
+      "BOM_TinMine02::ExteriorSpawner_Greydwarf spawns": {
+        "name": "洞外灰矮人生成点"
+      },
+      "BOM_TinMine02::ExteriorSpawner_Greydwarf (1) spawns": {
+        "name": "洞外灰矮人生成点（1）"
+      },
+      "BOM_TinMine02::ExteriorSpawner_Greydwarf (2) spawns": {
+        "name": "洞外灰矮人生成点（2）"
+      },
+      "BOM_TinMine02::ExteriorSpawner_GreydwarfShaman (3) spawns": {
+        "name": "洞外灰矮人萨满生成点（3）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton spawns": {
+        "name": "洞内骷髅生成点"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton2 spawns": {
+        "name": "洞内骷髅生成点（2）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton3 spawns": {
+        "name": "洞内骷髅生成点（3）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton4 spawns": {
+        "name": "洞内骷髅生成点（4）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton5 spawns": {
+        "name": "洞内骷髅生成点（5）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton6 spawns": {
+        "name": "洞内骷髅生成点（6）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton7 spawns": {
+        "name": "洞内骷髅生成点（7）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton8 spawns": {
+        "name": "洞内骷髅生成点（8）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton9 spawns": {
+        "name": "洞内骷髅生成点（9）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton10 spawns": {
+        "name": "洞内骷髅生成点（10）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton11 spawns": {
+        "name": "洞内骷髅生成点（11）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton12 spawns": {
+        "name": "洞内骷髅生成点（12）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton13 spawns": {
+        "name": "洞内骷髅生成点（13）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton14 spawns": {
+        "name": "洞内骷髅生成点（14）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton15 spawns": {
+        "name": "洞内骷髅生成点（15）"
+      },
+      "BOM_CoalMine01::Spawner_Skeleton16 spawns": {
+        "name": "洞内骷髅生成点（16）"
+      },
+      "BOM_CoalMine01::ExteriorSpawner_Skeleton spawns": {
+        "name": "洞外骷髅生成点"
+      },
+      "BOM_CoalMine01::ExteriorSpawner_Skeleton (1) spawns": {
+        "name": "洞外骷髅生成点（1）"
+      },
+      "BOM_CoalMine01::ExteriorSpawner_Skeleton (2) spawns": {
+        "name": "洞外骷髅生成点（2）"
+      },
+      "BOM_CoalMine01::ExteriorSpawner_Skeleton (3) spawns": {
+        "name": "洞外骷髅生成点（3）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton spawns": {
+        "name": "洞内骷髅生成点"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton2 spawns": {
+        "name": "洞内骷髅生成点（2）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton3 spawns": {
+        "name": "洞内骷髅生成点（3）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton4 spawns": {
+        "name": "洞内骷髅生成点（4）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton5 spawns": {
+        "name": "洞内骷髅生成点（5）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton6 spawns": {
+        "name": "洞内骷髅生成点（6）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton7 spawns": {
+        "name": "洞内骷髅生成点（7）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton8 spawns": {
+        "name": "洞内骷髅生成点（8）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton9 spawns": {
+        "name": "洞内骷髅生成点（9）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton10 spawns": {
+        "name": "洞内骷髅生成点（10）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton11 spawns": {
+        "name": "洞内骷髅生成点（11）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton12 spawns": {
+        "name": "洞内骷髅生成点（12）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton13 spawns": {
+        "name": "洞内骷髅生成点（13）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton14 spawns": {
+        "name": "洞内骷髅生成点（14）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton15 spawns": {
+        "name": "洞内骷髅生成点（15）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton16 spawns": {
+        "name": "洞内骷髅生成点（16）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton17 spawns": {
+        "name": "洞内骷髅生成点（17）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton18 spawns": {
+        "name": "洞内骷髅生成点（18）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton19 spawns": {
+        "name": "洞内骷髅生成点（19）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton20 spawns": {
+        "name": "洞内骷髅生成点（20）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton21 spawns": {
+        "name": "洞内骷髅生成点（21）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton22 spawns": {
+        "name": "洞内骷髅生成点（22）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton23 spawns": {
+        "name": "洞内骷髅生成点（23）"
+      },
+      "BOM_CoalMine02::Spawner_Skeleton24 spawns": {
+        "name": "洞内骷髅生成点（24）"
+      },
+      "BOM_CoalMine02::ExteriorSpawner_Skeleton spawns": {
+        "name": "洞外骷髅生成点"
+      },
+      "BOM_CoalMine02::ExteriorSpawner_Skeleton (1) spawns": {
+        "name": "洞外骷髅生成点（1）"
+      },
+      "BOM_CoalMine02::ExteriorSpawner_Skeleton (2) spawns": {
+        "name": "洞外骷髅生成点（2）"
+      },
+      "BOM_CoalMine02::ExteriorSpawner_Skeleton (3) spawns": {
+        "name": "洞外骷髅生成点（3）"
+      },
+      "BOM_IronMine01::Spawner_Draugr spawns": {
+        "name": "洞内尸鬼生成点"
+      },
+      "BOM_IronMine01::Spawner_Draugr2 spawns": {
+        "name": "洞内尸鬼生成点（2）"
+      },
+      "BOM_IronMine01::Spawner_Draugr3 spawns": {
+        "name": "洞内尸鬼生成点（3）"
+      },
+      "BOM_IronMine01::Spawner_Draugr4 spawns": {
+        "name": "洞内尸鬼生成点（4）"
+      },
+      "BOM_IronMine01::Spawner_Draugr5 spawns": {
+        "name": "洞内尸鬼生成点（5）"
+      },
+      "BOM_IronMine01::Spawner_Draugr6 spawns": {
+        "name": "洞内尸鬼生成点（6）"
+      },
+      "BOM_IronMine01::Spawner_Draugr7 spawns": {
+        "name": "洞内尸鬼生成点（7）"
+      },
+      "BOM_IronMine01::Spawner_Draugr8 spawns": {
+        "name": "洞内尸鬼生成点（8）"
+      },
+      "BOM_IronMine01::Spawner_Draugr9 spawns": {
+        "name": "洞内尸鬼生成点（9）"
+      },
+      "BOM_IronMine01::Spawner_Draugr10 spawns": {
+        "name": "洞内尸鬼生成点（10）"
+      },
+      "BOM_IronMine01::Spawner_Draugr11 spawns": {
+        "name": "洞内尸鬼生成点（11）"
+      },
+      "BOM_IronMine01::Spawner_Draugr12 spawns": {
+        "name": "洞内尸鬼生成点（12）"
+      },
+      "BOM_IronMine01::Spawner_Draugr13 spawns": {
+        "name": "洞内尸鬼生成点（13）"
+      },
+      "BOM_IronMine01::Spawner_Draugr14 spawns": {
+        "name": "洞内尸鬼生成点（14）"
+      },
+      "BOM_IronMine01::Spawner_Draugr15 spawns": {
+        "name": "洞内尸鬼生成点（15）"
+      },
+      "BOM_IronMine01::Spawner_Draugr16 spawns": {
+        "name": "洞内尸鬼生成点（16）"
+      },
+      "BOM_IronMine01::Spawner_Draugr17 spawns": {
+        "name": "洞内尸鬼生成点（17）"
+      },
+      "BOM_IronMine01::Spawner_Draugr18 spawns": {
+        "name": "洞内尸鬼生成点（18）"
+      },
+      "BOM_IronMine01::Spawner_Draugr19 spawns": {
+        "name": "洞内尸鬼生成点（19）"
+      },
+      "BOM_IronMine01::Spawner_Draugr20 spawns": {
+        "name": "洞内尸鬼生成点（20）"
+      },
+      "BOM_IronMine01::ExteriorSpawner_Draugr spawns": {
+        "name": "洞外尸鬼生成点"
+      },
+      "BOM_IronMine01::ExteriorSpawner_Draugr (1) spawns": {
+        "name": "洞外尸鬼生成点（1）"
+      },
+      "BOM_IronMine01::ExteriorSpawner_Draugr (2) spawns": {
+        "name": "洞外尸鬼生成点（2）"
+      },
+      "BOM_IronMine01::ExteriorSpawner_Draugr (3) spawns": {
+        "name": "洞外尸鬼生成点（3）"
+      },
+      "BOM_IronMine02::Spawner_Draugr spawns": {
+        "name": "洞内尸鬼生成点"
+      },
+      "BOM_IronMine02::Spawner_Draugr2 spawns": {
+        "name": "洞内尸鬼生成点（2）"
+      },
+      "BOM_IronMine02::Spawner_Draugr3 spawns": {
+        "name": "洞内尸鬼生成点（3）"
+      },
+      "BOM_IronMine02::Spawner_Draugr4 spawns": {
+        "name": "洞内尸鬼生成点（4）"
+      },
+      "BOM_IronMine02::Spawner_Draugr5 spawns": {
+        "name": "洞内尸鬼生成点（5）"
+      },
+      "BOM_IronMine02::Spawner_Draugr6 spawns": {
+        "name": "洞内尸鬼生成点（6）"
+      },
+      "BOM_IronMine02::Spawner_Draugr7 spawns": {
+        "name": "洞内尸鬼生成点（7）"
+      },
+      "BOM_IronMine02::Spawner_Draugr8 spawns": {
+        "name": "洞内尸鬼生成点（8）"
+      },
+      "BOM_IronMine02::Spawner_Draugr9 spawns": {
+        "name": "洞内尸鬼生成点（9）"
+      },
+      "BOM_IronMine02::Spawner_Draugr10 spawns": {
+        "name": "洞内尸鬼生成点（10）"
+      },
+      "BOM_IronMine02::Spawner_Draugr11 spawns": {
+        "name": "洞内尸鬼生成点（11）"
+      },
+      "BOM_IronMine02::Spawner_Draugr12 spawns": {
+        "name": "洞内尸鬼生成点（12）"
+      },
+      "BOM_IronMine02::Spawner_Draugr13 spawns": {
+        "name": "洞内尸鬼生成点（13）"
+      },
+      "BOM_IronMine02::Spawner_Draugr14 spawns": {
+        "name": "洞内尸鬼生成点（14）"
+      },
+      "BOM_IronMine02::Spawner_Draugr15 spawns": {
+        "name": "洞内尸鬼生成点（15）"
+      },
+      "BOM_IronMine02::Spawner_Draugr16 spawns": {
+        "name": "洞内尸鬼生成点（16）"
+      },
+      "BOM_IronMine02::Spawner_Draugr17 spawns": {
+        "name": "洞内尸鬼生成点（17）"
+      },
+      "BOM_IronMine02::Spawner_Draugr18 spawns": {
+        "name": "洞内尸鬼生成点（18）"
+      },
+      "BOM_IronMine02::Spawner_Draugr19 spawns": {
+        "name": "洞内尸鬼生成点（19）"
+      },
+      "BOM_IronMine02::Spawner_Draugr20 spawns": {
+        "name": "洞内尸鬼生成点（20）"
+      },
+      "BOM_IronMine02::Spawner_Draugr21 spawns": {
+        "name": "洞内尸鬼生成点（21）"
+      },
+      "BOM_IronMine02::Spawner_Draugr22 spawns": {
+        "name": "洞内尸鬼生成点（22）"
+      },
+      "BOM_IronMine02::Spawner_Draugr23 spawns": {
+        "name": "洞内尸鬼生成点（23）"
+      },
+      "BOM_IronMine02::Spawner_Draugr24 spawns": {
+        "name": "洞内尸鬼生成点（24）"
+      },
+      "BOM_IronMine02::ExteriorSpawner_Draugr spawns": {
+        "name": "洞外尸鬼生成点"
+      },
+      "BOM_IronMine02::ExteriorSpawner_Draugr (1) spawns": {
+        "name": "洞外尸鬼生成点（1）"
+      },
+      "BOM_IronMine02::ExteriorSpawner_Draugr (2) spawns": {
+        "name": "洞外尸鬼生成点（2）"
+      },
+      "BOM_IronMine02::ExteriorSpawner_Draugr (3) spawns": {
+        "name": "洞外尸鬼生成点（3）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring spawns": {
+        "name": "洞内芬里生成点"
+      },
+      "BOM_SilverMine01::Spawner_Fenring2 spawns": {
+        "name": "洞内芬里生成点（2）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring3 spawns": {
+        "name": "洞内芬里生成点（3）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring4 spawns": {
+        "name": "洞内芬里生成点（4）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring5 spawns": {
+        "name": "洞内芬里生成点（5）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring6 spawns": {
+        "name": "洞内芬里生成点（6）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring7 spawns": {
+        "name": "洞内芬里生成点（7）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring8 spawns": {
+        "name": "洞内芬里生成点（8）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring9 spawns": {
+        "name": "洞内芬里生成点（9）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring10 spawns": {
+        "name": "洞内芬里生成点（10）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring11 spawns": {
+        "name": "洞内芬里生成点（11）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring12 spawns": {
+        "name": "洞内芬里生成点（12）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring13 spawns": {
+        "name": "洞内芬里生成点（13）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring14 spawns": {
+        "name": "洞内芬里生成点（14）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring15 spawns": {
+        "name": "洞内芬里生成点（15）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring16 spawns": {
+        "name": "洞内芬里生成点（16）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring17 spawns": {
+        "name": "洞内芬里生成点（17）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring18 spawns": {
+        "name": "洞内芬里生成点（18）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring19 spawns": {
+        "name": "洞内芬里生成点（19）"
+      },
+      "BOM_SilverMine01::Spawner_Fenring20 spawns": {
+        "name": "洞内芬里生成点（20）"
+      },
+      "BOM_SilverMine01::ExteriorSpawner_Wolf spawns": {
+        "name": "洞外狼生成点"
+      },
+      "BOM_SilverMine01::ExteriorSpawner_Wolf (1) spawns": {
+        "name": "洞外狼生成点（1）"
+      },
+      "BOM_SilverMine01::ExteriorSpawner_Wolf (2) spawns": {
+        "name": "洞外狼生成点（2）"
+      },
+      "BOM_SilverMine01::ExteriorSpawner_Wolf (3) spawns": {
+        "name": "洞外狼生成点（3）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring spawns": {
+        "name": "洞内芬里生成点"
+      },
+      "BOM_SilverMine02::Spawner_Fenring2 spawns": {
+        "name": "洞内芬里生成点（2）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring3 spawns": {
+        "name": "洞内芬里生成点（3）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring4 spawns": {
+        "name": "洞内芬里生成点（4）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring5 spawns": {
+        "name": "洞内芬里生成点（5）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring6 spawns": {
+        "name": "洞内芬里生成点（6）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring7 spawns": {
+        "name": "洞内芬里生成点（7）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring8 spawns": {
+        "name": "洞内芬里生成点（8）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring9 spawns": {
+        "name": "洞内芬里生成点（9）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring10 spawns": {
+        "name": "洞内芬里生成点（10）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring11 spawns": {
+        "name": "洞内芬里生成点（11）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring12 spawns": {
+        "name": "洞内芬里生成点（12）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring13 spawns": {
+        "name": "洞内芬里生成点（13）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring14 spawns": {
+        "name": "洞内芬里生成点（14）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring15 spawns": {
+        "name": "洞内芬里生成点（15）"
+      },
+      "BOM_SilverMine02::Spawner_Fenring16 spawns": {
+        "name": "洞内芬里生成点（16）"
+      },
+      "BOM_SilverMine02::ExteriorSpawner_Wolf spawns": {
+        "name": "洞外狼生成点"
+      },
+      "BOM_SilverMine02::ExteriorSpawner_Wolf (1) spawns": {
+        "name": "洞外狼生成点（1）"
+      },
+      "BOM_SilverMine02::ExteriorSpawner_Wolf (2) spawns": {
+        "name": "洞外狼生成点（2）"
+      },
+      "BOM_SilverMine02::ExteriorSpawner_Wolf (3) spawns": {
+        "name": "洞外狼生成点（3）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin spawns": {
+        "name": "洞内丑地精生成点"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin2 spawns": {
+        "name": "洞内丑地精生成点（2）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin3 spawns": {
+        "name": "洞内丑地精生成点（3）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin4 spawns": {
+        "name": "洞内丑地精生成点（4）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin5 spawns": {
+        "name": "洞内丑地精生成点（5）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin6 spawns": {
+        "name": "洞内丑地精生成点（6）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin7 spawns": {
+        "name": "洞内丑地精生成点（7）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin8 spawns": {
+        "name": "洞内丑地精生成点（8）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin9 spawns": {
+        "name": "洞内丑地精生成点（9）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin10 spawns": {
+        "name": "洞内丑地精生成点（10）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin11 spawns": {
+        "name": "洞内丑地精生成点（11）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin12 spawns": {
+        "name": "洞内丑地精生成点（12）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin13 spawns": {
+        "name": "洞内丑地精生成点（13）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin14 spawns": {
+        "name": "洞内丑地精生成点（14）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin15 spawns": {
+        "name": "洞内丑地精生成点（15）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin16 spawns": {
+        "name": "洞内丑地精生成点（16）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin17 spawns": {
+        "name": "洞内丑地精生成点（17）"
+      },
+      "BOM_BlackMetalMine01::Spawner_Goblin18 spawns": {
+        "name": "洞内丑地精生成点（18）"
+      },
+      "BOM_BlackMetalMine01::ExteriorSpawner_Goblin spawns": {
+        "name": "洞外丑地精生成点"
+      },
+      "BOM_BlackMetalMine01::ExteriorSpawner_Goblin (1) spawns": {
+        "name": "洞外丑地精生成点（1）"
+      },
+      "BOM_BlackMetalMine01::ExteriorSpawner_Goblin (2) spawns": {
+        "name": "洞外丑地精生成点（2）"
+      },
+      "BOM_BlackMetalMine01::ExteriorSpawner_GoblinBrute (3) spawns": {
+        "name": "洞外丑地精狂战士生成点（3）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin spawns": {
+        "name": "洞内丑地精生成点"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin2 spawns": {
+        "name": "洞内丑地精生成点（2）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin3 spawns": {
+        "name": "洞内丑地精生成点（3）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin4 spawns": {
+        "name": "洞内丑地精生成点（4）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin5 spawns": {
+        "name": "洞内丑地精生成点（5）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin6 spawns": {
+        "name": "洞内丑地精生成点（6）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin7 spawns": {
+        "name": "洞内丑地精生成点（7）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin8 spawns": {
+        "name": "洞内丑地精生成点（8）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin9 spawns": {
+        "name": "洞内丑地精生成点（9）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin10 spawns": {
+        "name": "洞内丑地精生成点（10）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin11 spawns": {
+        "name": "洞内丑地精生成点（11）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin12 spawns": {
+        "name": "洞内丑地精生成点（12）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin13 spawns": {
+        "name": "洞内丑地精生成点（13）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin14 spawns": {
+        "name": "洞内丑地精生成点（14）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin15 spawns": {
+        "name": "洞内丑地精生成点（15）"
+      },
+      "BOM_BlackMetalMine02::Spawner_Goblin16 spawns": {
+        "name": "洞内丑地精生成点（16）"
+      },
+      "BOM_BlackMetalMine02::ExteriorSpawner_Goblin spawns": {
+        "name": "洞外丑地精生成点"
+      },
+      "BOM_BlackMetalMine02::ExteriorSpawner_Goblin (1) spawns": {
+        "name": "洞外丑地精生成点（1）"
+      },
+      "BOM_BlackMetalMine02::ExteriorSpawner_Goblin (2) spawns": {
+        "name": "洞外丑地精生成点（2）"
+      },
+      "BOM_BlackMetalMine02::ExteriorSpawner_GoblinShaman (3) spawns": {
+        "name": "洞外丑地精萨满生成点（3）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee spawns": {
+        "name": "洞内灰烬战士生成点"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee2 spawns": {
+        "name": "洞内灰烬战士生成点（2）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee3 spawns": {
+        "name": "洞内灰烬战士生成点（3）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee4 spawns": {
+        "name": "洞内灰烬战士生成点（4）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee5 spawns": {
+        "name": "洞内灰烬战士生成点（5）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee6 spawns": {
+        "name": "洞内灰烬战士生成点（6）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee7 spawns": {
+        "name": "洞内灰烬战士生成点（7）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee8 spawns": {
+        "name": "洞内灰烬战士生成点（8）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee9 spawns": {
+        "name": "洞内灰烬战士生成点（9）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee10 spawns": {
+        "name": "洞内灰烬战士生成点（10）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee11 spawns": {
+        "name": "洞内灰烬战士生成点（11）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee12 spawns": {
+        "name": "洞内灰烬战士生成点（12）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee13 spawns": {
+        "name": "洞内灰烬战士生成点（13）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee14 spawns": {
+        "name": "洞内灰烬战士生成点（14）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee15 spawns": {
+        "name": "洞内灰烬战士生成点（15）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee16 spawns": {
+        "name": "洞内灰烬战士生成点（16）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee17 spawns": {
+        "name": "洞内灰烬战士生成点（17）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee18 spawns": {
+        "name": "洞内灰烬战士生成点（18）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee19 spawns": {
+        "name": "洞内灰烬战士生成点（19）"
+      },
+      "BOM_FlametalMine01::Spawner_CharredMelee20 spawns": {
+        "name": "洞内灰烬战士生成点（20）"
+      },
+      "BOM_FlametalMine01::ExteriorSpawner_CharredMelee spawns": {
+        "name": "洞外灰烬战士生成点"
+      },
+      "BOM_FlametalMine01::ExteriorSpawner_CharredMelee (1) spawns": {
+        "name": "洞外灰烬战士生成点（1）"
+      },
+      "BOM_FlametalMine01::ExteriorSpawner_CharredMelee (2) spawns": {
+        "name": "洞外灰烬战士生成点（2）"
+      },
+      "BOM_FlametalMine01::ExteriorSpawner_CharredArcher (3) spawns": {
+        "name": "洞外焦炎弓手生成点（3）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee spawns": {
+        "name": "洞内灰烬战士生成点"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee2 spawns": {
+        "name": "洞内灰烬战士生成点（2）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee3 spawns": {
+        "name": "洞内灰烬战士生成点（3）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee4 spawns": {
+        "name": "洞内灰烬战士生成点（4）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee5 spawns": {
+        "name": "洞内灰烬战士生成点（5）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee6 spawns": {
+        "name": "洞内灰烬战士生成点（6）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee7 spawns": {
+        "name": "洞内灰烬战士生成点（7）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee8 spawns": {
+        "name": "洞内灰烬战士生成点（8）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee9 spawns": {
+        "name": "洞内灰烬战士生成点（9）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee10 spawns": {
+        "name": "洞内灰烬战士生成点（10）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee11 spawns": {
+        "name": "洞内灰烬战士生成点（11）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee12 spawns": {
+        "name": "洞内灰烬战士生成点（12）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee13 spawns": {
+        "name": "洞内灰烬战士生成点（13）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee14 spawns": {
+        "name": "洞内灰烬战士生成点（14）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee15 spawns": {
+        "name": "洞内灰烬战士生成点（15）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee16 spawns": {
+        "name": "洞内灰烬战士生成点（16）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee17 spawns": {
+        "name": "洞内灰烬战士生成点（17）"
+      },
+      "BOM_FlametalMine02::Spawner_CharredMelee18 spawns": {
+        "name": "洞内灰烬战士生成点（18）"
+      },
+      "BOM_FlametalMine02::ExteriorSpawner_CharredMelee spawns": {
+        "name": "洞外灰烬战士生成点"
+      },
+      "BOM_FlametalMine02::ExteriorSpawner_CharredMelee (1) spawns": {
+        "name": "洞外灰烬战士生成点（1）"
+      },
+      "BOM_FlametalMine02::ExteriorSpawner_CharredMelee (2) spawns": {
+        "name": "洞外灰烬战士生成点（2）"
+      },
+      "BOM_FlametalMine02::ExteriorSpawner_CharredMage (3) spawns": {
+        "name": "洞外灰烬术士生成点（3）"
+      }
+    }
+  },
+  "strings": {
+    "Resetting mines.. Done!": {
+      "src": "Resetting mines.. Done!",
+      "zh": "矿洞重置完成！",
+      "homes": [
+        "method:OreMines.Functions.Patches.InputText_Prefix"
+      ]
+    }
+  },
+  "tokens": {
+    "bom_coalmine": {
+      "src": "Coal Mine",
+      "zh": "煤矿洞"
+    },
+    "bom_deposit_coal": {
+      "src": "Coal Deposit",
+      "zh": "煤层"
+    },
+    "bom_coppermine": {
+      "src": "Copper Mine",
+      "zh": "铜矿洞"
+    },
+    "bom_coppervein": {
+      "src": "Copper Ore Deposit",
+      "zh": "铜矿脉"
+    },
+    "bom_flintmine": {
+      "src": "Flint Mine",
+      "zh": "燧石矿洞"
+    },
+    "bom_deposit_flint": {
+      "src": "Flint Deposit",
+      "zh": "燧石矿点"
+    },
+    "bom_ironmine": {
+      "src": "Iron Mine",
+      "zh": "铁矿洞"
+    },
+    "bom_ironvein": {
+      "src": "Iron Ore Deposit",
+      "zh": "铁矿脉"
+    },
+    "bom_tinmine": {
+      "src": "Tin Mine",
+      "zh": "锡矿洞"
+    },
+    "bom_silvermine": {
+      "src": "Silver Mine",
+      "zh": "银矿洞"
+    },
+    "bom_silvervein": {
+      "src": "Silver Ore Deposit",
+      "zh": "银矿脉"
+    },
+    "bom_bonemasskey": {
+      "src": "BonemassKey",
+      "zh": "邪骨恶灵钥匙"
+    },
+    "bom_bonemasskey_description": {
+      "src": "Unlocks silver mines at the mountains",
+      "zh": "开启凛冽雪山的银矿洞。"
+    },
+    "bom_eikthyrkey": {
+      "src": "EikthyrKey",
+      "zh": "赤血灵鹿钥匙"
+    },
+    "bom_eikthyrkey_description": {
+      "src": "Unlocks copper and tin mines.",
+      "zh": "开启铜矿洞和锡矿洞。"
+    },
+    "bom_coalminegate": {
+      "src": "Coal Mine Gate",
+      "zh": "煤矿洞大门"
+    },
+    "bom_copperminegate": {
+      "src": "Copper Mine Gate",
+      "zh": "铜矿洞大门"
+    },
+    "bom_ironminegate": {
+      "src": "Iron Mine Gate",
+      "zh": "铁矿洞大门"
+    },
+    "bom_silverminegate": {
+      "src": "Silver Mine Gate",
+      "zh": "银矿洞大门"
+    },
+    "bom_tinminegate": {
+      "src": "Tin Mine Gate",
+      "zh": "锡矿洞大门"
+    },
+    "bom_blackmetalmine": {
+      "src": "BlackMetal Mine",
+      "zh": "黑金属矿洞"
+    },
+    "bom_blackmetalvein": {
+      "src": "BlackMetal Scrap Deposit",
+      "zh": "黑金属碎片矿点"
+    },
+    "bom_blackmetalminegate": {
+      "src": "BlackMetal Scrap Mine Gate",
+      "zh": "黑金属矿洞大门"
+    },
+    "bom_flametalmine": {
+      "src": "Flametal Mine",
+      "zh": "焰金属矿洞"
+    },
+    "bom_flametalvein": {
+      "src": "Flametal Ore Deposit",
+      "zh": "焰金属矿脉"
+    },
+    "bom_flametalminegate": {
+      "src": "Flametal Mine Gate",
+      "zh": "焰金属矿洞大门"
+    },
+    "bom_crystalkey": {
+      "src": "Crystal Key",
+      "zh": "水晶钥匙"
+    },
+    "bom_crystalkey_description": {
+      "src": "Unlocks blackmetal mines at the plains and mistlands.",
+      "zh": "开启北境平原和迷雾之地的黑金属矿洞。"
+    },
+    "bom_lavakey": {
+      "src": "Lava Key",
+      "zh": "熔岩钥匙"
+    },
+    "bom_lavakey_description": {
+      "src": "Unlocks flametal mines at the ashlands.",
+      "zh": "开启灰烬之地的焰金属矿洞。"
+    }
+  }
+}

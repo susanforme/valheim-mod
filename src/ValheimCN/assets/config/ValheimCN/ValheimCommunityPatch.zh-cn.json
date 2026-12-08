@@ -1,0 +1,1153 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "MidnightsFX.ValheimCommunityPatch",
+    "targetName": "ValheimCommunityPatch",
+    "targetVersion": "0.49.0",
+    "displayName": "ValheimCommunityPatch - 社区修复补丁",
+    "md5": "5ef16bed90a6b77043dfe74e75262d02",
+    "size": 552960
+  },
+  "objects": {
+    "config_section": {
+      "Debug": "调试",
+      "Client config": "客户端设置",
+      "Fixes - Terrain": "地形修复",
+      "Fixes - Performance": "性能修复",
+      "Fixes - Server Memory": "服务器内存修复",
+      "Fixes - Correctness": "游戏错误修复"
+    },
+    "config": {
+      "Debug::Log Destroy Storm Stats": {
+        "name": "记录大量对象销毁统计",
+        "desc": {
+          "src": "Diagnostic. Logs every 30 s how long frames took, grouped by how many networked objects each one tore down, plus the unload pass's own object count and time.",
+          "zh": "每 30 秒记录帧耗时，按当帧销毁的联网对象数量分组，并记录卸载阶段本身的对象数与耗时。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Client config::EnableDebugMode": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Enables Debug logging.",
+          "zh": "输出调试日志。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Client config::Patch Every Side": {
+        "name": "在两端应用所有修复",
+        "desc": {
+          "src": "Applies every fix regardless of which side it is for. Normally the client-only fixes are not applied on a dedicated server, because nothing there could ever reach them. Turn this on only if this machine has a display but was detected as headless. Requires a game restart.",
+          "zh": "应用所有修复，忽略其适用端。专用服务器通常不会运行仅限客户端的修复，因为服务器不会调用这些功能。仅在有显示设备却被误判为无头设备时开启。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Swamp Plains Shore Seams": {
+        "name": "修复沼泽与平原交界的海岸接缝",
+        "desc": {
+          "src": "(client) Stops shores where swamp blends into plains from showing the Ashlands shoreline in hard straight lines along the zone grid, by bridging the two with a strip of other ground (see Swamp Plains Bridge Ground).",
+          "zh": "（客户端）在泥泞沼泽与北境平原之间加入过渡地面，避免交界海岸沿区块边界出现灰烬之地的笔直接缝。材质由「沼泽与平原间的过渡地面」决定。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Swamp Plains Blend Sharpness": {
+        "name": "沼泽与平原过渡锐度",
+        "desc": {
+          "src": "How narrow the strip where swamp meets plains is: 1 blends across the whole 64m tile, higher narrows it (about 11m at 3, 9m at 4). A black forest strip stays at least about 5m wide.",
+          "zh": "控制泥泞沼泽与北境平原之间的过渡宽度。设为 1 会跨整块 64 米地形混合，数值越大越窄，3 约为 11 米，4 约为 9 米。黑暗林山材质的过渡带至少约 5 米宽。"
+        }
+      },
+      "Fixes - Terrain::Swamp Plains Bridge Ground": {
+        "name": "沼泽与平原间的过渡地面",
+        "desc": {
+          "src": "The ground drawn in the strip where swamp meets plains. BlackForest keeps the Ashlands look out entirely; Ashlands is closer to the game's look, with the shoreline following the crossover instead of the zone grid.",
+          "zh": "指定交界处的地面材质。黑暗林山材质可完全遮住灰烬之地外观，灰烬之地材质更接近原版，海岸线会随交界地势变化。"
+        },
+        "value:BlackForest": "黑暗林山",
+        "value:Ashlands": "灰烬之地"
+      },
+      "Fixes - Terrain::Fix Terrain Height Seams": {
+        "name": "修复地形高度接缝",
+        "desc": {
+          "src": "(both) Makes the ground on both sides of a zone border meet at the same height, closing cracks along the 64 m zone line; the saved terrain is not changed.",
+          "zh": "（客户端与服务端）使区块边界两侧地面等高，闭合沿 64 米区块边界出现的裂缝。不会改动已保存的地形。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Terrain Paint Mask Indexing": {
+        "name": "修复地面涂绘遮罩索引",
+        "desc": {
+          "src": "(client) Makes the optterrain console command read and write terrain paint where it is, instead of skewed diagonally and short of each zone's shared edge.",
+          "zh": "（客户端）让 optterrain 命令在实际位置读写地面涂绘，避免图案发生斜向偏移，或在区块共用边缘留下空隙。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Terrain Paint Seams": {
+        "name": "修复地面涂绘接缝",
+        "desc": {
+          "src": "(client) Makes terrain paint agree along zone borders, so dirt painted next to a border carries across instead of stopping in a hard straight line.",
+          "zh": "（客户端）统一边界两侧的地面涂绘，让边缘附近涂出的泥地能自然延伸到相邻区块。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Terrain Paint Doubling": {
+        "name": "修复地形涂绘重复应用",
+        "desc": {
+          "src": "(both) Applies a terrain edit once to the ground two zones share, so piling or clearing Deep North snow no longer leaves a ridge or trench along zone lines.",
+          "zh": "（客户端与服务端）在两区块共用的地面上只应用一次地形编辑，避免堆积或清除极北深境的雪时沿边界留下凸脊或沟槽。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Plains Border Shine": {
+        "name": "修复平原边缘反光",
+        "desc": {
+          "src": "(client) Stops ground where black forest blends into plains being drawn as glossy as wet Mistlands ground, putting a narrow meadows strip between them (see Black Forest Plains Blend Sharpness).",
+          "zh": "（客户端）在黑暗林山和北境平原间加入窄条青青草原地面，消除交界处如湿润迷雾之地般的反光。可调「黑暗林山与平原过渡锐度」。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Black Forest Plains Blend Sharpness": {
+        "name": "黑暗林山与平原过渡锐度",
+        "desc": {
+          "src": "How quickly black forest and plains ground give way to each other with Fix Plains Border Shine on: 1 blends across the whole 64 m tile around a wide meadows strip, higher narrows the strip.",
+          "zh": "修复平原边缘反光启用时，用于控制地面材质的过渡宽度。1 会跨整块 64 米地形混合，留下较宽的青青草原过渡带。数值越大越窄。"
+        }
+      },
+      "Fixes - Terrain::Fix Terrain Seams": {
+        "name": "修复地形光照接缝",
+        "desc": {
+          "src": "(client) Removes the hard lighting crease along zone borders, most visible on flat Plains and Meadows ground.",
+          "zh": "（客户端）去掉区块边界处突兀的光照折痕，北境平原和青青草原的平坦地面最明显。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Terrain Tangents": {
+        "name": "验证地形切线",
+        "desc": {
+          "src": "Diagnostic. Uses Unity's terrain tangents instead of the seam fix's own and logs where the two disagree; costs the mesh work the fix saves.",
+          "zh": "使用 Unity 的地形切线代替修复算法的切线，并记录不一致之处。将重新产生修复所节省的网格计算开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Terrain Compiler Duplicates": {
+        "name": "修复地形处理器重复实例",
+        "desc": {
+          "src": "(both) Keeps terrain edits made just after arriving in a zone, and stops a spare terrain compiler's cleanup wiping a neighbouring zone's edits, both of which cracked the ground along zone borders.",
+          "zh": "（客户端与服务端）保留刚进入区块时做出的地形改动，也避免清理多余地形处理器时误删相邻区块的改动，防止区块边界开裂。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Terrain Compiler Init Race": {
+        "name": "修复地形处理器初始化时序",
+        "desc": {
+          "src": "(both) Recovers a terrain compiler that loaded before its zone's heightmap existed, which otherwise throws errors every frame and ignores all terrain edits in that zone.",
+          "zh": "（客户端与服务端）恢复先于区块高度图加载的地形处理器。原先会每帧报错并忽略该区块的所有地形改动。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Terrain::Fix Terrain Paint Zone Fanout": {
+        "name": "修复地形涂绘跨区块分发",
+        "desc": {
+          "src": "(both) Sends terrain paint to every zone it covers, so paint no longer stops dead along a zone border for edits made from now on.",
+          "zh": "（客户端与服务端）之后的地面涂绘会发送到所有覆盖的区块，使涂绘不再止于区块边界。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Grass Rebuild Budget": {
+        "name": "草地重建预算",
+        "desc": {
+          "src": "Grass patches a full rebuild may regenerate per frame. Higher finishes sooner but hitches more; 64 is effectively vanilla.",
+          "zh": "完全重建时每帧最多重生成多少片草地。数值越高越快完成，但卡顿越明显。64 基本与原版相同。"
+        }
+      },
+      "Client config::Config Watcher Poll Interval": {
+        "name": "配置监视轮询间隔",
+        "desc": {
+          "src": "Seconds between scans by the file watchers mods use to reload their configs; 0.75 is the game's own rate. Higher cuts background work further but a config edit takes up to this long to be noticed; per-machine, not synced from the server.",
+          "zh": "配置文件监视器的扫描间隔，单位为秒。0.75 是原版频率。调高可减少后台开销，但发现配置修改的时间会相应推迟。此设置只对本机生效。"
+        }
+      },
+      "Fixes - Performance::Fix Creature Crowd Slowdown": {
+        "name": "修复生物群聚卡顿",
+        "desc": {
+          "src": "(both) Keeps the game playable with hundreds of creatures loaded: past Creature Update Budget, creatures standing around update in turns and sleep, while anything active or near a player updates in full.",
+          "zh": "（客户端与服务端）加载大量生物时，超过生物更新预算后，闲置生物会轮流更新或休眠。活跃或靠近玩家的生物照常更新。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Client config::Creature Update Budget": {
+        "name": "生物更新预算",
+        "desc": {
+          "src": "Milliseconds per physics step creature updates may take on this machine before Fix Creature Crowd Slowdown holds them to it. Lower gives more FPS with a crowd, but resting creatures react a little later.",
+          "zh": "每个物理步中，本机用于更新生物的毫秒数。群聚修复会限制这一用时。调低可提高生物密集时的帧率，但闲置生物反应稍慢。"
+        }
+      },
+      "Fixes - Performance::Fix Idle Creature Sync": {
+        "name": "修复闲置生物同步",
+        "desc": {
+          "src": "(both) Stops idle creatures being re-sent to every player each frame over tiny physics jitter (inactive with Network Performance System 1.9.1 or later, which does the same).",
+          "zh": "（客户端与服务端）避免因微小的物理抖动而每帧向所有玩家重复同步闲置生物。安装 Network Performance System 1.9.1 或更高版本时停用此修复。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Server Memory::Evict Dead ZDO Records": {
+        "name": "淘汰已销毁的 ZDO 记录",
+        "desc": {
+          "src": "(server) Lets the server forget a destroyed object after a few minutes instead of keeping every one until the world reloads.",
+          "zh": "（服务端）让服务器在数分钟后清除已销毁对象的记录，而不是保留到世界重载。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Server Memory::Dead ZDO Retain Seconds": {
+        "name": "已销毁 ZDO 的保留秒数",
+        "desc": {
+          "src": "Seconds the server remembers a destroyed object, so a stale copy a player sends back cannot restore it. Raise it rather than lower it if a destroyed object ever comes back.",
+          "zh": "服务器保留已销毁对象记录的秒数，用于阻止玩家回传的过期副本使其复活。如出现已销毁对象重现，请调高此值。"
+        }
+      },
+      "Fixes - Performance::Dungeon Room Budget": {
+        "name": "地牢房间生成预算",
+        "desc": {
+          "src": "Milliseconds per frame spent placing the rooms of dungeons and camps loading in near you; the rest wait for the next frames. 0 is vanilla, which places a whole dungeon in one frame.",
+          "zh": "每帧用于放置玩家附近地牢和营地房间的毫秒数。剩余房间等后续帧处理。0 为原版行为，整座地牢在一帧中放置。"
+        }
+      },
+      "Debug::Verify Background Dungeon Stand-ins": {
+        "name": "验证后台地牢占位模型",
+        "desc": {
+          "src": "Diagnostic. Builds both the stand-in and the full model for every room generated ahead of the players, uses the model, and logs any difference; costs what the fix saves.",
+          "zh": "同时构建提前生成的地牢房间的占位模型和完整模型，使用完整模型并记录差异。会消耗此修复节省的性能。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Grass Build Thread": {
+        "name": "验证草地构建线程",
+        "desc": {
+          "src": "Diagnostic. Also builds every grass patch the game's way and logs any blade that differs from the background build; costs the main-thread work the fix saves.",
+          "zh": "用原版方法额外构建每片草地，记录与后台构建不同的草叶。会重新产生主线程开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Terrain Builder Ready Cap": {
+        "name": "待用地形构建上限",
+        "desc": {
+          "src": "How many finished terrain builds, roughly 100 KB each, are kept before the oldest is discarded. Vanilla keeps 16, which the distant-terrain ring alone nearly fills.",
+          "zh": "丢弃最旧结果前可保留的已完成地形构建数量，每个约 100 KB。原版容量为 16，远景地形环几乎会占满。"
+        }
+      },
+      "Debug::Verify Heightmap Registry": {
+        "name": "验证高度图索引",
+        "desc": {
+          "src": "Diagnostic. Runs vanilla's tile scan beside the registry on every terrain tile lookup, uses vanilla's answer and logs any real disagreement; costs the scan this fix saves.",
+          "zh": "每次查找地形区块时同时运行原版扫描和高度图索引，采用原版结果并记录实际差异。会重新产生扫描开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Fix Hourly Server Freeze": {
+        "name": "修复服务器每小时卡顿",
+        "desc": {
+          "src": "(server) Holds the game's hourly cleanup of unused assets, which freezes a large dedicated server for up to a second, until no players are connected.",
+          "zh": "（服务端）将每小时一次的未使用资源清理推迟到无玩家在线时。大型专用服务器的清理可能导致约一秒的停顿。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Asset Unload Max Delay": {
+        "name": "资源卸载最长延迟",
+        "desc": {
+          "src": "Hours Fix Hourly Server Freeze waits at most for an empty server before running the cleanup anyway. 0 waits however long that takes.",
+          "zh": "每小时资源清理最多可等待服务器清空的小时数。超过该时间便照常清理。0 表示一直等到没有玩家在线。"
+        }
+      },
+      "Client config::Build Jotunn Cache While Loading": {
+        "name": "加载时构建 Jotunn 缓存",
+        "desc": {
+          "src": "Builds Jotunn's lookup of loaded objects on the loading screen as you spawn instead of when the first location from a Jotunn mod loads in play, trading that freeze for a little loading time.",
+          "zh": "在出生加载画面上建立 Jotunn 对象索引，将首次遇到 Jotunn 地点时的卡顿转移为少量加载时间。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Client config::Light Flicker Distance": {
+        "name": "火光闪烁更新距离",
+        "desc": {
+          "src": "Distance in meters beyond which torch flicker stops updating. Lights always update inside the distance where the game switches them off (40 m, torches 80 m, fires 100 m).",
+          "zh": "超过该距离后停止更新火光闪烁，单位为米。光源始终会在游戏本身的停用范围内更新，普通光源 40 米、火把 80 米、火源 100 米。"
+        }
+      },
+      "Fixes - Performance::Loading Zone Budget": {
+        "name": "加载区块预算",
+        "desc": {
+          "src": "Milliseconds per zone tick (ten a second) spent installing the zones around you behind a loading screen, at least one zone each; 0 is vanilla's one zone per tick.",
+          "zh": "加载画面期间，每次区块更新用于安装附近区块的毫秒数。每秒更新十次，每次至少一个区块。0 为原版，每次一个区块。"
+        }
+      },
+      "Fixes - Performance::Location Load Wait": {
+        "name": "地点加载等待时长",
+        "desc": {
+          "src": "Seconds a zone you are about to enter waits, with its ground missing, for its location and dungeon rooms to load in the background. After that the rest loads at once, at the cost of a hitch; 0 never waits.",
+          "zh": "进入一个尚未显示地面的区块时，等待该处地点和地牢房间后台加载的秒数。超时会一次加载其余内容，可能卡顿。0 表示不等待。"
+        }
+      },
+      "Fixes - Performance::Location Spawn Budget": {
+        "name": "地点生成预算",
+        "desc": {
+          "src": "Milliseconds per frame spent spawning locations (villages, camps, ruins) coming into range before the rest wait a frame; the first always spawns. 0 is vanilla, which spawns every ready location at once.",
+          "zh": "每帧用于生成进入范围的村庄、营地和遗迹等地点的毫秒数。第一个总会生成，其余可推迟到下一帧。0 为原版，一次生成所有就绪地点。"
+        }
+      },
+      "Debug::Verify Minimap Fog Upload": {
+        "name": "验证小地图迷雾上传",
+        "desc": {
+          "src": "Diagnostic. Reads each partial map fog upload back from the graphics card and logs any difference from what was sent; leave it off unless the map fog looks wrong.",
+          "zh": "回读显卡中每次局部迷雾上传的结果并记录差异。仅在地图迷雾表现异常时开启。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Location Model Templates": {
+        "name": "验证地点模型模板",
+        "desc": {
+          "src": "Diagnostic. Builds each location and dungeon room model both ways, uses the game's, and logs any difference or reference to a left-out object; costs the clone this fix saves.",
+          "zh": "用两种方式构建各地点与地牢房间模型，采用原版模型并记录差异或引用缺失。会重新产生模板复用节省的开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Orphan Index": {
+        "name": "验证孤立对象索引",
+        "desc": {
+          "src": "Diagnostic. Runs vanilla's full scan beside the indexed sweep on every disconnect, uses vanilla's result and logs any disagreement; costs the scan this fix saves.",
+          "zh": "断开连接时同时运行原版全量扫描和索引清理，采用原版结果并记录差异。会重新产生扫描开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Client config::Building Render Batching": {
+        "name": "合批渲染建筑",
+        "desc": {
+          "src": "Draws the plain building pieces of each 16 m area as a few merged meshes, which makes big bases much faster to draw; can be switched while playing.",
+          "zh": "将每个 16 米区域内的普通建筑部件合并为少量网格，提升大型基地的渲染性能。可在游戏中切换。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Building Render Batching": {
+        "name": "验证建筑渲染合批",
+        "desc": {
+          "src": "Diagnostic. Checks a sample of merged pieces each second against their real state and logs any difference, plus a summary every 30 s.",
+          "zh": "每秒抽查合批部件是否符合实际状态，记录差异并每 30 秒汇总一次。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Fix Portal Destination Send Delay": {
+        "name": "修复传送门目的地发送延迟",
+        "desc": {
+          "src": "(both) Has the server send the buildings at a portal's other end while you stand at it, using only spare bandwidth, so the loading screen after it is shorter; needs the mod on server and client.",
+          "zh": "（客户端与服务端）站在传送门边时，服务器使用空闲带宽预先发送另一端的建筑数据，缩短传送后的加载时间。客户端和服务器均需安装本 MOD。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Portal Prefetch Range": {
+        "name": "传送门预取范围",
+        "desc": {
+          "src": "How close, in meters, you must be to a connected portal for the server to start sending its destination. 5 is the game's own portal activation range.",
+          "zh": "靠近已连接传送门多少米时，服务器开始发送目的地数据。原版传送门激活距离为 5 米。"
+        }
+      },
+      "Fixes - Performance::Object Unload Sweep Interval": {
+        "name": "对象卸载扫描间隔",
+        "desc": {
+          "src": "Milliseconds between object-unload sweeps; 0 sweeps every pass, as vanilla. Higher saves more frame time in object-heavy areas but lets departed objects linger longer.",
+          "zh": "两次对象卸载扫描之间的毫秒数。0 为原版，每次都扫描。调高可降低对象密集区域的开销，但离开范围的对象会多保留一会儿。"
+        }
+      },
+      "Debug::Verify Scene Idle Skip": {
+        "name": "验证空闲场景跳过",
+        "desc": {
+          "src": "Diagnostic. Runs every object pass and logs any the idle skip would have skipped that did real work; costs the passes the fix saves.",
+          "zh": "运行所有对象遍历，记录原本会被空闲优化跳过、却真正进行了工作的遍历。会重新产生这些遍历的开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Zone Occupancy": {
+        "name": "验证区块占用",
+        "desc": {
+          "src": "Diagnostic. Checks every zone-occupancy answer against vanilla's full walk, uses vanilla's, and logs disagreements (one-off ones near a moving creature are harmless); costs the walk this fix saves.",
+          "zh": "用原版完整遍历核对区块占用结果，采用原版结果并记录差异。生物正在移动时的个别差异无碍，但检查有遍历开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Fix Snow Paint Saves": {
+        "name": "修复积雪涂绘保存",
+        "desc": {
+          "src": "(both) Saves and refreshes the ground for Deep North snow only when the change could be seen, at most once per 'Snow Paint Save Interval', so fires in a base no longer drag the game down.",
+          "zh": "（客户端与服务端）只在极北深境积雪变化可见时保存并刷新地面，频率由积雪涂绘保存间隔限制，避免基地火源让性能下降。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Snow Paint Save Interval": {
+        "name": "积雪涂绘保存间隔",
+        "desc": {
+          "src": "Seconds between snow saves of one zone's terrain with Fix Snow Paint Saves on; other players see melting up to this much later. 0 saves every visible change.",
+          "zh": "启用相关修复后，同一区块两次保存积雪地面之间的秒数。其他玩家最多晚这么久看到雪融化。0 会保存每次可见的变化。"
+        }
+      },
+      "Fixes - Performance::Spawn Burst Divisor": {
+        "name": "集中生成预算除数",
+        "desc": {
+          "src": "The per-frame object spawn budget is the spawn backlog divided by this; 100 is vanilla's value. Higher spawns fewer objects per frame in a built-up area: smaller hitches, slower pop-in.",
+          "zh": "每帧对象生成预算等于积压数量除以此值。原版为 100。调大会让建筑密集区域每帧生成更少的对象，减轻卡顿，但对象出现更慢。"
+        }
+      },
+      "Fixes - Performance::Static Ground Checks Use Heightmap Data": {
+        "name": "静态物体地面检查使用高度图",
+        "desc": {
+          "src": "Answers static objects' terrain-height checks from heightmap data, the same surface the ray would hit, instead of a physics raycast. Off keeps the game's raycast.",
+          "zh": "以高度图数据替代射线检测，用相同的地表结果判断静态物体的地面高度。关闭时使用游戏原有射线检测。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Support Sleep": {
+        "name": "验证支撑休眠",
+        "desc": {
+          "src": "Diagnostic. Runs the vanilla support check on every visit and logs any piece predicted quiet whose support changed; costs everything 'Fix Idle Support Checks' saves.",
+          "zh": "每次访问都按原版方式检查支撑，记录预计静止但支撑发生变化的部件。会重新产生空闲支撑检查的全部开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Wear Sleep": {
+        "name": "验证损耗休眠",
+        "desc": {
+          "src": "Diagnostic. Runs every wear visit and logs any piece predicted quiet whose support, health or wetness changed; costs everything 'Fix Idle Wear Visits' saves.",
+          "zh": "执行每次损耗检查，记录预计静止但支撑、生命值或潮湿状态发生变化的部件。会重新产生闲置损耗检查的全部开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Support Change Threshold": {
+        "name": "支撑变化阈值",
+        "desc": {
+          "src": "How far a piece's support must move, in support points, before its neighbours re-check theirs; the default is far below the 10 points the weakest material needs to stand. 0 restores the exact comparison.",
+          "zh": "部件的支撑值变化多少才让相邻部件重新检查。默认值远低于最脆弱材料所需的 10 点。设为 0 恢复精确比较。"
+        }
+      },
+      "Fixes - Performance::Settled Piece Patience": {
+        "name": "稳定部件休眠等待次数",
+        "desc": {
+          "src": "How many identical support re-checks in a row let a piece see a neighbour's small drift late. Building, destroying, damage, repairs and terrain edits always wake it at once; 0 turns this off.",
+          "zh": "支撑连续多少次没有改变后，才允许部件在相邻部件小幅变化时延后响应。建造、拆毁、受伤、修理和地形编辑始终会立即唤醒部件。0 关闭此延后。"
+        }
+      },
+      "Debug::Log Support Wake Stats": {
+        "name": "记录支撑唤醒统计",
+        "desc": {
+          "src": "Diagnostic. Logs a breakdown of support wakes every 30 s, used to size 'Support Change Threshold'; one physics query per 32 support re-checks makes it cheap but not free.",
+          "zh": "每 30 秒汇总支撑检查唤醒原因，辅助调整支撑变化阈值。每 32 次支撑重查增加一次物理查询。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Distant Terrain Rebuild Budget": {
+        "name": "远景地形重建预算",
+        "desc": {
+          "src": "How many of the nine distant-terrain tiles may rebuild per frame. Higher finishes the ring sooner but hitches more; 9 is exactly vanilla.",
+          "zh": "每帧最多可重建九块远景地形中的几块。调高可加速完成，但增加卡顿。原版为 9。"
+        }
+      },
+      "Debug::Verify Support Lookup": {
+        "name": "验证支撑查找",
+        "desc": {
+          "src": "Diagnostic. Resolves every support collider through both the lookup table and the game's own walk, acts on the game's answer and logs any disagreement; costs the walk this fix saves.",
+          "zh": "用查找表和原版遍历分别解析每个支撑碰撞体，采用原版结果并记录差异。会重新产生遍历开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Log World Generation Timings": {
+        "name": "记录世界生成耗时",
+        "desc": {
+          "src": "Diagnostic. Logs a phase-by-phase breakdown of each zone generation that takes 10 ms or more or places a location, every wait of 5 ms or more on the terrain build thread, and each nearby zone that took a quarter second or more to appear.",
+          "zh": "按阶段记录耗时至少 10 毫秒或放置了地点的区块生成、地形构建线程的每次等待，以及附近耗时至少 0.25 秒才出现的区块。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Server Memory::Trim ZDO Data Pool": {
+        "name": "缩减 ZDO 数据池",
+        "desc": {
+          "src": "(server) Caps the pools that recycle objects' field tables and clears the strings and byte arrays a recycled table still holds, so server memory can come back down after a busy period.",
+          "zh": "（服务端）限制回收对象字段表的池大小，并清除回收表保留的字符串和字节数组，让服务器在繁忙时段过后可回收内存。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Server Memory::ZDO Data Pool Max Depth": {
+        "name": "ZDO 数据池最大深度",
+        "desc": {
+          "src": "Field tables of each type kept for reuse; any released beyond this are left to the garbage collector, and 0 keeps none.",
+          "zh": "保留供重用的每种字段表数量。超出的交由垃圾回收，0 表示不保留。"
+        }
+      },
+      "Debug::Log ZDO Memory Stats": {
+        "name": "记录 ZDO 内存统计",
+        "desc": {
+          "src": "Diagnostic. Logs the 'vcp_zdomem' line every 'ZDO Memory Stats Interval' seconds on the server, to follow the server memory fixes over an uptime.",
+          "zh": "按 ZDO 内存统计间隔在服务端记录 vcp_zdomem，用于跟踪服务器运行期间的内存修复效果。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::ZDO Memory Stats Interval": {
+        "name": "ZDO 内存统计间隔",
+        "desc": {
+          "src": "Seconds between ZDO memory stats lines.",
+          "zh": "两条 ZDO 内存统计日志之间的秒数。"
+        }
+      },
+      "Debug::Verify Prefab Index": {
+        "name": "验证预制体索引",
+        "desc": {
+          "src": "Diagnostic. Runs vanilla's whole-world scan beside the index on every prefab query, uses vanilla's result and logs any disagreement; costs the scan 'Fix Prefab Query Scan' avoids.",
+          "zh": "每次查询预制体时都同时进行原版全世界扫描和索引查询，采用原版结果并记录差异。会重新产生此修复节省的扫描开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Debug::Verify Unload Discovery": {
+        "name": "验证待卸载对象查找",
+        "desc": {
+          "src": "Diagnostic. Computes every unload pass from both the zone index and the game's full walk, acts on the game's result and logs any disagreement; costs the walk this fix saves.",
+          "zh": "同时用索引和原版遍历确定待卸载对象，采用原版结果并记录差异。会重新产生遍历开销。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Performance::Object Unload Frame Budget": {
+        "name": "对象卸载帧预算",
+        "desc": {
+          "src": "Departing objects one unload pass hands to the engine to destroy; the rest unload on later passes, out of sight at the edge of the loaded area. Higher unloads faster but hitches harder; 0 unloads everything at once, as vanilla does.",
+          "zh": "每次卸载流程在一帧内交给引擎销毁的已离开对象数。剩余对象会在后续帧卸载。调大可加快卸载但可能卡顿，0 为原版，一次卸载全部。"
+        }
+      },
+      "Fixes - Performance::Zone Generation Frame Budget": {
+        "name": "区块生成帧预算",
+        "desc": {
+          "src": "Milliseconds: background zone generation waits a tick after a frame longer than this, and a generation that takes longer arms the cooldown. Lower spreads generation out more.",
+          "zh": "后台区块生成遇到帧耗时超过此毫秒数时等待一次更新，生成本身超时也会触发冷却。调低可更分散生成开销。"
+        }
+      },
+      "Fixes - Performance::Zone Generation Cooldown Ticks": {
+        "name": "区块生成冷却次数",
+        "desc": {
+          "src": "How many 100ms ticks to wait after an expensive background zone generation before the next one. 0 disables the cooldown and paces on frame pressure alone.",
+          "zh": "一次昂贵的后台区块生成后，等待几个 100 毫秒的更新周期再进行下次生成。0 关闭冷却，只按帧压力调节。"
+        }
+      },
+      "Fixes - Correctness::Fix Anti-Sting Concoction": {
+        "name": "修复防蚊合剂",
+        "desc": {
+          "src": "(both) Makes Deathsquitos flee a player under the Anti-Sting Concoction whichever game runs their AI; the player who drank it and the player running the Deathsquito both need the mod.",
+          "zh": "（客户端与服务端）让杀人蜂避开喝过防叮特调的玩家，不受其 AI 由谁运行影响。喝药的玩家和运行杀人蜂 AI 的玩家都需安装本 MOD。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Area Damage Log Spam": {
+        "name": "修复范围伤害日志刷屏",
+        "desc": {
+          "src": "(both) Stops area damage objects without contact damage, such as a Pufferfish on an item stand, flooding the game log with a warning for everything touching them.",
+          "zh": "（客户端与服务端）防止没有接触伤害的范围物体（如摆在物品架上的河豚）为每个接触的对象刷出警告。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Armor Stand Cape Crash": {
+        "name": "修复盔甲架披风崩溃",
+        "desc": {
+          "src": "(both) Stops the game crashing when an armor stand shows a cape, including stands from worlds made before the Deep North update.",
+          "zh": "（客户端与服务端）防止盔甲架展示披风时令游戏崩溃，包括极北深境更新以前的旧存档。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Armor Stand Poses": {
+        "name": "修复盔甲架姿势",
+        "desc": {
+          "src": "(client) Makes the pose chosen on an armor stand stay after a relog and show for other players.",
+          "zh": "（客户端）让盔甲架选定的姿势在重登后仍然保持，并同步显示给其他玩家。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Biome Sector Lookup": {
+        "name": "修复生物群系区域查询",
+        "desc": {
+          "src": "(both) Makes the player's biome, weather, spawn levels and map biome name match the actual biome near borders, and silences the 'GetBiome error' warning; turning it on needs a game restart.",
+          "zh": "（客户端与服务端）使交界处的玩家生物群系、天气、刷怪等级及地图群系名称与实际区域相符，并停止 GetBiome error 警告。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Share Boss Defeat Keys": {
+        "name": "共享 Boss 击败标记",
+        "desc": {
+          "src": "(client) Gives every nearby player credit for a boss kill, not only the player whose game owned the boss.",
+          "zh": "（客户端）让附近的所有玩家都有资格获得 Boss 击败记录，避免只记在持有 Boss 联网对象的玩家名下。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Boss Defeat Key Range": {
+        "name": "Boss 击败标记范围",
+        "desc": {
+          "src": "How far from the boss a player can be when it dies and still be credited with the defeat key, in meters.",
+          "zh": "Boss 死亡时，玩家能够获得击败记录的最大距离，单位为米。"
+        }
+      },
+      "Fixes - Correctness::Boss Defeat Key Requires Hit": {
+        "name": "Boss 击败标记要求命中",
+        "desc": {
+          "src": "Credits a boss kill, Hildir's quest bosses included, only to players in range who hit it, and sets the world key only when one of them is there. Off, everyone in range is credited and the world key is always set; needs Share Boss Defeat Keys on.",
+          "zh": "只向范围内实际打到 Boss 的玩家颁发击败记录，包括希尔德任务 Boss。至少有一人符合条件才设置世界标记。关闭时范围内人人可获得，世界标记总会设置。需启用共享 Boss 击败标记。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Build Menu Tab Keys": {
+        "name": "修复建造页签按键",
+        "desc": {
+          "src": "(client) Q and E switch the hammer menu's tabs again after the menu was closed while its search bar had focus.",
+          "zh": "（客户端）关闭建造菜单时即使搜索框还在焦点中，再次打开也能用 Q 和 E 切换页签。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Cloth Wind Shelter Errors": {
+        "name": "修复布料防风遮蔽报错",
+        "desc": {
+          "src": "(both) Stops the 'MagicaCloth component not found' error a Root Crown logs each time one is created; the messages still show with EnableDebugMode on.",
+          "zh": "（客户端与服务端）不再在每次创建根须头盔时输出找不到 MagicaCloth 组件的错误。开启调试日志时仍会显示。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Container Grid Alignment": {
+        "name": "修复储物格对齐",
+        "desc": {
+          "src": "(client) Resets the chest grid's layout when you open a different chest, so a standard chest opens centered after a larger one.",
+          "zh": "（客户端）打开另一类箱子时重设储物格布局，避免查看大箱子后打开普通箱子时出现错位。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Container Log Spam": {
+        "name": "修复储物箱日志刷屏",
+        "desc": {
+          "src": "(both) Stops every chest open, stack-all and take-all writing lines to the game log (EnableDebugMode still shows them); turning it on needs a game restart.",
+          "zh": "（客户端与服务端）停止为每次开箱、全部堆叠和拿取全部写日志。开启调试日志时仍会显示。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Damage Reaction Order": {
+        "name": "修复受击反应次序",
+        "desc": {
+          "src": "(both) Status effects that strike back when you are hit, such as frost orbs, react to each hit before a shield absorbs it, whichever of the two was applied first.",
+          "zh": "（客户端与服务端）冰霜球等受击反击效果会在护盾吸收伤害之前触发，不受两种效果施加顺序影响。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Loading Screen Hang": {
+        "name": "修复加载画面卡死",
+        "desc": {
+          "src": "(both) Unregisters networked objects destroyed without the game being told, most often an Infested Mine treasure pile's effect, so loading screens near them no longer wait forever.",
+          "zh": "（客户端与服务端）注销被销毁却未通知游戏的联网对象，常见情况是迷雾地牢财宝堆的特效，避免附近的加载画面无限等待。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Double Click Sound": {
+        "name": "修复点击音效重复",
+        "desc": {
+          "src": "(client) Inventory tabs and buttons such as Craft, Upgrade, Skills and Trophies play their click sound once instead of twice.",
+          "zh": "（客户端）物品栏页签以及制作、升级、技能、战利品等按钮的点击音效只播放一次。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Effect Areas": {
+        "name": "修复范围效果",
+        "desc": {
+          "src": "(both) Stops fire warmth and wetness checks missing in dense builds, and stops characters that died inside an effect area throwing errors every physics step; turning it on needs a game restart.",
+          "zh": "（客户端与服务端）避免密集建筑内漏算火源取暖或潮湿状态，并修复角色在范围效果内死亡后每个物理步报错的问题。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Equipment Texture Errors": {
+        "name": "修复装备材质报错",
+        "desc": {
+          "src": "(client) Stops the 'doesn't have a texture property' errors each Deep North Shadow logs when it is created; they still show with EnableDebugMode on; turning it on needs a game restart.",
+          "zh": "（客户端）停止每次创建极北深境暗影生物时报告材质缺少纹理属性。开启调试日志时仍会显示。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Fence Gate Rain Damage": {
+        "name": "修复木栅门雨损",
+        "desc": {
+          "src": "(both) Stops the wood fence gate taking damage in the rain, as its fence does not; every player should have the mod, since the game that owns the gate works out rain damage.",
+          "zh": "（客户端与服务端）让木栅门和相连的栅栏一样不会被雨水损坏。所有玩家都应安装，因为雨损由拥有栅门联网对象的一侧计算。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Fuel And Ore Loss": {
+        "name": "修复燃料和矿石丢失",
+        "desc": {
+          "src": "(client) Takes ownership of a smelter, kiln or fireplace before adding fuel or ore, so the item is not lost when the owning player lags or disconnects.",
+          "zh": "（客户端）向熔炉、炭窑或壁炉添加燃料和矿石前接管其联网对象，避免原拥有者延迟或掉线导致投入物丢失。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Rock Hit Crash": {
+        "name": "修复击打岩石异常",
+        "desc": {
+          "src": "(both) Stops hits from mods, or from players the rock's owner has not loaded, leaving part of a leviathan, meteorite or other multi-part rock unbreakable; turning it on needs a game restart.",
+          "zh": "（客户端与服务端）避免本 MOD 以外的伤害或来自岩石拥有者未加载的玩家的攻击，使利维坦、陨石等多部件岩石的一部分变得无法破坏。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Settings Window Disconnect": {
+        "name": "修复设置窗口断线报错",
+        "desc": {
+          "src": "(client) Removes the graphics tab's settings handler when a disconnect or kick destroys the settings window, so later graphics changes stop throwing errors.",
+          "zh": "（客户端）断线或被踢导致设置窗口销毁时移除图形设置回调，防止之后更改画面设置报错。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Item Icon Crash": {
+        "name": "修复物品图标崩溃",
+        "desc": {
+          "src": "(client) Draws the first icon for an item whose saved icon variant no longer exists, so inventory and crafting panels keep working after a game update or a removed item mod.",
+          "zh": "（客户端）当存档保存的图标样式已不存在时绘制首个可用图标，避免游戏更新或移除物品 MOD 后物品栏和制作界面崩溃。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Kall Aspect Phase": {
+        "name": "修复卡尔的化身阶段",
+        "desc": {
+          "src": "(both) Stops Kall's Aspects hurting each other, makes each Aspect killed take an equal share of his health, and starts his last phase once all of them are dead or none has been around for a minute.",
+          "zh": "（客户端与服务端）阻止卡尔的化身互相伤害。击败各化身会等量扣除卡尔的生命值。全部击败或一分钟内无化身在场时进入最后阶段。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Lightning Flash Lighting": {
+        "name": "修复闪电照明残留",
+        "desc": {
+          "src": "(client) Keeps a lightning flash from staying in the lighting for seconds after it is over.",
+          "zh": "（客户端）阻止已经结束的闪电仍在环境光照中残留数秒。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Loading Screen Wait": {
+        "name": "修复加载界面等待",
+        "desc": {
+          "src": "(both) Ends portal, respawn and login loading screens once the server (which needs this fix too) has sent the buildings at the destination, instead of after a fixed 8 seconds.",
+          "zh": "（客户端与服务端）传送、复活和登录时，服务器发送完目的地的建筑后即可结束加载。服务器也需启用修复，无需固定等 8 秒。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Loading Confirmation Timeout": {
+        "name": "加载确认超时",
+        "desc": {
+          "src": "Seconds a loading screen waits for the server's confirmation before the game's own checks decide alone. Only reached when the server is struggling to send the area.",
+          "zh": "加载画面等待服务端确认的秒数。超时改由游戏自身的检查决定，只会在服务器发送目标区域受阻时发生。"
+        }
+      },
+      "Fixes - Correctness::Fix Looping Sound Muting": {
+        "name": "修复循环音效失声",
+        "desc": {
+          "src": "(client) Keeps looping sounds such as beehives, fermenters and spinning wheels playing after they stop and start again, and stops switched-off or unrelated sounds from muting them.",
+          "zh": "（客户端）蜂箱、发酵桶和纺车等循环音效停止后重新开始时会正常播放，避免已关闭或无关的声音使它们静音。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Lost Bed Spawn Point": {
+        "name": "修复床铺重生点丢失",
+        "desc": {
+          "src": "(client) Keeps your bed as the respawn point while the server has not yet sent the area around it, instead of sending you to the world start.",
+          "zh": "（客户端）服务器还未发送床铺所在区域时，保留原床铺重生点，避免玩家被传回世界起点。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Love Potion Spawns": {
+        "name": "修复爱情药水刷怪",
+        "desc": {
+          "src": "(client) Makes the Love Potion attract trolls again: more of them, with at least one star, in the zone you stand in.",
+          "zh": "（客户端）让爱情药水重新在玩家所在区块吸引更多巨魔，并保证至少一只带星。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Map Auto-Close": {
+        "name": "修复地图自动关闭",
+        "desc": {
+          "src": "(client) Stops the map closing whenever a boss is woken or killed anywhere on the server; it still closes for a player with a boss nearby.",
+          "zh": "（客户端）服务器任何地方唤醒或击败 Boss 时，地图只会为 Boss 附近的玩家关闭。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Map Auto-Close Boss Range": {
+        "name": "关闭地图的 Boss 范围",
+        "desc": {
+          "src": "How close, in metres, a boss must be for a world key change to close your map as vanilla does. The default is the boss health bar's range; 0 never closes it.",
+          "zh": "触发世界标记变化并自动关闭地图时，玩家与 Boss 的最大距离，单位为米。默认与原版相同，0 表示不限距离。"
+        }
+      },
+      "Fixes - Correctness::Fix Missing Prefab Log Spam": {
+        "name": "修复缺失预制体日志刷屏",
+        "desc": {
+          "src": "(both) Warns once per missing prefab, with a summary at logout, and sends the per-object warnings a removed mod's leftovers cause to debug logging; turning it on needs a game restart.",
+          "zh": "（客户端与服务端）每个缺失的预制体仅警告一次，登出时汇总。移除 MOD 留下的逐对象警告转入调试日志。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Negative Stamina": {
+        "name": "修复负耐力",
+        "desc": {
+          "src": "(client) Stops another mod's bad stamina change from leaving your stamina below zero or permanently stuck, and repairs a character that loads in that way.",
+          "zh": "（客户端）阻止其他 MOD 的错误耐力修改造成负数或永久卡住，并修复已处于该异常状态的角色。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Non-Item ObjectDB Entries": {
+        "name": "修复物品数据库的非物品条目",
+        "desc": {
+          "src": "(both) From the next world load, removes prefabs that are not items from the game's item list, where they break mods that treat every entry as an item.",
+          "zh": "（客户端与服务端）下次载入世界起，从游戏物品列表中过滤非物品预制体，防止它们让假定所有条目都是物品的 MOD 出错。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Old Armor Stand Slots": {
+        "name": "修复旧盔甲架栏位",
+        "desc": {
+          "src": "(both) Gives back the shield, cape and utility item on armor stands from worlds made before the Deep North update, which the world upgrade left unreadable.",
+          "zh": "（客户端与服务端）恢复极北深境更新前的旧存档盔甲架上的盾牌、披风和饰品栏位。这些栏位曾因世界升级而无法读取。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Pathfinding Link Churn": {
+        "name": "修复寻路链接频繁重建",
+        "desc": {
+          "src": "(both) Keeps creatures' navigation links on closely stacked floors stable instead of replacing them every few seconds; turning it on needs a game restart.",
+          "zh": "（客户端与服务端）稳定相距很近的多层楼面之间的生物寻路链接，避免每隔数秒重建。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Pathfinding Link Limit": {
+        "name": "修复寻路链接上限",
+        "desc": {
+          "src": "(both) While the engine's 65,535 path-finding links are nearly used up, drops path-finding tiles nobody has used for 10 s instead of 60 s, so creatures can still path between tiles.",
+          "zh": "（客户端与服务端）接近引擎的 65,535 条寻路链接上限时，回收 10 秒未使用的寻路区块，原版等待 60 秒。让生物仍可跨区块寻路。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Projectile Rotation Spam": {
+        "name": "修复投射物旋转日志刷屏",
+        "desc": {
+          "src": "(both) Stops the 'Look rotation viewing vector is zero' log spam from projectiles stalled at zero velocity; turning it on needs a game restart.",
+          "zh": "（客户端与服务端）阻止停在原地的投射物反复报告旋转视向为零。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Rare Drop Pity": {
+        "name": "修复稀有掉落保底",
+        "desc": {
+          "src": "(both) Makes every star level of a creature count toward one rare drop countdown per item that pays out at the listed chance from the first kill, and stops character browsing mixing countdowns.",
+          "zh": "（客户端与服务端）同种生物的所有星级共用该物品的稀有掉落保底计数。从首次击杀起使用游戏所列概率，并避免浏览角色时串用不同角色的计数。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Unsaved Client Changes": {
+        "name": "修复访客改动未保存",
+        "desc": {
+          "src": "(server) Forces remote player changes (building, chest storage) to be marked dirty for the next world save.",
+          "zh": "（服务端）将联机访客建造、存放物品等改动标记为需要写入，确保下一次世界保存能够记录。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Recipe Discovery": {
+        "name": "修复配方发现",
+        "desc": {
+          "src": "(client) Learns a recipe as soon as you know its crafting ingredients, even while you stand at a crafting station.",
+          "zh": "（客户端）认识制作材料后便可解锁配方，即使玩家此时正站在制作站前。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Recipe Amount Crash": {
+        "name": "修复配方消耗计算崩溃",
+        "desc": {
+          "src": "(client) Stops the crafting and upgrade panel breaking on a 'requires any one of these' recipe when you carry none of its ingredients; turning it on needs a game restart.",
+          "zh": "（客户端）若配方只需多种材料之一而玩家一个都没带，制作和升级面板仍可正常工作。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Object Unload Crash": {
+        "name": "修复对象卸载异常",
+        "desc": {
+          "src": "(both) Keeps objects unloading when an orphaned scene entry is left behind, where vanilla throws every frame and nothing despawns again.",
+          "zh": "（客户端与服务端）存在孤立场景条目时，保持其他对象正常卸载，避免原版逐帧报错并永久停止卸载。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Ruin Item Despawn": {
+        "name": "修复遗迹掉落物清理",
+        "desc": {
+          "src": "(both) Lets dropped items despawn in Ashlands ruins as they do anywhere else, while items near a base built in a ruin still stay; turning it on needs a game restart.",
+          "zh": "（客户端与服务端）让灰烬之地遗迹的掉落物像其他地区一样消失。在遗迹内建造的基地附近，物品仍可保留。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Repair Saved Rotations": {
+        "name": "修复存档中的旋转角",
+        "desc": {
+          "src": "(server) Turns building pieces that a save before Valheim 1.0.30 left half a degree off back when the world loads, including any a 1 degree building mod placed at those angles (22, 67, 112 ... degrees); the world load logs how many pieces sit there.",
+          "zh": "（服务端）世界加载时，校正 Valheim 1.0.30 之前存档中偏移半度的建筑部件，也会校正细角度建筑 MOD 放在这些角度的部件（如 22°、67°、112°）。加载时会记录数量。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Scythe Harvest": {
+        "name": "修复镰刀收割",
+        "desc": {
+          "src": "(client) Lets the scythe cut every plant the game marks as harvestable, such as Magecaps, Jotun Puffs, mushrooms, dandelions and thistles; turning it on needs a game restart.",
+          "zh": "（客户端）让镰刀能够收割所有游戏标记为可收获的植物，如法师菇、巨人泡泡、蘑菇、蒲公英和蓟。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Send Failure Log Spam": {
+        "name": "修复发送失败日志刷屏",
+        "desc": {
+          "src": "(both) Stops 'Failed to send data' filling the game log every frame while a connection is backed up (EnableDebugMode still shows it); turning it on needs a game restart.",
+          "zh": "（客户端与服务端）网络拥堵时不再每帧输出发送数据失败。开启调试日志时仍会显示。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Shield Skill Credit": {
+        "name": "修复护盾技能经验归属",
+        "desc": {
+          "src": "(both) Gives the Blood Magic a broken Staff of Protection shield earns to the player who cast it instead of whoever wore it; the caster and the shielded player both need the mod.",
+          "zh": "（客户端与服务端）防护法杖的护盾破裂时，将嗜血魔法经验交给施法者。施法者和被保护者均需安装本 MOD。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Shield Tool Damage": {
+        "name": "修复护盾承受工具伤害",
+        "desc": {
+          "src": "(both) Stops a shield, such as the Staff of Protection's or a Fuling shaman's, using up its strength on chop and pickaxe damage that cannot hurt its wearer.",
+          "zh": "（客户端与服务端）防止防护法杖或丑地精萨满的护盾因无法伤到佩戴者的劈砍或镐击而损失强度。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Slow Sleep Skip": {
+        "name": "修复低帧率下睡眠跳时过慢",
+        "desc": {
+          "src": "(server) Makes the skip to morning after sleeping take its usual 12 seconds on a server or host running below 50 frames a second, instead of up to several times as long.",
+          "zh": "（服务端）服务器或房主低于 50 帧时，睡眠跳到早晨仍只用通常的约 12 秒，不再耗时数倍。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Spawner Null Prefabs": {
+        "name": "修复刷怪器缺失预制体",
+        "desc": {
+          "src": "(both) Removes missing creatures from spawner tables on load, so one left by a game update or a removed creature mod no longer kills that spawner.",
+          "zh": "（客户端与服务端）加载时从刷怪表中移除缺失的生物，使游戏更新或卸载生物 MOD 后留下的无效条目不再让刷怪器失效。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Spawns Inside Bases": {
+        "name": "修复基地内部刷怪",
+        "desc": {
+          "src": "(client) Stops creatures spawning on ground your base covers while the workbenches and fires that cover it are not loaded, as happens at the lowest Simulation Distance.",
+          "zh": "（客户端）阻止生物在受基地覆盖的地面生成，即使提供覆盖的工作台和火源因模拟距离最低而尚未加载。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Refund Rejected Station Items": {
+        "name": "退回制作站拒收的物品",
+        "desc": {
+          "src": "(both) Drops an item back at the player when a smelter, kiln, fireplace, cooking station or fermenter rejects it on arrival, instead of destroying it; inactive with AutomaticFuel or Eternal Fire older than 1.1.6.",
+          "zh": "（客户端与服务端）当熔炉、炭窑、壁炉、烹饪台或发酵桶在物品抵达时拒收，将物品掉回玩家身旁。与 AutomaticFuel 或低于 1.1.6 的 Eternal Fire 同用时停用。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Status Effect Regen Application Order": {
+        "name": "修复状态回复叠加顺序",
+        "desc": {
+          "src": "(client) Makes regen bonuses and penalties from status effects add up the same in any order, so Wet or Freezing always reduce the extra regen from Rested.",
+          "zh": "（客户端）状态效果的回复增益和减益不受施加顺序影响，让潮湿或冻结始终能降低休息充足提供的额外回复。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Switch Button Glyphs": {
+        "name": "修复 Switch 手柄按键图标",
+        "desc": {
+          "src": "(client) With Switch button glyphs, makes the A, B, X and Y hints name the button the action is really on.",
+          "zh": "（客户端）使用 Switch 键位图标时，让 A、B、X 和 Y 提示符合实际触发动作的按键。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Clear Patrol Point On Taming": {
+        "name": "驯服后清除巡逻点",
+        "desc": {
+          "src": "(both) Makes a newly tamed creature stay where you keep it instead of running back to where it spawned.",
+          "zh": "（客户端与服务端）让新驯服的生物待在安置位置，不再返回最早的生成地点。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Lighting After Teleport": {
+        "name": "修复传送后的光照",
+        "desc": {
+          "src": "(client) Keeps the lighting right after portals, dungeon doors, logging in and respawning, instead of going flat and orange and sweeping back in.",
+          "zh": "（客户端）在传送门传送、进出地牢、登录和复活后保持正确光照，避免画面先变成平淡的橙色再渐渐恢复。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Treasure Chest Discovery": {
+        "name": "修复宝箱发现统计",
+        "desc": {
+          "src": "(both) Counts each treasure chest once in your stats instead of on every open, and stops chests meant to count nothing, such as the plain meadows chest, from counting a felled birch tree.",
+          "zh": "（客户端与服务端）每个宝箱只计入统计一次，防止青青草原普通箱子等本应不计数的箱子被误算作砍倒的桦树。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Unkillable Creatures": {
+        "name": "修复无法击杀的生物",
+        "desc": {
+          "src": "(both) Finishes the death of a creature left alive at zero health, and puts a creature with NaN health back to full, instead of leaving either one unkillable.",
+          "zh": "（客户端与服务端）使零生命值仍存活的生物正常死亡，并将生命值为 NaN 的生物恢复至满值，避免两类生物陷入无敌。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Unlock Message Error On Death": {
+        "name": "修复死亡时的解锁提示报错",
+        "desc": {
+          "src": "(client) Stops an error repeating every frame while you respawn when new recipes or items were still being announced, and shows their summary once you are back.",
+          "zh": "（客户端）阻止新配方或物品提示尚未播放完时于复活期间逐帧报错，并在复活后显示提示摘要。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Water Color Seams": {
+        "name": "修复水面颜色接缝",
+        "desc": {
+          "src": "(client) Blends sea color smoothly across zone borders instead of in hard straight lines near shores; applies to water that loads after it is turned on.",
+          "zh": "（客户端）让海水颜色在区块边界平滑过渡，避免海岸附近出现突兀直线。影响开启后载入的水面。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Water Color Shore Tint": {
+        "name": "海岸水色过渡",
+        "desc": {
+          "src": "How far Fix Water Color Seams moves the sandy shallow-water color toward the deep-sea color, from 0 (the game's color) to 1 (deep color everywhere). Changes color only, never waves, and applies to water that loads afterwards.",
+          "zh": "设置修复水色接缝时浅水沙色向深海颜色靠近的程度。0 保留原版水色，1 使所有水色趋于深海。只影响之后加载的颜色，不改变波浪。"
+        }
+      },
+      "Fixes - Correctness::Fix Unbuilt Water Depth": {
+        "name": "修复地形未加载时的水深",
+        "desc": {
+          "src": "(client) Makes water tiles that load before another mod has built their terrain read their depth again once it is built, instead of staying flat.",
+          "zh": "（客户端）当其他 MOD 尚未生成地形时，先加载的水区块会在地形就绪后重新读取水深，避免水深一直被视为平坦。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Tolerate Duplicate ZDOs On Load": {
+        "name": "允许加载含重复 ZDO 的存档",
+        "desc": {
+          "src": "(server) Loads a world whose save contains duplicate object ids, keeping the later copy, instead of failing to load; turning it on needs a game restart.",
+          "zh": "（服务端）世界存档中有重复对象 ID 时保留后出现的对象，继续加载世界。需重启游戏。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      },
+      "Fixes - Correctness::Fix Failed Zone Generation": {
+        "name": "修复区块生成失败",
+        "desc": {
+          "src": "(server) When an error, usually another mod's, stops a new area generating, removes what it had placed so the retry does not add another copy of every tree, rock and building to the world.",
+          "zh": "（服务端）新区域生成因错误中断时（通常由其他 MOD 导致），删除这次已经放置的对象，避免重试时再次添加相同的树、岩石或建筑。"
+        },
+        "value:False": "关闭",
+        "value:True": "开启"
+      }
+    }
+  }
+}
