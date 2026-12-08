@@ -9,6 +9,7 @@ param(
     [string]$Compiler,
     [switch]$StageOnly,
     [switch]$OverwriteConfigs,
+    [switch]$ReportProgress,
     [string]$GameDirectory,
     [string]$WorkDirectory
 )
@@ -708,6 +709,12 @@ function Restore-Modpack([string]$Game, $Transaction) {
     }
 }
 
+function Write-InstallProgress([string]$Stage, [int]$Percent = -1, [string]$Detail = '') {
+    if (!$ReportProgress) { return }
+    try { [Console]::WriteLine("VALHEIM_PROGRESS|$Stage|$Percent|$Detail") }
+    catch [IO.IOException] { } # Progress output must not interrupt a backup or transaction.
+}
+
 function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Data) {
     if (!$Uninstall -and ![IO.File]::Exists((Join-Path $Game 'valheim.exe'))) {
         throw '请选择包含 valheim.exe 的游戏目录。'
@@ -738,6 +745,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     $manifest = $null
     [long]$size = 0
     if (!$Uninstall) {
+        Write-InstallProgress 'extract'
         $payload = Join-Path $Work 'payload'
         $archive = Join-Path $Work 'valheim-payload.zip'
         $zip = [IO.Compression.ZipFile]::OpenRead($archive)
@@ -750,6 +758,8 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         if (![IO.File]::Exists($payloadManifest)) { $payloadManifest = Join-Path $payload 'manifest.json' }
         $manifest = Read-Json $payloadManifest
         $seen = @{}
+        $reportedPercent = 10
+        Write-InstallProgress 'verify' $reportedPercent
         foreach ($file in $manifest.files) {
             $dest = Get-PayloadPath $Game $file.path
             $src = Get-PayloadPath $payload $file.path
@@ -757,6 +767,13 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
                 throw "安装文件校验失败：$($file.path)"
             }
             $seen[$file.path] = $true
+            if ($ReportProgress) {
+                $percent = 10 + [int][Math]::Floor(10 * $seen.Count / $manifest.files.Count)
+                if ($percent -gt $reportedPercent) {
+                    Write-InstallProgress 'verify' $percent
+                    $reportedPercent = $percent
+                }
+            }
             if ($file.path -match $configPathPattern) {
                 if ([IO.Directory]::Exists($dest)) { continue }
                 if (!$OverwriteConfigs -and [IO.File]::Exists($dest) -and
@@ -773,6 +790,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         }
     }
 
+    Write-InstallProgress 'scan'
     $backupFiles = @(
         Get-BackupFiles (Get-SafePath $Game 'BepInEx') 'game/BepInEx'
         foreach ($relative in ($loaderFiles + $installedManifest)) {
@@ -805,8 +823,25 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
 
     $backup = Join-Path $Data ("Backups/" + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     [void][IO.Directory]::CreateDirectory($backup)
+    $backupCount = $backupFiles.Count
+    $reportedPercent = 20
+    $copiedFiles = 0
+    [long]$copiedBytes = 0
+    Write-InstallProgress 'backup' $reportedPercent "0 / $backupCount"
     foreach ($file in $backupFiles) {
+        $largeFile = $ReportProgress -and $file.size -ge 64MB
+        if ($largeFile) { Write-InstallProgress 'backup-large' -1 "$copiedFiles / $backupCount" }
         Copy-PackFile $file.from (Get-SafePath $backup $file.path)
+        if ($ReportProgress) {
+            $copiedFiles++
+            $copiedBytes += $file.size
+            $part = if ($backupSize -gt 0) { $copiedBytes / $backupSize } else { $copiedFiles / $backupCount }
+            $percent = 20 + [int][Math]::Floor(60 * $part)
+            if ($largeFile -or $percent -gt $reportedPercent -or $copiedFiles -eq $backupCount) {
+                Write-InstallProgress 'backup' $percent "$copiedFiles / $backupCount"
+                $reportedPercent = $percent
+            }
+        }
     }
     Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -Value "Backup: $backup"
 
@@ -818,7 +853,18 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     Save-Json $transactionPath $transaction
     $owned = New-Object 'System.Collections.Generic.List[string]'
     try {
+        $reportedPercent = 80
+        $processedFiles = 0
+        Write-InstallProgress 'deploy' $reportedPercent "0 / $($pending.Count)"
         foreach ($relative in $pending.Keys) {
+            if ($ReportProgress) {
+                $percent = 80 + [int][Math]::Floor(18 * $processedFiles / $pending.Count)
+                if ($percent -gt $reportedPercent) {
+                    Write-InstallProgress 'deploy' $percent "$processedFiles / $($pending.Count)"
+                    $reportedPercent = $percent
+                }
+                $processedFiles++
+            }
             $file = $pending[$relative]
             $dest = Get-PayloadPath $Game $relative
             $src = Get-PayloadPath $payload $relative
@@ -845,6 +891,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             if ((Get-Hash $dest) -ne $file.sha256) { throw "写入后校验失败：$relative" }
             $owned.Add($relative)
         }
+        Write-InstallProgress 'finish' 98
         foreach ($relative in $previous.Keys) {
             if (!$pending.ContainsKey($relative)) { [IO.File]::Delete($previous[$relative]) }
         }
@@ -855,6 +902,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             $manifest | Add-Member -NotePropertyName owned -NotePropertyValue @($owned | Sort-Object)
             Save-Json $manifestPath $manifest
         }
+        Write-InstallProgress 'finish' 100
     } catch {
         Restore-Modpack $Game $transaction
         throw

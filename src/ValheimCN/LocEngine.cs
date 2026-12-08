@@ -366,13 +366,16 @@ internal static class LocEngine
 			}
 		}
 		LogInfo($"[ValheimCN] 初始化完成：总 {stopwatch.ElapsedMilliseconds} ms " + string.Format("（释放内置词典 {0} ms / 加载 {1} 条词典 {2} ms / 激活 {3} 条 {4} ms）", new object[5] { elapsedMilliseconds, Dicts.Count, elapsedMilliseconds2, num, elapsedMilliseconds3 }));
-		try
+		if (!ValheimCNPlugin.InfoMuted)
 		{
-			LogInfo("[ValheimCN] 逻辑链自检 → 顶点插件 " + VertexScope.Count + " 个；" + VertexIndex.Info + "；API 种类表 " + ApiKinds.Info);
-		}
-		catch (Exception ex)
-		{
-			LogInfo("[ValheimCN] 逻辑链自检失败：" + ex.Message);
+			try
+			{
+				LogInfo("[ValheimCN] 逻辑链自检 → 顶点插件 " + VertexScope.Count + " 个；" + VertexIndex.Info + "；API 种类表 " + ApiKinds.Info);
+			}
+			catch (Exception ex)
+			{
+				LogInfo("[ValheimCN] 逻辑链自检失败：" + ex.Message);
+			}
 		}
 	}
 
@@ -516,10 +519,6 @@ internal static class LocEngine
 			IndexByGuid(modDictionary);
 			string text = DictFileBaseName(file);
 			_loadedDictBases.Add(text ?? Path.GetFileName(file));
-			if (!string.IsNullOrEmpty(modDictionary.MismatchNote))
-			{
-				LogInfo(Path.GetFileName(file) + "：" + modDictionary.MismatchNote);
-			}
 			return true;
 		}
 		catch (Exception ex)
@@ -575,7 +574,6 @@ internal static class LocEngine
 		}
 		ParseDict(jObject, modDictionary);
 		modDictionary.BuildAnchors();
-		VerifyFingerprint(modDictionary);
 		return modDictionary;
 	}
 
@@ -1256,6 +1254,7 @@ internal static class LocEngine
 			ClearCaches();
 		}
 		bool flag = false;
+		bool activationChanged = false;
 		PluginNameOverrides.Clear();
 		foreach (ModDictionary dict in Dicts)
 		{
@@ -1271,6 +1270,7 @@ internal static class LocEngine
 			}
 			bool flag2 = dict.ActiveChecked && dict.Active;
 			bool flag3 = (dict.Active = dict.AnyPluginLoaded());
+			activationChanged |= flag2 != flag3;
 			dict.ActiveChecked = true;
 			if (flag3)
 			{
@@ -1280,6 +1280,10 @@ internal static class LocEngine
 			{
 				ConfigLocalizer.RequestFor(dict);
 				VerifyFingerprint(dict);
+				if (!string.IsNullOrEmpty(dict.MismatchNote))
+				{
+					LogInfo(Path.GetFileName(dict.FilePath) + "：" + dict.MismatchNote);
+				}
 				ClearCaches();
 			}
 			if (flag3 && !string.IsNullOrEmpty(dict.DisplayName))
@@ -1318,7 +1322,7 @@ internal static class LocEngine
 		_hasInactive = flag || _pendingDictFiles.Count > 0;
 		try
 		{
-			FaceIndex.Rebuild(Dicts);
+			FaceIndex.EnsureBuilt(Dicts);
 		}
 		catch (Exception)
 		{
@@ -1340,7 +1344,10 @@ internal static class LocEngine
 		}
 		bool flag5 = flag4 || Time.realtimeSinceStartup < _startupUntil;
 		_nextActivationCheck = Time.realtimeSinceStartup + (flag5 ? 0.1f : 5f);
-		ActivationStamp++;
+		if (activationChanged || flag4)
+		{
+			ActivationStamp++;
+		}
 	}
 
 	private static void ApplyI18n(ModDictionary d)
@@ -1480,15 +1487,8 @@ internal static class LocEngine
 		_nextLangCheck = realtimeSinceStartup + 2f;
 		try
 		{
-			Localization instance = Localization.instance;
-			if (instance == null)
-			{
-				_cachedLang = "";
-			}
-			else
-			{
-				_cachedLang = instance.GetSelectedLanguage() ?? "";
-			}
+			// Match Localization.GetSelectedLanguage without instantiating its CSV loader during plugin startup.
+			_cachedLang = PlayerPrefs.GetString("language", "English");
 		}
 		catch (Exception)
 		{

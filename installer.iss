@@ -43,6 +43,38 @@ Source: "{#StageDir}\manifest.json"; Flags: dontcopy
 var
   Deployed, Completed: Boolean;
 
+procedure InstallProgress(const S: String; const Error, FirstLine: Boolean);
+var
+  Parts: TArrayOfString;
+  Caption: String;
+  Percent: Integer;
+begin
+  if Error or (Pos('VALHEIM_PROGRESS|', S) <> 1) then begin
+    Log(S);
+    Exit;
+  end;
+  Parts := StringSplit(S, ['|'], stAll);
+  if GetArrayLength(Parts) <> 4 then
+    Exit;
+  if Parts[1] = 'extract' then Caption := '正在解压安装文件…'
+  else if Parts[1] = 'verify' then Caption := '正在校验安装文件…'
+  else if Parts[1] = 'scan' then Caption := '正在检查现有存档和 MOD…'
+  else if Parts[1] = 'backup' then Caption := '正在备份存档和 MOD'
+  else if Parts[1] = 'backup-large' then Caption := '正在备份大型文件'
+  else if Parts[1] = 'deploy' then Caption := '正在安装 MOD 并校验写入'
+  else if Parts[1] = 'finish' then Caption := '正在完成安装…'
+  else Exit;
+  if Parts[3] <> '' then
+    Caption := Caption + '（' + Parts[3] + ' 个文件）';
+  WizardForm.StatusLabel.Caption := Caption;
+  Percent := StrToIntDef(Parts[2], -1);
+  if (Percent >= 0) and (Percent <= 100) then begin
+    WizardForm.ProgressGauge.Style := npbstNormal;
+    WizardForm.ProgressGauge.Position := Percent;
+  end else
+    WizardForm.ProgressGauge.Style := npbstMarquee;
+end;
+
 function RunScript(Mode, Script, GameDir: String): Boolean;
 var
   Args, Work: String;
@@ -58,8 +90,13 @@ begin
     if WizardIsTaskSelected('overwriteconfigs') then
       Args := Args + ' -OverwriteConfigs';
   ExitCode := -1;
-  Result := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-    Args, Work, SW_HIDE, ewWaitUntilTerminated, ExitCode) and (ExitCode = 0);
+  if (Mode = 'Install') and not WizardSilent then
+    Result := ExecAndLogOutput(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+      Args + ' -ReportProgress', Work, SW_SHOWNORMAL, ewWaitUntilTerminated, ExitCode,
+      @InstallProgress) and (ExitCode = 0)
+  else
+    Result := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+      Args, Work, SW_HIDE, ewWaitUntilTerminated, ExitCode) and (ExitCode = 0);
   Log('Valheim ' + Mode + ' exit code: ' + IntToStr(ExitCode));
 end;
 
@@ -103,14 +140,31 @@ begin
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  StockMax, StockPosition: Integer;
 begin
   if CurStep = ssInstall then begin
-    WizardForm.StatusLabel.Caption := '正在备份存档并安装 MOD，请稍候…';
-    if not FileExists(ExpandConstant('{tmp}\manage.ps1')) then
-      ExtractTemporaryFile('manage.ps1');
-    ExtractTemporaryFile('valheim-payload.zip');
-    ExtractTemporaryFile('manifest.json');
-    Deployed := RunScript('Install', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}'));
+    StockMax := WizardForm.ProgressGauge.Max;
+    StockPosition := WizardForm.ProgressGauge.Position;
+    if not WizardSilent then begin
+      WizardForm.StatusLabel.Caption := '正在读取整合包…';
+      WizardForm.ProgressGauge.Max := 100;
+      WizardForm.ProgressGauge.Style := npbstMarquee;
+      WizardForm.Refresh;
+    end;
+    try
+      if not FileExists(ExpandConstant('{tmp}\manage.ps1')) then
+        ExtractTemporaryFile('manage.ps1');
+      ExtractTemporaryFile('valheim-payload.zip');
+      ExtractTemporaryFile('manifest.json');
+      Deployed := RunScript('Install', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}'));
+    finally
+      if not WizardSilent then begin
+        WizardForm.ProgressGauge.Style := npbstNormal;
+        WizardForm.ProgressGauge.Max := StockMax;
+        WizardForm.ProgressGauge.Position := StockPosition;
+      end;
+    end;
     if not Deployed then begin
       ShowMaintenanceError;
       Abort;

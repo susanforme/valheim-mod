@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Threading;
 using BepInEx;
 using BepInEx.Configuration;
@@ -14,7 +15,7 @@ public class ValheimCNPlugin : BaseUnityPlugin
 
 	public const string NAME = "ValheimCN - 英灵汉化";
 
-	public const string VERSION = "1.3.11";
+	public const string VERSION = "1.3.12";
 
 	internal static ValheimCNPlugin Instance;
 
@@ -62,6 +63,7 @@ public class ValheimCNPlugin : BaseUnityPlugin
 
 	private void Awake()
 	{
+		Stopwatch startup = Stopwatch.StartNew();
 		Instance = this;
 		try
 		{
@@ -92,7 +94,8 @@ public class ValheimCNPlugin : BaseUnityPlugin
 			PointDirectBridge.Install(HarmonyInstance);
 			HangWatchdog.Start(Thread.CurrentThread);
 			StringCapturer.Load();
-			Logger.LogInfo((CfgEnabled != null && !CfgEnabled.Value) ? "ValheimCN - 英灵汉化 1.0.0 已加载（「启用汉化」总开关＝关闭 ⇒ 当前不介入，界面保持原文）" : (string.Format("{0} {1} 已加载，词典 {2} 份（另 ", "ValheimCN - 英灵汉化", "1.0.0", LocEngine.DictCount) + LocEngine.PendingDictCount + " 份待其 MOD 加载后懒装），①层条目 " + LocEngine.EntryCount + " 条。"));
+			string status = CfgEnabled.Value ? $"已加载 {LocEngine.DictCount} 份词典，另有 {LocEngine.PendingDictCount} 份等待对应 MOD。" : "汉化总开关已关闭。";
+			Logger.LogInfo($"{NAME} {VERSION} 初始化用时 {startup.ElapsedMilliseconds} ms。{status}");
 			Log("[ValheimCN] 归属通道：" + LocEngine.AttributionSummary());
 		}
 		catch (Exception ex)

@@ -330,7 +330,7 @@ internal static class GuiLabelPatch
 	{
 		try
 		{
-			MethodInfo methodInfo = AccessTools.Method(owner, name, signature);
+			MethodInfo methodInfo = owner.GetMethod(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic, null, signature, null);
 			if (methodInfo == null)
 			{
 				return 0;

@@ -144,7 +144,7 @@ internal static class TextSetTextPatch
 		{
 			try
 			{
-				MethodInfo methodInfo = AccessTools.Method(owner, "SetText", array[i]);
+				MethodInfo methodInfo = owner.GetMethod("SetText", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, array[i], null);
 				if (methodInfo == null)
 				{
 					if (array2[i])

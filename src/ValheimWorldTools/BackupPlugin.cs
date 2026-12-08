@@ -11,14 +11,20 @@ using UnityEngine.UI;
 
 namespace ValheimWorldTools;
 
-[BepInPlugin(PluginId, "Valheim World Tools", "1.2.1")]
+[BepInPlugin(PluginId, "Valheim World Tools", "1.2.2")]
 public sealed partial class BackupPlugin : BaseUnityPlugin
 {
+    private enum SaveSourceFilter { All, Local, SteamCloud }
+
     private const string PluginId = "Anonymous.ValheimWorldTools";
     private const string MenuButtonName = "ValheimWorldTools_Button";
+    private const float RowHeight = 52f;
     private static readonly Color PanelColor = new Color(0.10f, 0.13f, 0.15f, 1f);
     private static readonly Color ButtonColor = new Color(0.20f, 0.31f, 0.33f, 1f);
     private static readonly Color SelectedColor = new Color(0.27f, 0.45f, 0.46f, 1f);
+    private static readonly Color CloudRowColor = new Color(0.20f, 0.29f, 0.43f, 1f);
+    private static readonly Color SelectedCloudRowColor = new Color(0.30f, 0.43f, 0.62f, 1f);
+    private static readonly string[] FilterTitles = { "角色", "世界", "全部来源", "本地", "Steam 云" };
     private static BackupPlugin instance;
 
     private Harmony harmony;
@@ -32,13 +38,19 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
     private Button actionButton;
     private Text actionText;
     private Text status;
+    private Text entriesCount;
+    private readonly Button[] filterButtons = new Button[FilterTitles.Length];
+    private readonly Text[] filterLabels = new Text[FilterTitles.Length];
     private ScrollRect scroll;
     private RectTransform rows;
+    private IReadOnlyList<SaveEntry> loadedEntries = Array.Empty<SaveEntry>();
     private SaveEntry selected;
     private Image selectedRow;
     private Task job;
     private Action finishJob;
     private bool showBackups;
+    private bool showWorlds;
+    private SaveSourceFilter sourceFilter;
     private bool confirmRestore;
     private bool restoreQueued;
     private bool entriesReady;
@@ -155,6 +167,28 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
             ClosePanel();
     }
 
+    private void LateUpdate()
+    {
+        if (overlay == null || worldToolsPanel || !entriesReady || scroll == null)
+            return;
+
+        float extraHeight = rows.rect.height - scroll.viewport.rect.height;
+        if (extraHeight <= 0f)
+            return;
+
+        float wheel = ZInput.GetMouseScrollWheel();
+        float step = wheel == 0f ? 0f : Mathf.Sign(wheel) * (2f * RowHeight);
+        if (ZInput.GetKeyDown(KeyCode.PageUp))
+            step += scroll.viewport.rect.height;
+        if (ZInput.GetKeyDown(KeyCode.PageDown))
+            step -= scroll.viewport.rect.height;
+        if (step != 0f)
+        {
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition + step / extraHeight);
+        }
+    }
+
     private void OpenPanel()
     {
         if (overlay != null || job != null)
@@ -167,20 +201,19 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         liveTab = MakeButton(panel.transform, "立即备份", () => LoadEntries(false), out _);
         Position((RectTransform)liveTab.transform, 0.5f, 1, 1, 1, 5, -112, -24, -68);
 
-        RectTransform viewport = MakeRect(panel.transform, "Viewport");
-        Position(viewport, 0, 0, 1, 1, 24, 122, -24, -125);
-        var viewportImage = viewport.gameObject.AddComponent<Image>();
-        viewportImage.color = new Color(0.06f, 0.08f, 0.09f, 1f);
-        viewport.gameObject.AddComponent<RectMask2D>();
-        rows = MakeRect(viewport, "Rows");
-        rows.pivot = new Vector2(0.5f, 1);
-        Position(rows, 0, 1, 1, 1, 0, 0, 0, 0);
-        scroll = viewport.gameObject.AddComponent<ScrollRect>();
-        scroll.viewport = viewport;
-        scroll.content = rows;
-        scroll.horizontal = false;
-        scroll.movementType = ScrollRect.MovementType.Clamped;
-        scroll.scrollSensitivity = 33f;
+        for (int i = 0; i < FilterTitles.Length; i++)
+        {
+            int index = i;
+            var filter = MakeButton(panel.transform, FilterTitles[i], () => ChangeFilter(index), out filterLabels[i]);
+            filterButtons[i] = filter;
+            filterLabels[i].fontSize = 17;
+            Position((RectTransform)filter.transform, i * 0.2f, 1, (i + 1) * 0.2f, 1,
+                i == 0 ? 24 : i == 2 ? 14 : 6, -158, i == 4 ? -24 : -6, -120);
+        }
+
+        entriesCount = MakeText(panel.transform, "", 15, TextAnchor.MiddleLeft);
+        Position(entriesCount.rectTransform, 0, 1, 1, 1, 24, -187, -24, -162);
+        CreateSaveList(panel.transform);
 
         status = MakeText(panel.transform, "", 17, TextAnchor.MiddleLeft);
         Position(status.rectTransform, 0, 0, 1, 0, 24, 14, -238, 115);
@@ -189,6 +222,41 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
 
         EventSystem.current?.SetSelectedGameObject(closeButton.gameObject);
         LoadEntries(true);
+    }
+
+    private void CreateSaveList(Transform panel)
+    {
+        var list = MakeRect(panel, "SaveList");
+        Position(list, 0, 0, 1, 1, 24, 122, -24, -191);
+
+        var viewport = MakeImage(list, "Viewport", new Color(0.06f, 0.08f, 0.09f, 1f)).rectTransform;
+        Position(viewport, 0, 0, 1, 1, 0, 0, -22, 0);
+        viewport.gameObject.AddComponent<RectMask2D>();
+        rows = MakeRect(viewport, "Rows");
+        rows.pivot = new Vector2(0.5f, 1);
+        Position(rows, 0, 1, 1, 1, 0, 0, 0, 0);
+
+        var track = MakeImage(list, "Scrollbar", new Color(0.06f, 0.08f, 0.09f, 1f));
+        Position(track.rectTransform, 1, 0, 1, 1, -16, 0, 0, 0);
+        var slidingArea = MakeRect(track.transform, "SlidingArea");
+        Position(slidingArea, 0, 0, 1, 1, 2, 2, -2, -2);
+        var thumb = MakeImage(slidingArea, "Handle", SelectedColor);
+        Stretch(thumb.rectTransform);
+        var scrollbar = track.gameObject.AddComponent<Scrollbar>();
+        scrollbar.handleRect = thumb.rectTransform;
+        scrollbar.targetGraphic = thumb;
+        scrollbar.direction = Scrollbar.Direction.BottomToTop;
+
+        scroll = list.gameObject.AddComponent<ScrollRect>();
+        scroll.viewport = viewport;
+        scroll.content = rows;
+        scroll.horizontal = false;
+        scroll.vertical = true;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        // The game wheel is polled in LateUpdate, including when the menu does not forward UI scroll events.
+        scroll.scrollSensitivity = 0f;
+        scroll.verticalScrollbar = scrollbar;
+        scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
     }
 
     private RectTransform CreatePanel(string heading)
@@ -241,11 +309,14 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         selectedRow = null;
         confirmRestore = false;
         entriesReady = false;
+        loadedEntries = Array.Empty<SaveEntry>();
+        FillRows();
         ShowStatus(message ?? "正在读取存档…");
         RunJob<IReadOnlyList<SaveEntry>>(backups ? BackupStore.ListBackups : BackupStore.ListLive, entries =>
         {
-            FillRows(entries, backups);
+            loadedEntries = entries;
             entriesReady = true;
+            FillRows();
             string restoreStatus = RestoreLauncher.Status();
             ShowStatus(message ?? (string.IsNullOrWhiteSpace(restoreStatus)
                 ? backups ? "选择一份备份查看或恢复。" : "选择要备份的角色或世界。"
@@ -253,7 +324,26 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         });
     }
 
-    private void FillRows(IReadOnlyList<SaveEntry> entries, bool backups)
+    private void ChangeFilter(int index)
+    {
+        if (job != null || !entriesReady || index == (showWorlds ? 1 : 0) || index == 2 + (int)sourceFilter)
+            return;
+
+        if (index < 2)
+            showWorlds = index == 1;
+        else
+            sourceFilter = (SaveSourceFilter)(index - 2);
+
+        selected = null;
+        selectedRow = null;
+        confirmRestore = false;
+        FillRows();
+        if (!restoreQueued)
+            ShowStatus(showBackups ? "选择一份备份查看或恢复。" : "选择要备份的角色或世界。");
+        UpdateButtons();
+    }
+
+    private void FillRows()
     {
         for (int i = rows.childCount - 1; i >= 0; i--)
         {
@@ -262,41 +352,77 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
             Destroy(child);
         }
 
-        const int height = 52;
-        rows.sizeDelta = new Vector2(0, Math.Max(entries.Count, 1) * height);
-        rows.anchoredPosition = Vector2.zero;
-        scroll.velocity = Vector2.zero;
-        if (entries.Count == 0)
+        var visible = new List<SaveEntry>();
+        int worldCount = 0;
+        int localCount = 0;
+        int cloudCount = 0;
+        foreach (SaveEntry entry in loadedEntries)
         {
-            Text empty = MakeText(rows, backups ? "没有找到可读取的备份。" : "没有找到可备份的存档。",
-                20, TextAnchor.MiddleCenter);
-            Stretch(empty.rectTransform);
+            if (entry.IsWorld)
+                worldCount++;
+            if (entry.IsWorld != showWorlds)
+                continue;
+            if (entry.IsSteamCloud)
+                cloudCount++;
+            else
+                localCount++;
+            if (sourceFilter == SaveSourceFilter.All || entry.IsSteamCloud == (sourceFilter == SaveSourceFilter.SteamCloud))
+                visible.Add(entry);
+        }
+        int[] counts = { loadedEntries.Count - worldCount, worldCount, localCount + cloudCount, localCount, cloudCount };
+        for (int i = 0; i < filterLabels.Length; i++)
+        {
+            filterLabels[i].text = entriesReady ? $"{FilterTitles[i]} · {counts[i]}" : FilterTitles[i];
+            bool activeFilter = i == (showWorlds ? 1 : 0) || i == 2 + (int)sourceFilter;
+            filterButtons[i].targetGraphic.color = activeFilter ? SelectedColor : ButtonColor;
+        }
+        entriesCount.text = entriesReady
+            ? $"当前筛选 {visible.Count} 条 / 总计 {loadedEntries.Count} 条    ·    可用滚轮、滚动条或 Page Up / Page Down"
+            : "";
+
+        rows.sizeDelta = new Vector2(0, visible.Count * RowHeight);
+        rows.anchoredPosition = Vector2.zero;
+        scroll.StopMovement();
+        if (visible.Count == 0)
+        {
+            if (entriesReady)
+            {
+                rows.sizeDelta = new Vector2(0, RowHeight);
+                Text empty = MakeText(rows, showBackups ? "当前分类没有可读取的备份。" : "当前分类没有可备份的存档。",
+                    20, TextAnchor.MiddleCenter);
+                Stretch(empty.rectTransform);
+            }
             return;
         }
 
-        for (int i = 0; i < entries.Count; i++)
+        for (int i = 0; i < visible.Count; i++)
         {
-            SaveEntry entry = entries[i];
+            SaveEntry entry = visible[i];
             Image row = null;
-            string label = $"  {entry.Kind}  {entry.Name}\n  {entry.Source}    {entry.Timestamp:yyyy-MM-dd HH:mm}";
+            string label = $"  {entry.Name}\n  {entry.Source}    {entry.Timestamp:yyyy-MM-dd HH:mm}";
             Button button = MakeButton(rows, label, () => SelectEntry(entry, row), out Text text);
             row = (Image)button.targetGraphic;
+            row.color = RowColor(entry, false);
             text.fontSize = 17;
             text.alignment = TextAnchor.MiddleLeft;
             Position(text.rectTransform, 0, 0, 1, 1, 8, 1, -8, -1);
-            Position(row.rectTransform, 0, 1, 1, 1, 4, -(i + 1) * height + 2, -4, -i * height - 2);
+            Position(row.rectTransform, 0, 1, 1, 1, 4, -(i + 1) * RowHeight + 2, -4, -i * RowHeight - 2);
         }
     }
+
+    private static Color RowColor(SaveEntry entry, bool highlighted) => entry.IsSteamCloud
+        ? highlighted ? SelectedCloudRowColor : CloudRowColor
+        : highlighted ? SelectedColor : ButtonColor;
 
     private void SelectEntry(SaveEntry entry, Image row)
     {
         if (!entriesReady || job != null)
             return;
         if (selectedRow != null)
-            selectedRow.color = ButtonColor;
+            selectedRow.color = RowColor(selected, false);
         selected = entry;
         selectedRow = row;
-        selectedRow.color = SelectedColor;
+        selectedRow.color = RowColor(entry, true);
         confirmRestore = false;
         ShowStatus($"已选中 {entry.Kind} {entry.Name}\n{entry.Source}    {entry.Timestamp:yyyy-MM-dd HH:mm}");
         UpdateButtons();
@@ -350,12 +476,14 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
 
     private void UpdateButtons()
     {
-        if (overlay == null)
+        if (overlay == null || worldToolsPanel)
             return;
         bool idle = job == null;
         closeButton.interactable = idle;
         backupsTab.interactable = idle && !showBackups;
         liveTab.interactable = idle && showBackups;
+        foreach (Button button in filterButtons)
+            button.interactable = idle && entriesReady;
         actionButton.interactable = idle && selected != null && !restoreQueued;
         actionText.text = showBackups ? confirmRestore ? "确认恢复" : "选择恢复" : "备份所选存档";
     }

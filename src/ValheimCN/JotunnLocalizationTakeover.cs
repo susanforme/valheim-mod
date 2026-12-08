@@ -165,7 +165,7 @@ internal static class JotunnLocalizationTakeover
 		}
 		try
 		{
-			_tCustomLoc = AccessTools.TypeByName("Jotunn.Entities.CustomLocalization");
+			_tCustomLoc = GameTypes.FindQualified("Jotunn.Entities.CustomLocalization");
 			if (_tCustomLoc == null)
 			{
 				return false;

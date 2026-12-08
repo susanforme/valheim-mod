@@ -56,16 +56,20 @@ public sealed partial class BackupPlugin
     private string worldOperationStatus;
     private ZNet maintenanceWorld;
     private FieldInfo locationsGenerated;
+    private FieldInfo terminalCommands;
 
     private void InitializeWorldTools()
     {
         locationsGenerated = AccessTools.Field(typeof(ZoneSystem), "m_locationsGenerated");
+        terminalCommands = AccessTools.Field(typeof(Terminal), "commands");
         var menuUpdate = AccessTools.Method(typeof(Menu), "Update");
         if (menuUpdate != null)
             harmony.Patch(menuUpdate, prefix: new HarmonyMethod(typeof(BackupPlugin), nameof(AllowPauseMenuInput)));
         var addString = AccessTools.Method(typeof(Terminal), nameof(Terminal.AddString), new[] { typeof(string) });
         if (addString != null)
-            harmony.Patch(addString, postfix: new HarmonyMethod(typeof(BackupPlugin), nameof(CaptureConsoleOutput)));
+            harmony.Patch(addString,
+                prefix: new HarmonyMethod(typeof(BackupPlugin), nameof(TrackCommandResult)) { priority = Priority.First },
+                postfix: new HarmonyMethod(typeof(BackupPlugin), nameof(CaptureConsoleOutput)));
     }
 
     private static bool AllowPauseMenuInput() => instance == null || !instance.worldToolsPanel;
@@ -85,7 +89,7 @@ public sealed partial class BackupPlugin
         }
 
         worldToolsPanel = true;
-        var panel = CreatePanel("世界维护工具");
+        var panel = CreatePanel("世界维护 · 快捷命令");
         worldDescription = MakeText(panel, "", 18, TextAnchor.MiddleLeft);
         Position(worldDescription.rectTransform, 0, 1, 1, 1, 24, -173, -24, -110);
         for (int i = 0; i < worldActionButtons.Length; i++)
@@ -94,6 +98,7 @@ public sealed partial class BackupPlugin
             worldActionButtons[i] = MakeButton(panel, WorldActions[i].Name, () =>
             {
                 worldAction = action;
+                worldOperationStatus = null;
                 RefreshWorldTools();
             }, out _);
             PlaceWorldButton(worldActionButtons[i], i, worldActionButtons.Length, -110, -68);
@@ -105,6 +110,7 @@ public sealed partial class BackupPlugin
             scopeButtons[i] = MakeButton(panel, LocationScopes[i].Name, () =>
             {
                 locationScope = scope;
+                worldOperationStatus = null;
                 RefreshWorldTools();
             }, out _);
             int top = -178 - 41 * (i / 4);
@@ -137,12 +143,12 @@ public sealed partial class BackupPlugin
             return;
 
         bool busy = sessionBackupRunning || worldOperationRunning;
-        bool installed = Chainloader.PluginInfos.ContainsKey(WorldActions[worldAction].Plugin);
+        string unavailable = GetCommandUnavailable(SelectedWorldCommand());
         closeButton.interactable = !sessionBackupRunning;
         worldBackupButton.interactable = !busy;
-        worldRunButton.interactable = !busy && installed;
+        worldRunButton.interactable = !busy && unavailable == null;
         traderStatusButton.gameObject.SetActive(worldAction == 3);
-        traderStatusButton.interactable = !busy && installed;
+        traderStatusButton.interactable = !busy && worldAction == 3 && GetCommandUnavailable("it status") == null;
         for (int i = 0; i < worldActionButtons.Length; i++)
         {
             worldActionButtons[i].interactable = !busy;
@@ -165,7 +171,28 @@ public sealed partial class BackupPlugin
         };
         worldDescription.text = $"当前世界  {ZNet.instance?.GetWorldName()}\n{detail}";
         worldOutput.text = string.Join("\n", commandOutput);
-        ShowStatus(worldOperationStatus ?? (installed ? "选择一项，备份当前世界后执行。" : "当前整合包未加载对应 MOD。"));
+        ShowStatus(worldOperationStatus ?? unavailable ?? "选择一项，备份当前世界后执行。");
+    }
+
+    private string SelectedWorldCommand() => worldAction == 0 ? LocationScopes[locationScope].Command : WorldActions[worldAction].Command;
+
+    private string GetCommandUnavailable(string command)
+    {
+        if (!Chainloader.PluginInfos.ContainsKey(WorldActions[worldAction].Plugin))
+            return "当前整合包未加载对应 MOD。";
+        if (worldAction != 3 && !Chainloader.PluginInfos.ContainsKey("upgrade_world"))
+            return "当前整合包未加载 Upgrade World。";
+        if (global::Console.instance == null || FindConsoleCommand(command) == null ||
+            (worldAction == 0 && FindConsoleCommand("locations_add") == null))
+            return "游戏尚未注册此快捷命令，请检查所需 MOD 是否已加载。";
+        return null;
+    }
+
+    private Terminal.ConsoleCommand FindConsoleCommand(string command)
+    {
+        int separator = command.IndexOf(' ');
+        string name = separator < 0 ? command : command.Substring(0, separator);
+        return terminalCommands?.GetValue(null) is IDictionary commands ? commands[name] as Terminal.ConsoleCommand : null;
     }
 
     private void StartWorldOperation()
@@ -180,10 +207,11 @@ public sealed partial class BackupPlugin
         }
 
         int action = worldAction;
-        string command = action == 0 ? LocationScopes[locationScope].Command : WorldActions[action].Command;
-        if (!Chainloader.PluginInfos.ContainsKey(WorldActions[action].Plugin) || global::Console.instance == null)
+        string command = SelectedWorldCommand();
+        string unavailable = GetCommandUnavailable(command);
+        if (unavailable != null)
         {
-            worldOperationStatus = "当前世界未加载所需 MOD 或命令。";
+            worldOperationStatus = unavailable;
             RefreshWorldTools();
             return;
         }
@@ -271,7 +299,11 @@ public sealed partial class BackupPlugin
         Game.Unpause();
         commandReportedError = false;
         traderRefreshStarted = false;
-        RunConsoleCommand(command);
+        if (!RunConsoleCommand(command))
+        {
+            worldOperationStatus = "已备份，但当前会话无法执行该命令。请查看游戏日志。";
+            yield break;
+        }
 
         var operations = new List<object>();
         if (!trader && operationsGetter.Invoke(null, null) is IList queue)
@@ -301,21 +333,29 @@ public sealed partial class BackupPlugin
         if (!CanMaintainWorld() || worldOperationRunning || sessionBackupRunning || global::Console.instance == null)
             return;
         commandOutput.Clear();
-        RunConsoleCommand("it status");
-        worldOperationStatus = "商人状态已查询。";
+        worldOperationStatus = RunConsoleCommand("it status") ? "商人状态已查询。" : "当前会话无法查询商人状态。";
         RefreshWorldTools();
     }
 
-    private void RunConsoleCommand(string command)
+    private bool RunConsoleCommand(string command)
     {
         var terminal = global::Console.instance;
-        bool enableDevCommands = !terminal.IsCheatsEnabled();
+        var entry = FindConsoleCommand(command);
+        // The MWL shortcut forwards to Upgrade World's cheat-gated locations_add command.
+        var operation = command.StartsWith("mwl_", StringComparison.Ordinal) ? FindConsoleCommand("locations_add") : entry;
+        if (!CanMaintainWorld() || terminal == null || entry == null || operation == null)
+            return false;
+
+        bool enableDevCommands = (entry.IsCheat || operation.IsCheat) && !terminal.IsCheatsEnabled();
         try
         {
             if (enableDevCommands)
                 terminal.TryRunCommand("devcommands");
+            if (!entry.IsValid(terminal) || (operation != entry && !operation.IsValid(terminal)))
+                return false;
             captureCommandOutput = true;
             terminal.TryRunCommand(command);
+            return true;
         }
         finally
         {
@@ -325,19 +365,30 @@ public sealed partial class BackupPlugin
         }
     }
 
-    private static void CaptureConsoleOutput(string __0)
+    private static void TrackCommandResult(string __0)
     {
         var plugin = instance;
         if (plugin == null || __0 == null || (!plugin.captureCommandOutput && !plugin.worldOperationRunning))
             return;
-        string line = Regex.Replace(__0, "</?(?:color|size|b|i)(?:=[^>]*)?>", "").Trim();
-        if (line.Length == 0)
-            return;
+
+        string line = StripConsoleMarkup(__0);
         if (line.StartsWith("World refresh ", StringComparison.Ordinal) && line.Contains(" started."))
             plugin.traderRefreshStarted = true;
         if (line.StartsWith("Error", StringComparison.OrdinalIgnoreCase) ||
             line.StartsWith("Operation failed", StringComparison.OrdinalIgnoreCase) || line.Contains(" FAILED"))
             plugin.commandReportedError = true;
+    }
+
+    private static string StripConsoleMarkup(string text) => Regex.Replace(text, "</?(?:color|size|b|i)(?:=[^>]*)?>", "").Trim();
+
+    private static void CaptureConsoleOutput(string __0)
+    {
+        var plugin = instance;
+        if (plugin == null || __0 == null || (!plugin.captureCommandOutput && !plugin.worldOperationRunning))
+            return;
+        string line = StripConsoleMarkup(__0);
+        if (line.Length == 0)
+            return;
         if (plugin.commandOutput.Count == 4)
             plugin.commandOutput.RemoveAt(0);
         plugin.commandOutput.Add(line.Length <= 145 ? line : line.Substring(0, 144) + "…");

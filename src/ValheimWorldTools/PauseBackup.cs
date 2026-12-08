@@ -29,27 +29,38 @@ public sealed partial class BackupPlugin
 
         automaticBackupMinutes = Config.Bind("备份", "自动备份间隔（分钟）", 0,
             "默认关闭。填 60 表示游玩时每小时备份一次，最多保留 3 份自动备份。");
-        var show = AccessTools.Method(typeof(Menu), nameof(Menu.Show));
-        if (show != null)
-            harmony.Patch(show, postfix: new HarmonyMethod(typeof(BackupPlugin), nameof(AddPauseBackupButton)));
+        var addButton = new HarmonyMethod(typeof(BackupPlugin), nameof(AddPauseBackupButton)) { priority = Priority.Last };
+        foreach (string name in new[] { "Start", nameof(Menu.Show) })
+        {
+            var target = AccessTools.Method(typeof(Menu), name);
+            if (target != null)
+                harmony.Patch(target, postfix: addButton);
+        }
         var updateNavigation = AccessTools.Method(typeof(Menu), "UpdateNavigation");
         if (updateNavigation != null)
-            harmony.Patch(updateNavigation, postfix: new HarmonyMethod(typeof(BackupPlugin), nameof(UpdatePauseNavigation)));
+            harmony.Patch(updateNavigation, postfix:
+                new HarmonyMethod(typeof(BackupPlugin), nameof(UpdatePauseNavigation)) { priority = Priority.Last });
     }
 
     private static void AddPauseBackupButton(Menu __instance)
     {
         var plugin = instance;
-        if (plugin == null || !SessionBackup.CanBackup() || __instance.saveButton == null)
+        var entries = __instance.menuEntriesParent ?? __instance.m_menuDialog?.Find("MenuEntries") as RectTransform;
+        if (plugin == null || entries == null)
             return;
 
         if (plugin.pauseMenu != __instance || plugin.pauseBackupButton == null)
         {
+            var template = entries.Find("Settings")?.GetComponent<Button>() ?? __instance.saveButton;
+            if (template == null)
+                return;
+
             plugin.RemovePauseBackupButton();
-            var save = __instance.saveButton;
-            var button = Instantiate(save, save.transform.parent, false);
+            var button = Instantiate(template, entries, false);
             button.name = "ValheimWorldTools_PauseButton";
-            button.transform.SetSiblingIndex(save.transform.GetSiblingIndex() + 1);
+            if (template.transform.parent == entries)
+                button.transform.SetSiblingIndex(template.transform.GetSiblingIndex() + 1);
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
             button.onClick = new Button.ButtonClickedEvent();
             button.onClick.AddListener(() =>
             {
@@ -60,6 +71,8 @@ public sealed partial class BackupPlugin
             });
             plugin.pauseMenu = __instance;
             plugin.pauseBackupButton = button;
+            button.gameObject.SetActive(true);
+            LayoutRebuilder.MarkLayoutForRebuild(entries);
         }
         plugin.RefreshPauseBackupButton();
     }
@@ -74,18 +87,20 @@ public sealed partial class BackupPlugin
     private void LinkPauseNavigation()
     {
         var button = pauseBackupButton;
-        if (button == null || !button.interactable)
+        if (button == null || !button.IsActive() || !button.interactable)
             return;
 
-        Button previous = pauseMenu.saveButton;
-        if (!previous.IsActive() || !previous.interactable)
+        var entries = button.transform.parent;
+        Button previous = null;
+        for (int i = button.transform.GetSiblingIndex() - 1; i >= 0; i--)
         {
-            var entries = pauseMenu.menuEntriesParent;
-            if (entries == null)
-                return;
-            previous = entries.Find("SkipIntro")?.GetComponent<Button>();
-            if (previous == null || !previous.IsActive() || !previous.interactable)
-                previous = entries.Find("Continue")?.GetComponent<Button>();
+            var candidate = entries.GetChild(i).GetComponent<Button>();
+            if (candidate != null && candidate.IsActive() && candidate.interactable &&
+                candidate.navigation.mode == Navigation.Mode.Explicit)
+            {
+                previous = candidate;
+                break;
+            }
         }
         if (previous == null)
             return;
@@ -151,6 +166,10 @@ public sealed partial class BackupPlugin
     {
         if (automaticBackupMinutes == null)
             return;
+        if (pauseBackupButton != null && pauseBackupButton.IsActive() &&
+            pauseBackupButton.interactable != (!sessionBackupRunning && SessionBackup.CanBackup()))
+            RefreshPauseBackupButton();
+
         double now = Time.realtimeSinceStartupAsDouble;
         if (pauseBackupResult != null && now >= pauseBackupResultUntil)
         {
@@ -227,13 +246,15 @@ public sealed partial class BackupPlugin
         if (button == null)
             return;
 
-        if (sessionBackupRunning)
+        bool available = !sessionBackupRunning && SessionBackup.CanBackup();
+        if (!available && button.interactable)
             UnlinkPauseNavigation();
-        button.interactable = !sessionBackupRunning;
+        button.interactable = available;
         if (button.interactable)
             LinkPauseNavigation();
 
-        string label = sessionBackupRunning ? "正在备份…" : CanMaintainWorld() ? "世界维护" : pauseBackupResult ?? "立即备份";
+        bool host = ZNet.instance != null && ZNet.instance.IsServer();
+        string label = sessionBackupRunning ? "正在备份…" : host ? "世界维护 · 快捷命令" : pauseBackupResult ?? "立即备份";
         if (button.GetComponentInChildren<TMP_Text>(true) is TMP_Text tmp)
             tmp.text = label;
         else if (button.GetComponentInChildren<Text>(true) is Text text)

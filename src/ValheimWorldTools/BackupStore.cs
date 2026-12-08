@@ -13,6 +13,8 @@ namespace ValheimWorldTools;
 
 internal sealed class SaveEntry
 {
+    private static readonly string SteamPrefix = Path.Combine("saves", "steam") + Path.DirectorySeparatorChar;
+
     internal SaveEntry(string id, string name, bool world, string source, string relativeFolder, DateTime timestamp)
     {
         Id = id;
@@ -29,6 +31,7 @@ internal sealed class SaveEntry
     internal string Kind => IsWorld ? "世界" : "角色";
     internal string Source { get; }
     internal string RelativeFolder { get; }
+    internal bool IsSteamCloud => RelativeFolder.StartsWith(SteamPrefix, StringComparison.OrdinalIgnoreCase);
     internal DateTime Timestamp { get; }
 }
 
@@ -149,9 +152,8 @@ internal static class BackupStore
         string extension = Path.GetExtension(fileName);
         bool hasSaveExtension = world ? Paths.Equals(extension, ".db") || Paths.Equals(extension, ".fwl") : Paths.Equals(extension, ".fch");
         string stem = hasSaveExtension ? Path.GetFileNameWithoutExtension(fileName) : fileName;
-        string steamPrefix = Path.Combine("saves", "steam") + Path.DirectorySeparatorChar;
         var candidates = live.Where(entry => entry.IsWorld == world &&
-            (cloud == null || entry.RelativeFolder.StartsWith(steamPrefix, StringComparison.OrdinalIgnoreCase) == cloud.Value));
+            (cloud == null || entry.IsSteamCloud == cloud.Value));
         var matches = candidates.Where(entry => Paths.Equals(entry.Name, fileName)).Take(2).ToArray();
         if (matches.Length == 0 && fileName != stem)
             matches = candidates.Where(entry => Paths.Equals(entry.Name, stem)).Take(2).ToArray();

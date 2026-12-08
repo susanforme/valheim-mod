@@ -26,6 +26,8 @@ internal static class ConfigManagerPatches
 
 	private static PropertyInfo _getDispNameGetter;
 
+	private static FieldInfo _pluginHeaderInfo;
+
 	private static float _nextInstallTry;
 
 	private static int _installTries;
@@ -75,6 +77,15 @@ internal static class ConfigManagerPatches
 			bool flag = Patch(harmony, AccessTools.Method(type, "get_DispName"), null, "DispNamePostfix");
 			Patch(harmony, AccessTools.Method(type, "get_Category"), null, "CategoryPostfix");
 			Patch(harmony, AccessTools.Method(type, "get_Description"), null, "DescriptionPostfix");
+			MethodInfo header = type3?.GetMethod("GetPluginHeaderName", BindingFlags.Instance | BindingFlags.NonPublic);
+			if (header != null && header.ReturnType == typeof(GUIContent) && header.GetParameters().Length > 0)
+			{
+				_pluginHeaderInfo = header.GetParameters()[0].ParameterType.GetField("Info", BindingFlags.Instance | BindingFlags.Public);
+				if (_pluginHeaderInfo?.FieldType == typeof(BepInPlugin))
+				{
+					Patch(harmony, header, null, nameof(PluginHeaderPostfix));
+				}
+			}
 			if (type2 != null)
 			{
 				bool flag2 = Patch(harmony, AccessTools.Method(type2, "DrawSettingValue"), "ContextPrefix", null, "ValueScopeFinalizer");
@@ -121,6 +132,22 @@ internal static class ConfigManagerPatches
 		{
 			ValheimCNPlugin.Warn("配置界面补丁跳过 " + target.Name + "：" + ex.Message);
 			return false;
+		}
+	}
+
+	private static void PluginHeaderPostfix(object __0, ref GUIContent __result)
+	{
+		if (__0 == null || string.IsNullOrEmpty(__result?.text) || !LocEngine.ConfigUiEnabled ||
+			_pluginHeaderInfo?.GetValue(__0) is not BepInPlugin info ||
+			!LocEngine.PluginNameOverrides.TryGetValue(info.GUID, out string name))
+		{
+			return;
+		}
+
+		string original = info.Name.TrimStart('!');
+		if (original.Length != 0 && __result.text.StartsWith(original + " ", StringComparison.Ordinal))
+		{
+			__result = new GUIContent(__result) { text = name + __result.text.Substring(original.Length) };
 		}
 	}
 
