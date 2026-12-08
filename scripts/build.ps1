@@ -614,7 +614,18 @@ function Build-Modpack {
                 Invoke-WebRequest 'https://raw.githubusercontent.com/jrsoftware/issrc/fa7ef7b755340281c0052f780239d94d4d26438b/Files/Languages/ChineseSimplified.isl' -OutFile $language
             }
             [IO.File]::WriteAllText((Join-Path $stage 'manage.ps1'), [IO.File]::ReadAllText($PSCommandPath), $utf8)
-            & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" "/DPayloadBytes=$([long]$size)" (Join-Path $repo 'installer.iss')
+            # Give the installer's single-threaded temporary extraction regular points to process window messages.
+            $partCount = 0
+            $buffer = [byte[]]::new(16MB)
+            $archive = [IO.File]::OpenRead($payloadZip)
+            try {
+                while (($read = $archive.Read($buffer, 0, $buffer.Length)) -gt 0) {
+                    $partCount++
+                    $part = [IO.File]::Create((Join-Path $stage "payload-$partCount.part"))
+                    try { $part.Write($buffer, 0, $read) } finally { $part.Dispose() }
+                }
+            } finally { $archive.Dispose() }
+            & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" "/DPayloadBytes=$([long]$size)" "/DPayloadParts=$partCount" (Join-Path $repo 'installer.iss')
             if ($LASTEXITCODE -ne 0) { throw "Inno Setup exited with code $LASTEXITCODE." }
             Copy-PackFile (Join-Path $stage 'Valheim-Modpack-Setup.exe') (Join-Path $output 'Valheim-Modpack-Setup.exe')
             Copy-PackFile $payloadZip (Join-Path $output 'Valheim-Modpack-Manual.zip')

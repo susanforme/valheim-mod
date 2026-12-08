@@ -36,12 +36,70 @@ Name: overwriteconfigs; Description: "备份后，用整合包配置覆盖已有
 [Files]
 Source: "{#StageDir}\manage.ps1"; Flags: dontcopy
 Source: "{#StageDir}\manage.ps1"; DestDir: "{app}\.valheim-modpack"; Flags: ignoreversion
-Source: "{#StageDir}\valheim-payload.zip"; Flags: dontcopy nocompression
+Source: "{#StageDir}\payload-*.part"; Flags: dontcopy nocompression
 Source: "{#StageDir}\manifest.json"; Flags: dontcopy
 
 [Code]
 var
-  Deployed, Completed: Boolean;
+  Deployed, Completed, InstallingPack, WindowReenabled: Boolean;
+  ReadPage: TOutputProgressWizardPage;
+
+function EnableWindow(Window: HWND; Enable: LongBool): LongBool;
+  external 'EnableWindow@user32.dll stdcall';
+
+procedure InitializeWizard;
+begin
+  ReadPage := CreateOutputProgressPage('正在读取整合包', '正在将安装文件读取到临时目录。');
+end;
+
+procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
+begin
+  if InstallingPack then
+    Cancel := False;
+end;
+
+procedure ReadPayload;
+var
+  I: Integer;
+  Work, Name: String;
+  Buffer: AnsiString;
+  Payload, Part: TFileStream;
+begin
+  Work := ExpandConstant('{tmp}\');
+  if not WizardSilent then begin
+    ReadPage.SetText('正在读取整合包…', '');
+    ReadPage.SetProgress(0, {#PayloadParts});
+    ReadPage.Show;
+  end;
+  try
+    Payload := TFileStream.Create(Work + 'valheim-payload.zip', fmCreate);
+    try
+      for I := 1 to {#PayloadParts} do begin
+        Name := 'payload-' + IntToStr(I) + '.part';
+        ExtractTemporaryFile(Name);
+        Part := TFileStream.Create(Work + Name, fmOpenRead);
+        try
+          SetLength(Buffer, Part.Size);
+          Part.ReadBuffer(Buffer, Length(Buffer));
+          Payload.WriteBuffer(Buffer, Length(Buffer));
+        finally
+          Part.Free;
+        end;
+        DeleteFile(Work + Name);
+        if not WizardSilent then begin
+          ReadPage.SetText('正在读取整合包…',
+            IntToStr(I) + ' / ' + IntToStr({#PayloadParts}) + ' 段');
+          ReadPage.SetProgress(I, {#PayloadParts});
+        end;
+      end;
+    finally
+      Payload.Free;
+    end;
+  finally
+    if not WizardSilent then
+      ReadPage.Hide;
+  end;
+end;
 
 procedure InstallProgress(const S: String; const Error, FirstLine: Boolean);
 var
@@ -49,6 +107,11 @@ var
   Caption: String;
   Percent: Integer;
 begin
+  // Inno disables its windows while waiting for ExecAndLogOutput, even though it pumps messages.
+  if not WindowReenabled then begin
+    EnableWindow(WizardForm.Handle, True);
+    WindowReenabled := True;
+  end;
   if Error or (Pos('VALHEIM_PROGRESS|', S) <> 1) then begin
     Log(S);
     Exit;
@@ -142,24 +205,30 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   StockMax, StockPosition: Integer;
+  CancelEnabled: Boolean;
 begin
   if CurStep = ssInstall then begin
     StockMax := WizardForm.ProgressGauge.Max;
     StockPosition := WizardForm.ProgressGauge.Position;
-    if not WizardSilent then begin
-      WizardForm.StatusLabel.Caption := '正在读取整合包…';
-      WizardForm.ProgressGauge.Max := 100;
-      WizardForm.ProgressGauge.Style := npbstMarquee;
-      WizardForm.Refresh;
-    end;
+    CancelEnabled := WizardForm.CancelButton.Enabled;
+    InstallingPack := True;
     try
       if not FileExists(ExpandConstant('{tmp}\manage.ps1')) then
         ExtractTemporaryFile('manage.ps1');
-      ExtractTemporaryFile('valheim-payload.zip');
       ExtractTemporaryFile('manifest.json');
+      ReadPayload;
+      if not WizardSilent then begin
+        WizardForm.CancelButton.Enabled := False;
+        WizardForm.StatusLabel.Caption := '正在准备安装…';
+        WizardForm.ProgressGauge.Max := 100;
+        WizardForm.ProgressGauge.Style := npbstMarquee;
+        WizardForm.Refresh;
+      end;
       Deployed := RunScript('Install', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}'));
     finally
+      InstallingPack := False;
       if not WizardSilent then begin
+        WizardForm.CancelButton.Enabled := CancelEnabled;
         WizardForm.ProgressGauge.Style := npbstNormal;
         WizardForm.ProgressGauge.Max := StockMax;
         WizardForm.ProgressGauge.Position := StockPosition;
