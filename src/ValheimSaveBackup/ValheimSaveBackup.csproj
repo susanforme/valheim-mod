@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Worker/**/*.cs" />
+    <ProjectReference Include="Worker/RestoreWorker.csproj"
+                      ReferenceOutputAssembly="false" Private="false"
+                      OutputItemType="RestoreWorkerOutput" />
+    <PackageReference Include="CoffeeNova.Valheim.ManagedReferences" Version="1.2214.6"
+                      GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+    <Reference Include="BepInEx;0Harmony;assembly_valheim;assembly_utils;UnityEngine;UnityEngine.CoreModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.TextRenderingModule;Unity.TextMeshPro">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="EmbedRestoreWorker" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveProjectReferences"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'@(RestoreWorkerOutput)' == ''" Text="The save restore worker did not produce a build output." />
+    <ItemGroup>
+      <EmbeddedResource Include="@(RestoreWorkerOutput)" LogicalName="ValheimSaveBackup.RestoreWorker.exe" />
+    </ItemGroup>
+  </Target>
+</Project>
