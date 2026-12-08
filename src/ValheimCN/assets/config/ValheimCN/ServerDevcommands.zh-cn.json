@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "server_devcommands",
     "targetName": "ServerDevcommands",
-    "targetVersion": "1.116",
+    "targetVersion": "1.120",
     "displayName": "Server Devcommands - 服务器管理命令",
-    "md5": "26afcc635a0558d8c873d1fdcdbd78de",
-    "size": 577536
+    "md5": "8052d68ed9c1430a7b0c963cfa303c2c",
+    "size": 605696
   },
   "objects": {
     "config_section": {
@@ -277,8 +277,8 @@
       "1. General::Disable debug mode keys": {
         "name": "禁用调试模式按键",
         "desc": {
-          "src": "Removes debug mode key bindings for killall, removedrops, fly and no cost.",
-          "zh": "移除 killall、removedrops、fly 与免材料的调试快捷键。"
+          "src": "Debug mode key bindings separated by , that won't work (killenemies, removedrops, fly, nocost).",
+          "zh": "指定要禁用的调试模式按键绑定，用逗号分隔（killenemies、removedrops、fly、nocost）。"
         }
       },
       "1. General::Disabled global keys": {
@@ -483,6 +483,20 @@
         "value": {
           "src": "x: {pos_x:F0}, z: {pos_z:F0}, y: {pos_y:F0}",
           "zh": ""
+        }
+      },
+      "1. General::Kill and remove exclusions": {
+        "name": "清除命令排除列表",
+        "desc": {
+          "src": "Creatures, spawners and item drops that killall, killenemies and removedrops skip. Prefab ids, components or biomes (comma separated).",
+          "zh": "killall、killenemies 和 removedrops 会跳过的生物、生成器和掉落物。可填写预制体 ID、组件或生物群系，用逗号分隔。"
+        }
+      },
+      "2. Console::Autocomplete equals": {
+        "name": "自动补全时添加等号",
+        "desc": {
+          "src": "Shows named parameters with = in the autocomplete when they take a value.",
+          "zh": "自动补全时，在需要填写值的命名参数后显示等号（=）。"
         }
       }
     }
@@ -3217,7 +3231,7 @@
     },
     "=X,Y,Z<color=yellow>free</color>  | If given, each axis is randomized separately.": {
       "src": "=X,Y,Z<color=yellow>free</color>  | If given, each axis is randomized separately.",
-      "zh": "",
+      "zh": "=X,Y,Z<color=yellow>free</color>  | 添加后，各轴分别取随机值。",
       "homes": [
         "method:ServerDevcommands.ParameterInfo.Scale"
       ]
@@ -3277,12 +3291,935 @@
     "Missing object": {
       "src": "Missing object",
       "zh": "缺少对象"
+    },
+    "Autocomplete equals": {
+      "src": "Autocomplete equals",
+      "zh": "自动补全时添加等号",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "console"
+    },
+    "Kill and remove exclusions": {
+      "src": "Kill and remove exclusions",
+      "zh": "清除命令排除列表",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "console"
+    },
+    "Disabled debug mode keys": {
+      "src": "Disabled debug mode keys",
+      "zh": "已禁用的调试模式按键",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "console"
+    },
+    "[name] [duration] [intensity] - Adds a status effect.": {
+      "src": "[name] [duration] [intensity] - Adds a status effect.",
+      "zh": "[name] [duration] [intensity] - 添加状态效果。",
+      "homes": [
+        "method:ServerDevcommands.AddStatusCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[name] [command] - Sets a command alias.": {
+      "src": "[name] [command] - Sets a command alias.",
+      "zh": "[name] [command] - 设置命令别名。",
+      "homes": [
+        "method:ServerDevcommands.AliasCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[keycode,modifier1,modifier2,...] [command] [parameters] - Binds a key (with modifier keys) to a command.": {
+      "src": "[keycode,modifier1,modifier2,...] [command] [parameters] - Binds a key (with modifier keys) to a command.",
+      "zh": "[keycode,modifier1,modifier2,...] [command] [parameters] - 将按键及其修饰键绑定到命令。",
+      "homes": [
+        "method:ServerDevcommands.BindCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[keycode] - Clears binds from a key.": {
+      "src": "[keycode] - Clears binds from a key.",
+      "zh": "[keycode] - 清除指定按键的绑定。",
+      "homes": [
+        "method:ServerDevcommands.BindCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[center/side] [message] - Broadcasts a message.": {
+      "src": "[center/side] [message] - Broadcasts a message.",
+      "zh": "[center/side] [message] - 广播一条消息。",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[player] [center/side] [message] - Sends a message to a player.": {
+      "src": "[player] [center/side] [message] - Sends a message to a player.",
+      "zh": "[player] [center/side] [message] - 向玩家发送消息。",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[radius=20] - Calms creatures within given meters.": {
+      "src": "[radius=20] - Calms creatures within given meters.",
+      "zh": "[radius=20] - 让指定范围内的生物平静下来。",
+      "homes": [
+        "method:ServerDevcommands.CalmCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[key] [value] - Toggles or sets config value.": {
+      "src": "[key] [value] - Toggles or sets config value.",
+      "zh": "[key] [value] - 切换或设置配置值。",
+      "homes": [
+        "method:ServerDevcommands.ConfigCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[target] [amount] - (Negative values heal the character).": {
+      "src": "[target] [amount] - (Negative values heal the character).",
+      "zh": "[target] [amount] - 对目标造成伤害。负数为治疗。",
+      "homes": [
+        "method:ServerDevcommands.DmgCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[value] - Prints or overrides the environment.": {
+      "src": "[value] - Prints or overrides the environment.",
+      "zh": "[value] - 显示或覆盖当前环境。",
+      "homes": [
+        "method:ServerDevcommands.EnvCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[value] -  Toggles or sets the HUD visibility.": {
+      "src": "[value] -  Toggles or sets the HUD visibility.",
+      "zh": "[value] -  切换或设置 HUD 的可见状态。",
+      "homes": [
+        "method:ServerDevcommands.HUDCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[level/repair/upgrade] [hand/worn/all] [amount or max level if not given] - Modifies items in the inventory.": {
+      "src": "[level/repair/upgrade] [hand/worn/all] [amount or max level if not given] - Modifies items in the inventory.",
+      "zh": "[level/repair/upgrade] [hand/worn/all] [amount or max level if not given] - 修改物品栏中的物品。",
+      "homes": [
+        "method:ServerDevcommands.InventoryCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[types] [x] [z] [radius=0] - Removes pins from the map. Needs the types (comma separated), the position or both.": {
+      "src": "[types] [x] [z] [radius=0] - Removes pins from the map. Needs the types (comma separated), the position or both.",
+      "zh": "[types] [x] [z] [radius=0] - 移除地图标记。需要指定类型（用逗号分隔）、位置，或两者。",
+      "homes": [
+        "method:ServerDevcommands.MappingCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[x] [z] [radius=0] - Reveals part of the map. Without parameters, reveals the whole map.": {
+      "src": "[x] [z] [radius=0] - Reveals part of the map. Without parameters, reveals the whole map.",
+      "zh": "[x] [z] [radius=0] - 揭开部分地图。不带参数时揭开整张地图。",
+      "homes": [
+        "method:ServerDevcommands.MappingCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[x] [z] [radius=0] - Hides part of the map. Without parameters, hides the whole map.": {
+      "src": "[x] [z] [radius=0] - Hides part of the map. Without parameters, hides the whole map.",
+      "zh": "[x] [z] [radius=0] - 重新隐藏部分地图。不带参数时隐藏整张地图。",
+      "homes": [
+        "method:ServerDevcommands.MappingCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[set] - Toggles or sets the nomap mode. Can be executed on the server.": {
+      "src": "[set] - Toggles or sets the nomap mode. Can be executed on the server.",
+      "zh": "[set] - 切换或设置无地图模式。可在服务器上执行。",
+      "homes": [
+        "method:ServerDevcommands.NoMapCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[operation] - Manage player permission overrides.": {
+      "src": "[operation] - Manage player permission overrides.",
+      "zh": "[operation] - 管理玩家或权限组的权限覆盖规则。",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "- Prints online players.": {
+      "src": "- Prints online players.",
+      "zh": "- 列出在线玩家。",
+      "homes": [
+        "method:ServerDevcommands.PlayerListCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[name/precision] [precision] - Prints the position of a player. If name is not given, prints the current position.": {
+      "src": "[name/precision] [precision] - Prints the position of a player. If name is not given, prints the current position.",
+      "zh": "[name/precision] [precision] - 显示玩家坐标。省略名称时显示当前坐标。",
+      "homes": [
+        "method:ServerDevcommands.PosCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[radius] - Pulls all items within the radius.": {
+      "src": "[radius] - Pulls all items within the radius.",
+      "zh": "[radius] - 拉取指定范围内的所有物品。",
+      "homes": [
+        "method:ServerDevcommands.PullCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[players] - Teleports players to you": {
+      "src": "[players] - Teleports players to you",
+      "zh": "[players] - 将指定玩家传送到你的位置。",
+      "homes": [
+        "method:ServerDevcommands.RecallCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "remove all item-drops in area": {
+      "src": "remove all item-drops in area",
+      "zh": "移除区域内的所有掉落物。",
+      "homes": [
+        "method:ServerDevcommands.RemoveDropsCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[radius=20] - Repair structures within given  meters.": {
+      "src": "[radius=20] - Repair structures within given  meters.",
+      "zh": "[radius=20] - 修复指定范围内的建筑。",
+      "homes": [
+        "method:ServerDevcommands.RepairCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "- Resets the nearest camp or dungeon within 20 meters.": {
+      "src": "- Resets the nearest camp or dungeon within 20 meters.",
+      "zh": "- 重置 20 米内最近的营地或地下城。",
+      "homes": [
+        "method:ServerDevcommands.ResetDungeonCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[mode] [width] [height] [refresh] - Prints or sets the resolution.": {
+      "src": "[mode] [width] [height] [refresh] - Prints or sets the resolution.",
+      "zh": "[mode] [width] [height] [refresh] - 显示或设置分辨率。",
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[id1,id2,...] [name] [arg1] [arg2] ... - Sends rpc.": {
+      "src": "[id1,id2,...] [name] [arg1] [arg2] ... - Sends rpc.",
+      "zh": "[id1,id2,...] [name] [arg1] [arg2] ... - 发送 RPC 调用。",
+      "homes": [
+        "method:ServerDevcommands.RPCCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[object/location] [component] [log] - Prints object or location ids having the component. For objects, component,field,value also matches the field value. The flag log writes the result to the client log file instead of the console.": {
+      "src": "[object/location] [component] [log] - Prints object or location ids having the component. For objects, component,field,value also matches the field value. The flag log writes the result to the client log file instead of the console.",
+      "zh": "[object/location] [component] [log] - 列出带有指定组件的对象或地点 ID。查找对象时，用 component,field,value 可匹配字段值。log 会把结果写入客户端日志。",
+      "homes": [
+        "method:ServerDevcommands.SearchComponentCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[field,value] [field,value] ... [log] - Prints items having the field values. The flag log writes the result to the client log file instead of the console.": {
+      "src": "[field,value] [field,value] ... [log] - Prints items having the field values. The flag log writes the result to the client log file instead of the console.",
+      "zh": "[field,value] [field,value] ... [log] - 列出字段值匹配的物品。log 会把结果写入客户端日志。",
+      "homes": [
+        "method:ServerDevcommands.SearchItemCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[term] [log] - Prints object ids containing the term. The term * prints all of them. The flag log writes the result to the client log file instead of the console.": {
+      "src": "[term] [log] - Prints object ids containing the term. The term * prints all of them. The flag log writes the result to the client log file instead of the console.",
+      "zh": "[term] [log] - 列出 ID 含指定词的对象。使用 * 可列出全部。log 会把结果写入客户端日志。",
+      "homes": [
+        "method:ServerDevcommands.SearchIdCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[command] - Executes the given command on the server.": {
+      "src": "[command] - Executes the given command on the server.",
+      "zh": "[command] - 在服务器上执行指定命令。",
+      "homes": [
+        "method:ServerDevcommands.ServerCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "- Closes the game.": {
+      "src": "- Closes the game.",
+      "zh": "- 关闭游戏。",
+      "homes": [
+        "method:ServerDevcommands.ShutdownCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[name] [x] [z] - start event.": {
+      "src": "[name] [x] [z] - start event.",
+      "zh": "[name] [x] [z] - 启动指定事件。",
+      "homes": [
+        "method:ServerDevcommands.StartEventCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[player1,player2,...] [x,z,y,rot/player] [fast=false] - Teleports the player to coordinates or another player.": {
+      "src": "[player1,player2,...] [x,z,y,rot/player] [fast=false] - Teleports the player to coordinates or another player.",
+      "zh": "[player1,player2,...] [x,z,y,rot/player] [fast=false] - 将玩家传送到指定坐标或另一名玩家处。",
+      "homes": [
+        "method:ServerDevcommands.TeleportCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[duration] - Milliseconds to wait before executing the next command.": {
+      "src": "[duration] - Milliseconds to wait before executing the next command.",
+      "zh": "[duration] - 等待指定毫秒数后执行下一条命令。",
+      "homes": [
+        "method:ServerDevcommands.WaitCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[angle] [intensity] - Prints or overrides the wind.": {
+      "src": "[angle] [intensity] - Prints or overrides the wind.",
+      "zh": "[angle] [intensity] - 显示或覆盖当前风向和风力。",
+      "homes": [
+        "method:ServerDevcommands.WindCommand..ctor"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "No valid prefabs found.": {
+      "src": "No valid prefabs found.",
+      "zh": "找不到有效的预制体。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: No valid prefabs found.": {
+      "src": "Error: No valid prefabs found.",
+      "zh": "错误：找不到有效的预制体。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Nothing is nearby.": {
+      "src": "Nothing is nearby.",
+      "zh": "附近没有可用的目标。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Nothing is nearby.": {
+      "src": "Error: Nothing is nearby.",
+      "zh": "错误：附近没有可用的目标。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Connected doesn't work for this object.": {
+      "src": "Connected doesn't work for this object.",
+      "zh": "此对象不支持按相连对象处理。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Connected doesn't work for this object.": {
+      "src": "Error: Connected doesn't work for this object.",
+      "zh": "错误：此对象不支持按相连对象处理。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "No last position": {
+      "src": "No last position",
+      "zh": "没有记录上一个位置",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: No last position": {
+      "src": "Error: No last position",
+      "zh": "错误：没有记录上一个位置",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Missing the level.": {
+      "src": "Missing the level.",
+      "zh": "缺少等级参数。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing the level.": {
+      "src": "Error: Missing the level.",
+      "zh": "错误：缺少等级参数。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Invalid operation. Use level, repair or upgrade.": {
+      "src": "Invalid operation. Use level, repair or upgrade.",
+      "zh": "操作无效。请使用 level、repair 或 upgrade。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Invalid operation. Use level, repair or upgrade.": {
+      "src": "Error: Invalid operation. Use level, repair or upgrade.",
+      "zh": "错误：操作无效。请使用 level、repair 或 upgrade。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Failed to create spawn point. Default spawn point not found in location prefabs.": {
+      "src": "Failed to create spawn point. Default spawn point not found in location prefabs.",
+      "zh": "创建出生点失败。地点预制体中找不到默认出生点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Failed to move spawn point. Default spawn point not found in location instances.": {
+      "src": "Failed to move spawn point. Default spawn point not found in location instances.",
+      "zh": "移动出生点失败。已生成的地点中找不到默认出生点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Unable to create permission entry.": {
+      "src": "Unable to create permission entry.",
+      "zh": "无法创建权限条目。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Unable to create permission entry.": {
+      "src": "Error: Unable to create permission entry.",
+      "zh": "错误：无法创建权限条目。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Missing operation. Use add_group, remove_group, clear_groups, add_command, ban_command, clear_command, add_feature, ban_feature, force_feature, clear_feature, clear_all.": {
+      "src": "Missing operation. Use add_group, remove_group, clear_groups, add_command, ban_command, clear_command, add_feature, ban_feature, force_feature, clear_feature, clear_all.",
+      "zh": "缺少操作。可用：add_group、remove_group、clear_groups、add_command、ban_command、clear_command、add_feature、ban_feature、force_feature、clear_feature、clear_all。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing operation. Use add_group, remove_group, clear_groups, add_command, ban_command, clear_command, add_feature, ban_feature, force_feature, clear_feature, clear_all.": {
+      "src": "Error: Missing operation. Use add_group, remove_group, clear_groups, add_command, ban_command, clear_command, add_feature, ban_feature, force_feature, clear_feature, clear_all.",
+      "zh": "错误：缺少操作。可用：add_group、remove_group、clear_groups、add_command、ban_command、clear_command、add_feature、ban_feature、force_feature、clear_feature、clear_all。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Missing target character id or name.": {
+      "src": "Missing target character id or name.",
+      "zh": "缺少目标角色的 ID 或名称。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing target character id or name.": {
+      "src": "Error: Missing target character id or name.",
+      "zh": "错误：缺少目标角色的 ID 或名称。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "The first argument must be \"object\" or \"location\".": {
+      "src": "The first argument must be \"object\" or \"location\".",
+      "zh": "第一个参数必须是 \"object\" 或 \"location\"。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: The first argument must be \"object\" or \"location\".": {
+      "src": "Error: The first argument must be \"object\" or \"location\".",
+      "zh": "错误：第一个参数必须是 \"object\" 或 \"location\"。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Join a world first.": {
+      "src": "Join a world first.",
+      "zh": "请先进入一个世界。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Join a world first.": {
+      "src": "Error: Join a world first.",
+      "zh": "错误：请先进入一个世界。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Use \"component,field,value\".": {
+      "src": "Use \"component,field,value\".",
+      "zh": "请使用 \"component,field,value\" 格式。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Use \"component,field,value\".": {
+      "src": "Error: Use \"component,field,value\".",
+      "zh": "错误：请使用 \"component,field,value\" 格式。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Too many parts in the component. Use \"component,field,value\".": {
+      "src": "Too many parts in the component. Use \"component,field,value\".",
+      "zh": "组件参数的字段太多。请使用 \"component,field,value\" 格式。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Too many parts in the component. Use \"component,field,value\".": {
+      "src": "Error: Too many parts in the component. Use \"component,field,value\".",
+      "zh": "错误：组件参数的字段太多。请使用 \"component,field,value\" 格式。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Locations support only the component name.": {
+      "src": "Locations support only the component name.",
+      "zh": "查找地点时只能指定组件名。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Locations support only the component name.": {
+      "src": "Error: Locations support only the component name.",
+      "zh": "错误：查找地点时只能指定组件名。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Write the result to the client log file instead of the console.": {
+      "src": "Write the result to the client log file instead of the console.",
+      "zh": "将结果写入客户端日志文件。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Locations are still loading. Try again in a moment.": {
+      "src": "Locations are still loading. Try again in a moment.",
+      "zh": "地点仍在加载，稍后再试。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Locations are still loading. Try again in a moment.": {
+      "src": "Error: Locations are still loading. Try again in a moment.",
+      "zh": "错误：地点仍在加载，稍后再试。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Unable to find the player.": {
+      "src": "Unable to find the player.",
+      "zh": "找不到玩家。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Unable to find the player.": {
+      "src": "Error: Unable to find the player.",
+      "zh": "错误：找不到玩家。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Too many arguments.": {
+      "src": "Too many arguments.",
+      "zh": "参数过多。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Too many arguments.": {
+      "src": "Error: Too many arguments.",
+      "zh": "错误：参数过多。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Output written to the client log file instead of the console.": {
+      "src": "Output written to the client log file instead of the console.",
+      "zh": "结果已写入客户端日志文件。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Missing section or feature name.": {
+      "src": "Missing section or feature name.",
+      "zh": "缺少分组名或功能名。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing section or feature name.": {
+      "src": "Error: Missing section or feature name.",
+      "zh": "错误：缺少分组名或功能名。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Missing command name.": {
+      "src": "Missing command name.",
+      "zh": "缺少命令名称。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing command name.": {
+      "src": "Error: Missing command name.",
+      "zh": "错误：缺少命令名称。",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions add_group <group> <character id or name>": {
+      "src": "Error: Usage: permissions add_group <group> <character id or name>",
+      "zh": "错误。用法：permissions add_group <group> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions remove_group <group> <character id or name>": {
+      "src": "Error: Usage: permissions remove_group <group> <character id or name>",
+      "zh": "错误。用法：permissions remove_group <group> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions clear_groups <character id or name>": {
+      "src": "Error: Usage: permissions clear_groups <character id or name>",
+      "zh": "错误。用法：permissions clear_groups <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions add_command <command> <character id or name>": {
+      "src": "Error: Usage: permissions add_command <command> <character id or name>",
+      "zh": "错误。用法：permissions add_command <command> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions ban_command <command> <character id or name>": {
+      "src": "Error: Usage: permissions ban_command <command> <character id or name>",
+      "zh": "错误。用法：permissions ban_command <command> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions clear_command <command> <character id or name>": {
+      "src": "Error: Usage: permissions clear_command <command> <character id or name>",
+      "zh": "错误。用法：permissions clear_command <command> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions add_feature <section> <feature> <character id or name>": {
+      "src": "Error: Usage: permissions add_feature <section> <feature> <character id or name>",
+      "zh": "错误。用法：permissions add_feature <section> <feature> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions ban_feature <section> <feature> <character id or name>": {
+      "src": "Error: Usage: permissions ban_feature <section> <feature> <character id or name>",
+      "zh": "错误。用法：permissions ban_feature <section> <feature> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions force_feature <section> <feature> <character id or name>": {
+      "src": "Error: Usage: permissions force_feature <section> <feature> <character id or name>",
+      "zh": "错误。用法：permissions force_feature <section> <feature> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions clear_feature <section> <feature> <character id or name>": {
+      "src": "Error: Usage: permissions clear_feature <section> <feature> <character id or name>",
+      "zh": "错误。用法：permissions clear_feature <section> <feature> <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Usage: permissions clear_all <character id or name>": {
+      "src": "Error: Usage: permissions clear_all <character id or name>",
+      "zh": "错误。用法：permissions clear_all <character id or name>",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
     }
   },
   "patterns": [
     {
       "template": "Calmed {0} creatures.",
-      "replacement": "",
+      "replacement": "已让 {0} 只生物平静下来。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3294,7 +4231,7 @@
     },
     {
       "template": "Devcommands: {0}",
-      "replacement": "",
+      "replacement": "开发者命令：{0}",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3319,7 +4256,7 @@
     },
     {
       "template": "Environment: {0}.",
-      "replacement": "",
+      "replacement": "当前环境：{0}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3331,7 +4268,7 @@
     },
     {
       "template": "Setting debug environment: {0}",
-      "replacement": "",
+      "replacement": "正在设置调试环境：{0}",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3343,7 +4280,7 @@
     },
     {
       "template": "Found {0} of {1}. Showing {2} closest:",
-      "replacement": "",
+      "replacement": "找到 {0} 个 {1}。显示最近的 {2} 个：",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3357,7 +4294,7 @@
     },
     {
       "template": "Teleported to (X,Z,Y): {0}, {1}, {2}.",
-      "replacement": "",
+      "replacement": "已传送到坐标 (X,Z,Y)：{0}, {1}, {2}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3371,7 +4308,7 @@
     },
     {
       "template": "{0} items repaired.",
-      "replacement": "",
+      "replacement": "已修复 {0} 件物品。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3383,7 +4320,7 @@
     },
     {
       "template": "{0} items filled.",
-      "replacement": "",
+      "replacement": "已补满 {0} 件物品。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3395,7 +4332,7 @@
     },
     {
       "template": "{0} items cleared.",
-      "replacement": "",
+      "replacement": "已清除 {0} 件物品。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3407,7 +4344,7 @@
     },
     {
       "template": "{0} items upgraded.",
-      "replacement": "",
+      "replacement": "已升级 {0} 件物品。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3419,7 +4356,7 @@
     },
     {
       "template": "{0} spots explored.",
-      "replacement": "",
+      "replacement": "已探索 {0} 处地点。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3431,7 +4368,7 @@
     },
     {
       "template": "{0} pins removed.",
-      "replacement": "",
+      "replacement": "已移除 {0} 个地图标记。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3443,7 +4380,7 @@
     },
     {
       "template": "Spawn created at {0}",
-      "replacement": "",
+      "replacement": "已在 {0} 创建出生点",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3455,7 +4392,7 @@
     },
     {
       "template": "Spawn moved to {0}",
-      "replacement": "",
+      "replacement": "已将出生点移动到 {0}",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3467,7 +4404,7 @@
     },
     {
       "template": "Map disabled for the {0}.",
-      "replacement": "",
+      "replacement": "已对 {0} 禁用地图。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3479,7 +4416,7 @@
     },
     {
       "template": "Permissions updated for {0} ({1}).",
-      "replacement": "",
+      "replacement": "已更新 {0}（{1}）的权限。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3492,7 +4429,7 @@
     },
     {
       "template": "Player position (X,Z,Y): ({0}, {1}, {2})",
-      "replacement": "",
+      "replacement": "玩家坐标 (X,Z,Y)：({0}, {1}, {2})",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3506,7 +4443,7 @@
     },
     {
       "template": "Pulled items within {0:F0} meters.",
-      "replacement": "",
+      "replacement": "已拉取 {0:F0} 米内的物品。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3530,7 +4467,7 @@
     },
     {
       "template": "Repaired {0} structures.",
-      "replacement": "",
+      "replacement": "已修复 {0} 个建筑。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3542,7 +4479,7 @@
     },
     {
       "template": "Reset dungeon {0} at {1} with m_originalPosition {2}.",
-      "replacement": "",
+      "replacement": "已重置 {1} 处的地下城 {0}，原始位置参数 m_originalPosition 为 {2}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3556,7 +4493,7 @@
     },
     {
       "template": "Resolution is {0}x{1} ({2}x{3}) with {4} hz and {5} mode.",
-      "replacement": "",
+      "replacement": "当前分辨率为 {0}×{1}（{2}×{3}），刷新率 {4} Hz，模式 {5}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3573,7 +4510,7 @@
     },
     {
       "template": "Resolution set to {0}x{1} with max hz and {2} mode.",
-      "replacement": "",
+      "replacement": "已将分辨率设为 {0}×{1}，使用最高刷新率和模式 {2}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3599,7 +4536,7 @@
     },
     {
       "template": "Random event not found:{0}",
-      "replacement": "",
+      "replacement": "找不到随机事件：{0}",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3611,7 +4548,7 @@
     },
     {
       "template": "Wind: {0}.",
-      "replacement": "",
+      "replacement": "当前风力：{0}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3623,7 +4560,7 @@
     },
     {
       "template": "Sending command: {0}",
-      "replacement": "",
+      "replacement": "正在发送命令：{0}",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3672,7 +4609,7 @@
     },
     {
       "template": "Automatic item pick up: {0}.",
-      "replacement": "",
+      "replacement": "自动拾取物品：{0}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -3713,7 +4650,7 @@
     },
     {
       "template": "Resolution set to {0}x{1} with {2} hz and {3} mode.",
-      "replacement": "",
+      "replacement": "已将分辨率设为 {0}×{1}，刷新率 {2} Hz，模式 {3}。",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -3722,11 +4659,220 @@
     },
     {
       "template": "distance: {0:F0}",
-      "replacement": "",
+      "replacement": "距离：{0:F0}",
       "scope": "local",
       "evidence": "scan",
       "homes": [
         "method:ServerDevcommands.Minimap_ShowPos.GetText"
+      ]
+    },
+    {
+      "template": "Error: Target '{0}' matched multiple online players.",
+      "replacement": "错误：目标“{0}”匹配到多名在线玩家。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Unable to resolve character id for player '{0}'.",
+      "replacement": "错误：无法获取玩家“{0}”的角色 ID。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Unable to find player or group by id/name '{0}'.",
+      "replacement": "错误：找不到 ID 或名称为“{0}”的玩家或权限组。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Target '{0}' is ambiguous. Use a unique character id.",
+      "replacement": "错误：目标“{0}”不明确。请使用唯一的角色 ID。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Target '{0}' is both a player and a group.",
+      "replacement": "错误：“{0}”同时匹配玩家和权限组。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Unknown operation '{0}'.",
+      "replacement": "错误：未知操作“{0}”。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Permissions updated for group {0}.",
+      "replacement": "已更新权限组“{0}”的权限。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.PrintResult"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "No permission changes for group {0}.",
+      "replacement": "权限组“{0}”的权限没有变化。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.PrintResult"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Permissions updated for {0}.",
+      "replacement": "已更新 {0} 的权限。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.PrintResult"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "No permission changes for {0}.",
+      "replacement": "{0} 的权限没有变化。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.PrintResult"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Not saved: {0} has a mistake, see the server log.",
+      "replacement": "未保存：{0} 有错误，请查看服务器日志。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.PrintResult"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "No results for {0}.",
+      "replacement": "“{0}”没有匹配结果。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.SearchOutput.Print"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "\n{0} more results hidden. Add \"log\" argument to write all results to the client log file.",
+      "replacement": "\n还有 {0} 条结果未显示。添加 log 参数可将全部结果写入客户端日志文件。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.SearchOutput.Print"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Unauthorized to use command '{0}'.",
+      "replacement": "你没有权限使用命令“{0}”。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.TryRunCommand.RunCommand"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Unknown command '{0}'. Type 'help' to see a list of valid commands",
+      "replacement": "未知命令“{0}”。输入 help 可查看有效命令列表。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.TryRunCommand.RunCommand"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Unknown component \"{0}\".",
+      "replacement": "错误：未知组件“{0}”。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Component {0} has no field \"{1}\".",
+      "replacement": "错误：组件 {0} 没有字段“{1}”。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Invalid search term \"{0}\". Use \"field,value\".",
+      "replacement": "错误：搜索条件“{0}”无效。请使用 \"field,value\" 格式。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Error: Unknown item field \"{0}\".",
+      "replacement": "错误：未知物品字段“{0}”。",
+      "scope": "local",
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
       ]
     }
   ],

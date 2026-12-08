@@ -45,7 +45,7 @@ internal sealed class CNPanel : MonoBehaviour
 
 	private const float PublishBtnW = 118f;
 
-	private const string PublishUrl = "https://thunderstore.io/c/valheim/p/Catnip_1/ValheimCN/";
+	private const string PublishUrl = "https://github.com/susanforme/valheim-mod/releases/tag/ValheimCN-v" + ValheimCNPlugin.VERSION;
 
 	internal static bool Opened;
 
@@ -289,8 +289,8 @@ internal sealed class CNPanel : MonoBehaviour
 	{
 		try
 		{
-			Application.OpenURL("https://thunderstore.io/c/valheim/p/Catnip_1/ValheimCN/");
-			ValheimCNPlugin.Log("打开发布页：https://thunderstore.io/c/valheim/p/Catnip_1/ValheimCN/");
+			Application.OpenURL(PublishUrl);
+			ValheimCNPlugin.Log("打开发布页：" + PublishUrl);
 			if (_title != null)
 			{
 				_title.text = "已在浏览器打开发布页";
@@ -302,7 +302,7 @@ internal sealed class CNPanel : MonoBehaviour
 			ValheimCNPlugin.Log("[ValheimCN] 打开发布页失败：" + ex.Message);
 			if (_title != null)
 			{
-				_title.text = "打开发布页失败，请手动访问 thunderstore.io";
+				_title.text = "打开发布页失败，请手动访问 GitHub Releases";
 				_restoreTitleAt = Time.realtimeSinceStartup + 4f;
 			}
 		}

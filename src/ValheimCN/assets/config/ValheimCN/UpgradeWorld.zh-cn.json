@@ -1,0 +1,1905 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "upgrade_world",
+    "targetName": "Upgrade World",
+    "targetVersion": "1.90",
+    "displayName": "Upgrade World - 世界升级",
+    "md5": "57ab2da4488b9dc65e15cbadbb0c932b",
+    "size": 243200
+  },
+  "objects": {
+    "config_section": {
+      "1. General": "1. 通用",
+      "3. Change time/day": "3. 更改时间与天数"
+    },
+    "config": {
+      "1. General::Verbose output": {
+        "name": "详细输出",
+        "desc": {
+          "src": "If true, the details of each change are printed to the console, which gives a better understanding of how the mod operates. However this can spoil things of your world.",
+          "zh": "开启后，会在控制台打印每次改动的细节，方便了解 MOD 的处理过程。这可能提前透露世界中的内容。"
+        }
+      },
+      "1. General::Verbose locations": {
+        "name": "地点生成详情",
+        "desc": {
+          "src": "If true, the reasons why a location could not be placed are printed to the console, for example wrong biome or altitude. This can be useful for debugging location generation.",
+          "zh": "开启后，会在控制台打印地点无法放置的原因，例如生物群系或海拔不符，便于排查地点生成问题。"
+        }
+      },
+      "1. General::Automatic start": {
+        "name": "自动开始",
+        "desc": {
+          "src": "If true, operations start automatically without having to use the start command.",
+          "zh": "开启后，操作自动开始，无需运行 start 命令。"
+        }
+      },
+      "1. General::World radius": {
+        "name": "世界半径",
+        "desc": {
+          "src": "Max radius for operations.",
+          "zh": "操作允许的最大半径。"
+        }
+      },
+      "1. General::World edge": {
+        "name": "世界边缘宽度",
+        "desc": {
+          "src": "Size of world edge.",
+          "zh": "设置世界边缘区域的宽度。"
+        }
+      },
+      "1. General::Safe zone items": {
+        "name": "安全区物件",
+        "desc": {
+          "src": "List of player placed objects that prevent zones being modified.",
+          "zh": "使所在区域免于修改的玩家放置物件列表。"
+        }
+      },
+      "1. General::Safe zone objects": {
+        "name": "安全区对象",
+        "desc": {
+          "src": "List of object ids that prevent zones being modified.",
+          "zh": "使所在区域免于修改的对象 ID 列表。"
+        }
+      },
+      "1. General::Safe zones": {
+        "name": "安全区大小",
+        "desc": {
+          "src": "0 = disable, 1 = only the zone, 2 = 3x3 zones, 3 = 5x5 zones, etc.",
+          "zh": "0 表示关闭，1 表示仅保护当前区域，2 表示保护 3×3 个区域，3 表示保护 5×5 个区域，依此类推。"
+        }
+      },
+      "1. General::Root users": {
+        "name": "命令执行权限",
+        "desc": {
+          "src": "SteamIDs that can execute commands on servers (-1 for the dedicated server). If not set, then all admins can execute commands.",
+          "zh": "允许在服务器上执行命令的 SteamID（专用服务器本身用 -1 表示）。留空时，所有管理员均可执行这些命令。"
+        }
+      },
+      "1. General::Disable automatic genloc": {
+        "name": "禁用自动 genloc",
+        "desc": {
+          "src": "If enabled, new content updates won't automatically redistribute locations.",
+          "zh": "开启后，内容更新将不会自动重新分布地点。"
+        }
+      },
+      "3. Change time/day::Time based data names": {
+        "name": "时间相关数据字段",
+        "desc": {
+          "src": "Names of the data values that should be updated with the new time. Changing these is NOT recommended.",
+          "zh": "设置世界时间时，需要同步调整的数据字段名。不建议修改。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "biomes_count - [precision] [...args] - Counts biomes by sampling points with a given precision (meters).": {
+      "src": "biomes_count - [precision] [...args] - Counts biomes by sampling points with a given precision (meters).",
+      "zh": "biomes_count - [precision] [...args] - 按给定间隔（米）采样并统计生物群系。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[precision] [...args] - Counts biomes by sampling points with a given precision (meters).</color>": {
+      "src": "<color=white>[precision] [...args] - Counts biomes by sampling points with a given precision (meters).</color>",
+      "zh": "<color=white>[precision] [...args] - 按给定间隔（米）采样并统计生物群系。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "chests_reset - [chest_name] [looted] [...item_ids] [...args] - Rerolls items at given chests, if they only have given items (all chests if no items specified).": {
+      "src": "chests_reset - [chest_name] [looted] [...item_ids] [...args] - Rerolls items at given chests, if they only have given items (all chests if no items specified).",
+      "zh": "chests_reset - [chest_name] [looted] [...item_ids] [...args] - 重新随机生成指定箱子的内容，仅处理只含给定物品的箱子。未指定物品时处理所有符合条件的箱子。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[chest_name] [looted] [...item_ids] [...args] - Rerolls items at given chests, if they only have given items (all chests if no items specified).</color>": {
+      "src": "<color=white>[chest_name] [looted] [...item_ids] [...args] - Rerolls items at given chests, if they only have given items (all chests if no items specified).</color>",
+      "zh": "<color=white>[chest_name] [looted] [...item_ids] [...args] - 重新随机生成指定箱子的内容，仅处理只含给定物品的箱子。未指定物品时处理所有符合条件的箱子。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "chests_search - [id1,id2,...] [...args] - Searchs contents of chests and stands.": {
+      "src": "chests_search - [id1,id2,...] [...args] - Searchs contents of chests and stands.",
+      "zh": "chests_search - [id1,id2,...] [...args] - 搜索箱子和展示架中的物品。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Searchs contents of chests and stands.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Searchs contents of chests and stands.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 搜索箱子和展示架中的物品。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_chests - [...args] - Removes missing objects from chests.": {
+      "src": "clean_chests - [...args] - Removes missing objects from chests.",
+      "zh": "clean_chests - [...args] - 移除箱子中已不存在的物品。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes missing objects from chests.</color>": {
+      "src": "<color=white>[...args] - Removes missing objects from chests.</color>",
+      "zh": "<color=white>[...args] - 移除箱子中已不存在的物品。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_dungeons - [...args] - Optimizes old dungeons.": {
+      "src": "clean_dungeons - [...args] - Optimizes old dungeons.",
+      "zh": "clean_dungeons - [...args] - 优化旧地牢。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Optimizes old dungeons.</color>": {
+      "src": "<color=white>[...args] - Optimizes old dungeons.</color>",
+      "zh": "<color=white>[...args] - 优化旧地牢。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_duplicates - [...args] - Removes duplicated objects.": {
+      "src": "clean_duplicates - [...args] - Removes duplicated objects.",
+      "zh": "clean_duplicates - [...args] - 移除重复对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes duplicated objects.</color>": {
+      "src": "<color=white>[...args] - Removes duplicated objects.</color>",
+      "zh": "<color=white>[...args] - 移除重复对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_health - [...args] - Removes excess health data from creatures and structures.": {
+      "src": "clean_health - [...args] - Removes excess health data from creatures and structures.",
+      "zh": "clean_health - [...args] - 移除生物和建筑结构上多余的生命值数据。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes excess health data from creatures and structures.</color>": {
+      "src": "<color=white>[...args] - Removes excess health data from creatures and structures.</color>",
+      "zh": "<color=white>[...args] - 移除生物和建筑结构上多余的生命值数据。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_locations - [...args] - Removes missing locations.": {
+      "src": "clean_locations - [...args] - Removes missing locations.",
+      "zh": "clean_locations - [...args] - 移除已不存在的地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes missing locations.</color>": {
+      "src": "<color=white>[...args] - Removes missing locations.</color>",
+      "zh": "<color=white>[...args] - 移除已不存在的地点。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_objects - [...args] - Removes missing objects.": {
+      "src": "clean_objects - [...args] - Removes missing objects.",
+      "zh": "clean_objects - [...args] - 移除已不存在的对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes missing objects.</color>": {
+      "src": "<color=white>[...args] - Removes missing objects.</color>",
+      "zh": "<color=white>[...args] - 移除已不存在的对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_spawns - [...args] - Removes timtestamps from the spawn system.": {
+      "src": "clean_spawns - [...args] - Removes timtestamps from the spawn system.",
+      "zh": "clean_spawns - [...args] - 清除生成系统中的时间戳。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes timtestamps from the spawn system.</color>": {
+      "src": "<color=white>[...args] - Removes timtestamps from the spawn system.</color>",
+      "zh": "<color=white>[...args] - 清除生成系统中的时间戳。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "clean_stands - [...args] - Removes missing objects from armor and item stands.": {
+      "src": "clean_stands - [...args] - Removes missing objects from armor and item stands.",
+      "zh": "clean_stands - [...args] - 移除盔甲展示架和物品架中已不存在的物品。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes missing objects from armor and item stands.</color>": {
+      "src": "<color=white>[...args] - Removes missing objects from armor and item stands.</color>",
+      "zh": "<color=white>[...args] - 移除盔甲展示架和物品架中已不存在的物品。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "events_list - [id1,id2,...] [...args] - Lists persistent events showing their position and biome.": {
+      "src": "events_list - [id1,id2,...] [...args] - Lists persistent events showing their position and biome.",
+      "zh": "events_list - [id1,id2,...] [...args] - 列出持久事件及其位置和生物群系。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Lists persistent events showing their position and biome.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Lists persistent events showing their position and biome.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 列出持久事件及其位置和生物群系。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "events_remove - [id1,id2,...] [...args] - Removes persistent events with their objects. Events are selected by their center position.": {
+      "src": "events_remove - [id1,id2,...] [...args] - Removes persistent events with their objects. Events are selected by their center position.",
+      "zh": "events_remove - [id1,id2,...] [...args] - 移除持久事件及其关联对象。按事件中心位置筛选。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Removes persistent events with their objects. Events are selected by their center position.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Removes persistent events with their objects. Events are selected by their center position.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 移除持久事件及其关联对象。按事件中心位置筛选。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "location_register - [id] [x,z,y=player position] - Registers a location without placing it.": {
+      "src": "location_register - [id] [x,z,y=player position] - Registers a location without placing it.",
+      "zh": "location_register - [id] [x,z,y=player position] - 登记地点但暂不放置。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id] [x,z,y=player position] - Registers a location without placing it.</color>": {
+      "src": "<color=white>[id] [x,z,y=player position] - Registers a location without placing it.</color>",
+      "zh": "<color=white>[id] [x,z,y=player position] - 登记地点但暂不放置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_add - [id1,id2,...] [...args] - Adds missing locations to generated areas.": {
+      "src": "locations_add - [id1,id2,...] [...args] - Adds missing locations to generated areas.",
+      "zh": "locations_add - [id1,id2,...] [...args] - 在已生成的区域补充缺失地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Adds missing locations to generated areas.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Adds missing locations to generated areas.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 在已生成的区域补充缺失地点。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_count - [id1,id2,...] [...args] - Counts locations and returns totals for each location type.": {
+      "src": "locations_count - [id1,id2,...] [...args] - Counts locations and returns totals for each location type.",
+      "zh": "locations_count - [id1,id2,...] [...args] - 统计地点，并按地点类型列出总数。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Counts locations and returns totals for each location type.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Counts locations and returns totals for each location type.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 统计地点，并按地点类型列出总数。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_fix - - Fixes missing location registrations.": {
+      "src": "locations_fix - - Fixes missing location registrations.",
+      "zh": "locations_fix - - 修复缺失的地点登记。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>- Fixes missing location registrations.</color>": {
+      "src": "<color=white>- Fixes missing location registrations.</color>",
+      "zh": "<color=white>- 修复缺失的地点登记。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_list - [id1,id2,...] [...args] - Lists locations showing their position and biome.": {
+      "src": "locations_list - [id1,id2,...] [...args] - Lists locations showing their position and biome.",
+      "zh": "locations_list - [id1,id2,...] [...args] - 列出地点及其位置和生物群系。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Lists locations showing their position and biome.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Lists locations showing their position and biome.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 列出地点及其位置和生物群系。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_remove - [id1,id2,...] [...args] -  Removes locations and prevents new ones from appearing (until a command like 'genloc' or 'locations_add' is used).": {
+      "src": "locations_remove - [id1,id2,...] [...args] -  Removes locations and prevents new ones from appearing (until a command like 'genloc' or 'locations_add' is used).",
+      "zh": "locations_remove - [id1,id2,...] [...args] - 移除地点，并阻止生成新地点，直到运行 genloc 或 locations_add 等命令。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] -  Removes locations and prevents new ones from appearing (until a command like 'genloc' or 'locations_add' is used).</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] -  Removes locations and prevents new ones from appearing (until a command like 'genloc' or 'locations_add' is used).</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 移除地点，并阻止生成新地点，直到运行 genloc 或 locations_add 等命令。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_reset - [id1,id2,...] [...args] - Resets locations by removing them and then placing them at the same position. Dungeons which have a random rotation will also get a new layout.": {
+      "src": "locations_reset - [id1,id2,...] [...args] - Resets locations by removing them and then placing them at the same position. Dungeons which have a random rotation will also get a new layout.",
+      "zh": "locations_reset - [id1,id2,...] [...args] - 移除地点后在原处重新放置。带随机旋转的地牢也会重新布局。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Resets locations by removing them and then placing them at the same position. Dungeons which have a random rotation will also get a new layout.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Resets locations by removing them and then placing them at the same position. Dungeons which have a random rotation will also get a new layout.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 移除地点后在原处重新放置。带随机旋转的地牢也会重新布局。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_restore - [id1,id2,...] [...args] - Moves locations to the places they would have in a fresh world.": {
+      "src": "locations_restore - [id1,id2,...] [...args] - Moves locations to the places they would have in a fresh world.",
+      "zh": "locations_restore - [id1,id2,...] [...args] - 将地点移回全新世界中应有的位置。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Moves locations to the places they would have in a fresh world.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Moves locations to the places they would have in a fresh world.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 将地点移回全新世界中应有的位置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "locations_swap - [new id,id1,id2,...] [...args] - Swaps locations to a different one.": {
+      "src": "locations_swap - [new id,id1,id2,...] [...args] - Swaps locations to a different one.",
+      "zh": "locations_swap - [new id,id1,id2,...] [...args] - 将地点替换为另一种地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[new id,id1,id2,...] [...args] - Swaps locations to a different one.</color>": {
+      "src": "<color=white>[new id,id1,id2,...] [...args] - Swaps locations to a different one.</color>",
+      "zh": "<color=white>[new id,id1,id2,...] [...args] - 将地点替换为另一种地点。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "location_unregister - [x,z,y=player position] - Removes location registration.": {
+      "src": "location_unregister - [x,z,y=player position] - Removes location registration.",
+      "zh": "location_unregister - [x,z,y=player position] - 移除地点登记。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[x,z,y=player position] - Removes location registration.</color>": {
+      "src": "<color=white>[x,z,y=player position] - Removes location registration.</color>",
+      "zh": "<color=white>[x,z,y=player position] - 移除地点登记。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "objects_count - [id1,id2,...] [...args] - Counts objects.": {
+      "src": "objects_count - [id1,id2,...] [...args] - Counts objects.",
+      "zh": "objects_count - [id1,id2,...] [...args] - 统计对象数量。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Counts objects.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Counts objects.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 统计对象数量。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "objects_edit - [id1,id2,...] [...args] - Edits objects.": {
+      "src": "objects_edit - [id1,id2,...] [...args] - Edits objects.",
+      "zh": "objects_edit - [id1,id2,...] [...args] - 编辑对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Edits objects.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Edits objects.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 编辑对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "objects_list - [id1,id2,...] [...args] - Lists objects showing their position and biome.": {
+      "src": "objects_list - [id1,id2,...] [...args] - Lists objects showing their position and biome.",
+      "zh": "objects_list - [id1,id2,...] [...args] - 列出对象及其位置和生物群系。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Lists objects showing their position and biome.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Lists objects showing their position and biome.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 列出对象及其位置和生物群系。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "objects_refresh - [id1,id2,...] [...args] - Refreshes / respawn objects.": {
+      "src": "objects_refresh - [id1,id2,...] [...args] - Refreshes / respawn objects.",
+      "zh": "objects_refresh - [id1,id2,...] [...args] - 刷新或重新生成对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Refreshes / respawn objects.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Refreshes / respawn objects.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 刷新或重新生成对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "objects_remove - [id1,id2,...] [...args] - Removes objects.": {
+      "src": "objects_remove - [id1,id2,...] [...args] - Removes objects.",
+      "zh": "objects_remove - [id1,id2,...] [...args] - 移除对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Removes objects.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Removes objects.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 移除对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "objects_swap - [new id,id1,id2,...] [...args] - Swaps objects to a different one.": {
+      "src": "objects_swap - [new id,id1,id2,...] [...args] - Swaps objects to a different one.",
+      "zh": "objects_swap - [new id,id1,id2,...] [...args] - 将对象替换为另一种对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[new id,id1,id2,...] [...args] - Swaps objects to a different one.</color>": {
+      "src": "<color=white>[new id,id1,id2,...] [...args] - Swaps objects to a different one.</color>",
+      "zh": "<color=white>[new id,id1,id2,...] [...args] - 将对象替换为另一种对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "prune_savesystem - [...args] - Removes objects and persistent events from non-generated zones (fix for old save system issues).": {
+      "src": "prune_savesystem - [...args] - Removes objects and persistent events from non-generated zones (fix for old save system issues).",
+      "zh": "prune_savesystem - [...args] - 移除未生成区域中的对象和持久事件，修复旧存档系统的问题。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes objects and persistent events from non-generated zones (fix for old save system issues).</color>": {
+      "src": "<color=white>[...args] - Removes objects and persistent events from non-generated zones (fix for old save system issues).</color>",
+      "zh": "<color=white>[...args] - 移除未生成区域中的对象和持久事件，修复旧存档系统的问题。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "save_disable - - Disables saving.": {
+      "src": "save_disable - - Disables saving.",
+      "zh": "save_disable - - 关闭保存。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>- Disables saving.</color>": {
+      "src": "<color=white>- Disables saving.</color>",
+      "zh": "<color=white>- 关闭保存。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "save_enable - - Enables saving.": {
+      "src": "save_enable - - Enables saving.",
+      "zh": "save_enable - - 启用保存。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>- Enables saving.</color>": {
+      "src": "<color=white>- Enables saving.</color>",
+      "zh": "<color=white>- 启用保存。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "start - - Starts execution of operations.": {
+      "src": "start - - Starts execution of operations.",
+      "zh": "start - - 开始执行操作。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>- Starts execution of operations.</color>": {
+      "src": "<color=white>- Starts execution of operations.</color>",
+      "zh": "<color=white>- 开始执行操作。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "stop - - Stops execution of operations.": {
+      "src": "stop - - Stops execution of operations.",
+      "zh": "stop - - 停止执行操作。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>- Stops execution of operations.</color>": {
+      "src": "<color=white>- Stops execution of operations.</color>",
+      "zh": "<color=white>- 停止执行操作。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "uw_check - - Prints list of queued operations.": {
+      "src": "uw_check - - Prints list of queued operations.",
+      "zh": "uw_check - - 列出排队中的操作。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>- Prints list of queued operations.</color>": {
+      "src": "<color=white>- Prints list of queued operations.</color>",
+      "zh": "<color=white>- 列出排队中的操作。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "temple_gen - [version] - Sets the altar generation version.": {
+      "src": "temple_gen - [version] - Sets the altar generation version.",
+      "zh": "temple_gen - [version] - 设置祭坛生成版本。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[version] - Sets the altar generation version.</color>": {
+      "src": "<color=white>[version] - Sets the altar generation version.</color>",
+      "zh": "<color=white>[version] - 设置祭坛生成版本。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "time_change - [seconds] - Changes the world time and updates object timestamps.": {
+      "src": "time_change - [seconds] - Changes the world time and updates object timestamps.",
+      "zh": "time_change - [seconds] - 更改世界时间并更新对象时间戳。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[seconds] - Changes the world time and updates object timestamps.</color>": {
+      "src": "<color=white>[seconds] - Changes the world time and updates object timestamps.</color>",
+      "zh": "<color=white>[seconds] - 更改世界时间并更新对象时间戳。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "time_change_day - [days] - Changes the world time and updates object timestamps.": {
+      "src": "time_change_day - [days] - Changes the world time and updates object timestamps.",
+      "zh": "time_change_day - [days] - 更改世界时间并更新对象时间戳。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[days] - Changes the world time and updates object timestamps.</color>": {
+      "src": "<color=white>[days] - Changes the world time and updates object timestamps.</color>",
+      "zh": "<color=white>[days] - 更改世界时间并更新对象时间戳。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "time_set - [seconds] - Sets the world time and updates object timestamps.": {
+      "src": "time_set - [seconds] - Sets the world time and updates object timestamps.",
+      "zh": "time_set - [seconds] - 设置世界时间并更新对象时间戳。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[seconds] - Sets the world time and updates object timestamps.</color>": {
+      "src": "<color=white>[seconds] - Sets the world time and updates object timestamps.</color>",
+      "zh": "<color=white>[seconds] - 设置世界时间并更新对象时间戳。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "time_set_day - [days] - Sets the world time and updates object timestamps.": {
+      "src": "time_set_day - [days] - Sets the world time and updates object timestamps.",
+      "zh": "time_set_day - [days] - 设置世界时间并更新对象时间戳。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[days] - Sets the world time and updates object timestamps.</color>": {
+      "src": "<color=white>[days] - Sets the world time and updates object timestamps.</color>",
+      "zh": "<color=white>[days] - 设置世界时间并更新对象时间戳。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "upgrade - [operation] [...args] - Performs a predefined upgrade operation.": {
+      "src": "upgrade - [operation] [...args] - Performs a predefined upgrade operation.",
+      "zh": "upgrade - [operation] [...args] - 执行预设的升级操作。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[operation] [...args] - Performs a predefined upgrade operation.</color>": {
+      "src": "<color=white>[operation] [...args] - Performs a predefined upgrade operation.</color>",
+      "zh": "<color=white>[operation] [...args] - 执行预设的升级操作。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "vegetation_add - [id1,id2,...] [...args] - Adds vegetation to generated areas.": {
+      "src": "vegetation_add - [id1,id2,...] [...args] - Adds vegetation to generated areas.",
+      "zh": "vegetation_add - [id1,id2,...] [...args] - 为已生成区域添加植被。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Adds vegetation to generated areas.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Adds vegetation to generated areas.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 为已生成区域添加植被。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "vegetation_remove - [id1,id2,...] [...args] - Removes vegetation from generated areas.": {
+      "src": "vegetation_remove - [id1,id2,...] [...args] - Removes vegetation from generated areas.",
+      "zh": "vegetation_remove - [id1,id2,...] [...args] - 移除已生成区域中的植被。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Removes vegetation from generated areas.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Removes vegetation from generated areas.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 移除已生成区域中的植被。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "vegetation_reset - [id1,id2,...] [...args] - Removes and adds vegetation to generated areas.": {
+      "src": "vegetation_reset - [id1,id2,...] [...args] - Removes and adds vegetation to generated areas.",
+      "zh": "vegetation_reset - [id1,id2,...] [...args] - 移除并重新添加已生成区域中的植被。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[id1,id2,...] [...args] - Removes and adds vegetation to generated areas.</color>": {
+      "src": "<color=white>[id1,id2,...] [...args] - Removes and adds vegetation to generated areas.</color>",
+      "zh": "<color=white>[id1,id2,...] [...args] - 移除并重新添加已生成区域中的植被。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "verbose - - Toggles the verbose mode.": {
+      "src": "verbose - - Toggles the verbose mode.",
+      "zh": "verbose - - 切换详细输出模式。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>- Toggles the verbose mode.</color>": {
+      "src": "<color=white>- Toggles the verbose mode.</color>",
+      "zh": "<color=white>- 切换详细输出模式。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "world_clean - [...args] - Removes missing locations and objects.": {
+      "src": "world_clean - [...args] - Removes missing locations and objects.",
+      "zh": "world_clean - [...args] - 移除已不存在的地点和对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Removes missing locations and objects.</color>": {
+      "src": "<color=white>[...args] - Removes missing locations and objects.</color>",
+      "zh": "<color=white>[...args] - 移除已不存在的地点和对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "world_reset - [...args] - Resets zones and locations.": {
+      "src": "world_reset - [...args] - Resets zones and locations.",
+      "zh": "world_reset - [...args] - 重置区域和地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Resets zones and locations.</color>": {
+      "src": "<color=white>[...args] - Resets zones and locations.</color>",
+      "zh": "<color=white>[...args] - 重置区域和地点。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "world_gen - [version] - Sets the world generation version.": {
+      "src": "world_gen - [version] - Sets the world generation version.",
+      "zh": "world_gen - [version] - 设置世界生成版本。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[version] - Sets the world generation version.</color>": {
+      "src": "<color=white>[version] - Sets the world generation version.</color>",
+      "zh": "<color=white>[version] - 设置世界生成版本。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "zones_generate - [...args] [empty] - Pre-generates areas without having to visit them.": {
+      "src": "zones_generate - [...args] [empty] - Pre-generates areas without having to visit them.",
+      "zh": "zones_generate - [...args] [empty] - 预先生成区域，无需亲自到访。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] [empty] - Pre-generates areas without having to visit them.</color>": {
+      "src": "<color=white>[...args] [empty] - Pre-generates areas without having to visit them.</color>",
+      "zh": "<color=white>[...args] [empty] - 预先生成区域，无需亲自到访。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "zones_reset - [...args] - Destroys areas making them ungenerated. These areas will be generated when visited.": {
+      "src": "zones_reset - [...args] - Destroys areas making them ungenerated. These areas will be generated when visited.",
+      "zh": "zones_reset - [...args] - 清除区域，将其恢复为未生成状态。再次到访时会重新生成。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Destroys areas making them ungenerated. These areas will be generated when visited.</color>": {
+      "src": "<color=white>[...args] - Destroys areas making them ungenerated. These areas will be generated when visited.</color>",
+      "zh": "<color=white>[...args] - 清除区域，将其恢复为未生成状态。再次到访时会重新生成。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "zones_restore - [...args] - Restores missing zone control objects.": {
+      "src": "zones_restore - [...args] - Restores missing zone control objects.",
+      "zh": "zones_restore - [...args] - 恢复缺失的区域控制对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "<color=white>[...args] - Restores missing zone control objects.</color>": {
+      "src": "<color=white>[...args] - Restores missing zone control objects.</color>",
+      "zh": "<color=white>[...args] - 恢复缺失的区域控制对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white><color=yellow>X</color>,Z,Y | Coordinates for the position. If not given, player's position is used.</color>": {
+      "src": "<color=white><color=yellow>X</color>,Z,Y | Coordinates for the position. If not given, player's position is used.</color>",
+      "zh": "<color=white><color=yellow>X</color>,Z,Y | 位置坐标。省略时使用玩家当前位置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>Amount of days to go forward or backward.</color>": {
+      "src": "<color=white>Amount of days to go forward or backward.</color>",
+      "zh": "<color=white>要向前或向后调整的天数。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>Amount of seconds to go forward or backward.</color>": {
+      "src": "<color=white>Amount of seconds to go forward or backward.</color>",
+      "zh": "<color=white>要向前或向后调整的秒数。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>How precisely the biome is checked (meters). Lower value increases precision but takes longer to measure.</color>": {
+      "src": "<color=white>How precisely the biome is checked (meters). Lower value increases precision but takes longer to measure.</color>",
+      "zh": "<color=white>生物群系采样间隔（米）。数值越小，结果越精确，测量耗时也越长。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>The amount of seconds to set the time.</color>": {
+      "src": "<color=white>The amount of seconds to set the time.</color>",
+      "zh": "<color=white>要设置的世界时间，以秒计。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>The day to set the time.</color>": {
+      "src": "<color=white>The day to set the time.</color>",
+      "zh": "<color=white>要设置的世界天数。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>X,<color=yellow>Z</color>,Y | Coordinates for the position. If not given, player's position is used.</color>": {
+      "src": "<color=white>X,<color=yellow>Z</color>,Y | Coordinates for the position. If not given, player's position is used.</color>",
+      "zh": "<color=white>X,<color=yellow>Z</color>,Y | 位置坐标。省略时使用玩家当前位置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>X,Z,<color=yellow>Y</color> | Coordinates for the position. If not given, player's position is used.</color>": {
+      "src": "<color=white>X,Z,<color=yellow>Y</color> | Coordinates for the position. If not given, player's position is used.</color>",
+      "zh": "<color=white>X,Z,<color=yellow>Y</color> | 位置坐标。省略时使用玩家当前位置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>amount=<color=yellow>number</color> | Added to the vegetation amounts. When removing, chance of each object being removed (from 0 to 1).</color>": {
+      "src": "<color=white>amount=<color=yellow>number</color> | Added to the vegetation amounts. When removing, chance of each object being removed (from 0 to 1).</color>",
+      "zh": "<color=white>amount=<color=yellow>number</color> | 添加植被时用于增加生成数量。移除时表示移除每个对象的概率（0 至 1）。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>chance=<color=yellow>percentage</color> (from 0 to 100) | The chance of a single operation being done. Values up to 1 are fractions.</color>": {
+      "src": "<color=white>chance=<color=yellow>percentage</color> (from 0 to 100) | The chance of a single operation being done. Values up to 1 are fractions.</color>",
+      "zh": "<color=white>chance=<color=yellow>percentage</color> (from 0 to 100) | 执行单次操作的概率。不大于 1 的数值按比例解释。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>clear=<color=yellow>meters</color> | Overrides the radius of removed objects.</color>": {
+      "src": "<color=white>clear=<color=yellow>meters</color> | Overrides the radius of removed objects.</color>",
+      "zh": "<color=white>clear=<color=yellow>meters</color> | 覆盖移除对象的半径设置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>count=<color=yellow>amount</color> or count=<color=yellow>min-max</color> | Required amount of objects to be included in the count.</color>": {
+      "src": "<color=white>count=<color=yellow>amount</color> or count=<color=yellow>min-max</color> | Required amount of objects to be included in the count.</color>",
+      "zh": "<color=white>count=<color=yellow>amount</color> or count=<color=yellow>min-max</color> | 仅统计数量满足此条件的对象。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>data=<color=yellow>key</color>,value,type | Sets data to a given key. Type is required for new entries. Empty value clears the key.</color>": {
+      "src": "<color=white>data=<color=yellow>key</color>,value,type | Sets data to a given key. Type is required for new entries. Empty value clears the key.</color>",
+      "zh": "<color=white>data=<color=yellow>key</color>,value,type | 为指定键设置数据。添加新字段时必须指定类型。值留空可清除此键。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>data=key,<color=yellow>value</color>,type | Data value.</color>": {
+      "src": "<color=white>data=key,<color=yellow>value</color>,type | Data value.</color>",
+      "zh": "<color=white>data=key,<color=yellow>value</color>,type | 数据值。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>distance=<color=yellow>min-max</color> | Minimum and maximum distance from the center point / zone.</color>": {
+      "src": "<color=white>distance=<color=yellow>min-max</color> | Minimum and maximum distance from the center point / zone.</color>",
+      "zh": "<color=white>distance=<color=yellow>min-max</color> | 距中心点或区域的最小及最大距离。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>filter=<color=yellow>key</color>,value,includeEmpty | Filter by a data value. Use key=* to match any key. Key can also be a data type.</color>": {
+      "src": "<color=white>filter=<color=yellow>key</color>,value,includeEmpty | Filter by a data value. Use key=* to match any key. Key can also be a data type.</color>",
+      "zh": "<color=white>filter=<color=yellow>key</color>,value,includeEmpty | 按数据值筛选。使用 key=* 可匹配任意键。键也可以填写数据类型。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>filter=key,<color=yellow>value</color>,includeEmpty | Required data value.</color>": {
+      "src": "<color=white>filter=key,<color=yellow>value</color>,includeEmpty | Required data value.</color>",
+      "zh": "<color=white>filter=key,<color=yellow>value</color>,includeEmpty | 筛选目标数据值。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>level=<color=yellow>amount</color> or level=<color=yellow>min-max</color> | Levels of the creature.</color>": {
+      "src": "<color=white>level=<color=yellow>amount</color> or level=<color=yellow>min-max</color> | Levels of the creature.</color>",
+      "zh": "<color=white>level=<color=yellow>amount</color> or level=<color=yellow>min-max</color> | 生物等级。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>limit=<color=yellow>amount</color> | Limits the amount of objects.</color>": {
+      "src": "<color=white>limit=<color=yellow>amount</color> | Limits the amount of objects.</color>",
+      "zh": "<color=white>limit=<color=yellow>amount</color> | 限制对象数量。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>max=<color=yellow>meters or zones</color> | Maximum distance from the center point / zone.</color>": {
+      "src": "<color=white>max=<color=yellow>meters or zones</color> | Maximum distance from the center point / zone.</color>",
+      "zh": "<color=white>max=<color=yellow>meters or zones</color> | 距中心点或区域的最远距离。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>maxDistance=<color=yellow>meters or zones</color> | Maximum distance from the center point / zone.</color>": {
+      "src": "<color=white>maxDistance=<color=yellow>meters or zones</color> | Maximum distance from the center point / zone.</color>",
+      "zh": "<color=white>maxDistance=<color=yellow>meters or zones</color> | 距中心点或区域的最远距离。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>min=<color=yellow>meters or zones</color> | Minimum distance from the center point / zone.</color>": {
+      "src": "<color=white>min=<color=yellow>meters or zones</color> | Minimum distance from the center point / zone.</color>",
+      "zh": "<color=white>min=<color=yellow>meters or zones</color> | 距中心点或区域的最近距离。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>minDistance=<color=yellow>meters or zones</color> | Minimum distance from the center point / zone.</color>": {
+      "src": "<color=white>minDistance=<color=yellow>meters or zones</color> | Minimum distance from the center point / zone.</color>",
+      "zh": "<color=white>minDistance=<color=yellow>meters or zones</color> | 距中心点或区域的最近距离。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>print=<color=yellow>key</color>,type | Prints data with a given key. Use key=* to print all data.</color>": {
+      "src": "<color=white>print=<color=yellow>key</color>,type | Prints data with a given key. Use key=* to print all data.</color>",
+      "zh": "<color=white>print=<color=yellow>key</color>,type | 输出指定键的数据。使用 key=* 可输出全部数据。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>safeZones=<color=yellow>amount</color> | The size of protected areas around player base structures in zones (0 disables, 1 is one zone, 2 is 3x3 zones).</color>": {
+      "src": "<color=white>safeZones=<color=yellow>amount</color> | The size of protected areas around player base structures in zones (0 disables, 1 is one zone, 2 is 3x3 zones).</color>",
+      "zh": "<color=white>safeZones=<color=yellow>amount</color> | 玩家基地建筑周围的安全区大小，以区域计。0 为关闭，1 为 1 个区域，2 为 3×3 个区域。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>terrain=<color=yellow>meters</color> | Radius of reset terrain.</color>": {
+      "src": "<color=white>terrain=<color=yellow>meters</color> | Radius of reset terrain.</color>",
+      "zh": "<color=white>terrain=<color=yellow>meters</color> | 地形重置半径。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>pos=<color=yellow>X</color>,Z,Y | Coordinates for the position. If not given, player's position is used.</color>": {
+      "src": "<color=white>pos=<color=yellow>X</color>,Z,Y | Coordinates for the position. If not given, player's position is used.</color>",
+      "zh": "<color=white>pos=<color=yellow>X</color>,Z,Y | 位置坐标。省略时使用玩家当前位置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>pos=X,<color=yellow>Z</color>,Y | Coordinates for the position. If not given, player's position is used.</color>": {
+      "src": "<color=white>pos=X,<color=yellow>Z</color>,Y | Coordinates for the position. If not given, player's position is used.</color>",
+      "zh": "<color=white>pos=X,<color=yellow>Z</color>,Y | 位置坐标。省略时使用玩家当前位置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>pos=X,Z,<color=yellow>Y</color> | Coordinates for the position. If not given, player's position is used.</color>": {
+      "src": "<color=white>pos=X,Z,<color=yellow>Y</color> | Coordinates for the position. If not given, player's position is used.</color>",
+      "zh": "<color=white>pos=X,Z,<color=yellow>Y</color> | 位置坐标。省略时使用玩家当前位置。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>pos=<color=yellow>X</color>,Z | Coordinates for the center point. If not given, world center is used. Use without = to center on the player.</color>": {
+      "src": "<color=white>pos=<color=yellow>X</color>,Z | Coordinates for the center point. If not given, world center is used. Use without = to center on the player.</color>",
+      "zh": "<color=white>pos=<color=yellow>X</color>,Z | 中心点坐标。省略时使用世界中心。只填写 pos 而不带 = 时，以玩家为中心。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>pos=X,<color=yellow>Z</color> | Coordinates for the center point. If not given, world center is used. Use without = to center on the player.</color>": {
+      "src": "<color=white>pos=X,<color=yellow>Z</color> | Coordinates for the center point. If not given, world center is used. Use without = to center on the player.</color>",
+      "zh": "<color=white>pos=X,<color=yellow>Z</color> | 中心点坐标。省略时使用世界中心。只填写 pos 而不带 = 时，以玩家为中心。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>zone=<color=yellow>X</color>,Z | Indices for the center zone. Use without = to center on the player's zone.</color>": {
+      "src": "<color=white>zone=<color=yellow>X</color>,Z | Indices for the center zone. Use without = to center on the player's zone.</color>",
+      "zh": "<color=white>zone=<color=yellow>X</color>,Z | 中心区域索引。只填写 zone 而不带 = 时，以玩家当前区域为中心。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white>zone=X,<color=yellow>Z</color> | Indices for the center zone. Use without = to center on the player's zone.</color>": {
+      "src": "<color=white>zone=X,<color=yellow>Z</color> | Indices for the center zone. Use without = to center on the player's zone.</color>",
+      "zh": "<color=white>zone=X,<color=yellow>Z</color> | 中心区域索引。只填写 zone 而不带 = 时，以玩家当前区域为中心。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white><color=red>Error:</color> empty is a flag so it doesn't have any arguments! | Generates empty zones instantly</color>": {
+      "src": "<color=white><color=red>Error:</color> empty is a flag so it doesn't have any arguments! | Generates empty zones instantly</color>",
+      "zh": "<color=white><color=red>错误：</color> empty 是开关，无需参数。 | 立即生成空区域。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white><color=red>Error:</color> force is a flag so it doesn't have any arguments! | Disables the player base detection</color>": {
+      "src": "<color=white><color=red>Error:</color> force is a flag so it doesn't have any arguments! | Disables the player base detection</color>",
+      "zh": "<color=white><color=red>错误：</color> force 是开关，无需参数。 | 关闭玩家基地检测。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white><color=red>Error:</color> log is a flag so it doesn't have any arguments! | Outputs to the log file instead of the console</color>": {
+      "src": "<color=white><color=red>Error:</color> log is a flag so it doesn't have any arguments! | Outputs to the log file instead of the console</color>",
+      "zh": "<color=white><color=red>错误：</color> log 是开关，无需参数。 | 将结果输出到日志文件。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white><color=red>Error:</color> looted is a flag so it doesn't have any arguments! | Includes empty chests</color>": {
+      "src": "<color=white><color=red>Error:</color> looted is a flag so it doesn't have any arguments! | Includes empty chests</color>",
+      "zh": "<color=white><color=red>错误：</color> looted 是开关，无需参数。 | 包含空箱子。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white><color=red>Error:</color> noEdges is a flag so it doesn't have any arguments! | Excludes zones with multiple biomes</color>": {
+      "src": "<color=white><color=red>Error:</color> noEdges is a flag so it doesn't have any arguments! | Excludes zones with multiple biomes</color>",
+      "zh": "<color=white><color=red>错误：</color> noEdges 是开关，无需参数。 | 排除横跨多个生物群系的区域。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "<color=white><color=red>Error:</color> start is a flag so it doesn't have any arguments! | Starts the operation instantly</color>": {
+      "src": "<color=white><color=red>Error:</color> start is a flag so it doesn't have any arguments! | Starts the operation instantly</color>",
+      "zh": "<color=white><color=red>错误：</color> start 是开关，无需参数。 | 立即开始操作。</color>",
+      "faces": [
+        "api:TMP_Text.set_text",
+        "api:Text.set_text"
+      ]
+    },
+    "Use command <color=yellow>start</color> to execute.": {
+      "src": "Use command <color=yellow>start</color> to execute.",
+      "zh": "运行 <color=yellow>start</color> 命令开始执行。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Missing precision.": {
+      "src": "Error: Missing precision.",
+      "zh": "错误：缺少采样间隔参数。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Precision has wrong format.": {
+      "src": "Error: Precision has wrong format.",
+      "zh": "错误：采样间隔格式不正确。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: <color=yellow>zone</color> is not supported.": {
+      "src": "Error: <color=yellow>zone</color> is not supported.",
+      "zh": "错误：此命令不支持 <color=yellow>zone</color>。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Missing the location id.": {
+      "src": "Error: Missing the location id.",
+      "zh": "错误：缺少地点 ID。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Saving disabled.": {
+      "src": "Saving disabled.",
+      "zh": "已禁用保存。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Saving enabled.": {
+      "src": "Saving enabled.",
+      "zh": "已启用保存。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "No operations queued.": {
+      "src": "No operations queued.",
+      "zh": "当前没有待执行的操作。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Missing seconds.": {
+      "src": "Error: Missing seconds.",
+      "zh": "错误：缺少秒数参数。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Invalid format for seconds.": {
+      "src": "Error: Invalid format for seconds.",
+      "zh": "错误：秒数格式不正确。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Too many parameters.": {
+      "src": "Error: Too many parameters.",
+      "zh": "错误：参数过多。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Missing day.": {
+      "src": "Error: Missing day.",
+      "zh": "错误：缺少天数参数。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Invalid format for day.": {
+      "src": "Error: Invalid format for day.",
+      "zh": "错误：天数格式不正确。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Verbose mode enabled.": {
+      "src": "Verbose mode enabled.",
+      "zh": "已开启详细输出。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Verbose mode disabled.": {
+      "src": "Verbose mode disabled.",
+      "zh": "已关闭详细输出。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "World cleaned.": {
+      "src": "World cleaned.",
+      "zh": "世界清理完成。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Missing or incorrect version parameter.": {
+      "src": "Error: Missing or incorrect version parameter.",
+      "zh": "错误：版本参数缺失或无效。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: No locations matched the locations filter.": {
+      "src": "Error: No locations matched the locations filter.",
+      "zh": "错误：没有符合地点筛选条件的地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: <color=yellow>pos</color> and <color=yellow>zone</color> can't be used at the same time.": {
+      "src": "Error: <color=yellow>pos</color> and <color=yellow>zone</color> can't be used at the same time.",
+      "zh": "错误：<color=yellow>pos</color> 和 <color=yellow>zone</color> 不能同时使用。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Invalid biomes.": {
+      "src": "Error: Invalid biomes.",
+      "zh": "错误：生物群系无效。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Position or zone is not defined.": {
+      "src": "Error: Position or zone is not defined.",
+      "zh": "错误：尚未指定位置或区域。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Missing ids.": {
+      "src": "Error: Missing ids.",
+      "zh": "错误：缺少 ID。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: No valid location ids.": {
+      "src": "Error: No valid location ids.",
+      "zh": "错误：没有有效的地点 ID。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: No valid vegetation ids.": {
+      "src": "Error: No valid vegetation ids.",
+      "zh": "错误：没有有效的植被 ID。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Unauthorized to use Upgrade World commands.": {
+      "src": "Unauthorized to use Upgrade World commands.",
+      "zh": "你没有执行世界升级命令的权限。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Invalid position argument.": {
+      "src": "Error: Invalid position argument.",
+      "zh": "错误：位置参数无效。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Dedicated server is not allowed to directly execute any commands (-1 is missing from root users).": {
+      "src": "Error: Dedicated server is not allowed to directly execute any commands (-1 is missing from root users).",
+      "zh": "错误：当前专用服务器不能直接执行任何命令（命令执行权限未包含 -1）。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: New time would be negative.": {
+      "src": "Error: New time would be negative.",
+      "zh": "错误：调整后的世界时间不能为负数。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "No locations to generate.": {
+      "src": "No locations to generate.",
+      "zh": "没有需要生成的地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "LPA detected. Handing off spatial allocation.": {
+      "src": "LPA detected. Handing off spatial allocation.",
+      "zh": "检测到 LPA，将由其分配生成位置。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "No locations found.": {
+      "src": "No locations found.",
+      "zh": "没有找到地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "To actually spawn the registered locations, reset the zone or spawn them manually.": {
+      "src": "To actually spawn the registered locations, reset the zone or spawn them manually.",
+      "zh": "如需实际生成已登记的地点，请重置对应区域或手动生成。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Generating a temporary location registry. This may take a while...": {
+      "src": "Generating a temporary location registry. This may take a while...",
+      "zh": "正在生成临时地点登记表，可能需要一些时间……",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "No persistent events found.": {
+      "src": "No persistent events found.",
+      "zh": "没有找到持久事件。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "No objects found.": {
+      "src": "No objects found.",
+      "zh": "没有找到对象。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Skipping a chest: Drops already unrolled.": {
+      "src": "Skipping a chest: Drops already unrolled.",
+      "zh": "跳过箱子：掉落物已经生成。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Skipping a chest: Already looted.": {
+      "src": "Skipping a chest: Already looted.",
+      "zh": "跳过箱子：已被搜刮。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: StartTemple location not found.": {
+      "src": "Error: StartTemple location not found.",
+      "zh": "错误：找不到 StartTemple 地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Missing upgrade type.": {
+      "src": "Error: Missing upgrade type.",
+      "zh": "错误：缺少升级类型。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Error: Invalid upgrade type.": {
+      "src": "Error: Invalid upgrade type.",
+      "zh": "错误：升级类型无效。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Output written to the log file instead of the console.": {
+      "src": "Output written to the log file instead of the console.",
+      "zh": "输出已写入日志文件。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^Operation failed: (.+)\\. Remaining queued operations will be cancelled\\. Changes already made are not rolled back\\.$",
+      "replacement": "操作失败：$1。剩余排队操作将被取消，已经完成的改动会保留。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Generating locations (.+)\\. This may take a while\\.\\.\\.$",
+      "replacement": "正在生成地点 $1，可能需要一些时间……",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^(\\d+) locations( .+)? added to the world \\(total amount in the world: (\\d+)\\)\\.$",
+      "replacement": "已向世界添加 $1 个地点$2（世界总数：$3）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^(\\d+) locations( .+)? removed from the world \\(total amount in the world: (\\d+)\\)\\.$",
+      "replacement": "已从世界移除 $1 个地点$2（世界总数：$3）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed to place all (.+), placed (\\d+) out of (\\d+)\\.$",
+      "replacement": "未能放置全部 $1，已放置 $2 个，目标为 $3 个。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Fixed location (.+) at (.+)\\.$",
+      "replacement": "已修复区域 $2 的地点 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^(\\d+) locations fixed\\.$",
+      "replacement": "已修复 $1 个地点。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^(\\d+) locations skipped by having a player base\\.$",
+      "replacement": "因有玩家基地而跳过 $1 个地点。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Using position (.+) of already existing location\\.$",
+      "replacement": "使用已有地点的位置 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Location (.+) registered to (.+)\\.$",
+      "replacement": "已将地点 $1 登记至 $2。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Location (.+) removed at (.+)\\.$",
+      "replacement": "已移除 $2 的地点 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) locations\\.$",
+      "replacement": "已移除 $1 个地点。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Location (.+) is missing at (.+)\\.$",
+      "replacement": "在 $2 找不到地点 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Location (.+) reseted at (.+)\\.$",
+      "replacement": "已重置 $2 的地点 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Location (.+) restored at (.+)\\.$",
+      "replacement": "已在 $2 恢复地点 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Location (.+) spawned at (.+)\\.$",
+      "replacement": "已在 $2 生成地点 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^(\\d+) locations were skipped because the zone has an existing location\\. Use explored=true to replace them\\.$",
+      "replacement": "因区域内已有地点而跳过 $1 个地点。使用 explored=true 可替换现有地点。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Swapped (\\d+) location objects and (\\d+) location entries\\.$",
+      "replacement": "已替换 $1 个地点对象和 $2 条地点记录。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Location (.+) removed from (.+)\\.$",
+      "replacement": "已从 $2 移除地点 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^No location registered in zone (.+)\\.$",
+      "replacement": "区域 $1 没有登记地点。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Optimized (\\d+) dungeons?\\.$",
+      "replacement": "已优化 $1 个地牢。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) duplicated objects?\\.$",
+      "replacement": "已移除 $1 个重复对象。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) missing location entries\\.$",
+      "replacement": "已移除 $1 条已不存在的地点记录。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) missing location objects?\\.$",
+      "replacement": "已移除 $1 个已不存在的地点对象。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) missing objects?\\.$",
+      "replacement": "已移除 $1 个已不存在的对象。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Removed persistent event (.+) at (.+)\\.$",
+      "replacement": "已移除位于 $2 的持久事件 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) objects? from non-generated zones\\.$",
+      "replacement": "已从未生成区域移除 $1 个对象。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Updated start temple version to (.+)\\.$",
+      "replacement": "起始祭坛版本已更新为 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Updated world version to (\\d+)\\.$",
+      "replacement": "世界版本已更新为 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Queued operations \\((\\d+)\\):$",
+      "replacement": "待执行操作（$1 项）：",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Error: Entity id (.+) not recognized\\.$",
+      "replacement": "错误：无法识别对象 ID $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Error: Location id (.+) not recognized\\.$",
+      "replacement": "错误：无法识别地点 ID $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Error: Vegetation id (.+) not recognized\\.$",
+      "replacement": "错误：无法识别植被 ID $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Error: Unhandled parameters (.+)$",
+      "replacement": "错误：无法处理参数 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Error: This operation doesn't support custom biomes (.+)\\.$",
+      "replacement": "错误：此操作不支持自定义生物群系 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Error: This operation doesn't support extra parameters (.+)\\.$",
+      "replacement": "错误：此操作不支持额外参数 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Sending command: (.+)$",
+      "replacement": "正在发送命令：$1",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ zone\\ already\\ had\\ a\\ location\\.$",
+      "replacement": "因区域已有地点，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ location\\ had\\ wrong\\ distance\\ from\\ the\\ world\\ center\\.$",
+      "replacement": "因地点与世界中心的距离不符合条件，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ biome\\ was\\ wrong\\.$",
+      "replacement": "因生物群系不符合条件，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ biome\\ area\\ was\\ wrong\\.$",
+      "replacement": "因生物群系范围不符合条件，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ altitude\\ was\\ wrong\\.$",
+      "replacement": "因海拔不符合条件，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ forest\\ factor\\ was\\ wrong\\.$",
+      "replacement": "因森林系数不符合条件，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because there\\ was\\ a\\ similar\\ location\\ too\\ close\\.$",
+      "replacement": "因相似地点太近，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because there\\ was\\ no\\ similar\\ location\\ close\\ enough\\.$",
+      "replacement": "因附近没有相似地点，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ terrain\\ delta\\ was\\ too\\ high\\.$",
+      "replacement": "因地形落差过大，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ vegetation\\ factor\\ was\\ wrong\\.$",
+      "replacement": "因植被系数不符合条件，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ required\\ alt\\ biome\\ was\\ missing\\.$",
+      "replacement": "因缺少所需的替代生物群系，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Failed (\\d+) times because the\\ alt\\ biome\\ blocked\\ the\\ location\\.$",
+      "replacement": "因替代生物群系阻止了地点放置，放置失败 $1 次。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    }
+  ]
+}

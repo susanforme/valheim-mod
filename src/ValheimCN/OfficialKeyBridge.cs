@@ -69,7 +69,7 @@ internal static class OfficialKeyBridge
 		foreach (KeyValuePair<string, PluginInfo> pluginInfo in Chainloader.PluginInfos)
 		{
 			string key = pluginInfo.Key;
-			if (string.Equals(key, "Catnip.ValheimCN", StringComparison.OrdinalIgnoreCase))
+			if (string.Equals(key, ValheimCNPlugin.GUID, StringComparison.OrdinalIgnoreCase))
 			{
 				continue;
 			}
@@ -297,7 +297,7 @@ internal static class OfficialKeyBridge
 					continue;
 				}
 				string text2 = LocEngine.PluginAssemblyGuid(assembly);
-				if (text2 != null && !string.Equals(text2, "Catnip.ValheimCN", StringComparison.OrdinalIgnoreCase))
+				if (text2 != null && !string.Equals(text2, ValheimCNPlugin.GUID, StringComparison.OrdinalIgnoreCase))
 				{
 					if (!_usedTokens.TryGetValue(text2, out var value))
 					{

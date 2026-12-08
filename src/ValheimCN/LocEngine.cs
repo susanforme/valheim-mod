@@ -1671,7 +1671,7 @@ internal static class LocEngine
 			source = "miss";
 			return text;
 		}
-		if (!string.IsNullOrEmpty(face))
+		if (!string.IsNullOrEmpty(face) && ShouldTranslate())
 		{
 			FaceIndex.EnsureBuilt(Dicts);
 			string text2 = FaceIndex.Lookup(face, text);
@@ -1684,7 +1684,8 @@ internal static class LocEngine
 					try
 					{
 						text3 = modDictionary.Translate(text);
-						if (string.IsNullOrEmpty(text3) || text3 == text)
+						if ((string.IsNullOrEmpty(text3) || text3 == text) &&
+							!modDictionary.GlobalExact.TryGetValue(text, out text3))
 						{
 							text3 = modDictionary.TranslateWholeConfigMaps(text);
 						}

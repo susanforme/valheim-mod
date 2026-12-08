@@ -3,7 +3,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Versioning;
 
-[assembly: AssemblyCompany("ValheimCN")]
+[assembly: AssemblyCompany("Anonymous")]
+[assembly: AssemblyMetadata("Author", "Anonymous")]
 [assembly: AssemblyConfiguration("Release")]
 [assembly: AssemblyFileVersion(ValheimCN.ValheimCNPlugin.VERSION + ".0")]
 [assembly: AssemblyInformationalVersion(ValheimCN.ValheimCNPlugin.VERSION)]
