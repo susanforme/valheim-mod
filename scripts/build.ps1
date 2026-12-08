@@ -61,7 +61,12 @@ function Save-Json([string]$Path, $Object) {
 }
 
 function Get-Hash([string]$Path) {
-    (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try { [BitConverter]::ToString($sha256.ComputeHash($stream)).Replace('-', '') }
+        finally { $stream.Dispose() }
+    } finally { $sha256.Dispose() }
 }
 
 function Get-ZipText($Zip, [string]$Name) {
