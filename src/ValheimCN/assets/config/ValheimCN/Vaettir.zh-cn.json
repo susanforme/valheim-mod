@@ -12,7 +12,7 @@
     "config_section": {
       "Bonemeal": "骨粉",
       "Diagnostics": "诊断",
-      "Spirit": "精神",
+      "Spirit": "灵魂",
       "Heartwood": "心材",
       "Sapling": "树苗",
       "Post": "立柱",
@@ -1274,7 +1274,7 @@
         "name": "越橘",
         "desc": {
           "src": "The Deep North's own bush, so the last rung. It needs the cold tolerance for the same reason the blue mushroom does: Plant refuses the Deep North outright otherwise.\nFarming level | cost | biomes | seconds to take root (min-max).\nLevel 0 means no gate. Biomes are Valheim's own names, comma separated. The grow time is a range and each seedling picks its own point in it from its ZDO seed, so a row planted together does not come up all at once.",
-          "zh": "北方深境本土的灌木，也就是最后一级。它需要耐寒能力，原因与蓝蘑菇相同：否则种植机制会直接拒绝北方深境。\n种植等级 | 花费 | 群系 | 生根所需秒数（最小-最大）。\n等级 0 表示无门槛。群系使用英灵神殿自身的名称，以逗号分隔。生长时间是一个区间，每株幼苗会依据其 ZDO 种子在区间内自选一个时刻，因此同一排一起种下的幼苗不会同时长出。"
+          "zh": "极北深境本土的灌木，也就是最后一级。它需要耐寒能力，原因与蓝蘑菇相同：否则种植机制会直接拒绝极北深境。\n种植等级 | 花费 | 群系 | 生根所需秒数（最小-最大）。\n等级 0 表示无门槛。群系使用英灵神殿自身的名称，以逗号分隔。生长时间是一个区间，每株幼苗会依据其 ZDO 种子在区间内自选一个时刻，因此同一排一起种下的幼苗不会同时长出。"
         },
         "value": {
           "src": "75 | thicket_uprooted_lingonberry:1 | DeepNorth | 240-420",
@@ -1285,7 +1285,7 @@
         "name": "烟雾团",
         "desc": {
           "src": "The Ashlands' own ground plant, one rung below the Deep North's. Grown like the mushrooms, which it is shaped like.\nFarming level | cost | biomes | seconds to take root (min-max).\nLevel 0 means no gate. Biomes are Valheim's own names, comma separated. The grow time is a range and each seedling picks its own point in it from its ZDO seed, so a row planted together does not come up all at once.",
-          "zh": "灰烬之地本土的地面植物，比北方深境的低一级。像蘑菇一样种植，外形也像蘑菇。\n种植等级 | 花费 | 群系 | 生根所需秒数（最小-最大）。\n等级 0 表示无门槛。群系使用英灵神殿自身的名称，以逗号分隔。生长时间是一个区间，每株幼苗会依据其 ZDO 种子在区间内自选一个时刻，因此同一排一起种下的幼苗不会同时长出。"
+          "zh": "灰烬之地本土的地面植物，比极北深境的低一级。像蘑菇一样种植，外形也像蘑菇。\n种植等级 | 花费 | 群系 | 生根所需秒数（最小-最大）。\n等级 0 表示无门槛。群系使用英灵神殿自身的名称，以逗号分隔。生长时间是一个区间，每株幼苗会依据其 ZDO 种子在区间内自选一个时刻，因此同一排一起种下的幼苗不会同时长出。"
         },
         "value": {
           "src": "65 | thicket_uprooted_smokepuff:1 | Ashlands | 90-180",
@@ -1335,7 +1335,7 @@
         "name": "首领所在群系",
         "desc": {
           "src": "boss:biome, comma separated. Kill a biome's boss and the materials that biome gives you start coming out of the chests around the post. Before Eikthyr the jib does nothing at all; by the Frozen King it does everything, and that is the point - the convenience is the reward for finishing the game, not a thing you install to skip it.\nOne boss may name several biomes. Bonemass carries the Ocean as well as the Swamp, because no boss lives in the water and without a row naming it every fish, and chitin, and bait would be locked out for the whole game. Bonemass rather than an earlier one because the longship is the boat that makes fishing worth hauling.\nA row starting with @ names the boss PREFAB instead of its key, and the key is read off that prefab when a world loads: the one its death sets. Several prefabs may be named with | between them, and the first that carries a key is used. The Deep North row is written this way because the Frozen King's key is stored in the game's assets, not its code, and nobody has read it yet. The log says which key it found and from which prefab, as 'Deep North materials open at ...'. Until a key is found the Deep North stays SHUT: its materials stay in the chest whoever has been killed, and the log warns.\nA biome no row names at all is left open rather than shut forever, and the log warns about that too - see AllowUnclassified for the same argument made about items. So deleting the Deep North row does not lock its materials away, it lets them out from the first day.\nWhich biome an item belongs to is worked out from the game's own tables, not a list here: the vegetation table places a copper deposit in the Black Forest and the deposit says it drops copper ore, so copper ore is a Black Forest item. Creatures come through the spawn table and their drops, and bars and cooked food inherit from what they are made of.\nAny global key works, not only boss keys, so a modded key can be named.\nThe names are read as strings, never as the game's GlobalKeys enum. That enum has no defeated_queen and no defeated_fader member in this build, so reading it would answer 'not yet' for the Mistlands and the Ashlands forever - which from inside the game looks exactly like nobody having killed them.",
-          "zh": "boss:biome，用逗号分隔。打下一个群系的首领，那个群系给你的材料就会开始从停放柱周围的箱子里出来。赤血灵鹿之前，吊臂什么都做不了；到冰霜龙王时，它什么都能做——这正是重点：这份便利是通关的奖励，而不是你装来跳过游戏的工具。\n一个首领可以对应多个群系。邪骨恶灵同时管着无尽之海和泥泞沼泽，因为水里没有任何首领，要是没有一行点名提起它，所有的鱼、甲壳素和鱼饵就会整局游戏都被锁在外面。用邪骨恶灵而不是更早的首领，是因为让钓鱼值得一趟趟搬的，是维京长船。\n以 @ 开头的那一行写的是首领的预制体名，而不是它的键；世界载入时会从这个预制体上读出键，也就是它死亡时设置的那个。可以用 | 在中间隔开写多个预制体，取第一个带键的。北方深境那一行就是这么写的，因为冰霜龙王的键存在游戏的资源里而不是代码里，至今没人读出过。日志会写明它找到了哪个键、来自哪个预制体，格式是 'Deep North materials open at ...'。在找到键之前，北方深境一直是封闭的：不管谁被打死了，它的材料都还留在箱子里，日志里会提醒。\n完全没有任何一行点名的群系，会被放着敞开，而不是永远关着，日志也会提醒这一点——关于物品的同一个道理，参见「允许未分类物品」。所以删掉北方深境那一行，并不会把它的材料锁起来，反而是从第一天起就放开。\n一件物品属于哪个群系，是按游戏自己的表算出来的，不是靠这里的清单：植被表把铜矿脉放在黑暗林山，而矿脉说它掉铜矿，所以铜矿就是黑暗林山的东西。生物来自生成表以及它们的掉落，而金属锭和熟食则继承它们是由什么做成的。\n任何全局键都可以用，不只是首领的键，所以模组加的键也能写进来。\n这些名字是按字符串读取的，绝不会当成游戏的 GlobalKeys 枚举来读。这个枚举在当前版本里既没有 defeated_queen 也没有 defeated_fader，所以去读它只会让迷雾之地和灰烬之地永远回答「还没打」——而在游戏里看，这跟没人打过它们一模一样。"
+          "zh": "boss:biome，用逗号分隔。打下一个群系的首领，那个群系给你的材料就会开始从停放柱周围的箱子里出来。赤血灵鹿之前，吊臂什么都做不了；到冰霜龙王时，它什么都能做——这正是重点：这份便利是通关的奖励，而不是你装来跳过游戏的工具。\n一个首领可以对应多个群系。邪骨恶灵同时管着无尽之海和泥泞沼泽，因为水里没有任何首领，要是没有一行点名提起它，所有的鱼、甲壳素和鱼饵就会整局游戏都被锁在外面。用邪骨恶灵而不是更早的首领，是因为让钓鱼值得一趟趟搬的，是维京长船。\n以 @ 开头的那一行写的是首领的预制体名，而不是它的键；世界载入时会从这个预制体上读出键，也就是它死亡时设置的那个。可以用 | 在中间隔开写多个预制体，取第一个带键的。极北深境那一行就是这么写的，因为冰霜龙王的键存在游戏的资源里而不是代码里，至今没人读出过。日志会写明它找到了哪个键、来自哪个预制体，格式是 'Deep North materials open at ...'。在找到键之前，极北深境一直是封闭的：不管谁被打死了，它的材料都还留在箱子里，日志里会提醒。\n完全没有任何一行点名的群系，会被放着敞开，而不是永远关着，日志也会提醒这一点——关于物品的同一个道理，参见「允许未分类物品」。所以删掉极北深境那一行，并不会把它的材料锁起来，反而是从第一天起就放开。\n一件物品属于哪个群系，是按游戏自己的表算出来的，不是靠这里的清单：植被表把铜矿脉放在黑暗林山，而矿脉说它掉铜矿，所以铜矿就是黑暗林山的东西。生物来自生成表以及它们的掉落，而金属锭和熟食则继承它们是由什么做成的。\n任何全局键都可以用，不只是首领的键，所以模组加的键也能写进来。\n这些名字是按字符串读取的，绝不会当成游戏的 GlobalKeys 枚举来读。这个枚举在当前版本里既没有 defeated_queen 也没有 defeated_fader，所以去读它只会让迷雾之地和灰烬之地永远回答「还没打」——而在游戏里看，这跟没人打过它们一模一样。"
         }
       },
       "Hod::AllowUnclassified": {
@@ -1517,7 +1517,7 @@
     },
     "Deep North": {
       "src": "Deep North",
-      "zh": "北方深境",
+      "zh": "极北深境",
       "homes": [
         "method:Hod.HodGate.Pretty"
       ],
@@ -2190,7 +2190,7 @@
     },
     "The Deep North's own bush, so the last rung. It needs the cold tolerance for the same reason the blue mushroom does: Plant refuses the Deep North outright otherwise.": {
       "src": "The Deep North's own bush, so the last rung. It needs the cold tolerance for the same reason the blue mushroom does: Plant refuses the Deep North outright otherwise.",
-      "zh": "北方深境本土的灌木，也就是最后一级。它需要耐寒能力，原因与蓝蘑菇相同：否则种植机制会直接拒绝北方深境。",
+      "zh": "极北深境本土的灌木，也就是最后一级。它需要耐寒能力，原因与蓝蘑菇相同：否则种植机制会直接拒绝极北深境。",
       "homes": [
         "method:Thicket.WildPlant.Roster"
       ],
@@ -2214,7 +2214,7 @@
     },
     "The Ashlands' own ground plant, one rung below the Deep North's. Grown like the mushrooms, which it is shaped like.": {
       "src": "The Ashlands' own ground plant, one rung below the Deep North's. Grown like the mushrooms, which it is shaped like.",
-      "zh": "灰烬之地本土的地面植物，比北方深境的低一级。像蘑菇一样种植，外形也像蘑菇。",
+      "zh": "灰烬之地本土的地面植物，比极北深境的低一级。像蘑菇一样种植，外形也像蘑菇。",
       "homes": [
         "method:Thicket.WildPlant.Roster"
       ],
@@ -3918,7 +3918,7 @@
     },
     "Spirit": {
       "src": "Spirit",
-      "zh": "精神",
+      "zh": "灵魂",
       "homes": [
         "method:Grove.GroveConfig.Bind"
       ],
@@ -5213,14 +5213,14 @@
     },
     "ecf_table_level_8": {
       "src": "Deep North",
-      "zh": "北方深境",
+      "zh": "极北深境",
       "homes": [
         "method:Hod.HodGate.Pretty"
       ]
     },
     "ecf_essence_spirit": {
       "src": "Spirit",
-      "zh": "精神",
+      "zh": "灵魂",
       "homes": [
         "method:Grove.GroveConfig.Bind"
       ]

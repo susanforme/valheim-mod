@@ -7,8 +7,6 @@ namespace ValheimCN;
 
 internal static class GuiLabelPatch
 {
-	private static bool _imguiNoted;
-
 	internal static int Apply(Harmony harmony)
 	{
 		int num = 0;
@@ -235,27 +233,27 @@ internal static class GuiLabelPatch
 			typeof(GUIStyle),
 			typeof(GUILayoutOption[])
 		});
-		num += PatchArray(harmony, typeof(GUI), "Toolbar", new Type[3]
+		num += Patch(harmony, typeof(GUI), "Toolbar", new Type[3]
 		{
 			typeof(Rect),
 			typeof(int),
 			typeof(string[])
 		});
-		num += PatchArray(harmony, typeof(GUI), "Toolbar", new Type[4]
+		num += Patch(harmony, typeof(GUI), "Toolbar", new Type[4]
 		{
 			typeof(Rect),
 			typeof(int),
 			typeof(string[]),
 			typeof(GUIStyle)
 		});
-		num += PatchArray(harmony, typeof(GUI), "SelectionGrid", new Type[4]
+		num += Patch(harmony, typeof(GUI), "SelectionGrid", new Type[4]
 		{
 			typeof(Rect),
 			typeof(int),
 			typeof(string[]),
 			typeof(int)
 		});
-		num += PatchArray(harmony, typeof(GUI), "SelectionGrid", new Type[5]
+		num += Patch(harmony, typeof(GUI), "SelectionGrid", new Type[5]
 		{
 			typeof(Rect),
 			typeof(int),
@@ -263,27 +261,27 @@ internal static class GuiLabelPatch
 			typeof(int),
 			typeof(GUIStyle)
 		});
-		num += PatchArray(harmony, typeof(GUILayout), "Toolbar", new Type[3]
+		num += Patch(harmony, typeof(GUILayout), "Toolbar", new Type[3]
 		{
 			typeof(int),
 			typeof(string[]),
 			typeof(GUILayoutOption[])
 		});
-		num += PatchArray(harmony, typeof(GUILayout), "Toolbar", new Type[4]
+		num += Patch(harmony, typeof(GUILayout), "Toolbar", new Type[4]
 		{
 			typeof(int),
 			typeof(string[]),
 			typeof(GUIStyle),
 			typeof(GUILayoutOption[])
 		});
-		num += PatchArray(harmony, typeof(GUILayout), "SelectionGrid", new Type[4]
+		num += Patch(harmony, typeof(GUILayout), "SelectionGrid", new Type[4]
 		{
 			typeof(int),
 			typeof(string[]),
 			typeof(int),
 			typeof(GUILayoutOption[])
 		});
-		num += PatchArray(harmony, typeof(GUILayout), "SelectionGrid", new Type[5]
+		num += Patch(harmony, typeof(GUILayout), "SelectionGrid", new Type[5]
 		{
 			typeof(int),
 			typeof(string[]),
@@ -291,175 +289,41 @@ internal static class GuiLabelPatch
 			typeof(GUIStyle),
 			typeof(GUILayoutOption[])
 		});
-		num += PatchArrayContent(harmony, typeof(GUI), "Toolbar", new Type[3]
+		num += Patch(harmony, typeof(GUI), "Toolbar", new Type[3]
 		{
 			typeof(Rect),
 			typeof(int),
 			typeof(GUIContent[])
 		});
-		num += PatchArrayContent(harmony, typeof(GUI), "SelectionGrid", new Type[4]
+		num += Patch(harmony, typeof(GUI), "SelectionGrid", new Type[4]
 		{
 			typeof(Rect),
 			typeof(int),
 			typeof(GUIContent[]),
 			typeof(int)
 		});
-		num += PatchArrayContent(harmony, typeof(GUILayout), "Toolbar", new Type[3]
+		num += Patch(harmony, typeof(GUILayout), "Toolbar", new Type[3]
 		{
 			typeof(int),
 			typeof(GUIContent[]),
 			typeof(GUILayoutOption[])
 		});
-		num += PatchArrayContent(harmony, typeof(GUILayout), "SelectionGrid", new Type[4]
+		num += Patch(harmony, typeof(GUILayout), "SelectionGrid", new Type[4]
 		{
 			typeof(int),
 			typeof(GUIContent[]),
 			typeof(int),
 			typeof(GUILayoutOption[])
 		});
+		num += Patch(harmony, typeof(GUI), "Toolbar", new[] { typeof(Rect), typeof(int), typeof(GUIContent[]), typeof(GUIStyle) });
+		num += Patch(harmony, typeof(GUI), "SelectionGrid", new[] { typeof(Rect), typeof(int), typeof(GUIContent[]), typeof(int), typeof(GUIStyle) });
+		num += Patch(harmony, typeof(GUILayout), "Toolbar", new[] { typeof(int), typeof(GUIContent[]), typeof(GUIStyle), typeof(GUILayoutOption[]) });
+		num += Patch(harmony, typeof(GUILayout), "SelectionGrid", new[] { typeof(int), typeof(GUIContent[]), typeof(int), typeof(GUIStyle), typeof(GUILayoutOption[]) });
 		if (num > 0)
 		{
 			ValheimCNPlugin.Log($"已拦截 {num} 个 IMGUI 文本入口（GUI + GUILayout，string + GUIContent）。");
 		}
 		return num;
-	}
-
-	private static int PatchArray(Harmony harmony, Type owner, string name, Type[] signature)
-	{
-		return PatchArrayCore(harmony, owner, name, signature, content: false);
-	}
-
-	private static int PatchArrayContent(Harmony harmony, Type owner, string name, Type[] signature)
-	{
-		return PatchArrayCore(harmony, owner, name, signature, content: true);
-	}
-
-	private static int PatchArrayCore(Harmony harmony, Type owner, string name, Type[] signature, bool content)
-	{
-		try
-		{
-			MethodInfo methodInfo = AccessTools.Method(owner, name, signature);
-			if (methodInfo == null)
-			{
-				return 0;
-			}
-			string methodName;
-			if (content)
-			{
-				string text = null;
-				ParameterInfo[] parameters = methodInfo.GetParameters();
-				foreach (ParameterInfo parameterInfo in parameters)
-				{
-					if (parameterInfo.ParameterType == typeof(GUIContent[]))
-					{
-						text = parameterInfo.Name;
-						break;
-					}
-				}
-				methodName = ((text == "content") ? "PrefixContentArrayContent" : "PrefixContentArray");
-			}
-			else
-			{
-				methodName = "PrefixTextArray";
-			}
-			harmony.Patch(methodInfo, new HarmonyMethod(typeof(GuiLabelPatch), methodName));
-			return 1;
-		}
-		catch (Exception ex)
-		{
-			ValheimCNPlugin.Warn("拦截 " + owner.Name + "." + name + " 失败：" + ex.Message);
-			return 0;
-		}
-	}
-
-	private static void PrefixTextArray(string[] texts)
-	{
-		if (texts == null)
-		{
-			return;
-		}
-		for (int i = 0; i < texts.Length; i++)
-		{
-			string text = texts[i];
-			if (!string.IsNullOrEmpty(text))
-			{
-				texts[i] = TranslateArrayItem(text);
-			}
-		}
-	}
-
-	private static void PrefixContentArray(GUIContent[] contents)
-	{
-		RewriteContentArray(contents);
-	}
-
-	private static void PrefixContentArrayContent(GUIContent[] content)
-	{
-		RewriteContentArray(content);
-	}
-
-	private static void RewriteContentArray(GUIContent[] arr)
-	{
-		if (arr == null)
-		{
-			return;
-		}
-		foreach (GUIContent gUIContent in arr)
-		{
-			if (gUIContent == null || string.IsNullOrEmpty(gUIContent.text))
-			{
-				continue;
-			}
-			gUIContent.text = TranslateArrayItem(gUIContent.text);
-			if (!string.IsNullOrEmpty(gUIContent.tooltip))
-			{
-				try
-				{
-					gUIContent.tooltip = LocEngine.StripRichTags(LocEngine.TranslateGlobalOnly(gUIContent.tooltip));
-				}
-				catch
-				{
-				}
-			}
-		}
-	}
-
-	private static void NoteImguiOutlet()
-	{
-		if (!_imguiNoted)
-		{
-			_imguiNoted = true;
-			ValheimCNPlugin.Log("出口取证：IMGUI（OnGUI/自绘面板，host=null）不解析富文本 ⇒ <color=…> 会被当普通文本显示。该出口若出现标签字面量，属出口能力而非词典缺陷。");
-		}
-	}
-
-	private static string TranslateArrayItem(string t)
-	{
-		NoteImguiOutlet();
-		if (ConfigManagerPatches.SuppressImgui)
-		{
-			StringCapturer.Record(t, null);
-			return t;
-		}
-		string currentGuid = ConfigManagerPatches.CurrentGuid;
-		if (!string.IsNullOrEmpty(currentGuid))
-		{
-			string text = LocEngine.ConfigValue(currentGuid, t);
-			if (!string.IsNullOrEmpty(text))
-			{
-				return text;
-			}
-		}
-		string text2 = t;
-		try
-		{
-			t = LocEngine.TranslateGlobalOnly(text2);
-		}
-		catch
-		{
-		}
-		StringCapturer.Record(text2, null);
-		return LocEngine.StripRichTags(t);
 	}
 
 	private static int Patch(Harmony harmony, Type owner, string name, Type[] signature)
@@ -471,18 +335,7 @@ internal static class GuiLabelPatch
 			{
 				return 0;
 			}
-			bool flag = false;
-			ParameterInfo[] parameters = methodInfo.GetParameters();
-			for (int i = 0; i < parameters.Length; i++)
-			{
-				if (parameters[i].ParameterType == typeof(GUIContent))
-				{
-					flag = true;
-					break;
-				}
-			}
-			HarmonyMethod prefix = (flag ? new HarmonyMethod(typeof(GuiLabelPatch), "PrefixContent") : new HarmonyMethod(typeof(GuiLabelPatch), "Prefix"));
-			harmony.Patch(methodInfo, prefix);
+			harmony.Patch(methodInfo, new HarmonyMethod(typeof(GuiLabelPatch), nameof(Prefix)));
 			return 1;
 		}
 		catch (Exception ex)
@@ -492,12 +345,151 @@ internal static class GuiLabelPatch
 		}
 	}
 
-	private static void Prefix(ref string text)
+	private static void Prefix(object[] __args, MethodBase __originalMethod)
 	{
-		if (!string.IsNullOrEmpty(text))
+		try
 		{
-			text = LocEngine.StripRichTags(PrefixCore(text));
+			GUIStyle style = null;
+			int contentIndex = -1;
+			for (int i = 0; i < __args.Length; i++)
+			{
+				if (__args[i] is GUIStyle explicitStyle)
+				{
+					style = explicitStyle;
+				}
+				else if (__args[i] is string or GUIContent or string[] or GUIContent[])
+				{
+					contentIndex = i;
+				}
+			}
+			if (contentIndex < 0)
+			{
+				return;
+			}
+
+			string method = __originalMethod.Name;
+			style ??= method switch
+			{
+				"Label" => GUI.skin.label,
+				"Box" => GUI.skin.box,
+				"Toggle" => GUI.skin.toggle,
+				"Window" => GUI.skin.window,
+				_ => GUI.skin.button
+			};
+			bool segmented = method == "Toolbar";
+			__args[contentIndex] = __args[contentIndex] switch
+			{
+				string text => TranslateLabel(text, style.richText, arrayItem: false),
+				GUIContent content => TranslateContent(content, style.richText, arrayItem: false),
+				string[] texts => TranslateArray(texts, style, segmented, TranslateArrayLabel),
+				GUIContent[] contents => TranslateArray(contents, style, segmented, TranslateArrayContent),
+				_ => __args[contentIndex]
+			};
 		}
+		catch (Exception)
+		{
+		}
+	}
+
+	private static T[] TranslateArray<T>(T[] items, GUIStyle style, bool segmented, Func<T, bool, T> translate)
+		where T : class
+	{
+		GUIStyle first = style;
+		GUIStyle middle = style;
+		GUIStyle last = style;
+		if (segmented && items.Length > 1)
+		{
+			middle = GUI.skin.FindStyle(style.name + "mid") ?? style;
+			first = GUI.skin.FindStyle(style.name + "left") ?? middle;
+			last = GUI.skin.FindStyle(style.name + "right") ?? middle;
+		}
+
+		T[] output = null;
+		for (int i = 0; i < items.Length; i++)
+		{
+			GUIStyle itemStyle = i == 0 ? first : i == items.Length - 1 ? last : middle;
+			T value = translate(items[i], itemStyle.richText);
+			if (!Equals(value, items[i]))
+			{
+				// The same options can be drawn elsewhere with a different style.
+				output ??= (T[])items.Clone();
+				output[i] = value;
+			}
+		}
+		return output ?? items;
+	}
+
+	private static string TranslateArrayLabel(string text, bool richText)
+	{
+		return TranslateLabel(text, richText, arrayItem: true);
+	}
+
+	private static GUIContent TranslateArrayContent(GUIContent content, bool richText)
+	{
+		return TranslateContent(content, richText, arrayItem: true);
+	}
+
+	private static string TranslateLabel(string original, bool richText, bool arrayItem)
+	{
+		if (string.IsNullOrEmpty(original))
+		{
+			return original;
+		}
+		string translated = arrayItem ? TranslateArrayItem(original) : PrefixCore(original);
+		return LocEngine.FormatDisplayText(LocEngine.SanitizeOutput(original, translated), richText);
+	}
+
+	private static GUIContent TranslateContent(GUIContent content, bool richText, bool arrayItem)
+	{
+		if (content == null)
+		{
+			return null;
+		}
+		string text = TranslateLabel(content.text, richText, arrayItem);
+		string tooltip = content.tooltip;
+		if (!string.IsNullOrEmpty(tooltip) && (arrayItem ||
+			(!ConfigManagerPatches.SuppressImgui && string.IsNullOrEmpty(ConfigManagerPatches.CurrentGuid))))
+		{
+			try
+			{
+				tooltip = LocEngine.TranslateGlobalOnly(tooltip);
+			}
+			catch (Exception)
+			{
+			}
+		}
+		// Tooltips can be drawn with a different style from the label.
+		return text == content.text && tooltip == content.tooltip
+			? content
+			: new GUIContent(content) { text = text, tooltip = tooltip };
+	}
+
+	private static string TranslateArrayItem(string text)
+	{
+		if (ConfigManagerPatches.SuppressImgui)
+		{
+			StringCapturer.Record(text, null);
+			return text;
+		}
+		string currentGuid = ConfigManagerPatches.CurrentGuid;
+		if (!string.IsNullOrEmpty(currentGuid))
+		{
+			string configValue = LocEngine.ConfigValue(currentGuid, text);
+			if (!string.IsNullOrEmpty(configValue))
+			{
+				return configValue;
+			}
+		}
+		string original = text;
+		try
+		{
+			text = LocEngine.TranslateGlobalOnly(original);
+		}
+		catch
+		{
+		}
+		StringCapturer.Record(original, null);
+		return text;
 	}
 
 	private static string PrefixCore(string text)
@@ -547,62 +539,6 @@ internal static class GuiLabelPatch
 		if (!string.IsNullOrEmpty(original))
 		{
 			StringCapturer.Record(original, null);
-		}
-	}
-
-	private static void PrefixContent(ref GUIContent content)
-	{
-		if (content == null)
-		{
-			return;
-		}
-		string text = content.text;
-		string currentGuid = ConfigManagerPatches.CurrentGuid;
-		if (!string.IsNullOrEmpty(currentGuid))
-		{
-			bool flag = false;
-			if (!string.IsNullOrEmpty(content.text))
-			{
-				string text2 = LocEngine.ConfigValue(currentGuid, content.text);
-				if (!string.IsNullOrEmpty(text2))
-				{
-					content.text = text2;
-					flag = true;
-				}
-			}
-			if (!flag && !ConfigManagerPatches.SuppressImgui && !string.IsNullOrEmpty(content.text))
-			{
-				try
-				{
-					content.text = LocEngine.TranslateAttributedOnly(content.text);
-				}
-				catch (Exception)
-				{
-				}
-			}
-			RecordMiss(text, content.text);
-			return;
-		}
-		if (ConfigManagerPatches.SuppressImgui)
-		{
-			RecordMiss(text, content.text);
-			return;
-		}
-		try
-		{
-			if (!string.IsNullOrEmpty(content.text))
-			{
-				string text3 = content.text;
-				content.text = LocEngine.TranslateGlobalOnly(content.text);
-				RecordMiss(text3, content.text);
-			}
-			if (!string.IsNullOrEmpty(content.tooltip))
-			{
-				content.tooltip = LocEngine.TranslateGlobalOnly(content.tooltip);
-			}
-		}
-		catch (Exception)
-		{
 		}
 	}
 }

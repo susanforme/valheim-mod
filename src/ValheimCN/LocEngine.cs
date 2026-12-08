@@ -174,10 +174,17 @@ internal static class LocEngine
 		"color", "size", "b", "i", "u", "s", "mark", "sub", "sup", "align",
 		"alpha", "cspace", "font", "indent", "line-height", "lineheight", "link", "margin", "mspace", "nobr",
 		"page", "pos", "rotate", "sprite", "strikethrough", "style", "underline", "voffset", "width", "gradient",
-		"material", "quad", "br"
+		"material", "quad", "br", "noparse"
 	};
 
-	private static readonly Regex TagRx = new Regex("</?([a-zA-Z][a-zA-Z0-9]*)[^>]*>", RegexOptions.Compiled);
+	private static readonly HashSet<string> PairedRichTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+	{
+		"color", "size", "b", "i", "u", "s", "font", "mark", "sub", "sup", "nobr", "noparse", "link"
+	};
+
+	private static readonly Regex TagRx = new Regex(@"<(?:(?<close>/)?(?<name>[a-z][a-z0-9-]*)(?=[\s=/>])[^<>\r\n]*|\#[0-9a-f]{3,8})>", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+	private static readonly Regex UnfinishedColorTag = new Regex(@"</?(?:color|font)(?:[ \t]+color)?(?:[ \t]*=[ \t]*(?:#[0-9a-f]*|[a-z]+)?)?(?=[ \t]*(?:\r?$|<))", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Multiline);
 
 	private static readonly Dictionary<string, string> UnattributedCache = new Dictionary<string, string>(StringComparer.Ordinal);
 
@@ -334,7 +341,6 @@ internal static class LocEngine
 		Directory.CreateDirectory(DictDir);
 		Stopwatch stopwatch = Stopwatch.StartNew();
 		Stopwatch stopwatch2 = Stopwatch.StartNew();
-		SeedBundledDictionaries();
 		try
 		{
 			EmbeddedAssets.SeedMissing(configPath);
@@ -367,32 +373,6 @@ internal static class LocEngine
 		catch (Exception ex)
 		{
 			LogInfo("[ValheimCN] 逻辑链自检失败：" + ex.Message);
-		}
-	}
-
-	private static void SeedBundledDictionaries()
-	{
-		try
-		{
-			string path = Path.Combine(Path.GetDirectoryName(typeof(LocEngine).Assembly.Location) ?? "", "Localization");
-			if (!Directory.Exists(path))
-			{
-				return;
-			}
-			string[] files = Directory.GetFiles(path, "*.json", SearchOption.AllDirectories);
-			foreach (string text in files)
-			{
-				string text2 = Path.Combine(DictDir, Path.GetFileName(text));
-				if (!File.Exists(text2))
-				{
-					File.Copy(text, text2, overwrite: false);
-					LogInfo("已释放词典 " + Path.GetFileName(text) + " 到 " + DictDir);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			_logger?.LogWarning("释放内置词典失败：" + ex.Message);
 		}
 	}
 
@@ -1833,6 +1813,17 @@ internal static class LocEngine
 		return text;
 	}
 
+	internal static bool? SupportsRichText(Component host)
+	{
+		return host switch
+		{
+			TMPro.TMP_Text tmp => tmp.richText,
+			UnityEngine.UI.Text uiText => uiText.supportRichText,
+			TextMesh mesh => mesh.richText,
+			_ => null
+		};
+	}
+
 	internal static void ObserveOutlet(Component host, string face)
 	{
 		if (host == null)
@@ -1844,349 +1835,127 @@ internal static class LocEngine
 			string item = host.GetType().FullName + "|" + face;
 			lock (OutletLock)
 			{
-				if (OutletSeen.Count >= 64 || !OutletSeen.Add(item))
+				if (OutletSeen.Count >= OutletCap || !OutletSeen.Add(item))
 				{
 					return;
 				}
 			}
-			string text = "未知";
-			try
-			{
-				Type type = host.GetType();
-				PropertyInfo propertyInfo = type.GetProperty("richText", BindingFlags.Instance | BindingFlags.Public) ?? type.GetProperty("supportRichText", BindingFlags.Instance | BindingFlags.Public);
-				if (propertyInfo != null && propertyInfo.PropertyType == typeof(bool))
-				{
-					text = propertyInfo.GetValue(host, null).ToString();
-				}
-				else
-				{
-					FieldInfo fieldInfo = type.GetField("m_richText", BindingFlags.Instance | BindingFlags.NonPublic) ?? type.GetField("m_supportRichText", BindingFlags.Instance | BindingFlags.NonPublic);
-					if (fieldInfo != null && fieldInfo.FieldType == typeof(bool))
-					{
-						text = fieldInfo.GetValue(host).ToString();
-					}
-				}
-			}
-			catch (Exception)
-			{
-			}
-			LogInfo("[ValheimCN] 出口取证：" + host.GetType().Name + "（" + face + "）富文本=" + text + "（false ⇒ 该出口把 <color=…> 当普通文本显示，非词典问题）");
+			LogInfo("[ValheimCN] 出口取证：" + host.GetType().Name + "（" + face + "）富文本=" + (SupportsRichText(host)?.ToString() ?? "未知"));
 		}
 		catch (Exception)
 		{
 		}
 	}
 
-	internal static string SanitizeOutput(string s)
+	internal static string FormatDisplayText(string text, bool? richText)
 	{
-		return SanitizeOutput(null, s);
+		return richText == false && !string.IsNullOrEmpty(text) && text.IndexOf('<') >= 0 && ShouldTranslate()
+			? StripRichTags(text)
+			: text;
 	}
 
-	internal static string SanitizeOutput(string original, string s)
+	internal static string SanitizeOutput(string original, string text)
 	{
-		if (string.IsNullOrEmpty(s))
+		if (string.IsNullOrEmpty(text) || text.IndexOf('<') < 0 || string.Equals(original, text, StringComparison.Ordinal))
 		{
-			return s;
+			return text;
 		}
-		s = StripInjectedTags(original, s);
-		if (s.IndexOf("</", StringComparison.Ordinal) < 0)
+		List<Match> unmatched = FindUnmatchedTags(text);
+		if (unmatched.Count == 0)
 		{
-			return s;
+			return text;
 		}
-		try
+		// Some source strings are fragments whose matching tag is appended by the MOD.
+		List<Match> sourceUnmatched = FindUnmatchedTags(original);
+		StringBuilder output = null;
+		foreach (Match tag in unmatched.OrderByDescending(tag => tag.Index))
 		{
-			Dictionary<string, int> dictionary = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-			Dictionary<string, int> dictionary2 = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-			List<KeyValuePair<int, int>> list = new List<KeyValuePair<int, int>>();
-			List<KeyValuePair<int, string>> list2 = new List<KeyValuePair<int, string>>();
-			foreach (Match item in TagRx.Matches(s))
+			int sourceIndex = sourceUnmatched.FindIndex(sourceTag =>
+				sourceTag.Groups["close"].Success == tag.Groups["close"].Success &&
+				string.Equals(TagName(sourceTag), TagName(tag), StringComparison.OrdinalIgnoreCase));
+			if (sourceIndex >= 0)
 			{
-				string value = item.Value;
-				bool flag = value.Length > 2 && value[1] == '/';
-				int num = ((!flag) ? 1 : 2);
-				int i;
-				for (i = num; i < value.Length && ((value[i] >= 'a' && value[i] <= 'z') || (value[i] >= 'A' && value[i] <= 'Z')); i++)
-				{
-				}
-				if (i != num)
-				{
-					string text = value.Substring(num, i - num);
-					if (flag)
-					{
-						dictionary2[text] = ((!dictionary2.TryGetValue(text, out var value2)) ? 1 : (value2 + 1));
-						list.Add(new KeyValuePair<int, int>(item.Index, item.Length));
-					}
-					else
-					{
-						dictionary[text] = ((!dictionary.TryGetValue(text, out var value3)) ? 1 : (value3 + 1));
-						list2.Add(new KeyValuePair<int, string>(item.Index, item.Length + "\u0001" + text));
-					}
-				}
+				sourceUnmatched.RemoveAt(sourceIndex);
+				continue;
 			}
-			if (list.Count == 0 && list2.Count == 0)
-			{
-				return s;
-			}
-			Dictionary<string, int> dictionary3 = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-			bool flag2 = false;
-			foreach (KeyValuePair<string, int> item2 in dictionary2)
-			{
-				if (!dictionary.TryGetValue(item2.Key, out var value4))
-				{
-					value4 = 0;
-				}
-				if (item2.Value > value4)
-				{
-					dictionary3[item2.Key] = item2.Value - value4;
-					flag2 = true;
-				}
-			}
-			Dictionary<string, int> dictionary4 = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-			foreach (KeyValuePair<string, int> item3 in dictionary)
-			{
-				if (!dictionary2.TryGetValue(item3.Key, out var value5))
-				{
-					value5 = 0;
-				}
-				if (item3.Value > value5)
-				{
-					dictionary4[item3.Key] = item3.Value - value5;
-					flag2 = true;
-				}
-			}
-			if (!flag2)
-			{
-				return s;
-			}
-			if (!string.IsNullOrEmpty(original))
-			{
-				Dictionary<string, int> dictionary5 = CountSurplusTags(original);
-				Dictionary<string, int> dictionary6 = CountSurplusOpeners(original);
-				flag2 = false;
-				foreach (string item4 in new List<string>(dictionary3.Keys))
-				{
-					if (dictionary5.TryGetValue(item4, out var value6))
-					{
-						dictionary3[item4] -= value6;
-					}
-					if (dictionary3[item4] > 0)
-					{
-						flag2 = true;
-					}
-					else
-					{
-						dictionary3.Remove(item4);
-					}
-				}
-				foreach (string item5 in new List<string>(dictionary4.Keys))
-				{
-					if (dictionary6.TryGetValue(item5, out var value7))
-					{
-						dictionary4[item5] -= value7;
-					}
-					if (dictionary4[item5] > 0)
-					{
-						flag2 = true;
-					}
-					else
-					{
-						dictionary4.Remove(item5);
-					}
-				}
-				if (!flag2)
-				{
-					return s;
-				}
-			}
-			StringBuilder stringBuilder = new StringBuilder(s);
-			for (int num2 = list.Count - 1; num2 >= 0; num2--)
-			{
-				int key = list[num2].Key;
-				int value8 = list[num2].Value;
-				string text2 = s.Substring(key, value8);
-				int j;
-				for (j = 2; j < text2.Length && ((text2[j] >= 'a' && text2[j] <= 'z') || (text2[j] >= 'A' && text2[j] <= 'Z')); j++)
-				{
-				}
-				string key2 = text2.Substring(2, j - 2);
-				if (dictionary3.TryGetValue(key2, out var value9) && value9 > 0)
-				{
-					dictionary3[key2] = value9 - 1;
-					stringBuilder.Remove(key, value8);
-				}
-			}
-			for (int num3 = list2.Count - 1; num3 >= 0; num3--)
-			{
-				int key3 = list2[num3].Key;
-				string value10 = list2[num3].Value;
-				int num4 = value10.IndexOf('\u0001');
-				int length = int.Parse(value10.Substring(0, num4));
-				string key4 = value10.Substring(num4 + 1);
-				if (dictionary4.TryGetValue(key4, out var value11) && value11 > 0)
-				{
-					dictionary4[key4] = value11 - 1;
-					stringBuilder.Remove(key3, length);
-				}
-			}
-			return stringBuilder.ToString();
+			output ??= new StringBuilder(text);
+			output.Remove(tag.Index, tag.Length);
 		}
-		catch (Exception)
-		{
-			return s;
-		}
+		return output?.ToString() ?? text;
 	}
 
-	private static string StripInjectedTags(string original, string s)
+	private static List<Match> FindUnmatchedTags(string text)
 	{
-		if (string.IsNullOrEmpty(s) || s.IndexOf('<') < 0)
+		var unmatched = new List<Match>();
+		if (string.IsNullOrEmpty(text) || text.IndexOf('<') < 0)
 		{
-			return s;
+			return unmatched;
 		}
-		if (string.IsNullOrEmpty(original))
+		var openTags = new Dictionary<string, Stack<Match>>(StringComparer.OrdinalIgnoreCase);
+		bool noParse = false;
+		foreach (Match tag in TagRx.Matches(text))
 		{
-			return s;
-		}
-		List<KeyValuePair<int, int>> list = null;
-		foreach (Match item in TagRx.Matches(s))
-		{
-			string value = item.Value;
-			int num = ((value.Length <= 1 || value[1] != '/') ? 1 : 2);
-			int i;
-			for (i = num; i < value.Length && ((value[i] >= 'a' && value[i] <= 'z') || (value[i] >= 'A' && value[i] <= 'Z') || value[i] == '-'); i++)
+			string name = TagName(tag);
+			if (!PairedRichTags.Contains(name) || tag.Value.EndsWith("/>", StringComparison.Ordinal))
 			{
+				continue;
 			}
-			if (i != num && RichTags.Contains(value.Substring(num, i - num)) && original.IndexOf(item.Value, StringComparison.Ordinal) < 0)
+			bool closing = tag.Groups["close"].Success;
+			bool noParseTag = string.Equals(name, "noparse", StringComparison.OrdinalIgnoreCase);
+			if (noParse && (!noParseTag || !closing))
 			{
-				if (list == null)
-				{
-					list = new List<KeyValuePair<int, int>>(4);
-				}
-				list.Add(new KeyValuePair<int, int>(item.Index, item.Length));
+				continue;
+			}
+			if (noParseTag)
+			{
+				noParse = !closing;
+			}
+			if (!openTags.TryGetValue(name, out var stack))
+			{
+				stack = new Stack<Match>();
+				openTags.Add(name, stack);
+			}
+			if (!closing)
+			{
+				stack.Push(tag);
+			}
+			else if (stack.Count != 0)
+			{
+				stack.Pop();
+			}
+			else
+			{
+				unmatched.Add(tag);
 			}
 		}
-		if (list == null)
+		foreach (Stack<Match> stack in openTags.Values)
 		{
-			return s;
+			unmatched.AddRange(stack);
 		}
-		StringBuilder stringBuilder = new StringBuilder(s);
-		for (int num2 = list.Count - 1; num2 >= 0; num2--)
-		{
-			stringBuilder.Remove(list[num2].Key, list[num2].Value);
-		}
-		return stringBuilder.ToString();
+		return unmatched;
 	}
 
-	internal static string StripRichTags(string s)
+	private static string TagName(Match tag)
 	{
-		if (string.IsNullOrEmpty(s) || s.IndexOf('<') < 0)
-		{
-			return s;
-		}
-		try
-		{
-			List<KeyValuePair<int, int>> list = null;
-			foreach (Match item in TagRx.Matches(s))
-			{
-				string value = item.Value;
-				int num = ((value.Length <= 1 || value[1] != '/') ? 1 : 2);
-				int i;
-				for (i = num; i < value.Length && ((value[i] >= 'a' && value[i] <= 'z') || (value[i] >= 'A' && value[i] <= 'Z') || value[i] == '-'); i++)
-				{
-				}
-				if (i != num && RichTags.Contains(value.Substring(num, i - num)))
-				{
-					if (list == null)
-					{
-						list = new List<KeyValuePair<int, int>>(4);
-					}
-					list.Add(new KeyValuePair<int, int>(item.Index, item.Length));
-				}
-			}
-			if (list == null)
-			{
-				return s;
-			}
-			StringBuilder stringBuilder = new StringBuilder(s);
-			for (int num2 = list.Count - 1; num2 >= 0; num2--)
-			{
-				stringBuilder.Remove(list[num2].Key, list[num2].Value);
-			}
-			return stringBuilder.ToString();
-		}
-		catch (Exception)
-		{
-			return s;
-		}
+		return tag.Groups["name"].Success ? tag.Groups["name"].Value : "color";
 	}
 
-	private static Dictionary<string, int> CountSurplusOpeners(string text)
+	internal static string StripRichTags(string text)
 	{
-		Dictionary<string, int> dictionary = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-		Dictionary<string, int> dictionary2 = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-		foreach (Match item in TagRx.Matches(text ?? ""))
+		if (string.IsNullOrEmpty(text) || text.IndexOf('<') < 0)
 		{
-			string value = item.Value;
-			bool flag = value.Length > 2 && value[1] == '/';
-			int num = ((!flag) ? 1 : 2);
-			int i;
-			for (i = num; i < value.Length && ((value[i] >= 'a' && value[i] <= 'z') || (value[i] >= 'A' && value[i] <= 'Z')); i++)
-			{
-			}
-			if (i != num)
-			{
-				string key = value.Substring(num, i - num);
-				Dictionary<string, int> dictionary3 = (flag ? dictionary2 : dictionary);
-				dictionary3[key] = ((!dictionary3.TryGetValue(key, out var value2)) ? 1 : (value2 + 1));
-			}
+			return text;
 		}
-		Dictionary<string, int> dictionary4 = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-		foreach (KeyValuePair<string, int> item2 in dictionary)
+		text = TagRx.Replace(text, tag =>
 		{
-			if (!dictionary2.TryGetValue(item2.Key, out var value3))
+			string name = TagName(tag);
+			if (string.Equals(name, "br", StringComparison.OrdinalIgnoreCase))
 			{
-				value3 = 0;
+				return "\n";
 			}
-			if (item2.Value > value3)
-			{
-				dictionary4[item2.Key] = item2.Value - value3;
-			}
-		}
-		return dictionary4;
-	}
-
-	private static Dictionary<string, int> CountSurplusTags(string text)
-	{
-		Dictionary<string, int> dictionary = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-		Dictionary<string, int> dictionary2 = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-		foreach (Match item in TagRx.Matches(text ?? ""))
-		{
-			string value = item.Value;
-			bool flag = value.Length > 2 && value[1] == '/';
-			int num = ((!flag) ? 1 : 2);
-			int i;
-			for (i = num; i < value.Length && ((value[i] >= 'a' && value[i] <= 'z') || (value[i] >= 'A' && value[i] <= 'Z')); i++)
-			{
-			}
-			if (i != num)
-			{
-				string key = value.Substring(num, i - num);
-				Dictionary<string, int> dictionary3 = (flag ? dictionary2 : dictionary);
-				dictionary3[key] = ((!dictionary3.TryGetValue(key, out var value2)) ? 1 : (value2 + 1));
-			}
-		}
-		Dictionary<string, int> dictionary4 = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-		foreach (KeyValuePair<string, int> item2 in dictionary2)
-		{
-			if (!dictionary.TryGetValue(item2.Key, out var value3))
-			{
-				value3 = 0;
-			}
-			if (item2.Value > value3)
-			{
-				dictionary4[item2.Key] = item2.Value - value3;
-			}
-		}
-		return dictionary4;
+			return RichTags.Contains(name) ? "" : tag.Value;
+		});
+		return UnfinishedColorTag.Replace(text, "");
 	}
 
 	private static string TryUnattributedGlobalExact(string text)

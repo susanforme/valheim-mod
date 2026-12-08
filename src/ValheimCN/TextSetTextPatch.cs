@@ -248,12 +248,12 @@ internal static class TextSetTextPatch
 			{
 				return;
 			}
+			Component host = __instance as Component;
 			if (TryGetLast(__instance, value, out var translated))
 			{
-				value = translated;
+				value = LocEngine.FormatDisplayText(translated, LocEngine.SupportsRichText(host));
 				return;
 			}
-			Component host = __instance as Component;
 			LocEngine.ObserveOutlet(host, TextApiPatches.FaceOf(__originalMethod));
 			string text = LocEngine.SanitizeOutput(value, LocEngine.TranslateViaFaceTracked(value, host, TextApiPatches.FaceOf(__originalMethod), out var source));
 			if (source == "miss" || source == "fallback")
@@ -261,7 +261,7 @@ internal static class TextSetTextPatch
 				StringCapturer.Record(value, host, source);
 			}
 			RememberLast(__instance, value, text);
-			value = text;
+			value = LocEngine.FormatDisplayText(text, LocEngine.SupportsRichText(host));
 		}
 		catch (Exception)
 		{
@@ -281,12 +281,12 @@ internal static class TextSetTextPatch
 			{
 				return;
 			}
+			Component host = __instance as Component;
 			if (TryGetLast(__instance, text, out var translated))
 			{
-				__args[0] = translated;
+				__args[0] = LocEngine.FormatDisplayText(translated, LocEngine.SupportsRichText(host));
 				return;
 			}
-			Component host = __instance as Component;
 			LocEngine.ObserveOutlet(host, TextApiPatches.FaceOf(__originalMethod));
 			string text2 = LocEngine.SanitizeOutput(text, LocEngine.TranslateViaFaceTracked(text, host, TextApiPatches.FaceOf(__originalMethod), out var source));
 			if (source == "miss" || source == "fallback")
@@ -294,7 +294,7 @@ internal static class TextSetTextPatch
 				StringCapturer.Record(text, host, source);
 			}
 			RememberLast(__instance, text, text2);
-			__args[0] = text2;
+			__args[0] = LocEngine.FormatDisplayText(text2, LocEngine.SupportsRichText(host));
 		}
 		catch (Exception)
 		{
@@ -319,10 +319,10 @@ internal static class TextSetTextPatch
 				{
 					StringCapturer.Record(text, host, source);
 				}
+				translated = LocEngine.FormatDisplayText(translated, LocEngine.SupportsRichText(host));
 				if (!(translated == text))
 				{
-					stringBuilder.Clear();
-					stringBuilder.Append(translated);
+					__args[0] = new StringBuilder(translated);
 				}
 			}
 		}

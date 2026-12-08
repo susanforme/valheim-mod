@@ -34,7 +34,7 @@
       "WeaponSkills": "武器技能",
       "SkillRates": "技能速度",
       "Extra Stamina": "额外耐力",
-      "Extra Eitr": "额外埃达之能",
+      "Extra Eitr": "额外埃达",
       "Mod Compatibility": "模组兼容"
     },
     "config": {
@@ -455,14 +455,14 @@
         "name": "开启吃东西获得烹饪经验",
         "desc": {
           "src": "Grants cooking XP when you eat food, scaled by the total health, stamina and eitr the food provides. [Synced with Server]",
-          "zh": "吃东西时给烹饪经验，按食物提供的总生命、耐力和埃达之能变化。"
+          "zh": "吃东西时给烹饪经验，按食物提供的总生命、耐力和埃达变化。"
         }
       },
       "Cooking::CookingEatXPPerFoodStat": {
         "name": "每点食物属性给烹饪经验",
         "desc": {
           "src": "Cooking XP gained per point of food stats (health + stamina + eitr) when eating. At 0.01 a 40 health 30 stamina food gives 0.7 XP, about the same as taking one item off a cooking station. [Synced with Server]",
-          "zh": "吃东西时每点食物属性（生命 + 耐力 + 埃达之能）获得的烹饪经验。0.01 时，一份 40 生命、30 耐力的食物给 0.7 经验，约等于从烹饪台取走一份物品。"
+          "zh": "吃东西时每点食物属性（生命 + 耐力 + 埃达）获得的烹饪经验。0.01 时，一份 40 生命、30 耐力的食物给 0.7 经验，约等于从烹饪台取走一份物品。"
         }
       },
       "Cooking::EnableCookingStaminaRegen": {
@@ -623,7 +623,7 @@
         "name": "制作装备品质随技能提升",
         "desc": {
           "src": "Recipes that consume an item carrying a quality level and produce equipment now craft that equipment at a higher quality instead of producing more of it. The quality granted is the average quality of the ingredients spent, rounded down, and is still capped by what your crafting station could normally build. The fishing hat made from twelve good fish comes out upgraded, and infusing an Ashlands weapon carries its star level over instead of resetting it to one. Crafting always spends the lowest quality ingredient that covers the recipe, so this never eats your best one when a worse one would do. [Synced with Server]",
-          "zh": "消耗带品质等级的物品并产出装备的配方，现在会以更高品质制作该装备，而不是产出更多。给的品质是所用材料品质的平均值（向下取整），并且仍受你的制作台通常能造的上限限制。用十二条好鱼做的钓鱼帽会直接升级产出，给灰烬之地武器注入品质时会保留星级，而不是重置为 1。制作始终消耗能覆盖配方的最低品质材料，所以有更差材料可用时，不会吃掉你最好的材料。"
+          "zh": "消耗带品质等级的物品并产出装备的配方，现在会以更高品质制作该装备，而不是产出更多。给的品质是所用材料品质的平均值（向下取整），并且仍受你的制作站通常能造的上限限制。用十二条好鱼做的钓鱼帽会直接升级产出，给灰烬之地武器注入品质时会保留星级，而不是重置为 1。制作始终消耗能覆盖配方的最低品质材料，所以有更差材料可用时，不会吃掉你最好的材料。"
         }
       },
       "Crafting::CraftingBonusesPastLevel100": {
@@ -672,7 +672,7 @@
         "name": "不可堆叠物品制作产出加成",
         "desc": {
           "src": "Also scale recipes whose result does not stack, such as the fish based mead bases. Vanilla skips its own bonus craft rolls for these. Crafting more than will fit is safe - the craft is refused with an inventory full message rather than losing items. [Synced with Server]",
-          "zh": "同时让结果不可堆叠的配方也享受产出加成，例如以鱼为基础的蜜酒基底。原版会跳过这些配方的额外制作判定。制作超出容量是安全的——会以免背包已满的提示拒绝制作，而不是丢失物品。"
+          "zh": "同时让结果不可堆叠的配方也享受产出加成，例如以鱼为基础的蜜酒基底。原版会跳过这些配方的额外制作判定。制作超出容量是安全的——会以免物品栏已满的提示拒绝制作，而不是丢失物品。"
         }
       },
       "Fishing::FishingBonusesPastLevel100": {
@@ -693,7 +693,7 @@
         "name": "开启一级工作台加成",
         "desc": {
           "src": "Enables the first crafting station level bonus. [Synced with Server]",
-          "zh": "开启一级制作台等级加成。"
+          "zh": "开启一级制作站等级加成。"
         }
       },
       "Forging::StationBonusTier1Level": {
@@ -707,7 +707,7 @@
         "name": "一级加成工作台",
         "desc": {
           "src": "Comma separated list of crafting station names (eg: $piece_workbench) that get the first station bonus. [Synced with Server]",
-          "zh": "以逗号分隔的制作台名称列表（例如：$piece_workbench），这些工作台获得一级加成。"
+          "zh": "以逗号分隔的制作站名称列表（例如：$piece_workbench），这些工作台获得一级加成。"
         },
         "value": {
           "src": "$piece_workbench,$piece_forge",
@@ -725,7 +725,7 @@
         "name": "开启二级工作台加成",
         "desc": {
           "src": "Enables the second crafting station level bonus. [Synced with Server]",
-          "zh": "开启二级制作台等级加成。"
+          "zh": "开启二级制作站等级加成。"
         }
       },
       "Forging::StationBonusTier2Level": {
@@ -739,7 +739,7 @@
         "name": "二级加成工作台",
         "desc": {
           "src": "Comma separated list of crafting station names (eg: $piece_blackforge) that get the second station bonus. A station listed in both tiers gets both bonuses. [Synced with Server]",
-          "zh": "以逗号分隔的制作台名称列表（例如：$piece_blackforge），这些工作台获得二级加成。同时出现在两阶中的工作台会获得两种加成。"
+          "zh": "以逗号分隔的制作站名称列表（例如：$piece_blackforge），这些工作台获得二级加成。同时出现在两阶中的工作台会获得两种加成。"
         },
         "value": {
           "src": "$piece_blackforge,$piece_magetable",
@@ -876,7 +876,7 @@
         "name": "锻造工作台经验权重",
         "desc": {
           "src": "Comma separated list of crafting station names and XP multipliers (name:multiplier). Anything crafted at these stations gives forging XP, and equipment crafted or upgraded at them gives XP scaled by the multiplier. Equipment from other stations uses a multiplier of 1. [Synced with Server]",
-          "zh": "以逗号分隔的制作台名称和经验倍率列表（名称:倍率）。在这些工作台制作的任何物品都会给锻造经验，而在此制作或升级的装备会按倍率给经验。来自其他工作台的装备使用倍率 1。"
+          "zh": "以逗号分隔的制作站名称和经验倍率列表（名称:倍率）。在这些工作台制作的任何物品都会给锻造经验，而在此制作或升级的装备会按倍率给经验。来自其他工作台的装备使用倍率 1。"
         },
         "value": {
           "src": "$piece_workbench:1,$piece_forge:1.5,$piece_blackforge:2,$piece_magetable:2",
@@ -1245,14 +1245,14 @@
         "name": "开启负重搬运经验",
         "desc": {
           "src": "Enables gaining hauling XP while moving around with a heavily loaded inventory. [Synced with Server]",
-          "zh": "开启在背负沉重背包移动时获得搬运经验。"
+          "zh": "开启在背负沉重物品栏移动时获得搬运经验。"
         }
       },
       "Hauling::HaulingCarryWeightXPMinWeight": {
         "name": "负重搬运经验最小重量",
         "desc": {
           "src": "The minimum total inventory weight you must be carrying to gain hauling XP from your load. [Synced with Server]",
-          "zh": "要从负重中获得搬运经验，你必须背负的最小背包总重量。"
+          "zh": "要从负重中获得搬运经验，你必须背负的最小物品栏总重量。"
         }
       },
       "Hauling::HaulingCarryWeightXPRate": {
@@ -2026,24 +2026,24 @@
         "value:Hauling": "拖运"
       },
       "Extra Eitr::EnableExtraEitr": {
-        "name": "额外基础埃达之能",
+        "name": "额外基础埃达",
         "desc": {
           "src": "Enable gaining extra base eitr as your magic skills level up. [Synced with Server]",
-          "zh": "启用：法术技能升级时获得额外基础埃达之能。[与服务器同步]"
+          "zh": "启用：法术技能升级时获得额外基础埃达。[与服务器同步]"
         }
       },
       "Extra Eitr::ExtraEitrPerSkill": {
-        "name": "每项技能的额外埃达之能",
+        "name": "每项技能的额外埃达",
         "desc": {
           "src": "The amount of extra base eitr provided by each skill when it is at level 100, the bonus scales linearly up to level 100. [Synced with Server]",
-          "zh": "各项技能在 100 级时提供的额外基础埃达之能；加成随等级线性增长至 100 级。[与服务器同步]"
+          "zh": "各项技能在 100 级时提供的额外基础埃达；加成随等级线性增长至 100 级。[与服务器同步]"
         }
       },
       "Extra Eitr::EnableExtraEitrSkills": {
-        "name": "提供额外埃达之能的技能",
+        "name": "提供额外埃达的技能",
         "desc": {
           "src": "Which skills provide extra base eitr as they increase. A skill turned off by its own Enable setting gives none. [Synced with Server]",
-          "zh": "哪些技能会随等级提供额外基础埃达之能。被其自身开关关掉的技能不提供。[与服务器同步]"
+          "zh": "哪些技能会随等级提供额外基础埃达。被其自身开关关掉的技能不提供。[与服务器同步]"
         },
         "value:BloodMagic": "嗜血魔法",
         "value:ElementalMagic": "元素魔法"
@@ -2452,7 +2452,7 @@
     },
     "skill_Forging_description": {
       "src": "Your mastery of the forge. Improves your crafting stations and your odds at the Forge of Potential, and at higher levels lets you craft masterwork and lightweight equipment.",
-      "zh": "你对锻造的精通。强化你的制作台，提高你在潜力熔炉的成功率，并在更高等级时让你打造大师之作与轻量化装备。",
+      "zh": "你对锻造的精通。强化你的制作站，提高你在潜力熔炉的成功率，并在更高等级时让你打造大师之作与轻量化装备。",
       "seg": "skills"
     },
     "compendium_skill_perks": {
@@ -3741,7 +3741,7 @@
     },
     "Grants cooking XP when you eat food, scaled by the total health, stamina and eitr the food provides.": {
       "src": "Grants cooking XP when you eat food, scaled by the total health, stamina and eitr the food provides.",
-      "zh": "吃东西时给烹饪经验，按食物提供的总生命、耐力和埃达之能变化。",
+      "zh": "吃东西时给烹饪经验，按食物提供的总生命、耐力和埃达变化。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -3749,7 +3749,7 @@
     },
     "Cooking XP gained per point of food stats (health + stamina + eitr) when eating. At 0.01 a 40 health 30 stamina food gives 0.7 XP, about the same as taking one item off a cooking station.": {
       "src": "Cooking XP gained per point of food stats (health + stamina + eitr) when eating. At 0.01 a 40 health 30 stamina food gives 0.7 XP, about the same as taking one item off a cooking station.",
-      "zh": "吃东西时每点食物属性（生命 + 耐力 + 埃达之能）获得的烹饪经验。0.01 时，一份 40 生命、30 耐力的食物给 0.7 经验，约等于从烹饪台取走一份物品。",
+      "zh": "吃东西时每点食物属性（生命 + 耐力 + 埃达）获得的烹饪经验。0.01 时，一份 40 生命、30 耐力的食物给 0.7 经验，约等于从烹饪台取走一份物品。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -3933,7 +3933,7 @@
     },
     "Recipes that consume an item carrying a quality level and produce equipment now craft that equipment at a higher quality instead of producing more of it. The quality granted is the average quality of the ingredients spent, rounded down, and is still capped by what your crafting station could normally build. The fishing hat made from twelve good fish comes out upgraded, and infusing an Ashlands weapon carries its star level over instead of resetting it to one. Crafting always spends the lowest quality ingredient that covers the recipe, so this never eats your best one when a worse one would do.": {
       "src": "Recipes that consume an item carrying a quality level and produce equipment now craft that equipment at a higher quality instead of producing more of it. The quality granted is the average quality of the ingredients spent, rounded down, and is still capped by what your crafting station could normally build. The fishing hat made from twelve good fish comes out upgraded, and infusing an Ashlands weapon carries its star level over instead of resetting it to one. Crafting always spends the lowest quality ingredient that covers the recipe, so this never eats your best one when a worse one would do.",
-      "zh": "消耗带品质等级的物品并产出装备的配方，现在会以更高品质制作该装备，而不是产出更多。给的品质是所用材料品质的平均值（向下取整），并且仍受你的制作台通常能造的上限限制。用十二条好鱼做的钓鱼帽会直接升级产出，给灰烬之地武器注入品质时会保留星级，而不是重置为 1。制作始终消耗能覆盖配方的最低品质材料，所以有更差材料可用时，不会吃掉你最好的材料。",
+      "zh": "消耗带品质等级的物品并产出装备的配方，现在会以更高品质制作该装备，而不是产出更多。给的品质是所用材料品质的平均值（向下取整），并且仍受你的制作站通常能造的上限限制。用十二条好鱼做的钓鱼帽会直接升级产出，给灰烬之地武器注入品质时会保留星级，而不是重置为 1。制作始终消耗能覆盖配方的最低品质材料，所以有更差材料可用时，不会吃掉你最好的材料。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -3998,7 +3998,7 @@
     },
     "Also scale recipes whose result does not stack, such as the fish based mead bases. Vanilla skips its own bonus craft rolls for these. Crafting more than will fit is safe - the craft is refused with an inventory full message rather than losing items.": {
       "src": "Also scale recipes whose result does not stack, such as the fish based mead bases. Vanilla skips its own bonus craft rolls for these. Crafting more than will fit is safe - the craft is refused with an inventory full message rather than losing items.",
-      "zh": "同时让结果不可堆叠的配方也享受产出加成，例如以鱼为基础的蜜酒基底。原版会跳过这些配方的额外制作判定。制作超出容量是安全的——会以免背包已满的提示拒绝制作，而不是丢失物品。",
+      "zh": "同时让结果不可堆叠的配方也享受产出加成，例如以鱼为基础的蜜酒基底。原版会跳过这些配方的额外制作判定。制作超出容量是安全的——会以免物品栏已满的提示拒绝制作，而不是丢失物品。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -4014,7 +4014,7 @@
     },
     "Enables the first crafting station level bonus.": {
       "src": "Enables the first crafting station level bonus.",
-      "zh": "开启一级制作台等级加成。",
+      "zh": "开启一级制作站等级加成。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -4030,7 +4030,7 @@
     },
     "Comma separated list of crafting station names (eg: $piece_workbench) that get the first station bonus.": {
       "src": "Comma separated list of crafting station names (eg: $piece_workbench) that get the first station bonus.",
-      "zh": "以逗号分隔的制作台名称列表（例如：$piece_workbench），这些工作台获得一级加成。",
+      "zh": "以逗号分隔的制作站名称列表（例如：$piece_workbench），这些工作台获得一级加成。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -4046,7 +4046,7 @@
     },
     "Enables the second crafting station level bonus.": {
       "src": "Enables the second crafting station level bonus.",
-      "zh": "开启二级制作台等级加成。",
+      "zh": "开启二级制作站等级加成。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -4062,7 +4062,7 @@
     },
     "Comma separated list of crafting station names (eg: $piece_blackforge) that get the second station bonus. A station listed in both tiers gets both bonuses.": {
       "src": "Comma separated list of crafting station names (eg: $piece_blackforge) that get the second station bonus. A station listed in both tiers gets both bonuses.",
-      "zh": "以逗号分隔的制作台名称列表（例如：$piece_blackforge），这些工作台获得二级加成。同时出现在两阶中的工作台会获得两种加成。",
+      "zh": "以逗号分隔的制作站名称列表（例如：$piece_blackforge），这些工作台获得二级加成。同时出现在两阶中的工作台会获得两种加成。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -4214,7 +4214,7 @@
     },
     "Comma separated list of crafting station names and XP multipliers (name:multiplier). Anything crafted at these stations gives forging XP, and equipment crafted or upgraded at them gives XP scaled by the multiplier. Equipment from other stations uses a multiplier of 1.": {
       "src": "Comma separated list of crafting station names and XP multipliers (name:multiplier). Anything crafted at these stations gives forging XP, and equipment crafted or upgraded at them gives XP scaled by the multiplier. Equipment from other stations uses a multiplier of 1.",
-      "zh": "以逗号分隔的制作台名称和经验倍率列表（名称:倍率）。在这些工作台制作的任何物品都会给锻造经验，而在此制作或升级的装备会按倍率给经验。来自其他工作台的装备使用倍率 1。",
+      "zh": "以逗号分隔的制作站名称和经验倍率列表（名称:倍率）。在这些工作台制作的任何物品都会给锻造经验，而在此制作或升级的装备会按倍率给经验。来自其他工作台的装备使用倍率 1。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -4614,7 +4614,7 @@
     },
     "Enables gaining hauling XP while moving around with a heavily loaded inventory.": {
       "src": "Enables gaining hauling XP while moving around with a heavily loaded inventory.",
-      "zh": "开启在背负沉重背包移动时获得搬运经验。",
+      "zh": "开启在背负沉重物品栏移动时获得搬运经验。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -4622,7 +4622,7 @@
     },
     "The minimum total inventory weight you must be carrying to gain hauling XP from your load.": {
       "src": "The minimum total inventory weight you must be carrying to gain hauling XP from your load.",
-      "zh": "要从负重中获得搬运经验，你必须背负的最小背包总重量。",
+      "zh": "要从负重中获得搬运经验，你必须背负的最小物品栏总重量。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -5521,7 +5521,7 @@
     },
     "Enable gaining extra base eitr as your magic skills level up.": {
       "src": "Enable gaining extra base eitr as your magic skills level up.",
-      "zh": "开启：随魔法技能等级提升获得额外基础埃达之能。",
+      "zh": "开启：随魔法技能等级提升获得额外基础埃达。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -5529,7 +5529,7 @@
     },
     "The amount of extra base eitr provided by each skill when it is at level 100, the bonus scales linearly up to level 100.": {
       "src": "The amount of extra base eitr provided by each skill when it is at level 100, the bonus scales linearly up to level 100.",
-      "zh": "每个技能在 100 级时提供的额外基础埃达之能，加成在 100 级前线性增长。",
+      "zh": "每个技能在 100 级时提供的额外基础埃达，加成在 100 级前线性增长。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -5537,7 +5537,7 @@
     },
     "Which skills provide extra base eitr as they increase. A skill turned off by its own Enable setting gives none.": {
       "src": "Which skills provide extra base eitr as they increase. A skill turned off by its own Enable setting gives none.",
-      "zh": "哪些技能随等级提升提供额外基础埃达之能。被其自身「启用」设置关闭的技能不提供。",
+      "zh": "哪些技能随等级提升提供额外基础埃达。被其自身「启用」设置关闭的技能不提供。",
       "homes": [
         "method:ImpactfulSkills.ValConfig.CreateConfigValues"
       ],
@@ -6230,7 +6230,7 @@
     },
     "skill_Forging_description": {
       "src": "Your mastery of the forge. Improves your crafting stations and your odds at the Forge of Potential, and at higher levels lets you craft masterwork and lightweight equipment.",
-      "zh": "你对锻造的精通。强化你的制作台，提高你在潜力熔炉的成功率，并在更高等级时让你打造大师之作与轻量化装备。"
+      "zh": "你对锻造的精通。强化你的制作站，提高你在潜力熔炉的成功率，并在更高等级时让你打造大师之作与轻量化装备。"
     },
     "forging_masterwork": {
       "src": "Masterwork",

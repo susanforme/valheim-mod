@@ -29,10 +29,10 @@
       "Progression - Global keys": "进程 - 全局按键",
       "Progression - Discovery": "进程 - 探索",
       "Progression - Items": "进程 - 物品",
-      "Progression - Inventory - Player keys": "进程 - 背包 - 玩家按键",
-      "Progression - Inventory - Items": "进程 - 背包 - 物品",
+      "Progression - Inventory - Player keys": "进程 - 物品栏 - 玩家按键",
+      "Progression - Inventory - Items": "进程 - 物品栏 - 物品",
       "Mods compatibility": "MOD 兼容性",
-      "Mods compatibility - Reduced inventory size": "模组兼容性 - 缩减背包容量",
+      "Mods compatibility - Reduced inventory size": "模组兼容性 - 缩减物品栏容量",
       "Panels - Vanilla hotbar": "面板 - 原版快捷栏"
     },
     "config": {
@@ -61,7 +61,7 @@
         "name": "修正额外行的容器位置",
         "desc": {
           "src": "Moves container lower if there are extra inventory rows.\nDisable this if you have other mods repositioning the container grid element",
-          "zh": "若存在额外背包行，则下移容器。\n若有其他模组重新定位容器网格元素，请禁用此项。"
+          "zh": "若存在额外物品栏行，则下移容器。\n若有其他模组重新定位容器网格元素，请禁用此项。"
         }
       },
       "General::Prevent Stack All of hotbar items": {
@@ -93,10 +93,10 @@
         }
       },
       "Extra slots::Amount of extra inventory rows": {
-        "name": "额外背包行数",
+        "name": "额外物品栏行数",
         "desc": {
           "src": "How much rows to add or remove from regular inventory [Synced with Server]",
-          "zh": "应从常规背包添加或移除的行数。[与服务器同步]"
+          "zh": "应从常规物品栏添加或移除的行数。[与服务器同步]"
         }
       },
       "Extra slots::Enable ammo slots": {
@@ -135,10 +135,10 @@
         }
       },
       "Extra slots::Inventory rows progression enabled": {
-        "name": "背包行数进程已启用",
+        "name": "物品栏行数进程已启用",
         "desc": {
           "src": "Enabled inventory rows obtaining progression. [Synced with Server]",
-          "zh": "启用背包行数获取进程。[与服务器同步]"
+          "zh": "启用物品栏行数获取进程。[与服务器同步]"
         }
       },
       "Extra slots::Unique utility items": {
@@ -324,7 +324,7 @@
         "name": "首行索引",
         "desc": {
           "src": "Defines which inventory rows will apply the weight-reduction effect. [Synced with Server]\nValue < 0: number of bottom rows to affect. Default value -2 means - apply to the last 2 rows\nValue = 0: feature disabled\nValue > 0: index of the first affected row (inclusive)",
-          "zh": "决定哪些背包行会应用减重效果。[与服务器同步]\n值 < 0：受影响的底部行数；默认值 -2 表示作用于最后 2 行。\n值 = 0：关闭该功能。\n值 > 0：第一个受影响行的序号（含该行）。"
+          "zh": "决定哪些物品栏行会应用减重效果。[与服务器同步]\n值 < 0：受影响的底部行数；默认值 -2 表示作用于最后 2 行。\n值 = 0：关闭该功能。\n值 > 0：第一个受影响行的序号（含该行）。"
         }
       },
       "Extra slots - Lightened slots::Weight factor. Item weight will be multiplied by this value.": {
@@ -338,7 +338,7 @@
         "name": "仅额外行",
         "desc": {
           "src": "Set if only rows added by ExtraSlots after the native inventory rows should be affected. [Synced with Server]",
-          "zh": "设置是否仅影响原生背包行之后由 ExtraSlots 添加的行。[与服务器同步]"
+          "zh": "设置是否仅影响原生物品栏行之后由 ExtraSlots 添加的行。[与服务器同步]"
         }
       },
       "Extra slots - Lightened slots::Progression - Player key": {
@@ -570,14 +570,14 @@
         "name": "偏差",
         "desc": {
           "src": "Offset relative to the upper right corner of the inventory (side elements included)",
-          "zh": "相对于背包右上角的偏差（含侧边元素）。"
+          "zh": "相对于物品栏右上角的偏差（含侧边元素）。"
         }
       },
       "Panels - Equipment slots::Sticky": {
         "name": "吸附",
         "desc": {
           "src": "Snap the equipment panel to its default attachment or nearby inventory UI panels while dragging",
-          "zh": "拖拽时将装备面板吸附到其默认附着点或附近的背包界面面板。"
+          "zh": "拖拽时将装备面板吸附到其默认附着点或附近的物品栏界面面板。"
         }
       },
       "Panels - Equipment slots::Sticky distance": {
@@ -605,7 +605,7 @@
         "name": "手柄提示框偏差",
         "desc": {
           "src": "Offset relative to original position of tooltip at upper right corner of the inventory (side elements included)",
-          "zh": "相对于背包右上角提示框原始位置的偏差（含侧边元素）。"
+          "zh": "相对于物品栏右上角提示框原始位置的偏差（含侧边元素）。"
         }
       },
       "Panels - Equipment slots::Prevent Stack All": {
@@ -1435,7 +1435,7 @@
         "name": "额外行 1",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "GP_Bonemass",
@@ -1446,7 +1446,7 @@
         "name": "额外行 2",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "GP_Moder",
@@ -1457,7 +1457,7 @@
         "name": "额外行 3",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "GP_Yagluth",
@@ -1468,7 +1468,7 @@
         "name": "额外行 4",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "GP_Queen",
@@ -1479,7 +1479,7 @@
         "name": "额外行 5",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "GP_Fader",
@@ -1490,14 +1490,14 @@
         "name": "常规行 2",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规物品栏行才会激活。[与服务器同步]"
         }
       },
       "Progression - Inventory - Player keys::Regular row 3": {
         "name": "常规行 3",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "GP_Eikthyr",
@@ -1508,7 +1508,7 @@
         "name": "常规行 4",
         "desc": {
           "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "GP_TheElder",
@@ -1519,7 +1519,7 @@
         "name": "额外行 1",
         "desc": {
           "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "Wishbone",
@@ -1530,7 +1530,7 @@
         "name": "额外行 2",
         "desc": {
           "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "DragonTear",
@@ -1541,7 +1541,7 @@
         "name": "额外行 3",
         "desc": {
           "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "YagluthDrop",
@@ -1552,7 +1552,7 @@
         "name": "额外行 4",
         "desc": {
           "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "QueenDrop",
@@ -1563,7 +1563,7 @@
         "name": "额外行 5",
         "desc": {
           "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "FaderDrop",
@@ -1574,14 +1574,14 @@
         "name": "常规行 2",
         "desc": {
           "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规物品栏行才会激活。[与服务器同步]"
         }
       },
       "Progression - Inventory - Items::Regular row 3": {
         "name": "常规行 3",
         "desc": {
           "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "HardAntler",
@@ -1592,7 +1592,7 @@
         "name": "常规行 4",
         "desc": {
           "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]"
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规物品栏行才会激活。[与服务器同步]"
         },
         "value": {
           "src": "CryptKey",
@@ -1671,7 +1671,7 @@
         "name": "1 行时显示的面板",
         "desc": {
           "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
-          "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。"
+          "zh": "以逗号分隔的 transform 名称，应在指定物品栏容量下显示。"
         },
         "value": {
           "src": "Weight",
@@ -1682,7 +1682,7 @@
         "name": "2 行时显示的面板",
         "desc": {
           "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
-          "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。"
+          "zh": "以逗号分隔的 transform 名称，应在指定物品栏容量下显示。"
         },
         "value": {
           "src": "Armor,Weight",
@@ -1693,7 +1693,7 @@
         "name": "3 行时显示的面板",
         "desc": {
           "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
-          "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。"
+          "zh": "以逗号分隔的 transform 名称，应在指定物品栏容量下显示。"
         },
         "value": {
           "src": "Armor,Weight,Jewelcrafting Synergy,Trash",
@@ -1704,7 +1704,7 @@
         "name": "库存变更批处理",
         "desc": {
           "src": "Aggregate ordinary player Inventory.Changed() calls into one final notification during ExtraSlots inventory mutations. Disable this as a compatibility diagnostic if another mod depends on intermediate Inventory.Changed callbacks. Explicit ExtraSlots topology transactions remain atomic.",
-          "zh": "在 ExtraSlots 背包变动期间，将普通的玩家 Inventory.Changed() 调用聚合为单次最终通知。若其他模组依赖中间的 Inventory.Changed 回调，可禁用此项作为兼容性诊断。ExtraSlots 明确的拓扑事务仍保持原子性。"
+          "zh": "在 ExtraSlots 物品栏变动期间，将普通的玩家 Inventory.Changed() 调用聚合为单次最终通知。若其他模组依赖中间的 Inventory.Changed 回调，可禁用此项作为兼容性诊断。ExtraSlots 明确的拓扑事务仍保持原子性。"
         }
       },
       "Extra slots::Enable regular equipment slots": {
@@ -1847,7 +1847,7 @@
     },
     "Progression - Inventory - Items": {
       "src": "Progression - Inventory - Items",
-      "zh": "进程 - 背包 - 物品",
+      "zh": "进程 - 物品栏 - 物品",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -1888,7 +1888,7 @@
     },
     "Enable Inventory Row Feature": {
       "src": "Enable Inventory Row Feature",
-      "zh": "启用背包行功能",
+      "zh": "启用物品栏行功能",
       "homes": [
         "api:ConfigDefinition..ctor"
       ],
@@ -2044,7 +2044,7 @@
     },
     "player inventory is unavailable": {
       "src": "player inventory is unavailable",
-      "zh": "玩家背包不可用",
+      "zh": "玩家物品栏不可用",
       "homes": [
         "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
       ],
@@ -2052,7 +2052,7 @@
     },
     "item is not in player inventory": {
       "src": "item is not in player inventory",
-      "zh": "物品不在玩家背包中",
+      "zh": "物品不在玩家物品栏中",
       "homes": [
         "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
       ],
@@ -2060,7 +2060,7 @@
     },
     "player inventory height does not match the current ExtraSlots topology": {
       "src": "player inventory height does not match the current ExtraSlots topology",
-      "zh": "玩家背包高度与当前 ExtraSlots 拓扑不匹配",
+      "zh": "玩家物品栏高度与当前 ExtraSlots 拓扑不匹配",
       "homes": [
         "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
       ],
@@ -2076,7 +2076,7 @@
     },
     "the same item instance occurs more than once in player inventory": {
       "src": "the same item instance occurs more than once in player inventory",
-      "zh": "同一物品实例在玩家背包中出现多次",
+      "zh": "同一物品实例在玩家物品栏中出现多次",
       "homes": [
         "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
       ],
@@ -2084,7 +2084,7 @@
     },
     "item is outside the current inventory geometry": {
       "src": "item is outside the current inventory geometry",
-      "zh": "物品位于当前背包几何范围之外",
+      "zh": "物品位于当前物品栏几何范围之外",
       "homes": [
         "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
       ],
@@ -2132,7 +2132,7 @@
     },
     "no valid inventory position remained": {
       "src": "no valid inventory position remained",
-      "zh": "已无有效背包位置剩余",
+      "zh": "已无有效物品栏位置剩余",
       "homes": [
         "method:ExtraSlots.PlayerInventoryOperations.RelocateToBestAvailable"
       ],
@@ -2213,7 +2213,7 @@
     },
     "Moves container lower if there are extra inventory rows.\nDisable this if you have other mods repositioning the container grid element": {
       "src": "Moves container lower if there are extra inventory rows.\nDisable this if you have other mods repositioning the container grid element",
-      "zh": "若存在额外背包行，则下移容器。\n若有其他模组重新定位容器网格元素，请禁用此项。",
+      "zh": "若存在额外物品栏行，则下移容器。\n若有其他模组重新定位容器网格元素，请禁用此项。",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -2277,7 +2277,7 @@
     },
     "Amount of extra inventory rows": {
       "src": "Amount of extra inventory rows",
-      "zh": "额外背包行数",
+      "zh": "额外物品栏行数",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -2365,7 +2365,7 @@
     },
     "Inventory rows progression enabled": {
       "src": "Inventory rows progression enabled",
-      "zh": "背包行数进程已启用",
+      "zh": "物品栏行数进程已启用",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -2373,7 +2373,7 @@
     },
     "Enabled inventory rows obtaining progression. [Synced with Server]": {
       "src": "Enabled inventory rows obtaining progression. [Synced with Server]",
-      "zh": "启用背包行数获取进程。[与服务器同步]",
+      "zh": "启用物品栏行数获取进程。[与服务器同步]",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -2797,7 +2797,7 @@
     },
     "Set if only rows added by ExtraSlots after the native inventory rows should be affected. [Synced with Server]": {
       "src": "Set if only rows added by ExtraSlots after the native inventory rows should be affected. [Synced with Server]",
-      "zh": "设置是否仅影响原生背包行之后由 ExtraSlots 添加的行。[与服务器同步]",
+      "zh": "设置是否仅影响原生物品栏行之后由 ExtraSlots 添加的行。[与服务器同步]",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -3149,7 +3149,7 @@
     },
     "Offset relative to the upper right corner of the inventory (side elements included)": {
       "src": "Offset relative to the upper right corner of the inventory (side elements included)",
-      "zh": "相对于背包右上角的偏差（含侧边元素）。",
+      "zh": "相对于物品栏右上角的偏差（含侧边元素）。",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -3157,7 +3157,7 @@
     },
     "Snap the equipment panel to its default attachment or nearby inventory UI panels while dragging": {
       "src": "Snap the equipment panel to its default attachment or nearby inventory UI panels while dragging",
-      "zh": "拖拽时将装备面板吸附到其默认附着点或附近的背包界面面板。",
+      "zh": "拖拽时将装备面板吸附到其默认附着点或附近的物品栏界面面板。",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -3197,7 +3197,7 @@
     },
     "Offset relative to original position of tooltip at upper right corner of the inventory (side elements included)": {
       "src": "Offset relative to original position of tooltip at upper right corner of the inventory (side elements included)",
-      "zh": "相对于背包右上角提示框原始位置的偏差（含侧边元素）。",
+      "zh": "相对于物品栏右上角提示框原始位置的偏差（含侧边元素）。",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -3909,7 +3909,7 @@
     },
     "Progression - Inventory - Player keys": {
       "src": "Progression - Inventory - Player keys",
-      "zh": "进程 - 背包 - 玩家按键",
+      "zh": "进程 - 物品栏 - 玩家按键",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -3925,7 +3925,7 @@
     },
     "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]": {
       "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-      "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]",
+      "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外物品栏行才会激活。[与服务器同步]",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -3973,7 +3973,7 @@
     },
     "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]": {
       "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
-      "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]",
+      "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规物品栏行才会激活。[与服务器同步]",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -3997,7 +3997,7 @@
     },
     "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]": {
       "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]",
+      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外物品栏行才会激活。[与服务器同步]",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -4005,7 +4005,7 @@
     },
     "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]": {
       "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
-      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]",
+      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规物品栏行才会激活。[与服务器同步]",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -4102,7 +4102,7 @@
     },
     "Mods compatibility - Reduced inventory size": {
       "src": "Mods compatibility - Reduced inventory size",
-      "zh": "模组兼容性 - 缩减背包容量",
+      "zh": "模组兼容性 - 缩减物品栏容量",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -4166,7 +4166,7 @@
     },
     "Names of transforms, comma-separated, which should be shown with given inventory size": {
       "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
-      "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。",
+      "zh": "以逗号分隔的 transform 名称，应在指定物品栏容量下显示。",
       "homes": [
         "method:ExtraSlots.ExtraSlots.ConfigInit"
       ],
@@ -4346,7 +4346,7 @@
     },
     "prevent inventory mess on tombstone equip": {
       "src": "prevent inventory mess on tombstone equip",
-      "zh": "防止墓碑装备时背包混乱",
+      "zh": "防止墓碑装备时物品栏混乱",
       "homes": [
         "method:ExtraSlots.Compatibility.RequipMeCompat.CheckForCompatibility"
       ],
@@ -4354,7 +4354,7 @@
     },
     "Inventory Changed batching": {
       "src": "Inventory Changed batching",
-      "zh": "背包变更批处理",
+      "zh": "物品栏变更批处理",
       "homes": [
         "method:ExtraSlots.Compatibility.CompatibilityHelper.CheckForCompatibility"
       ],
@@ -4362,7 +4362,7 @@
     },
     "Aggregate ordinary player Inventory.Changed() calls into one final notification during ExtraSlots inventory mutations. Disable this as a compatibility diagnostic if another mod depends on intermediate Inventory.Changed callbacks. Explicit ExtraSlots topology transactions remain atomic.": {
       "src": "Aggregate ordinary player Inventory.Changed() calls into one final notification during ExtraSlots inventory mutations. Disable this as a compatibility diagnostic if another mod depends on intermediate Inventory.Changed callbacks. Explicit ExtraSlots topology transactions remain atomic.",
-      "zh": "在 ExtraSlots 背包变动期间，将普通的玩家 Inventory.Changed() 调用聚合为单次最终通知。若其他模组依赖中间的 Inventory.Changed 回调，可禁用此项作为兼容性诊断。ExtraSlots 明确的拓扑事务仍保持原子性。",
+      "zh": "在 ExtraSlots 物品栏变动期间，将普通的玩家 Inventory.Changed() 调用聚合为单次最终通知。若其他模组依赖中间的 Inventory.Changed 回调，可禁用此项作为兼容性诊断。ExtraSlots 明确的拓扑事务仍保持原子性。",
       "homes": [
         "method:ExtraSlots.Compatibility.CompatibilityHelper.CheckForCompatibility"
       ],
@@ -4378,7 +4378,7 @@
     },
     "4 - Inventory": {
       "src": "4 - Inventory",
-      "zh": "4 - 背包",
+      "zh": "4 - 物品栏",
       "homes": [
         "method:ExtraSlots.Compatibility.BetterProgressionCompat.CheckForCompatibility"
       ],
@@ -4386,7 +4386,7 @@
     },
     "Add Inventory Row": {
       "src": "Add Inventory Row",
-      "zh": "添加背包行",
+      "zh": "添加物品栏行",
       "homes": [
         "method:ExtraSlots.Compatibility.BetterProgressionCompat.CheckForCompatibility"
       ],
@@ -4394,7 +4394,7 @@
     },
     "prevent inventory mess": {
       "src": "prevent inventory mess",
-      "zh": "防止背包混乱",
+      "zh": "防止物品栏混乱",
       "homes": [
         "method:ExtraSlots.Compatibility.BetterArcheryCompat.CheckForCompatibility",
         "method:ExtraSlots.Compatibility.BetterProgressionCompat.CheckForCompatibility"
@@ -4539,7 +4539,7 @@
     },
     "let ExtraSlots own player inventory topology": {
       "src": "let ExtraSlots own player inventory topology",
-      "zh": "让 ExtraSlots 拥有玩家背包拓扑",
+      "zh": "让 ExtraSlots 拥有玩家物品栏拓扑",
       "homes": [
         "method:ExtraSlots.Compatibility.ValheimPlusCompat.ApplyCompatibilityPatches"
       ],
@@ -4563,11 +4563,11 @@
     },
     "was moved to deferred inventory": {
       "src": "was moved to deferred inventory",
-      "zh": "已移至延迟背包。"
+      "zh": "已移至延迟物品栏。"
     },
     "was added to deferred inventory": {
       "src": "was added to deferred inventory",
-      "zh": "已加入延迟背包。"
+      "zh": "已加入延迟物品栏。"
     },
     "legacy EaQS": {
       "src": "legacy EaQS",
@@ -4626,7 +4626,7 @@
     },
     {
       "template": "{0} Prevented dropping equipped item {1} {2} into regular inventory {3}",
-      "replacement": "{0} 已阻止将已装备物品 {1} {2} 丢入普通背包 {3}",
+      "replacement": "{0} 已阻止将已装备物品 {1} {2} 丢入普通物品栏 {3}",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -4689,7 +4689,7 @@
     },
     {
       "template": "Inventory \"{0}\" loading: expanded {1}x{2} -> {3}x{4} for {5} at {6},{7}",
-      "replacement": "背包 \"{0}\" 加载: 已扩展 {1}x{2} -> {3}x{4}，用于位于 {6},{7} 的 {5}",
+      "replacement": "物品栏 \"{0}\" 加载: 已扩展 {1}x{2} -> {3}x{4}，用于位于 {6},{7} 的 {5}",
       "scope": "local",
       "evidence": "scan",
       "homes": [

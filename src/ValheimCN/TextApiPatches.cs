@@ -49,7 +49,7 @@ internal static class TextApiPatches
 				{
 					StringCapturer.Record(value, host, source);
 				}
-				value = text;
+				value = LocEngine.FormatDisplayText(text, LocEngine.SupportsRichText(host));
 			}
 		}
 		catch (Exception)
