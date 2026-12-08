@@ -544,9 +544,34 @@ internal static class LocEngine
 		}
 	}
 
+	private static JObject ReadDictionary(string json, string path)
+	{
+		JObject installed = JObject.Parse(json);
+		if (!(installed["meta"] is JObject installedMeta) || (int?)installedMeta["schema"] != 4)
+		{
+			return installed;
+		}
+		string packagedJson = EmbeddedAssets.ReadDictionary(Path.GetFileName(path));
+		if (packagedJson == null || string.Equals(packagedJson, json, StringComparison.Ordinal))
+		{
+			return installed;
+		}
+
+		JObject packaged = JObject.Parse(packagedJson);
+		if (!string.Equals((string?)packaged["meta"]?["targetGuid"], (string?)installedMeta["targetGuid"], StringComparison.OrdinalIgnoreCase))
+		{
+			return installed;
+		}
+
+		// Load new bundled entries even when an earlier DLL already seeded this file.
+		// Installed translations keep precedence, and the file is never rewritten.
+		packaged.Merge(installed, new JsonMergeSettings { MergeArrayHandling = MergeArrayHandling.Union });
+		return packaged;
+	}
+
 	private static ModDictionary Parse(string json, string path)
 	{
-		JObject jObject = JObject.Parse(json);
+		JObject jObject = ReadDictionary(json, path);
 		ModDictionary modDictionary = new ModDictionary
 		{
 			FilePath = path
@@ -724,7 +749,7 @@ internal static class LocEngine
 								string text7 = ((item2.Value is JValue jValue3) ? jValue3.ToString() : V4ObjZh(item2.Value as JObject, text6));
 								if (!string.IsNullOrEmpty(text6) && !string.IsNullOrEmpty(text7) && !string.Equals(text7, text6, StringComparison.Ordinal))
 								{
-									d.ConfigValues[text6] = text7;
+									d.AddConfigValue(sec, text2, text6, text7);
 								}
 							}
 							else if (item2.Value is JObject fe)
@@ -1002,7 +1027,7 @@ internal static class LocEngine
 					}
 					goto case "value";
 				case "value":
-					d.ConfigValues[text] = text2;
+					d.AddConfigValue(sec, key, text, text2);
 					return;
 				}
 			}
@@ -1939,6 +1964,20 @@ internal static class LocEngine
 	private static string TagName(Match tag)
 	{
 		return tag.Groups["name"].Success ? tag.Groups["name"].Value : "color";
+	}
+
+	internal static Match FirstRichTextTag(string text)
+	{
+		return text.IndexOf('<') < 0 ? Match.Empty : TagRx.Match(text);
+	}
+
+	internal static bool OverlapsRichTextTag(ref Match tag, Match fragment)
+	{
+		while (tag.Success && (tag.Index + tag.Length <= fragment.Index || !RichTags.Contains(TagName(tag))))
+		{
+			tag = tag.NextMatch();
+		}
+		return tag.Success && tag.Index < fragment.Index + fragment.Length;
 	}
 
 	internal static string StripRichTags(string text)
@@ -2955,9 +2994,10 @@ internal static class LocEngine
 		}
 		StringBuilder stringBuilder = null;
 		int num = 0;
+		Match tag = FirstRichTextTag(text);
 		foreach (Match item in matchCollection)
 		{
-			if (item.Length < 3)
+			if (item.Length < 3 || OverlapsRichTextTag(ref tag, item))
 			{
 				continue;
 			}
@@ -3519,6 +3559,12 @@ internal static class LocEngine
 	internal static string ConfigValue(string guid, string value)
 	{
 		return CfgCached("V", guid, value, (ModDictionary d) => d.TranslateConfigValue(value) ?? OfficialKeysFor(d, value));
+	}
+
+	internal static string ConfigValueAtPath(string guid, string section, string key, string value)
+	{
+		return CfgCached("Vp", guid, section + "\n" + key + "\n" + value,
+			d => d.TranslateConfigValueAtPath(section, key, value));
 	}
 
 	private static string OfficialKeysFor(ModDictionary d, string s)

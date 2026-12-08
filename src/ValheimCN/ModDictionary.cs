@@ -80,6 +80,10 @@ internal sealed class ModDictionary
 
 	public readonly Dictionary<string, string> ConfigValues = new Dictionary<string, string>(StringComparer.Ordinal);
 
+	internal readonly Dictionary<(string Section, string Key, string Value), string> ConfigValuesByPath = new();
+
+	private readonly HashSet<string> _ambiguousConfigValues = new HashSet<string>(StringComparer.Ordinal);
+
 	public readonly Dictionary<string, Dictionary<string, string>> ConfigNamesByPath = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
 
 	public readonly Dictionary<string, Dictionary<string, string>> ConfigDescByPath = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
@@ -2480,9 +2484,10 @@ internal sealed class ModDictionary
 		}
 		StringBuilder stringBuilder = null;
 		int num = 0;
+		Match tag = LocEngine.FirstRichTextTag(text);
 		foreach (Match item in matchCollection)
 		{
-			if (item.Length < 3)
+			if (item.Length < 3 || LocEngine.OverlapsRichTextTag(ref tag, item))
 			{
 				continue;
 			}
@@ -2733,6 +2738,27 @@ internal sealed class ModDictionary
 			return new string(array, 0, num);
 		}
 		return null;
+	}
+
+	internal void AddConfigValue(string section, string key, string value, string translation)
+	{
+		ConfigValuesByPath[(section, key, value)] = translation;
+		if (_ambiguousConfigValues.Contains(value))
+		{
+			return;
+		}
+		if (ConfigValues.TryGetValue(value, out var existing) && existing != translation)
+		{
+			ConfigValues.Remove(value);
+			_ambiguousConfigValues.Add(value);
+			return;
+		}
+		ConfigValues[value] = translation;
+	}
+
+	internal string TranslateConfigValueAtPath(string section, string key, string value)
+	{
+		return ConfigValuesByPath.TryGetValue((section, key, value), out var translation) ? translation : null;
 	}
 
 	public string TranslateConfigValue(string value)

@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx;
+using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 
@@ -26,6 +27,8 @@ internal static class ConfigManagerPatches
 
 	private static PropertyInfo _getDispNameGetter;
 
+	private static PropertyInfo _configEntryGetter;
+
 	private static FieldInfo _pluginHeaderInfo;
 
 	private static float _nextInstallTry;
@@ -35,6 +38,8 @@ internal static class ConfigManagerPatches
 	internal static bool SuppressImgui;
 
 	private static string _currentGuid;
+
+	private static ConfigDefinition _currentDefinition;
 
 	private static readonly ConditionalWeakTable<object, ProbeCacheEntry> ProbeCache = new ConditionalWeakTable<object, ProbeCacheEntry>();
 
@@ -74,6 +79,7 @@ internal static class ConfigManagerPatches
 			_pluginInfoGetter = type.GetProperty("PluginInfo", BindingFlags.Instance | BindingFlags.Public);
 			_categoryGetter = type.GetProperty("Category", BindingFlags.Instance | BindingFlags.Public);
 			_getDispNameGetter = type.GetProperty("DispName", BindingFlags.Instance | BindingFlags.Public);
+			_configEntryGetter = type.Assembly.GetType("ConfigurationManager.ConfigSettingEntry")?.GetProperty("Entry");
 			bool flag = Patch(harmony, AccessTools.Method(type, "get_DispName"), null, "DispNamePostfix");
 			Patch(harmony, AccessTools.Method(type, "get_Category"), null, "CategoryPostfix");
 			Patch(harmony, AccessTools.Method(type, "get_Description"), null, "DescriptionPostfix");
@@ -89,8 +95,7 @@ internal static class ConfigManagerPatches
 			if (type2 != null)
 			{
 				bool flag2 = Patch(harmony, AccessTools.Method(type2, "DrawSettingValue"), "ContextPrefix", null, "ValueScopeFinalizer");
-				Patch(harmony, AccessTools.Method(type2, "DrawComboboxField"), "ContextPrefix", null);
-				Patch(harmony, AccessTools.Method(type2, "DrawComboboxField"), "ComboboxSuppressPrefix", null, "ComboboxSuppressFinalizer");
+				Patch(harmony, AccessTools.Method(type2, "DrawComboboxField"), "ComboboxContextPrefix", null, "ValueScopeFinalizer");
 				Patch(harmony, AccessTools.Method(type2, "ObjectToGuiContent"), null, "ValuePostfix");
 				if (!flag2 && type3 != null)
 				{
@@ -101,6 +106,7 @@ internal static class ConfigManagerPatches
 			{
 				_applied = true;
 				CmStaticLocalizer.Install(harmony);
+				ConfigManagerDisplayPatch.Install(harmony, type3);
 				ValheimCNPlugin.Log("已挂载配置界面汉化补丁（条目名 / 分组标题 / 悬停提示；下拉框值不翻）。");
 			}
 		}
@@ -236,25 +242,40 @@ internal static class ConfigManagerPatches
 		}
 	}
 
-	private static void ContextPrefix(object __0)
+	private static void ContextPrefix(object __0, out (string Guid, ConfigDefinition Definition, bool SuppressImgui) __state)
 	{
-		_currentGuid = ((__0 == null) ? null : GuidOf(__0));
+		__state = (_currentGuid, _currentDefinition, SuppressImgui);
+		_currentGuid = GuidOf(__0);
+		_currentDefinition = null;
+		if (__0 != null && _configEntryGetter?.DeclaringType.IsInstanceOfType(__0) == true &&
+			_configEntryGetter.GetValue(__0) is ConfigEntryBase entry)
+		{
+			_currentDefinition = entry.Definition;
+		}
 	}
 
-	private static void ComboboxSuppressPrefix()
+	private static void ComboboxContextPrefix(object __0, out (string Guid, ConfigDefinition Definition, bool SuppressImgui) __state)
 	{
+		ContextPrefix(__0, out __state);
 		SuppressImgui = true;
 	}
 
-	private static void ComboboxSuppressFinalizer()
+	private static void ValueScopeFinalizer((string Guid, ConfigDefinition Definition, bool SuppressImgui) __state)
 	{
-		SuppressImgui = false;
-		_currentGuid = null;
+		(_currentGuid, _currentDefinition, SuppressImgui) = __state;
 	}
 
-	private static void ValueScopeFinalizer()
+	private static string TranslateOption(string value)
 	{
-		_currentGuid = null;
+		if (_currentDefinition != null)
+		{
+			string scoped = LocEngine.ConfigValueAtPath(_currentGuid, _currentDefinition.Section, _currentDefinition.Key, value);
+			if (!string.IsNullOrEmpty(scoped))
+			{
+				return scoped;
+			}
+		}
+		return LocEngine.ConfigValue(_currentGuid, value);
 	}
 
 	private static void ValuePostfix(object __0, ref GUIContent __result)
@@ -266,10 +287,10 @@ internal static class ConfigManagerPatches
 		string text = __result.text;
 		if (!string.IsNullOrEmpty(text))
 		{
-			string text2 = LocEngine.ConfigValue(_currentGuid, text);
+			string text2 = TranslateOption(text);
 			if (text2 == null && __0 is Enum)
 			{
-				text2 = LocEngine.ConfigValue(_currentGuid, __0.ToString());
+				text2 = TranslateOption(__0.ToString());
 			}
 			if (!string.IsNullOrEmpty(text2))
 			{

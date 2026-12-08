@@ -10,7 +10,7 @@ internal static class LocalizationLocalizePatch
 	{
 		try
 		{
-			text = LocEngine.ReplaceDeclaredTokens(text);
+			text = LocEngine.ReplaceDeclaredTokens(ItemTooltipPatch.TranslateDescription(text));
 		}
 		catch
 		{
