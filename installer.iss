@@ -39,11 +39,45 @@ Source: "{#StageDir}\manage.ps1"; DestDir: "{app}\.valheim-modpack"; Flags: igno
 Source: "{#StageDir}\manifest.json"; Flags: dontcopy
 
 [Code]
-var
-  Deployed, Completed, InstallingPack, WindowReenabled: Boolean;
+const
+  WaitObject = 0;
+  WaitTimeout = $00000102;
+  KeepProcessHandle = $00000040;
+  NoShellErrorDialog = $00000400;
 
-function EnableWindow(Window: HWND; Enable: LongBool): LongBool;
-  external 'EnableWindow@user32.dll stdcall';
+type
+  TShellExecuteInfo = record
+    Size, Mask: LongWord;
+    Owner: HWND;
+    Verb, FileName, Parameters, Directory: String;
+    ShowCommand: Integer;
+    Instance, ItemIdList: THandle;
+    ClassName: String;
+    ClassKey: THandle;
+    HotKey: LongWord;
+    IconOrMonitor, Process: THandle;
+  end;
+
+var
+  Deployed, Completed, InstallingPack: Boolean;
+  InstallPage: TOutputProgressWizardPage;
+
+function ShellExecuteProcess(var Info: TShellExecuteInfo): Boolean;
+  external 'ShellExecuteExW@shell32.dll stdcall';
+
+function WaitForSingleObject(Handle: THandle; Milliseconds: LongWord): LongWord;
+  external 'WaitForSingleObject@kernel32.dll stdcall';
+
+function GetExitCodeProcess(Handle: THandle; var ExitCode: Integer): Boolean;
+  external 'GetExitCodeProcess@kernel32.dll stdcall';
+
+function CloseHandle(Handle: THandle): Boolean;
+  external 'CloseHandle@kernel32.dll stdcall';
+
+procedure InitializeWizard;
+begin
+  InstallPage := CreateOutputProgressPage('正在安装整合包', '请等待安装和校验完成。');
+end;
 
 procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
 begin
@@ -51,47 +85,83 @@ begin
     Cancel := False;
 end;
 
-procedure InstallProgress(const S: String; const Error, FirstLine: Boolean);
+procedure UpdateInstallProgress(const Line: String; var Percent: Integer);
 var
   Parts: TArrayOfString;
-  Caption: String;
-  Percent: Integer;
+  Status: String;
+  Position: Integer;
 begin
-  // Inno disables its windows while waiting for ExecAndLogOutput, even though it pumps messages.
-  if not WindowReenabled then begin
-    EnableWindow(WizardForm.Handle, True);
-    WindowReenabled := True;
-  end;
-  if Error or (Pos('VALHEIM_PROGRESS|', S) <> 1) then begin
-    Log(S);
+  Parts := StringSplit(Line, ['|'], stAll);
+  if GetArrayLength(Parts) <> 3 then
     Exit;
-  end;
-  Parts := StringSplit(S, ['|'], stAll);
-  if GetArrayLength(Parts) <> 4 then
-    Exit;
-  if Parts[1] = 'read' then Caption := '正在读取整合包…'
-  else if Parts[1] = 'extract' then Caption := '正在解压安装文件…'
-  else if Parts[1] = 'verify' then Caption := '正在校验安装文件…'
-  else if Parts[1] = 'scan' then Caption := '正在检查现有存档和 MOD…'
-  else if Parts[1] = 'backup' then Caption := '正在备份存档和 MOD'
-  else if Parts[1] = 'backup-large' then Caption := '正在备份大型文件'
-  else if Parts[1] = 'deploy' then Caption := '正在安装 MOD 并校验写入'
-  else if Parts[1] = 'finish' then Caption := '正在完成安装…'
+  if Parts[0] = 'read' then Status := '正在打开整合包…'
+  else if Parts[0] = 'scan' then Status := '正在检查现有文件和存档…'
+  else if Parts[0] = 'extract' then Status := '正在解压并校验需要安装的文件…'
+  else if Parts[0] = 'backup' then Status := '正在备份存档和 MOD'
+  else if Parts[0] = 'backup-large' then Status := '正在备份大型文件'
+  else if Parts[0] = 'deploy' then Status := '正在安装 MOD 并校验写入'
+  else if Parts[0] = 'finish' then Status := '正在完成安装…'
   else Exit;
-  if Parts[3] <> '' then
-    Caption := Caption + '（' + Parts[3] + ' 个文件）';
-  WizardForm.StatusLabel.Caption := Caption;
-  Percent := StrToIntDef(Parts[2], -1);
-  if (Percent >= 0) and (Percent <= 100) then begin
-    WizardForm.ProgressGauge.Style := npbstNormal;
-    WizardForm.ProgressGauge.Position := Percent;
-  end else
-    WizardForm.ProgressGauge.Style := npbstMarquee;
+  Position := StrToIntDef(Parts[1], -1);
+  if (Position >= Percent) and (Position <= 100) then
+    Percent := Position;
+  InstallPage.SetText(Status, Parts[2]);
+end;
+
+function RunInstallWorker(const Executable, Args, Work: String; var ExitCode: Integer): Boolean;
+var
+  Info: TShellExecuteInfo;
+  WaitResult: LongWord;
+  Percent, Poll: Integer;
+  ProgressPath, Previous, Line: String;
+  Data: AnsiString;
+begin
+  Result := False;
+  Percent := 0;
+  Poll := 0;
+  ProgressPath := Work + '\progress.txt';
+  DeleteFile(ProgressPath);
+  InstallPage.SetText('正在启动安装…', '');
+  InstallPage.Show;
+  InstallPage.SetProgress(0, 100);
+  try
+    Info.Size := SizeOf(Info);
+    Info.Mask := KeepProcessHandle or NoShellErrorDialog;
+    Info.Owner := WizardForm.Handle;
+    Info.FileName := Executable;
+    Info.Parameters := Args + ' -ReportProgress';
+    Info.Directory := Work;
+    Info.ShowCommand := SW_HIDE;
+    if not ShellExecuteProcess(Info) or (Info.Process = 0) then
+      Exit;
+    try
+      repeat
+        WaitResult := WaitForSingleObject(Info.Process, 25);
+        if (Poll mod 4 = 0) or (WaitResult = WaitObject) then
+          if LoadStringFromFile(ProgressPath, Data) then begin
+            Line := String(Data);
+            if Line <> Previous then begin
+              UpdateInstallProgress(Line, Percent);
+              Previous := Line;
+            end;
+          end;
+        Poll := Poll + 1;
+        // SetProgress also pumps the wizard's messages while the worker is still starting.
+        InstallPage.SetProgress(Percent, 100);
+      until WaitResult <> WaitTimeout;
+      if WaitResult = WaitObject then
+        Result := GetExitCodeProcess(Info.Process, ExitCode) and (ExitCode = 0);
+    finally
+      CloseHandle(Info.Process);
+    end;
+  finally
+    InstallPage.Hide;
+  end;
 end;
 
 function RunScript(Mode, Script, GameDir: String): Boolean;
 var
-  Args, Work: String;
+  Args, Work, Executable: String;
   ExitCode: Integer;
 begin
   Work := ExpandConstant('{tmp}');
@@ -105,14 +175,12 @@ begin
     if WizardIsTaskSelected('overwriteconfigs') then
       Args := Args + ' -OverwriteConfigs';
   end;
+  Executable := ExpandConstant('{sysnative}\WindowsPowerShell\v1.0\powershell.exe');
   ExitCode := -1;
   if (Mode = 'Install') and not WizardSilent then
-    Result := ExecAndLogOutput(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-      Args + ' -ReportProgress', Work, SW_SHOWNORMAL, ewWaitUntilTerminated, ExitCode,
-      @InstallProgress) and (ExitCode = 0)
+    Result := RunInstallWorker(Executable, Args, Work, ExitCode)
   else
-    Result := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-      Args, Work, SW_HIDE, ewWaitUntilTerminated, ExitCode) and (ExitCode = 0);
+    Result := Exec(Executable, Args, Work, SW_HIDE, ewWaitUntilTerminated, ExitCode) and (ExitCode = 0);
   Log('Valheim ' + Mode + ' exit code: ' + IntToStr(ExitCode));
 end;
 
@@ -156,35 +224,16 @@ begin
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
-var
-  StockMax, StockPosition: Integer;
-  CancelEnabled: Boolean;
 begin
   if CurStep = ssInstall then begin
-    StockMax := WizardForm.ProgressGauge.Max;
-    StockPosition := WizardForm.ProgressGauge.Position;
-    CancelEnabled := WizardForm.CancelButton.Enabled;
     InstallingPack := True;
     try
       if not FileExists(ExpandConstant('{tmp}\manage.ps1')) then
         ExtractTemporaryFile('manage.ps1');
       ExtractTemporaryFile('manifest.json');
-      if not WizardSilent then begin
-        WizardForm.CancelButton.Enabled := False;
-        WizardForm.StatusLabel.Caption := '正在读取整合包…';
-        WizardForm.ProgressGauge.Max := 100;
-        WizardForm.ProgressGauge.Style := npbstMarquee;
-        WizardForm.Refresh;
-      end;
       Deployed := RunScript('Install', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}'));
     finally
       InstallingPack := False;
-      if not WizardSilent then begin
-        WizardForm.CancelButton.Enabled := CancelEnabled;
-        WizardForm.ProgressGauge.Style := npbstNormal;
-        WizardForm.ProgressGauge.Max := StockMax;
-        WizardForm.ProgressGauge.Position := StockPosition;
-      end;
     end;
     if not Deployed then begin
       ShowMaintenanceError;

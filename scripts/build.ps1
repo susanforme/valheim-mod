@@ -729,12 +729,11 @@ function Restore-Modpack([string]$Game, $Transaction) {
 
 function Write-InstallProgress([string]$Stage, [int]$Percent = -1, [string]$Detail = '') {
     if (!$ReportProgress) { return }
-    try { [Console]::WriteLine("VALHEIM_PROGRESS|$Stage|$Percent|$Detail") }
+    try { [IO.File]::WriteAllText((Join-Path $WorkDirectory 'progress.txt'), "$Stage|$Percent|$Detail") }
     catch [IO.IOException] { } # Progress output must not interrupt a backup or transaction.
 }
 
-function Read-SetupPayload([string]$Setup, [string]$Archive, [string]$Work) {
-    Write-InstallProgress 'read' 0
+function Open-SetupPayload([string]$Setup) {
     $source = [IO.File]::OpenRead($Setup)
     try {
         $footerSize = 8 + $setupPayloadMarker.Length
@@ -750,25 +749,17 @@ function Read-SetupPayload([string]$Setup, [string]$Archive, [string]$Work) {
             [Text.Encoding]::ASCII.GetString($marker) -cne [Text.Encoding]::ASCII.GetString($setupPayloadMarker)) {
             throw '安装程序的整合包数据无效，请重新下载安装程序。'
         }
-        Assert-Space $Work ($length + 16MB)
-        $source.Position = $end - $length
-        $destination = [IO.File]::Create($Archive)
+        $map = [IO.MemoryMappedFiles.MemoryMappedFile]::CreateFromFile($source,
+            [System.Management.Automation.Language.NullString]::Value, 0, 'Read', 'None', $true)
         try {
-            $buffer = [byte[]]::new(1MB)
-            $reported = 0
-            $remaining = $length
-            while ($remaining -gt 0) {
-                $read = $source.Read($buffer, 0, [int][Math]::Min($buffer.Length, $remaining))
-                if ($read -eq 0) { throw '读取整合包时文件提前结束。' }
-                $destination.Write($buffer, 0, $read)
-                $remaining -= $read
-                $percent = [int][Math]::Floor(10 * ($length - $remaining) / $length)
-                if ($percent -gt $reported) {
-                    Write-InstallProgress 'read' $percent
-                    $reported = $percent
-                }
+            $view = $map.CreateViewStream($end - $length, $length, 'Read')
+            try {
+                return [IO.Compression.ZipArchive]::new($view, 'Read')
+            } catch {
+                $view.Dispose()
+                throw
             }
-        } finally { $destination.Dispose() }
+        } finally { $map.Dispose() }
     } finally { $source.Dispose() }
 }
 
@@ -799,56 +790,75 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     }
 
     $pending = @{}
+    $retained = @{}
     $manifest = $null
     [long]$size = 0
     if (!$Uninstall) {
         $payload = Join-Path $Work 'payload'
-        $archive = Join-Path $Work 'valheim-payload.zip'
-        if ($SetupFile) { Read-SetupPayload $SetupFile $archive $Work }
-        Write-InstallProgress 'extract'
-        $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+        Write-InstallProgress 'read' 0
+        $zip = if ($SetupFile) { Open-SetupPayload $SetupFile }
+        else { [IO.Compression.ZipFile]::OpenRead((Join-Path $Work 'valheim-payload.zip')) }
         try {
-            $unpackedSize = ($zip.Entries | Measure-Object -Property Length -Sum).Sum
-            Assert-Space $Work ($unpackedSize + 16MB)
-            [IO.Compression.ZipFileExtensions]::ExtractToDirectory($zip, $payload)
-        } finally { $zip.Dispose() }
-        $payloadManifest = Join-Path $Work 'manifest.json'
-        if (![IO.File]::Exists($payloadManifest)) { $payloadManifest = Join-Path $payload 'manifest.json' }
-        $manifest = Read-Json $payloadManifest
-        $seen = @{}
-        $reportedPercent = 10
-        Write-InstallProgress 'verify' $reportedPercent
-        foreach ($file in $manifest.files) {
-            $dest = Get-PayloadPath $Game $file.path
-            $src = Get-PayloadPath $payload $file.path
-            if ($seen.ContainsKey($file.path) -or (Get-Hash $src) -ne $file.sha256) {
-                throw "安装文件校验失败：$($file.path)"
+            $payloadManifest = Join-Path $Work 'manifest.json'
+            $manifest = if ([IO.File]::Exists($payloadManifest)) { Read-Json $payloadManifest }
+            else { (Get-ZipText $zip 'manifest.json') | ConvertFrom-Json }
+            $seen = @{}
+            Write-InstallProgress 'scan' 0
+            foreach ($file in $manifest.files) {
+                $dest = Get-PayloadPath $Game $file.path
+                $entry = $zip.GetEntry($file.path)
+                if ($seen.ContainsKey($file.path) -or !$entry -or $entry.Length -ne $file.size -or
+                    $file.sha256 -notmatch '^[a-fA-F0-9]{64}$') {
+                    throw "安装文件清单校验失败：$($file.path)"
+                }
+                $seen[$file.path] = $true
+                if ($file.path -match $configPathPattern) {
+                    if ([IO.Directory]::Exists($dest)) { continue }
+                    if (!$OverwriteConfigs -and [IO.File]::Exists($dest) -and
+                        (Get-Hash $dest) -ne $previousConfigs[$file.path]) { continue }
+                } else {
+                    if ([IO.Directory]::Exists($dest)) { throw "文件路径被已有目录占用：$($file.path)" }
+                    if ([IO.File]::Exists($dest)) {
+                        $existing = Get-Item -LiteralPath $dest -Force
+                        if ($existing.Length -eq $file.size -and (Get-Hash $dest) -eq $file.sha256) {
+                            if ($previous.ContainsKey($file.path)) { $retained[$file.path] = $true }
+                            continue
+                        }
+                        if (!$previous.ContainsKey($file.path)) {
+                            throw "发现整合包以外的同名文件，请先移走它再安装：$($file.path)"
+                        }
+                    }
+                }
+                $pending[$file.path] = $file
+                $size += $file.size
             }
-            $seen[$file.path] = $true
-            if ($ReportProgress) {
-                $percent = 10 + [int][Math]::Floor(10 * $seen.Count / $manifest.files.Count)
-                if ($percent -gt $reportedPercent) {
-                    Write-InstallProgress 'verify' $percent
+
+            Assert-Space $Work ($size + 16MB)
+            [long]$stagedBytes = 0
+            $stagedFiles = 0
+            $reportedPercent = 0
+            Write-InstallProgress 'extract' 0 "0 / $($pending.Count)"
+            foreach ($entry in $zip.Entries) {
+                $file = $pending[$entry.FullName]
+                if (!$file) { continue }
+                $src = Get-PayloadPath $payload $file.path
+                Write-ZipEntry $entry $src
+                if ((Get-Hash $src) -ne $file.sha256) { throw "安装文件校验失败：$($file.path)" }
+                $stagedFiles++
+                $stagedBytes += $file.size
+                $part = if ($size -gt 0) { $stagedBytes / $size } else { $stagedFiles / $pending.Count }
+                $percent = [int][Math]::Floor(20 * $part)
+                if ($percent -gt $reportedPercent -or $stagedFiles -eq $pending.Count) {
+                    Write-InstallProgress 'extract' $percent "$stagedFiles / $($pending.Count)"
                     $reportedPercent = $percent
                 }
             }
-            if ($file.path -match $configPathPattern) {
-                if ([IO.Directory]::Exists($dest)) { continue }
-                if (!$OverwriteConfigs -and [IO.File]::Exists($dest) -and
-                    (Get-Hash $dest) -ne $previousConfigs[$file.path]) { continue }
-            } else {
-                if ([IO.Directory]::Exists($dest)) { throw "文件路径被已有目录占用：$($file.path)" }
-                if (!$previous.ContainsKey($file.path) -and [IO.File]::Exists($dest)) {
-                    if ((Get-Hash $dest) -eq $file.sha256) { continue }
-                    throw "发现整合包以外的同名文件，请先移走它再安装：$($file.path)"
-                }
-            }
-            $pending[$file.path] = $file
-            $size += $file.size
-        }
+            Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -ErrorAction SilentlyContinue -Value (
+                "$(Get-Date -Format o) Payload staged: $stagedFiles files, $stagedBytes bytes, $($retained.Count) unchanged managed files.")
+        } finally { $zip.Dispose() }
     }
 
-    Write-InstallProgress 'scan'
+    Write-InstallProgress 'scan' 20
     $backupFiles = @(
         Get-BackupFiles (Get-SafePath $Game 'BepInEx') 'game/BepInEx'
         foreach ($relative in ($loaderFiles + $installedManifest)) {
@@ -904,12 +914,14 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -Value "Backup: $backup"
 
     Assert-GameClosed
-    $affected = @($previous.Keys) + @($pending.Keys | Where-Object { $_ -notmatch $configPathPattern }) + @($installedManifest)
+    $removed = @($previous.Keys | Where-Object { !$pending.ContainsKey($_) -and !$retained.ContainsKey($_) })
+    $affected = $removed + @($pending.Keys | Where-Object { $_ -notmatch $configPathPattern }) + @($installedManifest)
     $transaction = [ordered]@{ backup = $backup; paths = @($affected | Sort-Object -Unique) }
     $transactionPath = Join-Path $Work 'transaction.json'
     $recordedCount = $transaction.paths.Count
     Save-Json $transactionPath $transaction
     $owned = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($relative in $retained.Keys) { $owned.Add($relative) }
     try {
         $reportedPercent = 80
         $processedFiles = 0
@@ -950,9 +962,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             $owned.Add($relative)
         }
         Write-InstallProgress 'finish' 98
-        foreach ($relative in $previous.Keys) {
-            if (!$pending.ContainsKey($relative)) { [IO.File]::Delete($previous[$relative]) }
-        }
+        foreach ($relative in $removed) { [IO.File]::Delete($previous[$relative]) }
         if ($Uninstall) {
             [IO.File]::Delete($manifestPath)
         } else {
