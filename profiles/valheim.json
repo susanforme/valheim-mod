@@ -1,5 +1,806 @@
 {
   "version": "1.0.2",
+  "configs": {
+    "MidnightsFX.ImpactfulSkills.cfg": {
+      "Hauling": {
+        "EnableHauling": false
+      }
+    },
+    "balrond.astafaraios.BalrondExtraSkills.cfg": {
+      "16 - BES - Sailing": {
+        "Enabled": false
+      },
+      "17 - BES - Taming": {
+        "Enabled": false
+      },
+      "31 - Vanilla - Wood Cutting": {
+        "Additional Chop Damage": false,
+        "Virtual Chop": false,
+        "Additional Seed Return": false
+      },
+      "33 - Vanilla - Farming & Foraging": {
+        "Farming Enhancements": false
+      }
+    },
+    "shudnal.ExtraSlots.cfg": {
+      "Extra slots": {
+        "Slots progression enabled": false
+      }
+    },
+    "Raelaziel.OdinHorse.cfg": {
+      "Horse": {
+        "Time to Tame": 800
+      },
+      "Saddlebags": {
+        "Enable": true,
+        "Width": 4,
+        "Height": 3
+      }
+    },
+    "aedenthorn.CraftFromContainers.cfg": {
+      "General": {
+        "ContainerRange": 25
+      }
+    },
+    "muindor.DeathTweaks.cfg": {
+      "Toggles": {
+        "KeepAllItems": true
+      },
+      "Skills": {
+        "ReduceSkills": false
+      }
+    },
+    "dethkube.Valheim.FortifySkillsReborn.cfg": {
+      "Global": {
+        "Skill Loss Mode": "FortifyFloor"
+      }
+    },
+    "shudnal.LongshipUpgrades.cfg": {
+      "Container": {
+        "Upgrade - Lvl 1 - Container Width": 8,
+        "Upgrade - Lvl 1 - Recipe": "ElderBark:15,Silver:4,Obsidian:8",
+        "Upgrade - Lvl 2 - Container Height": 5,
+        "Upgrade - Lvl 2 - Recipe": "BlackMetal:15,YggdrasilWood:15,FineWood:15"
+      },
+      "Hull": {
+        "Upgrade - Lvl 1 - Health": 2250,
+        "Upgrade - Lvl 1 - Recipe": "FineWood:15,BlackMetal:8,Raspberry:2,Blueberries:2,Coal:2",
+        "Upgrade - Lvl 2 - Health": 3000,
+        "Upgrade - Lvl 2 - Recipe": "CeramicPlate:15,Tar:15,YggdrasilWood:15,IronNails:38"
+      },
+      "Mast": {
+        "Recipe": "RoundLog:2,IronNails:8,FineWood:3,Raspberry:2,Blueberries:2,Coal:2"
+      },
+      "Lantern": {
+        "Recipe": "SurtlingCore:2,BronzeNails:8,FineWood:5,Chain:1"
+      },
+      "Tent": {
+        "Recipe": "JuteRed:2,LoxPelt:2,LinenThread:5,RoundLog:2"
+      },
+      "Wisp torch": {
+        "Recipe": "YggdrasilWood:8,Wisp:4,Eitr:4"
+      },
+      "Turrets": {
+        "Recipe": "BlackMetal:11,YggdrasilWood:11,MechanicalSpring:4"
+      },
+      "Map table": {
+        "Recipe": "FineWood:8,Bronze:2,LeatherScraps:4,Raspberry:3"
+      }
+    },
+    "shudnal.Seasons.cfg": {
+      "Season - Summer heat": {
+        "Enabled": false,
+        "Warm clothes add heat": false
+      },
+      "Season": {
+        "Pickables can perish in winter": false,
+        "Cultivated ground turns into regular Dirt in Winter": false,
+        "Get freezing when swimming in cold water in winter": false,
+        "Getting Wet in winter causes Cold": false,
+        "Getting Wet in Mountains causes Cold": false,
+        "Mountains in Winter require 2 warm armor pieces": false
+      },
+      "Season - Winter ocean": {
+        "Enable frozen water": false,
+        "Enable ice floes in winter": true,
+        "Fill the water with ice floes at given days from to": "{\"x\":1.0,\"y\":2.0}"
+      }
+    },
+    "shudnal.Seasons/Spring.json": {
+      "daysInSeason": 2,
+      "plantsGrowthMultiplier": 1.5,
+      "beehiveProductionMultiplier": 0.75,
+      "fireplaceDrainMultiplier": 0.875,
+      "sapCollectingSpeedMultiplier": 1.5,
+      "woodFromTreesMultiplier": 0.875,
+      "windIntensityMultiplier": 0.95,
+      "restedBuffDurationMultiplier": 1.125,
+      "livestockProcreationMultiplier": 1.25,
+      "meatFromAnimalsMultiplier": 0.75,
+      "treesRegrowthChance": 0.45
+    },
+    "shudnal.Seasons/Summer.json": {
+      "daysInSeason": 2,
+      "nightLength": 23,
+      "plantsGrowthMultiplier": 1.25,
+      "beehiveProductionMultiplier": 1.5,
+      "foodDrainMultiplier": 0.875,
+      "staminaDrainMultiplier": 0.9,
+      "fireplaceDrainMultiplier": 0.625,
+      "sapCollectingSpeedMultiplier": 1.125,
+      "woodFromTreesMultiplier": 0.875,
+      "windIntensityMultiplier": 1.05,
+      "restedBuffDurationMultiplier": 1.25,
+      "livestockProcreationMultiplier": 1.125,
+      "meatFromAnimalsMultiplier": 0.875,
+      "treesRegrowthChance": 0.375
+    },
+    "shudnal.Seasons/Fall.json": {
+      "daysInSeason": 2,
+      "torchDurabilityDrain": 0.066667,
+      "plantsGrowthMultiplier": 0.75,
+      "beehiveProductionMultiplier": 1.25,
+      "sapCollectingSpeedMultiplier": 0.75,
+      "woodFromTreesMultiplier": 1.125,
+      "windIntensityMultiplier": 1.1,
+      "restedBuffDurationMultiplier": 0.925,
+      "livestockProcreationMultiplier": 0.875,
+      "meatFromAnimalsMultiplier": 1.125,
+      "treesRegrowthChance": 0.125
+    },
+    "shudnal.Seasons/Winter.json": {
+      "daysInSeason": 2,
+      "nightLength": 37,
+      "torchDurabilityDrain": 0.066667,
+      "plantsGrowthMultiplier": 1,
+      "beehiveProductionMultiplier": 0.5,
+      "foodDrainMultiplier": 1.125,
+      "staminaDrainMultiplier": 1.1,
+      "fireplaceDrainMultiplier": 1.5,
+      "sapCollectingSpeedMultiplier": 0.625,
+      "woodFromTreesMultiplier": 1.25,
+      "windIntensityMultiplier": 0.95,
+      "restedBuffDurationMultiplier": 0.875,
+      "livestockProcreationMultiplier": 0.75,
+      "meatFromAnimalsMultiplier": 1.25
+    },
+    "shudnal.Seasons/Custom stats.json": {
+      "Spring": {
+        "m_tickInterval": 5,
+        "m_healthPerTick": 0.5,
+        "m_damageModifiers": {
+          "Poison": "SlightlyResistant"
+        },
+        "m_raiseSkills": {
+          "Jump": 1.1,
+          "Sneak": 1.1,
+          "Run": 1.1,
+          "Swim": 1.1
+        },
+        "m_skillLevels": {
+          "Jump": 7.5,
+          "Sneak": 7.5,
+          "Run": 7.5,
+          "Swim": 7.5
+        }
+      },
+      "Summer": {
+        "m_runStaminaDrainModifier": -0.05,
+        "m_jumpStaminaUseModifier": -0.05,
+        "m_healthRegenMultiplier": 1.05,
+        "m_noiseModifier": -0.1,
+        "m_stealthModifier": 0.1,
+        "m_speedModifier": 0.025,
+        "m_raiseSkills": {
+          "Jump": 1.05,
+          "Sneak": 1.05,
+          "Run": 1.05,
+          "Swim": 1.05
+        },
+        "m_skillLevels": {
+          "Jump": 5,
+          "Sneak": 5,
+          "Run": 5,
+          "Swim": 5
+        }
+      },
+      "Fall": {
+        "m_eitrRegenMultiplier": 1.05,
+        "m_raiseSkills": {
+          "WoodCutting": 1.1,
+          "Fishing": 1.1,
+          "Pickaxes": 1.1
+        },
+        "m_skillLevels": {
+          "WoodCutting": 7.5,
+          "Fishing": 7.5,
+          "Pickaxes": 7.5
+        }
+      },
+      "Winter": {
+        "m_staminaRegenMultiplier": 1.05,
+        "m_noiseModifier": 0.1,
+        "m_stealthModifier": -0.1,
+        "m_speedModifier": -0.025,
+        "m_fallDamageModifier": -0.15,
+        "m_damageModifiers": {
+          "Fire": "SlightlyResistant"
+        },
+        "m_raiseSkills": {
+          "WoodCutting": 1.05,
+          "Fishing": 1.05,
+          "Pickaxes": 1.05
+        },
+        "m_skillLevels": {
+          "WoodCutting": 5,
+          "Fishing": 5,
+          "Pickaxes": 5
+        }
+      }
+    },
+    "shudnal.Seasons/Custom environments.json": [
+      {
+        "m_name": "Clear Winter",
+        "m_cloneFrom": "Clear",
+        "m_isCold": true,
+        "m_isColdAtNight": true
+      },
+      {
+        "m_name": "Clear Summer",
+        "m_cloneFrom": "Clear",
+        "m_isCold": false,
+        "m_isColdAtNight": false
+      },
+      {
+        "m_name": "Misty Winter",
+        "m_cloneFrom": "Misty",
+        "m_isCold": true,
+        "m_isColdAtNight": true
+      },
+      {
+        "m_name": "Misty Summer",
+        "m_cloneFrom": "Misty",
+        "m_isCold": false,
+        "m_isColdAtNight": false
+      },
+      {
+        "m_name": "DeepForest Mist Winter",
+        "m_cloneFrom": "DeepForest Mist",
+        "m_isCold": true,
+        "m_isColdAtNight": true
+      },
+      {
+        "m_name": "DeepForest Mist Summer",
+        "m_cloneFrom": "DeepForest Mist",
+        "m_isCold": false,
+        "m_isColdAtNight": false
+      },
+      {
+        "m_name": "Rain Winter",
+        "m_cloneFrom": "Rain",
+        "m_isWet": true,
+        "m_isFreezingAtNight": false,
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_alwaysDark": true,
+        "m_psystems": "SnowStorm",
+        "m_ambientLoop": "Wind_BlowingLoop3",
+        "m_snowBuildup": 0.4
+      },
+      {
+        "m_name": "LightRain Winter",
+        "m_cloneFrom": "LightRain",
+        "m_isWet": true,
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_alwaysDark": true,
+        "m_psystems": "GroundMist,Snow,FogClouds",
+        "m_ambientLoop": "Amb_DeepNorth_Loop_01",
+        "m_snowBuildup": 0.2
+      },
+      {
+        "m_name": "ThunderStorm Winter",
+        "m_cloneFrom": "ThunderStorm",
+        "m_isWet": true,
+        "m_isCold": true,
+        "m_isFreezing": false,
+        "m_isFreezingAtNight": false,
+        "m_isColdAtNight": true,
+        "m_alwaysDark": true,
+        "m_psystems": "SnowStorm",
+        "m_ambientLoop": "Wind_BlowingLoop3",
+        "m_snowBuildup": 0.4
+      },
+      {
+        "m_name": "ThunderStorm Fall",
+        "m_cloneFrom": "ThunderStorm",
+        "m_isWet": true,
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_alwaysDark": true
+      },
+      {
+        "m_name": "SwampRain Winter",
+        "m_cloneFrom": "SwampRain",
+        "m_isWet": true,
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_alwaysDark": true,
+        "m_psystems": "Snow,GroundMist",
+        "m_ambientLoop": "Amb_DeepNorth_Loop_01",
+        "m_snowBuildup": 0.05
+      },
+      {
+        "m_name": "SwampRain Fall",
+        "m_cloneFrom": "SwampRain",
+        "m_isWet": true,
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_alwaysDark": false
+      },
+      {
+        "m_name": "Mistlands_clear Winter",
+        "m_cloneFrom": "Mistlands_clear",
+        "m_isCold": true,
+        "m_isColdAtNight": true
+      },
+      {
+        "m_name": "Mistlands_clear Summer",
+        "m_cloneFrom": "Mistlands_clear",
+        "m_isCold": false,
+        "m_isColdAtNight": false
+      },
+      {
+        "m_name": "Mistlands_rain Winter",
+        "m_cloneFrom": "Mistlands_rain",
+        "m_isWet": true,
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_isFreezingAtNight": false,
+        "m_alwaysDark": true,
+        "m_psystems": "Snow,GroundMist",
+        "m_ambientLoop": "Amb_DeepNorth_Loop_01",
+        "m_snowBuildup": 0.2
+      },
+      {
+        "m_name": "Mistlands_thunder Winter",
+        "m_cloneFrom": "Mistlands_thunder",
+        "m_isWet": true,
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_isFreezing": false,
+        "m_isFreezingAtNight": false,
+        "m_alwaysDark": true,
+        "m_psystems": "SnowStorm,MistlandsThunder",
+        "m_ambientLoop": "Wind_BlowingLoop3",
+        "m_snowBuildup": 0.4
+      },
+      {
+        "m_name": "Darklands_dark Winter",
+        "m_cloneFrom": "Darklands_dark",
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_isFreezingAtNight": false,
+        "m_alwaysDark": false,
+        "m_psystems": "Snow,Darklands,GroundMist",
+        "m_ambientLoop": "Amb_DeepNorth_Loop_01",
+        "m_snowBuildup": 0.2,
+        "m_lightIntensityDay": 2,
+        "m_ambColorDay": "#98B1CBFF",
+        "m_fogColorDay": "#3D555CFF"
+      },
+      {
+        "m_name": "Heath clear Winter",
+        "m_cloneFrom": "Heath clear",
+        "m_isCold": true,
+        "m_isColdAtNight": true
+      },
+      {
+        "m_name": "Heath clear Summer",
+        "m_cloneFrom": "Heath clear",
+        "m_isColdAtNight": false
+      },
+      {
+        "m_name": "Swamp Summer",
+        "m_cloneFrom": "Darklands_dark",
+        "m_isCold": false,
+        "m_isColdAtNight": false,
+        "m_alwaysDark": true,
+        "m_psystems": "LightRain,GroundMist",
+        "m_ambientLoop": "SW008_Wendland_Autumn_Wind_In_Reeds_Medium_Distance_Leaves_Only"
+      },
+      {
+        "m_name": "SwampRain Summer",
+        "m_cloneFrom": "SwampRain",
+        "m_isWet": false,
+        "m_isColdAtNight": false,
+        "m_alwaysDark": true,
+        "m_psystems": "GroundMist",
+        "m_ambientLoop": "SW008_Wendland_Autumn_Wind_In_Reeds_Medium_Distance_Leaves_Only"
+      },
+      {
+        "m_name": "Snow Winter",
+        "m_cloneFrom": "Snow",
+        "m_snowBuildup": 0.2,
+        "m_isFreezing": false
+      },
+      {
+        "m_name": "SnowStorm Winter",
+        "m_cloneFrom": "SnowStorm",
+        "m_snowBuildup": 0.4,
+        "m_isFreezing": false,
+        "m_isColdAtNight": true
+      },
+      {
+        "m_name": "Twilight Snow Seasonal",
+        "m_cloneFrom": "Twilight_Snow",
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_isFreezing": false,
+        "m_isFreezingAtNight": false
+      },
+      {
+        "m_name": "Twilight SnowStorm Seasonal",
+        "m_cloneFrom": "Twilight_SnowStorm",
+        "m_isCold": true,
+        "m_isColdAtNight": true,
+        "m_isFreezing": false,
+        "m_isFreezingAtNight": false
+      }
+    ],
+    "shudnal.Seasons/Custom Biome Environments.json": {
+      "Spring": {},
+      "Summer": {
+        "add": [
+          {
+            "m_name": "Meadows",
+            "m_environment": {
+              "m_environment": "Heath clear",
+              "m_weight": 2.0
+            }
+          },
+          {
+            "m_name": "Black forest",
+            "m_environment": {
+              "m_environment": "LightRain",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Black forest",
+            "m_environment": {
+              "m_environment": "Clear",
+              "m_weight": 0.2
+            }
+          },
+          {
+            "m_name": "Swamp",
+            "m_environment": {
+              "m_environment": "SwampRain Summer",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Swamp",
+            "m_environment": {
+              "m_environment": "Swamp Summer",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Mountain",
+            "m_environment": {
+              "m_environment": "Twilight_Clear",
+              "m_weight": 1.0
+            }
+          },
+          {
+            "m_name": "Mountain",
+            "m_environment": {
+              "m_environment": "Twilight Snow Seasonal",
+              "m_weight": 1.0
+            }
+          },
+          {
+            "m_name": "Plains",
+            "m_environment": {
+              "m_environment": "ThunderStorm",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Ocean",
+            "m_environment": {
+              "m_environment": "Heath clear",
+              "m_weight": 1.0
+            }
+          },
+          {
+            "m_name": "Mistlands",
+            "m_environment": {
+              "m_environment": "Heath clear",
+              "m_weight": 0.5
+            }
+          }
+        ],
+        "replace": [
+          {
+            "m_environment": "Clear",
+            "replace_to": "Clear Summer"
+          },
+          {
+            "m_environment": "Misty",
+            "replace_to": "Misty Summer"
+          },
+          {
+            "m_environment": "DeepForest Mist",
+            "replace_to": "DeepForest Mist Summer"
+          },
+          {
+            "m_environment": "Mistlands_clear",
+            "replace_to": "Mistlands_clear Summer"
+          },
+          {
+            "m_environment": "Heath clear",
+            "replace_to": "Heath clear Summer"
+          }
+        ]
+      },
+      "Fall": {
+        "add": [
+          {
+            "m_name": "Meadows",
+            "m_environment": {
+              "m_environment": "DeepForest Mist",
+              "m_weight": 0.2
+            }
+          },
+          {
+            "m_name": "Meadows",
+            "m_environment": {
+              "m_environment": "SwampRain Fall",
+              "m_weight": 0.2
+            }
+          },
+          {
+            "m_name": "Black forest",
+            "m_environment": {
+              "m_environment": "LightRain",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Black forest",
+            "m_environment": {
+              "m_environment": "SwampRain Fall",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Swamp",
+            "m_environment": {
+              "m_environment": "ThunderStorm",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Mountain",
+            "m_environment": {
+              "m_environment": "Twilight SnowStorm Seasonal",
+              "m_weight": 0.5
+            }
+          },
+          {
+            "m_name": "Plains",
+            "m_environment": {
+              "m_environment": "Rain",
+              "m_weight": 0.4
+            }
+          },
+          {
+            "m_name": "Plains",
+            "m_environment": {
+              "m_environment": "ThunderStorm",
+              "m_weight": 0.2
+            }
+          },
+          {
+            "m_name": "Plains",
+            "m_environment": {
+              "m_environment": "SwampRain Fall",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Ocean",
+            "m_environment": {
+              "m_environment": "SwampRain Fall",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Ocean",
+            "m_environment": {
+              "m_environment": "DeepForest Mist",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Mistlands",
+            "m_environment": {
+              "m_environment": "SwampRain Fall",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Mistlands",
+            "m_environment": {
+              "m_environment": "DeepForest Mist",
+              "m_weight": 0.1
+            }
+          }
+        ],
+        "replace": [
+          {
+            "m_environment": "ThunderStorm",
+            "replace_to": "ThunderStorm Fall"
+          }
+        ]
+      },
+      "Winter": {
+        "add": [
+          {
+            "m_name": "Black forest",
+            "m_environment": {
+              "m_environment": "Snow",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Mountain",
+            "m_environment": {
+              "m_environment": "Twilight Snow Seasonal",
+              "m_weight": 1.0
+            }
+          },
+          {
+            "m_name": "Mountain",
+            "m_environment": {
+              "m_environment": "Twilight SnowStorm Seasonal",
+              "m_weight": 1.0
+            }
+          },
+          {
+            "m_name": "Plains",
+            "m_environment": {
+              "m_environment": "Snow",
+              "m_weight": 0.5
+            }
+          },
+          {
+            "m_name": "Plains",
+            "m_environment": {
+              "m_environment": "Twilight SnowStorm Seasonal",
+              "m_weight": 0.3
+            }
+          },
+          {
+            "m_name": "Ocean",
+            "m_environment": {
+              "m_environment": "Darklands_dark Winter",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Mistlands",
+            "m_environment": {
+              "m_environment": "Twilight Snow Seasonal",
+              "m_weight": 0.1
+            }
+          },
+          {
+            "m_name": "Mistlands",
+            "m_environment": {
+              "m_environment": "Twilight SnowStorm Seasonal",
+              "m_weight": 0.1
+            }
+          }
+        ],
+        "replace": [
+          {
+            "m_environment": "Rain",
+            "replace_to": "Rain Winter"
+          },
+          {
+            "m_environment": "LightRain",
+            "replace_to": "LightRain Winter"
+          },
+          {
+            "m_environment": "ThunderStorm",
+            "replace_to": "ThunderStorm Winter"
+          },
+          {
+            "m_environment": "Clear",
+            "replace_to": "Clear Winter"
+          },
+          {
+            "m_environment": "Misty",
+            "replace_to": "Misty Winter"
+          },
+          {
+            "m_environment": "DeepForest Mist",
+            "replace_to": "DeepForest Mist Winter"
+          },
+          {
+            "m_environment": "SwampRain",
+            "replace_to": "SwampRain Winter"
+          },
+          {
+            "m_environment": "Mistlands_clear",
+            "replace_to": "Mistlands_clear Winter"
+          },
+          {
+            "m_environment": "Mistlands_rain",
+            "replace_to": "Mistlands_rain Winter"
+          },
+          {
+            "m_environment": "Mistlands_thunder",
+            "replace_to": "Mistlands_thunder Winter"
+          },
+          {
+            "m_environment": "Heath clear",
+            "replace_to": "Heath clear Winter"
+          },
+          {
+            "m_environment": "Snow",
+            "replace_to": "Snow Winter"
+          },
+          {
+            "m_environment": "SnowStorm",
+            "replace_to": "SnowStorm Winter"
+          }
+        ]
+      }
+    },
+    "EpicLoot/patches/valheim-modpack/ordinary-mob-drops.json": {
+      "TargetFile": "loottables.json",
+      "RequireAll": true,
+      "Patches": [
+        {
+          "Path": "$.LootTables[?(@.RefObject =~ /^Tier[0-9]+Mob$/ && @.Object =~ /^(?!.*(?:Elite|Boss|Chest|Serpent|Cultist)).+$/i)]",
+          "Action": "Merge",
+          "Value": {
+            "Modifiers": {
+              "DropRate": 0.75
+            }
+          }
+        }
+      ]
+    },
+    "ImmersiveTrader.CustomStock.txt": [
+      "# trader | item | price | amount | reputation level",
+      "midka | Raspberry | 45 | 5 | 1",
+      "midka | Mushroom | 55 | 5 | 2",
+      "troldad | Wood | 35 | 20 | 1",
+      "troldad | Stone | 35 | 20 | 1",
+      "troldad | Flint | 60 | 10 | 2",
+      "grimvald | Coal | 80 | 10 | 2",
+      "grimvald | RoundLog | 90 | 10 | 2",
+      "rudy_warg | Carrot | 80 | 5 | 2",
+      "encek | Turnip | 115 | 5 | 2"
+    ],
+    "ImmersiveTrader.Prices.txt": [
+      "# trader | item | price",
+      "midka | MeadHealthMinor | 55",
+      "midka | Honey | 24",
+      "troldad | LeatherScraps | 16",
+      "troldad | DeerHide | 24",
+      "grimvald | GreydwarfEye | 20",
+      "rudy_warg | Blueberries | 20",
+      "mokra_dzika | ArrowPoison | 115",
+      "ragnar_turnipson | ArrowNeedle | 160"
+    ]
+  },
   "mods": [
     {
       "name": "denikson-BepInExPack_Valheim",

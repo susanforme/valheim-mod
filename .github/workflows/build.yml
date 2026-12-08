@@ -67,17 +67,19 @@ jobs:
 
           $manifest = Get-Content -LiteralPath dist/manifest.json -Raw | ConvertFrom-Json
           $hash = (Get-FileHash -LiteralPath dist/manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manualZip = 'dist/Valheim-Modpack-Manual.zip'
+          $manualName = Split-Path $manualZip -Leaf
           $baseTag = "v$($manifest.version)"
           foreach ($tag in @($baseTag, "$baseTag+$($hash.Substring(0, 12))")) {
             $release = Get-PackRelease $tag
             if (!$release) {
               $releaseArgs = @(
                 'release', 'create', $tag,
-                'dist/Valheim-Modpack-Setup.exe', 'dist/manifest.json',
+                'dist/Valheim-Modpack-Setup.exe', $manualZip, 'dist/manifest.json',
                 '--repo', $env:GITHUB_REPOSITORY,
                 '--target', $env:GITHUB_SHA,
                 '--title', "Valheim 整合包 $tag",
-                '--notes', '下载安装包后双击安装。manifest.json 记录本次发布的 MOD 版本。'
+                '--notes', '可双击 EXE 安装，或将 ZIP 中的文件直接解压到包含 valheim.exe 的目录。手动更新前请备份原有 MOD 和配置。manifest.json 记录 MOD 版本。'
               )
               if ($manifest.version.Contains('-')) { $releaseArgs += '--prerelease' }
               gh @releaseArgs
@@ -93,6 +95,15 @@ jobs:
               $_.name -eq 'Valheim-Modpack-Setup.exe' -and $_.state -eq 'uploaded'
             }
             if (!$release.draft -and $sameManifest -and $installer) {
+              $manual = $release.assets | Where-Object { $_.name -eq $manualName -and $_.state -eq 'uploaded' }
+              if (!$manual) {
+                gh release upload $tag $manualZip --repo $env:GITHUB_REPOSITORY
+                if ($LASTEXITCODE -ne 0) {
+                  $release = Get-PackRelease $tag
+                  $manual = $release.assets | Where-Object { $_.name -eq $manualName -and $_.state -eq 'uploaded' }
+                  if (!$manual) { throw "上传手动安装包到 $tag 失败，请查看上方 GitHub CLI 的错误信息。" }
+                }
+              }
               Write-Host "已发布相同的整合包：$($release.html_url)"
               exit 0
             }

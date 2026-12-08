@@ -6,7 +6,7 @@
 - 可直接下载文件的 HTTPS 链接。链接可以带查询参数或跳转，GitHub runner 需要能无需登录地读取文件。
 - r2modman 或 Gale 导出的分享码，可带连字符或使用 32 位十六进制写法。Workflow 会先查 Thunderstore，再查 Hexium。
 
-构建通过安装和卸载验证后，会按版本自动创建 **Releases**，例如 `v1.0.1`，并附上 `Valheim-Modpack-Setup.exe` 和 `manifest.json`。可直接在 Workflow 的 `version` 填新版本，省去为每次发布修改仓库文件的步骤。留空时使用输入 JSON 的版本或仓库的 `version.json`。
+构建通过安装和卸载验证后，会按版本自动创建 **Releases**，例如 `v1.0.1`，并附上 `Valheim-Modpack-Setup.exe`、`Valheim-Modpack-Manual.zip` 和 `manifest.json`。可直接在 Workflow 的 `version` 填新版本，省去为每次发布修改仓库文件的步骤。留空时使用输入 JSON 的版本或仓库的 `version.json`。
 
 同一版本已有发布时，新构建使用 `v1.0.1+<清单哈希>` 标签。清单相同且附件齐全时，工作流复用现有发布。
 
@@ -17,7 +17,7 @@ src/          本地 C# MOD 项目，随项目保存 assets/ 打包资源
 mods/         已编译的 MOD 包
 profiles/     整合包构建配置
 scripts/      构建和安装脚本
-dist/         生成的安装包和版本清单
+dist/         EXE 安装包、手动安装 ZIP 和版本清单
 dist-mod/     独立 MOD ZIP
 ```
 
@@ -64,11 +64,35 @@ ValheimCN 的 `assets/` 会嵌入插件 DLL，插件启动时会把缺失的词�
 pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 ```
 
-## 安装与卸载
+## 随整合包分发配置
 
-关闭 Valheim，双击安装包。向导会扫描 Steam 的库目录，也可手动选择包含 `valheim.exe` 的目录。安装、更新和卸载之前，脚本会备份存档和原有 BepInEx 文件。现有的同名玩家文件如果内容不同，安装会指出冲突路径并停止。内容相同的玩家文件会直接复用。
+在 `profiles/valheim.json` 的 `configs` 中，`.cfg` 按文件名、分组和键填写。字符串、数字和布尔值都可以直接写，其他选项由 MOD 在加载时补齐。`.json` 和 `.txt` 使用相对于 `BepInEx/config/` 的路径。`.json` 写完整的 JSON 内容，例如 Epic Loot 的掉落补丁。`.txt` 用字符串数组写，每个元素生成一行，例如 ImmersiveTrader 的库存和价格表。安装器对这些文件使用相同的备份和覆盖规则。
 
-覆盖更新和卸载都按已安装的文件清单清理。通过 Windows「已安装的应用」卸载。备份在 `%LOCALAPPDATA%\Valheim-Modpack\Backups`，维护日志在同级的 `install.log`，向导本身的日志也会记录在系统临时目录。安装完可从 Steam 正常启动。
+```json
+{
+  "configs": {
+    "Anonymous.ValheimSaveBackup.cfg": {
+      "备份": {
+        "自动备份间隔（分钟）": 60
+      }
+    }
+  }
+}
+```
+
+## 手动解压安装
+
+关闭 Valheim，从 Release 下载 `Valheim-Modpack-Manual.zip`。在 Steam 库中右键 Valheim，选择「管理 → 浏览本地文件」。将 ZIP 内的内容直接解压到打开的目录，让 `BepInEx/`、`winhttp.dll` 和 `valheim.exe` 位于同一层，然后从 Steam 启动游戏。
+
+手动解压会按解压工具的提示处理同名文件。已有 MOD 或配置时，请先备份，再由自己决定是否覆盖同名配置、清理旧版 MOD。
+
+## 使用安装包安装与卸载
+
+关闭 Valheim，双击安装包。向导会扫描 Steam 的库目录，也可手动选择包含 `valheim.exe` 的目录。安装、更新和卸载之前，脚本会备份存档和原有 BepInEx 文件。
+
+安装会补齐 `BepInEx/config` 中缺少的配置，更新时可以替换安装器写入且内容未修改的配置。勾选「备份后，用整合包配置覆盖已有同名配置」，可在本次安装中用包里的版本替换已有同名配置。其他整合包文件按清单更新和卸载，卸载会保留配置文件。
+
+通过 Windows「已安装的应用」卸载。备份在 `%LOCALAPPDATA%\Valheim-Modpack\Backups`，维护日志在同级的 `install.log`，向导本身的日志也会记录在系统临时目录。安装完可从 Steam 正常启动。
 
 本机也可以使用 Windows 上的 PowerShell 7 和 Inno Setup 6.5+ 构建。
 

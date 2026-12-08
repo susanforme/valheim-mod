@@ -6,6 +6,7 @@ DefaultDirName={code:FindGame}
 DisableDirPage=no
 DirExistsWarning=no
 DisableProgramGroupPage=yes
+UsePreviousTasks=no
 UninstallFilesDir={app}\.valheim-modpack
 UninstallDisplayIcon={app}\valheim.exe
 PrivilegesRequired=lowest
@@ -29,10 +30,14 @@ zh.SelectDirDesc=请选择 Valheim 游戏目录。
 zh.SelectDirLabel3=请选择包含 valheim.exe 的文件夹。
 zh.FinishedLabelNoIcons=整合包已安装。现在可以通过 Steam 启动 Valheim。
 
+[Tasks]
+Name: overwriteconfigs; Description: "备份后，用整合包配置覆盖已有同名配置"; GroupDescription: "MOD 配置"; Flags: unchecked
+
 [Files]
 Source: "{#StageDir}\manage.ps1"; Flags: dontcopy
 Source: "{#StageDir}\manage.ps1"; DestDir: "{app}\.valheim-modpack"; Flags: ignoreversion
 Source: "{#StageDir}\valheim-payload.zip"; Flags: dontcopy nocompression
+Source: "{#StageDir}\manifest.json"; Flags: dontcopy
 
 [Code]
 var
@@ -49,6 +54,9 @@ begin
     '" -Mode ' + Mode + ' -WorkDirectory "' + Work + '"';
   if GameDir <> '' then
     Args := Args + ' -GameDirectory "' + RemoveBackslashUnlessRoot(GameDir) + '"';
+  if Mode = 'Install' then
+    if WizardIsTaskSelected('overwriteconfigs') then
+      Args := Args + ' -OverwriteConfigs';
   ExitCode := -1;
   Result := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
     Args, Work, SW_HIDE, ewWaitUntilTerminated, ExitCode) and (ExitCode = 0);
@@ -101,6 +109,7 @@ begin
     if not FileExists(ExpandConstant('{tmp}\manage.ps1')) then
       ExtractTemporaryFile('manage.ps1');
     ExtractTemporaryFile('valheim-payload.zip');
+    ExtractTemporaryFile('manifest.json');
     Deployed := RunScript('Install', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}'));
     if not Deployed then begin
       ShowMaintenanceError;

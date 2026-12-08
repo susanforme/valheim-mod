@@ -8,6 +8,7 @@ param(
     [string]$ReleaseVersion,
     [string]$Compiler,
     [switch]$StageOnly,
+    [switch]$OverwriteConfigs,
     [string]$GameDirectory,
     [string]$WorkDirectory
 )
@@ -18,6 +19,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $loaderFiles = @('winhttp.dll', 'doorstop_config.ini', '.doorstop_version')
 $installedManifest = '.valheim-modpack/manifest.json'
+$configPathPattern = '^BepInEx/config/'
 $versionPattern = '[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?'
 $packagePattern = '[A-Za-z0-9_]+-[A-Za-z0-9_]+'
 $utf8 = New-Object Text.UTF8Encoding($true)
@@ -52,13 +54,33 @@ function Copy-PackFile([string]$From, [string]$To) {
     [IO.File]::Copy($From, $To, $true)
 }
 
-function Read-Json([string]$Path) {
-    Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+function Copy-MissingConfig([string]$From, [string]$To) {
+    $temporary = Join-Path ([IO.Path]::GetDirectoryName($To)) ('.valheim-config-' + [guid]::NewGuid())
+    try {
+        Copy-PackFile $From $temporary
+        try {
+            [IO.File]::Move($temporary, $To)
+            return $true
+        } catch [IO.IOException] {
+            if ([IO.File]::Exists($To) -or [IO.Directory]::Exists($To)) { return $false }
+            throw
+        }
+    } finally {
+        [IO.File]::Delete($temporary)
+    }
 }
 
-function Save-Json([string]$Path, $Object) {
+function Read-Json([string]$Path, [switch]$PreserveStrings) {
+    $options = @{}
+    if ($PreserveStrings -and $PSVersionTable.PSVersion -ge [version]'7.5') {
+        $options.DateKind = 'String'
+    }
+    Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json @options
+}
+
+function Save-Json([string]$Path, $Object, [int]$Depth = 15) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Path))
-    [IO.File]::WriteAllText($Path, (ConvertTo-Json -InputObject $Object -Depth 15), $utf8)
+    [IO.File]::WriteAllText($Path, (ConvertTo-Json -InputObject $Object -Depth $Depth -WarningAction Stop), $utf8)
 }
 
 function Get-Hash([string]$Path) {
@@ -176,6 +198,76 @@ function Add-ProfileConfig($Zip, [string]$Payload) {
         $seen[$relative] = $true
         $destination = Get-SafePath $Payload $relative
         Write-ZipEntry $entry $destination -Overwrite
+    }
+}
+
+function Test-ConfigName([string]$Name) {
+    return $Name.Length -gt 0 -and $Name -eq $Name.Trim() -and $Name -notmatch '[=\[\]\\"''\x00-\x1f]'
+}
+
+function Add-JsonProfileConfigs($Configs, [string]$Payload) {
+    if ($null -eq $Configs) { return }
+    if ($Configs -isnot [pscustomobject]) { throw 'Profile configs must be a JSON object.' }
+
+    foreach ($config in $Configs.PSObject.Properties) {
+        $name = $config.Name
+        $extension = [IO.Path]::GetExtension($name)
+        if ($extension -in @('.json', '.txt') -and !$name.Contains('\')) {
+            $path = Get-SafePath $Payload "BepInEx/config/$name"
+            if ($extension -eq '.json') {
+                Save-Json $path $config.Value -Depth 100
+            } else {
+                if ($config.Value -isnot [array]) { throw "Expected an array of lines in $name." }
+                foreach ($line in $config.Value) {
+                    if ($line -isnot [string] -or $line -match '[\r\n\x00]') {
+                        throw "Expected single-line strings in $name."
+                    }
+                }
+                [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
+                [IO.File]::WriteAllLines($path, [string[]]$config.Value, $utf8)
+            }
+            continue
+        }
+        if ($name -match '[/\\]' -or $extension -ne '.cfg' -or $config.Value -isnot [pscustomobject]) {
+            throw "Invalid profile config: $name. Use a .cfg filename and sections, or a relative .json or .txt path with '/' separators."
+        }
+        $path = Get-SafePath $Payload "BepInEx/config/$name"
+        $lines = New-Object 'System.Collections.Generic.List[string]'
+        foreach ($section in $config.Value.PSObject.Properties) {
+            if (!(Test-ConfigName $section.Name) -or $section.Value -isnot [pscustomobject]) {
+                throw "Invalid config section '$($section.Name)' in $name."
+            }
+            if (!@($section.Value.PSObject.Properties).Count) { continue }
+            $lines.Add("[$($section.Name)]")
+            foreach ($entry in $section.Value.PSObject.Properties) {
+                $value = $entry.Value
+                if (!(Test-ConfigName $entry.Name) -or $entry.Name.StartsWith('#')) {
+                    throw "Invalid config key in $name [$($section.Name)]: $($entry.Name)"
+                }
+                if ($value -is [bool]) {
+                    $value = $value.ToString().ToLowerInvariant()
+                } elseif ($value -is [datetime]) {
+                    $value = $value.ToString('o', [Globalization.CultureInfo]::InvariantCulture)
+                } elseif ($value -is [ValueType] -and $value -is [IFormattable]) {
+                    $value = $value.ToString($null, [Globalization.CultureInfo]::InvariantCulture)
+                }
+                if ($value -isnot [string] -or $value -match '[\x00-\x1f]') {
+                    throw "Expected a single-line string, number, or boolean in $name [$($section.Name)]: $($entry.Name)"
+                }
+                $lines.Add("$($entry.Name) = $value")
+            }
+            $lines.Add('')
+        }
+        if (!$lines.Count) { continue }
+
+        $newline = [Environment]::NewLine
+        $text = $lines -join $newline
+        if ([IO.File]::Exists($path)) {
+            # BepInEx reads repeated sections in order and uses the last value for each key.
+            $text = [IO.File]::ReadAllText($path) + $newline + $newline + $text
+        }
+        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
+        [IO.File]::WriteAllText($path, $text, $utf8)
     }
 }
 
@@ -346,7 +438,7 @@ function Build-Modpack {
             }
             '.json' {
                 try {
-                    $spec = Read-Json $inputPath
+                    $spec = Read-Json $inputPath -PreserveStrings
                 } catch {
                     if ($fromUrl) { throw 'The download did not return a Valheim .r2z archive or valid JSON.' }
                     throw
@@ -476,6 +568,7 @@ function Build-Modpack {
             Add-Package $package $mod.name $payload $assembly
         }
         if ($zip) { Add-ProfileConfig $zip $payload }
+        if ($extension -eq '.json') { Add-JsonProfileConfigs $spec.configs $payload }
         if (!(Test-Path -LiteralPath (Join-Path $payload 'winhttp.dll') -PathType Leaf) -or
             !(Test-Path -LiteralPath (Join-Path $payload 'doorstop_config.ini') -PathType Leaf) -or
             !(Test-Path -LiteralPath (Join-Path $payload 'BepInEx/core') -PathType Container)) {
@@ -498,7 +591,7 @@ function Build-Modpack {
             files = $files
         }
         if ($fromRemote) { $manifest.profileSha256 = Get-Hash $inputPath }
-        $manifestPath = Join-Path $payload 'manifest.json'
+        $manifestPath = Join-Path $stage 'manifest.json'
         Save-Json $manifestPath $manifest
         $payloadZip = Join-Path $stage 'valheim-payload.zip'
         [IO.Compression.ZipFile]::CreateFromDirectory($payload, $payloadZip, [IO.Compression.CompressionLevel]::Optimal, $false)
@@ -523,6 +616,7 @@ function Build-Modpack {
             & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" "/DPayloadBytes=$([long]$size)" (Join-Path $repo 'installer.iss')
             if ($LASTEXITCODE -ne 0) { throw "Inno Setup exited with code $LASTEXITCODE." }
             Copy-PackFile (Join-Path $stage 'Valheim-Modpack-Setup.exe') (Join-Path $output 'Valheim-Modpack-Setup.exe')
+            Copy-PackFile $payloadZip (Join-Path $output 'Valheim-Modpack-Manual.zip')
         }
         Copy-PackFile $manifestPath (Join-Path $output 'manifest.json')
     } finally {
@@ -622,11 +716,19 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
 
     $manifestPath = Get-SafePath $Game $installedManifest
     $previous = @{}
+    $previousConfigs = @{}
     if ([IO.File]::Exists($manifestPath)) {
         $old = Read-Json $manifestPath
         if (!$old.PSObject.Properties['owned']) { throw '已安装的整合包文件清单不完整。' }
         foreach ($relative in $old.owned) {
-            $previous[$relative] = Get-PayloadPath $Game $relative
+            $path = Get-PayloadPath $Game $relative
+            if ($relative -match $configPathPattern) { $previousConfigs[$relative] = $null }
+            else { $previous[$relative] = $path }
+        }
+        foreach ($file in $old.files) {
+            if ($file.path -and $previousConfigs.ContainsKey($file.path) -and $file.sha256 -match '^[a-fA-F0-9]{64}$') {
+                $previousConfigs[$file.path] = $file.sha256
+            }
         }
     } elseif ($Uninstall) {
         return
@@ -644,17 +746,27 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             Assert-Space $Work ($unpackedSize + 16MB)
             [IO.Compression.ZipFileExtensions]::ExtractToDirectory($zip, $payload)
         } finally { $zip.Dispose() }
-        $manifest = Read-Json (Join-Path $payload 'manifest.json')
+        $payloadManifest = Join-Path $Work 'manifest.json'
+        if (![IO.File]::Exists($payloadManifest)) { $payloadManifest = Join-Path $payload 'manifest.json' }
+        $manifest = Read-Json $payloadManifest
+        $seen = @{}
         foreach ($file in $manifest.files) {
             $dest = Get-PayloadPath $Game $file.path
             $src = Get-PayloadPath $payload $file.path
-            if ([IO.Directory]::Exists($dest)) { throw "文件路径被已有目录占用：$($file.path)" }
-            if ($pending.ContainsKey($file.path) -or (Get-Hash $src) -ne $file.sha256) {
+            if ($seen.ContainsKey($file.path) -or (Get-Hash $src) -ne $file.sha256) {
                 throw "安装文件校验失败：$($file.path)"
             }
-            if (!$previous.ContainsKey($file.path) -and [IO.File]::Exists($dest)) {
-                if ((Get-Hash $dest) -eq $file.sha256) { continue }
-                throw "发现整合包以外的同名文件，请先移走它再安装：$($file.path)"
+            $seen[$file.path] = $true
+            if ($file.path -match $configPathPattern) {
+                if ([IO.Directory]::Exists($dest)) { continue }
+                if (!$OverwriteConfigs -and [IO.File]::Exists($dest) -and
+                    (Get-Hash $dest) -ne $previousConfigs[$file.path]) { continue }
+            } else {
+                if ([IO.Directory]::Exists($dest)) { throw "文件路径被已有目录占用：$($file.path)" }
+                if (!$previous.ContainsKey($file.path) -and [IO.File]::Exists($dest)) {
+                    if ((Get-Hash $dest) -eq $file.sha256) { continue }
+                    throw "发现整合包以外的同名文件，请先移走它再安装：$($file.path)"
+                }
             }
             $pending[$file.path] = $file
             $size += $file.size
@@ -699,15 +811,39 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -Value "Backup: $backup"
 
     Assert-GameClosed
-    $affected = @($previous.Keys) + @($pending.Keys) + @($installedManifest)
+    $affected = @($previous.Keys) + @($pending.Keys | Where-Object { $_ -notmatch $configPathPattern }) + @($installedManifest)
     $transaction = [ordered]@{ backup = $backup; paths = @($affected | Sort-Object -Unique) }
-    Save-Json (Join-Path $Work 'transaction.json') $transaction
+    $transactionPath = Join-Path $Work 'transaction.json'
+    $recordedCount = $transaction.paths.Count
+    Save-Json $transactionPath $transaction
+    $owned = New-Object 'System.Collections.Generic.List[string]'
     try {
         foreach ($relative in $pending.Keys) {
             $file = $pending[$relative]
             $dest = Get-PayloadPath $Game $relative
-            Copy-PackFile (Get-PayloadPath $payload $relative) $dest
+            $src = Get-PayloadPath $payload $relative
+            if ($relative -match $configPathPattern) {
+                if ([IO.Directory]::Exists($dest)) { continue }
+                if ([IO.File]::Exists($dest)) {
+                    $currentHash = Get-Hash $dest
+                    $saved = Get-SafePath $backup "game/$relative"
+                    if (![IO.File]::Exists($saved) -or (Get-Hash $saved) -ne $currentHash) { continue }
+                    if (!$OverwriteConfigs -and $currentHash -ne $previousConfigs[$relative]) { continue }
+                    if (!$OverwriteConfigs -and $file.sha256 -eq $currentHash) {
+                        $owned.Add($relative)
+                        continue
+                    }
+                    $transaction.paths += $relative
+                    Copy-PackFile $src $dest
+                } else {
+                    if (!(Copy-MissingConfig $src $dest)) { continue }
+                    $transaction.paths += $relative
+                }
+            } else {
+                Copy-PackFile $src $dest
+            }
             if ((Get-Hash $dest) -ne $file.sha256) { throw "写入后校验失败：$relative" }
+            $owned.Add($relative)
         }
         foreach ($relative in $previous.Keys) {
             if (!$pending.ContainsKey($relative)) { [IO.File]::Delete($previous[$relative]) }
@@ -715,7 +851,8 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         if ($Uninstall) {
             [IO.File]::Delete($manifestPath)
         } else {
-            $manifest | Add-Member -NotePropertyName owned -NotePropertyValue @($pending.Keys | Sort-Object)
+            if ($transaction.paths.Count -gt $recordedCount) { Save-Json $transactionPath $transaction }
+            $manifest | Add-Member -NotePropertyName owned -NotePropertyValue @($owned | Sort-Object)
             Save-Json $manifestPath $manifest
         }
     } catch {
