@@ -1,0 +1,534 @@
+#requires -Version 5.1
+[CmdletBinding()]
+param(
+    [ValidateSet('Build', 'Detect', 'Install', 'Uninstall', 'Rollback')]
+    [string]$Mode = 'Build',
+    [string]$Profile = 'profiles/valheim.json',
+    [string]$Compiler,
+    [switch]$StageOnly,
+    [string]$GameDirectory,
+    [string]$WorkDirectory
+)
+
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$loaderFiles = @('winhttp.dll', 'doorstop_config.ini', '.doorstop_version')
+$installedManifest = '.valheim-modpack/manifest.json'
+$versionPattern = '[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?'
+$packagePattern = '[A-Za-z0-9_]+-[A-Za-z0-9_]+'
+$utf8 = New-Object Text.UTF8Encoding($true)
+
+function Get-SafePath([string]$Root, [string]$Relative) {
+    $path = $Root
+    foreach ($part in ($Relative -split '[/\\]')) {
+        if (!$part -or $part -match '[<>:"|?*\x00-\x1f]|[ .]$|^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(\.|$)') {
+            throw "Invalid relative path: $Relative"
+        }
+        $path = Join-Path $path $part
+        $item = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+        if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw "Symbolic link or junction: $path"
+        }
+    }
+    return $path
+}
+
+function Get-TreeFiles([string]$Directory) {
+    foreach ($item in (Get-ChildItem -LiteralPath $Directory -Force)) {
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw "Symbolic link or junction: $($item.FullName)"
+        }
+        if ($item.PSIsContainer) { Get-TreeFiles $item.FullName }
+        else { $item }
+    }
+}
+
+function Copy-PackFile([string]$From, [string]$To) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($To))
+    [IO.File]::Copy($From, $To, $true)
+}
+
+function Read-Json([string]$Path) {
+    Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+}
+
+function Save-Json([string]$Path, $Object) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Path))
+    [IO.File]::WriteAllText($Path, (ConvertTo-Json -InputObject $Object -Depth 15), $utf8)
+}
+
+function Get-Hash([string]$Path) {
+    (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
+}
+
+function Get-ZipText($Zip, [string]$Name) {
+    $entry = $Zip.GetEntry($Name)
+    if (!$entry) { throw "Missing $Name in archive." }
+    $reader = New-Object IO.StreamReader($entry.Open())
+    try { $reader.ReadToEnd() } finally { $reader.Dispose() }
+}
+
+function Get-InstallPath([string]$Name, [string]$Relative) {
+    $parts = $Relative.Replace('\', '/').Split('/')
+    $leaf = $parts[-1]
+    if ($parts.Count -eq 1 -and $leaf -in @('manifest.json', 'icon.png', 'README.md', 'CHANGELOG.md')) { return }
+    if ($Name -eq 'denikson-BepInExPack_Valheim') {
+        if ($parts[0] -notin (@('BepInEx') + $loaderFiles)) {
+            $parts = @($parts | Select-Object -Skip 1)
+        }
+        if ($parts.Count -and ($parts[0] -eq 'BepInEx' -or ($parts.Count -eq 1 -and $parts[0] -in $loaderFiles))) {
+            return ($parts -join '/')
+        }
+        return
+    }
+    for ($i = 0; $i -lt $parts.Count - 1; $i++) {
+        $folder = $parts[$i].ToLowerInvariant()
+        $tail = $parts[($i + 1)..($parts.Count - 1)] -join '/'
+        switch ($folder) {
+            'config' { return "BepInEx/config/$tail" }
+            'core' { return "BepInEx/core/$tail" }
+            'slimvml' { return "BepInEx/SlimVML/$Name/$tail" }
+            { $_ -in @('plugins', 'patchers', 'monomod') } { return "BepInEx/$folder/$Name/$tail" }
+        }
+    }
+    if ($leaf.EndsWith('.mm.dll', [StringComparison]::OrdinalIgnoreCase)) {
+        return "BepInEx/monomod/$Name/$leaf"
+    }
+    return "BepInEx/plugins/$Name/$leaf"
+}
+
+function Add-Package([string]$Path, [string]$Name, [string]$Payload) {
+    $directory = [IO.Directory]::Exists($Path)
+    $zip = $null
+    try {
+        if ($directory) { $files = @(Get-TreeFiles $Path) }
+        else {
+            $zip = [IO.Compression.ZipFile]::OpenRead($Path)
+            $files = @($zip.Entries | Where-Object Name)
+        }
+        $count = 0
+        foreach ($file in $files) {
+            if ($directory) { $relative = $file.FullName.Substring($Path.Length + 1) }
+            else { $relative = $file.FullName }
+            # Validate even path components that package layout rules may drop.
+            $null = Get-SafePath $Payload $relative
+            $target = Get-InstallPath $Name $relative
+            if (!$target) { continue }
+            $destination = Get-SafePath $Payload $target
+            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
+            if ([IO.File]::Exists($destination)) {
+                throw "Package file collision at $target (package $Name)."
+            }
+            if ($directory) { [IO.File]::Copy($file.FullName, $destination) }
+            else { [IO.Compression.ZipFileExtensions]::ExtractToFile($file, $destination) }
+            $count++
+        }
+        if (!$count) { throw "No installable files found for $Name." }
+    } finally {
+        if ($zip) { $zip.Dispose() }
+    }
+}
+
+function Add-ProfileConfig($Zip, [string]$Payload) {
+    $seen = @{}
+    foreach ($entry in ($Zip.Entries | Where-Object Name)) {
+        $relative = $entry.FullName.Replace('\', '/')
+        if ($relative -match '^config/') { $relative = "BepInEx/$relative" }
+        if ($relative -notmatch '^BepInEx/config/') { continue }
+        if ([IO.Path]::GetExtension($relative) -in @('.dll', '.exe', '.scr', '.com', '.pif', '.bat', '.cmd', '.ps1', '.vbs', '.vbe', '.js', '.jse', '.wsf', '.wsh', '.hta', '.msi', '.msix', '.sys', '.drv', '.cpl', '.ocx', '.lnk', '.reg', '.inf')) {
+            continue
+        }
+        if ($seen.ContainsKey($relative)) { throw "Duplicate profile configuration: $relative" }
+        $seen[$relative] = $true
+        $destination = Get-SafePath $Payload $relative
+        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
+        [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destination, $true)
+    }
+}
+
+function Build-Modpack {
+    if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Build requires PowerShell 7.' }
+    $repo = Split-Path $PSScriptRoot
+    $inputPath = Get-SafePath $repo $Profile
+    $stage = Join-Path ([IO.Path]::GetTempPath()) ("valheim-build-" + [guid]::NewGuid())
+    $payload = Join-Path $stage 'payload'
+    [void][IO.Directory]::CreateDirectory($payload)
+    $zip = $null
+    try {
+        switch ([IO.Path]::GetExtension($inputPath)) {
+            '.r2z' {
+                if (!(Get-Module -ListAvailable -Name powershell-yaml | Where-Object Version -eq '0.4.12')) {
+                    Install-Module powershell-yaml -RequiredVersion 0.4.12 -Repository PSGallery -Scope CurrentUser -Force
+                }
+                Import-Module powershell-yaml -RequiredVersion 0.4.12
+                $zip = [IO.Compression.ZipFile]::OpenRead($inputPath)
+                $spec = ConvertFrom-Yaml (Get-ZipText $zip 'export.r2x')
+                if ($spec.community -and $spec.community -ne 'valheim') { throw 'Profile is not for Valheim.' }
+                $entries = @($spec.mods | Where-Object { $null -ne $_ })
+                $localPath = Get-SafePath $repo 'local-mods.json'
+                if (Test-Path -LiteralPath $localPath -PathType Leaf) {
+                    $local = Read-Json $localPath
+                    foreach ($mod in $local.mods) {
+                        if ($mod.source -ne 'Local') { throw 'local-mods.json accepts only Local entries.' }
+                        $entries += $mod
+                    }
+                }
+            }
+            '.json' {
+                $spec = Read-Json $inputPath
+                $entries = @($spec.mods | Where-Object { $null -ne $_ })
+                foreach ($dependency in $spec.dependencies) {
+                    if ($dependency -notmatch "^($packagePattern)-($versionPattern)$") {
+                        throw "Invalid Thunderstore dependency: $dependency"
+                    }
+                    $entries += @{ name = $Matches[1]; version = $Matches[2]; source = 'Thunderstore' }
+                }
+            }
+            default { throw 'Select a repository-relative .r2z or .json file.' }
+        }
+
+        $packVersion = $spec.version
+        if (!$packVersion) { $packVersion = $spec.version_number }
+        if (!$packVersion) { $packVersion = (Read-Json (Join-Path $repo 'version.json')).version }
+        if ($packVersion -notmatch "^$versionPattern$") { throw "Invalid modpack version: $packVersion" }
+        $commit = $env:GITHUB_SHA
+        if (!$commit -and (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
+            $commit = git -C $repo rev-parse HEAD
+            if ($LASTEXITCODE -ne 0) { throw 'Could not read the current Git commit.' }
+        }
+
+        $mods = @{}
+        foreach ($entry in $entries) {
+            $name = $entry.name
+            $source = $entry.source
+            if (!$source) { $source = 'Thunderstore' }
+            $source = switch ($source) {
+                'Thunderstore' { 'Thunderstore' }
+                'Hexium' { 'Hexium' }
+                'Local' { 'Local' }
+                default { throw "Unsupported MOD source: $source" }
+            }
+            $allowedName = $packagePattern
+            if ($source -eq 'Local') { $allowedName = '[A-Za-z0-9_-]+' }
+            if ($name -notmatch "^$allowedName$") { throw "Invalid MOD name: $name" }
+            $version = $entry.version
+            if (!$version) { $version = $entry.versionNumber }
+            if ($version -isnot [string] -and $null -ne $version) {
+                $pre = if ($version.pre) { "-$($version.pre)" } else { '' }
+                $version = "$($version.major).$($version.minor).$($version.patch)$pre"
+            }
+            if ($version -notmatch "^$versionPattern$") { throw "Invalid version for $name." }
+            if ($null -ne $entry.enabled -and $entry.enabled -isnot [bool]) {
+                throw "Invalid enabled value for $name."
+            }
+            $mod = [ordered]@{
+                name = $name
+                version = $version
+                source = $source
+                enabled = $entry.enabled -ne $false
+            }
+            if ($source -eq 'Local') {
+                if (!$entry.path) { throw "Missing repository path for $name." }
+                $mod.path = $entry.path
+                $mod.commit = $commit
+            }
+            if ($mods.ContainsKey($name)) { throw "Duplicate MOD: $name" }
+            $mods[$name] = $mod
+        }
+
+        foreach ($mod in ($mods.Values | Sort-Object { $_.name })) {
+            if (!$mod.enabled) { continue }
+            Write-Host "[$($mod.source)] $($mod.name) $($mod.version)"
+            if ($mod.source -eq 'Local') {
+                $package = Get-SafePath $repo $mod.path
+                if (![IO.Directory]::Exists($package) -and ([IO.Path]::GetExtension($package) -ne '.zip' -or ![IO.File]::Exists($package))) {
+                    throw "Local MOD must be an existing directory or .zip: $($mod.path)"
+                }
+            } else {
+                $owner, $name = $mod.name -split '-', 2
+                $url = if ($mod.source -eq 'Hexium') { "https://cdn.hexium.gg/uploads/$owner/$name/$($mod.version).zip" }
+                else { "https://thunderstore.io/package/download/$owner/$name/$($mod.version)/" }
+                $package = Join-Path $stage 'package.zip'
+                Invoke-WebRequest -Uri $url -OutFile $package -MaximumRetryCount 2 -RetryIntervalSec 2
+                $mod.url = $url
+                $mod.archiveSha256 = Get-Hash $package
+            }
+            Add-Package $package $mod.name $payload
+        }
+        if ($zip) { Add-ProfileConfig $zip $payload }
+        if (!(Test-Path -LiteralPath (Join-Path $payload 'winhttp.dll') -PathType Leaf) -or
+            !(Test-Path -LiteralPath (Join-Path $payload 'doorstop_config.ini') -PathType Leaf) -or
+            !(Test-Path -LiteralPath (Join-Path $payload 'BepInEx/core') -PathType Container)) {
+            throw 'Include an enabled denikson-BepInExPack_Valheim package in the profile.'
+        }
+
+        $files = @(Get-TreeFiles $payload | Sort-Object FullName | ForEach-Object {
+            [ordered]@{
+                path = $_.FullName.Substring($payload.Length + 1).Replace('\', '/')
+                sha256 = Get-Hash $_.FullName
+                size = $_.Length
+            }
+        })
+        $size = ($files | Measure-Object -Property { $_.size } -Sum).Sum
+        $manifest = [ordered]@{
+            version = $packVersion
+            profile = $Profile.Replace('\', '/')
+            commit = $commit
+            mods = @($mods.Values | Sort-Object { $_.name })
+            files = $files
+        }
+        $manifestPath = Join-Path $payload 'manifest.json'
+        Save-Json $manifestPath $manifest
+        $payloadZip = Join-Path $stage 'valheim-payload.zip'
+        [IO.Compression.ZipFile]::CreateFromDirectory($payload, $payloadZip, [IO.Compression.CompressionLevel]::Optimal, $false)
+        if ($StageOnly) {
+            $output = Join-Path $repo 'dist-stage'
+            Copy-PackFile $payloadZip (Join-Path $output 'valheim-payload.zip')
+        } else {
+            $output = Join-Path $repo 'dist'
+            if (!$IsWindows) { throw 'Compile on Windows or use -StageOnly to verify the payload.' }
+            if (!$Compiler) {
+                $command = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+                if ($command) { $Compiler = $command.Source }
+                else { $Compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe' }
+            }
+            if (!(Test-Path -LiteralPath $Compiler -PathType Leaf)) { throw 'Inno Setup 6.5+ was not found. Pass -Compiler.' }
+            $language = Join-Path (Split-Path $Compiler) 'Languages/ChineseSimplified.isl'
+            if (!(Test-Path -LiteralPath $language -PathType Leaf)) {
+                $language = Join-Path $stage 'ChineseSimplified.isl'
+                Invoke-WebRequest 'https://raw.githubusercontent.com/jrsoftware/issrc/fa7ef7b755340281c0052f780239d94d4d26438b/Files/Languages/ChineseSimplified.isl' -OutFile $language
+            }
+            [IO.File]::WriteAllText((Join-Path $stage 'manage.ps1'), [IO.File]::ReadAllText($PSCommandPath), $utf8)
+            & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" "/DPayloadBytes=$([long]$size)" (Join-Path $repo 'installer.iss')
+            if ($LASTEXITCODE -ne 0) { throw "Inno Setup exited with code $LASTEXITCODE." }
+            Copy-PackFile (Join-Path $stage 'Valheim-Modpack-Setup.exe') (Join-Path $output 'Valheim-Modpack-Setup.exe')
+        }
+        Copy-PackFile $manifestPath (Join-Path $output 'manifest.json')
+    } finally {
+        if ($zip) { $zip.Dispose() }
+        Remove-Item -LiteralPath $stage -Recurse -Force
+    }
+}
+
+function Get-SteamRoot {
+    foreach ($key in @('HKCU:\Software\Valve\Steam', 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam', 'HKLM:\SOFTWARE\Valve\Steam')) {
+        $steam = Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue
+        foreach ($path in @($steam.SteamPath, $steam.InstallPath)) {
+            if ($path -and [IO.Directory]::Exists($path)) { return $path }
+        }
+    }
+}
+
+function Find-Valheim {
+    $steam = Get-SteamRoot
+    if (!$steam) { return }
+    $libraries = @($steam)
+    $index = Join-Path $steam 'steamapps/libraryfolders.vdf'
+    if ([IO.File]::Exists($index)) {
+        foreach ($match in [regex]::Matches([IO.File]::ReadAllText($index), '(?m)^\s*"path"\s+"([^"]+)"')) {
+            $libraries += $match.Groups[1].Value.Replace('\\', '\')
+        }
+    }
+    foreach ($library in ($libraries | Select-Object -Unique)) {
+        $apps = Join-Path $library 'steamapps'
+        $name = 'Valheim'
+        $acf = Join-Path $apps 'appmanifest_892970.acf'
+        if ([IO.File]::Exists($acf)) {
+            $match = [regex]::Match([IO.File]::ReadAllText($acf), '(?m)^\s*"installdir"\s+"([^"/\\]+)"')
+            if ($match.Success) { $name = $match.Groups[1].Value }
+        }
+        $game = Get-SafePath $apps "common/$name"
+        if ([IO.File]::Exists((Join-Path $game 'valheim.exe'))) { return [IO.Path]::GetFullPath($game) }
+    }
+}
+
+function Assert-GameClosed {
+    if (Get-Process -Name valheim, valheim_server -ErrorAction SilentlyContinue) {
+        throw '请先关闭 Valheim，再运行安装或卸载程序。'
+    }
+}
+
+function Get-PayloadPath([string]$Root, [string]$Relative) {
+    if ($Relative -notmatch '^BepInEx/' -and $Relative -notin $loaderFiles) {
+        throw "安装清单包含无效路径：$Relative"
+    }
+    Get-SafePath $Root $Relative
+}
+
+function Assert-Space([string]$Path, [long]$Bytes) {
+    $drive = New-Object IO.DriveInfo([IO.Path]::GetPathRoot([IO.Path]::GetFullPath($Path)))
+    if ($drive.AvailableFreeSpace -lt $Bytes) { throw "磁盘空间不足：$Path" }
+}
+
+function Get-BackupFiles([string]$Root, [string]$Prefix) {
+    if (![IO.Directory]::Exists($Root)) { return }
+    foreach ($file in (Get-TreeFiles $Root)) {
+        [pscustomobject]@{
+            from = $file.FullName
+            path = "$Prefix/" + $file.FullName.Substring($Root.Length + 1).Replace('\', '/')
+            size = $file.Length
+        }
+    }
+}
+
+function Restore-Modpack([string]$Game, $Transaction) {
+    $failures = @()
+    foreach ($relative in $Transaction.paths) {
+        try {
+            $dest = Get-SafePath $Game $relative
+            $saved = Get-SafePath $Transaction.backup "game/$relative"
+            if ([IO.File]::Exists($saved)) {
+                if (![IO.File]::Exists($dest) -or (Get-Hash $saved) -ne (Get-Hash $dest)) {
+                    Copy-PackFile $saved $dest
+                }
+            } else {
+                [IO.File]::Delete($dest)
+            }
+        } catch {
+            $failures += $_.Exception.Message
+        }
+    }
+    if ($failures.Count) {
+        throw ("部分文件恢复失败。备份位于 $($Transaction.backup)：" + ($failures -join '；'))
+    }
+}
+
+function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Data) {
+    if (!$Uninstall -and ![IO.File]::Exists((Join-Path $Game 'valheim.exe'))) {
+        throw '请选择包含 valheim.exe 的游戏目录。'
+    }
+    Assert-GameClosed
+
+    $manifestPath = Get-SafePath $Game $installedManifest
+    $previous = @{}
+    if ([IO.File]::Exists($manifestPath)) {
+        $old = Read-Json $manifestPath
+        if (!$old.PSObject.Properties['owned']) { throw '已安装的整合包文件清单不完整。' }
+        foreach ($relative in $old.owned) {
+            $previous[$relative] = Get-PayloadPath $Game $relative
+        }
+    } elseif ($Uninstall) {
+        return
+    }
+
+    $pending = @{}
+    $manifest = $null
+    [long]$size = 0
+    if (!$Uninstall) {
+        $payload = Join-Path $Work 'payload'
+        $archive = Join-Path $Work 'valheim-payload.zip'
+        $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+        try {
+            $unpackedSize = ($zip.Entries | Measure-Object -Property Length -Sum).Sum
+            Assert-Space $Work ($unpackedSize + 16MB)
+            [IO.Compression.ZipFileExtensions]::ExtractToDirectory($zip, $payload)
+        } finally { $zip.Dispose() }
+        $manifest = Read-Json (Join-Path $payload 'manifest.json')
+        foreach ($file in $manifest.files) {
+            $dest = Get-PayloadPath $Game $file.path
+            $src = Get-PayloadPath $payload $file.path
+            if ([IO.Directory]::Exists($dest)) { throw "文件路径被已有目录占用：$($file.path)" }
+            if ($pending.ContainsKey($file.path) -or (Get-Hash $src) -ne $file.sha256) {
+                throw "安装文件校验失败：$($file.path)"
+            }
+            if (!$previous.ContainsKey($file.path) -and [IO.File]::Exists($dest)) {
+                if ((Get-Hash $dest) -eq $file.sha256) { continue }
+                throw "发现整合包以外的同名文件，请先移走它再安装：$($file.path)"
+            }
+            $pending[$file.path] = $file
+            $size += $file.size
+        }
+    }
+
+    $backupFiles = @(
+        Get-BackupFiles (Get-SafePath $Game 'BepInEx') 'game/BepInEx'
+        foreach ($relative in ($loaderFiles + $installedManifest)) {
+            $path = Get-SafePath $Game $relative
+            if ([IO.File]::Exists($path)) {
+                [pscustomobject]@{ from = $path; path = "game/$relative"; size = (Get-Item -LiteralPath $path -Force).Length }
+            }
+        }
+        $localSaves = Join-Path (Split-Path $Data -Parent) '../LocalLow/IronGate/Valheim'
+        Get-BackupFiles ([IO.Path]::GetFullPath($localSaves)) 'saves/local'
+        $steam = Get-SteamRoot
+        if ($steam) {
+            $userdata = Join-Path $steam 'userdata'
+            if ([IO.Directory]::Exists($userdata)) {
+                foreach ($user in (Get-ChildItem -LiteralPath $userdata -Directory)) {
+                    if ($user.Name -match '^\d+$') {
+                        Get-BackupFiles (Get-SafePath $userdata "$($user.Name)/892970/remote") "saves/steam/$($user.Name)"
+                    }
+                }
+            }
+        }
+    )
+    [long]$backupSize = ($backupFiles | Measure-Object -Property size -Sum).Sum
+    if ([IO.Path]::GetPathRoot($Game) -eq [IO.Path]::GetPathRoot($Data)) {
+        Assert-Space $Game ($size + $backupSize + 16MB)
+    } else {
+        Assert-Space $Game ($size + 16MB)
+        Assert-Space $Data ($backupSize + 16MB)
+    }
+
+    $backup = Join-Path $Data ("Backups/" + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+    [void][IO.Directory]::CreateDirectory($backup)
+    foreach ($file in $backupFiles) {
+        Copy-PackFile $file.from (Get-SafePath $backup $file.path)
+    }
+    Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -Value "Backup: $backup"
+
+    Assert-GameClosed
+    $affected = @($previous.Keys) + @($pending.Keys) + @($installedManifest)
+    $transaction = [ordered]@{ backup = $backup; paths = @($affected | Sort-Object -Unique) }
+    Save-Json (Join-Path $Work 'transaction.json') $transaction
+    try {
+        foreach ($relative in $pending.Keys) {
+            $file = $pending[$relative]
+            $dest = Get-PayloadPath $Game $relative
+            Copy-PackFile (Get-PayloadPath $payload $relative) $dest
+            if ((Get-Hash $dest) -ne $file.sha256) { throw "写入后校验失败：$relative" }
+        }
+        foreach ($relative in $previous.Keys) {
+            if (!$pending.ContainsKey($relative)) { [IO.File]::Delete($previous[$relative]) }
+        }
+        if ($Uninstall) {
+            [IO.File]::Delete($manifestPath)
+        } else {
+            $manifest | Add-Member -NotePropertyName owned -NotePropertyValue @($pending.Keys | Sort-Object)
+            Save-Json $manifestPath $manifest
+        }
+    } catch {
+        Restore-Modpack $Game $transaction
+        throw
+    }
+}
+
+if ($Mode -eq 'Build') {
+    Build-Modpack
+} else {
+    $result = Join-Path $WorkDirectory 'result.txt'
+    $data = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Valheim-Modpack'
+    try {
+        if ($Mode -eq 'Detect') {
+            [IO.File]::WriteAllText($result, [string](Find-Valheim), $utf8)
+        } else {
+            [void][IO.Directory]::CreateDirectory($data)
+            $log = Join-Path $data 'install.log'
+            Add-Content -LiteralPath $log -Encoding UTF8 -Value "$(Get-Date -Format o) $Mode $GameDirectory"
+            $game = [IO.Path]::GetFullPath($GameDirectory)
+            if ($Mode -eq 'Rollback') {
+                Restore-Modpack $game (Read-Json (Join-Path $WorkDirectory 'transaction.json'))
+            } else {
+                Update-Game ($Mode -eq 'Uninstall') $game $WorkDirectory $data
+            }
+            Add-Content -LiteralPath $log -Encoding UTF8 -Value "$Mode OK" -ErrorAction SilentlyContinue
+        }
+    } catch {
+        $message = $_.Exception.Message
+        [IO.File]::WriteAllText($result, $message, $utf8)
+        if ($log) { Add-Content -LiteralPath $log -Encoding UTF8 -Value "$Mode ERROR $message" }
+        exit 1
+    }
+}
