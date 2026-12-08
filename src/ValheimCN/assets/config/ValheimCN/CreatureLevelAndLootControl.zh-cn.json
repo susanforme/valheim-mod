@@ -1,0 +1,928 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "org.bepinex.plugins.creaturelevelcontrol",
+    "targetName": "Creature Level & Loot Control",
+    "targetVersion": "5.0.7",
+    "displayName": "Creature Level & Loot Control - 生物等级与战利品控制",
+    "md5": "ed79341454a0b4c4c68fb8b85dd28d91",
+    "size": 1024512
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 常规",
+      "2 - Creatures": "2 - 生物",
+      "3 - Loot": "3 - 战利品",
+      "4 - Bosses": "4 - 首领",
+      "5 - Age of world": "5 - 世界天数",
+      "5 - Distance from Spawn": "5 - 距初始出生点的距离",
+      "5 - Custom level chances": "5 - 自定义升星概率",
+      "6 - Creature Affix chances": "6 - 生物词缀概率",
+      "6 - Creature Infusion chances": "6 - 生物元素灌注概率",
+      "7 - Boss Affix chances": "7 - 首领词缀概率",
+      "8 - Boss Affix power": "8 - 首领词缀强度"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "配置锁定",
+        "desc": {
+          "src": "The configuration is locked and may not be changed by clients. Only active for servers.",
+          "zh": "锁定配置，客户端不能修改.仅对服务器有效."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::Use creature configuration yaml": {
+        "name": "启用生物 YAML 配置",
+        "desc": {
+          "src": "Reads the CreatureConfig.yml file if present. Configuration done via the YAML file will override the same settings done via the default configuration file. For everything not configured in the YAML file, the default configuration file will still be used.",
+          "zh": "读取已有的 CreatureConfig.yml。YAML 中指定的项目会覆盖默认设置，未指定的项目继续使用默认配置。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::Use item configuration yaml": {
+        "name": "启用物品 YAML 配置",
+        "desc": {
+          "src": "Reads the ItemConfig.yml file if present. Configuration done via the YAML file will override the same settings done via the default configuration file. For everything not configured in the YAML file, the default configuration file will still be used.",
+          "zh": "读取已有的 ItemConfig.yml。YAML 中指定的项目会覆盖默认设置，未指定的项目继续使用默认配置。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::nexusID": {
+        "name": "Nexus Mods 编号",
+        "desc": {
+          "src": "Nexus mod ID for updates.",
+          "zh": "用于检查更新的 Nexus Mods 模组编号。"
+        }
+      },
+      "1 - General::HP increase per player in multiplayer (percentage)": {
+        "name": "多人模式玩家血量增加",
+        "desc": {
+          "src": "Health increase per player in multiplayer in percent.",
+          "zh": "多人游戏中每位玩家的生命值增加%."
+        }
+      },
+      "1 - General::DMG increase per player in multiplayer (percentage)": {
+        "name": "多人模式伤害增加",
+        "desc": {
+          "src": "Damage increase per player in multiplayer in percent.",
+          "zh": "多人游戏中每个玩家的伤害增加%."
+        }
+      },
+      "1 - General::Minimum player count for multiplayer scaling": {
+        "name": "多人缩放的最少人数",
+        "desc": {
+          "src": "Sets the minimum player count for multiplayer games.",
+          "zh": "设置计算多人生命值和伤害缩放时计入的最少玩家数。"
+        }
+      },
+      "1 - General::Maximum player count for multiplayer scaling": {
+        "name": "多人缩放的最多人数",
+        "desc": {
+          "src": "Sets the maximum player count for multiplayer games.",
+          "zh": "设置计算多人生命值和伤害缩放时计入的最多玩家数。"
+        }
+      },
+      "1 - General::Player count to be added to the actual player count for multiplayer scaling (0 is disabled)": {
+        "name": "多人缩放的额外人数",
+        "desc": {
+          "src": "Adds the defined number of players to the actual player count for multiplayer scaling.",
+          "zh": "在参与计算的实际玩家数上加上此数值。设为 0 时关闭。"
+        }
+      },
+      "1 - General::Multiplayer scaling per player range (0 is unlimited)": {
+        "name": "多人缩放统计范围（米）",
+        "desc": {
+          "src": "Range that other players have to be in in order to count towards the multiplayer scaling. Has no effect, if the fixed player count is set to something else than 0.",
+          "zh": "只统计此距离内的其他玩家，设为 0 时不限距离。若固定人数不为 0，本项无效。"
+        }
+      },
+      "1 - General::Nameplate display on mouseover range": {
+        "name": "名称显示范围",
+        "desc": {
+          "src": "Maximum distance for the nameplate to be shown on mouseover.",
+          "zh": "鼠标悬停时显示名称的最大范围."
+        }
+      },
+      "1 - General::Visual indicators for level": {
+        "name": "名称显示筛选",
+        "desc": {
+          "src": "Can be used to turn off visual indicators for the targets level, e.g. their stars or color.",
+          "zh": "可用于关闭目标级别的名称显示，例如他们的星星或颜色."
+        },
+        "value:Off": "关闭",
+        "value:On": "开启",
+        "value:BossesOff": "关闭BOSS",
+        "value:Off for Bosses": "关闭BOSS",
+        "value:CreaturesOff": "关闭生物",
+        "value:Off for Creatures": "关闭生物"
+      },
+      "1 - General::Console commands allowed to be used by users on a server": {
+        "name": "控制台命令",
+        "desc": {
+          "src": "Sets the CLLC commands that users on a server can use. Server admins can always use all commands. Has no effect, if the configuration is unlocked (for obvious reasons).",
+          "zh": "设置服务器上的用户可以使用的CLLC命令.服务器管理员始终可以使用所有命令.如果配置未锁定(出于明显的原因).则无效."
+        },
+        "value:CreatureCommands": "生物指令",
+        "value:Creature Commands": "生物指令",
+        "value:InformationCommands": "信息指令",
+        "value:Information Commands": "信息指令",
+        "value:None": "没有"
+      },
+      "1 - General::Detailed damage log": {
+        "name": "详细伤害日志",
+        "desc": {
+          "src": "Enables detailed damage logging for each hit.",
+          "zh": "记录每次命中的详细伤害。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Creatures::Difficulty": {
+        "name": "难度级别",
+        "desc": {
+          "src": "Sets the level up chances of all creatures.",
+          "zh": "设置所有生物的升级机会."
+        },
+        "value:Custom": "自定义",
+        "value:Very_easy": "非常简单",
+        "value:Very easy": "非常简单",
+        "value:Easy": "简单",
+        "value:Medium": "中等",
+        "value:Hard": "困难",
+        "value:Very_hard": "很难",
+        "value:Very hard": "很难",
+        "value:Insane": "疯狂"
+      },
+      "2 - Creatures::Second factor": {
+        "name": "第二难度因素",
+        "desc": {
+          "src": "Change the second factor used to calculate the level up chances.\nNone: Disables the second factor and always uses world level 3.\nAge of world: Uses the age of the world in days. Use the config to decide when a world level should end and the next world level should start.\nDistance from spawn: Uses the distance from the initial spawn point. The farther the player is from the spawn point, the higher the world level.\nBosses killed: Killing a boss for the first time increases the world level by 1.\nFluid: Uses a dynamic system based on the biome and the number of bosses killed by the player. Uses world level 1 for the current biome, world level 2 for the previous biome, world level 3 for the biome before that and so on. Biomes after the current one will use world level 3, to discourage skipping bosses. World level 0 is used for the starting biome",
+          "zh": "为生物升星概率选择第二个计算因素。\n无：始终使用世界等级 3。\n世界天数：根据世界经过的天数和你设置的阈值计算。\n出生点距离：离初始出生点越远，世界等级越高。\n已击败首领数：首次击败一种首领时，世界等级提高 1。\n动态进度：按玩家击败首领的进度评估生物群系。当前群系为 1 级，往前的群系依次为 2、3 级等。尚未推进到的群系按 3 级计算，起始群系为 0 级。"
+        },
+        "value:None": "无",
+        "value:Age_of_world": "按世界天数",
+        "value:Use Age of World": "按世界天数",
+        "value:Distance": "按出生点距离",
+        "value:Use Distance from Spawn": "按出生点距离",
+        "value:BossesKilled": "按已击败首领数",
+        "value:Use Number of Bosses killed": "按已击败首领数",
+        "value:Fluid": "按群系和首领进度动态调整",
+        "value:Use a Dynamic System": "按群系和首领进度动态调整"
+      },
+      "2 - Creatures::Display circles on the map for distance from spawn option": {
+        "name": "显示生成选项范围",
+        "desc": {
+          "src": "Display circles on the map for distance from spawn option.",
+          "zh": "在地图上显示与生成选项的范围圆圈."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Creatures::Creatures can spawn with special effects": {
+        "name": "生物特殊效果",
+        "desc": {
+          "src": "Creatures can spawn with special effects, making them a lot more difficult to kill.",
+          "zh": "生物可以产生特殊效果，使它们更难杀死."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Creatures::Visual indicator for special effects": {
+        "name": "生物名称显示过滤",
+        "desc": {
+          "src": "Changes the way the visual indicator for creatures extra effects is displayed.",
+          "zh": "改变生物额外效果的视觉指示器的显示方式."
+        },
+        "value:Color": "颜色",
+        "value:Text": "文本",
+        "value:Both": "颜色和文本",
+        "value:Color and Text": "颜色和文本"
+      },
+      "2 - Creatures::Creatures can spawn with elemental infusions": {
+        "name": "生物元素注入",
+        "desc": {
+          "src": "Creatures can spawn with elemental infusions, making them a lot more difficult to kill.",
+          "zh": "生物可以通过元素注入生成，这使它们更难被杀死."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Creatures::Add the infusion to the creatures name": {
+        "name": "元素生物词缀",
+        "desc": {
+          "src": "Creatures with elemental infusions have the elemental infusion added to their name.",
+          "zh": "具有元素注入的生物会在其名称中添加元素词缀."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Creatures::Brightness for the elemental infusions visual indicator (percentage)": {
+        "name": "元素生物特效亮度",
+        "desc": {
+          "src": "Sets the brightness for the flames visual effect of elemental infused creatures.",
+          "zh": "设置元素注入生物的火焰特效的亮度."
+        }
+      },
+      "2 - Creatures::Minimum stars": {
+        "name": "最少星数",
+        "desc": {
+          "src": "Sets the minimum stars for all creatures. Does not affect custom difficulty.",
+          "zh": "设置所有生物的最小星星数. 不影响自定义难度."
+        },
+        "value:None": "0 星",
+        "value:One": "一",
+        "value:Two": "二",
+        "value:Three": "三",
+        "value:Four": "四",
+        "value:Five": "五"
+      },
+      "2 - Creatures::Maximum stars": {
+        "name": "最大星数",
+        "desc": {
+          "src": "Sets the maximum stars for all creatures. Does not affect custom difficulty.",
+          "zh": "设置所有生物的最大星星数. 不影响自定义难度."
+        },
+        "value:None": "0 星",
+        "value:One": "一",
+        "value:Two": "二",
+        "value:Three": "三",
+        "value:Four": "四",
+        "value:Five": "五"
+      },
+      "2 - Creatures::Shift level up chance for no star vanilla creatures": {
+        "name": "原版无星生物的升星概率偏移",
+        "desc": {
+          "src": "Shifts the level up chance for creatures that cannot have any stars in vanilla to the left by the defined amount. E.g. if you have a level up chance of 40, 20, 10, 5, 3 and shift by 2, then a creature that cannot have any stars in vanilla would have a 10% chance to spawn with 1 star, instead of a 40% chance.",
+          "zh": "将原版本来无法升星的生物的概率序列向左移动指定格数。例如概率为 40、20、10、5、3 时，偏移 2 格后，1 星概率从 40% 变为 10%。"
+        }
+      },
+      "2 - Creatures::Time until creatures in dungeons respawn in minutes (0 means disabled, 30 is one ingame day)": {
+        "name": "地牢生物重生时间",
+        "desc": {
+          "src": "Time until creatures in dungeons respawn in minutes (0 = disabled, 30 = one ingame day).",
+          "zh": "地牢中的生物在几分钟内重生的时间(0=禁用,30=1天游戏日)."
+        }
+      },
+      "2 - Creatures::Time until creatures in camps respawn in minutes (0 means disabled, 30 is one ingame day)": {
+        "name": "营地生物重生时间",
+        "desc": {
+          "src": "Time until creatures in camps respawn in minutes (0 = disabled, 30 = one ingame day).",
+          "zh": "营地中的生物在几分钟内重生的时间(0=禁用,30=1天游戏日)."
+        }
+      },
+      "2 - Creatures::Creature size increase per star (percentage)": {
+        "name": "生物体型",
+        "desc": {
+          "src": "Increases the size of creatures per star.",
+          "zh": "增加每星星的生物大小."
+        }
+      },
+      "2 - Creatures::Increase creature size even in dungeons (where they might get stuck)": {
+        "name": "洞穴中生物体型",
+        "desc": {
+          "src": "If creature size will be increased in dungeons as well, where they might get stuck if they get too big.",
+          "zh": "如果地牢中的生物体型也会增加,如果它们太大,它们可能会卡在那里."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Creatures::Base health for creatures (percentage)": {
+        "name": "生物基础血量",
+        "desc": {
+          "src": "Base health for creatures in percentage.",
+          "zh": "生物的基础生命值%."
+        }
+      },
+      "2 - Creatures::Health gained per star for creatures (percentage)": {
+        "name": "每星生物生命值增加",
+        "desc": {
+          "src": "Health gained per star for creatures in percentage.",
+          "zh": "生物每星星获得的生命值%."
+        }
+      },
+      "2 - Creatures::Base damage for creatures (percentage)": {
+        "name": "生物基础伤害",
+        "desc": {
+          "src": "Base damage for creatures in percentage.",
+          "zh": "生物的基础伤害%."
+        }
+      },
+      "2 - Creatures::Damage gained per star for creatures (percentage)": {
+        "name": "每星对生物伤害增加",
+        "desc": {
+          "src": "Damage gained per star for creatures in percentage.",
+          "zh": "生物每星星获得的伤害%."
+        }
+      },
+      "2 - Creatures::Base movement speed for creatures (percentage)": {
+        "name": "生物基础移动速度",
+        "desc": {
+          "src": "Base movement speed for creatures in percentage.",
+          "zh": "生物的基础移动速度%."
+        }
+      },
+      "2 - Creatures::Base attack speed for creatures (percentage)": {
+        "name": "生物基础攻击速度",
+        "desc": {
+          "src": "Base attack speed for creatures in percentage.",
+          "zh": "生物的基础攻击速度%."
+        }
+      },
+      "2 - Creatures::Apply logarithmic power scaling": {
+        "name": "对数强度缩放",
+        "desc": {
+          "src": "Applies a logarithmic factor to the damage and health scaling per star, which means that each star adds less damage and health than the previous one. Use 0 to disable this.",
+          "zh": "对每星增加的伤害和生命值应用对数缩放。星级越高，加成的边际收益越低。设为 0 时关闭。"
+        }
+      },
+      "2 - Creatures::World level required to enable creature sectors": {
+        "name": "地区生物激活世界级别",
+        "desc": {
+          "src": "Minimum world level for creature sectors to become active.",
+          "zh": "地区生物开始活跃的最低世界等级."
+        },
+        "value:Disabled": "禁用",
+        "value:None": "0 级",
+        "value:One": "1 级",
+        "value:Two": "2 级",
+        "value:Three": "3 级",
+        "value:Four": "4 级",
+        "value:Five": "5 级",
+        "value:Six": "6 级",
+        "value:Seven": "7 级",
+        "value:Eight": "8 级"
+      },
+      "2 - Creatures::Time until each creature sector is reset (0 is no reset)": {
+        "name": "重置地区生物时间(分)",
+        "desc": {
+          "src": "Time that needs to pass before a creature sectors bonus level is reset in minutes (0 = disabled, 30 = one ingame day).",
+          "zh": "在以分钟为单位重置地区生物奖励等级之前需要经过的时间(0=禁用,30=1个游戏日)."
+        }
+      },
+      "2 - Creatures::Kills required in a sector for each bonus level": {
+        "name": "生物等级提升条件",
+        "desc": {
+          "src": "Creature kills required in the same sector for creatures to gain bonus level.",
+          "zh": "该区域击杀多少生物等级提升."
+        }
+      },
+      "2 - Creatures::Sets the scope for creature sector level up announcements": {
+        "name": "地区生物等级提升通告范围",
+        "desc": {
+          "src": "Sets the scope for the creature sector level up announcements.",
+          "zh": "设置地区生物升级公告的范围."
+        },
+        "value:Local": "附近",
+        "value:Global": "全图",
+        "value:Off": "关闭"
+      },
+      "2 - Creatures::Duration of the map ping for creature sector level ups in seconds (0 is disabled)": {
+        "name": "地区生物等级提升发出信号(秒)",
+        "desc": {
+          "src": "Pings the map on creature sector level ups. Time is in seconds. 0 means disabled.",
+          "zh": "在地区生物等级提升时地图上发出信号.时间以秒为单位.0表示已禁用."
+        }
+      },
+      "2 - Creatures::Displays the current creature sector level on the minimap": {
+        "name": "显示地区生物等级",
+        "desc": {
+          "src": "Displays the current creature sector level on the minimap.",
+          "zh": "在小地图上显示当前的地区生物等级."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Loot::Loot system to be used": {
+        "name": "战利品模式",
+        "desc": {
+          "src": "Sets the loot system to be used.\nVanilla disables the loot system from this mod completely.\nLinear: Dropped items are multiplied with the creatures level.\nCalculate chance: A boar has a 50% chance to drop 2 meat, it will either drop 2 or none.\nCalculate amount: A boar has a 50% chance to drop 2 meat, it will always drop 1.\n",
+          "zh": "选择战利品系统。\n原版：关闭本 MOD 的掉落规则。\n线性：掉落数量乘以生物等级。\n计算概率：例如野猪有 50% 概率掉 2 块肉，就会掉 2 块或 0 块。\n计算数量：同一例子中，野猪固定掉 1 块肉。"
+        },
+        "value:Vanilla": "游戏原版",
+        "value:Linear": "线性",
+        "value:CalculateChance": "计算概率",
+        "value:Calculate chance": "计算概率",
+        "value:CalculateAmount": "计算数量",
+        "value:Calculate amount": "计算数量"
+      },
+      "3 - Loot::Chance for additional loot per star for creatures": {
+        "name": "每星额外掉落机率",
+        "desc": {
+          "src": "Chance for additional loot per star for creatures.",
+          "zh": "生物每星获得额外战利品的机率."
+        }
+      },
+      "3 - Loot::Chance for additional loot per star for bosses": {
+        "name": "BOSS每星额外掉落机率",
+        "desc": {
+          "src": "Chance for additional loot per star for bosses.",
+          "zh": "BOSS每星获得额外战利品的机会."
+        }
+      },
+      "3 - Loot::Multiplier for dropped creature items": {
+        "name": "所有生物掉落倍率",
+        "desc": {
+          "src": "Multiplies the items dropped by all creatures.",
+          "zh": "乘以所有生物掉落的物品."
+        }
+      },
+      "3 - Loot::Multiplier for dropped boss items": {
+        "name": "BOSS掉落倍率",
+        "desc": {
+          "src": "Multiplies the items dropped by all bosses.",
+          "zh": "乘以所有BOSS掉落的项目."
+        }
+      },
+      "3 - Loot::Creatures can drop multiple trophies": {
+        "name": "生物可掉落多个战利品头颅",
+        "desc": {
+          "src": "If creatures can drop multiple trophies.",
+          "zh": "允许生物一次掉落多个战利品头颅。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Loot::Bosses can drop multiple trophies": {
+        "name": "首领可掉落多个战利品头颅",
+        "desc": {
+          "src": "If bosses can drop multiple trophies.",
+          "zh": "允许首领一次掉落多个战利品头颅。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Loot::Limit boss drop range": {
+        "name": "限制首领掉落的玩家范围",
+        "desc": {
+          "src": "In vanilla, bosses drop one item for each logged in player. If you turn this on, bosses will drop one item for each player that actually helped kill the boss only.",
+          "zh": "开启后，只按实际参与击杀的玩家计算首领掉落。原版按所有在线玩家计算。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Loot::Drop multiplier for passive creatures (like Seagulls and Crows)": {
+        "name": "被动生物掉落倍率",
+        "desc": {
+          "src": "Multiplies the items dropped by all passive creatures like Crows and Seagulls.",
+          "zh": "乘以所有被动生物(如乌鸦和海鸥)掉落的物品."
+        }
+      },
+      "3 - Loot::Time until items in dungeons respawn in minutes (0 means disabled, 30 is one ingame day)": {
+        "name": "重置地牢物品时间",
+        "desc": {
+          "src": "Time until items in dungeons respawn in minutes (0 = disabled, 30 = one ingame day).",
+          "zh": "地下城中物品重置的时间(0=禁用，30=1天)."
+        }
+      },
+      "4 - Bosses::Bosses can spawn with special effects": {
+        "name": "BOSS特殊效果",
+        "desc": {
+          "src": "Bosses can spawn with special effects, making them a lot more difficult to kill.",
+          "zh": "BOSS可以产生特殊效果，使他们更难杀死."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Bosses::Use creature level chances for bosses": {
+        "name": "BOSS生物等级机率",
+        "desc": {
+          "src": "On means that the level up chances for creatures are used for bosses as well. Otherwise, the custom level chances for bosses will be used.",
+          "zh": "开启意味着生物的升级机会也会被BOSS使用.否则,将使用BOSS的自定义级别机会."
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Bosses::Star chances for bosses (percentages)": {
+        "name": "BOSS的自定义等级机率",
+        "desc": {
+          "src": "Level chances for bosses. Start with 1 star, from left to right, as many stars as you want. 0 star chance will be automatically calculated from the remainder.",
+          "zh": "BOSS的升级机会.从1颗星开始,从左到右,想要多少星星都可以.0星级的机会将自动从余数计算."
+        }
+      },
+      "4 - Bosses::Boss size increase per star (percentage)": {
+        "name": "BOSS体型增加",
+        "desc": {
+          "src": "Increases the size of bosses per star.",
+          "zh": "增加每星的BOSS体型."
+        }
+      },
+      "4 - Bosses::Health gained per star for bosses (percentage)": {
+        "name": "BOSS每星血量增长机率",
+        "desc": {
+          "src": "Health gained per star for bosses in percentage.",
+          "zh": "BOSS每星的血量增加%."
+        }
+      },
+      "4 - Bosses::Damage gained per star for bosses (percentage)": {
+        "name": "BOSS每星伤害增加",
+        "desc": {
+          "src": "Damage gained per star for bosses in percentage.",
+          "zh": "每星对BOSS造成的伤害%."
+        }
+      },
+      "5 - Age of world::World level 1 start (days)": {
+        "name": "世界达到 1 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 1.",
+          "zh": "世界经过这些天数后达到 1 级。"
+        }
+      },
+      "5 - Age of world::World level 2 start (days)": {
+        "name": "世界达到 2 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 2.",
+          "zh": "世界经过这些天数后达到 2 级。"
+        }
+      },
+      "5 - Age of world::World level 3 start (days)": {
+        "name": "世界达到 3 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 3.",
+          "zh": "世界经过这些天数后达到 3 级。"
+        }
+      },
+      "5 - Age of world::World level 4 start (days)": {
+        "name": "世界达到 4 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 4.",
+          "zh": "世界经过这些天数后达到 4 级。"
+        }
+      },
+      "5 - Age of world::World level 5 start (days)": {
+        "name": "世界达到 5 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 5.",
+          "zh": "世界经过这些天数后达到 5 级。"
+        }
+      },
+      "5 - Age of world::World level 6 start (days)": {
+        "name": "世界达到 6 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 6.",
+          "zh": "世界经过这些天数后达到 6 级。"
+        }
+      },
+      "5 - Age of world::World level 7 start (days)": {
+        "name": "世界达到 7 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 7.",
+          "zh": "世界经过这些天数后达到 7 级。"
+        }
+      },
+      "5 - Age of world::World level 8 start (days)": {
+        "name": "世界达到 8 级的天数",
+        "desc": {
+          "src": "Days needed to pass before your world gets to world level 8.",
+          "zh": "世界经过这些天数后达到 8 级。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 1 start": {
+        "name": "世界达到 1 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 1 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 1。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 2 start": {
+        "name": "世界达到 2 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 2 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 2。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 3 start": {
+        "name": "世界达到 3 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 3 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 3。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 4 start": {
+        "name": "世界达到 4 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 4 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 4。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 5 start": {
+        "name": "世界达到 5 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 5 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 5。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 6 start": {
+        "name": "世界达到 6 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 6 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 6。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 7 start": {
+        "name": "世界达到 7 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 7 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 7。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Distance from Spawn::Distance from spawn for level 8 start": {
+        "name": "世界达到 8 级的距离",
+        "desc": {
+          "src": "Distance from spawn for level 8 start. Radius for a default world is 10500.",
+          "zh": "离初始出生点达到此距离时，世界等级为 8。默认世界半径为 10500 米。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 0 (percent)": {
+        "name": "世界等级 0 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 0 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 0 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 1 (percent)": {
+        "name": "世界等级 1 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 1 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 1 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 2 (percent)": {
+        "name": "世界等级 2 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 2 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 2 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 3 (percent)": {
+        "name": "世界等级 3 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 3 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 3 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 4 (percent)": {
+        "name": "世界等级 4 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 4 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 4 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 5 (percent)": {
+        "name": "世界等级 5 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 5 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 5 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 6 (percent)": {
+        "name": "世界等级 6 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 6 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 6 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 7 (percent)": {
+        "name": "世界等级 7 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 7 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 7 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "5 - Custom level chances::Chances for stars at world level 8 (percent)": {
+        "name": "世界等级 8 的升星概率（%）",
+        "desc": {
+          "src": "Chances for stars at world level 8 in percent. As many stars as you want from left to right, comma separated. Start with 1 star. 0 star chance will be automatically calculated using the remainder. Example: 30, 5.5, 2.25, 5, 10, 10, 3",
+          "zh": "世界等级 8 时的各星级概率。用逗号分隔，按 1 星起从左至右填写。0 星概率用剩余概率自动计算。例如：30, 5.5, 2.25, 5, 10, 10, 3。"
+        }
+      },
+      "6 - Creature Affix chances::Chance for Aggressive effect to spawn (percentage)": {
+        "name": "激怒词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Aggressive effect creatures to spawn (percentage).",
+          "zh": "生物生成时带有激怒词缀的概率。"
+        }
+      },
+      "6 - Creature Affix chances::Chance for Curious effect to spawn (percentage)": {
+        "name": "好奇词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Curious effect creatures to spawn (percentage).",
+          "zh": "生物生成时带有好奇词缀的概率。"
+        }
+      },
+      "6 - Creature Affix chances::Chance for Quick effect to spawn (percentage)": {
+        "name": "敏捷词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Quick effect creatures to spawn (percentage).",
+          "zh": "生物生成时带有敏捷词缀的概率。"
+        }
+      },
+      "6 - Creature Affix chances::Chance for Regenerating effect to spawn (percentage)": {
+        "name": "重生词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Regenerating effect creatures to spawn (percentage).",
+          "zh": "生物生成时带有重生词缀的概率。"
+        }
+      },
+      "6 - Creature Affix chances::Chance for Splitting effect to spawn (percentage)": {
+        "name": "分裂词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Splitting effect creatures to spawn (percentage).",
+          "zh": "生物生成时带有分裂词缀的概率。"
+        }
+      },
+      "6 - Creature Affix chances::Chance for Armored effect to spawn (percentage)": {
+        "name": "强壮词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Armored effect creatures to spawn (percentage).",
+          "zh": "生物生成时带有强壮词缀的概率。"
+        }
+      },
+      "6 - Creature Infusion chances::Chance for Fire infusion to spawn (percentage)": {
+        "name": "火焰灌注的出现概率（%）",
+        "desc": {
+          "src": "Chance for Fire infusion creatures to spawn (percentage).",
+          "zh": "生物生成时带有火焰灌注的概率。"
+        }
+      },
+      "6 - Creature Infusion chances::Chance for Frost infusion to spawn (percentage)": {
+        "name": "冰霜灌注的出现概率（%）",
+        "desc": {
+          "src": "Chance for Frost infusion creatures to spawn (percentage).",
+          "zh": "生物生成时带有冰霜灌注的概率。"
+        }
+      },
+      "6 - Creature Infusion chances::Chance for Poison infusion to spawn (percentage)": {
+        "name": "毒素灌注的出现概率（%）",
+        "desc": {
+          "src": "Chance for Poison infusion creatures to spawn (percentage).",
+          "zh": "生物生成时带有毒素灌注的概率。"
+        }
+      },
+      "6 - Creature Infusion chances::Chance for Lightning infusion to spawn (percentage)": {
+        "name": "闪电灌注的出现概率（%）",
+        "desc": {
+          "src": "Chance for Lightning infusion creatures to spawn (percentage).",
+          "zh": "生物生成时带有闪电灌注的概率。"
+        }
+      },
+      "6 - Creature Infusion chances::Chance for Spirit infusion to spawn (percentage)": {
+        "name": "灵魂灌注的出现概率（%）",
+        "desc": {
+          "src": "Chance for Spirit infusion creatures to spawn (percentage).",
+          "zh": "生物生成时带有灵魂灌注的概率。"
+        }
+      },
+      "6 - Creature Infusion chances::Chance for Chaos infusion to spawn (percentage)": {
+        "name": "混沌灌注的出现概率（%）",
+        "desc": {
+          "src": "Chance for Chaos infusion creatures to spawn (percentage).",
+          "zh": "生物生成时带有混沌灌注的概率。"
+        }
+      },
+      "6 - Creature Infusion chances::Multiplier for infusion chances per star": {
+        "name": "各星级的元素灌注概率倍率",
+        "desc": {
+          "src": "Multiplier applied to base chances for infusions to spawn according to the number of stars of the creature. Chances for every amount of stars, from left to right, comma separated. Start with 0 stars. Defaults to 1.",
+          "zh": "按星级对基础灌注概率乘以对应倍率。用逗号分隔，从左到右对应 0 星起的各星级。未填写的星级使用倍率 1。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Reflective affix to spawn (percentage)": {
+        "name": "反伤首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Reflective affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有反伤词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Shielded affix to spawn (percentage)": {
+        "name": "免疫首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Shielded affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有免疫词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Mending affix to spawn (percentage)": {
+        "name": "治愈首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Mending affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有治愈词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Summoner affix to spawn (percentage)": {
+        "name": "召唤者首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Summoner affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有召唤者词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Elementalist affix to spawn (percentage)": {
+        "name": "元素使首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Elementalist affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有元素使词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Enraged affix to spawn (percentage)": {
+        "name": "激怒首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Enraged affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有激怒词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Twin affix to spawn (percentage)": {
+        "name": "孪生首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Twin affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有孪生词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Sturdy affix to spawn (percentage)": {
+        "name": "强韧首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Sturdy affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有强韧词缀的概率。"
+        }
+      },
+      "7 - Boss Affix chances::Chance for Godlike affix to spawn (percentage)": {
+        "name": "神佑首领词缀的出现概率（%）",
+        "desc": {
+          "src": "Chance for Godlike affix bosses to spawn (percentage).",
+          "zh": "首领生成时带有神佑词缀的概率。"
+        }
+      },
+      "8 - Boss Affix power::Reflective base damage": {
+        "name": "反伤词缀的基础伤害",
+        "desc": {
+          "src": "Base damage per hit for the Reflective boss affix.",
+          "zh": "带有反伤词缀的首领每次反伤造成的基础伤害。"
+        }
+      },
+      "8 - Boss Affix power::Shielded damage reduction (percentage)": {
+        "name": "护盾词缀的弹药伤害减免（%）",
+        "desc": {
+          "src": "Damage reduction for ammo in percent for the Shielded boss affix.",
+          "zh": "带有护盾词缀的首领受到箭矢等弹药攻击时的伤害减免百分比。"
+        }
+      },
+      "8 - Boss Affix power::Mending healing factor": {
+        "name": "治愈词缀的恢复倍率",
+        "desc": {
+          "src": "Multiplier for the Mending boss affix.",
+          "zh": "带有治愈词缀的首领的恢复倍率。"
+        }
+      },
+      "8 - Boss Affix power::Number of summons for Summoners": {
+        "name": "召唤者词缀的召唤次数",
+        "desc": {
+          "src": "The number of summoning events over the course of the fight for the Summoner boss affix.",
+          "zh": "带有召唤者词缀的首领在整场战斗中触发召唤的次数。"
+        }
+      },
+      "8 - Boss Affix power::Elementalist damage increase (percentage)": {
+        "name": "元素使词缀的伤害增幅（%）",
+        "desc": {
+          "src": "Elemental damage increase for Elementalist boss affix.",
+          "zh": "带有元素使词缀的首领造成的元素伤害增加百分比。"
+        }
+      },
+      "8 - Boss Affix power::Enraged damage increase (percentage)": {
+        "name": "激怒词缀的伤害增幅（%）",
+        "desc": {
+          "src": "Phyiscal damage increase for Enraged boss affix.",
+          "zh": "带有激怒词缀的首领造成的物理伤害增加百分比。"
+        }
+      },
+      "8 - Boss Affix power::Twin damage and health (percentage)": {
+        "name": "孪生词缀的伤害与生命值倍率（%）",
+        "desc": {
+          "src": "Health and damage for Twin boss affix.",
+          "zh": "带有孪生词缀的首领的伤害和生命值百分比。"
+        }
+      },
+      "8 - Boss Affix power::Sturdy damage taken reduction (percentage)": {
+        "name": "强韧词缀的伤害减免（%）",
+        "desc": {
+          "src": "Damage taken reduction for the Sturdy boss affix.",
+          "zh": "带有强韧词缀的首领受到的伤害降低百分比。"
+        }
+      }
+    }
+  },
+  "tokens": {
+    "cllc_native_Sturdy": "（强韧）",
+    "cllc_native_Godlike": "（神佑）",
+    "cllc_native_SummonerQueen": "召唤者{boss}召唤了 {number} 只邪蛛探索者前来助战。",
+    "cllc_native_SummonerFader": "召唤者{boss}召唤了 {number} 名焦炎弓手前来助战。",
+    "cllc_native_SummonerKing": "召唤者{boss}召唤了 {number} 名约顿女巫前来助战。",
+    "cllc_native_GodlikeEikthyr": "神佑的{boss}召唤了 {number} 个灰矮人前来助战。",
+    "cllc_native_GodlikeElder": "神佑的{boss}召唤了一名灰矮人暴徒前来助战。",
+    "cllc_native_GodlikeBonemass": "神佑的{boss}召唤了 {number} 个尸鬼精英前来助战。",
+    "cllc_native_GodlikeModer": "神佑的{boss}召唤了 {number} 条霜龙前来助战。",
+    "cllc_native_GodlikeYagluth": "神佑的{boss}召唤了一名丑地精狂战士前来助战。",
+    "cllc_native_GodlikeQueen": "神佑的{boss}召唤了 {number} 只邪蛛探索者前来助战。",
+    "cllc_native_GodlikeFader": "神佑的{boss}召唤了 {number} 名焦炎弓手前来助战。",
+    "cllc_native_GodlikeKing": "神佑的{boss}召唤了 {number} 名约顿女巫前来助战。"
+  }
+}

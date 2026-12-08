@@ -11,7 +11,7 @@ using UnityEngine.UI;
 
 namespace ValheimWorldTools;
 
-[BepInPlugin(PluginId, "Valheim World Tools", "1.2.2")]
+[BepInPlugin(PluginId, "Valheim World Tools", "1.2.3")]
 public sealed partial class BackupPlugin : BaseUnityPlugin
 {
     private enum SaveSourceFilter { All, Local, SteamCloud }
@@ -134,7 +134,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         UpdateAutomaticBackup();
 
         if (overlay != null && (worldToolsPanel
-            ? !CanMaintainWorld() || !Menu.IsActive()
+            ? !SessionBackup.CanBackup() || !Menu.IsActive()
             : menuList == null || !menuList.activeInHierarchy))
             ClosePanel();
 

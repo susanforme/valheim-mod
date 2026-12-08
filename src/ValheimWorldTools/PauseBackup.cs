@@ -10,6 +10,8 @@ namespace ValheimWorldTools;
 
 public sealed partial class BackupPlugin
 {
+    private const string PauseButtonLabel = "世界维护 · 快捷命令";
+
     private ConfigEntry<int> automaticBackupMinutes;
     private ZNet backupSession;
     private long backupWorldId;
@@ -19,37 +21,30 @@ public sealed partial class BackupPlugin
 
     private Menu pauseMenu;
     private Button pauseBackupButton;
-    private string pauseBackupResult;
-    private double pauseBackupResultUntil;
 
     private void InitializePauseBackup()
     {
-        if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
-            return;
-
         automaticBackupMinutes = Config.Bind("备份", "自动备份间隔（分钟）", 0,
             "默认关闭。填 60 表示游玩时每小时备份一次，最多保留 3 份自动备份。");
-        var addButton = new HarmonyMethod(typeof(BackupPlugin), nameof(AddPauseBackupButton)) { priority = Priority.Last };
-        foreach (string name in new[] { "Start", nameof(Menu.Show) })
-        {
-            var target = AccessTools.Method(typeof(Menu), name);
-            if (target != null)
-                harmony.Patch(target, postfix: addButton);
-        }
-        var updateNavigation = AccessTools.Method(typeof(Menu), "UpdateNavigation");
-        if (updateNavigation != null)
-            harmony.Patch(updateNavigation, postfix:
-                new HarmonyMethod(typeof(BackupPlugin), nameof(UpdatePauseNavigation)) { priority = Priority.Last });
+        harmony.Patch(AccessTools.Method(typeof(Menu), nameof(Menu.Show)), postfix:
+            new HarmonyMethod(typeof(BackupPlugin), nameof(AddPauseBackupButton)) { priority = Priority.Last });
+        harmony.Patch(AccessTools.Method(typeof(Menu), "UpdateNavigation"), postfix:
+            new HarmonyMethod(typeof(BackupPlugin), nameof(UpdatePauseNavigation))
+            {
+                priority = Priority.Last,
+                after = new[] { "_shudnal.ConfigurationManager" }
+            });
     }
 
     private static void AddPauseBackupButton(Menu __instance)
     {
         var plugin = instance;
-        var entries = __instance.menuEntriesParent ?? __instance.m_menuDialog?.Find("MenuEntries") as RectTransform;
+        var entries = __instance.m_menuDialog?.Find("MenuEntries") as RectTransform ?? __instance.menuEntriesParent;
         if (plugin == null || entries == null)
             return;
 
-        if (plugin.pauseMenu != __instance || plugin.pauseBackupButton == null)
+        if (plugin.pauseMenu != __instance || plugin.pauseBackupButton == null ||
+            plugin.pauseBackupButton.transform.parent != entries)
         {
             var template = entries.Find("Settings")?.GetComponent<Button>() ?? __instance.saveButton;
             if (template == null)
@@ -58,17 +53,16 @@ public sealed partial class BackupPlugin
             plugin.RemovePauseBackupButton();
             var button = Instantiate(template, entries, false);
             button.name = "ValheimWorldTools_PauseButton";
-            if (template.transform.parent == entries)
-                button.transform.SetSiblingIndex(template.transform.GetSiblingIndex() + 1);
+            var continueEntry = entries.Find("Continue");
+            if (continueEntry != null)
+                button.transform.SetSiblingIndex(continueEntry.GetSiblingIndex() + 1);
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             button.onClick = new Button.ButtonClickedEvent();
-            button.onClick.AddListener(() =>
-            {
-                if (CanMaintainWorld())
-                    plugin.OpenWorldTools();
-                else
-                    plugin.StartSessionBackup(false);
-            });
+            button.onClick.AddListener(plugin.OpenWorldTools);
+            if (button.GetComponentInChildren<TMP_Text>(true) is TMP_Text tmp)
+                tmp.text = PauseButtonLabel;
+            else if (button.GetComponentInChildren<Text>(true) is Text text)
+                text.text = PauseButtonLabel;
             plugin.pauseMenu = __instance;
             plugin.pauseBackupButton = button;
             button.gameObject.SetActive(true);
@@ -171,12 +165,6 @@ public sealed partial class BackupPlugin
             RefreshPauseBackupButton();
 
         double now = Time.realtimeSinceStartupAsDouble;
-        if (pauseBackupResult != null && now >= pauseBackupResultUntil)
-        {
-            pauseBackupResult = null;
-            RefreshPauseBackupButton();
-        }
-
         var net = ZNet.instance;
         if (net == null || Game.instance == null || Game.instance.IsShuttingDown() ||
             ZNet.GetConnectionStatus() != ZNet.ConnectionStatus.Connected || string.IsNullOrEmpty(net.GetWorldName()))
@@ -213,18 +201,17 @@ public sealed partial class BackupPlugin
             return;
 
         sessionBackupRunning = true;
-        pauseBackupResult = null;
         RefreshPauseBackupButton();
         if (worldToolsPanel)
         {
-            worldOperationStatus = "正在保存并备份当前世界与角色…";
+            worldOperationStatus = CanMaintainWorld()
+                ? "正在保存并备份当前世界与角色…"
+                : "正在保存并备份当前角色…";
             RefreshWorldTools();
         }
         StartCoroutine(SessionBackup.Run(automatic, (message, success) =>
         {
             sessionBackupRunning = false;
-            pauseBackupResult = success ? "备份完成" : "备份失败";
-            pauseBackupResultUntil = Time.realtimeSinceStartupAsDouble + 4d;
             RefreshPauseBackupButton();
             if (success)
                 Logger.LogInfo(message);
@@ -252,12 +239,5 @@ public sealed partial class BackupPlugin
         button.interactable = available;
         if (button.interactable)
             LinkPauseNavigation();
-
-        bool host = ZNet.instance != null && ZNet.instance.IsServer();
-        string label = sessionBackupRunning ? "正在备份…" : host ? "世界维护 · 快捷命令" : pauseBackupResult ?? "立即备份";
-        if (button.GetComponentInChildren<TMP_Text>(true) is TMP_Text tmp)
-            tmp.text = label;
-        else if (button.GetComponentInChildren<Text>(true) is Text text)
-            text.text = label;
     }
 }

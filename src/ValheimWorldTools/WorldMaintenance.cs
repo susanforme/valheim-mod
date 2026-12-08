@@ -78,7 +78,7 @@ public sealed partial class BackupPlugin
 
     private void OpenWorldTools()
     {
-        if (overlay != null || !CanMaintainWorld())
+        if (overlay != null || !SessionBackup.CanBackup())
             return;
 
         if (maintenanceWorld != ZNet.instance && !worldOperationRunning)
@@ -178,6 +178,8 @@ public sealed partial class BackupPlugin
 
     private string GetCommandUnavailable(string command)
     {
+        if (!CanMaintainWorld())
+            return "世界维护命令仅限房主。你可以备份自己的角色。";
         if (!Chainloader.PluginInfos.ContainsKey(WorldActions[worldAction].Plugin))
             return "当前整合包未加载对应 MOD。";
         if (worldAction != 3 && !Chainloader.PluginInfos.ContainsKey("upgrade_world"))

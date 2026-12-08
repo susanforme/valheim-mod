@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "MonsterLabZ",
+    "targetName": "MonsterLabZ",
+    "targetVersion": "3.0.15",
+    "displayName": "MonsterLabZ - 怪物实验室",
+    "md5": "cd457093995443c287daebad039c0aaf",
+    "size": 199273472
+  },
+  "objects": {
+    "config_section": {
+      "Rainbow Butterfly": "彩虹蝴蝶",
+      "Green Butterfly": "绿色蝴蝶",
+      "Silkworm Moth": "蚕蛾",
+      "Deep-Sea Serpent": "深海蛟龙",
+      "Flying Serpent": "飞天蛟龙",
+      "Fire Golem": "火焰石魔",
+      "Ghost": "幽灵战士",
+      "Fuling Dwarf": "矮小丑地精",
+      "Loot Fuling Dwarf": "丑地精掠夺者",
+      "Fuling Dwarf Shaman": "矮小丑地精萨满",
+      "Fuling Dwarf Lox Rider": "丑地精牦牛骑手",
+      "Kraken": "克拉肯",
+      "Ice Golem": "冰霜石魔",
+      "Kraken Blob": "克拉肯肉块",
+      "Deep-Sea Molluscan": "深海软体动物",
+      "Molluscan": "软体动物",
+      "Balder": "梦魇之龙",
+      "Burning Dead": "火焰骷髅",
+      "Charred Remains": "烧焦残骸",
+      "Frozen Bones": "冰冻骷髅",
+      "Skeleton": "骷髅",
+      "Rancid Remains": "腐臭遗骸",
+      "Frigga": "弗里格娜",
+      "Spiderling": "蜘蛛幼体",
+      "Jumping Spider": "跳跃蜘蛛",
+      "Tree Spider": "古树蜘蛛",
+      "Cave Spider": "洞穴蜘蛛",
+      "Spider Egg": "蜘蛛卵",
+      "Ash Huldra": "幻妖",
+      "Ash Huldra Queen": "幻妖女王",
+      "Surtling": "焰灵",
+      "Spawned Surtling": "召唤的焰灵",
+      "Surtr": "苏尔特",
+      "Svartalfar": "黑暗妖精",
+      "Wraith": "幽灵战士",
+      "Fuling Ship": "丑地精船",
+      "Draugr Ship": "尸鬼船",
+      "Obsidian Golem": "黑曜石魔",
+      "Lava Root": "熔岩树根",
+      "Burning Bone Pile": "燃烧的骨堆",
+      "Ash Hatchling": "灰烬幼龙",
+      "Drake": "幼龙",
+      "Common Jellyfish": "普通水母",
+      "ML_ShipWreck02": "沉船（样式 2）",
+      "ML_ShipWreck03": "沉船（样式 3）",
+      "Balder_Altar": "梦魇之龙祭坛",
+      "AshHuldraQueen_Altar": "幻妖女王祭坛",
+      "AshlandsCave_01": "灰烬之地洞穴（样式 1）",
+      "AshlandsCave_02": "灰烬之地洞穴（样式 2）",
+      "SpiderCave01": "蜘蛛巢穴",
+      "Mystical_Well0": "神秘之井"
+    },
+    "config": {
+      "Rainbow Butterfly::Can be tamed": {
+        "name": "可驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "设置此生物能否被驯服。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Rainbow Butterfly::Spawn": {
+        "name": "生成方式",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "设置此生物的生成方式。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "Rainbow Butterfly::Spawn time": {
+        "name": "生成时段",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "设置此生物的生成时段。"
+        },
+        "value:Day": "白天",
+        "value:Night": "夜间",
+        "value:Always": "全天"
+      },
+      "Rainbow Butterfly::Required global key": {
+        "name": "所需世界进度",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "设置此生物生成所需的全局世界进度。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "已击败邪骨恶灵",
+        "value:KilledElder": "已击败古树长老",
+        "value:KilledYagluth": "已击败亚格鲁斯",
+        "value:KilledModer": "已击败冰霜龙母",
+        "value:KilledEikthyr": "已击败赤血灵鹿",
+        "value:KilledTroll": "已击败巨魔",
+        "value:KilledSurtling": "已击败焰灵"
+      },
+      "Rainbow Butterfly::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "设置此生物可以生成的生物群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "极北深境",
+        "value:Ocean": "无尽之海"
+      },
+      "Rainbow Butterfly::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "设置此生物在生物群系中央或边缘生成。"
+        },
+        "value:Center": "中央",
+        "value:Edge": "边缘",
+        "value:Everywhere": "全区域"
+      },
+      "Rainbow Butterfly::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "设置此生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴天",
+        "value:MeadowsClearSkies": "草原晴天",
+        "value:LightRain": "小雨",
+        "value:Rain": "下雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "无雾雷暴",
+        "value:SwampRain": "沼泽雨",
+        "value:MistlandsDark": "迷雾之地暗夜",
+        "value:AshlandsAshrain": "灰烬之地灰雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴雪",
+        "value:BlackForestFog": "林山雾气",
+        "value:Fog": "雾天",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴雪",
+        "value:DeepNorthClear": "极北晴天",
+        "value:EikthyrsThunderstorm": "赤血灵鹿的雷暴",
+        "value:EldersHaze": "古树长老的雾霭",
+        "value:BonemassDownpour": "邪骨恶灵的暴雨",
+        "value:ModersVortex": "冰霜龙母的旋风",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯的魔法风暴",
+        "value:Crypt": "墓穴",
+        "value:SunkenCrypt": "沉没墓穴"
+      },
+      "Rainbow Butterfly::Can have stars": {
+        "name": "允许带星",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "设置此生物能否带星生成。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Rainbow Butterfly::Hunt player": {
+        "name": "生成后追猎玩家",
+        "desc": {
+          "src": "Makes the creature immediately hunt down the player after it spawns.",
+          "zh": "启用后，此生物生成时会立即追猎玩家。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Rainbow Butterfly::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "设置此生物只能在森林内、只能在森林外，或在两处都能生成。"
+        },
+        "value:Yes": "仅森林内",
+        "value:No": "仅森林外",
+        "value:Both": "森林内外均可"
+      },
+      "Rainbow Butterfly::Drops": {
+        "name": "掉落方式",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "设置此生物的掉落方式。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      }
+    }
+  },
+  "strings": {
+    "Can be tamed": {
+      "src": "Can be tamed",
+      "zh": "可驯服"
+    },
+    "Food items": {
+      "src": "Food items",
+      "zh": "驯服用食物"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成方式"
+    },
+    "Spawn time": {
+      "src": "Spawn time",
+      "zh": "生成时段"
+    },
+    "Required altitude": {
+      "src": "Required altitude",
+      "zh": "所需海拔"
+    },
+    "Required ocean depth": {
+      "src": "Required ocean depth",
+      "zh": "所需海深"
+    },
+    "Required global key": {
+      "src": "Required global key",
+      "zh": "所需世界进度"
+    },
+    "Group size": {
+      "src": "Group size",
+      "zh": "群体数量"
+    },
+    "Biome": {
+      "src": "Biome",
+      "zh": "生物群系"
+    },
+    "Spawn area": {
+      "src": "Spawn area",
+      "zh": "生成区域"
+    },
+    "Required weather": {
+      "src": "Required weather",
+      "zh": "所需天气"
+    },
+    "Spawn altitude": {
+      "src": "Spawn altitude",
+      "zh": "生成高度偏移"
+    },
+    "Can have stars": {
+      "src": "Can have stars",
+      "zh": "允许带星"
+    },
+    "Hunt player": {
+      "src": "Hunt player",
+      "zh": "生成后追猎玩家"
+    },
+    "Maximum spawn interval": {
+      "src": "Maximum spawn interval",
+      "zh": "最大生成间隔"
+    },
+    "Spawn chance": {
+      "src": "Spawn chance",
+      "zh": "生成概率"
+    },
+    "Forest condition": {
+      "src": "Forest condition",
+      "zh": "森林条件"
+    },
+    "Maximum creature count": {
+      "src": "Maximum creature count",
+      "zh": "附近生物数量上限"
+    },
+    "Drops": {
+      "src": "Drops",
+      "zh": "掉落方式"
+    },
+    "Drop config": {
+      "src": "Drop config",
+      "zh": "掉落配置"
+    },
+    "Decides, if the creature can be tamed.": {
+      "src": "Decides, if the creature can be tamed.",
+      "zh": "设置此生物能否被驯服。"
+    },
+    "The items the creature consumes to get tame.": {
+      "src": "The items the creature consumes to get tame.",
+      "zh": "用于驯服此生物的食物。"
+    },
+    "Configures the spawn for the creature.": {
+      "src": "Configures the spawn for the creature.",
+      "zh": "设置此生物的生成方式。"
+    },
+    "Configures the time of day for the creature to spawn.": {
+      "src": "Configures the time of day for the creature to spawn.",
+      "zh": "设置此生物的生成时段。"
+    },
+    "Configures the altitude required for the creature to spawn.": {
+      "src": "Configures the altitude required for the creature to spawn.",
+      "zh": "设置此生物生成所需的海拔范围。"
+    },
+    "Configures the ocean depth required for the creature to spawn.": {
+      "src": "Configures the ocean depth required for the creature to spawn.",
+      "zh": "设置此生物生成所需的海水深度。"
+    },
+    "Configures the global key required for the creature to spawn.": {
+      "src": "Configures the global key required for the creature to spawn.",
+      "zh": "设置此生物生成所需的全局世界进度。"
+    },
+    "Configures the size of the groups in which the creature spawns.": {
+      "src": "Configures the size of the groups in which the creature spawns.",
+      "zh": "设置此生物每组生成的数量范围。"
+    },
+    "Configures the biome required for the creature to spawn.": {
+      "src": "Configures the biome required for the creature to spawn.",
+      "zh": "设置此生物可以生成的生物群系。"
+    },
+    "Configures if the creature spawns more towards the center or the edge of the biome.": {
+      "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+      "zh": "设置此生物在生物群系中央或边缘生成。"
+    },
+    "Configures the weather required for the creature to spawn.": {
+      "src": "Configures the weather required for the creature to spawn.",
+      "zh": "设置此生物生成所需的天气。"
+    },
+    "Configures the height from the ground in which the creature will spawn.": {
+      "src": "Configures the height from the ground in which the creature will spawn.",
+      "zh": "设置生物生成位置相对地面的高度。"
+    },
+    "If the creature can have stars.": {
+      "src": "If the creature can have stars.",
+      "zh": "设置此生物能否带星生成。"
+    },
+    "Makes the creature immediately hunt down the player after it spawns.": {
+      "src": "Makes the creature immediately hunt down the player after it spawns.",
+      "zh": "启用后，此生物生成时会立即追猎玩家。"
+    },
+    "Configures the timespan that Valheim has to make the creature spawn.": {
+      "src": "Configures the timespan that Valheim has to make the creature spawn.",
+      "zh": "设置游戏用于尝试生成此生物的时间间隔。"
+    },
+    "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.": {
+      "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+      "zh": "设置游戏每次检查时成功生成此生物的概率。"
+    },
+    "If the creature can spawn in forests or cannot spawn in forests. Or both.": {
+      "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+      "zh": "设置此生物只能在森林内、只能在森林外，或在两处都能生成。"
+    },
+    "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.": {
+      "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+      "zh": "玩家附近达到此数量后，游戏停止生成此生物。建议设为不低于群体数量上限。"
+    },
+    "Configures the drops for the creature.": {
+      "src": "Configures the drops for the creature.",
+      "zh": "设置此生物的掉落方式。"
+    },
+    "Chance: ": {
+      "src": "Chance: ",
+      "zh": "概率：",
+      "faces": [
+        "api:GUILayout.Label"
+      ]
+    },
+    "% Amount: ": {
+      "src": "% Amount: ",
+      "zh": "% 数量：",
+      "faces": [
+        "api:GUILayout.Label"
+      ]
+    }
+  }
+}

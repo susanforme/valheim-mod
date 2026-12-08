@@ -11,7 +11,8 @@ param(
     [switch]$OverwriteConfigs,
     [switch]$ReportProgress,
     [string]$GameDirectory,
-    [string]$WorkDirectory
+    [string]$WorkDirectory,
+    [string]$SetupFile
 )
 
 $ErrorActionPreference = 'Stop'
@@ -24,6 +25,7 @@ $configPathPattern = '^BepInEx/config/'
 $versionPattern = '[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?'
 $packagePattern = '[A-Za-z0-9_]+-[A-Za-z0-9_]+'
 $utf8 = New-Object Text.UTF8Encoding($true)
+$setupPayloadMarker = [Text.Encoding]::ASCII.GetBytes('ValheimPayloadV1')
 
 function Get-SafePath([string]$Root, [string]$Relative) {
     $path = $Root
@@ -53,6 +55,20 @@ function Get-TreeFiles([string]$Directory) {
 function Copy-PackFile([string]$From, [string]$To) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($To))
     [IO.File]::Copy($From, $To, $true)
+}
+
+function Add-SetupPayload([string]$Setup, [string]$Payload) {
+    # The footer stores the ZIP length and marker so the worker can read it from the original setup EXE.
+    $stream = [IO.File]::Open($Setup, 'Append', 'Write')
+    try {
+        $archive = [IO.File]::OpenRead($Payload)
+        try {
+            $archive.CopyTo($stream)
+            $length = [BitConverter]::GetBytes($archive.Length)
+            $stream.Write($length, 0, $length.Length)
+            $stream.Write($setupPayloadMarker, 0, $setupPayloadMarker.Length)
+        } finally { $archive.Dispose() }
+    } finally { $stream.Dispose() }
 }
 
 function Copy-MissingConfig([string]$From, [string]$To) {
@@ -614,20 +630,11 @@ function Build-Modpack {
                 Invoke-WebRequest 'https://raw.githubusercontent.com/jrsoftware/issrc/fa7ef7b755340281c0052f780239d94d4d26438b/Files/Languages/ChineseSimplified.isl' -OutFile $language
             }
             [IO.File]::WriteAllText((Join-Path $stage 'manage.ps1'), [IO.File]::ReadAllText($PSCommandPath), $utf8)
-            # Give the installer's single-threaded temporary extraction regular points to process window messages.
-            $partCount = 0
-            $buffer = [byte[]]::new(16MB)
-            $archive = [IO.File]::OpenRead($payloadZip)
-            try {
-                while (($read = $archive.Read($buffer, 0, $buffer.Length)) -gt 0) {
-                    $partCount++
-                    $part = [IO.File]::Create((Join-Path $stage "payload-$partCount.part"))
-                    try { $part.Write($buffer, 0, $read) } finally { $part.Dispose() }
-                }
-            } finally { $archive.Dispose() }
-            & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" "/DPayloadBytes=$([long]$size)" "/DPayloadParts=$partCount" (Join-Path $repo 'installer.iss')
+            & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" "/DPayloadBytes=$([long]$size)" (Join-Path $repo 'installer.iss')
             if ($LASTEXITCODE -ne 0) { throw "Inno Setup exited with code $LASTEXITCODE." }
-            Copy-PackFile (Join-Path $stage 'Valheim-Modpack-Setup.exe') (Join-Path $output 'Valheim-Modpack-Setup.exe')
+            $setup = Join-Path $stage 'Valheim-Modpack-Setup.exe'
+            Add-SetupPayload $setup $payloadZip
+            Copy-PackFile $setup (Join-Path $output 'Valheim-Modpack-Setup.exe')
             Copy-PackFile $payloadZip (Join-Path $output 'Valheim-Modpack-Manual.zip')
         }
         Copy-PackFile $manifestPath (Join-Path $output 'manifest.json')
@@ -726,6 +733,45 @@ function Write-InstallProgress([string]$Stage, [int]$Percent = -1, [string]$Deta
     catch [IO.IOException] { } # Progress output must not interrupt a backup or transaction.
 }
 
+function Read-SetupPayload([string]$Setup, [string]$Archive, [string]$Work) {
+    Write-InstallProgress 'read' 0
+    $source = [IO.File]::OpenRead($Setup)
+    try {
+        $footerSize = 8 + $setupPayloadMarker.Length
+        if ($source.Length -le $footerSize) { throw '安装程序缺少整合包数据。' }
+        $source.Position = $source.Length - $footerSize
+        $reader = [IO.BinaryReader]::new($source, [Text.Encoding]::ASCII, $true)
+        try {
+            $length = $reader.ReadInt64()
+            $marker = $reader.ReadBytes($setupPayloadMarker.Length)
+        } finally { $reader.Dispose() }
+        $end = $source.Length - $footerSize
+        if ($length -le 0 -or $length -ge $end -or
+            [Text.Encoding]::ASCII.GetString($marker) -cne [Text.Encoding]::ASCII.GetString($setupPayloadMarker)) {
+            throw '安装程序的整合包数据无效，请重新下载安装程序。'
+        }
+        Assert-Space $Work ($length + 16MB)
+        $source.Position = $end - $length
+        $destination = [IO.File]::Create($Archive)
+        try {
+            $buffer = [byte[]]::new(1MB)
+            $reported = 0
+            $remaining = $length
+            while ($remaining -gt 0) {
+                $read = $source.Read($buffer, 0, [int][Math]::Min($buffer.Length, $remaining))
+                if ($read -eq 0) { throw '读取整合包时文件提前结束。' }
+                $destination.Write($buffer, 0, $read)
+                $remaining -= $read
+                $percent = [int][Math]::Floor(10 * ($length - $remaining) / $length)
+                if ($percent -gt $reported) {
+                    Write-InstallProgress 'read' $percent
+                    $reported = $percent
+                }
+            }
+        } finally { $destination.Dispose() }
+    } finally { $source.Dispose() }
+}
+
 function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Data) {
     if (!$Uninstall -and ![IO.File]::Exists((Join-Path $Game 'valheim.exe'))) {
         throw '请选择包含 valheim.exe 的游戏目录。'
@@ -756,9 +802,10 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     $manifest = $null
     [long]$size = 0
     if (!$Uninstall) {
-        Write-InstallProgress 'extract'
         $payload = Join-Path $Work 'payload'
         $archive = Join-Path $Work 'valheim-payload.zip'
+        if ($SetupFile) { Read-SetupPayload $SetupFile $archive $Work }
+        Write-InstallProgress 'extract'
         $zip = [IO.Compression.ZipFile]::OpenRead($archive)
         try {
             $unpackedSize = ($zip.Entries | Measure-Object -Property Length -Sum).Sum

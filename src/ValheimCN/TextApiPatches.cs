@@ -131,7 +131,12 @@ internal static class TextApiPatches
 				string text = __args[i] as string;
 				if (!string.IsNullOrEmpty(text))
 				{
-					string text2 = LocEngine.SanitizeOutput(text, LocEngine.TranslateViaFaceTracked(text, host, face, out var source));
+					string display = text;
+					if (face == "api:MessageHud.ShowMessage" && LocEngine.ShouldTranslate() &&
+						Localization.instance is { } localization)
+						display = SkillHudText.Translate(text, localization.Localize);
+
+					string text2 = LocEngine.SanitizeOutput(display, LocEngine.TranslateViaFaceTracked(display, host, face, out var source));
 					if (source == "miss" || source == "fallback")
 					{
 						StringCapturer.Record(text, host, source);

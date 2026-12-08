@@ -36,69 +36,19 @@ Name: overwriteconfigs; Description: "备份后，用整合包配置覆盖已有
 [Files]
 Source: "{#StageDir}\manage.ps1"; Flags: dontcopy
 Source: "{#StageDir}\manage.ps1"; DestDir: "{app}\.valheim-modpack"; Flags: ignoreversion
-Source: "{#StageDir}\payload-*.part"; Flags: dontcopy nocompression
 Source: "{#StageDir}\manifest.json"; Flags: dontcopy
 
 [Code]
 var
   Deployed, Completed, InstallingPack, WindowReenabled: Boolean;
-  ReadPage: TOutputProgressWizardPage;
 
 function EnableWindow(Window: HWND; Enable: LongBool): LongBool;
   external 'EnableWindow@user32.dll stdcall';
-
-procedure InitializeWizard;
-begin
-  ReadPage := CreateOutputProgressPage('正在读取整合包', '正在将安装文件读取到临时目录。');
-end;
 
 procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
 begin
   if InstallingPack then
     Cancel := False;
-end;
-
-procedure ReadPayload;
-var
-  I: Integer;
-  Work, Name: String;
-  Buffer: AnsiString;
-  Payload, Part: TFileStream;
-begin
-  Work := ExpandConstant('{tmp}\');
-  if not WizardSilent then begin
-    ReadPage.SetText('正在读取整合包…', '');
-    ReadPage.SetProgress(0, {#PayloadParts});
-    ReadPage.Show;
-  end;
-  try
-    Payload := TFileStream.Create(Work + 'valheim-payload.zip', fmCreate);
-    try
-      for I := 1 to {#PayloadParts} do begin
-        Name := 'payload-' + IntToStr(I) + '.part';
-        ExtractTemporaryFile(Name);
-        Part := TFileStream.Create(Work + Name, fmOpenRead);
-        try
-          SetLength(Buffer, Part.Size);
-          Part.ReadBuffer(Buffer, Length(Buffer));
-          Payload.WriteBuffer(Buffer, Length(Buffer));
-        finally
-          Part.Free;
-        end;
-        DeleteFile(Work + Name);
-        if not WizardSilent then begin
-          ReadPage.SetText('正在读取整合包…',
-            IntToStr(I) + ' / ' + IntToStr({#PayloadParts}) + ' 段');
-          ReadPage.SetProgress(I, {#PayloadParts});
-        end;
-      end;
-    finally
-      Payload.Free;
-    end;
-  finally
-    if not WizardSilent then
-      ReadPage.Hide;
-  end;
 end;
 
 procedure InstallProgress(const S: String; const Error, FirstLine: Boolean);
@@ -119,7 +69,8 @@ begin
   Parts := StringSplit(S, ['|'], stAll);
   if GetArrayLength(Parts) <> 4 then
     Exit;
-  if Parts[1] = 'extract' then Caption := '正在解压安装文件…'
+  if Parts[1] = 'read' then Caption := '正在读取整合包…'
+  else if Parts[1] = 'extract' then Caption := '正在解压安装文件…'
   else if Parts[1] = 'verify' then Caption := '正在校验安装文件…'
   else if Parts[1] = 'scan' then Caption := '正在检查现有存档和 MOD…'
   else if Parts[1] = 'backup' then Caption := '正在备份存档和 MOD'
@@ -149,9 +100,11 @@ begin
     '" -Mode ' + Mode + ' -WorkDirectory "' + Work + '"';
   if GameDir <> '' then
     Args := Args + ' -GameDirectory "' + RemoveBackslashUnlessRoot(GameDir) + '"';
-  if Mode = 'Install' then
+  if Mode = 'Install' then begin
+    Args := Args + ' -SetupFile "' + ExpandConstant('{srcexe}') + '"';
     if WizardIsTaskSelected('overwriteconfigs') then
       Args := Args + ' -OverwriteConfigs';
+  end;
   ExitCode := -1;
   if (Mode = 'Install') and not WizardSilent then
     Result := ExecAndLogOutput(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
@@ -216,10 +169,9 @@ begin
       if not FileExists(ExpandConstant('{tmp}\manage.ps1')) then
         ExtractTemporaryFile('manage.ps1');
       ExtractTemporaryFile('manifest.json');
-      ReadPayload;
       if not WizardSilent then begin
         WizardForm.CancelButton.Enabled := False;
-        WizardForm.StatusLabel.Caption := '正在准备安装…';
+        WizardForm.StatusLabel.Caption := '正在读取整合包…';
         WizardForm.ProgressGauge.Max := 100;
         WizardForm.ProgressGauge.Style := npbstMarquee;
         WizardForm.Refresh;
