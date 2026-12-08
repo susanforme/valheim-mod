@@ -8,6 +8,8 @@
 
 构建通过安装和卸载验证后，会按版本自动创建 **Releases**，例如 `v1.0.1`，并附上 `Valheim-Modpack-Setup.exe` 和 `manifest.json`。可直接在 Workflow 的 `version` 填新版本，省去为每次发布修改仓库文件的步骤。留空时使用输入 JSON 的版本或仓库的 `version.json`。
 
+同一版本已有发布时，新构建使用 `v1.0.1+<清单哈希>` 标签。清单相同且附件齐全时，工作流复用现有发布。
+
 ## 目录结构和 MOD 清单
 
 ```text
