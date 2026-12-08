@@ -1,0 +1,464 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondBattleFlow",
+    "targetName": "BalrondBattleFlow",
+    "targetVersion": "0.1.2",
+    "displayName": "BattleFlow - 战斗节奏",
+    "md5": "e594e4d5f9d05441c14aff8e08779e64",
+    "size": 100864
+  },
+  "objects": {
+    "config": {}
+  },
+  "strings": {
+    "__Balrond Trinket Scaling__": {
+      "src": "__Balrond Trinket Scaling__",
+      "zh": "__Balrond Trinket Scaling__",
+      "seg": "names"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Adrenaline surge (1H Sword): +10% damage, -20% attack stamina": {
+      "src": "Adrenaline surge (1H Sword): +10% damage, -20% attack stamina",
+      "zh": "肾上腺素激增（单手剑）：伤害 +10%，攻击耐力 -20%",
+      "seg": "tips"
+    },
+    "Adrenaline surge (1H Axe): +10% damage, +30% stagger": {
+      "src": "Adrenaline surge (1H Axe): +10% damage, +30% stagger",
+      "zh": "肾上腺素激增（单手斧）：伤害 +10%，踉跄 +30%",
+      "seg": "tips"
+    },
+    "Adrenaline surge (Mace): +20% stagger, -20% block stamina": {
+      "src": "Adrenaline surge (Mace): +20% stagger, -20% block stamina",
+      "zh": "肾上腺素激增（钉锤）：踉跄 +20%，格挡耐力 -20%",
+      "seg": "tips"
+    },
+    "Adrenaline surge (Knife): +15% move speed, +15% damage": {
+      "src": "Adrenaline surge (Knife): +15% move speed, +15% damage",
+      "zh": "肾上腺素激增（匕首）：移速 +15%，伤害 +15%",
+      "seg": "tips"
+    },
+    "Adrenaline surge (Spear): +15% move speed, -15% attack stamina": {
+      "src": "Adrenaline surge (Spear): +15% move speed, -15% attack stamina",
+      "zh": "肾上腺素激增（长矛）：移速 +15%，攻击耐力 -15%",
+      "seg": "tips"
+    },
+    "Adrenaline surge (Atgeir): +15% damage, +15% parry bonus": {
+      "src": "Adrenaline surge (Atgeir): +15% damage, +15% parry bonus",
+      "zh": "肾上腺素激增（戟）：伤害 +15%，招架奖励 +15%",
+      "seg": "tips"
+    },
+    "Bow": {
+      "src": "Bow",
+      "zh": "弓",
+      "seg": "tips"
+    },
+    "Adrenaline surge (Bow): -15% draw stamina, +15% move speed": {
+      "src": "Adrenaline surge (Bow): -15% draw stamina, +15% move speed",
+      "zh": "肾上腺素激增（弓）：拉弓耐力 -15%，移速 +15%",
+      "seg": "tips"
+    },
+    "Adrenaline surge (Crossbow): +5% damage, +25% stagger": {
+      "src": "Adrenaline surge (Crossbow): +5% damage, +25% stagger",
+      "zh": "肾上腺素激增（弩）：伤害 +5%，踉跄 +25%",
+      "seg": "tips"
+    },
+    "Adrenaline surge (Staff): +15% damage, +15% stamina regen": {
+      "src": "Adrenaline surge (Staff): +15% damage, +15% stamina regen",
+      "zh": "肾上腺素激增（法杖）：伤害 +15%，耐力回复 +15%",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Health regen": {
+      "src": "Health regen",
+      "zh": "生命值恢复",
+      "seg": "tips"
+    },
+    "Stamina regen": {
+      "src": "Stamina regen",
+      "zh": "耐力值恢复",
+      "seg": "tips"
+    },
+    "Eitr regen": {
+      "src": "Eitr regen",
+      "zh": "埃达之能恢复",
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "seg": "tips"
+    },
+    "Movement speed": {
+      "src": "Movement speed",
+      "zh": "移动速度",
+      "seg": "tips"
+    },
+    "Swim speed": {
+      "src": "Swim speed",
+      "zh": "游泳速度",
+      "seg": "tips"
+    },
+    "Run stamina drain": {
+      "src": "Run stamina drain",
+      "zh": "奔跑耐力消耗",
+      "seg": "tips"
+    },
+    "Jump stamina use": {
+      "src": "Jump stamina use",
+      "zh": "跳跃耐力消耗",
+      "seg": "tips"
+    },
+    "Attack stamina use": {
+      "src": "Attack stamina use",
+      "zh": "攻击耐力消耗",
+      "seg": "tips"
+    },
+    "Block stamina use": {
+      "src": "Block stamina use",
+      "zh": "格挡耐力消耗",
+      "seg": "tips"
+    },
+    "Dodge stamina use": {
+      "src": "Dodge stamina use",
+      "zh": "闪避耐力消耗",
+      "seg": "tips"
+    },
+    "Swim stamina use": {
+      "src": "Swim stamina use",
+      "zh": "游泳耐力消耗",
+      "seg": "tips"
+    },
+    "Home item stamina use": {
+      "src": "Home item stamina use",
+      "zh": "家园道具耐力消耗",
+      "seg": "tips"
+    },
+    "Sneak stamina use": {
+      "src": "Sneak stamina use",
+      "zh": "潜行耐力消耗",
+      "seg": "tips"
+    },
+    "Timed block bonus": {
+      "src": "Timed block bonus",
+      "zh": "精准格挡奖励",
+      "seg": "tips"
+    },
+    "Adrenaline gain": {
+      "src": "Adrenaline gain",
+      "zh": "血怒获取",
+      "seg": "tips"
+    },
+    "Stagger": {
+      "src": "Stagger",
+      "zh": "踉跄",
+      "seg": "tips"
+    },
+    "Carry weight": {
+      "src": "Carry weight",
+      "zh": "负重",
+      "seg": "tips"
+    },
+    "Fall damage": {
+      "src": "Fall damage",
+      "zh": "坠落伤害",
+      "seg": "tips"
+    },
+    "Noise": {
+      "src": "Noise",
+      "zh": "噪音",
+      "seg": "tips"
+    },
+    "Stealth": {
+      "src": "Stealth",
+      "zh": "潜行",
+      "seg": "tips"
+    },
+    "Blunt damage": {
+      "src": "Blunt damage",
+      "zh": "锤击伤害",
+      "seg": "tips"
+    },
+    "Slash damage": {
+      "src": "Slash damage",
+      "zh": "劈砍伤害",
+      "seg": "tips"
+    },
+    "Pierce damage": {
+      "src": "Pierce damage",
+      "zh": "戳刺伤害",
+      "seg": "tips"
+    },
+    "Chop damage": {
+      "src": "Chop damage",
+      "zh": "砍劈伤害",
+      "seg": "tips"
+    },
+    "Pickaxe damage": {
+      "src": "Pickaxe damage",
+      "zh": "镐伤害",
+      "seg": "tips"
+    },
+    "Fire damage": {
+      "src": "Fire damage",
+      "zh": "火焰伤害",
+      "seg": "tips"
+    },
+    "Frost damage": {
+      "src": "Frost damage",
+      "zh": "冰霜伤害",
+      "seg": "tips"
+    },
+    "Lightning damage": {
+      "src": "Lightning damage",
+      "zh": "闪电伤害",
+      "seg": "tips"
+    },
+    "Poison damage": {
+      "src": "Poison damage",
+      "zh": "蛊毒伤害",
+      "seg": "tips"
+    },
+    "Spirit damage": {
+      "src": "Spirit damage",
+      "zh": "精神伤害",
+      "seg": "tips"
+    },
+    "Skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "未初始化的 JsonData",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    },
+    "Not all minor adrenaline effects were registered": {
+      "src": "Not all minor adrenaline effects were registered",
+      "zh": "并非所有次级肾上腺素效果都已注册",
+      "from": "legacy"
+    },
+    "Surge/Overcharge effects were not fully registered": {
+      "src": "Surge/Overcharge effects were not fully registered",
+      "zh": "激增/超载效果未完全注册",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "tag_battleflow_stat_health_regen": {
+      "src": "Health regen",
+      "zh": "生命值恢复"
+    },
+    "tag_battleflow_stat_stamina_regen": {
+      "src": "Stamina regen",
+      "zh": "耐力值恢复"
+    },
+    "tag_battleflow_stat_eitr_regen": {
+      "src": "Eitr regen",
+      "zh": "埃达之能恢复"
+    },
+    "tag_battleflow_stat_armor": {
+      "src": "Armor",
+      "zh": "护甲"
+    },
+    "tag_battleflow_stat_movement_speed": {
+      "src": "Movement speed",
+      "zh": "移动速度"
+    },
+    "tag_battleflow_stat_swim_speed": {
+      "src": "Swim speed",
+      "zh": "游泳速度"
+    },
+    "tag_battleflow_stat_run_stamina_drain": {
+      "src": "Run stamina drain",
+      "zh": "奔跑耐力消耗"
+    },
+    "tag_battleflow_stat_jump_stamina_use": {
+      "src": "Jump stamina use",
+      "zh": "跳跃耐力消耗"
+    },
+    "tag_battleflow_stat_attack_stamina_use": {
+      "src": "Attack stamina use",
+      "zh": "攻击耐力消耗"
+    },
+    "tag_battleflow_stat_block_stamina_use": {
+      "src": "Block stamina use",
+      "zh": "格挡耐力消耗"
+    },
+    "tag_battleflow_stat_dodge_stamina_use": {
+      "src": "Dodge stamina use",
+      "zh": "闪避耐力消耗"
+    },
+    "tag_battleflow_stat_swim_stamina_use": {
+      "src": "Swim stamina use",
+      "zh": "游泳耐力消耗"
+    },
+    "tag_battleflow_stat_home_item_stamina_use": {
+      "src": "Home item stamina use",
+      "zh": "家园物品耐力消耗"
+    },
+    "tag_battleflow_stat_sneak_stamina_use": {
+      "src": "Sneak stamina use",
+      "zh": "潜行耐力消耗"
+    },
+    "tag_battleflow_stat_timed_block_bonus": {
+      "src": "Timed block bonus",
+      "zh": "精准格挡奖励"
+    },
+    "tag_battleflow_stat_adrenaline_gain": {
+      "src": "Adrenaline gain",
+      "zh": "肾上腺素获取"
+    },
+    "tag_battleflow_stat_stagger": {
+      "src": "Stagger",
+      "zh": "踉跄"
+    },
+    "tag_battleflow_stat_carry_weight": {
+      "src": "Carry weight",
+      "zh": "负重"
+    },
+    "tag_battleflow_stat_fall_damage": {
+      "src": "Fall damage",
+      "zh": "坠落伤害"
+    },
+    "tag_battleflow_stat_noise": {
+      "src": "Noise",
+      "zh": "噪声"
+    },
+    "tag_battleflow_stat_stealth": {
+      "src": "Stealth",
+      "zh": "潜行"
+    },
+    "tag_battleflow_stat_blunt_damage": {
+      "src": "Blunt damage",
+      "zh": "锤击伤害"
+    },
+    "tag_battleflow_stat_slash_damage": {
+      "src": "Slash damage",
+      "zh": "劈砍伤害"
+    },
+    "tag_battleflow_stat_pierce_damage": {
+      "src": "Pierce damage",
+      "zh": "戳刺伤害"
+    },
+    "tag_battleflow_stat_chop_damage": {
+      "src": "Chop damage",
+      "zh": "劈砍伤害"
+    },
+    "tag_battleflow_stat_pickaxe_damage": {
+      "src": "Pickaxe damage",
+      "zh": "镐伤害"
+    },
+    "tag_battleflow_stat_fire_damage": {
+      "src": "Fire damage",
+      "zh": "火焰伤害"
+    },
+    "tag_battleflow_stat_frost_damage": {
+      "src": "Frost damage",
+      "zh": "冰霜伤害"
+    },
+    "tag_battleflow_stat_lightning_damage": {
+      "src": "Lightning damage",
+      "zh": "闪电伤害"
+    },
+    "tag_battleflow_stat_poison_damage": {
+      "src": "Poison damage",
+      "zh": "蛊毒伤害"
+    },
+    "tag_battleflow_stat_spirit_damage": {
+      "src": "Spirit damage",
+      "zh": "精神伤害"
+    },
+    "tag_battleflow_stat_skill_gain": {
+      "src": "Skill gain",
+      "zh": "技能获取"
+    },
+    "tag_battleflow_stat_skill": {
+      "src": "Skill",
+      "zh": "技能"
+    },
+    "tag_battleflow_stat_damage": {
+      "src": "Damage",
+      "zh": "伤害"
+    },
+    "tag_battleflow_scaling_header": {
+      "src": "tag_battleflow_scaling_header",
+      "zh": "倍率"
+    },
+    "tag_battleflow_scaling_description": {
+      "src": "tag_battleflow_scaling_description",
+      "zh": "调整各项属性随装备成长的倍率。"
+    },
+    "tag_battleflow_current_adrenaline": {
+      "src": "tag_battleflow_current_adrenaline",
+      "zh": "当前肾上腺素"
+    },
+    "tag_battleflow_current_power": {
+      "src": "tag_battleflow_current_power",
+      "zh": "当前战力"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Skill {0}",
+      "replacement": "技能 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondBattleFlow.SE_Stats_Scaling_Bal.AppendScalingStats"
+      ]
+    },
+    {
+      "template": "Skill gain {0}",
+      "replacement": "获得技能经验 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondBattleFlow.SE_Stats_Scaling_Bal.AppendScalingStats"
+      ]
+    },
+    {
+      "template": "Damage {0}",
+      "replacement": "伤害 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BalrondBattleFlow.SE_Stats_Scaling_Bal.AppendScalingStats"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2005 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "cjayride.SeneaLHudLayout",
+    "targetName": "SeneaLHudLayout",
+    "targetVersion": "1.1.112",
+    "displayName": "SeneaL HUD Layout - 塞涅亚 HUD 布局",
+    "md5": "dba398901c31cf534b3f903600f3bc87",
+    "size": 143872
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Hotbar": "快捷栏",
+      "HealthFood": "生命与食物",
+      "Minimap": "小地图",
+      "BossBar": "首领血条",
+      "Compass": "指南针",
+      "CenterMessage": "中央消息",
+      "Powers": "神力",
+      "Hover": "悬停",
+      "Creature/Player HUD": "生物/玩家 HUD",
+      "Vitals": "状态条",
+      "Slots": "槽位",
+      "Notices": "通知",
+      "Chat": "聊天",
+      "Character": "角色",
+      "Quests": "任务",
+      "Status Effects": "状态效果",
+      "Crafting": "制作",
+      "Stats": "属性",
+      "Wallet": "钱包"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Apply the layout offsets below. Turn this off to restore SeneaL UI's own placement.",
+          "zh": "应用下面各项布局偏差。关掉此项则恢复 SeneaL UI 自己的摆放位置。"
+        }
+      },
+      "Hotbar::BottomLeft": {
+        "name": "移至左下角",
+        "desc": {
+          "src": "Move the hotbar, action slots, and food quick slots to the bottom left. They are drawn at the top left by SeneaL UI.",
+          "zh": "把快捷栏、动作格和食物速食格移到屏幕左下角。SeneaL UI 默认把它们画在左上角。"
+        }
+      },
+      "Hotbar::BottomMargin": {
+        "name": "下边距",
+        "desc": {
+          "src": "Pixels to leave between the bottom of that cluster and the bottom of the screen.",
+          "zh": "该组件组底部与屏幕底部之间留出的像素。"
+        }
+      },
+      "Hotbar::OffsetX": {
+        "name": "水平偏移",
+        "desc": {
+          "src": "Extra horizontal nudge in pixels. Positive moves right.",
+          "zh": "额外的水平微调（像素）。正值向右。"
+        }
+      },
+      "Hotbar::OffsetY": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Extra vertical nudge in pixels, after BottomLeft placement. Positive moves up.",
+          "zh": "在左下角定位后额外的垂直微调（像素）。正值向上。"
+        }
+      },
+      "HealthFood::LiftAboveHotbar": {
+        "name": "上移至快捷栏上方",
+        "desc": {
+          "src": "Raise the health, food, and guardian-power cluster so it sits above the relocated hotbar.",
+          "zh": "把血条、食物和守护神力量这一组整体抬高，放到挪动后的快捷栏上方，避免互相压住。"
+        }
+      },
+      "HealthFood::OffsetY": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Extra pixels to raise the health and food cluster. Positive moves up. Applied on top of LiftAboveHotbar.",
+          "zh": "额外抬高生命值与食物组件组的像素。正值向上。叠加在 LiftAboveHotbar 之上。"
+        }
+      },
+      "Minimap::OffsetX": {
+        "name": "水平偏移",
+        "desc": {
+          "src": "Pixels to move the minimap, wind pill, and time pill. Negative moves left.",
+          "zh": "移动小地图、风力条和时间条的像素。负值向左。"
+        }
+      },
+      "Minimap::OffsetY": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Pixels to move the minimap cluster. Positive moves up.",
+          "zh": "移动小地图组件组的像素。正值向上。"
+        }
+      },
+      "BossBar::OffsetY": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Pixels to move boss health bars. Positive moves up. Regular enemy bars stay where SeneaL UI put them.",
+          "zh": "移动Boss血条的像素。正值向上。普通敌人血条保持在 SeneaL UI 原位。"
+        }
+      },
+      "BossBar::HideStars": {
+        "name": "隐藏星星图标",
+        "desc": {
+          "src": "Remove the star icons on the boss health card. Creature nameplate stars are a separate setting.",
+          "zh": "去掉 BOSS 血量卡片上的星形图标。生物姓名牌上的星星是另一个设置。"
+        }
+      },
+      "Compass::Top": {
+        "name": "顶部",
+        "desc": {
+          "src": "Pixels between the top of the screen and the compass. The hotbar and action slots never move it.",
+          "zh": "屏幕顶部与指南针之间的像素。快捷栏和动作栏不会推动它。"
+        }
+      },
+      "Compass::ShowShips": {
+        "name": "显示船只标记",
+        "desc": {
+          "src": "Show the ship markers SeneaL UI's [Map] LiveShips adds on the compass. Off keeps them on the map and minimap only.",
+          "zh": "在罗盘上显示 SeneaL UI 的（地图）LiveShips 添加的船只标记。关闭后只留在地图和小地图上。"
+        }
+      },
+      "Compass::ShowCarts": {
+        "name": "显示板车标记",
+        "desc": {
+          "src": "Show the cart markers SeneaL UI's [Map] LiveCarts adds on the compass. Off keeps them on the map and minimap only.",
+          "zh": "在罗盘上显示 SeneaL UI 的（地图）LiveCarts 添加的推车标记。关闭后只留在地图和小地图上。"
+        }
+      },
+      "Compass::ShowPortals": {
+        "name": "显示传送门标记",
+        "desc": {
+          "src": "Show the portal markers SeneaL UI's [Map] LivePortals adds on the compass. Off keeps them on the map and minimap only.",
+          "zh": "在罗盘上显示 SeneaL UI 的（地图）LivePortals 添加的传送门标记。关闭后只留在地图和小地图上。"
+        }
+      },
+      "CenterMessage::Gap": {
+        "name": "间距",
+        "desc": {
+          "src": "Pixels between the slain / biome banner and whatever is above it: the compass, or the boss bar when one is showing.",
+          "zh": "击杀/群系横幅与上方内容（指南针，或显示中的Boss条）之间的像素。"
+        }
+      },
+      "CenterMessage::Scale": {
+        "name": "大小",
+        "desc": {
+          "src": "Size of the large middle-of-screen message. 1 is SeneaL's size.",
+          "zh": "屏幕中央大消息的尺寸。1 为 SeneaL 原始大小。"
+        }
+      },
+      "CenterMessage::SendToNotices": {
+        "name": "大消息转入通知",
+        "desc": {
+          "src": "Send that large middle message into SeneaL's notification feed or capsules instead of the banner. Uses whatever [Notifications] Style is set to in SeneaL UI.",
+          "zh": "把正中央那行大字改为送进 SeneaL 的通知栏或通知胶囊，不再用横幅显示。显示样式沿用 SeneaL UI 中 [Notifications] Style 的当前设置。"
+        }
+      },
+      "Powers::HideSenealSlot": {
+        "name": "隐藏 SeneaL 神力格",
+        "desc": {
+          "src": "Hide SeneaL UI's guardian-power circle and its F key. That key does not activate Passive Powers.",
+          "zh": "隐藏 SeneaL UI 的守护神力量圆环及其 F 按键提示。隐藏后 F 键不会再激活被动技能。"
+        }
+      },
+      "Powers::Gap": {
+        "name": "间距",
+        "desc": {
+          "src": "Pixels between the food column and the first Passive Powers icon, and between the two icons.",
+          "zh": "食物列与第一个被动之力图标之间、以及两个图标之间的像素。"
+        }
+      },
+      "Powers::Scale": {
+        "name": "大小",
+        "desc": {
+          "src": "Size of the Passive Powers icons, their key labels, and the shared cooldown. 1 is the current size. Smaller than 1 shrinks them.",
+          "zh": "被动之力图标、其按键标签和共享冷却的尺寸。1 为当前大小。小于 1 会缩小。"
+        }
+      },
+      "Powers::OffsetX": {
+        "name": "水平偏移",
+        "desc": {
+          "src": "Extra nudge for the Passive Powers icons. Positive moves right.",
+          "zh": "被动之力图标的额外水平微调。正值向右。"
+        }
+      },
+      "Powers::OffsetY": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Extra nudge for the Passive Powers icons. Positive moves up.",
+          "zh": "被动之力图标的额外垂直微调。正值向上。"
+        }
+      },
+      "Hover::CollapseItemDrawerStacks": {
+        "name": "折叠抽屉堆叠",
+        "desc": {
+          "src": "When hovering a Grillspett Item Drawer, show one preview slot for the stored item instead of every stack.",
+          "zh": "鼠标悬停 Grillspett 物品抽屉时，只显示一个存放物品的预览格，而不是把每一摞都逐个列出来。"
+        }
+      },
+      "Hover::ShowPieceHealth": {
+        "name": "显示建造物生命值",
+        "desc": {
+          "src": "With the hammer out, show the piece's current/max health beside SeneaL's piece health bar. The piece name stays hidden. The bar itself stays visible.",
+          "zh": "拿出工具锤时，在 SeneaL 的建造物生命条旁显示建造物的当前/最大生命值。建造物名称保持隐藏，生命条本身仍然显示。"
+        }
+      },
+      "Hover::ShowPieceHealthSize": {
+        "name": "建造物生命值字号",
+        "desc": {
+          "src": "Text size of the current/max piece health number.",
+          "zh": "建造物当前/最大生命值数字的文字大小。"
+        }
+      },
+      "Hover::ShowPieceHealthPercent": {
+        "name": "显示建造物生命百分比",
+        "desc": {
+          "src": "With the hammer out, show the piece's health percent beside SeneaL's piece health bar. The piece name stays hidden. The bar itself stays visible.",
+          "zh": "拿出工具锤时，在 SeneaL 的建造物生命条旁显示建造物的生命百分比。建造物名称保持隐藏，生命条本身仍然显示。"
+        }
+      },
+      "Hover::ShowPieceHealthPercentSize": {
+        "name": "建造物百分比字号",
+        "desc": {
+          "src": "Text size of the piece health percent.",
+          "zh": "建造物生命百分比文字的大小。"
+        }
+      },
+      "Creature/Player HUD::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Apply this mod's creature and player nameplate changes: health numbers, star size, name size, bar width, threat icons. Off leaves those nameplates entirely to SeneaL UI.",
+          "zh": "应用本 MOD 对生物和玩家姓名牌的改动：生命数值、星星大小、名字大小、血条宽度、威胁图标。关闭后这些姓名牌完全交给 SeneaL UI 处理。"
+        }
+      },
+      "Creature/Player HUD::ShowHealthNumbers": {
+        "name": "显示生命值数字",
+        "desc": {
+          "src": "Show current/max health on creature and player nameplates. Order is name, health numbers, health bar, then stars.",
+          "zh": "在生物和玩家的姓名牌上显示当前/最大生命值。排列顺序是：名称、血量数字、血条、星级。"
+        }
+      },
+      "Creature/Player HUD::ShowThreatIcons": {
+        "name": "显示威胁图标",
+        "desc": {
+          "src": "Show the Alerted/Aware threat icons on creature nameplates. Turn off to hide them.",
+          "zh": "在生物姓名牌上显示「已警觉 / 已察觉」威胁图标。关掉即全部隐藏。"
+        }
+      },
+      "Creature/Player HUD::ShowNameplateDiamonds": {
+        "name": "显示名牌钻石",
+        "desc": {
+          "src": "Show SeneaL UI's gold diamonds and lines on either side of the creature name. Off hides them.",
+          "zh": "显示 SeneaL UI 加在生物名称两侧的金色菱形和竖线。关掉即隐藏。"
+        }
+      },
+      "Creature/Player HUD::ShowCreatureStars": {
+        "name": "显示生物等级星",
+        "desc": {
+          "src": "Show the level stars under creature health bars. Off hides them.",
+          "zh": "在生物血条下方显示等级星星。关闭即隐藏。"
+        }
+      },
+      "Creature/Player HUD::ThreatIconSize": {
+        "name": "威胁图标大小",
+        "desc": {
+          "src": "Size of the Alerted/Aware icons in pixels. SeneaL's own size is about 26.",
+          "zh": "警戒/察觉图标的尺寸（像素）。SeneaL 原始约为 26。"
+        }
+      },
+      "Creature/Player HUD::ThreatIconLift": {
+        "name": "威胁图标上移量",
+        "desc": {
+          "src": "Raise the Alerted/Aware icons above the creature name, in pixels.",
+          "zh": "将警戒/察觉图标抬高到生物名称上方的像素。"
+        }
+      },
+      "Creature/Player HUD::ThreatIconOpacity": {
+        "name": "威胁图标不透明度",
+        "desc": {
+          "src": "Opacity of the Alerted/Aware icons. 1 is fully visible, 0 is invisible.",
+          "zh": "警戒/察觉图标的不透明度。1 完全可见，0 不可见。"
+        }
+      },
+      "Creature/Player HUD::NameTextScale": {
+        "name": "名称文字缩放",
+        "desc": {
+          "src": "Size of the creature or player name above the health bar. 1 is SeneaL's size.",
+          "zh": "血条上方生物或玩家名称的尺寸。1 为 SeneaL 原始大小。"
+        }
+      },
+      "Creature/Player HUD::HealthTextScale": {
+        "name": "生命值文字缩放",
+        "desc": {
+          "src": "Size of the current/max health numbers. 1 is SeneaL's size.",
+          "zh": "当前/最大生命值数字的尺寸。1 为 SeneaL 原始大小。"
+        }
+      },
+      "Creature/Player HUD::BarWidth": {
+        "name": "血条宽度",
+        "desc": {
+          "src": "Width of creature and player health bars. 1 is SeneaL's width. Boss bars stay the same. The health fill uses this width too.",
+          "zh": "生物与玩家血条的宽度。1 为 SeneaL 原始宽度。Boss条不变。血量填充也使用此宽度。"
+        }
+      },
+      "Creature/Player HUD::StarSize": {
+        "name": "星星大小",
+        "desc": {
+          "src": "Size of each creature level star, in pixels. Every star uses this size, and it stays matched to the health bar when you move closer or farther.",
+          "zh": "每个生物等级星的尺寸（像素）。每颗星都用该尺寸，且随你远近始终与血条匹配。"
+        }
+      },
+      "Creature/Player HUD::StarAlign": {
+        "name": "星星对齐方式",
+        "desc": {
+          "src": "Where the level stars sit under the health bar. SeneaL UI 1.1.9 centers its own stars; this one is ours.",
+          "zh": "等级星星在血条下方的位置。SeneaL UI 1.1.9 会把自己的星星居中，这一项管的是本 MOD 自己画的星星。"
+        },
+        "value:Left": "左",
+        "value:Center": "中心",
+        "value:Right": "右"
+      },
+      "Creature/Player HUD::ShowEnemyLevel": {
+        "name": "显示敌人等级",
+        "desc": {
+          "src": "Show the [Lvl:N] label under the health bar. If Creature Level and Loot Control already adds one, this toggles that label instead of drawing a second.",
+          "zh": "在血条下方显示 [Lvl:N] 等级标签。如果 Creature Level and Loot Control 已经加了等级标签，本项开关控制的是那个已有的标签，不会再画第二个。"
+        }
+      },
+      "Creature/Player HUD::LevelSize": {
+        "name": "等级文字大小",
+        "desc": {
+          "src": "Font size of our own level label when CLLC is not providing one.",
+          "zh": "在 CLLC 未提供等级标签时，我们自带等级标签的字号。"
+        }
+      },
+      "Creature/Player HUD::HideNameplateExtras": {
+        "name": "隐藏名牌附加行",
+        "desc": {
+          "src": "Hide extra nameplate lines above the creature name (CLLC affixes like Aggressive, EliteCreatures mutation lines, and empty caption boxes on some modded creatures). Keeps the main Name and health/level text.",
+          "zh": "隐藏生物名称上方的附加文本行（CLLC 的 Aggressive 等词缀、EliteCreatures 的变异行，以及部分 MOD 生物身上的空说明框）。主名称和血量/等级文字会保留。"
+        }
+      },
+      "Vitals::AlwaysShowStamina": {
+        "name": "始终显示耐力条",
+        "desc": {
+          "src": "Keep the stamina bar visible when it is full. Off leaves SeneaL UI's normal fade.",
+          "zh": "耐力条即使满也保持可见。关掉则沿用 SeneaL UI 原本的淡出效果。"
+        }
+      },
+      "Vitals::AlwaysShowEitr": {
+        "name": "始终显示埃达之能条",
+        "desc": {
+          "src": "Keep the eitr bar visible when it is full. Off leaves SeneaL UI's normal fade.",
+          "zh": "埃达条即使满也保持可见。关掉则沿用 SeneaL UI 原本的淡出效果。"
+        }
+      },
+      "Vitals::AlwaysShowAdrenaline": {
+        "name": "始终显示血怒条",
+        "desc": {
+          "src": "Keep the adrenaline bar visible when it is empty. Off leaves SeneaL UI's normal fade.",
+          "zh": "肾上腺素条即使空也保持可见。关掉则沿用 SeneaL UI 原本的淡出效果。"
+        }
+      },
+      "Vitals::NumberBold": {
+        "name": "数字加粗",
+        "desc": {
+          "src": "How heavy the stamina, eitr, and adrenaline numbers look. 0 is SeneaL's own weight. 1 thickens the digits (face dilate + outline). Change it in F1 and you should see it immediately.",
+          "zh": "耐力、埃达之能和血怒数字的字重。0 为 SeneaL 原始字重。1 会加粗数字（膨胀 + 描边）。在 F1 中修改应立即可见。"
+        }
+      },
+      "Slots::Highlight": {
+        "name": "高亮",
+        "desc": {
+          "src": "Add a soft glow around the button's own edge on the selected hotbar item and on gear equipped in the inventory window.",
+          "zh": "在快捷栏上选中的物品、以及物品栏窗口中已装备的装备上，沿按钮本身边缘加一圈柔和的光晕。"
+        }
+      },
+      "Slots::HighlightColor": {
+        "name": "高亮颜色",
+        "desc": {
+          "src": "Color of that extra glow. Default is gold, FFD700.",
+          "zh": "这圈柔光的颜色。默认是金色 FFD700。"
+        }
+      },
+      "Slots::HighlightSize": {
+        "name": "高亮大小",
+        "desc": {
+          "src": "How far that glow spreads past the button's own edge, in pixels. 0 hides it. This does not change the check mark.",
+          "zh": "该光晕超出按钮边缘的扩散距离（像素）。0 为隐藏。不影响对勾。"
+        }
+      },
+      "Slots::CornerPip": {
+        "name": "角标对勾",
+        "desc": {
+          "src": "Show a check mark on the selected hotbar item and on gear equipped in the inventory window.",
+          "zh": "在快捷栏上选中的物品、以及物品栏窗口中已装备的装备上显示一个勾选标记。"
+        }
+      },
+      "Slots::CornerPipSize": {
+        "name": "角标大小",
+        "desc": {
+          "src": "Size of that check mark, in pixels.",
+          "zh": "该对勾的尺寸（像素）。"
+        }
+      },
+      "Slots::CheckColor": {
+        "name": "对勾颜色",
+        "desc": {
+          "src": "Color of that check mark. Default is a bright green.",
+          "zh": "该勾选标记的颜色。默认是亮绿色。"
+        }
+      },
+      "Slots::RarityFill": {
+        "name": "稀有度填充",
+        "desc": {
+          "src": "Fill the inside of a magic item's slot with its EpicLoot color (green, blue, purple, orange) and hide SeneaL's rarity border. The gold selected and equipped glow stays. Off restores SeneaL's border.",
+          "zh": "用 EpicLoot 的品质颜色（绿、蓝、紫、橙）填满魔法物品格子的内部，并隐藏 SeneaL 的品质边框。金色的选中/已装备柔光仍然保留。关掉则恢复 SeneaL 的边框。"
+        }
+      },
+      "Slots::RarityFillStrength": {
+        "name": "稀有度填充强度",
+        "desc": {
+          "src": "How strong that interior color is. 0 is invisible. 1 is a solid plate under the icon.",
+          "zh": "该内部颜色的强度。0 不可见。1 为图标下的实心底板。"
+        }
+      },
+      "Slots::ShowEquipCue": {
+        "name": "显示装备倒计时",
+        "desc": {
+          "src": "Show a white seconds countdown on an item in the inventory window while it is being equipped or unequipped.",
+          "zh": "在物品栏窗口中装备或卸下装备期间，在物品上显示白色的秒数倒计时。"
+        }
+      },
+      "Slots::ShowGearBarCue": {
+        "name": "装备栏显示倒计时",
+        "desc": {
+          "src": "Also show that countdown on the hotbar or action bar, but only while armor or other worn gear is being equipped or unequipped. Switching weapons or tools does not show it.",
+          "zh": "快捷栏和动作栏上也显示同一个倒计时，但只在穿脱护甲等身上装备时出现。切换武器或工具不会显示。"
+        }
+      },
+      "Slots::ShowEquipQueue": {
+        "name": "显示装备队列",
+        "desc": {
+          "src": "Show SeneaL UI's number in the top left of an item icon while it is waiting to equip. That number is the queue position, 1 then 2, not a timer. Off hides it.",
+          "zh": "物品正在等待装备时，在图标左上角显示 SeneaL UI 的编号。那个编号是排队位置，先是 1 再是 2，不是倒计时。关闭则隐藏。"
+        }
+      },
+      "Notices::HideServerRules": {
+        "name": "隐藏服务器规则",
+        "desc": {
+          "src": "Never show SeneaL UI's server-rules window when you enter a world.",
+          "zh": "进入世界时不再弹出 SeneaL UI 的服务器规则窗口。"
+        }
+      },
+      "Chat::HideChat": {
+        "name": "隐藏聊天窗口",
+        "desc": {
+          "src": "Hide SeneaL UI's chat window. Chat messages still exist for another chat mod, such as Chatter.",
+          "zh": "隐藏 SeneaL UI 的聊天窗口。聊天内容依旧会生成，供其他聊天 MOD（如 Chatter）使用。"
+        }
+      },
+      "Character::ShowLevelCharacterWindow": {
+        "name": "角色窗口显示等级",
+        "desc": {
+          "src": "Show your SkillsReworked level in the top left of the character window (Skills, Texts, Trophies, and PvP).",
+          "zh": "在角色窗口左上角显示你的 SkillsReworked 等级（技能、文字、奖杯和 PvP 几个页面都会显示）。"
+        }
+      },
+      "Character::ShowTalentsButton": {
+        "name": "显示天赋按钮",
+        "desc": {
+          "src": "Show a Talents button at the top right of the character window, left of the settings gear. It opens TalentTree. Needs TalentTree installed.",
+          "zh": "在角色窗口的等级旁边显示一个 Talents 按钮，点击可打开 TalentTree。需要已安装 TalentTree。"
+        }
+      },
+      "Quests::KeepMapClosedOnAccept": {
+        "name": "购买后不开地图",
+        "desc": {
+          "src": "Buying a bounty or treasure map from the trader does not open the world map.",
+          "zh": "从商人处购买赏金或藏宝图不会打开世界地图。"
+        }
+      },
+      "Quests::Background": {
+        "name": "背景",
+        "desc": {
+          "src": "Solid fill behind the Bounties and Treasure list.",
+          "zh": "悬赏与宝藏列表背后的纯色填充。"
+        }
+      },
+      "Quests::BackgroundAlpha": {
+        "name": "背景不透明度",
+        "desc": {
+          "src": "How opaque that fill is. 1 is solid. 0 is invisible.",
+          "zh": "该填充的不透明度。1 为实心。0 不可见。"
+        }
+      },
+      "Character::ShowLevelXpBar": {
+        "name": "显示等级经验条",
+        "desc": {
+          "src": "Show a 100 pixel SkillsReworked XP bar under that character-window level.",
+          "zh": "在角色窗口的等级下方显示一条 100 像素宽的 SkillsReworked 经验条。"
+        }
+      },
+      "Character::FixSkillRespendAfterDeath": {
+        "name": "修复死后技能重分配",
+        "desc": {
+          "src": "Let you spend points again in a skill that lost a partial level on death, such as Tenacity going from 30 to 29.1. Fractional levels are rounded down when the Skills window opens. Only works when both Smoothbrain Tenacity and SkillsReworked are installed. Otherwise it does nothing.",
+          "zh": "允许重新给死亡时掉了部分等级的技能加点，例如坚韧从 30 掉到 29.1。技能窗口打开时小数等级会向下取整。需要同时安装 Smoothbrain Tenacity 和 SkillsReworked，否则本项无效。"
+        }
+      },
+      "Character::UseVanillaSkillsWindow": {
+        "name": "使用原版技能窗口",
+        "desc": {
+          "src": "Kept for older configs. SkillsReworked 1.8.2 and older use the vanilla skills window. Newer than 1.8.2 keeps SeneaL UI's skills panel. The saved on/off value is not the switch.",
+          "zh": "为旧配置保留。SkillsReworked 1.8.2 及更早版本使用原版技能窗口。1.8.2 之后保留 SeneaL UI 的技能面板。已保存的开/关值并非此开关。"
+        }
+      },
+      "Character::OldSkillsWindow": {
+        "name": "旧版技能窗口",
+        "desc": {
+          "src": "SkillsReworked 1.8.2 and older only. On tries to draw that mod's points inside SeneaL UI's skills panel. The vanilla skills window still opens for 1.8.2 and older, because that window has the Skills and Active skills tabs. Newer than 1.8.2 is unchanged.",
+          "zh": "仅适用于 SkillsReworked 1.8.2 及更早版本。开启后会尝试把那个 MOD 的点数画进 SeneaL UI 的技能面板里。1.8.2 及更早版本仍然打开原版技能窗口，因为那个窗口有技能和主动技能两个标签页。比 1.8.2 新的版本不受影响。"
+        }
+      },
+      "Character::ShowLevelFoodBar": {
+        "name": "食物栏显示等级",
+        "desc": {
+          "src": "Show your SkillsReworked level directly under the food timers.",
+          "zh": "在食物计时器的正下方显示你的 SkillsReworked 等级。"
+        }
+      },
+      "Character::ShowLevelFoodBarOffsetX": {
+        "name": "食物等级条水平偏移",
+        "desc": {
+          "src": "Horizontal nudge for that food-bar level, in pixels. Positive moves right. Longer levels grow to the right.",
+          "zh": "该食物条等级的水平微调（像素）。正值向右。更长的等级向右延伸。"
+        }
+      },
+      "Character::ShowLevelFoodBarOffsetY": {
+        "name": "食物等级条垂直偏移",
+        "desc": {
+          "src": "Vertical nudge for that food-bar level, in pixels. Positive moves up.",
+          "zh": "该食物条等级的垂直微调（像素）。正值向上。"
+        }
+      },
+      "Minimap::HideWindAndServerDay": {
+        "name": "隐藏风向与服务器日期",
+        "desc": {
+          "src": "Hide the wind and day/time pills under the minimap. The biome name on the map stays.",
+          "zh": "隐藏小地图下方的风向胶囊和服务器天数/时间胶囊。地图上的群系名称仍然保留。"
+        }
+      },
+      "Status Effects::MoveToCorner": {
+        "name": "移至屏幕角落",
+        "desc": {
+          "src": "Move SeneaL UI's status effect list to a screen corner. Off leaves SeneaL's own placement. Compact Status Squares still replaces this list when that mod is enabled.",
+          "zh": "把 SeneaL UI 的状态效果列表挪到屏幕的某个角落。关掉则沿用 SeneaL 原本的位置。若启用了 Compact Status Squares，该列表仍会被那个 MOD 整体替换。"
+        }
+      },
+      "Status Effects::Corner": {
+        "name": "角落",
+        "desc": {
+          "src": "Screen corner for that list. The list grows away from the corner.",
+          "zh": "该列表停靠在哪个屏幕角落。列表会朝远离这个角落的方向排布。"
+        },
+        "value:TopLeft": "左上",
+        "value:TopRight": "右上",
+        "value:BottomLeft": "左下",
+        "value:BottomRight": "右下"
+      },
+      "Status Effects::OffsetX": {
+        "name": "水平偏移",
+        "desc": {
+          "src": "Horizontal distance from that corner, in pixels. Positive moves right.",
+          "zh": "距该角的水平距离（像素）。正值向右。"
+        }
+      },
+      "Status Effects::OffsetY": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Vertical distance from that corner, in pixels. Positive moves up.",
+          "zh": "距该角的垂直距离（像素）。正值向上。"
+        }
+      },
+      "Crafting::ShowItemSearch": {
+        "name": "显示物品搜索",
+        "desc": {
+          "src": "Show an Items button on the crafting panel. It opens VNEI's full item search. The same button then says Close.",
+          "zh": "在制作面板上显示一个「物品」按钮，点击打开 VNEI 的完整物品搜索。打开之后同一个按钮会变成「关闭」。"
+        }
+      },
+      "Crafting::ClickMaterials": {
+        "name": "点击材料看配方",
+        "desc": {
+          "src": "In the crafting window, click a requirement that is crafted at this same station to open its recipe. Back returns to the recipe you came from.",
+          "zh": "在制作窗口里，点击同样能在这个制作台制作的材料需求，就直接打开它的配方。点返回会回到你原来的那个配方。"
+        }
+      },
+      "Stats::ValuesBesideLabels": {
+        "name": "数值紧贴名称",
+        "desc": {
+          "src": "Place stat numbers directly beside their names, such as pierce 8. Covers item tooltips and the item window. Off keeps SeneaL's right-aligned numbers.",
+          "zh": "把属性数值紧接在属性名后面显示，例如「戳刺 8」。作用于物品提示和物品窗口。关掉则沿用 SeneaL 把数值右对齐的排法。"
+        }
+      },
+      "Wallet::SplitForChest": {
+        "name": "存箱跳过钱袋",
+        "desc": {
+          "src": "Keep the coin purse out of chest deposits. Deposit All, Deposit Similar, and Stack All never take coins from the purse. Move coins into your inventory first if you want them in a chest. Turn this off to let those buttons take the purse.",
+          "zh": "让钱袋不参与箱子存放。「全部存入」「存入相似」「全部堆叠」都不会从钱袋里拿硬币。想把硬币放进箱子，先自己把钱移到物品栏里。关掉则这几个按钮会连钱袋一起处理。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Bounty Management": {
+      "src": "Bounty Management",
+      "zh": " 悬赏管理",
+      "seg": "names"
+    },
+    "PassivePowers Depletion": {
+      "src": "PassivePowers Depletion",
+      "zh": "被动能力耗尽 ",
+      "seg": "names"
+    },
+    "SeneaL HUD Layout": {
+      "src": "SeneaL HUD Layout",
+      "zh": "SeneaL HUD 布局",
+      "seg": "names"
+    },
+    "Boss": {
+      "src": "Boss",
+      "zh": "首领",
+      "homes": [
+        "method:HudLayout.PlaceBossBars",
+        "method:HudLayout.ClearBossFromCompass",
+        "method:HudLayout.LiftBossWithoutCompass",
+        "method:HudLayout.TryBossBottom"
+      ],
+      "seg": "hud"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Apply the layout offsets below. Turn this off to restore SeneaL UI's own placement.": {
+      "src": "Apply the layout offsets below. Turn this off to restore SeneaL UI's own placement.",
+      "zh": "应用下面各项布局偏差。关掉此项则恢复 SeneaL UI 自己的摆放位置。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Move the hotbar, action slots, and food quick slots to the bottom left. They are drawn at the top left by SeneaL UI.": {
+      "src": "Move the hotbar, action slots, and food quick slots to the bottom left. They are drawn at the top left by SeneaL UI.",
+      "zh": "把快捷栏、动作格和食物速食格移到屏幕左下角。SeneaL UI 默认把它们画在左上角。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "HealthFood": {
+      "src": "HealthFood",
+      "zh": "生命与食物",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Raise the health, food, and guardian-power cluster so it sits above the relocated hotbar.": {
+      "src": "Raise the health, food, and guardian-power cluster so it sits above the relocated hotbar.",
+      "zh": "把血条、食物和守护神力量这一组整体抬高，放到挪动后的快捷栏上方，避免互相压住。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Minimap": {
+      "src": "Minimap",
+      "zh": "小地图",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "BossBar": {
+      "src": "BossBar",
+      "zh": "首领血条",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Remove the star icons on the boss health card. Creature nameplate stars are a separate setting.": {
+      "src": "Remove the star icons on the boss health card. Creature nameplate stars are a separate setting.",
+      "zh": "去掉 BOSS 血量卡片上的星形图标。生物姓名牌上的星星是另一个设置。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Compass": {
+      "src": "Compass",
+      "zh": "指南针",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show the ship markers SeneaL UI's [Map] LiveShips adds on the compass. Off keeps them on the map and minimap only.": {
+      "src": "Show the ship markers SeneaL UI's [Map] LiveShips adds on the compass. Off keeps them on the map and minimap only.",
+      "zh": "在罗盘上显示 SeneaL UI 的（地图）LiveShips 添加的船只标记。关闭后只留在地图和小地图上。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show the cart markers SeneaL UI's [Map] LiveCarts adds on the compass. Off keeps them on the map and minimap only.": {
+      "src": "Show the cart markers SeneaL UI's [Map] LiveCarts adds on the compass. Off keeps them on the map and minimap only.",
+      "zh": "在罗盘上显示 SeneaL UI 的（地图）LiveCarts 添加的推车标记。关闭后只留在地图和小地图上。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show the portal markers SeneaL UI's [Map] LivePortals adds on the compass. Off keeps them on the map and minimap only.": {
+      "src": "Show the portal markers SeneaL UI's [Map] LivePortals adds on the compass. Off keeps them on the map and minimap only.",
+      "zh": "在罗盘上显示 SeneaL UI 的（地图）LivePortals 添加的传送门标记。关闭后只留在地图和小地图上。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "CenterMessage": {
+      "src": "CenterMessage",
+      "zh": "屏幕中央消息",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Gap": {
+      "src": "Gap",
+      "zh": "上方间距",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Send that large middle message into SeneaL's notification feed or capsules instead of the banner. Uses whatever [Notifications] Style is set to in SeneaL UI.": {
+      "src": "Send that large middle message into SeneaL's notification feed or capsules instead of the banner. Uses whatever [Notifications] Style is set to in SeneaL UI.",
+      "zh": "把正中央那行大字改为送进 SeneaL 的通知栏或通知胶囊，不再用横幅显示。显示样式沿用 SeneaL UI 中 [Notifications] Style 的当前设置。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Powers": {
+      "src": "Powers",
+      "zh": "被动技能",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Hide SeneaL UI's guardian-power circle and its F key. That key does not activate Passive Powers.": {
+      "src": "Hide SeneaL UI's guardian-power circle and its F key. That key does not activate Passive Powers.",
+      "zh": "隐藏 SeneaL UI 的守护神力量圆环及其 F 按键提示。隐藏后 F 键不会再激活被动技能。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Hover": {
+      "src": "Hover",
+      "zh": "悬停提示",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "When hovering a Grillspett Item Drawer, show one preview slot for the stored item instead of every stack.": {
+      "src": "When hovering a Grillspett Item Drawer, show one preview slot for the stored item instead of every stack.",
+      "zh": "鼠标悬停 Grillspett 物品抽屉时，只显示一个存放物品的预览格，而不是把每一摞都逐个列出来。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "With the hammer out, show the piece's current/max health beside SeneaL's piece health bar. The piece name stays hidden. The bar itself stays visible.": {
+      "src": "With the hammer out, show the piece's current/max health beside SeneaL's piece health bar. The piece name stays hidden. The bar itself stays visible.",
+      "zh": "拿出工具锤时，在 SeneaL 的建造物生命条旁显示建造物的当前/最大生命值。建造物名称保持隐藏，生命条本身仍然显示。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "With the hammer out, show the piece's health percent beside SeneaL's piece health bar. The piece name stays hidden. The bar itself stays visible.": {
+      "src": "With the hammer out, show the piece's health percent beside SeneaL's piece health bar. The piece name stays hidden. The bar itself stays visible.",
+      "zh": "拿出工具锤时，在 SeneaL 的建造物生命条旁显示建造物的生命百分比。建造物名称保持隐藏，生命条本身仍然显示。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Creature/Player HUD": {
+      "src": "Creature/Player HUD",
+      "zh": "生物与玩家信息条",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Apply this mod's creature and player nameplate changes: health numbers, star size, name size, bar width, threat icons. Off leaves those nameplates entirely to SeneaL UI.": {
+      "src": "Apply this mod's creature and player nameplate changes: health numbers, star size, name size, bar width, threat icons. Off leaves those nameplates entirely to SeneaL UI.",
+      "zh": "应用本 MOD 对生物和玩家姓名牌的改动：生命数值、星星大小、名字大小、血条宽度、威胁图标。关闭后这些姓名牌完全交给 SeneaL UI 处理。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show current/max health on creature and player nameplates. Order is name, health numbers, health bar, then stars.": {
+      "src": "Show current/max health on creature and player nameplates. Order is name, health numbers, health bar, then stars.",
+      "zh": "在生物和玩家的姓名牌上显示当前/最大生命值。排列顺序是：名称、血量数字、血条、星级。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show the Alerted/Aware threat icons on creature nameplates. Turn off to hide them.": {
+      "src": "Show the Alerted/Aware threat icons on creature nameplates. Turn off to hide them.",
+      "zh": "在生物姓名牌上显示「已警觉 / 已察觉」威胁图标。关掉即全部隐藏。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show SeneaL UI's gold diamonds and lines on either side of the creature name. Off hides them.": {
+      "src": "Show SeneaL UI's gold diamonds and lines on either side of the creature name. Off hides them.",
+      "zh": "显示 SeneaL UI 加在生物名称两侧的金色菱形和竖线。关掉即隐藏。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show the level stars under creature health bars. Off hides them.": {
+      "src": "Show the level stars under creature health bars. Off hides them.",
+      "zh": "在生物血条下方显示等级星星。关闭即隐藏。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Where the level stars sit under the health bar. SeneaL UI 1.1.9 centers its own stars; this one is ours.": {
+      "src": "Where the level stars sit under the health bar. SeneaL UI 1.1.9 centers its own stars; this one is ours.",
+      "zh": "等级星星在血条下方的位置。SeneaL UI 1.1.9 会把自己的星星居中，这一项管的是本 MOD 自己画的星星。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show the [Lvl:N] label under the health bar. If Creature Level and Loot Control already adds one, this toggles that label instead of drawing a second.": {
+      "src": "Show the [Lvl:N] label under the health bar. If Creature Level and Loot Control already adds one, this toggles that label instead of drawing a second.",
+      "zh": "在血条下方显示 [Lvl:N] 等级标签。如果 Creature Level and Loot Control 已经加了等级标签，本项开关控制的是那个已有的标签，不会再画第二个。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Hide extra nameplate lines above the creature name (CLLC affixes like Aggressive, EliteCreatures mutation lines, and empty caption boxes on some modded creatures). Keeps the main Name and health/level text.": {
+      "src": "Hide extra nameplate lines above the creature name (CLLC affixes like Aggressive, EliteCreatures mutation lines, and empty caption boxes on some modded creatures). Keeps the main Name and health/level text.",
+      "zh": "隐藏生物名称上方的附加文本行（CLLC 的 Aggressive 等词缀、EliteCreatures 的变异行，以及部分 MOD 生物身上的空说明框）。主名称和血量/等级文字会保留。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Vitals": {
+      "src": "Vitals",
+      "zh": "生命耐力与埃达",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Keep the stamina bar visible when it is full. Off leaves SeneaL UI's normal fade.": {
+      "src": "Keep the stamina bar visible when it is full. Off leaves SeneaL UI's normal fade.",
+      "zh": "耐力条即使满也保持可见。关掉则沿用 SeneaL UI 原本的淡出效果。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Keep the eitr bar visible when it is full. Off leaves SeneaL UI's normal fade.": {
+      "src": "Keep the eitr bar visible when it is full. Off leaves SeneaL UI's normal fade.",
+      "zh": "埃达条即使满也保持可见。关掉则沿用 SeneaL UI 原本的淡出效果。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Keep the adrenaline bar visible when it is empty. Off leaves SeneaL UI's normal fade.": {
+      "src": "Keep the adrenaline bar visible when it is empty. Off leaves SeneaL UI's normal fade.",
+      "zh": "肾上腺素条即使空也保持可见。关掉则沿用 SeneaL UI 原本的淡出效果。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Slots": {
+      "src": "Slots",
+      "zh": "槽位",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Add a soft glow around the button's own edge on the selected hotbar item and on gear equipped in the inventory window.": {
+      "src": "Add a soft glow around the button's own edge on the selected hotbar item and on gear equipped in the inventory window.",
+      "zh": "在快捷栏上选中的物品、以及物品栏窗口中已装备的装备上，沿按钮本身边缘加一圈柔和的光晕。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Color of that extra glow. Default is gold, FFD700.": {
+      "src": "Color of that extra glow. Default is gold, FFD700.",
+      "zh": "这圈柔光的颜色。默认是金色 FFD700。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show a check mark on the selected hotbar item and on gear equipped in the inventory window.": {
+      "src": "Show a check mark on the selected hotbar item and on gear equipped in the inventory window.",
+      "zh": "在快捷栏上选中的物品、以及物品栏窗口中已装备的装备上显示一个勾选标记。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Color of that check mark. Default is a bright green.": {
+      "src": "Color of that check mark. Default is a bright green.",
+      "zh": "该勾选标记的颜色。默认是亮绿色。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Fill the inside of a magic item's slot with its EpicLoot color (green, blue, purple, orange) and hide SeneaL's rarity border. The gold selected and equipped glow stays. Off restores SeneaL's border.": {
+      "src": "Fill the inside of a magic item's slot with its EpicLoot color (green, blue, purple, orange) and hide SeneaL's rarity border. The gold selected and equipped glow stays. Off restores SeneaL's border.",
+      "zh": "用 EpicLoot 的品质颜色（绿、蓝、紫、橙）填满魔法物品格子的内部，并隐藏 SeneaL 的品质边框。金色的选中/已装备柔光仍然保留。关掉则恢复 SeneaL 的边框。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show a white seconds countdown on an item in the inventory window while it is being equipped or unequipped.": {
+      "src": "Show a white seconds countdown on an item in the inventory window while it is being equipped or unequipped.",
+      "zh": "在物品栏窗口中装备或卸下装备期间，在物品上显示白色的秒数倒计时。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Also show that countdown on the hotbar or action bar, but only while armor or other worn gear is being equipped or unequipped. Switching weapons or tools does not show it.": {
+      "src": "Also show that countdown on the hotbar or action bar, but only while armor or other worn gear is being equipped or unequipped. Switching weapons or tools does not show it.",
+      "zh": "快捷栏和动作栏上也显示同一个倒计时，但只在穿脱护甲等身上装备时出现。切换武器或工具不会显示。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show SeneaL UI's number in the top left of an item icon while it is waiting to equip. That number is the queue position, 1 then 2, not a timer. Off hides it.": {
+      "src": "Show SeneaL UI's number in the top left of an item icon while it is waiting to equip. That number is the queue position, 1 then 2, not a timer. Off hides it.",
+      "zh": "物品正在等待装备时，在图标左上角显示 SeneaL UI 的编号。那个编号是排队位置，先是 1 再是 2，不是倒计时。关闭则隐藏。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Notices": {
+      "src": "Notices",
+      "zh": "提示消息",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Never show SeneaL UI's server-rules window when you enter a world.": {
+      "src": "Never show SeneaL UI's server-rules window when you enter a world.",
+      "zh": "进入世界时不再弹出 SeneaL UI 的服务器规则窗口。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Chat": {
+      "src": "Chat",
+      "zh": "聊天",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Hide SeneaL UI's chat window. Chat messages still exist for another chat mod, such as Chatter.": {
+      "src": "Hide SeneaL UI's chat window. Chat messages still exist for another chat mod, such as Chatter.",
+      "zh": "隐藏 SeneaL UI 的聊天窗口。聊天内容依旧会生成，供其他聊天 MOD（如 Chatter）使用。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Character": {
+      "src": "Character",
+      "zh": "角色面板",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show your SkillsReworked level in the top left of the character window (Skills, Texts, Trophies, and PvP).": {
+      "src": "Show your SkillsReworked level in the top left of the character window (Skills, Texts, Trophies, and PvP).",
+      "zh": "在角色窗口左上角显示你的 SkillsReworked 等级（技能、文字、奖杯和 PvP 几个页面都会显示）。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show a Talents button at the top right of the character window, left of the settings gear. It opens TalentTree. Needs TalentTree installed.": {
+      "src": "Show a Talents button at the top right of the character window, left of the settings gear. It opens TalentTree. Needs TalentTree installed.",
+      "zh": "在角色窗口的等级旁边显示一个 Talents 按钮，点击可打开 TalentTree。需要已安装 TalentTree。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Buying a bounty or treasure map from the trader does not open the world map.": {
+      "src": "Buying a bounty or treasure map from the trader does not open the world map.",
+      "zh": "从商人处购买赏金或藏宝图不会打开世界地图。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Solid fill behind the Bounties and Treasure list.": {
+      "src": "Solid fill behind the Bounties and Treasure list.",
+      "zh": " 悬赏与宝藏列表背后的纯色填充。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show a 100 pixel SkillsReworked XP bar under that character-window level.": {
+      "src": "Show a 100 pixel SkillsReworked XP bar under that character-window level.",
+      "zh": "在角色窗口的等级下方显示一条 100 像素宽的 SkillsReworked 经验条。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Let you spend points again in a skill that lost a partial level on death, such as Tenacity going from 30 to 29.1. Fractional levels are rounded down when the Skills window opens. Only works when both Smoothbrain Tenacity and SkillsReworked are installed. Otherwise it does nothing.": {
+      "src": "Let you spend points again in a skill that lost a partial level on death, such as Tenacity going from 30 to 29.1. Fractional levels are rounded down when the Skills window opens. Only works when both Smoothbrain Tenacity and SkillsReworked are installed. Otherwise it does nothing.",
+      "zh": "允许重新给死亡时掉了部分等级的技能加点，例如坚韧从 30 掉到 29.1。技能窗口打开时小数等级会向下取整。需要同时安装 Smoothbrain Tenacity 和 SkillsReworked，否则本项无效。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Kept for older configs. SkillsReworked 1.8.2 and older use the vanilla skills window. Newer than 1.8.2 keeps SeneaL UI's skills panel. The saved on/off value is not the switch.": {
+      "src": "Kept for older configs. SkillsReworked 1.8.2 and older use the vanilla skills window. Newer than 1.8.2 keeps SeneaL UI's skills panel. The saved on/off value is not the switch.",
+      "zh": "为旧配置保留。SkillsReworked 1.8.2 及更早版本使用原版技能窗口；1.8.2 之后则保留 SeneaL UI 的技能面板。保存的开关值并不是该开关本身。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "SkillsReworked 1.8.2 and older only. On tries to draw that mod's points inside SeneaL UI's skills panel. The vanilla skills window still opens for 1.8.2 and older, because that window has the Skills and Active skills tabs. Newer than 1.8.2 is unchanged.": {
+      "src": "SkillsReworked 1.8.2 and older only. On tries to draw that mod's points inside SeneaL UI's skills panel. The vanilla skills window still opens for 1.8.2 and older, because that window has the Skills and Active skills tabs. Newer than 1.8.2 is unchanged.",
+      "zh": "仅适用于 SkillsReworked 1.8.2 及更早版本。开启后会尝试把那个 MOD 的点数画进 SeneaL UI 的技能面板里。1.8.2 及更早版本仍然打开原版技能窗口，因为那个窗口有技能和主动技能两个标签页。比 1.8.2 新的版本不受影响。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show your SkillsReworked level directly under the food timers.": {
+      "src": "Show your SkillsReworked level directly under the food timers.",
+      "zh": "在食物计时器的正下方显示你的 SkillsReworked 等级。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Hide the wind and day/time pills under the minimap. The biome name on the map stays.": {
+      "src": "Hide the wind and day/time pills under the minimap. The biome name on the map stays.",
+      "zh": "隐藏小地图下方的风向胶囊和服务器天数/时间胶囊。地图上的群系名称仍然保留。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Status Effects": {
+      "src": "Status Effects",
+      "zh": "状态效果",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Move SeneaL UI's status effect list to a screen corner. Off leaves SeneaL's own placement. Compact Status Squares still replaces this list when that mod is enabled.": {
+      "src": "Move SeneaL UI's status effect list to a screen corner. Off leaves SeneaL's own placement. Compact Status Squares still replaces this list when that mod is enabled.",
+      "zh": "把 SeneaL UI 的状态效果列表挪到屏幕的某个角落。关掉则沿用 SeneaL 原本的位置。若启用了 Compact Status Squares，该列表仍会被那个 MOD 整体替换。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Screen corner for that list. The list grows away from the corner.": {
+      "src": "Screen corner for that list. The list grows away from the corner.",
+      "zh": "该列表停靠在哪个屏幕角落。列表会朝远离这个角落的方向排布。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Show an Items button on the crafting panel. It opens VNEI's full item search. The same button then says Close.": {
+      "src": "Show an Items button on the crafting panel. It opens VNEI's full item search. The same button then says Close.",
+      "zh": "在制作面板上显示一个「物品」按钮，点击打开 VNEI 的完整物品搜索。打开之后同一个按钮会变成「关闭」。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "In the crafting window, click a requirement that is crafted at this same station to open its recipe. Back returns to the recipe you came from.": {
+      "src": "In the crafting window, click a requirement that is crafted at this same station to open its recipe. Back returns to the recipe you came from.",
+      "zh": "在制作窗口里，点击同样能在这个制作台制作的材料需求，就直接打开它的配方。点返回会回到你原来的那个配方。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Stats": {
+      "src": "Stats",
+      "zh": "属性",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Place stat numbers directly beside their names, such as pierce 8. Covers item tooltips and the item window. Off keeps SeneaL's right-aligned numbers.": {
+      "src": "Place stat numbers directly beside their names, such as pierce 8. Covers item tooltips and the item window. Off keeps SeneaL's right-aligned numbers.",
+      "zh": "把属性数值紧接在属性名后面显示，例如「戳刺 8」。作用于物品提示和物品窗口。关掉则沿用 SeneaL 把数值右对齐的排法。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Wallet": {
+      "src": "Wallet",
+      "zh": "钱包",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Keep the coin purse out of chest deposits. Deposit All, Deposit Similar, and Stack All never take coins from the purse. Move coins into your inventory first if you want them in a chest. Turn this off to let those buttons take the purse.": {
+      "src": "Keep the coin purse out of chest deposits. Deposit All, Deposit Similar, and Stack All never take coins from the purse. Move coins into your inventory first if you want them in a chest. Turn this off to let those buttons take the purse.",
+      "zh": "让钱袋不参与箱子存放。「全部存入」「存入相似」「全部堆叠」都不会从钱袋里拿硬币。想把硬币放进箱子，先自己把钱移到物品栏里。关掉则这几个按钮会连钱袋一起处理。",
+      "homes": [
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "seg": "hud"
+    },
+    "Apply": {
+      "src": "Apply",
+      "zh": "应用",
+      "homes": [
+        "method:VanillaSkillsWindow.Apply"
+      ],
+      "seg": "dialogs"
+    },
+    "Quests": {
+      "src": "Quests",
+      "zh": "任务",
+      "homes": [
+        "api:TMP_Text.set_text",
+        "method:SeneaLHudLayoutPlugin.Awake"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Talents": {
+      "src": "Talents",
+      "zh": "天赋",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Level 00": {
+      "src": "Level 00",
+      "zh": "等级 00",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "VNEI": {
+      "src": "VNEI",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "[Lvl:": {
+      "src": "[Lvl:",
+      "zh": "[等级:",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Bounties and treasure maps": {
+      "src": "Bounties and treasure maps",
+      "zh": "赏金与藏宝图",
+      "seg": "tips"
+    },
+    "Bounties": {
+      "src": "Bounties",
+      "zh": "悬赏",
+      "seg": "tips"
+    },
+    "EpicLoot is not loaded.": {
+      "src": "EpicLoot is not loaded.",
+      "zh": "未加载 EpicLoot。",
+      "seg": "tips"
+    },
+    "No adventure data on this character.": {
+      "src": "No adventure data on this character.",
+      "zh": "该角色没有冒险数据。",
+      "seg": "tips"
+    },
+    "No active treasure maps.": {
+      "src": "No active treasure maps.",
+      "zh": "当前没有藏宝图。",
+      "seg": "tips"
+    },
+    "No active bounties.": {
+      "src": "No active bounties.",
+      "zh": "当前没有赏金任务。",
+      "seg": "tips"
+    },
+    "Map": {
+      "src": "Map",
+      "zh": "地图",
+      "seg": "tips"
+    },
+    "5 - Adventure": {
+      "src": "5 - Adventure",
+      "zh": "5 - 冒险",
+      "seg": "tips"
+    },
+    "Max Bounties Per Player": {
+      "src": "Max Bounties Per Player",
+      "zh": "每人赏金上限",
+      "seg": "tips"
+    },
+    "Target": {
+      "src": "Target",
+      "zh": "目标",
+      "seg": "tips"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "seg": "tips"
+    },
+    "Biome": {
+      "src": "Biome",
+      "zh": "群系",
+      "seg": "tips"
+    },
+    "Iron token": {
+      "src": "Iron token",
+      "zh": "铁代币",
+      "seg": "tips"
+    },
+    "Gold token": {
+      "src": "Gold token",
+      "zh": "黄金代币",
+      "seg": "tips"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "seg": "tips"
+    },
+    "none listed": {
+      "src": "none listed",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "see the merchant": {
+      "src": "see the merchant",
+      "zh": "去找商人查看",
+      "seg": "tips"
+    },
+    "Forest token": {
+      "src": "Forest token",
+      "zh": "森林代币",
+      "seg": "tips"
+    },
+    "Position": {
+      "src": "Position",
+      "zh": "位置",
+      "seg": "tips"
+    },
+    "bosses": {
+      "src": "bosses",
+      "zh": "首领",
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "seg": "tips"
+    },
+    "After": {
+      "src": "After",
+      "zh": "之后",
+      "seg": "tips"
+    },
+    "Toggle": {
+      "src": "Toggle",
+      "zh": "切换",
+      "seg": "tips"
+    },
+    "food": {
+      "src": "food",
+      "zh": "食物",
+      "seg": "tips"
+    },
+    "time": {
+      "src": "time",
+      "zh": "时间",
+      "seg": "tips"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "根",
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "Set": {
+      "src": "Set",
+      "zh": "设置",
+      "seg": "tips"
+    },
+    "Layout": {
+      "src": "Layout",
+      "zh": "布局",
+      "seg": "tips"
+    },
+    "Capacity": {
+      "src": "Capacity",
+      "zh": "容量",
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "seg": "tips"
+    },
+    "Passive": {
+      "src": "Passive",
+      "zh": "被动",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "Shortcut for boss power": {
+      "src": "Shortcut for boss power",
+      "zh": "首领能力快捷键 ",
+      "seg": "tips"
+    },
+    "Execute": {
+      "src": "Execute",
+      "zh": "处决",
+      "seg": "tips"
+    },
+    "Notifications": {
+      "src": "Notifications",
+      "zh": "通知",
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "seg": "tips"
+    },
+    "Group": {
+      "src": "Group",
+      "zh": "队伍",
+      "seg": "tips"
+    },
+    "Badge": {
+      "src": "Badge",
+      "zh": "徽章",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Refresh": {
+      "src": "Refresh",
+      "zh": "刷新",
+      "seg": "tips"
+    },
+    "Time": {
+      "src": "Time",
+      "zh": "时间",
+      "seg": "tips"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "数值",
+      "seg": "tips"
+    },
+    "Arrow": {
+      "src": "Arrow",
+      "zh": "箭",
+      "seg": "tips"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "seg": "tips"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命",
+      "seg": "tips"
+    },
+    "Aggressive": {
+      "src": "Aggressive",
+      "zh": "激进",
+      "seg": "tips"
+    },
+    "Curious": {
+      "src": "Curious",
+      "zh": "好奇",
+      "seg": "tips"
+    },
+    "Quick": {
+      "src": "Quick",
+      "zh": "快捷",
+      "seg": "tips"
+    },
+    "Stamina": {
+      "src": "Stamina",
+      "zh": "耐力",
+      "seg": "tips"
+    },
+    "2 - Active Powers": {
+      "src": "2 - Active Powers",
+      "zh": "2 - 能力栏"
+    },
+    "Pixels to leave between the bottom of that cluster and the bottom of the screen.": {
+      "src": "Pixels to leave between the bottom of that cluster and the bottom of the screen.",
+      "zh": "该组件组底部与屏幕底部之间留出的像素。",
+      "from": "legacy"
+    },
+    "Extra horizontal nudge in pixels. Positive moves right.": {
+      "src": "Extra horizontal nudge in pixels. Positive moves right.",
+      "zh": "额外的水平微调（像素）。正值向右。",
+      "from": "legacy"
+    },
+    "Extra vertical nudge in pixels, after BottomLeft placement. Positive moves up.": {
+      "src": "Extra vertical nudge in pixels, after BottomLeft placement. Positive moves up.",
+      "zh": "在左下角定位后额外的垂直微调（像素）。正值向上。",
+      "from": "legacy"
+    },
+    "Extra pixels to raise the health and food cluster. Positive moves up. Applied on top of LiftAboveHotbar.": {
+      "src": "Extra pixels to raise the health and food cluster. Positive moves up. Applied on top of LiftAboveHotbar.",
+      "zh": "额外抬高生命值与食物组件组的像素。正值向上。叠加在 LiftAboveHotbar 之上。",
+      "from": "legacy"
+    },
+    "Pixels to move the minimap, wind pill, and time pill. Negative moves left.": {
+      "src": "Pixels to move the minimap, wind pill, and time pill. Negative moves left.",
+      "zh": "移动小地图、风力条和时间条的像素。负值向左。",
+      "from": "legacy"
+    },
+    "Pixels to move the minimap cluster. Positive moves up.": {
+      "src": "Pixels to move the minimap cluster. Positive moves up.",
+      "zh": "移动小地图组件组的像素。正值向上。",
+      "from": "legacy"
+    },
+    "Pixels to move boss health bars. Positive moves up. Regular enemy bars stay where SeneaL UI put them.": {
+      "src": "Pixels to move boss health bars. Positive moves up. Regular enemy bars stay where SeneaL UI put them.",
+      "zh": "移动Boss血条的像素。正值向上。普通敌人血条保持在 SeneaL UI 原位。",
+      "from": "legacy"
+    },
+    "Pixels between the top of the screen and the compass. The hotbar and action slots never move it.": {
+      "src": "Pixels between the top of the screen and the compass. The hotbar and action slots never move it.",
+      "zh": "屏幕顶部与指南针之间的像素。快捷栏和动作栏不会推动它。",
+      "from": "legacy"
+    },
+    "Pixels between the slain / biome banner and whatever is above it: the compass, or the boss bar when one is showing.": {
+      "src": "Pixels between the slain / biome banner and whatever is above it: the compass, or the boss bar when one is showing.",
+      "zh": "击杀/群系横幅与上方内容（指南针，或显示中的Boss条）之间的像素。",
+      "from": "legacy"
+    },
+    "Size of the large middle-of-screen message. 1 is SeneaL's size.": {
+      "src": "Size of the large middle-of-screen message. 1 is SeneaL's size.",
+      "zh": "屏幕中央大消息的尺寸。1 为 SeneaL 原始大小。",
+      "from": "legacy"
+    },
+    "Pixels between the food column and the first Passive Powers icon, and between the two icons.": {
+      "src": "Pixels between the food column and the first Passive Powers icon, and between the two icons.",
+      "zh": "食物列与第一个被动之力图标之间、以及两个图标之间的像素。",
+      "from": "legacy"
+    },
+    "Size of the Passive Powers icons, their key labels, and the shared cooldown. 1 is the current size. Smaller than 1 shrinks them.": {
+      "src": "Size of the Passive Powers icons, their key labels, and the shared cooldown. 1 is the current size. Smaller than 1 shrinks them.",
+      "zh": "被动之力图标、其按键标签和共享冷却的尺寸。1 为当前大小。小于 1 会缩小。",
+      "from": "legacy"
+    },
+    "Extra nudge for the Passive Powers icons. Positive moves right.": {
+      "src": "Extra nudge for the Passive Powers icons. Positive moves right.",
+      "zh": "被动之力图标的额外水平微调。正值向右。",
+      "from": "legacy"
+    },
+    "Extra nudge for the Passive Powers icons. Positive moves up.": {
+      "src": "Extra nudge for the Passive Powers icons. Positive moves up.",
+      "zh": "被动之力图标的额外垂直微调。正值向上。",
+      "from": "legacy"
+    },
+    "Text size of the current/max piece health number.": {
+      "src": "Text size of the current/max piece health number.",
+      "zh": "建造物当前/最大生命值数字的文字大小。",
+      "from": "legacy"
+    },
+    "Text size of the piece health percent.": {
+      "src": "Text size of the piece health percent.",
+      "zh": "建造物生命百分比文字的大小。",
+      "from": "legacy"
+    },
+    "Size of the Alerted/Aware icons in pixels. SeneaL's own size is about 26.": {
+      "src": "Size of the Alerted/Aware icons in pixels. SeneaL's own size is about 26.",
+      "zh": "警戒/察觉图标的尺寸（像素）。SeneaL 原始约为 26。",
+      "from": "legacy"
+    },
+    "Raise the Alerted/Aware icons above the creature name, in pixels.": {
+      "src": "Raise the Alerted/Aware icons above the creature name, in pixels.",
+      "zh": "将警戒/察觉图标抬高到生物名称上方的像素。",
+      "from": "legacy"
+    },
+    "Opacity of the Alerted/Aware icons. 1 is fully visible, 0 is invisible.": {
+      "src": "Opacity of the Alerted/Aware icons. 1 is fully visible, 0 is invisible.",
+      "zh": "警戒/察觉图标的不透明度。1 完全可见，0 不可见。",
+      "from": "legacy"
+    },
+    "Size of the creature or player name above the health bar. 1 is SeneaL's size.": {
+      "src": "Size of the creature or player name above the health bar. 1 is SeneaL's size.",
+      "zh": "血条上方生物或玩家名称的尺寸。1 为 SeneaL 原始大小。",
+      "from": "legacy"
+    },
+    "Size of the current/max health numbers. 1 is SeneaL's size.": {
+      "src": "Size of the current/max health numbers. 1 is SeneaL's size.",
+      "zh": "当前/最大生命值数字的尺寸。1 为 SeneaL 原始大小。",
+      "from": "legacy"
+    },
+    "Width of creature and player health bars. 1 is SeneaL's width. Boss bars stay the same. The health fill uses this width too.": {
+      "src": "Width of creature and player health bars. 1 is SeneaL's width. Boss bars stay the same. The health fill uses this width too.",
+      "zh": "生物与玩家血条的宽度。1 为 SeneaL 原始宽度。Boss条不变。血量填充也使用此宽度。",
+      "from": "legacy"
+    },
+    "Size of each creature level star, in pixels. Every star uses this size, and it stays matched to the health bar when you move closer or farther.": {
+      "src": "Size of each creature level star, in pixels. Every star uses this size, and it stays matched to the health bar when you move closer or farther.",
+      "zh": "每个生物等级星的尺寸（像素）。每颗星都用该尺寸，且随你远近始终与血条匹配。",
+      "from": "legacy"
+    },
+    "Font size of our own level label when CLLC is not providing one.": {
+      "src": "Font size of our own level label when CLLC is not providing one.",
+      "zh": "在 CLLC 未提供等级标签时，我们自带等级标签的字号。",
+      "from": "legacy"
+    },
+    "How heavy the stamina, eitr, and adrenaline numbers look. 0 is SeneaL's own weight. 1 thickens the digits (face dilate + outline). Change it in F1 and you should see it immediately.": {
+      "src": "How heavy the stamina, eitr, and adrenaline numbers look. 0 is SeneaL's own weight. 1 thickens the digits (face dilate + outline). Change it in F1 and you should see it immediately.",
+      "zh": "耐力、埃达之能和血怒数字的字重。0 为 SeneaL 原始字重。1 会加粗数字（膨胀 + 描边）。在 F1 中修改应立即可见。",
+      "from": "legacy"
+    },
+    "How far that glow spreads past the button's own edge, in pixels. 0 hides it. This does not change the check mark.": {
+      "src": "How far that glow spreads past the button's own edge, in pixels. 0 hides it. This does not change the check mark.",
+      "zh": "该光晕超出按钮边缘的扩散距离（像素）。0 为隐藏。不影响对勾。",
+      "from": "legacy"
+    },
+    "Size of that check mark, in pixels.": {
+      "src": "Size of that check mark, in pixels.",
+      "zh": "该对勾的尺寸（像素）。",
+      "from": "legacy"
+    },
+    "How strong that interior color is. 0 is invisible. 1 is a solid plate under the icon.": {
+      "src": "How strong that interior color is. 0 is invisible. 1 is a solid plate under the icon.",
+      "zh": "该内部颜色的强度。0 不可见。1 为图标下的实心底板。",
+      "from": "legacy"
+    },
+    "How opaque that fill is. 1 is solid. 0 is invisible.": {
+      "src": "How opaque that fill is. 1 is solid. 0 is invisible.",
+      "zh": "该填充的不透明度。1 为实心。0 不可见。",
+      "from": "legacy"
+    },
+    "Horizontal nudge for that food-bar level, in pixels. Positive moves right. Longer levels grow to the right.": {
+      "src": "Horizontal nudge for that food-bar level, in pixels. Positive moves right. Longer levels grow to the right.",
+      "zh": "该食物条等级的水平微调（像素）。正值向右。更长的等级向右延伸。",
+      "from": "legacy"
+    },
+    "Vertical nudge for that food-bar level, in pixels. Positive moves up.": {
+      "src": "Vertical nudge for that food-bar level, in pixels. Positive moves up.",
+      "zh": "该食物条等级的垂直微调（像素）。正值向上。",
+      "from": "legacy"
+    },
+    "Horizontal distance from that corner, in pixels. Positive moves right.": {
+      "src": "Horizontal distance from that corner, in pixels. Positive moves right.",
+      "zh": "距该角的水平距离（像素）。正值向右。",
+      "from": "legacy"
+    },
+    "Vertical distance from that corner, in pixels. Positive moves up.": {
+      "src": "Vertical distance from that corner, in pixels. Positive moves up.",
+      "zh": "距该角的垂直距离（像素）。正值向上。",
+      "from": "legacy"
+    },
+    " - Active Powers": {
+      "src": " - Active Powers",
+      "zh": " - 能力栏",
+      "from": "legacy-frag"
+    },
+    "PassivePowers Depletion ": {
+      "src": "PassivePowers Depletion ",
+      "zh": "被动能力耗尽 ",
+      "from": "legacy-frag"
+    },
+    "Shortcut for boss power ": {
+      "src": "Shortcut for boss power ",
+      "zh": "首领能力快捷键 ",
+      "from": "legacy-frag"
+    },
+    "Treasure map": {
+      "src": "Treasure map",
+      "zh": "藏宝图",
+      "from": "legacy"
+    },
+    "Show a Talents button beside that character-window level. It opens TalentTree. Needs TalentTree installed.": {
+      "src": "Show a Talents button beside that character-window level. It opens TalentTree. Needs TalentTree installed.",
+      "zh": "在角色窗口的等级旁边显示一个 Talents 按钮，点击可打开 TalentTree。需要已安装 TalentTree。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Bounties: {0}/{1}    Treasure: {2}",
+      "replacement": "悬赏：{0}/{1}    宝藏：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.Rebuild"
+      ]
+    },
+    {
+      "template": "{0}  ({1}{2}\nZone: {3}\nStars: {4}\nLoot: , {5}\nAdds: , {6} x{7} ({8} stars)",
+      "replacement": "{0}  ({1}{2}\n区域：{3}\n星级：{4}\n战利品：, {5}\n增援：, {6} x{7}（{8} 星）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:AdventureJournal::Localize",
+        "call:AdventureJournal::Monster",
+        "op:Ldc_I4_S",
+        "call:AdventureJournal::Zone",
+        "op:Ldc_I4_0",
+        "op:Ldloc_0",
+        "call:AdventureJournal::Monster",
+        "call:Convert::ToInt32",
+        "call:Convert::ToInt32"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.BountyText"
+      ]
+    },
+    {
+      "template": "Zone: {0}",
+      "replacement": "区域：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:AdventureJournal::Zone"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.BountyText"
+      ]
+    },
+    {
+      "template": "Stars: {0}",
+      "replacement": "星级：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldc_I4_0"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.BountyText"
+      ]
+    },
+    {
+      "template": "Loot: , {0}",
+      "replacement": "战利品：, {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldloc_0"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.BountyText"
+      ]
+    },
+    {
+      "template": "Adds: , {0} x{1} ({2} stars)",
+      "replacement": "增援：, {0} x{1}（{2} 星）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:AdventureJournal::Monster",
+        "call:Convert::ToInt32",
+        "call:Convert::ToInt32"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.BountyText"
+      ]
+    },
+    {
+      "template": "Loot: {0}",
+      "replacement": "战利品：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:AdventureJournal::TreasureLoot"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.TreasureText"
+      ]
+    },
+    {
+      "template": "{0} x{1}",
+      "replacement": "{0} ×{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.AdventureJournal.AddCount"
+      ]
+    },
+    {
+      "template": "Level {0}",
+      "replacement": "等级 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.CharacterExtras.TickLevel"
+      ]
+    },
+    {
+      "template": "PassivePowers {0}",
+      "replacement": "被动神力 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:PowersLayout::PowerName"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.PowersLayout.PlacePowers"
+      ]
+    },
+    {
+      "template": "PassivePowers Depletion {0}",
+      "replacement": "PassivePowers 耗尽 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:PowersLayout::PowerName"
+      ],
+      "homes": [
+        "method:SeneaLHudLayout.PowersLayout.PlacePowers"
+      ]
+    },
+    {
+      "template": "Shortcut for boss power {0}",
+      "replacement": "首领之力 {0} 的快捷键",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SeneaLHudLayout.PowersLayout.ShortcutText"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_ench_after": {
+      "src": "After",
+      "zh": "之后"
+    },
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方"
+    },
+    "label_capacity": {
+      "src": "Capacity",
+      "zh": "容量"
+    },
+    "mp_hudlayout_minimap": {
+      "src": "Minimap",
+      "zh": "小地图"
+    },
+    "mp_armpaint_apply": {
+      "src": "Apply",
+      "zh": "应用"
+    },
+    "mp_slots_band_quick": {
+      "src": "Quick",
+      "zh": "迅捷"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mod_epicloot_shardcategory_boss": {
+      "src": "Boss",
+      "zh": "首领"
+    },
+    "vnpc_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "vnpc_slevel_food": {
+      "src": "food",
+      "zh": "食物"
+    },
+    "vnpc_quest_deadline": {
+      "src": "time",
+      "zh": "期限"
+    },
+    "vnpc_opt_back": {
+      "src": "Back",
+      "zh": "返回"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "vnpc_opt_npc_chat": {
+      "src": "Chat",
+      "zh": "聊天"
+    },
+    "vnpc_book_traits": {
+      "src": "Character",
+      "zh": "角色面板"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "vnpc_roster_hp": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "vnpc_trait_curious": {
+      "src": "Curious",
+      "zh": "好奇"
+    },
+    "mp_fgrp_bounties": {
+      "src": "Bounties",
+      "zh": "悬赏"
+    },
+    "mp_admin_clear": {
+      "src": "Clear",
+      "zh": "清除"
+    },
+    "mp_groups_radial": {
+      "src": "Group",
+      "zh": "队伍"
+    },
+    "mp_hudlayout_hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏"
+    },
+    "mp_compass_guide_title": {
+      "src": "Compass",
+      "zh": "指南针"
+    },
+    "mp_barr_refresh": {
+      "src": "Refresh",
+      "zh": "刷新"
+    }
+  }
+}

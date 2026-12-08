@@ -1,0 +1,141 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.jekkle.valheim.carturcharselect",
+    "targetName": "CarturCharSelect",
+    "targetVersion": "1.0.0",
+    "displayName": "Cartur's Character Select - 角色选择",
+    "md5": "af1de5a30efcaccbae3d7c7ca6246a30",
+    "size": 43008
+  },
+  "objects": {},
+  "strings": {
+    "Cartur's Character Select": {
+      "src": "Cartur's Character Select",
+      "zh": "卡特的人物选择",
+      "homes": [
+        "method:CarturCharSelect.Plugin"
+      ],
+      "seg": "names"
+    },
+    "CARTUR'S": {
+      "src": "CARTUR'S",
+      "zh": "卡特的",
+      "homes": [
+        "method:CharScreen.RuneLogo"
+      ],
+      "seg": "dialogs"
+    },
+    "Shadow": {
+      "src": "Shadow",
+      "zh": "暗影",
+      "homes": [
+        "method:CharScreen.BuildPanel"
+      ],
+      "seg": "dialogs"
+    },
+    "Band": {
+      "src": "Band",
+      "zh": "乐队",
+      "homes": [
+        "method:CharScreen.BuildPanel"
+      ],
+      "seg": "dialogs"
+    },
+    "CHARACTERS": {
+      "src": "CHARACTERS",
+      "zh": "人物",
+      "homes": [
+        "method:CharScreen.BuildPanel"
+      ],
+      "seg": "dialogs"
+    },
+    "Double-click a character to play": {
+      "src": "Double-click a character to play",
+      "zh": "双击人物即可开始游戏",
+      "homes": [
+        "method:CharScreen.BuildPanel"
+      ],
+      "seg": "dialogs"
+    },
+    "No characters yet": {
+      "src": "No characters yet",
+      "zh": "还没有人物",
+      "homes": [
+        "method:CharScreen.BuildPanel"
+      ],
+      "seg": "dialogs"
+    },
+    "Apply": {
+      "src": "Apply",
+      "zh": "应用",
+      "homes": [
+        "method:CharScreen.BuildPanel"
+      ],
+      "seg": "dialogs"
+    },
+    "Body": {
+      "src": "Body",
+      "zh": "体型",
+      "homes": [
+        "method:CharScreen.BuildRows"
+      ],
+      "seg": "dialogs"
+    },
+    "light": {
+      "src": "light",
+      "zh": "",
+      "homes": [
+        "method:CarturCharSelect.CharScreen._warm"
+      ],
+      "seg": "tips"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:CarturCharSelect.CharScreen/<>c.<BuildPanel>b__137_0"
+      ],
+      "seg": "tips"
+    },
+    "CLOUD": {
+      "src": "CLOUD",
+      "zh": "云端",
+      "seg": "runtime"
+    },
+    "refresh failed:": {
+      "src": "refresh failed:",
+      "zh": "刷新失败："
+    },
+    "d MMM yyyy": {
+      "src": "d MMM yyyy",
+      "zh": "yyyy年M月d日",
+      "homes": [
+        "method:CarturCharSelect.CharScreen.Played"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "Last played {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Call"
+      ],
+      "homes": [
+        "method:CarturCharSelect.CharScreen.BuildRows"
+      ]
+    },
+    {
+      "template": "start scene not as expected (fire {0}, camera {1}, canvas {2}) - vanilla character select left alone",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CharScreen.For"
+      ]
+    }
+  ]
+}

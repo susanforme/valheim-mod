@@ -1,0 +1,804 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "TastyChickenLegs.NoSmokeStayLit",
+    "targetName": "NoSmokeStayLit",
+    "targetVersion": "2.4.2",
+    "displayName": "No Smoke Stay Lit - 不熄火",
+    "md5": "b3422ad9cd080b2c1ae702bdcb621cd5",
+    "size": 72192
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "Basic Settings": "基础设置",
+      "Fire Things Keep Lit": "火源保持燃烧",
+      "Smelters Keep Lit": "熔炉持续燃烧",
+      "Custom": "自定义物品",
+      "Timed Torches": "定时火把",
+      "Timer Settings": "定时设置",
+      "Really, I Want Smoke": "我就是要烟"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Basic Settings::Mod Enabled": {
+        "name": "启用 MOD",
+        "desc": {
+          "src": "Sets the mod to be enabled or not. [Synced with Server]",
+          "zh": "设置是否启用本 MOD。 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Camp Fire Keep Lit": {
+        "name": "营火持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Campfire [Synced with Server]",
+          "zh": "允许营火使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Bonfire Keep Lit": {
+        "name": "篝火持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Bonfire [Synced with Server]",
+          "zh": "允许篝火使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Hearth Keep Lit": {
+        "name": "壁炉持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Hearth [Synced with Server]",
+          "zh": "允许壁炉使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Wall Torch Keep Lit": {
+        "name": "壁挂火把持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Sconce [Synced with Server]",
+          "zh": "允许壁灯使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Iron Torch Keep Lit": {
+        "name": "铁火把持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Standing iron torch [Synced with Server]",
+          "zh": "允许立式铁火把使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Wood Torch Keep Lit": {
+        "name": "木火把持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Standing wood torch [Synced with Server]",
+          "zh": "允许立式木火把使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Green Torch Keep Lit": {
+        "name": "绿火把持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Standing green-burning iron torch [Synced with Server]",
+          "zh": "允许立式绿焰铁火把使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Blue Torch Keep Lit": {
+        "name": "蓝火把持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Standing blue-burning iron torch [Synced with Server]",
+          "zh": "允许立式蓝焰铁火把使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Standing Brazier Keep Lit": {
+        "name": "立式火盆持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Standing brazier [Synced with Server]",
+          "zh": "允许立式火盆使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::Ceiling Brazier Keep Lit": {
+        "name": "吊挂火盆持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Hanging brazier [Synced with Server]",
+          "zh": "允许吊挂火盆使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Fire Things Keep Lit::JackOTurnip Keep Lit": {
+        "name": "杰克南瓜持续燃烧",
+        "desc": {
+          "src": "Allow eternal fuel for Jack-o-turnip [Synced with Server]",
+          "zh": "允许杰克南瓜使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Smelters Keep Lit::Stone Oven Keep Fueled": {
+        "name": "石炉持续加燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Stone oven [Synced with Server]",
+          "zh": "允许石炉使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Smelters Keep Lit::HotTub Keep Fueled": {
+        "name": "热水浴缸持续加燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Hot tub [Synced with Server]",
+          "zh": "允许热水浴缸使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Smelters Keep Lit::Smelter Keep Fueled": {
+        "name": "熔炉持续加燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Smelter [Synced with Server]",
+          "zh": "允许熔炉使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Smelters Keep Lit::BlastFurnace Keep Fueled": {
+        "name": "高炉持续加燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Blast furnace [Synced with Server]",
+          "zh": "允许高炉使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Smelters Keep Lit::EitrRefinery Keep Fueled": {
+        "name": "埃达提炼器持续加燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Eitr refinery [Synced with Server]",
+          "zh": "允许埃达提炼器使用永恒燃料 [与服务器同步]"
+        }
+      },
+      "Custom::Custom Items Keep Lit": {
+        "name": "自定义物品持续燃烧",
+        "desc": {
+          "src": "Enable Fuel Eternal to manage fuel for custom items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" ) [Synced with Server]",
+          "zh": "启用「燃料永恒」来管理其他 MOD 添加的自定义物品，英文逗号分隔且不留空格（例如 \"rk_campfire,rk_hearth,rk_brazier\" ） [与服务器同步]"
+        }
+      },
+      "Timed Torches::Wall Torch on Timer": {
+        "name": "壁挂火把定时",
+        "desc": {
+          "src": "Allow timer fuel for Sconce [Synced with Server]",
+          "zh": "允许壁灯使用定时燃料 [与服务器同步]"
+        }
+      },
+      "Timed Torches::Iron Torch On Timer": {
+        "name": "铁火把定时",
+        "desc": {
+          "src": "Allow timer for Standing iron torch [Synced with Server]",
+          "zh": "允许立式铁火把使用定时 [与服务器同步]"
+        }
+      },
+      "Timed Torches::Wood Torch on Timer": {
+        "name": "木火把定时",
+        "desc": {
+          "src": "Allow timer for Standing wood torch [Synced with Server]",
+          "zh": "允许立式木火把使用定时 [与服务器同步]"
+        }
+      },
+      "Timed Torches::Green Torch on Timer": {
+        "name": "绿火把定时",
+        "desc": {
+          "src": "Allow timer for Standing green-burning iron torch [Synced with Server]",
+          "zh": "允许立式绿焰铁火把使用定时 [与服务器同步]"
+        }
+      },
+      "Timed Torches::Blue Torch on Timer": {
+        "name": "蓝火把定时",
+        "desc": {
+          "src": "Allow timer for Standing blue-burning iron torch [Synced with Server]",
+          "zh": "允许立式蓝焰铁火把使用定时 [与服务器同步]"
+        }
+      },
+      "Timed Torches::Standing Brazier on Timer": {
+        "name": "立式火盆定时",
+        "desc": {
+          "src": "Allow timer for Standing brazier [Synced with Server]",
+          "zh": "允许立式火盆使用定时 [与服务器同步]"
+        }
+      },
+      "Timed Torches::Ceiling Brazier on Timer": {
+        "name": "吊挂火盆定时",
+        "desc": {
+          "src": "Allow timer for Hanging brazier [Synced with Server]",
+          "zh": "允许吊挂火盆使用定时 [与服务器同步]"
+        }
+      },
+      "Timed Torches::Jackoturnip on Timer": {
+        "name": "杰克南瓜定时",
+        "desc": {
+          "src": "Allow timer for Jack-o-turnip [Synced with Server]",
+          "zh": "允许杰克南瓜使用定时 [与服务器同步]"
+        }
+      },
+      "Custom::Custom Items on Timers": {
+        "name": "自定义物品定时",
+        "desc": {
+          "src": "Enable Timers for items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" ) [Synced with Server]",
+          "zh": "为其他 MOD 添加的物品启用定时，英文逗号分隔且不留空格（例如 \"rk_campfire,rk_hearth,rk_brazier\" ） [与服务器同步]"
+        }
+      },
+      "Basic Settings::Keep on when wet": {
+        "name": "淋湿时保持燃烧",
+        "desc": {
+          "src": "Keep fires lit even when raining and wet [Synced with Server]",
+          "zh": "即使下雨被淋湿也保持火堆燃烧 [与服务器同步]"
+        }
+      },
+      "Timer Settings::Timer On Hours (Night Time)": {
+        "name": "夜间开启小时",
+        "desc": {
+          "src": "Time to Turn on at night in 24 hour time.  Example 7pm is 19 hours. [Synced with Server]",
+          "zh": "夜间开启时间，24 小时制。例如晚上 7 点为 19 点。 [与服务器同步]"
+        }
+      },
+      "Timer Settings::Timer On Mins (Night Time)": {
+        "name": "夜间开启分钟",
+        "desc": {
+          "src": "Minutes in the hour.  This will be added to the hours above. [Synced with Server]",
+          "zh": "小时内的分钟数。会加在上面的小时数上。 [与服务器同步]"
+        }
+      },
+      "Timer Settings::Timer Off Hours (Day Time)": {
+        "name": "白天关闭小时",
+        "desc": {
+          "src": "Time to Turn off the monring in 24 hour time.  Example 7pm is 19 hours. [Synced with Server]",
+          "zh": "关闭时间，24 小时制。例如晚上 7 点为 19 点。 [与服务器同步]"
+        }
+      },
+      "Timer Settings::Timer Off Mins (Day Time)": {
+        "name": "白天关闭分钟",
+        "desc": {
+          "src": "Minutes in the hour.  This will be added to the hours above. [Synced with Server]",
+          "zh": "小时内的分钟数。会加在上面的小时数上。 [与服务器同步]"
+        }
+      },
+      "Really, I Want Smoke::Camp Fire Enable Smoke": {
+        "name": "营火启用烟雾",
+        "desc": {
+          "src": "Enable eternal Smoke for Bonfire [Synced with Server]",
+          "zh": "为篝火启用永恒烟雾 [与服务器同步]"
+        }
+      },
+      "Really, I Want Smoke::Hearth Enable Smoke": {
+        "name": "壁炉启用烟雾",
+        "desc": {
+          "src": "Enable Smoke for Hearth [Synced with Server]",
+          "zh": "为壁炉启用烟雾 [与服务器同步]"
+        }
+      },
+      "Really, I Want Smoke::Standing Brazier Enable Smoke": {
+        "name": "立式火盆启用烟雾",
+        "desc": {
+          "src": "Enable for Standing brazier [Synced with Server]",
+          "zh": "为立式火盆启用 [与服务器同步]"
+        }
+      },
+      "Really, I Want Smoke::Ceiling Brazier Enable Smoke": {
+        "name": "吊挂火盆启用烟雾",
+        "desc": {
+          "src": "Enable timer for Hanging brazier [Synced with Server]",
+          "zh": "为吊挂火盆启用定时 [与服务器同步]"
+        }
+      },
+      "Really, I Want Smoke::Smelter Enable Smoke": {
+        "name": "熔炉启用烟雾",
+        "desc": {
+          "src": "Enable Smoke for Smelter.  This disables Smelter Stacking [Synced with Server]",
+          "zh": "为熔炉启用烟雾。这会禁用熔炉叠加 [与服务器同步]"
+        }
+      },
+      "Really, I Want Smoke::Oven Enable Smoke": {
+        "name": "烤炉启用烟雾",
+        "desc": {
+          "src": "Enable Smoke for Cooking Station. [Synced with Server]",
+          "zh": "为烹饪台启用烟雾。 [与服务器同步]"
+        }
+      },
+      "Really, I Want Smoke::Bonfire Enable Smoke": {
+        "name": "篝火启用烟雾",
+        "desc": {
+          "src": "Enable Smoke for Bonfire. [Synced with Server]",
+          "zh": "为篝火启用烟雾。 [与服务器同步]"
+        }
+      },
+      "Basic Settings::Always On In Dark Biomes": {
+        "name": "黑暗群系中常亮",
+        "desc": {
+          "src": "If true, torches will always burn in areas that Valheim considers 'always dark'. E.g Mistlands or any biome during a storm [Synced with Server]",
+          "zh": "开启后，火把会在英灵神殿判定为「永久黑暗」的区域一直燃烧，例如迷雾之地或任何群系遇上风暴时 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Basic Settings": {
+      "src": "Basic Settings",
+      "zh": "基础设置",
+      "seg": "names"
+    },
+    "Mod Enabled": {
+      "src": "Mod Enabled",
+      "zh": "启用 MOD",
+      "seg": "names"
+    },
+    "Bonfire Keep Lit": {
+      "src": "Bonfire Keep Lit",
+      "zh": "篝火持续燃烧",
+      "seg": "names"
+    },
+    "Hearth Keep Lit": {
+      "src": "Hearth Keep Lit",
+      "zh": "壁炉持续燃烧",
+      "seg": "names"
+    },
+    "JackOTurnip Keep Lit": {
+      "src": "JackOTurnip Keep Lit",
+      "zh": "杰克南瓜持续燃烧",
+      "seg": "names"
+    },
+    "Smelters Keep Lit": {
+      "src": "Smelters Keep Lit",
+      "zh": "熔炉持续燃烧",
+      "seg": "names"
+    },
+    "HotTub Keep Fueled": {
+      "src": "HotTub Keep Fueled",
+      "zh": "热水浴缸持续加燃料",
+      "seg": "names"
+    },
+    "Smelter Keep Fueled": {
+      "src": "Smelter Keep Fueled",
+      "zh": "熔炉持续加燃料",
+      "seg": "names"
+    },
+    "BlastFurnace Keep Fueled": {
+      "src": "BlastFurnace Keep Fueled",
+      "zh": "高炉持续加燃料",
+      "seg": "names"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置会被锁定，只有服务器管理员能修改。",
+      "seg": "tips"
+    },
+    "Sets the mod to be enabled or not.": {
+      "src": "Sets the mod to be enabled or not.",
+      "zh": "设置是否启用本 MOD。",
+      "seg": "tips"
+    },
+    "Fire Things Keep Lit": {
+      "src": "Fire Things Keep Lit",
+      "zh": "火源保持燃烧",
+      "seg": "tips"
+    },
+    "Camp Fire Keep Lit": {
+      "src": "Camp Fire Keep Lit",
+      "zh": "营火持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Campfire": {
+      "src": "Allow eternal fuel for Campfire",
+      "zh": "允许营火使用永恒燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Bonfire": {
+      "src": "Allow eternal fuel for Bonfire",
+      "zh": "允许篝火使用永恒燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Hearth": {
+      "src": "Allow eternal fuel for Hearth",
+      "zh": "允许壁炉使用永恒燃料",
+      "seg": "tips"
+    },
+    "Wall Torch Keep Lit": {
+      "src": "Wall Torch Keep Lit",
+      "zh": "壁挂火把持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Sconce": {
+      "src": "Allow eternal fuel for Sconce",
+      "zh": "允许壁灯使用永恒燃料",
+      "seg": "tips"
+    },
+    "Iron Torch Keep Lit": {
+      "src": "Iron Torch Keep Lit",
+      "zh": "铁火把持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Standing iron torch": {
+      "src": "Allow eternal fuel for Standing iron torch",
+      "zh": "允许立式铁火把使用永恒燃料",
+      "seg": "tips"
+    },
+    "Wood Torch Keep Lit": {
+      "src": "Wood Torch Keep Lit",
+      "zh": "木火把持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Standing wood torch": {
+      "src": "Allow eternal fuel for Standing wood torch",
+      "zh": "允许立式木火把使用永恒燃料",
+      "seg": "tips"
+    },
+    "Green Torch Keep Lit": {
+      "src": "Green Torch Keep Lit",
+      "zh": "绿火把持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Standing green-burning iron torch": {
+      "src": "Allow eternal fuel for Standing green-burning iron torch",
+      "zh": "允许立式绿焰铁火把使用永恒燃料",
+      "seg": "tips"
+    },
+    "Blue Torch Keep Lit": {
+      "src": "Blue Torch Keep Lit",
+      "zh": "蓝火把持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Standing blue-burning iron torch": {
+      "src": "Allow eternal fuel for Standing blue-burning iron torch",
+      "zh": "允许立式蓝焰铁火把使用永恒燃料",
+      "seg": "tips"
+    },
+    "Standing Brazier Keep Lit": {
+      "src": "Standing Brazier Keep Lit",
+      "zh": "立式火盆持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Standing brazier": {
+      "src": "Allow eternal fuel for Standing brazier",
+      "zh": "允许立式火盆使用永恒燃料",
+      "seg": "tips"
+    },
+    "Ceiling Brazier Keep Lit": {
+      "src": "Ceiling Brazier Keep Lit",
+      "zh": "吊挂火盆持续燃烧",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Hanging brazier": {
+      "src": "Allow eternal fuel for Hanging brazier",
+      "zh": "允许吊挂火盆使用永恒燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Jack-o-turnip": {
+      "src": "Allow eternal fuel for Jack-o-turnip",
+      "zh": "允许杰克南瓜使用永恒燃料",
+      "seg": "tips"
+    },
+    "Stone Oven Keep Fueled": {
+      "src": "Stone Oven Keep Fueled",
+      "zh": "石炉持续加燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Stone oven": {
+      "src": "Allow eternal fuel for Stone oven",
+      "zh": "允许石炉使用永恒燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Hot tub": {
+      "src": "Allow eternal fuel for Hot tub",
+      "zh": "允许热水浴缸使用永恒燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Smelter": {
+      "src": "Allow eternal fuel for Smelter",
+      "zh": "允许熔炉使用永恒燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Blast furnace": {
+      "src": "Allow eternal fuel for Blast furnace",
+      "zh": "允许高炉使用永恒燃料",
+      "seg": "tips"
+    },
+    "EitrRefinery Keep Fueled": {
+      "src": "EitrRefinery Keep Fueled",
+      "zh": "埃达提炼器持续加燃料",
+      "seg": "tips"
+    },
+    "Allow eternal fuel for Eitr refinery": {
+      "src": "Allow eternal fuel for Eitr refinery",
+      "zh": "允许埃达提炼器使用永恒燃料",
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义物品",
+      "seg": "tips"
+    },
+    "Custom Items Keep Lit": {
+      "src": "Custom Items Keep Lit",
+      "zh": "自定义物品持续燃烧",
+      "seg": "tips"
+    },
+    "Enable Fuel Eternal to manage fuel for custom items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" )": {
+      "src": "Enable Fuel Eternal to manage fuel for custom items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" )",
+      "zh": "启用「燃料永恒」来管理其他 MOD 添加的自定义物品，英文逗号分隔且不留空格（例如 \"rk_campfire,rk_hearth,rk_brazier\" ）",
+      "seg": "tips"
+    },
+    "Timed Torches": {
+      "src": "Timed Torches",
+      "zh": "定时火把",
+      "seg": "tips"
+    },
+    "Wall Torch on Timer": {
+      "src": "Wall Torch on Timer",
+      "zh": "壁挂火把定时",
+      "seg": "tips"
+    },
+    "Allow timer fuel for Sconce": {
+      "src": "Allow timer fuel for Sconce",
+      "zh": "允许壁灯使用定时燃料",
+      "seg": "tips"
+    },
+    "Iron Torch On Timer": {
+      "src": "Iron Torch On Timer",
+      "zh": "铁火把定时",
+      "seg": "tips"
+    },
+    "Allow timer for Standing iron torch": {
+      "src": "Allow timer for Standing iron torch",
+      "zh": "允许立式铁火把使用定时",
+      "seg": "tips"
+    },
+    "Wood Torch on Timer": {
+      "src": "Wood Torch on Timer",
+      "zh": "木火把定时",
+      "seg": "tips"
+    },
+    "Allow timer for Standing wood torch": {
+      "src": "Allow timer for Standing wood torch",
+      "zh": "允许立式木火把使用定时",
+      "seg": "tips"
+    },
+    "Green Torch on Timer": {
+      "src": "Green Torch on Timer",
+      "zh": "绿火把定时",
+      "seg": "tips"
+    },
+    "Allow timer for Standing green-burning iron torch": {
+      "src": "Allow timer for Standing green-burning iron torch",
+      "zh": "允许立式绿焰铁火把使用定时",
+      "seg": "tips"
+    },
+    "Blue Torch on Timer": {
+      "src": "Blue Torch on Timer",
+      "zh": "蓝火把定时",
+      "seg": "tips"
+    },
+    "Allow timer for Standing blue-burning iron torch": {
+      "src": "Allow timer for Standing blue-burning iron torch",
+      "zh": "允许立式蓝焰铁火把使用定时",
+      "seg": "tips"
+    },
+    "Standing Brazier on Timer": {
+      "src": "Standing Brazier on Timer",
+      "zh": "立式火盆定时",
+      "seg": "tips"
+    },
+    "Allow timer for Standing brazier": {
+      "src": "Allow timer for Standing brazier",
+      "zh": "允许立式火盆使用定时",
+      "seg": "tips"
+    },
+    "Ceiling Brazier on Timer": {
+      "src": "Ceiling Brazier on Timer",
+      "zh": "吊挂火盆定时",
+      "seg": "tips"
+    },
+    "Allow timer for Hanging brazier": {
+      "src": "Allow timer for Hanging brazier",
+      "zh": "允许吊挂火盆使用定时",
+      "seg": "tips"
+    },
+    "Jackoturnip on Timer": {
+      "src": "Jackoturnip on Timer",
+      "zh": "杰克南瓜定时",
+      "seg": "tips"
+    },
+    "Allow timer for Jack-o-turnip": {
+      "src": "Allow timer for Jack-o-turnip",
+      "zh": "允许杰克南瓜使用定时",
+      "seg": "tips"
+    },
+    "Custom Items on Timers": {
+      "src": "Custom Items on Timers",
+      "zh": "自定义物品定时",
+      "seg": "tips"
+    },
+    "Enable Timers for items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" )": {
+      "src": "Enable Timers for items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" )",
+      "zh": "为其他 MOD 添加的物品启用定时，英文逗号分隔且不留空格（例如 \"rk_campfire,rk_hearth,rk_brazier\" ）",
+      "seg": "tips"
+    },
+    "Keep on when wet": {
+      "src": "Keep on when wet",
+      "zh": "淋湿时保持燃烧",
+      "seg": "tips"
+    },
+    "Keep fires lit even when raining and wet": {
+      "src": "Keep fires lit even when raining and wet",
+      "zh": "即使下雨被淋湿也保持火堆燃烧",
+      "seg": "tips"
+    },
+    "Timer Settings": {
+      "src": "Timer Settings",
+      "zh": "定时设置",
+      "seg": "tips"
+    },
+    "Timer On Hours (Night Time)": {
+      "src": "Timer On Hours (Night Time)",
+      "zh": "夜间开启小时",
+      "seg": "tips"
+    },
+    "Time to Turn on at night in 24 hour time.  Example 7pm is 19 hours.": {
+      "src": "Time to Turn on at night in 24 hour time.  Example 7pm is 19 hours.",
+      "zh": "夜间开启时间，24 小时制。例如晚上 7 点为 19 点。",
+      "seg": "tips"
+    },
+    "Timer On Mins (Night Time)": {
+      "src": "Timer On Mins (Night Time)",
+      "zh": "夜间开启分钟",
+      "seg": "tips"
+    },
+    "Minutes in the hour.  This will be added to the hours above.": {
+      "src": "Minutes in the hour.  This will be added to the hours above.",
+      "zh": "小时内的分钟数。会加在上面的小时数上。",
+      "seg": "tips"
+    },
+    "Timer Off Hours (Day Time)": {
+      "src": "Timer Off Hours (Day Time)",
+      "zh": "白天关闭小时",
+      "seg": "tips"
+    },
+    "Time to Turn off the monring in 24 hour time.  Example 7pm is 19 hours.": {
+      "src": "Time to Turn off the monring in 24 hour time.  Example 7pm is 19 hours.",
+      "zh": "关闭时间，24 小时制。例如晚上 7 点为 19 点。",
+      "seg": "tips"
+    },
+    "Timer Off Mins (Day Time)": {
+      "src": "Timer Off Mins (Day Time)",
+      "zh": "白天关闭分钟",
+      "seg": "tips"
+    },
+    "Really, I Want Smoke": {
+      "src": "Really, I Want Smoke",
+      "zh": "我就是要烟",
+      "seg": "tips"
+    },
+    "Camp Fire Enable Smoke": {
+      "src": "Camp Fire Enable Smoke",
+      "zh": "营火启用烟雾",
+      "seg": "tips"
+    },
+    "Enable eternal Smoke for Bonfire": {
+      "src": "Enable eternal Smoke for Bonfire",
+      "zh": "为篝火启用永恒烟雾",
+      "seg": "tips"
+    },
+    "Hearth Enable Smoke": {
+      "src": "Hearth Enable Smoke",
+      "zh": "壁炉启用烟雾",
+      "seg": "tips"
+    },
+    "Enable Smoke for Hearth": {
+      "src": "Enable Smoke for Hearth",
+      "zh": "为壁炉启用烟雾",
+      "seg": "tips"
+    },
+    "Standing Brazier Enable Smoke": {
+      "src": "Standing Brazier Enable Smoke",
+      "zh": "立式火盆启用烟雾",
+      "seg": "tips"
+    },
+    "Enable for Standing brazier": {
+      "src": "Enable for Standing brazier",
+      "zh": "为立式火盆启用",
+      "seg": "tips"
+    },
+    "Ceiling Brazier Enable Smoke": {
+      "src": "Ceiling Brazier Enable Smoke",
+      "zh": "吊挂火盆启用烟雾",
+      "seg": "tips"
+    },
+    "Enable timer for Hanging brazier": {
+      "src": "Enable timer for Hanging brazier",
+      "zh": "为吊挂火盆启用定时",
+      "seg": "tips"
+    },
+    "Smelter Enable Smoke": {
+      "src": "Smelter Enable Smoke",
+      "zh": "熔炉启用烟雾",
+      "seg": "tips"
+    },
+    "Enable Smoke for Smelter.  This disables Smelter Stacking": {
+      "src": "Enable Smoke for Smelter.  This disables Smelter Stacking",
+      "zh": "为熔炉启用烟雾。这会禁用熔炉叠加",
+      "seg": "tips"
+    },
+    "Oven Enable Smoke": {
+      "src": "Oven Enable Smoke",
+      "zh": "烤炉启用烟雾",
+      "seg": "tips"
+    },
+    "Enable Smoke for Cooking Station.": {
+      "src": "Enable Smoke for Cooking Station.",
+      "zh": "为烹饪台启用烟雾。",
+      "seg": "tips"
+    },
+    "Bonfire Enable Smoke": {
+      "src": "Bonfire Enable Smoke",
+      "zh": "篝火启用烟雾",
+      "seg": "tips"
+    },
+    "Enable Smoke for Bonfire.": {
+      "src": "Enable Smoke for Bonfire.",
+      "zh": "为篝火启用烟雾。",
+      "seg": "tips"
+    },
+    "Always On In Dark Biomes": {
+      "src": "Always On In Dark Biomes",
+      "zh": "黑暗群系中常亮",
+      "seg": "tips"
+    },
+    "If true, torches will always burn in areas that Valheim considers 'always dark'. E.g Mistlands or any biome during a storm": {
+      "src": "If true, torches will always burn in areas that Valheim considers 'always dark'. E.g Mistlands or any biome during a storm",
+      "zh": "开启后，火把会在英灵神殿判定为「永久黑暗」的区域一直燃烧，例如迷雾之地或任何群系遇上风暴时",
+      "seg": "tips"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    }
+  },
+  "tokens": {
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义物品"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "smx_fuel": {
+      "src": "fuel",
+      "zh": "燃料"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

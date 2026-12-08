@@ -1,0 +1,778 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "org.valheim.mastery.worldfeatures",
+    "targetName": "MasteryWorldFeatures",
+    "targetVersion": "1.1.0",
+    "displayName": "Mastery: World Features - 世界特征精通",
+    "md5": "96345ac07d96e2e28724aedc227dc347",
+    "size": 28283392
+  },
+  "objects": {
+    "config_section": {
+      "Controls": "控制",
+      "Sails": "船帆"
+    },
+    "config": {
+      "Controls::AdventureBook": {
+        "name": "冒险之书",
+        "desc": {
+          "src": "Open the adventure book.",
+          "zh": "打开冒险之书。"
+        }
+      },
+      "Sails::AnimateApex": {
+        "name": "顶梢发光动画",
+        "desc": {
+          "src": "Rising illuminated tree followed by fiery symbol rims over eight seconds. Disable for a static sail.",
+          "zh": "八秒内亮起的树形图案升起，随后浮现火焰符文环。关闭则帆面静止。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Mastery World Features": {
+      "src": "Mastery World Features",
+      "zh": "精通 世界特性",
+      "seg": "names"
+    },
+    "Dein Heimkehrziel": {
+      "src": "Dein Heimkehrziel",
+      "zh": "你的归家目标",
+      "seg": "names"
+    },
+    "Homecoming marker": {
+      "src": "Homecoming marker",
+      "zh": "归乡标记",
+      "homes": [
+        "method:HomePoint.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "· dein Heimkehrziel": {
+      "src": "· dein Heimkehrziel",
+      "zh": "· 你的归家目标",
+      "homes": [
+        "method:HomePoint.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "· your home destination": {
+      "src": "· your home destination",
+      "zh": "· 你的归所",
+      "homes": [
+        "method:HomePoint.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Heimkehrziel setzen": {
+      "src": "Heimkehrziel setzen",
+      "zh": "设置归家目标",
+      "homes": [
+        "method:HomePoint.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Set home destination": {
+      "src": "Set home destination",
+      "zh": "设置归所",
+      "homes": [
+        "method:HomePoint.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Skin": {
+      "src": "Skin",
+      "zh": "肤色",
+      "homes": [
+        "method:Window.Draw"
+      ],
+      "seg": "dialogs"
+    },
+    "MASTERY · ABENTEUERBUCH": {
+      "src": "MASTERY · ABENTEUERBUCH",
+      "zh": "精通 · 冒险之书",
+      "homes": [
+        "method:Window.Draw"
+      ],
+      "seg": "dialogs"
+    },
+    "MASTERY · ADVENTURE BOOK": {
+      "src": "MASTERY · ADVENTURE BOOK",
+      "zh": "大师 · 冒险之书",
+      "homes": [
+        "method:Window.Draw"
+      ],
+      "seg": "dialogs"
+    },
+    "MASTERY · SEGEL": {
+      "src": "MASTERY · SEGEL",
+      "zh": "精通 · 船帆",
+      "homes": [
+        "method:Window.Draw"
+      ],
+      "seg": "dialogs"
+    },
+    "MASTERY · SAILS": {
+      "src": "MASTERY · SAILS",
+      "zh": "大师 · 船帆",
+      "homes": [
+        "method:Window.Draw"
+      ],
+      "seg": "dialogs"
+    },
+    "MASTERY · KISTENRESERVE": {
+      "src": "MASTERY · KISTENRESERVE",
+      "zh": "精通 · 箱子储备",
+      "homes": [
+        "method:Window.Draw"
+      ],
+      "seg": "dialogs"
+    },
+    "MASTERY · CHEST RESERVE": {
+      "src": "MASTERY · CHEST RESERVE",
+      "zh": "大师 · 木箱预留",
+      "homes": [
+        "method:Window.Draw"
+      ],
+      "seg": "dialogs"
+    },
+    "Diese erste Testfassung kann nur in einer lokalen Einzelspielerwelt bearbeitet werden.": {
+      "src": "Diese erste Testfassung kann nur in einer lokalen Einzelspielerwelt bearbeitet werden.",
+      "zh": "首个测试版本只能在本地单人世界中编辑。",
+      "homes": [
+        "method:Window.Contents"
+      ],
+      "seg": "dialogs"
+    },
+    "This first prototype can only be edited in a local single-player world.": {
+      "src": "This first prototype can only be edited in a local single-player world.",
+      "zh": "此首个原型只能在本地单人世界中编辑。",
+      "homes": [
+        "method:Window.Contents"
+      ],
+      "seg": "dialogs"
+    },
+    "Adventure book": {
+      "src": "Adventure book",
+      "zh": "冒险之书",
+      "homes": [
+        "method:Window.Contents"
+      ],
+      "seg": "dialogs"
+    },
+    "Treasure trails": {
+      "src": "Treasure trails",
+      "zh": "宝藏线索",
+      "homes": [
+        "method:Window.Contents"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:Window.Contents"
+      ],
+      "seg": "dialogs"
+    },
+    "Masteries · existing skill progress is preserved. New boss records count from now on when you land the final blow.": {
+      "src": "Masteries · existing skill progress is preserved. New boss records count from now on when you land the final blow.",
+      "zh": "大师系统 · 已有技能进度会保留。新的首领记录从本次更新起，以你造成最后一击为准。",
+      "homes": [
+        "method:Window.Book"
+      ],
+      "seg": "dialogs"
+    },
+    "Boss records": {
+      "src": "Boss records",
+      "zh": "首领记录",
+      "homes": [
+        "method:Window.Book"
+      ],
+      "seg": "dialogs"
+    },
+    "Notable finds · newly picked-up gems, rare ores and ritual items": {
+      "src": "Notable finds · newly picked-up gems, rare ores and ritual items",
+      "zh": "重要发现 · 新拾取的宝石、稀有矿石与仪式物品",
+      "homes": [
+        "method:Window.Book"
+      ],
+      "seg": "dialogs"
+    },
+    "Entdeckte Titel": {
+      "src": "Entdeckte Titel",
+      "zh": "已发现的称号",
+      "homes": [
+        "method:Window.Book"
+      ],
+      "seg": "dialogs"
+    },
+    "Discovered titles": {
+      "src": "Discovered titles",
+      "zh": "已发现称号",
+      "homes": [
+        "method:Window.Book"
+      ],
+      "seg": "dialogs"
+    },
+    "Sails: Shift + E at the helm. Chest reserves: Shift + E at a chest. These additions grant no XP or stat bonuses.": {
+      "src": "Sails: Shift + E at the helm. Chest reserves: Shift + E at a chest. These additions grant no XP or stat bonuses.",
+      "zh": "船帆：在舵位按 Shift + E。木箱预留：在木箱处按 Shift + E。这些附加内容不提供经验或属性加成。",
+      "homes": [
+        "method:Window.Book"
+      ],
+      "seg": "dialogs"
+    },
+    "Drei kurze Erkundungsspuren. Pro Figur einmal; der Titel erscheint im Abenteuerbuch. Bei einem Weltwechsel beginnt eine offene Spur neu.": {
+      "src": "Drei kurze Erkundungsspuren. Pro Figur einmal; der Titel erscheint im Abenteuerbuch. Bei einem Weltwechsel beginnt eine offene Spur neu.",
+      "zh": "三条简短的探索足迹。每个角色一次；称号显示在冒险之书中。切换世界后，未完成的足迹将重新开始。",
+      "homes": [
+        "method:Window.Trails"
+      ],
+      "seg": "dialogs"
+    },
+    "Three short exploration trails. Once per character; titles appear in the adventure book. An unfinished trail restarts when changing worlds.": {
+      "src": "Three short exploration trails. Once per character; titles appear in the adventure book. An unfinished trail restarts when changing worlds.",
+      "zh": "三条简短探索线索。每个角色仅一次；称号会出现在冒险之书中。未完成的线索在切换世界时会重新开始。",
+      "homes": [
+        "method:Window.Trails"
+      ],
+      "seg": "dialogs"
+    },
+    "Spur aufnehmen": {
+      "src": "Spur aufnehmen",
+      "zh": "记录足迹",
+      "homes": [
+        "method:Window.Trails"
+      ],
+      "seg": "dialogs"
+    },
+    "Follow trail": {
+      "src": "Follow trail",
+      "zh": "追踪线索",
+      "homes": [
+        "method:Window.Trails"
+      ],
+      "seg": "dialogs"
+    },
+    "Vanilla": {
+      "src": "Vanilla",
+      "zh": "原版",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "APEX ·": {
+      "src": "APEX ·",
+      "zh": "巅峰 ·",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Preview": {
+      "src": "Preview",
+      "zh": "预览",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "This ship's original sail.": {
+      "src": "This ship's original sail.",
+      "zh": "此船原有的船帆。",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "masteries. Free; no stat bonus.": {
+      "src": "masteries. Free; no stat bonus.",
+      "zh": "项大师。免费；无属性加成。",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Apex-Symbole animieren": {
+      "src": "Apex-Symbole animieren",
+      "zh": "巅峰图标动画",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Animate Apex symbols": {
+      "src": "Animate Apex symbols",
+      "zh": "动态巅峰符号",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Auf dieses Schiff anwenden": {
+      "src": "Auf dieses Schiff anwenden",
+      "zh": "应用到这艘船",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Apply to this ship": {
+      "src": "Apply to this ship",
+      "zh": "应用到此船",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Auswahl bleibt am Schiff gespeichert. Die Windbewegung des Originalsegels bleibt erhalten.": {
+      "src": "Auswahl bleibt am Schiff gespeichert. Die Windbewegung des Originalsegels bleibt erhalten.",
+      "zh": "选择将保存在船上。原船帆的随风摆动保持不变。",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Selection is saved on the ship. Original sail movement in the wind is preserved.": {
+      "src": "Selection is saved on the ship. Original sail movement in the wind is preserved.",
+      "zh": "选择会保存在船上。原版帆面随风摆动的效果保留。",
+      "homes": [
+        "method:Window.Sails"
+      ],
+      "seg": "dialogs"
+    },
+    "Minimum stock per material. AzuCraftyBoxes can only consume the surplus; manual withdrawal is unchanged. Settings persist when a chest is emptied.": {
+      "src": "Minimum stock per material. AzuCraftyBoxes can only consume the surplus; manual withdrawal is unchanged. Settings persist when a chest is emptied.",
+      "zh": "每种材料的最低库存。AzuCraftyBoxes 只能消耗超出部分；手动取用不受影响。木箱取空后设置仍会保留。",
+      "homes": [
+        "method:Window.Chest"
+      ],
+      "seg": "dialogs"
+    },
+    "Lege zuerst Material in diese Kiste.": {
+      "src": "Lege zuerst Material in diese Kiste.",
+      "zh": "请先往这个箱子里放入材料。",
+      "homes": [
+        "method:Window.Chest"
+      ],
+      "seg": "dialogs"
+    },
+    "Put material in this chest first.": {
+      "src": "Put material in this chest first.",
+      "zh": "请先将材料放入此木箱。",
+      "homes": [
+        "method:Window.Chest"
+      ],
+      "seg": "dialogs"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "控制",
+      "seg": "tips"
+    },
+    "Open the adventure book.": {
+      "src": "Open the adventure book.",
+      "zh": "打开冒险之书。",
+      "seg": "tips"
+    },
+    "Rising illuminated tree followed by fiery symbol rims over eight seconds. Disable for a static sail.": {
+      "src": "Rising illuminated tree followed by fiery symbol rims over eight seconds. Disable for a static sail.",
+      "zh": "八秒内亮起的树形图案升起，随后浮现火焰符文环。关闭则帆面静止。",
+      "seg": "tips"
+    },
+    "Slayer": {
+      "src": "Slayer",
+      "zh": "屠杀者",
+      "seg": "tips"
+    },
+    "Access": {
+      "src": "Access",
+      "zh": "访问权限",
+      "seg": "tips"
+    },
+    "Mastery sail matte cloth": {
+      "src": "Mastery sail matte cloth",
+      "zh": "大师船帆哑光布料",
+      "seg": "tips"
+    },
+    "Mastery sail woven normal": {
+      "src": "Mastery sail woven normal",
+      "zh": "大师船帆织物法线",
+      "seg": "tips"
+    },
+    "Remove": {
+      "src": "Remove",
+      "zh": "移除",
+      "seg": "tips"
+    },
+    "Spur beginnen": {
+      "src": "Spur beginnen",
+      "zh": "开始足迹",
+      "seg": "tips"
+    },
+    "Start this trail": {
+      "src": "Start this trail",
+      "zh": "开始此线索",
+      "seg": "tips"
+    },
+    "Abgeschlossen · Titel freigeschaltet": {
+      "src": "Abgeschlossen · Titel freigeschaltet",
+      "zh": "已完成 · 称号已解锁",
+      "seg": "tips"
+    },
+    "Completed · title unlocked": {
+      "src": "Completed · title unlocked",
+      "zh": "已完成 · 已解锁称号",
+      "seg": "tips"
+    },
+    "Fange einen Fisch und erhalte Angel-XP.": {
+      "src": "Fange einen Fisch und erhalte Angel-XP.",
+      "zh": "钓到一条鱼，获得钓鱼经验。",
+      "seg": "tips"
+    },
+    "Catch a fish and earn Fishing XP.": {
+      "src": "Catch a fish and earn Fishing XP.",
+      "zh": "钓到一条鱼并获得钓鱼经验。",
+      "seg": "tips"
+    },
+    "Weide ein Wildtier aus und erhalte Jagd-XP.": {
+      "src": "Weide ein Wildtier aus und erhalte Jagd-XP.",
+      "zh": "猎取一只野兽，获得狩猎经验。",
+      "seg": "tips"
+    },
+    "Skin a wild animal and earn Hunter XP.": {
+      "src": "Skin a wild animal and earn Hunter XP.",
+      "zh": "剥取一只野生动物的皮并获得狩猎经验。",
+      "seg": "tips"
+    },
+    "Sammle eine wilde Zutat und erhalte Sammel-XP.": {
+      "src": "Sammle eine wilde Zutat und erhalte Sammel-XP.",
+      "zh": "采集一份野生食材，获得采集经验。",
+      "seg": "tips"
+    },
+    "Gather a wild ingredient and earn Foraging XP.": {
+      "src": "Gather a wild ingredient and earn Foraging XP.",
+      "zh": "采集一份野生材料并获得采集经验。",
+      "seg": "tips"
+    },
+    "Reach another shore: at least 250 m away and no more than 5 m above water.": {
+      "src": "Reach another shore: at least 250 m away and no more than 5 m above water.",
+      "zh": "抵达另一处海岸：距此至少 250米，且高于水面不超过 5米。",
+      "seg": "tips"
+    },
+    "Folge der Spur in ein Grasland mindestens 250 m vom Startpunkt entfernt.": {
+      "src": "Folge der Spur in ein Grasland mindestens 250 m vom Startpunkt entfernt.",
+      "zh": "沿着足迹进入距起点至少 250 米的青青草原。",
+      "seg": "tips"
+    },
+    "Follow the trail to Meadows at least 250 m from the starting point.": {
+      "src": "Follow the trail to Meadows at least 250 m from the starting point.",
+      "zh": "沿线索前往距出发点至少 250米处的草原。",
+      "seg": "tips"
+    },
+    "Erkunde den Dunklen Wald, mindestens 250 m vom Startpunkt entfernt.": {
+      "src": "Erkunde den Dunklen Wald, mindestens 250 m vom Startpunkt entfernt.",
+      "zh": "探索黑暗林山，距起点至少 250 米。",
+      "seg": "tips"
+    },
+    "Explore the Black Forest at least 250 m from the starting point.": {
+      "src": "Explore the Black Forest at least 250 m from the starting point.",
+      "zh": "在距出发点至少 250米处探索黑暗林山。",
+      "seg": "tips"
+    },
+    "Repeat the activity there. Your discovery unlocks a cosmetic title.": {
+      "src": "Repeat the activity there. Your discovery unlocks a cosmetic title.",
+      "zh": "在那里重复该活动。你的发现将解锁一个外观称号。",
+      "seg": "tips"
+    },
+    "Woodland scout": {
+      "src": "Woodland scout",
+      "zh": "林地斥候",
+      "seg": "tips"
+    },
+    "Trail reader": {
+      "src": "Trail reader",
+      "zh": "线索解读器",
+      "seg": "tips"
+    },
+    "Coastal wanderer": {
+      "src": "Coastal wanderer",
+      "zh": "海岸漫游者",
+      "seg": "tips"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "tips"
+    },
+    "Pickup": {
+      "src": "Pickup",
+      "zh": "拾取",
+      "seg": "tips"
+    },
+    "Mastery fitted eye openings": {
+      "src": "Mastery fitted eye openings",
+      "zh": "大师贴合式眼孔",
+      "seg": "tips"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围",
+      "seg": "tips"
+    },
+    "Home destination cleared. Your selected bed is used again.": {
+      "src": "Home destination cleared. Your selected bed is used again.",
+      "zh": "归所已清除。将重新使用你选定的床。",
+      "seg": "tips"
+    },
+    "Vor dem Heimkehrpfahl fehlt ein freier, sicherer Standplatz.": {
+      "src": "Vor dem Heimkehrpfahl fehlt ein freier, sicherer Standplatz.",
+      "zh": "归家柱前缺少空闲且安全的站位。",
+      "seg": "tips"
+    },
+    "The home marker needs a clear, safe landing spot in front.": {
+      "src": "The home marker needs a clear, safe landing spot in front.",
+      "zh": "归乡标记前方需要一处空旷、安全的落点。",
+      "seg": "tips"
+    },
+    "Home destination set. Your bed remains unchanged.": {
+      "src": "Home destination set. Your bed remains unchanged.",
+      "zh": "归所已设置。你的床保持不变。",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Heimkehr zum gesetzten eigenen Bett": {
+      "src": "Heimkehr zum gesetzten eigenen Bett",
+      "zh": "返回自己设置的床铺",
+      "seg": "tips"
+    },
+    "Heimkehr zum gesetzten Heimkehrpfahl (sonst zum eigenen Bett)": {
+      "src": "Heimkehr zum gesetzten Heimkehrpfahl (sonst zum eigenen Bett)",
+      "zh": "返回设置的归家柱（否则返回自己的床铺）",
+      "seg": "tips"
+    },
+    "Heimkehr zum gesetzten Bett": {
+      "src": "Heimkehr zum gesetzten Bett",
+      "zh": "返回设置的床铺",
+      "seg": "tips"
+    },
+    "Heimkehr zum gesetzten Heimkehrpfahl (sonst zum Bett)": {
+      "src": "Heimkehr zum gesetzten Heimkehrpfahl (sonst zum Bett)",
+      "zh": "返回设置的归家柱（否则返回床铺）",
+      "seg": "tips"
+    },
+    "return home to your own selected bed": {
+      "src": "return home to your own selected bed",
+      "zh": "返回自己选定的床",
+      "seg": "tips"
+    },
+    "return home to your selected home marker (otherwise your bed)": {
+      "src": "return home to your selected home marker (otherwise your bed)",
+      "zh": "返回你选定的归乡标记（否则为你的床）",
+      "seg": "tips"
+    },
+    "return home to your selected bed": {
+      "src": "return home to your selected bed",
+      "zh": "返回你选定的床",
+      "seg": "tips"
+    },
+    "E: set your Construction return-home destination. Bed and respawn remain unchanged. Shift+E: clear destination.": {
+      "src": "E: set your Construction return-home destination. Bed and respawn remain unchanged. Shift+E: clear destination.",
+      "zh": "E：设置你的建造返程归所。床与重生点保持不变。Shift+E：清除归所。",
+      "seg": "tips"
+    },
+    "Nach Hause zum gesetzten Bett": {
+      "src": "Nach Hause zum gesetzten Bett",
+      "zh": "回到设置的床铺",
+      "seg": "tips"
+    },
+    "Zum Heimkehrziel reisen": {
+      "src": "Zum Heimkehrziel reisen",
+      "zh": "前往归家目标",
+      "seg": "tips"
+    },
+    "Return home to your selected bed": {
+      "src": "Return home to your selected bed",
+      "zh": "返回自己选定的床",
+      "seg": "tips"
+    },
+    "Travel to your home destination": {
+      "src": "Travel to your home destination",
+      "zh": "前往你的归所",
+      "seg": "tips"
+    },
+    "Nur dein eigenes gesetztes Bett in dieser Welt.": {
+      "src": "Nur dein eigenes gesetztes Bett in dieser Welt.",
+      "zh": "仅限本世界中你自己设置的床铺。",
+      "seg": "tips"
+    },
+    "Gesetzter Heimkehrpfahl, sonst dein eigenes Bett in dieser Welt.": {
+      "src": "Gesetzter Heimkehrpfahl, sonst dein eigenes Bett in dieser Welt.",
+      "zh": "设置的归家柱，否则为本世界中你自己的床铺。",
+      "seg": "tips"
+    },
+    "Only your own selected bed in this world.": {
+      "src": "Only your own selected bed in this world.",
+      "zh": "仅限你自己在此世界选定的床。",
+      "seg": "tips"
+    },
+    "Your selected home marker, otherwise your own bed in this world.": {
+      "src": "Your selected home marker, otherwise your own bed in this world.",
+      "zh": "你选定的归乡标记，否则为你自己在此世界中的床。",
+      "seg": "tips"
+    },
+    "Dein gesetztes Bett": {
+      "src": "Dein gesetztes Bett",
+      "zh": "你设置的床铺",
+      "seg": "tips"
+    },
+    "dein eigenes Bett": {
+      "src": "dein eigenes Bett",
+      "zh": "你自己的床铺",
+      "seg": "tips"
+    },
+    "einen Heimkehrpfahl oder dein eigenes Bett": {
+      "src": "einen Heimkehrpfahl oder dein eigenes Bett",
+      "zh": "归家柱或你自己的床铺",
+      "seg": "tips"
+    },
+    "your selected bed": {
+      "src": "your selected bed",
+      "zh": "你选定的床",
+      "seg": "tips"
+    },
+    "your home destination": {
+      "src": "your home destination",
+      "zh": "你的归所",
+      "seg": "tips"
+    },
+    "Bett oder Ziel": {
+      "src": "Bett oder Ziel",
+      "zh": "床铺或目标",
+      "seg": "tips"
+    },
+    "Heimkehrpunkt oder Ziel": {
+      "src": "Heimkehrpunkt oder Ziel",
+      "zh": "归家点或目标",
+      "seg": "tips"
+    },
+    "your bed or destination": {
+      "src": "your bed or destination",
+      "zh": "你的床或归所",
+      "seg": "tips"
+    },
+    "your home marker or destination": {
+      "src": "your home marker or destination",
+      "zh": "你的归乡标记或归所",
+      "seg": "tips"
+    },
+    "Mastery sail": {
+      "src": "Mastery sail",
+      "zh": "大师船帆"
+    },
+    "Segel gestalten": {
+      "src": "Segel gestalten",
+      "zh": "设计船帆"
+    },
+    "Customize sail": {
+      "src": "Customize sail",
+      "zh": "自定义船帆"
+    },
+    "Meisterschaften. Kostenlos; ohne Wertebonus.": {
+      "src": "Meisterschaften. Kostenlos; ohne Wertebonus.",
+      "zh": "精通系统。免费；无数值加成。"
+    },
+    "Level 100 unlocks a skill sail. Apex requires all": {
+      "src": "Level 100 unlocks a skill sail. Apex requires all",
+      "zh": "100 级解锁技能船帆。巅峰需要全部"
+    },
+    "Chest reserve": {
+      "src": "Chest reserve",
+      "zh": "木箱预留"
+    },
+    "Schatzspur abgeschlossen:": {
+      "src": "Schatzspur abgeschlossen:",
+      "zh": "寻宝足迹已完成："
+    },
+    "Treasure trail completed:": {
+      "src": "Treasure trail completed:",
+      "zh": "宝藏线索已完成："
+    },
+    "Grows to 300% at level 100.": {
+      "src": "Grows to 300% at level 100.",
+      "zh": "100 级时提升至 300%。"
+    },
+    "Use bed again": {
+      "src": "Use bed again",
+      "zh": "再次使用床"
+    }
+  },
+  "tokens": {
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Mastery sail {0}",
+      "replacement": "精通之帆 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MasteryVoyagesTest.MasterySail.Texture"
+      ]
+    },
+    {
+      "template": "APEX · {0}",
+      "replacement": "巅峰 · {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MasteryVoyagesTest.Window.Sails"
+      ]
+    },
+    {
+      "template": "Level 100 unlocks a skill sail. Apex requires all {0} masteries. Free; no stat bonus.",
+      "replacement": "100 级解锁技能之帆。巅峰需要全部 {0} 项精通。免费；无属性加成。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MasteryVoyagesTest.Window.Sails"
+      ]
+    }
+  ]
+}

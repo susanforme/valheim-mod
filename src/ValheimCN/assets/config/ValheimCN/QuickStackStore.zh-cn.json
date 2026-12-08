@@ -1,0 +1,1845 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "goldenrevolver.quick_stack_store",
+    "targetName": "QuickStackStore",
+    "targetVersion": "1.4.16",
+    "displayName": "Quick_Stack_Store_Sort_Trash_Restock - 快速堆叠整理",
+    "md5": "c86859e8140a90d759b9a8a06bc1acbb",
+    "size": 541696
+  },
+  "objects": {
+    "config_section": {
+      "0 - General": "0 - 通用",
+      "0.1 - Controller General": "0.1 - 手柄通用",
+      "1 - Favoriting": "1 - 收藏",
+      "2 - Quick Stacking and Restocking": "2 - 快速堆叠与补货",
+      "2.1 - Quick Stacking": "2.1 - 快速堆叠",
+      "2.2 - Quick Restocking": "2.2 - 快速补货",
+      "3 - Store and Take All": "3 - 存放与全部取走",
+      "4 - Sorting": "4 - 整理",
+      "5 - Trashing": "5 - 丢弃",
+      "8 - Debugging": "8 - 调试",
+      "9 - Localization": "9 - 本地化",
+      "2.0 - Area Quick Stacking and Restocking": "2.0 - 范围快速堆叠与补货"
+    },
+    "config": {
+      "0 - General::ConfigTemplate": {
+        "name": "配置模板",
+        "desc": {
+          "src": "Immediately or at the next startup, resets the config and applies the selected config template. Does not change any custom keybinds!",
+          "zh": "立即或在下次启动时重置配置，并套用所选的配置模板。不会改动任何自定义快捷键！"
+        },
+        "value:NotCurrentlyLoadingTemplate": "当前未在加载模板",
+        "value:BasicControllerKeybinds": "基础手柄按键",
+        "value:CustomControllerKeybinds": "自定义手柄按键",
+        "value:MouseAndKeyboardWithButtons": "键鼠（含按键）",
+        "value:MouseAndKeyboardWithHotkeys": "键鼠（含快捷键）",
+        "value:GoldensChoice": "黄金之选",
+        "value:ResetToDefault": "恢复默认"
+      },
+      "0 - General::OverrideButtonDisplay": {
+        "name": "强制关闭全部新按钮",
+        "desc": {
+          "src": "Override to disable all new UI elements no matter the current individual setting of each of them.",
+          "zh": "开启后，无论各项自身的设置如何，一律禁用所有新增的界面元素。"
+        },
+        "value:DisableAllNewButtons": "禁用全部新按钮",
+        "value:UseIndividualConfigOptions": "使用独立配置"
+      },
+      "0 - General::OverrideHotkeyBarBehavior": {
+        "name": "强制不影响快捷键栏",
+        "desc": {
+          "src": "Override to never affect the hotkey bar with any feature no matter the individual setting of each of them. Recommended to turn off if you are actually using favoriting.",
+          "zh": "开启后，无论各项自身的设置如何，任何功能都不会影响快捷栏。如果你确实在用收藏功能，建议关闭此项。"
+        },
+        "value:NeverAffectHotkeyBar": "从不影响快捷栏",
+        "value:UseIndividualConfigOptions": "使用独立配置"
+      },
+      "0 - General::OverrideKeybindBehavior": {
+        "name": "强制关闭全部新按键",
+        "desc": {
+          "src": "Override to disable all new keybinds no matter the current individual setting of each of them.",
+          "zh": "开启后，无论各项自身的设置如何，一律禁用所有新增快捷键。"
+        },
+        "value:DisableAllNewHotkeys": "禁用全部新快捷键",
+        "value:UseIndividualConfigOptions": "使用独立配置"
+      },
+      "0 - General::UseTopDownLogicForEverything": {
+        "name": "所有物品都按首行优先",
+        "desc": {
+          "src": "Whether to always put items into the top first row (affects the entire game) rather than top or bottom first depending on the item type (base game uses top first only for weapons and tools, bottom first for the rest). Recommended to keep off.",
+          "zh": "是否一律把物品放进最上面一行（影响整个游戏），而不是按物品类型决定从上还是从下开始填（原版只对武器和工具从上填，其余都从下填）。建议保持关闭。"
+        }
+      },
+      "0.1 - Controller General::ControllerDPadUsageInInventoryGrid": {
+        "name": "物品栏网格中手柄十字键用途",
+        "desc": {
+          "src": "In the base game the DPad and the left stick are both used for slot movement inside the inventory grid. This allows you to exclude the DPad from this to get more keys for keybinds.",
+          "zh": "在原版游戏中，方向键与左摇杆都用于在背包格中移动光标。此项可把方向键排除在外，从而腾出更多按键用于快捷键。"
+        },
+        "value:InventorySlotMovement": "物品栏槽位移动",
+        "value:Keybinds": "按键绑定",
+        "value:KeybindsWhileHoldingModifierKey": "按住修饰键时启用快捷键"
+      },
+      "0.1 - Controller General::ControllerDPadUsageModifierKeybind": {
+        "name": "手柄十字键修饰按键",
+        "desc": {
+          "src": "When ControllerDPadUsageInInventoryGrid is set to KeybindsWhileHoldingModifierKey, then holding this prevents slot movement in the inventory grid with the DPad.",
+          "zh": "当「手柄方向键在背包格中的用途」设为「按住修饰键时用作快捷键」时，按住此键可阻止方向键在背包格中移动光标。"
+        }
+      },
+      "0.1 - Controller General::RemoveControllerButtonHintFromTakeAllButton": {
+        "name": "移除全部拿取按钮的手柄提示",
+        "desc": {
+          "src": "Remove the button hint from the 'Take All' button while using a controller for consistency. Especially useful when using the new keybind TakeAllKeybind.",
+          "zh": "使用手柄时移除「全部取走」按钮上的按键提示，以保持界面统一。在使用新增的「全部取走快捷键」时尤其有用。"
+        }
+      },
+      "0.1 - Controller General::UseHardcodedControllerSupport": {
+        "name": "使用内置手柄支持",
+        "desc": {
+          "src": "Whether to enable the hardcoded controller bindings including UI hints while a controller is used. This disables custom hotkeys.",
+          "zh": "是否在使用手柄时启用内置的手柄按键绑定与界面提示。启用后会禁用自定义快捷键。"
+        }
+      },
+      "1 - Favoriting::BorderColorFavoritedItem": {
+        "name": "收藏物品边框颜色",
+        "desc": {
+          "src": "Color of the border for slots containing favorited items.",
+          "zh": "装有收藏物品的格子的边框颜色。"
+        }
+      },
+      "1 - Favoriting::BorderColorFavoritedItemOnFavoritedSlot": {
+        "name": "收藏栏位上收藏物品边框颜色",
+        "desc": {
+          "src": "Color of the border of a favorited slot that also contains a favorited item.",
+          "zh": "既是收藏格、又装有收藏物品时边框的颜色。"
+        }
+      },
+      "1 - Favoriting::BorderColorFavoritedSlot": {
+        "name": "收藏栏位边框颜色",
+        "desc": {
+          "src": "Color of the border for favorited slots.",
+          "zh": "收藏格的边框颜色。"
+        }
+      },
+      "1 - Favoriting::BorderColorTrashFlaggedItem": {
+        "name": "待丢弃物品边框颜色",
+        "desc": {
+          "src": "Color of the border for slots containing trash flagged items.",
+          "zh": "装有垃圾标记物品的格子的边框颜色。"
+        }
+      },
+      "1 - Favoriting::BorderColorTrashFlaggedItemOnFavoritedSlot": {
+        "name": "收藏栏位上待丢弃物品边框颜色",
+        "desc": {
+          "src": "Color of the border of a favorited slot that also contains a trash flagged item.",
+          "zh": "既是收藏格、又装有垃圾标记物品时边框的颜色。"
+        }
+      },
+      "1 - Favoriting::DisplayFavoriteToggleButton": {
+        "name": "显示收藏切换按钮",
+        "desc": {
+          "src": "Whether to display a button to toggle favoriting mode on or off, allowing to favorite without holding any hotkey (overridden by OverrideButtonDisplay). This can also be used to trash flag. The hotkeys work independently.",
+          "zh": "是否显示一个开关收藏模式的按钮，让你无需按住快捷键就能收藏（会被「覆盖按钮显示」覆盖）。它也可以用来标记垃圾。快捷键独立生效。"
+        },
+        "value:Disabled": "禁用",
+        "value:EnabledTopButton": "启用顶部按钮",
+        "value:EnabledBottomButton": "启用底部按钮"
+      },
+      "1 - Favoriting::DisplayTooltipHint": {
+        "name": "显示提示框提示",
+        "desc": {
+          "src": "Whether to add additional info the item tooltip of a favorited or trash flagged item.",
+          "zh": "是否在收藏或垃圾标记物品的悬停提示中追加说明。"
+        }
+      },
+      "1 - Favoriting::FavoritingModifierKeybind1": {
+        "name": "收藏修饰按键1",
+        "desc": {
+          "src": "While holding this, left clicking on items or right clicking on slots favorites them, disallowing quick stacking, storing, sorting and trashing, or trash flags them if you are hovering an item on the trash can. Identical to FavoritingModifierKeybind2.",
+          "zh": "按住此键时，左键点击物品或在格子上右键即可收藏，使其不再被快速堆叠、存放、整理和丢弃；若光标停靠在垃圾桶上的物品处，则会标记为垃圾。与「收藏修饰键 2」相同。"
+        }
+      },
+      "1 - Favoriting::FavoritingModifierKeybind2": {
+        "name": "收藏修饰按键2",
+        "desc": {
+          "src": "While holding this, left clicking on items or right clicking on slots favorites them, disallowing quick stacking, storing, sorting and trashing, or trash flags them if you are hovering an item on the trash can. Identical to FavoritingModifierKeybind1.",
+          "zh": "按住此键时，左键点击物品或在格子上右键即可收藏，使其不再被快速堆叠、存放、整理和丢弃；若光标停靠在垃圾桶上的物品处，则会标记为垃圾。与「收藏修饰键 1」相同。"
+        }
+      },
+      "1 - Favoriting::FavoriteToggleButtonStyle": {
+        "name": "收藏切换按钮样式",
+        "desc": {
+          "src": "The style of the favorite toggling button enabled with DisplayFavoriteToggleButton.",
+          "zh": "由「显示收藏切换按钮」启用的收藏切换按钮的样式。"
+        },
+        "value:DefaultTextStar": "默认文本星标",
+        "value:TextStarInItemFavoriteColor": "星标文字用收藏色"
+      },
+      "2 - Quick Stacking and Restocking::AllowAreaStackingInMultiplayerWithoutMUC": {
+        "name": "多人未装 MUC 时允许范围堆叠",
+        "desc": {
+          "src": "Whether you can use area quick stacking and area restocking in multiplayer while 'Multi User Chest' is not installed. While this is almost always safe, it can fail because no actual network requests are getting sent. Ship containers are inherently especially vulnerable and are therefore excluded.",
+          "zh": "在未安装「Multi User Chest」的多人游戏中，是否允许使用范围快速堆叠与范围补货。这几乎总是安全的，但由于不会真正发送网络请求，仍有可能出错。船上的容器天生格外脆弱，因此已被排除在外。"
+        }
+      },
+      "2 - Quick Stacking and Restocking::AllowAreaStackingToNonPhysicalContainers": {
+        "name": "允许向非实体容器范围堆叠",
+        "desc": {
+          "src": "Allow stacking to or restocking from containers without a physical piece object in the world, like backpacks.",
+          "zh": "允许向世界中没有实体建筑对象的容器（例如背包）堆叠或从中补货。"
+        }
+      },
+      "2 - Quick Stacking and Restocking::AllowAreaStackingToPhysicalNonPlayerBuiltContainers": {
+        "name": "允许向非玩家建造的实体容器范围堆叠",
+        "desc": {
+          "src": "Allow stacking to or restocking from containers like dungeon chests or probably some modded containers.",
+          "zh": "允许向地牢宝箱之类（以及某些 MOD 添加的）容器堆叠或从中补货。"
+        }
+      },
+      "2 - Quick Stacking and Restocking::SuppressContainerSoundAndVisuals": {
+        "name": "抑制容器音效与表现",
+        "desc": {
+          "src": "Whether when a feature checks multiple containers in an area, they actually play opening sounds and visuals. Disable if the suppression causes incompatibilities.",
+          "zh": "当某项功能检查一片区域内的多个容器时，它们是否真的播放开箱音效与动画。若这种抑制导致不兼容，请关闭。"
+        }
+      },
+      "2 - Quick Stacking and Restocking::ToggleAreaStackRestockConfigServerSync": {
+        "name": "范围堆叠补货设置服务器同步",
+        "desc": {
+          "src": "Whether the config settings about area quick stacking and area restocking (including range) of the host/ server get applied to all other users using this mod. Does nothing if the host/ server does not have this mod installed.",
+          "zh": "主机／服务器关于范围快速堆叠与范围补货（含搜索范围）的设置，是否套用到所有使用本 MOD 的玩家。若主机／服务器没装本 MOD，此项不起作用。"
+        }
+      },
+      "2.1 - Quick Stacking::ChangeHoldToStackFeatureToUseModdedQuickStackingLogic": {
+        "name": "按住堆叠功能改用模组快速堆叠逻辑",
+        "desc": {
+          "src": "Whether to override the behavior when holding open on a container that you are hovering on with the modded quick stacking behavior. Does not override the behavior of the default 'Place Stacks' button, if it's still enabled.",
+          "zh": "是否用本 MOD 的快速堆叠逻辑覆盖「对着容器长按开启」的行为。若原版「放置堆叠」按钮仍处于启用状态，此项不会覆盖它的行为。"
+        }
+      },
+      "2.1 - Quick Stacking::DisplayQuickStackButtons": {
+        "name": "显示快速堆叠按钮",
+        "desc": {
+          "src": "Which of the two buttons to display (overridden by OverrideButtonDisplay). Selecting BothButDependingOnContext will hide the mini button while a container is open. The hotkey works independently.",
+          "zh": "显示两个按钮中的哪一个（会被「覆盖按钮显示」覆盖）。选择「依情况显示两者」时，容器打开期间会隐藏小按钮。快捷键独立生效。"
+        },
+        "value:Both": "两者",
+        "value:OnlyInventoryButton": "仅物品栏按钮",
+        "value:OnlyContainerButton": "仅容器按钮",
+        "value:BothButDependingOnContext": "两者视情况而定",
+        "value:Disabled": "禁用"
+      },
+      "2.1 - Quick Stacking::HideBaseGamePlaceStacksButton": {
+        "name": "隐藏原版放置堆叠按钮",
+        "desc": {
+          "src": "Whether to hide the 'Place Stacks' button that uses the base game quick stacking logic. Modded buttons are moved automatically based on this setting. Force enabled when using 'Randy's Equipment and Quick Slot' mod.",
+          "zh": "是否隐藏使用原版快速堆叠逻辑的「放置堆叠」按钮。本 MOD 的按钮会依此设置自动移位。使用「Randy's Equipment and Quick Slot」时会被强制启用。"
+        }
+      },
+      "2.1 - Quick Stacking::QuickStackHotkeyBehaviorWhenContainerOpen": {
+        "name": "容器打开时快速堆叠热键行为",
+        "desc": {
+          "src": "What to do when the hotkey is pressed while you have a container open.",
+          "zh": "容器打开时按下快捷键要执行的操作。"
+        },
+        "value:QuickStackOnlyToCurrentContainer": "快速堆放仅至当前容器",
+        "value:QuickStackToBoth": "快速堆放至两者"
+      },
+      "2.1 - Quick Stacking::QuickStackIncludesHotkeyBar": {
+        "name": "快速堆叠包含快捷栏",
+        "desc": {
+          "src": "Whether to also quick stack items from the hotkey bar (overridden by OverrideHotkeyBarBehavior).",
+          "zh": "是否也把快捷栏里的物品一并快速堆叠（会被「覆盖快捷栏行为」覆盖）。"
+        }
+      },
+      "2.1 - Quick Stacking::QuickStackKeybind": {
+        "name": "快速堆叠按键",
+        "desc": {
+          "src": "The hotkey to start quick stacking to the current or nearby containers (depending on QuickStackHotkeyBehaviorWhenContainerOpen, overridden by OverrideKeybindBehavior).",
+          "zh": "开始向当前或附近容器快速堆叠的快捷键（具体行为取决于「容器打开时快捷键行为」，会被「覆盖快捷键行为」覆盖）。"
+        }
+      },
+      "2.1 - Quick Stacking::QuickStackToNearbyRange": {
+        "name": "快速堆叠搜索范围",
+        "desc": {
+          "src": "How close the searched through containers have to be.",
+          "zh": "会被搜索的容器需要有多近。"
+        }
+      },
+      "2.1 - Quick Stacking::QuickStackTrophiesIntoSameContainer": {
+        "name": "战利品快速堆叠到同一容器",
+        "desc": {
+          "src": "Whether to put all types of trophies in the container if any trophy is found in that container.",
+          "zh": "只要容器里已有任意一种战利品，是否就把所有种类的战利品都放进去。"
+        }
+      },
+      "2.1 - Quick Stacking::ShowQuickStackResultMessage": {
+        "name": "显示快速堆叠结果消息",
+        "desc": {
+          "src": "Whether to show the central screen report message after quick stacking.",
+          "zh": "快速堆叠后是否在屏幕中央显示结果消息。"
+        }
+      },
+      "2.2 - Quick Restocking::DisplayRestockButtons": {
+        "name": "显示补给按钮",
+        "desc": {
+          "src": "Which of the two buttons to display (overridden by OverrideButtonDisplay). Selecting BothButDependingOnContext will hide the mini button while a container is open. The hotkey works independently.",
+          "zh": "显示两个按钮中的哪一个（会被「覆盖按钮显示」覆盖）。选择「依情况显示两者」时，容器打开期间会隐藏小按钮。快捷键独立生效。"
+        },
+        "value:Both": "两者",
+        "value:OnlyInventoryButton": "仅物品栏按钮",
+        "value:OnlyContainerButton": "仅容器按钮",
+        "value:BothButDependingOnContext": "两者视情况而定",
+        "value:Disabled": "禁用"
+      },
+      "2.2 - Quick Restocking::RestockFromNearbyRange": {
+        "name": "补货搜索范围",
+        "desc": {
+          "src": "How close the searched through containers have to be.",
+          "zh": "会被搜索的容器需要有多近。"
+        }
+      },
+      "2.2 - Quick Restocking::RestockHotkeyBehaviorWhenContainerOpen": {
+        "name": "容器打开时补给热键行为",
+        "desc": {
+          "src": "What to do when the hotkey is pressed while you have a container open.",
+          "zh": "容器打开时按下快捷键要执行的操作。"
+        },
+        "value:RestockOnlyFromCurrentContainer": "补货仅取自当前容器",
+        "value:RestockFromBoth": "从两者补货"
+      },
+      "2.2 - Quick Restocking::RestockIncludesHotkeyBar": {
+        "name": "补给包含快捷栏",
+        "desc": {
+          "src": "Whether to also try to restock items currently in the hotkey bar (overridden by OverrideHotkeyBarBehavior).",
+          "zh": "是否也尝试为快捷栏里当前的物品补货（会被「覆盖快捷栏行为」覆盖）。"
+        }
+      },
+      "2.2 - Quick Restocking::RestockKeybind": {
+        "name": "补给按键",
+        "desc": {
+          "src": "The hotkey to start restocking from the current or nearby containers (depending on RestockHotkeyBehaviorWhenContainerOpen, overridden by OverrideKeybindBehavior).",
+          "zh": "开始从当前或附近容器补货的快捷键（具体行为取决于「容器打开时快捷键行为」，会被「覆盖快捷键行为」覆盖）。"
+        }
+      },
+      "2.2 - Quick Restocking::RestockOnlyAmmoAndConsumables": {
+        "name": "仅补给弹药与消耗品",
+        "desc": {
+          "src": "Whether restocking should only restock ammo and consumable or every stackable item (like materials). Also affected by RestockOnlyFavoritedItems.",
+          "zh": "补货时只补弹药与消耗品，还是所有可堆叠物品（如材料）都要补。也会受「仅补货收藏物品」影响。"
+        }
+      },
+      "2.2 - Quick Restocking::RestockOnlyFavoritedItems": {
+        "name": "仅补给收藏物品",
+        "desc": {
+          "src": "Whether restocking should only restock favorited items or items on favorited slots or every stackable item. Also affected by RestockOnlyAmmoAndConsumables.",
+          "zh": "补货时只补收藏的物品／收藏格里的物品，还是所有可堆叠物品都要补。也会受「仅补货弹药与消耗品」影响。"
+        }
+      },
+      "2.2 - Quick Restocking::RestockStackSizeLimitAmmo": {
+        "name": "补给弹药堆叠上限",
+        "desc": {
+          "src": "Allows to set a custom stack size limit for ammo items in case you don't want them to restock to their maximum stack size. Use zero or negative numbers disable this.",
+          "zh": "为弹药类物品设置自定义堆叠上限，避免补货补到最大堆叠数。填 0 或负数可关闭此项。"
+        }
+      },
+      "2.2 - Quick Restocking::RestockStackSizeLimitConsumables": {
+        "name": "补给消耗品堆叠上限",
+        "desc": {
+          "src": "Allows to set a custom stack size limit for consumable items in case you don't want them to restock to their maximum stack size. Use zero or negative numbers disable this.",
+          "zh": "为消耗品类物品设置自定义堆叠上限，避免补货补到最大堆叠数。填 0 或负数可关闭此项。"
+        }
+      },
+      "2.2 - Quick Restocking::RestockStackSizeLimitGeneral": {
+        "name": "补给普通物品堆叠上限",
+        "desc": {
+          "src": "Allows to set a custom stack size limit for all items in case you don't want them to restock to their maximum stack size. Use zero or negative numbers disable this. The stack size limits for ammo or consumables from their respective config setting (RestockStackSizeLimitAmmo and RestockStackSizeLimitConsumables) take priority if they are also enabled.",
+          "zh": "为所有物品设置自定义堆叠上限，避免补货补到最大堆叠数。填 0 或负数可关闭此项。若「弹药堆叠上限」和「消耗品堆叠上限」也已启用，则它们的设置优先。"
+        }
+      },
+      "2.2 - Quick Restocking::ShowRestockResultMessage": {
+        "name": "显示补给结果消息",
+        "desc": {
+          "src": "Whether to show the central screen report message after restocking.",
+          "zh": "补货后是否在屏幕中央显示结果消息。"
+        }
+      },
+      "3 - Store and Take All::ChestsUseImprovedTakeAllLogic": {
+        "name": "宝箱使用增强全部拿取逻辑",
+        "desc": {
+          "src": "Whether to use the improved logic for 'Take All' for non tomb stones. Disable if needed for compatibility.",
+          "zh": "对墓碑以外的容器是否使用改进后的「全部取走」逻辑。若有兼容问题可关闭。"
+        }
+      },
+      "3 - Store and Take All::DisplayStoreAllButton": {
+        "name": "显示全部存入按钮",
+        "desc": {
+          "src": "Whether to display the 'Store All' button in containers (overridden by OverrideButtonDisplay).",
+          "zh": "是否在容器中显示「全部存放」按钮（会被「覆盖按钮显示」覆盖）。"
+        }
+      },
+      "3 - Store and Take All::NeverMoveTakeAllButton": {
+        "name": "全部拿取按钮不移动",
+        "desc": {
+          "src": "Disallows my mod from moving the 'Take All' button. Enable for compatibility with other mods (when certain mods are detected, this setting is force enabled). If it was already moved, then you need to log out and back in (since I don't even allow to reset the position, since I don't know if that position is valid with your installed mods).",
+          "zh": "不允许本 MOD 移动「全部取走」按钮。遇到兼容问题时启用（检测到某些 MOD 时会强制启用）。若该按钮已经被移动过，需要退出重进（作者刻意不提供重置位置，因为无法判断该位置在你已装的 MOD 组合下是否有效）。"
+        }
+      },
+      "3 - Store and Take All::StoreAllKeybind": {
+        "name": "全部存入按键",
+        "desc": {
+          "src": "The hotkey to use 'Store All' on the currently opened container (overridden by OverrideKeybindBehavior).",
+          "zh": "对当前打开的容器执行「全部存放」的快捷键（会被「覆盖快捷键行为」覆盖）。"
+        }
+      },
+      "3 - Store and Take All::StoreAllIncludesEquippedItems": {
+        "name": "全部存入包含已装备物品",
+        "desc": {
+          "src": "Whether to also unequip and store non favorited equipped items or exclude them.",
+          "zh": "是否把未收藏的已装备物品也卸下并存放，或将其排除在外。"
+        }
+      },
+      "3 - Store and Take All::StoreAllIncludesHotkeyBar": {
+        "name": "全部存入包含快捷栏",
+        "desc": {
+          "src": "Whether to also store all non favorited items from the hotkey bar (overridden by OverrideHotkeyBarBehavior).",
+          "zh": "是否也把快捷栏中未收藏的物品一并存放（会被「覆盖快捷栏行为」覆盖）。"
+        }
+      },
+      "3 - Store and Take All::TakeAllKeybind": {
+        "name": "全部拿取按键",
+        "desc": {
+          "src": "The hotkey to use 'Take All' on the currently opened container (overridden by OverrideKeybindBehavior).",
+          "zh": "对当前打开的容器执行「全部取走」的快捷键（会被「覆盖快捷键行为」覆盖）。"
+        }
+      },
+      "4 - Sorting::AutoSort": {
+        "name": "自动整理",
+        "desc": {
+          "src": "Automatically let the mod sort the player inventory every time you open it, as well as every container you open. This respects your other sorting config options.",
+          "zh": "每次打开背包或容器时，自动为你整理。整理方式遵循其他整理相关的设置。"
+        },
+        "value:Never": "从不",
+        "value:SortContainerOnOpen": "打开时整理容器",
+        "value:SortPlayerInventoryOnOpen": "打开时整理玩家物品栏",
+        "value:Both": "两者"
+      },
+      "4 - Sorting::DisplaySortButtons": {
+        "name": "显示整理按钮",
+        "desc": {
+          "src": "Which of the two buttons to display (overridden by OverrideButtonDisplay). Selecting BothButDependingOnContext will hide the mini button while a container is open. The hotkey works independently.",
+          "zh": "显示两个按钮中的哪一个（会被「覆盖按钮显示」覆盖）。选择「依情况显示两者」时，容器打开期间会隐藏小按钮。快捷键独立生效。"
+        },
+        "value:Both": "两者",
+        "value:OnlyInventoryButton": "仅物品栏按钮",
+        "value:OnlyContainerButton": "仅容器按钮",
+        "value:BothButDependingOnContext": "两者视情况而定",
+        "value:Disabled": "禁用"
+      },
+      "4 - Sorting::DisplaySortCriteriaInLabel": {
+        "name": "标签中显示排序条件",
+        "desc": {
+          "src": "Whether to display the current sort criteria in the inventory sort button as a reminder. The author thinks the button is a bit too small for it to look good.",
+          "zh": "是否在背包的整理按钮上显示当前排序依据作为提醒。作者觉得按钮偏小，显示出来不太好看。"
+        }
+      },
+      "4 - Sorting::SortCriteria": {
+        "name": "排序条件",
+        "desc": {
+          "src": "The sort criteria the sort button uses. Ties are broken by internal name, quality and stack size.",
+          "zh": "整理按钮使用的排序依据。数值相同时依次按内部名称、品质与堆叠数量排序。"
+        },
+        "value:InternalName": "内部名称",
+        "value:TranslatedName": "已译名称",
+        "value:Value": "数值",
+        "value:Weight": "重量",
+        "value:Type": "类型"
+      },
+      "4 - Sorting::SortHotkeyBehaviorWhenContainerOpen": {
+        "name": "容器打开时整理热键行为",
+        "desc": {
+          "src": "What to do when the hotkey is pressed while you have a container open.",
+          "zh": "容器打开时按下快捷键要执行的操作。"
+        },
+        "value:OnlySortContainer": "仅整理容器",
+        "value:SortBoth": "整理两者"
+      },
+      "4 - Sorting::SortInAscendingOrder": {
+        "name": "升序整理",
+        "desc": {
+          "src": "Whether the current first sort criteria should be used in ascending or descending order.",
+          "zh": "当前的首位排序依据按升序还是降序排列。"
+        }
+      },
+      "4 - Sorting::SortIncludesHotkeyBar": {
+        "name": "整理包含快捷栏",
+        "desc": {
+          "src": "Whether to also sort non favorited items from the hotkey bar (overridden by OverrideHotkeyBarBehavior).",
+          "zh": "是否也整理快捷栏中未收藏的物品（会被「覆盖快捷栏行为」覆盖）。"
+        }
+      },
+      "4 - Sorting::SortKeybind": {
+        "name": "整理按键",
+        "desc": {
+          "src": "The hotkey to sort the inventory or the current container or both (depending on SortHotkeyBehaviorWhenContainerOpen, overridden by OverrideKeybindBehavior).",
+          "zh": "整理背包、当前容器或两者（具体取决于「容器打开时快捷键行为」，会被「覆盖快捷键行为」覆盖）的快捷键。"
+        }
+      },
+      "4 - Sorting::SortLeavesEmptyFavoritedSlotsEmpty": {
+        "name": "整理时收藏栏位保持空置",
+        "desc": {
+          "src": "Whether sort treats empty favorited slots as occupied and leaves them empty, so you don't accidentally put items on them.",
+          "zh": "整理时是否把空的收藏格视为已占用并保持为空，以免不小心把物品放进去。"
+        }
+      },
+      "4 - Sorting::SortMergesStacks": {
+        "name": "整理合并堆叠",
+        "desc": {
+          "src": "Whether to merge stacks after sorting or keep them as separate non full stacks.",
+          "zh": "整理后是否合并堆叠，或保留为多个未满的堆叠。"
+        }
+      },
+      "5 - Trashing::AlwaysConsiderTrophiesTrashFlagged": {
+        "name": "战利品始终视为待丢弃",
+        "desc": {
+          "src": "Whether to always consider trophies as trash flagged, allowing for immediate trashing or to be affected by quick trashing.",
+          "zh": "是否始终把战利品视为已标记为垃圾，从而可以直接丢弃或受快速丢弃影响。"
+        }
+      },
+      "5 - Trashing::DisplayTrashCanUI": {
+        "name": "显示垃圾桶界面",
+        "desc": {
+          "src": "Whether to display the trash can UI element (overridden by OverrideButtonDisplay). Hotkeys work independently.",
+          "zh": "是否显示垃圾桶界面元素（会被「覆盖按钮显示」覆盖）。快捷键独立生效。"
+        }
+      },
+      "5 - Trashing::EnableQuickTrash": {
+        "name": "启用快速丢弃",
+        "desc": {
+          "src": "Whether quick trashing can be called with the hotkey or be clicking on the trash can while not holding anything.",
+          "zh": "是否可以用快捷键、或在未拿取任何物品时点击垃圾桶来执行快速丢弃。"
+        }
+      },
+      "5 - Trashing::PreventAutoPickupOfTrashFlaggedItems": {
+        "name": "阻止自动拾取待丢弃物品",
+        "desc": {
+          "src": "Whether a trash flagged item should additionally no longer be automatically picked up in the world by walking near it. It can still be manually picked up by using the interact button.",
+          "zh": "标记为垃圾的物品是否在靠近时也不再被自动拾取。仍可用交互键手动拾取。"
+        }
+      },
+      "5 - Trashing::QuickTrashKeybind": {
+        "name": "快速丢弃按键",
+        "desc": {
+          "src": "The hotkey to perform a quick trash on the player inventory, deleting all trash flagged items (overridden by OverrideKeybindBehavior).",
+          "zh": "对玩家背包执行快速丢弃、删除所有垃圾标记物品的快捷键（会被「覆盖快捷键行为」覆盖）。"
+        }
+      },
+      "5 - Trashing::ShowConfirmDialogForNormalItem": {
+        "name": "普通物品显示确认对话框",
+        "desc": {
+          "src": "When to show a confirmation dialog while doing a non quick trash.",
+          "zh": "非快速丢弃时，何时弹出确认对话框。"
+        },
+        "value:Never": "从不",
+        "value:WhenNotTrashFlagged": "未标记为垃圾时",
+        "value:Always": "始终"
+      },
+      "5 - Trashing::ShowConfirmDialogForQuickTrash": {
+        "name": "快速丢弃显示确认对话框",
+        "desc": {
+          "src": "Whether to show a confirmation dialog while doing a quick trash.",
+          "zh": "快速丢弃时是否弹出确认对话框。"
+        }
+      },
+      "5 - Trashing::TrashingCanAffectHotkeyBar": {
+        "name": "丢弃可影响快捷栏",
+        "desc": {
+          "src": "Whether trashing and quick trashing can trash items that are currently in the hotkey bar (overridden by OverrideHotkeyBarBehavior).",
+          "zh": "丢弃与快速丢弃是否可以丢弃快捷栏中当前的物品（会被「覆盖快捷栏行为」覆盖）。"
+        }
+      },
+      "5 - Trashing::TrashKeybind": {
+        "name": "丢弃按键",
+        "desc": {
+          "src": "The hotkey to trash the currently held item (overridden by OverrideKeybindBehavior).",
+          "zh": "丢弃当前手持物品的快捷键（会被「覆盖快捷键行为」覆盖）。"
+        }
+      },
+      "5 - Trashing::TrashLabelColor": {
+        "name": "丢弃标签颜色",
+        "desc": {
+          "src": "The color of the text below the trash can in the player inventory.",
+          "zh": "玩家背包中垃圾桶下方文字的颜色。"
+        }
+      },
+      "8 - Debugging::ShowDebugLogs": {
+        "name": "显示调试日志",
+        "desc": {
+          "src": "Enable debug logs into the console. Optionally set it to print as warnings, so the yellow color is easier to spot. Some important prints ignore this setting.",
+          "zh": "把调试日志输出到控制台。也可设为以警告形式打印，黄色更醒目。部分重要输出不受此项影响。"
+        },
+        "value:Disabled": "禁用",
+        "value:Log": "原木",
+        "value:Warning": "警告"
+      },
+      "8 - Debugging::ResetAllFavoritingData": {
+        "name": "重置全部收藏数据",
+        "desc": {
+          "src": "This deletes all the favoriting of your items and slots, as well as trash flagging, the next time the mod checks for it (either on loading a character or on config change while ingame), and then resets this config back to 'No'.",
+          "zh": "下次本 MOD 检查时（加载角色或游戏中改动设置时），会删除你所有物品与格子的收藏标记及垃圾标记，然后把此项重置回「否」。"
+        },
+        "value:No": "否",
+        "value:YesDeleteAllMyFavoritingData": "是，删除全部收藏数据"
+      },
+      "8 - Debugging::DebugSeverity": {
+        "name": "调试日志级别",
+        "desc": {
+          "src": "Filters which kind of debug messages are shown when BepInEx.Configuration.ConfigEntry`1[QuickStackStore.QSSConfig+DebugLevel] is not disabled. Only use Everything for testing.",
+          "zh": "当 BepInEx.Configuration.ConfigEntry`1[QuickStackStore.QSSConfig+DebugLevel] 未禁用时，筛选显示哪类调试消息。仅测试时使用「全部」。"
+        },
+        "value:Normal": "常规",
+        "value:AlsoSpeedTests": "也输出速度测试",
+        "value:Everything": "全部"
+      },
+      "9 - Localization::TrashLabel": {
+        "name": "丢弃标签"
+      },
+      "9 - Localization::QuickStackLabel": {
+        "name": "快速堆叠标签"
+      },
+      "9 - Localization::StoreAllLabel": {
+        "name": "全部存入标签"
+      },
+      "9 - Localization::TakeAllLabel": {
+        "name": "全部拿取标签"
+      },
+      "9 - Localization::RestockLabel": {
+        "name": "补给标签"
+      },
+      "9 - Localization::SortLabel": {
+        "name": "整理标签"
+      },
+      "9 - Localization::QuickStackLabelCharacter": {
+        "name": "快速堆叠标签字符"
+      },
+      "9 - Localization::SortLabelCharacter": {
+        "name": "整理标签字符"
+      },
+      "9 - Localization::RestockLabelCharacter": {
+        "name": "补给标签字符"
+      },
+      "9 - Localization::SortByInternalNameLabel": {
+        "name": "按内部名称排序标签"
+      },
+      "9 - Localization::SortByTranslatedNameLabel": {
+        "name": "按译名排序标签"
+      },
+      "9 - Localization::SortByValueLabel": {
+        "name": "按价值排序标签"
+      },
+      "9 - Localization::SortByWeightLabel": {
+        "name": "按重量排序标签"
+      },
+      "9 - Localization::SortByTypeLabel": {
+        "name": "按类型排序标签"
+      },
+      "9 - Localization::QuickStackResultMessageNothing": {
+        "name": "快速堆叠结果消息：无动作"
+      },
+      "9 - Localization::QuickStackResultMessageNone": {
+        "name": "快速堆叠结果消息：未堆叠"
+      },
+      "9 - Localization::QuickStackResultMessageOne": {
+        "name": "快速堆叠结果消息：一件"
+      },
+      "9 - Localization::QuickStackResultMessageMore": {
+        "name": "快速堆叠结果消息：多件"
+      },
+      "9 - Localization::RestockResultMessageNothing": {
+        "name": "补给结果消息：无动作"
+      },
+      "9 - Localization::RestockResultMessageNone": {
+        "name": "补给结果消息：未补给"
+      },
+      "9 - Localization::RestockResultMessagePartial": {
+        "name": "补给结果消息：部分"
+      },
+      "9 - Localization::RestockResultMessageFull": {
+        "name": "补给结果消息：全部"
+      },
+      "9 - Localization::TrashConfirmationOkayButton": {
+        "name": "丢弃确认确定按钮"
+      },
+      "9 - Localization::QuickTrashConfirmation": {
+        "name": "快速丢弃确认"
+      },
+      "9 - Localization::CantTrashFavoritedItemWarning": {
+        "name": "无法丢弃收藏物品警告"
+      },
+      "9 - Localization::CantTrashHotkeyBarItemWarning": {
+        "name": "无法丢弃快捷栏物品警告"
+      },
+      "9 - Localization::CantTrashFlagFavoritedItemWarning": {
+        "name": "无法标记收藏物品为待丢弃警告"
+      },
+      "9 - Localization::CantFavoriteTrashFlaggedItemWarning": {
+        "name": "无法收藏待丢弃物品警告"
+      },
+      "9 - Localization::FavoritedItemTooltip": {
+        "name": "收藏物品提示"
+      },
+      "9 - Localization::TrashFlaggedItemTooltip": {
+        "name": "待丢弃物品提示"
+      },
+      "2.0 - Area Quick Stacking and Restocking::AllowAreaStackingInMultiplayerWithoutMUC": {
+        "name": "多人未装 MUC 时允许范围堆叠",
+        "desc": {
+          "src": "Whether you can use area quick stacking and area restocking in multiplayer while 'Multi User Chest' is not installed. While this is almost always safe, it can fail because no actual network requests are getting sent. Ship containers are inherently especially vulnerable and are therefore excluded.",
+          "zh": "在未安装「Multi User Chest」的多人游戏中，是否允许使用范围快速堆叠与范围补货。这几乎总是安全的，但由于不会真正发送网络请求，仍有可能出错。船上的容器天生格外脆弱，因此已被排除在外。"
+        }
+      },
+      "2.0 - Area Quick Stacking and Restocking::AllowAreaStackingToNonPhysicalContainers": {
+        "name": "允许向非实体容器范围堆叠",
+        "desc": {
+          "src": "Allow stacking to or restocking from containers without a physical piece object in the world, like backpacks.",
+          "zh": "允许向世界中没有实体建筑对象的容器（例如背包）堆叠或从中补货。"
+        }
+      },
+      "2.0 - Area Quick Stacking and Restocking::AllowAreaStackingToPhysicalNonPlayerBuiltContainers": {
+        "name": "允许向非玩家建造的实体容器范围堆叠",
+        "desc": {
+          "src": "Allow stacking to or restocking from containers like dungeon chests or probably some modded containers.",
+          "zh": "允许向地牢宝箱之类（以及某些 MOD 添加的）容器堆叠或从中补货。"
+        }
+      },
+      "2.0 - Area Quick Stacking and Restocking::SuppressContainerSoundAndVisuals": {
+        "name": "抑制容器音效与表现",
+        "desc": {
+          "src": "Whether when a feature checks multiple containers in an area, they actually play opening sounds and visuals. Disable if the suppression causes incompatibilities.",
+          "zh": "当某项功能检查一片区域内的多个容器时，它们是否真的播放开箱音效与动画。若这种抑制导致不兼容，请关闭。"
+        }
+      },
+      "2.0 - Area Quick Stacking and Restocking::ToggleAreaStackRestockConfigServerSync": {
+        "name": "范围堆叠补货设置服务器同步",
+        "desc": {
+          "src": "Whether the config settings about area quick stacking and area restocking (including range) of the host/ server get applied to all other users using this mod. Does nothing if the host/ server does not have this mod installed.",
+          "zh": "主机／服务器关于范围快速堆叠与范围补货（含搜索范围）的设置，是否套用到所有使用本 MOD 的玩家。若主机／服务器没装本 MOD，此项不起作用。"
+        }
+      },
+      "2.0 - Area Quick Stacking and Restocking::QuickStackToNearbyRange": {
+        "name": "快速堆叠搜索范围",
+        "desc": {
+          "src": "How close the searched through containers have to be.",
+          "zh": "会被搜索的容器需要有多近。"
+        }
+      },
+      "2.0 - Area Quick Stacking and Restocking::RestockFromNearbyRange": {
+        "name": "补货搜索范围",
+        "desc": {
+          "src": "How close the searched through containers have to be.",
+          "zh": "会被搜索的容器需要有多近。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Take All": {
+      "src": "Take All",
+      "zh": "全部拿取",
+      "homes": [
+        "method:QuickStackStore.LocalizationConfig.FixTakeAllDefaultText"
+      ],
+      "seg": "names"
+    },
+    "Tout Prendre": {
+      "src": "Tout Prendre",
+      "zh": " 全部拿取",
+      "homes": [
+        "method:QuickStackStore.LocalizationConfig.FixTakeAllDefaultText"
+      ],
+      "seg": "names"
+    },
+    "Pegar Tudo": {
+      "src": "Pegar Tudo",
+      "zh": " 全部拿取",
+      "homes": [
+        "method:QuickStackStore.LocalizationConfig.FixTakeAllDefaultText"
+      ],
+      "seg": "names"
+    },
+    "DisableAllNewButtons": {
+      "src": "DisableAllNewButtons",
+      "zh": "DisableAllNewButtons",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "DisableAllNewKeybinds": {
+      "src": "DisableAllNewKeybinds",
+      "zh": "DisableAllNewKeybinds",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "NeverAffectHotkeyBar": {
+      "src": "NeverAffectHotkeyBar",
+      "zh": "NeverAffectHotkeyBar",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "FavoritingModifierToggles": {
+      "src": "FavoritingModifierToggles",
+      "zh": "FavoritingModifierToggles",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "inventory_takeall": {
+      "src": "inventory_takeall",
+      "zh": "inventory_takeall",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "TrashLabel": {
+      "src": "TrashLabel",
+      "zh": "TrashLabel",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "TrashConfirmationOkayButton": {
+      "src": "TrashConfirmationOkayButton",
+      "zh": "TrashConfirmationOkayButton",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "KEY_": {
+      "src": "KEY_",
+      "zh": "KEY_",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "win_bkg/Text": {
+      "src": "win_bkg/Text",
+      "zh": "win_bkg/Text",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "RestockLabelCharacter": {
+      "src": "R",
+      "zh": "",
+      "seg": "tips"
+    },
+    "QuickStackLabelCharacter": {
+      "src": "Q",
+      "zh": "",
+      "seg": "tips"
+    },
+    "SortLabelCharacter": {
+      "src": "S",
+      "zh": "",
+      "seg": "tips"
+    },
+    "QuickStackResultMessageNothing": {
+      "src": "Nothing to quick stack",
+      "zh": "无需快速堆叠",
+      "seg": "tips"
+    },
+    "QuickStackResultMessageNone": {
+      "src": "Stacked 0 items",
+      "zh": "存入 0 个物品",
+      "seg": "tips"
+    },
+    "QuickStackResultMessageOne": {
+      "src": "Stacked 1 item",
+      "zh": "存入 1 个物品",
+      "seg": "tips"
+    },
+    "QuickStackResultMessageMore": {
+      "src": "Stacked {0} items",
+      "zh": "存入 {0} 个物品",
+      "seg": "tips"
+    },
+    "RestockResultMessageNothing": {
+      "src": "Nothing to restock",
+      "zh": "无需补货",
+      "seg": "tips"
+    },
+    "RestockResultMessageNone": {
+      "src": "Couldn't restock (0/{0})",
+      "zh": "无法补货 (0/{0})",
+      "seg": "tips"
+    },
+    "RestockResultMessagePartial": {
+      "src": "Partially restocked ({0}/{1})",
+      "zh": "已部分补货 ({0}/{1})",
+      "seg": "tips"
+    },
+    "RestockResultMessageFull": {
+      "src": "Fully restocked (total: {0})",
+      "zh": "已补货 (共: {0})",
+      "seg": "tips"
+    },
+    "QuickStackLabel": {
+      "src": "Quick Stack",
+      "zh": "快速堆叠(Q)",
+      "seg": "tips"
+    },
+    "StoreAllLabel": {
+      "src": "Store All",
+      "zh": "全部存进",
+      "seg": "tips"
+    },
+    "SortLabel": {
+      "src": "Sort",
+      "zh": "整理(S)",
+      "seg": "tips"
+    },
+    "RestockLabel": {
+      "src": "Restock",
+      "zh": "补货(R)",
+      "seg": "tips"
+    },
+    "SortByInternalNameLabel": {
+      "src": "i. name",
+      "zh": "内部名称",
+      "seg": "tips"
+    },
+    "SortByTranslatedNameLabel": {
+      "src": "t. name",
+      "zh": "翻译名称",
+      "seg": "tips"
+    },
+    "SortByValueLabel": {
+      "src": "value",
+      "zh": "价值",
+      "seg": "tips",
+      "homes": [
+        "method:ServerSync.ConfigSync.ReadValueWithTypeFromZPackage"
+      ]
+    },
+    "SortByWeightLabel": {
+      "src": "weight",
+      "zh": "重量",
+      "seg": "tips"
+    },
+    "SortByTypeLabel": {
+      "src": "type",
+      "zh": "类型",
+      "seg": "tips"
+    },
+    "QuickTrashConfirmation": {
+      "src": "Quick trash?",
+      "zh": " 快速丢弃?",
+      "seg": "tips"
+    },
+    "CantTrashFavoritedItemWarning": {
+      "src": "Can't trash favorited item!",
+      "zh": "不能丢弃收藏的物品!",
+      "seg": "tips"
+    },
+    "CantTrashFlagFavoritedItemWarning": {
+      "src": "Can't trash flag a favorited item!",
+      "zh": "无法将收藏物品标记为垃圾!",
+      "seg": "tips"
+    },
+    "CantTrashHotkeyBarItemWarning": {
+      "src": "Settings disallow trashing of item in hotkey bar!",
+      "zh": "设为不允许丢弃在快速热键栏中的项目!",
+      "seg": "tips"
+    },
+    "CantFavoriteTrashFlaggedItemWarning": {
+      "src": "Can't favorite a trash flagged item!",
+      "zh": " 无法收藏被标记为垃圾的项目!",
+      "seg": "tips"
+    },
+    "FavoritedItemTooltip": {
+      "src": "Will not be quick stacked, sorted,\nstore all'd or trashed",
+      "zh": "不会被快速堆叠、分类、存放或丢弃",
+      "seg": "tips"
+    },
+    "TrashFlaggedItemTooltip": {
+      "src": "Can be quick trashed",
+      "zh": "可以快速丢弃",
+      "seg": "tips"
+    },
+    "Quick Stack - Store - Sort - Trash - Restock": {
+      "src": "Quick Stack - Store - Sort - Trash - Restock",
+      "zh": "快速堆叠 - 存放 - 整理 - 丢弃 - 补货",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal",
+        "method:QuickStackStore.QuickStackStorePlugin"
+      ],
+      "seg": "tips"
+    },
+    "Area quick stacking and area restocking is always allowed while using 'Multi User Chest'.": {
+      "src": "Area quick stacking and area restocking is always allowed while using 'Multi User Chest'.",
+      "zh": "安装了「Multi User Chest」时，范围快速堆叠与范围补货始终允许使用。",
+      "homes": [
+        "method:QuickStackStore.ConfigurationManagerAttributes.MUCSettingDisplay"
+      ],
+      "seg": "tips"
+    },
+    "Force disabled due to using other mod that adds trashing/ recycling": {
+      "src": "Force disabled due to using other mod that adds trashing/ recycling",
+      "zh": "因使用了其他提供丢弃／回收功能的 MOD 而强制禁用",
+      "homes": [
+        "method:QuickStackStore.ConfigurationManagerAttributes.TrashingCategoryHideNotificationDisplay"
+      ],
+      "seg": "tips"
+    },
+    "Force enabled for compatibility reasons": {
+      "src": "Force enabled for compatibility reasons",
+      "zh": "因兼容性原因强制启用",
+      "homes": [
+        "method:QuickStackStore.ConfigurationManagerAttributes.ForceEnabledDisplay"
+      ],
+      "seg": "tips"
+    },
+    "Force disabled for compatibility reasons": {
+      "src": "Force disabled for compatibility reasons",
+      "zh": "因兼容性原因强制禁用",
+      "homes": [
+        "method:QuickStackStore.ConfigurationManagerAttributes.ForceDisabledDisplay",
+        "method:QuickStackStore.ConfigurationManagerAttributes/<>c.<TrashingCategoryHideNotificationDisplay>b__6_0"
+      ],
+      "seg": "tips"
+    },
+    "Enabled ('Multi User Chest' is installed)": {
+      "src": "Enabled ('Multi User Chest' is installed)",
+      "zh": "已启用（检测到「Multi User Chest」）",
+      "homes": [
+        "method:QuickStackStore.ConfigurationManagerAttributes/<>c.<MUCSettingDisplay>b__3_0"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:QuickStackStore.LocalizationConfig.FixTakeAllDefaultText",
+        "method:QuickStackStore.LocalizationLoader..cctor",
+        "method:QuickStackStore.LocalizationLoader.AddForLanguage",
+        "method:QuickStackStore.LocalizationLoader.SetupTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:QuickStackStore.KeybindChecker/Player_Update_Patch.Postfix_Patch"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:QuickStackStore.PlayerPatch.StartPatch"
+      ],
+      "seg": "tips"
+    },
+    "overridden by OverrideButtonDisplay": {
+      "src": "overridden by OverrideButtonDisplay",
+      "zh": " 被 OverrideButtonDisplay 覆盖",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "overridden by OverrideKeybindBehavior": {
+      "src": "overridden by OverrideKeybindBehavior",
+      "zh": " 被 OverrideKeybindBehavior 覆盖",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "0 - General": {
+      "src": "0 - General",
+      "zh": "0 - 通用",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Immediately or at the next startup, resets the config and applies the selected config template. Does not change any custom keybinds!": {
+      "src": "Immediately or at the next startup, resets the config and applies the selected config template. Does not change any custom keybinds!",
+      "zh": "立即或在下次启动时重置配置，并套用所选的配置模板。不会改动任何自定义快捷键！",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Override to disable all new UI elements no matter the current individual setting of each of them.": {
+      "src": "Override to disable all new UI elements no matter the current individual setting of each of them.",
+      "zh": "开启后，无论各项自身的设置如何，一律禁用所有新增的界面元素。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Override to never affect the hotkey bar with any feature no matter the individual setting of each of them. Recommended to turn off if you are actually using favoriting.": {
+      "src": "Override to never affect the hotkey bar with any feature no matter the individual setting of each of them. Recommended to turn off if you are actually using favoriting.",
+      "zh": "开启后，无论各项自身的设置如何，任何功能都不会影响快捷栏。如果你确实在用收藏功能，建议关闭此项。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Override to disable all new keybinds no matter the current individual setting of each of them.": {
+      "src": "Override to disable all new keybinds no matter the current individual setting of each of them.",
+      "zh": "开启后，无论各项自身的设置如何，一律禁用所有新增快捷键。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to always put items into the top first row (affects the entire game) rather than top or bottom first depending on the item type (base game uses top first only for weapons and tools, bottom first for the rest). Recommended to keep off.": {
+      "src": "Whether to always put items into the top first row (affects the entire game) rather than top or bottom first depending on the item type (base game uses top first only for weapons and tools, bottom first for the rest). Recommended to keep off.",
+      "zh": "是否一律把物品放进最上面一行（影响整个游戏），而不是按物品类型决定从上还是从下开始填（原版只对武器和工具从上填，其余都从下填）。建议保持关闭。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "0.1 - Controller General": {
+      "src": "0.1 - Controller General",
+      "zh": "0.1 - 手柄通用",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "In the base game the DPad and the left stick are both used for slot movement inside the inventory grid. This allows you to exclude the DPad from this to get more keys for keybinds.": {
+      "src": "In the base game the DPad and the left stick are both used for slot movement inside the inventory grid. This allows you to exclude the DPad from this to get more keys for keybinds.",
+      "zh": "在原版游戏中，方向键与左摇杆都用于在背包格中移动光标。此项可把方向键排除在外，从而腾出更多按键用于快捷键。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Remove the button hint from the 'Take All' button while using a controller for consistency. Especially useful when using the new keybind TakeAllKeybind.": {
+      "src": "Remove the button hint from the 'Take All' button while using a controller for consistency. Especially useful when using the new keybind TakeAllKeybind.",
+      "zh": "使用手柄时移除「全部取走」按钮上的按键提示，以保持界面统一。在使用新增的「全部取走快捷键」时尤其有用。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to enable the hardcoded controller bindings including UI hints while a controller is used. This disables custom hotkeys.": {
+      "src": "Whether to enable the hardcoded controller bindings including UI hints while a controller is used. This disables custom hotkeys.",
+      "zh": "是否在使用手柄时启用内置的手柄按键绑定与界面提示。启用后会禁用自定义快捷键。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "1 - Favoriting": {
+      "src": "1 - Favoriting",
+      "zh": "1 - 收藏",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Color of the border for slots containing favorited items.": {
+      "src": "Color of the border for slots containing favorited items.",
+      "zh": "装有收藏物品的格子的边框颜色。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Color of the border of a favorited slot that also contains a favorited item.": {
+      "src": "Color of the border of a favorited slot that also contains a favorited item.",
+      "zh": "既是收藏格、又装有收藏物品时边框的颜色。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Color of the border for favorited slots.": {
+      "src": "Color of the border for favorited slots.",
+      "zh": "收藏格的边框颜色。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Color of the border for slots containing trash flagged items.": {
+      "src": "Color of the border for slots containing trash flagged items.",
+      "zh": "装有垃圾标记物品的格子的边框颜色。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Color of the border of a favorited slot that also contains a trash flagged item.": {
+      "src": "Color of the border of a favorited slot that also contains a trash flagged item.",
+      "zh": "既是收藏格、又装有垃圾标记物品时边框的颜色。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to add additional info the item tooltip of a favorited or trash flagged item.": {
+      "src": "Whether to add additional info the item tooltip of a favorited or trash flagged item.",
+      "zh": "是否在收藏或垃圾标记物品的悬停提示中追加说明。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "The style of the favorite toggling button enabled with DisplayFavoriteToggleButton.": {
+      "src": "The style of the favorite toggling button enabled with DisplayFavoriteToggleButton.",
+      "zh": "由「显示收藏切换按钮」启用的收藏切换按钮的样式。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "2 - Quick Stacking and Restocking": {
+      "src": "2 - Quick Stacking and Restocking",
+      "zh": "2 - 快速堆叠与补货",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "2.0 - Area Quick Stacking and Restocking": {
+      "src": "2.0 - Area Quick Stacking and Restocking",
+      "zh": "2.0 - 范围快速堆叠与补货",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether you can use area quick stacking and area restocking in multiplayer while 'Multi User Chest' is not installed. While this is almost always safe, it can fail because no actual network requests are getting sent. Ship containers are inherently especially vulnerable and are therefore excluded.": {
+      "src": "Whether you can use area quick stacking and area restocking in multiplayer while 'Multi User Chest' is not installed. While this is almost always safe, it can fail because no actual network requests are getting sent. Ship containers are inherently especially vulnerable and are therefore excluded.",
+      "zh": "在未安装「Multi User Chest」的多人游戏中，是否允许使用范围快速堆叠与范围补货。这几乎总是安全的，但由于不会真正发送网络请求，仍有可能出错。船上的容器天生格外脆弱，因此已被排除在外。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Allow stacking to or restocking from containers without a physical piece object in the world, like backpacks.": {
+      "src": "Allow stacking to or restocking from containers without a physical piece object in the world, like backpacks.",
+      "zh": "允许向世界中没有实体建筑对象的容器（例如背包）堆叠或从中补货。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Allow stacking to or restocking from containers like dungeon chests or probably some modded containers.": {
+      "src": "Allow stacking to or restocking from containers like dungeon chests or probably some modded containers.",
+      "zh": "允许向地牢宝箱之类（以及某些 MOD 添加的）容器堆叠或从中补货。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether when a feature checks multiple containers in an area, they actually play opening sounds and visuals. Disable if the suppression causes incompatibilities.": {
+      "src": "Whether when a feature checks multiple containers in an area, they actually play opening sounds and visuals. Disable if the suppression causes incompatibilities.",
+      "zh": "当某项功能检查一片区域内的多个容器时，它们是否真的播放开箱音效与动画。若这种抑制导致不兼容，请关闭。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether the config settings about area quick stacking and area restocking (including range) of the host/ server get applied to all other users using this mod. Does nothing if the host/ server does not have this mod installed.": {
+      "src": "Whether the config settings about area quick stacking and area restocking (including range) of the host/ server get applied to all other users using this mod. Does nothing if the host/ server does not have this mod installed.",
+      "zh": "主机／服务器关于范围快速堆叠与范围补货（含搜索范围）的设置，是否套用到所有使用本 MOD 的玩家。若主机／服务器没装本 MOD，此项不起作用。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "2.1 - Quick Stacking": {
+      "src": "2.1 - Quick Stacking",
+      "zh": "2.1 - 快速堆叠",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to override the behavior when holding open on a container that you are hovering on with the modded quick stacking behavior. Does not override the behavior of the default 'Place Stacks' button, if it's still enabled.": {
+      "src": "Whether to override the behavior when holding open on a container that you are hovering on with the modded quick stacking behavior. Does not override the behavior of the default 'Place Stacks' button, if it's still enabled.",
+      "zh": "是否用本 MOD 的快速堆叠逻辑覆盖「对着容器长按开启」的行为。若原版「放置堆叠」按钮仍处于启用状态，此项不会覆盖它的行为。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to hide the 'Place Stacks' button that uses the base game quick stacking logic. Modded buttons are moved automatically based on this setting. Force enabled when using 'Randy's Equipment and Quick Slot' mod.": {
+      "src": "Whether to hide the 'Place Stacks' button that uses the base game quick stacking logic. Modded buttons are moved automatically based on this setting. Force enabled when using 'Randy's Equipment and Quick Slot' mod.",
+      "zh": "是否隐藏使用原版快速堆叠逻辑的「放置堆叠」按钮。本 MOD 的按钮会依此设置自动移位。使用「Randy's Equipment and Quick Slot」时会被强制启用。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to put all types of trophies in the container if any trophy is found in that container.": {
+      "src": "Whether to put all types of trophies in the container if any trophy is found in that container.",
+      "zh": "只要容器里已有任意一种战利品，是否就把所有种类的战利品都放进去。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to show the central screen report message after quick stacking.": {
+      "src": "Whether to show the central screen report message after quick stacking.",
+      "zh": "快速堆叠后是否在屏幕中央显示结果消息。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "2.2 - Quick Restocking": {
+      "src": "2.2 - Quick Restocking",
+      "zh": "2.2 - 快速补货",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether restocking should only restock ammo and consumable or every stackable item (like materials). Also affected by RestockOnlyFavoritedItems.": {
+      "src": "Whether restocking should only restock ammo and consumable or every stackable item (like materials). Also affected by RestockOnlyFavoritedItems.",
+      "zh": "补货时只补弹药与消耗品，还是所有可堆叠物品（如材料）都要补。也会受「仅补货收藏物品」影响。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether restocking should only restock favorited items or items on favorited slots or every stackable item. Also affected by RestockOnlyAmmoAndConsumables.": {
+      "src": "Whether restocking should only restock favorited items or items on favorited slots or every stackable item. Also affected by RestockOnlyAmmoAndConsumables.",
+      "zh": "补货时只补收藏的物品／收藏格里的物品，还是所有可堆叠物品都要补。也会受「仅补货弹药与消耗品」影响。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to show the central screen report message after restocking.": {
+      "src": "Whether to show the central screen report message after restocking.",
+      "zh": "补货后是否在屏幕中央显示结果消息。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "3 - Store and Take All": {
+      "src": "3 - Store and Take All",
+      "zh": "3 - 存放与全部取走",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to use the improved logic for 'Take All' for non tomb stones. Disable if needed for compatibility.": {
+      "src": "Whether to use the improved logic for 'Take All' for non tomb stones. Disable if needed for compatibility.",
+      "zh": "对墓碑以外的容器是否使用改进后的「全部取走」逻辑。若有兼容问题可关闭。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Disallows my mod from moving the 'Take All' button. Enable for compatibility with other mods (when certain mods are detected, this setting is force enabled). If it was already moved, then you need to log out and back in (since I don't even allow to reset the position, since I don't know if that position is valid with your installed mods).": {
+      "src": "Disallows my mod from moving the 'Take All' button. Enable for compatibility with other mods (when certain mods are detected, this setting is force enabled). If it was already moved, then you need to log out and back in (since I don't even allow to reset the position, since I don't know if that position is valid with your installed mods).",
+      "zh": "不允许本 MOD 移动「全部取走」按钮。遇到兼容问题时启用（检测到某些 MOD 时会强制启用）。若该按钮已经被移动过，需要退出重进（作者刻意不提供重置位置，因为无法判断该位置在你已装的 MOD 组合下是否有效）。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to also unequip and store non favorited equipped items or exclude them.": {
+      "src": "Whether to also unequip and store non favorited equipped items or exclude them.",
+      "zh": "是否把未收藏的已装备物品也卸下并存放，或将其排除在外。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "4 - Sorting": {
+      "src": "4 - Sorting",
+      "zh": "4 - 整理",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Automatically let the mod sort the player inventory every time you open it, as well as every container you open. This respects your other sorting config options.": {
+      "src": "Automatically let the mod sort the player inventory every time you open it, as well as every container you open. This respects your other sorting config options.",
+      "zh": "每次打开背包或容器时，自动为你整理。整理方式遵循其他整理相关的设置。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to display the current sort criteria in the inventory sort button as a reminder. The author thinks the button is a bit too small for it to look good.": {
+      "src": "Whether to display the current sort criteria in the inventory sort button as a reminder. The author thinks the button is a bit too small for it to look good.",
+      "zh": "是否在背包的整理按钮上显示当前排序依据作为提醒。作者觉得按钮偏小，显示出来不太好看。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "The sort criteria the sort button uses. Ties are broken by internal name, quality and stack size.": {
+      "src": "The sort criteria the sort button uses. Ties are broken by internal name, quality and stack size.",
+      "zh": "整理按钮使用的排序依据。数值相同时依次按内部名称、品质与堆叠数量排序。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether the current first sort criteria should be used in ascending or descending order.": {
+      "src": "Whether the current first sort criteria should be used in ascending or descending order.",
+      "zh": "当前的首位排序依据按升序还是降序排列。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether sort treats empty favorited slots as occupied and leaves them empty, so you don't accidentally put items on them.": {
+      "src": "Whether sort treats empty favorited slots as occupied and leaves them empty, so you don't accidentally put items on them.",
+      "zh": "整理时是否把空的收藏格视为已占用并保持为空，以免不小心把物品放进去。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to merge stacks after sorting or keep them as separate non full stacks.": {
+      "src": "Whether to merge stacks after sorting or keep them as separate non full stacks.",
+      "zh": "整理后是否合并堆叠，或保留为多个未满的堆叠。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "5 - Trashing": {
+      "src": "5 - Trashing",
+      "zh": "5 - 丢弃",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to always consider trophies as trash flagged, allowing for immediate trashing or to be affected by quick trashing.": {
+      "src": "Whether to always consider trophies as trash flagged, allowing for immediate trashing or to be affected by quick trashing.",
+      "zh": "是否始终把战利品视为已标记为垃圾，从而可以直接丢弃或受快速丢弃影响。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether quick trashing can be called with the hotkey or be clicking on the trash can while not holding anything.": {
+      "src": "Whether quick trashing can be called with the hotkey or be clicking on the trash can while not holding anything.",
+      "zh": "是否可以用快捷键、或在未拿取任何物品时点击垃圾桶来执行快速丢弃。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether a trash flagged item should additionally no longer be automatically picked up in the world by walking near it. It can still be manually picked up by using the interact button.": {
+      "src": "Whether a trash flagged item should additionally no longer be automatically picked up in the world by walking near it. It can still be manually picked up by using the interact button.",
+      "zh": "标记为垃圾的物品是否在靠近时也不再被自动拾取。仍可用交互键手动拾取。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "When to show a confirmation dialog while doing a non quick trash.": {
+      "src": "When to show a confirmation dialog while doing a non quick trash.",
+      "zh": "非快速丢弃时，何时弹出确认对话框。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Whether to show a confirmation dialog while doing a quick trash.": {
+      "src": "Whether to show a confirmation dialog while doing a quick trash.",
+      "zh": "快速丢弃时是否弹出确认对话框。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "The color of the text below the trash can in the player inventory.": {
+      "src": "The color of the text below the trash can in the player inventory.",
+      "zh": "玩家背包中垃圾桶下方文字的颜色。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "8 - Debugging": {
+      "src": "8 - Debugging",
+      "zh": "8 - 调试",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Enable debug logs into the console. Optionally set it to print as warnings, so the yellow color is easier to spot. Some important prints ignore this setting.": {
+      "src": "Enable debug logs into the console. Optionally set it to print as warnings, so the yellow color is easier to spot. Some important prints ignore this setting.",
+      "zh": "把调试日志输出到控制台。也可设为以警告形式打印，黄色更醒目。部分重要输出不受此项影响。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "This deletes all the favoriting of your items and slots, as well as trash flagging, the next time the mod checks for it (either on loading a character or on config change while ingame), and then resets this config back to 'No'.": {
+      "src": "This deletes all the favoriting of your items and slots, as well as trash flagging, the next time the mod checks for it (either on loading a character or on config change while ingame), and then resets this config back to 'No'.",
+      "zh": "下次本 MOD 检查时（加载角色或游戏中改动设置时），会删除你所有物品与格子的收藏标记及垃圾标记，然后把此项重置回「否」。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "9 - Localization": {
+      "src": "9 - Localization",
+      "zh": "9 - 本地化",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ],
+      "seg": "tips"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:QuickStackStore.ButtonRenderer/MainButtonUpdate.UpdateInventoryGuiButtons"
+      ],
+      "seg": "tips"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:QuickStackStore.ButtonRenderer/MainButtonUpdate.UpdateInventoryGuiButtons"
+      ],
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "homes": [
+        "method:QuickStackStore.ButtonRenderer/MainButtonUpdate.UpdateInventoryGuiButtons",
+        "method:QuickStackStore.TrashModule/TrashItemsPatches.UpdateTrashCanUI"
+      ],
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:QuickStackStore.ButtonRenderer/MainButtonUpdate.UpdateInventoryGuiButtons"
+      ],
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "homes": [
+        "method:QuickStackStore.TrashModule/TrashItemsPatches.Show_Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:QuickStackStore.TrashModule/TrashItemsPatches.Hide_Postfix"
+      ],
+      "seg": "tips"
+    },
+    "If you are using Better UI Reforged, this happens the moment you edit the config to reenable the trash can UI while already ingame. A simple log out to main menu and log back in will fix this, don't worry about it. If not, please report this on the mod page or on github.": {
+      "src": "If you are using Better UI Reforged, this happens the moment you edit the config to reenable the trash can UI while already ingame. A simple log out to main menu and log back in will fix this, don't worry about it. If not, please report this on the mod page or on github.",
+      "zh": "如果你在使用 Better UI Reforged，此问题会在游戏内编辑配置重新启用垃圾桶界面时立刻出现。只需返回主菜单再重新登录即可解决，不必担心。如果不是这种情况，请在模组页面或 GitHub 上报告此问题。",
+      "homes": [
+        "method:QuickStackStore.TrashModule/TrashButton.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Trash": {
+      "src": "Trash",
+      "zh": "废纸篓",
+      "homes": [
+        "method:QuickStackStore.TrashModule/TrashButton.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Force enabled for better compatibility with one of your installed mods.": {
+      "src": "Force enabled for better compatibility with one of your installed mods.",
+      "zh": "为与你已安装的某个 MOD 更好地兼容而强制启用。"
+    },
+    "Force disabled for better compatibility with one of your installed mods.": {
+      "src": "Force disabled for better compatibility with one of your installed mods.",
+      "zh": "为与你已安装的某个 MOD 更好地兼容而强制禁用。"
+    },
+    "Quick Stack - Store - Sort - Trash - Restock 1.4.16:": {
+      "src": "Quick Stack - Store - Sort - Trash - Restock 1.4.16:",
+      "zh": "快速堆叠 - 存放 - 排序 - 丢弃 - 补货 1.4.16:"
+    },
+    "overridden by OverrideHotkeyBarBehavior": {
+      "src": "overridden by OverrideHotkeyBarBehavior",
+      "zh": " 被 OverrideHotkeyBarBehavior 覆盖",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    "What to do when the hotkey is pressed while you have a container open.": {
+      "src": "What to do when the hotkey is pressed while you have a container open.",
+      "zh": "容器打开时按下快捷键要执行的操作。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    "How close the searched through containers have to be.": {
+      "src": "How close the searched through containers have to be.",
+      "zh": "会被搜索的容器需要有多近。",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    "disallowing quick stacking, storing, sorting and trashing": {
+      "src": "disallowing quick stacking, storing, sorting and trashing",
+      "zh": " 禁止快速堆叠、存入、整理和丢弃",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    "While holding this, left clicking on items or right clicking on slots favorites them,": {
+      "src": "While holding this, left clicking on items or right clicking on slots favorites them,",
+      "zh": "持有时，左键点击物品或右键点击槽位可将其收藏，"
+    },
+    "Identical to FavoritingModifierKeybind2.": {
+      "src": "Identical to FavoritingModifierKeybind2.",
+      "zh": " 与 FavoritingModifierKeybind2 相同。"
+    },
+    "Identical to FavoritingModifierKeybind1.": {
+      "src": "Identical to FavoritingModifierKeybind1.",
+      "zh": " 与 FavoritingModifierKeybind1 相同。"
+    },
+    "The hotkey to start quick stacking to the current or nearby containers (depending on QuickStackHotkeyBehaviorWhenContainerOpen,": {
+      "src": "The hotkey to start quick stacking to the current or nearby containers (depending on QuickStackHotkeyBehaviorWhenContainerOpen,",
+      "zh": "开始向当前或附近容器快速归堆的快捷键（具体行为取决于 QuickStackHotkeyBehaviorWhenContainerOpen，"
+    },
+    "The hotkey to start restocking from the current or nearby containers (depending on RestockHotkeyBehaviorWhenContainerOpen,": {
+      "src": "The hotkey to start restocking from the current or nearby containers (depending on RestockHotkeyBehaviorWhenContainerOpen,",
+      "zh": "开始从当前或附近容器补货的快捷键（具体行为取决于 RestockHotkeyBehaviorWhenContainerOpen，"
+    },
+    "all": {
+      "src": "all",
+      "zh": "全部",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    "The stack size limits for ammo or consumables from their respective config setting (RestockStackSizeLimitAmmo and RestockStackSizeLimitConsumables) take priority if they are also enabled.": {
+      "src": "The stack size limits for ammo or consumables from their respective config setting (RestockStackSizeLimitAmmo and RestockStackSizeLimitConsumables) take priority if they are also enabled.",
+      "zh": " 若弹药与消耗品各自的堆叠上限配置（RestockStackSizeLimitAmmo 和 RestockStackSizeLimitConsumables）也已启用，则它们优先生效。"
+    },
+    "The hotkey to sort the inventory or the current container or both (depending on SortHotkeyBehaviorWhenContainerOpen,": {
+      "src": "The hotkey to sort the inventory or the current container or both (depending on SortHotkeyBehaviorWhenContainerOpen,",
+      "zh": "整理物品栏、当前容器或两者的快捷键（具体行为取决于 SortHotkeyBehaviorWhenContainerOpen，"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{{ m_name = {0}, m_quality = {1} }}",
+      "replacement": "{{ m_name = {0}, m_quality = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`2.ToString"
+      ]
+    },
+    {
+      "template": "Found {0} container/s out of {1} in range in {2}",
+      "replacement": "找到 {0} 个容器（范围内共 {1} 个），用时 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.ContainerFinder.FindContainersInRange"
+      ]
+    },
+    {
+      "template": "Starting quick stack: inventory count: {0}, container count: {1}",
+      "replacement": "开始快速堆叠：背包数量：{0}，容器数量：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.QuickStackModule.QuickStackIntoThisContainer"
+      ]
+    },
+    {
+      "template": "Finished quick stack: Removed {0} stacks (remember that these merge with non full stacks in the container first). Inventory count: {1}, container count: {2}",
+      "replacement": "快速堆叠完成：已移除 {0} 组（记住它们会先与容器中未满的组堆叠）。背包数量：{1}，容器数量：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.QuickStackModule.QuickStackIntoThisContainer"
+      ]
+    },
+    {
+      "template": "Invalid restock: Restocked more items than we originally had ({0}/{1})",
+      "replacement": "无效补货：补货数量超过原有数量（{0}/{1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.RestockModule.ReportRestockResult"
+      ]
+    },
+    {
+      "template": "Sorting item from ({0}) to ({1})",
+      "replacement": "正在将物品从（{0}）排序到（{1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.SortModule.SortInternal"
+      ]
+    },
+    {
+      "template": "Allows to set a custom stack size limit for {0} items in case you don't want them to restock to their maximum stack size. Use zero or negative numbers disable this.",
+      "replacement": "为 {0} 类物品设置自定义堆叠上限，避免快速存入时补满整组。填 0 或负数则停用。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    {
+      "template": "When {0} is set to {1}, then holding this prevents slot movement in the inventory grid with the DPad.",
+      "replacement": "当 {0} 设为 {1} 时，按住此键可防止用方向键在背包网格中移动槽位。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    {
+      "template": "Filters which kind of debug messages are shown when {0} is not disabled. Only use {1} for testing.",
+      "replacement": "在 {0} 未停用时筛选显示的调试信息类型。{1} 仅用于测试。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    {
+      "template": "Type {0} is not supported by the config system. Supported types: {1}",
+      "replacement": "配置系统不支持类型 {0}。支持的类型：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.TryGetOldConfigValue"
+      ]
+    },
+    {
+      "template": "Force enabled for better compatibility with one of your installed mods. {0}",
+      "replacement": "为与你安装的某个 MOD 更好地兼容而强制启用。{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.ConfigurationManagerAttributes.ForceEnabledDisplay"
+      ]
+    },
+    {
+      "template": "Force disabled for better compatibility with one of your installed mods. {0}",
+      "replacement": "为与你安装的某个 MOD 更好地兼容而强制停用。{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.ConfigurationManagerAttributes.ForceDisabledDisplay"
+      ]
+    },
+    {
+      "template": "When ControllerDPadUsageInInventoryGrid is set to {0}, then holding this prevents slot movement in the inventory grid with the DPad.",
+      "replacement": "当 ControllerDPadUsageInInventoryGrid 设为 {0} 时，按住此键可阻止用方向键在背包网格中移动栏位。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:QuickStackStore.QSSConfig.LoadConfigInternal"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "template": "Stacked {0} items",
+      "replacement": "存入 {0} 个物品"
+    },
+    {
+      "template": "Couldn't restock (0/{0})",
+      "replacement": "无法补货 (0/{0})"
+    },
+    {
+      "template": "Partially restocked ({0}/{1})",
+      "replacement": "已部分补货 ({0}/{1})"
+    },
+    {
+      "template": "Fully restocked (total: {0})",
+      "replacement": "已补货 (共: {0})"
+    }
+  ],
+  "tokens": {
+    "rov_menu_back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:QuickStackStore.ButtonRenderer/MainButtonUpdate.UpdateInventoryGuiButtons"
+      ]
+    }
+  }
+}

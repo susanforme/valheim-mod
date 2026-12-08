@@ -1,0 +1,2036 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "sighsorry.PortalRules",
+    "targetName": "PortalRules",
+    "targetVersion": "1.1.8",
+    "displayName": "PortalRules - 传送门规则",
+    "md5": "f07818ece95531a205e024826b96b1b1",
+    "size": 692224
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Portal Map": "2 - 传送门地图",
+      "3 - Access Modes": "3 - 访问模式",
+      "4 - Account Portal Limit": "4 - 账号传送门上限",
+      "5 - Portal Travel Costs": "5 - 传送门旅费"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - General::Enable Portal Protection": {
+        "name": "启用传送门保护",
+        "desc": {
+          "src": "Protect ordinary player-built portals from player and tamed-creature attacks. Only the Builder's account, members/guests of the Builder's primary Clan, or an admin using debug mode may dismantle them. Hostile creature damage is allowed while a living Builder or trusted Clan player is within 40 metres, with a 10-second departure grace and up to 3 seconds of client caching. Support-loss collapse is allowed only when a trusted player is currently nearby (no departure grace; short polling/cache delay still applies). Environmental wear and actual support values remain unchanged. Admin and creatorless system portals keep their existing rules. Inside an active STUWard, dismantling and damage follow STUWard rules and support-loss collapse is normal; PortalRules protection resumes outside active coverage. Requires STUWard's coverage API. Requires PortalRules on the server and clients; Clan trust depends on the existing Clan integration. [Synced with Server]",
+          "zh": "保护普通玩家自建的传送门，使其免受玩家和驯服生物的攻击。只有建造者的账号、建造者主氏族的成员或访客，或使用调试模式的管理员才能拆除它们。当有在世的建造者或受信任的氏族玩家在 40 米以内时，敌对生物的伤害是被允许的，离开后另有 10 秒宽限，客户端最多缓存 3 秒。失去支撑导致的倒塌，只有在受信任的玩家当时就在附近时才被允许（没有离开宽限；仍有短暂的轮询或缓存延迟）。环境磨损和实际的支撑值保持不变。管理员和没有创建者的系统传送门沿用它们现有的规则。在生效中的 STUWard 范围内，拆除和伤害遵循 STUWard 规则，失去支撑倒塌则为正常现象；离开生效范围后，PortalRules 的保护恢复。需要 STUWard 的覆盖 API。需要服务器和客户端都安装 PortalRules；氏族信任依赖已有的氏族整合。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2 - Portal Map::Enable Portal Map": {
+        "name": "启用传送门地图",
+        "desc": {
+          "src": "If on, entering a portal opens a portal target map. [Synced with Server]",
+          "zh": "若开启，进入传送门时会打开目的地选择地图。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2 - Portal Map::Toggle Accessible Portal Pins Key": {
+        "name": "切换可用传送门标记的按键",
+        "desc": {
+          "src": "Keyboard shortcut used while the large map is open to show or hide accessible portal pins. [Not Synced with Server]",
+          "zh": "在大地图打开时用于显示或隐藏可用传送门标记的快捷键。 [未与服务器同步]"
+        }
+      },
+      "2 - Portal Map::Auto Close Grace Seconds": {
+        "name": "自动关闭宽限秒数",
+        "desc": {
+          "src": "Seconds to wait after leaving the source portal area before closing the portal target map. Set to 0 to disable automatic closing. [Not Synced with Server]",
+          "zh": "离开起始传送门的范围后，等待多少秒再关闭目的地选择地图。设为 0 可禁用自动关闭。 [未与服务器同步]"
+        }
+      },
+      "2 - Portal Map::Portal Map Wheel Zoom Multiplier": {
+        "name": "传送门地图滚轮放大倍率",
+        "desc": {
+          "src": "Multiplier applied to mouse-wheel zoom only while the portal destination map is active. 1 uses Valheim's normal zoom rate. [Not Synced with Server]",
+          "zh": "仅在传送门目的地地图激活时对鼠标滚轮拉近生效的倍率。1 表示使用英灵神殿的常规拉近速率。 [未与服务器同步]"
+        }
+      },
+      "2 - Portal Map::Favorite Portal List Collapsed": {
+        "name": "收藏列表已折叠",
+        "desc": {
+          "src": "Stores whether the Favorite Portals list is collapsed. [Not Synced with Server]",
+          "zh": "记录收藏的传送门列表是否处于折叠状态。 [未与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "3 - Access Modes::Portal Access Modifier Key": {
+        "name": "传送门权限修饰键",
+        "desc": {
+          "src": "Modifier key held while interacting with a portal to cycle its access mode. [Not Synced with Server]",
+          "zh": "与传送门交互时按住以循环切换其访问模式的修饰键。 [未与服务器同步]"
+        }
+      },
+      "3 - Access Modes::Default Portal Mode": {
+        "name": "默认传送门模式",
+        "desc": {
+          "src": "Initial access mode for newly placed non-Admin player portals. Clan falls back to Personal if the Builder's primary Clan cannot be verified or its portal limit is reached/unavailable. Public uses Public Access Duration Seconds and returns to Personal when it expires. Changes affect future placements only; existing, Admin and creatorless system portals keep their current rules. [Synced with Server]",
+          "zh": "新放置的非管理员玩家传送门所使用的初始访问模式。若建造者的主要氏族无法验证，或其传送门数量已达上限／不可用，「氏族」会回退为「私人」。「公开」会使用「公开权限持续秒数」，到期后恢复为私人。更改仅影响之后放置的传送门；已有的、管理员的以及无创建者的系统传送门保持其当前规则。 [与服务器同步]"
+        },
+        "value:Personal": "个人",
+        "value:Clan": "氏族",
+        "value:Public": "公开"
+      },
+      "3 - Access Modes::Public Access Duration Seconds": {
+        "name": "公开权限持续秒数",
+        "desc": {
+          "src": "Seconds before a player-built Public portal returns to its authenticated Builder's Personal access. 0 disables automatic reversion. [Synced with Server]",
+          "zh": "玩家建造的公开传送门经过多少秒后，恢复为已验证建造者的私人权限。设为 0 可禁用自动恢复。 [与服务器同步]"
+        }
+      },
+      "3 - Access Modes::Max Invite Portals Per Account": {
+        "name": "每账号邀请传送门上限",
+        "desc": {
+          "src": "Maximum player-built portals one authenticated account (Steam on Steamworks, PlayFab entity on Crossplay) may keep in Invite mode. -1 is unlimited. An effective value of 0 disables Invite mode and returns existing eligible Invite portals to their immutable Builder's Personal access. [Synced with Server]",
+          "zh": "一个已验证账号（Steamworks 下为 Steam 账号，跨平台游戏下为 PlayFab 实体）最多可保持为邀请模式的玩家建造传送门数量。-1 表示不限。有效值为 0 时会禁用邀请模式，并将现有的符合条件邀请传送门恢复为其建造者不可更改的私人权限。 [与服务器同步]"
+        }
+      },
+      "3 - Access Modes::Invite Departure Cooldown Hours": {
+        "name": "邀请出发冷却小时数",
+        "desc": {
+          "src": "Per-authenticated-account (Steam or PlayFab), per-Invite-portal cooldown after using that portal as the source. 0 disables the departure cooldown. [Synced with Server]",
+          "zh": "按已验证账号（Steam 或 PlayFab）、按邀请传送门计算：将该传送门作为出发地使用后的冷却时间。设为 0 可禁用出发冷却。 [与服务器同步]"
+        }
+      },
+      "3 - Access Modes::Invite Arrival Cooldown Hours": {
+        "name": "邀请抵达冷却小时数",
+        "desc": {
+          "src": "Per-authenticated-account (Steam or PlayFab), per-Invite-portal cooldown after using that portal as the destination. 0 disables the arrival cooldown. [Synced with Server]",
+          "zh": "按已验证账号（Steam 或 PlayFab）、按邀请传送门计算：将该传送门作为目的地使用后的冷却时间。设为 0 可禁用抵达冷却。 [与服务器同步]"
+        }
+      },
+      "3 - Access Modes::Max Clan Portals Per Clan": {
+        "name": "每氏族传送门上限",
+        "desc": {
+          "src": "Maximum player-built portals that may be assigned to one Clan. -1 is unlimited and 0 disables entering Clan mode. [Synced with Server]",
+          "zh": "可分配给单个氏族的玩家建造传送门数量上限。-1 表示不限，0 表示无法进入氏族模式。 [与服务器同步]"
+        }
+      },
+      "4 - Account Portal Limit::Enable Account Portal Limit": {
+        "name": "启用账号传送门上限",
+        "desc": {
+          "src": "If on, the server limits player-built portals by authenticated SteamID64, across all characters on that Steam account. Automatically disabled during Crossplay/PlayFab sessions regardless of this setting; the saved value is preserved. If off, the account limit and every portal_limit override are bypassed; Invite and Clan limits remain active. [Synced with Server]",
+          "zh": "若开启，服务器会按已验证的 SteamID64 限制玩家建造的传送门数量，涵盖该 Steam 账号下的所有角色。在跨平台游戏／PlayFab 会话中会无视此项自动禁用，已保存的数值仍会保留。若关闭，账号上限及所有 portal_limit 覆盖都会被跳过；邀请与氏族上限仍然生效。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "4 - Account Portal Limit::Max Portals Per Account": {
+        "name": "每账号传送门上限",
+        "desc": {
+          "src": "Maximum counted portals an authenticated account may have in this world. -1 makes the global default unlimited while portal_limit overrides remain active; 0 blocks new counted portals. [Synced with Server]",
+          "zh": "一个已验证账号在此世界中可拥有的、计入上限的传送门数量。-1 表示全局默认不限，但 portal_limit 覆盖仍然有效；0 表示阻止放置新的计入上限的传送门。 [与服务器同步]"
+        }
+      },
+      "4 - Account Portal Limit::Counted Portal Prefabs": {
+        "name": "计入上限的传送门预制体",
+        "desc": {
+          "src": "Comma-separated prefab names counted by the account limit. Admin portal prefabs are always excluded. [Synced with Server]",
+          "zh": "以逗号分隔的预制体名称，这些传送门会被计入账号上限。管理员传送门预制体始终排除在外。 [与服务器同步]"
+        }
+      },
+      "5 - Portal Travel Costs::Portal Fare Mode": {
+        "name": "传送门旅费模式",
+        "desc": {
+          "src": "Off keeps Valheim's normal item teleport restrictions. Pay lets ordinary non-teleportable items use a portal for a Coins fare based on their total weight and travel distance. Items with an absolute teleport restriction remain blocked unless another mod explicitly overrides the game's teleportability check. [Synced with Server]",
+          "zh": "关闭时沿用英灵神殿原本的物品传送限制。「付费」允许普通的不可传送物品使用传送门，按其总重量与旅行距离收取货币旅费。带有绝对传送限制的物品仍会被拦下，除非有其他 MOD 明确覆盖游戏的物品可传送性检查。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:Pay": "付费"
+      },
+      "5 - Portal Travel Costs::Coins Per Weight Kilometer": {
+        "name": "每重量公里货币数",
+        "desc": {
+          "src": "Coins charged per unit of ordinary non-teleportable item weight per kilometer of XZ travel distance. The final fare is rounded up. [Synced with Server]",
+          "zh": "每单位普通不可传送物品重量、每公里 XZ 平面旅行距离所收取的货币数。最终旅费向上取整。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Meadows": {
+      "src": "Meadows",
+      "zh": "青青草原",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "native"
+    },
+    "BlackForest": {
+      "src": "BlackForest",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "native"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "native"
+    },
+    "Ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "native"
+    },
+    "Mountain": {
+      "src": "Mountain",
+      "zh": "凛冽雪山",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "native"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "native"
+    },
+    "sighsorry_portalrules_all_items": {
+      "src": "All items",
+      "zh": "所有物品",
+      "zhsrc": "official-token",
+      "seg": "items"
+    },
+    "sighsorry_portalrules_all_items_bulleted": {
+      "src": "· All items",
+      "zh": "· 所有物品",
+      "zhsrc": "official-token",
+      "seg": "items"
+    },
+    "sighsorry_portalrules_hover_all_items_teleportable": {
+      "src": "All Items Teleportable",
+      "zh": "所有物品均可传送",
+      "zhsrc": "official-token",
+      "seg": "items"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "names"
+    },
+    "Travel Cost Scope =": {
+      "src": "Travel Cost Scope =",
+      "zh": "旅行费用范围 =",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.ReadLegacyFareModeDefault"
+      ],
+      "seg": "names"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:PublicPortalFavoritePanel.CreateHeader"
+      ],
+      "seg": "dialogs"
+    },
+    "X": {
+      "src": "X",
+      "zh": "X",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui",
+      "zhsrc": "reuse"
+    },
+    "sighsorry_portalrules_portal_denied": {
+      "src": "You cannot use this portal.",
+      "zh": "你无法使用这座传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization..cctor"
+      ]
+    },
+    "sighsorry_portalrules_missing_global_key": {
+      "src": "You need \"{0}\".",
+      "zh": "你需要“{0}”。",
+      "zhsrc": "official-token",
+      "seg": "tips",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization..cctor"
+      ]
+    },
+    "sighsorry_portalrules_access_cannot_be_changed": {
+      "src": "This portal access cannot be changed.",
+      "zh": "此传送门的访问权限无法更改。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_change_connection_unavailable": {
+      "src": "Portal access could not be changed because the server connection is unavailable.",
+      "zh": "服务器连接不可用，无法更改传送门访问权限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_change_failed": {
+      "src": "Portal access could not be changed.",
+      "zh": "无法更改传送门访问权限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_change_invalid_operation": {
+      "src": "The requested portal access operation is invalid.",
+      "zh": "所请求的传送门访问操作无效。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_change_rate_limited": {
+      "src": "Please wait before changing portal access again.",
+      "zh": "请稍候再更改传送门访问权限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_change_server_unavailable": {
+      "src": "Portal access could not be changed because the server is unavailable.",
+      "zh": "服务器不可用，无法更改传送门访问权限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_change_unauthenticated": {
+      "src": "The server rejected an unauthenticated portal access request.",
+      "zh": "服务器拒绝了未经身份验证的传送门访问请求。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_changed": {
+      "src": "Portal access: {0}",
+      "zh": "传送门访问权限：{0}",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_changed_clan": {
+      "src": "Portal access: {0} ({1})",
+      "zh": "传送门访问权限：{0}（{1}）",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_changed_temporary": {
+      "src": "Portal access: {0} (returns to Personal in {1} seconds)",
+      "zh": "传送门访问权限：{0}（{1} 秒后恢复为个人）",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_mode_admin": {
+      "src": "Admin",
+      "zh": "管理员",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_mode_clan": {
+      "src": "Clan",
+      "zh": "氏族",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_mode_invite": {
+      "src": "Invite",
+      "zh": "邀请",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_mode_personal": {
+      "src": "Personal",
+      "zh": "个人",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_mode_public": {
+      "src": "Public",
+      "zh": "公开",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_access_mode_tagged": {
+      "src": "Tagged",
+      "zh": "标签",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_active_character_unverified": {
+      "src": "The server could not verify your active character.",
+      "zh": "服务器无法验证你当前使用的角色。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_change_rate_limited": {
+      "src": "Please wait before changing an admin portal again.",
+      "zh": "请稍候再更改管理员传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_change_requires_admin_debug": {
+      "src": "Admin portals can only be changed by a server admin in debug mode.",
+      "zh": "管理员传送门只能由处于调试模式的服务器管理员更改。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_controls_require_admin_debug": {
+      "src": "Admin portal controls require server admin and debug mode.",
+      "zh": "管理员传送门控制需要服务器管理员身份和调试模式。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_description": {
+      "src": "Creatorless server-admin portal.",
+      "zh": "无创建者的服务器管理员传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_dismantling_queued": {
+      "src": "Admin portal dismantling queued.",
+      "zh": "管理员传送门拆除已加入队列。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_dismantling_requires_admin_debug": {
+      "src": "Admin portal dismantling requires server admin and debug mode.",
+      "zh": "拆除管理员传送门需要服务器管理员身份和调试模式。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_placement_requires_admin_debug": {
+      "src": "Admin portal placement requires server admin and debug mode.",
+      "zh": "放置管理员传送门需要服务器管理员身份和调试模式。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_removal_unavailable": {
+      "src": "The admin portal is already being removed or is unavailable.",
+      "zh": "该管理员传送门已在拆除中或不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_portal_unavailable": {
+      "src": "The admin portal is unavailable.",
+      "zh": "该管理员传送门不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_request_unauthenticated": {
+      "src": "The server rejected an unauthenticated admin portal request.",
+      "zh": "服务器拒绝了未经身份验证的管理员传送门请求。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_required_global_key_cleared": {
+      "src": "Admin portal Required GlobalKey cleared.",
+      "zh": "管理员传送门的必需全局密钥已清除。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_required_global_key_update_failed": {
+      "src": "The server could not update the admin portal Required GlobalKey.",
+      "zh": "服务器无法更新管理员传送门的必需全局密钥。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_required_global_key_updated": {
+      "src": "Admin portal Required GlobalKey updated.",
+      "zh": "管理员传送门的必需全局密钥已更新。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_stone_portal_name": {
+      "src": "Admin Stone Portal",
+      "zh": "管理员石传送门",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_tag_length_limit": {
+      "src": "Admin portal tags are limited to {0} characters.",
+      "zh": "管理员传送门标签最多 {0} 个字符。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_tag_update_failed": {
+      "src": "The server could not update the admin portal tag.",
+      "zh": "服务器无法更新管理员传送门标签。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_tag_updated": {
+      "src": "Admin portal tag updated.",
+      "zh": "管理员传送门标签已更新。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_admin_wood_portal_name": {
+      "src": "Admin Wood Portal",
+      "zh": "管理员木传送门",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_catalog_update_failed": {
+      "src": "The server could not update its portal catalog.",
+      "zh": "服务器无法更新其传送门目录。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_coins_quantity": {
+      "src": "Coins x{0}",
+      "zh": "硬币 x{0}",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_destination_not_managed_portal": {
+      "src": "The requested destination is not a managed portal.",
+      "zh": "所请求的目的地不是受管传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_favorite_added": {
+      "src": "Portal added to favorites.",
+      "zh": "传送门已加入收藏。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_favorite_added_replaced_unavailable": {
+      "src": "Portal added to favorites; an unavailable favorite was replaced.",
+      "zh": "传送门已加入收藏；一个不可用的收藏已被替换。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_favorite_limit": {
+      "src": "You can favorite up to {0} portals.",
+      "zh": "最多可收藏 {0} 座传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_favorite_portals_empty_hint": {
+      "src": "Right click a portal pin to add it here.",
+      "zh": "右键点击地图上的传送门标记即可添加到此处。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_favorite_portals_title": {
+      "src": "Favorite Portals",
+      "zh": "收藏传送门",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_favorite_removed": {
+      "src": "Portal removed from favorites.",
+      "zh": "传送门已从收藏中移除。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hint_hide_available_portals": {
+      "src": "Hide available portals [{0}]",
+      "zh": "隐藏可用传送门 [{0}]",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hint_show_available_portals": {
+      "src": "Show available portals [{0}]",
+      "zh": "显示可用传送门 [{0}]",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hover_change_access_mode": {
+      "src": "[<color=yellow><b>{0}</b></color> + <color=yellow><b>{1}</b></color>] {2}",
+      "zh": "[<color=yellow><b>{0}</b></color> + <color=yellow><b>{1}</b></color>] {2}",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hover_clan_quota": {
+      "src": "Your Clan has {0}/{1} Clan portals.",
+      "zh": "你的氏族拥有 {0}/{1} 座氏族传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hover_invite_description": {
+      "src": "Same as Public, but with no time limit.",
+      "zh": "同公开模式，但没有时间限制。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hover_invite_description_with_quota": {
+      "src": "Same as Public, but with no time limit. You have {0}/{1} Invite portals.",
+      "zh": "同公开模式，但没有时间限制。你已拥有 {0}/{1} 座邀请传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hover_required_global_key": {
+      "src": "[<color=yellow><b>{0}</b></color> + <color=yellow><b>{1}</b></color>] Required GlobalKey: {2}",
+      "zh": "[<color=yellow><b>{0}</b></color> + <color=yellow><b>{1}</b></color>] 必需全局密钥：{2}",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_hover_temporary_public_remaining": {
+      "src": "Goes back to Personal in {0}s",
+      "zh": "{0} 秒后恢复为个人",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_access_change_builder_only": {
+      "src": "Only the portal's builder or an administrator in debug mode can change Invite access.",
+      "zh": "只有建造这座邀请传送门的玩家才能更改其访问权限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_arrival_cooldown_remaining": {
+      "src": "Invite arrival cooldown: {0} remaining.",
+      "zh": "邀请传送门到达冷却：剩余 {0}。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_departure_cooldown": {
+      "src": "Invite departure cooldown: {0}",
+      "zh": "邀请传送门出发冷却：{0}",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_local_player_unverified": {
+      "src": "The server could not verify the local player.",
+      "zh": "服务器无法验证本地玩家。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_move_closer_to_portal": {
+      "src": "Move closer to the portal.",
+      "zh": "请靠近传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_my_portal_ordinal": {
+      "src": "My portal {0}/{1}",
+      "zh": "我的传送门 {0}/{1}",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_my_portal_ordinal_unlimited": {
+      "src": "My portal {0}",
+      "zh": "我的传送门 {0}",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_no_accessible_portals": {
+      "src": "No accessible portals found.",
+      "zh": "未找到可访问的传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_no_eligible_access_mode": {
+      "src": "No eligible portal access mode is currently available.",
+      "zh": "当前没有可用的传送门访问模式。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_none": {
+      "src": "None",
+      "zh": "无",
+      "zhsrc": "official-token",
+      "seg": "tips",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults.BuildRegistryTemplate"
+      ]
+    },
+    "sighsorry_portalrules_platform_identity_unverified": {
+      "src": "The server could not verify your platform identity.",
+      "zh": "服务器无法验证你的平台身份。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_builder_unverified": {
+      "src": "The server could not verify the portal Builder.",
+      "zh": "服务器无法验证传送门建造者。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_missing_from_catalog": {
+      "src": "The portal is not present in the server catalog.",
+      "zh": "传送门不在服务器目录中。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_name_with_owner": {
+      "src": "{0}'s Invite",
+      "zh": "",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_quantity": {
+      "src": "x{0}",
+      "zh": "x{0}",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_requested_admin_portal_unavailable": {
+      "src": "The requested admin portal is unavailable.",
+      "zh": "所请求的管理员传送门不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_requested_portal_unavailable": {
+      "src": "The requested portal is unavailable.",
+      "zh": "所请求的传送门不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_required_global_key_control_characters": {
+      "src": "Required GlobalKeys cannot contain control characters.",
+      "zh": "必需全局密钥不能包含控制字符。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_required_global_key_input_title": {
+      "src": "Required GlobalKey (empty to clear)",
+      "zh": "必需全局密钥（留空则清除）",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_required_global_key_length_limit": {
+      "src": "Required GlobalKeys are limited to {0} characters.",
+      "zh": "必需全局密钥最多 {0} 个字符。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_required_global_key_not_allowed": {
+      "src": "That GlobalKey cannot be used as a portal requirement.",
+      "zh": "该全局密钥不能用作传送门条件。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_required_global_key_numeric_invalid": {
+      "src": "A numeric value is not a valid Required GlobalKey.",
+      "zh": "数字值不是有效的必需全局密钥。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_server_connection_unavailable": {
+      "src": "The server connection is unavailable.",
+      "zh": "服务器连接不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_server_not_ready": {
+      "src": "The server is not ready.",
+      "zh": "服务器尚未就绪。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_server_unavailable": {
+      "src": "The server is unavailable.",
+      "zh": "服务器不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_source_portal_no_longer_accessible": {
+      "src": "The source portal is no longer accessible.",
+      "zh": "源传送门已无法访问。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_text_input_unavailable": {
+      "src": "Text input is unavailable.",
+      "zh": "文本输入不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_ynw_key_api_unavailable": {
+      "src": "The YouAreNotWorthy key API is unavailable; the portal requirement was not changed.",
+      "zh": "YouAreNotWorthy 密钥 API 不可用；传送门条件未更改。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_ynw_required_global_key_rejected": {
+      "src": "YouAreNotWorthy rejected that Required GlobalKey.",
+      "zh": "YouAreNotWorthy 拒绝了该必需全局密钥。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_limit_reached": {
+      "src": "Portal limit reached ({0}/{1}). The new portal was removed.",
+      "zh": "已达传送门数量上限（{0}/{1}）。新传送门已被移除。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_placement_account_unverified": {
+      "src": "Portal placement was cancelled because the server could not verify the placement account.",
+      "zh": "服务器无法验证放置账号，传送门放置已取消。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_placement_crossplay_unverified": {
+      "src": "Portal placement was cancelled because the server could not verify the placement account.\nCrossplay identity verification failed. Reconnect and try again.",
+      "zh": "服务器无法验证放置账号，传送门放置已取消。\n跨平台身份验证失败。请重新连接后再试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_approval_expired": {
+      "src": "Portal travel approval expired. Please try again.",
+      "zh": "传送门旅行授权已过期。请重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_connection_changed": {
+      "src": "The portal connection has changed.",
+      "zh": "传送门连接已更改。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_destination_not_tagged": {
+      "src": "The connected destination is no longer a Tagged portal.",
+      "zh": "所连接的目的地不再是标签传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_destination_portal_denied": {
+      "src": "You cannot use the destination portal.",
+      "zh": "你无法使用目的地传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_destination_portal_unavailable": {
+      "src": "The destination portal is no longer accessible.",
+      "zh": "目的地传送门已无法访问。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_destination_position_invalid": {
+      "src": "The destination portal has invalid position data.",
+      "zh": "目的地传送门的位置数据无效。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_fare_reservation_failed": {
+      "src": "The portal fare could not be reserved. Please try again.",
+      "zh": "无法预扣传送门车费。请重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_cargo_changed": {
+      "src": "Your non-teleportable cargo changed. Choose the destination again to recalculate the fare.",
+      "zh": "你的不可传送货物已变更。请重新选择目的地以重新计算车费。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_arrival_cooldown": {
+      "src": "Invite arrival cooldown: {0} remaining.",
+      "zh": "邀请传送门到达冷却：剩余 {0}。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_cooldown_account_capacity": {
+      "src": "Invite portal cooldown storage has reached its account capacity.",
+      "zh": "邀请传送门冷却存储已达到账号容量上限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_cooldown_data_unavailable": {
+      "src": "Invite portal cooldown data is unavailable.",
+      "zh": "邀请传送门冷却数据不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_cooldown_file_capacity": {
+      "src": "Invite portal cooldown storage has reached its file capacity.",
+      "zh": "邀请传送门冷却存储已达到文件容量上限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_cooldown_portal_capacity": {
+      "src": "Invite portal cooldown storage has reached its portal capacity.",
+      "zh": "邀请传送门冷却存储已达到传送门容量上限。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_cooldown_save_failed": {
+      "src": "Invite portal cooldown could not be saved. Please try again.",
+      "zh": "无法保存邀请传送门冷却。请重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_cooldown_storage_unavailable": {
+      "src": "Invite portal cooldown storage is temporarily unavailable.",
+      "zh": "邀请传送门冷却存储暂时不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_invite_departure_arrival_cooldown": {
+      "src": "Invite departure cooldown: {0}. Invite arrival cooldown: {1}.",
+      "zh": "邀请传送门出发冷却：{0}。到达冷却：{1}。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_move_closer_to_source": {
+      "src": "Move closer to the source portal.",
+      "zh": "请靠近源传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_move_closer_to_source_retry": {
+      "src": "Move closer to the source portal and try again.",
+      "zh": "请靠近源传送门后重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_need_coins": {
+      "src": "You need {0} Coins to teleport with non-teleportable items.",
+      "zh": "携带不可传送物品传送需要 {0} 枚硬币。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_authorization_failed": {
+      "src": "Portal travel could not be authorized.",
+      "zh": "无法授权传送门旅行。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_request_rate_limited": {
+      "src": "Please wait before using another portal.",
+      "zh": "请稍候再使用其他传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_data_not_ready": {
+      "src": "Portal data is not ready. Please try again.",
+      "zh": "传送门数据尚未就绪。请重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_no_longer_ready": {
+      "src": "Portal travel is no longer ready.",
+      "zh": "传送门旅行状态已失效。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_not_ready": {
+      "src": "Portal travel is not ready.",
+      "zh": "传送门旅行尚未就绪。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_required_global_key_invalid": {
+      "src": "The portal has an invalid Required GlobalKey.",
+      "zh": "该传送门拥有无效的必需全局密钥。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_required_global_key_unavailable": {
+      "src": "Required GlobalKey verification is unavailable. Please try again.",
+      "zh": "必需全局密钥验证不可用。请重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_source_not_tagged": {
+      "src": "The source portal is no longer a Tagged portal.",
+      "zh": "源传送门不再是标签传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_source_portal_denied": {
+      "src": "You cannot use the source portal.",
+      "zh": "你无法使用源传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_source_portal_unavailable": {
+      "src": "The source portal is unavailable.",
+      "zh": "源传送门不可用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_tagged_uses_connection": {
+      "src": "Tagged portals use their connected destination.",
+      "zh": "标签传送门使用其已连接的目的地。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_teleport_start_failed": {
+      "src": "Portal travel could not start. Please try again.",
+      "zh": "传送门旅行无法开始。请重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_waiting_for_server": {
+      "src": "Waiting for the server to approve portal travel.",
+      "zh": "正在等待服务器批准传送门旅行。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_limit_syncing": {
+      "src": "Portal limit information is still synchronizing with the server. Please try again shortly.",
+      "zh": "传送门数量限制信息仍在与服务器同步。请稍候重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_limit_crossplay_unsupported": {
+      "src": "Portal account limits require a Steamworks connection.\nThe account portal limit is automatically disabled in Crossplay.",
+      "zh": "传送门账号数量限制需要 Steamworks 连接。\n跨平台模式下账号传送门数量限制会自动禁用。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_portal_limit_placement_blocked": {
+      "src": "You can place at most {0} portals per account.",
+      "zh": "每个账号最多可放置 {0} 座传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_duration_minutes": {
+      "src": "{0}m",
+      "zh": "{0}分",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_duration_hours": {
+      "src": "{0}h",
+      "zh": "{0}时",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_duration_hours_minutes": {
+      "src": "{0}h {1}m",
+      "zh": "{0}时{1}分",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_protected_removal_denied": {
+      "src": "Only the Builder, their trusted Clan players, or an admin in debug mode can dismantle this portal.",
+      "zh": "只有建造者、其信任的氏族成员，或处于调试模式的管理员才能拆除这座传送门。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_portalrules_protected_removal_retry": {
+      "src": "Portal dismantling could not be verified. Move closer and try again shortly.",
+      "zh": "无法验证传送门拆除操作。请靠近后稍候重试。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults.BuildRegistryTemplate"
+      ],
+      "seg": "tips"
+    },
+    "All": {
+      "src": "All",
+      "zh": "全部",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults.BuildRegistryTemplate"
+      ],
+      "seg": "tips"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults/BiomeRegistryReadyPatch"
+      ],
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:PortalRules.AdminPortalPrefabManager.RegisterAdminPortalPieces"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:PortalRules.AdminPortalOperations..cctor"
+      ],
+      "seg": "tips"
+    },
+    "portal configuration": {
+      "src": "portal configuration",
+      "zh": "传送门配置",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "portal map": {
+      "src": "portal map",
+      "zh": "传送门地图",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "connected portal HUD": {
+      "src": "connected portal HUD",
+      "zh": "已连接传送门 HUD",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "portal catalog": {
+      "src": "portal catalog",
+      "zh": "传送门目录",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "server policy": {
+      "src": "server policy",
+      "zh": "服务器策略",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "portal protection": {
+      "src": "portal protection",
+      "zh": "传送门保护",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "portal interaction": {
+      "src": "portal interaction",
+      "zh": "传送门交互",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "admin portal operations": {
+      "src": "admin portal operations",
+      "zh": "管理员传送门操作",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "admin portal prefabs": {
+      "src": "admin portal prefabs",
+      "zh": "管理员传送门 prefab",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "GlobalKey integration": {
+      "src": "GlobalKey integration",
+      "zh": "GlobalKey 集成",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "Clan event subscription": {
+      "src": "Clan event subscription",
+      "zh": "氏族事件订阅",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "Clan integration": {
+      "src": "Clan integration",
+      "zh": "氏族集成",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "Harmony patches": {
+      "src": "Harmony patches",
+      "zh": "Harmony 补丁",
+      "homes": [
+        "method:PortalRules.PortalRulesPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "homes": [
+        "method:PortalRules.PortalCoinWallet.TryGetCoinItemData",
+        "method:PortalRules.PortalCoinWallet.TryRefundPhysicalCoins"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization..cctor",
+        "method:PortalRules.PortalRulesLocalization.ApplyCurrentLanguage",
+        "method:PortalRules.PortalRulesLocalization.ApplyLanguage",
+        "method:PortalRules.PortalRulesLocalization.BuildActiveLanguage",
+        "method:PortalRules.PortalRulesLocalization.GetSelectedLanguage",
+        "method:PortalRules.PortalRulesLocalization.Initialize",
+        "method:PortalRules.PortalRulesLocalization.ResetToBuiltInEnglish"
+      ],
+      "seg": "tips"
+    },
+    "You cannot use this portal.": {
+      "src": "You cannot use this portal.",
+      "zh": "你无法使用这个传送门。",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后，配置锁定，仅服务器管理员可修改。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enable Portal Protection": {
+      "src": "Enable Portal Protection",
+      "zh": "启用传送门保护",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "2 - Portal Map": {
+      "src": "2 - Portal Map",
+      "zh": "2 - 传送门地图",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enable Portal Map": {
+      "src": "Enable Portal Map",
+      "zh": "启用传送门地图",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "If on, entering a portal opens a portal target map.": {
+      "src": "If on, entering a portal opens a portal target map.",
+      "zh": "开启后，进入传送门会打开传送目标地图。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Toggle Accessible Portal Pins Key": {
+      "src": "Toggle Accessible Portal Pins Key",
+      "zh": "切换可用传送门标记的按键",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Keyboard shortcut used while the large map is open to show or hide accessible portal pins.": {
+      "src": "Keyboard shortcut used while the large map is open to show or hide accessible portal pins.",
+      "zh": "大地图打开时显示/隐藏可用传送门图钉的快捷键。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Auto Close Grace Seconds": {
+      "src": "Auto Close Grace Seconds",
+      "zh": "自动关闭宽限秒数",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Portal Map Wheel Zoom Multiplier": {
+      "src": "Portal Map Wheel Zoom Multiplier",
+      "zh": "传送门地图滚轮拉近倍率",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Favorite Portal List Collapsed": {
+      "src": "Favorite Portal List Collapsed",
+      "zh": "收藏列表已折叠",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Stores whether the Favorite Portals list is collapsed.": {
+      "src": "Stores whether the Favorite Portals list is collapsed.",
+      "zh": "记录「收藏传送门」列表是否折叠。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "3 - Access Modes": {
+      "src": "3 - Access Modes",
+      "zh": "3 - 访问模式",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Portal Access Modifier Key": {
+      "src": "Portal Access Modifier Key",
+      "zh": "传送门权限修饰键",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key held while interacting with a portal to cycle its access mode.": {
+      "src": "Modifier key held while interacting with a portal to cycle its access mode.",
+      "zh": "与传送门互动时按住的修饰键，用于切换其访问模式。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Default Portal Mode": {
+      "src": "Default Portal Mode",
+      "zh": "默认传送门模式",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Public Access Duration Seconds": {
+      "src": "Public Access Duration Seconds",
+      "zh": "公开权限持续秒数",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Max Invite Portals Per Account": {
+      "src": "Max Invite Portals Per Account",
+      "zh": "每账号邀请传送门上限",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Invite Departure Cooldown Hours": {
+      "src": "Invite Departure Cooldown Hours",
+      "zh": "邀请出发冷却小时数",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Invite Arrival Cooldown Hours": {
+      "src": "Invite Arrival Cooldown Hours",
+      "zh": "邀请抵达冷却小时数",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Max Clan Portals Per Clan": {
+      "src": "Max Clan Portals Per Clan",
+      "zh": "每氏族传送门上限",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "4 - Account Portal Limit": {
+      "src": "4 - Account Portal Limit",
+      "zh": "4 - 账号传送门上限",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enable Account Portal Limit": {
+      "src": "Enable Account Portal Limit",
+      "zh": "启用账号传送门上限",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "If on, the server limits player-built portals by authenticated SteamID64, across all characters on that Steam account. Automatically disabled during Crossplay/PlayFab sessions regardless of this setting; the saved value is preserved. If off, the account limit and every portal_limit override are bypassed; Invite and Clan limits remain active.": {
+      "src": "If on, the server limits player-built portals by authenticated SteamID64, across all characters on that Steam account. Automatically disabled during Crossplay/PlayFab sessions regardless of this setting; the saved value is preserved. If off, the account limit and every portal_limit override are bypassed; Invite and Clan limits remain active.",
+      "zh": "开启后，服务器按已验证的 SteamID64 限制玩家建造的传送门数量，同一 Steam 账号下的所有角色共用额度。Crossplay/PlayFab 会话期间无论此设置如何都会自动停用，保存的设置值保留。关闭后，账号限额与所有 portal_limit 覆写全部失效；邀请与氏族限额仍然生效。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Max Portals Per Account": {
+      "src": "Max Portals Per Account",
+      "zh": "每账号传送门上限",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Counted Portal Prefabs": {
+      "src": "Counted Portal Prefabs",
+      "zh": "计入上限的传送门预制体",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated prefab names counted by the account limit. Admin portal prefabs are always excluded.": {
+      "src": "Comma-separated prefab names counted by the account limit. Admin portal prefabs are always excluded.",
+      "zh": "计入账号限额的 prefab 名，逗号分隔。管理员传送门 prefab 始终不计入。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "5 - Portal Travel Costs": {
+      "src": "5 - Portal Travel Costs",
+      "zh": "5 - 传送门旅费",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Portal Fare Mode": {
+      "src": "Portal Fare Mode",
+      "zh": "传送门旅费模式",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Off keeps Valheim's normal item teleport restrictions. Pay lets ordinary non-teleportable items use a portal for a Coins fare based on their total weight and travel distance. Items with an absolute teleport restriction remain blocked unless another mod explicitly overrides the game's teleportability check.": {
+      "src": "Off keeps Valheim's normal item teleport restrictions. Pay lets ordinary non-teleportable items use a portal for a Coins fare based on their total weight and travel distance. Items with an absolute teleport restriction remain blocked unless another mod explicitly overrides the game's teleportability check.",
+      "zh": "关闭时保持游戏原有的物品传送限制。Pay（付费传送）允许普通不可传送物品使用传送门，按总重量与传送距离支付金币。带绝对传送限制的物品仍然禁运，除非其他模组明确改写了游戏的传送性判定。",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "Coins Per Weight Kilometer": {
+      "src": "Coins Per Weight Kilometer",
+      "zh": "每重量公里货币数",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.BindEntries"
+      ],
+      "seg": "tips"
+    },
+    "[5 - Portal Travel Costs]": {
+      "src": "[5 - Portal Travel Costs]",
+      "zh": "[5 - 传送门旅行费用]",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.ReadLegacyFareModeDefault"
+      ],
+      "seg": "tips"
+    },
+    "Off": {
+      "src": "Off",
+      "zh": "关",
+      "homes": [
+        "method:PortalRules.PublicPortalConfig.ReadLegacyFareModeDefault"
+      ],
+      "seg": "tips"
+    },
+    "Remove": {
+      "src": "Remove",
+      "zh": "移除",
+      "homes": [
+        "method:PortalRules.PublicPortalProtection/RemoveRequestPatch"
+      ],
+      "seg": "tips"
+    },
+    "Ignored incomplete portal catalog revision": {
+      "src": "Ignored incomplete portal catalog revision",
+      "zh": "已忽略不完整的传送门目录修订"
+    },
+    "YouAreNotWorthy is installed but its Required GlobalKey API is unavailable": {
+      "src": "YouAreNotWorthy is installed but its Required GlobalKey API is unavailable",
+      "zh": "已安装 YouAreNotWorthy，但其必需全局密钥 API 不可用"
+    },
+    "Only the player who built this Invite portal can change its access.": {
+      "src": "Only the player who built this Invite portal can change its access.",
+      "zh": "只有建造这个邀请传送门的玩家才能更改其权限。",
+      "from": "legacy"
+    },
+    "PortalRules AccessMode": {
+      "src": "PortalRules AccessMode",
+      "zh": "PortalRules 访问模式",
+      "from": "legacy"
+    },
+    "PortalRules AuthorityVersion": {
+      "src": "PortalRules AuthorityVersion",
+      "zh": "PortalRules 权限版本",
+      "from": "legacy"
+    },
+    "PortalRules OwnerId": {
+      "src": "PortalRules OwnerId",
+      "zh": "PortalRules 所有者ID",
+      "from": "legacy"
+    },
+    "PortalRules OwnerName": {
+      "src": "PortalRules OwnerName",
+      "zh": "PortalRules 所有者名称",
+      "from": "legacy"
+    },
+    "PortalRules BuilderAccountId": {
+      "src": "PortalRules BuilderAccountId",
+      "zh": "PortalRules 建造者账户ID",
+      "from": "legacy"
+    },
+    "PortalRules BuilderName": {
+      "src": "PortalRules BuilderName",
+      "zh": "PortalRules 建造者名称",
+      "from": "legacy"
+    },
+    "PortalRules BuilderPlayerId": {
+      "src": "PortalRules BuilderPlayerId",
+      "zh": "PortalRules 建造者玩家ID",
+      "from": "legacy"
+    },
+    "PortalRules BuildSequence": {
+      "src": "PortalRules BuildSequence",
+      "zh": "PortalRules 建造序列",
+      "from": "legacy"
+    },
+    "PortalRules AuthorizedClanId": {
+      "src": "PortalRules AuthorizedClanId",
+      "zh": "PortalRules 授权氏族ID",
+      "from": "legacy"
+    },
+    "PortalRules RequiredGlobalKey": {
+      "src": "PortalRules RequiredGlobalKey",
+      "zh": "PortalRules 必需全局密钥",
+      "from": "legacy"
+    },
+    "PortalRules PublicExpiresAtUtc": {
+      "src": "PortalRules PublicExpiresAtUtc",
+      "zh": "PortalRules 公开到期时间UTC",
+      "from": "legacy"
+    },
+    "PortalRules AuthorizedPrefabHash": {
+      "src": "PortalRules AuthorizedPrefabHash",
+      "zh": "PortalRules 授权prefab哈希",
+      "from": "legacy"
+    },
+    "PortalRules FavoriteId": {
+      "src": "PortalRules FavoriteId",
+      "zh": "PortalRules 收藏ID",
+      "from": "legacy"
+    },
+    "PortalRules BuilderAuthorityVersion": {
+      "src": "PortalRules BuilderAuthorityVersion",
+      "zh": "PortalRules 建造者权限版本",
+      "from": "legacy"
+    },
+    "Seconds to wait after leaving the source portal area before closing the portal target map. Set to 0 to disable automatic closing.": {
+      "src": "Seconds to wait after leaving the source portal area before closing the portal target map. Set to 0 to disable automatic closing.",
+      "zh": "离开源传送门区域后等待多少秒才关闭传送门目标地图。设为 0 可禁用自动关闭。",
+      "from": "legacy"
+    },
+    "Multiplier applied to mouse-wheel zoom only while the portal destination map is active. 1 uses Valheim's normal zoom rate.": {
+      "src": "Multiplier applied to mouse-wheel zoom only while the portal destination map is active. 1 uses Valheim's normal zoom rate.",
+      "zh": "仅在传送门目的地地图激活时应用于鼠标滚轮缩放的倍率。1 为英灵神殿的常规缩放速度。",
+      "from": "legacy"
+    },
+    "Initial access mode for newly placed non-Admin player portals. Clan falls back to Personal if the Builder's primary Clan cannot be verified or its portal limit is reached/unavailable. Public uses Public Access Duration Seconds and returns to Personal when it expires. Changes affect future placements only; existing, Admin and creatorless system portals keep their current rules.": {
+      "src": "Initial access mode for newly placed non-Admin player portals. Clan falls back to Personal if the Builder's primary Clan cannot be verified or its portal limit is reached/unavailable. Public uses Public Access Duration Seconds and returns to Personal when it expires. Changes affect future placements only; existing, Admin and creatorless system portals keep their current rules.",
+      "zh": "新放置的非管理员玩家传送门的初始访问模式。若无法验证建造者的主氏族，或该氏族传送门数量已达上限/不可用，氏族模式将回退为个人模式。公开模式使用公开访问持续秒数，到期后恢复为个人模式。更改仅影响之后的放置；已放置的传送门、管理员传送门和无创建者的系统传送门保持其当前规则。",
+      "from": "legacy"
+    },
+    "Seconds before a player-built Public portal returns to its authenticated Builder's Personal access. 0 disables automatic reversion.": {
+      "src": "Seconds before a player-built Public portal returns to its authenticated Builder's Personal access. 0 disables automatic reversion.",
+      "zh": "玩家建造的公开传送门经过多少秒后恢复为已验证建造者的个人访问。0 表示禁用自动恢复。",
+      "from": "legacy"
+    },
+    "Maximum player-built portals one authenticated account (Steam on Steamworks, PlayFab entity on Crossplay) may keep in Invite mode. -1 is unlimited. An effective value of 0 disables Invite mode and returns existing eligible Invite portals to their immutable Builder's Personal access.": {
+      "src": "Maximum player-built portals one authenticated account (Steam on Steamworks, PlayFab entity on Crossplay) may keep in Invite mode. -1 is unlimited. An effective value of 0 disables Invite mode and returns existing eligible Invite portals to their immutable Builder's Personal access.",
+      "zh": "单个已验证账号（Steam 平台为 Steam 账号，跨平台为 PlayFab 实体）在邀请模式下可保留的玩家建造传送门数量上限。-1 为不限制。实际值为 0 时禁用邀请模式，并将现有符合条件的邀请传送门恢复为其建造者的个人访问（不可更改）。",
+      "from": "legacy"
+    },
+    "Per-authenticated-account (Steam or PlayFab), per-Invite-portal cooldown after using that portal as the source. 0 disables the departure cooldown.": {
+      "src": "Per-authenticated-account (Steam or PlayFab), per-Invite-portal cooldown after using that portal as the source. 0 disables the departure cooldown.",
+      "zh": "每个已验证账号（Steam 或 PlayFab）对每座邀请传送门的冷却：以该传送门作为出发传送门使用后触发。0 表示禁用出发冷却。",
+      "from": "legacy"
+    },
+    "Per-authenticated-account (Steam or PlayFab), per-Invite-portal cooldown after using that portal as the destination. 0 disables the arrival cooldown.": {
+      "src": "Per-authenticated-account (Steam or PlayFab), per-Invite-portal cooldown after using that portal as the destination. 0 disables the arrival cooldown.",
+      "zh": "每个已验证账号（Steam 或 PlayFab）对每座邀请传送门的冷却：以该传送门作为目的地传送门使用后触发。0 表示禁用到达冷却。",
+      "from": "legacy"
+    },
+    "Maximum player-built portals that may be assigned to one Clan. -1 is unlimited and 0 disables entering Clan mode.": {
+      "src": "Maximum player-built portals that may be assigned to one Clan. -1 is unlimited and 0 disables entering Clan mode.",
+      "zh": "可分配给单个氏族的玩家建造传送门数量上限。-1 为不限制，0 表示禁用氏族模式。",
+      "from": "legacy"
+    },
+    "Maximum counted portals an authenticated account may have in this world. -1 makes the global default unlimited while portal_limit overrides remain active; 0 blocks new counted portals.": {
+      "src": "Maximum counted portals an authenticated account may have in this world. -1 makes the global default unlimited while portal_limit overrides remain active; 0 blocks new counted portals.",
+      "zh": "单个已验证账号在此世界中可拥有的计入数量传送门上限。-1 表示全局默认不限制（portal_limit 覆盖值仍然生效）；0 表示禁止放置新的计入数量传送门。",
+      "from": "legacy"
+    },
+    "Coins charged per unit of ordinary non-teleportable item weight per kilometer of XZ travel distance. The final fare is rounded up.": {
+      "src": "Coins charged per unit of ordinary non-teleportable item weight per kilometer of XZ travel distance. The final fare is rounded up.",
+      "zh": "普通不可传送物品每单位重量每公里 XZ 平面旅行距离收取的硬币费用。最终车费向上取整。",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "PortalRules Favorites v3": {
+      "src": "PortalRules Favorites v3",
+      "zh": "PortalRules 收藏 v3",
+      "from": "legacy"
+    },
+    "PortalRules Portal Icon": {
+      "src": "PortalRules Portal Icon",
+      "zh": "PortalRules 传送门图标",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Rejected admin portal {0} from {1} for {2}: {3}",
+      "replacement": "已拒绝来自 {1} 的管理员传送门 {0}，原因 {2}: {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.AdminPortalOperations.LogRejectedOperation"
+      ]
+    },
+    {
+      "template": "Refused identity collision for playerID {0}:",
+      "replacement": "已拒绝 playerID {0} 的身份冲突:",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PortalAccountStore.TryRememberIdentity"
+      ]
+    },
+    {
+      "template": "Refused playerID {0}: {1} reached",
+      "replacement": "已拒绝 playerID {0}: 达到 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PortalAccountStore.TryRememberIdentity"
+      ]
+    },
+    {
+      "template": "PortalRules translation '{0}' is {1} bytes and exceeds the",
+      "replacement": "PortalRules 翻译 '{0}' 为 {1} 字节，超出了",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization.TryReadFile"
+      ]
+    },
+    {
+      "template": "You need \"{0}\".",
+      "replacement": "你需要「{0}」。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization..cctor"
+      ]
+    },
+    {
+      "template": "Portal {0} had {1} access",
+      "replacement": "传送门 {0} 拥有 {1} 访问权限",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalCatalog.ReadInitialAuthority"
+      ]
+    },
+    {
+      "template": "Attributed {0} existing portal(s) from playerID {1}",
+      "replacement": "已将 playerID {1} 的 {0} 个现有传送门归属",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalCatalog.BackfillBuilderForCreator"
+      ]
+    },
+    {
+      "template": "Admin portal {0} has an invalid explicit Required GlobalKey",
+      "replacement": "管理员传送门 {0} 的显式 Required GlobalKey 无效",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalCatalog.ResolveInitialAdminRequiredGlobalKey"
+      ]
+    },
+    {
+      "template": "Ignored malformed portal catalog chunk {0}/{1}",
+      "replacement": "已忽略格式错误的传送门目录分块 {0}/{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalCatalog.OnCatalogReceived"
+      ]
+    },
+    {
+      "template": "{0}: expected",
+      "replacement": "{0}: 期望",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalCatalog.OnCatalogReceived"
+      ]
+    },
+    {
+      "template": "{0}, received",
+      "replacement": "{0}，实际收到",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalCatalog.OnCatalogReceived"
+      ]
+    },
+    {
+      "template": "Rejected portal {0} from {1}:",
+      "replacement": "已拒绝来自 {1} 的传送门 {0}:",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalServerPolicy.TryAcceptNewPortal"
+      ]
+    },
+    {
+      "template": "Portal {0} removal has failed repeatedly;",
+      "replacement": "传送门 {0} 移除已反复失败；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalServerPolicy.ProcessPendingRemovals"
+      ]
+    },
+    {
+      "template": "Portal instance removal failed for {0};",
+      "replacement": "传送门实例移除失败，对象为 {0}；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalServerPolicy.DestroyPortal"
+      ]
+    },
+    {
+      "template": "or incompatible (found v{0}, supported v{1}-v{2}).",
+      "replacement": "或不兼容（发现 v{0}，支持 v{1}-v{2}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.RequiredGlobalKeyAccess.Initialize"
+      ]
+    },
+    {
+      "template": "Committed portal travel {0} for SteamID {1};",
+      "replacement": "已提交 SteamID {1} 的传送门旅行 {0}；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalTeleportService.TryCommitServerTicket"
+      ]
+    },
+    {
+      "template": "server fare {0} Coins,",
+      "replacement": "服务器费用 {0} 金币，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalTeleportService.TryCommitServerTicket"
+      ]
+    },
+    {
+      "template": "source {0}/{1}",
+      "replacement": "来源 {0}/{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalTeleportService.TryCommitServerTicket"
+      ]
+    },
+    {
+      "template": "(Invite={0}), destination",
+      "replacement": "（邀请={0}），目的地",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalRules.PublicPortalTeleportService.TryCommitServerTicket"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "template": "Portal access: {0}",
+      "replacement": "传送门权限：{0}"
+    },
+    {
+      "template": "Portal access: {0} ({1})",
+      "replacement": "传送门权限：{0}（{1}）"
+    },
+    {
+      "template": "Portal access: {0} (returns to Personal in {1} seconds)",
+      "replacement": "传送门权限：{0}（{1} 秒后恢复为私人）"
+    },
+    {
+      "template": "Admin portal tags are limited to {0} characters.",
+      "replacement": "管理员传送门标签最多 {0} 个字符。"
+    },
+    {
+      "template": "You can favorite up to {0} portals.",
+      "replacement": "你最多可以收藏 {0} 个传送门。"
+    },
+    {
+      "template": "Hide available portals [{0}]",
+      "replacement": "隐藏可用传送门 [{0}]"
+    },
+    {
+      "template": "Show available portals [{0}]",
+      "replacement": "显示可用传送门 [{0}]"
+    },
+    {
+      "template": "Your Clan has {0}/{1} Clan portals.",
+      "replacement": "你的氏族拥有 {0}/{1} 个氏族传送门。"
+    },
+    {
+      "template": "Same as Public, but with no time limit. You have {0}/{1} Invite portals.",
+      "replacement": "与公开相同，但没有时间限制。你有 {0}/{1} 个邀请传送门。"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color> + <color=yellow><b>{1}</b></color>] Required GlobalKey: {2}",
+      "replacement": "[<color=yellow><b>{0}</b></color> + <color=yellow><b>{1}</b></color>] 所需全局键：{2}"
+    },
+    {
+      "template": "Goes back to Personal in {0}s",
+      "replacement": "{0} 秒后恢复为私人"
+    },
+    {
+      "template": "Invite arrival cooldown: {0} remaining.",
+      "replacement": "邀请抵达冷却：剩余 {0}。"
+    },
+    {
+      "template": "Invite departure cooldown: {0}",
+      "replacement": "邀请出发冷却：{0}"
+    },
+    {
+      "template": "Required GlobalKeys are limited to {0} characters.",
+      "replacement": "所需全局键最多 {0} 个字符。"
+    },
+    {
+      "template": "Portal limit reached ({0}/{1}). The new portal was removed.",
+      "replacement": "已达传送门数量上限（{0}/{1}）。新传送门已被移除。"
+    },
+    {
+      "template": "Invite departure cooldown: {0}. Invite arrival cooldown: {1}.",
+      "replacement": "邀请出发冷却：{0}。邀请抵达冷却：{1}。"
+    },
+    {
+      "template": "You need {0} Coins to teleport with non-teleportable items.",
+      "replacement": "携带不可传送物品通过传送门需要 {0} 货币。"
+    },
+    {
+      "template": "You can place at most {0} portals per account.",
+      "replacement": "每个账号最多可放置 {0} 个传送门。"
+    }
+  ],
+  "tokens": {
+    "mp_fish_biome_ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults..cctor"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:PortalRules.AdminPortalBiomeDefaults/BiomeRegistryReadyPatch"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:PortalRules.AdminPortalPrefabManager/RegisterHammerPiecesPatch/<TargetMethods>d__0.MoveNext",
+        "method:PortalRules.AdminPortalPrefabManager/RegisterNetworkPrefabsPatch",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "sighsorry_portalrules_portal_denied": {
+      "src": "You cannot use this portal.",
+      "zh": "你无法使用这座传送门。",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization..cctor"
+      ]
+    },
+    "sighsorry_portalrules_missing_global_key": {
+      "src": "You need \"{0}\".",
+      "zh": "你需要“{0}”。",
+      "homes": [
+        "method:PortalRules.PortalRulesLocalization..cctor"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "gs_page_fishing_line": {
+      "src": "line",
+      "zh": "线",
+      "homes": [
+        "method:YamlDotNet.Core.Mark..ctor"
+      ]
+    },
+    "sighsorry_portalrules_invite_name_with_owner": {
+      "src": "{0}'s Invite",
+      "zh": ""
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "sighsorry_portalrules_key_alt": {
+      "src": "Alt",
+      "zh": "Alt"
+    },
+    "sighsorry_portalrules_key_control": {
+      "src": "Ctrl",
+      "zh": "Ctrl"
+    },
+    "sighsorry_portalrules_key_shift": {
+      "src": "Shift",
+      "zh": "Shift"
+    },
+    "sighsorry_portalrules_invite_access_change_builder_only": {
+      "src": "Only the player who built this Invite portal can change its access.",
+      "zh": "只有建造这座邀请传送门的玩家才能更改其访问权限。"
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "vnpc_stat_block": {
+      "src": "Block",
+      "zh": "格挡"
+    },
+    "mp_backpack_biome_meadows": {
+      "src": "Meadows",
+      "zh": "青青草原"
+    },
+    "mp_backpack_biome_swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽"
+    },
+    "mp_admin_faction_plainsmonsters": {
+      "src": "Plains",
+      "zh": "北境平原"
+    },
+    "mp_admin_faction_mistlandsmonsters": {
+      "src": "Mistlands",
+      "zh": "迷雾之地"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "smx_capacity": {
+      "src": "capacity",
+      "zh": "容量"
+    }
+  }
+}

@@ -1,0 +1,466 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.dfghub.dfghub",
+    "targetName": "DFGHub",
+    "targetVersion": "1.4.3",
+    "displayName": "DFGHub - DFG 中心",
+    "md5": "5bf16dc66aa6a76ed0fbe8180b735cfc",
+    "size": 3136512
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Hall": "大厅",
+      "MainMenu": "主菜单"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for DFGHub.",
+          "zh": "DFGHub 的总开关。"
+        }
+      },
+      "General::CategoryName": {
+        "name": "分类名称",
+        "desc": {
+          "src": "Name of the shared Hammer build category.",
+          "zh": "共享的锤子建造分类的名称。"
+        },
+        "value": {
+          "src": "DFG",
+          "zh": ""
+        }
+      },
+      "General::UnlockByDefault": {
+        "name": "默认解锁",
+        "desc": {
+          "src": "Clear any crafting-station requirement so DFG pieces are always buildable.",
+          "zh": "清除所有制作台需求，使 DFG 的建筑件随时可以建造。"
+        }
+      },
+      "General::ExclusiveCategory": {
+        "name": "独占分类",
+        "desc": {
+          "src": "When true, remove pieces from their vanilla tag (Misc/Furniture) so they only appear under the DFG category.",
+          "zh": "开启后，把这些建筑件从原版标签（杂项／家具）中移除，让它们只出现在 DFG 分类下。"
+        }
+      },
+      "General::EnableWebHub": {
+        "name": "启用网页中心",
+        "desc": {
+          "src": "Serve the parent web hub on localhost.",
+          "zh": "在本机（localhost）上提供上级网页中心。"
+        }
+      },
+      "General::WebPort": {
+        "name": "网页端口",
+        "desc": {
+          "src": "TCP port for the DFG hub (http://127.0.0.1:<port>/).",
+          "zh": "DFG 中心的 TCP 端口（http://127.0.0.1:<端口>/）。"
+        }
+      },
+      "Hall::EnableHall": {
+        "name": "启用大厅",
+        "desc": {
+          "src": "Open Sea Route, TradeWind, Blue Collar, and Pebble bounties in one board. It covers 80% of the screen, and the header can shrink it to the left 30% or drag it.",
+          "zh": "把 Sea Route、TradeWind、Blue Collar 与 Pebble 的悬赏汇总到同一个面板。它占屏幕 80%，标题栏可把它缩到左侧 30%，也可以拖动。"
+        }
+      },
+      "Hall::HallKey": {
+        "name": "大厅按键",
+        "desc": {
+          "src": "Opens and closes the DFG board. Sea Route and TradeWind stop using this key while the board is on.",
+          "zh": "开关 DFG 面板。面板打开期间，Sea Route 与 TradeWind 会停用这个按键。"
+        }
+      },
+      "Hall::FontPercent": {
+        "name": "字号百分比",
+        "desc": {
+          "src": "Text size on the DFG board, as a percent of normal. The A- and A+ buttons on the board change this.",
+          "zh": "DFG 面板的字号，以正常字号的百分比表示。面板上的 A- 与 A+ 按钮可调整。"
+        }
+      },
+      "MainMenu::ShowLogo": {
+        "name": "显示标志",
+        "desc": {
+          "src": "Show the DFG logo on the Valheim main menu.",
+          "zh": "在英灵神殿主菜单上显示 DFG 标志。"
+        }
+      },
+      "MainMenu::ShowActiveModList": {
+        "name": "显示模组清单",
+        "desc": {
+          "src": "Show the list of active DFG mods loaded on the main menu.",
+          "zh": "在主菜单上显示已加载的 DFG 模组清单。"
+        }
+      },
+      "MainMenu::ShowModVersions": {
+        "name": "显示模组版本",
+        "desc": {
+          "src": "Show version numbers in the active DFG mods list.",
+          "zh": "在 DFG 模组清单里显示版本号。"
+        }
+      },
+      "MainMenu::IncludeHubInList": {
+        "name": "清单计入本模组",
+        "desc": {
+          "src": "Include DFGHub itself in the active DFG mods list count and items.",
+          "zh": "把 DFGHub 自身也计入模组清单的数量与条目。"
+        }
+      },
+      "MainMenu::ShowModListBackground": {
+        "name": "显示清单底色",
+        "desc": {
+          "src": "Show a subtle dark backing panel behind the active mod list for readability.",
+          "zh": "在模组清单后面加一层淡暗底，便于阅读。"
+        }
+      },
+      "MainMenu::MaxItemsPerColumn": {
+        "name": "每列最大条目数",
+        "desc": {
+          "src": "Max mods per column before wrapping to an additional column.",
+          "zh": "每列最多显示几个模组，超出后换到下一列。"
+        }
+      },
+      "MainMenu::LogoSize": {
+        "name": "标志尺寸",
+        "desc": {
+          "src": "Logo width and height in pixels.",
+          "zh": "标志的宽高（像素）。"
+        }
+      },
+      "MainMenu::LogoRightMargin": {
+        "name": "标志右边距",
+        "desc": {
+          "src": "Distance in pixels from the right edge.",
+          "zh": "距右边缘的像素距离。"
+        }
+      },
+      "MainMenu::LogoTopMargin": {
+        "name": "标志上边距",
+        "desc": {
+          "src": "Distance in pixels from the top edge.",
+          "zh": "距上边缘的像素距离。"
+        }
+      },
+      "MainMenu::LogoOpacity": {
+        "name": "标志不透明度",
+        "desc": {
+          "src": "Logo opacity from 0 to 255.",
+          "zh": "标志不透明度，0 到 255。"
+        }
+      },
+      "MainMenu::ModListFontSize": {
+        "name": "清单字号",
+        "desc": {
+          "src": "Font size for the active DFG mods list.",
+          "zh": "DFG 模组清单的字号。"
+        }
+      },
+      "MainMenu::ModListColumnWidth": {
+        "name": "清单列宽",
+        "desc": {
+          "src": "Width in pixels for each column in the active DFG mods list.",
+          "zh": "DFG 模组清单中每列的宽度（像素）。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Harpoon Longboat": {
+      "src": "Harpoon Longboat",
+      "zh": "鱼叉长船",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "Safe Harbor": {
+      "src": "Safe Harbor",
+      "zh": "安全港湾",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "DFG Hub": {
+      "src": "DFG Hub",
+      "zh": "DFG 中心",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "Viking Vault": {
+      "src": "Viking Vault",
+      "zh": "维京宝库",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "Dock Fortress": {
+      "src": "Dock Fortress",
+      "zh": "码头堡垒",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "Odin's Eye": {
+      "src": "Odin's Eye",
+      "zh": "奥丁之眼",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "Ymir's Marrow": {
+      "src": "Ymir's Marrow",
+      "zh": "尤弥尔之髓",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "QoL Vault Buttons": {
+      "src": "QoL Vault Buttons",
+      "zh": "便利宝库按钮",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "tips"
+    },
+    "QoL Inventory Buttons": {
+      "src": "QoL Inventory Buttons",
+      "zh": "便利背包按钮",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pebble": {
+      "src": "Pebble",
+      "zh": "小石子",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Master switch for DFGHub.": {
+      "src": "Master switch for DFGHub.",
+      "zh": "DFGHub 的总开关。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "DFG": {
+      "src": "DFG",
+      "zh": "DFG",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin..cctor",
+        "method:DFGHub.DFGHubPlugin.Awake",
+        "method:DFGHub.HallBoard.DrawFull"
+      ],
+      "seg": "tips"
+    },
+    "Name of the shared Hammer build category.": {
+      "src": "Name of the shared Hammer build category.",
+      "zh": "共享的锤子建造分类的名称。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Clear any crafting-station requirement so DFG pieces are always buildable.": {
+      "src": "Clear any crafting-station requirement so DFG pieces are always buildable.",
+      "zh": "清除所有制作台需求，使 DFG 的建筑件随时可以建造。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "When true, remove pieces from their vanilla tag (Misc/Furniture) so they only appear under the DFG category.": {
+      "src": "When true, remove pieces from their vanilla tag (Misc/Furniture) so they only appear under the DFG category.",
+      "zh": "开启后，把这些建筑件从原版标签（杂项／家具）中移除，让它们只出现在 DFG 分类下。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Serve the parent web hub on localhost.": {
+      "src": "Serve the parent web hub on localhost.",
+      "zh": "在本机（localhost）上提供上级网页中心。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "TCP port for the DFG hub (http://127.0.0.1:<port>/).": {
+      "src": "TCP port for the DFG hub (http://127.0.0.1:<port>/).",
+      "zh": "DFG 中心的 TCP 端口（http://127.0.0.1:<端口>/）。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Open Sea Route, TradeWind, Blue Collar, and Pebble bounties in one board. It covers 80% of the screen, and the header can shrink it to the left 30% or drag it.": {
+      "src": "Open Sea Route, TradeWind, Blue Collar, and Pebble bounties in one board. It covers 80% of the screen, and the header can shrink it to the left 30% or drag it.",
+      "zh": "把 Sea Route、TradeWind、Blue Collar 与 Pebble 的悬赏汇总到同一个面板。它占屏幕 80%，标题栏可把它缩到左侧 30%，也可以拖动。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Opens and closes the DFG board. Sea Route and TradeWind stop using this key while the board is on.": {
+      "src": "Opens and closes the DFG board. Sea Route and TradeWind stop using this key while the board is on.",
+      "zh": "开关 DFG 面板。面板打开期间，Sea Route 与 TradeWind 会停用这个按键。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the DFG logo on the Valheim main menu.": {
+      "src": "Show the DFG logo on the Valheim main menu.",
+      "zh": "在英灵神殿主菜单上显示 DFG 标志。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the list of active DFG mods loaded on the main menu.": {
+      "src": "Show the list of active DFG mods loaded on the main menu.",
+      "zh": "在主菜单上显示已加载的 DFG 模组清单。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show version numbers in the active DFG mods list.": {
+      "src": "Show version numbers in the active DFG mods list.",
+      "zh": "在 DFG 模组清单里显示版本号。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Include DFGHub itself in the active DFG mods list count and items.": {
+      "src": "Include DFGHub itself in the active DFG mods list count and items.",
+      "zh": "把 DFGHub 自身也计入模组清单的数量与条目。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show a subtle dark backing panel behind the active mod list for readability.": {
+      "src": "Show a subtle dark backing panel behind the active mod list for readability.",
+      "zh": "在模组清单后面加一层淡暗底，便于阅读。",
+      "homes": [
+        "method:DFGHub.DFGHubPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "No boards have registered yet.": {
+      "src": "No boards have registered yet.",
+      "zh": "还没有面板注册。",
+      "homes": [
+        "method:DFGHub.HallBoard.DrawTabs"
+      ],
+      "seg": "tips"
+    },
+    "Sea Route, TradeWind, Blue Collar, and Bounties appear here when those mods are loaded.": {
+      "src": "Sea Route, TradeWind, Blue Collar, and Bounties appear here when those mods are loaded.",
+      "zh": "加载 Sea Route、TradeWind、Blue Collar 与 Bounties 后，它们会出现在这里。",
+      "homes": [
+        "method:DFGHub.HallBoard.DrawActive"
+      ],
+      "seg": "tips"
+    },
+    "This tab hit an error. See the BepInEx log.": {
+      "src": "This tab hit an error. See the BepInEx log.",
+      "zh": "这个标签页出错了，详见 BepInEx 日志。",
+      "homes": [
+        "method:DFGHub.HallBoard.DrawActive"
+      ],
+      "seg": "tips"
+    },
+    "<color=#EAA63B><b>Active DFG Mods (1)</b></color>": {
+      "src": "<color=#EAA63B><b>Active DFG Mods (1)</b></color>",
+      "zh": "<color=#EAA63B><b>已启用的 DFG 模组 (1)</b></color>",
+      "seg": "tips"
+    },
+    "<color=#E6D2B5>Pebble</color> <color=#9E9E9E><size=80%>v1.0.8</size></color>": {
+      "src": "<color=#E6D2B5>Pebble</color> <color=#9E9E9E><size=80%>v1.0.8</size></color>",
+      "zh": "",
+      "seg": "tips"
+    },
+    "DFGHub: piece reorganization failed:": {
+      "src": "DFGHub: piece reorganization failed:",
+      "zh": ""
+    },
+    "DFGHub: could not attach active mod list:": {
+      "src": "DFGHub: could not attach active mod list:",
+      "zh": ""
+    }
+  },
+  "patterns": [
+    {
+      "template": "<color=#EAA63B><b>Active DFG Mods ({0})</b></color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:DFGHub.MainMenuLogo.AttachModList"
+      ]
+    },
+    {
+      "template": "<color=#E6D2B5>{0}</color> <color=#9E9E9E><size=80%>v{1}</size></color>\n<color=#E6D2B5>{2}</color>\n",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:MainMenuLogo::GetDisplayName",
+        "call:BepInPlugin::get_Version",
+        "call:MainMenuLogo::GetDisplayName"
+      ],
+      "homes": [
+        "method:DFGHub.MainMenuLogo.AttachModList"
+      ]
+    },
+    {
+      "template": "<color=#E6D2B5>{0}</color> <color=#9E9E9E><size=80%>v{1}</size></color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:MainMenuLogo::GetDisplayName",
+        "call:BepInPlugin::get_Version"
+      ],
+      "homes": [
+        "method:DFGHub.MainMenuLogo.AttachModList"
+      ]
+    }
+  ]
+}

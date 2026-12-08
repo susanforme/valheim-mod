@@ -1,0 +1,3623 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondShipyard",
+    "targetName": "BalrondShipyard",
+    "targetVersion": "1.8.4",
+    "displayName": "Balrond Shipyard - 造船厂",
+    "md5": "33d892787c271d1d71a64ebe627bc613",
+    "size": 45420032
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Ship Recipes": "2 - 船只配方",
+      "3 - Station Recipes": "3 - 制作台配方",
+      "4 - Schematic Recipes": "4 - 图纸配方",
+      "5 - Ship Inventory": "5 - 船只货舱",
+      "6 - Ship Stats - Raft": "6 - 船只属性 - 木筏",
+      "6 - Ship Stats - Karve": "6 - 船只属性 - 卡拉维",
+      "6 - Ship Stats - Knarr": "6 - 船只属性 - 克纳尔",
+      "6 - Ship Stats - Snekke": "6 - 船只属性 - 斯内克",
+      "6 - Ship Stats - Drakkar": "6 - 船只属性 - 龙船",
+      "6 - Ship Stats - Holk": "6 - 船只属性 - 霍尔克",
+      "6 - Ship Stats - AshlandsDrakkar": "6 - 船只属性 - 灰烬长船"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "1 = server config is authoritative for synchronized gameplay settings; 0 = clients may edit synchronized settings.",
+          "zh": "1 = 同步玩法设置以服务器配置为准；0 = 客户端可编辑同步设置。"
+        }
+      },
+      "1 - General::Allow Ships To Be Destroyed Using Hammer": {
+        "name": "允许用锤子摧毁船只",
+        "desc": {
+          "src": "LOCAL ONLY (not synchronized and not affected by Lock Configuration). true = the Hammer Remove action can dismantle supported ships; false = Remove is disabled for ships.",
+          "zh": "仅本地（不同步，不受锁定配置影响）。true = 锤子的移除操作可拆除受支持的船只；false = 移除对船只禁用。"
+        }
+      },
+      "2 - Ship Recipes::Raft Recipe": {
+        "name": "木筏配方",
+        "desc": {
+          "src": "Use 'default' to keep the vanilla Raft recipe, or Prefab:Amount pairs separated by commas.",
+          "zh": "填 default 保留原版 木筏 配方，或用 预制件:数量 的形式，多组用逗号分隔。"
+        },
+        "value": {
+          "src": "default",
+          "zh": ""
+        }
+      },
+      "2 - Ship Recipes::Karve Recipe": {
+        "name": "轻舟配方",
+        "desc": {
+          "src": "Build cost for Karve. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "轻舟的建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "FineWood:30,BronzeNails:90,LeatherScraps:16,DeerHide:10,CoalPaste:20",
+          "zh": ""
+        }
+      },
+      "2 - Ship Recipes::Knarr Recipe": {
+        "name": "克纳尔船配方",
+        "desc": {
+          "src": "Build cost for Knarr. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "克纳尔船的建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "FineWood:35,BronzeNails:120,LeatherScraps:14,TrollHide:12,CoalPaste:25",
+          "zh": ""
+        }
+      },
+      "2 - Ship Recipes::Snekke Recipe": {
+        "name": "斯内克船配方",
+        "desc": {
+          "src": "Build cost for Snekke. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "斯内克船的建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "FineWood:40,IronNails:100,CoalPaste:30,TrollHide:16,ElderBark:30",
+          "zh": ""
+        }
+      },
+      "2 - Ship Recipes::Drakkar Recipe": {
+        "name": "龙头战船配方",
+        "desc": {
+          "src": "Build cost for Drakkar. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "龙头战船的建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "FineWood:45,IronNails:200,CoalPaste:40,WolfPelt:12,JuteRed:4",
+          "zh": ""
+        }
+      },
+      "2 - Ship Recipes::Holk Recipe": {
+        "name": "霍尔克船配方",
+        "desc": {
+          "src": "Build cost for Holk. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "霍尔克船的建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "YggdrasilWood:50,IronNails:400,ElderBark:50,LoxPelt:12,Tar:20",
+          "zh": ""
+        }
+      },
+      "2 - Ship Recipes::AshlandsDrakkar Recipe": {
+        "name": "灰烬之地龙头战船配方",
+        "desc": {
+          "src": "Build cost for AshlandsDrakkar. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "灰烬之地龙头战船的建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "FineWood:50,IronNails:350,Tar:25,YggdrasilWood:40,CeramicPlate:40",
+          "zh": ""
+        }
+      },
+      "3 - Station Recipes::Shipyard Station Recipe": {
+        "name": "造船台配方",
+        "desc": {
+          "src": "Build cost. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "FineWood:30,BronzeNails:200,Coal:25,DeerHide:10,Resin:25",
+          "zh": ""
+        }
+      },
+      "3 - Station Recipes::Scribe Table Recipe": {
+        "name": "抄写台配方",
+        "desc": {
+          "src": "Build cost. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+          "zh": "建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。"
+        },
+        "value": {
+          "src": "FineWood:15,Wood:15,BronzeNails:55,LeatherScraps:15,Feathers:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarAnchor": {
+        "name": "龙头战船船锚图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarAnchor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarAnchor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Iron:13,CoalPaste:20,FineWood:10,Chain:3",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarArmor": {
+        "name": "龙头战船护甲图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarArmor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarArmor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Carapace:20,BlackMetal:16,Guck:20,Chain:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarBarrels": {
+        "name": "龙头战船木桶图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarBarrels. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarBarrels 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "IronNails:57,Resin:30,FineWood:10,Wood:20",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarCrates": {
+        "name": "龙头战船板条箱图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarCrates. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarCrates 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Tar:6,BlackMetal:8,FineWood:25,IronNails:33",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarLights": {
+        "name": "龙头战船船灯图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarLights. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarLights 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "FineWood:10,IronNails:37,Copper:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarOar": {
+        "name": "龙头战船船桨图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarOar. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarOar 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:10,FineWood:5,RoundLog:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarShields": {
+        "name": "龙头战船盾牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarShields. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarShields 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "IronNails:88,RoundLog:12,Resin:20,DeerHide:15",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarTent": {
+        "name": "龙头战船帐篷图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarTent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarTent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "JuteRed:5,IronNails:23,FineWood:10,WolfPelt:3",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarHeadCernyx": {
+        "name": "龙头战船Cernyx船首图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarHeadCernyx. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarHeadCernyx 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "FineWood:4,Tin:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarHeadDragon": {
+        "name": "龙头战船龙头船首图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarHeadDragon. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarHeadDragon 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "FineWood:4,Tin:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarHeadOsberg": {
+        "name": "龙头战船Osberg船首图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarHeadOsberg. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarHeadOsberg 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "FineWood:4,Tin:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarHeadSkull": {
+        "name": "龙头战船骷髅船首图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarHeadSkull. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarHeadSkull 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "FineWood:4,Tin:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailBlack": {
+        "name": "龙头战船黑色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailBlack. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailBlack 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailBlue": {
+        "name": "龙头战船蓝色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailBlue. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailBlue 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailGreen": {
+        "name": "龙头战船绿色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailGreen. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailGreen 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailDefault": {
+        "name": "龙头战船默认船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailDefault. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailDefault 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailTransparent": {
+        "name": "龙头战船透明船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailTransparent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailTransparent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailWhite": {
+        "name": "龙头战船白色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailWhite. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailWhite 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailHound": {
+        "name": "龙头战船猎犬纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailHound. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailHound 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailDruid": {
+        "name": "龙头战船德鲁伊纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailDruid. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailDruid 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailWolf": {
+        "name": "龙头战船狼纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailWolf. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailWolf 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarSailRaven": {
+        "name": "龙头战船渡鸦纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarSailRaven. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarSailRaven 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveAnchor": {
+        "name": "轻舟船锚图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveAnchor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveAnchor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Bronze:6,CoalPaste:4,LeatherScraps:12,Wood:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveArmor": {
+        "name": "轻舟护甲图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveArmor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveArmor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Carapace:12,BlackMetal:12,Guck:12,Chain:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveBag": {
+        "name": "轻舟补给袋图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveBag. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveBag 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "LeatherScraps:10,Tin:3,BronzeNails:15,FineWood:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveLights": {
+        "name": "轻舟船灯图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveLights. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveLights 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:8,BronzeNails:25,Tin:4,FineWood:8",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveOars": {
+        "name": "轻舟船桨图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveOars. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveOars 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:5,FineWood:2,RoundLog:4,CoalPaste:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveShields": {
+        "name": "轻舟盾牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveShields. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveShields 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "LeatherScraps:14,BronzeNails:50,Copper:8,RoundLog:20",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailBlack": {
+        "name": "轻舟黑色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailBlack. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailBlack 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailBlue": {
+        "name": "轻舟蓝色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailBlue. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailBlue 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailDefault": {
+        "name": "轻舟默认船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailDefault. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailDefault 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailGreen": {
+        "name": "轻舟绿色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailGreen. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailGreen 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailTransparent": {
+        "name": "轻舟透明船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailTransparent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailTransparent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailWhite": {
+        "name": "轻舟白色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailWhite. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailWhite 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailHound": {
+        "name": "轻舟猎犬纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailHound. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailHound 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailDruid": {
+        "name": "轻舟德鲁伊纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailDruid. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailDruid 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailWolf": {
+        "name": "轻舟狼纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailWolf. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailWolf 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveSailRaven": {
+        "name": "轻舟渡鸦纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveSailRaven. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveSailRaven 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrAnchor": {
+        "name": "克纳尔船船锚图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrAnchor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrAnchor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Bronze:8,CoalPaste:6,LeatherScraps:16,Wood:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrArmor": {
+        "name": "克纳尔船护甲图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrArmor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrArmor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Carapace:16,BlackMetal:14,Guck:16,Chain:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrBag": {
+        "name": "克纳尔船补给袋图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrBag. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrBag 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "LeatherScraps:12,Tin:4,BronzeNails:20,FineWood:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrLights": {
+        "name": "克纳尔船船灯图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrLights. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrLights 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:12,BronzeNails:35,Tin:6,FineWood:12",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrOars": {
+        "name": "克纳尔船船桨图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrOars. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrOars 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:7,FineWood:4,RoundLog:6,CoalPaste:6",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrShields": {
+        "name": "克纳尔船盾牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrShields. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrShields 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "LeatherScraps:20,BronzeNails:65,Copper:12,RoundLog:24",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrTent": {
+        "name": "克纳尔船帐篷图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrTent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrTent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "TrollHide:10,BronzeNails:35,FineWood:10,Wood:6",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailBlack": {
+        "name": "克纳尔船黑色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailBlack. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailBlack 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailBlue": {
+        "name": "克纳尔船蓝色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailBlue. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailBlue 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailDefault": {
+        "name": "克纳尔船默认船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailDefault. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailDefault 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailDruid": {
+        "name": "克纳尔船德鲁伊纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailDruid. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailDruid 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailGreen": {
+        "name": "克纳尔船绿色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailGreen. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailGreen 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailHound": {
+        "name": "克纳尔船猎犬纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailHound. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailHound 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailRaven": {
+        "name": "克纳尔船渡鸦纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailRaven. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailRaven 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailTransparent": {
+        "name": "克纳尔船透明船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailTransparent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailTransparent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailWhite": {
+        "name": "克纳尔船白色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailWhite. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailWhite 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrSailWolf": {
+        "name": "克纳尔船狼纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrSailWolf. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrSailWolf 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkAnchor": {
+        "name": "霍尔克船船锚图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkAnchor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkAnchor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Iron:20,Tar:6,YggdrasilWood:10,Chain:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkArmor": {
+        "name": "霍尔克船护甲图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkArmor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkArmor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Carapace:40,BlackMetal:24,Guck:30,Chain:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkLights": {
+        "name": "霍尔克船船灯图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkLights. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkLights 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "YggdrasilWood:10,IronNails:37,Wisp:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkOars": {
+        "name": "霍尔克船船桨图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkOars. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkOars 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:10,FineWood:10,RoundLog:10,YggdrasilWood:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkShields": {
+        "name": "霍尔克船盾牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkShields. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkShields 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Chain:10,RoundLog:40,BlackMetal:30,WolfPelt:16",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkTent": {
+        "name": "霍尔克船帐篷图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkTent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkTent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "YggdrasilWood:14,IronNails:40,Tar:10,BlackMetal:3",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkBag": {
+        "name": "霍尔克船补给袋图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkBag. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkBag 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Tar:10,BlackMetal:12,YggdrasilWood:15,IronNails:77",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkRopes": {
+        "name": "霍尔克船绳索图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkRopes. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkRopes 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:10,YggdrasilWood:5,LeatherScraps:10,IronNails:16",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailBlack": {
+        "name": "霍尔克船黑色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailBlack. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailBlack 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailBlue": {
+        "name": "霍尔克船蓝色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailBlue. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailBlue 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailGreen": {
+        "name": "霍尔克船绿色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailGreen. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailGreen 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailDefault": {
+        "name": "霍尔克船默认船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailDefault. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailDefault 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailTransparent": {
+        "name": "霍尔克船透明船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailTransparent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailTransparent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailWhite": {
+        "name": "霍尔克船白色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailWhite. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailWhite 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailHound": {
+        "name": "霍尔克船猎犬纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailHound. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailHound 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailDruid": {
+        "name": "霍尔克船德鲁伊纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailDruid. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailDruid 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailWolf": {
+        "name": "霍尔克船狼纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailWolf. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailWolf 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkSailRaven": {
+        "name": "霍尔克船渡鸦纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkSailRaven. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkSailRaven 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarAnchor": {
+        "name": "灰烬之地龙头战船船锚图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarAnchor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarAnchor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "FlametalNew:13,CoalPaste:20,Blackwood:10,Chain:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarCrates": {
+        "name": "灰烬之地龙头战船板条箱图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarCrates. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarCrates 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CharcoalResin:6,FlametalNew:8,Blackwood:25,IronNails:33",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarLights": {
+        "name": "灰烬之地龙头战船船灯图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarLights. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarLights 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Blackwood:10,IronNails:37,FlametalNew:5,Wisp:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarOar": {
+        "name": "灰烬之地龙头战船船桨图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarOar. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarOar 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:10,Blackwood:5,RoundLog:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarShields": {
+        "name": "灰烬之地龙头战船盾牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarShields. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarShields 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "FlametalNew:14,Blackwood:20,CharcoalResin:20,AskHide:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarTent": {
+        "name": "灰烬之地龙头战船帐篷图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarTent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarTent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "LinenThread:25,FlametalNew:10,Blackwood:20,AskHide:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarRopes": {
+        "name": "灰烬之地龙头战船绳索图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarRopes. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarRopes 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:20,Blackwood:5,LeatherScraps:20,FlametalNew:5",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailBlack": {
+        "name": "灰烬之地龙头战船黑色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailBlack. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailBlack 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailBlue": {
+        "name": "灰烬之地龙头战船蓝色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailBlue. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailBlue 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailGreen": {
+        "name": "灰烬之地龙头战船绿色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailGreen. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailGreen 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailDefault": {
+        "name": "灰烬之地龙头战船默认船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailDefault. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailDefault 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailTransparent": {
+        "name": "灰烬之地龙头战船透明船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailTransparent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailTransparent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailWhite": {
+        "name": "灰烬之地龙头战船白色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailWhite. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailWhite 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailHound": {
+        "name": "灰烬之地龙头战船猎犬纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailHound. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailHound 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailDruid": {
+        "name": "灰烬之地龙头战船德鲁伊纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailDruid. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailDruid 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailWolf": {
+        "name": "灰烬之地龙头战船狼纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailWolf. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailWolf 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarSailRaven": {
+        "name": "灰烬之地龙头战船渡鸦纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarSailRaven. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarSailRaven 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKnarrNamePlate": {
+        "name": "克纳尔船铭牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKnarrNamePlate. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKnarrNamePlate 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:2,Coal:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicKarveNamePlate": {
+        "name": "轻舟铭牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicKarveNamePlate. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicKarveNamePlate 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:2,Coal:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicHolkNamePlate": {
+        "name": "霍尔克船铭牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicHolkNamePlate. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicHolkNamePlate 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:2,Coal:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicAshlandsDrakkarNamePlate": {
+        "name": "灰烬之地龙头战船铭牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicAshlandsDrakkarNamePlate. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicAshlandsDrakkarNamePlate 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:2,Coal:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicDrakkarNamePlate": {
+        "name": "龙头战船铭牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicDrakkarNamePlate. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicDrakkarNamePlate 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:2,Coal:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeAnchor": {
+        "name": "斯内克船船锚图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeAnchor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeAnchor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Iron:8,CoalPaste:6,LeatherScraps:16,RoundLog:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeArmor": {
+        "name": "斯内克船护甲图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeArmor. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeArmor 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Carapace:18,BlackMetal:16,Guck:16,Chain:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeLights": {
+        "name": "斯内克船船灯图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeLights. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeLights 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:12,IronNails:55,Tin:8,FineWood:16",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeOars": {
+        "name": "斯内克船船桨图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeOars. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeOars 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:8,FineWood:5,RoundLog:7,CoalPaste:7",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeShields": {
+        "name": "斯内克船盾牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeShields. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeShields 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "LeatherScraps:24,IronNails:55,Copper:14,RoundLog:28",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeTent": {
+        "name": "斯内克船帐篷图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeTent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeTent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "TrollHide:12,IronNails:55,FineWood:14,Wood:10",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeBag": {
+        "name": "斯内克船补给袋图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeBag. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeBag 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "LeatherScraps:14,Tin:6,IronNails:30,FineWood:16",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeNamePlate": {
+        "name": "斯内克船铭牌图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeNamePlate. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeNamePlate 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "Wood:2,Coal:2",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailBlack": {
+        "name": "斯内克船黑色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailBlack. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailBlack 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailBlue": {
+        "name": "斯内克船蓝色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailBlue. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailBlue 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailGreen": {
+        "name": "斯内克船绿色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailGreen. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailGreen 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailDefault": {
+        "name": "斯内克船默认船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailDefault. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailDefault 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailTransparent": {
+        "name": "斯内克船透明船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailTransparent. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailTransparent 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailWhite": {
+        "name": "斯内克船白色船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailWhite. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailWhite 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailHound": {
+        "name": "斯内克船猎犬纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailHound. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailHound 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailDruid": {
+        "name": "斯内克船德鲁伊纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailDruid. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailDruid 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailWolf": {
+        "name": "斯内克船狼纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailWolf. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailWolf 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "4 - Schematic Recipes::SchematicSnekkeSailRaven": {
+        "name": "斯内克船渡鸦纹船帆图纸",
+        "desc": {
+          "src": "Scribe Table cost for SchematicSnekkeSailRaven. Format: Prefab:Amount,Prefab:Amount.",
+          "zh": "抄写台的 SchematicSnekkeSailRaven 消耗。格式：预制件:数量,预制件:数量。"
+        },
+        "value": {
+          "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+          "zh": ""
+        }
+      },
+      "5 - Ship Inventory::Raft Inventory Width": {
+        "name": "木筏货舱宽度",
+        "desc": {
+          "src": "Cargo inventory width (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱宽度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Raft Inventory Height": {
+        "name": "木筏货舱高度",
+        "desc": {
+          "src": "Cargo inventory height (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱高度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Karve Inventory Width": {
+        "name": "轻舟货舱宽度",
+        "desc": {
+          "src": "Cargo inventory width (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱宽度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Karve Inventory Height": {
+        "name": "轻舟货舱高度",
+        "desc": {
+          "src": "Cargo inventory height (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱高度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Knarr Inventory Width": {
+        "name": "克纳尔船货舱宽度",
+        "desc": {
+          "src": "Cargo inventory width (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱宽度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Knarr Inventory Height": {
+        "name": "克纳尔船货舱高度",
+        "desc": {
+          "src": "Cargo inventory height (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱高度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Snekke Inventory Width": {
+        "name": "斯内克船货舱宽度",
+        "desc": {
+          "src": "Cargo inventory width (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱宽度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Snekke Inventory Height": {
+        "name": "斯内克船货舱高度",
+        "desc": {
+          "src": "Cargo inventory height (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱高度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Drakkar Inventory Width": {
+        "name": "龙头战船货舱宽度",
+        "desc": {
+          "src": "Cargo inventory width (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱宽度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Drakkar Inventory Height": {
+        "name": "龙头战船货舱高度",
+        "desc": {
+          "src": "Cargo inventory height (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱高度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Holk Inventory Width": {
+        "name": "霍尔克船货舱宽度",
+        "desc": {
+          "src": "Cargo inventory width (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱宽度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::Holk Inventory Height": {
+        "name": "霍尔克船货舱高度",
+        "desc": {
+          "src": "Cargo inventory height (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱高度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::AshlandsDrakkar Inventory Width": {
+        "name": "灰烬之地龙头战船货舱宽度",
+        "desc": {
+          "src": "Cargo inventory width (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱宽度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "5 - Ship Inventory::AshlandsDrakkar Inventory Height": {
+        "name": "灰烬之地龙头战船货舱高度",
+        "desc": {
+          "src": "Cargo inventory height (1-20; -1/0 = keep prefab). Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+          "zh": "货舱高度（1-20；-1/0 = 保留预制件设定）。设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+        }
+      },
+      "6 - Ship Stats - Raft::Base Health": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base WearNTear health. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 WearNTear 耐久。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Base Mass": {
+        "name": "基础质量",
+        "desc": {
+          "src": "Base Rigidbody mass. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础刚体质量。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Sail Force Factor": {
+        "name": "帆力倍率",
+        "desc": {
+          "src": "Base Ship.m_sailForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_sailForceFactor（帆力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Override Sail Force Offset": {
+        "name": "覆盖帆力偏差",
+        "desc": {
+          "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+          "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。"
+        }
+      },
+      "6 - Ship Stats - Raft::Sail Force Offset": {
+        "name": "帆力偏差",
+        "desc": {
+          "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+          "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。"
+        }
+      },
+      "6 - Ship Stats - Raft::Paddle Force": {
+        "name": "划桨力",
+        "desc": {
+          "src": "Base Ship.m_backwardForce used by rowing/paddling. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_backwardForce（划桨推进力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Rudder Speed": {
+        "name": "舵速",
+        "desc": {
+          "src": "Base Ship.m_rudderSpeed. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_rudderSpeed（舵速）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Turn Force Sailing": {
+        "name": "航行转向力",
+        "desc": {
+          "src": "Base Ship.m_stearVelForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearVelForceFactor（航行转向力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Turn Force Paddling": {
+        "name": "划桨转向力",
+        "desc": {
+          "src": "Base Ship.m_stearForce. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearForce（转向力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Forward Damping": {
+        "name": "前向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingForward. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingForward（前向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Sideways Damping": {
+        "name": "侧向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingSideway. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingSideway（侧向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Angular Damping": {
+        "name": "角迟滞",
+        "desc": {
+          "src": "Base Ship.m_angularDamping. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_angularDamping（角迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Water Impact Damage": {
+        "name": "水面撞击伤害",
+        "desc": {
+          "src": "Base Ship.m_waterImpactDamage. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_waterImpactDamage（水面撞击伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Upside Down Damage": {
+        "name": "倾覆伤害",
+        "desc": {
+          "src": "Base Ship.m_upsideDownDmg. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_upsideDownDmg（倾覆伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Raft::Ashlands Ready": {
+        "name": "灰烬之地适配",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+          "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。"
+        }
+      },
+      "6 - Ship Stats - Raft::No Roof Weather Wear": {
+        "name": "无顶天气磨损",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+          "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。"
+        }
+      },
+      "6 - Ship Stats - Karve::Base Health": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base WearNTear health. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 WearNTear 耐久。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Base Mass": {
+        "name": "基础质量",
+        "desc": {
+          "src": "Base Rigidbody mass. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础刚体质量。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Sail Force Factor": {
+        "name": "帆力倍率",
+        "desc": {
+          "src": "Base Ship.m_sailForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_sailForceFactor（帆力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Override Sail Force Offset": {
+        "name": "覆盖帆力偏差",
+        "desc": {
+          "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+          "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。"
+        }
+      },
+      "6 - Ship Stats - Karve::Sail Force Offset": {
+        "name": "帆力偏差",
+        "desc": {
+          "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+          "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。"
+        }
+      },
+      "6 - Ship Stats - Karve::Paddle Force": {
+        "name": "划桨力",
+        "desc": {
+          "src": "Base Ship.m_backwardForce used by rowing/paddling. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_backwardForce（划桨推进力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Rudder Speed": {
+        "name": "舵速",
+        "desc": {
+          "src": "Base Ship.m_rudderSpeed. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_rudderSpeed（舵速）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Turn Force Sailing": {
+        "name": "航行转向力",
+        "desc": {
+          "src": "Base Ship.m_stearVelForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearVelForceFactor（航行转向力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Turn Force Paddling": {
+        "name": "划桨转向力",
+        "desc": {
+          "src": "Base Ship.m_stearForce. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearForce（转向力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Forward Damping": {
+        "name": "前向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingForward. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingForward（前向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Sideways Damping": {
+        "name": "侧向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingSideway. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingSideway（侧向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Angular Damping": {
+        "name": "角迟滞",
+        "desc": {
+          "src": "Base Ship.m_angularDamping. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_angularDamping（角迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Water Impact Damage": {
+        "name": "水面撞击伤害",
+        "desc": {
+          "src": "Base Ship.m_waterImpactDamage. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_waterImpactDamage（水面撞击伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Upside Down Damage": {
+        "name": "倾覆伤害",
+        "desc": {
+          "src": "Base Ship.m_upsideDownDmg. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_upsideDownDmg（倾覆伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Karve::Ashlands Ready": {
+        "name": "灰烬之地适配",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+          "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。"
+        }
+      },
+      "6 - Ship Stats - Karve::No Roof Weather Wear": {
+        "name": "无顶天气磨损",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+          "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Base Health": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base WearNTear health. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 WearNTear 耐久。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Base Mass": {
+        "name": "基础质量",
+        "desc": {
+          "src": "Base Rigidbody mass. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础刚体质量。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Sail Force Factor": {
+        "name": "帆力倍率",
+        "desc": {
+          "src": "Base Ship.m_sailForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_sailForceFactor（帆力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Override Sail Force Offset": {
+        "name": "覆盖帆力偏差",
+        "desc": {
+          "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+          "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Sail Force Offset": {
+        "name": "帆力偏差",
+        "desc": {
+          "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+          "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Paddle Force": {
+        "name": "划桨力",
+        "desc": {
+          "src": "Base Ship.m_backwardForce used by rowing/paddling. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_backwardForce（划桨推进力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Rudder Speed": {
+        "name": "舵速",
+        "desc": {
+          "src": "Base Ship.m_rudderSpeed. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_rudderSpeed（舵速）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Turn Force Sailing": {
+        "name": "航行转向力",
+        "desc": {
+          "src": "Base Ship.m_stearVelForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearVelForceFactor（航行转向力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Turn Force Paddling": {
+        "name": "划桨转向力",
+        "desc": {
+          "src": "Base Ship.m_stearForce. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearForce（转向力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Forward Damping": {
+        "name": "前向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingForward. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingForward（前向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Sideways Damping": {
+        "name": "侧向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingSideway. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingSideway（侧向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Angular Damping": {
+        "name": "角迟滞",
+        "desc": {
+          "src": "Base Ship.m_angularDamping. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_angularDamping（角迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Water Impact Damage": {
+        "name": "水面撞击伤害",
+        "desc": {
+          "src": "Base Ship.m_waterImpactDamage. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_waterImpactDamage（水面撞击伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Upside Down Damage": {
+        "name": "倾覆伤害",
+        "desc": {
+          "src": "Base Ship.m_upsideDownDmg. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_upsideDownDmg（倾覆伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Knarr::Ashlands Ready": {
+        "name": "灰烬之地适配",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+          "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。"
+        }
+      },
+      "6 - Ship Stats - Knarr::No Roof Weather Wear": {
+        "name": "无顶天气磨损",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+          "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Base Health": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base WearNTear health. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 WearNTear 耐久。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Base Mass": {
+        "name": "基础质量",
+        "desc": {
+          "src": "Base Rigidbody mass. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础刚体质量。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Sail Force Factor": {
+        "name": "帆力倍率",
+        "desc": {
+          "src": "Base Ship.m_sailForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_sailForceFactor（帆力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Override Sail Force Offset": {
+        "name": "覆盖帆力偏差",
+        "desc": {
+          "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+          "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Sail Force Offset": {
+        "name": "帆力偏差",
+        "desc": {
+          "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+          "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Paddle Force": {
+        "name": "划桨力",
+        "desc": {
+          "src": "Base Ship.m_backwardForce used by rowing/paddling. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_backwardForce（划桨推进力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Rudder Speed": {
+        "name": "舵速",
+        "desc": {
+          "src": "Base Ship.m_rudderSpeed. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_rudderSpeed（舵速）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Turn Force Sailing": {
+        "name": "航行转向力",
+        "desc": {
+          "src": "Base Ship.m_stearVelForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearVelForceFactor（航行转向力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Turn Force Paddling": {
+        "name": "划桨转向力",
+        "desc": {
+          "src": "Base Ship.m_stearForce. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearForce（转向力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Forward Damping": {
+        "name": "前向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingForward. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingForward（前向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Sideways Damping": {
+        "name": "侧向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingSideway. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingSideway（侧向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Angular Damping": {
+        "name": "角迟滞",
+        "desc": {
+          "src": "Base Ship.m_angularDamping. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_angularDamping（角迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Water Impact Damage": {
+        "name": "水面撞击伤害",
+        "desc": {
+          "src": "Base Ship.m_waterImpactDamage. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_waterImpactDamage（水面撞击伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Upside Down Damage": {
+        "name": "倾覆伤害",
+        "desc": {
+          "src": "Base Ship.m_upsideDownDmg. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_upsideDownDmg（倾覆伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Snekke::Ashlands Ready": {
+        "name": "灰烬之地适配",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+          "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。"
+        }
+      },
+      "6 - Ship Stats - Snekke::No Roof Weather Wear": {
+        "name": "无顶天气磨损",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+          "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Base Health": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base WearNTear health. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 WearNTear 耐久。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Base Mass": {
+        "name": "基础质量",
+        "desc": {
+          "src": "Base Rigidbody mass. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础刚体质量。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Sail Force Factor": {
+        "name": "帆力倍率",
+        "desc": {
+          "src": "Base Ship.m_sailForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_sailForceFactor（帆力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Override Sail Force Offset": {
+        "name": "覆盖帆力偏差",
+        "desc": {
+          "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+          "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Sail Force Offset": {
+        "name": "帆力偏差",
+        "desc": {
+          "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+          "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Paddle Force": {
+        "name": "划桨力",
+        "desc": {
+          "src": "Base Ship.m_backwardForce used by rowing/paddling. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_backwardForce（划桨推进力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Rudder Speed": {
+        "name": "舵速",
+        "desc": {
+          "src": "Base Ship.m_rudderSpeed. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_rudderSpeed（舵速）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Turn Force Sailing": {
+        "name": "航行转向力",
+        "desc": {
+          "src": "Base Ship.m_stearVelForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearVelForceFactor（航行转向力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Turn Force Paddling": {
+        "name": "划桨转向力",
+        "desc": {
+          "src": "Base Ship.m_stearForce. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearForce（转向力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Forward Damping": {
+        "name": "前向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingForward. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingForward（前向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Sideways Damping": {
+        "name": "侧向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingSideway. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingSideway（侧向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Angular Damping": {
+        "name": "角迟滞",
+        "desc": {
+          "src": "Base Ship.m_angularDamping. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_angularDamping（角迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Water Impact Damage": {
+        "name": "水面撞击伤害",
+        "desc": {
+          "src": "Base Ship.m_waterImpactDamage. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_waterImpactDamage（水面撞击伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Upside Down Damage": {
+        "name": "倾覆伤害",
+        "desc": {
+          "src": "Base Ship.m_upsideDownDmg. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_upsideDownDmg（倾覆伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::Ashlands Ready": {
+        "name": "灰烬之地适配",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+          "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。"
+        }
+      },
+      "6 - Ship Stats - Drakkar::No Roof Weather Wear": {
+        "name": "无顶天气磨损",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+          "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。"
+        }
+      },
+      "6 - Ship Stats - Holk::Base Health": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base WearNTear health. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 WearNTear 耐久。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Base Mass": {
+        "name": "基础质量",
+        "desc": {
+          "src": "Base Rigidbody mass. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础刚体质量。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Sail Force Factor": {
+        "name": "帆力倍率",
+        "desc": {
+          "src": "Base Ship.m_sailForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_sailForceFactor（帆力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Override Sail Force Offset": {
+        "name": "覆盖帆力偏差",
+        "desc": {
+          "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+          "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。"
+        }
+      },
+      "6 - Ship Stats - Holk::Sail Force Offset": {
+        "name": "帆力偏差",
+        "desc": {
+          "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+          "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。"
+        }
+      },
+      "6 - Ship Stats - Holk::Paddle Force": {
+        "name": "划桨力",
+        "desc": {
+          "src": "Base Ship.m_backwardForce used by rowing/paddling. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_backwardForce（划桨推进力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Rudder Speed": {
+        "name": "舵速",
+        "desc": {
+          "src": "Base Ship.m_rudderSpeed. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_rudderSpeed（舵速）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Turn Force Sailing": {
+        "name": "航行转向力",
+        "desc": {
+          "src": "Base Ship.m_stearVelForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearVelForceFactor（航行转向力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Turn Force Paddling": {
+        "name": "划桨转向力",
+        "desc": {
+          "src": "Base Ship.m_stearForce. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearForce（转向力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Forward Damping": {
+        "name": "前向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingForward. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingForward（前向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Sideways Damping": {
+        "name": "侧向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingSideway. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingSideway（侧向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Angular Damping": {
+        "name": "角迟滞",
+        "desc": {
+          "src": "Base Ship.m_angularDamping. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_angularDamping（角迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Water Impact Damage": {
+        "name": "水面撞击伤害",
+        "desc": {
+          "src": "Base Ship.m_waterImpactDamage. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_waterImpactDamage（水面撞击伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Upside Down Damage": {
+        "name": "倾覆伤害",
+        "desc": {
+          "src": "Base Ship.m_upsideDownDmg. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_upsideDownDmg（倾覆伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - Holk::Ashlands Ready": {
+        "name": "灰烬之地适配",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+          "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。"
+        }
+      },
+      "6 - Ship Stats - Holk::No Roof Weather Wear": {
+        "name": "无顶天气磨损",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+          "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Base Health": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base WearNTear health. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 WearNTear 耐久。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Base Mass": {
+        "name": "基础质量",
+        "desc": {
+          "src": "Base Rigidbody mass. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础刚体质量。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Sail Force Factor": {
+        "name": "帆力倍率",
+        "desc": {
+          "src": "Base Ship.m_sailForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_sailForceFactor（帆力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Override Sail Force Offset": {
+        "name": "覆盖帆力偏差",
+        "desc": {
+          "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+          "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Sail Force Offset": {
+        "name": "帆力偏差",
+        "desc": {
+          "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+          "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Paddle Force": {
+        "name": "划桨力",
+        "desc": {
+          "src": "Base Ship.m_backwardForce used by rowing/paddling. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_backwardForce（划桨推进力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Rudder Speed": {
+        "name": "舵速",
+        "desc": {
+          "src": "Base Ship.m_rudderSpeed. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_rudderSpeed（舵速）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Turn Force Sailing": {
+        "name": "航行转向力",
+        "desc": {
+          "src": "Base Ship.m_stearVelForceFactor. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearVelForceFactor（航行转向力倍率）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Turn Force Paddling": {
+        "name": "划桨转向力",
+        "desc": {
+          "src": "Base Ship.m_stearForce. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_stearForce（转向力）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Forward Damping": {
+        "name": "前向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingForward. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingForward（前向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Sideways Damping": {
+        "name": "侧向迟滞",
+        "desc": {
+          "src": "Base Ship.m_dampingSideway. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_dampingSideway（侧向迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Angular Damping": {
+        "name": "角迟滞",
+        "desc": {
+          "src": "Base Ship.m_angularDamping. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_angularDamping（角迟滞）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Water Impact Damage": {
+        "name": "水面撞击伤害",
+        "desc": {
+          "src": "Base Ship.m_waterImpactDamage. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_waterImpactDamage（水面撞击伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Upside Down Damage": {
+        "name": "倾覆伤害",
+        "desc": {
+          "src": "Base Ship.m_upsideDownDmg. -1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+          "zh": "基础 Ship.m_upsideDownDmg（倾覆伤害）。-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::Ashlands Ready": {
+        "name": "灰烬之地适配",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+          "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。"
+        }
+      },
+      "6 - Ship Stats - AshlandsDrakkar::No Roof Weather Wear": {
+        "name": "无顶天气磨损",
+        "desc": {
+          "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+          "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Master Mixer": {
+      "src": "Master Mixer",
+      "zh": "主混音器",
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Shipyard Station Recipe": {
+      "src": "Shipyard Station Recipe",
+      "zh": "造船台配方",
+      "seg": "names"
+    },
+    "Scribe Table Recipe": {
+      "src": "Scribe Table Recipe",
+      "zh": "抄写台配方",
+      "seg": "names"
+    },
+    "Ashlands Ready": {
+      "src": "Ashlands Ready",
+      "zh": "灰烬之地适配",
+      "seg": "names"
+    },
+    "Particles/Standard Surface": {
+      "src": "Particles/Standard Surface",
+      "zh": "Particles/Standard Surface",
+      "seg": "names"
+    },
+    "Particles/Standard Unlit": {
+      "src": "Particles/Standard Unlit",
+      "zh": "Particles/Standard Unlit",
+      "seg": "names"
+    },
+    "Shipyard Station": {
+      "src": "Shipyard Station",
+      "zh": "造船台",
+      "seg": "names"
+    },
+    "Scribe Table": {
+      "src": "Scribe Table",
+      "zh": "抄写台",
+      "seg": "names"
+    },
+    "Paint Shields": {
+      "src": "Paint Shields",
+      "zh": "涂装盾牌",
+      "seg": "names"
+    },
+    "Ship Light": {
+      "src": "Ship Light",
+      "zh": "船灯",
+      "seg": "names"
+    },
+    "Upgrade Ship": {
+      "src": "Upgrade Ship",
+      "zh": "升级船只",
+      "seg": "names"
+    },
+    "Upgrade Added": {
+      "src": "Upgrade Added",
+      "zh": "已添加升级",
+      "seg": "names"
+    },
+    "Drop Anchor": {
+      "src": "Drop Anchor",
+      "zh": "抛锚",
+      "homes": [
+        "method:AnchorSwitch.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Pull Anchor": {
+      "src": "Pull Anchor",
+      "zh": " 收锚",
+      "homes": [
+        "method:AnchorSwitch.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Ship": {
+      "src": "Ship",
+      "zh": "船只",
+      "homes": [
+        "method:ShipOwnerName.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "(no name)": {
+      "src": "(no name)",
+      "zh": "（无名称）",
+      "homes": [
+        "method:ShipOwnerName.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Change Name": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Change Name",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 更改名称",
+      "homes": [
+        "method:ShipOwnerName.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Enable": {
+      "src": "Enable",
+      "zh": "启用",
+      "homes": [
+        "method:ShipSwitch.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Upgrade Ship": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Upgrade Ship",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 升级船只",
+      "homes": [
+        "method:ShipyardStation.GetLeverHoverText"
+      ],
+      "seg": "hover"
+    },
+    "sfx_/vfx_/fx_ GameObject name": {
+      "src": "sfx_/vfx_/fx_ GameObject name",
+      "zh": "sfx_/vfx_/fx_ GameObject 名称",
+      "seg": "tips"
+    },
+    "ZSFX context": {
+      "src": "ZSFX context",
+      "zh": "ZSFX 上下文",
+      "seg": "tips"
+    },
+    "default SFX fallback": {
+      "src": "default SFX fallback",
+      "zh": "默认 SFX 兜底音效",
+      "seg": "tips"
+    },
+    "effect": {
+      "src": "effect",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "matching runtime mixer-group name": {
+      "src": "matching runtime mixer-group name",
+      "zh": "匹配的运行时混音器组名称",
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "主控",
+      "seg": "tips"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Import": {
+      "src": "Import",
+      "zh": "导入",
+      "seg": "tips"
+    },
+    "cape": {
+      "src": "cape",
+      "zh": "披风",
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "seg": "tips"
+    },
+    "Allow Ships To Be Destroyed Using Hammer": {
+      "src": "Allow Ships To Be Destroyed Using Hammer",
+      "zh": "允许用锤子拆毁船只",
+      "seg": "tips"
+    },
+    "Raft": {
+      "src": "Raft",
+      "zh": "木筏",
+      "seg": "tips"
+    },
+    "Use 'default' to keep the vanilla Raft recipe, or Prefab:Amount pairs separated by commas.": {
+      "src": "Use 'default' to keep the vanilla Raft recipe, or Prefab:Amount pairs separated by commas.",
+      "zh": "填 default 保留原版 木筏 配方，或用 预制件:数量 的形式，多组用逗号分隔。",
+      "seg": "tips"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船",
+      "seg": "tips"
+    },
+    "Knarr": {
+      "src": "Knarr",
+      "zh": "克纳尔船",
+      "seg": "tips"
+    },
+    "Snekke": {
+      "src": "Snekke",
+      "zh": "斯内克船",
+      "seg": "tips"
+    },
+    "Holk": {
+      "src": "Holk",
+      "zh": "霍尔克船",
+      "seg": "tips"
+    },
+    "3 - Station Recipes": {
+      "src": "3 - Station Recipes",
+      "zh": "3 - 制作台配方",
+      "seg": "tips"
+    },
+    "Build cost. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.": {
+      "src": "Build cost. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+      "zh": "建造消耗。格式：预制件:数量,预制件:数量。无效配方将回退到内置默认值。",
+      "seg": "tips"
+    },
+    "4 - Schematic Recipes": {
+      "src": "4 - Schematic Recipes",
+      "zh": "4 - 图纸配方",
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "-1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.": {
+      "src": "-1 = keep the authored prefab value. These are BASE values: Shipyard upgrades are applied afterwards, and sailing-skill/runtime modifiers compose transiently during physics.",
+      "zh": "-1 = 保留预制件原值。这些是基础值：造船厂升级在其后生效，航行技能/运行时修正会在物理运算中临时叠加。",
+      "seg": "tips"
+    },
+    "Override Sail Force Offset": {
+      "src": "Override Sail Force Offset",
+      "zh": "覆盖帆力偏差",
+      "seg": "tips"
+    },
+    "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.": {
+      "src": "false = keep the authored prefab offset. true = use Sail Force Offset below. Lower values can reduce sail-induced heel; use carefully.",
+      "zh": "false = 保留预制件原偏差。true = 使用下方的「帆力偏差」。数值更低可减轻帆造成的横倾，请谨慎调整。",
+      "seg": "tips"
+    },
+    "Sail Force Offset": {
+      "src": "Sail Force Offset",
+      "zh": "帆力偏差",
+      "seg": "tips"
+    },
+    "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.": {
+      "src": "Base Ship.m_sailForceOffset used only when Override Sail Force Offset=true.",
+      "zh": "基础 Ship.m_sailForceOffset（帆力偏差），仅在「覆盖帆力偏差」= true 时生效。",
+      "seg": "tips"
+    },
+    "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.": {
+      "src": "-1 = keep prefab, 0 = false, 1 = true. Controls Ship.m_ashlandsReady.",
+      "zh": "-1 = 保留预制件原值，0 = false，1 = true。控制 Ship.m_ashlandsReady（灰烬之地适配）。",
+      "seg": "tips"
+    },
+    "No Roof Weather Wear": {
+      "src": "No Roof Weather Wear",
+      "zh": "无顶天气磨损",
+      "seg": "tips"
+    },
+    "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.": {
+      "src": "-1 = keep prefab, 0 = normal weather wear, 1 = disable no-roof weather wear via WearNTear.m_noRoofWear.",
+      "zh": "-1 = 保留预制件原值，0 = 正常天气磨损，1 = 通过 WearNTear.m_noRoofWear 关闭无顶遮挡时的天气磨损。",
+      "seg": "tips"
+    },
+    "recipe is empty": {
+      "src": "recipe is empty",
+      "zh": "配方为空",
+      "seg": "tips"
+    },
+    "recipe contains no ingredients": {
+      "src": "recipe contains no ingredients",
+      "zh": "配方中没有任何材料",
+      "seg": "tips"
+    },
+    "Waterproof": {
+      "src": "Waterproof",
+      "zh": "防水",
+      "seg": "tips"
+    },
+    "Protects against Wet Effect": {
+      "src": "Protects against Wet Effect",
+      "zh": "防止潮湿效果",
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "湿",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Particles/Standard Surface2": {
+      "src": "Particles/Standard Surface2",
+      "zh": "Particles/Standard Surface2",
+      "seg": "tips"
+    },
+    "Particles/Standard Unlit2": {
+      "src": "Particles/Standard Unlit2",
+      "zh": "Particles/Standard Unlit2",
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "tips"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "seg": "tips"
+    },
+    "full": {
+      "src": "full",
+      "zh": "满",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "seg": "tips"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "seg": "tips"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "seg": "tips"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "seg": "tips"
+    },
+    "Carapace": {
+      "src": "Carapace",
+      "zh": "甲壳",
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "seg": "tips"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "tips"
+    },
+    "Blackwood": {
+      "src": "Blackwood",
+      "zh": "黑木",
+      "seg": "tips"
+    },
+    "Anchor": {
+      "src": "Anchor",
+      "zh": "抛锚",
+      "seg": "tips"
+    },
+    "low": {
+      "src": "low",
+      "zh": "低",
+      "seg": "tips"
+    },
+    "Add Fishbait": {
+      "src": "Add Fishbait",
+      "zh": "添加鱼饵",
+      "seg": "tips"
+    },
+    "Empty the basket": {
+      "src": "Empty the basket",
+      "zh": "清空鱼篓",
+      "seg": "tips"
+    },
+    "Ship type this upgrade belongs to": {
+      "src": "Ship type this upgrade belongs to",
+      "zh": "该升级所属的船型",
+      "seg": "tips"
+    },
+    "Functional upgrade type": {
+      "src": "Functional upgrade type",
+      "zh": "功能性升级类型",
+      "seg": "tips"
+    },
+    "Style id for decorative upgrades": {
+      "src": "Style id for decorative upgrades",
+      "zh": "装饰性升级的样式 ID",
+      "seg": "tips"
+    },
+    "Longship": {
+      "src": "Longship",
+      "zh": "维京长船",
+      "seg": "tips"
+    },
+    "Adds supplies. Increase ship blunt resistance": {
+      "src": "Adds supplies. Increase ship blunt resistance",
+      "zh": "补加补给品。提高船只的锤击抗性。",
+      "seg": "tips"
+    },
+    "Adds Tent. Increase health by 200": {
+      "src": "Adds Tent. Increase health by 200",
+      "zh": "加装帐篷。生命值提升 200。",
+      "seg": "tips"
+    },
+    "Adds side ropes. Allows you to get to upper deck from water level": {
+      "src": "Adds side ropes. Allows you to get to upper deck from water level",
+      "zh": "加装侧舷绳梯。可直接从水面爬上上层甲板。",
+      "seg": "tips"
+    },
+    "Adds Anchor. You gain ability to stop your ship in place": {
+      "src": "Adds Anchor. You gain ability to stop your ship in place",
+      "zh": "加装船锚。可让船只就地停住。",
+      "seg": "tips"
+    },
+    "Adds Nameplate. You can name your ship.": {
+      "src": "Adds Nameplate. You can name your ship.",
+      "zh": "加装铭牌。你可以给船只起名字。",
+      "seg": "tips"
+    },
+    "Adds Lights. Adds Warm effect": {
+      "src": "Adds Lights. Adds Warm effect",
+      "zh": "加装船灯。附带“温暖”效果。",
+      "seg": "tips"
+    },
+    "Adds Shields. Increase ships health by 200": {
+      "src": "Adds Shields. Increase ships health by 200",
+      "zh": "加装盾牌。船只生命值提升 200。",
+      "seg": "tips"
+    },
+    "Adds Shields. Increase ships health by 300": {
+      "src": "Adds Shields. Increase ships health by 300",
+      "zh": "加装盾牌。船只生命值提升 300。",
+      "seg": "tips"
+    },
+    "Set blue sail color": {
+      "src": "Set blue sail color",
+      "zh": "设为蓝色船帆",
+      "seg": "tips"
+    },
+    "Set Triangle Red sail color": {
+      "src": "Set Triangle Red sail color",
+      "zh": "设为三角红色船帆",
+      "seg": "tips"
+    },
+    "Set green sail color": {
+      "src": "Set green sail color",
+      "zh": "设为绿色船帆",
+      "seg": "tips"
+    },
+    "Set transparent sail color": {
+      "src": "Set transparent sail color",
+      "zh": "设为透明船帆",
+      "seg": "tips"
+    },
+    "Set white sail color": {
+      "src": "Set white sail color",
+      "zh": "设为白色船帆",
+      "seg": "tips"
+    },
+    "Set Triangle Green sail pattern": {
+      "src": "Set Triangle Green sail pattern",
+      "zh": "设为三角绿色船帆图案",
+      "seg": "tips"
+    },
+    "Set Yellow  sail color": {
+      "src": "Set Yellow  sail color",
+      "zh": "设为黄色船帆",
+      "seg": "tips"
+    },
+    "Set Gray sail color": {
+      "src": "Set Gray sail color",
+      "zh": "设为灰色船帆",
+      "seg": "tips"
+    },
+    "Set Vegvisir sail pattern": {
+      "src": "Set Vegvisir sail pattern",
+      "zh": "设为导向符文石船帆图案",
+      "seg": "tips"
+    },
+    "Add Carapace armor. Increase ships health and resistance against pierce damage": {
+      "src": "Add Carapace armor. Increase ships health and resistance against pierce damage",
+      "zh": "加装甲壳护甲。提高船只生命值与戳刺伤害抗性。",
+      "seg": "tips"
+    },
+    "Add Oars. Increase ships movement capability": {
+      "src": "Add Oars. Increase ships movement capability",
+      "zh": "加装船桨。提升船只的航行能力。",
+      "seg": "tips"
+    },
+    "Adds Barrels. Increase blunt resistance and health": {
+      "src": "Adds Barrels. Increase blunt resistance and health",
+      "zh": "加装木桶。提高锤击抗性与生命值。",
+      "seg": "tips"
+    },
+    "Adds Crates. Increase slash resistance and health": {
+      "src": "Adds Crates. Increase slash resistance and health",
+      "zh": "加装板条箱。提高劈砍抗性与生命值。",
+      "seg": "tips"
+    },
+    "Adds Tent. Gain shelter status. Increase health by 300": {
+      "src": "Adds Tent. Gain shelter status. Increase health by 300",
+      "zh": "加装帐篷。获得“庇护”状态，生命值提升 300。",
+      "seg": "tips"
+    },
+    "Set Default Head decoration": {
+      "src": "Set Default Head decoration",
+      "zh": "设为默认船首装饰",
+      "seg": "tips"
+    },
+    "Set Cernyx Head decoration": {
+      "src": "Set Cernyx Head decoration",
+      "zh": "设为 Cernyx 船首装饰",
+      "seg": "tips"
+    },
+    "Set Dragon Head decoration": {
+      "src": "Set Dragon Head decoration",
+      "zh": "设为龙头船首装饰",
+      "seg": "tips"
+    },
+    "Set Osberg Head decoration": {
+      "src": "Set Osberg Head decoration",
+      "zh": "设为 Osberg 船首装饰",
+      "seg": "tips"
+    },
+    "Shield": {
+      "src": "Shield",
+      "zh": "盾牌",
+      "seg": "tips"
+    },
+    "Point light": {
+      "src": "Point light",
+      "zh": "点光源",
+      "seg": "tips"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围",
+      "seg": "tips"
+    },
+    "Conversion": {
+      "src": "Conversion",
+      "zh": "转换",
+      "seg": "tips"
+    },
+    "Wrong resource amount - failed to upgrade": {
+      "src": "Wrong resource amount - failed to upgrade",
+      "zh": "资源数量错误 - 升级失败",
+      "seg": "tips"
+    },
+    "Cargo is empty": {
+      "src": "Cargo is empty",
+      "zh": "货舱是空的",
+      "seg": "tips"
+    },
+    "Shipyard is in use": {
+      "src": "Shipyard is in use",
+      "zh": "造船台正在使用中",
+      "seg": "tips"
+    },
+    "No Ship in range": {
+      "src": "No Ship in range",
+      "zh": "范围内没有船只",
+      "seg": "tips"
+    },
+    "There is no ship available for that upgrade": {
+      "src": "There is no ship available for that upgrade",
+      "zh": "没有可进行该升级的船只",
+      "seg": "tips"
+    },
+    "Upgrade failed": {
+      "src": "Upgrade failed",
+      "zh": "升级失败",
+      "seg": "tips"
+    },
+    "Upgrade was applied but resource consumption failed - check server log": {
+      "src": "Upgrade was applied but resource consumption failed - check server log",
+      "zh": "升级已应用，但资源消耗失败 - 请查看服务器日志",
+      "seg": "tips"
+    },
+    "Something went wrong": {
+      "src": "Something went wrong",
+      "zh": "出了点问题",
+      "seg": "tips"
+    },
+    "old mixer-group name:": {
+      "src": "old mixer-group name:",
+      "zh": "旧混音器组名称："
+    },
+    "BalrondShipyard: MagicaCloth compatibility could not resolve renderer for": {
+      "src": "BalrondShipyard: MagicaCloth compatibility could not resolve renderer for",
+      "zh": "BalrondShipyard: MagicaCloth 兼容无法解析以下对象的渲染器："
+    },
+    "BalrondShipyard: MagicaCloth compatibility skipped unclassified cloth target": {
+      "src": "BalrondShipyard: MagicaCloth compatibility skipped unclassified cloth target",
+      "zh": "BalrondShipyard: MagicaCloth 兼容跳过了未分类的布料目标"
+    },
+    "Scribe Table cost for": {
+      "src": "Scribe Table cost for",
+      "zh": "书记台制作费用："
+    },
+    "2 - Ship Recipes": {
+      "src": "2 - Ship Recipes",
+      "zh": "2 - 船只配方"
+    },
+    "Build cost for": {
+      "src": "Build cost for",
+      "zh": "建造费用："
+    },
+    "Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.": {
+      "src": "Set to -1 or 0 to keep the prefab's authored value. Changes are synchronized; reload/re-enter the world after changing cargo dimensions so existing Container inventories are recreated safely.",
+      "zh": "设为 -1 或 0 可保留预制件的原始数值。改动会同步到各端；修改货舱尺寸后请重载或重进世界，以便安全地重建已有 Container 的物品栏。"
+    },
+    "5 - Ship Inventory": {
+      "src": "5 - Ship Inventory",
+      "zh": "5 - 船只货舱"
+    },
+    "Inventory Width": {
+      "src": "Inventory Width",
+      "zh": "货舱宽度"
+    },
+    "Cargo inventory width (1-20; -1/0 = keep prefab).": {
+      "src": "Cargo inventory width (1-20; -1/0 = keep prefab).",
+      "zh": " 货舱物品栏宽度（1-20；-1/0 = 保持预制值）。"
+    },
+    "Inventory Height": {
+      "src": "Inventory Height",
+      "zh": "货舱高度"
+    },
+    "Cargo inventory height (1-20; -1/0 = keep prefab).": {
+      "src": "Cargo inventory height (1-20; -1/0 = keep prefab).",
+      "zh": " 货舱物品栏高度（1-20；-1/0 = 保持预制值）。"
+    },
+    "6 - Ship Stats -": {
+      "src": "6 - Ship Stats -",
+      "zh": "6 - 船只属性 -"
+    },
+    "Base Health": {
+      "src": "Base Health",
+      "zh": "基础生命值"
+    },
+    "Base WearNTear health.": {
+      "src": "Base WearNTear health.",
+      "zh": " 基础耐久（WearNTear 血量）。"
+    },
+    "Base Mass": {
+      "src": "Base Mass",
+      "zh": "基础质量"
+    },
+    "Base Rigidbody mass.": {
+      "src": "Base Rigidbody mass.",
+      "zh": " 基础刚体质量。"
+    },
+    "Sail Force Factor": {
+      "src": "Sail Force Factor",
+      "zh": "帆力倍数"
+    },
+    "Base Ship.m_sailForceFactor.": {
+      "src": "Base Ship.m_sailForceFactor.",
+      "zh": " 基础 Ship.m_sailForceFactor（帆力倍数）。"
+    },
+    "Paddle Force": {
+      "src": "Paddle Force",
+      "zh": "划桨力"
+    },
+    "Base Ship.m_backwardForce used by rowing/paddling.": {
+      "src": "Base Ship.m_backwardForce used by rowing/paddling.",
+      "zh": " 基础 Ship.m_backwardForce（划桨后退力）。"
+    },
+    "Rudder Speed": {
+      "src": "Rudder Speed",
+      "zh": "舵速"
+    },
+    "Base Ship.m_rudderSpeed.": {
+      "src": "Base Ship.m_rudderSpeed.",
+      "zh": " 基础 Ship.m_rudderSpeed（舵速）。"
+    },
+    "Turn Force Sailing": {
+      "src": "Turn Force Sailing",
+      "zh": "航行转向力"
+    },
+    "Base Ship.m_stearVelForceFactor.": {
+      "src": "Base Ship.m_stearVelForceFactor.",
+      "zh": " 基础 Ship.m_stearVelForceFactor（转向力倍数）。"
+    },
+    "Turn Force Paddling": {
+      "src": "Turn Force Paddling",
+      "zh": "划桨转向力"
+    },
+    "Base Ship.m_stearForce.": {
+      "src": "Base Ship.m_stearForce.",
+      "zh": " 基础 Ship.m_stearForce（转向力）。"
+    },
+    "Forward Damping": {
+      "src": "Forward Damping",
+      "zh": "前向迟滞"
+    },
+    "Base Ship.m_dampingForward.": {
+      "src": "Base Ship.m_dampingForward.",
+      "zh": " 基础 Ship.m_dampingForward（前进迟滞）。"
+    },
+    "Sideways Damping": {
+      "src": "Sideways Damping",
+      "zh": "侧向迟滞"
+    },
+    "Base Ship.m_dampingSideway.": {
+      "src": "Base Ship.m_dampingSideway.",
+      "zh": " 基础 Ship.m_dampingSideway（侧向迟滞）。"
+    },
+    "Angular Damping": {
+      "src": "Angular Damping",
+      "zh": "角迟滞"
+    },
+    "Base Ship.m_angularDamping.": {
+      "src": "Base Ship.m_angularDamping.",
+      "zh": " 基础 Ship.m_angularDamping（角迟滞）。"
+    },
+    "Water Impact Damage": {
+      "src": "Water Impact Damage",
+      "zh": "水面撞击伤害"
+    },
+    "Base Ship.m_waterImpactDamage.": {
+      "src": "Base Ship.m_waterImpactDamage.",
+      "zh": " 基础 Ship.m_waterImpactDamage（水面冲击伤害）。"
+    },
+    "Upside Down Damage": {
+      "src": "Upside Down Damage",
+      "zh": "倾覆伤害"
+    },
+    "Base Ship.m_upsideDownDmg.": {
+      "src": "Base Ship.m_upsideDownDmg.",
+      "zh": " 基础 Ship.m_upsideDownDmg（翻覆伤害）。"
+    },
+    "Schematic x 1": {
+      "src": "Schematic x 1",
+      "zh": " 图纸 x 1"
+    },
+    "1 = server config is authoritative for synchronized gameplay settings; 0 = clients may edit synchronized settings.": {
+      "src": "1 = server config is authoritative for synchronized gameplay settings; 0 = clients may edit synchronized settings.",
+      "zh": "1 = 同步玩法设置以服务器配置为准；0 = 客户端可编辑同步设置。",
+      "from": "legacy"
+    },
+    "LOCAL ONLY (not synchronized and not affected by Lock Configuration). true = the Hammer Remove action can dismantle supported ships; false = Remove is disabled for ships.": {
+      "src": "LOCAL ONLY (not synchronized and not affected by Lock Configuration). true = the Hammer Remove action can dismantle supported ships; false = Remove is disabled for ships.",
+      "zh": "仅本地（不同步，不受锁定配置影响）。true = 锤子的移除操作可拆除受支持的船只；false = 移除对船只禁用。",
+      "from": "legacy"
+    },
+    "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.": {
+      "src": "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.",
+      "zh": "未找到运行时 SFX 混音器组。回退到 AudioMan 主输出组。",
+      "from": "legacy"
+    },
+    "BalrondShipyard: MagicaCloth compatibility skipped - MagicaCloth2.MagicaCloth is not available at runtime.": {
+      "src": "BalrondShipyard: MagicaCloth compatibility skipped - MagicaCloth2.MagicaCloth is not available at runtime.",
+      "zh": "BalrondShipyard: 跳过 MagicaCloth 兼容——运行时找不到 MagicaCloth2.MagicaCloth。",
+      "from": "legacy"
+    },
+    "Bandana": {
+      "src": "Bandana",
+      "zh": "头巾",
+      "from": "legacy"
+    },
+    "Cargo": {
+      "src": "Cargo",
+      "zh": "货物",
+      "from": "legacy"
+    },
+    "Rope": {
+      "src": "Rope",
+      "zh": "绳索",
+      "from": "legacy"
+    },
+    "Shipyard": {
+      "src": "Shipyard",
+      "zh": "造船厂",
+      "from": "legacy"
+    },
+    "Storage": {
+      "src": "Storage",
+      "zh": "存储",
+      "from": "legacy"
+    },
+    "Carapace:20,BlackMetal:16,Guck:20,Chain:8": {
+      "src": "Carapace:20,BlackMetal:16,Guck:20,Chain:8",
+      "zh": "锁定配置",
+      "from": "legacy"
+    },
+    "IronNails:57,Resin:30,FineWood:10,Wood:20": {
+      "src": "IronNails:57,Resin:30,FineWood:10,Wood:20",
+      "zh": "允许用工具锤摧毁船只",
+      "from": "legacy"
+    },
+    "Tar:6,BlackMetal:8,FineWood:25,IronNails:33": {
+      "src": "Tar:6,BlackMetal:8,FineWood:25,IronNails:33",
+      "zh": "铁:13,煤膏:20,细木:10,锁链:3",
+      "from": "legacy"
+    },
+    "FineWood:10,IronNails:37,Copper:5": {
+      "src": "FineWood:10,IronNails:37,Copper:5",
+      "zh": "甲壳:20,黑金属:16,树脓:20,锁链:8",
+      "from": "legacy"
+    },
+    "Wood:10,FineWood:5,RoundLog:10": {
+      "src": "Wood:10,FineWood:5,RoundLog:10",
+      "zh": "铁钉:57,树脂:30,细木:10,木材:20",
+      "from": "legacy"
+    },
+    "IronNails:88,RoundLog:12,Resin:20,DeerHide:15": {
+      "src": "IronNails:88,RoundLog:12,Resin:20,DeerHide:15",
+      "zh": "沥青:6,黑金属:8,细木:25,铁钉:33",
+      "from": "legacy"
+    },
+    "JuteRed:5,IronNails:23,FineWood:10,WolfPelt:3": {
+      "src": "JuteRed:5,IronNails:23,FineWood:10,WolfPelt:3",
+      "zh": "细木:10,铁钉:37,铜:5",
+      "from": "legacy"
+    },
+    "FineWood:4,Tin:2": {
+      "src": "FineWood:4,Tin:2",
+      "zh": "木材:10,细木:5,圆木:10",
+      "from": "legacy"
+    },
+    "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8": {
+      "src": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "zh": "铁钉:88,圆木:12,树脂:20,鹿皮:15",
+      "from": "legacy"
+    },
+    "Bronze:6,CoalPaste:4,LeatherScraps:12,Wood:10": {
+      "src": "Bronze:6,CoalPaste:4,LeatherScraps:12,Wood:10",
+      "zh": "红色黄麻:5,铁钉:23,细木:10,狼皮:3",
+      "from": "legacy"
+    },
+    "Carapace:12,BlackMetal:12,Guck:12,Chain:4": {
+      "src": "Carapace:12,BlackMetal:12,Guck:12,Chain:4",
+      "zh": "细木:4,锡:2",
+      "from": "legacy"
+    },
+    "LeatherScraps:10,Tin:3,BronzeNails:15,FineWood:10": {
+      "src": "LeatherScraps:10,Tin:3,BronzeNails:15,FineWood:10",
+      "zh": "煤膏:5,细木:5,船帆墨:4,皮碎片:8",
+      "from": "legacy"
+    },
+    "CoalPaste:8,BronzeNails:25,Tin:4,FineWood:8": {
+      "src": "CoalPaste:8,BronzeNails:25,Tin:4,FineWood:8",
+      "zh": "青铜:6,煤膏:4,皮碎片:12,木材:10",
+      "from": "legacy"
+    },
+    "Wood:5,FineWood:2,RoundLog:4,CoalPaste:4": {
+      "src": "Wood:5,FineWood:2,RoundLog:4,CoalPaste:4",
+      "zh": "甲壳:12,黑金属:12,树脓:12,锁链:4",
+      "from": "legacy"
+    },
+    "LeatherScraps:14,BronzeNails:50,Copper:8,RoundLog:20": {
+      "src": "LeatherScraps:14,BronzeNails:50,Copper:8,RoundLog:20",
+      "zh": "皮碎片:10,锡:3,青铜钉:15,细木:10",
+      "from": "legacy"
+    },
+    "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5": {
+      "src": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "zh": "煤膏:8,青铜钉:25,锡:4,细木:8",
+      "from": "legacy"
+    },
+    "Bronze:8,CoalPaste:6,LeatherScraps:16,Wood:14": {
+      "src": "Bronze:8,CoalPaste:6,LeatherScraps:16,Wood:14",
+      "zh": "木材:5,细木:2,圆木:4,煤膏:4",
+      "from": "legacy"
+    },
+    "Carapace:16,BlackMetal:14,Guck:16,Chain:4": {
+      "src": "Carapace:16,BlackMetal:14,Guck:16,Chain:4",
+      "zh": "皮碎片:14,青铜钉:50,铜:8,圆木:20",
+      "from": "legacy"
+    },
+    "LeatherScraps:12,Tin:4,BronzeNails:20,FineWood:14": {
+      "src": "LeatherScraps:12,Tin:4,BronzeNails:20,FineWood:14",
+      "zh": "煤膏:2,木材:5,船帆墨:3,皮碎片:5",
+      "from": "legacy"
+    },
+    "CoalPaste:12,BronzeNails:35,Tin:6,FineWood:12": {
+      "src": "CoalPaste:12,BronzeNails:35,Tin:6,FineWood:12",
+      "zh": "青铜:8,煤膏:6,皮碎片:16,木材:14",
+      "from": "legacy"
+    },
+    "Wood:7,FineWood:4,RoundLog:6,CoalPaste:6": {
+      "src": "Wood:7,FineWood:4,RoundLog:6,CoalPaste:6",
+      "zh": "甲壳:16,黑金属:14,树脓:16,锁链:4",
+      "from": "legacy"
+    },
+    "LeatherScraps:20,BronzeNails:65,Copper:12,RoundLog:24": {
+      "src": "LeatherScraps:20,BronzeNails:65,Copper:12,RoundLog:24",
+      "zh": "皮碎片:12,锡:4,青铜钉:20,细木:14",
+      "from": "legacy"
+    },
+    "TrollHide:10,BronzeNails:35,FineWood:10,Wood:6": {
+      "src": "TrollHide:10,BronzeNails:35,FineWood:10,Wood:6",
+      "zh": "煤膏:12,青铜钉:35,锡:6,细木:12",
+      "from": "legacy"
+    },
+    "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4": {
+      "src": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "zh": "木材:7,细木:4,圆木:6,煤膏:6",
+      "from": "legacy"
+    },
+    "Iron:20,Tar:6,YggdrasilWood:10,Chain:5": {
+      "src": "Iron:20,Tar:6,YggdrasilWood:10,Chain:5",
+      "zh": "皮碎片:20,青铜钉:65,铜:12,圆木:24",
+      "from": "legacy"
+    },
+    "Carapace:40,BlackMetal:24,Guck:30,Chain:10": {
+      "src": "Carapace:40,BlackMetal:24,Guck:30,Chain:10",
+      "zh": "巨魔皮:10,青铜钉:35,细木:10,木材:6",
+      "from": "legacy"
+    },
+    "YggdrasilWood:10,IronNails:37,Wisp:4": {
+      "src": "YggdrasilWood:10,IronNails:37,Wisp:4",
+      "zh": "煤膏:3,木材:4,船帆墨:2,皮碎片:4",
+      "from": "legacy"
+    },
+    "Wood:10,FineWood:10,RoundLog:10,YggdrasilWood:10": {
+      "src": "Wood:10,FineWood:10,RoundLog:10,YggdrasilWood:10",
+      "zh": "铁:20,沥青:6,世界之树木:10,锁链:5",
+      "from": "legacy"
+    },
+    "Chain:10,RoundLog:40,BlackMetal:30,WolfPelt:16": {
+      "src": "Chain:10,RoundLog:40,BlackMetal:30,WolfPelt:16",
+      "zh": "甲壳:40,黑金属:24,树脓:30,锁链:10",
+      "from": "legacy"
+    },
+    "YggdrasilWood:14,IronNails:40,Tar:10,BlackMetal:3": {
+      "src": "YggdrasilWood:14,IronNails:40,Tar:10,BlackMetal:3",
+      "zh": "世界之树木:10,铁钉:37,冥火:4",
+      "from": "legacy"
+    },
+    "Tar:10,BlackMetal:12,YggdrasilWood:15,IronNails:77": {
+      "src": "Tar:10,BlackMetal:12,YggdrasilWood:15,IronNails:77",
+      "zh": "木材:10,细木:10,圆木:10,世界之树木:10",
+      "from": "legacy"
+    },
+    "Wood:10,YggdrasilWood:5,LeatherScraps:10,IronNails:16": {
+      "src": "Wood:10,YggdrasilWood:5,LeatherScraps:10,IronNails:16",
+      "zh": "锁链:10,圆木:40,黑金属:30,狼皮:16",
+      "from": "legacy"
+    },
+    "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10": {
+      "src": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "zh": "世界之树木:14,铁钉:40,沥青:10,黑金属:3",
+      "from": "legacy"
+    },
+    "FlametalNew:13,CoalPaste:20,Blackwood:10,Chain:4": {
+      "src": "FlametalNew:13,CoalPaste:20,Blackwood:10,Chain:4",
+      "zh": "沥青:10,黑金属:12,世界之树木:15,铁钉:77",
+      "from": "legacy"
+    },
+    "CharcoalResin:6,FlametalNew:8,Blackwood:25,IronNails:33": {
+      "src": "CharcoalResin:6,FlametalNew:8,Blackwood:25,IronNails:33",
+      "zh": "木材:10,世界之树木:5,皮碎片:10,铁钉:16",
+      "from": "legacy"
+    },
+    "Blackwood:10,IronNails:37,FlametalNew:5,Wisp:4": {
+      "src": "Blackwood:10,IronNails:37,FlametalNew:5,Wisp:4",
+      "zh": "煤膏:7,世界之树木:4,船帆墨:6,皮碎片:10",
+      "from": "legacy"
+    },
+    "Wood:10,Blackwood:5,RoundLog:10": {
+      "src": "Wood:10,Blackwood:5,RoundLog:10",
+      "zh": "焰金属:13,煤膏:20,黑木:10,锁链:4",
+      "from": "legacy"
+    },
+    "FlametalNew:14,Blackwood:20,CharcoalResin:20,AskHide:10": {
+      "src": "FlametalNew:14,Blackwood:20,CharcoalResin:20,AskHide:10",
+      "zh": "碳化树脂:6,焰金属:8,黑木:25,铁钉:33",
+      "from": "legacy"
+    },
+    "LinenThread:25,FlametalNew:10,Blackwood:20,AskHide:10": {
+      "src": "LinenThread:25,FlametalNew:10,Blackwood:20,AskHide:10",
+      "zh": "黑木:10,铁钉:37,焰金属:5,冥火:4",
+      "from": "legacy"
+    },
+    "Wood:20,Blackwood:5,LeatherScraps:20,FlametalNew:5": {
+      "src": "Wood:20,Blackwood:5,LeatherScraps:20,FlametalNew:5",
+      "zh": "木材:10,黑木:5,圆木:10",
+      "from": "legacy"
+    },
+    "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14": {
+      "src": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "zh": "焰金属:14,黑木:20,碳化树脂:20,刚鬣皮:10",
+      "from": "legacy"
+    },
+    "Wood:2,Coal:2": {
+      "src": "Wood:2,Coal:2",
+      "zh": "亚麻线:25,焰金属:10,黑木:20,刚鬣皮:10",
+      "from": "legacy"
+    },
+    "Iron:8,CoalPaste:6,LeatherScraps:16,RoundLog:10": {
+      "src": "Iron:8,CoalPaste:6,LeatherScraps:16,RoundLog:10",
+      "zh": "木材:20,黑木:5,皮碎片:20,焰金属:5",
+      "from": "legacy"
+    },
+    "Carapace:18,BlackMetal:16,Guck:16,Chain:4": {
+      "src": "Carapace:18,BlackMetal:16,Guck:16,Chain:4",
+      "zh": "煤膏:4,黑木:6,船帆墨:6,皮碎片:14",
+      "from": "legacy"
+    },
+    "CoalPaste:12,IronNails:55,Tin:8,FineWood:16": {
+      "src": "CoalPaste:12,IronNails:55,Tin:8,FineWood:16",
+      "zh": "木材:2,木炭:2",
+      "from": "legacy"
+    },
+    "Wood:8,FineWood:5,RoundLog:7,CoalPaste:7": {
+      "src": "Wood:8,FineWood:5,RoundLog:7,CoalPaste:7",
+      "zh": "铁:8,煤膏:6,皮碎片:16,圆木:10",
+      "from": "legacy"
+    },
+    "LeatherScraps:24,IronNails:55,Copper:14,RoundLog:28": {
+      "src": "LeatherScraps:24,IronNails:55,Copper:14,RoundLog:28",
+      "zh": "甲壳:18,黑金属:16,树脓:16,锁链:4",
+      "from": "legacy"
+    },
+    "TrollHide:12,IronNails:55,FineWood:14,Wood:10": {
+      "src": "TrollHide:12,IronNails:55,FineWood:14,Wood:10",
+      "zh": "煤膏:12,铁钉:55,锡:8,细木:16",
+      "from": "legacy"
+    },
+    "LeatherScraps:14,Tin:6,IronNails:30,FineWood:16": {
+      "src": "LeatherScraps:14,Tin:6,IronNails:30,FineWood:16",
+      "zh": "木材:8,细木:5,圆木:7,煤膏:7",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_transmog_slot_cape": {
+      "src": "cape",
+      "zh": "披风"
+    },
+    "mp_portalsetup_default_mark": {
+      "src": "default",
+      "zh": "默认"
+    },
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_norse_m_fjadrir": {
+      "src": "Feathers",
+      "zh": "羽毛"
+    },
+    "mp_choice_blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓"
+    },
+    "mp_choice_guck": {
+      "src": "Guck",
+      "zh": "树脓"
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_shipkit_map_longship": {
+      "src": "Longship",
+      "zh": "维京长船"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "vnpc_look_origin": {
+      "src": "from",
+      "zh": "来自"
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "mp_collectors_state_full": {
+      "src": "full",
+      "zh": "满"
+    },
+    "mp_armpaint_slot_shield": {
+      "src": "Shield",
+      "zh": "盾牌"
+    }
+  },
+  "patterns": [
+    {
+      "template": "old mixer-group name: {0}",
+      "replacement": "旧混音器组名：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ]
+    },
+    {
+      "template": "BalrondShipyard: MagicaCloth compatibility could not resolve renderer for {0}. Legacy Cloth was left enabled.",
+      "replacement": "BalrondShipyard: MagicaCloth 兼容性无法为 {0} 解析渲染器。旧版 Cloth 保持启用。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondShipyard.MagicaClothCompatibilityService.Prepare"
+      ]
+    },
+    {
+      "template": "Scribe Table cost for {0}. Format: Prefab:Amount,Prefab:Amount.",
+      "replacement": "抄写台的 {0} 消耗。格式：Prefab:Amount,Prefab:Amount。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondShipyard.ModConfig.Initialize"
+      ]
+    },
+    {
+      "template": "Build cost for {0}. Format: Prefab:Amount,Prefab:Amount. Invalid recipes fall back to built-in defaults.",
+      "replacement": "{0} 的建造消耗。格式：Prefab:Amount,Prefab:Amount。无效配方将回退到内置默认值。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondShipyard.ModConfig.BindShipRecipe"
+      ]
+    },
+    {
+      "template": "{0} Recipe",
+      "replacement": "{0} 配方",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondShipyard.ModConfig.BindShipRecipe"
+      ]
+    },
+    {
+      "template": "{0} Inventory Width",
+      "replacement": "{0} 背包宽度",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondShipyard.ModConfig.BindInventory"
+      ]
+    },
+    {
+      "template": "{0} Inventory Height",
+      "replacement": "{0} 背包高度",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondShipyard.ModConfig.BindInventory"
+      ]
+    },
+    {
+      "template": "6 - Ship Stats - {0}",
+      "replacement": "6 - 船只属性 - {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondShipyard.ModConfig.BindShipBaseStats"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tables": {
+    "BalrondShipyard.SchematicRecipeDefaults": {
+      "SchematicDrakkarAnchor": "Iron:13,CoalPaste:20,FineWood:10,Chain:3",
+      "SchematicDrakkarArmor": "Carapace:20,BlackMetal:16,Guck:20,Chain:8",
+      "SchematicDrakkarBarrels": "IronNails:57,Resin:30,FineWood:10,Wood:20",
+      "SchematicDrakkarCrates": "Tar:6,BlackMetal:8,FineWood:25,IronNails:33",
+      "SchematicDrakkarLights": "FineWood:10,IronNails:37,Copper:5",
+      "SchematicDrakkarOar": "Wood:10,FineWood:5,RoundLog:10",
+      "SchematicDrakkarShields": "IronNails:88,RoundLog:12,Resin:20,DeerHide:15",
+      "SchematicDrakkarTent": "JuteRed:5,IronNails:23,FineWood:10,WolfPelt:3",
+      "SchematicDrakkarHeadCernyx": "FineWood:4,Tin:2",
+      "SchematicDrakkarHeadDragon": "FineWood:4,Tin:2",
+      "SchematicDrakkarHeadOsberg": "FineWood:4,Tin:2",
+      "SchematicDrakkarHeadSkull": "FineWood:4,Tin:2",
+      "SchematicDrakkarSailBlack": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailBlue": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailGreen": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailDefault": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailTransparent": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailWhite": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailHound": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailDruid": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailWolf": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicDrakkarSailRaven": "CoalPaste:5,FineWood:5,SailInk:4,LeatherScraps:8",
+      "SchematicKarveAnchor": "Bronze:6,CoalPaste:4,LeatherScraps:12,Wood:10",
+      "SchematicKarveArmor": "Carapace:12,BlackMetal:12,Guck:12,Chain:4",
+      "SchematicKarveBag": "LeatherScraps:10,Tin:3,BronzeNails:15,FineWood:10",
+      "SchematicKarveLights": "CoalPaste:8,BronzeNails:25,Tin:4,FineWood:8",
+      "SchematicKarveOars": "Wood:5,FineWood:2,RoundLog:4,CoalPaste:4",
+      "SchematicKarveShields": "LeatherScraps:14,BronzeNails:50,Copper:8,RoundLog:20",
+      "SchematicKarveSailBlack": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailBlue": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailDefault": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailGreen": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailTransparent": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailWhite": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailHound": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailDruid": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailWolf": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKarveSailRaven": "CoalPaste:2,Wood:5,SailInk:3,LeatherScraps:5",
+      "SchematicKnarrAnchor": "Bronze:8,CoalPaste:6,LeatherScraps:16,Wood:14",
+      "SchematicKnarrArmor": "Carapace:16,BlackMetal:14,Guck:16,Chain:4",
+      "SchematicKnarrBag": "LeatherScraps:12,Tin:4,BronzeNails:20,FineWood:14",
+      "SchematicKnarrLights": "CoalPaste:12,BronzeNails:35,Tin:6,FineWood:12",
+      "SchematicKnarrOars": "Wood:7,FineWood:4,RoundLog:6,CoalPaste:6",
+      "SchematicKnarrShields": "LeatherScraps:20,BronzeNails:65,Copper:12,RoundLog:24",
+      "SchematicKnarrTent": "TrollHide:10,BronzeNails:35,FineWood:10,Wood:6",
+      "SchematicKnarrSailBlack": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailBlue": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailDefault": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailDruid": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailGreen": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailHound": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailRaven": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailTransparent": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailWhite": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicKnarrSailWolf": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicHolkAnchor": "Iron:20,Tar:6,YggdrasilWood:10,Chain:5",
+      "SchematicHolkArmor": "Carapace:40,BlackMetal:24,Guck:30,Chain:10",
+      "SchematicHolkLights": "YggdrasilWood:10,IronNails:37,Wisp:4",
+      "SchematicHolkOars": "Wood:10,FineWood:10,RoundLog:10,YggdrasilWood:10",
+      "SchematicHolkShields": "Chain:10,RoundLog:40,BlackMetal:30,WolfPelt:16",
+      "SchematicHolkTent": "YggdrasilWood:14,IronNails:40,Tar:10,BlackMetal:3",
+      "SchematicHolkBag": "Tar:10,BlackMetal:12,YggdrasilWood:15,IronNails:77",
+      "SchematicHolkRopes": "Wood:10,YggdrasilWood:5,LeatherScraps:10,IronNails:16",
+      "SchematicHolkSailBlack": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailBlue": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailGreen": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailDefault": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailTransparent": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailWhite": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailHound": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailDruid": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailWolf": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicHolkSailRaven": "CoalPaste:7,YggdrasilWood:4,SailInk:6,LeatherScraps:10",
+      "SchematicAshlandsDrakkarAnchor": "FlametalNew:13,CoalPaste:20,Blackwood:10,Chain:4",
+      "SchematicAshlandsDrakkarCrates": "CharcoalResin:6,FlametalNew:8,Blackwood:25,IronNails:33",
+      "SchematicAshlandsDrakkarLights": "Blackwood:10,IronNails:37,FlametalNew:5,Wisp:4",
+      "SchematicAshlandsDrakkarOar": "Wood:10,Blackwood:5,RoundLog:10",
+      "SchematicAshlandsDrakkarShields": "FlametalNew:14,Blackwood:20,CharcoalResin:20,AskHide:10",
+      "SchematicAshlandsDrakkarTent": "LinenThread:25,FlametalNew:10,Blackwood:20,AskHide:10",
+      "SchematicAshlandsDrakkarRopes": "Wood:20,Blackwood:5,LeatherScraps:20,FlametalNew:5",
+      "SchematicAshlandsDrakkarSailBlack": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailBlue": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailGreen": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailDefault": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailTransparent": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailWhite": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailHound": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailDruid": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailWolf": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicAshlandsDrakkarSailRaven": "CoalPaste:4,Blackwood:6,SailInk:6,LeatherScraps:14",
+      "SchematicKnarrNamePlate": "Wood:2,Coal:2",
+      "SchematicKarveNamePlate": "Wood:2,Coal:2",
+      "SchematicHolkNamePlate": "Wood:2,Coal:2",
+      "SchematicAshlandsDrakkarNamePlate": "Wood:2,Coal:2",
+      "SchematicDrakkarNamePlate": "Wood:2,Coal:2",
+      "SchematicSnekkeAnchor": "Iron:8,CoalPaste:6,LeatherScraps:16,RoundLog:10",
+      "SchematicSnekkeArmor": "Carapace:18,BlackMetal:16,Guck:16,Chain:4",
+      "SchematicSnekkeLights": "CoalPaste:12,IronNails:55,Tin:8,FineWood:16",
+      "SchematicSnekkeOars": "Wood:8,FineWood:5,RoundLog:7,CoalPaste:7",
+      "SchematicSnekkeShields": "LeatherScraps:24,IronNails:55,Copper:14,RoundLog:28",
+      "SchematicSnekkeTent": "TrollHide:12,IronNails:55,FineWood:14,Wood:10",
+      "SchematicSnekkeBag": "LeatherScraps:14,Tin:6,IronNails:30,FineWood:16",
+      "SchematicSnekkeNamePlate": "Wood:2,Coal:2",
+      "SchematicSnekkeSailBlack": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailBlue": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailGreen": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailDefault": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailTransparent": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailWhite": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailHound": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailDruid": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailWolf": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4",
+      "SchematicSnekkeSailRaven": "CoalPaste:3,Wood:4,SailInk:2,LeatherScraps:4"
+    }
+  }
+}

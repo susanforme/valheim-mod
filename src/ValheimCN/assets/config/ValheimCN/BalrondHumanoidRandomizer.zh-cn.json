@@ -1,0 +1,1586 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondHumanoidRandomizer",
+    "targetName": "BalrondHumanoidRandomizer",
+    "targetVersion": "1.6.2",
+    "displayName": "Balrond HumanoidRandomizer - 人形随机",
+    "md5": "67b24c7925dd98b95df62e15e5d3f605",
+    "size": 19048448
+  },
+  "objects": {
+    "config_section": {
+      "00 - Server": "00 - 服务器",
+      "90 - Diagnostics": "90 - 诊断",
+      "15 - Combat": "15 - 战斗",
+      "10 - Creature - Skeleton": "10 - 生物 - 骷髅",
+      "10 - Creature - Skeleton_NoArcher": "10 - 生物 - 骷髅（无弓箭手）",
+      "10 - Creature - Skeleton_Poison": "10 - 生物 - 骷髅（蛊毒）",
+      "10 - Creature - Skeleton_Meadows": "10 - 生物 - 骷髅（青青草原）",
+      "10 - Creature - Skeleton_Meadows_noarcher": "10 - 生物 - 骷髅（青青草原·无弓箭手）",
+      "10 - Creature - Skeleton_Swamps": "10 - 生物 - 骷髅（沼泽）",
+      "10 - Creature - Skeleton_Swamps_noarcher": "10 - 生物 - 骷髅（沼泽·无弓箭手）",
+      "10 - Creature - Skeleton_Mountains": "10 - 生物 - 骷髅（雪山）",
+      "10 - Creature - Skeleton_Mountains_noarcher": "10 - 生物 - 骷髅（雪山·无弓箭手）",
+      "10 - Creature - Skeleton_DeepNorth": "10 - 生物 - 骷髅（北方深境）",
+      "10 - Creature - Skeleton_aspect": "10 - 生物 - 骷髅（化身）",
+      "10 - Creature - Skeleton_Friendly": "10 - 生物 - 骷髅（友好）",
+      "10 - Creature - Draugr": "10 - 生物 - 尸鬼",
+      "10 - Creature - Draugr_Elite": "10 - 生物 - 尸鬼（精锐）",
+      "10 - Creature - Draugr_Ranged": "10 - 生物 - 尸鬼（远程）",
+      "10 - Creature - Goblin": "10 - 生物 - 哥布林",
+      "10 - Creature - GoblinArcher": "10 - 生物 - 芙灵尔弓手",
+      "10 - Creature - GoblinShaman": "10 - 生物 - 芙灵尔萨满",
+      "20 - Variant Weights": "20 - 变体权重"
+    },
+    "config": {
+      "00 - Server::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "When enabled, all gameplay settings in this mod are controlled by the server while connected.",
+          "zh": "启用后，在连接到服务器期间，本模组的所有游戏玩法设置都由服务器控制。"
+        }
+      },
+      "90 - Diagnostics::Enable Audio Diagnostics": {
+        "name": "启用音频诊断",
+        "desc": {
+          "src": "Local-only detailed prefab audio routing diagnostics. Shows source prefab, serialized group, selected live group, and routing summaries. Keep disabled during normal play.",
+          "zh": "仅限本地的详细预制体音频路由诊断。显示来源预制体、序列化分组、当前选用的实际分组及路由摘要。正常游戏时请保持禁用。"
+        }
+      },
+      "15 - Combat::Shield Bash Damage Multiplier": {
+        "name": "盾牌重击伤害倍率",
+        "desc": {
+          "src": "Scales the loaded shield_slam_bal base/per-quality damage from its original value. Default 0.5 halves shield bash damage before existing creature/star scaling. Does not alter other attacks or knockback. Server-synchronized.",
+          "zh": "按原值缩放已加载的 shield_slam_bal 基础/每品质伤害。默认 0.5 将盾牌重击伤害减半（在既有生物/星级倍率之前生效）。不会改变其他攻击或击退。[与服务器同步]"
+        }
+      },
+      "10 - Creature - Skeleton::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_NoArcher::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_NoArcher::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Poison::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Poison::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Meadows::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Meadows::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Meadows_noarcher::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Meadows_noarcher::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Swamps::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Swamps::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Swamps_noarcher::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Swamps_noarcher::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Mountains::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Mountains::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Mountains_noarcher::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Mountains_noarcher::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_DeepNorth::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_DeepNorth::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_aspect::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_aspect::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Skeleton_Friendly::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Skeleton_Friendly::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Draugr::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Draugr::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Draugr_Elite::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Draugr_Elite::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Draugr_Ranged::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Draugr_Ranged::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - Goblin::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - Goblin::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - GoblinArcher::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - GoblinArcher::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "10 - Creature - GoblinShaman::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+          "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。"
+        }
+      },
+      "10 - Creature - GoblinShaman::Damage Multiplier": {
+        "name": "伤害倍率",
+        "desc": {
+          "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+          "zh": "随机化伤害层作用在该生物非远程变体上的伤害倍率。与服务器同步。现有的变体专属附加伤害规则保持不变。"
+        }
+      },
+      "20 - Variant Weights::Guardian Weight": {
+        "name": "守护者 权重",
+        "desc": {
+          "src": "Guardian (mace + bronze buckler). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "守护者（锤 + 青铜盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Protector Weight": {
+        "name": "保护者 权重",
+        "desc": {
+          "src": "Protector (sword + bone tower shield). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "保护者（剑 + 枯骨塔盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Vanguard Weight": {
+        "name": "先锋 权重",
+        "desc": {
+          "src": "Vanguard (axe + banded shield). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "先锋（斧 + 条纹铁盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Defender Weight": {
+        "name": "防御者 权重",
+        "desc": {
+          "src": "Defender (mace + iron tower shield). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "防御者（锤 + 铁塔盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Sentry Weight": {
+        "name": "哨兵 权重",
+        "desc": {
+          "src": "Sentry (axe + iron buckler). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "哨兵（斧 + 铁圆盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Warden Weight": {
+        "name": "看守 权重",
+        "desc": {
+          "src": "Warden (sword + wood shield). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "看守（剑 + 木盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Archer Weight": {
+        "name": "弓手 权重",
+        "desc": {
+          "src": "Archer (bow). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "弓手（弓）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Firestarter Weight": {
+        "name": "纵火者 权重",
+        "desc": {
+          "src": "Firestarter (fire bow). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "纵火者（火焰弓）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Sharpshooter Weight": {
+        "name": "神射手 权重",
+        "desc": {
+          "src": "Sharpshooter (poison bow). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "神射手（蛊毒弓）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Coldblood Weight": {
+        "name": "冷血者 权重",
+        "desc": {
+          "src": "Coldblood (frost bow). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "冷血者（冰霜弓）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Soulpiercer Weight": {
+        "name": "穿魂者 权重",
+        "desc": {
+          "src": "Soulpiercer (spirit bow). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "穿魂者（精神弓）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Hunter Weight": {
+        "name": "猎人 权重",
+        "desc": {
+          "src": "Hunter (spear + bronze buckler). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "猎人（矛 + 青铜盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Assassin Weight": {
+        "name": "刺客 权重",
+        "desc": {
+          "src": "Assassin (dual knives + enhanced poison). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "刺客（双匕首 + 强化蛊毒）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Cutthroat Weight": {
+        "name": "割喉者 权重",
+        "desc": {
+          "src": "Cutthroat (dual knives). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "割喉者（双匕首）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Brute Weight": {
+        "name": "蛮兵 权重",
+        "desc": {
+          "src": "Brute (dual maces). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "蛮兵（双锤）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Duelist Weight": {
+        "name": "决斗者 权重",
+        "desc": {
+          "src": "Duelist (dual swords). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "决斗者（双剑）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Berserker Weight": {
+        "name": "狂战士 权重",
+        "desc": {
+          "src": "Berserker (dual axes). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "狂战士（双斧）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Bonebreaker Weight": {
+        "name": "碎骨者 权重",
+        "desc": {
+          "src": "Bonebreaker (2H mace / sledge). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "碎骨者（双手锤 / 大锤）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Swordmaster Weight": {
+        "name": "剑术大师 权重",
+        "desc": {
+          "src": "Swordmaster (2H sword). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "剑术大师（双手剑）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Executioner Weight": {
+        "name": "行刑者 权重",
+        "desc": {
+          "src": "Executioner (2H axe). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "行刑者（双手斧）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Marauder Weight": {
+        "name": "掠夺者 权重",
+        "desc": {
+          "src": "Marauder (knife + mace, no shield). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "掠夺者（匕首 + 锤，无盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Mercenary Weight": {
+        "name": "雇佣兵 权重",
+        "desc": {
+          "src": "Mercenary (axe + mace, no shield). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "雇佣兵（斧 + 锤，无盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Fighter Weight": {
+        "name": "斗士 权重",
+        "desc": {
+          "src": "Fighter (sword + mace, no shield). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "斗士（剑 + 锤，无盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Warrior Weight": {
+        "name": "战士 权重",
+        "desc": {
+          "src": "Warrior (1H sword). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "战士（单手剑）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Bruiser Weight": {
+        "name": "打手 权重",
+        "desc": {
+          "src": "Bruiser (1H mace). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "打手（单手锤）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Solider Weight": {
+        "name": "士兵 权重",
+        "desc": {
+          "src": "Solider (1H axe). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "士兵（单手斧）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Thug Weight": {
+        "name": "暴徒 权重",
+        "desc": {
+          "src": "Thug (1H knife). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "暴徒（单手匕首）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Scout Weight": {
+        "name": "侦察兵 权重",
+        "desc": {
+          "src": "Scout (1H axe + torch). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "侦察兵（单手斧 + 火把）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Savage Weight": {
+        "name": "蛮族 权重",
+        "desc": {
+          "src": "Savage (fist weapons + frost / poison). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "蛮族（拳套武器 + 冰霜 / 蛊毒）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Pugilist Weight": {
+        "name": "拳击手 权重",
+        "desc": {
+          "src": "Pugilist (fist weapons + frost). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "拳击手（拳套武器 + 冰霜）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Corsair Weight": {
+        "name": "海盗 权重",
+        "desc": {
+          "src": "Corsair (dual sabers). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "海盗（双马刀）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Sailor Weight": {
+        "name": "水手 权重",
+        "desc": {
+          "src": "Sailor (2H anchor). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "水手（双手锚）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Stabber Weight": {
+        "name": "突刺者 权重",
+        "desc": {
+          "src": "Stabber (knife + sword, Goblin assassin style). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "突刺者（匕首 + 剑，哥布林刺客风格）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Thief Weight": {
+        "name": "盗贼 权重",
+        "desc": {
+          "src": "Thief (knife + bronze buckler). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "盗贼（匕首 + 青铜盾）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Lightbringer Weight": {
+        "name": "持光者 权重",
+        "desc": {
+          "src": "Lightbringer (dual torches). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "持光者（双火把）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Reaper Weight": {
+        "name": "收割者 权重",
+        "desc": {
+          "src": "Reaper (2H spirit axe). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "收割者（双手精神斧）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Frozenhammer Weight": {
+        "name": "冰封锤手 权重",
+        "desc": {
+          "src": "Frozenhammer (2H frost mace / sledge). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "冰封锤手（双手冰霜锤 / 大锤）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Icecrusher Weight": {
+        "name": "碎冰者 权重",
+        "desc": {
+          "src": "Icecrusher (dual frost maces). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "碎冰者（双冰霜锤）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Soulshreder Weight": {
+        "name": "碎魂者 权重",
+        "desc": {
+          "src": "Soulshreder (dual cursed axes). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "碎魂者（双诅咒斧）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Blackblade Weight": {
+        "name": "黑刃 权重",
+        "desc": {
+          "src": "Blackblade (2H poison sword). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "黑刃（双手蛊毒剑）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Soulcalibur Weight": {
+        "name": "魂刃 权重",
+        "desc": {
+          "src": "Soulcalibur (2H spirit sword). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "魂刃（双手精神剑）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Splasher Weight": {
+        "name": "溅毒者 权重",
+        "desc": {
+          "src": "Splasher (2H poison mace / sledge). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "溅毒者（双手蛊毒锤 / 大锤）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Pyromancer Weight": {
+        "name": "炎术师 权重",
+        "desc": {
+          "src": "Pyromancer (spellcaster - fire). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "炎术师（施法者 - 火焰）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Cryomancer Weight": {
+        "name": "冰术师 权重",
+        "desc": {
+          "src": "Cryomancer (spellcaster - frost). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "冰术师（施法者 - 冰霜）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Thundercaller Weight": {
+        "name": "雷唤者 权重",
+        "desc": {
+          "src": "Thundercaller (spellcaster - lightning). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "雷唤者（施法者 - 闪电）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Venomancer Weight": {
+        "name": "毒术师 权重",
+        "desc": {
+          "src": "Venomancer (spellcaster - poison). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "毒术师（施法者 - 蛊毒）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Cultist Weight": {
+        "name": "狂信徒 权重",
+        "desc": {
+          "src": "Cultist (spellcaster - spirit). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "狂信徒（施法者 - 精神）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Mage Weight": {
+        "name": "法师 权重",
+        "desc": {
+          "src": "Mage (spellcaster - all elements). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "法师（施法者 - 全元素）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Cleric Weight": {
+        "name": "牧师 权重",
+        "desc": {
+          "src": "Cleric (healer + spirit / lightning bolts). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "牧师（治疗者 + 精神 / 闪电飞弹）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      },
+      "20 - Variant Weights::Reaver Weight": {
+        "name": "蹂躏者 权重",
+        "desc": {
+          "src": "Reaver (2H axe). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+          "zh": "蹂躏者（双手斧）。该变体的相对选择权重。设为 0 会在允许该预制件类型的随机选择中移除该变体。若没有已启用的、符合生物群系的变体剩余，则恢复该生物原本的装备。与服务器同步。此设置不会改变预制件专属的变体池与生物群系限制。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Torch": {
+      "src": "Torch",
+      "zh": "火把",
+      "seg": "native"
+    },
+    "Master Mixer": {
+      "src": "Master Mixer",
+      "zh": "主混音器",
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:DatabaseAddMethods.IsObjectDBValid"
+      ],
+      "seg": "dialogs"
+    },
+    "Music": {
+      "src": "Music",
+      "zh": "音乐",
+      "seg": "tips"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Sound Effects": {
+      "src": "Sound Effects",
+      "zh": "音效",
+      "seg": "tips"
+    },
+    "No runtime SFX group found; leaving audio routes intact instead of incorrectly assigning Master.": {
+      "src": "No runtime SFX group found; leaving audio routes intact instead of incorrectly assigning Master.",
+      "zh": "未找到运行时的音效分组；保留原有音频路由不变，以免错误地把它们分配到 Master。",
+      "seg": "tips"
+    },
+    "effect": {
+      "src": "effect",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "大师",
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "seg": "tips"
+    },
+    "Particles/Standard Surface2": {
+      "src": "Particles/Standard Surface2",
+      "zh": "Particles/Standard Surface2",
+      "seg": "tips"
+    },
+    "Particles/Standard Unlit2": {
+      "src": "Particles/Standard Unlit2",
+      "zh": "Particles/Standard Unlit2",
+      "seg": "tips"
+    },
+    "You been shielded": {
+      "src": "You been shielded",
+      "zh": "你已获得护盾",
+      "seg": "tips"
+    },
+    "Guardian": {
+      "src": "Guardian",
+      "zh": "守卫",
+      "seg": "tips"
+    },
+    "Warrior": {
+      "src": "Warrior",
+      "zh": "武士",
+      "seg": "tips"
+    },
+    "Bonebreaker": {
+      "src": "Bonebreaker",
+      "zh": "碎骨者",
+      "seg": "tips"
+    },
+    "Executioner": {
+      "src": "Executioner",
+      "zh": "刽子手",
+      "seg": "tips"
+    },
+    "Reaper": {
+      "src": "Reaper",
+      "zh": "收割者",
+      "seg": "tips"
+    },
+    "Reaver": {
+      "src": "Reaver",
+      "zh": "掠夺者",
+      "seg": "tips"
+    },
+    "Stabber": {
+      "src": "Stabber",
+      "zh": "刺击者",
+      "seg": "tips"
+    },
+    "Assassin": {
+      "src": "Assassin",
+      "zh": "刺客",
+      "seg": "tips"
+    },
+    "Lightbringer": {
+      "src": "Lightbringer",
+      "zh": "光耀者",
+      "seg": "tips"
+    },
+    "I did not load the UI": {
+      "src": "I did not load the UI",
+      "zh": "我未能加载界面",
+      "seg": "tips"
+    },
+    "I did not load the BOSS UI": {
+      "src": "I did not load the BOSS UI",
+      "zh": "我未能加载 BOSS 界面",
+      "seg": "tips"
+    },
+    "Spirit": {
+      "src": "Spirit",
+      "zh": "精魂",
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "seg": "tips"
+    },
+    "Visual": {
+      "src": "Visual",
+      "zh": "视觉",
+      "seg": "tips"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "seg": "tips"
+    },
+    "Hatchling": {
+      "src": "Hatchling",
+      "zh": "龙崽",
+      "seg": "tips"
+    },
+    "Eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "seg": "tips"
+    },
+    "Deer": {
+      "src": "Deer",
+      "zh": "鹿",
+      "seg": "tips"
+    },
+    "Scout": {
+      "src": "Scout",
+      "zh": "斥候",
+      "seg": "tips"
+    },
+    "Archer": {
+      "src": "Archer",
+      "zh": "弓箭手",
+      "seg": "tips"
+    },
+    "Sharpshooter": {
+      "src": "Sharpshooter",
+      "zh": "神射手",
+      "seg": "tips"
+    },
+    "Cultist": {
+      "src": "Cultist",
+      "zh": "狂信徒",
+      "seg": "tips"
+    },
+    "Mage": {
+      "src": "Mage",
+      "zh": "法师",
+      "seg": "tips"
+    },
+    "Hunter": {
+      "src": "Hunter",
+      "zh": "猎人",
+      "seg": "tips"
+    },
+    "Protector": {
+      "src": "Protector",
+      "zh": "守护者",
+      "seg": "tips"
+    },
+    "Vanguard": {
+      "src": "Vanguard",
+      "zh": "先锋",
+      "seg": "tips"
+    },
+    "Brute": {
+      "src": "Brute",
+      "zh": "蛮兵",
+      "seg": "tips"
+    },
+    "Duelist": {
+      "src": "Duelist",
+      "zh": "决斗者",
+      "seg": "tips"
+    },
+    "Berserker": {
+      "src": "Berserker",
+      "zh": "狂战士",
+      "seg": "tips"
+    },
+    "Fighter": {
+      "src": "Fighter",
+      "zh": "战士",
+      "seg": "tips"
+    },
+    "00 - Server": {
+      "src": "00 - Server",
+      "zh": "00 - 服务器",
+      "seg": "tips"
+    },
+    "When enabled, all gameplay settings in this mod are controlled by the server while connected.": {
+      "src": "When enabled, all gameplay settings in this mod are controlled by the server while connected.",
+      "zh": "启用后，在连接到服务器期间，本模组的所有游戏玩法设置都由服务器控制。",
+      "seg": "tips"
+    },
+    "90 - Diagnostics": {
+      "src": "90 - Diagnostics",
+      "zh": "90 - 诊断",
+      "seg": "tips"
+    },
+    "Enable Audio Diagnostics": {
+      "src": "Enable Audio Diagnostics",
+      "zh": "启用音频诊断",
+      "seg": "tips"
+    },
+    "Local-only detailed prefab audio routing diagnostics. Shows source prefab, serialized group, selected live group, and routing summaries. Keep disabled during normal play.": {
+      "src": "Local-only detailed prefab audio routing diagnostics. Shows source prefab, serialized group, selected live group, and routing summaries. Keep disabled during normal play.",
+      "zh": "仅限本机的预制件音频路由详细诊断：会输出来源预制件、已保存的分组、实际选中的实时分组以及路由汇总。正常游玩时请保持关闭。",
+      "seg": "tips"
+    },
+    "15 - Combat": {
+      "src": "15 - Combat",
+      "zh": "15 - 战斗",
+      "seg": "tips"
+    },
+    "Shield Bash Damage Multiplier": {
+      "src": "Shield Bash Damage Multiplier",
+      "zh": "盾击伤害倍率",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.": {
+      "src": "Master switch for this creature in Humanoid Randomizer. Disables variant generation/selection and the randomizer damage layer for this prefab. Server-synchronized. Changes to this setting require a world reload so prefab templates can be rebuilt safely.",
+      "zh": "本生物在 Humanoid Randomizer 中的总开关。关闭后，该预制件将不再生成或选择变体，并停用随机化伤害层。与服务器同步。改动此设置需要重新加载世界，以便安全地重建预制件模板。",
+      "seg": "tips"
+    },
+    "Damage Multiplier": {
+      "src": "Damage Multiplier",
+      "zh": "伤害倍率",
+      "seg": "tips"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "seg": "tips"
+    },
+    "mace + bronze buckler": {
+      "src": "mace + bronze buckler",
+      "zh": "锤 + 青铜盾",
+      "seg": "tips"
+    },
+    "sword + bone tower shield": {
+      "src": "sword + bone tower shield",
+      "zh": "剑 + 枯骨塔盾",
+      "seg": "tips"
+    },
+    "axe + banded shield": {
+      "src": "axe + banded shield",
+      "zh": "斧 + 条纹铁盾",
+      "seg": "tips"
+    },
+    "mace + iron tower shield": {
+      "src": "mace + iron tower shield",
+      "zh": "锤 + 铁塔盾",
+      "seg": "tips"
+    },
+    "axe + iron buckler": {
+      "src": "axe + iron buckler",
+      "zh": "斧 + 铁圆盾",
+      "seg": "tips"
+    },
+    "sword + wood shield": {
+      "src": "sword + wood shield",
+      "zh": "剑 + 木盾",
+      "seg": "tips"
+    },
+    "fire bow": {
+      "src": "fire bow",
+      "zh": "火焰弓",
+      "seg": "tips"
+    },
+    "poison bow": {
+      "src": "poison bow",
+      "zh": "蛊毒弓",
+      "seg": "tips"
+    },
+    "frost bow": {
+      "src": "frost bow",
+      "zh": "冰霜弓",
+      "seg": "tips"
+    },
+    "spirit bow": {
+      "src": "spirit bow",
+      "zh": "精神弓",
+      "seg": "tips"
+    },
+    "spear + bronze buckler": {
+      "src": "spear + bronze buckler",
+      "zh": "矛 + 青铜盾",
+      "seg": "tips"
+    },
+    "dual knives + enhanced poison": {
+      "src": "dual knives + enhanced poison",
+      "zh": "双匕首 + 强化蛊毒",
+      "seg": "tips"
+    },
+    "dual knives": {
+      "src": "dual knives",
+      "zh": "双匕首",
+      "seg": "tips"
+    },
+    "dual maces": {
+      "src": "dual maces",
+      "zh": "双锤",
+      "seg": "tips"
+    },
+    "dual swords": {
+      "src": "dual swords",
+      "zh": "双剑",
+      "seg": "tips"
+    },
+    "dual axes": {
+      "src": "dual axes",
+      "zh": "双斧",
+      "seg": "tips"
+    },
+    "2H mace / sledge": {
+      "src": "2H mace / sledge",
+      "zh": "双手锤 / 大锤",
+      "seg": "tips"
+    },
+    "2H sword": {
+      "src": "2H sword",
+      "zh": "双手剑",
+      "seg": "tips"
+    },
+    "2H axe": {
+      "src": "2H axe",
+      "zh": "双手斧",
+      "seg": "tips"
+    },
+    "knife + mace, no shield": {
+      "src": "knife + mace, no shield",
+      "zh": "匕首 + 锤，无盾",
+      "seg": "tips"
+    },
+    "axe + mace, no shield": {
+      "src": "axe + mace, no shield",
+      "zh": "斧 + 锤，无盾",
+      "seg": "tips"
+    },
+    "sword + mace, no shield": {
+      "src": "sword + mace, no shield",
+      "zh": "剑 + 锤，无盾",
+      "seg": "tips"
+    },
+    "1H sword": {
+      "src": "1H sword",
+      "zh": "单手剑",
+      "seg": "tips"
+    },
+    "1H mace": {
+      "src": "1H mace",
+      "zh": "单手锤",
+      "seg": "tips"
+    },
+    "1H axe": {
+      "src": "1H axe",
+      "zh": "单手斧",
+      "seg": "tips"
+    },
+    "1H knife": {
+      "src": "1H knife",
+      "zh": "单手匕首",
+      "seg": "tips"
+    },
+    "1H axe + torch": {
+      "src": "1H axe + torch",
+      "zh": "单手斧 + 火把",
+      "seg": "tips"
+    },
+    "fist weapons + frost / poison": {
+      "src": "fist weapons + frost / poison",
+      "zh": "拳套武器 + 冰霜 / 蛊毒",
+      "seg": "tips"
+    },
+    "fist weapons + frost": {
+      "src": "fist weapons + frost",
+      "zh": "拳套武器 + 冰霜",
+      "seg": "tips"
+    },
+    "dual sabers": {
+      "src": "dual sabers",
+      "zh": "双马刀",
+      "seg": "tips"
+    },
+    "2H anchor": {
+      "src": "2H anchor",
+      "zh": "双手锚",
+      "seg": "tips"
+    },
+    "knife + sword, Goblin assassin style": {
+      "src": "knife + sword, Goblin assassin style",
+      "zh": "匕首 + 剑，哥布林刺客风格",
+      "seg": "tips"
+    },
+    "knife + bronze buckler": {
+      "src": "knife + bronze buckler",
+      "zh": "匕首 + 青铜盾",
+      "seg": "tips"
+    },
+    "dual torches": {
+      "src": "dual torches",
+      "zh": "双火把",
+      "seg": "tips"
+    },
+    "2H spirit axe": {
+      "src": "2H spirit axe",
+      "zh": "双手精神斧",
+      "seg": "tips"
+    },
+    "2H frost mace / sledge": {
+      "src": "2H frost mace / sledge",
+      "zh": "双手冰霜锤 / 大锤",
+      "seg": "tips"
+    },
+    "dual frost maces": {
+      "src": "dual frost maces",
+      "zh": "双冰霜锤",
+      "seg": "tips"
+    },
+    "dual cursed axes": {
+      "src": "dual cursed axes",
+      "zh": "双诅咒斧",
+      "seg": "tips"
+    },
+    "2H poison sword": {
+      "src": "2H poison sword",
+      "zh": "双手蛊毒剑",
+      "seg": "tips"
+    },
+    "2H spirit sword": {
+      "src": "2H spirit sword",
+      "zh": "双手精神剑",
+      "seg": "tips"
+    },
+    "2H poison mace / sledge": {
+      "src": "2H poison mace / sledge",
+      "zh": "双手蛊毒锤 / 大锤",
+      "seg": "tips"
+    },
+    "spellcaster - fire": {
+      "src": "spellcaster - fire",
+      "zh": "施法者 - 火焰",
+      "seg": "tips"
+    },
+    "spellcaster - frost": {
+      "src": "spellcaster - frost",
+      "zh": "施法者 - 冰霜",
+      "seg": "tips"
+    },
+    "spellcaster - lightning": {
+      "src": "spellcaster - lightning",
+      "zh": "施法者 - 闪电",
+      "seg": "tips"
+    },
+    "spellcaster - poison": {
+      "src": "spellcaster - poison",
+      "zh": "施法者 - 蛊毒",
+      "seg": "tips"
+    },
+    "spellcaster - spirit": {
+      "src": "spellcaster - spirit",
+      "zh": "施法者 - 精神",
+      "seg": "tips"
+    },
+    "spellcaster - all elements": {
+      "src": "spellcaster - all elements",
+      "zh": "施法者 - 全元素",
+      "seg": "tips"
+    },
+    "healer + spirit / lightning bolts": {
+      "src": "healer + spirit / lightning bolts",
+      "zh": "治疗者 + 精神 / 闪电飞弹",
+      "seg": "tips"
+    },
+    "Cannot enumerate live mixer groups:": {
+      "src": "Cannot enumerate live mixer groups:",
+      "zh": "无法列举实时混音分组："
+    },
+    "was stolen!": {
+      "src": "was stolen!",
+      "zh": "被偷走了！"
+    },
+    "BalrondHumanoidRandomizer: Awake failed": {
+      "src": "BalrondHumanoidRandomizer: Awake failed",
+      "zh": "BalrondHumanoidRandomizer：Awake 失败"
+    },
+    "BalrondHumanoidRandomizer: OnDestroy failed": {
+      "src": "BalrondHumanoidRandomizer: OnDestroy failed",
+      "zh": "BalrondHumanoidRandomizer：OnDestroy 失败"
+    },
+    "BalrondHumanoidRandomizer: Object_CopyOtherDB_Path failed": {
+      "src": "BalrondHumanoidRandomizer: Object_CopyOtherDB_Path failed",
+      "zh": "BalrondHumanoidRandomizer：Object_CopyOtherDB_Path 失败"
+    },
+    "BalrondHumanoidRandomizer: RPC_DamagePatch failed": {
+      "src": "BalrondHumanoidRandomizer: RPC_DamagePatch failed",
+      "zh": "BalrondHumanoidRandomizer：RPC_DamagePatch 失败"
+    },
+    "10 - Creature -": {
+      "src": "10 - Creature -",
+      "zh": "10 - 生物 -"
+    },
+    "20 - Variant Weights": {
+      "src": "20 - Variant Weights",
+      "zh": "20 - 变体权重"
+    },
+    "sfx_/vfx_/fx_ GameObject name": {
+      "src": "sfx_/vfx_/fx_ GameObject name",
+      "zh": "sfx_/vfx_/fx_ 游戏对象名称",
+      "from": "legacy"
+    },
+    "ZSFX context": {
+      "src": "ZSFX context",
+      "zh": "ZSFX 上下文",
+      "from": "legacy"
+    },
+    "default SFX fallback": {
+      "src": "default SFX fallback",
+      "zh": "默认音效回退",
+      "from": "legacy"
+    },
+    "matching runtime mixer-group name": {
+      "src": "matching runtime mixer-group name",
+      "zh": "匹配的运行时混音组名称",
+      "from": "legacy"
+    },
+    "OK": {
+      "src": "OK",
+      "zh": "确定",
+      "from": "legacy"
+    },
+    "old mixer-group name:": {
+      "src": "old mixer-group name:",
+      "zh": "原混音器组名称：",
+      "from": "legacy"
+    },
+    "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.": {
+      "src": "Damage multiplier applied by the randomizer damage layer for this creature's non-ranged variants. Server-synchronized. Existing variant-specific bonus damage rules remain unchanged.",
+      "zh": "随机化伤害层对该生物非远程变体施加的伤害倍率。与服务器同步。既有的变体专属加伤规则保持不变。",
+      "from": "legacy"
+    },
+    "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.": {
+      "src": "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.",
+      "zh": "未找到运行时 SFX 混音器组。回退到 AudioMan 主输出组。",
+      "from": "legacy"
+    },
+    "Skeleton_NoArcher": {
+      "src": "Skeleton_NoArcher",
+      "zh": "骷髅（无弓）",
+      "from": "legacy"
+    },
+    "Skeleton_Poison": {
+      "src": "Skeleton_Poison",
+      "zh": "毒骷髅",
+      "from": "legacy"
+    },
+    "Skeleton": {
+      "src": "Skeleton",
+      "zh": "骷髅怪",
+      "from": "legacy"
+    },
+    "Skeleton_Meadows": {
+      "src": "Skeleton_Meadows",
+      "zh": "草原骷髅",
+      "from": "legacy"
+    },
+    "Skeleton_Meadows_noarcher": {
+      "src": "Skeleton_Meadows_noarcher",
+      "zh": "草原骷髅（无弓）",
+      "from": "legacy"
+    },
+    "Skeleton_Swamps": {
+      "src": "Skeleton_Swamps",
+      "zh": "沼泽骷髅",
+      "from": "legacy"
+    },
+    "Skeleton_Swamps_noarcher": {
+      "src": "Skeleton_Swamps_noarcher",
+      "zh": "沼泽骷髅（无弓）",
+      "from": "legacy"
+    },
+    "Skeleton_Mountains": {
+      "src": "Skeleton_Mountains",
+      "zh": "高山骷髅",
+      "from": "legacy"
+    },
+    "Skeleton_Mountains_noarcher": {
+      "src": "Skeleton_Mountains_noarcher",
+      "zh": "高山骷髅（无弓）",
+      "from": "legacy"
+    },
+    "Skeleton_DeepNorth": {
+      "src": "Skeleton_DeepNorth",
+      "zh": "北境深处骷髅",
+      "from": "legacy"
+    },
+    "Skeleton_aspect": {
+      "src": "Skeleton_aspect",
+      "zh": "骷髅化身",
+      "from": "legacy"
+    },
+    "Skeleton_Friendly": {
+      "src": "Skeleton_Friendly",
+      "zh": "友好骷髅",
+      "from": "legacy"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "from": "legacy"
+    },
+    "Draugr_Elite": {
+      "src": "Draugr_Elite",
+      "zh": "尸鬼精英",
+      "from": "legacy"
+    },
+    "Draugr_Ranged": {
+      "src": "Draugr_Ranged",
+      "zh": "尸鬼射手",
+      "from": "legacy"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "丑地精",
+      "from": "legacy"
+    },
+    "GoblinArcher": {
+      "src": "GoblinArcher",
+      "zh": "丑地精射手",
+      "from": "legacy"
+    },
+    "GoblinShaman": {
+      "src": "GoblinShaman",
+      "zh": "丑地精萨满",
+      "from": "legacy"
+    },
+    "bow": {
+      "src": "bow",
+      "zh": "弓",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} is leveling up {1} at factor {2}",
+      "replacement": "{0} 正以系数 {2} 提升 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondHumanoidRandomizer.SE_LevelShield.IsDone"
+      ]
+    },
+    {
+      "template": "Shield setting itemlevel: {0} = ttl: {1}, skilllevel: {2} = absorb: {3}",
+      "replacement": "护盾设置 itemlevel: {0} = ttl: {1}, skilllevel: {2} = absorb: {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondHumanoidRandomizer.SE_LevelShield.SetLevel"
+      ]
+    },
+    {
+      "template": "old mixer-group name: {0}",
+      "replacement": "旧混音器组名：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ]
+    },
+    {
+      "template": "{0} was stolen!",
+      "replacement": "{0} 被偷走了！",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondHumanoidRandomizer.HumanoidExtend.FindItemToSteal"
+      ]
+    },
+    {
+      "template": "10 - Creature - {0}",
+      "replacement": "10 - 生物 - {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondHumanoidRandomizer.Config.RandomizerConfig.Initialize"
+      ]
+    },
+    {
+      "template": "{0} Weight",
+      "replacement": "{0} 权重",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondHumanoidRandomizer.Config.RandomizerConfig.Initialize"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} ({1}). Relative selection weight for this variant. 0 removes this variant from random selection wherever that prefab type already allows it. If no enabled biome-eligible variant remains, the original creature equipment is restored. Server-synchronized. Prefab-specific variant pools and biome restrictions are not changed by this setting.",
+      "replacement": "{0}（{1}）。此变体的相对选择权重。0 会在该 prefab 类型本就允许随机选择的任何地方移除此变体。如果没有剩余的已启用且符合生物群系条件的变体，将恢复原生物装备。服务器同步。此设置不会更改特定 prefab 的变体池与生物群系限制。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondHumanoidRandomizer.Config.RandomizerConfig.Initialize"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_msg_fenrir_formname_cultist": {
+      "src": "Cultist",
+      "zh": "狂信徒"
+    },
+    "mod_epicloot_bounties_prefix_spirit": {
+      "src": "Spirit",
+      "zh": "精神"
+    },
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师"
+    },
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义"
+    },
+    "mp_compb_role_Warrior": {
+      "src": "Warrior",
+      "zh": "战士"
+    },
+    "mp_norse_m_vordr": {
+      "src": "Warden",
+      "zh": "看守"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "SLS_Miniboss_Prefix2": {
+      "src": "Reaper",
+      "zh": "收割者"
+    },
+    "mp_deed_hunter_100_name": {
+      "src": "Hunter",
+      "zh": "猎人"
+    },
+    "vnpc_spec_assassin": {
+      "src": "Assassin",
+      "zh": "刺客"
+    },
+    "vnpc_crole_archer": {
+      "src": "Archer",
+      "zh": "弓箭手"
+    },
+    "vnpc_crole_mage": {
+      "src": "Mage",
+      "zh": "法师"
+    },
+    "vnpc_job_hunter": {
+      "src": "Hunter",
+      "zh": "猎人"
+    },
+    "vnpc_spec_brute": {
+      "src": "Brute",
+      "zh": "蛮力"
+    },
+    "vnpc_trait_berserker": {
+      "src": "Berserker",
+      "zh": "狂战士"
+    },
+    "vnpc_crole_fighter": {
+      "src": "Fighter",
+      "zh": "战士"
+    },
+    "mp_craftsort_weight": {
+      "src": "Weight",
+      "zh": "重量"
+    }
+  },
+  "tables": {
+    "BalrondHumanoidRandomizer.Monsters.StandaloneLevelEffectsService": {
+      "Lox": "Visual/offset/Body",
+      "Wraith": "Visual/wraith/wraith",
+      "TentaRoot": "Visual/Tentaroots/Cube.001",
+      "Hatchling": "Visual/Hatchling_mountain/Hatchling",
+      "GoblinKing": "Visual/Yagluth",
+      "Eikthyr": "Visual/Deer",
+      "Bonemass": "Visual/model/bonemass",
+      "SeekerQueen": "Visual/Cube"
+    },
+    "BalrondHumanoidRandomizer.Monsters.HumanoidRandomizerDamageModificator": {
+      "Skeleton_NoArcher": "Skeleton_NoArcher",
+      "Skeleton_Poison": "Skeleton_Poison",
+      "Skeleton": "Skeleton",
+      "Skeleton_Meadows": "Skeleton_Meadows",
+      "Skeleton_Meadows_noarcher": "Skeleton_Meadows_noarcher",
+      "Skeleton_Swamps": "Skeleton_Swamps",
+      "Skeleton_Swamps_noarcher": "Skeleton_Swamps_noarcher",
+      "Skeleton_Mountains": "Skeleton_Mountains",
+      "Skeleton_Mountains_noarcher": "Skeleton_Mountains_noarcher",
+      "Skeleton_DeepNorth": "Skeleton_DeepNorth",
+      "Skeleton_aspect": "Skeleton_aspect",
+      "Skeleton_Friendly": "Skeleton_Friendly",
+      "Draugr": "Draugr",
+      "Draugr_Elite": "Draugr_Elite",
+      "Draugr_Ranged": "Draugr_Ranged",
+      "Goblin": "Goblin",
+      "GoblinArcher": "GoblinArcher",
+      "GoblinShaman": "GoblinShaman"
+    },
+    "BalrondHumanoidRandomizer.Config.RandomizerConfig": {
+      "Guardian": "mace + bronze buckler",
+      "Protector": "sword + bone tower shield",
+      "Vanguard": "axe + banded shield",
+      "Defender": "mace + iron tower shield",
+      "Sentry": "axe + iron buckler",
+      "Warden": "sword + wood shield",
+      "Archer": "bow",
+      "Firestarter": "fire bow",
+      "Sharpshooter": "poison bow",
+      "Coldblood": "frost bow",
+      "Soulpiercer": "spirit bow",
+      "Hunter": "spear + bronze buckler",
+      "Assassin": "dual knives + enhanced poison",
+      "Cutthroat": "dual knives",
+      "Brute": "dual maces",
+      "Duelist": "dual swords",
+      "Berserker": "dual axes",
+      "Bonebreaker": "2H mace / sledge",
+      "Swordmaster": "2H sword",
+      "Executioner": "2H axe",
+      "Marauder": "knife + mace, no shield",
+      "Mercenary": "axe + mace, no shield",
+      "Fighter": "sword + mace, no shield",
+      "Warrior": "1H sword",
+      "Bruiser": "1H mace",
+      "Solider": "1H axe",
+      "Thug": "1H knife",
+      "Scout": "1H axe + torch",
+      "Savage": "fist weapons + frost / poison",
+      "Pugilist": "fist weapons + frost",
+      "Corsair": "dual sabers",
+      "Sailor": "2H anchor",
+      "Stabber": "knife + sword, Goblin assassin style",
+      "Thief": "knife + bronze buckler",
+      "Lightbringer": "dual torches",
+      "Reaper": "2H spirit axe",
+      "Frozenhammer": "2H frost mace / sledge",
+      "Icecrusher": "dual frost maces",
+      "Soulshreder": "dual cursed axes",
+      "Blackblade": "2H poison sword",
+      "Soulcalibur": "2H spirit sword",
+      "Splasher": "2H poison mace / sledge",
+      "Pyromancer": "spellcaster - fire",
+      "Cryomancer": "spellcaster - frost",
+      "Thundercaller": "spellcaster - lightning",
+      "Venomancer": "spellcaster - poison",
+      "Cultist": "spellcaster - spirit",
+      "Mage": "spellcaster - all elements",
+      "Cleric": "healer + spirit / lightning bolts",
+      "Reaver": "2H axe"
+    }
+  }
+}

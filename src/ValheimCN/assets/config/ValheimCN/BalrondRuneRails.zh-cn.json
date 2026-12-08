@@ -1,0 +1,1682 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondRuneRails",
+    "targetName": "BalrondRuneRails",
+    "targetVersion": "1.1.2",
+    "displayName": "Balrond RuneRails - 符文铁路",
+    "md5": "d4499439530ef4c7caa188f164a08b38",
+    "size": 18280448
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Train": "列车",
+      "Speed Rails": "加速轨",
+      "Coupling": "连接",
+      "Train Damage": "列车伤害",
+      "Cargo": "货物",
+      "Signals": "信号",
+      "Controls": "控制",
+      "Debug": "调试"
+    },
+    "config": {
+      "General::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If enabled, gameplay configuration is controlled by the server/host through ServerSync.",
+          "zh": "启用后，游戏玩法配置由服务器/主机通过 ServerSync 控制。"
+        }
+      },
+      "Train::TrainSpeedMultiplier": {
+        "name": "列车速度倍率",
+        "desc": {
+          "src": "Scales the powered cart's normal cruise/minimum speed. Temporary speed-rail boost limits remain separate.",
+          "zh": "调整动力矿车的常规巡航/最低速度。临时加速轨增益上限仍单独计算。"
+        }
+      },
+      "Train::MaximumTrainSpeed": {
+        "name": "最高列车速度",
+        "desc": {
+          "src": "Maximum normal train speed before temporary speed-rail boost headroom is applied.",
+          "zh": "应用临时加速轨增益余量前的最高常规列车速度。"
+        }
+      },
+      "Train::StraightRunAcceleration": {
+        "name": "直轨加速",
+        "desc": {
+          "src": "Enables the existing straight-track acceleration bonus. Disabling it leaves base movement intact.",
+          "zh": "启用现有的直轨加速加成。关闭后基础移动保持不变。"
+        }
+      },
+      "Train::SlopeSpeedEffects": {
+        "name": "坡道速度效果",
+        "desc": {
+          "src": "Enables uphill/downhill speed and momentum effects. Disabling it leaves base movement intact.",
+          "zh": "启用上坡与下坡的速度及动量效果。关闭后基础移动保持不变。"
+        }
+      },
+      "Speed Rails::SpeedRailMultiplier": {
+        "name": "加速轨倍率",
+        "desc": {
+          "src": "Speed multiplier applied while the powered cart is on a speed rail.",
+          "zh": "动力矿车位于加速轨上时应用的加速倍率。"
+        }
+      },
+      "Coupling::AutoCoupling": {
+        "name": "自动连接",
+        "desc": {
+          "src": "Enables automatic cart coupling after placement/manual repositioning. Manual coupling remains available when disabled.",
+          "zh": "放置或手动重新定位后启用自动矿车连接。关闭后仍可手动连接。"
+        }
+      },
+      "Coupling::AutoCoupleRadius": {
+        "name": "自动连接半径",
+        "desc": {
+          "src": "Maximum coupler distance used by automatic coupling.",
+          "zh": "自动连接所用的最大车钩距离。"
+        }
+      },
+      "Train Damage::EnableRunDamage": {
+        "name": "启用碾轧伤害",
+        "desc": {
+          "src": "Enables powered leading-cart collision damage while moving above the built-in threshold.",
+          "zh": "当移动速度高于内置阈值时，启用动力前导矿车的碰撞伤害。"
+        }
+      },
+      "Train Damage::RunDamageMultiplier": {
+        "name": "碾轧伤害倍率",
+        "desc": {
+          "src": "Global multiplier applied after the existing speed/cart-count run-damage curve.",
+          "zh": "在现有速度与矿车数量碾轧伤害曲线之后应用的全局倍率。"
+        }
+      },
+      "Train Damage::RunKnockbackMultiplier": {
+        "name": "碾轧击退倍率",
+        "desc": {
+          "src": "Global multiplier applied after the existing run-damage knockback curve.",
+          "zh": "在现有碾轧伤害击退曲线之后应用的全局倍率。"
+        }
+      },
+      "Cargo::MinimumCargoOperationStopTime": {
+        "name": "货物操作最短停车时间",
+        "desc": {
+          "src": "Minimum stop duration, in seconds, enforced for unload/container-transfer operations.",
+          "zh": "卸载与容器转移操作强制执行的最短停车时长（秒）。"
+        }
+      },
+      "Cargo::UnloaderSpeedMultiplier": {
+        "name": "卸载器速度倍率",
+        "desc": {
+          "src": "Scales item ejection cadence. Values above 1 are faster; values below 1 are slower.",
+          "zh": "调整物品弹出频率。数值大于 1 更快；小于 1 更慢。"
+        }
+      },
+      "Signals::SignalMaximumRange": {
+        "name": "信号最大范围",
+        "desc": {
+          "src": "Maximum configurable range for standard rail/cart signal emitters.",
+          "zh": "标准轨道与矿车信号发射器的最大可配置范围。"
+        }
+      },
+      "Signals::PresenceSignalMaximumRange": {
+        "name": "存在信号最大范围",
+        "desc": {
+          "src": "Maximum configurable range for presence signal emitters.",
+          "zh": "存在信号发射器的最大可配置范围。"
+        }
+      },
+      "Signals::DayNightSignalMaximumRange": {
+        "name": "昼夜信号最大范围",
+        "desc": {
+          "src": "Maximum configurable range for day/night signal emitters.",
+          "zh": "昼夜信号发射器的最大可配置范围。"
+        }
+      },
+      "Signals::MaximumSignalDuration": {
+        "name": "信号最大持续时长",
+        "desc": {
+          "src": "Maximum configurable signal delay/uphold/event duration in seconds.",
+          "zh": "信号延迟、维持与事件持续的最大可配置时长（秒）。"
+        }
+      },
+      "Controls::SwitchModifierKey": {
+        "name": "切换修饰键",
+        "desc": {
+          "src": "Client-only modifier used by powered-cart remote switch/bridge controls.",
+          "zh": "动力矿车远程开关与吊桥控制所用的仅客户端修正键。"
+        }
+      },
+      "Controls::CameraModifierKey": {
+        "name": "镜头修饰键",
+        "desc": {
+          "src": "Client-only modifier used to cycle the powered-cart driver camera.",
+          "zh": "用于循环切换动力矿车驾驶视角的仅客户端修正键。"
+        }
+      },
+      "Debug::EnableDebugLogging": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Client-only Rune Rails debug logging. Leave disabled for normal play.",
+          "zh": "仅客户端的 Rune Rails 调试日志。正常游玩请保持关闭。"
+        }
+      },
+      "Debug::EnableAudioRoutingDebugLogging": {
+        "name": "启用音频路由调试日志",
+        "desc": {
+          "src": "Client-only detailed AudioRoutingService logging. Leave disabled unless diagnosing audio routing.",
+          "zh": "仅客户端的 AudioRoutingService 详细日志。除非排查音频路由问题，否则保持关闭。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Gate Animation": {
+      "src": "Gate Animation",
+      "zh": "大门动画",
+      "seg": "names"
+    },
+    "Gears - One Side": {
+      "src": "Gears - One Side",
+      "zh": "齿轮 - 单侧",
+      "seg": "names"
+    },
+    "Animation Audio": {
+      "src": "Animation Audio",
+      "zh": "动画音效",
+      "seg": "names"
+    },
+    "Lift Gate": {
+      "src": "Lift Gate",
+      "zh": "升降闸门",
+      "seg": "names"
+    },
+    "Train Damage": {
+      "src": "Train Damage",
+      "zh": "列车伤害",
+      "seg": "names"
+    },
+    "Cargo Wagon Appearance": {
+      "src": "Cargo Wagon Appearance",
+      "zh": "货运车厢外观",
+      "seg": "names"
+    },
+    "Cart Crafting Station": {
+      "src": "Cart Crafting Station",
+      "zh": "推车制作台",
+      "seg": "names"
+    },
+    "Bridge Leaves": {
+      "src": "Bridge Leaves",
+      "zh": "桥板",
+      "seg": "names"
+    },
+    "Rotation Axis": {
+      "src": "Rotation Axis",
+      "zh": "旋转轴",
+      "seg": "names"
+    },
+    "Rail Snap": {
+      "src": "Rail Snap",
+      "zh": "轨道吸附",
+      "seg": "names"
+    },
+    "Connection Point": {
+      "src": "Connection Point",
+      "zh": "连接点",
+      "seg": "names"
+    },
+    "Visual State Objects": {
+      "src": "Visual State Objects",
+      "zh": "视觉状态对象",
+      "seg": "names"
+    },
+    "Halting Visual": {
+      "src": "Halting Visual",
+      "zh": "停靠视觉",
+      "seg": "names"
+    },
+    "Remote Switch": {
+      "src": "Remote Switch",
+      "zh": "远程开关",
+      "seg": "names"
+    },
+    "Driver View": {
+      "src": "Driver View",
+      "zh": "驾驶视角",
+      "seg": "names"
+    },
+    "Driver View Presets": {
+      "src": "Driver View Presets",
+      "zh": "驾驶视角预设",
+      "seg": "names"
+    },
+    "Signal Drawbridge Receiver": {
+      "src": "Signal Drawbridge Receiver",
+      "zh": "信号吊桥接收器",
+      "seg": "names"
+    },
+    "State Visuals": {
+      "src": "State Visuals",
+      "zh": "状态视觉",
+      "seg": "names"
+    },
+    "Trigger Roots": {
+      "src": "Trigger Roots",
+      "zh": "触发根节点",
+      "seg": "names"
+    },
+    "Presence Signal Emitter": {
+      "src": "Presence Signal Emitter",
+      "zh": "存在信号发射器",
+      "seg": "names"
+    },
+    "Container Transfer": {
+      "src": "Container Transfer",
+      "zh": "容器传输",
+      "seg": "names"
+    },
+    "Non Equipables": {
+      "src": "Non Equipables",
+      "zh": "不可装备物品",
+      "seg": "names"
+    },
+    "Misc / Trophies": {
+      "src": "Misc / Trophies",
+      "zh": "杂项 / 战利品",
+      "seg": "names"
+    },
+    "Unique Item": {
+      "src": "Unique Item",
+      "zh": "独特物品",
+      "seg": "names"
+    },
+    "Switch Rail": {
+      "src": "Switch Rail",
+      "zh": "道岔",
+      "seg": "names"
+    },
+    "Snap / Neighbors": {
+      "src": "Snap / Neighbors",
+      "zh": "吸附 / 相邻",
+      "seg": "names"
+    },
+    "Jump Arc": {
+      "src": "Jump Arc",
+      "zh": "跳跃弧线",
+      "seg": "names"
+    },
+    "Side A": {
+      "src": "Side A",
+      "zh": "A 面",
+      "seg": "names"
+    },
+    "Side B": {
+      "src": "Side B",
+      "zh": "B 面",
+      "seg": "names"
+    },
+    "Signal Switch Receiver": {
+      "src": "Signal Switch Receiver",
+      "zh": "信号开关接收器",
+      "seg": "names"
+    },
+    "Signal Visual": {
+      "src": "Signal Visual",
+      "zh": "信号视觉",
+      "seg": "names"
+    },
+    "Signal Door Receiver": {
+      "src": "Signal Door Receiver",
+      "zh": "信号门接收器",
+      "seg": "names"
+    },
+    "Cart Signal Emitter": {
+      "src": "Cart Signal Emitter",
+      "zh": "矿车信号发射器",
+      "seg": "names"
+    },
+    "Signal Light Receiver": {
+      "src": "Signal Light Receiver",
+      "zh": "信号灯接收器",
+      "seg": "names"
+    },
+    "Signal Audio Receiver": {
+      "src": "Signal Audio Receiver",
+      "zh": "信号音频接收器",
+      "seg": "names"
+    },
+    "Signal Receiver": {
+      "src": "Signal Receiver",
+      "zh": "信号接收器",
+      "seg": "names"
+    },
+    "Straight Run Acceleration": {
+      "src": "Straight Run Acceleration",
+      "zh": "直线运行加速",
+      "seg": "names"
+    },
+    "Slope Speed": {
+      "src": "Slope Speed",
+      "zh": "坡度速度",
+      "seg": "names"
+    },
+    "Slope Momentum": {
+      "src": "Slope Momentum",
+      "zh": "坡度动量",
+      "seg": "names"
+    },
+    "Obstacle Detection": {
+      "src": "Obstacle Detection",
+      "zh": "障碍检测",
+      "seg": "names"
+    },
+    "Stop Rail": {
+      "src": "Stop Rail",
+      "zh": "停车轨",
+      "seg": "names"
+    },
+    "Soft Stop Braking": {
+      "src": "Soft Stop Braking",
+      "zh": "柔停制动",
+      "seg": "names"
+    },
+    "Ignore Raycast": {
+      "src": "Ignore Raycast",
+      "zh": "忽略射线检测",
+      "seg": "names"
+    },
+    "Master Mixer": {
+      "src": "Master Mixer",
+      "zh": "主混音器",
+      "seg": "names"
+    },
+    "Open": {
+      "src": "Open",
+      "zh": "打开",
+      "homes": [
+        "method:BalrondLiftGate.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:BalrondLiftGate.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Back coupler": {
+      "src": "Back coupler",
+      "zh": "后车钩",
+      "homes": [
+        "method:BCSCartRoot.BuildCouplerHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Front coupler": {
+      "src": "Front coupler",
+      "zh": "前车钩",
+      "homes": [
+        "method:BCSCartRoot.BuildCouplerHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Raised / blocked": {
+      "src": "Raised / blocked",
+      "zh": "升起 / 阻挡",
+      "homes": [
+        "method:BCSRailSignalDrawbridgeReceiver.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Lowered / passable": {
+      "src": "Lowered / passable",
+      "zh": "降下 / 可通过",
+      "homes": [
+        "method:BCSRailSignalDrawbridgeReceiver.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "method:BCSRailPiece.GetStopTimerHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Duration:": {
+      "src": "Duration:",
+      "zh": "持续时间：",
+      "homes": [
+        "method:BCSSignalReceiverConfigurator.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:DatabaseAddMethods.IsObjectDBValid"
+      ],
+      "seg": "dialogs"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "If enabled, gameplay configuration is controlled by the server/host through ServerSync.": {
+      "src": "If enabled, gameplay configuration is controlled by the server/host through ServerSync.",
+      "zh": "启用后，游戏玩法配置由服务器/主机通过 ServerSync 控制。",
+      "seg": "tips"
+    },
+    "Train": {
+      "src": "Train",
+      "zh": "列车",
+      "seg": "tips"
+    },
+    "Scales the powered cart's normal cruise/minimum speed. Temporary speed-rail boost limits remain separate.": {
+      "src": "Scales the powered cart's normal cruise/minimum speed. Temporary speed-rail boost limits remain separate.",
+      "zh": "调整动力矿车的常规巡航/最低速度。临时加速轨增益上限仍单独计算。",
+      "seg": "tips"
+    },
+    "Maximum normal train speed before temporary speed-rail boost headroom is applied.": {
+      "src": "Maximum normal train speed before temporary speed-rail boost headroom is applied.",
+      "zh": "应用临时加速轨增益余量前的最高常规列车速度。",
+      "seg": "tips"
+    },
+    "Enables the existing straight-track acceleration bonus. Disabling it leaves base movement intact.": {
+      "src": "Enables the existing straight-track acceleration bonus. Disabling it leaves base movement intact.",
+      "zh": "启用现有的直轨加速加成。关闭后基础移动保持不变。",
+      "seg": "tips"
+    },
+    "Enables uphill/downhill speed and momentum effects. Disabling it leaves base movement intact.": {
+      "src": "Enables uphill/downhill speed and momentum effects. Disabling it leaves base movement intact.",
+      "zh": "启用上坡与下坡的速度及动量效果。关闭后基础移动保持不变。",
+      "seg": "tips"
+    },
+    "Speed Rails": {
+      "src": "Speed Rails",
+      "zh": "加速轨",
+      "seg": "tips"
+    },
+    "Speed multiplier applied while the powered cart is on a speed rail.": {
+      "src": "Speed multiplier applied while the powered cart is on a speed rail.",
+      "zh": "动力矿车位于加速轨上时应用的加速倍率。",
+      "seg": "tips"
+    },
+    "Coupling": {
+      "src": "Coupling",
+      "zh": "连接",
+      "seg": "tips"
+    },
+    "Enables automatic cart coupling after placement/manual repositioning. Manual coupling remains available when disabled.": {
+      "src": "Enables automatic cart coupling after placement/manual repositioning. Manual coupling remains available when disabled.",
+      "zh": "放置或手动重新定位后启用自动矿车连接。关闭后仍可手动连接。",
+      "seg": "tips"
+    },
+    "Maximum coupler distance used by automatic coupling.": {
+      "src": "Maximum coupler distance used by automatic coupling.",
+      "zh": "自动连接所用的最大车钩距离。",
+      "seg": "tips"
+    },
+    "Enables powered leading-cart collision damage while moving above the built-in threshold.": {
+      "src": "Enables powered leading-cart collision damage while moving above the built-in threshold.",
+      "zh": "当移动速度高于内置阈值时，启用动力前导矿车的碰撞伤害。",
+      "seg": "tips"
+    },
+    "Global multiplier applied after the existing speed/cart-count run-damage curve.": {
+      "src": "Global multiplier applied after the existing speed/cart-count run-damage curve.",
+      "zh": "在现有速度与矿车数量碾轧伤害曲线之后应用的全局倍率。",
+      "seg": "tips"
+    },
+    "Global multiplier applied after the existing run-damage knockback curve.": {
+      "src": "Global multiplier applied after the existing run-damage knockback curve.",
+      "zh": "在现有碾轧伤害击退曲线之后应用的全局倍率。",
+      "seg": "tips"
+    },
+    "Cargo": {
+      "src": "Cargo",
+      "zh": "货物",
+      "seg": "tips"
+    },
+    "Minimum stop duration, in seconds, enforced for unload/container-transfer operations.": {
+      "src": "Minimum stop duration, in seconds, enforced for unload/container-transfer operations.",
+      "zh": "卸载与容器转移操作强制执行的最短停车时长（秒）。",
+      "seg": "tips"
+    },
+    "Scales item ejection cadence. Values above 1 are faster; values below 1 are slower.": {
+      "src": "Scales item ejection cadence. Values above 1 are faster; values below 1 are slower.",
+      "zh": "调整物品弹出频率。数值大于 1 更快；小于 1 更慢。",
+      "seg": "tips"
+    },
+    "Signals": {
+      "src": "Signals",
+      "zh": "信号",
+      "seg": "tips"
+    },
+    "Maximum configurable range for standard rail/cart signal emitters.": {
+      "src": "Maximum configurable range for standard rail/cart signal emitters.",
+      "zh": "标准轨道与矿车信号发射器的最大可配置范围。",
+      "seg": "tips"
+    },
+    "Maximum configurable range for presence signal emitters.": {
+      "src": "Maximum configurable range for presence signal emitters.",
+      "zh": "存在信号发射器的最大可配置范围。",
+      "seg": "tips"
+    },
+    "Maximum configurable range for day/night signal emitters.": {
+      "src": "Maximum configurable range for day/night signal emitters.",
+      "zh": "昼夜信号发射器的最大可配置范围。",
+      "seg": "tips"
+    },
+    "Maximum configurable signal delay/uphold/event duration in seconds.": {
+      "src": "Maximum configurable signal delay/uphold/event duration in seconds.",
+      "zh": "信号延迟、维持与事件持续的最大可配置时长（秒）。",
+      "seg": "tips"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "控制",
+      "seg": "tips"
+    },
+    "Client-only modifier used by powered-cart remote switch/bridge controls.": {
+      "src": "Client-only modifier used by powered-cart remote switch/bridge controls.",
+      "zh": "动力矿车远程开关与吊桥控制所用的仅客户端修正键。",
+      "seg": "tips"
+    },
+    "Client-only modifier used to cycle the powered-cart driver camera.": {
+      "src": "Client-only modifier used to cycle the powered-cart driver camera.",
+      "zh": "用于循环切换动力矿车驾驶视角的仅客户端修正键。",
+      "seg": "tips"
+    },
+    "Client-only Rune Rails debug logging. Leave disabled for normal play.": {
+      "src": "Client-only Rune Rails debug logging. Leave disabled for normal play.",
+      "zh": "仅客户端的 Rune Rails 调试日志。正常游玩请保持关闭。",
+      "seg": "tips"
+    },
+    "Client-only detailed AudioRoutingService logging. Leave disabled unless diagnosing audio routing.": {
+      "src": "Client-only detailed AudioRoutingService logging. Leave disabled unless diagnosing audio routing.",
+      "zh": "仅客户端的 AudioRoutingService 详细日志。除非排查音频路由问题，否则保持关闭。",
+      "seg": "tips"
+    },
+    "Drawbridge": {
+      "src": "Drawbridge",
+      "zh": "吊桥",
+      "seg": "tips"
+    },
+    "Train is on bridge": {
+      "src": "Train is on bridge",
+      "zh": "列车位于吊桥上",
+      "seg": "tips"
+    },
+    "Bridge is moving": {
+      "src": "Bridge is moving",
+      "zh": "吊桥正在移动",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "seg": "tips"
+    },
+    "Particles/Standard Surface2": {
+      "src": "Particles/Standard Surface2",
+      "zh": "Particles/Standard Surface2",
+      "seg": "tips"
+    },
+    "Particles/Standard Unlit2": {
+      "src": "Particles/Standard Unlit2",
+      "zh": "Particles/Standard Unlit2",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Container transfer in progress": {
+      "src": "Container transfer in progress",
+      "zh": "容器转移进行中",
+      "seg": "tips"
+    },
+    "Cart Spacing": {
+      "src": "Cart Spacing",
+      "zh": "推车间距",
+      "seg": "tips"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "seg": "tips"
+    },
+    "Optional Child References": {
+      "src": "Optional Child References",
+      "zh": "可选子对象引用",
+      "seg": "tips"
+    },
+    "Connection Effect": {
+      "src": "Connection Effect",
+      "zh": "连接效果",
+      "seg": "tips"
+    },
+    "Movement Effects": {
+      "src": "Movement Effects",
+      "zh": "移动效果",
+      "seg": "tips"
+    },
+    "Jump Rider Effects": {
+      "src": "Jump Rider Effects",
+      "zh": "跳跃时骑乘者效果",
+      "seg": "tips"
+    },
+    "Animation": {
+      "src": "Animation",
+      "zh": "动画",
+      "seg": "tips"
+    },
+    "StartTrain after SetRunningForConnectedTrain": {
+      "src": "StartTrain after SetRunningForConnectedTrain",
+      "zh": "在 SetRunningForConnectedTrain 后启动列车",
+      "seg": "tips"
+    },
+    "StopTrain after SetRunningForConnectedTrain": {
+      "src": "StopTrain after SetRunningForConnectedTrain",
+      "zh": "在 SetRunningForConnectedTrain 后停止列车",
+      "seg": "tips"
+    },
+    "Cart network view invalid": {
+      "src": "Cart network view invalid",
+      "zh": "矿车网络视图无效",
+      "seg": "tips"
+    },
+    "RequestToggleTrain begin": {
+      "src": "RequestToggleTrain begin",
+      "zh": "RequestToggleTrain 开始",
+      "seg": "tips"
+    },
+    "This cart has no engine": {
+      "src": "This cart has no engine",
+      "zh": "该矿车没有引擎",
+      "seg": "tips"
+    },
+    "Cart has no id": {
+      "src": "Cart has no id",
+      "zh": "矿车没有 id",
+      "seg": "tips"
+    },
+    "Train stopped": {
+      "src": "Train stopped",
+      "zh": "列车已停止",
+      "seg": "tips"
+    },
+    "Engine must be at train end": {
+      "src": "Engine must be at train end",
+      "zh": "引擎必须位于列车末端",
+      "seg": "tips"
+    },
+    "Engine switched": {
+      "src": "Engine switched",
+      "zh": "引擎已切换",
+      "seg": "tips"
+    },
+    "Cart is not on rail": {
+      "src": "Cart is not on rail",
+      "zh": "矿车不在轨道上",
+      "seg": "tips"
+    },
+    "Train started": {
+      "src": "Train started",
+      "zh": "列车已启动",
+      "seg": "tips"
+    },
+    "ToggleTrainOwned begin": {
+      "src": "ToggleTrainOwned begin",
+      "zh": "ToggleTrainOwned 开始",
+      "seg": "tips"
+    },
+    "Stop train first": {
+      "src": "Stop train first",
+      "zh": "请先停止列车",
+      "seg": "tips"
+    },
+    "Cart unlink requested": {
+      "src": "Cart unlink requested",
+      "zh": "已请求解除矿车连接",
+      "seg": "tips"
+    },
+    "Link started": {
+      "src": "Link started",
+      "zh": "连接已开始",
+      "seg": "tips"
+    },
+    "Link canceled": {
+      "src": "Link canceled",
+      "zh": "连接已取消",
+      "seg": "tips"
+    },
+    "Link requested": {
+      "src": "Link requested",
+      "zh": "已请求连接",
+      "seg": "tips"
+    },
+    "Damage Object": {
+      "src": "Damage Object",
+      "zh": "伤害对象",
+      "seg": "tips"
+    },
+    "Damage Scaling": {
+      "src": "Damage Scaling",
+      "zh": "伤害成长",
+      "seg": "tips"
+    },
+    "Force Scaling": {
+      "src": "Force Scaling",
+      "zh": "力度成长",
+      "seg": "tips"
+    },
+    "Performance": {
+      "src": "Performance",
+      "zh": "性能",
+      "seg": "tips"
+    },
+    "Input": {
+      "src": "Input",
+      "zh": "输入",
+      "seg": "tips"
+    },
+    "Driver View Rotation Lock": {
+      "src": "Driver View Rotation Lock",
+      "zh": "驾驶视角旋转锁定",
+      "seg": "tips"
+    },
+    "No switch or bridge ahead": {
+      "src": "No switch or bridge ahead",
+      "zh": "前方无开关或吊桥",
+      "seg": "tips"
+    },
+    "Switch unavailable": {
+      "src": "Switch unavailable",
+      "zh": "开关不可用",
+      "seg": "tips"
+    },
+    "Switch manual override": {
+      "src": "Switch manual override",
+      "zh": "开关手动接管",
+      "seg": "tips"
+    },
+    "Bridge unavailable": {
+      "src": "Bridge unavailable",
+      "zh": "吊桥不可用",
+      "seg": "tips"
+    },
+    "Bridge toggled": {
+      "src": "Bridge toggled",
+      "zh": "吊桥已切换",
+      "seg": "tips"
+    },
+    "Sit in cart to use controls": {
+      "src": "Sit in cart to use controls",
+      "zh": "坐入矿车以使用控制",
+      "seg": "tips"
+    },
+    "Switch control unavailable from passenger cart": {
+      "src": "Switch control unavailable from passenger cart",
+      "zh": "无法从载人矿车进行开关控制",
+      "seg": "tips"
+    },
+    "Duration": {
+      "src": "Duration",
+      "zh": "持续",
+      "seg": "tips"
+    },
+    "Visuals": {
+      "src": "Visuals",
+      "zh": "视觉",
+      "seg": "tips"
+    },
+    "Text input unavailable": {
+      "src": "Text input unavailable",
+      "zh": "文本输入不可用",
+      "seg": "tips"
+    },
+    "Signal name": {
+      "src": "Signal name",
+      "zh": "信号名称",
+      "seg": "tips"
+    },
+    "Speed Mode": {
+      "src": "Speed Mode",
+      "zh": "速度模式",
+      "seg": "tips"
+    },
+    "Signal Speed Rail Receiver": {
+      "src": "Signal Speed Rail Receiver",
+      "zh": "信号加速轨接收器",
+      "seg": "tips"
+    },
+    "Range Visual": {
+      "src": "Range Visual",
+      "zh": "范围视觉",
+      "seg": "tips"
+    },
+    "Day/Night Signal Emitter": {
+      "src": "Day/Night Signal Emitter",
+      "zh": "昼夜信号发射器",
+      "seg": "tips"
+    },
+    "Enter": {
+      "src": "Enter",
+      "zh": "进入",
+      "seg": "tips"
+    },
+    "Exit": {
+      "src": "Exit",
+      "zh": "出口",
+      "seg": "tips"
+    },
+    "Disabled": {
+      "src": "Disabled",
+      "zh": "禁用",
+      "seg": "tips"
+    },
+    "Everything": {
+      "src": "Everything",
+      "zh": "全部",
+      "seg": "tips"
+    },
+    "Materials": {
+      "src": "Materials",
+      "zh": "材料",
+      "seg": "tips"
+    },
+    "Ammo": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "seg": "tips"
+    },
+    "Weapons": {
+      "src": "Weapons",
+      "zh": "武器",
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "seg": "tips"
+    },
+    "Speed Rail": {
+      "src": "Speed Rail",
+      "zh": "速度轨道",
+      "seg": "tips"
+    },
+    "Spawn - Cart Prefabs": {
+      "src": "Spawn - Cart Prefabs",
+      "zh": "生成 - 推车预制体",
+      "seg": "tips"
+    },
+    "Spawn - Item Prefabs": {
+      "src": "Spawn - Item Prefabs",
+      "zh": "生成 - 物品预制体",
+      "seg": "tips"
+    },
+    "Auto Refresh": {
+      "src": "Auto Refresh",
+      "zh": "自动刷新",
+      "seg": "tips"
+    },
+    "Stop timer seconds": {
+      "src": "Stop timer seconds",
+      "zh": "停止计时（秒）",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Container transfer locked": {
+      "src": "Container transfer locked",
+      "zh": "容器转移已锁定",
+      "seg": "tips"
+    },
+    "More than one cart is on this rail": {
+      "src": "More than one cart is on this rail",
+      "zh": "这条轨道上有多辆矿车",
+      "seg": "tips"
+    },
+    "No cart on this rail": {
+      "src": "No cart on this rail",
+      "zh": "这条轨道上没有矿车",
+      "seg": "tips"
+    },
+    "Cart aligned": {
+      "src": "Cart aligned",
+      "zh": "矿车已对齐",
+      "seg": "tips"
+    },
+    "Unique filter:": {
+      "src": "Unique filter:",
+      "zh": "独占过滤：",
+      "seg": "tips"
+    },
+    "Both": {
+      "src": "Both",
+      "zh": "两者",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Rail occupied": {
+      "src": "Rail occupied",
+      "zh": "轨道被占用",
+      "seg": "tips"
+    },
+    "You can't use that item on Rail": {
+      "src": "You can't use that item on Rail",
+      "zh": "你无法在轨道上使用该物品",
+      "seg": "tips"
+    },
+    "Signal Stop Rail Receiver": {
+      "src": "Signal Stop Rail Receiver",
+      "zh": "信号停车轨接收器",
+      "seg": "tips"
+    },
+    "Branch": {
+      "src": "Branch",
+      "zh": "树枝",
+      "seg": "tips"
+    },
+    "Signal Switch Rail Receiver": {
+      "src": "Signal Switch Rail Receiver",
+      "zh": "信号开关轨接收器",
+      "seg": "tips"
+    },
+    "Spawn Point": {
+      "src": "Spawn Point",
+      "zh": "生成点",
+      "seg": "tips"
+    },
+    "Spawn Randomization": {
+      "src": "Spawn Randomization",
+      "zh": "生成随机化",
+      "seg": "tips"
+    },
+    "Signal Lift Gate Receiver": {
+      "src": "Signal Lift Gate Receiver",
+      "zh": "信号升降闸门接收器",
+      "seg": "tips"
+    },
+    "Preview": {
+      "src": "Preview",
+      "zh": "预览",
+      "seg": "tips"
+    },
+    "Speed": {
+      "src": "Speed",
+      "zh": "速度",
+      "seg": "tips"
+    },
+    "Speed Rail Impulse": {
+      "src": "Speed Rail Impulse",
+      "zh": "速度轨冲量",
+      "seg": "tips"
+    },
+    "signal stop rail active": {
+      "src": "signal stop rail active",
+      "zh": "停车轨已激活",
+      "seg": "tips"
+    },
+    "drawbridge blocked": {
+      "src": "drawbridge blocked",
+      "zh": "吊桥被阻挡",
+      "seg": "tips"
+    },
+    "obstacle ahead": {
+      "src": "obstacle ahead",
+      "zh": "前方障碍物",
+      "seg": "tips"
+    },
+    "foreign cart ahead": {
+      "src": "foreign cart ahead",
+      "zh": "前方有外来矿车",
+      "seg": "tips"
+    },
+    "entered signal stop rail": {
+      "src": "entered signal stop rail",
+      "zh": "已进入信号停车轨",
+      "seg": "tips"
+    },
+    "entered stop rail": {
+      "src": "entered stop rail",
+      "zh": "已进入停车轨",
+      "seg": "tips"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "水",
+      "seg": "tips"
+    },
+    "UI": {
+      "src": "UI",
+      "zh": "界面",
+      "seg": "tips"
+    },
+    "effect": {
+      "src": "effect",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "tips"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "sfx_/vfx_/fx_ GameObject name": {
+      "src": "sfx_/vfx_/fx_ GameObject name",
+      "zh": "sfx_/vfx_/fx_ 游戏对象名称",
+      "seg": "tips"
+    },
+    "ZSFX context": {
+      "src": "ZSFX context",
+      "zh": "ZSFX 上下文",
+      "seg": "tips"
+    },
+    "default SFX fallback": {
+      "src": "default SFX fallback",
+      "zh": "默认音效回退",
+      "seg": "tips"
+    },
+    "matching runtime mixer-group name": {
+      "src": "matching runtime mixer-group name",
+      "zh": "匹配的运行时混音组名称",
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "主控",
+      "seg": "tips"
+    },
+    "Music": {
+      "src": "Music",
+      "zh": "音乐",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Cargo variant:": {
+      "src": "Cargo variant:",
+      "zh": "货运变体："
+    },
+    "No engine": {
+      "src": "No engine",
+      "zh": "无引擎"
+    },
+    "Engine unavailable": {
+      "src": "Engine unavailable",
+      "zh": "引擎不可用"
+    },
+    "Cart must be at train end": {
+      "src": "Cart must be at train end",
+      "zh": "矿车必须位于列车末端"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Stop train": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Stop train",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 停止列车"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Start train": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Start train",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 启动列车"
+    },
+    "<color=orange>Stored cargo inside</color>": {
+      "src": "<color=orange>Stored cargo inside</color>",
+      "zh": "<color=orange>内部存放的货物</color>"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Unlink cart": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Unlink cart",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 解除矿车连接"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Link cart": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Link cart",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 连接矿车"
+    },
+    "<color=grey>Switch control unavailable: passenger cart</color>": {
+      "src": "<color=grey>Switch control unavailable: passenger cart</color>",
+      "zh": "<color=grey>开关控制不可用：载人矿车</color>"
+    },
+    "Speed rail:": {
+      "src": "Speed rail:",
+      "zh": "加速轨道："
+    },
+    "Signal mode:": {
+      "src": "Signal mode:",
+      "zh": "信号模式："
+    },
+    "Rail Container Transfer": {
+      "src": "Rail Container Transfer",
+      "zh": "轨道容器传输"
+    },
+    "<color=orange>Transfer in progress</color>": {
+      "src": "<color=orange>Transfer in progress</color>",
+      "zh": "<color=orange>转移进行中</color>"
+    },
+    "<color=orange>Container is in use</color>": {
+      "src": "<color=orange>Container is in use</color>",
+      "zh": "<color=orange>容器使用中</color>"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Toggle switch path": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Toggle switch path",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 切换开关路径"
+    },
+    "[<color=orange><b>Shift+$KEY_Use</b></color>] Filter:": {
+      "src": "[<color=orange><b>Shift+$KEY_Use</b></color>] Filter:",
+      "zh": "[<color=orange><b>Shift+$KEY_Use</b></color>] 过滤："
+    },
+    "[<color=orange><b>Alt+$KEY_Use</b></color>] Stop:": {
+      "src": "[<color=orange><b>Alt+$KEY_Use</b></color>] Stop:",
+      "zh": "[<color=orange><b>Alt+$KEY_Use</b></color>] 停靠："
+    },
+    "[<color=orange><b>Ctrl+$KEY_Use</b></color>] Duration:": {
+      "src": "[<color=orange><b>Ctrl+$KEY_Use</b></color>] Duration:",
+      "zh": "[<color=orange><b>Ctrl+$KEY_Use</b></color>] 时长："
+    },
+    "[<color=orange><b>Use Item</b></color>] Unique Item Filter": {
+      "src": "[<color=orange><b>Use Item</b></color>] Unique Item Filter",
+      "zh": "[<color=orange><b>Use Item</b></color>] 独特物品筛选器"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Mode:": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Mode:",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 模式："
+    },
+    "<color=orange>Locked / transfer in progress</color>": {
+      "src": "<color=orange>Locked / transfer in progress</color>",
+      "zh": "<color=orange>已锁定 / 转移进行中</color>"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Align cart": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Align cart",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 对齐矿车"
+    },
+    "[<color=orange><b>Shift+$KEY_Use</b></color>] Flip direction": {
+      "src": "[<color=orange><b>Shift+$KEY_Use</b></color>] Flip direction",
+      "zh": "[<color=orange><b>Shift+$KEY_Use</b></color>] 翻转方向"
+    },
+    "[<color=blue><b>Alt+$KEY_Use</b></color>] Stop mode": {
+      "src": "[<color=blue><b>Alt+$KEY_Use</b></color>] Stop mode",
+      "zh": "[<color=blue><b>Alt+$KEY_Use</b></color>] 停止模式"
+    },
+    "[<color=orange><b>1-8</b></color>] Spawn Cart": {
+      "src": "[<color=orange><b>1-8</b></color>] Spawn Cart",
+      "zh": "[<color=orange><b>1-8</b></color>] 生成矿车"
+    },
+    "Unload filter:": {
+      "src": "Unload filter:",
+      "zh": "卸载过滤："
+    },
+    "Transfer filter:": {
+      "src": "Transfer filter:",
+      "zh": "转运过滤："
+    },
+    "Transfer mode:": {
+      "src": "Transfer mode:",
+      "zh": "转运模式："
+    },
+    "Event stop:": {
+      "src": "Event stop:",
+      "zh": "事件停靠："
+    },
+    "Default stop:": {
+      "src": "Default stop:",
+      "zh": "默认停靠："
+    },
+    "Default switch:": {
+      "src": "Default switch:",
+      "zh": "默认道岔："
+    },
+    "/ Receivers:": {
+      "src": "/ Receivers:",
+      "zh": "/ 接收器："
+    },
+    "s\n[<color=yellow><b>$KEY_Use</b></color>] Set signal name\n[<color=orange><b>Shift+$KEY_Use</b></color>] Toggle default state\n[<color=blue><b>Alt+$KEY_Use</b></color>] Toggle event state\n[<color=orange><b>+ / -</b></color>] Duration": {
+      "src": "s\n[<color=yellow><b>$KEY_Use</b></color>] Set signal name\n[<color=orange><b>Shift+$KEY_Use</b></color>] Toggle default state\n[<color=blue><b>Alt+$KEY_Use</b></color>] Toggle event state\n[<color=orange><b>+ / -</b></color>] Duration",
+      "zh": "s\n[<color=yellow><b>$KEY_Use</b></color>] 设置信号名\n[<color=orange><b>Shift+$KEY_Use</b></color>] 切换默认状态\n[<color=blue><b>Alt+$KEY_Use</b></color>] 切换事件状态\n[<color=orange><b>+ / -</b></color>] 持续时间"
+    },
+    "Default state:": {
+      "src": "Default state:",
+      "zh": "默认状态："
+    },
+    "Event state:": {
+      "src": "Event state:",
+      "zh": "事件状态："
+    },
+    "old mixer-group name:": {
+      "src": "old mixer-group name:",
+      "zh": "旧混音组名："
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "JsonData 未初始化",
+      "from": "legacy"
+    },
+    "Missing cart": {
+      "src": "Missing cart",
+      "zh": "缺少矿车",
+      "from": "legacy"
+    },
+    "Drawbridge missing": {
+      "src": "Drawbridge missing",
+      "zh": "缺少吊桥",
+      "from": "legacy"
+    },
+    "Switch: Branch": {
+      "src": "Switch: Branch",
+      "zh": "道岔：岔道",
+      "from": "legacy"
+    },
+    "Switch: Straight": {
+      "src": "Switch: Straight",
+      "zh": "道岔：直行",
+      "from": "legacy"
+    },
+    "AudioMan was available, but no usable runtime mixer group could be resolved.": {
+      "src": "AudioMan was available, but no usable runtime mixer group could be resolved.",
+      "zh": "AudioMan 可用，但未能解析出可用的运行时混音器组。",
+      "from": "legacy"
+    },
+    "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.": {
+      "src": "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.",
+      "zh": "未找到运行时 SFX 混音器组。回退到 AudioMan 主输出组。",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    },
+    "Direction: Back": {
+      "src": "Direction: Back",
+      "zh": "方向：后",
+      "from": "legacy"
+    },
+    "Direction: Front": {
+      "src": "Direction: Front",
+      "zh": "方向：前",
+      "from": "legacy"
+    },
+    "+$KEY_Use</b></color>] Toggle switch/bridge ahead": {
+      "src": "+$KEY_Use</b></color>] Toggle switch/bridge ahead",
+      "zh": "+$KEY_Use</b></color>] 前方切换开关 / 桥",
+      "from": "legacy"
+    },
+    "Path: Branch": {
+      "src": "Path: Branch",
+      "zh": "轨道：岔道",
+      "from": "legacy"
+    },
+    "Path: Straight": {
+      "src": "Path: Straight",
+      "zh": "轨道：直行",
+      "from": "legacy"
+    },
+    "Smelter": {
+      "src": "Smelter",
+      "zh": "冶炼炉",
+      "from": "legacy"
+    },
+    "door": {
+      "src": "door",
+      "zh": "门",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_panel_cmd_cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯"
+    },
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_panel_cmd_cart": {
+      "src": "Cart",
+      "zh": "推车"
+    },
+    "mp_hb_a_perf_title": {
+      "src": "Performance",
+      "zh": "性能"
+    },
+    "label_exit": {
+      "src": "Exit",
+      "zh": "离开"
+    },
+    "mp_choice_both": {
+      "src": "Both",
+      "zh": "两者"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "label_open": {
+      "src": "Open",
+      "zh": "打开"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "mp_admin_cat_all": {
+      "src": "Everything",
+      "zh": "全部"
+    },
+    "vnpc_ocat_materials": {
+      "src": "Materials",
+      "zh": "材料"
+    },
+    "vnpc_ocat_ammo": {
+      "src": "Ammo",
+      "zh": "弹药"
+    },
+    "vnpc_ocat_weapons": {
+      "src": "Weapons",
+      "zh": "武器"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Cargo variant: {0}",
+      "replacement": "货舱变体：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSCargoCartAppearanceSelector.Interact"
+      ]
+    },
+    {
+      "template": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] Start train{1}\n<color=orange>Stored cargo inside</color>",
+      "replacement": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] 启动列车{1}\n<color=orange>内部存有货物</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSCartRoot.OnHoverEngineSwitch"
+      ]
+    },
+    {
+      "template": "Camera: {0}",
+      "replacement": "摄像机：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSPowerCartControls.ToggleCameraMode"
+      ]
+    },
+    {
+      "template": "Speed rail: {0}",
+      "replacement": "加速轨道：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailSignalSpeedReciver.Interact"
+      ]
+    },
+    {
+      "template": "Signal mode: {0}",
+      "replacement": "信号模式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSDayNightSignalEmitter.Interact"
+      ]
+    },
+    {
+      "template": "Receivers: {0}",
+      "replacement": "接收器：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSDayNightSignalEmitter.Interact"
+      ]
+    },
+    {
+      "template": "Target: {0}",
+      "replacement": "目标：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSPresenceSignalEmitter.Interact"
+      ]
+    },
+    {
+      "template": "Event: {0}",
+      "replacement": "事件：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSPresenceSignalEmitter.Interact"
+      ]
+    },
+    {
+      "template": "Shape: {0}",
+      "replacement": "形状：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSPresenceSignalEmitter.Interact"
+      ]
+    },
+    {
+      "template": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] {1}\n[<color=orange><b>Shift+$KEY_Use</b></color>] Filter: {2}\n[<color=orange><b>Alt+$KEY_Use</b></color>] Stop: {3}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] Duration: {4}\n[<color=orange><b>Use Item</b></color>] Unique Item Filter",
+      "replacement": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] {1}\n[<color=orange><b>Shift+$KEY_Use</b></color>] 筛选：{2}\n[<color=orange><b>Alt+$KEY_Use</b></color>] 停止：{3}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] 持续：{4}\n[<color=orange><b>Use Item</b></color>] 唯一物品筛选",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailPiece.GetHoverText"
+      ]
+    },
+    {
+      "template": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] {1}\n[<color=orange><b>Shift+$KEY_Use</b></color>] Filter: {2}\n[<color=orange><b>Alt+$KEY_Use</b></color>] Stop: {3}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] Duration: {4}\n[<color=orange><b>Use Item</b></color>] Unique Item Filter\n[<color=yellow><b>$KEY_Use</b></color>] Mode: {5}\n[<color=orange><b>Shift+$KEY_Use</b></color>] Filter: {6}\n[<color=orange><b>Alt+$KEY_Use</b></color>] Stop: {7}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] Duration: {8}\n[<color=orange><b>Use Item</b></color>] Unique Item Filter\n<color=orange>Locked / transfer in progress</color>",
+      "replacement": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] {1}\n[<color=orange><b>Shift+$KEY_Use</b></color>] 筛选：{2}\n[<color=orange><b>Alt+$KEY_Use</b></color>] 停止：{3}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] 持续：{4}\n[<color=orange><b>Use Item</b></color>] 唯一物品筛选\n[<color=yellow><b>$KEY_Use</b></color>] 模式：{5}\n[<color=orange><b>Shift+$KEY_Use</b></color>] 筛选：{6}\n[<color=orange><b>Alt+$KEY_Use</b></color>] 停止：{7}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] 持续：{8}\n[<color=orange><b>Use Item</b></color>] 唯一物品筛选\n<color=orange>已锁定 / 传输进行中</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailPiece.GetHoverText"
+      ]
+    },
+    {
+      "template": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] {1}\n[<color=orange><b>Shift+$KEY_Use</b></color>] Filter: {2}\n[<color=orange><b>Alt+$KEY_Use</b></color>] Stop: {3}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] Duration: {4}\n[<color=orange><b>Use Item</b></color>] Unique Item Filter\n[<color=yellow><b>$KEY_Use</b></color>] Mode: {5}\n[<color=orange><b>Shift+$KEY_Use</b></color>] Filter: {6}\n[<color=orange><b>Alt+$KEY_Use</b></color>] Stop: {7}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] Duration: {8}\n[<color=orange><b>Use Item</b></color>] Unique Item Filter\n<color=orange>Locked / transfer in progress</color>\n[<color=yellow><b>$KEY_Use</b></color>] Align cart\n[<color=orange><b>Shift+$KEY_Use</b></color>] Flip direction\n[<color=blue><b>Alt+$KEY_Use</b></color>] Stop mode\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] Set Timer ({9})\nStop: {10}\n[<color=orange><b>1-8</b></color>] Spawn Cart",
+      "replacement": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] {1}\n[<color=orange><b>Shift+$KEY_Use</b></color>] 筛选：{2}\n[<color=orange><b>Alt+$KEY_Use</b></color>] 停止：{3}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] 持续：{4}\n[<color=orange><b>Use Item</b></color>] 唯一物品筛选\n[<color=yellow><b>$KEY_Use</b></color>] 模式：{5}\n[<color=orange><b>Shift+$KEY_Use</b></color>] 筛选：{6}\n[<color=orange><b>Alt+$KEY_Use</b></color>] 停止：{7}\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] 持续：{8}\n[<color=orange><b>Use Item</b></color>] 唯一物品筛选\n<color=orange>已锁定 / 传输进行中</color>\n[<color=yellow><b>$KEY_Use</b></color>] 对齐矿车\n[<color=orange><b>Shift+$KEY_Use</b></color>] 翻转方向\n[<color=blue><b>Alt+$KEY_Use</b></color>] 停止模式\n[<color=orange><b>Ctrl+$KEY_Use</b></color>] 设置计时器（{9}）\n停止：{10}\n[<color=orange><b>1-8</b></color>] 生成矿车",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailPiece.GetHoverText"
+      ]
+    },
+    {
+      "template": "Stop: {0}",
+      "replacement": "停止：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailPiece.Interact"
+      ]
+    },
+    {
+      "template": "Unload filter: {0}",
+      "replacement": "卸货过滤器：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailPiece.Interact"
+      ]
+    },
+    {
+      "template": "Transfer filter: {0}",
+      "replacement": "传输过滤器：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailPiece.Interact"
+      ]
+    },
+    {
+      "template": "Transfer mode: {0}",
+      "replacement": "传输模式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailPiece.Interact"
+      ]
+    },
+    {
+      "template": "Event stop: {0}",
+      "replacement": "事件停靠点：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailSignalStopReceiver.Interact"
+      ]
+    },
+    {
+      "template": "Default stop: {0}",
+      "replacement": "默认停靠点：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailSignalStopReceiver.Interact"
+      ]
+    },
+    {
+      "template": "Default switch: {0}",
+      "replacement": "默认道岔：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSRailSignalSwitchReceiver.Interact"
+      ]
+    },
+    {
+      "template": "Event state: {0}",
+      "replacement": "事件状态：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSSignalStateReceiver.Interact"
+      ]
+    },
+    {
+      "template": "Default state: {0}",
+      "replacement": "默认状态：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondCargoSystems.BCSSignalStateReceiver.Interact"
+      ]
+    },
+    {
+      "template": "old mixer-group name: {0}",
+      "replacement": "旧混音器组名：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

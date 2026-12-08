@@ -1,0 +1,894 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "blacks7ar.SeedBed",
+    "targetName": "SeedBed",
+    "targetVersion": "1.2.9",
+    "displayName": "SeedBed - 播种床",
+    "md5": "b963d0f4dff2b4321aa5f8e5f18aedde",
+    "size": 1576448
+  },
+  "objects": {
+    "config_section": {
+      "1- ServerSync": "1- 服务器同步",
+      "2- General": "2- 通用"
+    },
+    "config": {
+      "1- ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If On, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "若开启，配置将被锁定，仅服务器管理员可更改。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2- General::Germination Duration": {
+        "name": "发芽时长",
+        "desc": {
+          "src": "How many seconds would it take to finished germination. [Synced with Server]",
+          "zh": "完成发芽需要多少秒。 [与服务器同步]"
+        }
+      },
+      "2- General::Harvest Delay": {
+        "name": "收获延迟",
+        "desc": {
+          "src": "Delay in seconds before the produced items spawns. [Synced with Server]",
+          "zh": "产出物品生成前的延迟秒数。 [与服务器同步]"
+        }
+      },
+      "育苗床::Build Table Category": {
+        "name": "建造台分类",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "建筑工作台",
+        "value:BuildingStonecutter": "建筑石头切割机",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "育苗床::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value": {
+          "src": "CollectorSeries",
+          "zh": ""
+        }
+      },
+      "育苗床::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "光",
+        "value:Decor": "装饰",
+        "value:Storage": "存储",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节性"
+      },
+      "育苗床::Tools": {
+        "name": "工具",
+        "value": {
+          "src": "Hammer",
+          "zh": ""
+        }
+      },
+      "育苗床::Crafting Station": {
+        "name": "制作台",
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:MageTable": "法师台",
+        "value:BlackForge": "黑金属锻造炉",
+        "value:FoodPreparationTable": "食物准备台",
+        "value:MeadKetill": "蜜酒锅",
+        "value:Custom": "自定义"
+      },
+      "育苗床::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "育苗床::Crafting Costs": {
+        "name": "制作材料",
+        "value": {
+          "src": "YmirRemains:5:True,BronzeNails:8:True,Wood:18:True",
+          "zh": ""
+        }
+      },
+      "苗床::Tools": {
+        "name": "工具",
+        "value": {
+          "src": "Hammer",
+          "zh": ""
+        }
+      },
+      "苗床::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "储物",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "Seed Bed::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value:CollectorSeries": "收藏家系列"
+      },
+      "苗床::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value": {
+          "src": "CollectorSeries",
+          "zh": ""
+        }
+      },
+      "Seed Bed::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "苗床::Build Table Category": {
+        "name": "建造分类",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "苗床::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "苗床::Crafting Station": {
+        "name": "制作台",
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "苗床::Crafting Costs": {
+        "name": "建造消耗",
+        "value": {
+          "src": "YmirRemains:5:True,BronzeNails:8:True,Wood:18:True",
+          "zh": ""
+        }
+      },
+      "Seed Bed::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "desc": {
+          "src": "Tags [bsb_seedbed] is listed under in the build menu.",
+          "zh": "建造菜单中 [bsb_seedbed] 所属的标签。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "储物",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "Seed Bed::Tools": {
+        "name": "工具",
+        "desc": {
+          "src": "Comma separated list of tools where [bsb_seedbed] is available.",
+          "zh": "以逗号分隔的工具列表，[bsb_seedbed] 在这些工具下可用。"
+        },
+        "value:Hammer": "工具锤"
+      },
+      "Seed Bed::Crafting Costs": {
+        "name": "建造消耗",
+        "desc": {
+          "src": "Item costs to craft [bsb_seedbed]",
+          "zh": "制作 [bsb_seedbed] 所需的物品。"
+        },
+        "value:YmirRemains:5:True,BronzeNails:8:True,Wood:18:True": ""
+      },
+      "Seed Bed::Build Table Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Build Category where [bsb_seedbed] is available.",
+          "zh": "[bsb_seedbed] 可用的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "Seed Bed::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where [bsb_seedbed] is available.",
+          "zh": "[bsb_seedbed] 可用的制作台。"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Harvest Delay": {
+      "src": "Harvest Delay",
+      "zh": "收获延迟",
+      "seg": "names"
+    },
+    "Seed Bed": {
+      "src": "Seed Bed",
+      "zh": "苗床",
+      "seg": "names"
+    },
+    "Extends Station": {
+      "src": "Extends Station",
+      "zh": "扩展制作站",
+      "seg": "names"
+    },
+    "Max Station Distance": {
+      "src": "Max Station Distance",
+      "zh": "制作站最大距离",
+      "seg": "names"
+    },
+    "Exp amount given to Farming skill when harvesting from seedbed.": {
+      "src": "Exp amount given to Farming skill when harvesting from seedbed.",
+      "zh": "从苗床收获时给予耕作技能的经验值。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Exp amount given to Herbalist skill when harvesting herbal plants from the seedbed.": {
+      "src": "Exp amount given to Herbalist skill when harvesting herbal plants from the seedbed.",
+      "zh": "从苗床收获草药植物时给予草药技能的经验值。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "1- ServerSync": {
+      "src": "1- ServerSync",
+      "zh": "1- 服务器同步",
+      "seg": "tips"
+    },
+    "2- General": {
+      "src": "2- General",
+      "zh": "2- 通用",
+      "seg": "tips"
+    },
+    "Germination Duration": {
+      "src": "Germination Duration",
+      "zh": "发芽时长",
+      "seg": "tips"
+    },
+    "3- Farming": {
+      "src": "3- Farming",
+      "zh": "3- 耕作",
+      "seg": "tips"
+    },
+    "Exp Amount": {
+      "src": "Exp Amount",
+      "zh": "经验值",
+      "seg": "tips"
+    },
+    "4- Herbalist": {
+      "src": "4- Herbalist",
+      "zh": "4- 草药",
+      "seg": "tips"
+    },
+    "Barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "seg": "tips"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "seg": "tips"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "seg": "tips"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "seg": "tips"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "seg": "tips"
+    },
+    "Item Conversions": {
+      "src": "Item Conversions",
+      "zh": "物品转化",
+      "seg": "tips"
+    },
+    "Farming": {
+      "src": "Farming",
+      "zh": "耕作",
+      "seg": "tips"
+    },
+    "Herbalist": {
+      "src": "Herbalist",
+      "zh": "草药师",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Disables generation of the configs for your pieces. This is global, this turns it off for all pieces in your mod.": {
+      "src": "Disables generation of the configs for your pieces. This is global, this turns it off for all pieces in your mod.",
+      "zh": "禁用为你的建造件生成配置。此项为全局设置，会关闭你模组中所有建造件的配置生成。",
+      "seg": "tips"
+    },
+    "Specifies the resources needed to craft the piece.\nUse .Add to add resources with their internal ID and an amount.\nUse one .Add for each resource type the building piece should need.": {
+      "src": "Specifies the resources needed to craft the piece.\nUse .Add to add resources with their internal ID and an amount.\nUse one .Add for each resource type the building piece should need.",
+      "zh": "指定制作该建造件所需的资源。\n用 .Add 按内部 ID 和数量添加资源。\n建造件所需的每种资源各用一个 .Add。",
+      "seg": "tips"
+    },
+    "Sets the category for the building piece.": {
+      "src": "Sets the category for the building piece.",
+      "zh": "设置该建造件的分类。",
+      "seg": "tips"
+    },
+    "Sets which tags the piece is listed under in the build menu.\nLeave it empty and one gets picked from the category.": {
+      "src": "Sets which tags the piece is listed under in the build menu.\nLeave it empty and one gets picked from the category.",
+      "zh": "设置该建造件在建造菜单中归入哪些标签。\n留空则会从分类中自动挑选一个。",
+      "seg": "tips"
+    },
+    "Specifies the tool needed to build your piece.\nUse .Add to add a tool.": {
+      "src": "Specifies the tool needed to build your piece.\nUse .Add to add a tool.",
+      "zh": "指定建造你的建造件所需的工具。\n用 .Add 添加一个工具。",
+      "seg": "tips"
+    },
+    "Specifies the crafting station needed to build your piece.\nUse .Add to add a crafting station, using the CraftingTable enum and a minimum level for the crafting station.": {
+      "src": "Specifies the crafting station needed to build your piece.\nUse .Add to add a crafting station, using the CraftingTable enum and a minimum level for the crafting station.",
+      "zh": "指定建造你的建造件所需的制作站。\n用 .Add 添加一个制作站，使用 CraftingTable 枚举并为该制作站指定最低等级。",
+      "seg": "tips"
+    },
+    "Makes this piece a station extension": {
+      "src": "Makes this piece a station extension",
+      "zh": "将该建造件设为制作台扩展件",
+      "seg": "tips"
+    },
+    "Change the extended/special properties of your build piece.": {
+      "src": "Change the extended/special properties of your build piece.",
+      "zh": "修改建造件的扩展/特殊属性。",
+      "seg": "tips"
+    },
+    "Specifies a config entry which toggles whether a recipe is active.": {
+      "src": "Specifies a config entry which toggles whether a recipe is active.",
+      "zh": "指定一个配置项，用于切换某配方是否启用。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "[=\\n\\t\\\\\"\\'\\[\\]]*": {
+      "src": "[=\\n\\t\\\\\"\\'\\[\\]]*",
+      "zh": "[=\\n\\t\\\\\"\\'\\[\\]]*",
+      "seg": "tips"
+    },
+    "Build Table Category": {
+      "src": "Build Table Category",
+      "zh": "建造分类",
+      "seg": "tips"
+    },
+    "Build Category where": {
+      "src": "Build Category where",
+      "zh": "可使用……的建造分类",
+      "seg": "tips"
+    },
+    "is available.": {
+      "src": "is available.",
+      "zh": "可用。",
+      "seg": "tips"
+    },
+    "Custom Build Category": {
+      "src": "Custom Build Category",
+      "zh": "自定义建造分类",
+      "seg": "tips"
+    },
+    "Build Menu Tags": {
+      "src": "Build Menu Tags",
+      "zh": "建造菜单标签",
+      "seg": "tips"
+    },
+    "is listed under in the build menu.": {
+      "src": "is listed under in the build menu.",
+      "zh": "）在建造菜单中列出。",
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "seg": "tips"
+    },
+    "Comma separated list of tools where": {
+      "src": "Comma separated list of tools where",
+      "zh": "可使用……的工具列表，以逗号分隔",
+      "seg": "tips"
+    },
+    "Crafting station that": {
+      "src": "Crafting station that",
+      "zh": "……所扩展的制作台",
+      "seg": "tips"
+    },
+    "Custom Extend Station": {
+      "src": "Custom Extend Station",
+      "zh": "自定义扩展制作站",
+      "seg": "tips"
+    },
+    "Distance from the station that": {
+      "src": "Distance from the station that",
+      "zh": "距制作站的距离……",
+      "seg": "tips"
+    },
+    "can be placed.": {
+      "src": "can be placed.",
+      "zh": "）可被放置。",
+      "seg": "tips"
+    },
+    "Crafting Station": {
+      "src": "Crafting Station",
+      "zh": "制作台",
+      "seg": "tips"
+    },
+    "Custom Crafting Station": {
+      "src": "Custom Crafting Station",
+      "zh": "自定义制作台",
+      "seg": "tips"
+    },
+    "Crafting Costs": {
+      "src": "Crafting Costs",
+      "zh": "建造消耗",
+      "seg": "tips"
+    },
+    "Conversion Input Item": {
+      "src": "Conversion Input Item",
+      "zh": "转化输入物品",
+      "seg": "tips"
+    },
+    "Conversion input item within": {
+      "src": "Conversion input item within",
+      "zh": "……内的转换输入物品",
+      "seg": "tips"
+    },
+    "Conversion Output Item": {
+      "src": "Conversion Output Item",
+      "zh": "转化输出物品",
+      "seg": "tips"
+    },
+    "Conversion output item within": {
+      "src": "Conversion output item within",
+      "zh": "……内的转换输出物品",
+      "seg": "tips"
+    },
+    "Recover": {
+      "src": "Recover",
+      "zh": "恢复",
+      "seg": "tips"
+    },
+    "x": {
+      "src": "x",
+      "zh": "x",
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Max": {
+      "src": "Max",
+      "zh": "最大",
+      "seg": "tips"
+    },
+    "RefreshCategories: Could not find background image": {
+      "src": "RefreshCategories: Could not find background image",
+      "zh": "RefreshCategories: 找不到背景图片",
+      "seg": "tips"
+    },
+    "Crafting station where": {
+      "src": "Crafting station where",
+      "zh": "制作台："
+    },
+    "Item costs to craft": {
+      "src": "Item costs to craft",
+      "zh": "制作所需物品"
+    },
+    "Lets seedlings germinate in a safe environment.": {
+      "src": "Lets seedlings germinate in a safe environment.",
+      "zh": "让幼苗在安全的环境中发芽。",
+      "from": "legacy"
+    },
+    "No Access": {
+      "src": "No Access",
+      "zh": "无法进入",
+      "from": "legacy"
+    },
+    "Ready to Harvest": {
+      "src": "Ready to Harvest",
+      "zh": "可以收获",
+      "from": "legacy"
+    },
+    "Harvest": {
+      "src": "Harvest",
+      "zh": "收割",
+      "from": "legacy"
+    },
+    "Germinating": {
+      "src": "Germinating",
+      "zh": "发芽中",
+      "from": "legacy"
+    },
+    "Empty": {
+      "src": "Empty",
+      "zh": "空",
+      "from": "legacy"
+    },
+    "Plant Seeds": {
+      "src": "Plant Seeds",
+      "zh": "播种",
+      "from": "legacy"
+    },
+    "Not enough seeds.": {
+      "src": "Not enough seeds.",
+      "zh": "种子不足。",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "If On, the configuration is locked and can be changed by server admins only.": {
+      "src": "If On, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置将锁定，仅服务器管理员可更改。",
+      "from": "legacy"
+    },
+    "How many seconds would it take to finished germination.": {
+      "src": "How many seconds would it take to finished germination.",
+      "zh": "完成发芽所需秒数。",
+      "from": "legacy"
+    },
+    "Delay in seconds before the produced items spawns.": {
+      "src": "Delay in seconds before the produced items spawns.",
+      "zh": "产物生成前的延迟秒数。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{{ conversion = {0}, item = {1} }}",
+      "replacement": "{{ conversion = {0}, item = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`2.ToString"
+      ]
+    },
+    {
+      "template": "{{ item2 = {0}, item = {1} }}",
+      "replacement": "{{ item2 = {0}, item = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType1`2.ToString"
+      ]
+    },
+    {
+      "template": "{{ renderers = {0}, renderer = {1} }}",
+      "replacement": "{{ renderers = {0}, renderer = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType2`2.ToString"
+      ]
+    },
+    {
+      "template": "{{ <>h__TransparentIdentifier0 = {0}, material = {1} }}",
+      "replacement": "{{ <>h__TransparentIdentifier0 = {0}, material = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType3`2.ToString"
+      ]
+    },
+    {
+      "template": "Build Category where {0} is available.",
+      "replacement": "{0} 可用的建造分类。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Tags {0} is listed under in the build menu.",
+      "replacement": "在建造菜单中，{0} 归入的标签。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Comma separated list of tools where {0} is available.",
+      "replacement": "可使用 {0} 的工具列表，用逗号分隔。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Crafting station that {0} extends.",
+      "replacement": "{0} 所扩展的制作台。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Distance from the station that {0} can be placed.",
+      "replacement": "可在距制作台多远处放置 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Crafting station where {0} is available.",
+      "replacement": "可使用 {0} 的制作台。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Item costs to craft {0}",
+      "replacement": "制作 {0} 的物品消耗",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Conversion input item within {0}",
+      "replacement": "{0} 中的转换输入物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Conversion output item within {0}",
+      "replacement": "{0} 中的转换输出物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "{0} PMAdminStatusSync",
+      "replacement": "{0} PMAdmin 状态同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.AdminSyncing.AdminStatusSync"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "pattern": "Comma separated list of tools where ",
+      "replacement": "可用工具（逗号分隔）：",
+      "chain": true
+    },
+    {
+      "pattern": "Item costs to craft ",
+      "replacement": "制作所需材料：",
+      "chain": true
+    },
+    {
+      "pattern": "Tags ",
+      "replacement": "建造菜单分类标签：",
+      "chain": true
+    }
+  ],
+  "tokens": {
+    "mp_choice_blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓"
+    },
+    "mp_pack_skill_herbalist": {
+      "src": "Herbalist",
+      "zh": "草药"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "bsb_seedbed": {
+      "src": "Seed Bed",
+      "zh": "育苗床"
+    },
+    "bsb_seedbed_description": {
+      "src": "Lets seedlings germinate in a safe environment.",
+      "zh": "让幼苗在安全环境中发芽。"
+    },
+    "bsb_noaccess": {
+      "src": "No Access",
+      "zh": "无权访问"
+    },
+    "bsb_germentation_ready": {
+      "src": "Ready to Harvest",
+      "zh": "可以收获"
+    },
+    "bsb_seedbed_harvest": {
+      "src": "Harvest",
+      "zh": "收获"
+    },
+    "bsb_seedbed_germinating": {
+      "src": "Germinating",
+      "zh": "发芽中"
+    },
+    "bsb_seedbed_empty": {
+      "src": "Empty",
+      "zh": "空置"
+    },
+    "bsb_seedbed_add": {
+      "src": "Plant Seeds",
+      "zh": "播种"
+    },
+    "bsb_notenoughseeds": {
+      "src": "Not enough seeds.",
+      "zh": "种子不足。"
+    },
+    "smx_capacity": {
+      "src": "capacity",
+      "zh": "容量"
+    },
+    "vnpc_stat_block": {
+      "src": "Block",
+      "zh": "格挡"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "piece_plateautem_tools": {
+      "src": "Tools",
+      "zh": "工具"
+    }
+  },
+  "officialKeys": [
+    "DeepNorth"
+  ]
+}

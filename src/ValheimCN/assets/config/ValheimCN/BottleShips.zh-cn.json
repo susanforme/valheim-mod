@@ -1,0 +1,2992 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "sighsorry.BottleShips",
+    "targetName": "BottleShips",
+    "targetVersion": "1.1.17",
+    "displayName": "BottleShips - 瓶中船",
+    "md5": "c9b068609659df378cdf3d1e3b52ffd7",
+    "size": 4780544
+  },
+  "objects": {
+    "config_section": {
+      "01 - General": "01 - 通用",
+      "20 - Ship Tweaks": "20 - 船只调整",
+      "02 - Raft": "02 - 木筏",
+      "03 - Karve": "03 - 轻舟",
+      "04 - Longship": "04 - 长船",
+      "05 - Drakkar": "05 - 龙船",
+      "06 - Cart": "06 - 推车",
+      "07 - Battering Ram": "07 - 攻城槌",
+      "08 - Catapult": "08 - 投石车",
+      "09 - Wood Portal": "09 - 木制传送门",
+      "10 - Stone Portal": "10 - 石制传送门",
+      "11 - Troll Trap": "11 - 巨魔陷阱",
+      "12 - Ballista": "12 - 弩炮",
+      "02 - Ship Tweaks": "02 - 船只调整",
+      "03 - Raft": "03 - 木筏",
+      "04 - Karve": "04 - 轻舟",
+      "05 - Longship": "05 - 长船",
+      "06 - Drakkar": "06 - 龙船",
+      "07 - Cart": "07 - 推车",
+      "08 - Battering Ram": "08 - 攻城槌",
+      "09 - Catapult": "09 - 投石车",
+      "10 - Wood Portal": "10 - 木制传送门",
+      "11 - Stone Portal": "11 - 石制传送门",
+      "12 - Troll Trap": "12 - 巨魔陷阱",
+      "13 - Ballista": "13 - 弩炮"
+    },
+    "config": {
+      "01 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置被锁定，只有服务器管理员能修改。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "01 - General::Extended Cart Interaction": {
+        "name": "扩展推车交互",
+        "desc": {
+          "src": "Client-only. If on, Vagon-based vehicles such as carts, battering rams, and catapults can use their normal attach/detach interaction from a wider nearby area without adding a separate tooltip. [Not Synced with Server]",
+          "zh": "仅客户端。开启后，推车、攻城车、弩炮车等 Vagon 系载具可以在附近更远的范围内使用原本的挂接/脱开交互，不额外增加单独的提示文本。[不与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "01 - General::Troll Trap Auto Reload Seconds": {
+        "name": "巨魔陷阱自动装填秒数",
+        "desc": {
+          "src": "Seconds after triggering before piece_trap_troll automatically rearms. 0 disables auto reload. [Synced with Server]",
+          "zh": "巨魔陷阱触发后自动重新装填的秒数。0 表示不自动装填。[与服务器同步]"
+        }
+      },
+      "01 - General::Ballista Targeting Tweaks": {
+        "name": "弩炮索敌调整",
+        "desc": {
+          "src": "If on, ballista trophies prioritize related targets instead of excluding other targets, and players, tamed creatures, and PlayerSpawned-faction creatures are never selected as targets. [Synced with Server]",
+          "zh": "开启后，弩炮的奖杯优先瞄准同类目标，而不是排斥其他目标；玩家、已驯服生物与玩家阵营生物永远不会被选为目标。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "20 - Ship Tweaks::Explore Radius Multiplier": {
+        "name": "探索半径倍率",
+        "desc": {
+          "src": "Multiplier for the minimap exploration radius while controlling, standing on, or inside a ship. [Synced with Server]",
+          "zh": "操控、站在或坐在船上时，小地图探索半径的倍率。[与服务器同步]"
+        }
+      },
+      "20 - Ship Tweaks::Ship Power Multiplier": {
+        "name": "船只动力倍率",
+        "desc": {
+          "src": "Multiplier for wind-driven force at Half or Full and manual propulsion at Slow or Back. It also scales paddle steering at Slow or Back, but not speed-based steering or rudder response. This mainly changes acceleration rather than setting top speed directly. 1 is vanilla; 0 removes these propulsion forces and paddle steering. [Synced with Server]",
+          "zh": "「半帆/全帆」时的风力推进、以及「慢速/倒船」时的手动划桨力的倍率；同时缩放慢速与倒船时的划桨转向，但不影响随速度变化的转向与舵的响应。主要改变加速快慢，而不是直接决定最高速度。1 为原版；0 表示取消这些推进力与划桨转向。[与服务器同步]"
+        }
+      },
+      "20 - Ship Tweaks::Power Paddling Bonus Per Player": {
+        "name": "强力划桨每名玩家加成",
+        "desc": {
+          "src": "Additional paddling-force ratio contributed by each helmsman or seated passenger who holds the Run input and spends a base 10 stamina per second. 0.5 adds 50% of the ship's globally scaled paddling force per active player at Back or Slow; merely sitting aboard adds nothing. Power Paddling is unavailable at Half or Full while the sails are deployed. 0 disables Power Paddling. Each active player's own camera field of view smoothly increases by up to 10 degrees; other paddlers do not stack additional FOV on that player. [Synced with Server]",
+          "zh": "每名按住奔跑键、并每秒消耗 10 点体力的舵手或乘客，额外提供的划桨力比例。0.5 表示慢速或倒船时每名出力玩家增加 50% 的船只全局划桨力；只是坐在船上不出力则没有加成。升起船帆处于半帆或全帆时无法触发「强力划桨」。0 表示关闭强力划桨。每名出力玩家自己的视角视野最多平滑扩大 10 度，其他划桨者不会在他身上继续叠加视野加成。[与服务器同步]"
+        }
+      },
+      "20 - Ship Tweaks::Show Power Paddling HUD": {
+        "name": "显示强力划桨提示",
+        "desc": {
+          "src": "Client-only. Show a short paddling hint while eligible to paddle: beside the steering controls for the helmsman, or at the bottom center for seated passengers. Independent of the game's Key Hints setting. Turning this off hides only the HUD; Power Paddling still works. [Not Synced with Server]",
+          "zh": "仅客户端。可划桨时显示一条简短提示：舵手显示在操舵按钮旁，乘客显示在屏幕正下方。与游戏的「按键提示」设置无关。关闭只隐藏这条提示，强力划桨照常生效。[不与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "20 - Ship Tweaks::Ship Repair Durability Per Wood": {
+        "name": "每木材修船的耐久量",
+        "desc": {
+          "src": "0 disables field ship repair and preserves vanilla repair behavior. Otherwise, this is the missing ship health repaired per Wood when the repairing player is outside the ship's required build-station range. Range is checked from the player's position. Ships with Build Station set to None use a Workbench as their repair-station fallback. Repairs within range are free, and the ship is still repaired to full health in one action. [Synced with Server]",
+          "zh": "0 表示关闭野外修船，保持原版修理行为。否则该值表示：修理者不在船只所需工作台范围内时，每消耗 1 个木材能补回多少船体耐久。范围以玩家所在位置判断。建造工作台设为 None 的船只，以工作台作为修理点回退。在范围内修理不消耗材料，且仍可一次修满。[与服务器同步]"
+        }
+      },
+      "20 - Ship Tweaks::Ashlands Field Repair Prefabs": {
+        "name": "灰烬之地野外修船预制体",
+        "desc": {
+          "src": "Comma-separated, case-sensitive ship prefab names allowed to use field repair in boiling Ashlands waters. The ship's position and the game's Ashlands ocean check are used, including custom boiling regions provided by Expand World Data. Does not restrict repairs within the required station range or change existing no-cost/no-workbench exceptions. Empty means no ships may use field repair in boiling waters. Uses ship prefab names, not bottle item names. [Synced with Server]",
+          "zh": "允许在灰烬之地沸水中野外修理的船只预制体名，逗号分隔、区分大小写。判定用船只所在位置与游戏的灰烬之地海域检测，包含 Expand World Data 提供的自定义沸腾海域。不会限制工作台范围内的修理，也不改变已有的免材料/免工作台例外。留空表示任何船都不能在沸水中野外修理。填的是船只预制体名，不是瓶中物品名。[与服务器同步]"
+        },
+        "value": {
+          "src": "VikingShip_Ashlands",
+          "zh": ""
+        }
+      },
+      "01 - General::Toggle My Vehicle Pins Key": {
+        "name": "我的载具标记开关按键",
+        "desc": {
+          "src": "Show or hide your boats and carts while the large map is open. Reopening the map always shows them and refreshes their positions. No minimap pins. [Not Synced with Server]",
+          "zh": "打开大地图时显示或隐藏自己的船只与推车。每次重新打开地图都会先显示并刷新位置。小地图上不显示标记。[不与服务器同步]"
+        }
+      },
+      "02 - Raft::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "02 - Raft::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "02 - Raft::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "02 - Raft::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Raft_bottle:1",
+          "zh": ""
+        }
+      },
+      "02 - Raft::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "02 - Raft::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "02 - Raft::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "02 - Raft::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "02 - Raft::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "02 - Raft::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Wood:20, LeatherScraps:6, Resin:6",
+          "zh": ""
+        }
+      },
+      "03 - Karve::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Karve::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "03 - Karve::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Karve::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Karve_bottle:1",
+          "zh": ""
+        }
+      },
+      "03 - Karve::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "03 - Karve::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "03 - Karve::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Karve::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Karve::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        },
+        "value": {
+          "src": "forge, 1",
+          "zh": ""
+        }
+      },
+      "03 - Karve::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "FineWood:30, DeerHide:10, Resin:20, BronzeNails:80",
+          "zh": ""
+        }
+      },
+      "04 - Longship::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Longship::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "04 - Longship::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Longship::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "VikingShip_bottle:1",
+          "zh": ""
+        }
+      },
+      "04 - Longship::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "04 - Longship::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "04 - Longship::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Longship::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Longship::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        },
+        "value": {
+          "src": "forge, 1",
+          "zh": ""
+        }
+      },
+      "04 - Longship::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "IronNails:100, DeerHide:10, FineWood:40, ElderBark:40",
+          "zh": ""
+        }
+      },
+      "05 - Drakkar::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Drakkar::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "05 - Drakkar::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Drakkar::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "VikingShip_Ashlands_bottle:1",
+          "zh": ""
+        }
+      },
+      "05 - Drakkar::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "05 - Drakkar::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "05 - Drakkar::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Drakkar::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Drakkar::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "05 - Drakkar::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "IronNails:100, CeramicPlate:30, FineWood:50, YggdrasilWood:25",
+          "zh": ""
+        }
+      },
+      "06 - Cart::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Cart::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "06 - Cart::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Cart::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Cart_bottle:1",
+          "zh": ""
+        }
+      },
+      "06 - Cart::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "06 - Cart::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "06 - Cart::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Cart::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Cart::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        },
+        "value": {
+          "src": "forge, 1",
+          "zh": ""
+        }
+      },
+      "06 - Cart::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Wood:20, BronzeNails:10",
+          "zh": ""
+        }
+      },
+      "07 - Battering Ram::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Battering Ram::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "07 - Battering Ram::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Battering Ram::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "BatteringRam_bottle:1",
+          "zh": ""
+        }
+      },
+      "07 - Battering Ram::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "07 - Battering Ram::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "07 - Battering Ram::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Battering Ram::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Battering Ram::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "07 - Battering Ram::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Wood:10, Blackwood:20, FlametalNew:10, SurtlingCore:2",
+          "zh": ""
+        }
+      },
+      "01 - General::Battering Ram Size": {
+        "name": "攻城车尺寸",
+        "desc": {
+          "src": "Overall size multiplier for newly placed battering rams. Existing placed battering rams are not changed. [Synced with Server]",
+          "zh": "新放置的攻城车的整体尺寸倍率。已放置的攻城车不受影响。[与服务器同步]"
+        }
+      },
+      "08 - Catapult::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Catapult::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "08 - Catapult::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Catapult::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Catapult_bottle:1",
+          "zh": ""
+        }
+      },
+      "08 - Catapult::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "08 - Catapult::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "08 - Catapult::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Catapult::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Catapult::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "08 - Catapult::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "Blackwood:20, FlametalNew:10, CharredCogwheel:1",
+          "zh": ""
+        }
+      },
+      "09 - Wood Portal::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Wood Portal::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "09 - Wood Portal::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Wood Portal::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "09 - Wood Portal::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "09 - Wood Portal::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "09 - Wood Portal::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Wood Portal::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Wood Portal::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "09 - Wood Portal::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "GreydwarfEye:10, FineWood:20, SurtlingCore:2",
+          "zh": ""
+        }
+      },
+      "10 - Stone Portal::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Stone Portal::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "10 - Stone Portal::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Stone Portal::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "10 - Stone Portal::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "10 - Stone Portal::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "10 - Stone Portal::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Stone Portal::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Stone Portal::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "10 - Stone Portal::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "GreydwarfEye:10, Grausten:30, MoltenCore:2, Iron:2",
+          "zh": ""
+        }
+      },
+      "11 - Troll Trap::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Troll Trap::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "11 - Troll Trap::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Troll Trap::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "11 - Troll Trap::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "11 - Troll Trap::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "11 - Troll Trap::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Troll Trap::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Troll Trap::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "11 - Troll Trap::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "BlackMetal:5, BronzeNails:10, MechanicalSpring:1",
+          "zh": ""
+        }
+      },
+      "12 - Ballista::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Ballista::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "12 - Ballista::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Ballista::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "12 - Ballista::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "12 - Ballista::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "12 - Ballista::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Ballista::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Ballista::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "12 - Ballista::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        },
+        "value": {
+          "src": "BlackMetal:10, YggdrasilWood:10, MechanicalSpring:3",
+          "zh": ""
+        }
+      },
+      "01 - General::Ballista Ammo Capacity Multiplier": {
+        "name": "弩炮弹药容量倍率",
+        "desc": {
+          "src": "Multiplier applied to the captured original ammunition capacity of vanilla ballistas. 1 preserves the original capacity. Existing excess ammo is not deleted when this value is lowered. [Synced with Server]",
+          "zh": "作用在原版弩炮弹药容量上的倍率（容量取自抓取到的原版值）。1 保持原容量。调低后，已装入的多余弹药不会被删除。[与服务器同步]"
+        }
+      },
+      "02 - Ship Tweaks::Explore Radius Multiplier": {
+        "name": "探索半径倍率",
+        "desc": {
+          "src": "Multiplier for the minimap exploration radius while controlling, standing on, or inside a ship. [Synced with Server]",
+          "zh": "操控、站在或坐在船上时，小地图探索半径的倍率。[与服务器同步]"
+        }
+      },
+      "02 - Ship Tweaks::Ship Power Multiplier": {
+        "name": "船只动力倍率",
+        "desc": {
+          "src": "Multiplier for wind-driven force at Half or Full and manual propulsion at Slow or Back. It also scales paddle steering at Slow or Back, but not speed-based steering or rudder response. This mainly changes acceleration rather than setting top speed directly. 1 is vanilla; 0 removes these propulsion forces and paddle steering. [Synced with Server]",
+          "zh": "「半帆/全帆」时的风力推进、以及「慢速/倒船」时的手动划桨力的倍率；同时缩放慢速与倒船时的划桨转向，但不影响随速度变化的转向与舵的响应。主要改变加速快慢，而不是直接决定最高速度。1 为原版；0 表示取消这些推进力与划桨转向。[与服务器同步]"
+        }
+      },
+      "02 - Ship Tweaks::Power Paddling Bonus Per Player": {
+        "name": "强力划桨每名玩家加成",
+        "desc": {
+          "src": "Additional paddling-force ratio contributed by each helmsman or seated passenger who holds the Run input and spends a base 10 stamina per second. 0.5 adds 50% of the ship's globally scaled paddling force per active player at Back or Slow; merely sitting aboard adds nothing. Power Paddling is unavailable at Half or Full while the sails are deployed. 0 disables Power Paddling. Each active player's own camera field of view smoothly increases by up to 10 degrees; other paddlers do not stack additional FOV on that player. [Synced with Server]",
+          "zh": "每名按住奔跑键、并每秒消耗 10 点体力的舵手或乘客，额外提供的划桨力比例。0.5 表示慢速或倒船时每名出力玩家增加 50% 的船只全局划桨力；只是坐在船上不出力则没有加成。升起船帆处于半帆或全帆时无法触发「强力划桨」。0 表示关闭强力划桨。每名出力玩家自己的视角视野最多平滑扩大 10 度，其他划桨者不会在他身上继续叠加视野加成。[与服务器同步]"
+        }
+      },
+      "02 - Ship Tweaks::Show Power Paddling HUD": {
+        "name": "显示强力划桨提示",
+        "desc": {
+          "src": "Client-only. Show a short paddling hint while eligible to paddle: beside the steering controls for the helmsman, or at the bottom center for seated passengers. Independent of the game's Key Hints setting. Turning this off hides only the HUD; Power Paddling still works. [Not Synced with Server]",
+          "zh": "仅客户端。可划桨时显示一条简短提示：舵手显示在操舵按钮旁，乘客显示在屏幕正下方。与游戏的「按键提示」设置无关。关闭只隐藏这条提示，强力划桨照常生效。[不与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "02 - Ship Tweaks::Ship Repair Durability Per Wood": {
+        "name": "每木材修船的耐久量",
+        "desc": {
+          "src": "0 disables field ship repair and preserves vanilla repair behavior. Otherwise, this is the missing ship health repaired per Wood when the repairing player is outside the ship's required build-station range. Range is checked from the player's position. Ships with Build Station set to None use a Workbench as their repair-station fallback. Repairs within range are free, and the ship is still repaired to full health in one action. [Synced with Server]",
+          "zh": "0 表示关闭野外修船，保持原版修理行为。否则该值表示：修理者不在船只所需工作台范围内时，每消耗 1 个木材能补回多少船体耐久。范围以玩家所在位置判断。建造工作台设为 None 的船只，以工作台作为修理点回退。在范围内修理不消耗材料，且仍可一次修满。[与服务器同步]"
+        }
+      },
+      "02 - Ship Tweaks::Ashlands Field Repair Prefabs": {
+        "name": "灰烬之地野外修船预制体",
+        "desc": {
+          "src": "Comma-separated, case-sensitive ship prefab names allowed to use field repair in boiling Ashlands waters. The ship's position and the game's Ashlands ocean check are used, including custom boiling regions provided by Expand World Data. Does not restrict repairs within the required station range or change existing no-cost/no-workbench exceptions. Empty means no ships may use field repair in boiling waters. Uses ship prefab names, not bottle item names. [Synced with Server]",
+          "zh": "允许在灰烬之地沸水中野外修理的船只预制体名，逗号分隔、区分大小写。判定用船只所在位置与游戏的灰烬之地海域检测，包含 Expand World Data 提供的自定义沸腾海域。不会限制工作台范围内的修理，也不改变已有的免材料/免工作台例外。留空表示任何船都不能在沸水中野外修理。填的是船只预制体名，不是瓶中物品名。[与服务器同步]"
+        }
+      },
+      "03 - Raft::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Raft::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "03 - Raft::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Raft::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "03 - Raft::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "03 - Raft::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "03 - Raft::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Raft::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "03 - Raft::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "03 - Raft::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "04 - Karve::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Karve::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "04 - Karve::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Karve::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "04 - Karve::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "04 - Karve::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "04 - Karve::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Karve::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "04 - Karve::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "04 - Karve::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "05 - Longship::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Longship::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "05 - Longship::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Longship::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "05 - Longship::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "05 - Longship::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "05 - Longship::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Longship::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "05 - Longship::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "05 - Longship::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "06 - Drakkar::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Drakkar::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "06 - Drakkar::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Drakkar::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "06 - Drakkar::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "06 - Drakkar::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "06 - Drakkar::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Drakkar::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "06 - Drakkar::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "06 - Drakkar::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "07 - Cart::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Cart::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "07 - Cart::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Cart::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "07 - Cart::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "07 - Cart::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "07 - Cart::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Cart::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "07 - Cart::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "07 - Cart::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "08 - Battering Ram::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Battering Ram::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "08 - Battering Ram::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Battering Ram::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "08 - Battering Ram::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "08 - Battering Ram::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "08 - Battering Ram::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Battering Ram::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "08 - Battering Ram::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "08 - Battering Ram::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "09 - Catapult::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Catapult::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "09 - Catapult::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Catapult::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "09 - Catapult::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "09 - Catapult::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "09 - Catapult::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Catapult::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "09 - Catapult::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "09 - Catapult::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "10 - Wood Portal::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Wood Portal::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "10 - Wood Portal::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Wood Portal::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "10 - Wood Portal::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "10 - Wood Portal::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "10 - Wood Portal::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Wood Portal::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "10 - Wood Portal::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "10 - Wood Portal::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "11 - Stone Portal::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Stone Portal::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "11 - Stone Portal::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Stone Portal::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "11 - Stone Portal::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "11 - Stone Portal::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "11 - Stone Portal::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Stone Portal::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "11 - Stone Portal::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "11 - Stone Portal::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "12 - Troll Trap::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Troll Trap::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "12 - Troll Trap::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Troll Trap::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "12 - Troll Trap::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "12 - Troll Trap::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "12 - Troll Trap::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Troll Trap::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "12 - Troll Trap::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "12 - Troll Trap::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "13 - Ballista::Use Original Build Recipe": {
+        "name": "沿用原版建造配方",
+        "desc": {
+          "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used. [Synced with Server]",
+          "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "13 - Ballista::Build Station": {
+        "name": "建造工作台",
+        "desc": {
+          "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station. [Synced with Server]",
+          "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。[与服务器同步]"
+        }
+      },
+      "13 - Ballista::Can Be Removed": {
+        "name": "可用锤子拆除",
+        "desc": {
+          "src": "If on, this piece can be removed by the hammer. [Synced with Server]",
+          "zh": "开启后，该部件可以用锤子拆除。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "13 - Ballista::Build Resources": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      },
+      "13 - Ballista::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Bottle item weight. [Synced with Server]",
+          "zh": "瓶中物品的重量。[与服务器同步]"
+        }
+      },
+      "13 - Ballista::Stack": {
+        "name": "堆叠",
+        "desc": {
+          "src": "Bottle item maximum stack size. [Synced with Server]",
+          "zh": "瓶中物品的最大堆叠数量。[与服务器同步]"
+        }
+      },
+      "13 - Ballista::Teleportable": {
+        "name": "可传送",
+        "desc": {
+          "src": "If on, this bottle item can be teleported. [Synced with Server]",
+          "zh": "开启后，该瓶中物品可以传送。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "13 - Ballista::Recipe Enabled": {
+        "name": "启用配方",
+        "desc": {
+          "src": "If on, BottleShips creates or updates the bottle item recipe. [Synced with Server]",
+          "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "13 - Ballista::Recipe Station": {
+        "name": "配方工作台",
+        "desc": {
+          "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting. [Synced with Server]",
+          "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。[与服务器同步]"
+        }
+      },
+      "13 - Ballista::Recipe Resources": {
+        "name": "配方材料",
+        "desc": {
+          "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount. [Synced with Server]",
+          "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。[与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "piece_trap_troll_bottle": {
+      "src": "Trap bottle",
+      "zh": "陷阱瓶",
+      "seg": "pieces"
+    },
+    "piece_trap_troll_bottle_description": {
+      "src": "A Trap inside a bottle",
+      "zh": "瓶装陷阱",
+      "seg": "pieces"
+    },
+    "piece_turret_bottle": {
+      "src": "Ballista bottle",
+      "zh": "弩炮瓶",
+      "seg": "pieces"
+    },
+    "piece_turret_bottle_description": {
+      "src": "A ballista inside a bottle",
+      "zh": "瓶装弩炮",
+      "seg": "pieces"
+    },
+    "Battering Ram": {
+      "src": "Battering Ram",
+      "zh": "攻城车",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "names"
+    },
+    "Wood Portal": {
+      "src": "Wood Portal",
+      "zh": "木制传送门",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "names"
+    },
+    "Stone Portal": {
+      "src": "Stone Portal",
+      "zh": "石制传送门",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "names"
+    },
+    "Troll Trap": {
+      "src": "Troll Trap",
+      "zh": "巨魔陷阱",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "names"
+    },
+    "Can Be Removed": {
+      "src": "Can Be Removed",
+      "zh": "可用锤子拆除",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Extended Cart Interaction": {
+      "src": "Extended Cart Interaction",
+      "zh": "扩展推车交互",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Ballista Targeting Tweaks": {
+      "src": "Ballista Targeting Tweaks",
+      "zh": "弩炮索敌调整",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Raft_bottle": {
+      "src": "Raft bottle",
+      "zh": "木筏瓶",
+      "seg": "tips"
+    },
+    "Raft_bottle_description": {
+      "src": "A raft inside a bottle",
+      "zh": "瓶装木筏",
+      "seg": "tips"
+    },
+    "Karve_bottle": {
+      "src": "Karve bottle",
+      "zh": "轻舟瓶",
+      "seg": "tips"
+    },
+    "Karve_bottle_description": {
+      "src": "A karve inside a bottle",
+      "zh": "瓶装轻舟",
+      "seg": "tips"
+    },
+    "VikingShip_bottle": {
+      "src": "Longship bottle",
+      "zh": "长船瓶",
+      "seg": "tips"
+    },
+    "VikingShip_bottle_description": {
+      "src": "A longship inside a bottle",
+      "zh": "瓶装长船",
+      "seg": "tips"
+    },
+    "VikingShip_Ashlands_bottle": {
+      "src": "Drakkar bottle",
+      "zh": "龙首船瓶",
+      "seg": "tips"
+    },
+    "VikingShip_Ashlands_bottle_description": {
+      "src": "A drakkar inside a bottle",
+      "zh": "瓶装龙首船",
+      "seg": "tips"
+    },
+    "Cart_bottle": {
+      "src": "Cart bottle",
+      "zh": "推车瓶",
+      "seg": "tips"
+    },
+    "Cart_bottle_description": {
+      "src": "A cart inside a bottle",
+      "zh": "瓶装推车",
+      "seg": "tips"
+    },
+    "BatteringRam_bottle": {
+      "src": "Battering ram bottle",
+      "zh": "攻城车瓶",
+      "seg": "tips"
+    },
+    "BatteringRam_bottle_description": {
+      "src": "A battering ram inside a bottle",
+      "zh": "瓶装攻城车",
+      "seg": "tips"
+    },
+    "Catapult_bottle": {
+      "src": "Catapult bottle",
+      "zh": "投石车瓶",
+      "seg": "tips"
+    },
+    "Catapult_bottle_description": {
+      "src": "A catapult inside a bottle",
+      "zh": "瓶装投石车",
+      "seg": "tips"
+    },
+    "portal_wood_bottle": {
+      "src": "Portal bottle",
+      "zh": "传送门瓶",
+      "seg": "tips"
+    },
+    "portal_wood_bottle_description": {
+      "src": "A portal inside a bottle",
+      "zh": "瓶装传送门",
+      "seg": "tips"
+    },
+    "portal_stone_bottle": {
+      "src": "Portal – Stone bottle",
+      "zh": "石质传送门瓶",
+      "seg": "tips"
+    },
+    "portal_stone_bottle_description": {
+      "src": "A portal – stone inside a bottle",
+      "zh": "瓶装石质传送门",
+      "seg": "tips"
+    },
+    "sighsorry_bottleships_hint_show_my_vehicles": {
+      "src": "Show my boats and carts [{0}]",
+      "zh": "[{0}] 显示我的船只与推车",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_bottleships_hint_hide_my_vehicles": {
+      "src": "Hide my boats and carts [{0}]",
+      "zh": "[{0}] 隐藏我的船只与推车",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "sighsorry_bottleships_vehicle_map_unavailable": {
+      "src": "Could not load your boats and carts. Reopen the map to try again.",
+      "zh": "无法载入你的船只与推车。请重新打开地图再试一次。",
+      "seg": "tips"
+    },
+    "sighsorry_bottleships_vehicle_map_truncated": {
+      "src": "Only the first 2048 of your boats and carts are shown.",
+      "zh": "最多只显示你的前 2048 艘船只/推车。",
+      "seg": "tips"
+    },
+    "sighsorry_bottleships_ship_repair_boiling_blocked": {
+      "src": "This ship cannot be repaired with Wood in boiling waters. Move within range of its repair station.",
+      "zh": "这艘船无法在沸水中用木材修理。请移动到它的修理点范围内。",
+      "seg": "tips"
+    },
+    "sighsorry_bottleships_paddling_hint": {
+      "src": "Press {0} to paddle",
+      "zh": "按 {0} 划桨",
+      "seg": "tips"
+    },
+    "Recycle_N_Reclaim was found, but its recipe cache refresh method was not available.": {
+      "src": "Recycle_N_Reclaim was found, but its recipe cache refresh method was not available.",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager.RefreshRecycleNReclaimRecipeCache"
+      ],
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor",
+        "method:BottleShips.BottleShipsManager.ApplyBottleRecipe",
+        "method:BottleShips.BottleShipsManager.IsNone",
+        "method:BottleShips.BottleShipsManager.TryParseCraftingStationWithLevel"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Raft": {
+      "src": "Raft",
+      "zh": "木筏",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wood:20, LeatherScraps:6, Resin:6": {
+      "src": "Wood:20, LeatherScraps:6, Resin:6",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "FineWood:30, DeerHide:10, Resin:20, BronzeNails:80": {
+      "src": "FineWood:30, DeerHide:10, Resin:20, BronzeNails:80",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Longship": {
+      "src": "Longship",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "IronNails:100, DeerHide:10, FineWood:40, ElderBark:40": {
+      "src": "IronNails:100, DeerHide:10, FineWood:40, ElderBark:40",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "IronNails:100, CeramicPlate:30, FineWood:50, YggdrasilWood:25": {
+      "src": "IronNails:100, CeramicPlate:30, FineWood:50, YggdrasilWood:25",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wood:20, BronzeNails:10": {
+      "src": "Wood:20, BronzeNails:10",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wood:10, Blackwood:20, FlametalNew:10, SurtlingCore:2": {
+      "src": "Wood:10, Blackwood:20, FlametalNew:10, SurtlingCore:2",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Catapult": {
+      "src": "Catapult",
+      "zh": "投石器",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Blackwood:20, FlametalNew:10, CharredCogwheel:1": {
+      "src": "Blackwood:20, FlametalNew:10, CharredCogwheel:1",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "GreydwarfEye:10, FineWood:20, SurtlingCore:2": {
+      "src": "GreydwarfEye:10, FineWood:20, SurtlingCore:2",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "GreydwarfEye:10, Grausten:30, MoltenCore:2, Iron:2": {
+      "src": "GreydwarfEye:10, Grausten:30, MoltenCore:2, Iron:2",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "BlackMetal:5, BronzeNails:10, MechanicalSpring:1": {
+      "src": "BlackMetal:5, BronzeNails:10, MechanicalSpring:1",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ballista": {
+      "src": "Ballista",
+      "zh": "弩炮",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "BlackMetal:10, YggdrasilWood:10, MechanicalSpring:3": {
+      "src": "BlackMetal:10, YggdrasilWood:10, MechanicalSpring:3",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Use Original Build Recipe": {
+      "src": "Use Original Build Recipe",
+      "zh": "沿用原版建造配方",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used.": {
+      "src": "If on, this piece uses the original upstream build resources captured at startup. If off, Build Resources is used.",
+      "zh": "开启后，该建筑部件沿用启动时从原版抓取的建造材料；关闭则使用「建造材料」里填的内容。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Build Station": {
+      "src": "Build Station",
+      "zh": "建造工作台",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station.": {
+      "src": "Crafting station required to build the piece. Use None for no station or Original for the captured upstream station.",
+      "zh": "建造该部件所需的工作台。填 None 表示免工作台，填 Original 表示沿用原版抓取到的工作台。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "If on, this piece can be removed by the hammer.": {
+      "src": "If on, this piece can be removed by the hammer.",
+      "zh": "开启后，该部件可以用锤子拆除。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount.": {
+      "src": "Resources required to build the piece when Use Original Build Recipe is off. Format: Item:Amount, OtherItem:Amount.",
+      "zh": "关闭「沿用原版配方」时建造该部件所需的材料。格式：物品:数量, 另一物品:数量。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Bottle item weight.": {
+      "src": "Bottle item weight.",
+      "zh": "瓶中物品的重量。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Stack": {
+      "src": "Stack",
+      "zh": "堆叠",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Bottle item maximum stack size.": {
+      "src": "Bottle item maximum stack size.",
+      "zh": "瓶中物品的最大堆叠数量。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Teleportable": {
+      "src": "Teleportable",
+      "zh": "可传送",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "If on, this bottle item can be teleported.": {
+      "src": "If on, this bottle item can be teleported.",
+      "zh": "开启后，该瓶中物品可以传送。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Recipe Enabled": {
+      "src": "Recipe Enabled",
+      "zh": "启用配方",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "If on, BottleShips creates or updates the bottle item recipe.": {
+      "src": "If on, BottleShips creates or updates the bottle item recipe.",
+      "zh": "开启后，BottleShips 会创建或更新瓶中物品的配方。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting.": {
+      "src": "Crafting station and minimum level for the bottle item recipe. Format: StationPrefab, Level. Use None, 1 for hand crafting.",
+      "zh": "瓶中物品配方所需的工作台及最低等级。格式：工作台预制体名, 等级。填 None, 1 表示徒手制作。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Recipe Resources": {
+      "src": "Recipe Resources",
+      "zh": "配方材料",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount.": {
+      "src": "Resources required to craft the bottle item. Format: Item:Amount, OtherItem:Amount.",
+      "zh": "制作瓶中物品所需的材料。格式：物品:数量, 另一物品:数量。",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "01 - General": {
+      "src": "01 - General",
+      "zh": "01 - 通用",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind",
+        "method:BottleShips.BottleShipsPlugin.Awake",
+        "method:BottleShips.PlayerVehicleMap.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Battering Ram Size": {
+      "src": "Battering Ram Size",
+      "zh": "攻城车尺寸",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Ballista Ammo Capacity Multiplier": {
+      "src": "Ballista Ammo Capacity Multiplier",
+      "zh": "弩炮弹药容量倍率",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "20 - Ship Tweaks": {
+      "src": "20 - Ship Tweaks",
+      "zh": "20 - 船只调整",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.GetConfigurationManagerCategory",
+        "method:BottleShips.ShipRepairManager.BindConfig",
+        "method:BottleShips.ShipTweaksManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Explore Radius Multiplier": {
+      "src": "Explore Radius Multiplier",
+      "zh": "探索半径倍率",
+      "homes": [
+        "method:BottleShips.ShipTweaksManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Ship Power Multiplier": {
+      "src": "Ship Power Multiplier",
+      "zh": "船只动力倍率",
+      "homes": [
+        "method:BottleShips.ShipTweaksManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Power Paddling Bonus Per Player": {
+      "src": "Power Paddling Bonus Per Player",
+      "zh": "强力划桨每名玩家加成",
+      "homes": [
+        "method:BottleShips.ShipTweaksManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show Power Paddling HUD": {
+      "src": "Show Power Paddling HUD",
+      "zh": "显示强力划桨提示",
+      "homes": [
+        "method:BottleShips.ShipTweaksManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Client-only. Show a short paddling hint while eligible to paddle: beside the steering controls for the helmsman, or at the bottom center for seated passengers. Independent of the game's Key Hints setting. Turning this off hides only the HUD; Power Paddling still works.": {
+      "src": "Client-only. Show a short paddling hint while eligible to paddle: beside the steering controls for the helmsman, or at the bottom center for seated passengers. Independent of the game's Key Hints setting. Turning this off hides only the HUD; Power Paddling still works.",
+      "zh": "仅客户端。可划桨时显示一条简短提示：舵手显示在操舵按钮旁，乘客显示在屏幕正下方。与游戏的「按键提示」设置无关。关闭只隐藏这条提示，强力划桨照常生效。",
+      "homes": [
+        "method:BottleShips.ShipTweaksManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Run": {
+      "src": "Run",
+      "zh": "跑",
+      "homes": [
+        "method:BottleShips.ShipTweaksManager.UpdatePowerPaddlingHud",
+        "method:BottleShips.ShipTweaksManager.UpdatePowerPaddlingInput"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:BottleShips.BottleShipsShipStartPowerPaddlingPatch"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Ship Repair Durability Per Wood": {
+      "src": "Ship Repair Durability Per Wood",
+      "zh": "每木材修船的耐久量",
+      "homes": [
+        "method:BottleShips.ShipRepairManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Ashlands Field Repair Prefabs": {
+      "src": "Ashlands Field Repair Prefabs",
+      "zh": "灰烬之地野外修船预制体",
+      "homes": [
+        "method:BottleShips.ShipRepairManager.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:BottleShips.ShipRepairManager.TryGetWood"
+      ],
+      "seg": "tips"
+    },
+    "Repair": {
+      "src": "Repair",
+      "zh": "修理",
+      "homes": [
+        "method:BottleShips.BottleShipsPlayerRepairPatch"
+      ],
+      "seg": "tips"
+    },
+    "Free ship repair could not be detected; BottleShips repair behavior is unchanged.": {
+      "src": "Free ship repair could not be detected; BottleShips repair behavior is unchanged.",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "The mass repair boundary could not be installed.": {
+      "src": "The mass repair boundary could not be installed.",
+      "zh": "批量修理边界安装失败。",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Ship crate payment preservation could not be installed; the original PathOfValheiman crate behavior is unchanged.": {
+      "src": "Ship crate payment preservation could not be installed; the original PathOfValheiman crate behavior is unchanged.",
+      "zh": "船上板条箱的付款保留功能未能安装；PathOfValheiman 原有的板条箱行为未变。",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Ship": {
+      "src": "Ship",
+      "zh": "船只",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.InitializeVehicleMap",
+        "method:BottleShips.PathOfValheimanCompat/<>c.<SuppressHarborBranch>b__32_8"
+      ],
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.InitializeVehicleMap",
+        "method:BottleShips.PathOfValheimanCompat.IsHarborCall",
+        "method:BottleShips.PathOfValheimanCompat.SuppressHarborBranch",
+        "method:BottleShips.PathOfValheimanCompat/<>c.<SuppressHarborBranch>b__32_4",
+        "method:BottleShips.PathOfValheimanCompat/<>c.<SuppressHarborBranch>b__32_5"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Vehicle map integration is unavailable; BottleShips vehicle pins are disabled and PathOfValheiman map behavior is retained.": {
+      "src": "Vehicle map integration is unavailable; BottleShips vehicle pins are disabled and PathOfValheiman map behavior is retained.",
+      "zh": "载具地图集成不可用；BottleShips 的载具图钉被禁用，保留 PathOfValheiman 的地图行为。",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.InitializeVehicleMap"
+      ],
+      "seg": "tips"
+    },
+    "Vehicle map integration stopped; BottleShips vehicle pins are disabled and PathOfValheiman map behavior is retained.": {
+      "src": "Vehicle map integration stopped; BottleShips vehicle pins are disabled and PathOfValheiman map behavior is retained.",
+      "zh": "载具地图集成已停止；BottleShips 的载具图钉被禁用，保留 PathOfValheiman 的地图行为。",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.DisableVehicleMap"
+      ],
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.SuppressHarborBranch"
+      ],
+      "seg": "tips"
+    },
+    "Remove": {
+      "src": "Remove",
+      "zh": "移除",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.SuppressHarborBranch"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Free ship repair detection failed; BottleShips repair behavior is unchanged.": {
+      "src": "Free ship repair detection failed; BottleShips repair behavior is unchanged.",
+      "zh": "免费修船检测失败；BottleShips 的修理行为未变。",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.HasFreeShipRepair"
+      ],
+      "seg": "tips"
+    },
+    "Stats": {
+      "src": "Stats",
+      "zh": "统计",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.CreateFreeRepairReader"
+      ],
+      "seg": "tips"
+    },
+    "A ship crate has invalid payment metadata; its saved values were not applied.": {
+      "src": "A ship crate has invalid payment metadata; its saved values were not applied.",
+      "zh": "某个船上板条箱的付款元数据无效；其保存值未生效。",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.RestoreCratePayment"
+      ],
+      "seg": "tips"
+    },
+    "A restored ship was not locally owned; its payment metadata could not be restored.": {
+      "src": "A restored ship was not locally owned; its payment metadata could not be restored.",
+      "zh": "",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.RestoreCratePayment"
+      ],
+      "seg": "tips"
+    },
+    "Toggle My Vehicle Pins Key": {
+      "src": "Toggle My Vehicle Pins Key",
+      "zh": "我的载具标记开关按键",
+      "homes": [
+        "method:BottleShips.PlayerVehicleMap.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show or hide your boats and carts while the large map is open. Reopening the map always shows them and refreshes their positions. No minimap pins.": {
+      "src": "Show or hide your boats and carts while the large map is open. Reopening the map always shows them and refreshes their positions. No minimap pins.",
+      "zh": "打开大地图时显示或隐藏自己的船只与推车。每次重新打开地图都会先显示并刷新位置。小地图上不显示标记。",
+      "homes": [
+        "method:BottleShips.PlayerVehicleMap.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置被锁定，只有服务器管理员能修改。",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Client-only. If on, Vagon-based vehicles such as carts, battering rams, and catapults can use their normal attach/detach interaction from a wider nearby area without adding a separate tooltip.": {
+      "src": "Client-only. If on, Vagon-based vehicles such as carts, battering rams, and catapults can use their normal attach/detach interaction from a wider nearby area without adding a separate tooltip.",
+      "zh": "仅客户端。开启后，推车、攻城车、弩炮车等 Vagon 系载具可以在附近更远的范围内使用原本的挂接/脱开交互，不额外增加单独的提示文本。",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Troll Trap Auto Reload Seconds": {
+      "src": "Troll Trap Auto Reload Seconds",
+      "zh": "巨魔陷阱自动装填秒数",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "If on, ballista trophies prioritize related targets instead of excluding other targets, and players, tamed creatures, and PlayerSpawned-faction creatures are never selected as targets.": {
+      "src": "If on, ballista trophies prioritize related targets instead of excluding other targets, and players, tamed creatures, and PlayerSpawned-faction creatures are never selected as targets.",
+      "zh": "开启后，弩炮战利品会优先选择相关目标而非排除其他目标，且玩家、驯化生物与 PlayerSpawned 阵营生物永不成为目标。",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.HandleExtendedCartUse"
+      ],
+      "seg": "tips"
+    },
+    "02 - Ship Tweaks": {
+      "src": "02 - Ship Tweaks",
+      "zh": "02 - 船只调整",
+      "homes": [
+        "method:BottleShips.BottleShipsPlugin.GetConfigurationManagerCategory"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:BottleShips.BottleShipsPlayerUpdateExtendedCartPatch"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:LocalizationManager.Localizer.LoadLocalization"
+      ],
+      "seg": "tips"
+    },
+    "translation. Expected translations/": {
+      "src": "translation. Expected translations/",
+      "zh": "",
+      "homes": [
+        "method:LocalizationManager.Localizer.TryMergeEmbeddedTranslation"
+      ],
+      "seg": "tips"
+    },
+    "the previous translation layer will be used": {
+      "src": "the previous translation layer will be used",
+      "zh": "",
+      "homes": [
+        "method:LocalizationManager.Localizer.TryMergeYaml"
+      ],
+      "seg": "tips"
+    },
+    "translations cannot be loaded": {
+      "src": "translations cannot be loaded",
+      "zh": "",
+      "homes": [
+        "method:LocalizationManager.Localizer.TryMergeYaml"
+      ],
+      "seg": "tips"
+    },
+    "Build Resources": {
+      "src": "Build Resources",
+      "zh": "建造材料",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ]
+    },
+    "Recipe Station": {
+      "src": "Recipe Station",
+      "zh": "配方工作台",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ]
+    },
+    "external translation": {
+      "src": "external translation",
+      "zh": ""
+    }
+  },
+  "tokens": {
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:BottleShips.BottleAssetObjectDBAwakePatch",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_shipkit_map_longship": {
+      "src": "Longship",
+      "zh": "维京长船",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_panel_cmd_cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "homes": [
+        "method:BottleShips.BottleShipsManager..cctor"
+      ]
+    },
+    "mp_stor_btn_stack": {
+      "src": "Stack",
+      "zh": "堆叠",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ]
+    },
+    "mp_panel_stat_teleportable": {
+      "src": "Teleportable",
+      "zh": "可传送",
+      "homes": [
+        "method:BottleShips.BottleShipsManager/BottleConfig.Bind"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:BottleShips.BottleShipsShipStartPowerPaddlingPatch"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_shiphull_ship": {
+      "src": "Ship",
+      "zh": "船只",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.InitializeVehicleMap",
+        "method:BottleShips.PathOfValheimanCompat/<>c.<SuppressHarborBranch>b__32_8"
+      ]
+    },
+    "mp_hall_stats": {
+      "src": "Stats",
+      "zh": "属性",
+      "homes": [
+        "method:BottleShips.PathOfValheimanCompat.CreateFreeRepairReader"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ],
+      "zhsrc": "reuse"
+    },
+    "gs_page_fishing_line": {
+      "src": "line",
+      "zh": "线",
+      "homes": [
+        "method:YamlDotNet.Core.Mark..ctor"
+      ]
+    },
+    "sighsorry_bottleships_key_alt": {
+      "src": "Alt",
+      "zh": "Alt",
+      "zhsrc": "reuse"
+    },
+    "sighsorry_bottleships_key_control": {
+      "src": "Ctrl",
+      "zh": ""
+    },
+    "sighsorry_bottleships_key_shift": {
+      "src": "Shift",
+      "zh": "Shift"
+    },
+    "language_english": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:LocalizationManager.Localizer.LoadLocalization"
+      ]
+    },
+    "sighsorry_bottleships_hint_show_my_vehicles": {
+      "src": "[{0}] Show my boats and carts",
+      "zh": "[{0}] 显示我的船只与推车"
+    },
+    "sighsorry_bottleships_hint_hide_my_vehicles": {
+      "src": "[{0}] Hide my boats and carts",
+      "zh": "[{0}] 隐藏我的船只与推车"
+    }
+  }
+}

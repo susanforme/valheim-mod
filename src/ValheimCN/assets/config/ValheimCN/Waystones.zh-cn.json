@@ -1,0 +1,1691 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "shudnal.Waystones",
+    "targetName": "Waystones",
+    "targetVersion": "1.2.2",
+    "displayName": "Waystones - 路石传送",
+    "md5": "3ec468c7f79769617bf7ae8254da6bad",
+    "size": 264704
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "Charge mode": "充能模式",
+      "Item sacrifition": "物品献祭",
+      "Locations": "地点",
+      "Restrictions": "限制",
+      "Search mode": "搜索模式",
+      "Search mode - Icons": "搜索模式 - 图标",
+      "Travel cooldown": "传送冷却",
+      "Travel charge": "传送充能",
+      "Orientation mode": "朝向模式",
+      "Travelling effect": "传送效果"
+    },
+    "config": {
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Configuration is locked and can be changed by server admins only.",
+          "zh": "配置已锁定，只有服务器管理员才能更改。"
+        }
+      },
+      "General::Logging enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Enable logging.",
+          "zh": "启用日志记录。"
+        }
+      },
+      "General::Recipe": {
+        "name": "配方",
+        "desc": {
+          "src": "Piece recipe",
+          "zh": "部件配方"
+        },
+        "value": {
+          "src": "SurtlingCore:1,GreydwarfEye:5,Stone:5",
+          "zh": ""
+        }
+      },
+      "General::Disable waystone sparks": {
+        "name": "关闭路石火花",
+        "desc": {
+          "src": "Disable little sparks constantly emitting from waystone object. Restart required.",
+          "zh": "关闭路石物件持续冒出的小火花。需重启。"
+        }
+      },
+      "General::Waystone mode": {
+        "name": "路石模式",
+        "desc": {
+          "src": "Cooldown - You will only be able to teleport again after the specified time has passed\nCharge - requires waystone to be charged to start teleportation, charges consumption depends on distance, no cooldown on teleportation\nOrientation - Use waystones only for navigation, not teleportation",
+          "zh": "冷却 - 必须等设定时间过去才能再次传送\n充能 - 路石需先充能才能开启传送，充能消耗取决于距离，传送本身无冷却\n指引 - 路石只用于导航，不用于传送"
+        },
+        "value:Cooldown": "冷却",
+        "value:Charge": "充能",
+        "value:Orientation": "朝向"
+      },
+      "General::Max waystone charge": {
+        "name": "路石最大充能",
+        "desc": {
+          "src": "Maximum waystone charge for Charge mode.",
+          "zh": "充能模式下路石的最大充能。"
+        }
+      },
+      "Charge mode::Allow charge overdraft": {
+        "name": "允许透支充能",
+        "desc": {
+          "src": "If enabled, teleportation can consume more charge than the source waystone currently has as long as its charge is positive. This may leave negative charge.",
+          "zh": "开启后，只要出发路石的充能还是正数，传送就可以消耗超过它当前储量的充能。这可能让充能变成负数。"
+        }
+      },
+      "Charge mode::Default charge is full": {
+        "name": "默认充能已满",
+        "desc": {
+          "src": "If enabled, waystones without stored charge data start with maximum charge. If disabled, they start empty.",
+          "zh": "开启后，没有储能数据的路石会以满充能开始。关闭则以空充能开始。"
+        }
+      },
+      "Charge mode::Allow charge above maximum": {
+        "name": "允许超出上限充能",
+        "desc": {
+          "src": "If enabled, item sacrifices can increase stored charge above Max waystone charge, but only once.",
+          "zh": "开启后，献祭物品可以让储能超过路石充能上限，但只能超一次。"
+        }
+      },
+      "Charge mode::Charge storage": {
+        "name": "充能储量",
+        "desc": {
+          "src": "Where charge is stored and consumed.\nWaystone - item sacrifices charge the interacted waystone, and travel consumes the source waystone charge.\nPlayer - item sacrifices charge the player in current world data, and travel consumes player charge.",
+          "zh": "充能存在哪里、又从哪儿消耗。\n路石 - 献祭物品给所交互的那块路石充能，旅行时消耗出发地路石的充能。\n玩家 - 献祭物品给当前世界数据里的玩家充能，旅行时消耗玩家自身的充能。"
+        },
+        "value:Waystone": "路石",
+        "value:Player": "玩家"
+      },
+      "Item sacrifition::Sacrifice item from list to reduce cooldown": {
+        "name": "献祭列表中的物品以减少冷却",
+        "desc": {
+          "src": "Enable sacrifition of item from list to reduce waystone cooldown",
+          "zh": "启用献祭列表中的物品以减少路石冷却"
+        }
+      },
+      "Item sacrifition::Show available sacrifice items in hover text": {
+        "name": "在悬停文本中显示可用的献祭物品",
+        "desc": {
+          "src": "Show sacrifice items available to the player in waystone hover text.",
+          "zh": "在路石的悬停文本中，显示玩家可用的献祭物品。"
+        }
+      },
+      "Locations::Show waystones on map": {
+        "name": "在地图上显示路石",
+        "desc": {
+          "src": "Show waystone map pins",
+          "zh": "显示路石地图标记"
+        }
+      },
+      "Locations::Show current spawn": {
+        "name": "显示当前重生点",
+        "desc": {
+          "src": "Show current spawn point in search mode",
+          "zh": "在搜索模式中显示当前重生点"
+        }
+      },
+      "Locations::Show last location": {
+        "name": "显示上次位置",
+        "desc": {
+          "src": "Show last location from where you used fast travel last time in search mode",
+          "zh": "在搜索模式中显示你上次使用快速旅行时的起点位置"
+        }
+      },
+      "Locations::Show last ship": {
+        "name": "显示上次船只",
+        "desc": {
+          "src": "Show last ship position in search mode",
+          "zh": "在搜索模式中显示上次船只的位置"
+        }
+      },
+      "Locations::Show last tombstone": {
+        "name": "显示上次墓碑",
+        "desc": {
+          "src": "Show last death position in search mode",
+          "zh": "在搜索模式中显示上次死亡位置"
+        }
+      },
+      "Locations::Show sacrificial stones": {
+        "name": "显示献祭石",
+        "desc": {
+          "src": "Show sacrificial stones positioin in search mode",
+          "zh": "在搜索模式中显示献祭石的位置"
+        }
+      },
+      "Locations::Show Haldor": {
+        "name": "显示霍尔德",
+        "desc": {
+          "src": "Show Haldor location in search mode",
+          "zh": "在搜索模式中显示霍尔德的位置"
+        }
+      },
+      "Locations::Show Hildir": {
+        "name": "显示希尔德",
+        "desc": {
+          "src": "Show Hildir location in search mode",
+          "zh": "在搜索模式中显示希尔德的位置"
+        }
+      },
+      "Locations::Show Bog Witch": {
+        "name": "显示沼泽女巫",
+        "desc": {
+          "src": "Show Bog Witch location in search mode",
+          "zh": "在搜索模式中显示沼泽女巫的位置"
+        }
+      },
+      "Locations::Show waystones": {
+        "name": "显示路石",
+        "desc": {
+          "src": "Show waystones network in search mode",
+          "zh": "在搜索模式中显示路石网络"
+        }
+      },
+      "Locations::Show random point": {
+        "name": "显示随机点",
+        "desc": {
+          "src": "Show random point position in search mode",
+          "zh": "在搜索模式中显示随机点的位置"
+        }
+      },
+      "Restrictions::Emit noise on fast travelling": {
+        "name": "快速传送时发出声响",
+        "desc": {
+          "src": "If enabled then you will attract attention of nearby enemies on fast travelling start.",
+          "zh": "开启后，开始快速旅行时会引来附近敌人的注意。"
+        }
+      },
+      "Restrictions::Ignore encumbered to start search": {
+        "name": "开始搜寻时忽略超重",
+        "desc": {
+          "src": "If enabled then encumbrance check before search start will be omitted.",
+          "zh": "开启后，开始搜寻前将不再检查是否超重。"
+        }
+      },
+      "Restrictions::Ignore nonteleportable items to start search": {
+        "name": "开始搜寻时忽略不可传送物品",
+        "desc": {
+          "src": "If enabled then inventory check before search start will be omitted.",
+          "zh": "开启后，开始搜寻前将不再检查背包。"
+        }
+      },
+      "Restrictions::Ignore wet status to start search": {
+        "name": "开始搜寻时忽略潮湿状态",
+        "desc": {
+          "src": "If enabled then Wet status check before search start will be omitted.",
+          "zh": "开启后，开始搜寻前将不再检查潮湿状态。"
+        }
+      },
+      "Restrictions::Ignore nearby enemies to start search": {
+        "name": "开始搜寻时忽略附近敌人",
+        "desc": {
+          "src": "If enabled then Sensed by nearby enemies check before search start will be omitted.",
+          "zh": "开启后，开始搜寻前将不再检查是否被附近敌人察觉。"
+        }
+      },
+      "Restrictions::Ignore sitting to start search": {
+        "name": "开始搜寻时忽略坐姿",
+        "desc": {
+          "src": "If enabled then sitting position check before search start will be omitted.",
+          "zh": "开启后，开始搜寻前将不再检查坐姿。"
+        }
+      },
+      "Restrictions::Use shortcut to toggle search mode": {
+        "name": "使用快捷键切换搜索模式",
+        "desc": {
+          "src": "If set you can enter direction search mode by pressing shortcut. If not set - you have to sit in front of the waystone to start search mode.",
+          "zh": "设置后可按快捷键进入方向搜寻模式。不设置的话，必须坐在路石前才能进入搜寻模式。"
+        }
+      },
+      "Restrictions::Shortcut": {
+        "name": "快捷键",
+        "desc": {
+          "src": "Enter/Exit direction search mode",
+          "zh": "进入/退出方向搜索模式"
+        }
+      },
+      "Restrictions::Tag characters limit": {
+        "name": "标签字符上限",
+        "desc": {
+          "src": "Max length of waystone tag. Values less than 10 will be ignored.",
+          "zh": "路石标签的最大长度。小于 10 的数值会被忽略。"
+        }
+      },
+      "Restrictions::Allow all players to use activated waystones": {
+        "name": "所有人可用路石",
+        "desc": {
+          "src": "If enabled, any player can use a waystone once it has been activated by someone.",
+          "zh": "开启后，只要路石已被任何人激活，所有玩家都能使用它。"
+        }
+      },
+      "Search mode::Target sensitivity threshold": {
+        "name": "目标灵敏度",
+        "desc": {
+          "src": "Angle between look direction and target direction for location to appear in search mode",
+          "zh": "视线方向与目标方向的夹角小于多少度时，地点才会在搜寻模式中出现"
+        }
+      },
+      "Search mode::Screen sensitivity threshold": {
+        "name": "屏幕灵敏度要求",
+        "desc": {
+          "src": "Angle between look direction and target direction for location to start appearing in search mode",
+          "zh": "视线方向与目标方向的夹角小于多少度时，地点开始出现在搜寻模式中"
+        }
+      },
+      "Search mode::Screen fade max": {
+        "name": "屏幕暗淡上限",
+        "desc": {
+          "src": "Screen darkness when sensitivity threshold is not met.",
+          "zh": "灵敏度不够时的屏幕变暗程度。"
+        }
+      },
+      "Search mode::Screen fade min": {
+        "name": "屏幕暗淡下限",
+        "desc": {
+          "src": "Screen darkness when looking at target",
+          "zh": "看向目标时屏幕变暗的程度"
+        }
+      },
+      "Search mode::Sound effect sensitivity threshold": {
+        "name": "音效触发灵敏度",
+        "desc": {
+          "src": "Angle between look direction and target direction for sound to start appearing in direction search mode",
+          "zh": "视线方向与目标方向的夹角小于多少度时，声音开始出现在方向搜寻模式中"
+        }
+      },
+      "Search mode::Sound effect max volume": {
+        "name": "音效最大音量",
+        "desc": {
+          "src": "Volume of sound effect played in direction mode when looking at a target",
+          "zh": "在方向模式下注视目标时播放的音效音量"
+        }
+      },
+      "Search mode::Sound effect min volume": {
+        "name": "音效最小音量",
+        "desc": {
+          "src": "Volume of sound effect played in direction mode when sensitivity threshold is not met",
+          "zh": "在方向模式下未达到灵敏度要求时播放的音效音量"
+        }
+      },
+      "Search mode::Sound effect max pitch": {
+        "name": "音效最高音调",
+        "desc": {
+          "src": "Pitch of sound effect played in direction mode when looking at a target",
+          "zh": "方向模式下瞄准目标时播放的音效音高"
+        }
+      },
+      "Search mode::Sound effect min pitch": {
+        "name": "音效最低音调",
+        "desc": {
+          "src": "Pitch of sound effect played in direction mode when sensitivity threshold is not met.",
+          "zh": "方向模式下未达到灵敏度要求时播放的音效音高。"
+        }
+      },
+      "Search mode::Slow factor time": {
+        "name": "减速时间倍数",
+        "desc": {
+          "src": "Multiplier of speed ​​of time (singleplayer)",
+          "zh": "时间流速倍数（单人游戏）"
+        }
+      },
+      "Search mode::Slow factor mouse deceleration": {
+        "name": "鼠标减速倍数",
+        "desc": {
+          "src": "Mouse camera sensitivity acceleration factor.\nIncrease to make mouse acceleration proportionally lower, decrease to make mouse movement faster ",
+          "zh": "鼠标视角灵敏度的加速倍数。\n调高会让鼠标加速相应变低，调低则让鼠标移动更快 "
+        }
+      },
+      "Search mode::Slow factor mouse minimum": {
+        "name": "鼠标最低减速",
+        "desc": {
+          "src": "Minimum mouse camera sensitivity factor in search mode.",
+          "zh": "搜索模式下鼠标视角灵敏度的最小倍数。"
+        }
+      },
+      "Search mode::FoV delta": {
+        "name": "视野变化量",
+        "desc": {
+          "src": "How much camera FoV can be changed both sides using zoom",
+          "zh": "用缩放能把视野往两边各调多少"
+        }
+      },
+      "Search mode - Icons::Show direction icons": {
+        "name": "显示方向图标",
+        "desc": {
+          "src": "Show precise screen-space icons for available locations and player-built waystones when looking near their direction.",
+          "zh": "当你朝可用地点和玩家自建路石的方向看去时，显示精确的屏幕方向图标。"
+        }
+      },
+      "Search mode - Icons::Direction icon size": {
+        "name": "方向图标大小",
+        "desc": {
+          "src": "Screen-space direction icon size in pixels.",
+          "zh": "方向图标在屏幕上的像素大小。"
+        }
+      },
+      "Search mode - Icons::Icon sensitivity threshold": {
+        "name": "图标识别灵敏度",
+        "desc": {
+          "src": "Angle between look direction and target direction for direction icons to be visible.",
+          "zh": "视线方向与目标方向的夹角小于多少度时，方向图标才会显示。"
+        }
+      },
+      "Travel cooldown::Time": {
+        "name": "时间",
+        "desc": {
+          "src": "Time type to calculate cooldown.\nWorld time - calculate from time passed in game world\nGlobal time - calculate from real world time",
+          "zh": "用于计算冷却的时间类型。\n世界时间 - 按游戏世界内流逝的时间计算\n全局时间 - 按现实世界的时间计算"
+        },
+        "value:WorldTime": "世界时间",
+        "value:GlobalTime": "全局时间"
+      },
+      "Travel cooldown::Fast travelling distance maximum": {
+        "name": "快速旅行距离上限",
+        "desc": {
+          "src": "If fast travelling distance is larger then that cooldown will be set to maximum. World radius is 10000.",
+          "zh": "快速旅行距离大于该值时，冷却按最大值计算。世界半径为 10000。"
+        }
+      },
+      "Travel cooldown::Fast travelling distance minimum": {
+        "name": "快速旅行距离下限",
+        "desc": {
+          "src": "If fast travelling distance is smaller then that cooldown will be set to minimum. World radius is 10000.",
+          "zh": "快速旅行距离小于该值时，冷却按最小值计算。世界半径为 10000。"
+        }
+      },
+      "Travel cooldown::Fast travelling cooldown maximum": {
+        "name": "快速旅行冷却上限",
+        "desc": {
+          "src": "Maximal cooldown to be set after successfull fast travelling",
+          "zh": "快速旅行成功后设置的最长冷却时间"
+        }
+      },
+      "Travel cooldown::Fast travelling cooldown minimum": {
+        "name": "快速旅行冷却下限",
+        "desc": {
+          "src": "Minimal cooldown to be set after successfull fast travelling",
+          "zh": "成功快速传送后设置的最短冷却时间"
+        }
+      },
+      "Travel cooldown::Fast travelling interrupted cooldown": {
+        "name": "快速旅行中断冷却",
+        "desc": {
+          "src": "Cooldown to be set if fast travelling was interrupted",
+          "zh": "快速旅行被打断后要设置的冷却"
+        }
+      },
+      "Travel cooldown::Search mode cooldown": {
+        "name": "搜索模式冷却",
+        "desc": {
+          "src": "Cooldown to be set on search mode exit",
+          "zh": "退出搜索模式时要设置的冷却"
+        }
+      },
+      "Travel charge::Fast travelling distance maximum": {
+        "name": "快速旅行距离上限",
+        "desc": {
+          "src": "If fast travelling distance is larger than that, charge cost will be set to maximum. World radius is 10000.",
+          "zh": "快速旅行距离大于该值时，充能消耗按最大值计算。世界半径为 10000。"
+        }
+      },
+      "Travel charge::Fast travelling distance minimum": {
+        "name": "快速旅行距离下限",
+        "desc": {
+          "src": "If fast travelling distance is smaller than that, charge cost will be set to minimum. World radius is 10000.",
+          "zh": "快速旅行距离小于该值时，充能消耗按最小值计算。世界半径为 10000。"
+        }
+      },
+      "Travel charge::Fast travelling charge maximum": {
+        "name": "快速旅行充能上限",
+        "desc": {
+          "src": "Maximum charge cost after successful fast travelling.",
+          "zh": "成功快速传送后最多扣除的充能。"
+        }
+      },
+      "Travel charge::Fast travelling charge minimum": {
+        "name": "快速旅行充能下限",
+        "desc": {
+          "src": "Minimum charge cost after successful fast travelling.",
+          "zh": "成功快速传送后扣除的最少充能。"
+        }
+      },
+      "Orientation mode::Waystone visibility distance": {
+        "name": "路石可见距离",
+        "desc": {
+          "src": "Maximum distance to show other waystones in orientation mode.",
+          "zh": "定位模式下显示其他路石的最大距离。"
+        }
+      },
+      "Orientation mode::Distance unit": {
+        "name": "距离单位",
+        "desc": {
+          "src": "Displayed units for orientation mode distance.",
+          "zh": "方向模式的距离所使用的显示单位。"
+        },
+        "value:Meters": "米",
+        "value:Yards": "码"
+      },
+      "Orientation mode::Show distant current spawn": {
+        "name": "显示远处的当前重生点",
+        "desc": {
+          "src": "Show current spawn marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示当前重生点标记。"
+        }
+      },
+      "Orientation mode::Show distant last location": {
+        "name": "显示远处的上次位置",
+        "desc": {
+          "src": "Show last location marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示上次位置标记。"
+        }
+      },
+      "Orientation mode::Show distant last ship": {
+        "name": "显示远处的上次船只",
+        "desc": {
+          "src": "Show last ship marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示上次船只标记。"
+        }
+      },
+      "Orientation mode::Show distant last tombstone": {
+        "name": "显示远处的上次墓碑",
+        "desc": {
+          "src": "Show last tombstone marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示上次墓碑标记。"
+        }
+      },
+      "Orientation mode::Show distant sacrificial stones": {
+        "name": "显示远处的献祭石",
+        "desc": {
+          "src": "Show sacrificial stones marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示献祭石标记。"
+        }
+      },
+      "Orientation mode::Show distant Haldor": {
+        "name": "显示远处的霍尔德",
+        "desc": {
+          "src": "Show Haldor marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示霍尔德标记。"
+        }
+      },
+      "Orientation mode::Show distant Hildir": {
+        "name": "显示远处的希尔德",
+        "desc": {
+          "src": "Show Hildir marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示希尔德标记。"
+        }
+      },
+      "Orientation mode::Show distant Bog Witch": {
+        "name": "显示远处的沼泽女巫",
+        "desc": {
+          "src": "Show Bog Witch marker even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示沼泽女巫标记。"
+        }
+      },
+      "Orientation mode::Show distant waystones": {
+        "name": "显示远处的路石",
+        "desc": {
+          "src": "Show player-built waystone markers even if farther than orientation distance.",
+          "zh": "即使远于定向距离，也显示玩家自建的路石标记。"
+        }
+      },
+      "Travelling effect::Particles physics collision": {
+        "name": "粒子物理碰撞",
+        "desc": {
+          "src": "Make particles emitted while fast travelling collide with objects. Restart required.",
+          "zh": "让快速旅行时产生的粒子与物体发生碰撞。需重启。"
+        }
+      },
+      "Travelling effect::Particles amount maximum": {
+        "name": "粒子数量上限",
+        "desc": {
+          "src": "Maximum amount of particles emitted. Restart required.",
+          "zh": "最多能释放的粒子数。需重启。"
+        }
+      },
+      "Travelling effect::Particles rate over time maximum": {
+        "name": "粒子发射速率上限",
+        "desc": {
+          "src": "Maximum amount of particles emitted per second at the curve end. Restart required.",
+          "zh": "曲线末端每秒最多释放的粒子数。需重启。"
+        }
+      },
+      "Travelling effect::Particles rate over time minimum": {
+        "name": "粒子发射速率下限",
+        "desc": {
+          "src": "Minimum amount of particles emitted per second at the curve start. Restart required.",
+          "zh": "曲线起点每秒喷出的最少粒子量。需要重启。"
+        }
+      },
+      "Travelling effect::Particles force over time maximum": {
+        "name": "粒子受力最大值",
+        "desc": {
+          "src": "Maximum emission force of particles emitted at the curve end. Restart required.",
+          "zh": "曲线末端喷出粒子的最大力度。需要重启。"
+        }
+      },
+      "Travelling effect::Particles force over time minimum": {
+        "name": "粒子受力最小值",
+        "desc": {
+          "src": "Minimum emission force of particles emitted at the curve start. Restart required.",
+          "zh": "曲线起点喷出粒子的最小力度。需要重启。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "native"
+    },
+    "ws_compendium_sacrifice_items_topic": {
+      "src": "Waystone sacrifices",
+      "zh": "路石供品",
+      "seg": "items"
+    },
+    "ws_piece_waystone_name": {
+      "src": "Waystone",
+      "zh": "路石",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_description": {
+      "src": "Helps you find a way to a distant places",
+      "zh": "幫助你找到通往遙遠地方的路",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_activation": {
+      "src": "You touch the cold stone surface and you think of home",
+      "zh": "你觸摸冰冷的石頭表面，你就會想到家",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_activated": {
+      "src": "Active waystone",
+      "zh": "啟動的路石",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_activate": {
+      "src": "Activate",
+      "zh": "啟動",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_deactivate": {
+      "src": "Deactivate",
+      "zh": "停用",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_sit": {
+      "src": "Sit to interact",
+      "zh": "坐下來互動",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_settag": {
+      "src": "(Hold to set tag)",
+      "zh": "(按住設定標籤)",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_tag": {
+      "src": "Tag",
+      "zh": "標籤",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_cooldown_reduced": {
+      "src": "Cooldown reduced: $1 seconds",
+      "zh": "冷卻時間減少：$1 秒",
+      "seg": "pieces"
+    },
+    "ws_piece_waystone_charge_added": {
+      "src": "Waystone charged: +$1",
+      "zh": "路石已充能：+$1",
+      "seg": "pieces"
+    },
+    "WayEffect/Particle System": {
+      "src": "WayEffect/Particle System",
+      "zh": "WayEffect/Particle System",
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "m": {
+      "src": "m",
+      "zh": "m",
+      "homes": [
+        "method:Direction.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Tip": {
+      "src": "Tip",
+      "zh": "提示",
+      "homes": [
+        "method:Hud_Awake_BlackPanelInit.Postfix"
+      ],
+      "seg": "hud"
+    },
+    "ws_location_last_tombstone": {
+      "src": "Last tombstone",
+      "zh": "最後一個墓碑",
+      "seg": "tips"
+    },
+    "ws_location_last_ship": {
+      "src": "Last ship",
+      "zh": "最後一艘船",
+      "seg": "tips"
+    },
+    "ws_location_last_location": {
+      "src": "Last departure point",
+      "zh": "最後出發點",
+      "seg": "tips"
+    },
+    "ws_location_start_temple": {
+      "src": "Sacrificial Stones",
+      "zh": "祭祀石",
+      "seg": "tips"
+    },
+    "ws_location_spawn_point": {
+      "src": "Current spawn point",
+      "zh": "目前生成點",
+      "seg": "tips"
+    },
+    "ws_location_random_point": {
+      "src": "Random location",
+      "zh": "隨機位置",
+      "seg": "tips"
+    },
+    "ws_tooltip_start_search": {
+      "src": "Start searching",
+      "zh": "開始搜尋",
+      "seg": "tips"
+    },
+    "ws_tooltip_cooldown_after": {
+      "src": "Cooldown:",
+      "zh": "冷卻時間：",
+      "seg": "tips"
+    },
+    "ws_message_travelling_to": {
+      "src": "Moving:",
+      "zh": "移動中：",
+      "seg": "tips"
+    },
+    "se_waystone_name": {
+      "src": "Fast travel",
+      "zh": "快速旅行",
+      "seg": "tips"
+    },
+    "se_waystone_tooltip": {
+      "src": "Safe journey to you.",
+      "zh": "祝您一路平安。",
+      "seg": "tips"
+    },
+    "ws_tutorial_waystone_label": {
+      "src": "Hugin: Waystones",
+      "zh": "胡金：路石",
+      "seg": "tips"
+    },
+    "ws_tutorial_waystone_text": {
+      "src": "Waystones allow you to <color=yellow>fast travel</color> to distant locations and other waystones.\n\nSit in front of a waystone and begin your search.\nLocate a distant place with your gaze to fast travel there.\n\n<color=yellow>Activate and mark</color> a waystone to be able to return to it later.",
+      "zh": "路石可以让你<color=yellow>快速旅行</color>到遥远的地点和其他路石。\n\n坐在路石前开始搜索。\n用目光定位一个遥远的地方并快速前往。\n\n<color=yellow>启动并标记</color>路石以便稍后返回。",
+      "seg": "tips"
+    },
+    "ws_tutorial_waystone_topic": {
+      "src": "You have built a waystone",
+      "zh": "你已經建造了一塊路石",
+      "seg": "tips"
+    },
+    "ws_tutorial_waystone_text_orientation": {
+      "src": "Waystones help you <color=yellow>search and orient</color> by distant locations and active waystones.\n\nSit in front of a waystone and begin your search.\nAim at markers to check direction and distance.\n\n<color=yellow>Activate and mark</color> a waystone to see it from distance.",
+      "zh": "路石可帮助你根据遥远地点和已激活的路石<color=yellow>搜索并辨认方向</color>。\n\n坐在路石前开始搜索。\n瞄准标记以查看方向和距离。\n\n<color=yellow>启动并标记</color>路石，使其能从远处看到。",
+      "seg": "tips"
+    },
+    "ws_tooltip_travel_cost": {
+      "src": "Travel cost:",
+      "zh": "旅行消耗：",
+      "seg": "tips"
+    },
+    "ws_tooltip_arrival_charge": {
+      "src": "Arrival waystone charge:",
+      "zh": "目的地路石充能：",
+      "seg": "tips"
+    },
+    "ws_tooltip_return_check": {
+      "src": "Enough charge for return:",
+      "zh": "返程充能足够：",
+      "seg": "tips"
+    },
+    "ws_message_not_enough_charge": {
+      "src": "Waystone is out of charge",
+      "zh": "路石已无充能",
+      "seg": "tips"
+    },
+    "ws_tooltip_distance": {
+      "src": "Distance:",
+      "zh": "距离：",
+      "seg": "tips"
+    },
+    "ws_tooltip_waystone_charge": {
+      "src": "Waystone charge:",
+      "zh": "路石充能：",
+      "seg": "tips"
+    },
+    "ws_tooltip_player_charge": {
+      "src": "Player charge:",
+      "zh": "角色充能：",
+      "seg": "tips"
+    },
+    "ws_tooltip_player_charge_after": {
+      "src": "Player charge after travel:",
+      "zh": "旅行后角色充能：",
+      "seg": "tips"
+    },
+    "ws_tooltip_sacrifice_reduce_cooldown": {
+      "src": "Sacrifice items to reduce travel cooldown:",
+      "zh": "献祭物品以缩短旅行冷却时间：",
+      "seg": "tips"
+    },
+    "ws_tooltip_sacrifice_add_charge": {
+      "src": "Sacrifice items to add charges:",
+      "zh": "献祭物品以增加充能：",
+      "seg": "tips"
+    },
+    "ws_tooltip_seconds": {
+      "src": "Seconds",
+      "zh": "秒",
+      "seg": "tips"
+    },
+    "ws_tooltip_charges": {
+      "src": "Charges",
+      "zh": "充能",
+      "seg": "tips"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Block": {
+      "src": "Block",
+      "zh": "格挡",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "seg": "tips"
+    },
+    "WayEffect/Particle System sparcs": {
+      "src": "WayEffect/Particle System sparcs",
+      "zh": "WayEffect/Particle System sparcs",
+      "seg": "tips"
+    },
+    "WayEffect/Point light": {
+      "src": "WayEffect/Point light",
+      "zh": "WayEffect/Point light",
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "轻型",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "seg": "tips"
+    },
+    "Configuration is locked and can be changed by server admins only.": {
+      "src": "Configuration is locked and can be changed by server admins only.",
+      "zh": "配置已锁定，只有服务器管理员才能更改。",
+      "seg": "tips"
+    },
+    "Logging enabled": {
+      "src": "Logging enabled",
+      "zh": "启用日志",
+      "seg": "tips"
+    },
+    "Enable logging.": {
+      "src": "Enable logging.",
+      "zh": "启用日志记录。",
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "Piece recipe": {
+      "src": "Piece recipe",
+      "zh": "部件配方",
+      "seg": "tips"
+    },
+    "Disable waystone sparks": {
+      "src": "Disable waystone sparks",
+      "zh": "关闭路石火花",
+      "seg": "tips"
+    },
+    "Disable little sparks constantly emitting from waystone object. Restart required.": {
+      "src": "Disable little sparks constantly emitting from waystone object. Restart required.",
+      "zh": "关闭路石物件持续冒出的小火花。需重启。",
+      "seg": "tips"
+    },
+    "Waystone mode": {
+      "src": "Waystone mode",
+      "zh": "路石模式",
+      "seg": "tips"
+    },
+    "Cooldown - You will only be able to teleport again after the specified time has passed\nCharge - requires waystone to be charged to start teleportation, charges consumption depends on distance, no cooldown on teleportation\nOrientation - Use waystones only for navigation, not teleportation": {
+      "src": "Cooldown - You will only be able to teleport again after the specified time has passed\nCharge - requires waystone to be charged to start teleportation, charges consumption depends on distance, no cooldown on teleportation\nOrientation - Use waystones only for navigation, not teleportation",
+      "zh": "冷却 - 必须等设定时间过去才能再次传送\n充能 - 路石需先充能才能开启传送，充能消耗取决于距离，传送本身无冷却\n指引 - 路石只用于导航，不用于传送",
+      "seg": "tips"
+    },
+    "Max waystone charge": {
+      "src": "Max waystone charge",
+      "zh": "路石最大充能",
+      "seg": "tips"
+    },
+    "Charge mode": {
+      "src": "Charge mode",
+      "zh": "充能模式",
+      "seg": "tips"
+    },
+    "Allow charge overdraft": {
+      "src": "Allow charge overdraft",
+      "zh": "允许透支充能",
+      "seg": "tips"
+    },
+    "If enabled, teleportation can consume more charge than the source waystone currently has as long as its charge is positive. This may leave negative charge.": {
+      "src": "If enabled, teleportation can consume more charge than the source waystone currently has as long as its charge is positive. This may leave negative charge.",
+      "zh": "开启后，只要出发路石的充能还是正数，传送就可以消耗超过它当前储量的充能。这可能让充能变成负数。",
+      "seg": "tips"
+    },
+    "Default charge is full": {
+      "src": "Default charge is full",
+      "zh": "默认充能已满",
+      "seg": "tips"
+    },
+    "If enabled, waystones without stored charge data start with maximum charge. If disabled, they start empty.": {
+      "src": "If enabled, waystones without stored charge data start with maximum charge. If disabled, they start empty.",
+      "zh": "开启后，没有储能数据的路石会以满充能开始。关闭则以空充能开始。",
+      "seg": "tips"
+    },
+    "Allow charge above maximum": {
+      "src": "Allow charge above maximum",
+      "zh": "允许超出上限充能",
+      "seg": "tips"
+    },
+    "If enabled, item sacrifices can increase stored charge above Max waystone charge, but only once.": {
+      "src": "If enabled, item sacrifices can increase stored charge above Max waystone charge, but only once.",
+      "zh": "开启后，献祭物品可以让储能超过路石充能上限，但只能超一次。",
+      "seg": "tips"
+    },
+    "Charge storage": {
+      "src": "Charge storage",
+      "zh": "充能储量",
+      "seg": "tips"
+    },
+    "Where charge is stored and consumed.\nWaystone - item sacrifices charge the interacted waystone, and travel consumes the source waystone charge.\nPlayer - item sacrifices charge the player in current world data, and travel consumes player charge.": {
+      "src": "Where charge is stored and consumed.\nWaystone - item sacrifices charge the interacted waystone, and travel consumes the source waystone charge.\nPlayer - item sacrifices charge the player in current world data, and travel consumes player charge.",
+      "zh": "充能存在哪里、又从哪儿消耗。\n路石 - 献祭物品给所交互的那块路石充能，旅行时消耗出发地路石的充能。\n玩家 - 献祭物品给当前世界数据里的玩家充能，旅行时消耗玩家自身的充能。",
+      "seg": "tips"
+    },
+    "Item sacrifition": {
+      "src": "Item sacrifition",
+      "zh": "物品献祭",
+      "seg": "tips"
+    },
+    "Sacrifice item from list to reduce cooldown": {
+      "src": "Sacrifice item from list to reduce cooldown",
+      "zh": "献祭列表中的物品以减少冷却",
+      "seg": "tips"
+    },
+    "Enable sacrifition of item from list to reduce waystone cooldown": {
+      "src": "Enable sacrifition of item from list to reduce waystone cooldown",
+      "zh": "启用献祭列表中的物品以减少路石冷却",
+      "seg": "tips"
+    },
+    "Show available sacrifice items in hover text": {
+      "src": "Show available sacrifice items in hover text",
+      "zh": "在悬停文本中显示可用的献祭物品",
+      "seg": "tips"
+    },
+    "Show sacrifice items available to the player in waystone hover text.": {
+      "src": "Show sacrifice items available to the player in waystone hover text.",
+      "zh": "在路石的悬停文本中，显示玩家可用的献祭物品。",
+      "seg": "tips"
+    },
+    "Show waystones on map": {
+      "src": "Show waystones on map",
+      "zh": "在地图上显示路石",
+      "seg": "tips"
+    },
+    "Show waystone map pins": {
+      "src": "Show waystone map pins",
+      "zh": "显示路石地图标记",
+      "seg": "tips"
+    },
+    "Show current spawn": {
+      "src": "Show current spawn",
+      "zh": "显示当前重生点",
+      "seg": "tips"
+    },
+    "Show current spawn point in search mode": {
+      "src": "Show current spawn point in search mode",
+      "zh": "在搜索模式中显示当前重生点",
+      "seg": "tips"
+    },
+    "Show last location": {
+      "src": "Show last location",
+      "zh": "显示上次位置",
+      "seg": "tips"
+    },
+    "Show last location from where you used fast travel last time in search mode": {
+      "src": "Show last location from where you used fast travel last time in search mode",
+      "zh": "在搜索模式中显示你上次使用快速旅行时的起点位置",
+      "seg": "tips"
+    },
+    "Show last ship": {
+      "src": "Show last ship",
+      "zh": "显示上次船只",
+      "seg": "tips"
+    },
+    "Show last ship position in search mode": {
+      "src": "Show last ship position in search mode",
+      "zh": "在搜索模式中显示上次船只的位置",
+      "seg": "tips"
+    },
+    "Show last tombstone": {
+      "src": "Show last tombstone",
+      "zh": "显示上次墓碑",
+      "seg": "tips"
+    },
+    "Show last death position in search mode": {
+      "src": "Show last death position in search mode",
+      "zh": "在搜索模式中显示上次死亡位置",
+      "seg": "tips"
+    },
+    "Show sacrificial stones": {
+      "src": "Show sacrificial stones",
+      "zh": "显示献祭石",
+      "seg": "tips"
+    },
+    "Show sacrificial stones positioin in search mode": {
+      "src": "Show sacrificial stones positioin in search mode",
+      "zh": "在搜索模式中显示献祭石的位置",
+      "seg": "tips"
+    },
+    "Show Haldor": {
+      "src": "Show Haldor",
+      "zh": "显示霍尔德",
+      "seg": "tips"
+    },
+    "Show Haldor location in search mode": {
+      "src": "Show Haldor location in search mode",
+      "zh": "在搜索模式中显示霍尔德的位置",
+      "seg": "tips"
+    },
+    "Show Hildir": {
+      "src": "Show Hildir",
+      "zh": "显示希尔德",
+      "seg": "tips"
+    },
+    "Show Hildir location in search mode": {
+      "src": "Show Hildir location in search mode",
+      "zh": "在搜索模式中显示希尔德的位置",
+      "seg": "tips"
+    },
+    "Show Bog Witch": {
+      "src": "Show Bog Witch",
+      "zh": "显示沼泽女巫",
+      "seg": "tips"
+    },
+    "Show Bog Witch location in search mode": {
+      "src": "Show Bog Witch location in search mode",
+      "zh": "在搜索模式中显示沼泽女巫的位置",
+      "seg": "tips"
+    },
+    "Show waystones": {
+      "src": "Show waystones",
+      "zh": "显示路石",
+      "seg": "tips"
+    },
+    "Show waystones network in search mode": {
+      "src": "Show waystones network in search mode",
+      "zh": "在搜索模式中显示路石网络",
+      "seg": "tips"
+    },
+    "Show random point": {
+      "src": "Show random point",
+      "zh": "显示随机点",
+      "seg": "tips"
+    },
+    "Show random point position in search mode": {
+      "src": "Show random point position in search mode",
+      "zh": "在搜索模式中显示随机点的位置",
+      "seg": "tips"
+    },
+    "Emit noise on fast travelling": {
+      "src": "Emit noise on fast travelling",
+      "zh": "快速传送时发出声响",
+      "seg": "tips"
+    },
+    "If enabled then you will attract attention of nearby enemies on fast travelling start.": {
+      "src": "If enabled then you will attract attention of nearby enemies on fast travelling start.",
+      "zh": "开启后，开始快速旅行时会引来附近敌人的注意。",
+      "seg": "tips"
+    },
+    "Ignore encumbered to start search": {
+      "src": "Ignore encumbered to start search",
+      "zh": "开始搜寻时忽略超重",
+      "seg": "tips"
+    },
+    "If enabled then encumbrance check before search start will be omitted.": {
+      "src": "If enabled then encumbrance check before search start will be omitted.",
+      "zh": "开启后，开始搜寻前将不再检查是否超重。",
+      "seg": "tips"
+    },
+    "Ignore nonteleportable items to start search": {
+      "src": "Ignore nonteleportable items to start search",
+      "zh": "开始搜寻时忽略不可传送物品",
+      "seg": "tips"
+    },
+    "If enabled then inventory check before search start will be omitted.": {
+      "src": "If enabled then inventory check before search start will be omitted.",
+      "zh": "开启后，开始搜寻前将不再检查背包。",
+      "seg": "tips"
+    },
+    "Ignore wet status to start search": {
+      "src": "Ignore wet status to start search",
+      "zh": "开始搜寻时忽略潮湿状态",
+      "seg": "tips"
+    },
+    "If enabled then Wet status check before search start will be omitted.": {
+      "src": "If enabled then Wet status check before search start will be omitted.",
+      "zh": "开启后，开始搜寻前将不再检查潮湿状态。",
+      "seg": "tips"
+    },
+    "Ignore nearby enemies to start search": {
+      "src": "Ignore nearby enemies to start search",
+      "zh": "开始搜寻时忽略附近敌人",
+      "seg": "tips"
+    },
+    "If enabled then Sensed by nearby enemies check before search start will be omitted.": {
+      "src": "If enabled then Sensed by nearby enemies check before search start will be omitted.",
+      "zh": "开启后，开始搜寻前将不再检查是否被附近敌人察觉。",
+      "seg": "tips"
+    },
+    "Ignore sitting to start search": {
+      "src": "Ignore sitting to start search",
+      "zh": "开始搜寻时忽略坐姿",
+      "seg": "tips"
+    },
+    "If enabled then sitting position check before search start will be omitted.": {
+      "src": "If enabled then sitting position check before search start will be omitted.",
+      "zh": "开启后，开始搜寻前将不再检查坐姿。",
+      "seg": "tips"
+    },
+    "Use shortcut to toggle search mode": {
+      "src": "Use shortcut to toggle search mode",
+      "zh": "使用快捷键切换搜索模式",
+      "seg": "tips"
+    },
+    "If set you can enter direction search mode by pressing shortcut. If not set - you have to sit in front of the waystone to start search mode.": {
+      "src": "If set you can enter direction search mode by pressing shortcut. If not set - you have to sit in front of the waystone to start search mode.",
+      "zh": "设置后可按快捷键进入方向搜寻模式。不设置的话，必须坐在路石前才能进入搜寻模式。",
+      "seg": "tips"
+    },
+    "Enter/Exit direction search mode": {
+      "src": "Enter/Exit direction search mode",
+      "zh": "进入/退出方向搜索模式",
+      "seg": "tips"
+    },
+    "Tag characters limit": {
+      "src": "Tag characters limit",
+      "zh": "标签字符上限",
+      "seg": "tips"
+    },
+    "Max length of waystone tag. Values less than 10 will be ignored.": {
+      "src": "Max length of waystone tag. Values less than 10 will be ignored.",
+      "zh": "路石标签的最大长度。小于 10 的数值会被忽略。",
+      "seg": "tips"
+    },
+    "Allow all players to use activated waystones": {
+      "src": "Allow all players to use activated waystones",
+      "zh": "所有人可用路石",
+      "seg": "tips"
+    },
+    "If enabled, any player can use a waystone once it has been activated by someone.": {
+      "src": "If enabled, any player can use a waystone once it has been activated by someone.",
+      "zh": "开启后，只要路石已被任何人激活，所有玩家都能使用它。",
+      "seg": "tips"
+    },
+    "Search mode": {
+      "src": "Search mode",
+      "zh": "搜索模式",
+      "seg": "tips"
+    },
+    "Target sensitivity threshold": {
+      "src": "Target sensitivity threshold",
+      "zh": "目标灵敏度",
+      "seg": "tips"
+    },
+    "Angle between look direction and target direction for location to appear in search mode": {
+      "src": "Angle between look direction and target direction for location to appear in search mode",
+      "zh": "视线方向与目标方向的夹角小于多少度时，地点才会在搜寻模式中出现",
+      "seg": "tips"
+    },
+    "Screen sensitivity threshold": {
+      "src": "Screen sensitivity threshold",
+      "zh": "屏幕灵敏度要求",
+      "seg": "tips"
+    },
+    "Angle between look direction and target direction for location to start appearing in search mode": {
+      "src": "Angle between look direction and target direction for location to start appearing in search mode",
+      "zh": "视线方向与目标方向的夹角小于多少度时，地点开始出现在搜寻模式中",
+      "seg": "tips"
+    },
+    "Screen fade max": {
+      "src": "Screen fade max",
+      "zh": "屏幕暗淡上限",
+      "seg": "tips"
+    },
+    "Screen darkness when sensitivity threshold is not met.": {
+      "src": "Screen darkness when sensitivity threshold is not met.",
+      "zh": "灵敏度不够时的屏幕变暗程度。",
+      "seg": "tips"
+    },
+    "Screen fade min": {
+      "src": "Screen fade min",
+      "zh": "屏幕暗淡下限",
+      "seg": "tips"
+    },
+    "Screen darkness when looking at target": {
+      "src": "Screen darkness when looking at target",
+      "zh": "看向目标时屏幕变暗的程度",
+      "seg": "tips"
+    },
+    "Sound effect sensitivity threshold": {
+      "src": "Sound effect sensitivity threshold",
+      "zh": "音效触发灵敏度",
+      "seg": "tips"
+    },
+    "Angle between look direction and target direction for sound to start appearing in direction search mode": {
+      "src": "Angle between look direction and target direction for sound to start appearing in direction search mode",
+      "zh": "视线方向与目标方向的夹角小于多少度时，声音开始出现在方向搜寻模式中",
+      "seg": "tips"
+    },
+    "Sound effect max volume": {
+      "src": "Sound effect max volume",
+      "zh": "音效最大音量",
+      "seg": "tips"
+    },
+    "Volume of sound effect played in direction mode when looking at a target": {
+      "src": "Volume of sound effect played in direction mode when looking at a target",
+      "zh": "在方向模式下注视目标时播放的音效音量",
+      "seg": "tips"
+    },
+    "Sound effect min volume": {
+      "src": "Sound effect min volume",
+      "zh": "音效最小音量",
+      "seg": "tips"
+    },
+    "Volume of sound effect played in direction mode when sensitivity threshold is not met": {
+      "src": "Volume of sound effect played in direction mode when sensitivity threshold is not met",
+      "zh": "在方向模式下未达到灵敏度要求时播放的音效音量",
+      "seg": "tips"
+    },
+    "Sound effect max pitch": {
+      "src": "Sound effect max pitch",
+      "zh": "音效最高音调",
+      "seg": "tips"
+    },
+    "Pitch of sound effect played in direction mode when looking at a target": {
+      "src": "Pitch of sound effect played in direction mode when looking at a target",
+      "zh": "方向模式下瞄准目标时播放的音效音高",
+      "seg": "tips"
+    },
+    "Sound effect min pitch": {
+      "src": "Sound effect min pitch",
+      "zh": "音效最低音调",
+      "seg": "tips"
+    },
+    "Pitch of sound effect played in direction mode when sensitivity threshold is not met.": {
+      "src": "Pitch of sound effect played in direction mode when sensitivity threshold is not met.",
+      "zh": "方向模式下未达到灵敏度要求时播放的音效音高。",
+      "seg": "tips"
+    },
+    "Slow factor time": {
+      "src": "Slow factor time",
+      "zh": "减速时间倍数",
+      "seg": "tips"
+    },
+    "Multiplier of speed ​​of time (singleplayer)": {
+      "src": "Multiplier of speed ​​of time (singleplayer)",
+      "zh": "时间流速倍数（单人游戏）",
+      "seg": "tips"
+    },
+    "Slow factor mouse deceleration": {
+      "src": "Slow factor mouse deceleration",
+      "zh": "鼠标减速倍数",
+      "seg": "tips"
+    },
+    "Slow factor mouse minimum": {
+      "src": "Slow factor mouse minimum",
+      "zh": "鼠标最低减速",
+      "seg": "tips"
+    },
+    "Minimum mouse camera sensitivity factor in search mode.": {
+      "src": "Minimum mouse camera sensitivity factor in search mode.",
+      "zh": "搜索模式下鼠标视角灵敏度的最小倍数。",
+      "seg": "tips"
+    },
+    "FoV delta": {
+      "src": "FoV delta",
+      "zh": "视野变化量",
+      "seg": "tips"
+    },
+    "How much camera FoV can be changed both sides using zoom": {
+      "src": "How much camera FoV can be changed both sides using zoom",
+      "zh": "用缩放能把视野往两边各调多少",
+      "seg": "tips"
+    },
+    "Search mode - Icons": {
+      "src": "Search mode - Icons",
+      "zh": "搜索模式 - 图标",
+      "seg": "tips"
+    },
+    "Show direction icons": {
+      "src": "Show direction icons",
+      "zh": "显示方向图标",
+      "seg": "tips"
+    },
+    "Show precise screen-space icons for available locations and player-built waystones when looking near their direction.": {
+      "src": "Show precise screen-space icons for available locations and player-built waystones when looking near their direction.",
+      "zh": "当你朝可用地点和玩家自建路石的方向看去时，显示精确的屏幕方向图标。",
+      "seg": "tips"
+    },
+    "Direction icon size": {
+      "src": "Direction icon size",
+      "zh": "方向图标大小",
+      "seg": "tips"
+    },
+    "Icon sensitivity threshold": {
+      "src": "Icon sensitivity threshold",
+      "zh": "图标识别灵敏度",
+      "seg": "tips"
+    },
+    "Angle between look direction and target direction for direction icons to be visible.": {
+      "src": "Angle between look direction and target direction for direction icons to be visible.",
+      "zh": "视线方向与目标方向的夹角小于多少度时，方向图标才会显示。",
+      "seg": "tips"
+    },
+    "Travel cooldown": {
+      "src": "Travel cooldown",
+      "zh": "传送冷却",
+      "seg": "tips"
+    },
+    "Time": {
+      "src": "Time",
+      "zh": "时间",
+      "seg": "tips"
+    },
+    "Time type to calculate cooldown.\nWorld time - calculate from time passed in game world\nGlobal time - calculate from real world time": {
+      "src": "Time type to calculate cooldown.\nWorld time - calculate from time passed in game world\nGlobal time - calculate from real world time",
+      "zh": "用于计算冷却的时间类型。\n世界时间 - 按游戏世界内流逝的时间计算\n全局时间 - 按现实世界的时间计算",
+      "seg": "tips"
+    },
+    "Fast travelling distance maximum": {
+      "src": "Fast travelling distance maximum",
+      "zh": "快速旅行距离上限",
+      "seg": "tips"
+    },
+    "If fast travelling distance is larger then that cooldown will be set to maximum. World radius is 10000.": {
+      "src": "If fast travelling distance is larger then that cooldown will be set to maximum. World radius is 10000.",
+      "zh": "快速旅行距离大于该值时，冷却按最大值计算。世界半径为 10000。",
+      "seg": "tips"
+    },
+    "Fast travelling distance minimum": {
+      "src": "Fast travelling distance minimum",
+      "zh": "快速旅行距离下限",
+      "seg": "tips"
+    },
+    "If fast travelling distance is smaller then that cooldown will be set to minimum. World radius is 10000.": {
+      "src": "If fast travelling distance is smaller then that cooldown will be set to minimum. World radius is 10000.",
+      "zh": "快速旅行距离小于该值时，冷却按最小值计算。世界半径为 10000。",
+      "seg": "tips"
+    },
+    "Fast travelling cooldown maximum": {
+      "src": "Fast travelling cooldown maximum",
+      "zh": "快速旅行冷却上限",
+      "seg": "tips"
+    },
+    "Maximal cooldown to be set after successfull fast travelling": {
+      "src": "Maximal cooldown to be set after successfull fast travelling",
+      "zh": "快速旅行成功后设置的最长冷却时间",
+      "seg": "tips"
+    },
+    "Fast travelling cooldown minimum": {
+      "src": "Fast travelling cooldown minimum",
+      "zh": "快速旅行冷却下限",
+      "seg": "tips"
+    },
+    "Minimal cooldown to be set after successfull fast travelling": {
+      "src": "Minimal cooldown to be set after successfull fast travelling",
+      "zh": "成功快速传送后设置的最短冷却时间",
+      "seg": "tips"
+    },
+    "Fast travelling interrupted cooldown": {
+      "src": "Fast travelling interrupted cooldown",
+      "zh": "快速旅行中断冷却",
+      "seg": "tips"
+    },
+    "Cooldown to be set if fast travelling was interrupted": {
+      "src": "Cooldown to be set if fast travelling was interrupted",
+      "zh": "快速旅行被打断后要设置的冷却",
+      "seg": "tips"
+    },
+    "Search mode cooldown": {
+      "src": "Search mode cooldown",
+      "zh": "搜索模式冷却",
+      "seg": "tips"
+    },
+    "Cooldown to be set on search mode exit": {
+      "src": "Cooldown to be set on search mode exit",
+      "zh": "退出搜索模式时要设置的冷却",
+      "seg": "tips"
+    },
+    "Travel charge": {
+      "src": "Travel charge",
+      "zh": "传送充能",
+      "seg": "tips"
+    },
+    "If fast travelling distance is larger than that, charge cost will be set to maximum. World radius is 10000.": {
+      "src": "If fast travelling distance is larger than that, charge cost will be set to maximum. World radius is 10000.",
+      "zh": "快速旅行距离大于该值时，充能消耗按最大值计算。世界半径为 10000。",
+      "seg": "tips"
+    },
+    "If fast travelling distance is smaller than that, charge cost will be set to minimum. World radius is 10000.": {
+      "src": "If fast travelling distance is smaller than that, charge cost will be set to minimum. World radius is 10000.",
+      "zh": "快速旅行距离小于该值时，充能消耗按最小值计算。世界半径为 10000。",
+      "seg": "tips"
+    },
+    "Fast travelling charge maximum": {
+      "src": "Fast travelling charge maximum",
+      "zh": "快速旅行充能上限",
+      "seg": "tips"
+    },
+    "Fast travelling charge minimum": {
+      "src": "Fast travelling charge minimum",
+      "zh": "快速旅行充能下限",
+      "seg": "tips"
+    },
+    "Orientation mode": {
+      "src": "Orientation mode",
+      "zh": "朝向模式",
+      "seg": "tips"
+    },
+    "Waystone visibility distance": {
+      "src": "Waystone visibility distance",
+      "zh": "路石可见距离",
+      "seg": "tips"
+    },
+    "Maximum distance to show other waystones in orientation mode.": {
+      "src": "Maximum distance to show other waystones in orientation mode.",
+      "zh": "定位模式下显示其他路石的最大距离。",
+      "seg": "tips"
+    },
+    "Distance unit": {
+      "src": "Distance unit",
+      "zh": "距离单位",
+      "seg": "tips"
+    },
+    "Displayed units for orientation mode distance.": {
+      "src": "Displayed units for orientation mode distance.",
+      "zh": "方向模式的距离所使用的显示单位。",
+      "seg": "tips"
+    },
+    "Show distant current spawn": {
+      "src": "Show distant current spawn",
+      "zh": "显示远处的当前重生点",
+      "seg": "tips"
+    },
+    "Show current spawn marker even if farther than orientation distance.": {
+      "src": "Show current spawn marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示当前重生点标记。",
+      "seg": "tips"
+    },
+    "Show distant last location": {
+      "src": "Show distant last location",
+      "zh": "显示远处的上次位置",
+      "seg": "tips"
+    },
+    "Show last location marker even if farther than orientation distance.": {
+      "src": "Show last location marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示上次位置标记。",
+      "seg": "tips"
+    },
+    "Show distant last ship": {
+      "src": "Show distant last ship",
+      "zh": "显示远处的上次船只",
+      "seg": "tips"
+    },
+    "Show last ship marker even if farther than orientation distance.": {
+      "src": "Show last ship marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示上次船只标记。",
+      "seg": "tips"
+    },
+    "Show distant last tombstone": {
+      "src": "Show distant last tombstone",
+      "zh": "显示远处的上次墓碑",
+      "seg": "tips"
+    },
+    "Show last tombstone marker even if farther than orientation distance.": {
+      "src": "Show last tombstone marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示上次墓碑标记。",
+      "seg": "tips"
+    },
+    "Show distant sacrificial stones": {
+      "src": "Show distant sacrificial stones",
+      "zh": "显示远处的献祭石",
+      "seg": "tips"
+    },
+    "Show sacrificial stones marker even if farther than orientation distance.": {
+      "src": "Show sacrificial stones marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示献祭石标记。",
+      "seg": "tips"
+    },
+    "Show distant Haldor": {
+      "src": "Show distant Haldor",
+      "zh": "显示远处的霍尔德",
+      "seg": "tips"
+    },
+    "Show Haldor marker even if farther than orientation distance.": {
+      "src": "Show Haldor marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示霍尔德标记。",
+      "seg": "tips"
+    },
+    "Show distant Hildir": {
+      "src": "Show distant Hildir",
+      "zh": "显示远处的希尔德",
+      "seg": "tips"
+    },
+    "Show Hildir marker even if farther than orientation distance.": {
+      "src": "Show Hildir marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示希尔德标记。",
+      "seg": "tips"
+    },
+    "Show distant Bog Witch": {
+      "src": "Show distant Bog Witch",
+      "zh": "显示远处的沼泽女巫",
+      "seg": "tips"
+    },
+    "Show Bog Witch marker even if farther than orientation distance.": {
+      "src": "Show Bog Witch marker even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示沼泽女巫标记。",
+      "seg": "tips"
+    },
+    "Show distant waystones": {
+      "src": "Show distant waystones",
+      "zh": "显示远处的路石",
+      "seg": "tips"
+    },
+    "Show player-built waystone markers even if farther than orientation distance.": {
+      "src": "Show player-built waystone markers even if farther than orientation distance.",
+      "zh": "即使远于定向距离，也显示玩家自建的路石标记。",
+      "seg": "tips"
+    },
+    "Travelling effect": {
+      "src": "Travelling effect",
+      "zh": "传送效果",
+      "seg": "tips"
+    },
+    "Particles physics collision": {
+      "src": "Particles physics collision",
+      "zh": "粒子物理碰撞",
+      "seg": "tips"
+    },
+    "Make particles emitted while fast travelling collide with objects. Restart required.": {
+      "src": "Make particles emitted while fast travelling collide with objects. Restart required.",
+      "zh": "让快速旅行时产生的粒子与物体发生碰撞。需重启。",
+      "seg": "tips"
+    },
+    "Particles amount maximum": {
+      "src": "Particles amount maximum",
+      "zh": "粒子数量上限",
+      "seg": "tips"
+    },
+    "Maximum amount of particles emitted. Restart required.": {
+      "src": "Maximum amount of particles emitted. Restart required.",
+      "zh": "最多能释放的粒子数。需重启。",
+      "seg": "tips"
+    },
+    "Particles rate over time maximum": {
+      "src": "Particles rate over time maximum",
+      "zh": "粒子发射速率上限",
+      "seg": "tips"
+    },
+    "Maximum amount of particles emitted per second at the curve end. Restart required.": {
+      "src": "Maximum amount of particles emitted per second at the curve end. Restart required.",
+      "zh": "曲线末端每秒最多释放的粒子数。需重启。",
+      "seg": "tips"
+    },
+    "Particles rate over time minimum": {
+      "src": "Particles rate over time minimum",
+      "zh": "粒子发射速率下限",
+      "seg": "tips"
+    },
+    "Minimum amount of particles emitted per second at the curve start. Restart required.": {
+      "src": "Minimum amount of particles emitted per second at the curve start. Restart required.",
+      "zh": "曲线起点每秒喷出的最少粒子量。需要重启。",
+      "seg": "tips"
+    },
+    "Particles force over time maximum": {
+      "src": "Particles force over time maximum",
+      "zh": "粒子受力最大值",
+      "seg": "tips"
+    },
+    "Maximum emission force of particles emitted at the curve end. Restart required.": {
+      "src": "Maximum emission force of particles emitted at the curve end. Restart required.",
+      "zh": "曲线末端喷出粒子的最大力度。需要重启。",
+      "seg": "tips"
+    },
+    "Particles force over time minimum": {
+      "src": "Particles force over time minimum",
+      "zh": "粒子受力最小值",
+      "seg": "tips"
+    },
+    "Minimum emission force of particles emitted at the curve start. Restart required.": {
+      "src": "Minimum emission force of particles emitted at the curve start. Restart required.",
+      "zh": "曲线起点喷出粒子的最小力度。需要重启。",
+      "seg": "tips"
+    },
+    "seconds": {
+      "src": "seconds",
+      "zh": "秒",
+      "seg": "tips"
+    },
+    "Items to reduce cooldowns": {
+      "src": "Items to reduce cooldowns",
+      "zh": "用于缩短冷却的物品",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Rejected waystone charge consume request from {0}. Player: {1}, amount: {2}, position: {3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Waystones.WaystoneList.RPC_ConsumeWaystoneChargeRequest"
+      ]
+    },
+    {
+      "template": "Teleport initiated to {0} pos {1} cooldown {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Waystones.Waystones.TeleportAttempt"
+      ]
+    },
+    {
+      "template": "Loaded {0} sacrifice item entr{1} from {2} config file{3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Waystones.Waystones.ReadInitialConfigs"
+      ]
+    },
+    {
+      "template": "Loaded {0} sacrifice item entr{1} from file {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Waystones.Waystones.TryReadConfigFile"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "ws_tooltip_moving_to": {
+      "src": "Fast travel",
+      "zh": "快速旅行"
+    }
+  }
+}

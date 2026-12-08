@@ -1,0 +1,899 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondSecondChance",
+    "targetName": "BalrondSecondChance",
+    "targetVersion": "1.0.17",
+    "displayName": "Balrond SecondChance - 二次机会",
+    "md5": "e5a141ba8efaccaae83cb8c0dbaeda69",
+    "size": 183808
+  },
+  "objects": {
+    "config_section": {
+      "0 General": "0 通用",
+      "1 Self Revive": "1 自我复活",
+      "2 Friend Revive": "2 友方复活",
+      "3 Items": "3 物品"
+    },
+    "config": {
+      "0 General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, server values are enforced.",
+          "zh": "开启时，强制使用服务器数值。"
+        }
+      },
+      "0 General::Debug Logging": {
+        "name": "调试日志",
+        "desc": {
+          "src": "Local-only detailed logging for Downed/UI initialization, recovery and fallback. Not synchronized by ServerSync.",
+          "zh": "本地详细日志，记录倒地/界面初始化、恢复与回退过程。不通过 ServerSync 同步。"
+        }
+      },
+      "0 General::Downed Seconds": {
+        "name": "倒地秒数",
+        "desc": {
+          "src": "How long player stays downed.",
+          "zh": "玩家倒地的持续时间。"
+        }
+      },
+      "0 General::Auto Release When Timer Ends": {
+        "name": "计时结束时自动解除",
+        "desc": {
+          "src": "Auto death after timer.",
+          "zh": "计时结束后自动死亡。"
+        }
+      },
+      "0 General::Cooldown Minutes": {
+        "name": "冷却分钟数",
+        "desc": {
+          "src": "Cooldown after revive.",
+          "zh": "复活后的冷却时间。"
+        }
+      },
+      "0 General::Revive Health Percent": {
+        "name": "复活生命百分比",
+        "desc": {
+          "src": "Health after revive.",
+          "zh": "复活后的生命值。"
+        }
+      },
+      "0 General::Revive Distance": {
+        "name": "复活距离",
+        "desc": {
+          "src": "Max revive distance.",
+          "zh": "最大复活距离。"
+        }
+      },
+      "0 General::Downed Presentation Mode": {
+        "name": "倒地呈现模式",
+        "desc": {
+          "src": "Server-synchronized pose/animation used for every player while downed.",
+          "zh": "倒地时所有玩家使用的服务器同步姿势/动画。"
+        },
+        "value:Bed": "床铺",
+        "value:Dance": "跳舞",
+        "value:Headbang": "甩头"
+      },
+      "1 Self Revive::Allow Self Revive": {
+        "name": "允许自我复活",
+        "desc": {
+          "src": "Allow self revive.",
+          "zh": "允许自我复活。"
+        }
+      },
+      "1 Self Revive::Require Item For Self Revive": {
+        "name": "自我复活需要物品",
+        "desc": {
+          "src": "Require item for self revive. If Resurrection Item Prefab is blank, item requirement is disabled.",
+          "zh": "自我复活需要物品。若“复活物品预制体”为空，则取消物品要求。"
+        }
+      },
+      "2 Friend Revive::Allow Friend Revive": {
+        "name": "允许复活队友",
+        "desc": {
+          "src": "Allow other players to revive a downed player.",
+          "zh": "允许其他玩家复活倒地的玩家。"
+        }
+      },
+      "2 Friend Revive::Require Item For Friend Revive": {
+        "name": "友方复活需要物品",
+        "desc": {
+          "src": "Require item for reviving others. If Resurrection Item Prefab is blank, item requirement is disabled.",
+          "zh": "复活他人需要物品。若“复活物品预制体”为空，则取消物品要求。"
+        }
+      },
+      "2 Friend Revive::Enable Timed Friend Revive": {
+        "name": "启用队友救援读条",
+        "desc": {
+          "src": "Optional hold-to-revive with the Use key. Disabled by default; existing instant revival stays unchanged.",
+          "zh": "可选：按住使用键为队友读条救援。默认关闭；原来的瞬间救援不受影响。"
+        }
+      },
+      "2 Friend Revive::Friend Revive Hold Seconds": {
+        "name": "队友救援按住秒数",
+        "desc": {
+          "src": "Seconds to hold Use before completing a friend revive. 0 means instant, even when timed mode is enabled. Applies only to reviving other players, not self-revive.",
+          "zh": "救援队友时需按住使用键的秒数。设为 0 则即使开启了读条模式也立即救援。只对救援其他玩家生效，不包含自我复活。"
+        }
+      },
+      "3 Items::Resurrection Item Prefab": {
+        "name": "复活物品预制体",
+        "desc": {
+          "src": "Allowed item prefab IDs separated by commas or semicolons (OR logic). Only one type is needed in the configured amount. Leave blank to disable item requirement.",
+          "zh": "物品预制体名称。留空可取消物品要求，但保留复活冷却/规则。"
+        },
+        "value": {
+          "src": "MeadHealthMinor",
+          "zh": ""
+        }
+      },
+      "3 Items::Resurrection Item Amount": {
+        "name": "复活物品数量",
+        "desc": {
+          "src": "Amount required.",
+          "zh": "所需数量。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "names"
+    },
+    "Downed Seconds": {
+      "src": "Downed Seconds",
+      "zh": "倒地秒数",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "names"
+    },
+    "Cooldown Minutes": {
+      "src": "Cooldown Minutes",
+      "zh": "冷却分钟数",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "names"
+    },
+    "Revive Distance": {
+      "src": "Revive Distance",
+      "zh": "复活距离",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "names"
+    },
+    "Resurrection Item Prefab": {
+      "src": "Resurrection Item Prefab",
+      "zh": "复活物品预制体",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "names"
+    },
+    "Master Mixer": {
+      "src": "Master Mixer",
+      "zh": "主混音器",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.IsGenericMasterName"
+      ],
+      "seg": "names"
+    },
+    "[<color=yellow><b>HOLD $KEY_Use</b></color>] Revive": {
+      "src": "[<color=yellow><b>HOLD $KEY_Use</b></color>] Revive",
+      "zh": "",
+      "homes": [
+        "method:BRSDownedBehaviour.FriendReviveHoverPrompt"
+      ],
+      "seg": "hover"
+    },
+    "HUD unbound; popup invalidated.": {
+      "src": "HUD unbound; popup invalidated.",
+      "zh": "HUD 未绑定；弹窗已失效。",
+      "homes": [
+        "method:BRSHudController.UnbindHud"
+      ],
+      "seg": "hud"
+    },
+    "UnifiedPopup not found in active UI hierarchy.": {
+      "src": "UnifiedPopup not found in active UI hierarchy.",
+      "zh": "当前界面中未找到 UnifiedPopup。",
+      "homes": [
+        "method:BRSHudController.TrySetupPopup"
+      ],
+      "seg": "hud"
+    },
+    "UnifiedPopup exists without PopupBlockingBackground.": {
+      "src": "UnifiedPopup exists without PopupBlockingBackground.",
+      "zh": "UnifiedPopup 已存在，但缺少 PopupBlockingBackground。",
+      "homes": [
+        "method:BRSHudController.TrySetupPopup"
+      ],
+      "seg": "hud"
+    },
+    "Cloned popup missing required text or action button references.": {
+      "src": "Cloned popup missing required text or action button references.",
+      "zh": "克隆的弹窗缺少必需的文本或操作按钮引用。",
+      "homes": [
+        "method:BRSHudController.TrySetupPopup"
+      ],
+      "seg": "hud"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:BRSHudController.ScoreButtonLabel"
+      ],
+      "seg": "hud"
+    },
+    "Local player left Downed State.": {
+      "src": "Local player left Downed State.",
+      "zh": "本地玩家已脱离倒地状态。",
+      "homes": [
+        "method:BRSHudController.Update"
+      ],
+      "seg": "hud"
+    },
+    "Local player entered Downed State.": {
+      "src": "Local player entered Downed State.",
+      "zh": "本地玩家进入倒地状态。",
+      "homes": [
+        "method:BRSHudController.Update"
+      ],
+      "seg": "hud"
+    },
+    "Downed without ready popup; enabling independent recovery overlay.": {
+      "src": "Downed without ready popup; enabling independent recovery overlay.",
+      "zh": "玩家倒地时就绪弹窗未准备好；正在启用独立的恢复浮层。",
+      "homes": [
+        "method:BRSHudController.Update"
+      ],
+      "seg": "hud"
+    },
+    "Downed popup is not interactable; keeping emergency recovery overlay available.": {
+      "src": "Downed popup is not interactable; keeping emergency recovery overlay available.",
+      "zh": "",
+      "homes": [
+        "method:BRSHudController.Update"
+      ],
+      "seg": "hud"
+    },
+    "Second Chance - Downed": {
+      "src": "Second Chance - Downed",
+      "zh": "二次机会 - 已倒地",
+      "homes": [
+        "method:BRSHudController.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Recovery interface unavailable. You can still wait for assistance or release your soul.": {
+      "src": "Recovery interface unavailable. You can still wait for assistance or release your soul.",
+      "zh": "恢复界面不可用。你仍可以等待援助或释放灵魂。",
+      "homes": [
+        "method:BRSHudController.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Try to resurrect": {
+      "src": "Try to resurrect",
+      "zh": "尝试复活",
+      "homes": [
+        "method:BRSHudController.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Release soul": {
+      "src": "Release soul",
+      "zh": "释放灵魂",
+      "homes": [
+        "method:BRSHudController.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "UnifiedPopup clone initialized successfully.": {
+      "src": "UnifiedPopup clone initialized successfully.",
+      "zh": "UnifiedPopup 克隆体初始化成功。",
+      "homes": [
+        "method:<SetupPopupWhenReady>d__52.MoveNext"
+      ],
+      "seg": "dialogs"
+    },
+    "Headbang": {
+      "src": "Headbang",
+      "zh": "甩头",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "0 General": {
+      "src": "0 General",
+      "zh": "0 通用",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, server values are enforced.": {
+      "src": "If on, server values are enforced.",
+      "zh": "开启时，强制使用服务器数值。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Debug Logging": {
+      "src": "Debug Logging",
+      "zh": "调试日志",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Local-only detailed logging for Downed/UI initialization, recovery and fallback. Not synchronized by ServerSync.": {
+      "src": "Local-only detailed logging for Downed/UI initialization, recovery and fallback. Not synchronized by ServerSync.",
+      "zh": "本地详细日志，记录倒地/界面初始化、恢复与回退过程。不通过 ServerSync 同步。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "How long player stays downed.": {
+      "src": "How long player stays downed.",
+      "zh": "玩家倒地的持续时间。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Auto Release When Timer Ends": {
+      "src": "Auto Release When Timer Ends",
+      "zh": "计时结束时自动解除",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Auto death after timer.": {
+      "src": "Auto death after timer.",
+      "zh": "计时结束后自动死亡。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Cooldown after revive.": {
+      "src": "Cooldown after revive.",
+      "zh": "复活后的冷却时间。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Revive Health Percent": {
+      "src": "Revive Health Percent",
+      "zh": "复活生命百分比",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Health after revive.": {
+      "src": "Health after revive.",
+      "zh": "复活后的生命值。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Max revive distance.": {
+      "src": "Max revive distance.",
+      "zh": "最大复活距离。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Downed Presentation Mode": {
+      "src": "Downed Presentation Mode",
+      "zh": "倒地呈现模式",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Server-synchronized pose/animation used for every player while downed.": {
+      "src": "Server-synchronized pose/animation used for every player while downed.",
+      "zh": "倒地时所有玩家使用的服务器同步姿势/动画。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Bed": {
+      "src": "Bed",
+      "zh": "床铺",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init",
+        "method:BalrondReviveSoul.BRSPlayerPresentation..cctor"
+      ],
+      "seg": "tips"
+    },
+    "1 Self Revive": {
+      "src": "1 Self Revive",
+      "zh": "1 自我复活",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allow Self Revive": {
+      "src": "Allow Self Revive",
+      "zh": "允许自我复活",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allow self revive.": {
+      "src": "Allow self revive.",
+      "zh": "允许自我复活。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Require Item For Self Revive": {
+      "src": "Require Item For Self Revive",
+      "zh": "自我复活需要物品",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Require item for self revive. If Resurrection Item Prefab is blank, item requirement is disabled.": {
+      "src": "Require item for self revive. If Resurrection Item Prefab is blank, item requirement is disabled.",
+      "zh": "自我复活需要物品。若“复活物品预制体”为空，则取消物品要求。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "2 Friend Revive": {
+      "src": "2 Friend Revive",
+      "zh": "2 友方复活",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allow Friend Revive": {
+      "src": "Allow Friend Revive",
+      "zh": "允许复活队友",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allow other players to revive a downed player.": {
+      "src": "Allow other players to revive a downed player.",
+      "zh": "允许其他玩家复活倒地的玩家。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Require Item For Friend Revive": {
+      "src": "Require Item For Friend Revive",
+      "zh": "友方复活需要物品",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Require item for reviving others. If Resurrection Item Prefab is blank, item requirement is disabled.": {
+      "src": "Require item for reviving others. If Resurrection Item Prefab is blank, item requirement is disabled.",
+      "zh": "复活他人需要物品。若“复活物品预制体”为空，则取消物品要求。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Enable Timed Friend Revive": {
+      "src": "Enable Timed Friend Revive",
+      "zh": "启用限时队友复活",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Optional hold-to-revive with the Use key. Disabled by default; existing instant revival stays unchanged.": {
+      "src": "Optional hold-to-revive with the Use key. Disabled by default; existing instant revival stays unchanged.",
+      "zh": "可选：按住使用键为队友读条救援。默认关闭；原来的瞬间救援不受影响。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Friend Revive Hold Seconds": {
+      "src": "Friend Revive Hold Seconds",
+      "zh": "队友复活长按秒数",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "3 Items": {
+      "src": "3 Items",
+      "zh": "3 物品",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allowed item prefab IDs separated by commas or semicolons (OR logic). Only one type is needed in the configured amount. Leave blank to disable item requirement.": {
+      "src": "Allowed item prefab IDs separated by commas or semicolons (OR logic). Only one type is needed in the configured amount. Leave blank to disable item requirement.",
+      "zh": "物品预制体名称。留空可取消物品要求，但保留复活冷却/规则。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Resurrection Item Amount": {
+      "src": "Resurrection Item Amount",
+      "zh": "复活物品数量",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Amount required.": {
+      "src": "Amount required.",
+      "zh": "所需数量。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Hold your Use key to revive this player.": {
+      "src": "Hold your Use key to revive this player.",
+      "zh": "长按使用键以复活这名玩家。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.UseItem"
+      ],
+      "seg": "tips"
+    },
+    "Another revive is pending or the configured item is missing.": {
+      "src": "Another revive is pending or the configured item is missing.",
+      "zh": "另一次复活待处理，或配置的物品缺失。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.TryReviveFromActor"
+      ],
+      "seg": "tips"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.RPC_HoldAccepted",
+        "method:BalrondReviveSoul.BRSDownedBehaviour.Update"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Revive rejected; no item was spent.": {
+      "src": "Revive rejected; no item was spent.",
+      "zh": "复活被拒绝；未消耗任何物品。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.RPC_ReviveRejected"
+      ],
+      "seg": "tips"
+    },
+    "Revive completed, but payment is pending: required item unavailable.": {
+      "src": "Revive completed, but payment is pending: required item unavailable.",
+      "zh": "复活已完成，但付款待处理：所需物品不可用。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.AttemptLocalCharge"
+      ],
+      "seg": "tips"
+    },
+    "Revive confirmation delayed; no item has been spent.": {
+      "src": "Revive confirmation delayed; no item has been spent.",
+      "zh": "复活确认延迟；未消耗任何物品。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.RetryLocalCharge"
+      ],
+      "seg": "tips"
+    },
+    "Friend revive is disabled.": {
+      "src": "Friend revive is disabled.",
+      "zh": "队友复活已禁用。",
+      "homes": [
+        "method:BalrondReviveSoul.BRSReviveRules.CanFriendRevive"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:BalrondReviveSoul.TranslationPatches.GetTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedPlayerDamagePatch"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:BalrondReviveSoul.BRSPlayerUpdatePatch"
+      ],
+      "seg": "tips"
+    },
+    "sfx_/vfx_/fx_ GameObject name": {
+      "src": "sfx_/vfx_/fx_ GameObject name",
+      "zh": "sfx_/vfx_/fx_ 游戏对象名称",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifySource"
+      ],
+      "seg": "tips"
+    },
+    "ZSFX context": {
+      "src": "ZSFX context",
+      "zh": "ZSFX 上下文",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifySource"
+      ],
+      "seg": "tips"
+    },
+    "default SFX fallback": {
+      "src": "default SFX fallback",
+      "zh": "默认音效回退",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifySource"
+      ],
+      "seg": "tips"
+    },
+    "effect": {
+      "src": "effect",
+      "zh": "效果",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ],
+      "seg": "tips"
+    },
+    "matching runtime mixer-group name": {
+      "src": "matching runtime mixer-group name",
+      "zh": "匹配的运行时混音组名称",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ],
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "主控",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.IsGenericMasterName",
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ],
+      "seg": "tips"
+    },
+    "Music": {
+      "src": "Music",
+      "zh": "音乐",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ],
+      "seg": "tips"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ],
+      "seg": "tips"
+    },
+    "BalrondSecondChance: Could not enumerate translation files:": {
+      "src": "BalrondSecondChance: Could not enumerate translation files:",
+      "zh": ""
+    },
+    "minutes left).": {
+      "src": "minutes left).",
+      "zh": ""
+    },
+    "HUD bound:": {
+      "src": "HUD bound:",
+      "zh": "HUD 已绑定："
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "method:BalrondReviveSoul.BRSHudController.RefreshPopup"
+      ]
+    },
+    "Popup initialization exception:": {
+      "src": "Popup initialization exception:",
+      "zh": "弹窗初始化异常："
+    },
+    "old mixer-group name:": {
+      "src": "old mixer-group name:",
+      "zh": "原混音器组名称："
+    },
+    "Item prefab name. Leave blank to disable the item requirement while keeping revive cooldown/rules active.": {
+      "src": "Item prefab name. Leave blank to disable the item requirement while keeping revive cooldown/rules active.",
+      "zh": "物品预制体名称。留空可取消物品要求，但保留复活冷却/规则。",
+      "seg": "tips"
+    },
+    "AudioMan was available, but no usable runtime mixer group could be resolved.": {
+      "src": "AudioMan was available, but no usable runtime mixer group could be resolved.",
+      "zh": "AudioMan 可用，但无法解析出可用的运行时混音器组。",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    },
+    "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.": {
+      "src": "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.",
+      "zh": "未找到运行时 SFX 混音器组。回退到 AudioMan 主输出组。",
+      "from": "legacy"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "未初始化的 JsonData",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Independent downed Canvas initialized; vanilla UnifiedPopup active={0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Boolean::ToString"
+      ],
+      "homes": [
+        "method:BalrondReviveSoul.BRSHudController.TrySetupPopup"
+      ]
+    },
+    {
+      "template": "{0}\n$tag_brs_hover_use_revive_bal\n$tag_brs_release_in_bal <color=orange>{1}s</color>",
+      "replacement": "{0}\n$tag_brs_hover_use_revive_bal\n$tag_brs_release_in_bal <color=orange>{1}秒</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.GetHoverText"
+      ]
+    },
+    {
+      "template": "old mixer-group name: {0}",
+      "replacement": "旧混音器组名：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "carturpins_tick": {
+      "src": "Tick",
+      "zh": "蜱虫",
+      "homes": [
+        "method:BalrondReviveSoul.BRSDownedBehaviour.OnDisable",
+        "method:BalrondReviveSoul.BRSDownedBehaviour.OnEnable"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:BalrondReviveSoul.BRSObjectDBAwakeStatusEffectPatch",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:BalrondReviveSoul.BRSHudController.ScoreButtonLabel"
+      ]
+    },
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.IsGenericMasterName",
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ]
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    }
+  },
+  "tables": {
+    "BalrondReviveSoul.BRSPlayerPresentation": {
+      "Sit": "emote_sit",
+      "Bed": "attach_bed",
+      "Dance": "emote_dance",
+      "Headbang": "emote_headbang"
+    }
+  }
+}

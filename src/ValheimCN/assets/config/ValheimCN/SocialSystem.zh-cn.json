@@ -1,0 +1,1785 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "M2Valheim.SocialSystem",
+    "targetName": "SocialSystem",
+    "targetVersion": "1.0.5",
+    "displayName": "SocialSystem - 社交系统",
+    "md5": "4588b15de99ac5bba623bdd8f93aec1e",
+    "size": 239616
+  },
+  "objects": {
+    "config_section": {
+      "1 - 1 - Party": "1 - 1 - 队伍",
+      "2 - 2 - Interface": "2 - 2 - 界面",
+      "2 - Interface": "2 - 界面"
+    },
+    "config": {
+      "1 - 1 - Party::Max party size": {
+        "name": "队伍人数上限",
+        "desc": {
+          "src": "Maximum number of characters in one party. [Synced with Server]",
+          "zh": "一支队伍最多可容纳的角色数。[与服务器同步]"
+        }
+      },
+      "1 - 1 - Party::Invitation timeout": {
+        "name": "邀请有效期",
+        "desc": {
+          "src": "Seconds a party invitation stays valid. [Synced with Server]",
+          "zh": "组队邀请的有效秒数。[与服务器同步]"
+        }
+      },
+      "1 - 1 - Party::Share positions with party": {
+        "name": "与队伍共享位置",
+        "desc": {
+          "src": "If true, party members always see each other on the map,\nindependent of the vanilla 'visible to other players' toggle (which still controls visibility for everyone else). [Synced with Server]",
+          "zh": "若为真，队伍成员始终能在地图上看到彼此，不受原版「对其他玩家可见」开关影响（该开关仍决定其他人能否看到你）。[与服务器同步]"
+        }
+      },
+      "1 - 1 - Party::Rejoin time (minutes)": {
+        "name": "重新入队时限（分钟）",
+        "desc": {
+          "src": "Minutes a party member who lost connection keeps their spot. Reconnecting within that time puts them\nstraight back into the party; the spot counts towards the party size. 0 = leave the party immediately. [Synced with Server]",
+          "zh": "掉线队员保留席位的分钟数。在该时间内重连可直接回到队伍；该席位计入队伍人数。0＝立即离开队伍。[与服务器同步]"
+        }
+      },
+      "1 - 1 - Party::List online players": {
+        "name": "列出在线玩家",
+        "desc": {
+          "src": "If true, the dialogs for adding a friend and inviting to the party list the characters who are online,\nso one can be picked instead of typing the name. If false, names have to be typed\n(for servers that do not want to show who is online). [Synced with Server]",
+          "zh": "开启后，添加好友和邀请入队的对话框会列出在线角色，可直接选中而无需手动输入名字。关闭后必须手动输入名字（适用于不想暴露在线名单的服务器）。 [与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Show party members on map": {
+        "name": "在地图上显示队友",
+        "desc": {
+          "src": "If true, party members shared by the server are shown on your map. [Not Synced with Server]",
+          "zh": "若为真，服务器共享的队友会显示在你的地图上。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Auto away after minutes": {
+        "name": "无操作后自动转为离开（分钟）",
+        "desc": {
+          "src": "Minutes without keyboard, mouse or controller button input after which 'Online' turns into 'Away'.\nAny input switches back to 'Online'. 0 = never. [Not Synced with Server]",
+          "zh": "无键盘、鼠标或手柄按键输入的分钟数，超过后状态由「在线」变为「离开」。\n任意输入都会切回「在线」。0＝从不。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Open social window": {
+        "name": "打开社交窗口",
+        "desc": {
+          "src": "Key that opens and closes the social window. [Not Synced with Server]",
+          "zh": "打开／关闭社交窗口的按键。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Open party window": {
+        "name": "打开队伍窗口",
+        "desc": {
+          "src": "Key that opens and closes the party window. [Not Synced with Server]",
+          "zh": "打开／关闭队伍窗口的按键。[未与服务器同步]"
+        }
+      },
+      "2 - Interface::Open social window Controller": {
+        "name": "打开社交窗口（控制器）",
+        "desc": {
+          "src": "Controller button that opens and closes the social window. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+          "zh": "用于打开和关闭社交窗口的控制器按键。收起武器、备用攻击和奔跑是英灵神殿自身的动作，会跟随游戏设置里选择的控制器布局；其他为固定按键，在游戏中可能还执行其他操作。无：不绑定控制器按键。"
+        },
+        "value:None": "无",
+        "value:HideWeapon": "隐藏武器",
+        "value:SecondaryAttack": "副攻击",
+        "value:Run": "奔跑",
+        "value:A": "",
+        "value:B": "",
+        "value:X": "",
+        "value:Y": "",
+        "value:LeftBumper": "左肩键",
+        "value:RightBumper": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:LeftStickPress": "左摇杆按下",
+        "value:RightStickPress": "右摇杆按下",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:Select": "选择"
+      },
+      "2 - Interface::Open social window ControllerWithBlock": {
+        "name": "打开社交窗口（控制器＋格挡）",
+        "desc": {
+          "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+          "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。"
+        }
+      },
+      "2 - Interface::Open party window Controller": {
+        "name": "打开队伍窗口（控制器）",
+        "desc": {
+          "src": "Controller button that opens and closes the party window. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+          "zh": "用于打开和关闭队伍窗口的控制器按键。收起武器、备用攻击和奔跑是英灵神殿自身的动作，会跟随游戏设置里选择的控制器布局；其他为固定按键，在游戏中可能还执行其他操作。无：不绑定控制器按键。"
+        },
+        "value:None": "无",
+        "value:HideWeapon": "隐藏武器",
+        "value:SecondaryAttack": "副攻击",
+        "value:Run": "奔跑",
+        "value:A": "",
+        "value:B": "",
+        "value:X": "",
+        "value:Y": "",
+        "value:LeftBumper": "左肩键",
+        "value:RightBumper": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:LeftStickPress": "左摇杆按下",
+        "value:RightStickPress": "右摇杆按下",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:Select": "选择"
+      },
+      "2 - Interface::Open party window ControllerWithBlock": {
+        "name": "打开队伍窗口（控制器＋格挡）",
+        "desc": {
+          "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+          "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。"
+        }
+      },
+      "2 - 2 - Interface::Show party HUD": {
+        "name": "显示队伍状态栏",
+        "desc": {
+          "src": "If true, the other party members are shown on the left side of the screen (avatar, name, level and health bar). [Not Synced with Server]",
+          "zh": "若为真，屏幕左侧会显示其他队员（头像、名字、等级与生命条）。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Party HUD offset X": {
+        "name": "队伍状态栏横向偏差",
+        "desc": {
+          "src": "Distance of the party HUD from the left screen edge. [Not Synced with Server]",
+          "zh": "队伍状态栏距屏幕左边缘的距离。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Party HUD offset Y": {
+        "name": "队伍状态栏纵向偏差",
+        "desc": {
+          "src": "Position of the party HUD's top edge relative to the vertical screen center (positive = up). [Not Synced with Server]",
+          "zh": "队伍状态栏顶边相对屏幕垂直中心的位置（正值为向上）。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Party HUD scale": {
+        "name": "队伍状态栏大小",
+        "desc": {
+          "src": "Size of the party HUD (1 = default). The HUD grows to the right and downwards from its position. [Not Synced with Server]",
+          "zh": "队伍状态栏的大小（1＝默认）。状态栏以其位置为起点向右、向下扩展。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Highlight party members": {
+        "name": "高亮队友",
+        "desc": {
+          "src": "If true, names above party members and their map markers are shown in the party color. [Not Synced with Server]",
+          "zh": "若为真，队友头顶的名字与地图标记会显示为队伍颜色。[未与服务器同步]"
+        }
+      },
+      "2 - 2 - Interface::Accept party invites from": {
+        "name": "接受组队邀请来源",
+        "desc": {
+          "src": "Who may send you party invitations: Everyone, Friends (only friends who have you on their list too) or Nobody.\nInvitations and ready checks are never shown while you are in combat; they appear once the fight is over. [Not Synced with Server]",
+          "zh": "谁可以向你发出组队邀请：所有人、好友（仅限同样把你加为好友的人）或无人。\n战斗中不会显示邀请与就绪检查；战斗结束后才会出现。[未与服务器同步]"
+        },
+        "value:Everyone": "所有人",
+        "value:Friends": "好友",
+        "value:Nobody": "无人"
+      }
+    }
+  },
+  "strings": {
+    "Panel": {
+      "src": "Panel",
+      "zh": "面板",
+      "homes": [
+        "method:ContextMenuOverlay.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Confirm": {
+      "src": "Confirm",
+      "zh": "确认",
+      "homes": [
+        "method:DialogFrame.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:NameInputDialog.Build",
+        "method:SocialWindowView.BuildSummary",
+        "method:SocialWindowView.BuildConversationPage"
+      ],
+      "seg": "dialogs"
+    },
+    "Players": {
+      "src": "Players",
+      "zh": "玩家",
+      "homes": [
+        "method:NameInputDialog.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:PartyWindowView.Build",
+        "method:SocialWindowView.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Leave": {
+      "src": "Leave",
+      "zh": "离开",
+      "homes": [
+        "method:PartyWindowView.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Invite": {
+      "src": "Invite",
+      "zh": "邀请",
+      "homes": [
+        "method:PartyWindowView.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Hint": {
+      "src": "Hint",
+      "zh": "提示",
+      "homes": [
+        "method:SocialWindowView.BuildConversationPage"
+      ],
+      "seg": "dialogs"
+    },
+    "Biome": {
+      "src": "Biome",
+      "zh": "群系",
+      "homes": [
+        "method:SocialWindowView.BuildSummary"
+      ],
+      "seg": "dialogs"
+    },
+    "Friends": {
+      "src": "Friends",
+      "zh": "好友",
+      "homes": [
+        "method:SocialWindowView.BuildFriendsPage"
+      ],
+      "seg": "dialogs"
+    },
+    "History": {
+      "src": "History",
+      "zh": "记录",
+      "homes": [
+        "method:SocialWindowView.BuildConversationPage"
+      ],
+      "seg": "dialogs"
+    },
+    "Dot": {
+      "src": "Dot",
+      "zh": "圆点",
+      "homes": [
+        "method:SocialWindowView.BuildStatusMenu"
+      ],
+      "seg": "dialogs"
+    },
+    "Chat": {
+      "src": "Chat",
+      "zh": "聊天",
+      "homes": [
+        "method:WindowInput.UpdateTypingBlock"
+      ],
+      "seg": "dialogs"
+    },
+    "1 - Party": {
+      "src": "1 - Party",
+      "zh": "1 - 组队",
+      "seg": "tips"
+    },
+    "Max party size": {
+      "src": "Max party size",
+      "zh": "队伍人数上限",
+      "seg": "tips"
+    },
+    "Maximum number of characters in one party.": {
+      "src": "Maximum number of characters in one party.",
+      "zh": "一个队伍中的角色数量上限。",
+      "seg": "tips"
+    },
+    "Invitation timeout": {
+      "src": "Invitation timeout",
+      "zh": "邀请有效期",
+      "seg": "tips"
+    },
+    "Seconds a party invitation stays valid.": {
+      "src": "Seconds a party invitation stays valid.",
+      "zh": "组队邀请的有效秒数。",
+      "seg": "tips"
+    },
+    "Share positions with party": {
+      "src": "Share positions with party",
+      "zh": "与队伍共享位置",
+      "seg": "tips"
+    },
+    "If true, party members always see each other on the map,\nindependent of the vanilla 'visible to other players' toggle (which still controls visibility for everyone else).": {
+      "src": "If true, party members always see each other on the map,\nindependent of the vanilla 'visible to other players' toggle (which still controls visibility for everyone else).",
+      "zh": "开启后，队伍成员在地图上始终互相可见，不受原版「对其他玩家可见」开关的影响（该开关仍控制对其他所有玩家的可见性）。",
+      "seg": "tips"
+    },
+    "Rejoin time (minutes)": {
+      "src": "Rejoin time (minutes)",
+      "zh": "重新入队时限（分钟）",
+      "seg": "tips"
+    },
+    "Minutes a party member who lost connection keeps their spot. Reconnecting within that time puts them\nstraight back into the party; the spot counts towards the party size. 0 = leave the party immediately.": {
+      "src": "Minutes a party member who lost connection keeps their spot. Reconnecting within that time puts them\nstraight back into the party; the spot counts towards the party size. 0 = leave the party immediately.",
+      "zh": "掉线的队伍成员保留席位的分钟数。在该时间内重连会直接回到队伍；该席位仍计入队伍人数。0 = 立即离开队伍。",
+      "seg": "tips"
+    },
+    "List online players": {
+      "src": "List online players",
+      "zh": "列出在线玩家",
+      "seg": "tips"
+    },
+    "If true, the dialogs for adding a friend and inviting to the party list the characters who are online,\nso one can be picked instead of typing the name. If false, names have to be typed\n(for servers that do not want to show who is online).": {
+      "src": "If true, the dialogs for adding a friend and inviting to the party list the characters who are online,\nso one can be picked instead of typing the name. If false, names have to be typed\n(for servers that do not want to show who is online).",
+      "zh": "开启后，添加好友和邀请入队的对话框会列出在线角色，可直接选中而无需手动输入名字。关闭后必须手动输入名字（适用于不想暴露在线名单的服务器）。",
+      "seg": "tips"
+    },
+    "2 - Interface": {
+      "src": "2 - Interface",
+      "zh": "2 - 界面",
+      "seg": "tips"
+    },
+    "Show party members on map": {
+      "src": "Show party members on map",
+      "zh": "在地图上显示队友",
+      "seg": "tips"
+    },
+    "If true, party members shared by the server are shown on your map.": {
+      "src": "If true, party members shared by the server are shown on your map.",
+      "zh": "开启后，服务器共享的队伍成员会显示在你的地图上。",
+      "seg": "tips"
+    },
+    "Auto away after minutes": {
+      "src": "Auto away after minutes",
+      "zh": "无操作后自动转为离开（分钟）",
+      "seg": "tips"
+    },
+    "Minutes without keyboard, mouse or controller button input after which 'Online' turns into 'Away'.\nAny input switches back to 'Online'. 0 = never.": {
+      "src": "Minutes without keyboard, mouse or controller button input after which 'Online' turns into 'Away'.\nAny input switches back to 'Online'. 0 = never.",
+      "zh": "在多少分钟内没有键盘、鼠标或控制器按键输入后，「在线」会变为「离开」。任意输入即可切回「在线」。0 = 从不。",
+      "seg": "tips"
+    },
+    "Open social window": {
+      "src": "Open social window",
+      "zh": "打开社交窗口",
+      "seg": "tips"
+    },
+    "Key that opens and closes the social window.": {
+      "src": "Key that opens and closes the social window.",
+      "zh": "打开和关闭社交窗口的按键。",
+      "seg": "tips"
+    },
+    "Open party window": {
+      "src": "Open party window",
+      "zh": "打开队伍窗口",
+      "seg": "tips"
+    },
+    "Key that opens and closes the party window.": {
+      "src": "Key that opens and closes the party window.",
+      "zh": "打开和关闭队伍窗口的按键。",
+      "seg": "tips"
+    },
+    "opens and closes the social window": {
+      "src": "opens and closes the social window",
+      "zh": "打开和关闭社交窗口",
+      "seg": "tips"
+    },
+    "opens and closes the party window": {
+      "src": "opens and closes the party window",
+      "zh": "打开和关闭队伍窗口",
+      "seg": "tips"
+    },
+    "Show party HUD": {
+      "src": "Show party HUD",
+      "zh": "显示队伍状态栏",
+      "seg": "tips"
+    },
+    "If true, the other party members are shown on the left side of the screen (avatar, name, level and health bar).": {
+      "src": "If true, the other party members are shown on the left side of the screen (avatar, name, level and health bar).",
+      "zh": "开启后，其他队伍成员会显示在屏幕左侧（头像、名字、等级和生命条）。",
+      "seg": "tips"
+    },
+    "Party HUD offset X": {
+      "src": "Party HUD offset X",
+      "zh": "队伍状态栏横向偏差",
+      "seg": "tips"
+    },
+    "Distance of the party HUD from the left screen edge.": {
+      "src": "Distance of the party HUD from the left screen edge.",
+      "zh": "队伍 HUD 距离屏幕左边缘的距离。",
+      "seg": "tips"
+    },
+    "Party HUD offset Y": {
+      "src": "Party HUD offset Y",
+      "zh": "队伍状态栏纵向偏差",
+      "seg": "tips"
+    },
+    "Position of the party HUD's top edge relative to the vertical screen center (positive = up).": {
+      "src": "Position of the party HUD's top edge relative to the vertical screen center (positive = up).",
+      "zh": "队伍 HUD 顶边相对屏幕垂直中心的位置（正数 = 向上）。",
+      "seg": "tips"
+    },
+    "Party HUD scale": {
+      "src": "Party HUD scale",
+      "zh": "队伍状态栏缩放",
+      "seg": "tips"
+    },
+    "Size of the party HUD (1 = default). The HUD grows to the right and downwards from its position.": {
+      "src": "Size of the party HUD (1 = default). The HUD grows to the right and downwards from its position.",
+      "zh": "队伍 HUD 的尺寸（1 = 默认）。HUD 会从其位置向右和向下扩展。",
+      "seg": "tips"
+    },
+    "Highlight party members": {
+      "src": "Highlight party members",
+      "zh": "高亮队友",
+      "seg": "tips"
+    },
+    "If true, names above party members and their map markers are shown in the party color.": {
+      "src": "If true, names above party members and their map markers are shown in the party color.",
+      "zh": "开启后，队伍成员头顶的名字及其地图标记会用队伍颜色显示。",
+      "seg": "tips"
+    },
+    "Accept party invites from": {
+      "src": "Accept party invites from",
+      "zh": "接受组队邀请来源",
+      "seg": "tips"
+    },
+    "Who may send you party invitations: Everyone, Friends (only friends who have you on their list too) or Nobody.\nInvitations and ready checks are never shown while you are in combat; they appear once the fight is over.": {
+      "src": "Who may send you party invitations: Everyone, Friends (only friends who have you on their list too) or Nobody.\nInvitations and ready checks are never shown while you are in combat; they appear once the fight is over.",
+      "zh": "谁可以向你发送组队邀请：所有人、好友（仅限也把你加为好友的人）或无人。战斗中永不显示邀请和就绪检查；战斗结束后才会出现。",
+      "seg": "tips"
+    },
+    "Avatar": {
+      "src": "Avatar",
+      "zh": "头像",
+      "seg": "tips"
+    },
+    "Ring": {
+      "src": "Ring",
+      "zh": "戒指",
+      "seg": "tips"
+    },
+    "Crown": {
+      "src": "Crown",
+      "zh": "王冠",
+      "seg": "tips"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "seg": "tips"
+    },
+    "Prestige": {
+      "src": "Prestige",
+      "zh": "声望",
+      "seg": "tips"
+    },
+    "Ready": {
+      "src": "Ready",
+      "zh": "准备就绪",
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "seg": "tips"
+    },
+    "Pending": {
+      "src": "Pending",
+      "zh": "待定",
+      "seg": "tips"
+    },
+    "Actions": {
+      "src": "Actions",
+      "zh": "操作",
+      "seg": "tips"
+    },
+    "Cross": {
+      "src": "Cross",
+      "zh": "交叉",
+      "seg": "tips"
+    },
+    "Circle": {
+      "src": "Circle",
+      "zh": "圆环",
+      "seg": "tips"
+    },
+    "Mark": {
+      "src": "Mark",
+      "zh": "标记",
+      "seg": "tips"
+    },
+    "Empty": {
+      "src": "Empty",
+      "zh": "空",
+      "seg": "tips"
+    },
+    "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).": {
+      "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+      "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。",
+      "seg": "tips"
+    },
+    "Test characters for solo testing of friends and parties.\nUsage: socialsystem_fake <subcommand> [name] [target]\n  add <name>                 create a test character (online)\n  remove <name>              delete it\n  online|offline <name>      connect or disconnect it (keeps its identity)\n  status <name> online|away|invisible   change its presence\n  request <name> [target]    it sends a friend request (default target: you)\n  invite <name> [target]     it sends a party invitation (default target: you)\n  accept|decline <name>      answer its pending invitation/request (with autoaccept off)\n  leave <name>               it leaves its party\n  readycheck <name>          it starts a ready check (it must be leader)\n  kick|promote <name> [target]  it kicks/promotes a party member (it must be leader)\n  unfriend <name> [target]   it removes a friend\n  dm <name> <message>        it sends you a direct message (you must be friends)\n  say <name> <message>       it writes to its party chat\n  vitals <name> <health>     set its health out of 100 (0 = dead)\n  level <name> <level>       set the level it reports (like SkillsReworked)\n  prestige <name> <rank>     set the prestige rank it reports (0 = none)\n  autoaccept <name> on|off   auto-accept requests and invitations (default on)\n  list | clear": {
+      "src": "Test characters for solo testing of friends and parties.\nUsage: socialsystem_fake <subcommand> [name] [target]\n  add <name>                 create a test character (online)\n  remove <name>              delete it\n  online|offline <name>      connect or disconnect it (keeps its identity)\n  status <name> online|away|invisible   change its presence\n  request <name> [target]    it sends a friend request (default target: you)\n  invite <name> [target]     it sends a party invitation (default target: you)\n  accept|decline <name>      answer its pending invitation/request (with autoaccept off)\n  leave <name>               it leaves its party\n  readycheck <name>          it starts a ready check (it must be leader)\n  kick|promote <name> [target]  it kicks/promotes a party member (it must be leader)\n  unfriend <name> [target]   it removes a friend\n  dm <name> <message>        it sends you a direct message (you must be friends)\n  say <name> <message>       it writes to its party chat\n  vitals <name> <health>     set its health out of 100 (0 = dead)\n  level <name> <level>       set the level it reports (like SkillsReworked)\n  prestige <name> <rank>     set the prestige rank it reports (0 = none)\n  autoaccept <name> on|off   auto-accept requests and invitations (default on)\n  list | clear",
+      "zh": "测试角色，用于单人测试好友与队伍功能。\n用法：socialsystem_fake <子命令> [名字] [目标]\n  add <名字>                 创建一个测试角色（在线）\n  remove <名字>              删除该角色\n  online|offline <名字>      连接或断开该角色（保留其身份）\n  status <名字> online|away|invisible   更改其在线状态\n  request <名字> [目标]       让它发送好友请求（默认目标：你）\n  invite <名字> [目标]        让它发送组队邀请（默认目标：你）\n  accept|decline <名字>      回应它待处理的邀请／请求（需关闭自动接受）\n  leave <名字>               让它离开队伍\n  readycheck <名字>          让它发起就绪检查（它必须是队长）\n  kick|promote <名字> [目标]  让它踢出／提升一名队员（它必须是队长）\n  unfriend <名字> [目标]      让它移除好友\n  dm <名字> <消息>            让它给你发私信（你们必须是好友）\n  say <名字> <消息>           让它向队伍频道发言\n  vitals <名字> <生命>        设定其生命值（百分制，0＝死亡）\n  level <名字> <等级>         设定它上报的等级（用于 SkillsReworked 之类）\n  prestige <名字> <声望>      设定它上报的声望等级（0＝无）\n  autoaccept <名字> on|off   自动接受请求与邀请（默认开启）\n  list | clear",
+      "seg": "tips"
+    },
+    "Test characters need a local or hosted world and a spawned character.": {
+      "src": "Test characters need a local or hosted world and a spawned character.",
+      "zh": "测试角色需要一个本地或自建的世界，且你已生成角色。",
+      "seg": "tips"
+    },
+    "online": {
+      "src": "online",
+      "zh": "在线",
+      "seg": "tips"
+    },
+    "offline": {
+      "src": "offline",
+      "zh": "离线",
+      "seg": "tips"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开",
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关",
+      "seg": "tips"
+    },
+    "No test characters. Create one with: socialsystem_fake add <name>": {
+      "src": "No test characters. Create one with: socialsystem_fake add <name>",
+      "zh": "没有测试角色。用 socialsystem_fake add <名字> 创建一个。",
+      "seg": "tips"
+    },
+    "Enter a name.": {
+      "src": "Enter a name.",
+      "zh": "请输入名字。",
+      "seg": "tips"
+    },
+    "Removed all test characters.": {
+      "src": "Removed all test characters.",
+      "zh": "已移除所有测试角色。",
+      "seg": "tips"
+    },
+    "is not in a party.": {
+      "src": "is not in a party.",
+      "zh": "不在队伍中。",
+      "seg": "tips"
+    },
+    "Vitals": {
+      "src": "Vitals",
+      "zh": "体征",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Send a direct message to a friend: dm <friend name> <message>": {
+      "src": "Send a direct message to a friend: dm <friend name> <message>",
+      "zh": "给好友发私信：dm <好友名> <消息>",
+      "seg": "tips"
+    },
+    "Reply to the last direct message: r <message>": {
+      "src": "Reply to the last direct message: r <message>",
+      "zh": "回复最后一条私信：r <消息>",
+      "seg": "tips"
+    },
+    "Send a message to your party: p <message>": {
+      "src": "Send a message to your party: p <message>",
+      "zh": "给队伍发消息：p <消息>",
+      "seg": "tips"
+    },
+    "Controller button that": {
+      "src": "Controller button that",
+      "zh": "该手柄按键用于"
+    },
+    "(applied when it comes online).": {
+      "src": "(applied when it comes online).",
+      "zh": "（在其上线时生效）。"
+    },
+    "is now friends with": {
+      "src": "is now friends with",
+      "zh": "已成为好友："
+    },
+    "was removed from the friends of": {
+      "src": "was removed from the friends of",
+      "zh": "被从以下玩家的好友中移除："
+    },
+    "received a message from": {
+      "src": "received a message from",
+      "zh": "收到来自以下玩家的消息："
+    },
+    "sent a message to": {
+      "src": "sent a message to",
+      "zh": "向以下玩家发送了消息："
+    },
+    "reads in party chat:": {
+      "src": "reads in party chat:",
+      "zh": "在队伍聊天中说道："
+    },
+    "accepts the friend request from": {
+      "src": "accepts the friend request from",
+      "zh": "接受了来自以下玩家的好友请求："
+    },
+    "accepts the party invitation from": {
+      "src": "accepts the party invitation from",
+      "zh": "接受了来自以下玩家的队伍邀请："
+    },
+    "Unbekannter Ort": {
+      "src": "Unbekannter Ort",
+      "zh": "未知地点",
+      "from": "legacy"
+    },
+    "Character name…": {
+      "src": "Character name…",
+      "zh": "角色名…",
+      "from": "legacy"
+    },
+    "Nobody else is online.": {
+      "src": "Nobody else is online.",
+      "zh": "没有其他人在线。",
+      "from": "legacy"
+    },
+    "Add friend": {
+      "src": "Add friend",
+      "zh": "添加好友",
+      "from": "legacy"
+    },
+    "wants to be your friend": {
+      "src": "wants to be your friend",
+      "zh": "想加你为好友",
+      "from": "legacy"
+    },
+    "No friends yet.\nUse + to add someone by their character name.": {
+      "src": "No friends yet.\nUse + to add someone by their character name.",
+      "zh": "还没有好友。\n用 + 按角色名添加。",
+      "from": "legacy"
+    },
+    "Remove friend": {
+      "src": "Remove friend",
+      "zh": "移除好友",
+      "from": "legacy"
+    },
+    "Unknown location": {
+      "src": "Unknown location",
+      "zh": "未知位置",
+      "from": "legacy"
+    },
+    "Write a message…": {
+      "src": "Write a message…",
+      "zh": "写条消息…",
+      "from": "legacy"
+    },
+    "No messages yet.": {
+      "src": "No messages yet.",
+      "zh": "还没有消息。",
+      "from": "legacy"
+    },
+    "Invite to party": {
+      "src": "Invite to party",
+      "zh": "邀请入队",
+      "from": "legacy"
+    },
+    "You are not in a party.\nUse + to invite someone.": {
+      "src": "You are not in a party.\nUse + to invite someone.",
+      "zh": "你不在任何队伍中。\n用 + 邀请他人。",
+      "from": "legacy"
+    },
+    "Remove from party": {
+      "src": "Remove from party",
+      "zh": "移出队伍",
+      "from": "legacy"
+    },
+    "Promote to leader": {
+      "src": "Promote to leader",
+      "zh": "提升为队长",
+      "from": "legacy"
+    },
+    "Leave party": {
+      "src": "Leave party",
+      "zh": "离开队伍",
+      "from": "legacy"
+    },
+    "Do you really want to leave the party?": {
+      "src": "Do you really want to leave the party?",
+      "zh": "确定要离开队伍吗？",
+      "from": "legacy"
+    },
+    "Party invitation": {
+      "src": "Party invitation",
+      "zh": "组队邀请",
+      "from": "legacy"
+    },
+    "Ready check": {
+      "src": "Ready check",
+      "zh": "就绪检查",
+      "from": "legacy"
+    },
+    "Start ready check": {
+      "src": "Start ready check",
+      "zh": "发起就绪检查",
+      "from": "legacy"
+    },
+    "Ready check: everyone is ready.": {
+      "src": "Ready check: everyone is ready.",
+      "zh": "就绪检查：所有人都已就绪。",
+      "from": "legacy"
+    },
+    "A ready check is already running.": {
+      "src": "A ready check is already running.",
+      "zh": "已有一个就绪检查在进行。",
+      "from": "legacy"
+    },
+    "Please wait a moment before starting another ready check.": {
+      "src": "Please wait a moment before starting another ready check.",
+      "zh": "请稍等片刻再发起下一次就绪检查。",
+      "from": "legacy"
+    },
+    "You are in combat: the question appears once the fight is over.": {
+      "src": "You are in combat: the question appears once the fight is over.",
+      "zh": "你正在战斗中：战斗结束后才会弹出询问。",
+      "from": "legacy"
+    },
+    "Enter a character name.": {
+      "src": "Enter a character name.",
+      "zh": "请输入角色名。",
+      "from": "legacy"
+    },
+    "You can't do that with yourself.": {
+      "src": "You can't do that with yourself.",
+      "zh": "不能对自己这样做。",
+      "from": "legacy"
+    },
+    "That character is not online.": {
+      "src": "That character is not online.",
+      "zh": "该角色不在线。",
+      "from": "legacy"
+    },
+    "Only the party leader can do that.": {
+      "src": "Only the party leader can do that.",
+      "zh": "只有队长可以这样做。",
+      "from": "legacy"
+    },
+    "The party is full.": {
+      "src": "The party is full.",
+      "zh": "队伍已满。",
+      "from": "legacy"
+    },
+    "You are not in a party.": {
+      "src": "You are not in a party.",
+      "zh": "你不在任何队伍中。",
+      "from": "legacy"
+    },
+    "You were removed from the party.": {
+      "src": "You were removed from the party.",
+      "zh": "你已被移出队伍。",
+      "from": "legacy"
+    },
+    "You left the party.": {
+      "src": "You left the party.",
+      "zh": "你已离开队伍。",
+      "from": "legacy"
+    },
+    "The party was disbanded.": {
+      "src": "The party was disbanded.",
+      "zh": "队伍已解散。",
+      "from": "legacy"
+    },
+    "You are back in your party.": {
+      "src": "You are back in your party.",
+      "zh": "你已重新回到队伍。",
+      "from": "legacy"
+    },
+    "You can only message friends who have you on their friends list too.": {
+      "src": "You can only message friends who have you on their friends list too.",
+      "zh": "只能给同时把你加为好友的人发消息。",
+      "from": "legacy"
+    },
+    "You are sending messages too quickly.": {
+      "src": "You are sending messages too quickly.",
+      "zh": "你发消息太快了。",
+      "from": "legacy"
+    },
+    "Nobody has messaged you yet.": {
+      "src": "Nobody has messaged you yet.",
+      "zh": "还没有人给你发过消息。",
+      "from": "legacy"
+    },
+    "Close the social/party window first.": {
+      "src": "Close the social/party window first.",
+      "zh": "请先关闭社交／队伍窗口。",
+      "from": "legacy"
+    },
+    "Sonst ist niemand online.": {
+      "src": "Sonst ist niemand online.",
+      "zh": "没有其他人在线。",
+      "from": "legacy"
+    },
+    "Freund entfernen": {
+      "src": "Freund entfernen",
+      "zh": "移除好友",
+      "from": "legacy"
+    },
+    "Nachricht schreiben": {
+      "src": "Nachricht schreiben",
+      "zh": "撰写消息",
+      "from": "legacy"
+    },
+    "Nachricht schreiben…": {
+      "src": "Nachricht schreiben…",
+      "zh": "撰写消息…",
+      "from": "legacy"
+    },
+    "Noch keine Nachrichten.": {
+      "src": "Noch keine Nachrichten.",
+      "zh": "还没有消息。",
+      "from": "legacy"
+    },
+    "In Party einladen": {
+      "src": "In Party einladen",
+      "zh": "邀请入队",
+      "from": "legacy"
+    },
+    "Aus Party entfernen": {
+      "src": "Aus Party entfernen",
+      "zh": "移出队伍",
+      "from": "legacy"
+    },
+    "Party verlassen": {
+      "src": "Party verlassen",
+      "zh": "离开队伍",
+      "from": "legacy"
+    },
+    "Willst du die Party wirklich verlassen?": {
+      "src": "Willst du die Party wirklich verlassen?",
+      "zh": "确定要离开队伍吗？",
+      "from": "legacy"
+    },
+    "Bereitschaftscheck starten": {
+      "src": "Bereitschaftscheck starten",
+      "zh": "发起就绪检查",
+      "from": "legacy"
+    },
+    "Bereitschaftscheck: Alle sind bereit.": {
+      "src": "Bereitschaftscheck: Alle sind bereit.",
+      "zh": "就绪检查：所有人都已就绪。",
+      "from": "legacy"
+    },
+    "Du bist im Kampf: Die Abfrage erscheint, sobald der Kampf vorbei ist.": {
+      "src": "Du bist im Kampf: Die Abfrage erscheint, sobald der Kampf vorbei ist.",
+      "zh": "你正在战斗中：战斗结束后才会显示该请求。",
+      "from": "legacy"
+    },
+    "Gib einen Charakternamen ein.": {
+      "src": "Gib einen Charakternamen ein.",
+      "zh": "请输入角色名。",
+      "from": "legacy"
+    },
+    "Das geht nicht mit dir selbst.": {
+      "src": "Das geht nicht mit dir selbst.",
+      "zh": "不能对自己执行此操作。",
+      "from": "legacy"
+    },
+    "Dieser Charakter ist nicht online.": {
+      "src": "Dieser Charakter ist nicht online.",
+      "zh": "该角色不在线。",
+      "from": "legacy"
+    },
+    "Die Party ist voll.": {
+      "src": "Die Party ist voll.",
+      "zh": "队伍已满。",
+      "from": "legacy"
+    },
+    "Du bist in keiner Party.": {
+      "src": "Du bist in keiner Party.",
+      "zh": "你不在任何队伍中。",
+      "from": "legacy"
+    },
+    "Du wurdest aus der Party entfernt.": {
+      "src": "Du wurdest aus der Party entfernt.",
+      "zh": "你已被移出队伍。",
+      "from": "legacy"
+    },
+    "Du hast die Party verlassen.": {
+      "src": "Du hast die Party verlassen.",
+      "zh": "你已离开队伍。",
+      "from": "legacy"
+    },
+    "Du bist wieder in deiner Party.": {
+      "src": "Du bist wieder in deiner Party.",
+      "zh": "你已重新回到队伍。",
+      "from": "legacy"
+    },
+    "Nachrichten gehen nur an Freunde, die dich ebenfalls in ihrer Freundesliste haben.": {
+      "src": "Nachrichten gehen nur an Freunde, die dich ebenfalls in ihrer Freundesliste haben.",
+      "zh": "消息只会发送给同样把你加为好友的好友。",
+      "from": "legacy"
+    },
+    "Du schreibst zu schnell.": {
+      "src": "Du schreibst zu schnell.",
+      "zh": "你发送得太快了。",
+      "from": "legacy"
+    },
+    "Verwendung: /dm <Freund> <Nachricht>": {
+      "src": "Verwendung: /dm <Freund> <Nachricht>",
+      "zh": "用法：/dm <好友> <消息>",
+      "from": "legacy"
+    },
+    "Dir hat noch niemand geschrieben.": {
+      "src": "Dir hat noch niemand geschrieben.",
+      "zh": "还没有人给你发过消息。",
+      "from": "legacy"
+    },
+    "Verwendung: /r <Nachricht>": {
+      "src": "Verwendung: /r <Nachricht>",
+      "zh": "用法：/r <消息>",
+      "from": "legacy"
+    },
+    "Verwendung: /p <Nachricht>": {
+      "src": "Verwendung: /p <Nachricht>",
+      "zh": "用法：/p <消息>",
+      "from": "legacy"
+    },
+    "Party": {
+      "src": "Party",
+      "zh": "队伍",
+      "from": "legacy"
+    },
+    "Members": {
+      "src": "Members",
+      "zh": "成员",
+      "from": "legacy"
+    },
+    "Kick": {
+      "src": "Kick",
+      "zh": "踢出",
+      "from": "legacy"
+    },
+    "Promote": {
+      "src": "Promote",
+      "zh": "提升",
+      "from": "legacy"
+    },
+    "Send": {
+      "src": "Send",
+      "zh": "发送",
+      "from": "legacy"
+    },
+    "Social": {
+      "src": "Social",
+      "zh": "社交",
+      "from": "legacy"
+    },
+    "Accept": {
+      "src": "Accept",
+      "zh": "接受",
+      "from": "legacy"
+    },
+    "Decline": {
+      "src": "Decline",
+      "zh": "拒绝",
+      "from": "legacy"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "from": "legacy"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "from": "legacy"
+    },
+    "Online": {
+      "src": "Online",
+      "zh": "在线",
+      "from": "legacy"
+    },
+    "Away": {
+      "src": "Away",
+      "zh": "暂离",
+      "from": "legacy"
+    },
+    "Invisible": {
+      "src": "Invisible",
+      "zh": "隐身",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "<color=#9a9a9a>{0:HH:mm}</color>  <color={1}>{2}</color>: {3}",
+      "replacement": "<color=#9a9a9a>{0:HH:mm}</color>  <color={1}>{2}</color>：{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "",
+        "call:RichText::Escape",
+        "call:RichText::Escape"
+      ],
+      "homes": [
+        "method:SocialSystem.UI.SocialListRenderer.RenderMessages"
+      ]
+    },
+    {
+      "template": "is in party #{0} ({1} members).",
+      "replacement": "在第 {0} 队（{1} 人）。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.Receive"
+      ]
+    },
+    {
+      "template": "Controller button that {0}. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+      "replacement": "设置 {0} 的手柄按键。HideWeapon、SecondaryAttack 和 Run 是英灵神殿自带的动作，遵循游戏设置中选择的手柄布局；其余为固定按键，在游戏中可能还兼有其他作用。None：不使用手柄按键。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.UI.Gamepad.ControllerBinding.Bind"
+      ]
+    },
+    {
+      "template": "is now friends with {0}.",
+      "replacement": "现在与 {0} 成为好友。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.Receive"
+      ]
+    },
+    {
+      "template": "was removed from the friends of {0}.",
+      "replacement": "已从 {0} 的好友中移除。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.Receive"
+      ]
+    },
+    {
+      "template": "received a message from {0}: {1}",
+      "replacement": "收到来自 {0} 的消息：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.Receive"
+      ]
+    },
+    {
+      "template": "sent a message to {0}.",
+      "replacement": "已向 {0} 发送消息。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.Receive"
+      ]
+    },
+    {
+      "template": "reads in party chat: {0}: {1}",
+      "replacement": "在队伍聊天中：{0}：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.Receive"
+      ]
+    },
+    {
+      "template": "accepts the friend request from {0}.",
+      "replacement": "接受来自 {0} 的好友请求。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.OnFriendRequest"
+      ]
+    },
+    {
+      "template": "is ready ({0}'s ready check).",
+      "replacement": "已就绪（{0} 的就绪检查）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.OnReadyCheck"
+      ]
+    },
+    {
+      "template": "accepts the party invitation from {0}.",
+      "replacement": "接受来自 {0} 的队伍邀请。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.OnPartyInvite"
+      ]
+    },
+    {
+      "template": "sees: {0}",
+      "replacement": "看到：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SocialSystem.Testing.VirtualCharacters.ReadNotice"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_tabs_mode_ring": {
+      "src": "Ring",
+      "zh": "戒指"
+    },
+    "mp_lname_n_helm_1": {
+      "src": "Crown",
+      "zh": "王冠"
+    },
+    "mp_choice_cross": {
+      "src": "Cross",
+      "zh": "十字"
+    },
+    "mp_guilds_panel_promote": {
+      "src": "Promote",
+      "zh": "提升"
+    },
+    "mp_panel_from": {
+      "src": "From",
+      "zh": "来自"
+    },
+    "mp_groups_panel_decline": {
+      "src": "Decline",
+      "zh": "拒绝"
+    },
+    "mp_groups_panel_party_leave": {
+      "src": "Leave party",
+      "zh": "离开队伍"
+    },
+    "mp_parties_target_busy": {
+      "src": "{0} is already in a party.",
+      "zh": "{0} 已经在队伍里了。"
+    },
+    "mp_parties_joined": {
+      "src": "{0} joined the party.",
+      "zh": "{0} 加入了队伍。"
+    },
+    "mp_parties_left": {
+      "src": "{0} left the party.",
+      "zh": "{0} 离开了小队。"
+    },
+    "mp_parties_you_left": {
+      "src": "You left the party.",
+      "zh": "你已离开队伍。"
+    },
+    "socialsystem_ui_title": {
+      "src": "Social",
+      "zh": "社交"
+    },
+    "socialsystem_ui_status_tooltip": {
+      "src": "Status: {0}",
+      "zh": "状态：{0}"
+    },
+    "socialsystem_ui_name_placeholder": {
+      "src": "Character name…",
+      "zh": "角色名…"
+    },
+    "socialsystem_ui_nobody_online": {
+      "src": "Nobody else is online.",
+      "zh": "没有其他人在线。"
+    },
+    "socialsystem_ui_add_friend_title": {
+      "src": "Add friend",
+      "zh": "添加好友"
+    },
+    "socialsystem_ui_send": {
+      "src": "Send",
+      "zh": "发送"
+    },
+    "socialsystem_ui_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "socialsystem_ui_back": {
+      "src": "Back",
+      "zh": "背部"
+    },
+    "socialsystem_ui_requests_header": {
+      "src": "Friend requests ({0})",
+      "zh": "好友请求（{0}）"
+    },
+    "socialsystem_ui_request_detail": {
+      "src": "wants to be your friend",
+      "zh": "想加你为好友"
+    },
+    "socialsystem_ui_friends_header": {
+      "src": "Friends ({0}/{1} online)",
+      "zh": "好友（{0}/{1} 在线）"
+    },
+    "socialsystem_ui_no_friends": {
+      "src": "No friends yet.\nUse + to add someone by their character name.",
+      "zh": "还没有好友。\n用 + 按角色名添加。"
+    },
+    "socialsystem_ui_accept": {
+      "src": "Accept",
+      "zh": "接受"
+    },
+    "socialsystem_ui_decline": {
+      "src": "Decline",
+      "zh": "拒绝"
+    },
+    "socialsystem_ui_remove_friend_title": {
+      "src": "Remove friend",
+      "zh": "移除好友"
+    },
+    "socialsystem_ui_remove_friend_text": {
+      "src": "Remove {0} from your friends?",
+      "zh": "将 {0} 从好友中移除？"
+    },
+    "socialsystem_ui_status_online": {
+      "src": "Online",
+      "zh": "在线"
+    },
+    "socialsystem_ui_status_away": {
+      "src": "Away",
+      "zh": "暂离"
+    },
+    "socialsystem_ui_status_invisible": {
+      "src": "Invisible",
+      "zh": "隐身"
+    },
+    "socialsystem_ui_status_offline": {
+      "src": "Offline",
+      "zh": "离线"
+    },
+    "socialsystem_ui_location_unknown": {
+      "src": "Unknown location",
+      "zh": "未知位置"
+    },
+    "socialsystem_ui_message": {
+      "src": "Message",
+      "zh": "屏幕消息"
+    },
+    "socialsystem_ui_message_placeholder": {
+      "src": "Write a message…",
+      "zh": "写条消息…"
+    },
+    "socialsystem_ui_message_to": {
+      "src": "Message to {0}",
+      "zh": "发送给 {0}"
+    },
+    "socialsystem_ui_conversation_empty": {
+      "src": "No messages yet.",
+      "zh": "还没有消息。"
+    },
+    "socialsystem_ui_conversation_offline": {
+      "src": "{0} is offline. Messages can only be sent to online friends.",
+      "zh": "{0} 已离线。只能向在线好友发送消息。"
+    },
+    "socialsystem_ui_speaker_you": {
+      "src": "You",
+      "zh": "你"
+    },
+    "socialsystem_ui_level": {
+      "src": "Lv. {0}",
+      "zh": "等级 {0}"
+    },
+    "socialsystem_ui_party_title": {
+      "src": "Party",
+      "zh": "队伍"
+    },
+    "socialsystem_ui_invite_party_title": {
+      "src": "Invite to party",
+      "zh": "邀请入队"
+    },
+    "socialsystem_ui_party_members_header": {
+      "src": "Members",
+      "zh": "成员"
+    },
+    "socialsystem_ui_no_party_hint": {
+      "src": "You are not in a party.\nUse + to invite someone.",
+      "zh": "你不在任何队伍中。\n用 + 邀请他人。"
+    },
+    "socialsystem_ui_you": {
+      "src": "you",
+      "zh": "你"
+    },
+    "socialsystem_ui_promote": {
+      "src": "Promote",
+      "zh": "提升"
+    },
+    "socialsystem_ui_kick": {
+      "src": "Kick",
+      "zh": "踢出"
+    },
+    "socialsystem_ui_kick_title": {
+      "src": "Remove from party",
+      "zh": "移出队伍"
+    },
+    "socialsystem_ui_kick_text": {
+      "src": "Remove {0} from the party?",
+      "zh": "将 {0} 移出队伍？"
+    },
+    "socialsystem_ui_promote_title": {
+      "src": "Promote to leader",
+      "zh": "提升为队长"
+    },
+    "socialsystem_ui_promote_text": {
+      "src": "Make {0} the party leader?",
+      "zh": "让 {0} 成为队长？"
+    },
+    "socialsystem_ui_leave_party": {
+      "src": "Leave party",
+      "zh": "离开小队"
+    },
+    "socialsystem_ui_leave_party_text": {
+      "src": "Do you really want to leave the party?",
+      "zh": "确定要离开队伍吗？"
+    },
+    "socialsystem_popup_party_invite_title": {
+      "src": "Party invitation",
+      "zh": "组队邀请"
+    },
+    "socialsystem_popup_party_invite_text": {
+      "src": "{0} invites you to their party. Do you want to join?",
+      "zh": "{0} 邀请你加入队伍。是否加入？"
+    },
+    "socialsystem_popup_ready_check_title": {
+      "src": "Ready check",
+      "zh": "就绪检查"
+    },
+    "socialsystem_popup_ready_check_text": {
+      "src": "{0} started a ready check. Are you ready?",
+      "zh": "{0} 发起了就绪检查。你准备好了吗？"
+    },
+    "socialsystem_ui_ready_check": {
+      "src": "Start ready check",
+      "zh": "发起就绪检查"
+    },
+    "socialsystem_msg_ready_check_started": {
+      "src": "{0} started a ready check.",
+      "zh": "{0} 发起了就绪检查。"
+    },
+    "socialsystem_msg_ready_check_all_ready": {
+      "src": "Ready check: everyone is ready.",
+      "zh": "就绪检查：所有人都已就绪。"
+    },
+    "socialsystem_msg_ready_check_not_ready": {
+      "src": "Not ready: {0}",
+      "zh": "未就绪：{0}"
+    },
+    "socialsystem_msg_ready_check_running": {
+      "src": "A ready check is already running.",
+      "zh": "已有一个就绪检查在进行。"
+    },
+    "socialsystem_msg_ready_check_cooldown": {
+      "src": "Please wait a moment before starting another ready check.",
+      "zh": "请稍等片刻再发起下一次就绪检查。"
+    },
+    "socialsystem_msg_invite_cooldown": {
+      "src": "{0} just declined your invitation. Try again later.",
+      "zh": "{0} 刚刚拒绝了你的邀请。请稍后再试。"
+    },
+    "socialsystem_msg_invite_already_pending": {
+      "src": "{0} already has your invitation.",
+      "zh": "{0} 已收到你的邀请。"
+    },
+    "socialsystem_msg_invites_blocked": {
+      "src": "{0} does not accept party invitations from you.",
+      "zh": "{0} 不接受你发来的组队邀请。"
+    },
+    "socialsystem_msg_prompt_after_combat": {
+      "src": "You are in combat: the question appears once the fight is over.",
+      "zh": "你正在战斗中：战斗结束后才会弹出询问。"
+    },
+    "socialsystem_chat_dm_incoming": {
+      "src": "[DM] {0}: {1}",
+      "zh": "[私聊] {0}：{1}"
+    },
+    "socialsystem_chat_dm_outgoing": {
+      "src": "[DM] to {0}: {1}",
+      "zh": "[私聊] 发给 {0}：{1}"
+    },
+    "socialsystem_chat_party": {
+      "src": "[Party] {0}: {1}",
+      "zh": "[小队] {0}：{1}"
+    },
+    "socialsystem_msg_enter_name": {
+      "src": "Enter a character name.",
+      "zh": "请输入角色名。"
+    },
+    "socialsystem_msg_cannot_target_self": {
+      "src": "You can't do that with yourself.",
+      "zh": "不能对自己这样做。"
+    },
+    "socialsystem_msg_player_not_online": {
+      "src": "No character named {0} is online.",
+      "zh": "没有名为 {0} 的角色在线。"
+    },
+    "socialsystem_msg_target_not_online": {
+      "src": "That character is not online.",
+      "zh": "该角色不在线。"
+    },
+    "socialsystem_msg_name_ambiguous": {
+      "src": "More than one online character is named {0}.",
+      "zh": "有多个在线角色名为 {0}。"
+    },
+    "socialsystem_msg_already_friends": {
+      "src": "{0} is already your friend.",
+      "zh": "{0} 已经是你的好友。"
+    },
+    "socialsystem_msg_friend_request_sent": {
+      "src": "Friend request sent to {0}.",
+      "zh": "已向 {0} 发送好友请求。"
+    },
+    "socialsystem_msg_friend_request_received": {
+      "src": "{0} sent you a friend request.",
+      "zh": "{0} 向你发送了好友请求。"
+    },
+    "socialsystem_msg_friend_request_declined": {
+      "src": "{0} declined your friend request.",
+      "zh": "{0} 拒绝了你的好友请求。"
+    },
+    "socialsystem_msg_friend_request_expired": {
+      "src": "This friend request is no longer valid.",
+      "zh": "该好友请求已失效。"
+    },
+    "socialsystem_msg_friend_added": {
+      "src": "You are now friends with {0}.",
+      "zh": "你和 {0} 已成为好友。"
+    },
+    "socialsystem_msg_friend_removed_by": {
+      "src": "{0} removed you from their friends.",
+      "zh": "{0} 将你从好友中移除。"
+    },
+    "socialsystem_msg_friend_online": {
+      "src": "{0} is now online.",
+      "zh": "{0} 现已在线。"
+    },
+    "socialsystem_msg_party_invite_sent": {
+      "src": "Party invitation sent to {0}.",
+      "zh": "已向 {0} 发送组队邀请。"
+    },
+    "socialsystem_msg_party_invite_received": {
+      "src": "{0} invited you to a party.",
+      "zh": "{0} 邀请你加入队伍。"
+    },
+    "socialsystem_msg_party_invite_declined": {
+      "src": "{0} declined your party invitation.",
+      "zh": "{0} 拒绝了你的组队邀请。"
+    },
+    "socialsystem_msg_party_invite_expired": {
+      "src": "This party invitation is no longer valid.",
+      "zh": "该组队邀请已失效。"
+    },
+    "socialsystem_msg_only_leader": {
+      "src": "Only the party leader can do that.",
+      "zh": "只有队长可以这样做。"
+    },
+    "socialsystem_msg_already_in_party": {
+      "src": "{0} is already in a party.",
+      "zh": "{0} 已经在队伍里了。"
+    },
+    "socialsystem_msg_party_full": {
+      "src": "The party is full.",
+      "zh": "队伍已满。"
+    },
+    "socialsystem_msg_not_in_party": {
+      "src": "You are not in a party.",
+      "zh": "你不在任何队伍中。"
+    },
+    "socialsystem_msg_member_joined": {
+      "src": "{0} joined the party.",
+      "zh": "{0} 加入了队伍。"
+    },
+    "socialsystem_msg_member_left": {
+      "src": "{0} left the party.",
+      "zh": "{0} 离开了小队。"
+    },
+    "socialsystem_msg_member_kicked": {
+      "src": "{0} was removed from the party.",
+      "zh": "{0} 已被移出队伍。"
+    },
+    "socialsystem_msg_you_were_kicked": {
+      "src": "You were removed from the party.",
+      "zh": "你已被移出队伍。"
+    },
+    "socialsystem_msg_left_party": {
+      "src": "You left the party.",
+      "zh": "你离开了小队。"
+    },
+    "socialsystem_msg_party_disbanded": {
+      "src": "The party was disbanded.",
+      "zh": "队伍已解散。"
+    },
+    "socialsystem_msg_new_leader": {
+      "src": "{0} is now the party leader.",
+      "zh": "{0} 已成为队长。"
+    },
+    "socialsystem_msg_member_disconnected": {
+      "src": "{0} lost connection. Their spot is kept for {1} min.",
+      "zh": "{0} 失去连接。其位置将保留 {1} 分钟。"
+    },
+    "socialsystem_msg_member_rejoined": {
+      "src": "{0} is back in the party.",
+      "zh": "{0} 回到了队伍。"
+    },
+    "socialsystem_msg_rejoined_party": {
+      "src": "You are back in your party.",
+      "zh": "你已重新回到队伍。"
+    },
+    "socialsystem_msg_member_not_returned": {
+      "src": "{0} did not return in time and left the party.",
+      "zh": "{0} 未能及时返回，已离开队伍。"
+    },
+    "socialsystem_ui_disconnected": {
+      "src": "Disconnected · {0}",
+      "zh": "已断开 · {0}"
+    },
+    "socialsystem_msg_dm_friends_only": {
+      "src": "You can only message friends who have you on their friends list too.",
+      "zh": "只能给同时把你加为好友的人发消息。"
+    },
+    "socialsystem_msg_dm_too_fast": {
+      "src": "You are sending messages too quickly.",
+      "zh": "你发消息太快了。"
+    },
+    "socialsystem_msg_dm_usage": {
+      "src": "Usage: /dm <friend> <message>",
+      "zh": "用法：/dm <friend> <message>"
+    },
+    "socialsystem_msg_dm_unknown_friend": {
+      "src": "No friend named {0}.",
+      "zh": "没有名为 {0} 的好友。"
+    },
+    "socialsystem_msg_reply_nobody": {
+      "src": "Nobody has messaged you yet.",
+      "zh": "还没有人给你发过消息。"
+    },
+    "socialsystem_msg_reply_usage": {
+      "src": "Usage: /r <message>",
+      "zh": "用法：/r <message>"
+    },
+    "socialsystem_msg_party_chat_usage": {
+      "src": "Usage: /p <message>",
+      "zh": "用法：/p <message>"
+    },
+    "socialsystem_msg_close_social_windows_first": {
+      "src": "Close the social/party window first.",
+      "zh": "请先关闭社交／队伍窗口。"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "vnpc_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "vnpc_opt_leave": {
+      "src": "Leave",
+      "zh": "离开"
+    },
+    "vnpc_prestige": {
+      "src": "Prestige",
+      "zh": "威望"
+    },
+    "vnpc_opt_back": {
+      "src": "Back",
+      "zh": "返回"
+    },
+    "vnpc_friends": {
+      "src": "Friends",
+      "zh": "好友"
+    },
+    "vnpc_opt_npc_chat": {
+      "src": "Chat",
+      "zh": "聊天"
+    },
+    "vnpc_roster_distance": {
+      "src": "Away",
+      "zh": "暂离"
+    },
+    "mp_tabs_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "mp_admin_faction_players": {
+      "src": "Players",
+      "zh": "玩家"
+    },
+    "mp_guilds_panel_invite_button": {
+      "src": "Invite",
+      "zh": "邀请"
+    },
+    "mp_groups_panel_members": {
+      "src": "Members",
+      "zh": "成员"
+    },
+    "hoe_shape_circle": {
+      "src": "Circle",
+      "zh": "圆点"
+    },
+    "mp_lout_slot_free": {
+      "src": "Empty",
+      "zh": "空"
+    },
+    "mp_guilds_list_online": {
+      "src": "online",
+      "zh": "在线"
+    },
+    "mp_guilds_list_offline": {
+      "src": "offline",
+      "zh": "离线"
+    },
+    "mp_guilds_panel_accept": {
+      "src": "Accept",
+      "zh": "接受"
+    },
+    "mp_groups_panel_tab_party": {
+      "src": "Party",
+      "zh": "队伍"
+    },
+    "mp_guilds_panel_kick": {
+      "src": "Kick",
+      "zh": "踢出"
+    }
+  },
+  "tables": {
+    "SocialSystem.Localization.SocialTexts": {
+      "socialsystem_ui_title": "Social",
+      "socialsystem_ui_status_tooltip": "Status: {0}",
+      "socialsystem_ui_name_placeholder": "Character name…",
+      "socialsystem_ui_nobody_online": "Nobody else is online.",
+      "socialsystem_ui_add_friend_title": "Add friend",
+      "socialsystem_ui_send": "Send",
+      "socialsystem_ui_cancel": "Cancel",
+      "socialsystem_ui_back": "Back",
+      "socialsystem_ui_requests_header": "Friend requests ({0})",
+      "socialsystem_ui_request_detail": "wants to be your friend",
+      "socialsystem_ui_friends_header": "Friends ({0}/{1} online)",
+      "socialsystem_ui_no_friends": "No friends yet.\nUse + to add someone by their character name.",
+      "socialsystem_ui_accept": "Accept",
+      "socialsystem_ui_decline": "Decline",
+      "socialsystem_ui_remove_friend_title": "Remove friend",
+      "socialsystem_ui_remove_friend_text": "Remove {0} from your friends?",
+      "socialsystem_ui_status_online": "Online",
+      "socialsystem_ui_status_away": "Away",
+      "socialsystem_ui_status_invisible": "Invisible",
+      "socialsystem_ui_status_offline": "Offline",
+      "socialsystem_ui_location_unknown": "Unknown location",
+      "socialsystem_ui_message": "Message",
+      "socialsystem_ui_message_placeholder": "Write a message…",
+      "socialsystem_ui_message_to": "Message to {0}",
+      "socialsystem_ui_conversation_empty": "No messages yet.",
+      "socialsystem_ui_conversation_offline": "{0} is offline. Messages can only be sent to online friends.",
+      "socialsystem_ui_speaker_you": "You",
+      "socialsystem_ui_level": "Lv. {0}",
+      "socialsystem_ui_party_title": "Party",
+      "socialsystem_ui_invite_party_title": "Invite to party",
+      "socialsystem_ui_party_members_header": "Members",
+      "socialsystem_ui_no_party_hint": "You are not in a party.\nUse + to invite someone.",
+      "socialsystem_ui_you": "you",
+      "socialsystem_ui_promote": "Promote",
+      "socialsystem_ui_kick": "Kick",
+      "socialsystem_ui_kick_title": "Remove from party",
+      "socialsystem_ui_kick_text": "Remove {0} from the party?",
+      "socialsystem_ui_promote_title": "Promote to leader",
+      "socialsystem_ui_promote_text": "Make {0} the party leader?",
+      "socialsystem_ui_leave_party": "Leave party",
+      "socialsystem_ui_leave_party_text": "Do you really want to leave the party?",
+      "socialsystem_popup_party_invite_title": "Party invitation",
+      "socialsystem_popup_party_invite_text": "{0} invites you to their party. Do you want to join?",
+      "socialsystem_popup_ready_check_title": "Ready check",
+      "socialsystem_popup_ready_check_text": "{0} started a ready check. Are you ready?",
+      "socialsystem_ui_ready_check": "Start ready check",
+      "socialsystem_msg_ready_check_started": "{0} started a ready check.",
+      "socialsystem_msg_ready_check_all_ready": "Ready check: everyone is ready.",
+      "socialsystem_msg_ready_check_not_ready": "Not ready: {0}",
+      "socialsystem_msg_ready_check_running": "A ready check is already running.",
+      "socialsystem_msg_ready_check_cooldown": "Please wait a moment before starting another ready check.",
+      "socialsystem_msg_invite_cooldown": "{0} just declined your invitation. Try again later.",
+      "socialsystem_msg_invite_already_pending": "{0} already has your invitation.",
+      "socialsystem_msg_invites_blocked": "{0} does not accept party invitations from you.",
+      "socialsystem_msg_prompt_after_combat": "You are in combat: the question appears once the fight is over.",
+      "socialsystem_chat_dm_incoming": "[DM] {0}: {1}",
+      "socialsystem_chat_dm_outgoing": "[DM] to {0}: {1}",
+      "socialsystem_chat_party": "[Party] {0}: {1}",
+      "socialsystem_msg_enter_name": "Enter a character name.",
+      "socialsystem_msg_cannot_target_self": "You can't do that with yourself.",
+      "socialsystem_msg_player_not_online": "No character named {0} is online.",
+      "socialsystem_msg_target_not_online": "That character is not online.",
+      "socialsystem_msg_name_ambiguous": "More than one online character is named {0}.",
+      "socialsystem_msg_already_friends": "{0} is already your friend.",
+      "socialsystem_msg_friend_request_sent": "Friend request sent to {0}.",
+      "socialsystem_msg_friend_request_received": "{0} sent you a friend request.",
+      "socialsystem_msg_friend_request_declined": "{0} declined your friend request.",
+      "socialsystem_msg_friend_request_expired": "This friend request is no longer valid.",
+      "socialsystem_msg_friend_added": "You are now friends with {0}.",
+      "socialsystem_msg_friend_removed_by": "{0} removed you from their friends.",
+      "socialsystem_msg_friend_online": "{0} is now online.",
+      "socialsystem_msg_party_invite_sent": "Party invitation sent to {0}.",
+      "socialsystem_msg_party_invite_received": "{0} invited you to a party.",
+      "socialsystem_msg_party_invite_declined": "{0} declined your party invitation.",
+      "socialsystem_msg_party_invite_expired": "This party invitation is no longer valid.",
+      "socialsystem_msg_only_leader": "Only the party leader can do that.",
+      "socialsystem_msg_already_in_party": "{0} is already in a party.",
+      "socialsystem_msg_party_full": "The party is full.",
+      "socialsystem_msg_not_in_party": "You are not in a party.",
+      "socialsystem_msg_member_joined": "{0} joined the party.",
+      "socialsystem_msg_member_left": "{0} left the party.",
+      "socialsystem_msg_member_kicked": "{0} was removed from the party.",
+      "socialsystem_msg_you_were_kicked": "You were removed from the party.",
+      "socialsystem_msg_left_party": "You left the party.",
+      "socialsystem_msg_party_disbanded": "The party was disbanded.",
+      "socialsystem_msg_new_leader": "{0} is now the party leader.",
+      "socialsystem_msg_member_disconnected": "{0} lost connection. Their spot is kept for {1} min.",
+      "socialsystem_msg_member_rejoined": "{0} is back in the party.",
+      "socialsystem_msg_rejoined_party": "You are back in your party.",
+      "socialsystem_msg_member_not_returned": "{0} did not return in time and left the party.",
+      "socialsystem_ui_disconnected": "Disconnected · {0}",
+      "socialsystem_msg_dm_friends_only": "You can only message friends who have you on their friends list too.",
+      "socialsystem_msg_dm_too_fast": "You are sending messages too quickly.",
+      "socialsystem_msg_dm_usage": "Usage: /dm <friend> <message>",
+      "socialsystem_msg_dm_unknown_friend": "No friend named {0}.",
+      "socialsystem_msg_reply_nobody": "Nobody has messaged you yet.",
+      "socialsystem_msg_reply_usage": "Usage: /r <message>",
+      "socialsystem_msg_party_chat_usage": "Usage: /p <message>",
+      "socialsystem_msg_close_social_windows_first": "Close the social/party window first."
+    }
+  }
+}

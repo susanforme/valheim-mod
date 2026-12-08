@@ -1,0 +1,712 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.erkle64.Plateautem",
+    "targetName": "Plateautem",
+    "targetVersion": "0.4.3",
+    "displayName": "Plateautem - 地形平整图腾",
+    "md5": "114d6d01ee20583f67f8db93d38a64dc",
+    "size": 68608
+  },
+  "objects": {
+    "config_section": {
+      "Server": "服务器",
+      "Input": "输入",
+      "Client": "客户端"
+    },
+    "config": {
+      "Server::Requirements": {
+        "name": "需求",
+        "desc": {
+          "src": "Requirements for crafting.  Use Prefab column at https://valheim-modding.github.io/Jotunn/data/objects/item-list.html",
+          "zh": "制作所需的材料。预制体名称可查阅 https://valheim-modding.github.io/Jotunn/data/objects/item-list.html 的 Prefab 列。"
+        },
+        "value": {
+          "src": "Wood*5,Stone*2",
+          "zh": ""
+        }
+      },
+      "Server::Fuel Item List": {
+        "name": "燃料物品列表",
+        "desc": {
+          "src": "Prefab name and fuel value list.",
+          "zh": "预制体名称与燃料值列表。"
+        },
+        "value": {
+          "src": "Wood=1,Coal=2.5,Resin=5",
+          "zh": ""
+        }
+      },
+      "Server::Fuel Per Scan": {
+        "name": "每次扫描燃料",
+        "desc": {
+          "src": "Amount of fuel to use for each scan action.",
+          "zh": "每次扫描操作消耗的燃料量。"
+        }
+      },
+      "Server::Fuel Per Raise": {
+        "name": "每次升高燃料",
+        "desc": {
+          "src": "Amount of fuel to use for raising terrain.",
+          "zh": "抬升地形时消耗的燃料量。"
+        }
+      },
+      "Server::Fuel Per Lower": {
+        "name": "每次降低燃料",
+        "desc": {
+          "src": "Amount of fuel to use for lowering terrain.",
+          "zh": "下降地形时消耗的燃料量。"
+        }
+      },
+      "Server::Maximum Fuel": {
+        "name": "燃料上限",
+        "desc": {
+          "src": "Maximum amount of fuel stored in the totem.",
+          "zh": "图腾可储存的燃料上限。"
+        }
+      },
+      "Server::Stone Per Raise": {
+        "name": "每次升高石头",
+        "desc": {
+          "src": "Amount of stone to use for raising terrain.",
+          "zh": "抬升地形时消耗的石头量。"
+        }
+      },
+      "Server::Stone Per Lower": {
+        "name": "每次降低石头",
+        "desc": {
+          "src": "Amount of stone gained from lowering terrain.",
+          "zh": "下降地形时获得的石头量。"
+        }
+      },
+      "Server::Maximum Stone": {
+        "name": "石头上限",
+        "desc": {
+          "src": "Maximum amount of stone stored in the totem.",
+          "zh": "图腾可储存的石头上限。"
+        }
+      },
+      "Server::Default Flattening Radius": {
+        "name": "默认平整半径",
+        "desc": {
+          "src": "Default radius of the area to be flattened.",
+          "zh": "待平整区域的默认半径。"
+        }
+      },
+      "Server::Maximum Flattening Radius": {
+        "name": "最大平整半径",
+        "desc": {
+          "src": "Maximum radius of the area to be flattened.",
+          "zh": "待平整区域的最大半径。"
+        }
+      },
+      "Server::Min Flattening Time": {
+        "name": "最短平整时间",
+        "desc": {
+          "src": "Time taken for a flattening action with maximum bonus.",
+          "zh": "获得最高加成时，一次平整操作所需的时间。"
+        }
+      },
+      "Server::Max Flattening Time": {
+        "name": "最长平整时间",
+        "desc": {
+          "src": "Time taken for a flattening action with no bonus.",
+          "zh": "没有加成时，一次平整操作所需的时间。"
+        }
+      },
+      "Server::Scanning Time": {
+        "name": "扫描时间",
+        "desc": {
+          "src": "Time taken for a scanning action.",
+          "zh": "一次扫描操作所需的时间。"
+        }
+      },
+      "Server::Do Painting": {
+        "name": "绘制地形",
+        "desc": {
+          "src": "Paint dirt onto terrain.",
+          "zh": "在地形上绘制泥土。"
+        }
+      },
+      "Server::Require Lower Tool": {
+        "name": "需要降低工具",
+        "desc": {
+          "src": "Require pickaxe to lower terrain.",
+          "zh": "下降地形需要装备镐。"
+        }
+      },
+      "Server::Require Raise Tool": {
+        "name": "需要升高工具",
+        "desc": {
+          "src": "Require hoe to raise terrain.",
+          "zh": "抬升地形需要装备锄头。"
+        }
+      },
+      "Server::PickaxeAntler Bonus": {
+        "name": "鹿角镐加成",
+        "desc": {
+          "src": "Bonus applied for PickaxeAntler. 0 = Max Flattening Time. 1 = Min Flattening Time.",
+          "zh": "鹿角镐的加成值。0 = 最长平整时间，1 = 最短平整时间。"
+        }
+      },
+      "Server::PickaxeBronze Bonus": {
+        "name": "青铜镐加成",
+        "desc": {
+          "src": "Bonus applied for PickaxeBronze. 0 = Max Flattening Time. 1 = Min Flattening Time.",
+          "zh": "青铜镐的加成值。0 = 最长平整时间，1 = 最短平整时间。"
+        }
+      },
+      "Server::PickaxeIron Bonus": {
+        "name": "铁镐加成",
+        "desc": {
+          "src": "Bonus applied for PickaxeIron. 0 = Max Flattening Time. 1 = Min Flattening Time.",
+          "zh": "铁镐的加成值。0 = 最长平整时间，1 = 最短平整时间。"
+        }
+      },
+      "Server::PickaxeBlackMetal Bonus": {
+        "name": "黑金镐加成",
+        "desc": {
+          "src": "Bonus applied for PickaxeBlackMetal. 0 = Max Flattening Time. 1 = Min Flattening Time.",
+          "zh": "黑金镐的加成值。0 = 最长平整时间，1 = 最短平整时间。"
+        }
+      },
+      "Server::Hoe Bonus": {
+        "name": "锄头加成",
+        "desc": {
+          "src": "Bonus applied for Hoe. 0 = Max Flattening Time. 1 = Min Flattening Time.",
+          "zh": "锄头的加成值。0 = 最长平整时间，1 = 最短平整时间。"
+        }
+      },
+      "Input::Increase flattening radius": {
+        "name": "增大平整半径"
+      },
+      "Input::Decrease flattening radius": {
+        "name": "减小平整半径"
+      },
+      "Input::Reset scan position": {
+        "name": "重置扫描位置"
+      },
+      "Input::Eject fuel": {
+        "name": "弹出燃料"
+      },
+      "Input::Eject stone": {
+        "name": "弹出石头"
+      },
+      "Input::Eject tools": {
+        "name": "弹出工具"
+      },
+      "Client::Show Main Keys": {
+        "name": "显示主按键",
+        "desc": {
+          "src": "Show main keys in hover text.",
+          "zh": "在悬停文本中显示主要按键。"
+        }
+      },
+      "Client::Show Extra Keys": {
+        "name": "显示附加按键",
+        "desc": {
+          "src": "Show extra keys in hover text.",
+          "zh": "在悬停文本中显示额外按键。"
+        }
+      },
+      "Client::Show Fill Bars": {
+        "name": "显示填充条",
+        "desc": {
+          "src": "Show fill bars in hover text.",
+          "zh": "在悬停文本中显示填充条。"
+        }
+      },
+      "Client::Show Fill Numbers": {
+        "name": "显示填充数值",
+        "desc": {
+          "src": "Show fill numbers in hover text.",
+          "zh": "在悬停文本中显示填充数值。"
+        }
+      },
+      "Client::Show Tools": {
+        "name": "显示工具",
+        "desc": {
+          "src": "Show tools in hover text.",
+          "zh": "在悬停文本中显示工具。"
+        }
+      },
+      "Client::Show Selection": {
+        "name": "显示选中项",
+        "desc": {
+          "src": "Show selection in hover text.",
+          "zh": "在悬停文本中显示选区。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Fuel Per Scan": {
+      "src": "Fuel Per Scan",
+      "zh": "每次扫描消耗燃料",
+      "seg": "names"
+    },
+    "Fuel Per Raise": {
+      "src": "Fuel Per Raise",
+      "zh": "每次抬升消耗燃料",
+      "seg": "names"
+    },
+    "Fuel Per Lower": {
+      "src": "Fuel Per Lower",
+      "zh": "每次下降消耗燃料",
+      "seg": "names"
+    },
+    "Maximum Fuel": {
+      "src": "Maximum Fuel",
+      "zh": "燃料上限",
+      "seg": "names"
+    },
+    "Stone Per Raise": {
+      "src": "Stone Per Raise",
+      "zh": "每次抬升消耗石头",
+      "seg": "names"
+    },
+    "Stone Per Lower": {
+      "src": "Stone Per Lower",
+      "zh": "每次下降获得石头",
+      "seg": "names"
+    },
+    "Maximum Stone": {
+      "src": "Maximum Stone",
+      "zh": "石头上限",
+      "seg": "names"
+    },
+    "Min Flattening Time": {
+      "src": "Min Flattening Time",
+      "zh": "最短平整时间",
+      "seg": "names"
+    },
+    "Max Flattening Time": {
+      "src": "Max Flattening Time",
+      "zh": "最长平整时间",
+      "seg": "names"
+    },
+    "Scanning Time": {
+      "src": "Scanning Time",
+      "zh": "扫描时间",
+      "seg": "names"
+    },
+    "Do Painting": {
+      "src": "Do Painting",
+      "zh": "绘制泥土",
+      "seg": "names"
+    },
+    "Plateautem": {
+      "src": "Plateautem",
+      "zh": "普拉托腾",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Terrain flattening totem.": {
+      "src": "Terrain flattening totem.",
+      "zh": "地形平整图腾。",
+      "seg": "tips"
+    },
+    "You have no $1": {
+      "src": "You have no $1",
+      "zh": "你没有 $1",
+      "seg": "tips"
+    },
+    "Hold": {
+      "src": "Hold",
+      "zh": "按住",
+      "seg": "tips"
+    },
+    "all": {
+      "src": "all",
+      "zh": "全部",
+      "seg": "tips"
+    },
+    "Fuel": {
+      "src": "Fuel",
+      "zh": "燃料",
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "seg": "tips"
+    },
+    "Radius": {
+      "src": "Radius",
+      "zh": "半径",
+      "seg": "tips"
+    },
+    "Reset scan": {
+      "src": "Reset scan",
+      "zh": "重置扫描",
+      "seg": "tips"
+    },
+    "Select item to insert": {
+      "src": "Select item to insert",
+      "zh": "选择要放入的物品",
+      "seg": "tips"
+    },
+    "Eject": {
+      "src": "Eject",
+      "zh": "弹出",
+      "seg": "tips"
+    },
+    "Eject fuel": {
+      "src": "Eject fuel",
+      "zh": "弹出燃料",
+      "seg": "tips"
+    },
+    "Eject stone": {
+      "src": "Eject stone",
+      "zh": "弹出石头",
+      "seg": "tips"
+    },
+    "Insert item set to $1\nPress or hold E to insert $1.": {
+      "src": "Insert item set to $1\nPress or hold E to insert $1.",
+      "zh": "已选定放入的物品：$1\n按 E 或长按 E 放入 $1。",
+      "seg": "tips"
+    },
+    "Server": {
+      "src": "Server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "Requirements": {
+      "src": "Requirements",
+      "zh": "制作需求",
+      "seg": "tips"
+    },
+    "Requirements for crafting.  Use Prefab column at https://valheim-modding.github.io/Jotunn/data/objects/item-list.html": {
+      "src": "Requirements for crafting.  Use Prefab column at https://valheim-modding.github.io/Jotunn/data/objects/item-list.html",
+      "zh": "制作所需的材料。预制体名称可查阅 https://valheim-modding.github.io/Jotunn/data/objects/item-list.html 的 Prefab 列。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Fuel Item List": {
+      "src": "Fuel Item List",
+      "zh": "燃料物品列表",
+      "seg": "tips"
+    },
+    "Prefab name and fuel value list.": {
+      "src": "Prefab name and fuel value list.",
+      "zh": "预制体名称与燃料值列表。",
+      "seg": "tips"
+    },
+    "Amount of fuel to use for each scan action.": {
+      "src": "Amount of fuel to use for each scan action.",
+      "zh": "每次扫描操作消耗的燃料量。",
+      "seg": "tips"
+    },
+    "Amount of fuel to use for raising terrain.": {
+      "src": "Amount of fuel to use for raising terrain.",
+      "zh": "抬升地形时消耗的燃料量。",
+      "seg": "tips"
+    },
+    "Amount of fuel to use for lowering terrain.": {
+      "src": "Amount of fuel to use for lowering terrain.",
+      "zh": "下降地形时消耗的燃料量。",
+      "seg": "tips"
+    },
+    "Maximum amount of fuel stored in the totem.": {
+      "src": "Maximum amount of fuel stored in the totem.",
+      "zh": "图腾可储存的燃料上限。",
+      "seg": "tips"
+    },
+    "Amount of stone to use for raising terrain.": {
+      "src": "Amount of stone to use for raising terrain.",
+      "zh": "抬升地形时消耗的石头量。",
+      "seg": "tips"
+    },
+    "Amount of stone gained from lowering terrain.": {
+      "src": "Amount of stone gained from lowering terrain.",
+      "zh": "下降地形时获得的石头量。",
+      "seg": "tips"
+    },
+    "Maximum amount of stone stored in the totem.": {
+      "src": "Maximum amount of stone stored in the totem.",
+      "zh": "图腾可储存的石头上限。",
+      "seg": "tips"
+    },
+    "Default Flattening Radius": {
+      "src": "Default Flattening Radius",
+      "zh": "默认平整半径",
+      "seg": "tips"
+    },
+    "Default radius of the area to be flattened.": {
+      "src": "Default radius of the area to be flattened.",
+      "zh": "待平整区域的默认半径。",
+      "seg": "tips"
+    },
+    "Maximum Flattening Radius": {
+      "src": "Maximum Flattening Radius",
+      "zh": "最大平整半径",
+      "seg": "tips"
+    },
+    "Maximum radius of the area to be flattened.": {
+      "src": "Maximum radius of the area to be flattened.",
+      "zh": "待平整区域的最大半径。",
+      "seg": "tips"
+    },
+    "Time taken for a flattening action with maximum bonus.": {
+      "src": "Time taken for a flattening action with maximum bonus.",
+      "zh": "获得最高加成时，一次平整操作所需的时间。",
+      "seg": "tips"
+    },
+    "Time taken for a flattening action with no bonus.": {
+      "src": "Time taken for a flattening action with no bonus.",
+      "zh": "没有加成时，一次平整操作所需的时间。",
+      "seg": "tips"
+    },
+    "Time taken for a scanning action.": {
+      "src": "Time taken for a scanning action.",
+      "zh": "一次扫描操作所需的时间。",
+      "seg": "tips"
+    },
+    "Paint dirt onto terrain.": {
+      "src": "Paint dirt onto terrain.",
+      "zh": "在地形上绘制泥土。",
+      "seg": "tips"
+    },
+    "Require Lower Tool": {
+      "src": "Require Lower Tool",
+      "zh": "下降需工具",
+      "seg": "tips"
+    },
+    "Require pickaxe to lower terrain.": {
+      "src": "Require pickaxe to lower terrain.",
+      "zh": "下降地形需要装备镐。",
+      "seg": "tips"
+    },
+    "Require Raise Tool": {
+      "src": "Require Raise Tool",
+      "zh": "抬升需工具",
+      "seg": "tips"
+    },
+    "Require hoe to raise terrain.": {
+      "src": "Require hoe to raise terrain.",
+      "zh": "抬升地形需要装备锄头。",
+      "seg": "tips"
+    },
+    "Input": {
+      "src": "Input",
+      "zh": "按键",
+      "seg": "tips"
+    },
+    "Increase flattening radius": {
+      "src": "Increase flattening radius",
+      "zh": "增大平整半径",
+      "seg": "tips"
+    },
+    "Decrease flattening radius": {
+      "src": "Decrease flattening radius",
+      "zh": "减小平整半径",
+      "seg": "tips"
+    },
+    "Reset scan position": {
+      "src": "Reset scan position",
+      "zh": "重置扫描位置",
+      "seg": "tips"
+    },
+    "Eject tools": {
+      "src": "Eject tools",
+      "zh": "弹出工具",
+      "seg": "tips"
+    },
+    "Client": {
+      "src": "Client",
+      "zh": "客户端",
+      "seg": "tips"
+    },
+    "Show Main Keys": {
+      "src": "Show Main Keys",
+      "zh": "显示主要按键",
+      "seg": "tips"
+    },
+    "Show main keys in hover text.": {
+      "src": "Show main keys in hover text.",
+      "zh": "在悬停文本中显示主要按键。",
+      "seg": "tips"
+    },
+    "Show Extra Keys": {
+      "src": "Show Extra Keys",
+      "zh": "显示额外按键",
+      "seg": "tips"
+    },
+    "Show extra keys in hover text.": {
+      "src": "Show extra keys in hover text.",
+      "zh": "在悬停文本中显示额外按键。",
+      "seg": "tips"
+    },
+    "Show Fill Bars": {
+      "src": "Show Fill Bars",
+      "zh": "显示填充条",
+      "seg": "tips"
+    },
+    "Show fill bars in hover text.": {
+      "src": "Show fill bars in hover text.",
+      "zh": "在悬停文本中显示填充条。",
+      "seg": "tips"
+    },
+    "Show Fill Numbers": {
+      "src": "Show Fill Numbers",
+      "zh": "显示填充数值",
+      "seg": "tips"
+    },
+    "Show fill numbers in hover text.": {
+      "src": "Show fill numbers in hover text.",
+      "zh": "在悬停文本中显示填充数值。",
+      "seg": "tips"
+    },
+    "Show Tools": {
+      "src": "Show Tools",
+      "zh": "显示工具",
+      "seg": "tips"
+    },
+    "Show tools in hover text.": {
+      "src": "Show tools in hover text.",
+      "zh": "在悬停文本中显示工具。",
+      "seg": "tips"
+    },
+    "Show Selection": {
+      "src": "Show Selection",
+      "zh": "显示选区",
+      "seg": "tips"
+    },
+    "Show selection in hover text.": {
+      "src": "Show selection in hover text.",
+      "zh": "在悬停文本中显示选区。",
+      "seg": "tips"
+    },
+    "Point light": {
+      "src": "Point light",
+      "zh": "点光源",
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Hoe": {
+      "src": "Hoe",
+      "zh": "锄头",
+      "seg": "tips"
+    },
+    "Bonus applied for": {
+      "src": "Bonus applied for",
+      "zh": "加成应用于"
+    }
+  },
+  "tokens": {
+    "piece_plateautem": {
+      "src": "Plateautem",
+      "zh": "地形平整图腾"
+    },
+    "piece_plateautem_description": {
+      "src": "Terrain flattening totem.",
+      "zh": "地形平整图腾。"
+    },
+    "piece_plateautem_noFuel": {
+      "src": "You have no $1",
+      "zh": "你没有 $1"
+    },
+    "piece_plateautem_fuel": {
+      "src": "Fuel",
+      "zh": "燃料"
+    },
+    "piece_plateautem_reset": {
+      "src": "Reset scan",
+      "zh": "重置扫描"
+    },
+    "piece_plateautem_selectFuel": {
+      "src": "Select item to insert",
+      "zh": "选择要放入的物品"
+    },
+    "piece_plateautem_eject": {
+      "src": "Eject",
+      "zh": "弹出"
+    },
+    "piece_plateautem_ejectFuel": {
+      "src": "Eject fuel",
+      "zh": "弹出燃料"
+    },
+    "piece_plateautem_ejectStone": {
+      "src": "Eject stone",
+      "zh": "弹出石头"
+    },
+    "piece_plateautem_selectMode": {
+      "src": "Insert item set to $1\nPress or hold E to insert $1.",
+      "zh": "已选定放入的物品：$1\n按 E 或长按 E 放入 $1。"
+    },
+    "piece_plateautem_hold": {
+      "src": "Hold",
+      "zh": "按住"
+    },
+    "piece_plateautem_all": {
+      "src": "all",
+      "zh": "全部物品"
+    },
+    "piece_plateautem_tools": {
+      "src": "Tools",
+      "zh": "工具"
+    },
+    "piece_plateautem_radius": {
+      "src": "Radius",
+      "zh": "半径"
+    },
+    "piece_plateautem_name": {
+      "src": "Plateautem",
+      "zh": "地形平整图腾"
+    },
+    "mp_choice_server": {
+      "src": "Server",
+      "zh": "服务器"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Bonus applied for {0}. 0 = Max Flattening Time. 1 = Min Flattening Time.",
+      "replacement": "已为 {0} 应用加成。0 = 最大平整时间。1 = 最小平整时间。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Plateautem.Plateautem.LoadConfig"
+      ]
+    }
+  ],
+  "tables": {
+    "Plateautem.Plugin": {
+      "piece_plateautem": "Plateautem",
+      "piece_plateautem_description": "Terrain flattening totem.",
+      "$piece_plateautem_noFuel": "You have no $1",
+      "$piece_plateautem_hold": "Hold",
+      "$piece_plateautem_all": "all",
+      "$piece_plateautem_fuel": "Fuel",
+      "$piece_plateautem_tools": "Tools",
+      "$piece_plateautem_radius": "Radius",
+      "$piece_plateautem_reset": "Reset scan",
+      "$piece_plateautem_selectFuel": "Select item to insert",
+      "$piece_plateautem_eject": "Eject",
+      "$piece_plateautem_ejectFuel": "Eject fuel",
+      "$piece_plateautem_ejectStone": "Eject stone",
+      "$piece_plateautem_selectMode": "Insert item set to $1\nPress or hold E to insert $1."
+    }
+  }
+}

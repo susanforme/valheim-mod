@@ -1,0 +1,1445 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "xneliox.rideableboars",
+    "targetName": "RideableBoars",
+    "targetVersion": "1.0.4",
+    "displayName": "Rideable Boars - 可骑鬓猪",
+    "md5": "89c9496d8f280449d587c69ada8bf8ed",
+    "size": 90112
+  },
+  "objects": {
+    "config_section": {
+      "Speed": "速度",
+      "Saddle Position": "鞍具位置",
+      "Rider Position": "骑手位置",
+      "Custom Saddle Fit": "自定义鞍具适配",
+      "Portal Travel": "传送门通行",
+      "Riding Camera": "骑乘镜头",
+      "Controls": "控制",
+      "Commands": "指令",
+      "Riding": "骑乘",
+      "Boar Levels": "鬓猪等级",
+      "Favourite Boar": "最爱鬓猪"
+    },
+    "config": {
+      "Speed::One Star": {
+        "name": "一星",
+        "desc": {
+          "src": "Speed multiplier for a one-star boar.",
+          "zh": "一星鬓猪的速度倍率。"
+        }
+      },
+      "Speed::Two Stars": {
+        "name": "二星",
+        "desc": {
+          "src": "Speed multiplier for a two-star boar.",
+          "zh": "两星鬓猪的速度倍率。"
+        }
+      },
+      "Saddle Position::X": {
+        "name": "横向（X）",
+        "desc": {
+          "src": "Horizontal saddle position.",
+          "zh": "鞍具的横向位置。"
+        }
+      },
+      "Saddle Position::Y": {
+        "name": "高度（Y）",
+        "desc": {
+          "src": "Saddle height.",
+          "zh": "鞍具高度。"
+        }
+      },
+      "Saddle Position::Z": {
+        "name": "前后（Z）",
+        "desc": {
+          "src": "Forward/backward saddle position.",
+          "zh": "鞍具的前后位置。"
+        }
+      },
+      "Saddle Position::Scale": {
+        "name": "大小",
+        "desc": {
+          "src": "Scale of the visible saddle.",
+          "zh": "可见鞍具的大小。"
+        }
+      },
+      "Rider Position::X": {
+        "name": "横向（X）",
+        "desc": {
+          "src": "Horizontal rider position.",
+          "zh": "骑手的横向位置。"
+        }
+      },
+      "Rider Position::Y": {
+        "name": "高度（Y）",
+        "desc": {
+          "src": "Rider height relative to the saddle.",
+          "zh": "骑手相对鞍具的高度。"
+        }
+      },
+      "Rider Position::Z": {
+        "name": "前后（Z）",
+        "desc": {
+          "src": "Forward/backward rider position.",
+          "zh": "骑手的前后位置。"
+        }
+      },
+      "Rider Position::Custom Saddle Forward Correction": {
+        "name": "自定义鞍座前移修正",
+        "desc": {
+          "src": "Moves the rider toward the boar's head so the character sits in the custom saddle centre.",
+          "zh": "把骑手向鬓猪头部方向前移，使角色坐在自定义鞍具中央。"
+        }
+      },
+      "Rider Position::Extra Forward Offset": {
+        "name": "额外前移偏移",
+        "desc": {
+          "src": "Additional forward rider offset for all star levels, with or without a saddle. Does not move the saddle or interaction area.",
+          "zh": "所有星级（无论是否装鞍）骑手的额外前移偏差。不会移动鞍具或交互区域。"
+        }
+      },
+      "Saddle Position::No-Star Boar Height Offset": {
+        "name": "无星鬓猪高度偏移",
+        "desc": {
+          "src": "Additional height correction for no-star boars only.",
+          "zh": "仅对无星鬓猪生效的额外高度校正。"
+        }
+      },
+      "Saddle Position::No-Star Boar Scale": {
+        "name": "无星鬓猪体型",
+        "desc": {
+          "src": "Additional scale multiplier for no-star boars only.",
+          "zh": "仅对无星鬓猪生效的额外调整倍率。"
+        }
+      },
+      "Saddle Position::Custom Model Scale": {
+        "name": "自定义模型大小",
+        "desc": {
+          "src": "Shared size multiplier for the custom saddle models.",
+          "zh": "自定义鞍具模型共用的尺寸倍率。"
+        }
+      },
+      "Custom Saddle Fit::Back Position": {
+        "name": "背部位置",
+        "desc": {
+          "src": "Forward/backward position of the custom saddle models.",
+          "zh": "自定义鞍具模型的前后位置。"
+        }
+      },
+      "Custom Saddle Fit::Two-Star Back Position": {
+        "name": "二星背部位置",
+        "desc": {
+          "src": "Forward/backward position of the custom saddle on two-star boars, centred farther back on the large upper back.",
+          "zh": "自定义鞍具在两星鬓猪上的前后位置，更靠后地对准其高耸的背部。"
+        }
+      },
+      "Custom Saddle Fit::No-Star Height": {
+        "name": "无星高度",
+        "desc": {
+          "src": "Back height of the custom saddle on a no-star boar.",
+          "zh": "自定义鞍具在无星鬓猪背上的高度。"
+        }
+      },
+      "Custom Saddle Fit::One-Star Height": {
+        "name": "一星高度",
+        "desc": {
+          "src": "Back height of the custom saddle on a one-star boar.",
+          "zh": "自定义鞍具在一星鬓猪背上的高度。"
+        }
+      },
+      "Custom Saddle Fit::Two-Star Height": {
+        "name": "二星高度",
+        "desc": {
+          "src": "Back height of the custom saddle on a two-star boar.",
+          "zh": "自定义鞍具在两星鬓猪背上的高度。"
+        }
+      },
+      "Custom Saddle Fit::One-Star Back Pitch": {
+        "name": "一星背部俯仰",
+        "desc": {
+          "src": "Tilts the one-star saddle to follow the rising shoulder line without clipping through the back.",
+          "zh": "让一星鞍具随隆起的肩线倾斜，避免穿模。"
+        }
+      },
+      "Portal Travel::Allow Mounted Boars": {
+        "name": "允许骑乘穿越传送门",
+        "desc": {
+          "src": "Allows a player who is riding a boar to take the boar through a portal.",
+          "zh": "允许骑乘鬓猪的玩家带着鬓猪一起穿过传送门。"
+        }
+      },
+      "Riding Camera::Movement-Key Steering": {
+        "name": "方向键操控",
+        "desc": {
+          "src": "Steers a ridden boar with the movement keys instead of the camera direction. This allows free camera movement while riding.",
+          "zh": "用移动键而非镜头方向操控骑乘的鬓猪，骑乘时镜头可以自由转动。"
+        }
+      },
+      "Riding Camera::Camera Shake Multiplier": {
+        "name": "镜头晃动倍率",
+        "desc": {
+          "src": "Camera-shake strength while riding a boar. 0 disables it, 0.5 halves it and 1 keeps Valheim's normal strength.",
+          "zh": "骑鬓猪时的镜头晃动强度。0 禁用，0.5 减半，1 保持 Valheim 正常强度。"
+        }
+      },
+      "Controls::Open Command Wheel": {
+        "name": "打开指令轮盘",
+        "desc": {
+          "src": "Opens the command wheel for the last ridden tamed boar.",
+          "zh": "为最近骑过的驯服鬓猪打开指令轮盘。"
+        }
+      },
+      "Controls::Mount Saddled Boar": {
+        "name": "骑上带鞍鬓猪",
+        "desc": {
+          "src": "Mounts the targeted saddled boar. E keeps Valheim's normal interaction behavior.",
+          "zh": "骑上瞄准的已装鞍鬓猪。E 键保留英灵神殿原本的交互行为。"
+        }
+      },
+      "Controls::Dismount": {
+        "name": "下马",
+        "desc": {
+          "src": "Dismounts with E when no usable object is targeted. When an object is targeted, E interacts without dismounting.",
+          "zh": "未瞄准可交互物体时按 E 下马；瞄准物体时按 E 优先交互而不下马。"
+        }
+      },
+      "Controls::Ride Bareback": {
+        "name": "无鞍骑乘",
+        "desc": {
+          "src": "Rides an unsaddled boar only while aiming at its back.",
+          "zh": "仅在瞄准鬓猪背部时才能无鞍骑乘。"
+        }
+      },
+      "Controls::Remove Saddle": {
+        "name": "移除鞍",
+        "desc": {
+          "src": "Removes and recovers the targeted boar saddle.",
+          "zh": "取下并回收瞄准的鬓猪鞍具。"
+        }
+      },
+      "Commands::Recall Range": {
+        "name": "召回范围",
+        "desc": {
+          "src": "Maximum distance at which the last ridden boar can hear the recall command.",
+          "zh": "最近骑过的鬓猪能听到召回指令的最大距离。"
+        }
+      },
+      "Commands::Follow Range": {
+        "name": "跟随范围",
+        "desc": {
+          "src": "Maximum distance for the normal follow command. Use Recall for greater distances.",
+          "zh": "普通跟随指令的最大距离。更远请用召回。"
+        }
+      },
+      "Riding::Stamina Regeneration Per Skill Level": {
+        "name": "每级耐力回复",
+        "desc": {
+          "src": "Additional mount stamina regenerated per second for every Riding skill level while actively riding. At level 100 the default adds 5 stamina per second.",
+          "zh": "主动骑乘时，乘骑技能每级额外回复的坐骑耐力（每秒）。默认在 100 级时每秒 +5 耐力。"
+        }
+      },
+      "Boar Levels::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables persistent levels and experience for tamed boars.",
+          "zh": "为驯服的鬓猪启用持久的等级与经验系统。"
+        }
+      },
+      "Boar Levels::Maximum Level": {
+        "name": "最大等级",
+        "desc": {
+          "src": "Highest level a tamed boar can reach.",
+          "zh": "驯化鬓猪可达到的最高等级。"
+        }
+      },
+      "Boar Levels::Health Per Level": {
+        "name": "每级生命值",
+        "desc": {
+          "src": "Base maximum-health gain per progression level for a normal boar.",
+          "zh": "普通鬓猪每成长级的最大生命值基础增量。"
+        }
+      },
+      "Boar Levels::1-Star Health Per Level": {
+        "name": "一星每级生命值",
+        "desc": {
+          "src": "Base maximum-health gain per progression level for a one-star boar.",
+          "zh": "一星鬓猪每成长级的最大生命值基础增量。"
+        }
+      },
+      "Boar Levels::2-Star Health Per Level": {
+        "name": "二星每级生命值",
+        "desc": {
+          "src": "Base maximum-health gain per progression level for a two-star boar.",
+          "zh": "两星鬓猪每成长级的最大生命值基础增量。"
+        }
+      },
+      "Boar Levels::Health Gain Increase Every 5 Levels": {
+        "name": "每 5 级生命加成提升",
+        "desc": {
+          "src": "Additional health added to every later level-up after each five-level band, independently for every star tier.",
+          "zh": "每五个等级段之后，后续每次升级额外增加的生命值，各星级独立计算。"
+        }
+      },
+      "Boar Levels::Wild Boar Next Level Chance": {
+        "name": "野生鬓猪升级几率",
+        "desc": {
+          "src": "Chance for a newly spawned wild boar to advance one more progression level. Every level is possible, but higher levels become increasingly rare.",
+          "zh": "新生成的野生鬓猪额外提升一级成长档的概率。任何档位都可能出现，但档位越高越稀有。"
+        }
+      },
+      "Boar Levels::Base Experience Required": {
+        "name": "基础升级经验",
+        "desc": {
+          "src": "Experience required for level 2.",
+          "zh": "升到 2 级所需经验。"
+        }
+      },
+      "Boar Levels::Experience Growth": {
+        "name": "经验增长",
+        "desc": {
+          "src": "Experience requirement multiplier for each later level.",
+          "zh": "之后每级的经验需求倍率。"
+        }
+      },
+      "Boar Levels::Experience Per 25 Metres Ridden": {
+        "name": "每骑 25 米经验",
+        "desc": {
+          "src": "Experience awarded for every 25 metres actually travelled while riding.",
+          "zh": "骑行每实际前进 25 米获得的经验。"
+        }
+      },
+      "Boar Levels::Experience Per Minute Ridden": {
+        "name": "每骑 1 分钟经验",
+        "desc": {
+          "src": "Experience awarded for every active minute of riding.",
+          "zh": "骑行每活跃一分钟获得的经验。"
+        }
+      },
+      "Boar Levels::Experience Per Command": {
+        "name": "每个指令经验",
+        "desc": {
+          "src": "Experience for an executed movement command. Each boar has a cooldown to prevent farming.",
+          "zh": "执行一次移动指令获得的经验。每头鬓猪有冷却以防刷经验。"
+        }
+      },
+      "Boar Levels::Combat Experience Multiplier": {
+        "name": "战斗经验倍率",
+        "desc": {
+          "src": "Experience per point of damage dealt by the boar.",
+          "zh": "鬓猪每造成 1 点伤害获得的经验。"
+        }
+      },
+      "Boar Levels::Kill Experience": {
+        "name": "击杀经验",
+        "desc": {
+          "src": "Base experience for an enemy killed by the boar, multiplied by the enemy's star level.",
+          "zh": "鬓猪击杀敌人获得的基础经验，乘以敌人的星级。"
+        }
+      },
+      "Boar Levels::Survival Experience Multiplier": {
+        "name": "生存经验倍率",
+        "desc": {
+          "src": "Experience per point of damage survived by a tamed boar.",
+          "zh": "驯化鬓猪每承受 1 点伤害获得的经验。"
+        }
+      },
+      "Boar Levels::Experience Rate": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Global boar experience multiplier. The default makes boars level slightly faster than the passive Riding skill.",
+          "zh": "鬓猪经验的全局倍率。默认值让鬓猪升级略快于被动骑术技能。"
+        }
+      },
+      "Boar Levels::New Mount Catch-Up Bonus": {
+        "name": "新坐骑追赶加成",
+        "desc": {
+          "src": "Maximum additional experience multiplier for a boar below the rider's comparable progression. This speeds up new mounts without copying the Riding skill level.",
+          "zh": "低于骑手相当进度的鬓猪可获得的额外经验倍率上限。用于加速新坐骑成长，而无需复制乘骑技能等级。"
+        }
+      },
+      "Favourite Boar::Health Regeneration Per Second": {
+        "name": "每秒生命回复",
+        "desc": {
+          "src": "Passive health regenerated each second by the current favourite boar.",
+          "zh": "当前最爱鬓猪每秒被动回复的生命值。"
+        }
+      },
+      "Favourite Boar::Regenerate During Combat": {
+        "name": "战斗中回复",
+        "desc": {
+          "src": "Allows favourite-boar regeneration while it has an active target or is attacking.",
+          "zh": "允许最爱的鬓猪在锁定目标或攻击时照样恢复生命。"
+        }
+      },
+      "Boar Levels::Show Level": {
+        "name": "显示等级",
+        "desc": {
+          "src": "Shows the persistent level next to a tamed boar's name.",
+          "zh": "在驯服鬓猪的名字旁显示其持久等级。"
+        }
+      },
+      "Boar Levels::Show Level Up Effect": {
+        "name": "显示升级特效",
+        "desc": {
+          "src": "Shows a message and a subtle effect when a boar levels up.",
+          "zh": "鬓猪升级时显示消息和轻微特效。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Rideable Boars": {
+      "src": "Rideable Boars",
+      "zh": "可骑乘鬓猪",
+      "seg": "names"
+    },
+    "Boar Saddle": {
+      "src": "Boar Saddle",
+      "zh": "鬓猪鞍",
+      "seg": "names"
+    },
+    "Boar Commands": {
+      "src": "Boar Commands",
+      "zh": "鬓猪指令",
+      "seg": "names"
+    },
+    "Freies Bewegen": {
+      "src": "Freies Bewegen",
+      "zh": "自由活动",
+      "seg": "names"
+    },
+    "Nur Lieblingswildschwein": {
+      "src": "Nur Lieblingswildschwein",
+      "zh": "仅最爱的鬓猪",
+      "seg": "names"
+    },
+    "Favourite Boar": {
+      "src": "Favourite Boar",
+      "zh": "最爱的鬓猪",
+      "seg": "names"
+    },
+    "Favourite Mount": {
+      "src": "Favourite Mount",
+      "zh": "最爱的坐骑",
+      "seg": "names"
+    },
+    "One Star": {
+      "src": "One Star",
+      "zh": "一星",
+      "seg": "names"
+    },
+    "Two Stars": {
+      "src": "Two Stars",
+      "zh": "两星",
+      "seg": "names"
+    },
+    "One-Star Back Pitch": {
+      "src": "One-Star Back Pitch",
+      "zh": "一星背部俯角",
+      "seg": "names"
+    },
+    "Portal Travel": {
+      "src": "Portal Travel",
+      "zh": "传送门通行",
+      "seg": "names"
+    },
+    "Riding Camera": {
+      "src": "Riding Camera",
+      "zh": "骑乘视角",
+      "seg": "names"
+    },
+    "Movement-Key Steering": {
+      "src": "Movement-Key Steering",
+      "zh": "移动键转向",
+      "seg": "names"
+    },
+    "Open Command Wheel": {
+      "src": "Open Command Wheel",
+      "zh": "打开指令轮盘",
+      "seg": "names"
+    },
+    "Mount Saddled Boar": {
+      "src": "Mount Saddled Boar",
+      "zh": "骑上已装鞍鬓猪",
+      "seg": "names"
+    },
+    "Ride Bareback": {
+      "src": "Ride Bareback",
+      "zh": "无鞍骑乘",
+      "seg": "names"
+    },
+    "Boar Levels": {
+      "src": "Boar Levels",
+      "zh": "鬓猪等级",
+      "seg": "names"
+    },
+    "Maximum Level": {
+      "src": "Maximum Level",
+      "zh": "等级上限",
+      "seg": "names"
+    },
+    "Experience Growth": {
+      "src": "Experience Growth",
+      "zh": "经验增长",
+      "seg": "names"
+    },
+    "Experience Per Command": {
+      "src": "Experience Per Command",
+      "zh": "每次指令经验",
+      "seg": "names"
+    },
+    "Kill Experience": {
+      "src": "Kill Experience",
+      "zh": "击杀经验",
+      "seg": "names"
+    },
+    "Experience Rate": {
+      "src": "Experience Rate",
+      "zh": "经验速率",
+      "seg": "names"
+    },
+    "Regenerate During Combat": {
+      "src": "Regenerate During Combat",
+      "zh": "战斗中恢复",
+      "seg": "names"
+    },
+    "Left Shift": {
+      "src": "Left Shift",
+      "zh": "左Shift",
+      "seg": "names"
+    },
+    "Right Shift": {
+      "src": "Right Shift",
+      "zh": "右 Shift",
+      "seg": "names"
+    },
+    "Left Control": {
+      "src": "Left Control",
+      "zh": "左Ctrl",
+      "seg": "names"
+    },
+    "Right Control": {
+      "src": "Right Control",
+      "zh": "右Ctrl",
+      "seg": "names"
+    },
+    "Left Alt": {
+      "src": "Left Alt",
+      "zh": "左Alt",
+      "seg": "names"
+    },
+    "Right Alt": {
+      "src": "Right Alt",
+      "zh": "右 Alt",
+      "seg": "names"
+    },
+    "A sturdy saddle for riding tamed boars.": {
+      "src": "A sturdy saddle for riding tamed boars.",
+      "zh": "坚固的鞍具，用于骑乘驯服的鬓猪。",
+      "seg": "tips"
+    },
+    "Ride bareback": {
+      "src": "Ride bareback",
+      "zh": "无鞍骑乘",
+      "seg": "tips"
+    },
+    "Ohne Sattel reiten": {
+      "src": "Ohne Sattel reiten",
+      "zh": "无鞍骑乘",
+      "seg": "tips"
+    },
+    "Follow": {
+      "src": "Follow",
+      "zh": "跟随",
+      "seg": "tips"
+    },
+    "The boar was recalled.": {
+      "src": "The boar was recalled.",
+      "zh": "鬓猪已被召回。",
+      "seg": "tips"
+    },
+    "Roam freely": {
+      "src": "Roam freely",
+      "zh": "自由活动",
+      "seg": "tips"
+    },
+    "The boar is roaming freely again": {
+      "src": "The boar is roaming freely again",
+      "zh": "鬓猪恢复了自由活动",
+      "seg": "tips"
+    },
+    "Das Wildschwein bewegt sich wieder frei": {
+      "src": "Das Wildschwein bewegt sich wieder frei",
+      "zh": "鬓猪恢复了自由活动",
+      "seg": "tips"
+    },
+    "The boar is too far away to follow": {
+      "src": "The boar is too far away to follow",
+      "zh": "鬓猪太远，无法跟随",
+      "seg": "tips"
+    },
+    "Das Wildschwein ist zu weit entfernt, um dir zu folgen": {
+      "src": "Das Wildschwein ist zu weit entfernt, um dir zu folgen",
+      "zh": "鬓猪太远，无法跟随",
+      "seg": "tips"
+    },
+    "Favourite boar only": {
+      "src": "Favourite boar only",
+      "zh": "仅最爱的鬓猪",
+      "seg": "tips"
+    },
+    "All tamed boars": {
+      "src": "All tamed boars",
+      "zh": "所有驯服的鬓猪",
+      "seg": "tips"
+    },
+    "Commands now target the favourite boar only": {
+      "src": "Commands now target the favourite boar only",
+      "zh": "指令现在只作用于最爱的鬓猪",
+      "seg": "tips"
+    },
+    "Commands now target all loaded tamed boars": {
+      "src": "Commands now target all loaded tamed boars",
+      "zh": "指令现在作用于所有已加载的驯服鬓猪",
+      "seg": "tips"
+    },
+    "No loaded tamed boars found": {
+      "src": "No loaded tamed boars found",
+      "zh": "未找到已加载的驯服鬓猪",
+      "seg": "tips"
+    },
+    "No available tamed boar.": {
+      "src": "No available tamed boar.",
+      "zh": "没有可用的驯服鬓猪。",
+      "seg": "tips"
+    },
+    "The boar is too far away.": {
+      "src": "The boar is too far away.",
+      "zh": "鬓猪太远了。",
+      "seg": "tips"
+    },
+    "Das Wildschwein ist zu weit entfernt.": {
+      "src": "Das Wildschwein ist zu weit entfernt.",
+      "zh": "鬓猪太远了。",
+      "seg": "tips"
+    },
+    "The boar is waiting.": {
+      "src": "The boar is waiting.",
+      "zh": "鬓猪在等候。",
+      "seg": "tips"
+    },
+    "Das Wildschwein wartet.": {
+      "src": "Das Wildschwein wartet.",
+      "zh": "鬓猪在等候。",
+      "seg": "tips"
+    },
+    "The boar is following you.": {
+      "src": "The boar is following you.",
+      "zh": "鬓猪在跟着你。",
+      "seg": "tips"
+    },
+    "Das Wildschwein folgt dir.": {
+      "src": "Das Wildschwein folgt dir.",
+      "zh": "鬓猪在跟着你。",
+      "seg": "tips"
+    },
+    "Favourite Boar died": {
+      "src": "Favourite Boar died",
+      "zh": "最爱的鬓猪死了",
+      "seg": "tips"
+    },
+    "Lieblingswildschwein gestorben": {
+      "src": "Lieblingswildschwein gestorben",
+      "zh": "最爱的鬓猪死了",
+      "seg": "tips"
+    },
+    "Your favourite boar has died.": {
+      "src": "Your favourite boar has died.",
+      "zh": "你最爱的鬓猪死了。",
+      "seg": "tips"
+    },
+    "Dein Lieblingswildschwein ist gestorben.": {
+      "src": "Dein Lieblingswildschwein ist gestorben.",
+      "zh": "你最爱的鬓猪死了。",
+      "seg": "tips"
+    },
+    "Eject other rider": {
+      "src": "Eject other rider",
+      "zh": "掀下其他骑手",
+      "seg": "tips"
+    },
+    "Fremden Reiter abwerfen": {
+      "src": "Fremden Reiter abwerfen",
+      "zh": "掀下其他骑手",
+      "seg": "tips"
+    },
+    "This boar does not belong to you.": {
+      "src": "This boar does not belong to you.",
+      "zh": "这头鬓猪不属于你。",
+      "seg": "tips"
+    },
+    "No other rider is using your boar.": {
+      "src": "No other rider is using your boar.",
+      "zh": "你的鬓猪上没有别的骑手。",
+      "seg": "tips"
+    },
+    "Auf deinem Wildschwein sitzt kein fremder Reiter.": {
+      "src": "Auf deinem Wildschwein sitzt kein fremder Reiter.",
+      "zh": "你的鬓猪上没有别的骑手。",
+      "seg": "tips"
+    },
+    "The other rider is being ejected.": {
+      "src": "The other rider is being ejected.",
+      "zh": "正在掀下对方骑手。",
+      "seg": "tips"
+    },
+    "Der fremde Reiter wird abgeworfen.": {
+      "src": "Der fremde Reiter wird abgeworfen.",
+      "zh": "正在掀下对方骑手。",
+      "seg": "tips"
+    },
+    "The owner ejected you from the boar.": {
+      "src": "The owner ejected you from the boar.",
+      "zh": "主人把你从鬓猪上掀了下来。",
+      "seg": "tips"
+    },
+    "Der Besitzer hat dich vom Wildschwein abgeworfen.": {
+      "src": "Der Besitzer hat dich vom Wildschwein abgeworfen.",
+      "zh": "主人把你从鬓猪上掀了下来。",
+      "seg": "tips"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "seg": "tips"
+    },
+    "reached Level": {
+      "src": "reached Level",
+      "zh": "达到了等级",
+      "seg": "tips"
+    },
+    "hat Level erreicht": {
+      "src": "hat Level erreicht",
+      "zh": "达到了等级",
+      "seg": "tips"
+    },
+    "Speed": {
+      "src": "Speed",
+      "zh": "移动速度",
+      "seg": "tips"
+    },
+    "Speed multiplier for a one-star boar.": {
+      "src": "Speed multiplier for a one-star boar.",
+      "zh": "一星鬓猪的速度倍率。",
+      "seg": "tips"
+    },
+    "Speed multiplier for a two-star boar.": {
+      "src": "Speed multiplier for a two-star boar.",
+      "zh": "两星鬓猪的速度倍率。",
+      "seg": "tips"
+    },
+    "Saddle Position": {
+      "src": "Saddle Position",
+      "zh": "鞍具位置",
+      "seg": "tips"
+    },
+    "Horizontal saddle position.": {
+      "src": "Horizontal saddle position.",
+      "zh": "鞍具的横向位置。",
+      "seg": "tips"
+    },
+    "Saddle height.": {
+      "src": "Saddle height.",
+      "zh": "鞍具高度。",
+      "seg": "tips"
+    },
+    "Forward/backward saddle position.": {
+      "src": "Forward/backward saddle position.",
+      "zh": "鞍具的前后位置。",
+      "seg": "tips"
+    },
+    "Scale of the visible saddle.": {
+      "src": "Scale of the visible saddle.",
+      "zh": "可见鞍具的缩放。",
+      "seg": "tips"
+    },
+    "Rider Position": {
+      "src": "Rider Position",
+      "zh": "骑手位置",
+      "seg": "tips"
+    },
+    "Horizontal rider position.": {
+      "src": "Horizontal rider position.",
+      "zh": "骑手的横向位置。",
+      "seg": "tips"
+    },
+    "Rider height relative to the saddle.": {
+      "src": "Rider height relative to the saddle.",
+      "zh": "骑手相对鞍具的高度。",
+      "seg": "tips"
+    },
+    "Forward/backward rider position.": {
+      "src": "Forward/backward rider position.",
+      "zh": "骑手的前后位置。",
+      "seg": "tips"
+    },
+    "Custom Saddle Forward Correction": {
+      "src": "Custom Saddle Forward Correction",
+      "zh": "自定义鞍具前移校正",
+      "seg": "tips"
+    },
+    "Moves the rider toward the boar's head so the character sits in the custom saddle centre.": {
+      "src": "Moves the rider toward the boar's head so the character sits in the custom saddle centre.",
+      "zh": "把骑手向鬓猪头部方向前移，使角色坐在自定义鞍具中央。",
+      "seg": "tips"
+    },
+    "Extra Forward Offset": {
+      "src": "Extra Forward Offset",
+      "zh": "额外前移偏差",
+      "seg": "tips"
+    },
+    "Additional forward rider offset for all star levels, with or without a saddle. Does not move the saddle or interaction area.": {
+      "src": "Additional forward rider offset for all star levels, with or without a saddle. Does not move the saddle or interaction area.",
+      "zh": "所有星级（无论是否装鞍）骑手的额外前移偏差。不会移动鞍具或交互区域。",
+      "seg": "tips"
+    },
+    "No-Star Boar Height Offset": {
+      "src": "No-Star Boar Height Offset",
+      "zh": "无星鬓猪高度偏差",
+      "seg": "tips"
+    },
+    "Additional height correction for no-star boars only.": {
+      "src": "Additional height correction for no-star boars only.",
+      "zh": "仅对无星鬓猪生效的额外高度校正。",
+      "seg": "tips"
+    },
+    "No-Star Boar Scale": {
+      "src": "No-Star Boar Scale",
+      "zh": "无星鬓猪缩放",
+      "seg": "tips"
+    },
+    "Additional scale multiplier for no-star boars only.": {
+      "src": "Additional scale multiplier for no-star boars only.",
+      "zh": "仅对无星鬓猪生效的额外体型倍率。",
+      "seg": "tips"
+    },
+    "Custom Model Scale": {
+      "src": "Custom Model Scale",
+      "zh": "自定义模型大小",
+      "seg": "tips"
+    },
+    "Shared size multiplier for the custom saddle models.": {
+      "src": "Shared size multiplier for the custom saddle models.",
+      "zh": "自定义鞍具模型共用的尺寸倍率。",
+      "seg": "tips"
+    },
+    "Custom Saddle Fit": {
+      "src": "Custom Saddle Fit",
+      "zh": "自定义鞍具适配",
+      "seg": "tips"
+    },
+    "Back Position": {
+      "src": "Back Position",
+      "zh": "背部位置",
+      "seg": "tips"
+    },
+    "Forward/backward position of the custom saddle models.": {
+      "src": "Forward/backward position of the custom saddle models.",
+      "zh": "自定义鞍具模型的前后位置。",
+      "seg": "tips"
+    },
+    "Two-Star Back Position": {
+      "src": "Two-Star Back Position",
+      "zh": "两星背部位置",
+      "seg": "tips"
+    },
+    "Forward/backward position of the custom saddle on two-star boars, centred farther back on the large upper back.": {
+      "src": "Forward/backward position of the custom saddle on two-star boars, centred farther back on the large upper back.",
+      "zh": "自定义鞍具在两星鬓猪上的前后位置，更靠后地对准其高耸的背部。",
+      "seg": "tips"
+    },
+    "No-Star Height": {
+      "src": "No-Star Height",
+      "zh": "无星高度",
+      "seg": "tips"
+    },
+    "Back height of the custom saddle on a no-star boar.": {
+      "src": "Back height of the custom saddle on a no-star boar.",
+      "zh": "自定义鞍具在无星鬓猪背上的高度。",
+      "seg": "tips"
+    },
+    "One-Star Height": {
+      "src": "One-Star Height",
+      "zh": "一星高度",
+      "seg": "tips"
+    },
+    "Back height of the custom saddle on a one-star boar.": {
+      "src": "Back height of the custom saddle on a one-star boar.",
+      "zh": "自定义鞍具在一星鬓猪背上的高度。",
+      "seg": "tips"
+    },
+    "Two-Star Height": {
+      "src": "Two-Star Height",
+      "zh": "两星高度",
+      "seg": "tips"
+    },
+    "Back height of the custom saddle on a two-star boar.": {
+      "src": "Back height of the custom saddle on a two-star boar.",
+      "zh": "自定义鞍具在两星鬓猪背上的高度。",
+      "seg": "tips"
+    },
+    "Tilts the one-star saddle to follow the rising shoulder line without clipping through the back.": {
+      "src": "Tilts the one-star saddle to follow the rising shoulder line without clipping through the back.",
+      "zh": "让一星鞍具随隆起的肩线倾斜，避免穿模。",
+      "seg": "tips"
+    },
+    "Allow Mounted Boars": {
+      "src": "Allow Mounted Boars",
+      "zh": "允许骑乘鬓猪",
+      "seg": "tips"
+    },
+    "Allows a player who is riding a boar to take the boar through a portal.": {
+      "src": "Allows a player who is riding a boar to take the boar through a portal.",
+      "zh": "允许骑乘鬓猪的玩家带着鬓猪一起穿过传送门。",
+      "seg": "tips"
+    },
+    "Steers a ridden boar with the movement keys instead of the camera direction. This allows free camera movement while riding.": {
+      "src": "Steers a ridden boar with the movement keys instead of the camera direction. This allows free camera movement while riding.",
+      "zh": "用移动键而非镜头方向操控骑乘的鬓猪，骑乘时镜头可以自由转动。",
+      "seg": "tips"
+    },
+    "Camera Shake Multiplier": {
+      "src": "Camera Shake Multiplier",
+      "zh": "镜头晃动倍率",
+      "seg": "tips"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "控制",
+      "seg": "tips"
+    },
+    "Opens the command wheel for the last ridden tamed boar.": {
+      "src": "Opens the command wheel for the last ridden tamed boar.",
+      "zh": "为最近骑过的驯服鬓猪打开指令轮盘。",
+      "seg": "tips"
+    },
+    "Mounts the targeted saddled boar. E keeps Valheim's normal interaction behavior.": {
+      "src": "Mounts the targeted saddled boar. E keeps Valheim's normal interaction behavior.",
+      "zh": "骑上瞄准的已装鞍鬓猪。E 键保留英灵神殿原本的交互行为。",
+      "seg": "tips"
+    },
+    "Dismounts with E when no usable object is targeted. When an object is targeted, E interacts without dismounting.": {
+      "src": "Dismounts with E when no usable object is targeted. When an object is targeted, E interacts without dismounting.",
+      "zh": "未瞄准可交互物体时按 E 下马；瞄准物体时按 E 优先交互而不下马。",
+      "seg": "tips"
+    },
+    "Rides an unsaddled boar only while aiming at its back.": {
+      "src": "Rides an unsaddled boar only while aiming at its back.",
+      "zh": "仅在瞄准鬓猪背部时才能无鞍骑乘。",
+      "seg": "tips"
+    },
+    "Remove Saddle": {
+      "src": "Remove Saddle",
+      "zh": "取下鞍具",
+      "seg": "tips"
+    },
+    "Removes and recovers the targeted boar saddle.": {
+      "src": "Removes and recovers the targeted boar saddle.",
+      "zh": "取下并回收瞄准的鬓猪鞍具。",
+      "seg": "tips"
+    },
+    "Commands": {
+      "src": "Commands",
+      "zh": "命令",
+      "seg": "tips"
+    },
+    "Recall Range": {
+      "src": "Recall Range",
+      "zh": "召回距离",
+      "seg": "tips"
+    },
+    "Follow Range": {
+      "src": "Follow Range",
+      "zh": "跟随距离",
+      "seg": "tips"
+    },
+    "Riding": {
+      "src": "Riding",
+      "zh": "骑术",
+      "seg": "tips"
+    },
+    "Stamina Regeneration Per Skill Level": {
+      "src": "Stamina Regeneration Per Skill Level",
+      "zh": "每级技能耐力恢复",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Enables persistent levels and experience for tamed boars.": {
+      "src": "Enables persistent levels and experience for tamed boars.",
+      "zh": "为驯服的鬓猪启用持久的等级与经验系统。",
+      "seg": "tips"
+    },
+    "Health Per Level": {
+      "src": "Health Per Level",
+      "zh": "每级生命值",
+      "seg": "tips"
+    },
+    "1-Star Health Per Level": {
+      "src": "1-Star Health Per Level",
+      "zh": "一星每级生命值",
+      "seg": "tips"
+    },
+    "2-Star Health Per Level": {
+      "src": "2-Star Health Per Level",
+      "zh": "两星每级生命值",
+      "seg": "tips"
+    },
+    "Health Gain Increase Every 5 Levels": {
+      "src": "Health Gain Increase Every 5 Levels",
+      "zh": "每 5 级生命值增量",
+      "seg": "tips"
+    },
+    "Wild Boar Next Level Chance": {
+      "src": "Wild Boar Next Level Chance",
+      "zh": "野生鬓猪升格概率",
+      "seg": "tips"
+    },
+    "Base Experience Required": {
+      "src": "Base Experience Required",
+      "zh": "基础经验需求",
+      "seg": "tips"
+    },
+    "Experience Per 25 Metres Ridden": {
+      "src": "Experience Per 25 Metres Ridden",
+      "zh": "每骑行 25 米经验",
+      "seg": "tips"
+    },
+    "Experience Per Minute Ridden": {
+      "src": "Experience Per Minute Ridden",
+      "zh": "每骑行 1 分钟经验",
+      "seg": "tips"
+    },
+    "Combat Experience Multiplier": {
+      "src": "Combat Experience Multiplier",
+      "zh": "战斗经验倍率",
+      "seg": "tips"
+    },
+    "Survival Experience Multiplier": {
+      "src": "Survival Experience Multiplier",
+      "zh": "承受伤害经验倍率",
+      "seg": "tips"
+    },
+    "New Mount Catch-Up Bonus": {
+      "src": "New Mount Catch-Up Bonus",
+      "zh": "新坐骑追赶加成",
+      "seg": "tips"
+    },
+    "Health Regeneration Per Second": {
+      "src": "Health Regeneration Per Second",
+      "zh": "每秒生命恢复",
+      "seg": "tips"
+    },
+    "Allows favourite-boar regeneration while it has an active target or is attacking.": {
+      "src": "Allows favourite-boar regeneration while it has an active target or is attacking.",
+      "zh": "允许最爱的鬓猪在锁定目标或攻击时照样恢复生命。",
+      "seg": "tips"
+    },
+    "Show Level": {
+      "src": "Show Level",
+      "zh": "显示等级",
+      "seg": "tips"
+    },
+    "Shows the persistent level next to a tamed boar's name.": {
+      "src": "Shows the persistent level next to a tamed boar's name.",
+      "zh": "在驯服鬓猪的名字旁显示其持久等级。",
+      "seg": "tips"
+    },
+    "Show Level Up Effect": {
+      "src": "Show Level Up Effect",
+      "zh": "显示升级特效",
+      "seg": "tips"
+    },
+    "Shows a message and a subtle effect when a boar levels up.": {
+      "src": "Shows a message and a subtle effect when a boar levels up.",
+      "zh": "鬓猪升级时显示消息和轻微特效。",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "seg": "tips"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "seg": "tips"
+    },
+    "Umschalt rechts": {
+      "src": "Umschalt rechts",
+      "zh": "右Shift",
+      "seg": "tips"
+    },
+    "Strg rechts": {
+      "src": "Strg rechts",
+      "zh": "右Ctrl",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "Set": {
+      "src": "Set",
+      "zh": "设置",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "back": {
+      "src": "back",
+      "zh": "后方",
+      "seg": "tips"
+    },
+    "chest": {
+      "src": "chest",
+      "zh": "箱子",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "seg": "tips"
+    },
+    "Aim directly at a tamed boar and run the command again.": {
+      "src": "Aim directly at a tamed boar and run the command again.",
+      "zh": "直接瞄准一头驯服的鬓猪后再次执行命令。",
+      "seg": "tips"
+    },
+    "Boar fully healed.": {
+      "src": "Boar fully healed.",
+      "zh": "鬓猪已完全恢复。",
+      "seg": "tips"
+    },
+    "Boar progression reset to level 1 and 0 XP.": {
+      "src": "Boar progression reset to level 1 and 0 XP.",
+      "zh": "鬓猪的成长已重置为 1 级 0 经验。",
+      "seg": "tips"
+    },
+    "This command requires a numeric value. Use: rbboar help": {
+      "src": "This command requires a numeric value. Use: rbboar help",
+      "zh": "该命令需要一个数值。用法：rbboar help",
+      "seg": "tips"
+    },
+    "Unknown command. Use: rbboar help": {
+      "src": "Unknown command. Use: rbboar help",
+      "zh": "未知命令。用法：rbboar help",
+      "seg": "tips"
+    },
+    "Spawned": {
+      "src": "Spawned",
+      "zh": "已生成",
+      "seg": "tips"
+    },
+    "Custom saddle assets failed to load:": {
+      "src": "Custom saddle assets failed to load:",
+      "zh": "自定义鞍具资源加载失败："
+    },
+    "Registration failed:": {
+      "src": "Registration failed:",
+      "zh": "注册失败："
+    },
+    "Item or recipe could not be registered:": {
+      "src": "Item or recipe could not be registered:",
+      "zh": "物品或配方注册失败："
+    },
+    "Favourite boar set to": {
+      "src": "Favourite boar set to",
+      "zh": "最爱鬓猪已设为"
+    },
+    "Invalid number:": {
+      "src": "Invalid number:",
+      "zh": "无效数字："
+    },
+    "Boar level set to": {
+      "src": "Boar level set to",
+      "zh": "鬓猪等级已设为"
+    },
+    "Camera-shake strength while riding a boar. 0 disables it, 0.5 halves it and 1 keeps Valheim's normal strength.": {
+      "src": "Camera-shake strength while riding a boar. 0 disables it, 0.5 halves it and 1 keeps Valheim's normal strength.",
+      "zh": "骑鬓猪时的镜头晃动强度。0 禁用，0.5 减半，1 保持 Valheim 正常强度。",
+      "from": "legacy"
+    },
+    "Maximum distance at which the last ridden boar can hear the recall command.": {
+      "src": "Maximum distance at which the last ridden boar can hear the recall command.",
+      "zh": "最近骑过的鬓猪能听到召回指令的最大距离。",
+      "from": "legacy"
+    },
+    "Maximum distance for the normal follow command. Use Recall for greater distances.": {
+      "src": "Maximum distance for the normal follow command. Use Recall for greater distances.",
+      "zh": "普通跟随指令的最大距离。更远请用召回。",
+      "from": "legacy"
+    },
+    "Additional mount stamina regenerated per second for every Riding skill level while actively riding. At level 100 the default adds 5 stamina per second.": {
+      "src": "Additional mount stamina regenerated per second for every Riding skill level while actively riding. At level 100 the default adds 5 stamina per second.",
+      "zh": "主动骑乘时，乘骑技能每级额外回复的坐骑耐力（每秒）。默认在 100 级时每秒 +5 耐力。",
+      "from": "legacy"
+    },
+    "Highest level a tamed boar can reach.": {
+      "src": "Highest level a tamed boar can reach.",
+      "zh": "驯化鬓猪可达到的最高等级。",
+      "from": "legacy"
+    },
+    "Base maximum-health gain per progression level for a normal boar.": {
+      "src": "Base maximum-health gain per progression level for a normal boar.",
+      "zh": "普通鬓猪每成长级的最大生命值基础增量。",
+      "from": "legacy"
+    },
+    "Base maximum-health gain per progression level for a one-star boar.": {
+      "src": "Base maximum-health gain per progression level for a one-star boar.",
+      "zh": "一星鬓猪每成长级的最大生命值基础增量。",
+      "from": "legacy"
+    },
+    "Base maximum-health gain per progression level for a two-star boar.": {
+      "src": "Base maximum-health gain per progression level for a two-star boar.",
+      "zh": "两星鬓猪每成长级的最大生命值基础增量。",
+      "from": "legacy"
+    },
+    "Additional health added to every later level-up after each five-level band, independently for every star tier.": {
+      "src": "Additional health added to every later level-up after each five-level band, independently for every star tier.",
+      "zh": "每五个等级段之后，后续每次升级额外增加的生命值，各星级独立计算。",
+      "from": "legacy"
+    },
+    "Chance for a newly spawned wild boar to advance one more progression level. Every level is possible, but higher levels become increasingly rare.": {
+      "src": "Chance for a newly spawned wild boar to advance one more progression level. Every level is possible, but higher levels become increasingly rare.",
+      "zh": "新生成的野生鬓猪额外提升一级成长档的概率。任何档位都可能出现，但档位越高越稀有。",
+      "from": "legacy"
+    },
+    "Experience required for level 2.": {
+      "src": "Experience required for level 2.",
+      "zh": "升到 2 级所需经验。",
+      "from": "legacy"
+    },
+    "Experience requirement multiplier for each later level.": {
+      "src": "Experience requirement multiplier for each later level.",
+      "zh": "之后每级的经验需求倍率。",
+      "from": "legacy"
+    },
+    "Experience awarded for every 25 metres actually travelled while riding.": {
+      "src": "Experience awarded for every 25 metres actually travelled while riding.",
+      "zh": "骑行每实际前进 25 米获得的经验。",
+      "from": "legacy"
+    },
+    "Experience awarded for every active minute of riding.": {
+      "src": "Experience awarded for every active minute of riding.",
+      "zh": "骑行每活跃一分钟获得的经验。",
+      "from": "legacy"
+    },
+    "Experience for an executed movement command. Each boar has a cooldown to prevent farming.": {
+      "src": "Experience for an executed movement command. Each boar has a cooldown to prevent farming.",
+      "zh": "执行一次移动指令获得的经验。每头鬓猪有冷却以防刷经验。",
+      "from": "legacy"
+    },
+    "Experience per point of damage dealt by the boar.": {
+      "src": "Experience per point of damage dealt by the boar.",
+      "zh": "鬓猪每造成 1 点伤害获得的经验。",
+      "from": "legacy"
+    },
+    "Base experience for an enemy killed by the boar, multiplied by the enemy's star level.": {
+      "src": "Base experience for an enemy killed by the boar, multiplied by the enemy's star level.",
+      "zh": "鬓猪击杀敌人获得的基础经验，乘以敌人的星级。",
+      "from": "legacy"
+    },
+    "Experience per point of damage survived by a tamed boar.": {
+      "src": "Experience per point of damage survived by a tamed boar.",
+      "zh": "驯化鬓猪每承受 1 点伤害获得的经验。",
+      "from": "legacy"
+    },
+    "Global boar experience multiplier. The default makes boars level slightly faster than the passive Riding skill.": {
+      "src": "Global boar experience multiplier. The default makes boars level slightly faster than the passive Riding skill.",
+      "zh": "鬓猪经验的全局倍率。默认值让鬓猪升级略快于被动骑术技能。",
+      "from": "legacy"
+    },
+    "Maximum additional experience multiplier for a boar below the rider's comparable progression. This speeds up new mounts without copying the Riding skill level.": {
+      "src": "Maximum additional experience multiplier for a boar below the rider's comparable progression. This speeds up new mounts without copying the Riding skill level.",
+      "zh": "低于骑手相当进度的鬓猪可获得的额外经验倍率上限。用于加速新坐骑成长，而无需复制乘骑技能等级。",
+      "from": "legacy"
+    },
+    "Passive health regenerated each second by the current favourite boar.": {
+      "src": "Passive health regenerated each second by the current favourite boar.",
+      "zh": "当前最爱鬓猪每秒被动回复的生命值。",
+      "from": "legacy"
+    },
+    "local player ID storage": {
+      "src": "local player ID storage",
+      "zh": "本地玩家 ID 存储",
+      "from": "legacy"
+    },
+    "player ZDO": {
+      "src": "player ZDO",
+      "zh": "玩家 ZDO",
+      "from": "legacy"
+    },
+    "Rideable Boars test commands (aim at a tamed boar):": {
+      "src": "Rideable Boars test commands (aim at a tamed boar):",
+      "zh": "可骑乘鬓猪测试命令（瞄准已驯服的鬓猪）：",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} - reached Level {1}",
+      "replacement": "{0} - 达到 {1} 级",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BoarRiding.BoarRidingPlugin.AwardBoarExperience",
+        "method:BoarRiding.BoarRidingPlugin.RegisterLocalization"
+      ]
+    },
+    {
+      "template": "{0} - hat Level {1} erreicht",
+      "replacement": "{0} - 达到 {1} 级",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BoarRiding.BoarRidingPlugin.RegisterLocalization"
+      ]
+    },
+    {
+      "template": "{0} – Level {1}",
+      "replacement": "{0} – 等级 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarProgressionHoverNamePatch.Postfix"
+      ]
+    },
+    {
+      "template": "Favourite boar set to {0}.",
+      "replacement": "已将最爱鬓猪设为 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarLevelTestCommandPatch.Prefix"
+      ]
+    },
+    {
+      "template": "Invalid number: {0}",
+      "replacement": "无效数字：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarLevelTestCommandPatch.Prefix"
+      ]
+    },
+    {
+      "template": "Boar level set to {0}.",
+      "replacement": "鬓猪等级已设为 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarLevelTestCommandPatch.Prefix"
+      ]
+    },
+    {
+      "template": "Added {0} XP.",
+      "replacement": "已添加 {0} 经验。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarLevelTestCommandPatch.Prefix"
+      ]
+    },
+    {
+      "template": "Current-level XP set to {0}.",
+      "replacement": "当前等级经验已设为 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarLevelTestCommandPatch.Prefix"
+      ]
+    },
+    {
+      "template": "Boar health is now {0}.",
+      "replacement": "鬓猪生命现为 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarLevelTestCommandPatch.Prefix"
+      ]
+    },
+    {
+      "template": "Spawned {0} BoarSaddle",
+      "replacement": "已生成 {0} BoarSaddle",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BoarRiding.BoarSaddleSpawnCommandPatch.Prefix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_newest_snap_back": {
+      "src": "back",
+      "zh": "后方"
+    },
+    "vnpc_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "vnpc_look_origin": {
+      "src": "from",
+      "zh": "来自"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "mp_legend_where_chest": {
+      "src": "chest",
+      "zh": "上装"
+    }
+  }
+}

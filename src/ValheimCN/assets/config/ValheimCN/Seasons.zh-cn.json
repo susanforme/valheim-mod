@@ -1,0 +1,1592 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "shudnal.Seasons",
+    "targetName": "Seasons",
+    "targetVersion": "1.11.0",
+    "displayName": "Seasons - 四季更替",
+    "md5": "191d5268e6e9a15fb9c84b54041871f0",
+    "size": 3254272
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Season": "季节",
+      "Season - Buff": "季节 - 状态效果",
+      "Season - Control": "季节 - 机制控制",
+      "Season - Fade": "季节 - 淡出效果",
+      "Season - Grass": "季节 - 草地",
+      "Season - Override": "季节 - 强制覆盖",
+      "Season - Summer heat": "季节 - 夏季高温",
+      "Season - Summer heat - Armor heat": "季节 - 夏季高温 - 护甲体热",
+      "Season - Summer heat - Damage in red zone": "季节 - 夏季高温 - 高温伤害",
+      "Season - Summer heat - Multipliers": "季节 - 夏季高温 - 倍率",
+      "Season - Summer heat - Status": "季节 - 夏季高温 - 状态显示",
+      "Season - UI": "季节 - 界面",
+      "Season - Winter ocean": "季节 - 冬季海洋",
+      "Season - Winter ocean - Slipperiness": "季节 - 冬季海洋 - 冰面打滑",
+      "Season - Winter snow": "季节 - 冬季积雪",
+      "Seasons - Global keys": "季节 - 全局键",
+      "Test": "测试"
+    },
+    "config": {
+      "General::Day length in seconds": {
+        "name": "一天的时长（秒）",
+        "desc": {
+          "src": "Day length in seconds. Vanilla - 1800 seconds. Set to 0 to disable.",
+          "zh": "游戏内一天持续的秒数。原版为 1800 秒。设为 0 时不修改。"
+        }
+      },
+      "General::Loading tips enabled": {
+        "name": "加载界面显示季节提示",
+        "desc": {
+          "src": "Show seasonal tips on loading screen.",
+          "zh": "在加载界面显示季节提示。"
+        }
+      },
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Configuration is locked and can be changed by server admins only.",
+          "zh": "锁定后，只有服务器管理员可以修改配置。"
+        }
+      },
+      "General::Logging enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Enable logging.",
+          "zh": "启用日志记录。"
+        }
+      },
+      "General::Prevent Look Rotation Viewing Vector Is Zero console message": {
+        "name": "隐藏零方向旋转日志",
+        "desc": {
+          "src": "If a shield takes damage from an indirect hit with a missing direction, the Look Rotation Viewing Vector Is Zero message will no longer be shown in the log file or console.",
+          "zh": "护盾受到方向缺失的间接伤害时，不再向日志文件或控制台输出 Look Rotation Viewing Vector Is Zero。"
+        }
+      },
+      "Season - Buff::Fuzzy timer stages": {
+        "name": "模糊计时阶段",
+        "desc": {
+          "src": "Comma-separated labels for the Fuzzy timer format. Each non-empty entry covers an equal part of the season. Use $localization_tokens, plain text, or both. Empty entries are ignored. An empty list uses the default labels.",
+          "zh": "以逗号分隔的模糊计时标签。每个非空标签对应等长的一段季节。可使用 $localization_tokens、纯文本或两者混用。忽略空项。列表为空时使用默认标签。"
+        }
+      },
+      "Season - Buff::Hide seconds": {
+        "name": "隐藏秒数",
+        "desc": {
+          "src": "Hide seconds at season buff timer",
+          "zh": "在季节状态计时中隐藏秒数。"
+        }
+      },
+      "Season - Buff::Raven menu Show current season": {
+        "name": "渡鸦菜单显示当前季节",
+        "desc": {
+          "src": "Show current season tooltip in Raven menu",
+          "zh": "在渡鸦菜单中显示当前季节提示。"
+        }
+      },
+      "Season - Buff::Raven menu Timer format": {
+        "name": "渡鸦菜单计时格式",
+        "desc": {
+          "src": "What to show at season buff timer in Raven menu",
+          "zh": "设置渡鸦菜单中季节状态计时的显示方式。"
+        },
+        "value:None": "无",
+        "value:CurrentDay": "当前第几天",
+        "value:TimeToEnd": "剩余时间",
+        "value:CurrentDayAndTimeToEnd": "当前日期和剩余时间",
+        "value:Fuzzy": "模糊阶段"
+      },
+      "Season - Buff::Show Fuzzy as second morning line": {
+        "name": "在晨间提示的第二行显示模糊阶段",
+        "desc": {
+          "src": "Add the Fuzzy period below an existing morning message, including the day number. When disabled, show Fuzzy only if no other center-screen morning message was displayed. First/last-day seasonal announcements always take priority.",
+          "zh": "在已有晨间提示下方追加模糊阶段和日期。关闭时，只在没有其他居中晨间提示时显示模糊阶段。季节首日和末日公告始终优先。"
+        }
+      },
+      "Season - Buff::Show Fuzzy only when period changes": {
+        "name": "模糊阶段变化时才提示",
+        "desc": {
+          "src": "Show Fuzzy in the morning only when its stage differs from the previous morning. Uses the exact stage boundaries and works with any number of configured Fuzzy labels. Disable to allow showing it every morning.",
+          "zh": "只有当前阶段与前一日早晨不同时才显示。按实际阶段边界判断，支持任意数量的阶段标签。关闭后可每天早晨提示。"
+        }
+      },
+      "Season - Buff::Show Fuzzy season period on morning": {
+        "name": "晨间显示当前季节阶段",
+        "desc": {
+          "src": "Allow a morning message showing the current season and its Fuzzy period. Seasonal first/last-day announcements take priority. The other morning options decide when and whether to append it to another message.",
+          "zh": "允许在早晨提示当前季节及模糊阶段。季节首日和末日公告优先。其他晨间设置决定何时显示及是否追加到现有消息。"
+        }
+      },
+      "Season - Buff::Show current season buff": {
+        "name": "显示当前季节状态",
+        "desc": {
+          "src": "Show current season buff.",
+          "zh": "显示当前季节的状态效果。"
+        }
+      },
+      "Season - Buff::Show seasonal messages on morning": {
+        "name": "晨间显示季节公告",
+        "desc": {
+          "src": "Show messages \"Season is coming\" on last day and \"Season has come\" on first day of season",
+          "zh": "在季节末日提示下个季节将至，并在季节首日提示该季节已到来。"
+        }
+      },
+      "Season - Buff::Timer format": {
+        "name": "计时格式",
+        "desc": {
+          "src": "What to show at season buff timer",
+          "zh": "设置季节状态计时的显示方式。"
+        },
+        "value:None": "无",
+        "value:CurrentDay": "当前第几天",
+        "value:TimeToEnd": "剩余时间",
+        "value:CurrentDayAndTimeToEnd": "当前日期和剩余时间",
+        "value:Fuzzy": "模糊阶段"
+      },
+      "Season - Control::Control beehive production": {
+        "name": "按季节调整蜂房产量",
+        "desc": {
+          "src": "Apply seasonal honey-production multipliers, including winter dormancy. Disable to use normal honey production, bee activity and messages; stored honey and production progress are preserved.",
+          "zh": "应用蜂蜜产量的季节倍率，包括冬季休眠。关闭后恢复正常产蜜、蜜蜂活动和提示，已存蜂蜜与生产进度会保留。"
+        }
+      },
+      "Season - Control::Control environments": {
+        "name": "按季节调整环境",
+        "desc": {
+          "src": "Enables seasonal weathers",
+          "zh": "启用随季节变化的环境效果。"
+        }
+      },
+      "Season - Control::Control food consumption": {
+        "name": "按季节调整食物消耗",
+        "desc": {
+          "src": "Apply the separate seasonal food-duration drain multiplier. Disable to leave food consumption unchanged by this mechanic; other status effects and mods still apply.",
+          "zh": "应用独立的季节食物持续时间消耗倍率。关闭后此机制不再改变食物消耗，其他状态效果和 MOD 仍可生效。"
+        }
+      },
+      "Season - Control::Control fuel consumption": {
+        "name": "按季节调整燃料消耗",
+        "desc": {
+          "src": "Apply seasonal fuel-consumption multipliers to fireplaces, fueled cooking stations and hot tubs. Disable to leave their normal updates unchanged. This does not control torch durability or general smelter production.",
+          "zh": "对壁炉、使用燃料的烹饪站和热水浴缸应用季节燃料消耗倍率。关闭后沿用原有更新机制。此设置不影响火把耐久度或通常的熔炼生产。"
+        }
+      },
+      "Season - Control::Control grass": {
+        "name": "按季节调整草地",
+        "desc": {
+          "src": "Enables seasonal changes of grass thickness, size and sparseness",
+          "zh": "启用草地密度、草丛大小和间距的季节变化。"
+        }
+      },
+      "Season - Control::Control lightings": {
+        "name": "按季节调整光照",
+        "desc": {
+          "src": "Enables seasonal lightings change (basically gamma or brightness)",
+          "zh": "启用季节光照变化，主要影响伽马值或亮度。"
+        }
+      },
+      "Season - Control::Control livestock procreation": {
+        "name": "按季节调整牲畜繁殖",
+        "desc": {
+          "src": "Apply seasonal breeding changes to probability, pregnancy duration and population-check distances. Disable to leave those values unchanged by Seasons; animals and ongoing pregnancies are not reset.",
+          "zh": "按季节调整繁殖概率、怀孕时间和种群检查距离。关闭后此 MOD 不再改变这些值，已有动物和正在进行的怀孕不会重置。"
+        }
+      },
+      "Season - Control::Control meat drops": {
+        "name": "按季节调整肉类掉落",
+        "desc": {
+          "src": "Apply seasonal meat drop multipliers. Disable to leave meat drops unchanged by Seasons without clearing the configured resource list or seasonal multipliers.",
+          "zh": "应用肉类掉落的季节倍率。关闭后此 MOD 不再修改肉类掉落，已设置的资源列表及倍率会保留。"
+        }
+      },
+      "Season - Control::Control minimap": {
+        "name": "按季节调整小地图",
+        "desc": {
+          "src": "Enables seasonal minimap colors",
+          "zh": "启用小地图颜色的季节变化。"
+        }
+      },
+      "Season - Control::Control night length": {
+        "name": "按季节调整夜晚时长",
+        "desc": {
+          "src": "Apply seasonal changes to the day/night ratio, morning times and sleep destination. Disable to leave those calculations to the game and other mods. Day length in seconds is a separate setting.",
+          "zh": "按季节调整昼夜比例、清晨时间和睡眠结束时间。关闭后交由原版和其他 MOD 计算。“一天的时长（秒）”仍独立生效。"
+        }
+      },
+      "Season - Control::Control random events": {
+        "name": "按季节调整随机事件",
+        "desc": {
+          "src": "Enables seasonal random events",
+          "zh": "启用季节性随机事件。"
+        }
+      },
+      "Season - Control::Control rested duration": {
+        "name": "按季节调整休息充分时长",
+        "desc": {
+          "src": "Apply seasonal multipliers when calculating Rested duration and its comfort bonus. Disable to leave that calculation unchanged by Seasons. Already granted Rested time is not rewritten.",
+          "zh": "计算“休息充分”时长及舒适度加成时，应用季节倍率。关闭后此 MOD 不再改变计算结果，已经获得的时长不受影响。"
+        }
+      },
+      "Season - Control::Control sap collection": {
+        "name": "按季节调整树液采集",
+        "desc": {
+          "src": "Apply seasonal sap-collection speed multipliers. Disable to use normal collection updates without changing stored sap or production progress.",
+          "zh": "应用树液采集速度的季节倍率。关闭后按正常速度采集，保留已存树液和生产进度。"
+        }
+      },
+      "Season - Control::Control stamina consumption": {
+        "name": "按季节调整耐力消耗",
+        "desc": {
+          "src": "Apply the separate seasonal stamina-consumption multiplier. Disable to leave stamina costs unchanged by this mechanic; seasonal status-effect stats, Summer Heat and other mods still apply.",
+          "zh": "应用独立的季节耐力消耗倍率。关闭后此机制不再改变耐力消耗，季节状态属性、夏季高温和其他 MOD 仍可生效。"
+        }
+      },
+      "Season - Control::Control stats": {
+        "name": "按季节调整属性",
+        "desc": {
+          "src": "Enables seasonal stats change through the season status effect. Does not control the separate food, stamina, fuel, production or drop multipliers; use their individual switches.",
+          "zh": "通过季节状态效果修改属性。食物、耐力、燃料、产量和掉落有各自的独立开关。"
+        }
+      },
+      "Season - Control::Control trader seasonal items list": {
+        "name": "按季节调整商人物品",
+        "desc": {
+          "src": "Enables seasonal changes of trader additional item availability",
+          "zh": "根据季节调整商人额外出售的物品。"
+        }
+      },
+      "Season - Control::Control wind intensity": {
+        "name": "按季节调整风力",
+        "desc": {
+          "src": "Apply the additional seasonal wind-strength multiplier. Disable to keep weather-derived wind unchanged by this multiplier; seasonal weather selection remains independently controlled.",
+          "zh": "应用额外的季节风力倍率。关闭后此倍率不再改变天气产生的风力，季节天气选择仍单独控制。"
+        }
+      },
+      "Season - Control::Control wood drops": {
+        "name": "按季节调整木材掉落",
+        "desc": {
+          "src": "Apply seasonal wood drop multipliers. Disable to leave wood drops unchanged by Seasons without clearing the configured resource list or seasonal multipliers.",
+          "zh": "应用木材掉落的季节倍率。关闭后此 MOD 不再更改木材掉落，已设置的资源列表及倍率会保留。"
+        }
+      },
+      "Season - Control::Control yggdrasil branch and roots": {
+        "name": "按季节调整世界之树",
+        "desc": {
+          "src": "Enables seasonal coloring of yggdrasil branch in the sky and roots on the ground",
+          "zh": "根据季节改变空中的世界之树树枝和地面树根的颜色。"
+        }
+      },
+      "Season - Control::Custom textures": {
+        "name": "自定义贴图",
+        "desc": {
+          "src": "Enables custom textures",
+          "zh": "启用自定义季节贴图。"
+        }
+      },
+      "Season - Control::Enable torch warmth": {
+        "name": "启用火把取暖",
+        "desc": {
+          "src": "Allow season-specific torch warmth and its durability-drain adjustment. Disable to remove only Seasons' torch overrides, preserving configured values and unrelated changes. Seasonal weather and other heat sources are unaffected.",
+          "zh": "启用随季节变化的火把供暖及其耐久消耗调整。关闭后只撤销此 MOD 对火把的调整，保留设置值及其他改动。季节天气和其他热源不受影响。"
+        }
+      },
+      "Season - Control::Enable tree regrowth": {
+        "name": "启用树木再生",
+        "desc": {
+          "src": "Allow Seasons to replant trees after eligible stumps are destroyed, using the configured seasonal chances. Disabling also cancels pending replanting while disabled; existing trees and saplings are not removed.",
+          "zh": "符合条件的树桩被摧毁后，按配置的季节概率重新种树。关闭期间会取消待执行的补种，已有树木和树苗不会移除。"
+        }
+      },
+      "Season - Fade::Duration of fade effect": {
+        "name": "淡出效果时长",
+        "desc": {
+          "src": "Fade duration",
+          "zh": "切换季节时黑屏淡出效果的持续时间。"
+        }
+      },
+      "Season - Fade::Show fade effect on season change": {
+        "name": "切换季节时显示淡出效果",
+        "desc": {
+          "src": "Show black fade loading screen when season is changed.",
+          "zh": "切换季节时显示黑色淡出过渡画面。"
+        }
+      },
+      "Season - Grass::Default amount scale": {
+        "name": "默认草丛数量倍率",
+        "desc": {
+          "src": "Default amount scale (grass density or how many grass patches created around you at once)",
+          "zh": "控制草地密度，即周围同时生成的草丛数量。"
+        }
+      },
+      "Season - Grass::Default maximum size multiplier": {
+        "name": "默认最大草丛尺寸倍率",
+        "desc": {
+          "src": "Default maximum size of grass will be multiplier by given number",
+          "zh": "草丛的默认最大尺寸乘以此值。"
+        }
+      },
+      "Season - Grass::Default minimum size multiplier": {
+        "name": "默认最小草丛尺寸倍率",
+        "desc": {
+          "src": "Default minimum size of grass will be multiplier by given number",
+          "zh": "草丛的默认最小尺寸乘以此值。"
+        }
+      },
+      "Season - Grass::Default patch size": {
+        "name": "默认草丛覆盖范围",
+        "desc": {
+          "src": "Default size of grass patch (sparseness or how wide a single grass \"node\" is across the ground)Increase to make grass more sparse and decrease to make grass more tight",
+          "zh": "草丛在地面上覆盖的默认范围。增大此值会让草丛分布更疏，减小则更密。"
+        }
+      },
+      "Season - Grass::List of grass prefabs to control size": {
+        "name": "可调整尺寸的草地预制体",
+        "desc": {
+          "src": "Grass with set prefabs to be hidden in winter and to change size in other seasons",
+          "zh": "冬季隐藏且其他季节会改变尺寸的草地预制体。"
+        }
+      },
+      "Season - Override::Day": {
+        "name": "季节日",
+        "desc": {
+          "src": "The season day to set.",
+          "zh": "设置当前季节的第几天。"
+        }
+      },
+      "Season - Override::Day override": {
+        "name": "覆盖季节日",
+        "desc": {
+          "src": "The season day will be overridden by set day.",
+          "zh": "启用后，将当前季节日改为指定天数。"
+        }
+      },
+      "Season - Override::Override": {
+        "name": "覆盖季节",
+        "desc": {
+          "src": "The season will be overridden by set season.",
+          "zh": "启用后，将当前季节改为指定季节。"
+        }
+      },
+      "Season - Override::Season": {
+        "name": "指定季节",
+        "desc": {
+          "src": "The season to set.",
+          "zh": "设置要使用的季节。"
+        },
+        "value:Spring": "春季",
+        "value:Summer": "夏季",
+        "value:Fall": "秋季",
+        "value:Winter": "冬季"
+      },
+      "Season - Summer heat - Armor heat::Bare head hairstyles": {
+        "name": "视为未戴头盔的发型",
+        "desc": {
+          "src": "Hairstyles that leave the head fully exposed to heat. Use internal hair item names, separated by commas. When no helmet is equipped, listed hairstyles add another 20% heating in direct sun and another 20% cooling outside direct sun. For an empty hair slot, use none, bald, balded or HairNone.",
+          "zh": "让头部完全露在外面的发型。使用英文内部名称，以逗号分隔。未戴头盔时，列表里的发型在阳光直射时额外升温 20%，未受直射时额外降温 20%。无发型时可填写 none、bald、balded 或 HairNone。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Cloak heating": {
+        "name": "普通披风升温加成",
+        "desc": {
+          "src": "Extra heat gain from ordinary cloaks. At 15%, you heat up 15% faster while wearing one.",
+          "zh": "普通披风造成的额外升温。设为 15% 时，穿戴普通披风会使升温加快 15%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Closed armor heating": {
+        "name": "厚重护甲升温加成",
+        "desc": {
+          "src": "Extra heat gain from ordinary chest and leg armor. At 10%, each closed item makes you heat up 10% faster.",
+          "zh": "普通胸甲和腿甲造成的额外升温。设为 10% 时，每件此类护甲使升温加快 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Closed helmet cooling penalty": {
+        "name": "封闭式头盔降温减益",
+        "desc": {
+          "src": "How much closed helmets slow cooling. At 10%, cooling becomes 10% weaker while wearing one.",
+          "zh": "封闭式头盔减慢降温的幅度。设为 10% 时，佩戴后降温减慢 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Closed helmet heating": {
+        "name": "封闭式头盔升温加成",
+        "desc": {
+          "src": "Extra heat gain from any helmet not listed as open. At 20%, you heat up 20% faster while wearing one.",
+          "zh": "未列为开放式的头盔造成的额外升温。设为 20% 时，佩戴后升温加快 20%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Cold armor cooling penalty": {
+        "name": "抗霜护甲降温减益",
+        "desc": {
+          "src": "How much frost-resistant chest and leg armor slows cooling. At 10%, each warm item makes cooling 10% weaker.",
+          "zh": "具有冰霜抗性的胸甲和腿甲减慢降温的幅度。设为 10% 时，每件抗霜护甲使降温减慢 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Cold armor heating": {
+        "name": "抗霜护甲升温加成",
+        "desc": {
+          "src": "Extra heat gain from chest and leg armor with frost resistance. At 25%, each warm item makes you heat up 25% faster.",
+          "zh": "具有冰霜抗性的胸甲和腿甲造成的额外升温。设为 25% 时，每件抗霜护甲使升温加快 25%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Cold cloak cooling penalty": {
+        "name": "抗霜披风降温减益",
+        "desc": {
+          "src": "How much frost-resistant cloaks slow cooling. At 10%, cooling becomes 10% weaker.",
+          "zh": "具有冰霜抗性的披风减慢降温的幅度。设为 10% 时，穿戴后降温减慢 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Cold cloak heating": {
+        "name": "抗霜披风升温加成",
+        "desc": {
+          "src": "Extra heat gain from cloaks with frost resistance. At 30%, you heat up 30% faster while wearing one.",
+          "zh": "具有冰霜抗性的披风造成的额外升温。设为 30% 时，穿戴后升温加快 30%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Empty body slot cooling bonus": {
+        "name": "空护甲槽降温加成",
+        "desc": {
+          "src": "How much faster you cool down for each empty chest or leg armor slot. At 15%, each empty slot improves cooling by 15%.",
+          "zh": "胸甲槽和腿甲槽空置时的降温加成。设为 15% 时，每个空槽使降温加快 15%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Empty body slot heating reduction": {
+        "name": "空护甲槽升温减免",
+        "desc": {
+          "src": "How much slower you heat up for each empty chest or leg armor slot. At 10%, each empty slot reduces heat gain by 10%.",
+          "zh": "胸甲槽和腿甲槽空置时的升温减免。设为 10% 时，每个空槽使升温减慢 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Enabled": {
+        "name": "护甲影响体热",
+        "desc": {
+          "src": "Let equipped armor change how quickly you heat up and cool down. This replaces the simple 'two warm pieces add heat' rule inside the new Summer Heat mechanic.",
+          "zh": "让装备的护甲影响升温和降温速度。启用后，夏季高温按具体装备计算体热，替代旧有的“两件保暖装备即升温”规则。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Light cloak cooling bonus": {
+        "name": "轻薄披风降温加成",
+        "desc": {
+          "src": "How much faster you cool down with a cloak listed as light. At 10%, cooling becomes 10% stronger.",
+          "zh": "穿戴列为轻薄的披风时降温加快的幅度。设为 10% 时，降温加快 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Light cloak heating reduction": {
+        "name": "轻薄披风升温减免",
+        "desc": {
+          "src": "How much slower you heat up with a cloak listed as light. At 5%, heat gain becomes 5% weaker.",
+          "zh": "穿戴列为轻薄的披风时升温减慢的幅度。设为 5% 时，升温减慢 5%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Light cloaks": {
+        "name": "轻薄披风列表",
+        "desc": {
+          "src": "Cloaks that should behave like light summer clothing. Use prefab names or localization keys, separated by commas. Items in this list reduce heat gain and help cooling a little.",
+          "zh": "视为轻薄夏装的披风。可使用预制体名称或本地化键，以逗号分隔。列表中的披风略微减慢升温并加快降温。"
+        }
+      },
+      "Season - Summer heat - Armor heat::No cloak cooling bonus": {
+        "name": "不穿披风降温加成",
+        "desc": {
+          "src": "How much faster you cool down without a cloak. At 15%, cooling becomes 15% stronger.",
+          "zh": "不穿披风时降温加快的幅度。设为 15% 时，降温加快 15%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::No cloak heating reduction": {
+        "name": "不穿披风升温减免",
+        "desc": {
+          "src": "How much slower you heat up without a cloak. At 10%, heat gain becomes 10% weaker.",
+          "zh": "不穿披风时升温减慢的幅度。设为 10% 时，升温减慢 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Open armor cooling bonus": {
+        "name": "开放式护甲降温加成",
+        "desc": {
+          "src": "How much faster you cool down with chest or leg armor listed as open. At 5%, each matching item improves cooling by 5%.",
+          "zh": "穿戴列为开放式的胸甲或腿甲时的降温加成。设为 5% 时，每件开放式护甲使降温加快 5%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Open armor heating reduction": {
+        "name": "开放式护甲升温减免",
+        "desc": {
+          "src": "How much slower you heat up with chest or leg armor listed as open. At 5%, each matching item reduces heat gain by 5%.",
+          "zh": "穿戴列为开放式的胸甲或腿甲时的升温减免。设为 5% 时，每件开放式护甲使升温减慢 5%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Open chest armor": {
+        "name": "开放式胸甲列表",
+        "desc": {
+          "src": "Chest pieces that leave the body more open. Use prefab names or localization keys, separated by commas. Items in this list heat less than closed armor.",
+          "zh": "让上身更通风的胸甲。可使用预制体名称或本地化键，以逗号分隔。列表中的胸甲比封闭式护甲升温更慢。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Open helmet heating": {
+        "name": "开放式头盔升温加成",
+        "desc": {
+          "src": "Extra heat gain from helmets listed as open. At 10%, you heat up 10% faster while wearing one.",
+          "zh": "开放式头盔造成的额外升温。设为 10% 时，佩戴后升温加快 10%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Open helmets": {
+        "name": "开放式头盔列表",
+        "desc": {
+          "src": "Helmets that leave enough of the head open to trap less heat. Use prefab names or localization keys, separated by commas. Items in this list heat less than closed helmets.",
+          "zh": "让头部更通风、较不闷热的头盔。可使用预制体名称或本地化键，以逗号分隔。列表中的头盔比封闭式头盔升温更慢。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Open leg armor": {
+        "name": "开放式腿甲列表",
+        "desc": {
+          "src": "Leg pieces that leave the body more open. Use prefab names or localization keys, separated by commas. Items in this list heat less than closed armor.",
+          "zh": "让腿部更通风的腿甲。可使用预制体名称或本地化键，以逗号分隔。列表中的腿甲比封闭式护甲升温更慢。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Uncovered head shade cooling": {
+        "name": "裸头避光降温加成",
+        "desc": {
+          "src": "How much faster you cool down without a helmet when you are not in direct sun. At 20%, cooling becomes 20% stronger.",
+          "zh": "未戴头盔且未受阳光直射时的降温加成。设为 20% 时，降温加快 20%。"
+        }
+      },
+      "Season - Summer heat - Armor heat::Uncovered head sun heating": {
+        "name": "裸头日晒升温加成",
+        "desc": {
+          "src": "How much faster you heat up in direct sun with no helmet. At 25%, sun heat becomes 25% stronger.",
+          "zh": "未戴头盔且受阳光直射时的升温加成。设为 25% 时，日晒升温加快 25%。"
+        }
+      },
+      "Season - Summer heat - Damage in red zone::Damage hit type": {
+        "name": "伤害判定类型",
+        "desc": {
+          "src": "How the game should mark this damage. Most players can leave this unchanged.",
+          "zh": "游戏用于标记此伤害的判定类型，通常保持默认即可。"
+        }
+      },
+      "Season - Summer heat - Damage in red zone::Damage only when overheated": {
+        "name": "仅在过热时造成伤害",
+        "desc": {
+          "src": "If enabled, HP cap damage waits until the status reaches Overheated. If disabled, the damage can start as soon as the top heat damage ramp begins near the end of the red zone.",
+          "zh": "启用后，只有达到过热状态才会降低生命值。关闭时，在接近红区顶端、开始累积热伤害时即可受到伤害。"
+        }
+      },
+      "Season - Summer heat - Damage in red zone::Damage per tick": {
+        "name": "每次伤害量",
+        "desc": {
+          "src": "How much damage is dealt each tick while Summer Heat is pushing your HP down toward the soft cap.",
+          "zh": "夏季高温使当前生命值向设定阈值下降时，每次造成的伤害。"
+        }
+      },
+      "Season - Summer heat - Damage in red zone::Damage tick interval": {
+        "name": "伤害间隔",
+        "desc": {
+          "src": "Seconds between damage ticks while heat is forcing your health down.",
+          "zh": "高温使生命值下降时，两次伤害之间的秒数。"
+        }
+      },
+      "Season - Summer heat - Damage in red zone::Enable heat damage": {
+        "name": "启用高温伤害",
+        "desc": {
+          "src": "Allow Summer Heat to deal periodic health damage. Disable to keep heat accumulation, zones, visual feedback and other heat modifiers without this damage. Damage tuning values are preserved.",
+          "zh": "允许夏季高温定期造成生命值伤害。关闭后保留体热累积、状态区间、视觉反馈和其他体热修正。伤害设置值会保留。"
+        }
+      },
+      "Season - Summer heat - Damage in red zone::Soft HP cap percentage": {
+        "name": "生命值保留百分比",
+        "desc": {
+          "src": "Lowest health percentage that Summer Heat can push you toward. You will take constant damage when your HP is higher than this percent. This damage only lowers current HP toward the set mark; it does not reduce your real maximum HP. Values below 1% are treated as 1%.",
+          "zh": "夏季高温最多可把当前生命值降至此比例。高于此值时会持续受伤，最大生命值不会改变。低于 1% 的设置值按 1% 处理。"
+        }
+      },
+      "Season - Summer heat - Multipliers::Adrenaline effect": {
+        "name": "肾上腺素消耗影响",
+        "desc": {
+          "src": "How strongly heat changes adrenaline use. With 15%, red heat can cost up to 15% more, while comfortable heat can cost up to 15% less.",
+          "zh": "体热对肾上腺素消耗的影响幅度。设为 15% 时，红区最多增加 15% 消耗，舒适区最多减少 15%。"
+        }
+      },
+      "Season - Summer heat - Multipliers::Eitr regen effect": {
+        "name": "埃达之能回复影响",
+        "desc": {
+          "src": "How strongly heat changes eitr regeneration. With 10%, red heat can reduce regeneration by up to 10%, while comfortable heat can increase it by up to 10%.",
+          "zh": "体热对埃达之能回复的影响幅度。设为 10% 时，红区最多降低 10% 回复速度，舒适区最多提高 10%。"
+        }
+      },
+      "Season - Summer heat - Multipliers::Health regen effect": {
+        "name": "生命恢复影响",
+        "desc": {
+          "src": "How strongly heat changes health regeneration. With 15%, red heat can reduce regeneration by up to 15%, while comfortable heat can increase it by up to 15%.",
+          "zh": "体热对生命恢复的影响幅度。设为 15% 时，红区最多降低 15% 恢复速度，舒适区最多提高 15%。"
+        }
+      },
+      "Season - Summer heat - Multipliers::Stamina regen effect": {
+        "name": "耐力恢复影响",
+        "desc": {
+          "src": "How strongly heat changes stamina regeneration. With 15%, red heat can reduce regeneration by up to 15%, while comfortable heat can increase it by up to 15%.",
+          "zh": "体热对耐力恢复的影响幅度。设为 15% 时，红区最多降低 15% 恢复速度，舒适区最多提高 15%。"
+        }
+      },
+      "Season - Summer heat - Multipliers::Stamina use effect": {
+        "name": "耐力消耗影响",
+        "desc": {
+          "src": "How strongly heat changes running stamina cost. With 20%, red heat can make running cost up to 20% more, while comfortable heat can make it cost up to 20% less.",
+          "zh": "体热对跑步耐力消耗的影响幅度。设为 20% 时，红区最多增加 20% 消耗，舒适区最多减少 20%。"
+        }
+      },
+      "Season - Summer heat - Status::Bar color bonus": {
+        "name": "加成状态条颜色",
+        "desc": {
+          "src": "Color used when current heat gives bonuses.",
+          "zh": "当前体热提供加成时使用的颜色。"
+        }
+      },
+      "Season - Summer heat - Status::Bar color neutral": {
+        "name": "中性状态条颜色",
+        "desc": {
+          "src": "Color used when current heat is safe but gives no bonus.",
+          "zh": "当前体热安全且没有加成时使用的颜色。"
+        }
+      },
+      "Season - Summer heat - Status::Bar color overheat": {
+        "name": "过热状态条颜色",
+        "desc": {
+          "src": "Color used when current heat reaches the most dangerous state.",
+          "zh": "当前体热达到最危险状态时使用的颜色。"
+        }
+      },
+      "Season - Summer heat - Status::Bar color penalty": {
+        "name": "减益状态条颜色",
+        "desc": {
+          "src": "Color used when current heat applies penalties.",
+          "zh": "当前体热造成减益时使用的颜色。"
+        }
+      },
+      "Season - Summer heat - Status::Bar maximum brightness": {
+        "name": "状态条最大亮度",
+        "desc": {
+          "src": "Brightness of filled bar blocks. Lower values make the whole bar less bright.",
+          "zh": "已填充区块的亮度。降低此值会使整条状态条变暗。"
+        }
+      },
+      "Season - Summer heat - Status::Bar minimum brightness": {
+        "name": "状态条最小亮度",
+        "desc": {
+          "src": "Brightness of empty bar blocks. Higher values make the empty part easier to see.",
+          "zh": "未填充区块的亮度。提高此值可使空白部分更容易辨认。"
+        }
+      },
+      "Season - Summer heat - Status::Bar segments": {
+        "name": "状态条区块数",
+        "desc": {
+          "src": "Number of blocks in the heat bar. Defaults to 10 when My Little UI custom map status-effect elements are enabled.",
+          "zh": "体热状态条的区块数量。启用 My Little UI 的自定义地图状态效果组件时，默认为 10。"
+        }
+      },
+      "Season - Summer heat - Status::Bar symbol": {
+        "name": "状态条符号",
+        "desc": {
+          "src": "Character used for each heat bar block. Use one character, for example ▄, ▀, ■ or ▬.",
+          "zh": "体热状态条每格使用的字符。请使用单个字符，例如 ▄、▀、■ 或 ▬。"
+        }
+      },
+      "Season - Summer heat - Status::Bar vertical tag": {
+        "name": "状态条垂直标签",
+        "desc": {
+          "src": "Optional rich-text tag around the heat bar. Sup makes compact raised blocks, Sub lowers them, None draws the bar without vertical adjustment. Defaults to None when My Little UI custom map status-effect elements are enabled.",
+          "zh": "用于体热状态条的可选富文本标签。Sup 上移并压缩区块，Sub 下移区块，None 不调整垂直位置。启用 My Little UI 的自定义地图状态效果组件时，默认为 None。"
+        },
+        "value:Sup": "上移",
+        "value:Sub": "下移",
+        "value:None": "无"
+      },
+      "Season - Summer heat - Status::Raven menu technical info": {
+        "name": "渡鸦菜单显示详细数据",
+        "desc": {
+          "src": "Show extra heat numbers in the Raven active effects menu. Useful for server admins while tuning the mechanic.",
+          "zh": "在渡鸦的生效效果菜单中显示额外的体热数值，便于服务器管理员调试。"
+        }
+      },
+      "Season - Summer heat - Status::Status effect visibility": {
+        "name": "状态效果显示位置",
+        "desc": {
+          "src": "Where to show the Summer Heat status effect. StatusList shows it normally, RavenMenuOnly hides it from the status list but keeps it in the Raven active effects menu, None hides it everywhere.",
+          "zh": "设置夏季高温状态的显示位置。StatusList 正常显示，RavenMenuOnly 只在渡鸦的生效效果菜单中保留，None 在所有位置隐藏。"
+        },
+        "value:StatusList": "状态列表",
+        "value:RavenMenuOnly": "仅渡鸦菜单",
+        "value:None": "无"
+      },
+      "Season - Summer heat - Status::Value display mode": {
+        "name": "数值显示方式",
+        "desc": {
+          "src": "How the status icon shows current heat: bar, percent, or nothing.",
+          "zh": "设置状态图标如何显示当前体热，可选状态条、百分比或隐藏数值。"
+        },
+        "value:Bar": "进度条",
+        "value:Percent": "百分比",
+        "value:None": "无"
+      },
+      "Season - Summer heat::Actions add heat": {
+        "name": "动作会增加体热",
+        "desc": {
+          "src": "If enabled, jumps, attacks, dodges and blocks add small heat bursts during Summer Heat.",
+          "zh": "夏季高温期间，跳跃、攻击、闪避和格挡都会短暂增加少量体热。"
+        }
+      },
+      "Season - Summer heat::Campfire adds heat": {
+        "name": "营火会增加体热",
+        "desc": {
+          "src": "If enabled, standing near a campfire can warm you up even during summer.",
+          "zh": "即使在夏季，靠近营火也会升温。"
+        }
+      },
+      "Season - Summer heat::Comfortable heat": {
+        "name": "舒适体热",
+        "desc": {
+          "src": "Heat percent where the warm-weather bonus is strongest. With the default 25% threshold and 20% bonus range, the bonus starts at 5%, reaches full strength at 25%, then fades out by 45%.",
+          "zh": "暖和天气加成最强时的体热百分比。按默认阈值 25% 和范围 20 个百分点计算，加成从 5% 开始，在 25% 时最强，并在 45% 时消失。"
+        }
+      },
+      "Season - Summer heat::Comfortable heat range": {
+        "name": "舒适体热范围",
+        "desc": {
+          "src": "How wide the bonus area is around comfortable heat, in percentage points. With the default 25% threshold and 20% range, the bonus starts at 5%, reaches full strength at 25%, then fades out by 45%.",
+          "zh": "以舒适体热为中心的加成覆盖宽度，单位为百分点。按默认阈值 25% 和范围 20 个百分点计算，加成从 5% 开始，在 25% 时最强，并在 45% 时消失。"
+        }
+      },
+      "Season - Summer heat::Cooling foods": {
+        "name": "降温食物",
+        "desc": {
+          "src": "Foods that help cool you down in summer. Use prefab names or localization keys. While a cooling food is active, new heat bursts are blocked. It also protects from the older warm-clothes overheat status when the main Summer Heat mechanic is disabled.",
+          "zh": "夏季可帮助降温的食物。使用预制体名称或本地化键。降温食物生效时不会出现新的短时体热突增。即使夏季高温主机制已关闭，降温食物仍可抵消旧版保暖衣物过热。"
+        }
+      },
+      "Season - Summer heat::Enabled": {
+        "name": "启用夏季高温",
+        "desc": {
+          "src": "Turns the new Summer Heat mechanic on or off. When disabled, the heat meter, status effect, bonuses, penalties and visual heat effects are removed. The older warm-clothes overheat status can still work if 'Warm clothes add heat' is enabled.",
+          "zh": "启用或停用夏季高温。停用后移除体热计、状态效果、加成、减益和高温视觉效果。如果仍开启“保暖衣物增加体热”，旧版保暖衣物过热状态仍可生效。"
+        }
+      },
+      "Season - Summer heat::Heat days from to": {
+        "name": "高温起止日",
+        "desc": {
+          "src": "Which summer days can become dangerously hot. The first number starts the hot period, the second number ends it.",
+          "zh": "设置夏季哪些天可能出现危险高温。第一个数字为起始日期，第二个数字为结束日期。"
+        }
+      },
+      "Season - Summer heat::Heavy load adds heat": {
+        "name": "负重过高会增加体热",
+        "desc": {
+          "src": "If enabled, carrying too much weight makes you heat up slowly.",
+          "zh": "负重过高时会缓慢升温。"
+        }
+      },
+      "Season - Summer heat::Midday effect": {
+        "name": "正午日晒强度",
+        "desc": {
+          "src": "How much stronger the sun feels around midday. With 25%, heat builds faster and cools slower near noon.",
+          "zh": "设置正午前后日晒增强的幅度。设为 25% 时，接近正午会升温更快、降温更慢。"
+        }
+      },
+      "Season - Summer heat::Night warmth factor": {
+        "name": "夜间温热系数",
+        "desc": {
+          "src": "How warm summer nights remain compared to daytime. At 50%, night can only hold about half of the daytime heat: the air is still warm, but without direct sun you should cool down toward a safer level instead of building up to full overheating. Set to 0% to reduce the normal night heat cap to zero.",
+          "zh": "设置夏夜相对于白天的温热程度。设为 50% 时，夜里只能维持约一半的白天体热。空气仍然温暖，没有阳光直射时，体热会趋向较安全的水平，通常不会累积至完全过热。设为 0% 时，常规夜间体热上限为 0。"
+        }
+      },
+      "Season - Summer heat::Overheat buffer": {
+        "name": "过热缓冲",
+        "desc": {
+          "src": "Small hidden heat reserve above 100%, in percentage points. It makes full overheating take a little time to cool off instead of disappearing instantly.",
+          "zh": "超过 100% 后保留的少量隐藏体热，单位为百分点。完全过热后需要一段时间才能降温，状态不会立刻消失。"
+        }
+      },
+      "Season - Summer heat::Overheated threshold": {
+        "name": "过热阈值",
+        "desc": {
+          "src": "Heat percent where the worst heat state begins. This is where the soft HP cap damage can become active.",
+          "zh": "进入最严重过热状态时的体热百分比，达到此值后可能开始受到降低当前生命值的伤害。"
+        }
+      },
+      "Season - Summer heat::Penalty buildup range": {
+        "name": "减益累积范围",
+        "desc": {
+          "src": "How gradually penalties build after you become too hot, in percentage points. With the default 60% threshold and 20% range, negative effects start at 60% and reach full strength at 80%.",
+          "zh": "过热后的减益增长范围，单位为百分点。按默认阈值 60% 和范围 20 个百分点计算，减益从 60% 开始，在 80% 时达到最大。"
+        }
+      },
+      "Season - Summer heat::Personal heat distortion": {
+        "name": "个人高温画面扭曲",
+        "desc": {
+          "src": "Shows the personal camera heat distortion when your own heat rises above the comfortable range. This is only visual and does not change heat buildup.",
+          "zh": "个人体热超过舒适区时，显示相机的热浪扭曲。仅影响画面。"
+        }
+      },
+      "Season - Summer heat::State switch buffer": {
+        "name": "状态切换缓冲",
+        "desc": {
+          "src": "Small buffer around heat states, in percentage points. It prevents the status from rapidly switching back and forth when your heat is close to a boundary.",
+          "zh": "各体热状态边界的缓冲区，单位为百分点。防止体热在边界附近变化时反复切换状态。"
+        }
+      },
+      "Season - Summer heat::Time to max heat": {
+        "name": "升至满体热所需时间",
+        "desc": {
+          "src": "How long it takes to reach 100% heat while standing in direct sun with no shade, water or other cooling help.",
+          "zh": "在无遮阴、无水及其他降温帮助的情况下，阳光直射时体热升至 100% 所需的时间。"
+        }
+      },
+      "Season - Summer heat::Too hot threshold": {
+        "name": "过热减益阈值",
+        "desc": {
+          "src": "Heat percent where penalties begin. With the default 60% threshold and 20% penalty range, negative effects start at 60% and reach full strength at 80%.",
+          "zh": "开始产生减益时的体热百分比。按默认阈值 60% 和减益范围 20 个百分点计算，减益从 60% 开始，在 80% 时达到最大。"
+        }
+      },
+      "Season - Summer heat::Warm clothes add heat": {
+        "name": "保暖衣物增加体热",
+        "desc": {
+          "src": "Controls the older warm-clothes overheat status. The new Summer Heat mechanic uses the Armor heat settings below, so individual armor pieces can affect heat in a more detailed way.",
+          "zh": "控制旧版的保暖衣物过热状态。夏季高温新机制使用“护甲体热”设置，可分别调整各件装备的影响。"
+        }
+      },
+      "Season - Summer heat::Weather without direct sun": {
+        "name": "无直射阳光的天气",
+        "desc": {
+          "src": "Technical weather list. Use internal EnvMan weather object names or particle system names, separated by commas. If the current weather matches one of these names, Summer Heat treats the sky as not sunny and direct sunlight heat stops.",
+          "zh": "填写 EnvMan 内部天气对象名称或粒子系统名称，以逗号分隔。天气命中其中一项时，夏季高温会视为非晴天，停止阳光直射升温。"
+        }
+      },
+      "Season - Summer heat::Wind effect": {
+        "name": "风力影响",
+        "desc": {
+          "src": "How strongly wind changes heating and cooling. With 25%, still air makes heating faster and cooling slower; strong wind does the opposite.",
+          "zh": "设置风力对升温和降温的影响。设为 25% 时，无风会加快升温并减慢降温，强风则相反。"
+        }
+      },
+      "Season - Summer heat::World heat haze": {
+        "name": "环境热雾",
+        "desc": {
+          "src": "Shows a subtle world haze during hot sunny summer days. This is only visual and does not change heat buildup.",
+          "zh": "夏季炎热晴天显示轻微的环境热雾。仅影响画面。"
+        }
+      },
+      "Season - UI::Bee Hive Hover": {
+        "name": "蜂房悬停信息",
+        "desc": {
+          "src": "Hover text for bee hive.",
+          "zh": "设置鼠标指向蜂房时显示的文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分秒",
+        "value:Bar": "进度条"
+      },
+      "Season - UI::Bee Hive Show total": {
+        "name": "蜂房显示总量",
+        "desc": {
+          "src": "Show total needed time/percent for bee hive.",
+          "zh": "显示蜂房生产所需总时间或总百分比。"
+        }
+      },
+      "Season - UI::Pickables Hover": {
+        "name": "可采收植物悬停信息",
+        "desc": {
+          "src": "Hover text for pickables.",
+          "zh": "设置鼠标指向可采收植物时显示的文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分秒",
+        "value:Bar": "进度条"
+      },
+      "Season - UI::Plants Hover": {
+        "name": "生长中植物悬停信息",
+        "desc": {
+          "src": "Hover text for plants.",
+          "zh": "设置鼠标指向生长中植物时显示的文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分秒",
+        "value:Bar": "进度条"
+      },
+      "Season - UI::Seasonal colored minimap border": {
+        "name": "小地图边框随季节变色",
+        "desc": {
+          "src": "Change minimap border color according to current season.",
+          "zh": "根据当前季节调整小地图边框颜色。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Basic braking deceleration": {
+        "name": "基础制动减速度",
+        "desc": {
+          "src": "Braking against movement input in meters per second squared, divided by Basic slipperiness factor.",
+          "zh": "输入与当前移动方向相反时的减速度，单位为米/秒²。实际值再除以基础湿滑系数。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Basic coasting deceleration": {
+        "name": "基础滑行减速度",
+        "desc": {
+          "src": "Deceleration without movement input in meters per second squared, divided by Basic slipperiness factor.",
+          "zh": "没有移动输入时的减速度，单位为米/秒²。实际值再除以基础湿滑系数。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Basic coasting minimum speed": {
+        "name": "基础滑行最低速度",
+        "desc": {
+          "src": "Below this horizontal speed, idle movement settles using basic braking instead of the slower coasting deceleration.",
+          "zh": "水平速度低于此值时，松开移动输入后使用基础制动减速度，不再按较慢的滑行减速度计算。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Basic collider friction": {
+        "name": "基础碰撞体摩擦",
+        "desc": {
+          "src": "Capsule friction during ordinary player movement on seasonal ice. Higher values add physical contact losses on top of configured deceleration.",
+          "zh": "玩家在季节冰面上普通移动时的胶囊碰撞体摩擦。数值越高，接触造成的额外速度损失越大。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Basic slipperiness factor": {
+        "name": "基础湿滑系数",
+        "desc": {
+          "src": "Scales the basic coast duration and reduces lateral grip and braking. Zero disables seasonal ice slipping entirely.",
+          "zh": "调整基础滑行时长，并降低侧向抓地力和制动能力。设为 0 时，完全关闭季节冰面打滑。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Basic steering acceleration": {
+        "name": "基础转向加速度",
+        "desc": {
+          "src": "Lateral grip in meters per second squared, divided by Basic slipperiness factor. Lower values preserve sideways momentum longer.",
+          "zh": "侧向抓地力，单位为米/秒²。实际值再除以基础湿滑系数。数值越低，侧向惯性保持得越久。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Enabled": {
+        "name": "启用冰面打滑",
+        "desc": {
+          "src": "Enable slipping on seasonal frozen water for players and creatures, including ice skates. Does not change native slippery surfaces.",
+          "zh": "启用玩家和生物在季节冻结水面上的打滑，也适用于溜冰鞋。原版湿滑地面不受影响。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Glide FOV cue": {
+        "name": "滑行视野反馈",
+        "desc": {
+          "src": "Add a visual FOV offset during glide preparation and boosted gliding. Does not change the configured camera FOV or gameplay speed.",
+          "zh": "在滑行准备和加速滑行时改变画面视野，以提供视觉反馈。相机配置视野与实际移动速度不变。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Glide charge duration": {
+        "name": "滑行蓄力时长",
+        "desc": {
+          "src": "Seconds of steady running during which the running animation and FOV cue ramp up. Completing this stage earns one glide boost; releasing movement earlier keeps basic inertia. Also required when renewing a boosted glide.",
+          "zh": "需要持续稳定跑动的秒数，期间跑步动画与视野反馈会逐步加强。蓄力完成可获得一次加速滑行，提前松开移动键则只保留基础惯性。续接加速滑行时也需要完成蓄力。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Glide release grace": {
+        "name": "滑行松手宽限",
+        "desc": {
+          "src": "Seconds to retain a completed charge when Run is released slightly before movement. Does not extend readiness through actions, obstacles, a surface change or UI input capture.",
+          "zh": "稍早松开跑步输入时，已完成的蓄力可保留的秒数。动作、障碍、地表改变或界面接管输入仍会中断蓄力状态。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide acceleration duration": {
+        "name": "长距离滑行加速时长",
+        "desc": {
+          "src": "Seconds to accelerate smoothly from the entry speed toward the peak glide speed after releasing movement. Turning and other speed losses are not recovered.",
+          "zh": "松开移动输入后，从起始速度平滑加速至滑行峰值速度的秒数。转向等原因造成的速度损失不会恢复。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide bonus duration": {
+        "name": "长距离滑行加速奖励持续时间",
+        "desc": {
+          "src": "Seconds after acceleration for a straight unobstructed glide to lose its speed bonus and reach 100% running speed in still air.",
+          "zh": "无风条件下直线滑行且没有障碍时，加速结束到奖励耗尽并回落至 100% 跑步速度所需的秒数。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide coast duration": {
+        "name": "长距离滑行减速时长",
+        "desc": {
+          "src": "Seconds after the bonus phase in still air to slow from 100% to Long glide end speed fraction, then return to basic inertia. Wind changes the duration. Turns, contact friction and obstacles can end a glide earlier.",
+          "zh": "无风时，加速奖励结束后从 100% 跑步速度减至“长距离滑行结束速度比例”所需的秒数，其后恢复基础惯性。风会影响时长，转向、接触摩擦和障碍可能使滑行提前结束。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide collider friction": {
+        "name": "长距离滑行碰撞体摩擦",
+        "desc": {
+          "src": "Capsule friction during the animated long glide. Zero leaves deceleration to the glide calculation.",
+          "zh": "长距离滑行动画期间的胶囊碰撞体摩擦。设为 0 时，由滑行机制计算减速。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide enabled": {
+        "name": "启用长距离滑行",
+        "desc": {
+          "src": "Allow ordinary-shoe players to earn a long glide by running steadily on seasonal ice, then releasing movement. Run again during a glide to preserve momentum and recharge. Other actions cancel the glide to basic inertia.",
+          "zh": "穿普通鞋的玩家可在季节冰面上稳定跑动后松开移动输入，触发长距离滑行。滑行时再次跑动可保持惯性并重新蓄力。其他动作会结束滑行，只保留基础惯性。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide end speed fraction": {
+        "name": "长距离滑行结束速度比例",
+        "desc": {
+          "src": "Fraction of the captured running speed at which the animated glide ends. The duration limit also ends it even if an external impulse kept the body moving faster.",
+          "zh": "长距离滑行动画结束时的速度，占初始记录跑步速度的比例。到达时限后，即使额外冲力让玩家仍保持更高速度，滑行也会结束。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide speed bonus": {
+        "name": "长距离滑行速度加成",
+        "desc": {
+          "src": "Maximum earned speed bonus during a long glide in still air. 0.20 gives a peak of 120% of the last fully modified running speed after acceleration. Wind can modify the peak. Does not stack.",
+          "zh": "无风时长距离滑行可获得的最高速度加成。设为 0.20 时，加速后的峰值为最近一次应用所有修正的跑步速度的 120%。风可影响峰值。此加成不可叠加。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide turn speed": {
+        "name": "长距离滑行转向速度",
+        "desc": {
+          "src": "Maximum steering rate in degrees per second while using mouse look or controller look. Zero keeps the entry direction.",
+          "zh": "使用鼠标视角或手柄视角时的最大转向速率，单位为度/秒。设为 0 时保持起始方向。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide turning speed loss": {
+        "name": "长距离滑行转向速度损失",
+        "desc": {
+          "src": "Additional speed lost in meters per second for each radian of actual trajectory turn. Steering cannot accelerate the player.",
+          "zh": "实际轨迹每转过一弧度所额外损失的速度，单位为米/秒。转向无法使玩家加速。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide wind deceleration influence": {
+        "name": "风对滑行减速的影响",
+        "desc": {
+          "src": "Scales the rate of the two slowing phases using current wind along the travel direction. 0.25 gives 125% of the normal rate in maximum headwind or 75% in maximum tailwind. Does not change acceleration duration or running.",
+          "zh": "根据沿滑行方向的当前风力，调整两个减速阶段的速率。设为 0.25 时，最大逆风的减速速率为常规值的 125%，最大顺风为 75%。不影响加速时长或跑步。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide wind lateral influence": {
+        "name": "侧风对滑行的影响",
+        "desc": {
+          "src": "Adds the lateral component of wind to the glide steering direction. 0.10 gives up to about 5.7 degrees of drift. Zero disables wind drift. Does not affect running.",
+          "zh": "按侧风调整滑行转向方向。设为 0.10 时，最大漂移约为 5.7 度。设为 0 时停用风漂移。不影响跑步。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Long glide wind speed influence": {
+        "name": "风对滑行速度的影响",
+        "desc": {
+          "src": "Speed fraction added or subtracted from the glide peak at release, scaled by the wind along the travel direction. 0.05 changes a 120% peak to 115% in maximum headwind or 125% in maximum tailwind. Zero disables this effect.",
+          "zh": "松开移动输入时，按沿滑行方向的风力为峰值速度加减此比例。设为 0.05 时，原 120% 的峰值在最大逆风下降至 115%，最大顺风下增至 125%。设为 0 时停用此效果。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Maximum glide FOV": {
+        "name": "滑行最大视野",
+        "desc": {
+          "src": "Maximum horizontal field of view in degrees during glide preparation and boosted gliding. Converted to the camera's vertical FOV for the current aspect ratio. Never narrows a wider normal view.",
+          "zh": "滑行准备和加速滑行时的最大水平视野角度。游戏会按当前画面宽高比换算为相机的垂直视野。正常视野已经更宽时不会缩小。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Movement acceleration": {
+        "name": "移动加速度",
+        "desc": {
+          "src": "Basic forward acceleration in meters per second squared. Long glides use their own acceleration duration.",
+          "zh": "基础前进加速度，单位为米/秒²。长距离滑行使用自己的加速时长。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Movement input dead zone": {
+        "name": "移动输入死区",
+        "desc": {
+          "src": "Analog movement magnitude below which input is treated as released. Keyboard movement always cancels a long glide.",
+          "zh": "模拟移动输入小于此值时视为已松开。键盘移动输入始终会中断长距离滑行。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Movement speed multiplier": {
+        "name": "移动速度倍率",
+        "desc": {
+          "src": "Scales requested walking, jogging and running speed on seasonal ice. Limited to 100% of the speed already calculated by the game and other mods. Does not erase existing momentum or external impulses.",
+          "zh": "调整季节冰面上行走、慢跑和奔跑的目标速度。最高为游戏和其他 MOD 已算出速度的 100%。不消除已有惯性或外部冲力。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Run-up alignment angle": {
+        "name": "助跑方向容差",
+        "desc": {
+          "src": "Maximum angle between actual velocity, movement input and the heading captured at the start of preparation. Larger turns restart preparation.",
+          "zh": "实际速度方向、移动输入方向和开始准备时记录的方向之间允许的最大角度。转向过大会重新开始准备。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Run-up animation speed bonus": {
+        "name": "助跑动画速度加成",
+        "desc": {
+          "src": "Visual locomotion-speed bonus at full charge. Rises smoothly during preparation and fades on release or cancellation. Does not accelerate the body or change attack, dodge or jump animation speed.",
+          "zh": "蓄力完成时的移动动画速度加成，准备期间逐渐提高，松开或取消后逐渐消退。不会使角色加速，也不会改变攻击、闪避或跳跃动画速度。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Run-up speed fraction": {
+        "name": "助跑最低速度比例",
+        "desc": {
+          "src": "Minimum fraction of the fully modified running speed required to prepare and launch a glide. Running against an obstacle does not charge it.",
+          "zh": "准备并触发滑行所需的最低速度，以应用全部修正后的跑步速度为基准。顶着障碍跑动不会蓄力。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Show sliding diagnostics on hover": {
+        "name": "悬停显示打滑诊断",
+        "desc": {
+          "src": "Show live local sliding state, speeds, phase timers, FOV, animation and the last interruption in the crosshair hover text. Useful for recording gameplay tests.",
+          "zh": "在准星悬停提示中显示本地打滑状态、速度、阶段计时、视野、动画和最近一次中断信息，便于记录玩法测试。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Steady run duration": {
+        "name": "稳定助跑时长",
+        "desc": {
+          "src": "Seconds of actual grounded running in approximately the same direction before visual glide preparation begins. Running again during any active long glide skips this stage, but still requires the full charge duration.",
+          "zh": "开始显示滑行准备效果前，需要着地并沿大致相同方向实际跑动的秒数。长距离滑行期间再次跑动可跳过该阶段，但仍需完整蓄力。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Use vanilla slipping for creatures": {
+        "name": "生物使用原版打滑",
+        "desc": {
+          "src": "Use Valheim's native slipping for non-player creatures on seasonal frozen water instead of Seasons short controlled inertia. Vanilla slipping can carry creatures far and interfere with AI movement. Requires Enabled and a nonzero Basic slipperiness factor.",
+          "zh": "季节冻结水面上的非玩家生物改用原版打滑机制，替代本 MOD 的短程受控惯性。原版打滑可能使生物滑出很远，影响 AI 移动。需要启用冰面打滑，且基础湿滑系数不为 0。"
+        }
+      },
+      "Season - Winter ocean - Slipperiness::Use vanilla slipping for players": {
+        "name": "玩家使用原版打滑",
+        "desc": {
+          "src": "Use Valheim's native slipping for ordinary players on seasonal frozen water instead of Seasons controlled inertia and long glide. Disables Seasons run-up, cadence and FOV cues. Skates remain native, and ice shoes remain unaffected. Requires Enabled and a nonzero Basic slipperiness factor.",
+          "zh": "季节冻结水面上的普通玩家改用原版打滑机制，替代本 MOD 的受控惯性和长距离滑行。停用本 MOD 的助跑、步频与视野提示。溜冰鞋继续使用原版机制，防滑冰靴不受影响。需要启用冰面打滑，且基础湿滑系数不为 0。"
+        }
+      },
+      "Season - Winter ocean::Enable frozen water": {
+        "name": "启用冬季水面结冰",
+        "desc": {
+          "src": "Enable frozen water in winter",
+          "zh": "允许水面在冬季冻结。"
+        }
+      },
+      "Season - Winter ocean::Enable ice floes in winter": {
+        "name": "启用冬季浮冰",
+        "desc": {
+          "src": "Enable seasonal ocean floes. Disabling removes marked floes and resets their placement markers on the server. Advanced settings are in Seasonal ice floes.json.",
+          "zh": "启用季节性海上浮冰。关闭后，服务器会移除标记的浮冰并重置其放置标记。进阶设置位于 Seasonal ice floes.json。"
+        }
+      },
+      "Season - Winter ocean::Enable music while travelling frozen ocean at night": {
+        "name": "夜间穿越冰封海面时播放音乐",
+        "desc": {
+          "src": "Enables special frozen ocean music",
+          "zh": "启用冰封海面的专属音乐。"
+        }
+      },
+      "Season - Winter ocean::Fill the water with ice floes at given days from to": {
+        "name": "浮冰出现起止日",
+        "desc": {
+          "src": "Inclusive winter-day range for seasonal floes. Outside this interval the server removes them.",
+          "zh": "季节性浮冰存在的冬季日期范围，包含起止日。范围外，服务器会移除浮冰。"
+        }
+      },
+      "Season - Winter ocean::Freeze the water at given days from to": {
+        "name": "水面冻结起止日",
+        "desc": {
+          "src": "Water will freeze in the first set day of winter and will be unfrozen after second set day",
+          "zh": "冬季水面从设定的起始日开始冻结，到结束日之后解冻。"
+        }
+      },
+      "Season - Winter ocean::Health of ice floes": {
+        "name": "浮冰耐久度",
+        "desc": {
+          "src": "Base health scaled by floe volume and world level during spawning. Existing floes require respawning to change health.",
+          "zh": "生成浮冰时，按体积和世界等级调整此基础耐久度。已存在的浮冰需要重新生成才会更新耐久度。"
+        }
+      },
+      "Season - Winter ocean::Place floating containers above frozen ocean surface": {
+        "name": "将浮动容器移至冰面上",
+        "desc": {
+          "src": "Place floating containers above frozen ocean surface",
+          "zh": "将浮动容器移到冻结的海面上方。"
+        }
+      },
+      "Season - Winter ocean::Place ship above frozen ocean surface": {
+        "name": "将船只移至冰面上",
+        "desc": {
+          "src": "Place ship above frozen ocean surface to move them without destroying",
+          "zh": "在不摧毁船只的情况下，将船移到冻结的海面上方。"
+        }
+      },
+      "Season - Winter snow::Enable seasonal snow": {
+        "name": "启用季节积雪",
+        "desc": {
+          "src": "Enable seasonal snow buildup on supported pieces outside Deep North. Per-piece rules and creature/cape material ranges are configured in Seasonal snow.json.",
+          "zh": "在极北深境以外的受支持部件上启用季节积雪。各部件规则以及生物和披风的材质范围可在 Seasonal snow.json 中配置。"
+        }
+      },
+      "Season - Winter snow::Footsteps can clear snow completely": {
+        "name": "允许脚步完全踩除积雪",
+        "desc": {
+          "src": "Allow footsteps to reduce seasonal snow buildup to zero. When disabled, footsteps stop at the piece's configured minimum buildup, including the reduced range, and do not change snow already below that minimum. Heat and hoe clearing are not affected.",
+          "zh": "允许脚步将积雪踩至零。关闭后，脚步只能踩到该部件设定的最低积雪量（包括低积雪范围），已经低于该值的积雪不会改变。热源融雪及锄头清雪不受影响。"
+        }
+      },
+      "Season - Winter snow::Reduced snow buildup limits": {
+        "name": "低积雪量范围",
+        "desc": {
+          "src": "Alternative minimum and maximum seasonal snow buildup intended for flat pieces where a thick snow mesh looks unnatural.",
+          "zh": "设置另一组最小和最大积雪量，适用于积雪过厚会显得不自然的平面部件。"
+        }
+      },
+      "Season - Winter snow::Show snow diagnostics on hover": {
+        "name": "悬停显示积雪诊断",
+        "desc": {
+          "src": "Shows technical seasonal snow runtime information while hovering a building piece.",
+          "zh": "鼠标指向建造部件时，显示季节积雪运行状态的技术信息。"
+        }
+      },
+      "Season - Winter snow::Snow accumulation speed": {
+        "name": "积雪速度",
+        "desc": {
+          "src": "Multiplier for seasonal snow accumulation from weather. 1 is the default rate, 0 disables weather accumulation. The minimum is applied only when discovering an existing exposed piece.",
+          "zh": "天气造成的季节积雪速度倍率。1 为默认速度，0 关闭天气积雪。只有首次发现现有的露天部件时才会应用最低积雪量。"
+        }
+      },
+      "Season - Winter snow::Snow buildup limits": {
+        "name": "积雪量范围",
+        "desc": {
+          "src": "Discovery seed and maximum seasonal snow buildup for supported pieces outside Deep North. Values are clamped to 0..1 and the smaller value is used as the one-time seed. Construction and subsequent growth start from their current level.",
+          "zh": "设置极北深境以外受支持部件的首次发现积雪量与最大积雪量。取值限制在 0～1，较小值仅在首次发现时应用一次。新建部件和后续积雪从当前积雪量继续增长。"
+        }
+      },
+      "Season - Winter snow::Snow melt heat source check distance": {
+        "name": "热源融雪检测距离",
+        "desc": {
+          "src": "Maximum center-to-center distance in meters for active heat sources to melt seasonal snow. Values below 1 are treated as 1. A piece still counts as heated when its position is inside an active heat area.",
+          "zh": "有效热源与部件中心之间可发生季节融雪的最大距离，单位为米。小于 1 的值按 1 处理。部件进入有效供暖区域时也视为受热。"
+        }
+      },
+      "Season - Winter snow::Snow melt speed multiplier - all heat sources": {
+        "name": "融雪速度倍率 - 所有热源",
+        "desc": {
+          "src": "Global multiplier for seasonal snow melting from active heat sources. 1 uses the balanced default rate, 0 disables heat-based melting.",
+          "zh": "有效热源使季节积雪融化的全局倍率。1 为默认速度，0 停用热源融雪。"
+        }
+      },
+      "Season - Winter snow::Snow melt speed multiplier - covered pieces": {
+        "name": "融雪速度倍率 - 遮盖部件",
+        "desc": {
+          "src": "Melts existing snow under a newly added roof at 0.0018 buildup per active second times this value. Independent of fireplace and roof-piece multipliers. Zero stops covered melting but still blocks snowfall.",
+          "zh": "新建屋顶下的已有积雪每个有效秒减少 0.0018 × 此倍率。独立于壁炉和屋顶部件的倍率。设为 0 时不再融化遮盖下的积雪，但屋顶仍会挡雪。"
+        }
+      },
+      "Season - Winter snow::Snow melt speed multiplier - heat distance scaling": {
+        "name": "融雪速度倍率 - 热源距离衰减",
+        "desc": {
+          "src": "Near and far heat-melting multipliers. The first value applies at 1 meter or closer, the second at the configured maximum heat-source distance, with linear scaling between them.",
+          "zh": "设置近处和远处的热源融雪倍率。第一个值用于不超过 1 米的位置，第二个值用于设定的热源最远距离。两者之间线性变化。"
+        }
+      },
+      "Season - Winter snow::Snow melt speed multiplier - interactive objects": {
+        "name": "融雪速度倍率 - 交互物件",
+        "desc": {
+          "src": "Controls how quickly snow melts while an object is actively used, including crafting stations, chairs, beds and similar objects.",
+          "zh": "设置制作台、椅子、床及类似交互物件在使用期间的积雪融化速度。"
+        }
+      },
+      "Season - Winter snow::Snow melt speed multiplier - leaky pieces": {
+        "name": "融雪速度倍率 - 漏雨部件",
+        "desc": {
+          "src": "Additional heat-melting speed for pieces that let rain through, such as open floors and similar building parts.",
+          "zh": "设置雨水可穿过的楼板等建造部件的额外受热融雪速度。"
+        }
+      },
+      "Season - Winter snow::Snow melt speed multiplier - roof pieces": {
+        "name": "融雪速度倍率 - 屋顶部件",
+        "desc": {
+          "src": "Controls heat-based melting on roof pieces. 0 keeps snow on roofs even when a fire is nearby.",
+          "zh": "设置屋顶部件的受热融雪速度。设为 0 时，即使火源就在附近，屋顶也会保留积雪。"
+        }
+      },
+      "Season - Winter snow::Snow melt speed multiplier - self-heating pieces": {
+        "name": "融雪速度倍率 - 自发热部件",
+        "desc": {
+          "src": "Additional heat-melting speed for pieces that produce their own heat while active, such as kilns and smelters.",
+          "zh": "设置木炭窑和冶炼炉等运行时自身发热部件的额外融雪速度。"
+        }
+      },
+      "Season - Winter snow::Snow reduction per footstep": {
+        "name": "每次脚步减少的积雪量",
+        "desc": {
+          "src": "Seasonal snow buildup removed by each footstep on a building piece. Applies to players and creatures. This is an absolute amount, not a percentage of the remaining snow. Set to 0 to disable trampling.",
+          "zh": "玩家或生物每次踩上建造部件时移除的季节积雪量。这是固定量，与剩余积雪的百分比无关。设为 0 时停用踩雪。"
+        }
+      },
+      "Season::Change night length gradually": {
+        "name": "逐渐调整夜晚时长",
+        "desc": {
+          "src": "If enabled - night length from seasonal settings will peak at mid season and gradually change to the next season.\nIf disabled - it will be fixed value for any day of a season.",
+          "zh": "启用后，季节设定的夜晚时长在季节中期达到峰值，之后逐渐过渡到下一季节。关闭时，同一季节的夜晚时长固定。"
+        }
+      },
+      "Season::Change season only after sleep": {
+        "name": "睡眠后才切换季节",
+        "desc": {
+          "src": "Season can be changed regular way only after sleep",
+          "zh": "正常的季节切换只能在睡眠结束后发生。"
+        }
+      },
+      "Season::Crops to control growth": {
+        "name": "按季节调整生长的作物",
+        "desc": {
+          "src": "All consumable crops will be added automatically. Set only unconsumable crops here.Crops and pickables from the list will be controlled by growth multiplier in addition to consumable crops",
+          "zh": "可食用作物会自动纳入。此处只填不可食用的作物。列表中的作物及可采收植物也会应用生长倍率。"
+        }
+      },
+      "Season::Crops will be freezing for seconds until perish": {
+        "name": "成熟作物冻死前等待时间",
+        "desc": {
+          "src": "Freezing duration in seconds for vulnerable mature Pickables before the winter survival roll, if Pickables can perish in winter is enabled. Zero or negative values remove the delay, not perishing. Does not affect growing Plants or their TooCold status.",
+          "zh": "启用“成熟植物可在冬季冻死”时，易受冻的成熟可采收植物等待多久后进行过冬判定，单位为秒。设为 0 或负数时取消等待，冻死判定仍会发生。生长中的植物及其“太冷”状态不受影响。"
+        }
+      },
+      "Season::Crops will die after set day in winter": {
+        "name": "成熟作物开始受冻的冬季日期",
+        "desc": {
+          "src": "First day within winter when vulnerable mature Pickables can begin freezing, if Pickables can perish in winter is enabled. This is not the crop's age. A value greater than the winter length prevents this perishing path; zero does not disable it. Does not affect growing Plants.",
+          "zh": "启用“成熟植物可在冬季冻死”时，易受冻的成熟可采收植物最早从冬季第几天开始受冻。此值与作物生长天数无关。超过冬季时长可停用该冻死机制，0 不能停用。生长中的植物不受影响。"
+        }
+      },
+      "Season::Crops will have a chance to survive winter": {
+        "name": "成熟作物过冬概率",
+        "desc": {
+          "src": "Chance for a mature Pickable to retain its harvest when its winter freezing timer expires. Only used when Pickables can perish in winter is enabled. Does not protect growing Plants or change their TooCold status; use Crops will survive in winter for frost resistance.",
+          "zh": "启用“成熟植物可在冬季冻死”时，成熟可采收植物的受冻计时结束后保留可采收产物的概率。不保护生长中的植物，也不会改变其“太冷”状态。冰霜抗性由“可在冬季存活的作物”设置控制。"
+        }
+      },
+      "Season::Crops will survive if protected by fire": {
+        "name": "火源保护作物过冬",
+        "desc": {
+          "src": "Nearby active heat sources protect mature Pickables from winter perishing and growing Plants from Seasons' TooCold status. Does not resume winter growth or replace cultivation and other native growth requirements.",
+          "zh": "附近的有效热源可以保护成熟可采收植物不在冬季冻死，也能防止生长中的植物出现此 MOD 施加的“太冷”状态。不能恢复冬季生长，耕地等原版生长要求仍须满足。"
+        }
+      },
+      "Season::Crops will survive in winter": {
+        "name": "可在冬季存活的作物",
+        "desc": {
+          "src": "Frost-resistant prefab names. Listed Pickables do not perish in winter; growing Plant prefabs that produce a listed grown prefab are also protected from Seasons' TooCold status. This list does not resume winter growth or replace cultivation and other native growth requirements.",
+          "zh": "填写耐霜冻的预制体名称。列表中的可采收植物在冬季不会冻死，可生长为这些预制体的植物也不会被此 MOD 施加“太冷”。不能恢复冬季生长，耕地等原版生长要求仍须满足。"
+        }
+      },
+      "Season::Cultivated ground turns into regular Dirt in Winter": {
+        "name": "冬季耕地变回普通泥土",
+        "desc": {
+          "src": "Winter removes cultivation from eligible terrain once per year. This is independent of Pickable perishing and frost resistance: growing Plants that require cultivated soil can become NotCultivated. Disabling prevents future removal but does not restore already changed soil.",
+          "zh": "冬季每年会对符合条件的地形清除一次耕种效果。这与可采收植物冻死和冰霜抗性分别计算。需要耕地的生长中植物可能转为“未耕种”状态。关闭后不再改变耕地，已经改变的地面不会恢复。"
+        }
+      },
+      "Season::Disable Bloom in Winter": {
+        "name": "冬季关闭泛光",
+        "desc": {
+          "src": "Force disables Bloom graphics setting while in Winter and restores it in other seasons (it will not change Graphics setting, only disables posteffect).\nBloom in Winter is what makes you blind with that much of white.",
+          "zh": "冬季关闭泛光后处理效果，其他季节恢复。图形选项的设置值不变。可避免冬季大片白色景物过于刺眼。"
+        }
+      },
+      "Season::Disable torch warmth in dungeons in winter": {
+        "name": "冬季火把在地下城不供暖",
+        "desc": {
+          "src": "If enabled - torch will not provide heat in dungeons.",
+          "zh": "启用后，冬季的火把在地下城中不会提供热量。"
+        }
+      },
+      "Season::Enable seasonal items": {
+        "name": "启用季节性物品",
+        "desc": {
+          "src": "Enables seasonal (Halloween, Midsummer, Yule) items in the corresponding season",
+          "zh": "在相应季节启用万圣节、仲夏节和耶鲁节物品。"
+        }
+      },
+      "Season::Get freezing when swimming in cold water in winter": {
+        "name": "冬季在冷水中游泳会受冻",
+        "desc": {
+          "src": "Swimming in cold water during winter will get you freezing debuff",
+          "zh": "冬天在冷水中游泳会获得冻僵减益。"
+        }
+      },
+      "Season::Getting Wet in Mountains causes Cold": {
+        "name": "在凛冽雪山潮湿时感到寒冷",
+        "desc": {
+          "src": "If you get Wet status in Mountains in dungeon you will get Cold status in all seasons,\nunless you have frost resistance mead or you are near a fire or in shelter",
+          "zh": "在凛冽雪山的地下城中获得“潮湿”状态时，任何季节都会感到寒冷。抗霜蜜酒、附近火源或庇护所可避免此效果。"
+        }
+      },
+      "Season::Getting Wet in winter causes Cold": {
+        "name": "冬季潮湿时感到寒冷",
+        "desc": {
+          "src": "If you get Wet status during winter you will get Cold status,\nunless you have frost resistance mead or you are near a fire or in shelter",
+          "zh": "冬季获得“潮湿”状态时也会感到寒冷。抗霜蜜酒、附近火源或庇护所可避免此效果。"
+        }
+      },
+      "Season::Meat to control drop": {
+        "name": "按季节调整掉落的肉类",
+        "desc": {
+          "src": "Meat item names to control drop from characters",
+          "zh": "设置需要按季节调整生物掉落量的肉类物品名称。"
+        }
+      },
+      "Season::Mountains in Winter require 2 warm armor pieces": {
+        "name": "冬季凛冽雪山需要两件保暖护甲",
+        "desc": {
+          "src": "If enabled - you have to wear 2 armor pieces with frost resistance in Winter or get frost resistance mead.",
+          "zh": "启用后，冬季在凛冽雪山需要穿戴两件有冰霜抗性的护甲，或饮用抗霜蜜酒。"
+        }
+      },
+      "Season::Pickables can perish in winter": {
+        "name": "成熟植物可在冬季冻死",
+        "desc": {
+          "src": "Allow winter freezing and perishing of mature crops and other growth-controlled harvestable plants (Pickable). Disable to preserve their available harvests. Does not change seasonal growth or respawn rates, growing Plant health, or winter loss of cultivated ground. Does not restore harvests already lost.",
+          "zh": "允许成熟作物和其他受生长规则影响的可采收植物在冬季受冻并枯死。关闭后保留可采收的产物，不会改变季节生长或再生速率、生长中植物的健康状态，也不会阻止冬季耕地退化。已经失去的产物不会恢复。"
+        }
+      },
+      "Season::Prevent death from freezing": {
+        "name": "防止冻死",
+        "desc": {
+          "src": "Prevents death from freezing when not in mountains or deep north",
+          "zh": "在凛冽雪山和极北深境之外，防止角色因冻僵而死亡。"
+        }
+      },
+      "Season::Seasonal stats works only outdoors": {
+        "name": "季节属性效果仅在室外生效",
+        "desc": {
+          "src": "Make seasonal stats works only outdoors",
+          "zh": "让季节属性效果只在室外生效。"
+        }
+      },
+      "Season::Shield generator protects from Winter only": {
+        "name": "盾牌生成器仅防护冬季",
+        "desc": {
+          "src": "If enabled - objects inside shield generator dome will be protected from Winter only. If disabled - protection will work through all seasons.",
+          "zh": "启用时，盾牌生成器穹顶内的物体只在冬季受到保护。关闭时，任何季节均可获得保护。"
+        }
+      },
+      "Season::Shield generator protects from weather": {
+        "name": "盾牌生成器隔绝季节影响",
+        "desc": {
+          "src": "If enabled - objects inside shield generator dome will be protected from seasonal effects both positive and negative.",
+          "zh": "盾牌生成器穹顶内的物体不受季节效果影响，包括正面与负面效果。"
+        }
+      },
+      "Season::Wearing 2 warm armor pieces prevents Cold caused by Wet": {
+        "name": "两件保暖护甲抵消潮湿导致的寒冷",
+        "desc": {
+          "src": "If you get Wet status in Mountains or in Winter you will not get Cold status caused by\nGetting Wet in winter causes Cold or Getting Wet in Mountains causes Cold configs",
+          "zh": "在凛冽雪山或冬季获得“潮湿”状态时，穿戴两件保暖护甲可以抵消相应“潮湿时感到寒冷”设置所附加的寒冷状态。"
+        }
+      },
+      "Season::Wood to control drop": {
+        "name": "按季节调整掉落的木材",
+        "desc": {
+          "src": "Wood item names to control drop from trees",
+          "zh": "设置需要按季节调整树木掉落量的木材物品名称。"
+        }
+      },
+      "Seasons - Global keys::Day number": {
+        "name": "当前季节日的全局键",
+        "desc": {
+          "src": "Seasonal global key for current day number. You can set config value like \"SeasonDay {0}\" space separated and it will be treated as key value pair.",
+          "zh": "用来记录当前季节日的全局键。例：设置为以空格分隔的 SeasonDay {0} 时，会按键值对处理。"
+        }
+      },
+      "Seasons - Global keys::Enable setting seasonal Global Keys": {
+        "name": "启用季节全局键",
+        "desc": {
+          "src": "Enables setting seasonal global key",
+          "zh": "允许更新季节全局键。"
+        }
+      },
+      "Seasons - Global keys::Fall": {
+        "name": "秋季全局键",
+        "desc": {
+          "src": "Seasonal global key for autumn. You can set config value like \"Season Fall\" space separated and it will be treated as key value pair.",
+          "zh": "用于秋季的全局键。例：设置为以空格分隔的 Season Fall 时，会按键值对处理。"
+        }
+      },
+      "Seasons - Global keys::Spring": {
+        "name": "春季全局键",
+        "desc": {
+          "src": "Seasonal global key for spring. You can set config value like \"Season Spring\" space separated and it will be treated as key value pair.",
+          "zh": "用于春季的全局键。例：设置为以空格分隔的 Season Spring 时，会按键值对处理。"
+        }
+      },
+      "Seasons - Global keys::Summer": {
+        "name": "夏季全局键",
+        "desc": {
+          "src": "Seasonal global key for summer. You can set config value like \"Season Summer\" space separated and it will be treated as key value pair.",
+          "zh": "用于夏季的全局键。例：设置为以空格分隔的 Season Summer 时，会按键值对处理。"
+        }
+      },
+      "Seasons - Global keys::Winter": {
+        "name": "冬季全局键",
+        "desc": {
+          "src": "Seasonal global key for winter. You can set config value like \"Season Winter\" space separated and it will be treated as key value pair.",
+          "zh": "用于冬季的全局键。例：设置为以空格分隔的 Season Winter 时，会按键值对处理。"
+        }
+      },
+      "Test::Cache format": {
+        "name": "缓存格式",
+        "desc": {
+          "src": "Cache files format. Binary for fast loading of single non humanreadable file. JSON for humanreadable cache.json + textures subdirectory.",
+          "zh": "缓存文件的格式。Binary 使用单个不可直接阅读的文件，可快速加载。JSON 便于阅读，使用 cache.json 和贴图子目录。"
+        },
+        "value:Binary": "二进制",
+        "value:Json": "JSON",
+        "value:SaveBothLoadBinary": "两种格式都保存，仅加载二进制"
+      },
+      "Test::First day terrain factor": {
+        "name": "首日地形系数",
+        "desc": {
+          "src": "First day",
+          "zh": "季节第一天使用的地形系数。"
+        }
+      },
+      "Test::Fix position for frozen Karve": {
+        "name": "修正被冰冻的维京船位置",
+        "desc": {
+          "src": "Make Karve storage always available if frozen. If Karve is below certain level it will be pushed to the surface.",
+          "zh": "使维京船冻结时仍可使用货舱。船低于指定高度时会被抬至水面。"
+        }
+      },
+      "Test::Last day terrain factor": {
+        "name": "末日地形系数",
+        "desc": {
+          "src": "Last day",
+          "zh": "季节最后一天使用的地形系数。"
+        }
+      },
+      "Test::Log ice floes": {
+        "name": "记录浮冰日志",
+        "desc": {
+          "src": "Log ice-floe placement and removal.",
+          "zh": "记录浮冰的放置和移除。"
+        }
+      },
+      "Test::Log prefab caching time": {
+        "name": "记录预制体缓存用时",
+        "desc": {
+          "src": "Log elapsed time of prefabs caching process in descending order",
+          "zh": "记录预制体缓存过程的耗时，并按耗时从长到短排列。"
+        }
+      },
+      "Test::Log time": {
+        "name": "记录时间日志",
+        "desc": {
+          "src": "Log time info on state update",
+          "zh": "状态更新时记录时间信息。"
+        }
+      },
+      "Test::Plains Swamp border fix": {
+        "name": "修正平原与沼泽边界",
+        "desc": {
+          "src": "Fix clipping into ground on Plains - Swamp border",
+          "zh": "修复北境平原与泥泞沼泽交界处物件陷入地面的问题。"
+        }
+      },
+      "Test::Run texture caching without indicator": {
+        "name": "缓存贴图时隐藏进度",
+        "desc": {
+          "src": "It is significantly faster than running with loading indicator but lacks visual progress",
+          "zh": "隐藏加载指示可明显加快贴图缓存，界面上不再显示进度。"
+        }
+      }
+    }
+  }
+}

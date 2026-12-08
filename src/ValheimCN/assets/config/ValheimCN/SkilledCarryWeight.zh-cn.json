@@ -1,0 +1,741 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Searica.Valheim.SkilledCarryWeight",
+    "targetName": "SkilledCarryWeight",
+    "targetVersion": "1.6.1",
+    "displayName": "SkilledCarryWeight - 技能负重",
+    "md5": "163bcc59c16e766934085d7efc1d30f7",
+    "size": 17920
+  },
+  "objects": {
+    "config_section": {
+      "1 - Global": "1 - 全局",
+      "2 - Cart Mass": "2 - 板车重量",
+      "3 - None": "3 - 无",
+      "4 - Swords": "4 - 剑",
+      "5 - Knives": "5 - 匕首",
+      "6 - Clubs": "6 - 棍棒",
+      "7 - Polearms": "7 - 长柄武器",
+      "8 - Spears": "8 - 长矛",
+      "9 - Blocking": "9 - 格挡",
+      "10 - Axes": "10 - 斧",
+      "11 - Bows": "11 - 弓",
+      "12 - ElementalMagic": "12 - 元素魔法",
+      "13 - BloodMagic": "13 - 嗜血魔法",
+      "14 - Unarmed": "14 - 徒手",
+      "15 - Pickaxes": "15 - 镐",
+      "16 - WoodCutting": "16 - 伐木",
+      "17 - Crossbows": "17 - 弩",
+      "18 - Jump": "18 - 跳跃",
+      "19 - Sneak": "19 - 潜行",
+      "20 - Run": "20 - 奔跑",
+      "21 - Swim": "21 - 游泳",
+      "22 - Fishing": "22 - 钓鱼",
+      "23 - Cooking": "23 - 烹饪",
+      "24 - Farming": "24 - 耕种",
+      "25 - Crafting": "25 - 制作",
+      "26 - Dodge": "26 - 闪避",
+      "27 - Ride": "27 - 骑乘"
+    },
+    "config": {
+      "1 - Global::Verbosity": {
+        "name": "日志详细度",
+        "desc": {
+          "src": "Low will log basic information about the mod. Medium will log information that is useful for troubleshooting. High will log a lot of information, do not set it to this without good reason as it will slow down your game. [Not Synced with Server]",
+          "zh": "「低」只记录模组的基本信息；「中」记录排查问题有用的信息；「高」会记录大量信息，除非确有必要否则别开，会拖慢游戏。 [不与服务器同步]"
+        },
+        "value:Low": "低",
+        "value:Medium": "中",
+        "value:High": "高"
+      },
+      "1 - Global::BaseCarryWeight": {
+        "name": "基础负重",
+        "desc": {
+          "src": "Base maximum carry weight for the player. Vanilla value is 300. [Synced with Server]",
+          "zh": "玩家的基础最大负重。原版数值为 300。 [与服务器同步]"
+        }
+      },
+      "2 - Cart Mass::CarryWeightAffectsCart": {
+        "name": "负重影响板车",
+        "desc": {
+          "src": "Set to true/enabled to allow your max carry weight affect how easy carts are to pull by reducing the mass of carts you pull. [Synced with Server]",
+          "zh": "设为 true／启用后，你拉板车时最大负重越高，板车就越轻、越好拉。 [与服务器同步]"
+        }
+      },
+      "2 - Cart Mass::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Affects how much your maximum carry weight making pulling carts easier. Higher powers make your maximum carry weight reduce the mass of carts more. [Synced with Server]",
+          "zh": "决定最大负重让板车变轻的效果有多强。数值越大，同样的最大负重能把板车减得更多。 [与服务器同步]"
+        }
+      },
+      "2 - Cart Mass::MaxMassReduction": {
+        "name": "最大减重比例",
+        "desc": {
+          "src": "Maximum reduction in cart mass due to increased max carry weight. Limits effective cart mass to always be equal to or greater than Mass * (1 - MaxMassReduction) [Synced with Server]",
+          "zh": "最大负重能带来的板车减重上限。板车实际重量始终不低于 重量 × (1 - 该值)。 [与服务器同步]"
+        }
+      },
+      "2 - Cart Mass::MinCarryWeightForCartReduction": {
+        "name": "减重起始负重",
+        "desc": {
+          "src": "Minimum value your maximum carry weight must be before it starts making carts easier to pull. [Synced with Server]",
+          "zh": "最大负重达到这个值以后，才开始让板车更好拉。 [与服务器同步]"
+        }
+      },
+      "3 - None::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "3 - None::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "3 - None::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "4 - Swords::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "4 - Swords::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "4 - Swords::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "5 - Knives::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "5 - Knives::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "5 - Knives::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "6 - Clubs::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "6 - Clubs::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "6 - Clubs::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "7 - Polearms::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "7 - Polearms::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "7 - Polearms::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "8 - Spears::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "8 - Spears::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "8 - Spears::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "9 - Blocking::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "9 - Blocking::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "9 - Blocking::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "10 - Axes::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "10 - Axes::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "10 - Axes::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "11 - Bows::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "11 - Bows::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "11 - Bows::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "12 - ElementalMagic::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "12 - ElementalMagic::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "12 - ElementalMagic::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "13 - BloodMagic::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "13 - BloodMagic::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "13 - BloodMagic::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "14 - Unarmed::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "14 - Unarmed::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "14 - Unarmed::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "15 - Pickaxes::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "15 - Pickaxes::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "15 - Pickaxes::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "16 - WoodCutting::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "16 - WoodCutting::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "16 - WoodCutting::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "17 - Crossbows::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "17 - Crossbows::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "17 - Crossbows::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "18 - Jump::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "18 - Jump::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "18 - Jump::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "19 - Sneak::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "19 - Sneak::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "19 - Sneak::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "20 - Run::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "20 - Run::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "20 - Run::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "21 - Swim::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "21 - Swim::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "21 - Swim::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "22 - Fishing::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "22 - Fishing::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "22 - Fishing::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "23 - Cooking::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "23 - Cooking::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "23 - Cooking::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "24 - Farming::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "24 - Farming::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "24 - Farming::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "25 - Crafting::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "25 - Crafting::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "25 - Crafting::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "26 - Dodge::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "26 - Dodge::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "26 - Dodge::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      },
+      "27 - Ride::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set to true/enabled to allow this skill to increase your max carry weight. [Synced with Server]",
+          "zh": "设为 true／启用后，该技能可以提升你的最大负重。 [与服务器同步]"
+        }
+      },
+      "27 - Ride::Coefficient": {
+        "name": "每级加成",
+        "desc": {
+          "src": "Value to multiply the skill level by to determine how much extra carry weight it grants. [Synced with Server]",
+          "zh": "技能等级乘以这个数，就是它额外给你的负重。 [与服务器同步]"
+        }
+      },
+      "27 - Ride::Power": {
+        "name": "影响强度",
+        "desc": {
+          "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight. [Synced with Server]",
+          "zh": "决定技能等级的加成曲线：数值越高，高等级时的收益增长越快。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Cart Mass": {
+      "src": "Cart Mass",
+      "zh": "矿车质量",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Global": {
+      "src": "Global",
+      "zh": "全局",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Base maximum carry weight for the player. Vanilla value is 300.": {
+      "src": "Base maximum carry weight for the player. Vanilla value is 300.",
+      "zh": "玩家的基础最大负重。原版数值为 300。",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Set to true/enabled to allow your max carry weight affect how easy carts are to pull by reducing the mass of carts you pull.": {
+      "src": "Set to true/enabled to allow your max carry weight affect how easy carts are to pull by reducing the mass of carts you pull.",
+      "zh": "设为 true/启用后，负重上限会降低你拉动的矿车质量，使矿车更容易拉动。",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Power": {
+      "src": "Power",
+      "zh": "幂次",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Affects how much your maximum carry weight making pulling carts easier. Higher powers make your maximum carry weight reduce the mass of carts more.": {
+      "src": "Affects how much your maximum carry weight making pulling carts easier. Higher powers make your maximum carry weight reduce the mass of carts more.",
+      "zh": "负重上限对拉动矿车难易程度的影响方式。幂次越高，负重上限对矿车的减重效果越强。",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum reduction in cart mass due to increased max carry weight. Limits effective cart mass to always be equal to or greater than Mass * (1 - MaxMassReduction)": {
+      "src": "Maximum reduction in cart mass due to increased max carry weight. Limits effective cart mass to always be equal to or greater than Mass * (1 - MaxMassReduction)",
+      "zh": "负重上限带来的矿车质量减免上限，确保有效车重始终不低于 Mass * (1 - MaxMassReduction)",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Minimum value your maximum carry weight must be before it starts making carts easier to pull.": {
+      "src": "Minimum value your maximum carry weight must be before it starts making carts easier to pull.",
+      "zh": "负重上限达到该值后，矿车才开始变得容易拉动。",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Set to true/enabled to allow this skill to increase your max carry weight.": {
+      "src": "Set to true/enabled to allow this skill to increase your max carry weight.",
+      "zh": "设为 true/启用，允许该技能提高你的负重上限。",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Value to multiply the skill level by to determine how much extra carry weight it grants.": {
+      "src": "Value to multiply the skill level by to determine how much extra carry weight it grants.",
+      "zh": "技能等级乘以该倍数，即为可获得的额外负重。",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight.": {
+      "src": "Power the skill level is raised to before multiplying by Coefficient to determine extra carry weight.",
+      "zh": "技能等级先取该幂次，再乘以倍数，得出额外负重。",
+      "homes": [
+        "method:SkilledCarryWeight.SkilledCarryWeight.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:SkilledCarryWeight.Patches.PlayerPatch.AdjustBaseCarryWeight"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Exception thrown at event {0} in {1}.{2}:\n{3}",
+      "replacement": "在事件 {0} 处（{1}.{2}）抛出异常：\n{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SkilledCarryWeight.Extensions.EventExtensions.SafeInvoke"
+      ]
+    },
+    {
+      "template": "{0}\n[<color=yellow>{1}</color>] Quick Attach/Detach",
+      "replacement": "{0}\n[<color=yellow>{1}</color>] 快速装上/取下",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:VagonPatch.GetHoverTextPostfix"
+      ]
+    }
+  ],
+  "tokens": {}
+}

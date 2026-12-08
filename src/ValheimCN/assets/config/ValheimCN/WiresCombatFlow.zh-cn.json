@@ -1,0 +1,297 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "wire.valheim.combatflow",
+    "targetName": "WiresCombatFlow",
+    "targetVersion": "2.1.0",
+    "displayName": "Wire's Combat Flow - 战斗手感",
+    "md5": "e9727d16559cc6822c5bad8923c113ca",
+    "size": 24576
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Recovery Cancelling": "收招取消",
+      "Flow": "连击流",
+      "Vertical Melee Aim": "垂直近战瞄准"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable responsive defensive recovery cancels.",
+          "zh": "启用更跟手的防御性后摇取消。"
+        }
+      },
+      "Recovery Cancelling::Delay After Hit": {
+        "name": "命中后延迟",
+        "desc": {
+          "src": "Follow-through time after the attack's actual hit/projectile trigger before recovery may be cancelled.",
+          "zh": "攻击实际命中/发射投射物后，需要等待的随挥时间，之后才能取消收招。"
+        }
+      },
+      "Recovery Cancelling::Block Cancel Extra Stamina": {
+        "name": "格挡取消额外耐力",
+        "desc": {
+          "src": "Extra stamina charged when cancelling attack recovery into block.",
+          "zh": "将攻击收招取消为格挡时额外消耗的耐力。"
+        }
+      },
+      "Recovery Cancelling::Dodge Cancel Extra Stamina": {
+        "name": "闪避取消额外耐力",
+        "desc": {
+          "src": "Extra stamina charged when cancelling attack recovery into dodge. The normal dodge stamina cost is still paid too.",
+          "zh": "将攻击收招取消为闪避时额外消耗的耐力。正常的闪避耐力消耗仍需支付。"
+        }
+      },
+      "Recovery Cancelling::Jump Cancel Extra Stamina": {
+        "name": "跳跃取消额外耐力",
+        "desc": {
+          "src": "Extra stamina charged for jumping out of committed attack recovery, in addition to the normal jump stamina.",
+          "zh": "在攻击收招中跳出时额外消耗的耐力，正常跳跃耐力消耗照常收取。"
+        }
+      },
+      "Recovery Cancelling::Secondary Attack Extra Stamina": {
+        "name": "副手攻击额外耐力",
+        "desc": {
+          "src": "Additional cancel surcharge after a secondary/special attack.",
+          "zh": "备用攻击/特殊攻击后取消时的额外附加费用。"
+        }
+      },
+      "Recovery Cancelling::Sprint Cancel Extra Stamina": {
+        "name": "冲刺取消额外耐力",
+        "desc": {
+          "src": "Extra stamina for sprinting out of recovery.",
+          "zh": "从收招状态冲刺时额外消耗的耐力。"
+        }
+      },
+      "Flow::Input Buffer Seconds": {
+        "name": "输入缓冲秒数",
+        "desc": {
+          "src": "Brief grace period for early jump/sprint inputs.",
+          "zh": "提前输入跳跃/冲刺的短暂宽限时间。"
+        }
+      },
+      "Flow::Extra Combo Grace Seconds": {
+        "name": "额外连击宽容秒数",
+        "desc": {
+          "src": "Extra time for continuing the same melee combo after the previous attack ends.",
+          "zh": "上一击结束后继续同一套近战连击的额外时间。"
+        }
+      },
+      "Flow::Movement Recovery Seconds": {
+        "name": "移动恢复秒数",
+        "desc": {
+          "src": "Duration of gradual post-hit movement and turning easing.",
+          "zh": "命中后移动与转向渐缓的持续时间。"
+        }
+      },
+      "Flow::Cancel Animation Blend Seconds": {
+        "name": "取消动作混合秒数",
+        "desc": {
+          "src": "Smooth transition duration when leaving a cancelled attack.",
+          "zh": "脱离已取消攻击时的平滑过渡时长。"
+        }
+      },
+      "Vertical Melee Aim::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Automatically correct only the invisible vertical hit direction toward an enemy in the existing melee attack arc.",
+          "zh": "在已有的近战攻击弧内，自动把不可见的垂直命中方向校正到敌人身上。"
+        }
+      },
+      "Vertical Melee Aim::Maximum Correction Angle": {
+        "name": "最大自动修正角度",
+        "desc": {
+          "src": "Maximum absolute up/down hit angle in degrees. No extra reach or wider horizontal attack arc.",
+          "zh": "上下攻击判定的最大绝对角度（度）。不会增加攻击距离或扩大水平攻击弧。"
+        }
+      },
+      "Vertical Melee Aim::Search Cone Half Angle": {
+        "name": "搜索锥半角",
+        "desc": {
+          "src": "Maximum sideways angle for identifying a target. It never exceeds the weapon's normal horizontal attack arc.",
+          "zh": "识别目标的最大侧向角度。绝不会超出武器正常的水平攻击弧。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Vertical Melee Aim": {
+      "src": "Vertical Melee Aim",
+      "zh": "近战垂直瞄准",
+      "seg": "names"
+    },
+    "Maximum Correction Angle": {
+      "src": "Maximum Correction Angle",
+      "zh": "最大校正角度",
+      "seg": "names"
+    },
+    "Wire's Combat Flow": {
+      "src": "Wire's Combat Flow",
+      "zh": "Wire 的战斗流程",
+      "seg": "names"
+    },
+    "Recovery Cancelling": {
+      "src": "Recovery Cancelling",
+      "zh": "后摇取消",
+      "seg": "names"
+    },
+    "Movement Recovery Seconds": {
+      "src": "Movement Recovery Seconds",
+      "zh": "移动恢复秒数",
+      "seg": "names"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Automatically correct only the invisible vertical hit direction toward an enemy in the existing melee attack arc.": {
+      "src": "Automatically correct only the invisible vertical hit direction toward an enemy in the existing melee attack arc.",
+      "zh": "在已有的近战攻击弧内，自动把不可见的垂直命中方向校正到敌人身上。",
+      "seg": "tips"
+    },
+    "Search Cone Half Angle": {
+      "src": "Search Cone Half Angle",
+      "zh": "搜索锥半角",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Enable responsive defensive recovery cancels.": {
+      "src": "Enable responsive defensive recovery cancels.",
+      "zh": "启用更跟手的防御性后摇取消。",
+      "seg": "tips"
+    },
+    "Delay After Hit": {
+      "src": "Delay After Hit",
+      "zh": "命中后延迟",
+      "seg": "tips"
+    },
+    "Block Cancel Extra Stamina": {
+      "src": "Block Cancel Extra Stamina",
+      "zh": "格挡取消额外耐力",
+      "seg": "tips"
+    },
+    "Dodge Cancel Extra Stamina": {
+      "src": "Dodge Cancel Extra Stamina",
+      "zh": "翻滚取消额外耐力",
+      "seg": "tips"
+    },
+    "Jump Cancel Extra Stamina": {
+      "src": "Jump Cancel Extra Stamina",
+      "zh": "跳跃取消额外耐力",
+      "seg": "tips"
+    },
+    "Secondary Attack Extra Stamina": {
+      "src": "Secondary Attack Extra Stamina",
+      "zh": "副手攻击额外耐力",
+      "seg": "tips"
+    },
+    "Sprint Cancel Extra Stamina": {
+      "src": "Sprint Cancel Extra Stamina",
+      "zh": "疾跑取消额外耐力",
+      "seg": "tips"
+    },
+    "Input Buffer Seconds": {
+      "src": "Input Buffer Seconds",
+      "zh": "输入缓冲秒数",
+      "seg": "tips"
+    },
+    "Extra Combo Grace Seconds": {
+      "src": "Extra Combo Grace Seconds",
+      "zh": "连击宽限额外秒数",
+      "seg": "tips"
+    },
+    "Cancel Animation Blend Seconds": {
+      "src": "Cancel Animation Blend Seconds",
+      "zh": "取消动画过渡秒数",
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "seg": "tips"
+    },
+    "Maximum absolute up/down hit angle in degrees. No extra reach or wider horizontal attack arc.": {
+      "src": "Maximum absolute up/down hit angle in degrees. No extra reach or wider horizontal attack arc.",
+      "zh": "上下攻击判定的最大绝对角度（度）。不会增加攻击距离或扩大水平攻击弧。",
+      "from": "legacy"
+    },
+    "Maximum sideways angle for identifying a target. It never exceeds the weapon's normal horizontal attack arc.": {
+      "src": "Maximum sideways angle for identifying a target. It never exceeds the weapon's normal horizontal attack arc.",
+      "zh": "识别目标的最大侧向角度。绝不会超出武器正常的水平攻击弧。",
+      "from": "legacy"
+    },
+    "Follow-through time after the attack's actual hit/projectile trigger before recovery may be cancelled.": {
+      "src": "Follow-through time after the attack's actual hit/projectile trigger before recovery may be cancelled.",
+      "zh": "攻击实际命中/发射投射物后，需要等待的随挥时间，之后才能取消收招。",
+      "from": "legacy"
+    },
+    "Extra stamina charged when cancelling attack recovery into block.": {
+      "src": "Extra stamina charged when cancelling attack recovery into block.",
+      "zh": "将攻击收招取消为格挡时额外消耗的耐力。",
+      "from": "legacy"
+    },
+    "Extra stamina charged when cancelling attack recovery into dodge. The normal dodge stamina cost is still paid too.": {
+      "src": "Extra stamina charged when cancelling attack recovery into dodge. The normal dodge stamina cost is still paid too.",
+      "zh": "将攻击收招取消为闪避时额外消耗的耐力。正常的闪避耐力消耗仍需支付。",
+      "from": "legacy"
+    },
+    "Extra stamina charged for jumping out of committed attack recovery, in addition to the normal jump stamina.": {
+      "src": "Extra stamina charged for jumping out of committed attack recovery, in addition to the normal jump stamina.",
+      "zh": "在攻击收招中跳出时额外消耗的耐力，正常跳跃耐力消耗照常收取。",
+      "from": "legacy"
+    },
+    "Additional cancel surcharge after a secondary/special attack.": {
+      "src": "Additional cancel surcharge after a secondary/special attack.",
+      "zh": "备用攻击/特殊攻击后取消时的额外附加费用。",
+      "from": "legacy"
+    },
+    "Extra stamina for sprinting out of recovery.": {
+      "src": "Extra stamina for sprinting out of recovery.",
+      "zh": "从收招状态冲刺时额外消耗的耐力。",
+      "from": "legacy"
+    },
+    "Brief grace period for early jump/sprint inputs.": {
+      "src": "Brief grace period for early jump/sprint inputs.",
+      "zh": "提前输入跳跃/冲刺的短暂宽限时间。",
+      "from": "legacy"
+    },
+    "Extra time for continuing the same melee combo after the previous attack ends.": {
+      "src": "Extra time for continuing the same melee combo after the previous attack ends.",
+      "zh": "上一击结束后继续同一套近战连击的额外时间。",
+      "from": "legacy"
+    },
+    "Duration of gradual post-hit movement and turning easing.": {
+      "src": "Duration of gradual post-hit movement and turning easing.",
+      "zh": "命中后移动与转向渐缓的持续时间。",
+      "from": "legacy"
+    },
+    "Smooth transition duration when leaving a cancelled attack.": {
+      "src": "Smooth transition duration when leaving a cancelled attack.",
+      "zh": "脱离已取消攻击时的平滑过渡时长。",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    }
+  }
+}

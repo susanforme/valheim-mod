@@ -1,0 +1,460 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "blacks7ar.VikingsDoSwim",
+    "targetName": "VikingsDoSwim",
+    "targetVersion": "1.4.2",
+    "displayName": "VikingsDoSwim - 维京人游泳",
+    "md5": "d9485f8a1cf8fff6d16f6601371182bf",
+    "size": 469504
+  },
+  "objects": {
+    "config_section": {
+      "1- ServerSync": "1- 服务器同步",
+      "2- General": "2 - 通用",
+      "3- Skill Exp": "3- 技能经验",
+      "4- Underwater Effects": "4- 水下效果",
+      "Atlantean Crown": "亚特兰蒂斯王冠"
+    },
+    "config": {
+      "1- ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If On, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "若开启，配置将被锁定，仅服务器管理员可更改。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- General::Max Swim Speed": {
+        "name": "最大游泳速度",
+        "desc": {
+          "src": "Max swim speed at skill level 100. [Synced with Server]",
+          "zh": "技能 100 级时的最大游泳速度。 [与服务器同步]"
+        }
+      },
+      "2- General::Sprint Hotkey": {
+        "name": "冲刺快捷键",
+        "desc": {
+          "src": "Hotkey to swim faster.",
+          "zh": "加速游泳的快捷键。"
+        }
+      },
+      "3- Skill Exp::Enable Exp Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Enable/Disables exp multiplier. [Synced with Server]",
+          "zh": "启用或禁用经验倍率。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "3- Skill Exp::Exp Gain Factor": {
+        "name": "经验获取倍率",
+        "desc": {
+          "src": "Swim skill exp gain factor. [Synced with Server]",
+          "zh": "游泳技能经验获取倍率。 [与服务器同步]"
+        }
+      },
+      "3- Skill Exp::Display Exp Gained": {
+        "name": "经验提示",
+        "desc": {
+          "src": "Enable/Disables exp gained notifications. [Synced with Server]",
+          "zh": "开启或关闭经验获取提示。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- General::Dive Hotkey": {
+        "name": "下潜快捷键",
+        "desc": {
+          "src": "Hotkey to dive underwater.",
+          "zh": "下潜到水下的快捷键。"
+        }
+      },
+      "2- General::Ascend Hotkey": {
+        "name": "上浮快捷键",
+        "desc": {
+          "src": "Hotkey to ascend to the surface.",
+          "zh": "上浮到水面的快捷键。"
+        }
+      },
+      "4- Underwater Effects::Color Brightness Factor": {
+        "name": "色彩亮度倍率",
+        "desc": {
+          "src": "Brightness factor, higher value, darker surroundings.\nRecommended: -0.0392 [Synced with Server]",
+          "zh": "亮度倍率，数值越高周围越暗。\n推荐值：-0.0392 [与服务器同步]"
+        }
+      },
+      "4- Underwater Effects::Maximum Fog Density": {
+        "name": "最大雾密度",
+        "desc": {
+          "src": "Max fog density, higher value, thicker fog. [Synced with Server]",
+          "zh": "最大雾密度，数值越高雾越浓。 [与服务器同步]"
+        }
+      },
+      "4- Underwater Effects::Minimum Fog Density": {
+        "name": "最小雾密度",
+        "desc": {
+          "src": "Minimum fog density, higher value, thicker fog.\nSet to 0 to disable fog Effect [Synced with Server]",
+          "zh": "最小雾密度，数值越高雾越浓。\n设为 0 可关闭雾效 [与服务器同步]"
+        }
+      },
+      "2- General::Swim Stamina Drain Min Skill": {
+        "name": "游泳耐力消耗（最低技能）",
+        "desc": {
+          "src": "Stamina drain at minimum skill level. [Synced with Server]",
+          "zh": "技能等级最低时的耐力消耗。 [与服务器同步]"
+        }
+      },
+      "2- General::Swim Stamina Drain Max Skill": {
+        "name": "游泳耐力消耗（最高技能）",
+        "desc": {
+          "src": "Stamina drain at max skill level. [Synced with Server]",
+          "zh": "技能等级最高时的耐力消耗。 [与服务器同步]"
+        }
+      },
+      "Atlantean Crown::Recipe": {
+        "name": "配方",
+        "desc": {
+          "src": "Enable/Disables recipe. (Needs logout) [Synced with Server]",
+          "zh": "开启或关闭配方。（需退出游戏重进） [与服务器同步]"
+        }
+      },
+      "Atlantean Crown::Required Material 1": {
+        "name": "所需材料 1",
+        "desc": {
+          "src": "Item name : amount (Needs logout) [Synced with Server]",
+          "zh": "物品名 : 数量（需退出游戏重进） [与服务器同步]"
+        },
+        "value": {
+          "src": "Ruby:1",
+          "zh": ""
+        }
+      },
+      "Atlantean Crown::Required Material 2": {
+        "name": "所需材料 2",
+        "desc": {
+          "src": "Item name : amount (Needs logout) [Synced with Server]",
+          "zh": "物品名 : 数量（需退出游戏重进） [与服务器同步]"
+        },
+        "value": {
+          "src": "Silver:10",
+          "zh": ""
+        }
+      },
+      "Atlantean Crown::Required Material 3": {
+        "name": "所需材料 3",
+        "desc": {
+          "src": "Item name : amount (Needs logout) [Synced with Server]",
+          "zh": "物品名 : 数量（需退出游戏重进） [与服务器同步]"
+        },
+        "value": {
+          "src": "Iron:10",
+          "zh": ""
+        }
+      },
+      "Atlantean Crown::Required Material 4": {
+        "name": "所需材料 4",
+        "desc": {
+          "src": "Item name : amount (Needs logout) [Synced with Server]",
+          "zh": "物品名 : 数量（需退出游戏重进） [与服务器同步]"
+        },
+        "value": {
+          "src": "Bronze:10",
+          "zh": ""
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Max Swim Speed": {
+      "src": "Max Swim Speed",
+      "zh": "最大游泳速度",
+      "seg": "names"
+    },
+    "Maximum Fog Density": {
+      "src": "Maximum Fog Density",
+      "zh": "最大雾密度",
+      "seg": "names"
+    },
+    "Minimum Fog Density": {
+      "src": "Minimum Fog Density",
+      "zh": "最小雾密度",
+      "seg": "names"
+    },
+    "Atlantean Crown": {
+      "src": "Atlantean Crown",
+      "zh": "亚特兰蒂斯王冠",
+      "seg": "names"
+    },
+    "Oxygen Bubble": {
+      "src": "Oxygen Bubble",
+      "zh": "氧气泡",
+      "seg": "names"
+    },
+    "1- ServerSync": {
+      "src": "1- ServerSync",
+      "zh": "1- 服务器同步",
+      "seg": "tips"
+    },
+    "2- General": {
+      "src": "2- General",
+      "zh": "2- 通用",
+      "seg": "tips"
+    },
+    "Sprint Hotkey": {
+      "src": "Sprint Hotkey",
+      "zh": "冲刺快捷键",
+      "seg": "tips"
+    },
+    "Hotkey to swim faster.": {
+      "src": "Hotkey to swim faster.",
+      "zh": "加速游泳的快捷键。",
+      "seg": "tips"
+    },
+    "3- Skill Exp": {
+      "src": "3- Skill Exp",
+      "zh": "3- 技能经验",
+      "seg": "tips"
+    },
+    "Enable Exp Multiplier": {
+      "src": "Enable Exp Multiplier",
+      "zh": "经验倍率",
+      "seg": "tips"
+    },
+    "Exp Gain Factor": {
+      "src": "Exp Gain Factor",
+      "zh": "经验获取倍数",
+      "seg": "tips"
+    },
+    "Display Exp Gained": {
+      "src": "Display Exp Gained",
+      "zh": "经验提示",
+      "seg": "tips"
+    },
+    "Dive Hotkey": {
+      "src": "Dive Hotkey",
+      "zh": "下潜快捷键",
+      "seg": "tips"
+    },
+    "Hotkey to dive underwater.": {
+      "src": "Hotkey to dive underwater.",
+      "zh": "下潜到水下的快捷键。",
+      "seg": "tips"
+    },
+    "Ascend Hotkey": {
+      "src": "Ascend Hotkey",
+      "zh": "上浮快捷键",
+      "seg": "tips"
+    },
+    "Hotkey to ascend to the surface.": {
+      "src": "Hotkey to ascend to the surface.",
+      "zh": "上浮到水面的快捷键。",
+      "seg": "tips"
+    },
+    "4- Underwater Effects": {
+      "src": "4- Underwater Effects",
+      "zh": "4- 水下效果",
+      "seg": "tips"
+    },
+    "Color Brightness Factor": {
+      "src": "Color Brightness Factor",
+      "zh": "色彩亮度倍数",
+      "seg": "tips"
+    },
+    "Minimum fog density, higher value, thicker fog.\nSet to 0 to disable fog Effect": {
+      "src": "Minimum fog density, higher value, thicker fog.\nSet to 0 to disable fog Effect",
+      "zh": "最小雾密度，数值越高雾越浓。\n设为 0 可关闭雾效",
+      "seg": "tips"
+    },
+    "Swim Stamina Drain Min Skill": {
+      "src": "Swim Stamina Drain Min Skill",
+      "zh": "游泳耐力消耗（最低技能）",
+      "seg": "tips"
+    },
+    "Swim Stamina Drain Max Skill": {
+      "src": "Swim Stamina Drain Max Skill",
+      "zh": "游泳耐力消耗（最高技能）",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "Required Material 1": {
+      "src": "Required Material 1",
+      "zh": "所需材料 1",
+      "seg": "tips"
+    },
+    "Required Material 2": {
+      "src": "Required Material 2",
+      "zh": "所需材料 2",
+      "seg": "tips"
+    },
+    "Required Material 3": {
+      "src": "Required Material 3",
+      "zh": "所需材料 3",
+      "seg": "tips"
+    },
+    "Required Material 4": {
+      "src": "Required Material 4",
+      "zh": "所需材料 4",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "A mysterious crown said to hold the power of the ocean.": {
+      "src": "A mysterious crown said to hold the power of the ocean.",
+      "zh": "一顶神秘的冠冕，据说蕴含着海洋的力量。",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "If On, the configuration is locked and can be changed by server admins only.": {
+      "src": "If On, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后，配置将锁定，仅服务器管理员可以修改。",
+      "from": "legacy"
+    },
+    "Max swim speed at skill level 100.": {
+      "src": "Max swim speed at skill level 100.",
+      "zh": "游泳技能 100 级时的最大游泳速度。",
+      "from": "legacy"
+    },
+    "Enable/Disables exp multiplier.": {
+      "src": "Enable/Disables exp multiplier.",
+      "zh": "启用/禁用经验倍率。",
+      "from": "legacy"
+    },
+    "Swim skill exp gain factor.": {
+      "src": "Swim skill exp gain factor.",
+      "zh": "游泳技能的经验获取系数。",
+      "from": "legacy"
+    },
+    "Enable/Disables exp gained notifications.": {
+      "src": "Enable/Disables exp gained notifications.",
+      "zh": "启用/禁用经验获取通知。",
+      "from": "legacy"
+    },
+    "Brightness factor, higher value, darker surroundings.\nRecommended: -0.0392": {
+      "src": "Brightness factor, higher value, darker surroundings.\nRecommended: -0.0392",
+      "zh": "亮度系数，数值越高，周围越暗。\n推荐值：-0.0392",
+      "from": "legacy"
+    },
+    "Max fog density, higher value, thicker fog.": {
+      "src": "Max fog density, higher value, thicker fog.",
+      "zh": "最大雾气浓度，数值越高，雾越浓。",
+      "from": "legacy"
+    },
+    "Stamina drain at minimum skill level.": {
+      "src": "Stamina drain at minimum skill level.",
+      "zh": "最低技能等级时的耐力消耗。",
+      "from": "legacy"
+    },
+    "Stamina drain at max skill level.": {
+      "src": "Stamina drain at max skill level.",
+      "zh": "最高技能等级时的耐力消耗。",
+      "from": "legacy"
+    },
+    "Enable/Disables recipe. (Needs logout)": {
+      "src": "Enable/Disables recipe. (Needs logout)",
+      "zh": "启用/禁用配方。（需重新登录生效）",
+      "from": "legacy"
+    },
+    "Item name : amount (Needs logout)": {
+      "src": "Item name : amount (Needs logout)",
+      "zh": "物品名称 : 数量（需重新登录生效）",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Level {0} {1} [{2} / {3}] ({4}%)",
+      "replacement": "等级 {0} {1} [{2} / {3}]（{4}%）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:VikingsDoSwim.Patches.SkillsPatch/RaiseSkillPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "smx_capacity": {
+      "src": "capacity",
+      "zh": "容量"
+    },
+    "vnpc_stat_block": {
+      "src": "Block",
+      "zh": "格挡"
+    },
+    "vds_atlantian_crown": {
+      "src": "Atlantean Crown",
+      "zh": "亚特兰蒂斯王冠"
+    },
+    "vds_atlantian_crown_description": {
+      "src": "A mysterious crown said to hold the power of the ocean.",
+      "zh": "一顶神秘的冠冕，据说蕴含着海洋的力量。"
+    }
+  }
+}

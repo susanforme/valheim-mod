@@ -1,0 +1,3480 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.preyvik.conveyorbelts",
+    "targetName": "ConveyorBelts",
+    "targetVersion": "0.7.0",
+    "displayName": "Conveyor Belts - 传送带",
+    "md5": "3cc49e642287761ae97a3f523420bd6c",
+    "size": 416768
+  },
+  "objects": {
+    "config_section": {
+      "Building": "建造",
+      "Chest portal": "宝箱传送门",
+      "Pickup": "拾取",
+      "Belts": "传送带",
+      "Power costs": "动力消耗",
+      "Power": "电力",
+      "Upgrader": "升级器",
+      "Look": "外观",
+      "Recipes": "配方"
+    },
+    "config": {
+      "Building::SnapToLinks": {
+        "name": "吸附到连接件",
+        "desc": {
+          "src": "Chests and machines snap onto a link's roof and beside its sides, and a link snaps to a built chest or machine. Off: they place freely next to links too. They never snap to anything else.",
+          "zh": "宝箱与机器会吸附到枢纽的顶部与两侧，枢纽也会吸附到已建好的宝箱或机器上。关闭后，它们紧挨着枢纽摆放时不再吸附。它们不会吸附到其他任何东西上。"
+        }
+      },
+      "Building::SnapToKitchenLinks": {
+        "name": "吸附到厨房连接件",
+        "desc": {
+          "src": "A cooking station, iron cooking station, oven, fermenter, cauldron, mead ketill or food preparation table, and the fire under it, snap into place beside a kitchen link and turn to its chef. Off: they place freely there too.",
+          "zh": "烹饪台、铁制烹饪台、烤箱、发酵桶、铸铁锅、蜜酒壶或备餐桌，以及它们下方的火源，会吸附到厨房枢纽旁边并转向主厨。关闭后，它们紧挨着那里摆放时也不再吸附。"
+        }
+      },
+      "Chest portal::ChestPortalMaxRange": {
+        "name": "宝箱传送门最大范围",
+        "desc": {
+          "src": "The longest range a chest portal's slider goes to, in metres. A new portal starts at it. Two portals share items only while each is within the other's range. A partner portal that is not loaded is skipped, and items move again once it loads. Past 64 m a partner may not be loaded at the lowest \"Simulation distance\" setting.",
+          "zh": "宝箱传送门的滑块能达到的最大范围，单位为米。新建的传送门从这里开始。两个传送门只在各自都处于对方范围内时才共享物品。没加载的伙伴传送门会被跳过，等它加载后物品会重新流动。在最低的「模拟距离」设置下，超过 64 米的伙伴可能不会被加载。"
+        }
+      },
+      "Pickup::AutoPickupFromBelts": {
+        "name": "自动拾取传送带物品",
+        "desc": {
+          "src": "Off: your auto-pickup leaves items alone that ride on a belt, ramp, corner, item filter, grinder or link. E still picks them up. On: it takes them, as in vanilla. Only your own game reads this.",
+          "zh": "关：自动拾取不碰传送带、斜坡、转角、物品过滤器、研磨器或连接件上的物品，按 E 仍能拾取。开：会把它们收走，和原版一样。只影响你自己的游戏。"
+        }
+      },
+      "Belts::MergeItems": {
+        "name": "合并物品",
+        "desc": {
+          "src": "On: a merger holds the item under it while items of the same kind behind it ride up and stack into it, so fewer items ride and the game runs faster. Off: mergers hold nothing, and every item rides on its own.",
+          "zh": "开启：合并器会扣住其下方的物品，让后方同类物品追上来叠成一摞，随带物品更少、游戏更流畅。关闭：合并器不扣留任何物品，每个物品单独随带前行。"
+        }
+      },
+      "Power costs::BeltCost": {
+        "name": "传送带",
+        "desc": {
+          "src": "Power one 2 m of straight belt (a 1 m belt takes half, a 4 m belt twice this) takes.",
+          "zh": "一段 2 米直传送带消耗的动力（1 米传送带为其一半，4 米传送带为其两倍）。"
+        }
+      },
+      "Power costs::RampCost": {
+        "name": "坡道",
+        "desc": {
+          "src": "Power one ramp takes.",
+          "zh": "一段坡道消耗的动力。"
+        }
+      },
+      "Power costs::CornerCost": {
+        "name": "拐角",
+        "desc": {
+          "src": "Power one corner takes.",
+          "zh": "一个拐角消耗的动力。"
+        }
+      },
+      "Power costs::DropFloorCost": {
+        "name": "坠落地板",
+        "desc": {
+          "src": "Power one drop floor (all the drop floor tiles that touch each other count once) takes.",
+          "zh": "一整块坠落地板消耗的动力（互相接触的坠落地板算作一块）。"
+        }
+      },
+      "Power costs::ItemFilterCost": {
+        "name": "物品过滤器",
+        "desc": {
+          "src": "Power one item filter takes.",
+          "zh": "一个物品过滤器消耗的动力。"
+        }
+      },
+      "Power costs::GrinderCost": {
+        "name": "粉碎机",
+        "desc": {
+          "src": "Power one grinder takes.",
+          "zh": "一台粉碎机消耗的动力。"
+        }
+      },
+      "Power costs::PowerMillCost": {
+        "name": "动力风车",
+        "desc": {
+          "src": "Power one power mill takes.",
+          "zh": "一台动力风车消耗的动力。"
+        }
+      },
+      "Power costs::LinkCost": {
+        "name": "枢纽",
+        "desc": {
+          "src": "Power one link takes.",
+          "zh": "一个枢纽消耗的动力。"
+        }
+      },
+      "Power costs::TrashSlotCost": {
+        "name": "垃圾箱",
+        "desc": {
+          "src": "Power one trash box (the trash slot on a link) takes.",
+          "zh": "一个垃圾箱（枢纽上的垃圾槽）消耗的动力。"
+        }
+      },
+      "Power costs::RopeDrivePostCost": {
+        "name": "绳索传动柱",
+        "desc": {
+          "src": "Power one rope-drive post takes.",
+          "zh": "一根绳索传动柱消耗的动力。"
+        }
+      },
+      "Power costs::TrashBinCost": {
+        "name": "垃圾井",
+        "desc": {
+          "src": "Power one trash bin takes.",
+          "zh": "一个垃圾井消耗的动力。"
+        }
+      },
+      "Power costs::CookbookCost": {
+        "name": "食谱消耗",
+        "desc": {
+          "src": "Power one cookbook takes.",
+          "zh": "一本食谱消耗的动力。"
+        }
+      },
+      "Power costs::UpgraderCost1": {
+        "name": "1 级升级器",
+        "desc": {
+          "src": "Power one level 1 upgrader takes.",
+          "zh": "一个 1 级升级器消耗的动力。"
+        }
+      },
+      "Power costs::UpgraderCost2": {
+        "name": "2 级升级器",
+        "desc": {
+          "src": "Power one level 2 upgrader takes.",
+          "zh": "一个 2 级升级器消耗的动力。"
+        }
+      },
+      "Power costs::UpgraderCost3": {
+        "name": "3 级升级器",
+        "desc": {
+          "src": "Power one level 3 upgrader takes.",
+          "zh": "一个 3 级升级器消耗的动力。"
+        }
+      },
+      "Power costs::UpgraderCostsReset": {
+        "name": "体质获取生命修正",
+        "desc": {
+          "src": "Set by the mod once it has set the upgrader costs of 0.4.0 (4, 8 and 16) to 0.",
+          "zh": "本 MOD 把 0.4.0 版的升级器动力消耗（4、8、16）归零后会自动置位。"
+        }
+      },
+      "Power::PowerMillOutput": {
+        "name": "动力磨坊产量",
+        "desc": {
+          "src": "Power one power mill gives.",
+          "zh": "一台动力风车产生的动力。"
+        }
+      },
+      "Upgrader::Boost1": {
+        "name": "1 级加速倍率",
+        "desc": {
+          "src": "How many times as fast a piece that a level 1 upgrader boosts works.",
+          "zh": "被 1 级升级器加速的部件，工作速度变为原来的几倍。"
+        }
+      },
+      "Upgrader::Boost2": {
+        "name": "2 级加速倍率",
+        "desc": {
+          "src": "How many times as fast a piece that a level 2 upgrader boosts works.",
+          "zh": "被 2 级升级器加速的部件，工作速度变为原来的几倍。"
+        }
+      },
+      "Upgrader::Boost3": {
+        "name": "3 级加速倍率",
+        "desc": {
+          "src": "How many times as fast a piece that a level 3 upgrader boosts works.",
+          "zh": "被 3 级升级器加速的部件，工作速度变为原来的几倍。"
+        }
+      },
+      "Upgrader::Pieces": {
+        "name": "部件",
+        "desc": {
+          "src": "How many pieces one upgrader of any level boosts: the nearest in its power network, counted in steps from piece to piece. A rope is one step.",
+          "zh": "一个升级器（任意等级）能加速多少个部件：取其动力网中最近的部件，按部件之间的步数计算。一根绳索算一步。"
+        }
+      },
+      "Upgrader::PiecesRaised": {
+        "name": "上限提升",
+        "desc": {
+          "src": "Set by the mod once it has set a Pieces of 15 (the default before 0.5.0) to 45.",
+          "zh": "由 MOD 自动设置：当「部件数」为 15（0.5.0 之前的默认值）时会改为 45。"
+        }
+      },
+      "Power::RopeDriveRange": {
+        "name": "绳索传动范围",
+        "desc": {
+          "src": "Longest rope between two rope-drive posts, in metres, wheel to wheel.",
+          "zh": "两根绳索传动柱之间绳索的最大长度，单位为米，从滑轮量到滑轮。"
+        }
+      },
+      "Look::ChevronEvery": {
+        "name": "箭头间距",
+        "desc": {
+          "src": "Every how many slats one carries a dark chevron that points the way the belt runs. 0 shows none.",
+          "zh": "每隔多少块板条，其中一块会带有指示传送带运行方向的深色箭头。0 表示不显示。"
+        }
+      },
+      "Recipes::Belt1m": {
+        "name": "1 米传送带",
+        "desc": {
+          "src": "What the 1 m belt costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造 1 米传送带所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:3,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::Belt2m": {
+        "name": "2 米传送带",
+        "desc": {
+          "src": "What the 2 m belt costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造 2 米传送带所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:6,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::Belt4m": {
+        "name": "4 米传送带",
+        "desc": {
+          "src": "What the 4 m belt costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造 4 米传送带所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:12,Resin:4",
+          "zh": ""
+        }
+      },
+      "Recipes::Corner": {
+        "name": "拐角",
+        "desc": {
+          "src": "What each corner (right and left) costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造每个拐角（左与右）所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:6,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::Ramp": {
+        "name": "坡道",
+        "desc": {
+          "src": "What each ramp (up and down, 1 m and 2 m rise, with or without pillars) costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造每段坡道（上行与下行、升高 1 米与 2 米、带或不带支柱）所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:6,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::ItemFilter": {
+        "name": "物品过滤器",
+        "desc": {
+          "src": "What each item filter (right and left) costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造每个物品过滤器（左与右）所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:8,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::Grinder": {
+        "name": "粉碎机",
+        "desc": {
+          "src": "What the grinder costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造粉碎机所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:10,Stone:10,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::Link": {
+        "name": "枢纽",
+        "desc": {
+          "src": "What the link costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造枢纽所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:8,Stone:12,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::Belt05m": {
+        "name": "0.5 米传送带",
+        "desc": {
+          "src": "What the 0.5 m belt costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造0.5 米传送带所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:2,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::NarrowBelt05m": {
+        "name": "窄型 0.5 米传送带",
+        "desc": {
+          "src": "What the narrow 0.5 m belt costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造窄型 0.5 米传送带所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:2,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::NarrowBelt1m": {
+        "name": "窄型 1 米传送带",
+        "desc": {
+          "src": "What the narrow 1 m belt costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造窄型 1 米传送带所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:2,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::NarrowBelt2m": {
+        "name": "窄型 2 米传送带",
+        "desc": {
+          "src": "What the narrow 2 m belt costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造窄型 2 米传送带所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::NarrowCorner": {
+        "name": "窄型拐角",
+        "desc": {
+          "src": "What each narrow corner (right and left) costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造每个窄型拐角（左与右）所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:3,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::NarrowLink": {
+        "name": "窄型枢纽",
+        "desc": {
+          "src": "What the narrow link costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造窄型枢纽所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Stone:6,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::KitchenLink": {
+        "name": "厨房枢纽",
+        "desc": {
+          "src": "What the kitchen link costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造厨房枢纽所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:8,Stone:12,Resin:2,TrophyGreydwarf:1",
+          "zh": ""
+        }
+      },
+      "Recipes::NarrowKitchenLink": {
+        "name": "窄型厨房枢纽",
+        "desc": {
+          "src": "What the narrow kitchen link costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造窄型厨房枢纽所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Stone:6,Resin:1,TrophyGreydwarf:1",
+          "zh": ""
+        }
+      },
+      "Recipes::ChestPortal": {
+        "name": "宝箱传送门",
+        "desc": {
+          "src": "What the chest portal costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造宝箱传送门所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,GreydwarfEye:2,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "Recipes::Cookbook": {
+        "name": "食谱",
+        "desc": {
+          "src": "What the cookbook costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "食谱"
+        },
+        "value": {
+          "src": "Stone:8,Wood:4,LeatherScraps:2,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::DropFloor": {
+        "name": "坠落地板",
+        "desc": {
+          "src": "What each drop floor tile (young and adults) costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造每块坠落地板（幼年与成年）所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:6,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::TrashBox": {
+        "name": "垃圾箱",
+        "desc": {
+          "src": "What the trash box costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造垃圾箱所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::TrashBin": {
+        "name": "垃圾井",
+        "desc": {
+          "src": "What the trash bin costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造垃圾井所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:8,Resin:2",
+          "zh": ""
+        }
+      },
+      "Recipes::Merger": {
+        "name": "合并器",
+        "desc": {
+          "src": "What the merger costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "合并器的建造消耗，格式为「物品:数量」，以逗号分隔。物品名用 prefab 名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::PowerMill": {
+        "name": "动力风车",
+        "desc": {
+          "src": "What the power mill costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造动力风车所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:20,Resin:2,LeatherScraps:2",
+          "zh": ""
+        }
+      },
+      "Recipes::RopeDrivePost": {
+        "name": "绳索传动柱",
+        "desc": {
+          "src": "What the rope-drive post costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造绳索传动柱所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:8,Resin:1",
+          "zh": ""
+        }
+      },
+      "Recipes::Upgrader1": {
+        "name": "1 级升级器",
+        "desc": {
+          "src": "What the level 1 upgrader costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造 1 级升级器所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Resin:2,Bronze:1",
+          "zh": ""
+        }
+      },
+      "Recipes::Upgrader2": {
+        "name": "2 级升级器",
+        "desc": {
+          "src": "What the level 2 upgrader costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造 2 级升级器所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Resin:2,Iron:2,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "Recipes::Upgrader3": {
+        "name": "3 级升级器",
+        "desc": {
+          "src": "What the level 3 upgrader costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+          "zh": "建造 3 级升级器所需的材料，格式为「物品:数量」并用英文逗号分隔。物品名使用预制体名，例如 Wood、Stone、Resin、LeatherScraps。"
+        },
+        "value": {
+          "src": "Wood:4,Resin:2,BlackMetal:2,SurtlingCore:2,Crystal:1",
+          "zh": ""
+        }
+      }
+    }
+  },
+  "strings": {
+    "<color=yellow>Belt full: waiting</color>": {
+      "src": "<color=yellow>Belt full: waiting</color>",
+      "zh": "<color=yellow>传送带已满：等待中</color>",
+      "homes": [
+        "method:BeltFull.Hover"
+      ],
+      "seg": "hover"
+    },
+    "Chest portal": {
+      "src": "Chest portal",
+      "zh": "宝箱传送门",
+      "homes": [
+        "method:ChestPortal.GetHoverName",
+        "method:ChestPortal.GetHoverText",
+        "method:ChestPortalWindow.get_Title"
+      ],
+      "seg": "hover"
+    },
+    "portal": {
+      "src": "portal",
+      "zh": "传送门",
+      "homes": [
+        "method:ChestPortal.GetHoverText",
+        "method:ChestPortalWindow.BuildContent"
+      ],
+      "seg": "hover"
+    },
+    "Takes only the fuel kitchen links down the belt ask for (with a cookbook)": {
+      "src": "Takes only the fuel kitchen links down the belt ask for (with a cookbook)",
+      "zh": "只取用传送带上的厨房链接所索要的燃料（需配食谱）",
+      "homes": [
+        "method:ChestPortal.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "(none)": {
+      "src": "(none)",
+      "zh": "（无）",
+      "homes": [
+        "method:ChestPortal.GetHoverText",
+        "method:ChestPortalWindow.BuildContent"
+      ],
+      "seg": "hover"
+    },
+    "nothing": {
+      "src": "nothing",
+      "zh": "无",
+      "homes": [
+        "method:ChestPortal.GetHoverText",
+        "method:ChestPortalWindow.Lines",
+        "method:FilterWindow.Ways"
+      ],
+      "seg": "hover"
+    },
+    "portals": {
+      "src": "portals",
+      "zh": "传送门",
+      "homes": [
+        "method:ChestPortal.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Settings": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Settings",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 设置",
+      "homes": [
+        "method:ChestPortal.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Filter: empty, everything goes straight": {
+      "src": "Filter: empty, everything goes straight",
+      "zh": "过滤器为空：所有物品直行通过",
+      "homes": [
+        "method:ItemFilter.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Settings\n[<color=yellow><b>$KEY_HotbarUse</b></color>] Add the held item\n[<color=yellow><b>$KEY_AltPlace + $KEY_Use</b></color>] Swap": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Settings\n[<color=yellow><b>$KEY_HotbarUse</b></color>] Add the held item\n[<color=yellow><b>$KEY_AltPlace + $KEY_Use</b></color>] Swap",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 设置\n[<color=yellow><b>$KEY_HotbarUse</b></color>] 添加手中物品\n[<color=yellow><b>$KEY_AltPlace + $KEY_Use</b></color>] 互换",
+      "homes": [
+        "method:ItemFilter.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Meals": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Meals",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 餐食",
+      "homes": [
+        "method:PowerNode.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Trash box": {
+      "src": "Trash box",
+      "zh": "垃圾箱",
+      "homes": [
+        "method:TrashBox.GetHoverText",
+        "method:TrashBox.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "Slot empty: deletes all overflow": {
+      "src": "Slot empty: deletes all overflow",
+      "zh": "槽位为空：删除全部溢出物品",
+      "homes": [
+        "method:TrashBox.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Mode": {
+      "src": "Mode",
+      "zh": "模式",
+      "homes": [
+        "method:ChestPortalWindow.BuildContent",
+        "method:LinkWindow.BuildSettings"
+      ],
+      "seg": "dialogs"
+    },
+    "Give": {
+      "src": "Give",
+      "zh": "给予",
+      "homes": [
+        "method:ChestPortalWindow.BuildContent"
+      ],
+      "seg": "dialogs"
+    },
+    "Takes only the fuel kitchen links down the belt ask for, with a cookbook. Gives nothing.": {
+      "src": "Takes only the fuel kitchen links down the belt ask for, with a cookbook. Gives nothing.",
+      "zh": "只取用带食谱的厨房链接沿传送带索要的燃料。不产出任何东西。",
+      "homes": [
+        "method:ChestPortalWindow.BuildContent"
+      ],
+      "seg": "dialogs"
+    },
+    "Portals with the same id share items. Empty is an id too.": {
+      "src": "Portals with the same id share items. Empty is an id too.",
+      "zh": "id 相同的传送门共享物品，空 id 也算一个 id。",
+      "homes": [
+        "method:ChestPortalWindow.BuildContent"
+      ],
+      "seg": "dialogs"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围",
+      "homes": [
+        "method:ChestPortalWindow.BuildContent"
+      ],
+      "seg": "dialogs"
+    },
+    "nothing, it must sit on a chest or a link": {
+      "src": "nothing, it must sit on a chest or a link",
+      "zh": "什么都不做，它必须放在箱子或连接段上",
+      "homes": [
+        "method:ChestPortalWindow.StatusText"
+      ],
+      "seg": "dialogs"
+    },
+    "no portal": {
+      "src": "no portal",
+      "zh": "无传送门",
+      "homes": [
+        "method:ChestPortalWindow.StatusText"
+      ],
+      "seg": "dialogs"
+    },
+    "nothing, until it sits on a chest or a link": {
+      "src": "nothing, until it sits on a chest or a link",
+      "zh": "什么都不做，直到它被放在箱子或连接段上",
+      "homes": [
+        "method:ChestPortalWindow.Lines"
+      ],
+      "seg": "dialogs"
+    },
+    "right": {
+      "src": "right",
+      "zh": "右",
+      "homes": [
+        "method:FilterWindow.Ways",
+        "method:ItemFilter.GetHoverText"
+      ],
+      "seg": "dialogs"
+    },
+    "left": {
+      "src": "left",
+      "zh": "左",
+      "homes": [
+        "method:FilterWindow.Ways",
+        "method:ItemFilter.GetHoverText"
+      ],
+      "seg": "dialogs"
+    },
+    "<color=orange>Not used: another cookbook on this power network sets the meals.</color>": {
+      "src": "<color=orange>Not used: another cookbook on this power network sets the meals.</color>",
+      "zh": "<color=orange>未启用：该电网上另一个食谱设定了餐食。</color>",
+      "homes": [
+        "method:CookbookWindow.NetworkText"
+      ],
+      "seg": "dialogs"
+    },
+    "No kitchen link on this power network yet.": {
+      "src": "No kitchen link on this power network yet.",
+      "zh": "此功率网络上还没有厨房链接。",
+      "homes": [
+        "method:CookbookWindow.NetworkText"
+      ],
+      "seg": "dialogs"
+    },
+    "Clear list": {
+      "src": "Clear list",
+      "zh": "清空列表",
+      "homes": [
+        "method:CookbookWindow.BuildCards"
+      ],
+      "seg": "dialogs"
+    },
+    "+ Add a meal": {
+      "src": "+ Add a meal",
+      "zh": "+ 添加餐食",
+      "homes": [
+        "method:CookbookWindow.BuildCards"
+      ],
+      "seg": "dialogs"
+    },
+    "Each kitchen link cooks the first card it can make, until the system holds the number. The count covers the chests its links fill, the belts and the stations.": {
+      "src": "Each kitchen link cooks the first card it can make, until the system holds the number. The count covers the chests its links fill, the belts and the stations.",
+      "zh": "每个厨房链接都会制作它能做的第一张卡片，直到系统持有该数量为止。计数涵盖其链接所填充的箱子、传送带与工作台。",
+      "homes": [
+        "method:CookbookWindow.BuildCards"
+      ],
+      "seg": "dialogs"
+    },
+    "Add a meal": {
+      "src": "Add a meal",
+      "zh": "添加餐食",
+      "homes": [
+        "method:CookbookWindow.BuildAddPage"
+      ],
+      "seg": "dialogs"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:CookbookWindow.BuildAddPage"
+      ],
+      "seg": "dialogs"
+    },
+    "back": {
+      "src": "back",
+      "zh": "返回",
+      "homes": [
+        "method:CookbookWindow.BuildAddPage"
+      ],
+      "seg": "dialogs"
+    },
+    "Click a meal to add it. It starts at 10. A dark one is a meal whose raw food you have not found yet.": {
+      "src": "Click a meal to add it. It starts at 10. A dark one is a meal whose raw food you have not found yet.",
+      "zh": "点击一道餐即可添加，初始数量为 10。颜色暗的餐表示你还没找到它的生食材。",
+      "homes": [
+        "method:CookbookWindow.BuildAddPage"
+      ],
+      "seg": "dialogs"
+    },
+    "Item filter": {
+      "src": "Item filter",
+      "zh": "物品过滤器",
+      "homes": [
+        "method:FilterWindow.get_Title"
+      ],
+      "seg": "dialogs"
+    },
+    "everything else": {
+      "src": "everything else",
+      "zh": "其他全部",
+      "homes": [
+        "method:FilterWindow.Ways"
+      ],
+      "seg": "dialogs"
+    },
+    "all other items": {
+      "src": "all other items",
+      "zh": "其他所有物品",
+      "homes": [
+        "method:FilterWindow.Ways"
+      ],
+      "seg": "dialogs"
+    },
+    "Link settings": {
+      "src": "Link settings",
+      "zh": "枢纽设置",
+      "homes": [
+        "method:LinkWindow.get_Title"
+      ],
+      "seg": "dialogs"
+    },
+    "Settings": {
+      "src": "Settings",
+      "zh": "设置",
+      "homes": [
+        "method:LinkWindow.BuildContent"
+      ],
+      "seg": "dialogs"
+    },
+    "Out: push size": {
+      "src": "Out: push size",
+      "zh": "输出：单次推送量",
+      "homes": [
+        "method:LinkWindow.BuildSettings"
+      ],
+      "seg": "dialogs"
+    },
+    "One push a second. A push never holds more than one full stack.": {
+      "src": "One push a second. A push never holds more than one full stack.",
+      "zh": "每秒推送一次，每次不超过一整组。",
+      "homes": [
+        "method:LinkWindow.BuildSettings"
+      ],
+      "seg": "dialogs"
+    },
+    "In: fill limit, in each chest and machine": {
+      "src": "In: fill limit, in each chest and machine",
+      "zh": "输入：装填上限（每个宝箱与机器）",
+      "homes": [
+        "method:LinkWindow.BuildSettings"
+      ],
+      "seg": "dialogs"
+    },
+    "no limit": {
+      "src": "no limit",
+      "zh": "无限制",
+      "homes": [
+        "method:LinkWindow.BuildSettings"
+      ],
+      "seg": "dialogs"
+    },
+    "Each kind": {
+      "src": "Each kind",
+      "zh": "按种类分别计算",
+      "homes": [
+        "method:LinkWindow.BuildSettings"
+      ],
+      "seg": "dialogs"
+    },
+    "All together": {
+      "src": "All together",
+      "zh": "合并计算",
+      "homes": [
+        "method:LinkWindow.BuildSettings"
+      ],
+      "seg": "dialogs"
+    },
+    "Filter limits:": {
+      "src": "Filter limits:",
+      "zh": "筛选范围：",
+      "homes": [
+        "method:LinkWindow.BuildFilter"
+      ],
+      "seg": "dialogs"
+    },
+    "In": {
+      "src": "In",
+      "zh": "流入",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Fills the chests from the belt. Never takes items out of the chests. Needs a belt that runs into the link.": {
+      "src": "Fills the chests from the belt. Never takes items out of the chests. Needs a belt that runs into the link.",
+      "zh": "从传送带往宝箱装填，绝不从宝箱取物。需要有一段传送带通入枢纽。",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Out": {
+      "src": "Out",
+      "zh": "流出",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Empties the chests onto the belt. Does nothing until a belt runs out of the link. Items on the belt ride past the chests.": {
+      "src": "Empties the chests onto the belt. Does nothing until a belt runs out of the link. Items on the belt ride past the chests.",
+      "zh": "把宝箱里的东西清空到传送带上。除非有传送带从枢纽向外送出，否则不做任何事。带上的物品会直接经过宝箱。",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Both": {
+      "src": "Both",
+      "zh": "双向",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Fills the chests from the belt and empties them onto the belt, so a chest works as a buffer. Each job waits for its belt.": {
+      "src": "Fills the chests from the belt and empties them onto the belt, so a chest works as a buffer. Each job waits for its belt.",
+      "zh": "既从传送带往宝箱装填，也把宝箱清空到传送带上，让宝箱充当缓冲。两项任务各自等待对应的传送带。",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "The list limits what the link puts into its chests and machines. What it refuses rides on, or a trash box deletes it.": {
+      "src": "The list limits what the link puts into its chests and machines. What it refuses rides on, or a trash box deletes it.",
+      "zh": "名单限定枢纽能存入箱子与机器的物品。拒收的会继续随带前行，或被垃圾箱销毁。",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "The list limits what the link takes out of its chests. What it refuses stays in the chest.": {
+      "src": "The list limits what the link takes out of its chests. What it refuses stays in the chest.",
+      "zh": "名单限定枢纽从箱子取出的物品。拒收的物品留在箱内。",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "The list limits both. What it refuses rides on, or a trash box deletes it, or stays in the chest.": {
+      "src": "The list limits both. What it refuses rides on, or a trash box deletes it, or stays in the chest.",
+      "zh": "名单同时限定两者。拒收的物品会随带前行、被垃圾箱销毁，或留在箱内。",
+      "homes": [
+        "method:LinkWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "homes": [
+        "method:SettingsWindow.Close",
+        "method:SettingsWindow.Update"
+      ],
+      "seg": "dialogs"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "背包",
+      "homes": [
+        "method:SettingsWindow.Close",
+        "method:SettingsWindow.Update"
+      ],
+      "seg": "dialogs"
+    },
+    "m": {
+      "src": "m",
+      "zh": "米",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=grey>empty - add from the right</color>": {
+      "src": "<color=grey>empty - add from the right</color>",
+      "zh": "<color=grey>空 - 从右侧添加</color>",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "(on the list)</color>": {
+      "src": "(on the list)</color>",
+      "zh": "（在名单上）</color>",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "A family goes on as a copy of your version. Your later edits do not change this": {
+      "src": "A family goes on as a copy of your version. Your later edits do not change this",
+      "zh": "家族会以你当前版本的副本延续下去。你之后的修改不会改变它",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "'s copy.": {
+      "src": "'s copy.",
+      "zh": "的副本。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Nothing found.": {
+      "src": "Nothing found.",
+      "zh": "未找到任何结果。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "This family is no longer on the": {
+      "src": "This family is no longer on the",
+      "zh": "该家族已不再列于",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=grey>No members yet. Add items below.</color>": {
+      "src": "<color=grey>No members yet. Add items below.</color>",
+      "zh": "<color=grey>还没有成员。在下方添加物品。</color>",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "As the game made it. A game or mod update adds its new items here.": {
+      "src": "As the game made it. A game or mod update adds its new items here.",
+      "zh": "游戏原样名单。游戏或 MOD 更新后，新物品会自动加进这里。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Click again to delete": {
+      "src": "Click again to delete",
+      "zh": "再点一次即删除",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Machines on the link get fed in every mode.": {
+      "src": "Machines on the link get fed in every mode.",
+      "zh": "无论哪种模式，枢纽上的机器都会得到供料。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "items": {
+      "src": "items",
+      "zh": "物品",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "1 item": {
+      "src": "1 item",
+      "zh": "1 个物品",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Full stack": {
+      "src": "Full stack",
+      "zh": "整组",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "水",
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "seg": "tips"
+    },
+    "Hover": {
+      "src": "Hover",
+      "zh": "悬停",
+      "seg": "tips"
+    },
+    "Look": {
+      "src": "Look",
+      "zh": "外观",
+      "seg": "tips"
+    },
+    "ahead": {
+      "src": "ahead",
+      "zh": "前方",
+      "seg": "tips"
+    },
+    "Belts": {
+      "src": "Belts",
+      "zh": "传送带",
+      "seg": "tips"
+    },
+    "On: a merger holds the item under it while items of the same kind behind it ride up and stack into it, so fewer items ride and the game runs faster. Off: mergers hold nothing, and every item rides on its own.": {
+      "src": "On: a merger holds the item under it while items of the same kind behind it ride up and stack into it, so fewer items ride and the game runs faster. Off: mergers hold nothing, and every item rides on its own.",
+      "zh": "开启：合并器会扣住其下方的物品，让后方同类物品追上来叠成一摞，随带物品更少、游戏更流畅。关闭：合并器不扣留任何物品，每个物品单独随带前行。",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Pickup": {
+      "src": "Pickup",
+      "zh": "拾取",
+      "seg": "tips"
+    },
+    "Off: your auto-pickup leaves items alone that ride on a belt, ramp, corner, item filter, grinder or link. E still picks them up. On: it takes them, as in vanilla. Only your own game reads this.": {
+      "src": "Off: your auto-pickup leaves items alone that ride on a belt, ramp, corner, item filter, grinder or link. E still picks them up. On: it takes them, as in vanilla. Only your own game reads this.",
+      "zh": "关：自动拾取不碰传送带、斜坡、转角、物品过滤器、研磨器或连接件上的物品，按 E 仍能拾取。开：会把它们收走，和原版一样。只影响你自己的游戏。",
+      "seg": "tips"
+    },
+    "Stone for the link": {
+      "src": "Stone for the link",
+      "zh": "枢纽所用的石料",
+      "seg": "tips"
+    },
+    "Dark wood for the direction marks": {
+      "src": "Dark wood for the direction marks",
+      "zh": "方向标记所用的深色木",
+      "seg": "tips"
+    },
+    "Belt": {
+      "src": "Belt",
+      "zh": "传送带",
+      "seg": "tips"
+    },
+    "stone": {
+      "src": "stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Conveyor belt (1 m)": {
+      "src": "Conveyor belt (1 m)",
+      "zh": "传送带（1 米）",
+      "seg": "tips"
+    },
+    "Conveyor belt (2 m)": {
+      "src": "Conveyor belt (2 m)",
+      "zh": "传送带（2 米）",
+      "seg": "tips"
+    },
+    "Conveyor belt (4 m)": {
+      "src": "Conveyor belt (4 m)",
+      "zh": "传送带（4 米）",
+      "seg": "tips"
+    },
+    "Conveyor corner (right)": {
+      "src": "Conveyor corner (right)",
+      "zh": "传送带拐角（右）",
+      "seg": "tips"
+    },
+    "Conveyor corner (left)": {
+      "src": "Conveyor corner (left)",
+      "zh": "传送带拐角（左）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (up, 1 m rise)": {
+      "src": "Conveyor ramp (up, 1 m rise)",
+      "zh": "传送带坡道（上行，1 米）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (down, 1 m rise)": {
+      "src": "Conveyor ramp (down, 1 m rise)",
+      "zh": "传送带坡道（下行，1 米）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (up, 2 m rise)": {
+      "src": "Conveyor ramp (up, 2 m rise)",
+      "zh": "传送带坡道（上行，2 米）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (down, 2 m rise)": {
+      "src": "Conveyor ramp (down, 2 m rise)",
+      "zh": "传送带坡道（下行，2 米）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (up, 1 m rise, no pillars)": {
+      "src": "Conveyor ramp (up, 1 m rise, no pillars)",
+      "zh": "传送带坡道（上行，1 米，无支柱）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (down, 1 m rise, no pillars)": {
+      "src": "Conveyor ramp (down, 1 m rise, no pillars)",
+      "zh": "传送带坡道（下行，1 米，无支柱）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (up, 2 m rise, no pillars)": {
+      "src": "Conveyor ramp (up, 2 m rise, no pillars)",
+      "zh": "传送带坡道（上行，2 米，无支柱）",
+      "seg": "tips"
+    },
+    "Conveyor ramp (down, 2 m rise, no pillars)": {
+      "src": "Conveyor ramp (down, 2 m rise, no pillars)",
+      "zh": "传送带坡道（下行，2 米，无支柱）",
+      "seg": "tips"
+    },
+    "Conveyor grinder": {
+      "src": "Conveyor grinder",
+      "zh": "传送带粉碎机",
+      "seg": "tips"
+    },
+    "Kills every creature that rides in. Its loot rides on to the next belt. Hurts players who stand in it.": {
+      "src": "Kills every creature that rides in. Its loot rides on to the next belt. Hurts players who stand in it.",
+      "zh": "凡是乘上传送带的生物都会被击杀，战利品则继续运往下一段传送带。站在上面的玩家也会受伤。",
+      "seg": "tips"
+    },
+    "Item filter (right)": {
+      "src": "Item filter (right)",
+      "zh": "物品过滤器（右）",
+      "seg": "tips"
+    },
+    "A conveyor belt with a side exit. What it is set to turns to the side, the rest goes straight on. Set it with a hotbar key; a trophy sets a creature kind. Shift+E swaps: the set kind goes straight, the rest turns.": {
+      "src": "A conveyor belt with a side exit. What it is set to turns to the side, the rest goes straight on. Set it with a hotbar key; a trophy sets a creature kind. Shift+E swaps: the set kind goes straight, the rest turns.",
+      "zh": "带侧向出口的传送带。被设定的目标会拐向侧面，其余继续直行。用快捷栏按键设定；放入战利品可指定生物种类。Shift+E 可反转：设定的种类直行，其余拐向侧面。",
+      "seg": "tips"
+    },
+    "Item filter (left)": {
+      "src": "Item filter (left)",
+      "zh": "物品过滤器（左）",
+      "seg": "tips"
+    },
+    "Conveyor link": {
+      "src": "Conveyor link",
+      "zh": "传送带枢纽",
+      "seg": "tips"
+    },
+    "A conveyor belt in a stone box. Smelters, kilns and chests snap on top or beside it. It feeds them what they take and fills or empties chests.": {
+      "src": "A conveyor belt in a stone box. Smelters, kilns and chests snap on top or beside it. It feeds them what they take and fills or empties chests.",
+      "zh": "装在石箱里的传送带。冶炼炉、木炭窑与宝箱可吸附在它上方或侧边。它会按需为它们供料，并为宝箱装填或清空。",
+      "seg": "tips"
+    },
+    "Conveyor belt (0.5 m)": {
+      "src": "Conveyor belt (0.5 m)",
+      "zh": "传送带（0.5 米）",
+      "seg": "tips"
+    },
+    "Conveyor belt (0.5 m, narrow)": {
+      "src": "Conveyor belt (0.5 m, narrow)",
+      "zh": "传送带（0.5 米，窄）",
+      "seg": "tips"
+    },
+    "Conveyor belt (1 m, narrow)": {
+      "src": "Conveyor belt (1 m, narrow)",
+      "zh": "传送带（1 米，窄）",
+      "seg": "tips"
+    },
+    "Conveyor belt (2 m, narrow)": {
+      "src": "Conveyor belt (2 m, narrow)",
+      "zh": "传送带（2 米，窄）",
+      "seg": "tips"
+    },
+    "Conveyor corner (right, narrow)": {
+      "src": "Conveyor corner (right, narrow)",
+      "zh": "传送带转角（右，窄）",
+      "seg": "tips"
+    },
+    "Conveyor corner (left, narrow)": {
+      "src": "Conveyor corner (left, narrow)",
+      "zh": "传送带转角（左，窄）",
+      "seg": "tips"
+    },
+    "Conveyor link (narrow)": {
+      "src": "Conveyor link (narrow)",
+      "zh": "传送带连接件（窄）",
+      "seg": "tips"
+    },
+    "A narrow conveyor belt in a stone box. Chests snap on top or beside it. It fills or empties them.": {
+      "src": "A narrow conveyor belt in a stone box. Chests snap on top or beside it. It fills or empties them.",
+      "zh": "石箱里的窄传送带。宝箱可以吸附在它上面或旁边，它会装填或清空宝箱。",
+      "seg": "tips"
+    },
+    "Kitchen link": {
+      "src": "Kitchen link",
+      "zh": "厨房连接件",
+      "seg": "tips"
+    },
+    "A conveyor belt in a stone tunnel, with a greydwarf chef in a small kitchen behind it. Build a cooking station, an iron cooking station, an oven or a fermenter on the open side of the chef's room, behind the belt: it snaps into place. The chef puts raw food on, keeps the fire fed with wood, and takes the food off cooked before it burns.": {
+      "src": "A conveyor belt in a stone tunnel, with a greydwarf chef in a small kitchen behind it. Build a cooking station, an iron cooking station, an oven or a fermenter on the open side of the chef's room, behind the belt: it snaps into place. The chef puts raw food on, keeps the fire fed with wood, and takes the food off cooked before it burns.",
+      "zh": "石砌隧道里的传送带，后面的小厨房中有一位灰矮人厨师。在传送带后面、厨师房间敞开的一侧建造烹饪台、铁制烹饪台、烤炉或发酵桶，它会自动吸附到位。厨师会把生食材放上去，不断给火添柴，并在烧焦前把做好的食物取下来。",
+      "seg": "tips"
+    },
+    "Kitchen link (narrow)": {
+      "src": "Kitchen link (narrow)",
+      "zh": "厨房连接件（窄）",
+      "seg": "tips"
+    },
+    "A narrow conveyor belt in a stone tunnel, with a greydwarf chef in a small kitchen behind it. Build a cooking station, an iron cooking station, an oven or a fermenter on the open side of the chef's room, behind the belt: it snaps into place. The chef puts raw food on, keeps the fire fed with wood, and takes the food off cooked before it burns.": {
+      "src": "A narrow conveyor belt in a stone tunnel, with a greydwarf chef in a small kitchen behind it. Build a cooking station, an iron cooking station, an oven or a fermenter on the open side of the chef's room, behind the belt: it snaps into place. The chef puts raw food on, keeps the fire fed with wood, and takes the food off cooked before it burns.",
+      "zh": "石砌隧道中的窄型传送带，其后方的小厨房里有一位灰矮人厨师。在厨师房间敞开的一侧、传送带后方建造烹饪台、铁制烹饪台、烤炉或发酵桶：它会吸附到位。厨师会放上生食，用木头维持炉火，并在食物烤糊前将其取下。",
+      "seg": "tips"
+    },
+    "A wooden conveyor belt. Moves dropped items and creatures.": {
+      "src": "A wooden conveyor belt. Moves dropped items and creatures.",
+      "zh": "木制传送带。可运送掉落的物品与生物。",
+      "seg": "tips"
+    },
+    "Visual": {
+      "src": "Visual",
+      "zh": "视觉",
+      "seg": "tips"
+    },
+    "Chef": {
+      "src": "Chef",
+      "zh": "厨师",
+      "seg": "tips"
+    },
+    "Club": {
+      "src": "Club",
+      "zh": "棍棒",
+      "seg": "tips"
+    },
+    "The longest range a chest portal's slider goes to, in metres. A new portal starts at it. Two portals share items only while each is within the other's range. A partner portal that is not loaded is skipped, and items move again once it loads. Past 64 m a partner may not be loaded at the lowest \"Simulation distance\" setting.": {
+      "src": "The longest range a chest portal's slider goes to, in metres. A new portal starts at it. Two portals share items only while each is within the other's range. A partner portal that is not loaded is skipped, and items move again once it loads. Past 64 m a partner may not be loaded at the lowest \"Simulation distance\" setting.",
+      "zh": "箱子传送门滑块能达到的最大距离（米）。新建传送门即以此为初始值。两个传送门只有在彼此都处于对方范围内时才会共享物品。未加载的配对传送门会被跳过，加载后物品会继续搬运。超过 64 米时，在最低的“模拟距离”设置下配对传送门可能不会被加载。",
+      "seg": "tips"
+    },
+    "_target_found_red/Particle System": {
+      "src": "_target_found_red/Particle System",
+      "zh": "_target_found_red/Particle System",
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "tips"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "seg": "tips"
+    },
+    "A small wood portal for the side of a chest or a link. Portals with the same id share items.": {
+      "src": "A small wood portal for the side of a chest or a link. Portals with the same id share items.",
+      "zh": "用于箱子或连接段侧面的小型木制传送门。id 相同的传送门共享物品。",
+      "seg": "tips"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "雪",
+      "seg": "tips"
+    },
+    "Player.UpdatePlacementGhost or Player.PieceRayTest not found": {
+      "src": "Player.UpdatePlacementGhost or Player.PieceRayTest not found",
+      "zh": "未找到 Player.UpdatePlacementGhost 或 Player.PieceRayTest",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "<color=#8fd16a>full - waits</color>": {
+      "src": "<color=#8fd16a>full - waits</color>",
+      "zh": "<color=#8fd16a>已满 - 等待</color>",
+      "seg": "tips"
+    },
+    "no kitchen link here makes it": {
+      "src": "no kitchen link here makes it",
+      "zh": "此处没有厨房链接能制作它",
+      "seg": "tips"
+    },
+    "on this network": {
+      "src": "on this network",
+      "zh": "在此网络上",
+      "seg": "tips"
+    },
+    "<color=orange>Not used: another cookbook on this power network sets the meals</color>": {
+      "src": "<color=orange>Not used: another cookbook on this power network sets the meals</color>",
+      "zh": "<color=orange>未启用：该电网上另一个食谱设定了餐食</color>",
+      "seg": "tips"
+    },
+    "Meals: none on the list yet": {
+      "src": "Meals: none on the list yet",
+      "zh": "餐食：列表上还没有",
+      "seg": "tips"
+    },
+    "A stone pedestal with an open book. It joins the power network it touches. In it you set up to 8 meals and a stock number for each, and every kitchen link on the network cooks them until the system holds the number. It takes no power.": {
+      "src": "A stone pedestal with an open book. It joins the power network it touches. In it you set up to 8 meals and a stock number for each, and every kitchen link on the network cooks them until the system holds the number. It takes no power.",
+      "zh": "一本打开的书放在石台上。它会接入所接触的电网。你可以在里面设置最多 8 道餐以及各自的库存数量，电网上每个厨房连接件都会烹饪它们，直到系统达到该数量。它不耗电。",
+      "seg": "tips"
+    },
+    "candle light": {
+      "src": "candle light",
+      "zh": "烛光",
+      "seg": "tips"
+    },
+    "no food station": {
+      "src": "no food station",
+      "zh": "无食物工作站",
+      "seg": "tips"
+    },
+    "Standard (Specular setup)": {
+      "src": "Standard (Specular setup)",
+      "zh": "Standard (Specular setup)",
+      "seg": "tips"
+    },
+    "Drop floor: adults": {
+      "src": "Drop floor: adults",
+      "zh": "坠落地板：成年",
+      "seg": "tips"
+    },
+    "A floor tile. Grown creatures fall through it; young, the player and items stand on it.": {
+      "src": "A floor tile. Grown creatures fall through it; young, the player and items stand on it.",
+      "zh": "一块地板。成年的生物会从中掉落，幼年生物、玩家与物品则能站在上面。",
+      "seg": "tips"
+    },
+    "Drop floor: young": {
+      "src": "Drop floor: young",
+      "zh": "坠落地板：幼年",
+      "seg": "tips"
+    },
+    "A floor tile. Young creatures and eggs fall through it; adults, the player and items stand on it.": {
+      "src": "A floor tile. Young creatures and eggs fall through it; adults, the player and items stand on it.",
+      "zh": "一块地板。幼年生物与蛋会从中掉落，成年生物、玩家与物品则能站在上面。",
+      "seg": "tips"
+    },
+    "Edit": {
+      "src": "Edit",
+      "zh": "编辑",
+      "seg": "tips"
+    },
+    "Items": {
+      "src": "Items",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Creatures": {
+      "src": "Creatures",
+      "zh": "生物",
+      "seg": "tips"
+    },
+    "Search...": {
+      "src": "Search...",
+      "zh": "搜索…",
+      "seg": "tips"
+    },
+    "+ New family": {
+      "src": "+ New family",
+      "zh": "＋ 新建名单",
+      "seg": "tips"
+    },
+    "Name the family": {
+      "src": "Name the family",
+      "zh": "为名单命名",
+      "seg": "tips"
+    },
+    "Done": {
+      "src": "Done",
+      "zh": "完成",
+      "seg": "tips"
+    },
+    "Your version. It is saved with your character, and nobody else sees it. A filter that already has this family keeps its own copy.": {
+      "src": "Your version. It is saved with your character, and nobody else sees it. A filter that already has this family keeps its own copy.",
+      "zh": "你的个人版本。随角色存档保存，其他人看不到。已拥有该名单的过滤器会保留自己的副本。",
+      "seg": "tips"
+    },
+    "Reset to the game's list": {
+      "src": "Reset to the game's list",
+      "zh": "重置为游戏原样名单",
+      "seg": "tips"
+    },
+    "Delete family": {
+      "src": "Delete family",
+      "zh": "删除名单",
+      "seg": "tips"
+    },
+    "Add an item:": {
+      "src": "Add an item:",
+      "zh": "添加物品：",
+      "seg": "tips"
+    },
+    "Search items...": {
+      "src": "Search items...",
+      "zh": "搜索物品...",
+      "seg": "tips"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "seg": "tips"
+    },
+    "creature, every age": {
+      "src": "creature, every age",
+      "zh": "生物（所有年龄段）",
+      "seg": "tips"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "seg": "tips"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "seg": "tips"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "seg": "tips"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "seg": "tips"
+    },
+    "Barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "seg": "tips"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "seg": "tips"
+    },
+    "turns every loaded item on a belt into a real item, in every player's game, and stops belts from taking items until the game restarts. Run it before you go back to Conveyor Belts 0.5.0, or the items on belts are lost.": {
+      "src": "turns every loaded item on a belt into a real item, in every player's game, and stops belts from taking items until the game restarts. Run it before you go back to Conveyor Belts 0.5.0, or the items on belts are lost.",
+      "zh": "把每个已加载区域中传送带上的物品变成真实物品（对所有玩家的游戏生效），并在游戏重启前阻止传送带继续收取物品。在回退到 Conveyor Belts 0.5.0 之前先运行它，否则传送带上的物品会丢失。",
+      "seg": "tips"
+    },
+    "Ores": {
+      "src": "Ores",
+      "zh": "矿石",
+      "seg": "tips"
+    },
+    "Kiln wood": {
+      "src": "Kiln wood",
+      "zh": "木炭窑用木材",
+      "seg": "tips"
+    },
+    "Fuel": {
+      "src": "Fuel",
+      "zh": "燃料",
+      "seg": "tips"
+    },
+    "Raw meat": {
+      "src": "Raw meat",
+      "zh": "生肉",
+      "seg": "tips"
+    },
+    "Raw food": {
+      "src": "Raw food",
+      "zh": "生食材",
+      "seg": "tips"
+    },
+    "Cooked food": {
+      "src": "Cooked food",
+      "zh": "熟食",
+      "seg": "tips"
+    },
+    "food": {
+      "src": "food",
+      "zh": "食物",
+      "seg": "tips"
+    },
+    "Food": {
+      "src": "Food",
+      "zh": "食物",
+      "seg": "tips"
+    },
+    "Mead bases": {
+      "src": "Mead bases",
+      "zh": "蜜酒基底",
+      "seg": "tips"
+    },
+    "Seeds": {
+      "src": "Seeds",
+      "zh": "种子",
+      "seg": "tips"
+    },
+    "Crops": {
+      "src": "Crops",
+      "zh": "作物",
+      "seg": "tips"
+    },
+    "Fish": {
+      "src": "Fish",
+      "zh": "鱼",
+      "seg": "tips"
+    },
+    "Trophies": {
+      "src": "Trophies",
+      "zh": "战利品",
+      "seg": "tips"
+    },
+    "Ammo": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "seg": "tips"
+    },
+    "Gear": {
+      "src": "Gear",
+      "zh": "装备",
+      "seg": "tips"
+    },
+    "No portal": {
+      "src": "No portal",
+      "zh": "无传送门",
+      "seg": "tips"
+    },
+    "All materials": {
+      "src": "All materials",
+      "zh": "全部材料",
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "tips"
+    },
+    "<color=orange>No food station: build one on the open side of the chef's room, behind the belt. It snaps into place.</color>": {
+      "src": "<color=orange>No food station: build one on the open side of the chef's room, behind the belt. It snaps into place.</color>",
+      "zh": "<color=orange>无食物工作站：在传送带后面、厨师房间敞开的一侧建一个，它会自动吸附到位。</color>",
+      "seg": "tips"
+    },
+    "<color=orange>Fire: none under the station</color>": {
+      "src": "<color=orange>Fire: none under the station</color>",
+      "zh": "<color=orange>火焰：工作站下面没有</color>",
+      "seg": "tips"
+    },
+    "Cookbook: no meal on the list that its station makes": {
+      "src": "Cookbook: no meal on the list that its station makes",
+      "zh": "食谱：列表里没有它的工作站能做的餐",
+      "seg": "tips"
+    },
+    "Cookbook: every meal it can make is full": {
+      "src": "Cookbook: every meal it can make is full",
+      "zh": "食谱：它能做的每道餐都满了",
+      "seg": "tips"
+    },
+    "time": {
+      "src": "time",
+      "zh": "时间",
+      "seg": "tips"
+    },
+    "Building": {
+      "src": "Building",
+      "zh": "建造",
+      "seg": "tips"
+    },
+    "Chests and machines snap onto a link's roof and beside its sides, and a link snaps to a built chest or machine. Off: they place freely next to links too. They never snap to anything else.": {
+      "src": "Chests and machines snap onto a link's roof and beside its sides, and a link snaps to a built chest or machine. Off: they place freely next to links too. They never snap to anything else.",
+      "zh": "宝箱与机器会吸附到枢纽的顶部与两侧，枢纽也会吸附到已建好的宝箱或机器上。关闭后，它们紧挨着枢纽摆放时不再吸附。它们不会吸附到其他任何东西上。",
+      "seg": "tips"
+    },
+    "not found": {
+      "src": "not found",
+      "zh": "未找到",
+      "seg": "tips"
+    },
+    "a snap field of Player not found": {
+      "src": "a snap field of Player not found",
+      "zh": "找不到 Player 的吸附字段",
+      "seg": "tips"
+    },
+    "no chest or machine": {
+      "src": "no chest or machine",
+      "zh": "没有宝箱或机器",
+      "seg": "tips"
+    },
+    "A small arch for a belt. An item that rides under it waits there while items of its kind behind it catch up and stack into it. Items merge only at a merger.": {
+      "src": "A small arch for a belt. An item that rides under it waits there while items of its kind behind it catch up and stack into it. Items merge only at a merger.",
+      "zh": "传送带用的小拱门。行至其下的物品会原地等待，让后方同类物品追上来叠成一摞。物品只在合并器处合并。",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "seg": "tips"
+    },
+    "Worn": {
+      "src": "Worn",
+      "zh": "已磨损",
+      "seg": "tips"
+    },
+    "Broken": {
+      "src": "Broken",
+      "zh": "已损坏",
+      "seg": "tips"
+    },
+    "2 m of straight belt (a 1 m belt takes half, a 4 m belt twice this)": {
+      "src": "2 m of straight belt (a 1 m belt takes half, a 4 m belt twice this)",
+      "zh": "2 米直传送带（1 米带用料减半，4 米带用料加倍）",
+      "seg": "tips"
+    },
+    "drop floor (all the drop floor tiles that touch each other count once)": {
+      "src": "drop floor (all the drop floor tiles that touch each other count once)",
+      "zh": "卸货地板（相互相连的卸货地板只算一处）",
+      "seg": "tips"
+    },
+    "item filter": {
+      "src": "item filter",
+      "zh": "物品过滤器",
+      "seg": "tips"
+    },
+    "power mill": {
+      "src": "power mill",
+      "zh": "动力风车",
+      "seg": "tips"
+    },
+    "trash box (the trash slot on a link)": {
+      "src": "trash box (the trash slot on a link)",
+      "zh": "垃圾箱（枢纽上的垃圾槽）",
+      "seg": "tips"
+    },
+    "rope-drive post": {
+      "src": "rope-drive post",
+      "zh": "绳索传动柱",
+      "seg": "tips"
+    },
+    "trash bin": {
+      "src": "trash bin",
+      "zh": "垃圾井",
+      "seg": "tips"
+    },
+    "Power": {
+      "src": "Power",
+      "zh": "动力",
+      "seg": "tips"
+    },
+    "Power one power mill gives.": {
+      "src": "Power one power mill gives.",
+      "zh": "一台动力风车产生的动力。",
+      "seg": "tips"
+    },
+    "Cost": {
+      "src": "Cost",
+      "zh": "花费",
+      "seg": "tips"
+    },
+    "Power costs": {
+      "src": "Power costs",
+      "zh": "动力消耗",
+      "seg": "tips"
+    },
+    "Set by the mod once it has set the upgrader costs of 0.4.0 (4, 8 and 16) to 0.": {
+      "src": "Set by the mod once it has set the upgrader costs of 0.4.0 (4, 8 and 16) to 0.",
+      "zh": "本 MOD 把 0.4.0 版的升级器动力消耗（4、8、16）归零后会自动置位。",
+      "seg": "tips"
+    },
+    "Power mill": {
+      "src": "Power mill",
+      "zh": "动力风车",
+      "seg": "tips"
+    },
+    "A small wind mill that gives power to the belts and pieces it touches.": {
+      "src": "A small wind mill that gives power to the belts and pieces it touches.",
+      "zh": "小型风车，为接触到的传送带与部件提供动力。",
+      "seg": "tips"
+    },
+    "Power: not in a network yet": {
+      "src": "Power: not in a network yet",
+      "zh": "动力：尚未接入网络",
+      "seg": "tips"
+    },
+    "the 1 m belt": {
+      "src": "the 1 m belt",
+      "zh": "1 米传送带",
+      "seg": "tips"
+    },
+    "the 2 m belt": {
+      "src": "the 2 m belt",
+      "zh": "2 米传送带",
+      "seg": "tips"
+    },
+    "the 4 m belt": {
+      "src": "the 4 m belt",
+      "zh": "4 米传送带",
+      "seg": "tips"
+    },
+    "each corner (right and left)": {
+      "src": "each corner (right and left)",
+      "zh": "每种转角（左转与右转）",
+      "seg": "tips"
+    },
+    "Ramp": {
+      "src": "Ramp",
+      "zh": "坡道",
+      "seg": "tips"
+    },
+    "each ramp (up and down, 1 m and 2 m rise, with or without pillars)": {
+      "src": "each ramp (up and down, 1 m and 2 m rise, with or without pillars)",
+      "zh": "每种坡道（上行与下行，1 米与 2 米高差，带柱与不带柱）",
+      "seg": "tips"
+    },
+    "each item filter (right and left)": {
+      "src": "each item filter (right and left)",
+      "zh": "每种物品过滤器（左向与右向）",
+      "seg": "tips"
+    },
+    "Grinder": {
+      "src": "Grinder",
+      "zh": "粉碎机",
+      "seg": "tips"
+    },
+    "the grinder": {
+      "src": "the grinder",
+      "zh": "粉碎机",
+      "seg": "tips"
+    },
+    "the link": {
+      "src": "the link",
+      "zh": "枢纽",
+      "seg": "tips"
+    },
+    "the 0.5 m belt": {
+      "src": "the 0.5 m belt",
+      "zh": "0.5 米传送带",
+      "seg": "tips"
+    },
+    "the narrow 0.5 m belt": {
+      "src": "the narrow 0.5 m belt",
+      "zh": "0.5 米窄传送带",
+      "seg": "tips"
+    },
+    "the narrow 1 m belt": {
+      "src": "the narrow 1 m belt",
+      "zh": "1 米窄传送带",
+      "seg": "tips"
+    },
+    "the narrow 2 m belt": {
+      "src": "the narrow 2 m belt",
+      "zh": "2 米窄传送带",
+      "seg": "tips"
+    },
+    "each narrow corner (right and left)": {
+      "src": "each narrow corner (right and left)",
+      "zh": "每个窄转角（左和右）",
+      "seg": "tips"
+    },
+    "the narrow link": {
+      "src": "the narrow link",
+      "zh": "窄连接件",
+      "seg": "tips"
+    },
+    "the kitchen link": {
+      "src": "the kitchen link",
+      "zh": "厨房连接件",
+      "seg": "tips"
+    },
+    "the narrow kitchen link": {
+      "src": "the narrow kitchen link",
+      "zh": "窄厨房连接件",
+      "seg": "tips"
+    },
+    "the chest portal": {
+      "src": "the chest portal",
+      "zh": "宝箱传送门",
+      "seg": "tips"
+    },
+    "the cookbook": {
+      "src": "the cookbook",
+      "zh": "食谱",
+      "seg": "tips"
+    },
+    "each drop floor tile (young and adults)": {
+      "src": "each drop floor tile (young and adults)",
+      "zh": "每块卸货地板（幼体与成体两种）",
+      "seg": "tips"
+    },
+    "the trash box": {
+      "src": "the trash box",
+      "zh": "垃圾箱",
+      "seg": "tips"
+    },
+    "the trash bin": {
+      "src": "the trash bin",
+      "zh": "垃圾井",
+      "seg": "tips"
+    },
+    "the merger": {
+      "src": "the merger",
+      "zh": "合并器",
+      "seg": "tips"
+    },
+    "the power mill": {
+      "src": "the power mill",
+      "zh": "动力风车",
+      "seg": "tips"
+    },
+    "the rope-drive post": {
+      "src": "the rope-drive post",
+      "zh": "绳索传动柱",
+      "seg": "tips"
+    },
+    "the level 1 upgrader": {
+      "src": "the level 1 upgrader",
+      "zh": "1 级升级器",
+      "seg": "tips"
+    },
+    "the level 2 upgrader": {
+      "src": "the level 2 upgrader",
+      "zh": "2 级升级器",
+      "seg": "tips"
+    },
+    "the level 3 upgrader": {
+      "src": "the level 3 upgrader",
+      "zh": "3 级升级器",
+      "seg": "tips"
+    },
+    "Recipes": {
+      "src": "Recipes",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "no run": {
+      "src": "no run",
+      "zh": "未运行",
+      "seg": "tips"
+    },
+    "Longest rope between two rope-drive posts, in metres, wheel to wheel.": {
+      "src": "Longest rope between two rope-drive posts, in metres, wheel to wheel.",
+      "zh": "两根绳索传动柱之间绳索的最大长度，单位为米，从滑轮量到滑轮。",
+      "seg": "tips"
+    },
+    "Pick another rope-drive post": {
+      "src": "Pick another rope-drive post",
+      "zh": "请另选一根绳索传动柱",
+      "seg": "tips"
+    },
+    "This post already has three ropes": {
+      "src": "This post already has three ropes",
+      "zh": "这根柱子已经系了三根绳索",
+      "seg": "tips"
+    },
+    "That post already has three ropes": {
+      "src": "That post already has three ropes",
+      "zh": "那根柱子已经系了三根绳索",
+      "seg": "tips"
+    },
+    "Rope: now press E on another post": {
+      "src": "Rope: now press E on another post",
+      "zh": "绳索：现在对另一根柱子按 E",
+      "seg": "tips"
+    },
+    "Rope: cancelled": {
+      "src": "Rope: cancelled",
+      "zh": "绳索：已取消",
+      "seg": "tips"
+    },
+    "Rope cut": {
+      "src": "Rope cut",
+      "zh": "绳索已割断",
+      "seg": "tips"
+    },
+    "Rope tied": {
+      "src": "Rope tied",
+      "zh": "绳索已系好",
+      "seg": "tips"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Cancel the rope. Press E on another post to tie it.": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Cancel the rope. Press E on another post to tie it.",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 取消拉绳。在另一根柱子上按 E 完成系绑。",
+      "seg": "tips"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Cut the rope to the waiting post": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Cut the rope to the waiting post",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 剪断通往等待柱的绳索",
+      "seg": "tips"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Start a rope here (press it again on another post to tie or cut it)": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Start a rope here (press it again on another post to tie or cut it)",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 从这里开始拉绳（在另一根柱子上再按一次即可系绑或剪断）",
+      "seg": "tips"
+    },
+    "A cooking station, iron cooking station, oven, fermenter, cauldron, mead ketill or food preparation table, and the fire under it, snap into place beside a kitchen link and turn to its chef. Off: they place freely there too.": {
+      "src": "A cooking station, iron cooking station, oven, fermenter, cauldron, mead ketill or food preparation table, and the fire under it, snap into place beside a kitchen link and turn to its chef. Off: they place freely there too.",
+      "zh": "烹饪台、铁制烹饪台、烤炉、发酵桶、大锅、蜜酒壶或备餐台，以及其下方的火源，会吸附到厨房链接旁并转向其厨师。关闭时：它们在那个位置也能自由摆放。",
+      "seg": "tips"
+    },
+    "A small crate for a link's side. What the link's machines and chests cannot take is deleted, except the kind in its one slot.": {
+      "src": "A small crate for a link's side. What the link's machines and chests cannot take is deleted, except the kind in its one slot.",
+      "zh": "挂在枢纽侧面的小箱。枢纽的机器与宝箱收不下的物品都会被删除，只有它唯一槽位里的那种除外。",
+      "seg": "tips"
+    },
+    "Trash bin": {
+      "src": "Trash bin",
+      "zh": "垃圾井",
+      "seg": "tips"
+    },
+    "A dark shaft for a belt's end. Every item that falls in is gone. Creatures stop at it.": {
+      "src": "A dark shaft for a belt's end. Every item that falls in is gone. Creatures stop at it.",
+      "zh": "传送带末端的暗色竖井。掉进去的物品都会消失，生物则会在它跟前停下。",
+      "seg": "tips"
+    },
+    "Upgrader": {
+      "src": "Upgrader",
+      "zh": "升级器",
+      "seg": "tips"
+    },
+    "Pieces": {
+      "src": "Pieces",
+      "zh": "影响的部件数",
+      "seg": "tips"
+    },
+    "How many pieces one upgrader of any level boosts: the nearest in its power network, counted in steps from piece to piece. A rope is one step.": {
+      "src": "How many pieces one upgrader of any level boosts: the nearest in its power network, counted in steps from piece to piece. A rope is one step.",
+      "zh": "一个升级器（任意等级）能加速多少个部件：取其动力网中最近的部件，按部件之间的步数计算。一根绳索算一步。",
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "tips"
+    },
+    "vcb black metal": {
+      "src": "vcb black metal",
+      "zh": "vcb 黑金属",
+      "seg": "tips"
+    },
+    "the patch failed:": {
+      "src": "the patch failed:",
+      "zh": "补丁失败："
+    },
+    "ore and fuel the machines on the link take": {
+      "src": "ore and fuel the machines on the link take",
+      "zh": "连接件上的机器收取的矿石和燃料"
+    },
+    "everything in the chest": {
+      "src": "everything in the chest",
+      "zh": "箱子里的所有东西"
+    },
+    "The mouse wheel scrolls.": {
+      "src": "The mouse wheel scrolls.",
+      "zh": "用鼠标滚轮滚动。"
+    },
+    "A game or mod update still adds its new items.": {
+      "src": "A game or mod update still adds its new items.",
+      "zh": " 游戏或模组更新仍会加入其新物品。"
+    },
+    "all other creatures": {
+      "src": "all other creatures",
+      "zh": "其他所有生物"
+    },
+    "What the": {
+      "src": "What the",
+      "zh": "什么"
+    },
+    "is on the list already": {
+      "src": "is on the list already",
+      "zh": "已在名单上"
+    },
+    "Added the creature of": {
+      "src": "Added the creature of",
+      "zh": "已添加生物："
+    },
+    "go straight, the rest turns": {
+      "src": "go straight, the rest turns",
+      "zh": "直行，其余转弯"
+    },
+    "Waiting to go on:": {
+      "src": "Waiting to go on:",
+      "zh": "等待送入："
+    },
+    "Waiting to go out:": {
+      "src": "Waiting to go out:",
+      "zh": "等待运出："
+    },
+    "Cookbook: cooks": {
+      "src": "Cookbook: cooks",
+      "zh": "食谱：烹饪"
+    },
+    "out of its chests.": {
+      "src": "out of its chests.",
+      "zh": "从其箱中取出。"
+    },
+    "anything but": {
+      "src": "anything but",
+      "zh": "除…以外的任何物品"
+    },
+    "New family": {
+      "src": "New family",
+      "zh": " 新家族"
+    },
+    "Power one": {
+      "src": "Power one",
+      "zh": "为其中一个供电"
+    },
+    "<color=orange>Stopped: no power mill in this network</color>": {
+      "src": "<color=orange>Stopped: no power mill in this network</color>",
+      "zh": "<color=orange>已停止：此网络中没有动力风车</color>"
+    },
+    "<color=orange>Stopped: not enough power. Add a power mill or remove a piece.</color>": {
+      "src": "<color=orange>Stopped: not enough power. Add a power mill or remove a piece.</color>",
+      "zh": "<color=orange>已停止：动力不足。请增加动力风车或拆掉一个部件。</color>"
+    },
+    "costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.": {
+      "src": "costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+      "zh": "建造消耗，格式为「物品:数量」，以逗号分隔。物品名用 prefab 名，例如 Wood、Stone、Resin、LeatherScraps。"
+    },
+    "the start of": {
+      "src": "the start of",
+      "zh": "起点"
+    },
+    "the side of": {
+      "src": "the side of",
+      "zh": "侧面"
+    },
+    "a loop": {
+      "src": "a loop",
+      "zh": "环"
+    },
+    "Rope-drive post": {
+      "src": "Rope-drive post",
+      "zh": "绳索传动柱"
+    },
+    "Press E on two posts to tie a rope, and again to cut it.": {
+      "src": "Press E on two posts to tie a rope, and again to cut it.",
+      "zh": "对两根柱子按 E 可系上绳索，再按一次即可割断。"
+    },
+    "on": {
+      "src": "on",
+      "zh": ""
+    },
+    "(vcb blue)": {
+      "src": "(vcb blue)",
+      "zh": "（vcb 蓝色）"
+    },
+    "(vcb grey)": {
+      "src": "(vcb grey)",
+      "zh": "（vcb 灰色）"
+    },
+    "in the network work": {
+      "src": "in the network work",
+      "zh": "在网络中运作"
+    },
+    "times as fast. It takes no power.": {
+      "src": "times as fast. It takes no power.",
+      "zh": "倍速运行，且不消耗动力。"
+    },
+    "nothing, it must sit on a chest, a link or a kitchen link": {
+      "src": "nothing, it must sit on a chest, a link or a kitchen link",
+      "zh": "无，它必须放在宝箱、连接件或厨房连接件上",
+      "from": "legacy"
+    },
+    "nothing, until it sits on a chest, a link or a kitchen link": {
+      "src": "nothing, until it sits on a chest, a link or a kitchen link",
+      "zh": "无，要等它放到宝箱、连接件或厨房连接件上",
+      "from": "legacy"
+    },
+    "Each kitchen link cooks the first card it can make, until the system holds the number. The count covers the chests its kitchen links' chest portals reach, the belts and the stations.": {
+      "src": "Each kitchen link cooks the first card it can make, until the system holds the number. The count covers the chests its kitchen links' chest portals reach, the belts and the stations.",
+      "zh": "每个厨房连接件都会做它能做的第一道餐，直到全系统达到设定数量。统计范围包括它的厨房连接件的宝箱传送门连到的宝箱、传送带和各个工作站。",
+      "from": "legacy"
+    },
+    "<color=orange>no kitchen link here makes it</color>": {
+      "src": "<color=orange>no kitchen link here makes it</color>",
+      "zh": "<color=orange>这里没有厨房连接件会做它</color>",
+      "from": "legacy"
+    },
+    "Every how many slats one carries a dark chevron that points the way the belt runs. 0 shows none.": {
+      "src": "Every how many slats one carries a dark chevron that points the way the belt runs. 0 shows none.",
+      "zh": "每隔多少块板条，其中一块会带有指示传送带运行方向的深色箭头。0 表示不显示。",
+      "from": "legacy"
+    },
+    "A narrow conveyor belt in a stone tunnel, with a greydwarf chef in a small kitchen behind it. Build a cooking station, an iron cooking station, an oven or a fermenter on the open side of the chef's room, behind the belt: it snaps into place. Wood does not ride narrow belts, so put a chest portal on it to bring the wood for the fire from a chest.": {
+      "src": "A narrow conveyor belt in a stone tunnel, with a greydwarf chef in a small kitchen behind it. Build a cooking station, an iron cooking station, an oven or a fermenter on the open side of the chef's room, behind the belt: it snaps into place. Wood does not ride narrow belts, so put a chest portal on it to bring the wood for the fire from a chest.",
+      "zh": "石砌隧道里的窄传送带，后面的小厨房中有一位灰矮人厨师。在传送带后面、厨师房间敞开的一侧建造烹饪台、铁制烹饪台、烤炉或发酵桶，它会自动吸附到位。窄传送带不运送木材，所以在上面放一个宝箱传送门，从宝箱里把烧火用的木材送过来。",
+      "from": "legacy"
+    },
+    "The longest range a chest portal's slider goes to, in metres. Two portals share items only while each is within the other's range. A partner portal that is not loaded is skipped, and items move again once it loads. Past 64 m a partner may not be loaded at the lowest \"Simulation distance\" setting.": {
+      "src": "The longest range a chest portal's slider goes to, in metres. Two portals share items only while each is within the other's range. A partner portal that is not loaded is skipped, and items move again once it loads. Past 64 m a partner may not be loaded at the lowest \"Simulation distance\" setting.",
+      "zh": "宝箱传送门滑块能调到的最大范围，单位米。两个传送门只在彼此都处于对方范围内时才共享物品。未加载的对端传送门会被跳过，等它加载后物品恢复流动。超过 64 米时，在最低的“模拟距离”设置下对端可能不会加载。",
+      "from": "legacy"
+    },
+    "A small wood portal for the side of a chest, a link or a kitchen link. Portals with the same id share items.": {
+      "src": "A small wood portal for the side of a chest, a link or a kitchen link. Portals with the same id share items.",
+      "zh": "装在宝箱、连接件或厨房连接件侧面的小木门。id 相同的传送门共享物品。",
+      "from": "legacy"
+    },
+    "A cooking station, iron cooking station, oven or fermenter, and the fire under it, snap into place beside a kitchen link and turn to its chef. Off: they place freely there too.": {
+      "src": "A cooking station, iron cooking station, oven or fermenter, and the fire under it, snap into place beside a kitchen link and turn to its chef. Off: they place freely there too.",
+      "zh": "烹饪台、铁制烹饪台、烤炉或发酵桶及其下方的火焰，会吸附在厨房连接件旁并转向它的厨师。关：它们在那里也可以自由放置。",
+      "from": "legacy"
+    },
+    "everything in the chest that it does not take": {
+      "src": "everything in the chest that it does not take",
+      "zh": "宝箱里它不拿走的全部东西",
+      "from": "legacy"
+    },
+    "raw food its station takes and fuel its fires or oven burn": {
+      "src": "raw food its station takes and fuel its fires or oven burn",
+      "zh": "它的工作站收取的生食材，以及它的火或烤炉烧掉的燃料",
+      "from": "legacy"
+    },
+    "the food and coal waiting to go out": {
+      "src": "the food and coal waiting to go out",
+      "zh": "等待运出的食物和木炭",
+      "from": "legacy"
+    },
+    "does not ride narrow belts. Put a chest portal on this kitchen link and one on a chest that holds it.</color>": {
+      "src": "does not ride narrow belts. Put a chest portal on this kitchen link and one on a chest that holds it.</color>",
+      "zh": "不会随窄传送带运送。在这个厨房连接件上放一个宝箱传送门，再在装着它的宝箱上放一个。</color>",
+      "from": "legacy"
+    },
+    "\" is not Item:Amount": {
+      "src": "\" is not Item:Amount",
+      "zh": "\" 不是 Item:Amount",
+      "from": "legacy"
+    },
+    "\" is not a whole number of 1 or more": {
+      "src": "\" is not a whole number of 1 or more",
+      "zh": "\" 不是大于等于 1 的整数",
+      "from": "legacy"
+    },
+    "<color=#ffb75c>Taken out:</color>": {
+      "src": "<color=#ffb75c>Taken out:</color>",
+      "zh": "<color=#ffb75c>已取出：</color>",
+      "from": "legacy"
+    },
+    "Off: your auto-pickup leaves items alone that lie on a belt, ramp, corner, item filter, grinder or link, or fall into a trash bin. E still picks them up. On: it takes them, as in vanilla. Only your own game reads this.": {
+      "src": "Off: your auto-pickup leaves items alone that lie on a belt, ramp, corner, item filter, grinder or link, or fall into a trash bin. E still picks them up. On: it takes them, as in vanilla. Only your own game reads this.",
+      "zh": "关闭：自动拾取不会碰那些躺在传送带、坡道、拐角、物品过滤器、粉碎机或枢纽上，以及掉进垃圾井的物品，但按 E 仍可拾取。开启：与原版一样自动拾取。该设置只在你的客户端生效。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "On: {0}\nReaches: no portal",
+      "replacement": "开启：{0}\n未连通传送门",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Host::get_Name"
+      ],
+      "homes": [
+        "method:ConveyorBelts.ChestPortalWindow.StatusText"
+      ]
+    },
+    {
+      "template": "On: {0}",
+      "replacement": "开启：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Host::get_Name"
+      ],
+      "homes": [
+        "method:ConveyorBelts.ChestPortalWindow.StatusText"
+      ]
+    },
+    {
+      "template": "<color=#e0a040>waits: no {0}</color>",
+      "replacement": "<color=#e0a040>等待中：没有 {0}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:ValueTuple`2.Item2"
+      ],
+      "homes": [
+        "method:ConveyorBelts.Cookbook.CardLine"
+      ]
+    },
+    {
+      "template": "No {0} on this network",
+      "replacement": "此网络上没有 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::ToLowerInvariant"
+      ],
+      "homes": [
+        "method:ConveyorBelts.Cookbook.Why"
+      ]
+    },
+    {
+      "template": "{0} needs level {1}",
+      "replacement": "{0} 需要等级 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Meal.Station",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.Cookbook.Why"
+      ]
+    },
+    {
+      "template": "No fire under the {0}",
+      "replacement": "{0} 下方没有火",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::ToLowerInvariant"
+      ],
+      "homes": [
+        "method:ConveyorBelts.Cookbook.Why"
+      ]
+    },
+    {
+      "template": "No {0} reach an {1}",
+      "replacement": "没有 {0} 能到达 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::ToLowerInvariant",
+        "call:String::ToLowerInvariant"
+      ],
+      "homes": [
+        "method:ConveyorBelts.Cookbook.Why"
+      ]
+    },
+    {
+      "template": "On this power network: {0} kitchen link ({1}).",
+      "replacement": "本电力网络中：{0} 个厨房连接（{1}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        ""
+      ],
+      "homes": [
+        "method:ConveyorBelts.CookbookWindow.NetworkText"
+      ]
+    },
+    {
+      "template": "Meals to keep in stock ({0}/{1})",
+      "replacement": "常备餐食（{0}/{1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.CookbookWindow.BuildCards"
+      ]
+    },
+    {
+      "template": "{0} <color=grey>({1} of {2} known)</color>",
+      "replacement": "{0} <color=grey>（已解锁 {1}/{2}）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:IGrouping`2::get_Key",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.CookbookWindow.BuildAddPage"
+      ]
+    },
+    {
+      "template": " <color=grey>({0}, own family)</color>",
+      "replacement": "<color=grey>（{0}，自己的家族）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart.Tag"
+      ]
+    },
+    {
+      "template": " <color=grey>({0},</color> <color=#ffb75c>changed</color><color=grey>)</color>",
+      "replacement": "<color=grey>（{0}，</color><color=#ffb75c>已更改</color><color=grey>）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart.Tag"
+      ]
+    },
+    {
+      "template": ", {0} and {1} more",
+      "replacement": "，{0} 以及另外 {1} 个",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Enumerable::Take",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart.Names"
+      ]
+    },
+    {
+      "template": "On the {0} ({1}/{2})",
+      "replacement": "在 {0} 上（{1}/{2}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "field:FilterPart._noun",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass20_0.<BuildList>b__2"
+      ]
+    },
+    {
+      "template": "You have made {0} families. Delete one first.",
+      "replacement": "你已创建 {0} 个家族。请先删除一个。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass23_0.<BuildPicker>b__1"
+      ]
+    },
+    {
+      "template": "<color=#ffb75c>{0} (on the list)</color>",
+      "replacement": "<color=#ffb75c>{0}（在列表中）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Row.Name"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass23_0.<BuildPicker>g__Draw|3"
+      ]
+    },
+    {
+      "template": "This family is no longer on the {0}.",
+      "replacement": "此家族不再位于 {0} 上。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:FilterPart._noun"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass26_0.<BuildPage>g__Draw|5"
+      ]
+    },
+    {
+      "template": "Members ({0}) <color=grey>{1}-{2}</color>",
+      "replacement": "成员（{0}）<color=grey>{1}-{2}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass26_0.<BuildPage>g__Draw|5"
+      ]
+    },
+    {
+      "template": "<color=#ffb75c>Taken out:</color> {0}",
+      "replacement": "<color=#ffb75c>已取出:</color> {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:FilterPart::Names"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass26_0.<BuildPage>g__Draw|5"
+      ]
+    },
+    {
+      "template": "<color=#ffb75c>Added:</color> {0}",
+      "replacement": "<color=#ffb75c>已添加:</color> {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:FilterPart::Names"
+      ],
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass26_0.<BuildPage>g__Draw|5"
+      ]
+    },
+    {
+      "template": "Filter ({0})",
+      "replacement": "筛选（{0}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ConveyorBelts.LinkWindow/<>c__DisplayClass13_0.<BuildContent>b__2"
+      ]
+    },
+    {
+      "template": "{0} Machines on the link get fed in every mode.",
+      "replacement": "链路上的 {0} 台机器在所有模式下都会被供给。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:ValueTuple`3.Item3"
+      ],
+      "homes": [
+        "method:ConveyorBelts.LinkWindow/<>c__DisplayClass15_0.<BuildSettings>b__0"
+      ]
+    },
+    {
+      "template": "Mode: {0}",
+      "replacement": "模式：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ChestPortal.GetHoverText"
+      ]
+    },
+    {
+      "template": "Chest portal not registered: a vanilla part is missing (portal frame {0}, swirl {1},",
+      "replacement": "箱式传送门未注册：缺少原版部件（传送门框 {0}、漩涡 {1}、",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.ChestPortalPiece.Register"
+      ]
+    },
+    {
+      "template": "iron {0}, eitr {1}, stone block {2})",
+      "replacement": "铁 {0}、埃达之能 {1}、石块 {2}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.ChestPortalPiece.Register"
+      ]
+    },
+    {
+      "template": "{0} {1:0} m",
+      "replacement": "{0} {1:0} m",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.ChestPortalWindow/<>c__DisplayClass10_0.<StatusText>b__0"
+      ]
+    },
+    {
+      "template": "Meals: {0} of {1} on the list, {2} full",
+      "replacement": "餐食：清单上 {0}/{1}，{2} 已饱腹",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Cookbook.StatusLine"
+      ]
+    },
+    {
+      "template": "Cookbook not registered: a vanilla part is missing (stone floor {0}, stone pillar {1},",
+      "replacement": "食谱未注册：缺少原版部件（石地板 {0}、石柱 {1}、",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.CookbookPiece.Register"
+      ]
+    },
+    {
+      "template": "On this power network: {0} kitchen {1} ({2}).",
+      "replacement": "本电力网络中：{0} 个厨房{1}（{2}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CookbookWindow.NetworkText"
+      ]
+    },
+    {
+      "template": "and {0} more",
+      "replacement": "以及其他 {0} 个",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemFilter.GetHoverText"
+      ]
+    },
+    {
+      "template": "{0}-{1} of {2}. Click a row to add it.",
+      "replacement": "第 {0}-{1} 项，共 {2} 项。点击一行即可加入。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass23_0.<BuildPicker>g__Draw|3"
+      ]
+    },
+    {
+      "template": "Full: a family holds at most {0} items.",
+      "replacement": "已满：一个家族最多容纳 {0} 件物品。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass26_0.<BuildPage>g__Edit|4"
+      ]
+    },
+    {
+      "template": "Full: a family keeps at most {0} changes to the game's list. Reset it, or take a change back.",
+      "replacement": "已满：一个家族最多容纳对游戏列表的 {0} 处更改。请重置，或撤销一处更改。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass26_0.<BuildPage>g__Edit|4"
+      ]
+    },
+    {
+      "template": "Members ({0})",
+      "replacement": "成员（{0}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass26_0.<BuildPage>g__Draw|5"
+      ]
+    },
+    {
+      "template": "{0} riding items dropped. Belts take no items until you restart the game.",
+      "replacement": "已掉落 {0} 个传送带上的物品。重启游戏前传送带不再接收物品。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Hands.DropHere"
+      ]
+    },
+    {
+      "template": "Food recipes: {0},",
+      "replacement": "食物配方：{0}，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.ItemFamilies.BuildFoodRecipes"
+      ]
+    },
+    {
+      "template": "The list is full ({0}). Remove an entry first.",
+      "replacement": "列表已满（{0}）。请先移除一项。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.ItemFilter.UseItem"
+      ]
+    },
+    {
+      "template": ", level {0}",
+      "replacement": "，等级 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.KitchenLink.StatusLine"
+      ]
+    },
+    {
+      "template": "Asks for {0}: {1} (through chest portals)",
+      "replacement": "索取 {0}：{1}（通过箱子传送门）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.KitchenLink.StatusLine"
+      ]
+    },
+    {
+      "template": "{0} x{1}",
+      "replacement": "{0} x{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.KitchenLink/<>c.<List>b__77_1"
+      ]
+    },
+    {
+      "template": "Link: moved the output of {0} out by {1:0.0} m, off the machine",
+      "replacement": "连接: 已将 {0} 的输出外移 {1:0.0} 米，脱离机器",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Link.ClearOutput"
+      ]
+    },
+    {
+      "template": "Meals: {0}, {1}",
+      "replacement": "餐食：{0}、{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Meals.Build"
+      ]
+    },
+    {
+      "template": "New family {0}",
+      "replacement": "新家族 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.PersonalFamilies.Make"
+      ]
+    },
+    {
+      "template": "level {0} upgrader",
+      "replacement": "{0} 级升级器",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.PowerConfig.Bind"
+      ]
+    },
+    {
+      "template": "Boosted by a level {0} upgrader: {1} times as fast",
+      "replacement": "受 {0} 级升级器加成：{1} 倍速",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.PowerNode.BoostLine"
+      ]
+    },
+    {
+      "template": "Recipe [{0}] {1} changed to {2}: {3} loaded pieces updated",
+      "replacement": "配方 [{0}] {1} 已更改为 {2}: 已更新 {3} 个已加载构件",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Recipes.Apply"
+      ]
+    },
+    {
+      "template": "copies added {0}, moved over 0.3 m {1}, came over 5 s late {2};",
+      "replacement": "新增副本 {0}，移动超过 0.3 米 {1}，迟到超过 5 秒 {2}；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Riding.get_CopyWork"
+      ]
+    },
+    {
+      "template": "dropped at an open end with no off {0}; stale events or records {1}; merges {2}",
+      "replacement": "掉落在未关闭的开放端 {0}；过期事件或记录 {1}；合并 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Riding.get_CopyWork"
+      ]
+    },
+    {
+      "template": "{0} paths, {1:0.00} m,",
+      "replacement": "{0} 条路径，{1:0.00} 米，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Riding.Describe"
+      ]
+    },
+    {
+      "template": "ends at {0}",
+      "replacement": "终止于 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Riding.Describe"
+      ]
+    },
+    {
+      "template": "{0:0.00} m/s x{1}",
+      "replacement": "{0:0.00} 米/秒 x{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Riding/<>c.<get_Speeds>b__13_0"
+      ]
+    },
+    {
+      "template": "Rope-drive post {0}: partner {1} is post {2} now",
+      "replacement": "绳驱立柱 {0}: 伙伴 {1} 现在是立柱 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrive.Refresh"
+      ]
+    },
+    {
+      "template": "{0} ropes, {1} saved on a full post",
+      "replacement": "{0} 条绳索，{1} 保存在满的柱子上",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrive.SelfTest"
+      ]
+    },
+    {
+      "template": "Rope-drive post {0}: partner {1} is itself or out of range, rope dropped",
+      "replacement": "绳驱立柱 {0}: 伙伴 {1} 是自身或超出范围，绳索已放下",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrive/<>c__DisplayClass16_1.<Refresh>b__0"
+      ]
+    },
+    {
+      "template": "Rope-drive post {0}: partner {1} is missing, the rope waits {2:0} s for it",
+      "replacement": "绳驱立柱 {0}: 伙伴 {1} 缺失，绳索将等待其 {2:0} 秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrive/<>c__DisplayClass16_1.<Refresh>b__0"
+      ]
+    },
+    {
+      "template": "Rope-drive post {0}: partner {1} missing for {2:0} s, rope dropped",
+      "replacement": "绳驱立柱 {0}: 伙伴 {1} 缺失已达 {2:0} 秒，绳索已放下",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrive/<>c__DisplayClass16_1.<Refresh>b__0"
+      ]
+    },
+    {
+      "template": "Rope-drive post {0} loaded, owner {1}: saves {2}",
+      "replacement": "绳驱立柱 {0} 已加载，所有者 {1}: 保存 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePost.Start"
+      ]
+    },
+    {
+      "template": "Rope-drive post {0}: rope to {1} cut by peer {2}",
+      "replacement": "绳驱立柱 {0}: 通往 {1} 的绳索被同伴 {2} 切断",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePost.RPC_RopeCut"
+      ]
+    },
+    {
+      "template": "Too far: {0:0.#} m. The longest rope is {1:0.#} m.",
+      "replacement": "距离太远：{0:0.#} 米。最长的绳索为 {1:0.#} 米。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePost.Tie"
+      ]
+    },
+    {
+      "template": "Ropes: {0} of {1}",
+      "replacement": "绳索：{0}/{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePost.StatusLine"
+      ]
+    },
+    {
+      "template": "to a post {0:0.#} m away",
+      "replacement": "  距立柱 {0} 米",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePost.StatusLine"
+      ]
+    },
+    {
+      "template": "[<color=yellow><b>$KEY_Use</b></color>] Tie a rope to the waiting post ({0:0.#} m)",
+      "replacement": "[<color=yellow><b>$KEY_Use</b></color>] 将绳子系到等待的立柱上（{0:0.#} 米）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePost.KeyHints"
+      ]
+    },
+    {
+      "template": "Carries power by rope to up to three other rope-drive posts, each up to {0:0.#} m away.",
+      "replacement": "通过绳索向最多三个其他绳索驱动柱输送电力，每根距离最远 {0:0.#} 米。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePostPiece.Register"
+      ]
+    },
+    {
+      "template": "stands at {0} turned {1:0}, box {2} to {3}",
+      "replacement": "位于 {0}，朝向 {1:0}，箱体 {2} 至 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.StationPlace.TryGet"
+      ]
+    },
+    {
+      "template": "Set by the mod once it has set a Pieces of {0} (the default before 0.5.0) to {1}.",
+      "replacement": "由模组在将 {0} 的件数（0.5.0 前的默认值）设为 {1} 后写入。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.UpgraderConfig.RaiseOldPieces"
+      ]
+    },
+    {
+      "template": "How many times as fast a piece that a level {0} upgrader boosts works.",
+      "replacement": "被 {0} 级升级器加成的部件工作速度提升的倍数。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.UpgraderConfig.BindBoost"
+      ]
+    },
+    {
+      "template": "Upgrader, level {0}",
+      "replacement": "升级器，{0} 级",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.UpgraderPiece.Register"
+      ]
+    },
+    {
+      "template": "A small box that joins the power network it touches. The {0} nearest pieces",
+      "replacement": "一个接入其所接触的电网的小箱子。最近的 {0} 个部件",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.UpgraderPiece.Register"
+      ]
+    },
+    {
+      "template": "scale {0}, {1} submeshes, {2} materials",
+      "replacement": "缩放 {0}，{1} 个子网格，{2} 个材质",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.BeltPiece.Register"
+      ]
+    },
+    {
+      "template": "; material {0} noSupportWear {1}",
+      "replacement": "; 材质 {0} noSupportWear {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Link.AddSnapPoints"
+      ]
+    },
+    {
+      "template": "Blue core: {0}, shader {1}, textures kept in grey: {2}",
+      "replacement": "蓝色核心: {0}，shader {1}，纹理保持灰色: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.UpgraderLook.BlueCopy"
+      ]
+    },
+    {
+      "template": "{0} <color=yellow>Belt full: waiting</color>",
+      "replacement": "{0} <color=yellow>传送带已满: 等待中</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.BeltFull.Hover"
+      ]
+    },
+    {
+      "template": "Player.{0} not found",
+      "replacement": "未找到 Player.{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.BeltPickup.Patch"
+      ]
+    },
+    {
+      "template": "\nA family goes on as a copy of your version. Your later edits do not change this {0}'s copy.",
+      "replacement": "\n一个家族以你的版本副本继续存在。你之后的编辑不会改变此 {0} 的副本。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.FilterPart/<>c__DisplayClass23_0.<BuildPicker>g__Draw|3"
+      ]
+    },
+    {
+      "template": "What the {0} takes",
+      "replacement": "{0} 接受的物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.ItemFamilies.<Build>g__Machine|8_2"
+      ]
+    },
+    {
+      "template": "{0} is on the list already",
+      "replacement": "{0} 已在列表中",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.ItemFilter.UseItem"
+      ]
+    },
+    {
+      "template": "Added the creature of {0}",
+      "replacement": "已添加 {0} 的同类",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.ItemFilter.UseItem"
+      ]
+    },
+    {
+      "template": "the patch failed: {0}",
+      "replacement": "补丁失败: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.LinkSnap.Patch"
+      ]
+    },
+    {
+      "template": "only {0}",
+      "replacement": "仅 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.LinkWindow.<Lines>g__Which|17_0"
+      ]
+    },
+    {
+      "template": "anything but {0}",
+      "replacement": "除 {0} 之外的任何东西",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.LinkWindow.<Lines>g__Which|17_0"
+      ]
+    },
+    {
+      "template": "Gives {0} of {1}",
+      "replacement": "产出 {0}（上限 {1}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.PowerMill.StatusLine"
+      ]
+    },
+    {
+      "template": "Power one {0} takes.",
+      "replacement": "一台 {0} 所需的电力。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.PowerConfig.Bind"
+      ]
+    },
+    {
+      "template": "{0}\n<color=orange>Stopped: no power mill in this network</color>",
+      "replacement": "{0}\n<color=orange>已停止: 此网络中无动力磨坊</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.PowerNode.StatusLine"
+      ]
+    },
+    {
+      "template": "{0}\n<color=orange>Stopped: not enough power. Add a power mill or remove a piece.</color>",
+      "replacement": "{0}\n<color=orange>已停止: 动力不足。添加一个动力磨坊或移除一个构件。</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.PowerNode.StatusLine"
+      ]
+    },
+    {
+      "template": "Boosts {0} of {1} pieces: {2} times as fast\n",
+      "replacement": "加速 {0}/{1} 个部件：{2} 倍速",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.PowerNode.BoostLine"
+      ]
+    },
+    {
+      "template": "What {0} costs to build, as Item:Amount pairs split by commas. Item names are prefab names, for example Wood, Stone, Resin, LeatherScraps.",
+      "replacement": "建造 {0} 的花费，以 Item:Amount 对的形式用逗号分隔。物品名称为 prefab 名称，例如 Wood、Stone、Resin、LeatherScraps。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.Recipes.Add"
+      ]
+    },
+    {
+      "template": "\"{0}\" is not Item:Amount",
+      "replacement": "「{0}」的格式应为「物品:数量」",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.Recipes.Parse"
+      ]
+    },
+    {
+      "template": "\"{0}\" is not a whole number of 1 or more",
+      "replacement": "「{0}」必须是不小于 1 的整数",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.Recipes.Parse"
+      ]
+    },
+    {
+      "template": "Ropes: {0} of {1}\n  to a post {2:0.#} m away\n  {3} to a post out of sight",
+      "replacement": "绳索: {0} / {1}\n  通往 {2:0.#} 米外的立柱\n  {3} 通往视野外的立柱",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePost.StatusLine"
+      ]
+    },
+    {
+      "template": "{0} (vcb blue)",
+      "replacement": "{0}（vcb 蓝色）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.UpgraderLook.BlueCopy"
+      ]
+    },
+    {
+      "template": "A small box that joins the power network it touches. The {0} nearest pieces in the network work {1} times as fast. It takes no power.",
+      "replacement": "一个小盒子，接入它所接触到的动力网。网中最近的 {0} 个部件工作速度提升到 {1} 倍。它本身不消耗动力。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ConveyorBelts.UpgraderPiece.Register"
+      ]
+    },
+    {
+      "template": "{0} (on the list)</color>",
+      "replacement": "{0}（已在列表中）</color>"
+    },
+    {
+      "template": "Power: not in a network yet",
+      "replacement": "动力：尚未接入网络"
+    },
+    {
+      "template": "Power: {0} used / {1} given",
+      "replacement": "动力：已用 {0} / 可供 {1}"
+    },
+    {
+      "template": "<color=orange>Stopped: no power mill in this network</color>",
+      "replacement": "<color=orange>停机：动力网内没有动力风车</color>"
+    },
+    {
+      "template": "<color=orange>Stopped: not enough power. Add a power mill or remove a piece.</color>",
+      "replacement": "<color=orange>停机：动力不足。请添加动力风车或移除部件。</color>"
+    },
+    {
+      "template": "  {0} to a post out of sight",
+      "replacement": "  另有 {0} 根立柱不可见"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Settings",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 设置"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Add the held item",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 添加手持物品"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Swap",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 交换"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Cancel the rope. Press E on another post to tie it.",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 取消绳索。在另一根立柱上按 E 即可系上。"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Cut the rope to the waiting post",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 切断与待接立柱之间的绳索"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Start a rope here (press it again on another post to tie or cut it)",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 在此开始一根绳索（在另一根立柱上再按一次即可系上或切断）"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Tie a rope to the waiting post ({1} m)",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 把绳索系到待接立柱（{1} 米）"
+    },
+    {
+      "template": "Touches: {0}",
+      "replacement": "接触：{0}"
+    },
+    {
+      "template": "Keeps {0}, deletes the rest of the overflow",
+      "replacement": "保留 {0}，其余溢出一律删除"
+    },
+    {
+      "template": "{0} <color=grey>(family)</color>",
+      "replacement": "{0} <color=grey>（族群）</color>"
+    },
+    {
+      "template": "{0} <color=grey>(creature)</color>",
+      "replacement": "{0} <color=grey>（生物）</color>"
+    },
+    {
+      "template": "<color=grey>empty - add from the right</color>",
+      "replacement": "<color=grey>空 - 从右侧添加</color>"
+    },
+    {
+      "template": "<color=#ffb75c>Goes straight:</color> {0}.",
+      "replacement": "<color=#ffb75c>直行：</color>{0}。"
+    },
+    {
+      "template": "> In <",
+      "replacement": "> 流入 <"
+    },
+    {
+      "template": "> Out <",
+      "replacement": "> 流出 <"
+    },
+    {
+      "template": "Carries power by rope to up to three other rope-drive posts, each up to {0:0.#} m away. Press E on two posts to tie a rope, and again to cut it.",
+      "replacement": "靠绳索把动力传给最多三根其它绳索传动柱，每根最远 {0} 米。在两根立柱上各按一次 E 即可系上绳索，再按一次切断。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ConveyorBelts.RopeDrivePostPiece.Register"
+      ]
+    },
+    {
+      "template": "{0}-{1} of {2}. Click a row to add it. The mouse wheel scrolls.",
+      "replacement": "第 {0}-{1} 项，共 {2} 项。点击一行即可添加。滚轮可滚动。"
+    },
+    {
+      "template": "Fills the chests from the belt. Never takes items out of the chests. Needs a belt that runs into the link. Machines on the link get fed in every mode.",
+      "replacement": "从传送带往宝箱装填，绝不从宝箱取物。需要有一段传送带通入枢纽。无论哪种模式，枢纽上的机器都会得到供料。"
+    },
+    {
+      "template": "Empties the chests onto the belt. Does nothing until a belt runs out of the link. Items on the belt ride past the chests. Machines on the link get fed in every mode.",
+      "replacement": "把宝箱里的东西清空到传送带上。除非有传送带从枢纽向外送出，否则不做任何事。带上的物品会直接经过宝箱。无论哪种模式，枢纽上的机器都会得到供料。"
+    },
+    {
+      "template": "Fills the chests from the belt and empties them onto the belt, so a chest works as a buffer. Each job waits for its belt. Machines on the link get fed in every mode.",
+      "replacement": "既从传送带往宝箱装填，也把宝箱清空到传送带上，让宝箱充当缓冲。两项任务各自等待对应的传送带。无论哪种模式，枢纽上的机器都会得到供料。"
+    }
+  ],
+  "tokens": {
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    },
+    "mp_newest_serpent_ahead": {
+      "src": "ahead",
+      "zh": "前方"
+    },
+    "mp_lname_n_belt_0": {
+      "src": "Belt",
+      "zh": "腰带"
+    },
+    "mp_boss_damage_none": {
+      "src": "nothing",
+      "zh": "无"
+    },
+    "mp_tabs_mode": {
+      "src": "Mode",
+      "zh": "模式"
+    },
+    "mp_lout_give": {
+      "src": "Give",
+      "zh": "给予"
+    },
+    "mp_newest_snap_right": {
+      "src": "right",
+      "zh": "右"
+    },
+    "mp_newest_snap_left": {
+      "src": "left",
+      "zh": "左"
+    },
+    "mp_newest_snap_back": {
+      "src": "back",
+      "zh": "后"
+    },
+    "vnei_search": {
+      "src": "Search...",
+      "zh": "搜索..."
+    },
+    "mp_qol_browser_search": {
+      "src": "Search items...",
+      "zh": "搜索物品..."
+    },
+    "mp_goals_more": {
+      "src": "and {0} more",
+      "zh": "以及另外 {0} 项"
+    },
+    "mp_choice_blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓"
+    },
+    "piece_plateautem_fuel": {
+      "src": "Fuel",
+      "zh": "加入燃料"
+    },
+    "mp_lbl_def_seeds": {
+      "src": "Seeds",
+      "zh": "种子"
+    },
+    "mp_lbl_def_valuables": {
+      "src": "Valuables",
+      "zh": "贵重品"
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭"
+    },
+    "mp_choice_both": {
+      "src": "Both",
+      "zh": "双向"
+    },
+    "mp_panel_full_stack": {
+      "src": "Full stack",
+      "zh": "整组"
+    },
+    "label_cost": {
+      "src": "Cost",
+      "zh": "消耗"
+    },
+    "mp_tabs_mode_ramp": {
+      "src": "Ramp",
+      "zh": "坡道"
+    },
+    "vnei_combined_view": {
+      "src": "Recipes",
+      "zh": "配方"
+    },
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方"
+    },
+    "jotunn_cat_pieces": {
+      "src": "Pieces",
+      "zh": "影响的部件数"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "DA_cat_food": {
+      "src": "Food",
+      "zh": "食物"
+    },
+    "DA_cat_fish": {
+      "src": "Fish",
+      "zh": "鱼"
+    },
+    "DA_cat_trophies": {
+      "src": "Trophies",
+      "zh": "战利品"
+    },
+    "DA_cat_ammo": {
+      "src": "Ammo",
+      "zh": "弹药"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "mp_armpaint_worn": {
+      "src": "Worn",
+      "zh": "已磨损"
+    },
+    "mp_admin_cat_items": {
+      "src": "Items",
+      "zh": "物品"
+    },
+    "mp_admin_cat_creatures": {
+      "src": "Creatures",
+      "zh": "生物"
+    },
+    "vnpc_look_done": {
+      "src": "Done",
+      "zh": "完成"
+    },
+    "smx_fuel": {
+      "src": "fuel",
+      "zh": "燃料"
+    },
+    "vnpc_slevel_food": {
+      "src": "food",
+      "zh": "食物"
+    },
+    "mp_qol_group_trophies": {
+      "src": "Trophies",
+      "zh": "战利品"
+    },
+    "vnpc_ocat_ammo": {
+      "src": "Ammo",
+      "zh": "弹药"
+    },
+    "mod_epicloot_unidentified_suffix": {
+      "src": "Gear",
+      "zh": "装备"
+    },
+    "mp_hb_p_build_title": {
+      "src": "Building",
+      "zh": "建造"
+    },
+    "mp_audit_filter_settings": {
+      "src": "Settings",
+      "zh": "设置"
+    },
+    "vnpc_items": {
+      "src": "items",
+      "zh": "件物品"
+    },
+    "vnei_hand_station": {
+      "src": "Inventory",
+      "zh": "物品栏"
+    }
+  }
+}

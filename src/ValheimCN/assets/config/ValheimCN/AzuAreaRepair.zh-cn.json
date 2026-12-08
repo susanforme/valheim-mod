@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.AzuAreaRepair",
+    "targetName": "AzuAreaRepair",
+    "targetVersion": "1.1.8",
+    "displayName": "AzuAreaRepair - 范围维修",
+    "md5": "2f032dcd8cb853c39e8f4eacf08188d8",
+    "size": 60416
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 常规"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后仅服务器管理员可以修改配置。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::Area Repair": {
+        "name": "范围维修",
+        "desc": {
+          "src": "Automatically repair build pieces within the repair radius [Synced with Server]",
+          "zh": "自动维修半径内的建筑部件。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::Area Repair Radius": {
+        "name": "维修半径",
+        "desc": {
+          "src": "Area Repair Radius for build pieces [Synced with Server]",
+          "zh": "设置维修建筑部件的范围半径。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^(\\d+) pieces repaired$",
+      "replacement": "已维修 $1 个建筑部件",
+      "scope": "local"
+    },
+    {
+      "template": "Server expects you to have {0} (Version: {1}) installed.",
+      "replacement": "服务器要求安装 {0}（版本 {1}）。",
+      "scope": "local"
+    }
+  ]
+}

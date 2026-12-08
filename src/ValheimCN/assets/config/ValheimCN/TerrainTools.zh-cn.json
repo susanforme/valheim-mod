@@ -1,0 +1,337 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Searica.Valheim.TerrainTools",
+    "targetName": "TerrainTools",
+    "targetVersion": "1.6.2",
+    "displayName": "AdvancedTerrainModifiers - 高级地形修改器",
+    "md5": "4426cb93d56113c66aede2573476f884",
+    "size": 474624
+  },
+  "objects": {
+    "config_section": {
+      "Global": "全局",
+      "Radius": "半径",
+      "Sharpness": "硬度",
+      "Hoe": "锄头",
+      "Cultivator": "耕地钯",
+      "Shovel": "铲子"
+    },
+    "config": {
+      "Global::Verbosity": {
+        "name": "日志详细程度",
+        "desc": {
+          "src": "Low will log basic information about the mod. Medium will log information that is useful for troubleshooting. High will log a lot of information, do not set it to this without good reason as it will slow Down your game.",
+          "zh": "低：记录基本信息。中：增加排查问题所需的信息。高：记录大量信息，可能拖慢游戏。"
+        },
+        "value:Low": "低",
+        "value:Medium": "中",
+        "value:High": "高"
+      },
+      "Global::HoverInfo": {
+        "name": "悬停信息",
+        "desc": {
+          "src": "Set to true/enabled to show terrain height when using square terrain tools.",
+          "zh": "使用方形地形工具时显示地形高度。"
+        }
+      },
+      "Global::placementCheckRadius": {
+        "name": "放置检查半径",
+        "desc": {
+          "src": "Dy default, when placing a terrain operation Valheim only checks if you are allowed to place it at the center of the operation. AdvancedTerrainModifiers changes this so that the check is performed at the edges of the area the operation applies to, in order to prevent using a large radius to affect regions that you should not be able to. This config setting controls how far along the radius that extra check is performed, so if you set it to 0, then you restore vanilla behaviour.",
+          "zh": "原版只检查地形操作的中心点。本 MOD 会沿操作半径额外检查，以免用大半径影响无权修改的区域。此值决定额外检查点位于半径的哪个位置，设为 0 恢复原版行为。"
+        }
+      },
+      "Radius::Radius Modifier": {
+        "name": "允许调节半径",
+        "desc": {
+          "src": "Set to true/enabled to allow modifying the radius of terrain tools using the scroll wheel. Note: Radius cannot be changed on square terraforming tools.",
+          "zh": "开启后可用滚轮调整地形工具的半径。方形工具不支持调节半径。"
+        }
+      },
+      "Radius::Adjust Radius Key": {
+        "name": "半径调节修饰键",
+        "desc": {
+          "src": "Modifier key that must be held down when using scroll wheel to change the radius of terrain tools.",
+          "zh": "滚动鼠标滚轮调整地形工具的半径时需按住的修饰键。"
+        }
+      },
+      "Radius::Radius Scroll Speed": {
+        "name": "半径滚轮调节倍率",
+        "desc": {
+          "src": "How much each tick of movement from the scroll wheel will change radius size. Larger magnitude means the radius will faster. Negative numbers will reverse the scroll direction to adjust the radius.",
+          "zh": "控制鼠标滚轮每一格改变多少半径。绝对值越大，变化越快。负值会反转滚动方向。"
+        }
+      },
+      "Radius::Max Radius": {
+        "name": "最大半径",
+        "desc": {
+          "src": "Maximum radius of terrain tools.",
+          "zh": "地形工具可用的最大半径。"
+        }
+      },
+      "Sharpness::Sharpness Modifier": {
+        "name": "允许调节硬度",
+        "desc": {
+          "src": "Set to true/enabled to allow modifying the hardness of terrain tools using the scroll wheel. Note: Sharpness cannot be changed on square terraforming tools and tools that do not alter ground height do not have a hardness.",
+          "zh": "开启后可用滚轮调整地形工具的硬度。方形工具无法调整硬度，不改变地形高度的工具没有硬度选项。"
+        }
+      },
+      "Sharpness::Adjust Sharpness Key": {
+        "name": "硬度调节修饰键",
+        "desc": {
+          "src": "Modifier key that must be held down when using scroll wheel to change the hardness of terrain tools.",
+          "zh": "滚动鼠标滚轮调整地形工具的硬度时需按住的修饰键。"
+        }
+      },
+      "Sharpness::Sharpness Scroll Speed": {
+        "name": "硬度滚轮调节倍率",
+        "desc": {
+          "src": "How much each tick of movement from the scroll wheel will change sharpness. Larger magnitude means the sharpness will faster. Negative numbers will reverse the scroll direction to adjust the sharpness.",
+          "zh": "控制鼠标滚轮每一格改变多少硬度。绝对值越大，变化越快。负值会反转滚动方向。"
+        }
+      },
+      "Shovel::Shovel": {
+        "name": "允许制作铲子",
+        "desc": {
+          "src": "Whether the shovel is craftable in-game. If Enabled then crafting is allowed. If Disabled then crafting new shovels is prevented but existing shovels are untouched.",
+          "zh": "开启后可在游戏中制作铲子。关闭后无法制作新铲子，已有铲子仍可使用。"
+        }
+      },
+      "Hoe::mud_road_v2_sq": {
+        "name": "平整地面（方形）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Hoe::raise_v2_precise": {
+        "name": "抬高地面（精确）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Shovel::lower_v2": {
+        "name": "降低地面",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Hoe::path_v2_square": {
+        "name": "铺设土路（方形）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Hoe::paved_road_v2_square": {
+        "name": "铺设石路（方形）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Hoe::paved_road_v2_path": {
+        "name": "铺设石路（路径）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Hoe::paved_road_v2_path_square": {
+        "name": "铺设石路（方形路径）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Hoe::remove_terrain_mods": {
+        "name": "移除地形改动",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Cultivator::cultivate_v2_square": {
+        "name": "耕地（方形）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Cultivator::cultivate_v2_path": {
+        "name": "耕地（路径）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Cultivator::cultivate_v2_path_square": {
+        "name": "耕地（方形路径）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      },
+      "Cultivator::replant_v2_square": {
+        "name": "恢复植被（方形）",
+        "desc": {
+          "src": "Set to true/enabled to add this terrain tool. Set to false/disabled to remove it.",
+          "zh": "开启后加入此地形工具，关闭后将其移除。"
+        }
+      }
+    }
+  },
+  "tokens": {
+    "cultivate_v2_desc": {
+      "src": "Cultivates ground and levels ground based on player position. Use shift + click to level ground based on where you are pointing (this will smooth the terrain).",
+      "zh": "耕地并以玩家所在处的高度平整地面。按住 Shift 单击可改用指向处的高度，并抚平地形。"
+    },
+    "mud_road_v2_desc": {
+      "src": "Levels ground based on player position. Use shift + click to level ground based on where you are pointing (this will smooth the terrain).",
+      "zh": "以玩家所在处的高度平整地面。按住 Shift 单击可改用指向处的高度，并抚平地形。"
+    },
+    "path_v2_desc": {
+      "src": "Creates a dirt path without affecting ground height.",
+      "zh": "铺设土路，不改变地面高度。"
+    },
+    "paved_road_v2_desc": {
+      "src": "Creates a paved path and levels ground based on player position. Use shift + click to level ground based on where you are pointing (this will smooth the terrain).",
+      "zh": "铺设石路并以玩家所在处的高度平整地面。按住 Shift 单击可改用指向处的高度，并抚平地形。"
+    },
+    "raise_v2_desc": {
+      "src": "Raise grounds up to a maximum of 8 m above it's original height.",
+      "zh": "抬高地面，最高可比原始地面高 8 米。"
+    },
+    "replant_v2_desc": {
+      "src": "Replants terrain without affecting ground height.",
+      "zh": "恢复植被，不改变地面高度。"
+    },
+    "cultivate_v2_square_name": {
+      "src": "Cultivate (quare)",
+      "zh": "耕地（方形）"
+    },
+    "cultivate_v2_square_desc": {
+      "src": "Cultivates ground according to the world grid and levels terrain based on player position. Use shift+click to level ground based on where you are pointing (this will smooth the terrain).",
+      "zh": "沿世界网格耕地，并以玩家所在处的高度平整地面。按住 Shift 单击可改用指向处的高度，并抚平地形。"
+    },
+    "cultivate_v2_path_name": {
+      "src": "Cultivate (Path)",
+      "zh": "耕地（路径）"
+    },
+    "cultivate_v2_path_desc": {
+      "src": "Cultivates ground without affecting ground height.",
+      "zh": "沿路径耕地，不改变地面高度。"
+    },
+    "cultivate_v2_path_square_name": {
+      "src": "Cultivate (Path, Square)",
+      "zh": "耕地（方形路径）"
+    },
+    "cultivate_v2_path_square_desc": {
+      "src": "Cultivates ground according to the world grid without affecting ground height.",
+      "zh": "沿世界网格耕地，不改变地面高度。"
+    },
+    "replant_v2_square_name": {
+      "src": "Replant (Square)",
+      "zh": "恢复植被（方形）"
+    },
+    "replant_v2_square_desc": {
+      "src": "Replants terrain according to world grid without affecting ground height.",
+      "zh": "沿世界网格恢复植被，不改变地面高度。"
+    },
+    "mud_road_v2_sq_name": {
+      "src": "Level Ground (Square)",
+      "zh": "平整地面（方形）"
+    },
+    "mud_road_v2_sq_desc": {
+      "src": "Levels ground according to the world grid based on player position. Use shift+click to level ground based on where you are pointing instead (this will smooth the terrain).",
+      "zh": "沿世界网格以玩家所在处的高度平整地面。按住 Shift 单击可改用指向处的高度，并抚平地形。"
+    },
+    "raise_v2_precise_name": {
+      "src": "Raise Ground (Precision)",
+      "zh": "抬高地面（精确）"
+    },
+    "raise_v2_precise_desc": {
+      "src": "Raise ground with precision accuracy by using scroll wheel to set ground height.",
+      "zh": "用滚轮设置地面高度，精确抬高地面。"
+    },
+    "lower_v2_name": {
+      "src": "Lower Ground",
+      "zh": "降低地面"
+    },
+    "lower_v2_desc": {
+      "src": "Lowers ground just like digging with a pickaxe but will never generate stone from digging.",
+      "zh": "和用镐挖掘一样能降低地面，但挖掘时不会产出石头。"
+    },
+    "path_v2_square_name": {
+      "src": "Pathen (Square)",
+      "zh": "铺设土路（方形）"
+    },
+    "path_v2_square_desc": {
+      "src": "Creates a dirt path according to the world grid without affecting ground height.",
+      "zh": "沿世界网格铺设土路，不改变地面高度。"
+    },
+    "paved_road_v2_square_name": {
+      "src": "Paved Road (Square)",
+      "zh": "铺设石路（方形）"
+    },
+    "paved_road_v2_square_desc": {
+      "src": "Creates a paved path according to the world grid and levels ground based on player position. Use shift+click to level ground based on where you are pointing (this will smooth the terrain).",
+      "zh": "沿世界网格铺设石路，并以玩家所在处的高度平整地面。按住 Shift 单击可改用指向处的高度，并抚平地形。"
+    },
+    "paved_road_v2_path_name": {
+      "src": "Paved Road (Path)",
+      "zh": "铺设石路（路径）"
+    },
+    "paved_road_v2_path_desc": {
+      "src": "Creates a paved path without affecting ground height",
+      "zh": "铺设石路，不改变地面高度。"
+    },
+    "paved_road_v2_path_square_name": {
+      "src": "Paved Road (Path, Square)",
+      "zh": "铺设石路（方形路径）"
+    },
+    "paved_road_v2_path_square_desc": {
+      "src": "Created a paved path according to the world grid without affecting ground height",
+      "zh": "沿世界网格铺设石路，不改变地面高度。"
+    },
+    "remove_terrain_mods_name": {
+      "src": "Remove Terrain Modifications",
+      "zh": "移除地形改动"
+    },
+    "remove_terrain_mods_desc": {
+      "src": "Resets ground height and paint",
+      "zh": "恢复地面原有的高度和地表纹理。"
+    },
+    "shovel_item_name": {
+      "src": "Shovel",
+      "zh": "铲子"
+    },
+    "shovel_item_desc": {
+      "src": "Like a pickaxe, but much better at digging and much worse at mining",
+      "zh": "像镐一样可用于挖掘，不过更擅长挖地，没那么适合采矿。"
+    },
+    "sharpness_hud_name": {
+      "src": "sharpness",
+      "zh": "硬度"
+    },
+    "dig_op_name": {
+      "src": "dig",
+      "zh": "挖掘"
+    },
+    "raise_op_name": {
+      "src": "raise",
+      "zh": "抬高"
+    },
+    "smooth_op_name": {
+      "src": "smoothing",
+      "zh": "平整"
+    },
+    "terrain_tool_hud_name": {
+      "src": "Terrain tool",
+      "zh": "地形工具"
+    }
+  }
+}

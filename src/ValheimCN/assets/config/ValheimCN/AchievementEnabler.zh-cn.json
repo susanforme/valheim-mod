@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "MidnightsFX.AchievementEnabler",
+    "targetName": "AchievementEnabler",
+    "targetVersion": "0.5.2",
+    "displayName": "AchievementEnabler - 成就解锁修复",
+    "md5": "63468fdf44bcd3902344249361e9710f",
+    "size": 41472
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "CheatFlags": "作弊标记",
+      "Achievements": "成就",
+      "AchievementsPanel": "成就面板"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用模组",
+        "desc": {
+          "src": "Master switch, read at startup. Off means nothing is patched and the clearcheateditems command\nis not added.",
+          "zh": "启动时读取的总开关。关闭后不会应用任何补丁，也不会添加 clearcheateditems 命令。"
+        }
+      },
+      "General::EnableDebugMode": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Verbose logging.",
+          "zh": "记录详细日志。"
+        }
+      },
+      "CheatFlags::ClearCharacterCheatFlag": {
+        "name": "清除角色作弊标记",
+        "desc": {
+          "src": "Clear the cheat flag from a character when it loads. The flag no longer blocks achievements, and\ncheat commands no longer set it, but without this a character flagged before still gets a cheated\nnotice in the achievements panel.",
+          "zh": "加载角色时清除作弊标记。标记已不再阻止成就解锁，作弊命令也不会再写入标记。若关闭此选项，以前被标记的角色仍会在成就面板中看到作弊提示。"
+        }
+      },
+      "CheatFlags::IgnoreWorldCheatFlag": {
+        "name": "忽略世界作弊标记",
+        "desc": {
+          "src": "Never treat a world as cheated. The game counts a world as cheated for good once it has a starting\nkey the World Modifiers screen cannot set. That no longer blocks achievements, but without this\nsuch a world still gets a cheated notice in the achievements panel. The keys are left alone.",
+          "zh": "始终不把世界视为作弊。只要世界使用了无法在「世界调整器」界面设置的起始键，游戏就会永久标记该世界。标记已不再阻止成就解锁，不过关闭此选项后，成就面板仍会有作弊提示。世界的键会原样保留。"
+        }
+      },
+      "CheatFlags::ClearItemCheatFlagOnLoad": {
+        "name": "加载时清除物品作弊标记",
+        "desc": {
+          "src": "Clear the cheated flag from every item as it loads, wherever it loads from: your inventory,\nchests, tombstones and items lying in the world. Since Valheim 1.0.14 a flagged item will not\nstack with a clean one, so a single flagged stack keeps splitting every stack of that item you\npick up. Clearing it is what puts stacking back. The flag is gone from the save the next time\nthe item is written, so this cannot be undone by turning the setting off again.",
+          "zh": "加载任何物品时清除作弊标记，包括物品栏、宝箱、墓碑和世界中掉落的物品。自 1.0.14 起，带标记的物品无法与无标记物品堆叠，捡到同类物品时也会不断拆分堆叠。清除后可恢复正常堆叠。物品下次写入存档后，重新关闭此选项也不会恢复原标记。"
+        }
+      },
+      "Achievements::BackfillAchievementStats": {
+        "name": "补录成就进度",
+        "desc": {
+          "src": "Count progress you made while achievements were switched off. The game records every stat twice:\nonce in a raw table that always counts, and once in the table achievements actually read, which\nit skips whenever cheats or mods are detected. Anything done before this mod was installed is\ntherefore in the raw table only, and the game never goes back for it - which is why a character\nwith hundreds of trees felled can still show no progress towards Lumberjack. This copies the raw\nnumbers across when the character loads, taking the higher of the two, so nothing is counted twice.",
+          "zh": "补录成就停用期间积累的进度。游戏将数据分别写入原始统计表和成就统计表。检测到作弊或模组时，只更新原始表。安装本模组前的相关进度不会由游戏补录，因此角色砍过数百棵树也可能没有伐木成就进度。加载角色时会取两张表中的较高值，避免重复计算。"
+        }
+      },
+      "Achievements::KeepBestStats": {
+        "name": "保留最高统计纪录",
+        "desc": {
+          "src": "Put back the best-ever stats the game lowered, and keep them from going down: most days survived in\na row, highest comfort, highest piece built, and the most of each kind of piece built around you.\nUp to Valheim 1.0.20 the game checked a new value against your best at the world's current combat\ndifficulty only, then wrote it over your overall best, so the first days after a change of\ndifficulty could write a small number over a large one and relock achievements such as surviving\n30 days. 1.0.21 stopped that but did not undo it. With this on, bests lowered that way are put back\nfrom the game's per-difficulty records when the character loads, and a best is only ever raised.",
+          "zh": "恢复并保留历史最高纪录，包括连续存活天数、舒适度、最高建筑部件和周围各类建筑部件的最多数量。1.0.20 及以前，游戏只在当前战斗难度下比较新纪录，再覆盖总体纪录，因此切换难度后，较低的数值可能覆盖最高纪录，让存活 30 天等成就重新锁定。1.0.21 修复了覆盖问题，但没有恢复已丢失的纪录。启用后，加载角色时会从各难度的纪录中恢复最高值，之后只增不减。"
+        }
+      },
+      "AchievementsPanel::ShowAllRequirements": {
+        "name": "显示全部成就条件",
+        "desc": {
+          "src": "Show what the achievements you already know about ask for. Every achievement in the panel that is\nnot concealed opens, including the ones the game keeps shut, such as The Homesteader, and its\ndetails name every requirement with your progress, not only the ones already met. Achievements\nearned by holding others list those others. Secret achievements you have not earned stay\nconcealed, and so does any requirement that would give one away, such as the bosses The Viking\nasks for. Turn on ShowSecretAchievements too to see every achievement and every requirement.\nClient side: changes only what your own panel shows, never what counts or unlocks, and takes\neffect the next time the panel is opened.",
+          "zh": "展开面板中所有未隐藏的成就，包括原本无法展开的成就。详情会列出所有条件和进度，也会列出需要预先解锁的其他成就。未解锁的秘密成就仍然隐藏，可能泄露秘密成就的条件也会隐藏。若要查看全部成就及条件，请同时启用「显示秘密成就」。仅影响客户端面板，不影响判定或解锁，下次打开面板时生效。"
+        }
+      },
+      "AchievementsPanel::ShowSecretAchievements": {
+        "name": "显示秘密成就",
+        "desc": {
+          "src": "Show every achievement in the achievements panel. Secret achievements are listed under their real\nname and description instead of \"Concealed\" and \"Only Odin knows what is hidden here.\". With\nShowAllRequirements on too, every achievement opens and names every requirement. Off by default\nbecause it spoils them. Client side: changes only what your own panel shows, never what counts or\nunlocks, and takes effect the next time the panel is opened.",
+          "zh": "在成就面板中显示所有成就。秘密成就将显示真实名称和说明。若同时启用「显示全部成就条件」，还会展开每个成就及其所有条件。默认关闭以避免剧透。仅影响客户端面板，不影响判定或解锁，下次打开面板时生效。"
+        }
+      },
+      "Achievements::VanillaOnlyRequirements": {
+        "name": "成就仅统计原版内容",
+        "desc": {
+          "src": "Limit the craft-, eat-, build-, find- and kill-everything achievements to vanilla items, food, build\npieces, trophies and creatures, leaving out what other mods add. Client-side, and can be changed\nwhile the game is running. Achievements this lets you unlock stay unlocked if you turn it off again.",
+          "zh": "制作、食用、建造、发现和击杀全部内容的成就，仅统计原版物品、食物、建筑部件、战利品和生物，不计入模组新增内容。可在客户端游戏进行中修改。以后关闭此选项也不会让已解锁的成就重新锁定。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "clears the cheated flag from every item you are carrying": {
+      "src": "clears the cheated flag from every item you are carrying",
+      "zh": "清除随身所有物品的作弊标记"
+    },
+    "you need to be in a world with a character loaded": {
+      "src": "you need to be in a world with a character loaded",
+      "zh": "请先载入一个角色并进入世界。"
+    },
+    "Nothing to clear: none of the items you are carrying are flagged as cheated.": {
+      "src": "Nothing to clear: none of the items you are carrying are flagged as cheated.",
+      "zh": "随身物品均无作弊标记，无需清除。"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Cleared the cheated flag from {0} item(s): {1}",
+      "replacement": "已清除 {0} 件物品的作弊标记：{1}",
+      "scope": "local"
+    }
+  ]
+}

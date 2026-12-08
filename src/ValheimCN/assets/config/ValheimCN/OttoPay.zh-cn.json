@@ -1,0 +1,421 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "potto007.OttoPay",
+    "targetName": "OttoPay",
+    "targetVersion": "1.6.8",
+    "displayName": "OttoPay - 奥托支付",
+    "md5": "ea1119473178e477e04cf2a5fa02ec3e",
+    "size": 94208
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Deposit coins": {
+      "src": "Deposit coins",
+      "zh": "存入金币",
+      "homes": [
+        "method:BalanceDropTarget.ShowBalanceTooltip"
+      ],
+      "seg": "hover"
+    },
+    "Click to deposit these coins in your Merchant Bank balance.": {
+      "src": "Click to deposit these coins in your Merchant Bank balance.",
+      "zh": "点击将这些金币存入你的商人银行余额。",
+      "homes": [
+        "api:UITooltip.Set"
+      ],
+      "faces": [
+        "api:UITooltip.Set"
+      ],
+      "seg": "hover"
+    },
+    "Merchant Bank": {
+      "src": "Merchant Bank",
+      "zh": "商人银行",
+      "homes": [
+        "method:BalanceDropTarget.ShowBalanceTooltip"
+      ],
+      "seg": "hover"
+    },
+    "Withdraw coins": {
+      "src": "Withdraw coins",
+      "zh": "取出金币",
+      "homes": [
+        "method:BalancePanel.AttachWithdrawTooltip"
+      ],
+      "seg": "hover"
+    },
+    "Take coins from your Merchant Bank balance and put them in your inventory.\n\nChoose how many in the dialog. Hold Ctrl when you click to take them all.\n\nDrop coins on your balance to deposit them again.": {
+      "src": "Take coins from your Merchant Bank balance and put them in your inventory.\n\nChoose how many in the dialog. Hold Ctrl when you click to take them all.\n\nDrop coins on your balance to deposit them again.",
+      "zh": "从商人银行余额中取出金币，放回你的物品栏。\n\n在对话框中选择数量。点击时按住 Ctrl 即可全部取出。\n\n把金币丢到余额上即可再次存入。",
+      "homes": [
+        "method:BalancePanel.AttachWithdrawTooltip"
+      ],
+      "seg": "hover"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:JoinButton.ShowStoreMessage"
+      ],
+      "seg": "hints"
+    },
+    "ac_text": {
+      "src": "ac_text",
+      "zh": "",
+      "homes": [
+        "method:BalancePanel.Refresh",
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "dialogs"
+    },
+    "AuraPay is on.\n\nA ward aura may charge your Merchant Bank balance to repair the gear you are wearing.": {
+      "src": "AuraPay is on.\n\nA ward aura may charge your Merchant Bank balance to repair the gear you are wearing.",
+      "zh": "AuraPay 已开启。\n\n守护结界光环可能会为修理你穿戴的装备向你的商人银行余额扣费。",
+      "homes": [
+        "method:BalancePanel.RefreshAuraPayToggle"
+      ],
+      "seg": "dialogs"
+    },
+    "Click to turn it off.": {
+      "src": "Click to turn it off.",
+      "zh": "点击关闭。",
+      "homes": [
+        "method:BalancePanel.RefreshAuraPayToggle"
+      ],
+      "seg": "dialogs"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "homes": [
+        "method:BalancePanel.CreatePanel",
+        "method:<ShiftPanelsNextFrame>d__11.MoveNext"
+      ],
+      "seg": "dialogs"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:BalancePanel.CreatePanel",
+        "method:<ShiftPanelsNextFrame>d__11.MoveNext"
+      ],
+      "seg": "dialogs"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "homes": [
+        "method:BalancePanel.CreatePanel"
+      ],
+      "seg": "dialogs"
+    },
+    "AuraPay off: ward auras will not charge your balance.": {
+      "src": "AuraPay off: ward auras will not charge your balance.",
+      "zh": "AuraPay 关：结界灵气不会为你的余额充值。",
+      "homes": [
+        "method:BalancePanel.ToggleAuraPay"
+      ],
+      "seg": "dialogs"
+    },
+    "AuraPay on: ward auras may charge your Merchant Bank balance.": {
+      "src": "AuraPay on: ward auras may charge your Merchant Bank balance.",
+      "zh": "AuraPay 开：结界灵气可为你的商人银行余额充值。",
+      "homes": [
+        "method:BalancePanel.ToggleAuraPay"
+      ],
+      "seg": "dialogs"
+    },
+    "Jewelcrafting Synergy": {
+      "src": "Jewelcrafting Synergy",
+      "zh": "珠宝加工协同",
+      "homes": [
+        "method:<ShiftPanelsNextFrame>d__11.MoveNext"
+      ],
+      "seg": "dialogs"
+    },
+    "Trash": {
+      "src": "Trash",
+      "zh": "杂物",
+      "homes": [
+        "method:<ShiftPanelsNextFrame>d__11.MoveNext"
+      ],
+      "seg": "dialogs"
+    },
+    "<color=#8A8A8A>AuraPay</color>": {
+      "src": "<color=#8A8A8A>AuraPay</color>",
+      "zh": "<color=#8A8A8A>AuraPay</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=#7CFFB2>AuraPay</color>": {
+      "src": "<color=#7CFFB2>AuraPay</color>",
+      "zh": "<color=#7CFFB2>AuraPay</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Join Merchant Bank": {
+      "src": "Join Merchant Bank",
+      "zh": "加入商人银行",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": " 开启后，该配置将锁定，仅服务器管理员可更改。",
+      "seg": "tips"
+    },
+    "Join the Merchant Bank Network.\n\nCoins you pick up vanish into your Merchant Bank balance, held for you by merchant magic. They take no inventory slot and weigh nothing.\n\nAny merchant draws on your balance when you buy, and you can call coins back into your hand whenever you like.": {
+      "src": "Join the Merchant Bank Network.\n\nCoins you pick up vanish into your Merchant Bank balance, held for you by merchant magic. They take no inventory slot and weigh nothing.\n\nAny merchant draws on your balance when you buy, and you can call coins back into your hand whenever you like.",
+      "zh": "加入商人银行网络。\n\n你拾取的金币会消失进商人银行余额，由商人魔法为你保管。它们不占物品栏格子，也没有重量。\n\n购买时任何商人都会从你的余额扣款，你随时可以把金币召回到手上。",
+      "seg": "tips"
+    },
+    "The merchant": {
+      "src": "The merchant",
+      "zh": " 商人",
+      "seg": "tips"
+    },
+    "binds you to the Merchant Bank Network.\nCoins you pick up now go straight to your balance.": {
+      "src": "binds you to the Merchant Bank Network.\nCoins you pick up now go straight to your balance.",
+      "zh": "将你绑定到商人银行网络。\n你拾取的金币现在直接进入余额。",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Pickup": {
+      "src": "Pickup",
+      "zh": "拾取",
+      "seg": "tips"
+    },
+    "Panels to show with 1 row": {
+      "src": "Panels to show with 1 row",
+      "zh": "1 行时显示的面板",
+      "seg": "tips"
+    },
+    "Panels to show with 2 rows": {
+      "src": "Panels to show with 2 rows",
+      "zh": "2 行时显示的面板",
+      "seg": "tips"
+    },
+    "Panels to show with 3 rows": {
+      "src": "Panels to show with 3 rows",
+      "zh": "3 行时显示的面板",
+      "seg": "tips"
+    },
+    "Mods compatibility - Reduced inventory size": {
+      "src": "Mods compatibility - Reduced inventory size",
+      "zh": "模组兼容性 - 缩减背包容量",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "AuraPay is off.\n\nWard auras will not charge your Merchant Bank balance for repairs.": {
+      "src": "AuraPay is off.\n\nWard auras will not charge your Merchant Bank balance for repairs.",
+      "zh": "AuraPay 已关闭。\n\n守护结界光环不会为修理装备向你的商人银行余额扣费。"
+    },
+    "Click to turn it on.": {
+      "src": "Click to turn it on.",
+      "zh": "点击开启。"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Balance: {0} coins.\n\nDrop coins here to deposit them. Any merchant draws on your balance when you buy.",
+      "replacement": "余额：{0} 金币。\n\n把金币丢进来即可存入。任何商人购买时都会从余额中扣款。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:OttoPay.UI.BalanceDropTarget.ShowBalanceTooltip"
+      ]
+    },
+    {
+      "template": "Balance: {0} coins.",
+      "replacement": "余额：{0} 硬币。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:OttoPay.UI.BalanceDropTarget.ShowBalanceTooltip"
+      ]
+    },
+    {
+      "template": "AuraPay is on.\n\nA ward aura may charge your Merchant Bank balance to repair the gear you are wearing.\n\n\n\n{0}\n\nClick to turn it off.",
+      "replacement": "AuraPay 已开启。\n\n结界光环可能会从你的商人银行余额中扣费，以修复你穿戴的装备。\n\n\n\n{0}\n\n点击将其关闭。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:AuraServices::Lines"
+      ],
+      "homes": [
+        "method:OttoPay.UI.BalancePanel.RefreshAuraPayToggle"
+      ]
+    },
+    {
+      "template": "{0} binds you to the Merchant Bank Network.\nCoins you pick up now go straight to your balance.",
+      "replacement": "{0} 将你绑定到商人银行网络。\n你拾取的金币现在直接进入你的余额。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Localization::Localize"
+      ],
+      "homes": [
+        "method:OttoPay.UI.JoinButton.Join"
+      ]
+    },
+    {
+      "template": "{0} binds you to the Merchant Bank Network.",
+      "replacement": "{0} 将你绑定到商会银行网络。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Localization::Localize"
+      ],
+      "homes": [
+        "method:OttoPay.UI.JoinButton.Join"
+      ]
+    },
+    {
+      "template": "Creating pocket UI at {0}",
+      "replacement": "正在于 {0} 创建口袋界面",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalancePanel.CreatePanel"
+      ]
+    },
+    {
+      "template": "Merchant Bank join button created at {0}, size {1}, wanted {2}, labels {3}.",
+      "replacement": "商人银行加入按钮已创建于 {0}，尺寸 {1}，期望 {2}，标签 {3}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoPay.UI.JoinButton.Create"
+      ]
+    },
+    {
+      "template": "Join button has a degenerate size {0} and will not be visible. Falling back to a fixed size.",
+      "replacement": "加入按钮尺寸无效（{0}），将不可见。回退为固定尺寸。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoPay.UI.JoinButton.Create"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "template": "AuraPay is on.",
+      "replacement": "AuraPay 已开启。",
+      "scope": "local"
+    }
+  ],
+  "tokens": {
+    "DA_cat_armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "from": "backfill-20261016"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_craftsort_weight": {
+      "src": "Weight",
+      "zh": "重量"
+    },
+    "mp_stor_trash_title": {
+      "src": "Trash",
+      "zh": "垃圾桶"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    }
+  }
+}

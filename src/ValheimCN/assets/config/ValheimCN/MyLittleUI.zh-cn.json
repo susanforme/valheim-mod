@@ -1,0 +1,5499 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "shudnal.MyLittleUI",
+    "targetName": "MyLittleUI",
+    "targetVersion": "1.2.33",
+    "displayName": "My Little UI - 我的小界面",
+    "md5": "da8f692016345f97d52939132d0a6894",
+    "size": 319488
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Info - Clock": "信息 - 时钟",
+      "Info - Forecast": "信息 - 天气预报",
+      "Info - Forecast - Lists": "信息 - 天气预报 - 列表",
+      "Info - Winds": "信息 - 风向",
+      "Info - Winds - List": "信息 - 风向 - 列表",
+      "Item - Ammo icon and count": "物品 - 弹药图标与数量",
+      "Item - Available resources amount": "物品 - 可用材料数量",
+      "Item - Crafting - Filter": "物品 - 制作 - 筛选",
+      "Item - Crafting - New Mark": "物品 - 制作 - 新品标记",
+      "Item - Durability": "物品 - 耐久度",
+      "Item - Icon": "物品 - 图标",
+      "Item - Tooltip": "物品 - 提示框",
+      "Item - Quality": "物品 - 品质",
+      "Item - Quality - Display": "物品 - 品质 - 显示",
+      "Inventory": "物品栏",
+      "Stats - Main menu": "属性 - 主菜单",
+      "Stats - Character": "属性 - 角色",
+      "Hover - Character": "悬停 - 角色",
+      "Hover - Stations": "悬停 - 站点",
+      "Hover - General": "悬停 - 通用",
+      "Radial Menu": "环形菜单",
+      "Hover - Tameable": "悬停 - 可驯养生物",
+      "Hover - Smelters": "悬停 - 冶炼设施",
+      "Hover - Chests": "悬停 - 箱子",
+      "Hover - Chests - Content": "悬停 - 箱子 - 内容",
+      "Status effects - Map - List": "状态效果 - 地图 - 列表",
+      "Status effects - Map - List element": "状态效果 - 地图 - 列表元素",
+      "Status effects - Map - Sailing indicator": "状态效果 - 地图 - 航行指示器",
+      "Status effects - Nomap - List": "状态效果 - 无地图 - 列表",
+      "Status effects - Nomap - List element": "状态效果 - 无地图 - 列表元素",
+      "Status effects - Nomap - Sailing indicator": "状态效果 - 无地图 - 航行指示器",
+      "Info - Inventory": "信息 - 物品栏",
+      "Info - Inventory - Colors": "信息 - 物品栏 - 颜色",
+      "Chat - Item links": "聊天 - 物品链接",
+      "Chat - Inworld text": "聊天 - 世界内文字"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the mod. [Synced with Server]",
+          "zh": "启用本 MOD。[与服务器同步]"
+        }
+      },
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "配置已锁定，仅服务器管理员可更改。[与服务器同步]"
+        }
+      },
+      "General::Logging enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Enable logging.",
+          "zh": "启用日志记录。"
+        }
+      },
+      "General::Nonlocalized button keys": {
+        "name": "按钮按键不翻译",
+        "desc": {
+          "src": "Keyboard keys A-Z will not be localized in the current keyboard layout. If changed while in game then time should pass for some cached localization strings to be cleared.",
+          "zh": "在当前键盘布局下，A-Z 按键不会被翻译。若在游戏内更改此项，需要等待一段时间，部分已缓存的本地化字符串才会被清除。"
+        }
+      },
+      "General::Disable minimap": {
+        "name": "禁用小地图",
+        "desc": {
+          "src": "Disable the small minimap while keeping the large map available. Does nothing when the world is in nomap mode.",
+          "zh": "禁用小型小地图，但保留大地图可用。世界处于无地图模式时此项无效。"
+        }
+      },
+      "General::Status effects and forecast position fix": {
+        "name": "状态效果与天气预报位置修正",
+        "desc": {
+          "src": "If status effect position was not changed prior to 1.0.11 version - fix status effect list position for forecast.",
+          "zh": "若在 1.0.11 版本之前没有改动过状态效果位置，则修正天气预报对应的状态效果列表位置。"
+        }
+      },
+      "Info - Clock::Show day": {
+        "name": "显示天数",
+        "desc": {
+          "src": "Enable day number [Synced with Server]",
+          "zh": "启用天数显示。[与服务器同步]"
+        }
+      },
+      "Info - Clock::Show day at dawn": {
+        "name": "黎明时显示天数",
+        "desc": {
+          "src": "Show the centered day number message at dawn.",
+          "zh": "黎明时在屏幕中央显示天数提示。"
+        }
+      },
+      "Info - Clock::Show time": {
+        "name": "显示时间",
+        "desc": {
+          "src": "Enable time [Synced with Server]",
+          "zh": "启用时间显示。[与服务器同步]"
+        }
+      },
+      "Info - Clock::Time format 24h": {
+        "name": "24 小时制",
+        "desc": {
+          "src": "Show time in HH:mm format",
+          "zh": "以 HH:mm 格式显示时间"
+        }
+      },
+      "Info - Clock::Background enabled": {
+        "name": "启用背景",
+        "desc": {
+          "src": "Show clock background",
+          "zh": "显示时钟背景"
+        }
+      },
+      "Info - Clock::Background color": {
+        "name": "背景颜色",
+        "desc": {
+          "src": "Clock background color. If not set - minimap background color is used.",
+          "zh": "时钟背景颜色。若不设置，则使用小地图的背景颜色。"
+        }
+      },
+      "Info - Clock::Padding": {
+        "name": "内边距",
+        "desc": {
+          "src": "Left and right indentation for text if both time and day used",
+          "zh": "同时显示时间与天数时，文字的左右缩进"
+        }
+      },
+      "Info - Clock::Position": {
+        "name": "位置",
+        "desc": {
+          "src": "anchoredPosition of clock object transform",
+          "zh": "时钟对象 transform 的 anchoredPosition"
+        }
+      },
+      "Info - Clock::Position Anchor": {
+        "name": "位置锚点",
+        "desc": {
+          "src": "Anchor point of clock object transform",
+          "zh": "时钟对象 transform 的锚点"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Info - Clock::Size": {
+        "name": "尺寸",
+        "desc": {
+          "src": "sizeDelta of clock object transform",
+          "zh": "时钟对象 transform 的 sizeDelta"
+        }
+      },
+      "Info - Clock::Swap day and time": {
+        "name": "交换天数与时间",
+        "desc": {
+          "src": "Swap day and time positions",
+          "zh": "交换天数与时间的显示位置"
+        }
+      },
+      "Info - Clock::Font size": {
+        "name": "字体大小",
+        "desc": {
+          "src": "If not set - value is taken from minimap small biome label",
+          "zh": "若不设置，则取小地图小号生物群系标签的数值"
+        }
+      },
+      "Info - Clock::Font color": {
+        "name": "字体颜色",
+        "desc": {
+          "src": "If not set - value is taken from minimap small biome label",
+          "zh": "若不设置，则取小地图小号生物群系标签的数值"
+        }
+      },
+      "Info - Clock::Time type": {
+        "name": "时间类型",
+        "desc": {
+          "src": "Time to show",
+          "zh": "要显示的时间"
+        },
+        "value:GameTime": "游戏时间",
+        "value:Fuzzy": "模糊",
+        "value:RealTime": "实时",
+        "value:GameAndRealTime": "游戏与现实时间"
+      },
+      "Info - Clock::Time fuzzy words": {
+        "name": "模糊时间用词",
+        "desc": {
+          "src": "The length of the day will be divided into equal periods of time according to the number of words specified.",
+          "zh": "一天的长度会按所填词语的数量均分为若干时段。"
+        },
+        "value": {
+          "src": "Midnight,Early Morning,Before Dawn,Dawn,Morning,Late Morning,Midday,Early Afternoon,Afternoon,Evening,Night,Late Night",
+          "zh": ""
+        }
+      },
+      "Info - Clock::Time format game and real time": {
+        "name": "游戏时间与现实时间的格式",
+        "desc": {
+          "src": "String format for GameAndRealTime time type. Where {0} is game time and {1} is real time",
+          "zh": "GameAndRealTime 时间类型所用的格式字符串。其中 {0} 为游戏时间，{1} 为现实时间。"
+        }
+      },
+      "Info - Forecast::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable next change of weather [Synced with Server]",
+          "zh": "启用下次天气变化的显示。[与服务器同步]"
+        }
+      },
+      "Info - Forecast::Weather background enabled": {
+        "name": "启用天气背景",
+        "desc": {
+          "src": "Show forecast background",
+          "zh": "显示天气预报背景"
+        }
+      },
+      "Info - Forecast::Weather background color": {
+        "name": "天气背景颜色",
+        "desc": {
+          "src": "Forecast background color. If not set - minimap background color is used.",
+          "zh": "天气预报背景颜色。若不设置，则使用小地图的背景颜色。"
+        }
+      },
+      "Info - Forecast::Position Anchor": {
+        "name": "位置锚点",
+        "desc": {
+          "src": "Anchor point of forecast object transform",
+          "zh": "天气预报对象 transform 的锚点"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Info - Forecast::Position": {
+        "name": "位置",
+        "desc": {
+          "src": "anchoredPosition of forecast object transform",
+          "zh": "天气预报对象 transform 的 anchoredPosition"
+        }
+      },
+      "Info - Forecast::Position in nomap": {
+        "name": "无地图模式下的位置",
+        "desc": {
+          "src": "anchoredPosition of forecast object transform in nomap mode",
+          "zh": "无地图模式下天气预报对象 transform 的 anchoredPosition"
+        }
+      },
+      "Info - Forecast::Size": {
+        "name": "尺寸",
+        "desc": {
+          "src": "sizeDelta of forecast object transform",
+          "zh": "天气预报对象 transform 的 sizeDelta"
+        }
+      },
+      "Info - Forecast::Font size": {
+        "name": "字体大小",
+        "desc": {
+          "src": "If not set - value is taken from minimap small biome label",
+          "zh": "若不设置，则取小地图小号生物群系标签的数值"
+        }
+      },
+      "Info - Forecast::Font color": {
+        "name": "字体颜色",
+        "desc": {
+          "src": "If not set - value is taken from minimap small biome label",
+          "zh": "若不设置，则取小地图小号生物群系标签的数值"
+        }
+      },
+      "Info - Forecast::Text padding": {
+        "name": "文字内边距",
+        "desc": {
+          "src": "Margin between icon and text",
+          "zh": "图标与文字之间的间距"
+        }
+      },
+      "Info - Forecast - Lists::Rain": {
+        "name": "雨",
+        "desc": {
+          "src": "Comma separated list of m_psySystems or m_envObject names associated with Rain environments",
+          "zh": "与「雨」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔"
+        },
+        "value": {
+          "src": "Rain,LightRain,MistlandsRain,SlimeRain",
+          "zh": ""
+        }
+      },
+      "Info - Forecast - Lists::Snow": {
+        "name": "雪",
+        "desc": {
+          "src": "Comma separated list of m_psySystems or m_envObject names associated with Snow environments",
+          "zh": "与「雪」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔"
+        },
+        "value": {
+          "src": "SnowStorm",
+          "zh": ""
+        }
+      },
+      "Info - Forecast - Lists::Thunder": {
+        "name": "雷暴",
+        "desc": {
+          "src": "Comma separated list of m_psySystems or m_envObject names associated with Thunder environments",
+          "zh": "与「雷暴」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔"
+        },
+        "value": {
+          "src": "Thunder,MistlandsThunder,AshlandsThunder",
+          "zh": ""
+        }
+      },
+      "Info - Forecast - Lists::Mist": {
+        "name": "雾",
+        "desc": {
+          "src": "Comma separated list of m_psySystems or m_envObject names associated with Mist environments",
+          "zh": "与「雾」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔"
+        },
+        "value": {
+          "src": "Mist,Ashlands_Misty",
+          "zh": ""
+        }
+      },
+      "Info - Forecast - Lists::Ash Rain": {
+        "name": "灰烬雨",
+        "desc": {
+          "src": "Comma separated list of m_psySystems or m_envObject names associated with Ash Cinder Rain environments",
+          "zh": "与「灰烬雨」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔"
+        },
+        "value": {
+          "src": "Ashlands_RainCinder,Ashlands_CinderRain",
+          "zh": ""
+        }
+      },
+      "Info - Winds::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable next winds [Synced with Server]",
+          "zh": "启用后续风向的显示。[与服务器同步]"
+        }
+      },
+      "Info - Winds::Winds background enabled": {
+        "name": "启用风向背景",
+        "desc": {
+          "src": "Show winds background",
+          "zh": "显示风向背景"
+        }
+      },
+      "Info - Winds::Winds background color": {
+        "name": "风向背景颜色",
+        "desc": {
+          "src": "Winds background color. If not set - minimap background color is used.",
+          "zh": "风向背景颜色。若不设置，则使用小地图的背景颜色。"
+        }
+      },
+      "Info - Winds::Progress enabled": {
+        "name": "启用进度条",
+        "desc": {
+          "src": "Show winds progress",
+          "zh": "显示风向进度"
+        }
+      },
+      "Info - Winds::Progress color": {
+        "name": "进度条颜色",
+        "desc": {
+          "src": "Winds progress color. If not set - minimap background color is used.",
+          "zh": "风向进度颜色。若不设置，则使用小地图的背景颜色。"
+        }
+      },
+      "Info - Winds::Winds arrow color": {
+        "name": "风向箭头颜色",
+        "desc": {
+          "src": "Winds arrow color.",
+          "zh": "风向箭头颜色。"
+        }
+      },
+      "Info - Winds::Minimum wind arrow alpha": {
+        "name": "风向箭头最低不透明度",
+        "desc": {
+          "src": "Amount of winds to forecast",
+          "zh": "要预报的风的数量"
+        }
+      },
+      "Info - Winds::Set wind arrow alpha as intensity": {
+        "name": "按风力强度设置箭头不透明度",
+        "desc": {
+          "src": "If enabled - wind arrow will be more transparent with less wind intensity",
+          "zh": "启用后，风力越弱，风向箭头越透明"
+        }
+      },
+      "Info - Winds - List::Wind arrows amount": {
+        "name": "风向箭头数量",
+        "desc": {
+          "src": "Amount of winds to forecast",
+          "zh": "要预报的风的数量"
+        }
+      },
+      "Info - Winds - List::Direction": {
+        "name": "排列方向",
+        "desc": {
+          "src": "Direction of filling",
+          "zh": "排列方向"
+        },
+        "value:RightToLeft": "从右到左",
+        "value:LeftToRight": "从左到右",
+        "value:TopToBottom": "从上到下",
+        "value:BottomToTop": "从下到上"
+      },
+      "Info - Winds - List::Spacing": {
+        "name": "间距",
+        "desc": {
+          "src": "Spacing between arrows",
+          "zh": "箭头之间的间距"
+        }
+      },
+      "Info - Winds - List::Position Anchor": {
+        "name": "位置锚点",
+        "desc": {
+          "src": "Anchor point of winds object transform",
+          "zh": "风向对象 transform 的锚点"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Info - Winds - List::Position": {
+        "name": "位置",
+        "desc": {
+          "src": "anchoredPosition of winds object transform",
+          "zh": "风向对象 transform 的 anchoredPosition"
+        }
+      },
+      "Info - Winds - List::Size": {
+        "name": "尺寸",
+        "desc": {
+          "src": "sizeDelta of winds object transform",
+          "zh": "风向对象 transform 的 sizeDelta"
+        }
+      },
+      "Info - Winds - List::Nomap Wind arrows amount": {
+        "name": "无地图模式风向箭头数量",
+        "desc": {
+          "src": "Amount of winds to forecast",
+          "zh": "要预报的风的数量"
+        }
+      },
+      "Info - Winds - List::Nomap Direction": {
+        "name": "无地图模式排列方向",
+        "desc": {
+          "src": "Direction of filling",
+          "zh": "排列方向"
+        },
+        "value:RightToLeft": "从右到左",
+        "value:LeftToRight": "从左到右",
+        "value:TopToBottom": "从上到下",
+        "value:BottomToTop": "从下到上"
+      },
+      "Info - Winds - List::Nomap Spacing": {
+        "name": "无地图模式间距",
+        "desc": {
+          "src": "Spacing between arrows",
+          "zh": "箭头之间的间距"
+        }
+      },
+      "Info - Winds - List::Nomap Position": {
+        "name": "无地图模式位置",
+        "desc": {
+          "src": "anchoredPosition of winds object transform in nomap mode",
+          "zh": "无地图模式下风向对象 transform 的 anchoredPosition"
+        }
+      },
+      "Info - Winds - List::Nomap Size": {
+        "name": "无地图模式尺寸",
+        "desc": {
+          "src": "sizeDelta of winds object transform",
+          "zh": "风向对象 transform 的 sizeDelta"
+        }
+      },
+      "Item - Ammo icon and count::Ammo count Enabled": {
+        "name": "启用弹药计数",
+        "desc": {
+          "src": "Show amount of available ammo and ammo icon for weapon in hotbar  [Synced with Server]",
+          "zh": "显示快捷栏武器可用的弹药数量与弹药图标。[与服务器同步]"
+        }
+      },
+      "Item - Ammo icon and count::Ammo count Color": {
+        "name": "弹药计数颜色",
+        "desc": {
+          "src": "Color of available ammo for weapon in hotbar",
+          "zh": "快捷栏武器可用弹药的颜色"
+        }
+      },
+      "Item - Ammo icon and count::Ammo count Position": {
+        "name": "弹药计数位置",
+        "desc": {
+          "src": "Position of available ammo for weapon in hotbar",
+          "zh": "快捷栏武器可用弹药的位置"
+        }
+      },
+      "Item - Ammo icon and count::Ammo count FontSize": {
+        "name": "弹药计数字体大小",
+        "desc": {
+          "src": "Show amount of available ammo and ammo icon for weapon in hotbar",
+          "zh": "显示快捷栏武器可用的弹药数量与弹药图标。"
+        }
+      },
+      "Item - Ammo icon and count::Ammo count Alignment": {
+        "name": "弹药计数对齐方式",
+        "desc": {
+          "src": "Text horizontal alignment of available ammo for weapon in hotbar",
+          "zh": "快捷栏武器可用弹药的水平对齐方式"
+        },
+        "value:Left": "左",
+        "value:Center": "中心",
+        "value:Right": "右",
+        "value:Justified": "两端对齐",
+        "value:Flush": "贴边",
+        "value:Geometry": "几何"
+      },
+      "Item - Ammo icon and count::Ammo icon Enabled": {
+        "name": "启用弹药图标",
+        "desc": {
+          "src": "Show icon of available ammo for weapon in hotbar [Synced with Server]",
+          "zh": "显示快捷栏武器可用的弹药图标。[与服务器同步]"
+        }
+      },
+      "Item - Ammo icon and count::Ammo icon Position": {
+        "name": "弹药图标位置",
+        "desc": {
+          "src": "Position of ammo icon for weapon in hotbar",
+          "zh": "快捷栏武器的弹药图标位置"
+        }
+      },
+      "Item - Ammo icon and count::Ammo icon Size": {
+        "name": "弹药图标大小",
+        "desc": {
+          "src": "Ammo icon for weapon in hotbar",
+          "zh": "快捷栏武器的弹药图标"
+        }
+      },
+      "Item - Ammo icon and count::Bait icon Enabled": {
+        "name": "启用鱼饵图标",
+        "desc": {
+          "src": "Show amount of available bait and bait icon for weapon in hotbar [Synced with Server]",
+          "zh": "显示快捷栏武器可用的鱼饵数量与鱼饵图标。[与服务器同步]"
+        }
+      },
+      "Item - Ammo icon and count::Bait ammo Enabled": {
+        "name": "启用鱼饵弹药",
+        "desc": {
+          "src": "Show amount of available ammo and ammo icon for weapon in hotbar [Synced with Server]",
+          "zh": "显示快捷栏武器可用的弹药数量与弹药图标。[与服务器同步]"
+        }
+      },
+      "Item - Ammo icon and count::Mead icon Enabled": {
+        "name": "启用蜜酒图标",
+        "desc": {
+          "src": "Show mead icon for weapon in hotbar [Synced with Server]",
+          "zh": "显示快捷栏武器的蜜酒图标。[与服务器同步]"
+        }
+      },
+      "Item - Available resources amount::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show amount of available resources for crafting in requirements list (player inventory only) [Synced with Server]",
+          "zh": "在材料需求列表中显示可用的制作材料数量（仅统计玩家物品栏）。[与服务器同步]"
+        }
+      },
+      "Item - Available resources amount::Color": {
+        "name": "颜色",
+        "desc": {
+          "src": "Color of amount of available resources.",
+          "zh": "可用材料数量的颜色。"
+        }
+      },
+      "Item - Available resources amount::Multicraft": {
+        "name": "批量制作",
+        "desc": {
+          "src": "Show multicraft buttons [Synced with Server]",
+          "zh": "显示批量制作按钮。[与服务器同步]"
+        }
+      },
+      "Item - Available resources amount::Stop multicraft on cancellation": {
+        "name": "取消时停止多件制作",
+        "desc": {
+          "src": "Stop the multicraft queue if crafting is cancelled before it finishes. Manual cancellation always stops the queue.",
+          "zh": "若在完成前取消制作，则停止多件制作队列。手动取消总会停止队列。"
+        }
+      },
+      "Item - Available resources amount::Multicraft button sounds": {
+        "name": "多件制作按钮音效",
+        "desc": {
+          "src": "Play a click sound when changing the MultiCraft amount with the + and - buttons or mouse wheel.",
+          "zh": "用 +/- 按钮或鼠标滚轮更改多件制作数量时播放点击音效。"
+        }
+      },
+      "Item - Crafting - Filter::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable filtering of craft list. [Synced with Server]",
+          "zh": "启用制作列表筛选。[与服务器同步]"
+        }
+      },
+      "Item - Crafting - Filter::Enable sorting panels": {
+        "name": "启用排序面板",
+        "desc": {
+          "src": "Enable sorting and filtering of craft list. [Synced with Server]",
+          "zh": "启用制作列表的排序与筛选。[与服务器同步]"
+        }
+      },
+      "Item - Crafting - Filter::Craftable recipes first": {
+        "name": "可制作配方优先",
+        "desc": {
+          "src": "Keep craftable recipes above unavailable recipes when using sorting panels. Preserve the selected order within each group.",
+          "zh": "使用排序面板时，把可制作的配方排在不可用配方之上。各分组内保持所选顺序。"
+        }
+      },
+      "Item - Crafting - New Mark::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable mark of new items in craft list. [Synced with Server]",
+          "zh": "在制作列表中标记新物品。[与服务器同步]"
+        }
+      },
+      "Item - Crafting - New Mark::Show only unlocks": {
+        "name": "只显示可解锁项",
+        "desc": {
+          "src": "Show only items that, when crafted, will potentially unlock new recipes.\nThis means items that are used in other recipes.\nIf disabled, all items not yet known to the character will be shown. [Synced with Server]",
+          "zh": "只显示制作后有可能解锁新配方的物品。\n也就是被其他配方用到的物品。\n关闭后，将显示角色尚不认识的所有物品。[与服务器同步]"
+        }
+      },
+      "Item - Crafting - New Mark::Text": {
+        "name": "文本",
+        "desc": {
+          "src": "Text to show.",
+          "zh": "要显示的文本。"
+        },
+        "value": {
+          "src": "?",
+          "zh": ""
+        }
+      },
+      "Item - Crafting - New Mark::Color": {
+        "name": "颜色",
+        "desc": {
+          "src": "Text color.",
+          "zh": "文本颜色。"
+        }
+      },
+      "Item - Crafting - New Mark::Font size": {
+        "name": "字体大小",
+        "desc": {
+          "src": "Text size.",
+          "zh": "文本大小。"
+        }
+      },
+      "Item - Crafting - New Mark::Font style": {
+        "name": "字体样式",
+        "desc": {
+          "src": "Text style.",
+          "zh": "文本样式。"
+        },
+        "value:Normal": "普通",
+        "value:Bold": "粗体",
+        "value:Italic": "斜体",
+        "value:Underline": "下划线",
+        "value:LowerCase": "小写",
+        "value:UpperCase": "大写",
+        "value:SmallCaps": "小型大写字母",
+        "value:Strikethrough": "删除线",
+        "value:Superscript": "上标",
+        "value:Subscript": "下标",
+        "value:Highlight": "高亮"
+      },
+      "Item - Durability::0 - Enabled": {
+        "name": "0 - 启用",
+        "desc": {
+          "src": "Enable color of durability. [Synced with Server]",
+          "zh": "启用耐久度颜色。[与服务器同步]"
+        }
+      },
+      "Item - Durability::1 - Fine": {
+        "name": "1 - 完好",
+        "desc": {
+          "src": "Color of durability > 75%.",
+          "zh": "耐久度 > 75% 时的颜色。"
+        }
+      },
+      "Item - Durability::2 - Worn": {
+        "name": "2 - 磨损",
+        "desc": {
+          "src": "Color of durability > 50%.",
+          "zh": "耐久度 > 50% 时的颜色。"
+        }
+      },
+      "Item - Durability::3 - At risk": {
+        "name": "3 - 危险",
+        "desc": {
+          "src": "Color of durability > 25%.",
+          "zh": "耐久度 > 25% 时的颜色。"
+        }
+      },
+      "Item - Durability::4 - Broken": {
+        "name": "4 - 损坏",
+        "desc": {
+          "src": "Color of durability >= 0%.",
+          "zh": "耐久度 ≥ 0% 时的颜色。"
+        }
+      },
+      "Item - Icon::Icon scale": {
+        "name": "图标大小",
+        "desc": {
+          "src": "Relative scale size of item icons.",
+          "zh": "物品图标的相对大小大小。"
+        }
+      },
+      "Item - Icon::Equipped color": {
+        "name": "已装备颜色",
+        "desc": {
+          "src": "Override for color of equipped items.",
+          "zh": "覆盖已装备物品的颜色。"
+        }
+      },
+      "Item - Tooltip::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Reorder item tooltip details.",
+          "zh": "改进后的物品提示框。按住 Alt 可查看原始提示框"
+        }
+      },
+      "Item - Tooltip::Original tooltip shortcut enabled": {
+        "name": "原始悬浮提示快捷键已启用",
+        "desc": {
+          "src": "Allow holding a shortcut to show the original item tooltip.",
+          "zh": "允许按住快捷键显示原始物品悬浮提示。"
+        }
+      },
+      "Item - Tooltip::Original tooltip shortcut": {
+        "name": "原始悬浮提示快捷键",
+        "desc": {
+          "src": "Hold this shortcut to show the original item tooltip. Set to None to disable the shortcut.",
+          "zh": "按住此快捷键显示原始物品悬浮提示。设为「无」以关闭该快捷键。"
+        }
+      },
+      "Item - Tooltip::Colored numbers": {
+        "name": "彩色数值",
+        "desc": {
+          "src": "Orange and yellow value numbers in tooltip, light blue if disabled",
+          "zh": "提示框中的数值显示为橙色与黄色；关闭后为浅蓝色"
+        }
+      },
+      "Item - Tooltip::Recipe description min font size": {
+        "name": "配方说明最小字号",
+        "desc": {
+          "src": "Make description font smaller to fit more lines",
+          "zh": "缩小说明文字字号以显示更多行"
+        }
+      },
+      "Item - Quality::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show item quality as symbol",
+          "zh": "以符号显示物品品质"
+        }
+      },
+      "Item - Quality::Symbol": {
+        "name": "符号",
+        "desc": {
+          "src": "Symbol to show.",
+          "zh": "要显示的符号。"
+        },
+        "value": {
+          "src": "★",
+          "zh": ""
+        }
+      },
+      "Item - Quality::Symbol Color": {
+        "name": "符号颜色",
+        "desc": {
+          "src": "Symbol color",
+          "zh": "符号颜色"
+        }
+      },
+      "Item - Quality::Symbol Size": {
+        "name": "符号大小",
+        "desc": {
+          "src": "Symbol size",
+          "zh": "符号大小"
+        }
+      },
+      "Item - Quality::Maximum symbols": {
+        "name": "最多符号数",
+        "desc": {
+          "src": "Maximum amount of symbols to show.",
+          "zh": "最多显示的符号数量。"
+        }
+      },
+      "Item - Quality::Numeric quality above level": {
+        "name": "超过该等级后以数字显示品质",
+        "desc": {
+          "src": "Show the quality level followed by one symbol (for example, 9 ★) above this level. Maximum symbols, rows and columns may limit repeated symbols earlier.",
+          "zh": "超过该等级时，在品质等级后追加一个符号（例如 9 ★）。最大符号数、行数与列数可能会让符号更早就停止重复。"
+        }
+      },
+      "Item - Quality::Maximum rows": {
+        "name": "最大行数",
+        "desc": {
+          "src": "Maximum amount of rows to show.",
+          "zh": "最多显示的行数。"
+        }
+      },
+      "Item - Quality::Maximum columns": {
+        "name": "最大列数",
+        "desc": {
+          "src": "Maximum amount of columns to show.",
+          "zh": "最多显示的列数。"
+        }
+      },
+      "Item - Quality::Space between lines": {
+        "name": "行间距",
+        "desc": {
+          "src": "Line spacing.",
+          "zh": "行间距。"
+        }
+      },
+      "Item - Quality::Space between characters": {
+        "name": "字符间距",
+        "desc": {
+          "src": "Character spacing.",
+          "zh": "字符间距。"
+        }
+      },
+      "Item - Quality::Ignore equipment slots": {
+        "name": "忽略装备槽",
+        "desc": {
+          "src": "Ignore custom equipment slots added by AzuEPI or EaQS. Quick slot items will remain.",
+          "zh": "忽略由 AzuEPI 或 EaQS 添加的自定义装备槽。快捷槽中的物品仍会显示。"
+        }
+      },
+      "Item - Quality::Ignore any custom slot": {
+        "name": "忽略所有自定义槽",
+        "desc": {
+          "src": "Ignore every custom slot outside of shown inventory rows.",
+          "zh": "忽略所显示物品栏行之外的所有自定义槽。"
+        }
+      },
+      "Item - Quality - Display::Hide quality on lvl 1 items": {
+        "name": "1 级物品不显示品质",
+        "desc": {
+          "src": "Hide lvl 1 quality if item lvl is 1.",
+          "zh": "物品等级为 1 时不显示其品质。"
+        }
+      },
+      "Item - Quality - Display::Hide quality on equipment slots": {
+        "name": "装备槽不显示品质",
+        "desc": {
+          "src": "Hide quality if item is in equipment slots.",
+          "zh": "物品位于装备槽时不显示品质。"
+        }
+      },
+      "Inventory::Animation speed": {
+        "name": "动画速度",
+        "desc": {
+          "src": "Inventory show/close animation speed",
+          "zh": "物品栏打开/关闭的动画速度"
+        }
+      },
+      "Inventory::Hide long stacks": {
+        "name": "隐藏过长的堆叠数",
+        "desc": {
+          "src": "Hide max stack size if it is too long to show in inventory or hotbar",
+          "zh": "最大堆叠数过长、在物品栏或快捷栏中显示不下时，将其隐藏"
+        }
+      },
+      "Inventory::Enable repair on hold": {
+        "name": "启用长按修理",
+        "desc": {
+          "src": "Hold the keyboard or controller interaction button at a crafting station to repair all eligible items and close the station. Also requires Hover - Stations / Hold to mass repair. [Synced with Server]",
+          "zh": "在制作站点按住键盘或手柄的交互键，即可修理所有可修理的物品并关闭该站点。还需要开启「悬停 - 站点 / 长按批量修理」。[与服务器同步]"
+        }
+      },
+      "Stats - Main menu::Show stats in main menu": {
+        "name": "在主菜单显示属性",
+        "desc": {
+          "src": "Show character statistics in main menu",
+          "zh": "在主菜单显示角色统计。"
+        }
+      },
+      "Stats - Main menu::Show advanced stats in main menu": {
+        "name": "在主菜单显示进阶属性",
+        "desc": {
+          "src": "Show advanced character statistics in main menu",
+          "zh": "在主菜单显示角色进阶统计。"
+        }
+      },
+      "Stats - Main menu::Show all stats in main menu": {
+        "name": "在主菜单显示全部属性",
+        "desc": {
+          "src": "Show all character statistics in main menu",
+          "zh": "在主菜单显示角色全部统计。"
+        }
+      },
+      "Stats - Character::Show character stats on armor hover": {
+        "name": "悬停护甲时显示角色属性",
+        "desc": {
+          "src": "Show character stats in armor tooltip",
+          "zh": "在护甲提示框中显示角色属性"
+        }
+      },
+      "Stats - Character::Show character active effects on weight hover": {
+        "name": "悬停负重时显示角色当前效果",
+        "desc": {
+          "src": "Show character active effects in weight tooltip",
+          "zh": "在负重提示框中显示角色当前效果"
+        }
+      },
+      "Hover - Character::Character Hover": {
+        "name": "角色悬停",
+        "desc": {
+          "src": "Format of baby development's total needed time/percent.",
+          "zh": "幼崽成长所需总时间/百分比的格式。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Character::Show baby growth": {
+        "name": "显示幼崽成长",
+        "desc": {
+          "src": "Show total growth percentage/remaining for babies. [Synced with Server]",
+          "zh": "显示幼崽的成长百分比/剩余时间。[与服务器同步]"
+        }
+      },
+      "Hover - Character::Show offspring": {
+        "name": "显示后代",
+        "desc": {
+          "src": "Show percentage/remaining for new offspring. [Synced with Server]",
+          "zh": "显示新后代的百分比/剩余时间。[与服务器同步]"
+        }
+      },
+      "Hover - Character::Show egg hatching": {
+        "name": "显示蛋的孵化",
+        "desc": {
+          "src": "Show percentage/remaining for egg hatching. [Synced with Server]",
+          "zh": "显示蛋孵化的百分比/剩余时间。[与服务器同步]"
+        }
+      },
+      "Hover - Character::Show love points": {
+        "name": "显示爱意值",
+        "desc": {
+          "src": "Show how many love points creature has (likeliness to be pregnant). [Synced with Server]",
+          "zh": "显示生物拥有的爱意值（怀孕的可能性）。[与服务器同步]"
+        }
+      },
+      "Hover - Stations::Fermenter Hover Enabled": {
+        "name": "启用发酵桶悬停",
+        "desc": {
+          "src": "Enable Hover text for fermenter. [Synced with Server]",
+          "zh": "启用发酵桶的悬停文字。[与服务器同步]"
+        }
+      },
+      "Hover - Stations::Plants Hover Enabled": {
+        "name": "启用植物悬停",
+        "desc": {
+          "src": "Enable Hover text for plants. [Synced with Server]",
+          "zh": "启用植物的悬停文字。[与服务器同步]"
+        }
+      },
+      "Hover - Stations::Pickables Hover Enabled": {
+        "name": "启用可采集物悬停",
+        "desc": {
+          "src": "Enable Hover text for pickables. [Synced with Server]",
+          "zh": "启用可采集物的悬停文字。[与服务器同步]"
+        }
+      },
+      "Hover - Stations::Cooking stations Hover Enabled": {
+        "name": "启用烹饪台悬停",
+        "desc": {
+          "src": "Enable Hover text for cooking stations. [Synced with Server]",
+          "zh": "启用烹饪台的悬停文字。[与服务器同步]"
+        }
+      },
+      "Hover - Stations::Bee Hive Hover Enabled": {
+        "name": "启用蜂房悬停",
+        "desc": {
+          "src": "Enable Hover text for bee hive. [Synced with Server]",
+          "zh": "启用蜂房的悬停文字。[与服务器同步]"
+        }
+      },
+      "Hover - Stations::Fermenter Hover": {
+        "name": "发酵桶悬停",
+        "desc": {
+          "src": "Hover text for fermenter.",
+          "zh": "发酵桶的悬停文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Stations::Plants Hover": {
+        "name": "植物悬停",
+        "desc": {
+          "src": "Hover text for plants.",
+          "zh": "植物的悬停文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Stations::Pickables Hover": {
+        "name": "可采集物悬停",
+        "desc": {
+          "src": "Hover text for pickables.",
+          "zh": "可采集物的悬停文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Stations::Cooking stations Hover": {
+        "name": "烹饪台悬停",
+        "desc": {
+          "src": "Hover text for cooking stations.",
+          "zh": "烹饪台的悬停文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Stations::Bee Hive Hover": {
+        "name": "蜂房悬停",
+        "desc": {
+          "src": "Hover text for bee hive.",
+          "zh": "蜂房的悬停文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Stations::Bee Hive Show total": {
+        "name": "蜂房显示总计",
+        "desc": {
+          "src": "Show total needed time/percent for bee hive.",
+          "zh": "显示蜂房所需的总时间/百分比。"
+        }
+      },
+      "Hover - Stations::Stump Hover Enabled": {
+        "name": "启用树墩悬停",
+        "desc": {
+          "src": "Enable Hover text for stumps when Advize_StumpsRegrow is installed. [Synced with Server]",
+          "zh": "安装 Advize_StumpsRegrow 后，启用树墩的悬停文字。[与服务器同步]"
+        }
+      },
+      "Hover - Stations::Stump Hover": {
+        "name": "树墩悬停",
+        "desc": {
+          "src": "Hover text for stumps.",
+          "zh": "树墩的悬停文字。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Stations::Hold to mass repair": {
+        "name": "长按批量修理",
+        "desc": {
+          "src": "Allow hold-to-repair on this client when Inventory / Enable repair on hold is enabled. Supports keyboard and controller interaction buttons.",
+          "zh": "开启「物品栏 / 启用长按修理」后，允许本客户端长按修理。支持键盘与手柄的交互键。"
+        }
+      },
+      "Hover - General::Hover text width": {
+        "name": "悬停文字宽度",
+        "desc": {
+          "src": "Width of the hover text shown next to the crosshair.",
+          "zh": "显示在准星旁的悬停文字宽度。"
+        }
+      },
+      "Radial Menu::Initial cursor distance": {
+        "name": "初始光标距离",
+        "desc": {
+          "src": "Position of the mouse cursor along the line from the radial menu center (ElementInfo title position) to the initially selected radial element. 0 is the radial center, 1 is the selected element, and 2 is twice the selected-element distance.",
+          "zh": "鼠标光标在「环形菜单中心（ElementInfo 标题位置）到初始选中的环形元素」这条连线上的位置。0 为环心，1 为选中元素，2 为选中元素距离的两倍。"
+        }
+      },
+      "Radial Menu::Show radial menu hint": {
+        "name": "显示环形菜单提示",
+        "desc": {
+          "src": "Show the Open Radial action in hover text when the hovered object can currently accept an item through its contextual radial menu.",
+          "zh": "当悬停的对象当前可以通过其上下文环形菜单接收物品时，在悬停文字中显示「打开环形菜单」这一操作。"
+        }
+      },
+      "Radial Menu::Suppress default radial while hovering": {
+        "name": "悬停时屏蔽默认环形菜单",
+        "desc": {
+          "src": "Prevent the standard radial menu from opening while hover text is visible, even when no contextual radial menu was opened.",
+          "zh": "悬停时抑制默认径向菜单"
+        }
+      },
+      "Radial Menu::Fermenter item selection": {
+        "name": "发酵桶物品选择",
+        "desc": {
+          "src": "Enable contextual radial item selection for fermenters and show only mead bases accepted by the hovered fermenter.",
+          "zh": "为发酵桶启用上下文环形物品选择，并且只显示所悬停发酵桶接受的蜜酒原浆。"
+        }
+      },
+      "Radial Menu::Shield generator item selection": {
+        "name": "盾牌生成器物品选择",
+        "desc": {
+          "src": "Enable contextual radial item selection for shield generators and show only fuel accepted by the hovered generator.",
+          "zh": "为盾牌生成器启用上下文环形物品选择，并且只显示所悬停生成器接受的燃料。"
+        }
+      },
+      "Radial Menu::Use native item search": {
+        "name": "使用原生物品查找",
+        "desc": {
+          "src": "Use Valheim's native IHasHoverMenu/IHasHoverMenuExtended item lookup methods instead of My Little UI's inventory-only side-effect-free search. My Little UI cannot guarantee that methods patched by other mods remain side-effect-free; enabling this setting opts into their behavior and may cause item loss or other compatibility issues. Enable it only when the server/modpack explicitly requires native lookup behavior.",
+          "zh": "使用英灵神殿原生的 IHasHoverMenu/IHasHoverMenuExtended 物品查找方法，而不是 My Little UI 仅限物品栏、无副作用的查找。My Little UI 无法保证被其他 MOD 修补过的方法仍然没有副作用；启用此项即表示接受它们的行为，可能导致物品丢失或其他兼容性问题。仅当服务器/整合包明确要求使用原生查找时才启用。"
+        }
+      },
+      "Hover - Tameable::Tameable Hover": {
+        "name": "可驯养生物悬停",
+        "desc": {
+          "src": "Format of total needed time/percent to tame or to stay fed.",
+          "zh": "驯服或保持饱食所需总时间/百分比的格式。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:MinutesSeconds": "分:秒",
+        "value:Bar": "条"
+      },
+      "Hover - Tameable::Show time to tame": {
+        "name": "显示驯服时间",
+        "desc": {
+          "src": "Show total needed time/percent to tame. [Synced with Server]",
+          "zh": "显示驯服所需的总时间/百分比。[与服务器同步]"
+        }
+      },
+      "Hover - Tameable::Show time to stay fed": {
+        "name": "显示饱食保持时间",
+        "desc": {
+          "src": "Show total needed time/percent to stay fed. [Synced with Server]",
+          "zh": "显示保持饱食所需的总时间/百分比。[与服务器同步]"
+        }
+      },
+      "Hover - Smelters::Show estimated time": {
+        "name": "显示预计时间",
+        "desc": {
+          "src": "Show estimated end time for a smelter station (charcoal kiln, forge, etc. including non vanilla). [Synced with Server]",
+          "zh": "显示冶炼类站点（木炭窑、熔炉等，含非原版）的预计完成时间。[与服务器同步]"
+        }
+      },
+      "Hover - Smelters::Always show fuel and item": {
+        "name": "始终显示燃料与物品",
+        "desc": {
+          "src": "Show current smelting item and fuel loaded on both fuel and ore switches.",
+          "zh": "在燃料槽与矿石槽上都显示当前冶炼的物品与已装燃料。"
+        }
+      },
+      "Hover - Smelters::Show queued items": {
+        "name": "显示排队物品",
+        "desc": {
+          "src": "Show queued items currently being smelted. Doesn't show the list if there is only one item to smelt. [Synced with Server]",
+          "zh": "显示当前正在冶炼的排队物品。只有一件物品待冶炼时不显示该列表。[与服务器同步]"
+        }
+      },
+      "Hover - Smelters::Hold E to add several items": {
+        "name": "长按 E 添加多个物品",
+        "desc": {
+          "src": "Hold E to add several items in faster manner. Can't add more items than station capacity [Synced with Server]",
+          "zh": "长按 E 可更快地添加多个物品。添加数量不能超过站点容量。[与服务器同步]"
+        }
+      },
+      "Hover - Chests::Enable custom names": {
+        "name": "启用自定义名称",
+        "desc": {
+          "src": "Enable custom names for chests. [Synced with Server]",
+          "zh": "启用箱子的自定义名称。[与服务器同步]"
+        }
+      },
+      "Hover - Chests::Hover items format": {
+        "name": "悬停物品格式",
+        "desc": {
+          "src": "Chest items details format to be shown in hover.",
+          "zh": "悬停时显示的箱子物品详情格式。"
+        },
+        "value:Vanilla": "原版",
+        "value:Percentage": "百分比",
+        "value:ItemsMaxRoom": "物品最大容量",
+        "value:FreeSlots": "空槽位"
+      },
+      "Hover - Chests::Hover name format": {
+        "name": "悬停名称格式",
+        "desc": {
+          "src": "Chest name format to be shown in hover.",
+          "zh": "悬停时显示的箱子名称格式。"
+        },
+        "value:Vanilla": "原版",
+        "value:CustomName": "自定义名称",
+        "value:TypeThenCustomName": "类型优先于自定义名",
+        "value:CustomNameThenType": "自定义名优先于类型"
+      },
+      "Hover - Chests::Show rename hint in hover": {
+        "name": "悬停时显示重命名提示",
+        "desc": {
+          "src": "Show rename hotkey hint. You can hide it to make it less noisy.",
+          "zh": "显示重命名的快捷键提示。隐藏它可以让界面更清爽。"
+        }
+      },
+      "Hover - Chests::Show hold to stack hint in hover": {
+        "name": "悬停时显示长按堆叠提示",
+        "desc": {
+          "src": "Show hold to stack hint. You can hide it to make it less noisy.",
+          "zh": "显示长按堆叠的提示。隐藏它可以让界面更清爽。"
+        }
+      },
+      "Hover - Chests - Content::Enable chest content": {
+        "name": "启用箱子内容显示",
+        "desc": {
+          "src": "Enable custom names for chests. [Synced with Server]",
+          "zh": "启用箱子的内容显示。[与服务器同步]"
+        }
+      },
+      "Hover - Chests - Content::Lines to show": {
+        "name": "显示行数",
+        "desc": {
+          "src": "Amount of lines to be shown.",
+          "zh": "要显示的行数。"
+        }
+      },
+      "Hover - Chests - Content::Sorting type": {
+        "name": "排序方式",
+        "desc": {
+          "src": "Sorting type. Position means item position in chest grid.",
+          "zh": "排序方式。「位置」表示按物品在箱子网格中的位置排序。"
+        },
+        "value:Position": "位置",
+        "value:Name": "名称",
+        "value:Weight": "重量",
+        "value:Amount": "数量",
+        "value:Value": "数值"
+      },
+      "Hover - Chests - Content::Sorting direction": {
+        "name": "排序方向",
+        "desc": {
+          "src": "Sorting direction.",
+          "zh": "排序方向。"
+        },
+        "value:Asc": "升序",
+        "value:Desc": "说明"
+      },
+      "Hover - Chests - Content::Entry format": {
+        "name": "条目格式",
+        "desc": {
+          "src": "0 for item name, 1 for total amount",
+          "zh": "0 表示物品名称，1 表示总数量"
+        }
+      },
+      "Hover - Chests - Content::Entry amount color": {
+        "name": "条目数量颜色",
+        "desc": {
+          "src": "Color for amount",
+          "zh": "数量的颜色"
+        }
+      },
+      "Hover - Chests - Content::Entry item name color": {
+        "name": "条目名称颜色",
+        "desc": {
+          "src": "Color for item name",
+          "zh": "物品名称的颜色"
+        }
+      },
+      "Status effects - Map - List::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable repositioning of status effect list. [Synced with Server]",
+          "zh": "允许重新定位状态效果列表。[与服务器同步]"
+        }
+      },
+      "Status effects - Map - List::Position": {
+        "name": "位置",
+        "desc": {
+          "src": "Anchored position of list.",
+          "zh": "列表的锚定位置。"
+        }
+      },
+      "Status effects - Map - List::Direction": {
+        "name": "排列方向",
+        "desc": {
+          "src": "Direction of filling",
+          "zh": "排列方向"
+        },
+        "value:RightToLeft": "从右到左",
+        "value:LeftToRight": "从左到右",
+        "value:TopToBottom": "从上到下",
+        "value:BottomToTop": "从下到上"
+      },
+      "Status effects - Map - List::Spacing": {
+        "name": "间距",
+        "desc": {
+          "src": "Spacing between status effects",
+          "zh": "状态效果之间的间距"
+        }
+      },
+      "Status effects - Map - List element::Custom element enabled": {
+        "name": "启用自定义元素",
+        "desc": {
+          "src": "Enables using of horizontal status effect element [Synced with Server]",
+          "zh": "启用横向的状态效果元素。[与服务器同步]"
+        }
+      },
+      "Status effects - Map - List element::Size": {
+        "name": "尺寸",
+        "desc": {
+          "src": "Vertical capsule size",
+          "zh": "纵向胶囊的尺寸"
+        }
+      },
+      "Status effects - Map - Sailing indicator::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable changing of sailing indicator [Synced with Server]",
+          "zh": "允许修改航行指示器。[与服务器同步]"
+        }
+      },
+      "Status effects - Map - Sailing indicator::Sail power indicator position": {
+        "name": "船帆动力指示器位置",
+        "desc": {
+          "src": "Sail size and rudder indicator position",
+          "zh": "船帆大小与船舵指示器的位置"
+        }
+      },
+      "Status effects - Map - Sailing indicator::Sail power indicator scale": {
+        "name": "船帆动力指示器大小",
+        "desc": {
+          "src": "Sail size and rudder indicator scale",
+          "zh": "船帆大小与船舵指示器的大小"
+        }
+      },
+      "Status effects - Map - Sailing indicator::Wind indicator position": {
+        "name": "风向指示器位置",
+        "desc": {
+          "src": "Wind indicator (ship and wind direction) position",
+          "zh": "风向指示器（船只朝向与风向）的位置"
+        }
+      },
+      "Status effects - Map - Sailing indicator::Wind indicator scale": {
+        "name": "风向指示器大小",
+        "desc": {
+          "src": "Wind indicator (ship and wind direction) scale",
+          "zh": "风向指示器（船只朝向与风向）的大小"
+        }
+      },
+      "Status effects - Nomap - List::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable repositioning of status effect list. [Synced with Server]",
+          "zh": "允许重新定位状态效果列表。[与服务器同步]"
+        }
+      },
+      "Status effects - Nomap - List::Position": {
+        "name": "位置",
+        "desc": {
+          "src": "Anchored position of list.",
+          "zh": "列表的锚定位置。"
+        }
+      },
+      "Status effects - Nomap - List::Direction": {
+        "name": "排列方向",
+        "desc": {
+          "src": "Direction of filling",
+          "zh": "排列方向"
+        },
+        "value:RightToLeft": "从右到左",
+        "value:LeftToRight": "从左到右",
+        "value:TopToBottom": "从上到下",
+        "value:BottomToTop": "从下到上"
+      },
+      "Status effects - Nomap - List::Spacing": {
+        "name": "间距",
+        "desc": {
+          "src": "Spacing between status effects",
+          "zh": "状态效果之间的间距"
+        }
+      },
+      "Status effects - Nomap - List element::Custom element enabled": {
+        "name": "启用自定义元素",
+        "desc": {
+          "src": "Enables using of horizontal status effect element [Synced with Server]",
+          "zh": "启用横向的状态效果元素。[与服务器同步]"
+        }
+      },
+      "Status effects - Nomap - List element::Size": {
+        "name": "尺寸",
+        "desc": {
+          "src": "Vertical capsule size",
+          "zh": "纵向胶囊的尺寸"
+        }
+      },
+      "Status effects - Nomap - Sailing indicator::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable changing of sailing indicator [Synced with Server]",
+          "zh": "允许修改航行指示器。[与服务器同步]"
+        }
+      },
+      "Status effects - Nomap - Sailing indicator::Sail power indicator position": {
+        "name": "船帆动力指示器位置",
+        "desc": {
+          "src": "Sail size and rudder indicator position",
+          "zh": "船帆大小与船舵指示器的位置"
+        }
+      },
+      "Status effects - Nomap - Sailing indicator::Sail power indicator scale": {
+        "name": "船帆动力指示器大小",
+        "desc": {
+          "src": "Sail size and rudder indicator scale",
+          "zh": "船帆大小与船舵指示器的大小"
+        }
+      },
+      "Status effects - Nomap - Sailing indicator::Wind indicator position": {
+        "name": "风向指示器位置",
+        "desc": {
+          "src": "Wind indicator (ship and wind direction) position",
+          "zh": "风向指示器（船只朝向与风向）的位置"
+        }
+      },
+      "Status effects - Nomap - Sailing indicator::Wind indicator scale": {
+        "name": "风向指示器大小",
+        "desc": {
+          "src": "Wind indicator (ship and wind direction) scale",
+          "zh": "风向指示器（船只朝向与风向）的大小"
+        }
+      },
+      "Info - Inventory::Show current weight": {
+        "name": "显示当前负重",
+        "desc": {
+          "src": "Enable showing weight (current / max) [Synced with Server]",
+          "zh": "启用负重显示（当前 / 上限）。[与服务器同步]"
+        }
+      },
+      "Info - Inventory::Show current slots": {
+        "name": "显示当前槽位",
+        "desc": {
+          "src": "Enable current slots (emtpy / max) [Synced with Server]",
+          "zh": "启用槽位显示（已用 / 上限）。[与服务器同步]"
+        }
+      },
+      "Info - Inventory::Weight background": {
+        "name": "负重背景",
+        "desc": {
+          "src": "Color of weight block background",
+          "zh": "负重区块背景的颜色"
+        }
+      },
+      "Info - Inventory::Slots background": {
+        "name": "槽位背景",
+        "desc": {
+          "src": "Color of slots block background",
+          "zh": "槽位区块背景的颜色"
+        }
+      },
+      "Info - Inventory::Show weight left until encumbered": {
+        "name": "显示距离超重的剩余负重",
+        "desc": {
+          "src": "Invert weight value. Show how much weight you can take until encumbered.",
+          "zh": "反转负重数值：显示在超重之前还能携带多少重量。"
+        }
+      },
+      "Info - Inventory::Show slots space taken": {
+        "name": "显示已占用的槽位",
+        "desc": {
+          "src": "Invern current slots. Show how much space is taken.",
+          "zh": "反转槽位数值：显示已占用的空间。"
+        }
+      },
+      "Info - Inventory - Colors::1 - Fine": {
+        "name": "1 - 完好",
+        "desc": {
+          "src": "Color of amount < 50%.",
+          "zh": "数量 < 50% 时的颜色。"
+        }
+      },
+      "Info - Inventory - Colors::2 - Half": {
+        "name": "2 - 一半",
+        "desc": {
+          "src": "Color of amount > 50%.",
+          "zh": "数量 > 50% 时的颜色。"
+        }
+      },
+      "Info - Inventory - Colors::3 - A lot": {
+        "name": "3 - 较多",
+        "desc": {
+          "src": "Color of amount > 75%.",
+          "zh": "数量 > 75% 时的颜色。"
+        }
+      },
+      "Info - Inventory - Colors::4 - Full": {
+        "name": "4 - 满",
+        "desc": {
+          "src": "Color of amount >= 100%.",
+          "zh": "数量 ≥ 100% 时的颜色。"
+        }
+      },
+      "Info - Inventory::Weight position Anchor": {
+        "name": "负重位置锚点",
+        "desc": {
+          "src": "Anchor point of an element",
+          "zh": "元素的锚点"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Info - Inventory::Slots position Anchor": {
+        "name": "槽位位置锚点",
+        "desc": {
+          "src": "Anchor point of an element",
+          "zh": "元素的锚点"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Info - Inventory::Weight position": {
+        "name": "负重位置",
+        "desc": {
+          "src": "anchoredPosition from anchor point",
+          "zh": "相对锚点的 anchoredPosition"
+        }
+      },
+      "Info - Inventory::Slots position": {
+        "name": "槽位位置",
+        "desc": {
+          "src": "anchoredPosition from anchor point",
+          "zh": "相对锚点的 anchoredPosition"
+        }
+      },
+      "Info - Inventory::Weight font color": {
+        "name": "负重字体颜色",
+        "desc": {
+          "src": "Font color.",
+          "zh": "字体颜色。"
+        }
+      },
+      "Info - Inventory::Slots font color": {
+        "name": "槽位字体颜色",
+        "desc": {
+          "src": "Font color.",
+          "zh": "字体颜色。"
+        }
+      },
+      "Chat - Item links::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable localized item links in chat.",
+          "zh": "在聊天中启用已汉化的物品链接。"
+        }
+      },
+      "Chat - Item links::Link item modifier": {
+        "name": "物品链接修饰键",
+        "desc": {
+          "src": "Hold this shortcut while clicking an inventory item to send it as a localized item link to Normal chat. Set it to None to disable the shortcut.",
+          "zh": "按住此快捷键并点击物品栏中的物品，即可将其作为已汉化的物品链接发送到普通聊天。设为「无」可禁用该快捷键。"
+        }
+      },
+      "Chat - Item links::Hold to inspect chat modifier": {
+        "name": "查看聊天修饰键",
+        "desc": {
+          "src": "Hold this shortcut to keep chat visible, unlock the mouse cursor and block camera look so item link tooltips can be inspected. Set it to None to disable chat inspection.",
+          "zh": "按住此快捷键可保持聊天可见、解锁鼠标光标并禁止镜头转动，以便查看物品链接的提示框。设为「无」可禁用聊天查看。"
+        }
+      },
+      "Chat - Item links::Link color": {
+        "name": "链接颜色",
+        "desc": {
+          "src": "Color of the localized item name in chat links.",
+          "zh": "聊天链接中已汉化物品名称的颜色。"
+        }
+      },
+      "Chat - Item links::Brackets color": {
+        "name": "括号颜色",
+        "desc": {
+          "src": "Color of the square brackets around item links.",
+          "zh": "物品链接两侧方括号的颜色。"
+        }
+      },
+      "Chat - Item links::Text style": {
+        "name": "文字样式",
+        "desc": {
+          "src": "Text style for item links. Bold, Italic and Underline can be combined.",
+          "zh": "物品链接的文字样式。粗体、斜体与下划线可以叠加。"
+        },
+        "value:None": "无",
+        "value:Bold": "粗体",
+        "value:Italic": "斜体",
+        "value:Underline": "下划线"
+      },
+      "Chat - Inworld text::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable changes of inworld floating texts.",
+          "zh": "启用对世界内浮动文字的修改。"
+        }
+      },
+      "Chat - Inworld text::Default font color": {
+        "name": "默认字体颜色",
+        "desc": {
+          "src": "Font color.",
+          "zh": "字体颜色。"
+        }
+      },
+      "Chat - Inworld text::Whisper font color": {
+        "name": "密语字体颜色",
+        "desc": {
+          "src": "Font color.",
+          "zh": "字体颜色。"
+        }
+      },
+      "Chat - Inworld text::Shout font color": {
+        "name": "呼喊字体颜色",
+        "desc": {
+          "src": "Font color.",
+          "zh": "字体颜色。"
+        }
+      },
+      "Chat - Inworld text::Ping font color": {
+        "name": "标记字体颜色",
+        "desc": {
+          "src": "Font color.",
+          "zh": "字体颜色。"
+        }
+      },
+      "Chat - Inworld text::Ping text": {
+        "name": "标记文字",
+        "desc": {
+          "src": "Ping text.",
+          "zh": "标记文字。"
+        },
+        "value": {
+          "src": "PING",
+          "zh": ""
+        }
+      },
+      "Chat - Inworld text::Add a darker backking": {
+        "name": "添加更深的衬底",
+        "desc": {
+          "src": "Add darker back to shouts and pings to make text more visible.",
+          "zh": "为呼喊与标记添加更深的衬底，让文字更清晰。"
+        }
+      },
+      "Chat - Inworld text::Darker backking intensity": {
+        "name": "衬底加深程度",
+        "desc": {
+          "src": "Transparency of darken element.",
+          "zh": "加深元素的不透明度。"
+        }
+      },
+      "Hover - Stations::Cooking station next item": {
+        "name": "悬停烹饪台：下一个物品"
+      },
+      "Hover - Stations::Cooking station Remove last item": {
+        "name": "悬停烹饪台：移除最后一个物品"
+      },
+      "General::NexusID": {
+        "name": "模组编号"
+      },
+      "Stats - Character::Show character active magic effects (EpicLoot) on weight hover": {
+        "name": "悬停负重时显示角色身上的主动魔法效果（EpicLoot）"
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Info - Clock": {
+      "src": "Info - Clock",
+      "zh": "信息 - 时钟",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Info - Forecast": {
+      "src": "Info - Forecast",
+      "zh": "信息 - 天气预报",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Info - Forecast - Lists": {
+      "src": "Info - Forecast - Lists",
+      "zh": "信息 - 天气预报 - 列表",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Ash Rain": {
+      "src": "Ash Rain",
+      "zh": "灰烬雨",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Info - Winds": {
+      "src": "Info - Winds",
+      "zh": "信息 - 风向",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Nomap Direction": {
+      "src": "Nomap Direction",
+      "zh": "无地图模式排列方向",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Stats - Character": {
+      "src": "Stats - Character",
+      "zh": "属性 - 角色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Hover - Character": {
+      "src": "Hover - Character",
+      "zh": "悬停 - 角色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Character Hover": {
+      "src": "Character Hover",
+      "zh": "角色悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Hover - Stations": {
+      "src": "Hover - Stations",
+      "zh": "悬停 - 站点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Fermenter Hover Enabled": {
+      "src": "Fermenter Hover Enabled",
+      "zh": "启用发酵桶悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Plants Hover Enabled": {
+      "src": "Plants Hover Enabled",
+      "zh": "启用植物悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Pickables Hover Enabled": {
+      "src": "Pickables Hover Enabled",
+      "zh": "启用可采集物悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Fermenter Hover": {
+      "src": "Fermenter Hover",
+      "zh": "发酵桶悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Plants Hover": {
+      "src": "Plants Hover",
+      "zh": "植物悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Pickables Hover": {
+      "src": "Pickables Hover",
+      "zh": "可采集物悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Bee Hive Hover": {
+      "src": "Bee Hive Hover",
+      "zh": "蜂房悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Stump Hover Enabled": {
+      "src": "Stump Hover Enabled",
+      "zh": "启用树墩悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Stump Hover": {
+      "src": "Stump Hover",
+      "zh": "树墩悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Hover - General": {
+      "src": "Hover - General",
+      "zh": "悬停 - 通用",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Hover - Tameable": {
+      "src": "Hover - Tameable",
+      "zh": "悬停 - 可驯养生物",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Tameable Hover": {
+      "src": "Tameable Hover",
+      "zh": "可驯养生物悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Hover - Smelters": {
+      "src": "Hover - Smelters",
+      "zh": "悬停 - 冶炼设施",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Hover - Chests": {
+      "src": "Hover - Chests",
+      "zh": "悬停 - 箱子",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Hover - Chests - Content": {
+      "src": "Hover - Chests - Content",
+      "zh": "悬停 - 箱子 - 内容",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:InventoryPanel.OnPanelSettingChanged"
+      ],
+      "seg": "dialogs"
+    },
+    "type": {
+      "src": "type",
+      "zh": "类型",
+      "homes": [
+        "method:RadialMenuItemSearch.TryGetInventoryItems"
+      ],
+      "seg": "dialogs"
+    },
+    "Info - Inventory": {
+      "src": "Info - Inventory",
+      "zh": "信息 - 物品栏",
+      "homes": [
+        "method:InventoryPanel.OnPanelSettingChanged"
+      ],
+      "seg": "dialogs"
+    },
+    "Kills": {
+      "src": "Kills",
+      "zh": "击杀",
+      "homes": [
+        "method:FejdStartup_UpdateCharacterList_MainMenuStats.Postfix"
+      ],
+      "seg": "dialogs"
+    },
+    "Enable Quick Slots": {
+      "src": "Enable Quick Slots",
+      "zh": " 启用快捷槽",
+      "homes": [
+        "method:InventoryPanel.GetCurrentSlotsAmount"
+      ],
+      "seg": "dialogs"
+    },
+    "MLUI_AmmoMead": {
+      "src": "MLUI_AmmoMead",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Day 0": {
+      "src": "Day 0",
+      "zh": " 第 0 天",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Time": {
+      "src": "Time",
+      "zh": "时间",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "PING": {
+      "src": "PING",
+      "zh": "标记",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "mead": {
+      "src": "mead",
+      "zh": "蜜酒",
+      "homes": [
+        "method:MyLittleUI.AmmoCountIcon/ElementExtraData.IsMeadAmmo",
+        "method:MyLittleUI.CraftSort/<>c.<InitToolsCategory>b__20_0"
+      ],
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:MyLittleUI.ChestHoverText/TextInput_Hide_ChestRename"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:MyLittleUI.ChatItemLinks/Chat_Update_InspectItemLinks"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:MyLittleUI.RadialMenuItemReceiver/<>c.<GetTargetInitializationMethods>b__10_0"
+      ],
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "homes": [
+        "method:MyLittleUI.CraftFilter/InventoryGui_Show_ClearCache"
+      ],
+      "seg": "tips"
+    },
+    "Chat": {
+      "src": "Chat",
+      "zh": "聊天",
+      "homes": [
+        "method:MyLittleUI.CraftFilter/InventoryGui_UpdateRecipe_HandleFieldFocus.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Block": {
+      "src": "Block",
+      "zh": "格挡",
+      "homes": [
+        "method:MyLittleUI.CraftFilter/InventoryGui_UpdateRecipe_HandleFieldFocus.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Console": {
+      "src": "Console",
+      "zh": "控制台",
+      "homes": [
+        "method:MyLittleUI.CraftFilter/InventoryGui_UpdateRecipe_HandleFieldFocus.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "物品栏",
+      "homes": [
+        "method:MyLittleUI.CraftFilter/InventoryGui_UpdateRecipe_HandleFieldFocus.Postfix",
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food": {
+      "src": "Food",
+      "zh": "食物",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitFoodCategory"
+      ],
+      "seg": "tips"
+    },
+    "food": {
+      "src": "food",
+      "zh": "食物",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitFoodCategory"
+      ],
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitArmorCategory"
+      ],
+      "seg": "tips"
+    },
+    "Demister": {
+      "src": "Demister",
+      "zh": "驱雾器",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitArmorCategory"
+      ],
+      "seg": "tips"
+    },
+    "Skills": {
+      "src": "Skills",
+      "zh": "技能",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitSkillsCategory"
+      ],
+      "seg": "tips"
+    },
+    "Melee": {
+      "src": "Melee",
+      "zh": "近战",
+      "homes": [
+        "method:MyLittleUI.CraftSort.<InitSkillsCategory>g__AddMelee|16_0",
+        "method:MyLittleUI.CraftSort.InitSkillsCategory"
+      ],
+      "seg": "tips"
+    },
+    "Bows": {
+      "src": "Bows",
+      "zh": "弓",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitBowsCategory"
+      ],
+      "seg": "tips"
+    },
+    "Crossbows": {
+      "src": "Crossbows",
+      "zh": "弩",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitCrossbowsCategory"
+      ],
+      "seg": "tips"
+    },
+    "Magic": {
+      "src": "Magic",
+      "zh": "魔法",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitMagicCategory"
+      ],
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitToolsCategory"
+      ],
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitToolsCategory"
+      ],
+      "seg": "tips"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "homes": [
+        "method:MyLittleUI.HoldToFuel.<AddOnHold>g__CanContinue|5_0",
+        "method:MyLittleUI.StationRepair.GetUseButton"
+      ],
+      "seg": "tips"
+    },
+    "Minimap is not initialized, skipping clock init": {
+      "src": "Minimap is not initialized, skipping clock init",
+      "zh": "小地图未初始化，跳过时钟初始化",
+      "homes": [
+        "method:MyLittleUI.InfoBlocks.AddInfoBlocks"
+      ],
+      "seg": "tips"
+    },
+    "Info blocks added to hud": {
+      "src": "Info blocks added to hud",
+      "zh": "已向 HUD 添加信息块",
+      "homes": [
+        "method:MyLittleUI.InfoBlocks.AddInfoBlocks"
+      ],
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:ExtraSlotsAPI.Extensions/<>c__DisplayClass0_0.<ToExtraSlot>b__1"
+      ],
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable the mod. [Synced with Server]": {
+      "src": "Enable the mod. [Synced with Server]",
+      "zh": "启用本 MOD。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Configuration is locked and can be changed by server admins only. [Synced with Server]": {
+      "src": "Configuration is locked and can be changed by server admins only. [Synced with Server]",
+      "zh": "配置已锁定，仅服务器管理员可更改。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Logging enabled": {
+      "src": "Logging enabled",
+      "zh": "启用日志",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable logging.": {
+      "src": "Enable logging.",
+      "zh": "启用日志记录。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Nonlocalized button keys": {
+      "src": "Nonlocalized button keys",
+      "zh": "按钮按键不翻译",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keyboard keys A-Z will not be localized in the current keyboard layout. If changed while in game then time should pass for some cached localization strings to be cleared.": {
+      "src": "Keyboard keys A-Z will not be localized in the current keyboard layout. If changed while in game then time should pass for some cached localization strings to be cleared.",
+      "zh": "在当前键盘布局下，A-Z 按键不会被翻译。若在游戏内更改此项，需要等待一段时间，部分已缓存的本地化字符串才会被清除。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Disable minimap": {
+      "src": "Disable minimap",
+      "zh": "禁用小地图",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Disable the small minimap while keeping the large map available. Does nothing when the world is in nomap mode.": {
+      "src": "Disable the small minimap while keeping the large map available. Does nothing when the world is in nomap mode.",
+      "zh": "禁用小型小地图，但保留大地图可用。世界处于无地图模式时此项无效。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Status effects and forecast position fix": {
+      "src": "Status effects and forecast position fix",
+      "zh": "状态效果与天气预报位置修正",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "If status effect position was not changed prior to 1.0.11 version - fix status effect list position for forecast.": {
+      "src": "If status effect position was not changed prior to 1.0.11 version - fix status effect list position for forecast.",
+      "zh": "若在 1.0.11 版本之前没有改动过状态效果位置，则修正天气预报对应的状态效果列表位置。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show day": {
+      "src": "Show day",
+      "zh": "显示天数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable day number [Synced with Server]": {
+      "src": "Enable day number [Synced with Server]",
+      "zh": "启用天数显示。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show day at dawn": {
+      "src": "Show day at dawn",
+      "zh": "黎明时显示天数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show the centered day number message at dawn.": {
+      "src": "Show the centered day number message at dawn.",
+      "zh": "黎明时在屏幕中央显示天数提示。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show time": {
+      "src": "Show time",
+      "zh": "显示时间",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable time [Synced with Server]": {
+      "src": "Enable time [Synced with Server]",
+      "zh": "启用时间显示。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Time format 24h": {
+      "src": "Time format 24h",
+      "zh": "24 小时制",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show time in HH:mm format": {
+      "src": "Show time in HH:mm format",
+      "zh": "以 HH:mm 格式显示时间",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Background enabled": {
+      "src": "Background enabled",
+      "zh": "启用背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show clock background": {
+      "src": "Show clock background",
+      "zh": "显示时钟背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Background color": {
+      "src": "Background color",
+      "zh": "背景颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Clock background color. If not set - minimap background color is used.": {
+      "src": "Clock background color. If not set - minimap background color is used.",
+      "zh": "时钟背景颜色。若不设置，则使用小地图的背景颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Left and right indentation for text if both time and day used": {
+      "src": "Left and right indentation for text if both time and day used",
+      "zh": "同时显示时间与天数时，文字的左右缩进",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Position": {
+      "src": "Position",
+      "zh": "位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "anchoredPosition of clock object transform": {
+      "src": "anchoredPosition of clock object transform",
+      "zh": "时钟对象 transform 的 anchoredPosition",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Position Anchor": {
+      "src": "Position Anchor",
+      "zh": "位置锚点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchor point of clock object transform": {
+      "src": "Anchor point of clock object transform",
+      "zh": "时钟对象 transform 的锚点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Size": {
+      "src": "Size",
+      "zh": "尺寸",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "sizeDelta of clock object transform": {
+      "src": "sizeDelta of clock object transform",
+      "zh": "时钟对象 transform 的 sizeDelta",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Swap day and time": {
+      "src": "Swap day and time",
+      "zh": "交换天数与时间",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Swap day and time positions": {
+      "src": "Swap day and time positions",
+      "zh": "交换天数与时间的显示位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Font size": {
+      "src": "Font size",
+      "zh": "字体大小",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "If not set - value is taken from minimap small biome label": {
+      "src": "If not set - value is taken from minimap small biome label",
+      "zh": "若不设置，则取小地图小号生物群系标签的数值",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Font color": {
+      "src": "Font color",
+      "zh": "字体颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Time type": {
+      "src": "Time type",
+      "zh": "时间类型",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Time to show": {
+      "src": "Time to show",
+      "zh": "要显示的时间",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Time fuzzy words": {
+      "src": "Time fuzzy words",
+      "zh": "模糊时间用词",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Midnight,Early Morning,Before Dawn,Dawn,Morning,Late Morning,Midday,Early Afternoon,Afternoon,Evening,Night,Late Night": {
+      "src": "Midnight,Early Morning,Before Dawn,Dawn,Morning,Late Morning,Midday,Early Afternoon,Afternoon,Evening,Night,Late Night",
+      "zh": "午夜,凌晨,拂晓前,黎明,清晨,上午,正午,午后,下午,傍晚,夜晚,深夜",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "The length of the day will be divided into equal periods of time according to the number of words specified.": {
+      "src": "The length of the day will be divided into equal periods of time according to the number of words specified.",
+      "zh": "一天的长度会按所填词语的数量均分为若干时段。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Time format game and real time": {
+      "src": "Time format game and real time",
+      "zh": "游戏时间与现实时间的格式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable next change of weather [Synced with Server]": {
+      "src": "Enable next change of weather [Synced with Server]",
+      "zh": "启用下次天气变化的显示。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Weather background enabled": {
+      "src": "Weather background enabled",
+      "zh": "启用天气背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show forecast background": {
+      "src": "Show forecast background",
+      "zh": "显示天气预报背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Weather background color": {
+      "src": "Weather background color",
+      "zh": "天气背景颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Forecast background color. If not set - minimap background color is used.": {
+      "src": "Forecast background color. If not set - minimap background color is used.",
+      "zh": "天气预报背景颜色。若不设置，则使用小地图的背景颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchor point of forecast object transform": {
+      "src": "Anchor point of forecast object transform",
+      "zh": "天气预报对象 transform 的锚点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "anchoredPosition of forecast object transform": {
+      "src": "anchoredPosition of forecast object transform",
+      "zh": "天气预报对象 transform 的 anchoredPosition",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Position in nomap": {
+      "src": "Position in nomap",
+      "zh": "无地图模式下的位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "anchoredPosition of forecast object transform in nomap mode": {
+      "src": "anchoredPosition of forecast object transform in nomap mode",
+      "zh": "无地图模式下天气预报对象 transform 的 anchoredPosition",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "sizeDelta of forecast object transform": {
+      "src": "sizeDelta of forecast object transform",
+      "zh": "天气预报对象 transform 的 sizeDelta",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text padding": {
+      "src": "Text padding",
+      "zh": "文字内边距",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Margin between icon and text": {
+      "src": "Margin between icon and text",
+      "zh": "图标与文字之间的间距",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Rain": {
+      "src": "Rain",
+      "zh": "雨",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of m_psySystems or m_envObject names associated with Rain environments": {
+      "src": "Comma separated list of m_psySystems or m_envObject names associated with Rain environments",
+      "zh": "与「雨」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "雪",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of m_psySystems or m_envObject names associated with Snow environments": {
+      "src": "Comma separated list of m_psySystems or m_envObject names associated with Snow environments",
+      "zh": "与「雪」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Thunder": {
+      "src": "Thunder",
+      "zh": "雷暴",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of m_psySystems or m_envObject names associated with Thunder environments": {
+      "src": "Comma separated list of m_psySystems or m_envObject names associated with Thunder environments",
+      "zh": "与「雷暴」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Mist": {
+      "src": "Mist",
+      "zh": "雾",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of m_psySystems or m_envObject names associated with Mist environments": {
+      "src": "Comma separated list of m_psySystems or m_envObject names associated with Mist environments",
+      "zh": "与「雾」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of m_psySystems or m_envObject names associated with Ash Cinder Rain environments": {
+      "src": "Comma separated list of m_psySystems or m_envObject names associated with Ash Cinder Rain environments",
+      "zh": "与「灰烬雨」环境关联的 m_psySystems 或 m_envObject 名称，用逗号分隔",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable next winds [Synced with Server]": {
+      "src": "Enable next winds [Synced with Server]",
+      "zh": "启用后续风向的显示。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Winds background enabled": {
+      "src": "Winds background enabled",
+      "zh": "启用风向背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show winds background": {
+      "src": "Show winds background",
+      "zh": "显示风向背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Winds background color": {
+      "src": "Winds background color",
+      "zh": "风向背景颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Winds background color. If not set - minimap background color is used.": {
+      "src": "Winds background color. If not set - minimap background color is used.",
+      "zh": "风向背景颜色。若不设置，则使用小地图的背景颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Progress enabled": {
+      "src": "Progress enabled",
+      "zh": "启用进度条",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show winds progress": {
+      "src": "Show winds progress",
+      "zh": "显示风向进度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Progress color": {
+      "src": "Progress color",
+      "zh": "进度条颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Winds progress color. If not set - minimap background color is used.": {
+      "src": "Winds progress color. If not set - minimap background color is used.",
+      "zh": "风向进度颜色。若不设置，则使用小地图的背景颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Winds arrow color": {
+      "src": "Winds arrow color",
+      "zh": "风向箭头颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Winds arrow color.": {
+      "src": "Winds arrow color.",
+      "zh": "风向箭头颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Minimum wind arrow alpha": {
+      "src": "Minimum wind arrow alpha",
+      "zh": "风向箭头最低不透明度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Amount of winds to forecast": {
+      "src": "Amount of winds to forecast",
+      "zh": "要预报的风的数量",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Set wind arrow alpha as intensity": {
+      "src": "Set wind arrow alpha as intensity",
+      "zh": "按风力强度设置箭头不透明度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "If enabled - wind arrow will be more transparent with less wind intensity": {
+      "src": "If enabled - wind arrow will be more transparent with less wind intensity",
+      "zh": "启用后，风力越弱，风向箭头越透明",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Info - Winds - List": {
+      "src": "Info - Winds - List",
+      "zh": "信息 - 风向 - 列表",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Wind arrows amount": {
+      "src": "Wind arrows amount",
+      "zh": "风向箭头数量",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Direction": {
+      "src": "Direction",
+      "zh": "排列方向",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Direction of filling": {
+      "src": "Direction of filling",
+      "zh": "排列方向",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Spacing between arrows": {
+      "src": "Spacing between arrows",
+      "zh": "箭头之间的间距",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchor point of winds object transform": {
+      "src": "Anchor point of winds object transform",
+      "zh": "风向对象 transform 的锚点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "anchoredPosition of winds object transform": {
+      "src": "anchoredPosition of winds object transform",
+      "zh": "风向对象 transform 的 anchoredPosition",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "sizeDelta of winds object transform": {
+      "src": "sizeDelta of winds object transform",
+      "zh": "风向对象 transform 的 sizeDelta",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Nomap Wind arrows amount": {
+      "src": "Nomap Wind arrows amount",
+      "zh": "无地图模式风向箭头数量",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Nomap Spacing": {
+      "src": "Nomap Spacing",
+      "zh": "无地图模式间距",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Nomap Position": {
+      "src": "Nomap Position",
+      "zh": "无地图模式位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "anchoredPosition of winds object transform in nomap mode": {
+      "src": "anchoredPosition of winds object transform in nomap mode",
+      "zh": "无地图模式下风向对象 transform 的 anchoredPosition",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Nomap Size": {
+      "src": "Nomap Size",
+      "zh": "无地图模式尺寸",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Ammo icon and count": {
+      "src": "Item - Ammo icon and count",
+      "zh": "物品 - 弹药图标与数量",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo count Enabled": {
+      "src": "Ammo count Enabled",
+      "zh": "启用弹药计数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show amount of available ammo and ammo icon for weapon in hotbar  [Synced with Server]": {
+      "src": "Show amount of available ammo and ammo icon for weapon in hotbar  [Synced with Server]",
+      "zh": "显示快捷栏武器可用的弹药数量与弹药图标。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo count Color": {
+      "src": "Ammo count Color",
+      "zh": "弹药计数颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of available ammo for weapon in hotbar": {
+      "src": "Color of available ammo for weapon in hotbar",
+      "zh": "快捷栏武器可用弹药的颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo count Position": {
+      "src": "Ammo count Position",
+      "zh": "弹药计数位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Position of available ammo for weapon in hotbar": {
+      "src": "Position of available ammo for weapon in hotbar",
+      "zh": "快捷栏武器可用弹药的位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo count FontSize": {
+      "src": "Ammo count FontSize",
+      "zh": "弹药计数字体大小",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show amount of available ammo and ammo icon for weapon in hotbar": {
+      "src": "Show amount of available ammo and ammo icon for weapon in hotbar",
+      "zh": "显示快捷栏武器可用的弹药数量与弹药图标。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo count Alignment": {
+      "src": "Ammo count Alignment",
+      "zh": "弹药计数对齐方式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text horizontal alignment of available ammo for weapon in hotbar": {
+      "src": "Text horizontal alignment of available ammo for weapon in hotbar",
+      "zh": "快捷栏武器可用弹药的水平对齐方式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo icon Enabled": {
+      "src": "Ammo icon Enabled",
+      "zh": "启用弹药图标",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show icon of available ammo for weapon in hotbar [Synced with Server]": {
+      "src": "Show icon of available ammo for weapon in hotbar [Synced with Server]",
+      "zh": "显示快捷栏武器可用的弹药图标。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo icon Position": {
+      "src": "Ammo icon Position",
+      "zh": "弹药图标位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Position of ammo icon for weapon in hotbar": {
+      "src": "Position of ammo icon for weapon in hotbar",
+      "zh": "快捷栏武器的弹药图标位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo icon Size": {
+      "src": "Ammo icon Size",
+      "zh": "弹药图标大小",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo icon for weapon in hotbar": {
+      "src": "Ammo icon for weapon in hotbar",
+      "zh": "快捷栏武器的弹药图标",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Bait icon Enabled": {
+      "src": "Bait icon Enabled",
+      "zh": "启用鱼饵图标",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show amount of available bait and bait icon for weapon in hotbar [Synced with Server]": {
+      "src": "Show amount of available bait and bait icon for weapon in hotbar [Synced with Server]",
+      "zh": "显示快捷栏武器可用的鱼饵数量与鱼饵图标。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Bait ammo Enabled": {
+      "src": "Bait ammo Enabled",
+      "zh": "启用鱼饵弹药",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show amount of available ammo and ammo icon for weapon in hotbar [Synced with Server]": {
+      "src": "Show amount of available ammo and ammo icon for weapon in hotbar [Synced with Server]",
+      "zh": "显示快捷栏武器可用的弹药数量与弹药图标。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Mead icon Enabled": {
+      "src": "Mead icon Enabled",
+      "zh": "启用蜜酒图标",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show mead icon for weapon in hotbar [Synced with Server]": {
+      "src": "Show mead icon for weapon in hotbar [Synced with Server]",
+      "zh": "显示快捷栏武器的蜜酒图标。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Available resources amount": {
+      "src": "Item - Available resources amount",
+      "zh": "物品 - 可用材料数量",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show amount of available resources for crafting in requirements list (player inventory only) [Synced with Server]": {
+      "src": "Show amount of available resources for crafting in requirements list (player inventory only) [Synced with Server]",
+      "zh": "在材料需求列表中显示可用的制作材料数量（仅统计玩家物品栏）。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color": {
+      "src": "Color",
+      "zh": "颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of amount of available resources.": {
+      "src": "Color of amount of available resources.",
+      "zh": "可用材料数量的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show multicraft buttons [Synced with Server]": {
+      "src": "Show multicraft buttons [Synced with Server]",
+      "zh": "显示批量制作按钮。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Stop multicraft on cancellation": {
+      "src": "Stop multicraft on cancellation",
+      "zh": "取消时停止多件制作",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Stop the multicraft queue if crafting is cancelled before it finishes. Manual cancellation always stops the queue.": {
+      "src": "Stop the multicraft queue if crafting is cancelled before it finishes. Manual cancellation always stops the queue.",
+      "zh": "若在完成前取消制作，则停止多件制作队列。手动取消总会停止队列。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Multicraft button sounds": {
+      "src": "Multicraft button sounds",
+      "zh": "多件制作按钮音效",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Play a click sound when changing the MultiCraft amount with the + and - buttons or mouse wheel.": {
+      "src": "Play a click sound when changing the MultiCraft amount with the + and - buttons or mouse wheel.",
+      "zh": "用 +/- 按钮或鼠标滚轮更改多件制作数量时播放点击音效。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Crafting - Filter": {
+      "src": "Item - Crafting - Filter",
+      "zh": "物品 - 制作 - 筛选",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable filtering of craft list. [Synced with Server]": {
+      "src": "Enable filtering of craft list. [Synced with Server]",
+      "zh": "启用制作列表筛选。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable sorting panels": {
+      "src": "Enable sorting panels",
+      "zh": "启用排序面板",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable sorting and filtering of craft list. [Synced with Server]": {
+      "src": "Enable sorting and filtering of craft list. [Synced with Server]",
+      "zh": "启用制作列表的排序与筛选。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Craftable recipes first": {
+      "src": "Craftable recipes first",
+      "zh": "可制作配方优先",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep craftable recipes above unavailable recipes when using sorting panels. Preserve the selected order within each group.": {
+      "src": "Keep craftable recipes above unavailable recipes when using sorting panels. Preserve the selected order within each group.",
+      "zh": "使用排序面板时，把可制作的配方排在不可用配方之上。各分组内保持所选顺序。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Crafting - New Mark": {
+      "src": "Item - Crafting - New Mark",
+      "zh": "物品 - 制作 - 新品标记",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable mark of new items in craft list. [Synced with Server]": {
+      "src": "Enable mark of new items in craft list. [Synced with Server]",
+      "zh": "在制作列表中标记新物品。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show only unlocks": {
+      "src": "Show only unlocks",
+      "zh": "只显示可解锁项",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show only items that, when crafted, will potentially unlock new recipes.\nThis means items that are used in other recipes.\nIf disabled, all items not yet known to the character will be shown. [Synced with Server]": {
+      "src": "Show only items that, when crafted, will potentially unlock new recipes.\nThis means items that are used in other recipes.\nIf disabled, all items not yet known to the character will be shown. [Synced with Server]",
+      "zh": "只显示制作后有可能解锁新配方的物品。\n也就是被其他配方用到的物品。\n关闭后，将显示角色尚不认识的所有物品。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text to show.": {
+      "src": "Text to show.",
+      "zh": "要显示的文本。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text color.": {
+      "src": "Text color.",
+      "zh": "文本颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text size.": {
+      "src": "Text size.",
+      "zh": "文本大小。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Font style": {
+      "src": "Font style",
+      "zh": "字体样式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text style.": {
+      "src": "Text style.",
+      "zh": "文本样式。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Durability": {
+      "src": "Item - Durability",
+      "zh": "物品 - 耐久度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "0 - Enabled": {
+      "src": "0 - Enabled",
+      "zh": "0 - 启用",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable color of durability. [Synced with Server]": {
+      "src": "Enable color of durability. [Synced with Server]",
+      "zh": "启用耐久度颜色。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "1 - Fine": {
+      "src": "1 - Fine",
+      "zh": "1 - 完好",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of durability > 75%.": {
+      "src": "Color of durability > 75%.",
+      "zh": "耐久度 > 75% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "2 - Worn": {
+      "src": "2 - Worn",
+      "zh": "2 - 磨损",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of durability > 50%.": {
+      "src": "Color of durability > 50%.",
+      "zh": "耐久度 > 50% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "3 - At risk": {
+      "src": "3 - At risk",
+      "zh": "3 - 危险",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of durability > 25%.": {
+      "src": "Color of durability > 25%.",
+      "zh": "耐久度 > 25% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "4 - Broken": {
+      "src": "4 - Broken",
+      "zh": "4 - 损坏",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of durability >= 0%.": {
+      "src": "Color of durability >= 0%.",
+      "zh": "耐久度 ≥ 0% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Icon": {
+      "src": "Item - Icon",
+      "zh": "物品 - 图标",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Icon scale": {
+      "src": "Icon scale",
+      "zh": "图标大小",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Relative scale size of item icons.": {
+      "src": "Relative scale size of item icons.",
+      "zh": "物品图标的相对大小。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Equipped color": {
+      "src": "Equipped color",
+      "zh": "已装备颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Override for color of equipped items.": {
+      "src": "Override for color of equipped items.",
+      "zh": "覆盖已装备物品的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Tooltip": {
+      "src": "Item - Tooltip",
+      "zh": "物品 - 提示框",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Reorder item tooltip details.": {
+      "src": "Reorder item tooltip details.",
+      "zh": "改进后的物品提示框。按住 Alt 可查看原始提示框",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Original tooltip shortcut enabled": {
+      "src": "Original tooltip shortcut enabled",
+      "zh": "原始悬浮提示快捷键已启用",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Allow holding a shortcut to show the original item tooltip.": {
+      "src": "Allow holding a shortcut to show the original item tooltip.",
+      "zh": "允许按住快捷键显示原始物品悬浮提示。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Original tooltip shortcut": {
+      "src": "Original tooltip shortcut",
+      "zh": "原始悬浮提示快捷键",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold this shortcut to show the original item tooltip. Set to None to disable the shortcut.": {
+      "src": "Hold this shortcut to show the original item tooltip. Set to None to disable the shortcut.",
+      "zh": "按住此快捷键显示原始物品悬浮提示。设为「无」以关闭该快捷键。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Colored numbers": {
+      "src": "Colored numbers",
+      "zh": "彩色数值",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Orange and yellow value numbers in tooltip, light blue if disabled": {
+      "src": "Orange and yellow value numbers in tooltip, light blue if disabled",
+      "zh": "提示框中的数值显示为橙色与黄色；关闭后为浅蓝色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Recipe description min font size": {
+      "src": "Recipe description min font size",
+      "zh": "配方说明最小字号",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Make description font smaller to fit more lines": {
+      "src": "Make description font smaller to fit more lines",
+      "zh": "缩小说明文字字号以显示更多行",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Quality": {
+      "src": "Item - Quality",
+      "zh": "物品 - 品质",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show item quality as symbol": {
+      "src": "Show item quality as symbol",
+      "zh": "以符号显示物品品质",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Symbol to show.": {
+      "src": "Symbol to show.",
+      "zh": "要显示的符号。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Symbol Color": {
+      "src": "Symbol Color",
+      "zh": "符号颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Symbol color": {
+      "src": "Symbol color",
+      "zh": "符号颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Symbol Size": {
+      "src": "Symbol Size",
+      "zh": "符号大小",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Symbol size": {
+      "src": "Symbol size",
+      "zh": "符号大小",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Maximum symbols": {
+      "src": "Maximum symbols",
+      "zh": "最多符号数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of symbols to show.": {
+      "src": "Maximum amount of symbols to show.",
+      "zh": "最多显示的符号数量。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Numeric quality above level": {
+      "src": "Numeric quality above level",
+      "zh": "超过该等级后以数字显示品质",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show the quality level followed by one symbol (for example, 9 ★) above this level. Maximum symbols, rows and columns may limit repeated symbols earlier.": {
+      "src": "Show the quality level followed by one symbol (for example, 9 ★) above this level. Maximum symbols, rows and columns may limit repeated symbols earlier.",
+      "zh": "超过该等级时，在品质等级后追加一个符号（例如 9 ★）。最大符号数、行数与列数可能会让符号更早就停止重复。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Maximum rows": {
+      "src": "Maximum rows",
+      "zh": "最大行数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of rows to show.": {
+      "src": "Maximum amount of rows to show.",
+      "zh": "最多显示的行数。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Maximum columns": {
+      "src": "Maximum columns",
+      "zh": "最大列数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of columns to show.": {
+      "src": "Maximum amount of columns to show.",
+      "zh": "最多显示的列数。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Space between lines": {
+      "src": "Space between lines",
+      "zh": "行间距",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Line spacing.": {
+      "src": "Line spacing.",
+      "zh": "行间距。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Space between characters": {
+      "src": "Space between characters",
+      "zh": "字符间距",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Character spacing.": {
+      "src": "Character spacing.",
+      "zh": "字符间距。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ignore equipment slots": {
+      "src": "Ignore equipment slots",
+      "zh": "忽略装备槽",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ignore custom equipment slots added by AzuEPI or EaQS. Quick slot items will remain.": {
+      "src": "Ignore custom equipment slots added by AzuEPI or EaQS. Quick slot items will remain.",
+      "zh": "忽略由 AzuEPI 或 EaQS 添加的自定义装备槽。快捷槽中的物品仍会显示。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ignore any custom slot": {
+      "src": "Ignore any custom slot",
+      "zh": "忽略所有自定义槽",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ignore every custom slot outside of shown inventory rows.": {
+      "src": "Ignore every custom slot outside of shown inventory rows.",
+      "zh": "忽略所显示物品栏行之外的所有自定义槽。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Item - Quality - Display": {
+      "src": "Item - Quality - Display",
+      "zh": "物品 - 品质 - 显示",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide quality on lvl 1 items": {
+      "src": "Hide quality on lvl 1 items",
+      "zh": "1 级物品不显示品质",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide lvl 1 quality if item lvl is 1.": {
+      "src": "Hide lvl 1 quality if item lvl is 1.",
+      "zh": "物品等级为 1 时不显示其品质。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide quality on equipment slots": {
+      "src": "Hide quality on equipment slots",
+      "zh": "装备槽不显示品质",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide quality if item is in equipment slots.": {
+      "src": "Hide quality if item is in equipment slots.",
+      "zh": "物品位于装备槽时不显示品质。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Animation speed": {
+      "src": "Animation speed",
+      "zh": "动画速度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Inventory show/close animation speed": {
+      "src": "Inventory show/close animation speed",
+      "zh": "物品栏打开/关闭的动画速度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide long stacks": {
+      "src": "Hide long stacks",
+      "zh": "隐藏过长的堆叠数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide max stack size if it is too long to show in inventory or hotbar": {
+      "src": "Hide max stack size if it is too long to show in inventory or hotbar",
+      "zh": "最大堆叠数过长、在物品栏或快捷栏中显示不下时，将其隐藏",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable repair on hold": {
+      "src": "Enable repair on hold",
+      "zh": "启用长按修理",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold the keyboard or controller interaction button at a crafting station to repair all eligible items and close the station. Also requires Hover - Stations / Hold to mass repair. [Synced with Server]": {
+      "src": "Hold the keyboard or controller interaction button at a crafting station to repair all eligible items and close the station. Also requires Hover - Stations / Hold to mass repair. [Synced with Server]",
+      "zh": "在制作站点按住键盘或手柄的交互键，即可修理所有可修理的物品并关闭该站点。还需要开启「悬停 - 站点 / 长按批量修理」。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Stats - Main menu": {
+      "src": "Stats - Main menu",
+      "zh": "属性 - 主菜单",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show stats in main menu": {
+      "src": "Show stats in main menu",
+      "zh": "在主菜单显示属性",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show character statistics in main menu": {
+      "src": "Show character statistics in main menu",
+      "zh": "在主菜单显示角色统计。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show advanced stats in main menu": {
+      "src": "Show advanced stats in main menu",
+      "zh": "在主菜单显示进阶属性",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show advanced character statistics in main menu": {
+      "src": "Show advanced character statistics in main menu",
+      "zh": "在主菜单显示角色进阶统计。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show all stats in main menu": {
+      "src": "Show all stats in main menu",
+      "zh": "在主菜单显示全部属性",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show all character statistics in main menu": {
+      "src": "Show all character statistics in main menu",
+      "zh": "在主菜单显示角色全部统计。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show character stats on armor hover": {
+      "src": "Show character stats on armor hover",
+      "zh": "悬停护甲时显示角色属性",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show character stats in armor tooltip": {
+      "src": "Show character stats in armor tooltip",
+      "zh": "在护甲提示框中显示角色属性",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show character active effects on weight hover": {
+      "src": "Show character active effects on weight hover",
+      "zh": "悬停负重时显示角色当前效果",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show character active effects in weight tooltip": {
+      "src": "Show character active effects in weight tooltip",
+      "zh": "在负重提示框中显示角色当前效果",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Format of baby development's total needed time/percent.": {
+      "src": "Format of baby development's total needed time/percent.",
+      "zh": "幼崽成长所需总时间/百分比的格式。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show baby growth": {
+      "src": "Show baby growth",
+      "zh": "显示幼崽成长",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show total growth percentage/remaining for babies. [Synced with Server]": {
+      "src": "Show total growth percentage/remaining for babies. [Synced with Server]",
+      "zh": "显示幼崽的成长百分比/剩余时间。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show offspring": {
+      "src": "Show offspring",
+      "zh": "显示后代",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show percentage/remaining for new offspring. [Synced with Server]": {
+      "src": "Show percentage/remaining for new offspring. [Synced with Server]",
+      "zh": "显示新后代的百分比/剩余时间。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show egg hatching": {
+      "src": "Show egg hatching",
+      "zh": "显示蛋的孵化",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show percentage/remaining for egg hatching. [Synced with Server]": {
+      "src": "Show percentage/remaining for egg hatching. [Synced with Server]",
+      "zh": "显示蛋孵化的百分比/剩余时间。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show love points": {
+      "src": "Show love points",
+      "zh": "显示爱意值",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show how many love points creature has (likeliness to be pregnant). [Synced with Server]": {
+      "src": "Show how many love points creature has (likeliness to be pregnant). [Synced with Server]",
+      "zh": "显示生物拥有的爱意值（怀孕的可能性）。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hover text for fermenter. [Synced with Server]": {
+      "src": "Enable Hover text for fermenter. [Synced with Server]",
+      "zh": "启用发酵桶的悬停文字。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hover text for plants. [Synced with Server]": {
+      "src": "Enable Hover text for plants. [Synced with Server]",
+      "zh": "启用植物的悬停文字。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hover text for pickables. [Synced with Server]": {
+      "src": "Enable Hover text for pickables. [Synced with Server]",
+      "zh": "启用可采集物的悬停文字。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Cooking stations Hover Enabled": {
+      "src": "Cooking stations Hover Enabled",
+      "zh": "启用烹饪台悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hover text for cooking stations. [Synced with Server]": {
+      "src": "Enable Hover text for cooking stations. [Synced with Server]",
+      "zh": "启用烹饪台的悬停文字。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Bee Hive Hover Enabled": {
+      "src": "Bee Hive Hover Enabled",
+      "zh": "启用蜂房悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hover text for bee hive. [Synced with Server]": {
+      "src": "Enable Hover text for bee hive. [Synced with Server]",
+      "zh": "启用蜂房的悬停文字。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover text for fermenter.": {
+      "src": "Hover text for fermenter.",
+      "zh": "发酵桶的悬停文字。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover text for plants.": {
+      "src": "Hover text for plants.",
+      "zh": "植物的悬停文字。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover text for pickables.": {
+      "src": "Hover text for pickables.",
+      "zh": "可采集物的悬停文字。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Cooking stations Hover": {
+      "src": "Cooking stations Hover",
+      "zh": "烹饪台悬停",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover text for cooking stations.": {
+      "src": "Hover text for cooking stations.",
+      "zh": "烹饪台的悬停文字。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover text for bee hive.": {
+      "src": "Hover text for bee hive.",
+      "zh": "蜂房的悬停文字。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Bee Hive Show total": {
+      "src": "Bee Hive Show total",
+      "zh": "蜂房显示总计",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show total needed time/percent for bee hive.": {
+      "src": "Show total needed time/percent for bee hive.",
+      "zh": "显示蜂房所需的总时间/百分比。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hover text for stumps when Advize_StumpsRegrow is installed. [Synced with Server]": {
+      "src": "Enable Hover text for stumps when Advize_StumpsRegrow is installed. [Synced with Server]",
+      "zh": "安装 Advize_StumpsRegrow 后，启用树墩的悬停文字。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover text for stumps.": {
+      "src": "Hover text for stumps.",
+      "zh": "树墩的悬停文字。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold to mass repair": {
+      "src": "Hold to mass repair",
+      "zh": "长按批量修理",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Allow hold-to-repair on this client when Inventory / Enable repair on hold is enabled. Supports keyboard and controller interaction buttons.": {
+      "src": "Allow hold-to-repair on this client when Inventory / Enable repair on hold is enabled. Supports keyboard and controller interaction buttons.",
+      "zh": "开启「物品栏 / 启用长按修理」后，允许本客户端长按修理。支持键盘与手柄的交互键。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover text width": {
+      "src": "Hover text width",
+      "zh": "悬停文字宽度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Radial Menu": {
+      "src": "Radial Menu",
+      "zh": "环形菜单",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Initial cursor distance": {
+      "src": "Initial cursor distance",
+      "zh": "初始光标距离",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show radial menu hint": {
+      "src": "Show radial menu hint",
+      "zh": "显示环形菜单提示",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show the Open Radial action in hover text when the hovered object can currently accept an item through its contextual radial menu.": {
+      "src": "Show the Open Radial action in hover text when the hovered object can currently accept an item through its contextual radial menu.",
+      "zh": "当悬停的对象当前可以通过其上下文环形菜单接收物品时，在悬停文字中显示「打开环形菜单」这一操作。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Suppress default radial while hovering": {
+      "src": "Suppress default radial while hovering",
+      "zh": "悬停时屏蔽默认环形菜单",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent the standard radial menu from opening while hover text is visible, even when no contextual radial menu was opened.": {
+      "src": "Prevent the standard radial menu from opening while hover text is visible, even when no contextual radial menu was opened.",
+      "zh": "悬停提示可见时阻止标准轮盘菜单打开，即使当时并未打开情境轮盘菜单。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Fermenter item selection": {
+      "src": "Fermenter item selection",
+      "zh": "发酵桶物品选择",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable contextual radial item selection for fermenters and show only mead bases accepted by the hovered fermenter.": {
+      "src": "Enable contextual radial item selection for fermenters and show only mead bases accepted by the hovered fermenter.",
+      "zh": "为发酵桶启用上下文环形物品选择，并且只显示所悬停发酵桶接受的蜜酒原浆。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Shield generator item selection": {
+      "src": "Shield generator item selection",
+      "zh": "盾牌生成器物品选择",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable contextual radial item selection for shield generators and show only fuel accepted by the hovered generator.": {
+      "src": "Enable contextual radial item selection for shield generators and show only fuel accepted by the hovered generator.",
+      "zh": "为盾牌生成器启用上下文环形物品选择，并且只显示所悬停生成器接受的燃料。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Use native item search": {
+      "src": "Use native item search",
+      "zh": "使用原生物品查找",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Use Valheim's native IHasHoverMenu/IHasHoverMenuExtended item lookup methods instead of My Little UI's inventory-only side-effect-free search. My Little UI cannot guarantee that methods patched by other mods remain side-effect-free; enabling this setting opts into their behavior and may cause item loss or other compatibility issues. Enable it only when the server/modpack explicitly requires native lookup behavior.": {
+      "src": "Use Valheim's native IHasHoverMenu/IHasHoverMenuExtended item lookup methods instead of My Little UI's inventory-only side-effect-free search. My Little UI cannot guarantee that methods patched by other mods remain side-effect-free; enabling this setting opts into their behavior and may cause item loss or other compatibility issues. Enable it only when the server/modpack explicitly requires native lookup behavior.",
+      "zh": "使用英灵神殿原生的 IHasHoverMenu/IHasHoverMenuExtended 物品查找方法，而不是 My Little UI 仅限物品栏、无副作用的查找。My Little UI 无法保证被其他 MOD 修补过的方法仍然没有副作用；启用此项即表示接受它们的行为，可能导致物品丢失或其他兼容性问题。仅当服务器/整合包明确要求使用原生查找时才启用。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Format of total needed time/percent to tame or to stay fed.": {
+      "src": "Format of total needed time/percent to tame or to stay fed.",
+      "zh": "驯服或保持饱食所需总时间/百分比的格式。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show time to tame": {
+      "src": "Show time to tame",
+      "zh": "显示驯服时间",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show total needed time/percent to tame. [Synced with Server]": {
+      "src": "Show total needed time/percent to tame. [Synced with Server]",
+      "zh": "显示驯服所需的总时间/百分比。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show time to stay fed": {
+      "src": "Show time to stay fed",
+      "zh": "显示饱食保持时间",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show total needed time/percent to stay fed. [Synced with Server]": {
+      "src": "Show total needed time/percent to stay fed. [Synced with Server]",
+      "zh": "显示保持饱食所需的总时间/百分比。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show estimated time": {
+      "src": "Show estimated time",
+      "zh": "显示预计时间",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show estimated end time for a smelter station (charcoal kiln, forge, etc. including non vanilla). [Synced with Server]": {
+      "src": "Show estimated end time for a smelter station (charcoal kiln, forge, etc. including non vanilla). [Synced with Server]",
+      "zh": "显示冶炼类站点（木炭窑、熔炉等，含非原版）的预计完成时间。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Always show fuel and item": {
+      "src": "Always show fuel and item",
+      "zh": "始终显示燃料与物品",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show current smelting item and fuel loaded on both fuel and ore switches.": {
+      "src": "Show current smelting item and fuel loaded on both fuel and ore switches.",
+      "zh": "在燃料槽与矿石槽上都显示当前冶炼的物品与已装燃料。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show queued items": {
+      "src": "Show queued items",
+      "zh": "显示排队物品",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show queued items currently being smelted. Doesn't show the list if there is only one item to smelt. [Synced with Server]": {
+      "src": "Show queued items currently being smelted. Doesn't show the list if there is only one item to smelt. [Synced with Server]",
+      "zh": "显示当前正在冶炼的排队物品。只有一件物品待冶炼时不显示该列表。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold E to add several items": {
+      "src": "Hold E to add several items",
+      "zh": "长按 E 添加多个物品",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold E to add several items in faster manner. Can't add more items than station capacity [Synced with Server]": {
+      "src": "Hold E to add several items in faster manner. Can't add more items than station capacity [Synced with Server]",
+      "zh": "长按 E 可更快地添加多个物品。添加数量不能超过站点容量。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable custom names": {
+      "src": "Enable custom names",
+      "zh": "启用自定义名称",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable custom names for chests. [Synced with Server]": {
+      "src": "Enable custom names for chests. [Synced with Server]",
+      "zh": "启用箱子的自定义名称。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover items format": {
+      "src": "Hover items format",
+      "zh": "悬停物品格式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Chest items details format to be shown in hover.": {
+      "src": "Chest items details format to be shown in hover.",
+      "zh": "悬停时显示的箱子物品详情格式。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hover name format": {
+      "src": "Hover name format",
+      "zh": "悬停名称格式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Chest name format to be shown in hover.": {
+      "src": "Chest name format to be shown in hover.",
+      "zh": "悬停时显示的箱子名称格式。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show rename hint in hover": {
+      "src": "Show rename hint in hover",
+      "zh": "悬停时显示重命名提示",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show rename hotkey hint. You can hide it to make it less noisy.": {
+      "src": "Show rename hotkey hint. You can hide it to make it less noisy.",
+      "zh": "显示重命名的快捷键提示。隐藏它可以让界面更清爽。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show hold to stack hint in hover": {
+      "src": "Show hold to stack hint in hover",
+      "zh": "悬停时显示长按堆叠提示",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show hold to stack hint. You can hide it to make it less noisy.": {
+      "src": "Show hold to stack hint. You can hide it to make it less noisy.",
+      "zh": "显示长按堆叠的提示。隐藏它可以让界面更清爽。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable chest content": {
+      "src": "Enable chest content",
+      "zh": "启用箱子内容显示",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Lines to show": {
+      "src": "Lines to show",
+      "zh": "显示行数",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Amount of lines to be shown.": {
+      "src": "Amount of lines to be shown.",
+      "zh": "要显示的行数。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sorting type": {
+      "src": "Sorting type",
+      "zh": "排序方式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sorting type. Position means item position in chest grid.": {
+      "src": "Sorting type. Position means item position in chest grid.",
+      "zh": "排序方式。「位置」表示按物品在箱子网格中的位置排序。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sorting direction": {
+      "src": "Sorting direction",
+      "zh": "排序方向",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sorting direction.": {
+      "src": "Sorting direction.",
+      "zh": "排序方向。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Entry format": {
+      "src": "Entry format",
+      "zh": "条目格式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "0 for item name, 1 for total amount": {
+      "src": "0 for item name, 1 for total amount",
+      "zh": "0 表示物品名称，1 表示总数量",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Entry amount color": {
+      "src": "Entry amount color",
+      "zh": "条目数量颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color for amount": {
+      "src": "Color for amount",
+      "zh": "数量的颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Entry item name color": {
+      "src": "Entry item name color",
+      "zh": "条目名称颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color for item name": {
+      "src": "Color for item name",
+      "zh": "物品名称的颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Status effects - Map - List": {
+      "src": "Status effects - Map - List",
+      "zh": "状态效果 - 地图 - 列表",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable": {
+      "src": "Enable",
+      "zh": "启用",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable repositioning of status effect list. [Synced with Server]": {
+      "src": "Enable repositioning of status effect list. [Synced with Server]",
+      "zh": "允许重新定位状态效果列表。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchored position of list.": {
+      "src": "Anchored position of list.",
+      "zh": "列表的锚定位置。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Spacing between status effects": {
+      "src": "Spacing between status effects",
+      "zh": "状态效果之间的间距",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Status effects - Map - List element": {
+      "src": "Status effects - Map - List element",
+      "zh": "状态效果 - 地图 - 列表元素",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Custom element enabled": {
+      "src": "Custom element enabled",
+      "zh": "启用自定义元素",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enables using of horizontal status effect element [Synced with Server]": {
+      "src": "Enables using of horizontal status effect element [Synced with Server]",
+      "zh": "启用横向的状态效果元素。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Vertical capsule size": {
+      "src": "Vertical capsule size",
+      "zh": "纵向胶囊的尺寸",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Status effects - Map - Sailing indicator": {
+      "src": "Status effects - Map - Sailing indicator",
+      "zh": "状态效果 - 地图 - 航行指示器",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable changing of sailing indicator [Synced with Server]": {
+      "src": "Enable changing of sailing indicator [Synced with Server]",
+      "zh": "允许修改航行指示器。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sail power indicator position": {
+      "src": "Sail power indicator position",
+      "zh": "船帆动力指示器位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sail size and rudder indicator position": {
+      "src": "Sail size and rudder indicator position",
+      "zh": "船帆大小与船舵指示器的位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sail power indicator scale": {
+      "src": "Sail power indicator scale",
+      "zh": "船帆动力指示器缩放",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sail size and rudder indicator scale": {
+      "src": "Sail size and rudder indicator scale",
+      "zh": "船帆大小与船舵指示器的缩放",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Wind indicator position": {
+      "src": "Wind indicator position",
+      "zh": "风向指示器位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Wind indicator (ship and wind direction) position": {
+      "src": "Wind indicator (ship and wind direction) position",
+      "zh": "风向指示器（船只朝向与风向）的位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Wind indicator scale": {
+      "src": "Wind indicator scale",
+      "zh": "风向指示器缩放",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Wind indicator (ship and wind direction) scale": {
+      "src": "Wind indicator (ship and wind direction) scale",
+      "zh": "风向指示器（船只朝向与风向）的缩放",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Status effects - Nomap - List": {
+      "src": "Status effects - Nomap - List",
+      "zh": "状态效果 - 无地图 - 列表",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Status effects - Nomap - List element": {
+      "src": "Status effects - Nomap - List element",
+      "zh": "状态效果 - 无地图 - 列表元素",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Status effects - Nomap - Sailing indicator": {
+      "src": "Status effects - Nomap - Sailing indicator",
+      "zh": "状态效果 - 无地图 - 航行指示器",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show current weight": {
+      "src": "Show current weight",
+      "zh": "显示当前负重",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable showing weight (current / max) [Synced with Server]": {
+      "src": "Enable showing weight (current / max) [Synced with Server]",
+      "zh": "启用负重显示（当前 / 上限）。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show current slots": {
+      "src": "Show current slots",
+      "zh": "显示当前槽位",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable current slots (emtpy / max) [Synced with Server]": {
+      "src": "Enable current slots (emtpy / max) [Synced with Server]",
+      "zh": "启用槽位显示（已用 / 上限）。[与服务器同步]",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Weight background": {
+      "src": "Weight background",
+      "zh": "负重背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of weight block background": {
+      "src": "Color of weight block background",
+      "zh": "负重区块背景的颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Slots background": {
+      "src": "Slots background",
+      "zh": "槽位背景",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of slots block background": {
+      "src": "Color of slots block background",
+      "zh": "槽位区块背景的颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show weight left until encumbered": {
+      "src": "Show weight left until encumbered",
+      "zh": "显示距离超重的剩余负重",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Invert weight value. Show how much weight you can take until encumbered.": {
+      "src": "Invert weight value. Show how much weight you can take until encumbered.",
+      "zh": "反转负重数值：显示在超重之前还能携带多少重量。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show slots space taken": {
+      "src": "Show slots space taken",
+      "zh": "显示已占用的槽位",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Invern current slots. Show how much space is taken.": {
+      "src": "Invern current slots. Show how much space is taken.",
+      "zh": "反转槽位数值：显示已占用的空间。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Info - Inventory - Colors": {
+      "src": "Info - Inventory - Colors",
+      "zh": "信息 - 物品栏 - 颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of amount < 50%.": {
+      "src": "Color of amount < 50%.",
+      "zh": "数量 < 50% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "2 - Half": {
+      "src": "2 - Half",
+      "zh": "2 - 一半",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of amount > 50%.": {
+      "src": "Color of amount > 50%.",
+      "zh": "数量 > 50% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "3 - A lot": {
+      "src": "3 - A lot",
+      "zh": "3 - 较多",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of amount > 75%.": {
+      "src": "Color of amount > 75%.",
+      "zh": "数量 > 75% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "4 - Full": {
+      "src": "4 - Full",
+      "zh": "4 - 满",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of amount >= 100%.": {
+      "src": "Color of amount >= 100%.",
+      "zh": "数量 ≥ 100% 时的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Weight position Anchor": {
+      "src": "Weight position Anchor",
+      "zh": "负重位置锚点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchor point of an element": {
+      "src": "Anchor point of an element",
+      "zh": "元素的锚点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Slots position Anchor": {
+      "src": "Slots position Anchor",
+      "zh": "槽位位置锚点",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Weight position": {
+      "src": "Weight position",
+      "zh": "负重位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "anchoredPosition from anchor point": {
+      "src": "anchoredPosition from anchor point",
+      "zh": "相对锚点的 anchoredPosition",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Slots position": {
+      "src": "Slots position",
+      "zh": "槽位位置",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Weight font color": {
+      "src": "Weight font color",
+      "zh": "负重字体颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Font color.": {
+      "src": "Font color.",
+      "zh": "字体颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Slots font color": {
+      "src": "Slots font color",
+      "zh": "槽位字体颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Chat - Item links": {
+      "src": "Chat - Item links",
+      "zh": "聊天 - 物品链接",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable localized item links in chat.": {
+      "src": "Enable localized item links in chat.",
+      "zh": "在聊天中启用已汉化的物品链接。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Link item modifier": {
+      "src": "Link item modifier",
+      "zh": "物品链接修饰键",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold this shortcut while clicking an inventory item to send it as a localized item link to Normal chat. Set it to None to disable the shortcut.": {
+      "src": "Hold this shortcut while clicking an inventory item to send it as a localized item link to Normal chat. Set it to None to disable the shortcut.",
+      "zh": "按住此快捷键并点击物品栏中的物品，即可将其作为已汉化的物品链接发送到普通聊天。设为「无」可禁用该快捷键。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold to inspect chat modifier": {
+      "src": "Hold to inspect chat modifier",
+      "zh": "查看聊天修饰键",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold this shortcut to keep chat visible, unlock the mouse cursor and block camera look so item link tooltips can be inspected. Set it to None to disable chat inspection.": {
+      "src": "Hold this shortcut to keep chat visible, unlock the mouse cursor and block camera look so item link tooltips can be inspected. Set it to None to disable chat inspection.",
+      "zh": "按住此快捷键可保持聊天可见、解锁鼠标光标并禁止镜头转动，以便查看物品链接的提示框。设为「无」可禁用聊天查看。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Link color": {
+      "src": "Link color",
+      "zh": "链接颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of the localized item name in chat links.": {
+      "src": "Color of the localized item name in chat links.",
+      "zh": "聊天链接中已汉化物品名称的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Brackets color": {
+      "src": "Brackets color",
+      "zh": "括号颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of the square brackets around item links.": {
+      "src": "Color of the square brackets around item links.",
+      "zh": "物品链接两侧方括号的颜色。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text style": {
+      "src": "Text style",
+      "zh": "文字样式",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text style for item links. Bold, Italic and Underline can be combined.": {
+      "src": "Text style for item links. Bold, Italic and Underline can be combined.",
+      "zh": "物品链接的文字样式。粗体、斜体与下划线可以叠加。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Chat - Inworld text": {
+      "src": "Chat - Inworld text",
+      "zh": "聊天 - 世界内文字",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable changes of inworld floating texts.": {
+      "src": "Enable changes of inworld floating texts.",
+      "zh": "启用对世界内浮动文字的修改。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Default font color": {
+      "src": "Default font color",
+      "zh": "默认字体颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Whisper font color": {
+      "src": "Whisper font color",
+      "zh": "密语字体颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Shout font color": {
+      "src": "Shout font color",
+      "zh": "呼喊字体颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ping font color": {
+      "src": "Ping font color",
+      "zh": "标记字体颜色",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ping text": {
+      "src": "Ping text",
+      "zh": "标记文字",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ping text.": {
+      "src": "Ping text.",
+      "zh": "标记文字。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Add a darker backking": {
+      "src": "Add a darker backking",
+      "zh": "添加更深的衬底",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Add darker back to shouts and pings to make text more visible.": {
+      "src": "Add darker back to shouts and pings to make text more visible.",
+      "zh": "为呼喊与标记添加更深的衬底，让文字更清晰。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Darker backking intensity": {
+      "src": "Darker backking intensity",
+      "zh": "衬底加深程度",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Transparency of darken element.": {
+      "src": "Transparency of darken element.",
+      "zh": "加深元素的不透明度。",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "UI": {
+      "src": "UI",
+      "zh": "界面",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI/Player_Message_DayMessage"
+      ],
+      "seg": "tips"
+    },
+    "Vanilla": {
+      "src": "Vanilla",
+      "zh": "原版",
+      "homes": [
+        "method:MyLittleUI.SeasonsHoverCompatibility.EnforceVanilla"
+      ],
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "homes": [
+        "method:MyLittleUI.Crafting.CraftNew/Player_Load_FillRequiredItems"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:ExtraSlotsAPI.Extensions/<>c__DisplayClass0_0.<ToExtraSlot>b__3"
+      ],
+      "seg": "tips"
+    },
+    "MyLittleUI Item Link Tooltip": {
+      "src": "MyLittleUI Item Link Tooltip",
+      "zh": " MyLittleUI 物品链接提示",
+      "homes": [
+        "method:ChatItemLinkHover.EnsureTooltip"
+      ],
+      "seg": "hover"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:InventoryPanel.AddBlock"
+      ],
+      "seg": "dialogs"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:InventoryPanel.AddBlock"
+      ],
+      "seg": "dialogs"
+    },
+    "Bar": {
+      "src": "Bar",
+      "zh": "进度条",
+      "homes": [
+        "method:InventoryPanel.AddBlock"
+      ],
+      "seg": "dialogs"
+    },
+    "Slots": {
+      "src": "Slots",
+      "zh": "槽位",
+      "homes": [
+        "method:InventoryPanel.AddBlock"
+      ],
+      "seg": "dialogs"
+    },
+    "Clock": {
+      "src": "Clock",
+      "zh": "时钟",
+      "seg": "tips"
+    },
+    "Cooldown": {
+      "src": "Cooldown",
+      "zh": "冷却",
+      "seg": "tips"
+    },
+    "Updated item tooltip. Hold Alt to see original tooltip": {
+      "src": "Updated item tooltip. Hold Alt to see original tooltip",
+      "zh": "改进后的物品提示框。按住 Alt 可查看原始提示框",
+      "seg": "tips"
+    },
+    "My Little UI": {
+      "src": "My Little UI",
+      "zh": "我的小界面",
+      "from": "legacy"
+    },
+    "Width of the hover text shown next to the crosshair.": {
+      "src": "Width of the hover text shown next to the crosshair.",
+      "zh": "准星旁悬停提示文字的宽度。",
+      "from": "legacy"
+    },
+    "Position of the mouse cursor along the line from the radial menu center (ElementInfo title position) to the initially selected radial element. 0 is the radial center, 1 is the selected element, and 2 is twice the selected-element distance.": {
+      "src": "Position of the mouse cursor along the line from the radial menu center (ElementInfo title position) to the initially selected radial element. 0 is the radial center, 1 is the selected element, and 2 is twice the selected-element distance.",
+      "zh": "鼠标光标沿「环菜单中心（ElementInfo 标题位置）→ 初始选中的环元素」连线所处的位置。0 为环中心，1 为选中元素处，2 为选中元素距离的两倍。",
+      "from": "legacy"
+    },
+    "Text Area/Placeholder": {
+      "src": "Text Area/Placeholder",
+      "zh": "文本区/占位符",
+      "from": "legacy"
+    },
+    "Prevent the standard radial menu from opening while the player is hovering an object, even when no contextual radial menu was opened.": {
+      "src": "Prevent the standard radial menu from opening while the player is hovering an object, even when no contextual radial menu was opened.",
+      "zh": "玩家悬停某个对象时，阻止标准环形菜单打开，即使此时并没有打开任何上下文环形菜单。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Recipe cache: verified {0} in {1:F2} ms",
+      "replacement": "配方缓存：已在 {1:F2} 毫秒内校验 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyLittleUI.CraftFilter/Player_GetAvailableRecipes_FilterRecipeList.Postfix"
+      ]
+    },
+    {
+      "template": "Recipe filter: removed {0} in {1:F2} ms",
+      "replacement": "配方筛选：已在 {1:F2} 毫秒内移除 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyLittleUI.CraftFilter/Player_GetAvailableRecipes_FilterRecipeList.Postfix"
+      ]
+    },
+    {
+      "template": "{0}: <color={1}>{2:P0}</color>",
+      "replacement": "{0}：<color={1}>{2:P0}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:InventoryCharacterStats.TooltipModifierColored"
+      ]
+    },
+    {
+      "template": "String format for GameAndRealTime time type. Where {0} is game time and {1} is real time",
+      "replacement": "GameAndRealTime 时间类型的格式字符串。{0} 为游戏时间，{1} 为现实时间。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    {
+      "template": "{0} x{1}",
+      "replacement": "{0} ×{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI/Smelter_OnHoverAddOre_SmelterHover.Postfix"
+      ]
+    },
+    {
+      "template": "$hud_tame: {0:P0}",
+      "replacement": "$hud_tame: {0:P0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI/Tameable_GetHoverText_Tameable.Postfix"
+      ]
+    },
+    {
+      "template": "$hud_tamehappy: {0:P0}",
+      "replacement": "$hud_tamehappy: {0:P0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI/Tameable_GetHoverText_Tameable.Postfix"
+      ]
+    },
+    {
+      "template": "{0}: {1:P0}",
+      "replacement": "{0}：{1:P0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI/Character_GetHoverText_GrowUpDevelopment.Postfix",
+        "method:MyLittleUI.MyLittleUI/EggGrow_GetHoverText_EggGrow.Postfix"
+      ]
+    },
+    {
+      "template": "selected ({0})",
+      "replacement": "已选中（{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyLittleUI.CraftSort/FilteringPanel..ctor"
+      ]
+    }
+  ],
+  "tokens": {
+    "sighsorry_portalrules_quantity": {
+      "src": "x{0}",
+      "zh": "x{0}",
+      "zhsrc": "reuse"
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:MyLittleUI.ChatItemLinks/Talker_Awake_RegisterItemLinkRpc",
+        "method:MyLittleUI.RadialMenuItemReceiver/<>c.<GetTargetInitializationMethods>b__10_0"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:MyLittleUI.RadialMenuItemReceiver/<>c.<GetTargetInitializationMethods>b__10_0"
+      ]
+    },
+    "mp_panel_type_armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitArmorCategory"
+      ]
+    },
+    "mp_panel_cmd_demister": {
+      "src": "Demister",
+      "zh": "除雾器",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitArmorCategory"
+      ]
+    },
+    "hc_radial_melee": {
+      "src": "Melee",
+      "zh": "近战",
+      "homes": [
+        "method:MyLittleUI.CraftSort.<InitSkillsCategory>g__AddMelee|16_0",
+        "method:MyLittleUI.CraftSort.InitSkillsCategory"
+      ]
+    },
+    "ecf_class_crossbow": {
+      "src": "Crossbows",
+      "zh": "弩",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitCrossbowsCategory"
+      ]
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:MyLittleUI.CraftSort.InitToolsCategory"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    "mp_forge_slot_padding": {
+      "src": "Padding",
+      "zh": "衬垫",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    "ecr_book_col_size": {
+      "src": "Size",
+      "zh": "尺寸",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    "mp_spell_thunder": {
+      "src": "Thunder",
+      "zh": "雷暴",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    "mp_qol_weather_mist": {
+      "src": "Mist",
+      "zh": "雾",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    "weather_ash_rain": {
+      "src": "Ash Rain",
+      "zh": "灰烬雨",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    "mp_tabs_direction": {
+      "src": "Direction",
+      "zh": "排列方向",
+      "homes": [
+        "method:MyLittleUI.MyLittleUI.ConfigInit"
+      ]
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载",
+      "homes": [
+        "method:MyLittleUI.Crafting.CraftNew/Player_Load_FillRequiredItems"
+      ]
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:ExtraSlotsAPI.Extensions/<>c__DisplayClass0_0.<ToExtraSlot>b__3"
+      ]
+    },
+    "mp_book_tab_skills": {
+      "src": "Skills",
+      "zh": "技能"
+    },
+    "mp_rarity_tier_magic": {
+      "src": "Magic",
+      "zh": "魔法"
+    },
+    "sls_cfg_raids_hide_spawns": {
+      "src": "Hide",
+      "zh": "隐藏"
+    },
+    "settings_open_radial": {
+      "src": "settings_open_radial",
+      "zh": "打开环形菜单"
+    },
+    "vnpc_opt_npc_chat": {
+      "src": "Chat",
+      "zh": "聊天"
+    },
+    "vnpc_stat_block": {
+      "src": "Block",
+      "zh": "格挡"
+    },
+    "vnpc_reason_console": {
+      "src": "Console",
+      "zh": "主机"
+    },
+    "vnei_hand_station": {
+      "src": "Inventory",
+      "zh": "物品栏"
+    },
+    "vnpc_slevel_food": {
+      "src": "food",
+      "zh": "食物"
+    },
+    "vnpc_crole_melee": {
+      "src": "Melee",
+      "zh": "近战"
+    },
+    "piece_plateautem_tools": {
+      "src": "Tools",
+      "zh": "工具"
+    },
+    "mp_fgrp_clock": {
+      "src": "Clock",
+      "zh": "时钟"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "名称"
+    },
+    "mp_qol_weather_rain": {
+      "src": "Rain",
+      "zh": "雨"
+    },
+    "mp_qol_weather_snow": {
+      "src": "Snow",
+      "zh": "雪"
+    },
+    "fairy_fenring_ap_color": {
+      "src": "Color",
+      "zh": "颜色"
+    },
+    "mp_panel_col_kills": {
+      "src": "Kills",
+      "zh": "击杀"
+    },
+    "mp_craftsort_weight": {
+      "src": "Weight",
+      "zh": "重量"
+    },
+    "mp_choice_vanilla": {
+      "src": "Vanilla",
+      "zh": "原版"
+    }
+  }
+}

@@ -1,0 +1,2346 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "digi.valheim.combat",
+    "targetName": "DigiCombat",
+    "targetVersion": "1.0.10",
+    "displayName": "Digi's Combat and Loot - 战斗与战利品",
+    "md5": "963ab077c0d106e70312a9d60f75804b",
+    "size": 125440
+  },
+  "objects": {
+    "config_section": {
+      "0 - Sub-mods": "0 - 子模组",
+      "Instant Loot - 1 - Loot": "即时战利品 - 1 - 掉落",
+      "Instant Loot - 2 - Pickup": "即时战利品 - 2 - 拾取",
+      "Instant Loot - 3 - Pickup list": "即时战利品 - 3 - 拾取列表",
+      "Boss Stars After Defeat - Stars": "首领击败后星级 - 星级",
+      "Boss Stars After Defeat - Trophies": "首领击败后星级 - 战利品",
+      "Keep Loaded - General": "保持装填 - 通用",
+      "Grapple Aim - Crosshair": "钩爪瞄准 - 准星",
+      "Grapple Aim - Tooltip": "钩爪瞄准 - 提示",
+      "Grapple Aim - Better Archery": "钩爪瞄准 - 更佳射箭",
+      "Grapple Aim - Testing": "钩爪瞄准 - 测试",
+      "Arrow Effects - Arrow effects": "箭矢效果 - 箭矢效果",
+      "Floating Loot - General": "漂浮战利品 - 常规",
+      "Breeding Status - General": "繁殖状态 - 通用",
+      "Legends Toggle - Valheim Legends": "传奇模组开关 - Valheim Legends",
+      "Hit Effects - 1 - Strength": "命中特效 - 1 - 强度",
+      "Hit Effects - 2 - Which effects": "命中特效 - 2 - 管哪些特效",
+      "Hit Effects - 3 - Troubleshooting": "命中特效 - 3 - 疑难排查",
+      "Passive Forsaken Powers - General": "放逐之力常驻 - 通用",
+      "Cape Feather Fall - Capes": "披风缓落 - 披风"
+    },
+    "config": {
+      "0 - Sub-mods::Instant Loot": {
+        "name": "即时战利品",
+        "desc": {
+          "src": "Monsters drop their loot the moment they die, shown in a stacked pickup list.",
+          "zh": "怪物一死就掉落战利品，并以堆叠的拾取列表显示。"
+        }
+      },
+      "0 - Sub-mods::Boss Stars After Defeat": {
+        "name": "首领击败后星级",
+        "desc": {
+          "src": "Every boss you beat allows more stars on creatures, with more trophies from starred ones. Needs Star Level System.",
+          "zh": "每击败一个首领，生物就能获得更多星级，带星的生物也会掉落更多战利品。需要 Star Level System。"
+        }
+      },
+      "0 - Sub-mods::Quiver Toggle": {
+        "name": "箭袋开关",
+        "desc": {
+          "src": "Better Archery: hide the quiver on your back (and/or on other players). Needs ishid4.mods.betterarchery.",
+          "zh": "Better Archery：隐藏你背上（和/或其他玩家背上）的箭袋。需要 ishid4.mods.betterarchery。"
+        }
+      },
+      "0 - Sub-mods::Keep Loaded": {
+        "name": "保持装填",
+        "desc": {
+          "src": "Crossbows and the grappling hook stay loaded when you switch weapons.",
+          "zh": "切换武器时，弩和抓钩保持已装填状态。"
+        }
+      },
+      "0 - Sub-mods::Grapple Aim": {
+        "name": "钩爪瞄准",
+        "desc": {
+          "src": "The crosshair turns red when the grappling hook would not catch where you aim.",
+          "zh": "当抓钩无法钩住你瞄准的位置时，准星会变红。"
+        }
+      },
+      "0 - Sub-mods::Arrow Effects": {
+        "name": "箭矢效果",
+        "desc": {
+          "src": "Tone down the effects of fire, poison and frost arrows.",
+          "zh": "削弱火焰、蛊毒和冰霜箭矢的效果。"
+        }
+      },
+      "0 - Sub-mods::Floating Loot": {
+        "name": "漂浮战利品",
+        "desc": {
+          "src": "Dropped items float on water instead of sinking.",
+          "zh": "掉落的物品会浮在水面上而不下沉。"
+        }
+      },
+      "0 - Sub-mods::Breeding Status": {
+        "name": "繁殖状态",
+        "desc": {
+          "src": "Hover a tame animal to see why it is or isn't breeding.",
+          "zh": "把准星对准已驯服的动物，就能看到它为什么能或不能繁殖。"
+        }
+      },
+      "0 - Sub-mods::Legends Toggle": {
+        "name": "传奇模组开关",
+        "desc": {
+          "src": "The host turns Valheim Legends on or off for everyone, live. Needs Jotunn.",
+          "zh": "房主可以为所有人实时开启或关闭 Valheim Legends。需要 Jotunn。"
+        }
+      },
+      "0 - Sub-mods::Charm Scaling": {
+        "name": "魅惑强度",
+        "desc": {
+          "src": "The Enchanter's Charm lasts longer as your Alteration skill grows. Needs Valheim Legends.",
+          "zh": "附魔师护符的持续时间会随你的变换技能提升而延长。需要 Valheim Legends。"
+        }
+      },
+      "0 - Sub-mods::Hit Effects": {
+        "name": "命中特效",
+        "desc": {
+          "src": "Fades the effects that cover creatures in combat (burning, frost, poison, hit bursts), so you see their attacks coming.",
+          "zh": "让战斗中盖住生物的特效（燃烧、冰霜、蛊毒、命中爆点）变淡，好看清它们的出手。"
+        }
+      },
+      "0 - Sub-mods::Passive Forsaken Powers": {
+        "name": "放逐之力常驻",
+        "desc": {
+          "src": "Forsaken powers are always on: the one you chose at a boss stone, or every power you unlocked.",
+          "zh": "放逐之力一直生效：你在首领石前选的那个，或者你解锁的全部力量。"
+        }
+      },
+      "0 - Sub-mods::Cape Feather Fall": {
+        "name": "披风缓落",
+        "desc": {
+          "src": "A switch per vanilla cape that gives it feather fall, like the Feather Cape.",
+          "zh": "为每件原版披风单独开关，开启后像轻羽斗篷那样获得缓落。"
+        }
+      },
+      "Instant Loot - 1 - Loot::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Monsters drop their loot the moment they die, instead of when the body fades.",
+          "zh": "怪物一死就掉落战利品，而不是等尸体消失时才掉落。"
+        }
+      },
+      "Instant Loot - 1 - Loot::Drop delay (s)": {
+        "name": "掉落延迟（秒）",
+        "desc": {
+          "src": "Seconds between a creature's death and its loot dropping.",
+          "zh": "生物死亡到掉落战利品之间的秒数。"
+        }
+      },
+      "Instant Loot - 1 - Loot::Corpse time (s)": {
+        "name": "尸体停留(秒)",
+        "desc": {
+          "src": "How long dead creatures stay before they fade, in seconds.",
+          "zh": "死去的生物在消散前会留下多少秒。"
+        }
+      },
+      "Instant Loot - 2 - Pickup::Auto-pickup delay (s)": {
+        "name": "自动拾取延迟 (s)",
+        "desc": {
+          "src": "Seconds before monster loot can be picked up automatically (lets it land first). 0 = right away.",
+          "zh": "怪物战利品可被自动拾取前的秒数（先让它落地）。0 = 立即拾取。"
+        }
+      },
+      "Instant Loot - 2 - Pickup::Auto-pickup range (m)": {
+        "name": "自动拾取范围 (m)",
+        "desc": {
+          "src": "How close items must be to be picked up automatically, in meters. Normal is 2.",
+          "zh": "物品在多近的范围内会被自动拾取（米）。默认为 2。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show pickups stacked in a small list (e.g. \"Leather scraps x7\") instead of one message per item.",
+          "zh": "以一个小列表汇总显示拾取物（例如「碎皮 x7」），而不是每件物品一条提示。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Corner": {
+        "name": "角落",
+        "desc": {
+          "src": "Which corner of the screen the list is in.",
+          "zh": "列表显示在屏幕的哪个角落。"
+        },
+        "value:BottomRight": "右下",
+        "value:BottomLeft": "左下",
+        "value:TopRight": "右上",
+        "value:TopLeft": "左上"
+      },
+      "Instant Loot - 3 - Pickup list::Offset X": {
+        "name": "横向位置",
+        "desc": {
+          "src": "Distance from the left or right edge of the screen, in pixels.",
+          "zh": "距屏幕左边缘或右边缘的距离（像素）。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Offset Y": {
+        "name": "纵向位置",
+        "desc": {
+          "src": "Distance from the top or bottom edge of the screen, in pixels.",
+          "zh": "距屏幕顶部或底部的距离（像素）。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Width": {
+        "name": "宽度",
+        "desc": {
+          "src": "Width of the list, in pixels.",
+          "zh": "列表的宽度，单位为像素。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Max lines": {
+        "name": "最大行数",
+        "desc": {
+          "src": "How many pickups are shown at once.",
+          "zh": "同时显示多少条拾取记录。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Font size": {
+        "name": "字号",
+        "desc": {
+          "src": "Text size.",
+          "zh": "文字大小。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Background opacity": {
+        "name": "背景不透明度",
+        "desc": {
+          "src": "Background behind the list: 0 = none, 1 = solid black.",
+          "zh": "列表背后的底色：0 = 无，1 = 纯黑。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Seconds shown": {
+        "name": "显示秒数",
+        "desc": {
+          "src": "How long each pickup stays in the list, in seconds.",
+          "zh": "每条拾取记录在列表里停留多少秒。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Text outline": {
+        "name": "文字描边",
+        "desc": {
+          "src": "Dark edge around the text so it stays readable on bright backgrounds.",
+          "zh": "文字周围的深色描边，让它在浅色背景上也清晰可读。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Text color": {
+        "name": "文字颜色",
+        "desc": {
+          "src": "Color of the item names.",
+          "zh": "物品名称的颜色。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Amount color": {
+        "name": "数量颜色",
+        "desc": {
+          "src": "Color of the amounts (x7).",
+          "zh": "数量文字的颜色（7 处）。"
+        }
+      },
+      "Instant Loot - 3 - Pickup list::Outline color": {
+        "name": "描边颜色",
+        "desc": {
+          "src": "Color of the text edge (fully transparent = no edge).",
+          "zh": "文字描边的颜色（完全透明即不描边）。"
+        }
+      },
+      "Boss Stars After Defeat - Stars::Boss progression": {
+        "name": "首领进度",
+        "desc": {
+          "src": "Each boss you defeat allows more stars on creatures in earlier biomes (up to 5), and lets earlier bosses spawn with stars. Off = only the Star Level System settings decide.",
+          "zh": "每击败一个首领，就能让更早群系的生物获得更多星级（最多 5 星），并让更早的首领带星出现。关闭 = 只由星级系统的设置决定。"
+        }
+      },
+      "Boss Stars After Defeat - Stars::Per-star damage": {
+        "name": "每星伤害",
+        "desc": {
+          "src": "Starred creatures hit harder: +50% per star up to 3 stars, +175% at 4 and +200% at 5 stars (not at sea). Off = Star Level System's own damage setting.",
+          "zh": "带星的生物打得更痛：3 星以内每星 +50%，4 星 +175%，5 星 +200%（海上不算）。关闭 = 使用星级系统自带的伤害设定。"
+        }
+      },
+      "Boss Stars After Defeat - Stars::Log star progression": {
+        "name": "记录星级成长",
+        "desc": {
+          "src": "Write star levels and boss star rolls to the log file (for troubleshooting).",
+          "zh": "把星级和首领的星级判定都写进日志文件（用于排查问题）。"
+        }
+      },
+      "Boss Stars After Defeat - Trophies::Trophy chance per star (%)": {
+        "name": "各星级战利品掉率（%）",
+        "desc": {
+          "src": "Trophy drop chance of normal creatures at 0, 1, 2, ... stars, comma-separated. Creatures that normally drop their trophy more often keep their own chance. Stars past the end of the list use the last value.",
+          "zh": "普通生物在 0、1、2……星时的战利品掉率，用逗号分隔。原本就更容易掉落战利品的生物保留自己的掉率。星级超出列表范围时沿用最后一个数值。"
+        },
+        "value": {
+          "src": "10, 15, 20, 25, 37.5, 50",
+          "zh": ""
+        }
+      },
+      "Boss Stars After Defeat - Trophies::Multiply boss trophies per star": {
+        "name": "每星首领战利品倍数",
+        "desc": {
+          "src": "Starred bosses drop more trophies.",
+          "zh": "带星的首领会掉落更多战利品。"
+        }
+      },
+      "Boss Stars After Defeat - Trophies::Boss trophy multiplier per star": {
+        "name": "每颗星级首领战利品倍数",
+        "desc": {
+          "src": "Each boss star multiplies the trophies by this: 1.5 gives x1, x1.5, x2.25, x3.4, ... at 0, 1, 2, 3 stars (fractions are rounded up or down at random).",
+          "zh": "首领每颗星都会按此倍数放大战利品：设为 1.5 时，0、1、2、3 星分别得到 x1、x1.5、x2.25、x3.4……（小数随机向上或向下取整）。"
+        }
+      },
+      "Boss Stars After Defeat - Trophies::Log trophy rolls": {
+        "name": "记录战利品抽取",
+        "desc": {
+          "src": "Write every trophy drop roll to the log file (for troubleshooting).",
+          "zh": "把每一次战利品掉落判定都写进日志文件（用于排查问题）。"
+        }
+      },
+      "Boss Stars After Defeat - Trophies::Trophies as before Valheim 1.0.20": {
+        "name": "战利品沿用 1.0.20 之前",
+        "desc": {
+          "src": "On: stars no longer raise the trophy chance, as before Valheim 1.0.20 (the chance per star above still applies). With Star Level System's ScaleAllLootByLevel, starred creatures then drop more trophies at once instead. Off: the 1.0.20 way: the chance grows with stars, always 1 trophy.",
+          "zh": "开启：星级不再提高战利品几率，和 1.0.20 之前一样（上面的每星几率仍然有效）。装了 Star Level System 的 ScaleAllLootByLevel 时，带星生物改为一次掉更多战利品。关闭：按 1.0.20 的做法——几率随星级上升，但永远只掉 1 个。"
+        }
+      },
+      "Keep Loaded - General::Crossbows stay loaded": {
+        "name": "弩保持装填",
+        "desc": {
+          "src": "A loaded crossbow stays loaded when you switch to another weapon and back.",
+          "zh": "已装填的弩在你切换到其他武器再切回时仍保持装填。"
+        }
+      },
+      "Keep Loaded - General::Grappling hook stays loaded": {
+        "name": "钩爪保持装填",
+        "desc": {
+          "src": "A loaded grappling hook stays loaded when you switch to another item and back.",
+          "zh": "已装填的抓钩在你切换到其他物品再切回时仍保持装填。"
+        }
+      },
+      "Grapple Aim - Crosshair::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Turn the crosshair red when the grappling hook would not catch where you aim.",
+          "zh": "当钩爪无法钩住你瞄准的位置时，把准星变成红色。"
+        }
+      },
+      "Grapple Aim - Crosshair::Out of range color": {
+        "name": "超出范围的颜色",
+        "desc": {
+          "src": "Crosshair color when the hook would miss: too far away, or a surface it can't hold on to.",
+          "zh": "抓钩会落空时准星的颜色：距离太远，或表面无法钩住。"
+        }
+      },
+      "Grapple Aim - Crosshair::Color when in range": {
+        "name": "进入范围时的颜色",
+        "desc": {
+          "src": "Also give the crosshair its own color when the hook would catch. Off = the normal crosshair.",
+          "zh": "钩爪能够钩住的瞬间，准星会显示专属颜色。关闭 = 用普通准星。"
+        }
+      },
+      "Grapple Aim - Crosshair::In range color": {
+        "name": "范围内颜色",
+        "desc": {
+          "src": "Crosshair color when the hook would catch (if turned on above).",
+          "zh": "抓钩能钩住时准星的颜色（需在上方开启）。"
+        }
+      },
+      "Grapple Aim - Crosshair::Only when loaded": {
+        "name": "仅在已装填时",
+        "desc": {
+          "src": "Only color the crosshair while the hook is loaded and ready to fire.",
+          "zh": "仅在抓钩已装填、随时可发射时才给准星上色。"
+        }
+      },
+      "Grapple Aim - Tooltip::Show range": {
+        "name": "显示范围",
+        "desc": {
+          "src": "Show the hook's range (how far it reaches when aimed straight ahead) in its tooltip.",
+          "zh": "在提示说明中显示钩爪的范围（朝正前方瞄准时能够到多远）。"
+        }
+      },
+      "Grapple Aim - Better Archery::No free ammo from the hook": {
+        "name": "钩爪不返还弹药",
+        "desc": {
+          "src": "Better Archery counts the grappling hook as a bow, so its retrievable arrows drop your equipped arrow or bolt where the hook lands, although the hook used none (free ammo). On: Better Archery leaves hook shots alone; arrows and bolts work as before.",
+          "zh": "Better Archery 把钩绳当成弓，于是它那些可回收的箭会在钩绳落点处丢下你当前装备的箭或弩箭，尽管钩绳本身什么也没消耗（相当于白给的弹药）。开启：Better Archery 不再插手钩绳射击，箭和弩箭照常生效。"
+        }
+      },
+      "Grapple Aim - Better Archery::Hook always fast": {
+        "name": "钩索恒速",
+        "desc": {
+          "src": "Better Archery makes bows (the grappling hook counts as one) shoot at its arrow velocity, but only while arrows or bolts are equipped: with an empty quiver the hook flew much slower and less far. On: the hook always flies at that speed. Off: as Better Archery does it.",
+          "zh": "「更好的射术」会让弓（钩索也算一类）按它的箭速飞出，但只在装备了箭或弩箭时生效：箭袋空了，钩索会飞得慢很多、也近很多。开启后钩索恒定以该速度飞出；关闭则保持「更好的射术」原本的行为。"
+        }
+      },
+      "Grapple Aim - Testing::Log shots": {
+        "name": "记录射击",
+        "desc": {
+          "src": "Write every hook shot to the log: what the crosshair said, and where the hook really caught (or that it missed).",
+          "zh": "把每一次钩索发射都写进日志：准星当时指到了什么，钩子实际钩住了哪里（或者没钩中）。"
+        }
+      },
+      "Arrow Effects - Arrow effects::Fire arrows (%)": {
+        "name": "火焰箭加成（%）",
+        "desc": {
+          "src": "How strong the effects of fire arrows are (flames or clouds, light, glow): on your bow, in flight and lying on the ground. 100 = normal, 0 = none. Lower = better FPS.",
+          "zh": "火焰箭的效果（火焰或烟云、光照、光辉）有多强：在弓上、飞行途中和落在地面上。100 = 正常，0 = 无。越低越省帧。"
+        }
+      },
+      "Arrow Effects - Arrow effects::Poison arrows (%)": {
+        "name": "蛊毒箭（%）",
+        "desc": {
+          "src": "How strong the effects of poison arrows are (flames or clouds, light, glow): on your bow, in flight and lying on the ground. 100 = normal, 0 = none. Lower = better FPS.",
+          "zh": "蛊毒箭的效果（火焰或烟云、光照、光辉）有多强：在弓上、飞行途中和落在地面上。100 = 正常，0 = 无。越低越省帧。"
+        }
+      },
+      "Arrow Effects - Arrow effects::Frost arrows (%)": {
+        "name": "冰霜箭加成（%）",
+        "desc": {
+          "src": "How strong the effects of frost arrows are (flames or clouds, light, glow): on your bow, in flight and lying on the ground. 100 = normal, 0 = none. Lower = better FPS.",
+          "zh": "冰霜箭的效果（火焰或烟云、光照、光辉）有多强：在弓上、飞行途中和落在地面上。100 = 正常，0 = 无。越低越省帧。"
+        }
+      },
+      "Floating Loot - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Dropped items float on water instead of sinking (items dropped after you turn it on).",
+          "zh": "掉落的物品会浮在水面上而不下沉（仅对开启之后掉落的物品生效）。"
+        }
+      },
+      "Floating Loot - General::Excluded items": {
+        "name": "排除的物品",
+        "desc": {
+          "src": "Items that should still sink, comma-separated, by their internal name (the one the spawn console command uses), e.g. \"Coins, IronScrap\".",
+          "zh": "即使如此仍应下沉的物品，用逗号分隔，写内部名称（也就是生成指令用的那个名字），例如「Coins, IronScrap」。"
+        }
+      },
+      "Floating Loot - General::Max height above water (m)": {
+        "name": "水面以上最大高度（米）",
+        "desc": {
+          "src": "Items that drop higher than this above sea level do not float (they will not reach water anyway; saves performance). 0 = all items float.",
+          "zh": "从高于此海拔处掉落的物品不会浮在水面（反正也落不到水里，还能省性能）。0 = 所有物品都会浮起来。"
+        }
+      },
+      "Breeding Status - General::Show breeding status": {
+        "name": "显示繁殖状态",
+        "desc": {
+          "src": "Show why a tamed animal is or is not breeding when you hover over it.",
+          "zh": "悬停时显示驯服动物为何能或不能繁殖。"
+        }
+      },
+      "Legends Toggle - Valheim Legends::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Valheim Legends on or off for everyone, right away (no restart). Only the host can change it. Your class and Legends skills are kept while it is off.",
+          "zh": "立即为所有人开启或关闭 Valheim Legends（无需重启）。只有主机能更改。关闭期间你的职业和 Legends 技能都会保留。"
+        }
+      },
+      "Legends Toggle - Valheim Legends::Zone Charge in the Deep North": {
+        "name": "极北之地的区域充能",
+        "desc": {
+          "src": "The Enchanter's Zone Charge has a buff for every biome but the Deep North: there it only cost stamina and started its cooldown. On: in the Deep North it gives the Mountain buff (less frost damage, stamina back every 5 seconds), so its shock works there too.",
+          "zh": "附魔师的「区域充能」除极北之地外每个群系都有对应增益：在极北之地它只消耗耐力、进入冷却，什么也不给。开启后，在极北之地会给予山地增益（冰霜伤害减免、每 5 秒回复耐力），它的电击在那里也能生效。"
+        }
+      },
+      "Hit Effects - 1 - Strength::Opacity (%)": {
+        "name": "不透明度（%）",
+        "desc": {
+          "src": "How visible the faded effects stay: 100 = normal, 35 = faint (default), 0 = invisible. This is the main setting: lower it until you can see an enemy's attack wind-up through the effects. Applies from the next effect on.",
+          "zh": "调淡后的特效还剩多明显：100＝正常，35＝很淡（默认），0＝完全看不见。这是主要设置：一直往下调，直到能透过特效看清敌人的起手动作。从下一个特效开始生效。"
+        }
+      },
+      "Hit Effects - 1 - Strength::Brightness (%)": {
+        "name": "亮度（%）",
+        "desc": {
+          "src": "Also darkens the colours: 100 = normal. Leave it at 100 unless an effect still looks bright after lowering Opacity (glowing effects add light on top of the picture and partly ignore Opacity). Real lights are never changed, so hits still light up dark places.",
+          "zh": "同时压暗颜色：100＝正常。除非调低不透明度后某个特效还是发亮（发光特效会在画面上叠加光，不太受不透明度影响），否则保持 100。真实的光源不会被改，所以打起来照样能照亮暗处。"
+        }
+      },
+      "Hit Effects - 1 - Strength::Size (%)": {
+        "name": "大小（%）",
+        "desc": {
+          "src": "Shrinks the effects so they cover less of the creature, instead of (or as well as) fading them: 100 = normal, 50 = half as big.",
+          "zh": "把特效缩小，让它盖住生物的部分更少，用来代替（或配合）调淡：100＝正常，50＝一半大。"
+        }
+      },
+      "Hit Effects - 2 - Which effects::Status effects on creatures": {
+        "name": "生物身上的状态特效",
+        "desc": {
+          "src": "The flames on a burning creature, the frost shell, the poison cloud and other status effect visuals, and the small burst they repeat on every damage tick. They last as long as the effect does, so they hide a creature the longest: this is most of what this mod does.",
+          "zh": "燃烧生物身上的火焰、冰霜外壳、蛊毒云雾等状态特效，以及每次伤害结算时重复的小爆点。它们和状态同寿，所以最挡视线——这个 MOD 主要就是干这个。"
+        }
+      },
+      "Hit Effects - 2 - Which effects::Hit bursts on creatures": {
+        "name": "生物被击中的爆点",
+        "desc": {
+          "src": "Blood, sparks and the extra burst of a critical hit or sneak attack that a creature throws off when it is hit.",
+          "zh": "生物被击中时溅出的血、火星，以及暴击或偷袭额外多出的那一团。"
+        }
+      },
+      "Hit Effects - 2 - Which effects::Weapon impacts": {
+        "name": "武器命中",
+        "desc": {
+          "src": "The burst a weapon makes where it hits, including the fire, frost, lightning, poison and spirit bursts of elemental weapons.",
+          "zh": "武器打到东西时炸开的火花，包括元素武器的火焰、冰霜、闪电、蛊毒和精神爆点。"
+        }
+      },
+      "Hit Effects - 2 - Which effects::Projectile impacts": {
+        "name": "投射物命中",
+        "desc": {
+          "src": "Where an arrow, bolt or staff projectile hits. Water splashes are not changed.",
+          "zh": "箭、弩矢或法杖弹丸打中的地方。水花不改。"
+        }
+      },
+      "Hit Effects - 2 - Which effects::Area attacks": {
+        "name": "范围攻击",
+        "desc": {
+          "src": "The burst an area attack (atgeir sweep, bomb, ground slam, staff blast) makes on everything it hits.",
+          "zh": "范围攻击（长柄斧横扫、炸弹、砸地、法杖冲击）打到什么就在什么上面炸开的特效。"
+        }
+      },
+      "Hit Effects - 2 - Which effects::Also on players": {
+        "name": "玩家身上也生效",
+        "desc": {
+          "src": "Also fade these effects when they are on a player: when you or a friend is hit, burning, poisoned, and so on. Off by default, so you still clearly see when you take damage.",
+          "zh": "玩家身上也把这些特效调淡：你或队友被击中、燃烧、中毒等等时。默认关闭，这样你仍能清楚看到自己受伤。"
+        }
+      },
+      "Hit Effects - 3 - Troubleshooting::Log faded effects": {
+        "name": "记录变淡的特效",
+        "desc": {
+          "src": "Write the name of every effect this fades to the BepInEx log (LogOutput.log). Use it to check whether an effect that still bothers you is covered.",
+          "zh": "把每个被调淡的特效名字写进 BepInEx 日志（LogOutput.log）。用来确认还碍眼的特效有没有被管到。"
+        }
+      },
+      "Passive Forsaken Powers - General::Powers": {
+        "name": "力量",
+        "desc": {
+          "src": "Selected: the power you chose at a boss stone is always on. AllUnlocked: every power you have unlocked is always on (see Unlocked by). Set by the host, the same for everyone.",
+          "zh": "「已选择」：你在首领石前选的力量一直生效。「全部解锁」：你解锁过的所有力量一直生效（见「解锁依据」）。由房主设定，所有人一致。"
+        },
+        "value:Selected": "已选中",
+        "value:AllUnlocked": "全部解锁"
+      },
+      "Passive Forsaken Powers - General::Unlocked by": {
+        "name": "解锁依据",
+        "desc": {
+          "src": "With AllUnlocked, which powers count. ActivatedStones: the boss stones this character has used. DefeatedBosses: the bosses defeated in this world. PickedUpTrophies: the boss trophies this character has picked up. Set by the host, the same for everyone.",
+          "zh": "「全部解锁」时，算哪些力量。「已激活的石头」：这个角色用过的首领石。「已击败的首领」：这个世界里打过的首领。「已捡起的战利品」：这个角色捡过的首领战利品。由房主设定，所有人一致。"
+        },
+        "value:ActivatedStones": "已激活的石碑",
+        "value:DefeatedBosses": "已击败的首领",
+        "value:PickedUpTrophies": "已拾取的战利品"
+      },
+      "Passive Forsaken Powers - General::Show power icon": {
+        "name": "显示力量图标",
+        "desc": {
+          "src": "With Selected: keep showing the chosen power in its slot at the bottom left, always ready. Off = the slot stays empty, as with AllUnlocked.",
+          "zh": "「已选择」时：你在首领石选的力量会一直显示在左下角的槽里，随时可用。关闭＝槽位空着，和「全部解锁」时一样。"
+        }
+      },
+      "Passive Forsaken Powers - General::Show power messages": {
+        "name": "显示力量提示",
+        "desc": {
+          "src": "The game's messages when a power is taken away (at death) and given back (when you respawn or log in). Off = no messages; the powers work the same.",
+          "zh": "力量被收走（死亡时）和还回来（重生或登录时）时的游戏提示。关闭＝不提示，力量照常生效。"
+        }
+      },
+      "Cape Feather Fall - Capes::Deer Hide Cape": {
+        "name": "鹿皮斗篷",
+        "desc": {
+          "src": "Wearing the Deer Hide Cape gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上鹿皮斗篷可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Troll Hide Cape": {
+        "name": "巨魔皮斗篷",
+        "desc": {
+          "src": "Wearing the Troll Hide Cape gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上巨魔皮斗篷可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Linen Cape": {
+        "name": "亚麻披风",
+        "desc": {
+          "src": "Wearing the Linen Cape gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上亚麻披风可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Wolf Fur Cape": {
+        "name": "狼毛披风",
+        "desc": {
+          "src": "Wearing the Wolf Fur Cape gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上狼毛披风可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Lox Cape": {
+        "name": "平原牦牛披风",
+        "desc": {
+          "src": "Wearing the Lox Cape gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上平原牦牛披风可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Asksvin Cloak": {
+        "name": "灰烬刚鬣披风",
+        "desc": {
+          "src": "Wearing the Asksvin Cloak gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上灰烬刚鬣披风可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Ashen Cape": {
+        "name": "灰烬披风",
+        "desc": {
+          "src": "Wearing the Ashen Cape gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上灰烬披风可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Moose Hide Cape": {
+        "name": "驼鹿皮斗篷",
+        "desc": {
+          "src": "Wearing the Moose Hide Cape gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上驼鹿皮斗篷可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Cape of the Caller": {
+        "name": "召唤者斗篷",
+        "desc": {
+          "src": "Wearing the Cape of the Caller gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上召唤者斗篷可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      },
+      "Cape Feather Fall - Capes::Cape of Oden": {
+        "name": "奥丁的披风",
+        "desc": {
+          "src": "Wearing the Cape of Oden gives feather fall: you fall slowly and take no fall damage, as with the Feather Cape.",
+          "zh": "穿上奥丁的披风可以获得缓落：下降速度变慢，且不受坠落伤害，与轻羽斗篷相同。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Epic Loot": {
+      "src": "Epic Loot",
+      "zh": "史诗战利品",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Valheim Legends": {
+      "src": "Valheim Legends",
+      "zh": "Valheim Legends",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor",
+        "method:LegendsToggle.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Adventure Backpacks": {
+      "src": "Adventure Backpacks",
+      "zh": "冒险背包",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Star Level System": {
+      "src": "Star Level System",
+      "zh": "星级系统",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Nordic Rugs": {
+      "src": "Nordic Rugs",
+      "zh": "北欧地毯",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Instant Loot": {
+      "src": "Instant Loot",
+      "zh": "即时战利品",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Keep Loaded": {
+      "src": "Keep Loaded",
+      "zh": "保持装填",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Grapple Aim": {
+      "src": "Grapple Aim",
+      "zh": "钩爪瞄准",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Floating Loot": {
+      "src": "Floating Loot",
+      "zh": "漂浮战利品",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Charm Scaling": {
+      "src": "Charm Scaling",
+      "zh": "魅惑强度",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Passive Forsaken Powers": {
+      "src": "Passive Forsaken Powers",
+      "zh": "放逐之力常驻",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Cape Feather Fall": {
+      "src": "Cape Feather Fall",
+      "zh": "披风羽落",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Better Archery": {
+      "src": "Better Archery",
+      "zh": "Better Archery",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Arrow Improvements": {
+      "src": "Arrow Improvements",
+      "zh": "箭矢改良",
+      "homes": [
+        "method:GrappleAim.Plugin.BetterArcheryApplies"
+      ],
+      "seg": "names"
+    },
+    "Deer Hide Cape": {
+      "src": "Deer Hide Cape",
+      "zh": "鹿皮斗篷",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Troll Hide Cape": {
+      "src": "Troll Hide Cape",
+      "zh": "巨魔皮斗篷",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Linen Cape": {
+      "src": "Linen Cape",
+      "zh": "亚麻披风",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Wolf Fur Cape": {
+      "src": "Wolf Fur Cape",
+      "zh": "狼毛披风",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Lox Cape": {
+      "src": "Lox Cape",
+      "zh": "平原牦牛披风",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Asksvin Cloak": {
+      "src": "Asksvin Cloak",
+      "zh": "灰烬刚鬣披风",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Ashen Cape": {
+      "src": "Ashen Cape",
+      "zh": "灰烬披风",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Moose Hide Cape": {
+      "src": "Moose Hide Cape",
+      "zh": "驼鹿皮斗篷",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Enable Arrow Improvements": {
+      "src": "Enable Arrow Improvements",
+      "zh": "启用箭矢改进",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Set Arrow Velocity": {
+      "src": "Set Arrow Velocity",
+      "zh": "设置箭矢速度",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Set Aim Direction": {
+      "src": "Set Aim Direction",
+      "zh": "设置瞄准方向",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Order": {
+      "src": "Order",
+      "zh": "顺序",
+      "homes": [
+        "method:SettingOrder.Apply"
+      ],
+      "seg": "tips"
+    },
+    "Settings": {
+      "src": "Settings",
+      "zh": "设置",
+      "homes": [
+        "method:StoreRules.Resolve"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Needs": {
+      "src": "Needs",
+      "zh": "需要",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Local Craft From Storage Prime": {
+      "src": "Local Craft From Storage Prime",
+      "zh": "本地储物制作（优先）",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Digi's Combat and Loot": {
+      "src": "Digi's Combat and Loot",
+      "zh": "Digi 的战斗与战利品",
+      "homes": [
+        "method:DigiCombat.Plugin"
+      ],
+      "seg": "tips"
+    },
+    "Monsters drop their loot the moment they die, shown in a stacked pickup list.": {
+      "src": "Monsters drop their loot the moment they die, shown in a stacked pickup list.",
+      "zh": "怪物一死就掉落战利品，并以堆叠的拾取列表显示。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Boss Stars After Defeat": {
+      "src": "Boss Stars After Defeat",
+      "zh": "首领击败后星级",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Every boss you beat allows more stars on creatures, with more trophies from starred ones.": {
+      "src": "Every boss you beat allows more stars on creatures, with more trophies from starred ones.",
+      "zh": "每击败一个首领，生物就能获得更多星级，带星的生物也会掉落更多战利品。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Quiver Toggle": {
+      "src": "Quiver Toggle",
+      "zh": "箭袋开关",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Better Archery: hide the quiver on your back (and/or on other players).": {
+      "src": "Better Archery: hide the quiver on your back (and/or on other players).",
+      "zh": "Better Archery：隐藏你背上（和/或其他玩家背上）的箭袋。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Crossbows and the grappling hook stay loaded when you switch weapons.": {
+      "src": "Crossbows and the grappling hook stay loaded when you switch weapons.",
+      "zh": "切换武器时，弩和抓钩保持已装填状态。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "The crosshair turns red when the grappling hook would not catch where you aim.": {
+      "src": "The crosshair turns red when the grappling hook would not catch where you aim.",
+      "zh": "当抓钩无法钩住你瞄准的位置时，准星会变红。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Arrow Effects": {
+      "src": "Arrow Effects",
+      "zh": "箭矢效果",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Tone down the effects of fire, poison and frost arrows.": {
+      "src": "Tone down the effects of fire, poison and frost arrows.",
+      "zh": "削弱火焰、蛊毒和冰霜箭矢的效果。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Dropped items float on water instead of sinking.": {
+      "src": "Dropped items float on water instead of sinking.",
+      "zh": "掉落的物品会浮在水面上而不下沉。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Breeding Status": {
+      "src": "Breeding Status",
+      "zh": "繁殖状态",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Hover a tame animal to see why it is or isn't breeding.": {
+      "src": "Hover a tame animal to see why it is or isn't breeding.",
+      "zh": "把准星对准已驯服的动物，就能看到它为什么能或不能繁殖。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Legends Toggle": {
+      "src": "Legends Toggle",
+      "zh": "传奇模组开关",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "The host turns Valheim Legends on or off for everyone, live.": {
+      "src": "The host turns Valheim Legends on or off for everyone, live.",
+      "zh": "房主可以为所有人实时开启或关闭 Valheim Legends。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "The Enchanter's Charm lasts longer as your Alteration skill grows.": {
+      "src": "The Enchanter's Charm lasts longer as your Alteration skill grows.",
+      "zh": "附魔师护符的持续时间会随你的变换技能提升而延长。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Hit Effects": {
+      "src": "Hit Effects",
+      "zh": "命中特效",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fades the effects that cover creatures in combat (burning, frost, poison, hit bursts), so you see their attacks coming.": {
+      "src": "Fades the effects that cover creatures in combat (burning, frost, poison, hit bursts), so you see their attacks coming.",
+      "zh": "让战斗中盖住生物的特效（燃烧、冰霜、蛊毒、命中爆点）变淡，好看清它们的出手。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Forsaken powers are always on: the one you chose at a boss stone, or every power you unlocked.": {
+      "src": "Forsaken powers are always on: the one you chose at a boss stone, or every power you unlocked.",
+      "zh": "放逐之力一直生效：你在首领石前选的那个，或者你解锁的全部力量。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "A switch per vanilla cape that gives it feather fall, like the Feather Cape.": {
+      "src": "A switch per vanilla cape that gives it feather fall, like the Feather Cape.",
+      "zh": "为每件原版披风单独开关，开启后像轻羽斗篷那样获得缓落。",
+      "homes": [
+        "method:DigiCombat.Plugin..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "homes": [
+        "method:BreedingStatus.Plugin.Awake",
+        "method:FloatingLoot.Plugin.Awake",
+        "method:KeepLoaded.Plugin.Awake",
+        "method:PassivePowers.Plugin.Awake",
+        "method:QuiverToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show your quiver": {
+      "src": "Show your quiver",
+      "zh": "显示自己的箭袋",
+      "homes": [
+        "method:QuiverToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The quiver on your own character's back. Off = hidden.": {
+      "src": "The quiver on your own character's back. Off = hidden.",
+      "zh": "你自己背上的箭袋。关闭＝隐藏。",
+      "homes": [
+        "method:QuiverToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show quivers on other players": {
+      "src": "Show quivers on other players",
+      "zh": "显示别人的箭袋",
+      "homes": [
+        "method:QuiverToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The quivers on other players' backs. Off = hidden.": {
+      "src": "The quivers on other players' backs. Off = hidden.",
+      "zh": "其他玩家背上的箭袋。关闭＝隐藏。",
+      "homes": [
+        "method:QuiverToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:PassivePowers.Plugin.QuietStop"
+      ],
+      "seg": "tips"
+    },
+    "Powers": {
+      "src": "Powers",
+      "zh": "力量",
+      "homes": [
+        "method:PassivePowers.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Unlocked by": {
+      "src": "Unlocked by",
+      "zh": "解锁依据",
+      "homes": [
+        "method:PassivePowers.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show power icon": {
+      "src": "Show power icon",
+      "zh": "显示力量图标",
+      "homes": [
+        "method:PassivePowers.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "With Selected: keep showing the chosen power in its slot at the bottom left, always ready. Off = the slot stays empty, as with AllUnlocked.": {
+      "src": "With Selected: keep showing the chosen power in its slot at the bottom left, always ready. Off = the slot stays empty, as with AllUnlocked.",
+      "zh": "「已选择」时：你在首领石选的力量会一直显示在左下角的槽里，随时可用。关闭＝槽位空着，和「全部解锁」时一样。",
+      "homes": [
+        "method:PassivePowers.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show power messages": {
+      "src": "Show power messages",
+      "zh": "显示力量提示",
+      "homes": [
+        "method:PassivePowers.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The game's messages when a power is taken away (at death) and given back (when you respawn or log in). Off = no messages; the powers work the same.": {
+      "src": "The game's messages when a power is taken away (at death) and given back (when you respawn or log in). Off = no messages; the powers work the same.",
+      "zh": "力量被收走（死亡时）和还回来（重生或登录时）时的游戏提示。关闭＝不提示，力量照常生效。",
+      "homes": [
+        "method:PassivePowers.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Your forsaken power is always on.": {
+      "src": "Your forsaken power is always on.",
+      "zh": "你的放逐之力一直生效。",
+      "homes": [
+        "method:PassivePowers.Plugin.StartPower"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:FloatingLoot.Plugin.Awake",
+        "method:GrappleAim.Plugin.Awake",
+        "method:InstantLoot.Plugin.Awake",
+        "method:LegendsToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Valheim Legends on or off for everyone, right away (no restart). Only the host can change it. Your class and Legends skills are kept while it is off.": {
+      "src": "Valheim Legends on or off for everyone, right away (no restart). Only the host can change it. Your class and Legends skills are kept while it is off.",
+      "zh": "立即为所有人开启或关闭 Valheim Legends（无需重启）。只有主机能更改。关闭期间你的职业和 Legends 技能都会保留。",
+      "homes": [
+        "method:LegendsToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Zone Charge in the Deep North": {
+      "src": "Zone Charge in the Deep North",
+      "zh": "极北深处的分区充能",
+      "homes": [
+        "method:LegendsToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The Enchanter's Zone Charge has a buff for every biome but the Deep North: there it only cost stamina and started its cooldown. On: in the Deep North it gives the Mountain buff (less frost damage, stamina back every 5 seconds), so its shock works there too.": {
+      "src": "The Enchanter's Zone Charge has a buff for every biome but the Deep North: there it only cost stamina and started its cooldown. On: in the Deep North it gives the Mountain buff (less frost damage, stamina back every 5 seconds), so its shock works there too.",
+      "zh": "附魔师的「区域充能」除极北之地外每个群系都有对应增益：在极北之地它只消耗耐力、进入冷却，什么也不给。开启后，在极北之地会给予山地增益（冰霜伤害减免、每 5 秒回复耐力），它的电击在那里也能生效。",
+      "homes": [
+        "method:LegendsToggle.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "OFF": {
+      "src": "OFF",
+      "zh": "关",
+      "homes": [
+        "method:LegendsToggle.Plugin.OnSwitched"
+      ],
+      "seg": "tips"
+    },
+    "ON": {
+      "src": "ON",
+      "zh": "开",
+      "homes": [
+        "method:LegendsToggle.Plugin.OnSwitched"
+      ],
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:LegendsToggle.Plugin/KeepSkills.Load"
+      ],
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:LegendsToggle.Plugin/KeepSkills.Save"
+      ],
+      "seg": "tips"
+    },
+    "Crossbows stay loaded": {
+      "src": "Crossbows stay loaded",
+      "zh": "弩保持装填",
+      "homes": [
+        "method:KeepLoaded.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "A loaded crossbow stays loaded when you switch to another weapon and back.": {
+      "src": "A loaded crossbow stays loaded when you switch to another weapon and back.",
+      "zh": "已装填的弩在你切换到其他武器再切回时仍保持装填。",
+      "homes": [
+        "method:KeepLoaded.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Grappling hook stays loaded": {
+      "src": "Grappling hook stays loaded",
+      "zh": "钩爪保持装填",
+      "homes": [
+        "method:KeepLoaded.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "A loaded grappling hook stays loaded when you switch to another item and back.": {
+      "src": "A loaded grappling hook stays loaded when you switch to another item and back.",
+      "zh": "已装填的抓钩在你切换到其他物品再切回时仍保持装填。",
+      "homes": [
+        "method:KeepLoaded.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "1 - Loot": {
+      "src": "1 - Loot",
+      "zh": "1 - 战利品",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Monsters drop their loot the moment they die, instead of when the body fades.": {
+      "src": "Monsters drop their loot the moment they die, instead of when the body fades.",
+      "zh": "怪物一死就掉落战利品，而不是等尸体消失时才掉落。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Drop delay (s)": {
+      "src": "Drop delay (s)",
+      "zh": "掉落延迟（秒）",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Corpse time (s)": {
+      "src": "Corpse time (s)",
+      "zh": "尸体停留(秒)",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "2 - Pickup": {
+      "src": "2 - Pickup",
+      "zh": "2 - 拾取",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Auto-pickup delay (s)": {
+      "src": "Auto-pickup delay (s)",
+      "zh": "自动拾取延迟 (s)",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Auto-pickup range (m)": {
+      "src": "Auto-pickup range (m)",
+      "zh": "自动拾取范围 (m)",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "3 - Pickup list": {
+      "src": "3 - Pickup list",
+      "zh": "3 - 拾取列表",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show pickups stacked in a small list (e.g. \"Leather scraps x7\") instead of one message per item.": {
+      "src": "Show pickups stacked in a small list (e.g. \"Leather scraps x7\") instead of one message per item.",
+      "zh": "以一个小列表汇总显示拾取物（例如「碎皮 x7」），而不是每件物品一条提示。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Which corner of the screen the list is in.": {
+      "src": "Which corner of the screen the list is in.",
+      "zh": "列表显示在屏幕的哪个角落。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Offset X": {
+      "src": "Offset X",
+      "zh": "横向位置",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Distance from the left or right edge of the screen, in pixels.": {
+      "src": "Distance from the left or right edge of the screen, in pixels.",
+      "zh": "距屏幕左边缘或右边缘的距离（像素）。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Offset Y": {
+      "src": "Offset Y",
+      "zh": "纵向位置",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Distance from the top or bottom edge of the screen, in pixels.": {
+      "src": "Distance from the top or bottom edge of the screen, in pixels.",
+      "zh": "距屏幕顶部或底部的距离（像素）。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Max lines": {
+      "src": "Max lines",
+      "zh": "最大行数",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Font size": {
+      "src": "Font size",
+      "zh": "字号",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Background opacity": {
+      "src": "Background opacity",
+      "zh": "背景不透明度",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Seconds shown": {
+      "src": "Seconds shown",
+      "zh": "显示秒数",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Text outline": {
+      "src": "Text outline",
+      "zh": "文字描边",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Dark edge around the text so it stays readable on bright backgrounds.": {
+      "src": "Dark edge around the text so it stays readable on bright backgrounds.",
+      "zh": "文字周围的深色描边，让它在浅色背景上也清晰可读。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Text color": {
+      "src": "Text color",
+      "zh": "文字颜色",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Color of the item names.": {
+      "src": "Color of the item names.",
+      "zh": "物品名称的颜色。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Amount color": {
+      "src": "Amount color",
+      "zh": "数量颜色",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Color of the amounts (x7).": {
+      "src": "Color of the amounts (x7).",
+      "zh": "数量文字的颜色（7 处）。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Outline color": {
+      "src": "Outline color",
+      "zh": "描边颜色",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Color of the text edge (fully transparent = no edge).": {
+      "src": "Color of the text edge (fully transparent = no edge).",
+      "zh": "文字描边的颜色（完全透明即不描边）。",
+      "homes": [
+        "method:InstantLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "1 - Strength": {
+      "src": "1 - Strength",
+      "zh": "1 - 强度",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Opacity (%)": {
+      "src": "Opacity (%)",
+      "zh": "不透明度（%）",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Brightness (%)": {
+      "src": "Brightness (%)",
+      "zh": "亮度（%）",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Size (%)": {
+      "src": "Size (%)",
+      "zh": "大小（%）",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "2 - Which effects": {
+      "src": "2 - Which effects",
+      "zh": "2 - 管哪些特效",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Status effects on creatures": {
+      "src": "Status effects on creatures",
+      "zh": "生物身上的状态特效",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The flames on a burning creature, the frost shell, the poison cloud and other status effect visuals, and the small burst they repeat on every damage tick. They last as long as the effect does, so they hide a creature the longest: this is most of what this mod does.": {
+      "src": "The flames on a burning creature, the frost shell, the poison cloud and other status effect visuals, and the small burst they repeat on every damage tick. They last as long as the effect does, so they hide a creature the longest: this is most of what this mod does.",
+      "zh": "燃烧生物身上的火焰、冰霜外壳、蛊毒云雾等状态特效，以及每次伤害结算时重复的小爆点。它们和状态同寿，所以最挡视线——这个 MOD 主要就是干这个。",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hit bursts on creatures": {
+      "src": "Hit bursts on creatures",
+      "zh": "生物被击中的爆点",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Blood, sparks and the extra burst of a critical hit or sneak attack that a creature throws off when it is hit.": {
+      "src": "Blood, sparks and the extra burst of a critical hit or sneak attack that a creature throws off when it is hit.",
+      "zh": "生物被击中时溅出的血、火星，以及暴击或偷袭额外多出的那一团。",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Weapon impacts": {
+      "src": "Weapon impacts",
+      "zh": "武器命中",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The burst a weapon makes where it hits, including the fire, frost, lightning, poison and spirit bursts of elemental weapons.": {
+      "src": "The burst a weapon makes where it hits, including the fire, frost, lightning, poison and spirit bursts of elemental weapons.",
+      "zh": "武器打到东西时炸开的火花，包括元素武器的火焰、冰霜、闪电、蛊毒和精神爆点。",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Projectile impacts": {
+      "src": "Projectile impacts",
+      "zh": "投射物命中",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Where an arrow, bolt or staff projectile hits. Water splashes are not changed.": {
+      "src": "Where an arrow, bolt or staff projectile hits. Water splashes are not changed.",
+      "zh": "箭、弩矢或法杖弹丸打中的地方。水花不改。",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Area attacks": {
+      "src": "Area attacks",
+      "zh": "范围攻击",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The burst an area attack (atgeir sweep, bomb, ground slam, staff blast) makes on everything it hits.": {
+      "src": "The burst an area attack (atgeir sweep, bomb, ground slam, staff blast) makes on everything it hits.",
+      "zh": "范围攻击（长柄斧横扫、炸弹、砸地、法杖冲击）打到什么就在什么上面炸开的特效。",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also on players": {
+      "src": "Also on players",
+      "zh": "玩家身上也生效",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also fade these effects when they are on a player: when you or a friend is hit, burning, poisoned, and so on. Off by default, so you still clearly see when you take damage.": {
+      "src": "Also fade these effects when they are on a player: when you or a friend is hit, burning, poisoned, and so on. Off by default, so you still clearly see when you take damage.",
+      "zh": "玩家身上也把这些特效调淡：你或队友被击中、燃烧、中毒等等时。默认关闭，这样你仍能清楚看到自己受伤。",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "3 - Troubleshooting": {
+      "src": "3 - Troubleshooting",
+      "zh": "3 - 疑难排查",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Log faded effects": {
+      "src": "Log faded effects",
+      "zh": "记录变淡的特效",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Write the name of every effect this fades to the BepInEx log (LogOutput.log). Use it to check whether an effect that still bothers you is covered.": {
+      "src": "Write the name of every effect this fades to the BepInEx log (LogOutput.log). Use it to check whether an effect that still bothers you is covered.",
+      "zh": "把每个被调淡的特效名字写进 BepInEx 日志（LogOutput.log）。用来确认还碍眼的特效有没有被管到。",
+      "homes": [
+        "method:HitEffects.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Turn the crosshair red when the grappling hook would not catch where you aim.": {
+      "src": "Turn the crosshair red when the grappling hook would not catch where you aim.",
+      "zh": "当钩爪无法钩住你瞄准的位置时，把准星变成红色。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Out of range color": {
+      "src": "Out of range color",
+      "zh": "超出范围的颜色",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Crosshair color when the hook would miss: too far away, or a surface it can't hold on to.": {
+      "src": "Crosshair color when the hook would miss: too far away, or a surface it can't hold on to.",
+      "zh": "抓钩会落空时准星的颜色：距离太远，或表面无法钩住。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Color when in range": {
+      "src": "Color when in range",
+      "zh": "进入范围时的颜色",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also give the crosshair its own color when the hook would catch. Off = the normal crosshair.": {
+      "src": "Also give the crosshair its own color when the hook would catch. Off = the normal crosshair.",
+      "zh": "钩爪能够钩住的瞬间，准星会显示专属颜色。关闭 = 用普通准星。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "In range color": {
+      "src": "In range color",
+      "zh": "范围内颜色",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Crosshair color when the hook would catch (if turned on above).": {
+      "src": "Crosshair color when the hook would catch (if turned on above).",
+      "zh": "抓钩能钩住时准星的颜色（需在上方开启）。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Only when loaded": {
+      "src": "Only when loaded",
+      "zh": "仅在已装填时",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Only color the crosshair while the hook is loaded and ready to fire.": {
+      "src": "Only color the crosshair while the hook is loaded and ready to fire.",
+      "zh": "仅在抓钩已装填、随时可发射时才给准星上色。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show range": {
+      "src": "Show range",
+      "zh": "显示范围",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the hook's range (how far it reaches when aimed straight ahead) in its tooltip.": {
+      "src": "Show the hook's range (how far it reaches when aimed straight ahead) in its tooltip.",
+      "zh": "在提示说明中显示钩爪的范围（朝正前方瞄准时能够到多远）。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "No free ammo from the hook": {
+      "src": "No free ammo from the hook",
+      "zh": "钩爪不返还弹药",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Better Archery counts the grappling hook as a bow, so its retrievable arrows drop your equipped arrow or bolt where the hook lands, although the hook used none (free ammo). On: Better Archery leaves hook shots alone; arrows and bolts work as before.": {
+      "src": "Better Archery counts the grappling hook as a bow, so its retrievable arrows drop your equipped arrow or bolt where the hook lands, although the hook used none (free ammo). On: Better Archery leaves hook shots alone; arrows and bolts work as before.",
+      "zh": "Better Archery 把钩绳当成弓，于是它那些可回收的箭会在钩绳落点处丢下你当前装备的箭或弩箭，尽管钩绳本身什么也没消耗（相当于白给的弹药）。开启：Better Archery 不再插手钩绳射击，箭和弩箭照常生效。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hook always fast": {
+      "src": "Hook always fast",
+      "zh": "钩索始终快速",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Better Archery makes bows (the grappling hook counts as one) shoot at its arrow velocity, but only while arrows or bolts are equipped: with an empty quiver the hook flew much slower and less far. On: the hook always flies at that speed. Off: as Better Archery does it.": {
+      "src": "Better Archery makes bows (the grappling hook counts as one) shoot at its arrow velocity, but only while arrows or bolts are equipped: with an empty quiver the hook flew much slower and less far. On: the hook always flies at that speed. Off: as Better Archery does it.",
+      "zh": "「更好的射术」会让弓（钩索也算一类）按它的箭速飞出，但只在装备了箭或弩箭时生效：箭袋空了，钩索会飞得慢很多、也近很多。开启后钩索恒定以该速度飞出；关闭则保持「更好的射术」原本的行为。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Log shots": {
+      "src": "Log shots",
+      "zh": "记录射击",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Write every hook shot to the log: what the crosshair said, and where the hook really caught (or that it missed).": {
+      "src": "Write every hook shot to the log: what the crosshair said, and where the hook really caught (or that it missed).",
+      "zh": "把每一次钩索发射都写进日志：准星当时指到了什么，钩子实际钩住了哪里（或者没钩中）。",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:GrappleAim.Plugin.get_Mask"
+      ],
+      "seg": "tips"
+    },
+    "Dropped items float on water instead of sinking (items dropped after you turn it on).": {
+      "src": "Dropped items float on water instead of sinking (items dropped after you turn it on).",
+      "zh": "掉落的物品会浮在水面上而不下沉（仅对开启之后掉落的物品生效）。",
+      "homes": [
+        "method:FloatingLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Excluded items": {
+      "src": "Excluded items",
+      "zh": "排除的物品",
+      "homes": [
+        "method:FloatingLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Items that should still sink, comma-separated, by their internal name (the one the spawn console command uses), e.g. \"Coins, IronScrap\".": {
+      "src": "Items that should still sink, comma-separated, by their internal name (the one the spawn console command uses), e.g. \"Coins, IronScrap\".",
+      "zh": "即使如此仍应下沉的物品，用逗号分隔，写内部名称（也就是生成指令用的那个名字），例如「Coins, IronScrap」。",
+      "homes": [
+        "method:FloatingLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Max height above water (m)": {
+      "src": "Max height above water (m)",
+      "zh": "水面以上最大高度（米）",
+      "homes": [
+        "method:FloatingLoot.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:FloatingLoot.Plugin.Template"
+      ],
+      "seg": "tips"
+    },
+    "Charm": {
+      "src": "Charm",
+      "zh": "魅惑",
+      "homes": [
+        "method:CharmScaling.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Duration at skill 0 (s)": {
+      "src": "Duration at skill 0 (s)",
+      "zh": "技能 0 时的持续时间（秒）",
+      "homes": [
+        "method:CharmScaling.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How long Charm lasts, in seconds, at Alteration skill 0.": {
+      "src": "How long Charm lasts, in seconds, at Alteration skill 0.",
+      "zh": "变化技能为 0 时，魅惑持续多少秒。",
+      "homes": [
+        "method:CharmScaling.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Duration at skill 100 (s)": {
+      "src": "Duration at skill 100 (s)",
+      "zh": "技能 100 时的持续时间（秒）",
+      "homes": [
+        "method:CharmScaling.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How long Charm lasts, in seconds, at Alteration skill 100. In between it grows evenly (45 s at skill 50 with the defaults).": {
+      "src": "How long Charm lasts, in seconds, at Alteration skill 100. In between it grows evenly (45 s at skill 50 with the defaults).",
+      "zh": "变化技能为 100 时，魅惑持续多少秒。介于两者之间会均匀增长（用默认值时，技能 50 是 45 秒）。",
+      "homes": [
+        "method:CharmScaling.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Cape of the Caller": {
+      "src": "Cape of the Caller",
+      "zh": "召唤者斗篷",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "official"
+    },
+    "Cape of Oden": {
+      "src": "Cape of Oden",
+      "zh": "奥丁的披风",
+      "homes": [
+        "method:CapeFeatherFall.Plugin..cctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "official"
+    },
+    "Show breeding status": {
+      "src": "Show breeding status",
+      "zh": "显示繁殖状态",
+      "homes": [
+        "method:BreedingStatus.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show why a tamed animal is or is not breeding when you hover over it.": {
+      "src": "Show why a tamed animal is or is not breeding when you hover over it.",
+      "zh": "悬停时显示驯服动物为何能或不能繁殖。",
+      "homes": [
+        "method:BreedingStatus.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "{0}s": {
+      "src": "{0}s",
+      "zh": "{0}s",
+      "homes": [
+        "method:BreedingStatus.Plugin.Duration"
+      ],
+      "seg": "tips"
+    },
+    "Boss progression": {
+      "src": "Boss progression",
+      "zh": "首领进度",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Each boss you defeat allows more stars on creatures in earlier biomes (up to 5), and lets earlier bosses spawn with stars. Off = only the Star Level System settings decide.": {
+      "src": "Each boss you defeat allows more stars on creatures in earlier biomes (up to 5), and lets earlier bosses spawn with stars. Off = only the Star Level System settings decide.",
+      "zh": "每击败一个首领，就能让更早群系的生物获得更多星级（最多 5 星），并让更早的首领带星出现。关闭 = 只由星级系统的设置决定。",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Per-star damage": {
+      "src": "Per-star damage",
+      "zh": "每星伤害",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Starred creatures hit harder: +50% per star up to 3 stars, +175% at 4 and +200% at 5 stars (not at sea). Off = Star Level System's own damage setting.": {
+      "src": "Starred creatures hit harder: +50% per star up to 3 stars, +175% at 4 and +200% at 5 stars (not at sea). Off = Star Level System's own damage setting.",
+      "zh": "带星的生物打得更痛：3 星以内每星 +50%，4 星 +175%，5 星 +200%（海上不算）。关闭 = 使用星级系统自带的伤害设定。",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Log star progression": {
+      "src": "Log star progression",
+      "zh": "记录星级成长",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Write star levels and boss star rolls to the log file (for troubleshooting).": {
+      "src": "Write star levels and boss star rolls to the log file (for troubleshooting).",
+      "zh": "把星级和首领的星级判定都写进日志文件（用于排查问题）。",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Trophies": {
+      "src": "Trophies",
+      "zh": "战利品",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Trophy chance per star (%)": {
+      "src": "Trophy chance per star (%)",
+      "zh": "各星级战利品掉率（%）",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Trophy drop chance of normal creatures at 0, 1, 2, ... stars, comma-separated. Creatures that normally drop their trophy more often keep their own chance. Stars past the end of the list use the last value.": {
+      "src": "Trophy drop chance of normal creatures at 0, 1, 2, ... stars, comma-separated. Creatures that normally drop their trophy more often keep their own chance. Stars past the end of the list use the last value.",
+      "zh": "普通生物在 0、1、2……星时的战利品掉率，用逗号分隔。原本就更容易掉落战利品的生物保留自己的掉率。星级超出列表范围时沿用最后一个数值。",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Multiply boss trophies per star": {
+      "src": "Multiply boss trophies per star",
+      "zh": "每星首领战利品倍数",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Starred bosses drop more trophies.": {
+      "src": "Starred bosses drop more trophies.",
+      "zh": "带星的首领会掉落更多战利品。",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Boss trophy multiplier per star": {
+      "src": "Boss trophy multiplier per star",
+      "zh": "每颗星级首领战利品倍数",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Log trophy rolls": {
+      "src": "Log trophy rolls",
+      "zh": "记录战利品抽取",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Write every trophy drop roll to the log file (for troubleshooting).": {
+      "src": "Write every trophy drop roll to the log file (for troubleshooting).",
+      "zh": "把每一次战利品掉落判定都写进日志文件（用于排查问题）。",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Trophies as before Valheim 1.0.20": {
+      "src": "Trophies as before Valheim 1.0.20",
+      "zh": "战利品沿用 1.0.20 之前",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "On: stars no longer raise the trophy chance, as before Valheim 1.0.20 (the chance per star above still applies). With Star Level System's ScaleAllLootByLevel, starred creatures then drop more trophies at once instead. Off: the 1.0.20 way: the chance grows with stars, always 1 trophy.": {
+      "src": "On: stars no longer raise the trophy chance, as before Valheim 1.0.20 (the chance per star above still applies). With Star Level System's ScaleAllLootByLevel, starred creatures then drop more trophies at once instead. Off: the 1.0.20 way: the chance grows with stars, always 1 trophy.",
+      "zh": "开启：星级不再提高战利品几率，和 1.0.20 之前一样（上面的每星几率仍然有效）。装了 Star Level System 的 ScaleAllLootByLevel 时，带星生物改为一次掉更多战利品。关闭：按 1.0.20 的做法——几率随星级上升，但永远只掉 1 个。",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.BossChancePostfix",
+        "method:BossStarsAfterDefeat.Plugin.LogStages"
+      ],
+      "seg": "tips"
+    },
+    "Exponential": {
+      "src": "Exponential",
+      "zh": "指数式",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.LevelFactor"
+      ],
+      "seg": "tips"
+    },
+    "base (3*)": {
+      "src": "base (3*)",
+      "zh": "基础（3星）",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "5* boost 1": {
+      "src": "5* boost 1",
+      "zh": "5* 增益 1",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "5* boost 2": {
+      "src": "5* boost 2",
+      "zh": "5* 增益 2",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sphere": {
+      "src": "Sphere",
+      "zh": "球体",
+      "homes": [
+        "method:ArrowEffects.Plugin.Apply"
+      ],
+      "seg": "tips"
+    },
+    "0 - Sub-mods": {
+      "src": "0 - Sub-mods",
+      "zh": "0 - 子模组",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ]
+    },
+    "Mods installed twice": {
+      "src": "Mods installed twice",
+      "zh": "MOD 重复安装",
+      "homes": [
+        "method:DigiCore.DigiPlugin/<ShowDuplicates>d__19.MoveNext"
+      ]
+    },
+    "These mods are installed twice: on their own and inside one of our combined mods.": {
+      "src": "These mods are installed twice: on their own and inside one of our combined mods.",
+      "zh": "这些 MOD 被安装了两遍：既单独安装，又包含在我们的某个合并 MOD 里。"
+    },
+    "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.": {
+      "src": "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.",
+      "zh": "合并 MOD 中的副本会保持关闭，直到你在 MOD 管理器里移除单独的那些（或用 Digi Modpack 新建一个配置档）。你的设置会被复制过来。"
+    },
+    "MISS (red)": {
+      "src": "MISS (red)",
+      "zh": "未命中（红色）",
+      "homes": [
+        "method:GrappleAim.Plugin.Said"
+      ]
+    },
+    "Wearing the": {
+      "src": "Wearing the",
+      "zh": ""
+    },
+    "Arrow effects": {
+      "src": "Arrow effects",
+      "zh": "箭矢效果",
+      "homes": [
+        "method:ArrowEffects.Plugin.Awake"
+      ]
+    },
+    "How strong the effects of": {
+      "src": "How strong the effects of",
+      "zh": "以下各项效果的强度："
+    }
+  },
+  "patterns": [
+    {
+      "template": "Legends switch ready: {0} gameplay hooks gated, {1} data hooks always on. Legends is {2}.",
+      "replacement": "Legends 开关就绪：{0} 个玩法挂钩已接管，{1} 个数据挂钩始终启用。Legends 状态：{2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LegendsToggle.Plugin.GateLegends"
+      ]
+    },
+    {
+      "template": "Range: <color=orange>{0:0} m</color>",
+      "replacement": "范围：<color=orange>{0:0} 米</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Plugin.Tooltip"
+      ]
+    },
+    {
+      "template": "dir off by {0:0.0} deg, speed {1:0.0} vs real {2:0.0}",
+      "replacement": "方向偏差 {0:0.0} 度，速度 {1:0.0}，实际 {2:0.0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrappleAim.Plugin.Fired"
+      ]
+    },
+    {
+      "template": "Look dir now {0}, fixed step {1}",
+      "replacement": "当前朝向 {0}，固定步长 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrappleAim.Plugin.Fired"
+      ]
+    },
+    {
+      "template": "forward {0}, up {1}, crouching {2}",
+      "replacement": "前进 {0}，上方 {1}，蹲下 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrappleAim.Plugin.Fired"
+      ]
+    },
+    {
+      "template": "catch at {0:0.0} m",
+      "replacement": "接住于 {0:0.0} 米",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrappleAim.Plugin.Said"
+      ]
+    },
+    {
+      "template": "{0}/{1} within {2:0} m (incl. young)",
+      "replacement": "{2:0} 米内 {0}/{1}（含幼体）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BreedingStatus.Plugin.Status"
+      ]
+    },
+    {
+      "template": "{0} min",
+      "replacement": "{0} 分",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BreedingStatus.Plugin.Duration"
+      ]
+    },
+    {
+      "template": "Star progression disabled, StarLevelSystem internals not found (max {0},",
+      "replacement": "星级成长已关闭，未找到 StarLevelSystem 的内部结构（最高 {0}，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.Awake"
+      ]
+    },
+    {
+      "template": "default (1+ stars {0}%)",
+      "replacement": "默认（1 星以上 {0}%）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.BossChancePostfix"
+      ]
+    },
+    {
+      "template": "{0} (1+ stars {1}%)",
+      "replacement": "{0}（1 星以上 {1}%）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.BossChancePostfix"
+      ]
+    },
+    {
+      "template": "Star rolls: {0}: {1} new creatures: {2}",
+      "replacement": "星级抽取：{0}：{1} 只新生物：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.RecordCreatureRoll"
+      ]
+    },
+    {
+      "template": "boss {0} {1}*: {2} {3} x {4:0.##} = {5:0.##} -> {6}",
+      "replacement": "首领 {0} {1} 星：{2} {3} × {4:0.##} = {5:0.##} → {6}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.DropListPostfix"
+      ]
+    },
+    {
+      "template": "{0}: {1} vanilla {2:P1}",
+      "replacement": "{0}：{1} 原版 {2:P1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.ExtraTrophyRoll"
+      ]
+    },
+    {
+      "template": "{0} -> vanilla roll HIT, dropping {1}",
+      "replacement": "{0} → 原版判定命中，掉落 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.ExtraTrophyRoll"
+      ]
+    },
+    {
+      "template": "{0} -> vanilla missed, extra roll {1:0.000} vs {2:0.000} (total {3:P1}) MISSED",
+      "replacement": "{0} → 原版未命中，追加判定 {1:0.000} / {2:0.000}（合计 {3:P1}）未命中",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.ExtraTrophyRoll"
+      ]
+    },
+    {
+      "template": "{0} -> vanilla missed, extra roll {1:0.000} vs {2:0.000} (total {3:P1}) HIT, dropping {4}",
+      "replacement": "{0} → 原版未命中，追加判定 {1:0.000} / {2:0.000}（合计 {3:P1}）命中，掉落 {4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BossStarsAfterDefeat.Plugin.ExtraTrophyRoll"
+      ]
+    },
+    {
+      "template": "{0} arrows (%)",
+      "replacement": "{0} 支箭（%）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ArrowEffects.Plugin.Awake"
+      ]
+    }
+  ],
+  "tokens": {
+    "mod_epicloot_vitals_col_epicloot": {
+      "src": "Epic Loot",
+      "zh": "史诗战利品",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ]
+    },
+    "mp_siege_board_stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:PassivePowers.Plugin.QuietStop"
+      ]
+    },
+    "ecf_table_pill_prefix": {
+      "src": "Prefix",
+      "zh": "前缀",
+      "homes": [
+        "method:GrappleAim.Plugin.Awake",
+        "method:LegendsToggle.Plugin.GuardDamageHook"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:LegendsToggle.Plugin/KeepSkills.Load"
+      ]
+    },
+    "mp_hover_crossbow_title": {
+      "src": "Crossbows stay loaded",
+      "zh": "弩保持装填",
+      "homes": [
+        "method:KeepLoaded.Plugin.Awake"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:InstantLoot.Plugin.RagdollAwake"
+      ],
+      "zhsrc": "reuse"
+    },
+    "ecf_class_cape": {
+      "src": "Capes",
+      "zh": "披风",
+      "homes": [
+        "method:CapeFeatherFall.Plugin.Awake"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_rest_time_s": {
+      "src": "{0}s",
+      "zh": "{0}s",
+      "homes": [
+        "method:BreedingStatus.Plugin.Duration"
+      ]
+    }
+  },
+  "tables": {
+    "DigiCore.DigiPlugin": {
+      "randyknapp.mods.epicloot": "Epic Loot",
+      "com.jotunn.jotunn": "Jotunn",
+      "ValheimLegends": "Valheim Legends",
+      "vapok.mods.adventurebackpacks": "Adventure Backpacks",
+      "MidnightsFX.StarLevelSystem": "Star Level System",
+      "sosal.nordicrugs": "Nordic Rugs",
+      "LuminairPrime.valheim.localcraftfromstorageprime": "Local Craft From Storage Prime"
+    }
+  }
+}

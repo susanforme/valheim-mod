@@ -1,0 +1,1585 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "M2Valheim.SkillsReworked",
+    "targetName": "SkillsReworked",
+    "targetVersion": "2.2.0",
+    "displayName": "SkillsReworked - 技能重构",
+    "md5": "022ca2f8ca9620a9bb1086c33becd15b",
+    "size": 271360
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Rebirth": "2 - 重生",
+      "3 - Groups": "3 - 队伍",
+      "4 - XP Scaling": "4 - 经验成长",
+      "5 - Prestige": "5 - 声望",
+      "6 - Boss Progress": "6 - Boss进度",
+      "7 - Character Migration": "7 - 角色迁移",
+      "8 - Attributes": "8 - 属性",
+      "9 - HUD": "9 - HUD",
+      "10 - Admin": "10 - 管理员"
+    },
+    "config": {
+      "1 - General::Attribute points per level": {
+        "name": "每级属性点",
+        "desc": {
+          "src": "Attribute points you get per Level. Each point raises one attribute by 1 (max 100 per attribute). [Synced with Server]",
+          "zh": "每升一级获得的属性点。每点可使一项属性 +1（每项属性上限 100）。[与服务器同步]"
+        }
+      },
+      "1 - General::Milestone interval": {
+        "name": "里程碑间隔",
+        "desc": {
+          "src": "Every this many Levels is a milestone that grants the extra points below. [Synced with Server]",
+          "zh": "每达到这么多级即为一个里程碑，奖励下方所示的额外点数。[与服务器同步]"
+        }
+      },
+      "1 - General::Milestone points": {
+        "name": "里程碑点数",
+        "desc": {
+          "src": "Extra attribute points per milestone (prestige adds more, see \"5 - Prestige\").\nPoints = Level x points per level + milestones reached x (milestone points + rank x milestone points per rank).\nWith the defaults a first run to Level 100 gives 120 points. [Synced with Server]",
+          "zh": "每个里程碑额外奖励的属性点（声望会再增加，见「5 - 声望」）。\n点数 = 等级 × 每级点数 + 已达里程碑 ×（里程碑点数 + 声望阶数 × 每阶里程碑点数）。\n按默认值，首轮练到 100 级可得 120 点。[与服务器同步]"
+        }
+      },
+      "1 - General::XP multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "The multiplier applied to all XP gained for the Level skill. [Synced with Server]",
+          "zh": "对「等级」技能获得的所有经验所施加的倍率。[与服务器同步]"
+        }
+      },
+      "1 - General::Death XP loss": {
+        "name": "死亡经验损失",
+        "desc": {
+          "src": "XP loss of current level progress on death.\nIf the loss is larger than your current progress, your skill level will drop\nand the remaining loss is applied to the skill progress of the level below.\nExample: You are level 25 with 12% progress and the loss is 25%.\nYou will drop to level 24 with 87% progress.\n0 = no loss, 1 = lose 100% of one level worth of progress. [Synced with Server]",
+          "zh": "死亡时损失当前等级的进度。\\n如果损失大于你当前的进度，技能等级会下降，\\n超出部分计入下一级的技能进度。\\n例如：你当前 25 级、进度 12%，而损失为 25%，\\n就会掉到 24 级、进度 87%。\\n0 = 不损失，1 = 损失整整一级的进度。 [与服务器同步]"
+        }
+      },
+      "2 - Rebirth::Enable Rebirth costs": {
+        "name": "启用重生消耗",
+        "desc": {
+          "src": "If true, performing a Rebirth consumes levels and/or items as configured. [Synced with Server]",
+          "zh": "开启后，进行重生会按配置消耗等级和/或物品。[与服务器同步]"
+        }
+      },
+      "2 - Rebirth::Rebirth cost mode": {
+        "name": "重生消耗模式",
+        "desc": {
+          "src": "Which costs are applied when performing a Rebirth: None, LevelOnly, ItemOnly, Both. [Synced with Server]",
+          "zh": "进行重生时所采用的消耗类型：无、仅等级、仅物品、两者。[与服务器同步]"
+        },
+        "value:None": "无",
+        "value:LevelOnly": "仅等级",
+        "value:ItemOnly": "仅物品",
+        "value:Both": "两者"
+      },
+      "2 - Rebirth::Levels lost per Rebirth": {
+        "name": "每次重生损失的等级",
+        "desc": {
+          "src": "How many 'Level' skill levels are lost when performing Rebirth (if mode includes Level). [Synced with Server]",
+          "zh": "进行重生时损失多少「等级」技能等级（若模式包含等级）。[与服务器同步]"
+        }
+      },
+      "2 - Rebirth::Rebirth item name": {
+        "name": "重生物品名称",
+        "desc": {
+          "src": "Prefab name of the item required for Rebirth (e.g. 'Coins', 'TrophyEikthyr'). [Synced with Server]",
+          "zh": "重生 所需物品的预制体名称（例如 'Coins'、'TrophyEikthyr'）。[与服务器同步]"
+        },
+        "value": {
+          "src": "Coins",
+          "zh": ""
+        }
+      },
+      "2 - Rebirth::Rebirth item amount": {
+        "name": "重生物品数量",
+        "desc": {
+          "src": "How many items are required when performing Rebirth (if mode includes Item). [Synced with Server]",
+          "zh": "进行重生需要多少物品（若模式包含物品）。[与服务器同步]"
+        }
+      },
+      "3 - Groups::GroupShareRadius": {
+        "name": "群体共享半径",
+        "desc": {
+          "src": "Radius (in meters) around the killer in which party members (Social System party or Groups mod group) receive bonus XP. [Synced with Server]",
+          "zh": "击杀者周围多少米（半径）内的队友（社交系统小队或 Groups 模组的小队）可获得额外经验。[与服务器同步]"
+        }
+      },
+      "3 - Groups::GroupShareFactor": {
+        "name": "群体共享系数",
+        "desc": {
+          "src": "Fraction of the killer's XP that nearby party members receive (0.3 = 30%). [Synced with Server]",
+          "zh": "附近队友可分享击杀者经验的比例（0.3 = 30%）。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Meadows optimal level": {
+        "name": "草原适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Meadows.\nAt or below this level: full XP, above this level: reduced XP. [Synced with Server]",
+          "zh": "在草原战斗的最佳等级。\\n处于或低于此等级：经验全额，高于此等级：经验减少。 [与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::BlackForest optimal level": {
+        "name": "黑暗林山适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Black Forest. [Synced with Server]",
+          "zh": "黑暗林山战斗的适宜等级。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Swamp optimal level": {
+        "name": "沼泽适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Swamp. [Synced with Server]",
+          "zh": "沼泽战斗的适宜等级。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Mountain optimal level": {
+        "name": "高山适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Mountains. [Synced with Server]",
+          "zh": "高山战斗的适宜等级。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Plains optimal level": {
+        "name": "平原适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Plains. [Synced with Server]",
+          "zh": "平原战斗的适宜等级。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Mistlands optimal level": {
+        "name": "迷雾之地适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Mistlands. [Synced with Server]",
+          "zh": "迷雾之地战斗的适宜等级。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::AshLands optimal level": {
+        "name": "灰烬之地适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Ashlands. [Synced with Server]",
+          "zh": "灰烬之地战斗的适宜等级。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::DeepNorth optimal level": {
+        "name": "极北之地适宜等级",
+        "desc": {
+          "src": "Optimal level for combat in the Deep North. [Synced with Server]",
+          "zh": "极北之地战斗的适宜等级。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::XP minimum factor": {
+        "name": "最低经验系数",
+        "desc": {
+          "src": "Minimum XP factor for heavily overleveled biomes.\nExample: 0.05 = you always get at least 5% of the XP,\nno matter how far above the biome's optimal level you are. [Synced with Server]",
+          "zh": "严重超出生物群系等级时的最低经验倍率。\\n例如：0.05 = 无论你高出最佳等级多少，\\n至少能拿到 5% 的经验。 [与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::XP levels above optimal until minimum": {
+        "name": "超出适宜等级至最低系数的级数",
+        "desc": {
+          "src": "How many levels above the biome's optimal level are needed\nuntil the XP factor is reduced to xpMinFactor.\nExample: 30 = at +30 levels or more you only get xpMinFactor. [Synced with Server]",
+          "zh": "超出生物群系最佳等级多少级后，\n经验系数会降到 xpMinFactor。\n例：30 = 高出 30 级及以上时只按 xpMinFactor 计算。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Boss XP multiplier": {
+        "name": "首领经验倍率",
+        "desc": {
+          "src": "Multiplier applied to XP gained from boss kills.\nExample: 5 = bosses give 5x as much XP as normal, 1 = no bonus.\nBy default this only applies to your first victory over each boss\n(see \"Boss XP multiplier: first kill only\"). [Synced with Server]",
+          "zh": "击杀 Boss 所获经验值要乘的倍率。\\n例如：5 = Boss 给的经验是平时的 5 倍，1 = 没有加成。\\n默认只在你首次击败某个 Boss 时生效\\n（见「Boss XP multiplier: first kill only」）。 [与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Boss XP multiplier: first kill only": {
+        "name": "首领经验倍率：仅首次击杀",
+        "desc": {
+          "src": "If enabled, the boss XP multiplier only applies the first time a given\nplayer personally gets XP credit for a specific boss (e.g. Eikthyr).\nRepeat kills of the same boss (farming, other characters' worlds, etc.)\ngive normal, non-multiplied XP. Tracked per player via a unique key,\nindependent of the world's global boss-defeated flags. [Synced with Server]",
+          "zh": "开启后，首领经验倍率只在该玩家首次亲自击败某个首领时生效（如赤鹿）。\n重复击杀同一首领（刷怪、去其他角色的世界等）只给正常经验，不加倍。\n按玩家各自的唯一记录统计，与该世界全局的「首领已击败」标记无关。[与服务器同步]"
+        }
+      },
+      "4 - XP Scaling::Skills granting Level XP on use": {
+        "name": "使用后给予等级经验的技能",
+        "desc": {
+          "src": "Comma-separated list of skills whose use grants Level XP (skills themselves never level through use).\nLets non-fighters keep up, e.g. the party member who mines and chops wood.\nExample: Pickaxes,WoodCutting,Farming\nLeave empty to disable. [Synced with Server]",
+          "zh": "以逗号分隔的技能列表，使用这些技能会获得等级经验（技能本身不会因使用而升级）。\\n让非战斗玩家也能跟上，比如负责挖矿和砍柴的队友。\\n例如：Pickaxes,WoodCutting,Farming\\n留空则关闭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Pickaxes,WoodCutting",
+          "zh": ""
+        }
+      },
+      "4 - XP Scaling::Skill use XP factor": {
+        "name": "技能使用经验系数",
+        "desc": {
+          "src": "Multiplier applied to the vanilla skill gain of the skills listed above before it is added as Level XP.\nFor scale: one pickaxe or axe hit is worth 1 before this factor, killing a Greydwarf about 9. [Synced with Server]",
+          "zh": "上面列出的技能在使用时获得的原版技能经验，在折算为等级经验前所乘的倍率。\\n供参考：在本倍率生效前，镐或斧攻击一次算 1 点，击杀一只灰矮人约 9 点。 [与服务器同步]"
+        }
+      },
+      "5 - Prestige::Enable Prestige": {
+        "name": "启用声望",
+        "desc": {
+          "src": "Enables the prestige system. Prestige allows you to reset your Level\nafter reaching a certain value and gain additional permanent attribute points. [Synced with Server]",
+          "zh": "启用声望系统。达到指定等级后可重置等级，\n换取额外的永久属性点。[与服务器同步]"
+        }
+      },
+      "5 - Prestige::Required Level for Prestige": {
+        "name": "声望所需等级",
+        "desc": {
+          "src": "Minimum Level skill required in order to prestige. [Synced with Server]",
+          "zh": "进行声望所需的最低「等级」技能。[与服务器同步]"
+        }
+      },
+      "5 - Prestige::Milestone points per prestige rank": {
+        "name": "每声望阶的里程碑点数",
+        "desc": {
+          "src": "Every prestige rank makes each milestone (see \"1 - General\") worth this many more points.\nPoints at Level 100 with the defaults: rank 0 = 120, rank 1 = 160, rank 2 = 200, rank 3 = 240,\nrank 4 = 280, rank 5 = 320, rank 6 = 360, rank 7 = 400.\nPrestige is possible until Level 100 gives every point the attributes can take (100 per attribute\nwith skills, 400 with the default four), so the maximum rank follows from these settings:\nrank 7 with the defaults, more ranks with a smaller value here or with more attributes.\n0 = prestige grants no points, it only resets the Level and raises the rank; ranks are then unlimited. [Synced with Server]",
+          "zh": "每提升一个声望阶位，每个里程碑（见「1 - General」）就多值这么多点。\\n按默认设置，100 级时的点数：0 阶 = 120，1 阶 = 160，2 阶 = 200，3 阶 = 240，\\n4 阶 = 280，5 阶 = 320，6 阶 = 360，7 阶 = 400。\\n声望可以一直进行，直到 100 级给的点数刚好填满属性所能承受的上限（有技能时每个属性 100，\\n默认四个属性时为 400），因此最高阶位由这些设置决定：\\n默认为 7 阶，把这里的值调小或增加属性数量就能有更多阶位。\\n0 = 声望不给点数，只重置等级并提升阶位；此时阶位没有上限。 [与服务器同步]"
+        }
+      },
+      "5 - Prestige::Enable Prestige item cost": {
+        "name": "启用声望物品消耗",
+        "desc": {
+          "src": "If true, performing Prestige consumes items configured below. [Synced with Server]",
+          "zh": "开启后，进行声望会消耗下方配置的物品。[与服务器同步]"
+        }
+      },
+      "5 - Prestige::Prestige item name": {
+        "name": "声望物品名称",
+        "desc": {
+          "src": "Prefab name of the item required for Prestige (e.g. 'Coins', 'TrophyEikthyr'). [Synced with Server]",
+          "zh": "威望 所需物品的预制体名称（例如 'Coins'、'TrophyEikthyr'）。[与服务器同步]"
+        },
+        "value": {
+          "src": "TrophyFader",
+          "zh": ""
+        }
+      },
+      "5 - Prestige::Prestige item amount": {
+        "name": "声望物品数量",
+        "desc": {
+          "src": "How many items are required when performing Prestige if item cost is enabled. [Synced with Server]",
+          "zh": "若启用物品消耗，进行声望需要多少物品。[与服务器同步]"
+        }
+      },
+      "6 - Boss Progress::Use global boss keys": {
+        "name": "使用全局首领标记",
+        "desc": {
+          "src": "How defeated bosses are counted for other mods (e.g. bonus talent points per boss in TalentTree).\nIf true, the world-wide global boss keys count (shared by every player on the server,\nincluding players who join later or were not nearby for the kill) instead of the per-player\nunique keys (only granted to players who were in range when the boss died). [Synced with Server]",
+          "zh": "供其他模组统计已击败首领的方式（如 TalentTree 每个首领的额外天赋点）。\n开启时按全世界的全局首领记录计算（服务器上所有玩家共享，\n包括后来加入或击杀时不在场的玩家）；\n关闭时按每位玩家各自的记录计算（仅授予击杀时在场的玩家）。[与服务器同步]"
+        }
+      },
+      "7 - Character Migration::Skill conversion": {
+        "name": "技能转换",
+        "desc": {
+          "src": "How a character that was played without SkillsReworked gets its starting Level. Its skills are\nreset to 0 in exchange — the player has to confirm this once, when the character first joins.\nSkillXp: the average XP of all trained skills (level 1+), as the Level that much XP reaches.\nHighestSkill: the level of the highest skill (generous).\nBossProgress: the optimal Level (section 5) of the biome of the latest boss defeated.\nPlayerChoice: the player picks one of the three.\nCharacters from SkillsReworked 1.x keep their Level; only their points and skills are reset. [Synced with Server]",
+          "zh": "未安装 SkillsReworked 时玩过的角色，其起始等级如何确定。作为交换，它的技能\\n会被重置为 0 —— 玩家在角色首次进入时需要确认一次。\\nSkillXp：所有已练技能（1 级以上）的平均经验，换算成这么多经验所能达到的等级。\\nHighestSkill：最高技能的等级（较宽松）。\\nBossProgress：最近击败的 Boss 所在生物群系的最佳等级（第 5 节）。\\nPlayerChoice：由玩家从三者中选一个。\\n来自 SkillsReworked 1.x 的角色保留其等级；只有点数和技能被重置。 [与服务器同步]"
+        },
+        "value:SkillXp": "技能经验",
+        "value:HighestSkill": "最高技能",
+        "value:BossProgress": "首领进度",
+        "value:PlayerChoice": "玩家选择"
+      },
+      "8 - Attributes::Attribute 1 - Name": {
+        "name": "属性 1 - 名称",
+        "desc": {
+          "src": "Name of attribute 1. The default (\"Strength\") is shown translated into the game language;\nany other name is shown as written.\nUp to eight attributes, each with a name and a list of skills whose level equals the attribute's level.\nAn attribute with an empty list is hidden and its points are refunded; with every list empty only\nLevel and Prestige remain. Skills not listed anywhere level through use like in vanilla.\nPoints belong to the attribute, not to its name: renaming keeps everyone's points. Moving skills to\nanother attribute does not move points (players can respec with Rebirth). [Synced with Server]",
+          "zh": "属性 1 的名称。默认名称（「Strength」）会翻译成游戏语言显示；\\n其他名称则按原样显示。\\n最多八个属性，每个有一个名称，以及一组等级与属性等级相同的技能。\\n列表为空的属性会被隐藏，其点数会退还；当所有列表都为空时，\\n就只剩等级和声望。没有列在任何属性里的技能，像原版一样靠使用来升级。\\n点数属于属性本身，而不属于它的名称：改名不会让任何人丢点。把技能\\n移到另一个属性也不会转移点数（玩家可以用重生来洗点）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Strength",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 1 - Skills": {
+        "name": "属性 1 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 1. Empty = switched off.\nEntries: the English skill name (Swords), the name a skill mod registers its skill with (Building),\na numeric ID (1234567) or \"Name (ID)\" — then only the ID counts. Names are the same in every game\nlanguage; translated names are not recognized. Type sr_skills in the console (F5)\nfor the exact text of every skill. Unrecognized entries are named in the log and in the admin view.\nEasiest: switch on \"Edit attribute assignment\" (section Admin) and assign in the skills window.\nThe first skill gives the attribute its icon. A skill listed under several attributes counts for the first.\nMoving a skill into a list replaces its vanilla level with the attribute's level; taking it out of the\nlists keeps its current level. [Synced with Server]",
+          "zh": "以逗号分隔的属性 1 技能列表。留空 = 关闭。\n条目：英文技能名（Swords）、技能模组注册的名称（Building）、\n数字 ID（1234567）或 “Name (ID)”——此时仅 ID 生效。名称在所有游戏\n语言中相同；翻译后的名称无法识别。在控制台（F5）输入 sr_skills\n可查看每个技能的准确文本。无法识别的条目会记录在日志和管理视图中。\n最简单的方法：开启“编辑属性分配”（Admin 分区）并在技能窗口中分配。\n第一个技能决定属性的图标。同一技能列于多个属性下时计入第一个。\n将技能移入列表会以属性等级替换其原版等级；移出列表则保留其当前等级。[与服务器同步]"
+        },
+        "value": {
+          "src": "Clubs,Axes,Polearms,Spears,WoodCutting,Pickaxes",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 2 - Name": {
+        "name": "属性2 - 名称",
+        "desc": {
+          "src": "Name of attribute 2. The default (\"Dexterity\") is shown translated into the game language;\nany other name is shown as written. [Synced with Server]",
+          "zh": "属性2 - 名称"
+        },
+        "value": {
+          "src": "Dexterity",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 2 - Skills": {
+        "name": "属性2 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 2. Empty = switched off. [Synced with Server]",
+          "zh": "属性2 - 技能"
+        },
+        "value": {
+          "src": "Swords,Knives,Bows,Crossbows,Dodge,Sneak",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 3 - Name": {
+        "name": "属性3 - 名称",
+        "desc": {
+          "src": "Name of attribute 3. The default (\"Intelligence\") is shown translated into the game language;\nany other name is shown as written. [Synced with Server]",
+          "zh": "属性3 - 名称"
+        },
+        "value": {
+          "src": "Intelligence",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 3 - Skills": {
+        "name": "属性3 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 3. Empty = switched off. [Synced with Server]",
+          "zh": "属性3 - 技能"
+        },
+        "value": {
+          "src": "BloodMagic,ElementalMagic,Crafting,Cooking,Farming,Fishing",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 4 - Name": {
+        "name": "属性4 - 名称",
+        "desc": {
+          "src": "Name of attribute 4. The default (\"Endurance\") is shown translated into the game language;\nany other name is shown as written. [Synced with Server]",
+          "zh": "属性4 - 名称"
+        },
+        "value": {
+          "src": "Endurance",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 4 - Skills": {
+        "name": "属性4 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 4. Empty = switched off. [Synced with Server]",
+          "zh": "属性4 - 技能"
+        },
+        "value": {
+          "src": "Unarmed,Blocking,Run,Jump,Swim,Ride",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 5 - Name": {
+        "name": "属性5 - 名称",
+        "desc": {
+          "src": "Name of attribute 5. The default (\"Attribute 5\") is shown translated into the game language;\nany other name is shown as written. [Synced with Server]",
+          "zh": "属性5 - 名称"
+        },
+        "value": {
+          "src": "Attribute 5",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 5 - Skills": {
+        "name": "属性5 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 5. Empty = switched off. [Synced with Server]",
+          "zh": "属性5 - 技能"
+        }
+      },
+      "8 - Attributes::Attribute 6 - Name": {
+        "name": "属性6 - 名称",
+        "desc": {
+          "src": "Name of attribute 6. The default (\"Attribute 6\") is shown translated into the game language;\nany other name is shown as written. [Synced with Server]",
+          "zh": "属性6 - 名称"
+        },
+        "value": {
+          "src": "Attribute 6",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 6 - Skills": {
+        "name": "属性6 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 6. Empty = switched off. [Synced with Server]",
+          "zh": "属性6 - 技能"
+        }
+      },
+      "8 - Attributes::Attribute 7 - Name": {
+        "name": "属性7 - 名称",
+        "desc": {
+          "src": "Name of attribute 7. The default (\"Attribute 7\") is shown translated into the game language;\nany other name is shown as written. [Synced with Server]",
+          "zh": "属性7 - 名称"
+        },
+        "value": {
+          "src": "Attribute 7",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 7 - Skills": {
+        "name": "属性7 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 7. Empty = switched off. [Synced with Server]",
+          "zh": "属性7 - 技能"
+        }
+      },
+      "8 - Attributes::Attribute 8 - Name": {
+        "name": "属性8 - 名称",
+        "desc": {
+          "src": "Name of attribute 8. The default (\"Attribute 8\") is shown translated into the game language;\nany other name is shown as written. [Synced with Server]",
+          "zh": "属性8 - 名称"
+        },
+        "value": {
+          "src": "Attribute 8",
+          "zh": ""
+        }
+      },
+      "8 - Attributes::Attribute 8 - Skills": {
+        "name": "属性8 - 技能",
+        "desc": {
+          "src": "Comma-separated skills of attribute 8. Empty = switched off. [Synced with Server]",
+          "zh": "属性8 - 技能"
+        }
+      },
+      "9 - HUD::Show XP bar": {
+        "name": "显示经验条",
+        "desc": {
+          "src": "If true, the Level XP bar is shown on the HUD. [Not Synced with Server]",
+          "zh": "开启后，界面上会显示等级经验条。[不与服务器同步]"
+        }
+      },
+      "9 - HUD::XP bar offset X": {
+        "name": "经验条水平偏移",
+        "desc": {
+          "src": "Horizontal position of the XP bar, relative to the health bar.\nNegative = left, positive = right. [Not Synced with Server]",
+          "zh": "经验条相对生命条的水平位置。\n负值 = 左，正值 = 右。[不与服务器同步]"
+        }
+      },
+      "9 - HUD::XP bar offset Y": {
+        "name": "经验条垂直偏移",
+        "desc": {
+          "src": "Vertical position of the XP bar, relative to the health bar.\nNegative = down, positive = up. [Not Synced with Server]",
+          "zh": "经验条相对生命条的垂直位置。\n负值 = 下，正值 = 上。[不与服务器同步]"
+        }
+      },
+      "9 - HUD::XP bar width": {
+        "name": "经验条宽度",
+        "desc": {
+          "src": "Width of the XP bar fill area. [Not Synced with Server]",
+          "zh": "经验条填充区的宽度。[不与服务器同步]"
+        }
+      },
+      "9 - HUD::XP bar height": {
+        "name": "经验条高度",
+        "desc": {
+          "src": "Height of the XP bar fill area. The label text scales with the height. [Not Synced with Server]",
+          "zh": "经验条填充区的高度。文字标签会随高度缩放。[不与服务器同步]"
+        }
+      },
+      "10 - Admin::Edit attribute assignment": {
+        "name": "编辑属性分配",
+        "desc": {
+          "src": "If true, the skills window lets you assign skills to attributes by drag and drop and switch Level XP —\nonly while devcommands and debugmode are on. Attribute names stay in this file. Saving needs server admin rights;\nthe server stores the change and sends it to every player. [Not Synced with Server]",
+          "zh": "若为真，技能窗口允许通过拖放将技能分配到属性并切换等级经验——\n仅在 devcommands 和 debugmode 开启时可用。属性名保存在本文件中。保存需要服务器管理员权限；\n服务器存储更改并发送给所有玩家。[不与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "XP Scaling": {
+      "src": "XP Scaling",
+      "zh": "经验成长",
+      "seg": "names"
+    },
+    "Boss Progress": {
+      "src": "Boss Progress",
+      "zh": "首领进度",
+      "seg": "names"
+    },
+    "Character Migration": {
+      "src": "Character Migration",
+      "zh": "角色迁移",
+      "seg": "names"
+    },
+    "LevelXpLabel": {
+      "src": "LevelXpLabel",
+      "zh": "",
+      "homes": [
+        "method:LevelXpHudController.CreateBarForHud"
+      ],
+      "seg": "hud"
+    },
+    "Use global boss keys": {
+      "src": "Use global boss keys",
+      "zh": "使用全局首领标记",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "4 - 4 - Attributes": {
+      "src": "4 - 4 - Attributes",
+      "zh": "4 - 4 - 属性",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Counter": {
+      "src": "Counter",
+      "zh": "反击",
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "seg": "tips"
+    },
+    "Skills granting Level XP on use": {
+      "src": "Skills granting Level XP on use",
+      "zh": "使用后给予等级经验的技能",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Skills": {
+      "src": "Skills",
+      "zh": "技能",
+      "seg": "tips"
+    },
+    "Info": {
+      "src": "Info",
+      "zh": "信息",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Lists every skill with the text to put into the SkillsReworked config.": {
+      "src": "Lists every skill with the text to put into the SkillsReworked config.",
+      "zh": "列出每个技能及其可填入 SkillsReworked 配置的文本。",
+      "seg": "tips"
+    },
+    "Level XP: no": {
+      "src": "Level XP: no",
+      "zh": "等级经验：无",
+      "seg": "tips"
+    },
+    "Level XP: yes": {
+      "src": "Level XP: yes",
+      "zh": "等级经验：有",
+      "seg": "tips"
+    },
+    "Order": {
+      "src": "Order",
+      "zh": "秩序",
+      "seg": "tips"
+    },
+    "Attribute": {
+      "src": "Attribute",
+      "zh": "属性",
+      "seg": "tips"
+    },
+    "Sets the prestige rank of a player.\nUsage: sr_setprestige <rank> [playername]\nExamples:\n  sr_setprestige 3              -> sets local player to prestige 3\n  sr_setprestige 2 Alice        -> sets player 'Alice' to prestige 2\n  sr_setprestige 5 \"My Char\"   -> player name with spaces": {
+      "src": "Sets the prestige rank of a player.\nUsage: sr_setprestige <rank> [playername]\nExamples:\n  sr_setprestige 3              -> sets local player to prestige 3\n  sr_setprestige 2 Alice        -> sets player 'Alice' to prestige 2\n  sr_setprestige 5 \"My Char\"   -> player name with spaces",
+      "zh": "设置玩家的转生等级。\n用法：sr_setprestige <rank> [playername]\n示例：\n  sr_setprestige 3              -> 将本地玩家设为转生 3 级\n  sr_setprestige 2 Alice        -> 将玩家 'Alice' 设为转生 2 级\n  sr_setprestige 5 \"My Char\"   -> 玩家名含空格时使用引号",
+      "seg": "tips"
+    },
+    "Example:  sr_setprestige 3": {
+      "src": "Example:  sr_setprestige 3",
+      "zh": "例：  sr_setprestige 3",
+      "seg": "tips"
+    },
+    "[SkillsReworked] Config: moved [": {
+      "src": "[SkillsReworked] Config: moved [",
+      "zh": "[SkillsReworked] 配置：已移动 [",
+      "seg": "tips"
+    },
+    "to [": {
+      "src": "to [",
+      "zh": "至 [",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Attribute points per level": {
+      "src": "Attribute points per level",
+      "zh": "每级属性点",
+      "seg": "tips"
+    },
+    "Attribute points you get per Level. Each point raises one attribute by 1 (max 100 per attribute).": {
+      "src": "Attribute points you get per Level. Each point raises one attribute by 1 (max 100 per attribute).",
+      "zh": "每升一级获得的属性点。每点可使一项属性 +1（每项属性上限 100）。",
+      "seg": "tips"
+    },
+    "Milestone interval": {
+      "src": "Milestone interval",
+      "zh": "里程碑间隔",
+      "seg": "tips"
+    },
+    "Every this many Levels is a milestone that grants the extra points below.": {
+      "src": "Every this many Levels is a milestone that grants the extra points below.",
+      "zh": "每达到这么多级即为一个里程碑，奖励下方所示的额外点数。",
+      "seg": "tips"
+    },
+    "Milestone points": {
+      "src": "Milestone points",
+      "zh": "里程碑点数",
+      "seg": "tips"
+    },
+    "Extra attribute points per milestone (prestige adds more, see \"5 - Prestige\").\nPoints = Level x points per level + milestones reached x (milestone points + rank x milestone points per rank).\nWith the defaults a first run to Level 100 gives 120 points.": {
+      "src": "Extra attribute points per milestone (prestige adds more, see \"5 - Prestige\").\nPoints = Level x points per level + milestones reached x (milestone points + rank x milestone points per rank).\nWith the defaults a first run to Level 100 gives 120 points.",
+      "zh": "每个里程碑奖励的额外属性点（转生可增加，见\"5 - 转生\"）。\n点数 = 等级 x 每级点数 + 达成的里程碑数 x（每里程碑点数 + 阶位 x 每阶位里程碑点数）。\n默认设置下，首周目练到 100 级共得 120 点。",
+      "seg": "tips"
+    },
+    "XP multiplier": {
+      "src": "XP multiplier",
+      "zh": "经验倍率",
+      "seg": "tips"
+    },
+    "The multiplier applied to all XP gained for the Level skill.": {
+      "src": "The multiplier applied to all XP gained for the Level skill.",
+      "zh": "对「等级」技能获得的所有经验所施加的倍率。",
+      "seg": "tips"
+    },
+    "Death XP loss": {
+      "src": "Death XP loss",
+      "zh": "死亡经验损失",
+      "seg": "tips"
+    },
+    "XP loss of current level progress on death.\nIf the loss is larger than your current progress, your skill level will drop\nand the remaining loss is applied to the skill progress of the level below.\nExample: You are level 25 with 12% progress and the loss is 25%.\nYou will drop to level 24 with 87% progress.\n0 = no loss, 1 = lose 100% of one level worth of progress.": {
+      "src": "XP loss of current level progress on death.\nIf the loss is larger than your current progress, your skill level will drop\nand the remaining loss is applied to the skill progress of the level below.\nExample: You are level 25 with 12% progress and the loss is 25%.\nYou will drop to level 24 with 87% progress.\n0 = no loss, 1 = lose 100% of one level worth of progress.",
+      "zh": "死亡时损失当前等级的进度经验。\n若损失超过当前进度，技能会掉级，剩余损失记到下一级的进度里。\n例如：你 25 级、进度 12%，损失 25%，\n就会掉到 24 级、进度 87%。\n0 = 不损失，1 = 损失整整一级的进度。",
+      "seg": "tips"
+    },
+    "Enable Rebirth costs": {
+      "src": "Enable Rebirth costs",
+      "zh": "启用重生消耗",
+      "seg": "tips"
+    },
+    "If true, performing a Rebirth consumes levels and/or items as configured.": {
+      "src": "If true, performing a Rebirth consumes levels and/or items as configured.",
+      "zh": "开启后，进行重生会按配置消耗等级和/或物品。",
+      "seg": "tips"
+    },
+    "Rebirth cost mode": {
+      "src": "Rebirth cost mode",
+      "zh": "重生消耗模式",
+      "seg": "tips"
+    },
+    "Which costs are applied when performing a Rebirth: None, LevelOnly, ItemOnly, Both.": {
+      "src": "Which costs are applied when performing a Rebirth: None, LevelOnly, ItemOnly, Both.",
+      "zh": "进行重生时所采用的消耗类型：无、仅等级、仅物品、两者。",
+      "seg": "tips"
+    },
+    "Levels lost per Rebirth": {
+      "src": "Levels lost per Rebirth",
+      "zh": "每次重生损失的等级",
+      "seg": "tips"
+    },
+    "How many 'Level' skill levels are lost when performing Rebirth (if mode includes Level).": {
+      "src": "How many 'Level' skill levels are lost when performing Rebirth (if mode includes Level).",
+      "zh": "进行重生时损失多少「等级」技能等级（若模式包含等级）。",
+      "seg": "tips"
+    },
+    "Rebirth item name": {
+      "src": "Rebirth item name",
+      "zh": "重生物品名称",
+      "seg": "tips"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "seg": "tips"
+    },
+    "Prefab name of the item required for Rebirth (e.g. 'Coins', 'TrophyEikthyr').": {
+      "src": "Prefab name of the item required for Rebirth (e.g. 'Coins', 'TrophyEikthyr').",
+      "zh": "重生所需物品的预制体名称（例如 'Coins'、'TrophyEikthyr'）。",
+      "seg": "tips"
+    },
+    "Rebirth item amount": {
+      "src": "Rebirth item amount",
+      "zh": "重生物品数量",
+      "seg": "tips"
+    },
+    "How many items are required when performing Rebirth (if mode includes Item).": {
+      "src": "How many items are required when performing Rebirth (if mode includes Item).",
+      "zh": "进行重生需要多少物品（若模式包含物品）。",
+      "seg": "tips"
+    },
+    "Radius (in meters) around the killer in which party members (Social System party or Groups mod group) receive bonus XP.": {
+      "src": "Radius (in meters) around the killer in which party members (Social System party or Groups mod group) receive bonus XP.",
+      "zh": "击杀者周围多少米（半径）内的队友（社交系统小队或 Groups 模组的小队）可获得额外经验。",
+      "seg": "tips"
+    },
+    "Fraction of the killer's XP that nearby party members receive (0.3 = 30%).": {
+      "src": "Fraction of the killer's XP that nearby party members receive (0.3 = 30%).",
+      "zh": "附近队友可分享击杀者经验的比例（0.3 = 30%）。",
+      "seg": "tips"
+    },
+    "Meadows optimal level": {
+      "src": "Meadows optimal level",
+      "zh": "草原适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Meadows.\nAt or below this level: full XP, above this level: reduced XP.": {
+      "src": "Optimal level for combat in the Meadows.\nAt or below this level: full XP, above this level: reduced XP.",
+      "zh": "青草地战斗的最优等级。\n不高于该等级：全额经验；超出则经验递减。",
+      "seg": "tips"
+    },
+    "BlackForest optimal level": {
+      "src": "BlackForest optimal level",
+      "zh": "黑暗林山适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Black Forest.": {
+      "src": "Optimal level for combat in the Black Forest.",
+      "zh": "黑暗林山战斗的适宜等级。",
+      "seg": "tips"
+    },
+    "Swamp optimal level": {
+      "src": "Swamp optimal level",
+      "zh": "沼泽适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Swamp.": {
+      "src": "Optimal level for combat in the Swamp.",
+      "zh": "沼泽战斗的适宜等级。",
+      "seg": "tips"
+    },
+    "Mountain optimal level": {
+      "src": "Mountain optimal level",
+      "zh": "高山适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Mountains.": {
+      "src": "Optimal level for combat in the Mountains.",
+      "zh": "高山战斗的适宜等级。",
+      "seg": "tips"
+    },
+    "Plains optimal level": {
+      "src": "Plains optimal level",
+      "zh": "平原适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Plains.": {
+      "src": "Optimal level for combat in the Plains.",
+      "zh": "平原战斗的适宜等级。",
+      "seg": "tips"
+    },
+    "Mistlands optimal level": {
+      "src": "Mistlands optimal level",
+      "zh": "迷雾之地适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Mistlands.": {
+      "src": "Optimal level for combat in the Mistlands.",
+      "zh": "迷雾之地战斗的适宜等级。",
+      "seg": "tips"
+    },
+    "AshLands optimal level": {
+      "src": "AshLands optimal level",
+      "zh": "灰烬之地适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Ashlands.": {
+      "src": "Optimal level for combat in the Ashlands.",
+      "zh": "灰烬之地战斗的适宜等级。",
+      "seg": "tips"
+    },
+    "DeepNorth optimal level": {
+      "src": "DeepNorth optimal level",
+      "zh": "极北之地适宜等级",
+      "seg": "tips"
+    },
+    "Optimal level for combat in the Deep North.": {
+      "src": "Optimal level for combat in the Deep North.",
+      "zh": "极北之地战斗的适宜等级。",
+      "seg": "tips"
+    },
+    "XP minimum factor": {
+      "src": "XP minimum factor",
+      "zh": "最低经验系数",
+      "seg": "tips"
+    },
+    "Minimum XP factor for heavily overleveled biomes.\nExample: 0.05 = you always get at least 5% of the XP,\nno matter how far above the biome's optimal level you are.": {
+      "src": "Minimum XP factor for heavily overleveled biomes.\nExample: 0.05 = you always get at least 5% of the XP,\nno matter how far above the biome's optimal level you are.",
+      "zh": "等级远超群系时的最低经验系数。\n例如 0.05 = 无论超出最优等级多少，至少获得 5% 经验。",
+      "seg": "tips"
+    },
+    "XP levels above optimal until minimum": {
+      "src": "XP levels above optimal until minimum",
+      "zh": "超出适宜等级至最低系数的级数",
+      "seg": "tips"
+    },
+    "How many levels above the biome's optimal level are needed\nuntil the XP factor is reduced to xpMinFactor.\nExample: 30 = at +30 levels or more you only get xpMinFactor.": {
+      "src": "How many levels above the biome's optimal level are needed\nuntil the XP factor is reduced to xpMinFactor.\nExample: 30 = at +30 levels or more you only get xpMinFactor.",
+      "zh": "超出群系最优等级多少级后，经验系数降至 xpMinFactor。\n例如 30 = 超出 30 级及以上时只拿 xpMinFactor。",
+      "seg": "tips"
+    },
+    "Boss XP multiplier": {
+      "src": "Boss XP multiplier",
+      "zh": "首领经验倍率",
+      "seg": "tips"
+    },
+    "Multiplier applied to XP gained from boss kills.\nExample: 5 = bosses give 5x as much XP as normal, 1 = no bonus.\nBy default this only applies to your first victory over each boss\n(see \"Boss XP multiplier: first kill only\").": {
+      "src": "Multiplier applied to XP gained from boss kills.\nExample: 5 = bosses give 5x as much XP as normal, 1 = no bonus.\nBy default this only applies to your first victory over each boss\n(see \"Boss XP multiplier: first kill only\").",
+      "zh": "击杀首领获得经验的倍率。\n例如 5 = 首领经验为普通的 5 倍，1 = 无加成。\n默认只对每个首领的首次胜利生效\n（见\"首领经验倍率：仅首次击杀\"）。",
+      "seg": "tips"
+    },
+    "Boss XP multiplier: first kill only": {
+      "src": "Boss XP multiplier: first kill only",
+      "zh": "首领经验倍率：仅首次击杀",
+      "seg": "tips"
+    },
+    "If enabled, the boss XP multiplier only applies the first time a given\nplayer personally gets XP credit for a specific boss (e.g. Eikthyr).\nRepeat kills of the same boss (farming, other characters' worlds, etc.)\ngive normal, non-multiplied XP. Tracked per player via a unique key,\nindependent of the world's global boss-defeated flags.": {
+      "src": "If enabled, the boss XP multiplier only applies the first time a given\nplayer personally gets XP credit for a specific boss (e.g. Eikthyr).\nRepeat kills of the same boss (farming, other characters' worlds, etc.)\ngive normal, non-multiplied XP. Tracked per player via a unique key,\nindependent of the world's global boss-defeated flags.",
+      "zh": "启用后，首领经验倍率只在该玩家首次获得某首领\n（如赤血灵鹿）经验时生效。\n重复击杀同一首领（刷怪、进别人的世界等）\n只给普通经验。按玩家用唯一键追踪，\n与世界全局的首领击杀标记无关。",
+      "seg": "tips"
+    },
+    "Comma-separated list of skills whose use grants Level XP (skills themselves never level through use).\nLets non-fighters keep up, e.g. the party member who mines and chops wood.\nExample: Pickaxes,WoodCutting,Farming\nLeave empty to disable.": {
+      "src": "Comma-separated list of skills whose use grants Level XP (skills themselves never level through use).\nLets non-fighters keep up, e.g. the party member who mines and chops wood.\nExample: Pickaxes,WoodCutting,Farming\nLeave empty to disable.",
+      "zh": "使用时给等级经验的技能列表（逗号分隔；技能本身不因使用升级）。\n让不打架的队友也能跟上，例如负责挖矿砍木的队员。\n示例：Pickaxes,WoodCutting,Farming\n留空禁用。",
+      "seg": "tips"
+    },
+    "Skill use XP factor": {
+      "src": "Skill use XP factor",
+      "zh": "技能使用经验系数",
+      "seg": "tips"
+    },
+    "Multiplier applied to the vanilla skill gain of the skills listed above before it is added as Level XP.\nFor scale: one pickaxe or axe hit is worth 1 before this factor, killing a Greydwarf about 9.": {
+      "src": "Multiplier applied to the vanilla skill gain of the skills listed above before it is added as Level XP.\nFor scale: one pickaxe or axe hit is worth 1 before this factor, killing a Greydwarf about 9.",
+      "zh": "上述技能的原版技能增量在计入等级经验前乘以该倍率。\n参考：原版中一镐/一斧 = 1，杀一只灰矮人约 9。",
+      "seg": "tips"
+    },
+    "Enable Prestige": {
+      "src": "Enable Prestige",
+      "zh": "启用声望",
+      "seg": "tips"
+    },
+    "Enables the prestige system. Prestige allows you to reset your Level\nafter reaching a certain value and gain additional permanent attribute points.": {
+      "src": "Enables the prestige system. Prestige allows you to reset your Level\nafter reaching a certain value and gain additional permanent attribute points.",
+      "zh": "启用转生系统。转生允许你在等级达到一定值后重置等级，\n换取额外的永久属性点。",
+      "seg": "tips"
+    },
+    "Required Level for Prestige": {
+      "src": "Required Level for Prestige",
+      "zh": "声望所需等级",
+      "seg": "tips"
+    },
+    "Minimum Level skill required in order to prestige.": {
+      "src": "Minimum Level skill required in order to prestige.",
+      "zh": "进行声望所需的最低「等级」技能。",
+      "seg": "tips"
+    },
+    "Milestone points per prestige rank": {
+      "src": "Milestone points per prestige rank",
+      "zh": "每声望阶的里程碑点数",
+      "seg": "tips"
+    },
+    "Every prestige rank makes each milestone (see \"1 - General\") worth this many more points.\nPoints at Level 100 with the defaults: rank 0 = 120, rank 1 = 160, rank 2 = 200, rank 3 = 240,\nrank 4 = 280, rank 5 = 320, rank 6 = 360, rank 7 = 400.\nPrestige is possible until Level 100 gives every point the attributes can take (100 per attribute\nwith skills, 400 with the default four), so the maximum rank follows from these settings:\nrank 7 with the defaults, more ranks with a smaller value here or with more attributes.\n0 = prestige grants no points, it only resets the Level and raises the rank; ranks are then unlimited.": {
+      "src": "Every prestige rank makes each milestone (see \"1 - General\") worth this many more points.\nPoints at Level 100 with the defaults: rank 0 = 120, rank 1 = 160, rank 2 = 200, rank 3 = 240,\nrank 4 = 280, rank 5 = 320, rank 6 = 360, rank 7 = 400.\nPrestige is possible until Level 100 gives every point the attributes can take (100 per attribute\nwith skills, 400 with the default four), so the maximum rank follows from these settings:\nrank 7 with the defaults, more ranks with a smaller value here or with more attributes.\n0 = prestige grants no points, it only resets the Level and raises the rank; ranks are then unlimited.",
+      "zh": "每阶转生位让每个里程碑（见\"1 - 通用\"）多值这么多点。\n默认下 100 级的点数：阶 0 = 120、阶 1 = 160、阶 2 = 200、阶 3 = 240、\n阶 4 = 280、阶 5 = 320、阶 6 = 360、阶 7 = 400。\n只要 100 级的点数还未填满属性上限（开技能时每项 100 点，\n默认四项共 400 点）就可以继续转生，因此最高阶位由这些设置决定：\n默认为阶 7，调小该值或增加属性项可有更多阶。\n0 = 转生不给点数，只重置等级并提升阶位；阶位无上限。",
+      "seg": "tips"
+    },
+    "Enable Prestige item cost": {
+      "src": "Enable Prestige item cost",
+      "zh": "启用声望物品消耗",
+      "seg": "tips"
+    },
+    "If true, performing Prestige consumes items configured below.": {
+      "src": "If true, performing Prestige consumes items configured below.",
+      "zh": "开启后，进行声望会消耗下方配置的物品。",
+      "seg": "tips"
+    },
+    "Prestige item name": {
+      "src": "Prestige item name",
+      "zh": "声望物品名称",
+      "seg": "tips"
+    },
+    "Prefab name of the item required for Prestige (e.g. 'Coins', 'TrophyEikthyr').": {
+      "src": "Prefab name of the item required for Prestige (e.g. 'Coins', 'TrophyEikthyr').",
+      "zh": "声望所需物品的预制体名称（例如 'Coins'、'TrophyEikthyr'）。",
+      "seg": "tips"
+    },
+    "Prestige item amount": {
+      "src": "Prestige item amount",
+      "zh": "声望物品数量",
+      "seg": "tips"
+    },
+    "How many items are required when performing Prestige if item cost is enabled.": {
+      "src": "How many items are required when performing Prestige if item cost is enabled.",
+      "zh": "若启用物品消耗，进行声望需要多少物品。",
+      "seg": "tips"
+    },
+    "How defeated bosses are counted for other mods (e.g. bonus talent points per boss in TalentTree).\nIf true, the world-wide global boss keys count (shared by every player on the server,\nincluding players who join later or were not nearby for the kill) instead of the per-player\nunique keys (only granted to players who were in range when the boss died).": {
+      "src": "How defeated bosses are counted for other mods (e.g. bonus talent points per boss in TalentTree).\nIf true, the world-wide global boss keys count (shared by every player on the server,\nincluding players who join later or were not nearby for the kill) instead of the per-player\nunique keys (only granted to players who were in range when the boss died).",
+      "zh": "其他模组如何统计已击败的首领（如 TalentTree 每首领奖励天赋点）。\n为真时按世界全局首领键计数（服务器全员共享，\n包括后来加入或不在现场的玩家），而非每玩家\n唯一键（只有击杀时在场的玩家获得）。",
+      "seg": "tips"
+    },
+    "Skill conversion": {
+      "src": "Skill conversion",
+      "zh": "技能转换",
+      "seg": "tips"
+    },
+    "How a character that was played without SkillsReworked gets its starting Level. Its skills are\nreset to 0 in exchange — the player has to confirm this once, when the character first joins.\nSkillXp: the average XP of all trained skills (level 1+), as the Level that much XP reaches.\nHighestSkill: the level of the highest skill (generous).\nBossProgress: the optimal Level (section 5) of the biome of the latest boss defeated.\nPlayerChoice: the player picks one of the three.\nCharacters from SkillsReworked 1.x keep their Level; only their points and skills are reset.": {
+      "src": "How a character that was played without SkillsReworked gets its starting Level. Its skills are\nreset to 0 in exchange — the player has to confirm this once, when the character first joins.\nSkillXp: the average XP of all trained skills (level 1+), as the Level that much XP reaches.\nHighestSkill: the level of the highest skill (generous).\nBossProgress: the optimal Level (section 5) of the biome of the latest boss defeated.\nPlayerChoice: the player picks one of the three.\nCharacters from SkillsReworked 1.x keep their Level; only their points and skills are reset.",
+      "zh": "未用过 SkillsReworked 的角色如何定初始等级。作为交换，其技能\n会重置为 0——角色首次进入时玩家需确认一次。\nSkillXp：按所有已练技能（1 级以上）的平均经验折算等级。\nHighestSkill：取最高技能的等级（宽松）。\nBossProgress：按最后击败首领所在群系的最优等级（第 5 节）。\nPlayerChoice：由玩家三选一。\nSkillsReworked 1.x 的角色保留等级；只重置点数与技能。",
+      "seg": "tips"
+    },
+    "\") is shown translated into the game language;\nany other name is shown as written.": {
+      "src": "\") is shown translated into the game language;\nany other name is shown as written.",
+      "zh": "\"）会按游戏语言显示译文；\n其他名称按原文显示。",
+      "seg": "tips"
+    },
+    "HUD": {
+      "src": "HUD",
+      "zh": "HUD",
+      "seg": "tips",
+      "from": "existing"
+    },
+    "Show XP bar": {
+      "src": "Show XP bar",
+      "zh": "显示经验条",
+      "seg": "tips"
+    },
+    "If true, the Level XP bar is shown on the HUD.": {
+      "src": "If true, the Level XP bar is shown on the HUD.",
+      "zh": "开启后，界面上会显示等级经验条。",
+      "seg": "tips"
+    },
+    "XP bar offset X": {
+      "src": "XP bar offset X",
+      "zh": "经验条水平偏移",
+      "seg": "tips"
+    },
+    "Horizontal position of the XP bar, relative to the health bar.\nNegative = left, positive = right.": {
+      "src": "Horizontal position of the XP bar, relative to the health bar.\nNegative = left, positive = right.",
+      "zh": "经验条相对血条的横向位置。\n负 = 左，正 = 右。",
+      "seg": "tips"
+    },
+    "XP bar offset Y": {
+      "src": "XP bar offset Y",
+      "zh": "经验条垂直偏移",
+      "seg": "tips"
+    },
+    "Vertical position of the XP bar, relative to the health bar.\nNegative = down, positive = up.": {
+      "src": "Vertical position of the XP bar, relative to the health bar.\nNegative = down, positive = up.",
+      "zh": "经验条相对血条的纵向位置。\n负 = 下，正 = 上。",
+      "seg": "tips"
+    },
+    "XP bar width": {
+      "src": "XP bar width",
+      "zh": "经验条宽度",
+      "seg": "tips"
+    },
+    "Width of the XP bar fill area.": {
+      "src": "Width of the XP bar fill area.",
+      "zh": "经验条填充区的宽度。",
+      "seg": "tips"
+    },
+    "XP bar height": {
+      "src": "XP bar height",
+      "zh": "经验条高度",
+      "seg": "tips"
+    },
+    "Height of the XP bar fill area. The label text scales with the height.": {
+      "src": "Height of the XP bar fill area. The label text scales with the height.",
+      "zh": "经验条填充区的高度。文字标签会随高度缩放。",
+      "seg": "tips"
+    },
+    "Admin": {
+      "src": "Admin",
+      "zh": "管理",
+      "seg": "tips"
+    },
+    "Edit attribute assignment": {
+      "src": "Edit attribute assignment",
+      "zh": "编辑属性分配",
+      "seg": "tips"
+    },
+    "If true, the skills window lets you assign skills to attributes by drag and drop and switch Level XP —\nonly while devcommands and debugmode are on. Attribute names stay in this file. Saving needs server admin rights;\nthe server stores the change and sends it to every player.": {
+      "src": "If true, the skills window lets you assign skills to attributes by drag and drop and switch Level XP —\nonly while devcommands and debugmode are on. Attribute names stay in this file. Saving needs server admin rights;\nthe server stores the change and sends it to every player.",
+      "zh": "为真时，技能窗口支持拖拽把技能分配到属性、切换等级经验——\n仅在 devcommands 和 debugmode 开启时可用。属性名保存在本文件。保存需要服务器管理员权限；\n改动由服务器存储并同步给每位玩家。",
+      "seg": "tips"
+    },
+    "1 - 1 - General": {
+      "src": "1 - 1 - General",
+      "zh": "1 - 1 - 通用",
+      "seg": "tips"
+    },
+    "2 - 2 - Rebirth": {
+      "src": "2 - 2 - Rebirth",
+      "zh": "2 - 2 - 重生",
+      "seg": "tips"
+    },
+    "3 - 3 - Groups": {
+      "src": "3 - 3 - Groups",
+      "zh": "3 - 3 - 组队",
+      "seg": "tips"
+    },
+    "5 - 5 - XP Scaling": {
+      "src": "5 - 5 - XP Scaling",
+      "zh": "5 - 5 - 经验成长",
+      "seg": "tips"
+    },
+    "6 - 6 - Prestige": {
+      "src": "6 - 6 - Prestige",
+      "zh": "6 - 6 - 声望",
+      "seg": "tips"
+    },
+    "7 - 7 - Boss Progress": {
+      "src": "7 - 7 - Boss Progress",
+      "zh": "7 - 7 - 首领进度",
+      "seg": "tips"
+    },
+    "8 - 9 - Character Migration": {
+      "src": "8 - 9 - Character Migration",
+      "zh": "8 - 9 - 角色迁移",
+      "seg": "tips"
+    },
+    "9 - 8 - HUD": {
+      "src": "9 - 8 - HUD",
+      "zh": "9 - 8 - HUD",
+      "seg": "tips"
+    },
+    "8 - 8 - HUD": {
+      "src": "8 - 8 - HUD",
+      "zh": "8 - 8 - HUD",
+      "seg": "tips"
+    },
+    "4 - 4 - Skill Caps": {
+      "src": "4 - 4 - Skill Caps",
+      "zh": "4 - 4 - 技能上限",
+      "seg": "tips"
+    },
+    "Strength skills": {
+      "src": "Strength skills",
+      "zh": "力量技能",
+      "seg": "tips"
+    },
+    "Dexterity skills": {
+      "src": "Dexterity skills",
+      "zh": "敏捷技能",
+      "seg": "tips"
+    },
+    "Intelligence skills": {
+      "src": "Intelligence skills",
+      "zh": "智力技能",
+      "seg": "tips"
+    },
+    "Endurance skills": {
+      "src": "Endurance skills",
+      "zh": "耐力技能",
+      "seg": "tips"
+    },
+    "7 - 7 - Skill Categories": {
+      "src": "7 - 7 - Skill Categories",
+      "zh": "7 - 7 - 技能分类",
+      "seg": "tips"
+    },
+    "Level 7": {
+      "src": "Level 7",
+      "zh": "7 级",
+      "seg": "tips"
+    },
+    "<sprite=\"xbox\" name=\"button_a\">": {
+      "src": "<sprite=\"xbox\" name=\"button_a\">",
+      "zh": "<sprite=\"xbox\" name=\"button_a\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"button_x\">": {
+      "src": "<sprite=\"xbox\" name=\"button_x\">",
+      "zh": "<sprite=\"xbox\" name=\"button_x\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"button_back\">": {
+      "src": "<sprite=\"xbox\" name=\"button_back\">",
+      "zh": "<sprite=\"xbox\" name=\"button_back\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"button_rs\">": {
+      "src": "<sprite=\"xbox\" name=\"button_rs\">",
+      "zh": "<sprite=\"xbox\" name=\"button_rs\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"dpad_left\">": {
+      "src": "<sprite=\"xbox\" name=\"dpad_left\">",
+      "zh": "<sprite=\"xbox\" name=\"dpad_left\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"dpad_right\">": {
+      "src": "<sprite=\"xbox\" name=\"dpad_right\">",
+      "zh": "<sprite=\"xbox\" name=\"dpad_right\">",
+      "seg": "runtime"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Level {0}",
+      "replacement": "等级 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:SkillsReworked.UI.LevelHud.LevelXpHudController.RefreshForLocalPlayer"
+      ]
+    },
+    {
+      "template": "Attribute {0} skills",
+      "replacement": "属性 {0} 技能",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Call"
+      ],
+      "homes": [
+        "method:SkillsReworked.Systems.Attributes.AttributeMappingService.AddList"
+      ]
+    },
+    {
+      "template": "Error reading '{0}.SkillManager.Skill.skills': {1}",
+      "replacement": "读取 '{0}.SkillManager.Skill.skills' 出错：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SkillsReworked.Integration.SkillManager.SkillManagerIntegration.TryInjectCustomSkillDefs"
+      ]
+    },
+    {
+      "template": "Registered attribute {0}: {1}",
+      "replacement": "已注册属性 {0}：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SkillsReworked.Bootstrap.AttributeRegistry.RegisterAll"
+      ]
+    },
+    {
+      "template": "{0} skills",
+      "replacement": "{0}技能",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SkillsReworked.Systems.Attributes.AttributeMappingService.AddList"
+      ]
+    },
+    {
+      "template": "Attribute {0}",
+      "replacement": "属性 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SkillsReworked.Bootstrap.ModConfig.SlotLabel"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_jarlsbench_level": {
+      "src": "Level {0}",
+      "zh": "等级 {0}"
+    },
+    "mp_book_tab_skills": {
+      "src": "Skills",
+      "zh": "技能"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "mp_armpaint_apply": {
+      "src": "Apply",
+      "zh": "应用"
+    },
+    "mp_panel_reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "m2_sr_skill_name": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "m2_sr_skill_desc": {
+      "src": "Increases your attribute points.",
+      "zh": "增加你的属性点。"
+    },
+    "m2_sr_attr_str_name": {
+      "src": "Strength",
+      "zh": "力量"
+    },
+    "m2_sr_attr_str_desc": {
+      "src": "Determines the level of all your Strength skills.",
+      "zh": "决定你所有力量技能的等级。"
+    },
+    "m2_sr_attr_dex_name": {
+      "src": "Dexterity",
+      "zh": "敏捷"
+    },
+    "m2_sr_attr_dex_desc": {
+      "src": "Determines the level of all your Dexterity skills.",
+      "zh": "决定你所有敏捷技能的等级。"
+    },
+    "m2_sr_attr_int_name": {
+      "src": "Intelligence",
+      "zh": "智力"
+    },
+    "m2_sr_attr_int_desc": {
+      "src": "Determines the level of all your Intelligence skills.",
+      "zh": "决定你所有智力技能的等级。"
+    },
+    "m2_sr_attr_end_name": {
+      "src": "Endurance",
+      "zh": "耐力"
+    },
+    "m2_sr_attr_end_desc": {
+      "src": "Determines the level of all your Endurance skills.",
+      "zh": "决定你所有耐力技能的等级。"
+    },
+    "m2_sr_attr_slot_name": {
+      "src": "Attribute {0}",
+      "zh": "属性 {0}"
+    },
+    "m2_sr_attr_custom_desc": {
+      "src": "Determines the level of all your {0} skills.",
+      "zh": "决定你所有{0}技能的等级。"
+    },
+    "m2_sr_no_points_allocated": {
+      "src": "You have not allocated any points.",
+      "zh": "你尚未分配任何点数。"
+    },
+    "m2_sr_apply_dialog_title": {
+      "src": "Apply allocated points?",
+      "zh": "应用已分配的点数？"
+    },
+    "m2_sr_apply_dialog_text": {
+      "src": "Spend {0} point(s) on your attributes?\nYou currently have {1} available.",
+      "zh": "要在属性上花费 {0} 点吗？\n你当前有 {1} 点可用。"
+    },
+    "m2_sr_rebirth_confirm_text": {
+      "src": "Do you really want to reset all attributes?\nThis cannot be undone.",
+      "zh": "确定要重置所有属性吗？\n此操作无法撤销。"
+    },
+    "m2_sr_rebirth_need_levels": {
+      "src": "You need at least {0} levels in 'Level' to perform a Rebirth.",
+      "zh": "你需要「等级」至少达到 {0} 级才能进行重生。"
+    },
+    "m2_sr_rebirth_need_items": {
+      "src": "You need {0}x {1} to perform a Rebirth.",
+      "zh": "你需要 {0}x {1} 才能进行重生。"
+    },
+    "m2_sr_rebirth_cost_levels": {
+      "src": "Rebirth consumed {0} 'Level' skill levels.",
+      "zh": "重生消耗了 {0} 个「等级」技能等级。"
+    },
+    "m2_sr_rebirth_cost_items": {
+      "src": "Rebirth consumed {0}x {1}.",
+      "zh": "重生消耗了 {0}x {1}。"
+    },
+    "m2_sr_rebirth_done": {
+      "src": "All attributes have been reset (Rebirth).",
+      "zh": "所有属性已重置（重生）。"
+    },
+    "m2_sr_death_loss": {
+      "src": "You lost {0}% of a Level on death.",
+      "zh": "你死亡时损失了一级的 {0}%。"
+    },
+    "m2_sr_migration_vanilla_intro": {
+      "src": "SkillsReworked changes how your skills work.\nYour current skills are reset to 0 and converted into your new Level:",
+      "zh": "SkillsReworked 改变了技能机制。\n当前技能将重置为 0，并折算为你的新等级："
+    },
+    "m2_sr_migration_choice_intro": {
+      "src": "SkillsReworked changes how your skills work.\nYour current skills are reset to 0 and converted into a new Level — choose how:",
+      "zh": "SkillsReworked 改变了技能机制。\n当前技能将重置为 0，并折算为新的等级——请选择折算方式："
+    },
+    "m2_sr_migration_legacy_intro": {
+      "src": "SkillsReworked 2.0 moves your character to the new attribute system.\nYour Level is kept:",
+      "zh": "SkillsReworked 2.0 将把你的角色迁移到新的属性系统。\n等级保持不变："
+    },
+    "m2_sr_migration_level": {
+      "src": "Level {0}",
+      "zh": "等级 {0}"
+    },
+    "m2_sr_migration_method_note": {
+      "src": "Calculated from: {0}.\nOther conversions can be chosen in the config, section \"7 - Character Migration\":\nskill XP, highest skill or boss progress.",
+      "zh": "计算依据：{0}。\n其他换算方式可在配置的「7 - 角色迁移」中选择：\n技能经验、最高技能或首领进度。"
+    },
+    "m2_sr_migration_name_xp": {
+      "src": "skill XP",
+      "zh": "技能经验"
+    },
+    "m2_sr_migration_name_highest": {
+      "src": "highest skill",
+      "zh": "最高技能"
+    },
+    "m2_sr_migration_name_boss": {
+      "src": "boss progress",
+      "zh": "首领进度"
+    },
+    "m2_sr_migration_body": {
+      "src": "Every Level gives you points for your attributes, which then determine your skill levels.",
+      "zh": "每提升一级都会给你属性点，再由属性决定你的技能等级。"
+    },
+    "m2_sr_migration_legacy_body": {
+      "src": "Your spent skill points are refunded and all skills are reset to 0 — you spend the points again on your attributes, which then determine your skill levels.",
+      "zh": "你已花费的技能点会返还，所有技能重置为 0——你再把这些点数分配到属性上，由属性决定你的技能等级。"
+    },
+    "m2_sr_migration_warning": {
+      "src": "This changes your character permanently and cannot be undone.\nIf you are unsure, log out and back up your character file first.",
+      "zh": "此操作会永久改变你的角色且无法撤销。\n如有顾虑，请先退出游戏并备份角色存档。"
+    },
+    "m2_sr_migration_confirm": {
+      "src": "Convert my character",
+      "zh": "转换我的角色"
+    },
+    "m2_sr_migration_legacy_confirm": {
+      "src": "Migrate my character",
+      "zh": "迁移我的角色"
+    },
+    "m2_sr_migration_logout": {
+      "src": "Log out",
+      "zh": "退出登录"
+    },
+    "m2_sr_migration_method_xp": {
+      "src": "Skill XP (recommended): Level {0}",
+      "zh": "技能经验（推荐）：等级 {0}"
+    },
+    "m2_sr_migration_method_highest": {
+      "src": "Highest skill: Level {0}",
+      "zh": "最高技能：等级 {0}"
+    },
+    "m2_sr_migration_method_boss": {
+      "src": "Boss progress: Level {0}",
+      "zh": "首领进度：等级 {0}"
+    },
+    "m2_sr_migration_done": {
+      "src": "Character converted — you are Level {0}. Spend your points in the Skills window.",
+      "zh": "角色已转换——你现在是 {0} 级。请在技能窗口中分配你的点数。"
+    },
+    "m2_sr_btn_apply": {
+      "src": "Apply",
+      "zh": "应用"
+    },
+    "m2_sr_btn_reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "m2_sr_btn_rebirth": {
+      "src": "Rebirth",
+      "zh": "重生"
+    },
+    "m2_sr_btn_prestige": {
+      "src": "Prestige",
+      "zh": "威望"
+    },
+    "m2_sr_prestige_need_level": {
+      "src": "You need at least Level {0} in 'Level' to prestige.",
+      "zh": "你需要「等级」至少达到 {0} 级才能进行声望。"
+    },
+    "m2_sr_prestige_max_rank": {
+      "src": "You have already reached the maximum Prestige rank.",
+      "zh": "你已达到最高声望阶数。"
+    },
+    "m2_sr_prestige_confirm_text": {
+      "src": "Prestige to rank {0}?\nEvery {2} Levels you will get +{1} more attribute points.",
+      "zh": "要晋升到 {0} 阶声望吗？\n之后每 {2} 级可获得 +{1} 点额外属性点。"
+    },
+    "m2_sr_prestige_done": {
+      "src": "Prestige {0} reached!",
+      "zh": "已达到声望 {0}！"
+    },
+    "m2_sr_prestige_rank": {
+      "src": "Prestige: {0}",
+      "zh": "声望：{0}"
+    },
+    "m2_sr_prestige_need_items": {
+      "src": "You need {0}x {1} to prestige.",
+      "zh": "你需要 {0}x {1} 才能进行声望。"
+    },
+    "m2_sr_prestige_cost_items": {
+      "src": "Prestige consumed {0}x {1}.",
+      "zh": "声望消耗了 {0}x {1}。"
+    },
+    "m2_sr_admin_no_attribute": {
+      "src": "No attribute",
+      "zh": "无属性"
+    },
+    "m2_sr_admin_no_changes": {
+      "src": "You have not changed anything.",
+      "zh": "你没有做任何更改。"
+    },
+    "m2_sr_admin_discard": {
+      "src": "Discard",
+      "zh": "丢弃"
+    },
+    "m2_sr_admin_confirm_title": {
+      "src": "Apply this assignment for every player?",
+      "zh": "将此分配应用到所有玩家？"
+    },
+    "m2_sr_admin_change_attribute": {
+      "src": "{0}: {1} → {2}",
+      "zh": ""
+    },
+    "m2_sr_admin_change_xp_on": {
+      "src": "{0}: grants Level XP",
+      "zh": "{0}：提供等级经验"
+    },
+    "m2_sr_admin_change_xp_off": {
+      "src": "{0}: no longer grants Level XP",
+      "zh": "{0}：不再提供等级经验"
+    },
+    "m2_sr_admin_more": {
+      "src": "… and {0} more",
+      "zh": "…以及另外 {0} 项"
+    },
+    "m2_sr_admin_warning": {
+      "src": "Skills that newly join an attribute lose their current level for every player.",
+      "zh": "新加入属性的技能将失去当前等级（对所有玩家生效）。"
+    },
+    "m2_sr_admin_applied": {
+      "src": "Assignment applied and sent to all players.",
+      "zh": "分配已应用并发送给所有玩家。"
+    },
+    "m2_sr_admin_nothing_changed": {
+      "src": "Nothing to change: the config already says so.",
+      "zh": "无需更改：配置已是该值。"
+    },
+    "m2_sr_admin_not_admin": {
+      "src": "Only server admins can change the assignment.",
+      "zh": "只有服务器管理员可以更改分配。"
+    },
+    "m2_sr_admin_sync_failed": {
+      "src": "Could not send the assignment to the server — nothing was changed. See the log.",
+      "zh": "无法将分配发送到服务器——未做任何更改。详见日志。"
+    },
+    "m2_sr_admin_unresolved": {
+      "src": "Not recognized: {0}",
+      "zh": "无法识别：{0}"
+    },
+    "m2_sr_admin_none": {
+      "src": "–",
+      "zh": ""
+    },
+    "sls_cfg_button_discard": {
+      "src": "Discard",
+      "zh": "丢弃"
+    },
+    "valball_strength": {
+      "src": "Strength",
+      "zh": "力量"
+    }
+  },
+  "tables": {
+    "SkillsReworked.Bootstrap.LocalizationRegistrar": {
+      "m2_sr_skill_name": "Level",
+      "m2_sr_skill_desc": "Increases your attribute points.",
+      "m2_sr_attr_str_name": "Strength",
+      "m2_sr_attr_str_desc": "Determines the level of all your Strength skills.",
+      "m2_sr_attr_dex_name": "Dexterity",
+      "m2_sr_attr_dex_desc": "Determines the level of all your Dexterity skills.",
+      "m2_sr_attr_int_name": "Intelligence",
+      "m2_sr_attr_int_desc": "Determines the level of all your Intelligence skills.",
+      "m2_sr_attr_end_name": "Endurance",
+      "m2_sr_attr_end_desc": "Determines the level of all your Endurance skills.",
+      "m2_sr_attr_slot_name": "Attribute {0}",
+      "m2_sr_attr_custom_desc": "Determines the level of all your {0} skills.",
+      "m2_sr_no_points_allocated": "You have not allocated any points.",
+      "m2_sr_apply_dialog_title": "Apply allocated points?",
+      "m2_sr_apply_dialog_text": "Spend {0} point(s) on your attributes?\nYou currently have {1} available.",
+      "m2_sr_rebirth_confirm_text": "Do you really want to reset all attributes?\nThis cannot be undone.",
+      "m2_sr_rebirth_need_levels": "You need at least {0} levels in 'Level' to perform a Rebirth.",
+      "m2_sr_rebirth_need_items": "You need {0}x {1} to perform a Rebirth.",
+      "m2_sr_rebirth_cost_levels": "Rebirth consumed {0} 'Level' skill levels.",
+      "m2_sr_rebirth_cost_items": "Rebirth consumed {0}x {1}.",
+      "m2_sr_rebirth_done": "All attributes have been reset (Rebirth).",
+      "m2_sr_death_loss": "You lost {0}% of a Level on death.",
+      "m2_sr_migration_vanilla_intro": "SkillsReworked changes how your skills work.\nYour current skills are reset to 0 and converted into your new Level:",
+      "m2_sr_migration_choice_intro": "SkillsReworked changes how your skills work.\nYour current skills are reset to 0 and converted into a new Level — choose how:",
+      "m2_sr_migration_legacy_intro": "SkillsReworked 2.0 moves your character to the new attribute system.\nYour Level is kept:",
+      "m2_sr_migration_level": "Level {0}",
+      "m2_sr_migration_method_note": "Calculated from: {0}.\nOther conversions can be chosen in the config, section \"7 - Character Migration\":\nskill XP, highest skill or boss progress.",
+      "m2_sr_migration_name_xp": "skill XP",
+      "m2_sr_migration_name_highest": "highest skill",
+      "m2_sr_migration_name_boss": "boss progress",
+      "m2_sr_migration_body": "Every Level gives you points for your attributes, which then determine your skill levels.",
+      "m2_sr_migration_legacy_body": "Your spent skill points are refunded and all skills are reset to 0 — you spend the points again on your attributes, which then determine your skill levels.",
+      "m2_sr_migration_warning": "This changes your character permanently and cannot be undone.\nIf you are unsure, log out and back up your character file first.",
+      "m2_sr_migration_confirm": "Convert my character",
+      "m2_sr_migration_legacy_confirm": "Migrate my character",
+      "m2_sr_migration_logout": "Log out",
+      "m2_sr_migration_method_xp": "Skill XP (recommended): Level {0}",
+      "m2_sr_migration_method_highest": "Highest skill: Level {0}",
+      "m2_sr_migration_method_boss": "Boss progress: Level {0}",
+      "m2_sr_migration_done": "Character converted — you are Level {0}. Spend your points in the Skills window.",
+      "m2_sr_btn_apply": "Apply",
+      "m2_sr_btn_reset": "Reset",
+      "m2_sr_btn_rebirth": "Rebirth",
+      "m2_sr_btn_prestige": "Prestige",
+      "m2_sr_prestige_need_level": "You need at least Level {0} in 'Level' to prestige.",
+      "m2_sr_prestige_max_rank": "You have already reached the maximum Prestige rank.",
+      "m2_sr_prestige_confirm_text": "Prestige to rank {0}?\nEvery {2} Levels you will get +{1} more attribute points.",
+      "m2_sr_prestige_done": "Prestige {0} reached!",
+      "m2_sr_prestige_rank": "Prestige: {0}",
+      "m2_sr_prestige_need_items": "You need {0}x {1} to prestige.",
+      "m2_sr_prestige_cost_items": "Prestige consumed {0}x {1}.",
+      "m2_sr_admin_no_attribute": "No attribute",
+      "m2_sr_admin_no_changes": "You have not changed anything.",
+      "m2_sr_admin_discard": "Discard",
+      "m2_sr_admin_confirm_title": "Apply this assignment for every player?",
+      "m2_sr_admin_change_attribute": "{0}: {1} → {2}",
+      "m2_sr_admin_change_xp_on": "{0}: grants Level XP",
+      "m2_sr_admin_change_xp_off": "{0}: no longer grants Level XP",
+      "m2_sr_admin_more": "… and {0} more",
+      "m2_sr_admin_warning": "Skills that newly join an attribute lose their current level for every player.",
+      "m2_sr_admin_applied": "Assignment applied and sent to all players.",
+      "m2_sr_admin_nothing_changed": "Nothing to change: the config already says so.",
+      "m2_sr_admin_not_admin": "Only server admins can change the assignment.",
+      "m2_sr_admin_sync_failed": "Could not send the assignment to the server — nothing was changed. See the log.",
+      "m2_sr_admin_unresolved": "Not recognized: {0}",
+      "m2_sr_admin_none": "–"
+    },
+    "SkillsReworked.Bootstrap.ModConfig": {
+      "General": "1 - 1 - General",
+      "Rebirth": "2 - 2 - Rebirth",
+      "Groups": "3 - 3 - Groups",
+      "XP Scaling": "5 - 5 - XP Scaling",
+      "Prestige": "6 - 6 - Prestige",
+      "Boss Progress": "7 - 7 - Boss Progress",
+      "Character Migration": "8 - 9 - Character Migration",
+      "HUD": "9 - 8 - HUD"
+    }
+  }
+}

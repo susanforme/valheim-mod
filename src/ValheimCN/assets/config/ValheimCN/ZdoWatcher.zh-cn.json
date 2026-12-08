@@ -1,0 +1,60 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "zolantris.ZdoWatcher",
+    "targetName": "ZdoWatcher",
+    "targetVersion": "1.2.0",
+    "displayName": "ZdoWatcher - ZDO 监控",
+    "md5": "13666ca3e81518d3c972be3a02a4ec45",
+    "size": 22016
+  },
+  "objects": {
+    "config_section": {
+      "Patches": "补丁"
+    },
+    "config": {
+      "Patches::GuardAgainstInvalidZNetScene": {
+        "name": "防止无效的 ZNetScene",
+        "desc": {
+          "src": "Allows you to customize what piece the raft initializes with. Admins only as this can be overpowered.",
+          "zh": "允许自定义木筏初始使用哪种建筑部件。仅限管理员，因为这会破坏平衡。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:ZdoWatcher.Patches.ZdoPatch.ZDO_Load"
+      ],
+      "seg": "tips"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:ZdoWatcher.Patches.ZdoPatch.ZDO_Reset"
+      ],
+      "seg": "tips"
+    },
+    "Allows you to customize what piece the raft initializes with. Admins only as this can be overpowered.": {
+      "src": "Allows you to customize what piece the raft initializes with. Admins only as this can be overpowered.",
+      "zh": "允许自定义木筏初始使用哪种建筑部件。仅限管理员，因为这会破坏平衡。",
+      "homes": [
+        "method:ZdoWatcher.ZdoWatcher.Config.ZdoWatcherConfig.BindConfig"
+      ],
+      "seg": "tips"
+    }
+  },
+  "tokens": {
+    "valheim_vehicles_shared_keys_reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:ZdoWatcher.Patches.ZdoPatch.ZDO_Reset"
+      ]
+    }
+  }
+}

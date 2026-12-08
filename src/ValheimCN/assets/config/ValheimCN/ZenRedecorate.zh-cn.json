@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "ZenDragon.ZenRedecorate",
+    "targetName": "ZenRedecorate",
+    "targetVersion": "1.5.0",
+    "displayName": "ZenRedecorate - 家具搬移",
+    "md5": "26815f9feee44332b2b59efd3b5fa947",
+    "size": 33792
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Input": "输入",
+      "_Author": "作者",
+      "_Debug": "调试"
+    },
+    "config": {
+      "_Author::Website": {
+        "name": "作者网站",
+        "desc": {
+          "src": "ZenDragon\nLike my mods?",
+          "zh": "ZenDragon\n喜欢我的 MOD 吗？"
+        }
+      },
+      "_Debug::Enable Logging": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Generate additional debug information in the logs for this mod.\r\nThis will cause a performance hit and should only be used for debugging.",
+          "zh": "在日志中写入此 MOD 的额外调试信息。会影响性能，仅在排查问题时使用。"
+        }
+      },
+      "General::Encumbered When Redecorating": {
+        "name": "搬动时进入超重状态",
+        "desc": {
+          "src": "Player is encumbered when moving things.\r\n[This protects against making it too easy to transport chests full of stuff over long distances. That's what carts are for]",
+          "zh": "搬动家具等物件时，玩家进入超重状态。\n这样可避免轻易搬着装满物品的宝箱走远路，长途运输可以用板车。"
+        }
+      },
+      "General::Provides Support Is Immovable": {
+        "name": "承重物件不可搬动",
+        "desc": {
+          "src": "Can not move anything that provides support, except furniture.",
+          "zh": "无法搬动提供支撑的物件，家具除外。"
+        }
+      },
+      "General::Provides Support Warning": {
+        "name": "搬动承重物件时警告",
+        "desc": {
+          "src": "Display a warning before trying to move an object that provides support.\nThis setting ignores the IsProvidesSupportImmovable settings because\nthings like beds and tables also provide support as they are furniture.",
+          "zh": "尝试搬动提供支撑的物件前显示警告。\n此选项独立于“承重物件不可搬动”，因为床铺、桌子等可搬动的家具也可能提供支撑。"
+        }
+      },
+      "General::Allowed Prefabs": {
+        "name": "始终可搬动的预制体",
+        "desc": {
+          "src": "These prefabs are always allowed to be moved.",
+          "zh": "始终允许搬动这些预制体。"
+        }
+      },
+      "General::Denied Prefabs": {
+        "name": "禁止搬动的预制体",
+        "desc": {
+          "src": "These prefabs are never allowed to be moved.",
+          "zh": "始终禁止搬动这些预制体。"
+        }
+      },
+      "General::Max Carry Range": {
+        "name": "最大搬运距离",
+        "desc": {
+          "src": "Maximum distance that a piece can be carried before automatic abort.",
+          "zh": "搬运物件超出此距离后会自动取消。"
+        }
+      },
+      "General::Max Grip Range": {
+        "name": "最大拿取和放置距离",
+        "desc": {
+          "src": "Maximum distance that a piece can be grabbed or placed from the player's position.\r\n[Keeping this close means that a player can't grab a chest far away and then place it far away from where they are physically standing,\r\nrun towards it, and then push it forward again.  Instead they need to move ther body near the target and consume enucmbered stamina]",
+          "zh": "玩家可从当前位置拿取或放置物件的最大距离。\n较小的距离可防止玩家反复远程拿取和放下宝箱推进位置。你需要走到物件附近搬动它，并消耗超重状态下的耐力。"
+        }
+      },
+      "Input::Mode Select Modifier Key": {
+        "name": "搬动模式修饰键",
+        "desc": {
+          "src": "Modifier Key to hold down to switch into move mode.",
+          "zh": "按住此修饰键可切换至搬动模式。"
+        }
+      },
+      "Input::Pickup": {
+        "name": "拿起物件按键",
+        "desc": {
+          "src": "Button to press to pickup.",
+          "zh": "按此键拿起要搬动的物件。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Zen: Redecorate": {
+      "src": "Zen: Redecorate",
+      "zh": "Zen：家具搬移"
+    },
+    "Pickup and move furniture, chests, and other small things.": {
+      "src": "Pickup and move furniture, chests, and other small things.",
+      "zh": "拿起和搬动家具、宝箱等小型物件。"
+    },
+    "Caution": {
+      "src": "Caution",
+      "zh": "注意"
+    }
+  },
+  "patterns": [
+    {
+      "template": "The {0} provides support for anything on it.  Are you sure you want to pick it up?",
+      "replacement": "{0} 支撑着上方的物件，确定要拿起来吗？",
+      "scope": "local",
+      "homes": [
+        "method:ZenRedecorate.Redecorate.PickupPiece"
+      ]
+    }
+  ]
+}

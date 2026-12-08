@@ -1,0 +1,837 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Searica.Valheim.MoreVanillaBuildPrefabs",
+    "targetName": "MoreVanillaBuildPrefabs",
+    "targetVersion": "1.7.3",
+    "displayName": "MoreVanillaBuildPrefabs - 更多原版建筑部件",
+    "md5": "6da7eff0476f67bc5787d23c965f879d",
+    "size": 715264
+  },
+  "objects": {
+    "config_section": {
+      "Global": "全局",
+      "Admin": "管理员",
+      "Customization": "自定义",
+      "Textures": "贴图",
+      "Unsafe Patches": "高风险补丁"
+    },
+    "config": {
+      "Global::CreativeMode": {
+        "name": "创造模式",
+        "desc": {
+          "src": "Set to true/enabled to enable pieces from the custom CreatorShop, Nature, Plants, Flora, Rocks, Ore, Ice, and Spawner piece categories. By default, pieces set to those categories are not enabled as they are not standard build pieces and deconstructing any pieces in these categories is prevented unless you built them yourself. [Synced with Server]",
+          "zh": "允许使用创造商店、自然、植物、植被、岩石、矿石、冰和生成器分类中的部件。这些并非普通建筑部件，默认不可放置。除非是自己建造的，否则不能拆除这些分类中的部件。 [与服务器同步]"
+        }
+      },
+      "Global::ForceAllPrefabs": {
+        "name": "启用全部预制体",
+        "desc": {
+          "src": "If true/enabled, adds all prefabs to the hammer for building. Unless CreativeMode is also enabled it will not add pieces from CreativeMode categories though. [Synced with Server]",
+          "zh": "将所有预制体加入工具锤的建造菜单。若未同时启用创造模式，不会加入创造模式分类的部件。 [与服务器同步]"
+        }
+      },
+      "Global::Verbosity": {
+        "name": "日志详细程度",
+        "desc": {
+          "src": "Low will log basic information about the mod. Medium will log information that is useful for troubleshooting. High will log a lot of information, do not set it to this without good reason as it will slow down your game. [Not Synced with Server]",
+          "zh": "低：记录基本信息。中：记录有助于排查问题的信息。高：记录大量信息，可能降低游戏性能。 [不与服务器同步]"
+        },
+        "value:Low": "低",
+        "value:Medium": "中",
+        "value:High": "高"
+      },
+      "Admin::CreatorShopAdminOnly": {
+        "name": "仅管理员可用创造商店",
+        "desc": {
+          "src": "Set to true/enabled to restrict placement and deconstruction of CreatorShop pieces to players with Admin status. [Synced with Server]",
+          "zh": "仅允许管理员放置和拆除创造商店中的部件。 [与服务器同步]"
+        }
+      },
+      "Admin::AdminDeconstructOtherPlayers": {
+        "name": "允许管理员拆除其他玩家的部件",
+        "desc": {
+          "src": "Set to true/enabled to allow admin players to deconstruct any pieces built by other players, even if doing so would normally be prevented (such as for CreativeMode pieces). Intended to prevent griefing via placement of indestructible objects. [Synced with Server]",
+          "zh": "允许管理员拆除其他玩家建造的任何部件，包括通常无法拆除的创造模式部件，以免有人用不可拆除的物体妨碍其他玩家。 [与服务器同步]"
+        }
+      },
+      "Customization::HammerCrops": {
+        "name": "用工具锤放置作物",
+        "desc": {
+          "src": "Set to true/enabled to enable placing vanilla crops with the hammer. Unless this setting is true Vanilla crops will not be enabled for placing as pieces. This is because you can already plant them normally. [Synced with Server]",
+          "zh": "允许用工具锤放置原版作物。默认关闭，因为原版作物已经可以正常种植。 [与服务器同步]"
+        }
+      },
+      "Customization::ComfortPatches (Requires Restart)": {
+        "name": "舒适度补丁（需重启）",
+        "desc": {
+          "src": "Set to true/enabled to patch new pieces to have comfort values like their vanilla counterparts. [Synced with Server]",
+          "zh": "为新增部件设置与原版同类部件相同的舒适度。 [与服务器同步]"
+        }
+      },
+      "Customization::PlayerBasePatches (Requires Restart)": {
+        "name": "基地防刷怪补丁（需重启）",
+        "desc": {
+          "src": "Set to true/enabled to patch player-built instances of new torches, fires, and beds so they suppress monster spawning just like their vanilla counterparts. [Synced with Server]",
+          "zh": "让玩家建造的新增火炬、火堆和床能够像原版同类部件一样阻止怪物生成。 [与服务器同步]"
+        }
+      },
+      "Customization::SeasonalPieces": {
+        "name": "节日部件",
+        "desc": {
+          "src": "Set to true/enabled to add all currently disabled seasonal pieces to the hammer build table. [Synced with Server]",
+          "zh": "将目前停用的所有节日部件加入工具锤的建造菜单。 [与服务器同步]"
+        }
+      },
+      "Customization::FortressPieces": {
+        "name": "要塞部件攻城限制",
+        "desc": {
+          "src": "In vanilla, only some fortress pieces actually require seige weapons to damage. Set this to true/enabled to modify player built instances of fortress pieces so that they all require siege weapons to damage by modifying them to have the correct value for min tool tier required to damage them. This only affects player built pieces, works for vanilla clients, and is persistent if you uninstall this mod. If you disable this setting and reload the area, then all fortress pieces will revert to vanilla behaviour. [Synced with Server]",
+          "zh": "原版中只有部分要塞部件需要攻城武器才能破坏。启用后，玩家建造的所有要塞部件都会调整受损所需的最低工具等级，只能被攻城武器破坏。补丁仅影响玩家建造的部件，对原版客户端也生效，卸载模组后仍会保留。关闭此选项并重新加载区域可恢复原版行为。 [与服务器同步]"
+        }
+      },
+      "Customization::IgnoreWearNTearPatches": {
+        "name": "免除结构支撑要求",
+        "desc": {
+          "src": "Comma or semi-colon seperated list of prefabs that should not have the WearNTear settings patched so that they will break if they are not supported.\nNOTE: as of v1.7.0 MVBP patches all player built pieces to require support, which can result in some old builds breaking, but you can use this setting to exempt pieces from requiring support to prevent that. [Synced with Server]",
+          "zh": "用逗号或分号列出无需检查结构支撑的预制体。从 1.7.0 起，模组会让所有玩家建造的部件都需要支撑，部分旧建筑可能因此坍塌。可在此排除相应预制体。 [与服务器同步]"
+        }
+      },
+      "Textures::PortalTexturePatch (Requires Restart)": {
+        "name": "传送门贴图补丁（需重启）",
+        "desc": {
+          "src": "Set to true/enabled to change the texture of the new portal to appear as if it was created by those who dwell in the Mistlands. \nNote: change in appearance will not work for users without this mod. [Synced with Server]",
+          "zh": "将新增传送门改为迷雾之地的风格。未安装此模组的玩家看不到外观变化。 [与服务器同步]"
+        }
+      },
+      "Textures::DvergrWoodPatch (Requires Restart)": {
+        "name": "矮人木材贴图补丁（需重启）",
+        "desc": {
+          "src": "Set to true/enabled to change the texture of the player built instances of of Dvergr wood floors and stairs to appear as if they were brand new. \nNote: change in appearance will not work for users without this mod. [Synced with Server]",
+          "zh": "让玩家建造的矮人木地板和楼梯看起来崭新。未安装此模组的玩家看不到外观变化。 [与服务器同步]"
+        }
+      },
+      "Unsafe Patches::BedPatches (Requires Restart, Unsafe)": {
+        "name": "床铺补丁（需重启，有风险）",
+        "desc": {
+          "src": "Set to true/enabled to patch player-built instances of new beds so you can sleep in them.\nWARNING: enabling this setting can result in you losing your spawn point if had set your spawn using a patched bed and log in without this mod. [Synced with Server]",
+          "zh": "让玩家可以在新加入的床铺中睡觉。警告：若将此类床铺设为重生点，再用未安装此模组的客户端登录，可能丢失重生点。 [与服务器同步]"
+        }
+      },
+      "Unsafe Patches::FermenterPatches (Requires Restart, Unsafe)": {
+        "name": "发酵桶补丁（需重启，有风险）",
+        "desc": {
+          "src": "Set to true/enabled to patch player-built instances of fermenting barrels to function as a fermenter that are 30% faster than the vanilla fermenter.\nWARNING: enabling this setting can result in you losing the mead base that is fermenting if you load the area without this mod. [Synced with Server]",
+          "zh": "让玩家建造的新发酵桶能够工作，速度比原版快 30%。警告：若在未安装此模组时加载该区域，可能丢失正在发酵的蜜酒原液。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::Enabled": {
+        "name": "启用此预制体",
+        "desc": {
+          "src": "If true then allow this prefab to be built and deconstructed. Note: this setting is ignored if ForceAllPrefabs is true. It is also ignored if the piece category is CreatorShop or Nature and CreativeMode is false. [Synced with Server]",
+          "zh": "允许建造和拆除此预制体。若强制启用全部预制体，本选项不生效。若部件属于创造商店或自然分类且创造模式已关闭，本选项也不生效。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::CreativeMode": {
+        "name": "需要创造模式",
+        "desc": {
+          "src": "Whether this is piece requires CreateiveMode to enabled to be available for use. [Synced with Server]",
+          "zh": "设置此部件是否只能在创造模式启用时使用。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::AllowedInDungeons": {
+        "name": "允许在地下城放置",
+        "desc": {
+          "src": "If true then this prefab can be built inside dungeon zones. [Synced with Server]",
+          "zh": "允许在地下城区域建造此预制体。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::PieceTable": {
+        "name": "建造工具",
+        "desc": {
+          "src": "The piece table that this prefab should be added to. [Synced with Server]",
+          "zh": "设置用哪一种工具放置此预制体。 [与服务器同步]"
+        },
+        "value:Hammer": "工具锤",
+        "value:Cultivator": "耕地钯",
+        "value:Hoe": "锄头"
+      },
+      "Ashland_Stair::Category": {
+        "name": "建筑分类",
+        "desc": {
+          "src": "A string defining the tab the prefab shows up on in the hammer build table. [Synced with Server]",
+          "zh": "设置此预制体在工具锤建造菜单中的标签页。 [与服务器同步]"
+        },
+        "value:CreatorShop": "创造商店",
+        "value:Nature": "自然",
+        "value:Plants": "植物",
+        "value:Flora": "植被",
+        "value:Rocks": "岩石",
+        "value:Ore": "矿石",
+        "value:Ice": "冰",
+        "value:Spawner": "生成器",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "建筑（工作台）",
+        "value:BuildingStonecutter": "建筑（切石机）",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "极北之地",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒"
+      },
+      "Ashland_Stair::CraftingStation": {
+        "name": "所需工作设施",
+        "desc": {
+          "src": "A string defining the crafting station required to built the prefab. [Synced with Server]",
+          "zh": "设置建造此预制体所需的工作设施。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Forge": "熔炉",
+        "value:Stonecutter": "切石机",
+        "value:ArtisanTable": "工匠台",
+        "value:BlackForge": "黑熔炉",
+        "value:GaldrTable": "古咒法台"
+      },
+      "Ashland_Stair::Requirements": {
+        "name": "建造材料",
+        "desc": {
+          "src": "Resources required to build the prefab. Formatted as: itemID,amount;itemID,amount where itemID is the in-game identifier for the resource and amount is an integer. [Synced with Server]",
+          "zh": "建造此预制体所需的资源。格式为 itemID,amount;itemID,amount，itemID 为游戏内资源标识，amount 为整数数量。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::OffsetPatch": {
+        "name": "中心位置补丁",
+        "desc": {
+          "src": "Set to true to enable automatic patching to adjust the center location of the piece during placement.Recommended to try this first if the piece is not appearing when you go to place it.\n(If this setting fixes the issue please let me know via Github or Discord so I can change the default settings.) [Synced with Server]",
+          "zh": "放置时自动调整部件的中心。若放置时看不到该部件，建议先试此选项。若有效，可通过 GitHub 或 Discord 告知作者，以便修改默认设置。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::PlacementPatch": {
+        "name": "碰撞补丁",
+        "desc": {
+          "src": "Set to true to enable collision patching during placement of the piece. Recommended to try this if the piece is not appearing when you go to place it against a wall or structure other than the ground.\n(If this setting fixes the issue please let me know via Github or Discord so I can change the default settings.) [Synced with Server]",
+          "zh": "放置时修改部件的碰撞判定。若靠墙或靠其他非地面结构放置部件时看不到该部件，建议尝试此选项。若有效，可通过 GitHub 或 Discord 告知作者。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::ClipGround": {
+        "name": "允许穿过地面",
+        "desc": {
+          "src": "Set to true to allow piece to clip through ground during placement. Recommended to try this if the piece is not appearing or it is floating above the ground when you try to place it on the ground.\n(If this setting fixes the issue please let me know via Github or Discord so I can change the default settings.) [Synced with Server]",
+          "zh": "允许放置时穿入地面。若部件放到地面时消失或浮空，建议尝试此选项。若有效，可通过 GitHub 或 Discord 告知作者。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::ClipEverything": {
+        "name": "允许穿过所有物体",
+        "desc": {
+          "src": "Set to true to allow piece to clip through everything during placement. Recommended to try this if the piece is not appearing at all when you go to place it and you have tried everything else.\n(If this setting fixes the issue please let me know via Github or Discord so I can change the default settings.) [Synced with Server]",
+          "zh": "允许放置时穿过任何物体。如果尝试其他选项后仍完全看不到部件，可尝试此选项。若有效，可通过 GitHub 或 Discord 告知作者。 [与服务器同步]"
+        }
+      },
+      "Ashland_Stair::PlacementOffset": {
+        "name": "放置偏移",
+        "desc": {
+          "src": "Configures the offset applied to a prefab during placement. This is used to customize the location of the prefab relative to where you are trying to place it. Used to fix prefabs with strange offsets, but try OffsetPatch first.\n(If this setting fixes the issue please let me know via Github or Discord so I can change the default settings.) [Synced with Server]",
+          "zh": "调整此预制体相对于目标放置点的偏移。可用于修正偏移异常的预制体，建议先试中心位置补丁。若有效，可通过 GitHub 或 Discord 告知作者。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "tokens": {
+    "jotunn_cat_creatorshop": {
+      "src": "CreatorShop",
+      "zh": "创造商店"
+    },
+    "jotunn_cat_nature": {
+      "src": "Nature",
+      "zh": "自然"
+    },
+    "jotunn_cat_plants": {
+      "src": "Plants",
+      "zh": "植物"
+    },
+    "jotunn_cat_flora": {
+      "src": "Flora",
+      "zh": "植被"
+    },
+    "jotunn_cat_rocks": {
+      "src": "Rocks",
+      "zh": "岩石"
+    },
+    "jotunn_cat_ore": {
+      "src": "Ore",
+      "zh": "矿石"
+    },
+    "jotunn_cat_ice": {
+      "src": "Ice",
+      "zh": "冰"
+    },
+    "jotunn_cat_spawner": {
+      "src": "Spawner",
+      "zh": "生成器"
+    }
+  },
+  "strings": {
+    "CreatorShop": {
+      "src": "CreatorShop",
+      "zh": "创造商店"
+    },
+    "Nature": {
+      "src": "Nature",
+      "zh": "自然"
+    },
+    "Plants": {
+      "src": "Plants",
+      "zh": "植物"
+    },
+    "Flora": {
+      "src": "Flora",
+      "zh": "植被"
+    },
+    "Rocks": {
+      "src": "Rocks",
+      "zh": "岩石"
+    },
+    "Ore": {
+      "src": "Ore",
+      "zh": "矿石"
+    },
+    "Ice": {
+      "src": "Ice",
+      "zh": "冰"
+    },
+    "Spawner": {
+      "src": "Spawner",
+      "zh": "生成器"
+    },
+    "Nothing short of a siege should break this, however...": {
+      "src": "Nothing short of a siege should break this, however...",
+      "zh": "这东西非得动用攻城武器才能打破……"
+    },
+    "It would take a siege to break this.": {
+      "src": "It would take a siege to break this.",
+      "zh": "只有攻城武器才能破坏。"
+    },
+    "Burns eternally without fuel.": {
+      "src": "Burns eternally without fuel.",
+      "zh": "无需燃料，永久燃烧。"
+    },
+    "Warning: requires devcommands to remove.": {
+      "src": "Warning: requires devcommands to remove.",
+      "zh": "警告：需要使用 devcommands 才能移除。"
+    },
+    "Connects another portal with equal or no tag.": {
+      "src": "Connects another portal with equal or no tag.",
+      "zh": "连接至标签相同或同样没有标签的另一座传送门。"
+    },
+    "Grausten Stairs 4x2 (Reinforced)": {
+      "src": "Grausten Stairs 4x2 (Reinforced)",
+      "zh": "灰石楼梯 4×2（加固）"
+    },
+    "Grausten Steep Stairs": {
+      "src": "Grausten Steep Stairs",
+      "zh": "灰石陡梯"
+    },
+    "Grausten Altar": {
+      "src": "Grausten Altar",
+      "zh": "灰石祭坛"
+    },
+    "Grausten Arch (Medium)": {
+      "src": "Grausten Arch (Medium)",
+      "zh": "中型灰石拱门"
+    },
+    "Grausten Large Arch": {
+      "src": "Grausten Large Arch",
+      "zh": "大型灰石拱门"
+    },
+    "Grausten Large Arch (Base)": {
+      "src": "Grausten Large Arch (Base)",
+      "zh": "大型灰石拱门（底座）"
+    },
+    "Grausten Floor 2x2 (Reinforced)": {
+      "src": "Grausten Floor 2x2 (Reinforced)",
+      "zh": "灰石地板 2×2（加固）"
+    },
+    "Grausten Gateway (Reinforced)": {
+      "src": "Grausten Gateway (Reinforced)",
+      "zh": "灰石大门框（加固）"
+    },
+    "Grausten Gate Door (Reinforced)": {
+      "src": "Grausten Gate Door (Reinforced)",
+      "zh": "灰石门扇（加固）"
+    },
+    "Grausten Pillar Top (Reinforced)": {
+      "src": "Grausten Pillar Top (Reinforced)",
+      "zh": "灰石柱顶（加固）"
+    },
+    "Grausten Pillar (Reinforced)": {
+      "src": "Grausten Pillar (Reinforced)",
+      "zh": "灰石柱（加固）"
+    },
+    "Grausten Buttress (Reinforced)": {
+      "src": "Grausten Buttress (Reinforced)",
+      "zh": "灰石扶壁（加固）"
+    },
+    "Reinforced Spikes": {
+      "src": "Reinforced Spikes",
+      "zh": "加固尖桩"
+    },
+    "Grausten Wall 2x2 (Reinforced)": {
+      "src": "Grausten Wall 2x2 (Reinforced)",
+      "zh": "灰石墙 2×2（加固）"
+    },
+    "Grausten Left Corner Wall 2x2 (Reinforced)": {
+      "src": "Grausten Left Corner Wall 2x2 (Reinforced)",
+      "zh": "灰石左转角墙 2×2（加固）"
+    },
+    "Grausten Left Worner Wall Top 2x2 (Reinforced)": {
+      "src": "Grausten Left Worner Wall Top 2x2 (Reinforced)",
+      "zh": "灰石左转角墙顶 2×2（加固）"
+    },
+    "Grausten Right Corner Wall 2x2 (Reinforced)": {
+      "src": "Grausten Right Corner Wall 2x2 (Reinforced)",
+      "zh": "灰石右转角墙 2×2（加固）"
+    },
+    "Grausten Right Corner Wall Top 2x2 (Reinforced)": {
+      "src": "Grausten Right Corner Wall Top 2x2 (Reinforced)",
+      "zh": "灰石右转角墙顶 2×2（加固）"
+    },
+    "Grausten Wall Edge 2x2 (Reinforced) (1)": {
+      "src": "Grausten Wall Edge 2x2 (Reinforced) (1)",
+      "zh": "灰石墙边 2×2（加固）（1）"
+    },
+    "Grausten Wall Edge 2x2 (Reinforced) (2)": {
+      "src": "Grausten Wall Edge 2x2 (Reinforced) (2)",
+      "zh": "灰石墙边 2×2（加固）（2）"
+    },
+    "Grausten Wall Edge Top 2x2 (Reinforced) (1)": {
+      "src": "Grausten Wall Edge Top 2x2 (Reinforced) (1)",
+      "zh": "灰石墙边顶部 2×2（加固）（1）"
+    },
+    "Grausten Wall Edge Top 2x2 (Reinforced) (2)": {
+      "src": "Grausten Wall Edge Top 2x2 (Reinforced) (2)",
+      "zh": "灰石墙边顶部 2×2（加固）（2）"
+    },
+    "Grausten Wall Top 2x2 (Reinforced)": {
+      "src": "Grausten Wall Top 2x2 (Reinforced)",
+      "zh": "灰石墙顶 2×2（加固）"
+    },
+    "Standing Iron Torch (Eternal)": {
+      "src": "Standing Iron Torch (Eternal)",
+      "zh": "铁铸火炬（永久）"
+    },
+    "Standing Blue-Burning Iron Torch (Eternal)": {
+      "src": "Standing Blue-Burning Iron Torch (Eternal)",
+      "zh": "铁铸蓝光火炬（永久）"
+    },
+    "Standing Green-Burning Iron Torch (Eternal)": {
+      "src": "Standing Green-Burning Iron Torch (Eternal)",
+      "zh": "铁铸绿光火炬（永久）"
+    },
+    "Standing Brazier (Eternal)": {
+      "src": "Standing Brazier (Eternal)",
+      "zh": "落地火盆（永久）"
+    },
+    "Blue Standing Brazier (Eternal)": {
+      "src": "Blue Standing Brazier (Eternal)",
+      "zh": "落地蓝光火盆（永久）"
+    },
+    "Purple Standing Brazier (Eternal)": {
+      "src": "Purple Standing Brazier (Eternal)",
+      "zh": "落地紫光火盆（永久）"
+    },
+    "Campfire (Eternal)": {
+      "src": "Campfire (Eternal)",
+      "zh": "营火（永久）"
+    },
+    "Firepit Iron (Eternal)": {
+      "src": "Firepit Iron (Eternal)",
+      "zh": "铁制火炉（永久）"
+    },
+    "Mist Volume": {
+      "src": "Mist Volume",
+      "zh": "迷雾区域"
+    },
+    "Dvergr Portal": {
+      "src": "Dvergr Portal",
+      "zh": "矮人传送门"
+    },
+    "Grausten Large Arch (Top)": {
+      "src": "Grausten Large Arch (Top)",
+      "zh": "大型灰石拱门（顶部）"
+    },
+    "Grausten Arched Roof": {
+      "src": "Grausten Arched Roof",
+      "zh": "灰石拱顶"
+    },
+    "Grausten Arched Roof (Damaged)": {
+      "src": "Grausten Arched Roof (Damaged)",
+      "zh": "灰石拱顶（破损）"
+    },
+    "Grausten Arched Roof (Left)": {
+      "src": "Grausten Arched Roof (Left)",
+      "zh": "灰石拱顶（左侧）"
+    },
+    "Grausten Arched Roof (Right)": {
+      "src": "Grausten Arched Roof (Right)",
+      "zh": "灰石拱顶（右侧）"
+    },
+    "Grausten Pillar (Giant)": {
+      "src": "Grausten Pillar (Giant)",
+      "zh": "巨型灰石柱"
+    },
+    "Grausten Twisted Pillar (Base)": {
+      "src": "Grausten Twisted Pillar (Base)",
+      "zh": "扭纹灰石柱（底座）"
+    },
+    "Grausten Twisted Pillar (Middle)": {
+      "src": "Grausten Twisted Pillar (Middle)",
+      "zh": "扭纹灰石柱（中段）"
+    },
+    "Grausten Twisted Pillar (Top)": {
+      "src": "Grausten Twisted Pillar (Top)",
+      "zh": "扭纹灰石柱（顶部）"
+    },
+    "Grausten Floor 2x2": {
+      "src": "Grausten Floor 2x2",
+      "zh": "灰石地板 2×2"
+    },
+    "Grausten Pillar 2x2x4": {
+      "src": "Grausten Pillar 2x2x4",
+      "zh": "灰石柱 2×2×4"
+    },
+    "Grausten Spiked Pillar": {
+      "src": "Grausten Spiked Pillar",
+      "zh": "尖顶灰石柱"
+    },
+    "Grausten Curved Spiked Pillar": {
+      "src": "Grausten Curved Spiked Pillar",
+      "zh": "弯曲尖顶灰石柱"
+    },
+    "Grausten Curved Spiked Pillar (Base)": {
+      "src": "Grausten Curved Spiked Pillar (Base)",
+      "zh": "弯曲尖顶灰石柱（底座）"
+    },
+    "Grausten Curved Spiked Pillar (Top)": {
+      "src": "Grausten Curved Spiked Pillar (Top)",
+      "zh": "弯曲尖顶灰石柱（顶部）"
+    },
+    "Grausten Twisted Spiked Pillar (Large)": {
+      "src": "Grausten Twisted Spiked Pillar (Large)",
+      "zh": "大型扭纹尖顶灰石柱"
+    },
+    "Grausten Twisted Spiked Pillar (Base)": {
+      "src": "Grausten Twisted Spiked Pillar (Base)",
+      "zh": "扭纹尖顶灰石柱（底座）"
+    },
+    "Grausten Twisted Spiked Pillar (Middle)": {
+      "src": "Grausten Twisted Spiked Pillar (Middle)",
+      "zh": "扭纹尖顶灰石柱（中段）"
+    },
+    "Grausten Twisted Spiked Pillar (Top)": {
+      "src": "Grausten Twisted Spiked Pillar (Top)",
+      "zh": "扭纹尖顶灰石柱（顶部）"
+    },
+    "Grausten Spiked Pillar (Base)": {
+      "src": "Grausten Spiked Pillar (Base)",
+      "zh": "尖顶灰石柱（底座）"
+    },
+    "Grausten Spiked Pillar (Top)": {
+      "src": "Grausten Spiked Pillar (Top)",
+      "zh": "尖顶灰石柱（顶部）"
+    },
+    "Grausten Pillar Base": {
+      "src": "Grausten Pillar Base",
+      "zh": "灰石柱座"
+    },
+    "Grausten Buttress": {
+      "src": "Grausten Buttress",
+      "zh": "灰石扶壁"
+    },
+    "Grausten Floor 1.5x1.5": {
+      "src": "Grausten Floor 1.5x1.5",
+      "zh": "灰石地板 1.5×1.5"
+    },
+    "Grausten Floor 1.5x1.5 (Broken)": {
+      "src": "Grausten Floor 1.5x1.5 (Broken)",
+      "zh": "灰石地板 1.5×1.5（破损）"
+    },
+    "Grausten Floor 3x3": {
+      "src": "Grausten Floor 3x3",
+      "zh": "灰石地板 3×3"
+    },
+    "Grausten Floor 3x3 (Broken) (1)": {
+      "src": "Grausten Floor 3x3 (Broken) (1)",
+      "zh": "灰石地板 3×3（破损）（1）"
+    },
+    "Grausten Floor 3x3 (Broken) (2)": {
+      "src": "Grausten Floor 3x3 (Broken) (2)",
+      "zh": "灰石地板 3×3（破损）（2）"
+    },
+    "Grausten Floor 3x3 (Broken) (3)": {
+      "src": "Grausten Floor 3x3 (Broken) (3)",
+      "zh": "灰石地板 3×3（破损）（3）"
+    },
+    "Grausten Floor 6x6": {
+      "src": "Grausten Floor 6x6",
+      "zh": "灰石地板 6×6"
+    },
+    "Grausten Floor 6x6 (Broken) (1)": {
+      "src": "Grausten Floor 6x6 (Broken) (1)",
+      "zh": "灰石地板 6×6（破损）（1）"
+    },
+    "Grausten Floor 6x6 (Broken) (2)": {
+      "src": "Grausten Floor 6x6 (Broken) (2)",
+      "zh": "灰石地板 6×6（破损）（2）"
+    },
+    "Grausten Buttress (Weathered)": {
+      "src": "Grausten Buttress (Weathered)",
+      "zh": "灰石扶壁（风化）"
+    },
+    "Grausten Buttress Inverted (Weathered)": {
+      "src": "Grausten Buttress Inverted (Weathered)",
+      "zh": "倒置灰石扶壁（风化）"
+    },
+    "Grausten Top Stone": {
+      "src": "Grausten Top Stone",
+      "zh": "灰石顶块"
+    },
+    "Grausten Wall 4x6": {
+      "src": "Grausten Wall 4x6",
+      "zh": "灰石墙 4×6"
+    },
+    "Grausten Wall 4x6 (Left)": {
+      "src": "Grausten Wall 4x6 (Left)",
+      "zh": "灰石墙 4×6（左侧）"
+    },
+    "Grausten Wall 4x6 (Center)": {
+      "src": "Grausten Wall 4x6 (Center)",
+      "zh": "灰石墙 4×6（中段）"
+    },
+    "Grausten Wall 4x6 (Right)": {
+      "src": "Grausten Wall 4x6 (Right)",
+      "zh": "灰石墙 4×6（右侧）"
+    },
+    "Grausten Arched Window": {
+      "src": "Grausten Arched Window",
+      "zh": "灰石拱窗"
+    },
+    "Grausten Window 4x6 (Left Half)": {
+      "src": "Grausten Window 4x6 (Left Half)",
+      "zh": "灰石窗 4×6（左半）"
+    },
+    "Grausten Window 4x6 (Right Half)": {
+      "src": "Grausten Window 4x6 (Right Half)",
+      "zh": "灰石窗 4×6（右半）"
+    },
+    "Grausten Window 4x6 (Right End)": {
+      "src": "Grausten Window 4x6 (Right End)",
+      "zh": "灰石窗 4×6（右端）"
+    },
+    "Grausten Window 4x6 (Left End)": {
+      "src": "Grausten Window 4x6 (Left End)",
+      "zh": "灰石窗 4×6（左端）"
+    },
+    "Grausten Window 4x6 (Center)": {
+      "src": "Grausten Window 4x6 (Center)",
+      "zh": "灰石窗 4×6（中段）"
+    },
+    "Grausten Window 4x6 (Broken)": {
+      "src": "Grausten Window 4x6 (Broken)",
+      "zh": "灰石窗 4×6（破损）"
+    },
+    "Grausten Arch (Large)": {
+      "src": "Grausten Arch (Large)",
+      "zh": "大型灰石拱门"
+    },
+    "Grausten Twised Pillar Base (Large)": {
+      "src": "Grausten Twised Pillar Base (Large)",
+      "zh": "大型扭纹灰石柱座"
+    },
+    "Grausten Pillar": {
+      "src": "Grausten Pillar",
+      "zh": "灰石柱"
+    },
+    "Grausten Dias Stairs": {
+      "src": "Grausten Dias Stairs",
+      "zh": "灰石台阶"
+    },
+    "Grausten Wall 2x2": {
+      "src": "Grausten Wall 2x2",
+      "zh": "灰石墙 2×2"
+    },
+    "Grausten Wall 2x1": {
+      "src": "Grausten Wall 2x1",
+      "zh": "灰石墙 2×1"
+    },
+    "Grausten Plinth": {
+      "src": "Grausten Plinth",
+      "zh": "灰石基座"
+    },
+    "Grausten Floor 10x10": {
+      "src": "Grausten Floor 10x10",
+      "zh": "灰石地板 10×10"
+    },
+    "Birch1 (Autumn)": {
+      "src": "Birch1 (Autumn)",
+      "zh": "桦树（秋季）（1）"
+    },
+    "Birch (Autumn)": {
+      "src": "Birch (Autumn)",
+      "zh": "桦树（秋季）"
+    },
+    "Wood Box": {
+      "src": "Wood Box",
+      "zh": "木箱"
+    },
+    "Coins (Pickable)": {
+      "src": "Coins (Pickable)",
+      "zh": "金币（可拾取）"
+    },
+    "Trader Ship": {
+      "src": "Trader Ship",
+      "zh": "商船"
+    },
+    "Stone Chest": {
+      "src": "Stone Chest",
+      "zh": "石制宝箱"
+    },
+    "Charred Chest": {
+      "src": "Charred Chest",
+      "zh": "焦黑宝箱"
+    },
+    "Black Marble Chest": {
+      "src": "Black Marble Chest",
+      "zh": "黑大理石宝箱"
+    },
+    "Dvergr Chest": {
+      "src": "Dvergr Chest",
+      "zh": "矮人宝箱"
+    },
+    "Large Dvergr Chest": {
+      "src": "Large Dvergr Chest",
+      "zh": "大型矮人宝箱"
+    },
+    "Stone Chest (Mossy)": {
+      "src": "Stone Chest (Mossy)",
+      "zh": "石制宝箱（覆苔）"
+    },
+    "Large Stone Chest (Snowy)": {
+      "src": "Large Stone Chest (Snowy)",
+      "zh": "大型石制宝箱（积雪）"
+    },
+    "Stone Chest (Dark Moss)": {
+      "src": "Stone Chest (Dark Moss)",
+      "zh": "石制宝箱（深色苔藓）"
+    },
+    "Large Stone Chest (Mossy)": {
+      "src": "Large Stone Chest (Mossy)",
+      "zh": "大型石制宝箱（覆苔）"
+    },
+    "Barrel": {
+      "src": "Barrel",
+      "zh": "木桶"
+    },
+    "Black Marble Plinth (Wide)": {
+      "src": "Black Marble Plinth (Wide)",
+      "zh": "黑大理石基座（宽）"
+    },
+    "Black Marble Floor 8x8": {
+      "src": "Black Marble Floor 8x8",
+      "zh": "黑大理石地板 8×8"
+    },
+    "Black Marble Cornice (Wide)": {
+      "src": "Black Marble Cornice (Wide)",
+      "zh": "黑大理石檐口（宽）"
+    },
+    "Vault Door": {
+      "src": "Vault Door",
+      "zh": "宝库门"
+    },
+    "Dvergr Component Crate": {
+      "src": "Dvergr Component Crate",
+      "zh": "矮人零件箱"
+    },
+    "Dvergr Hook & Chain": {
+      "src": "Dvergr Hook & Chain",
+      "zh": "矮人挂钩与锁链"
+    },
+    "Dvergr Wood Pole (Large)": {
+      "src": "Dvergr Wood Pole (Large)",
+      "zh": "大型矮人木柱"
+    },
+    "Dvergr Wood Wall 4x4": {
+      "src": "Dvergr Wood Wall 4x4",
+      "zh": "矮人木墙 4×4"
+    },
+    "Door Hanging (Creep)": {
+      "src": "Door Hanging (Creep)",
+      "zh": "门帘（藤蔓缠绕）"
+    },
+    "Dvergr Secret Door": {
+      "src": "Dvergr Secret Door",
+      "zh": "矮人暗门"
+    },
+    "Dvergr Sliding Door": {
+      "src": "Dvergr Sliding Door",
+      "zh": "矮人滑门"
+    },
+    "Dvergr Wood Beam (Creep)": {
+      "src": "Dvergr Wood Beam (Creep)",
+      "zh": "矮人木梁（藤蔓缠绕）"
+    },
+    "Dvergr Wood Pole (Creep)": {
+      "src": "Dvergr Wood Pole (Creep)",
+      "zh": "矮人木柱（藤蔓缠绕）"
+    },
+    "Rug straw (large)": {
+      "src": "Rug straw (large)",
+      "zh": "大型草席"
+    },
+    "Stone Chest (Light Moss)": {
+      "src": "Stone Chest (Light Moss)",
+      "zh": "石制宝箱（浅色苔藓）"
+    },
+    "Black Marble 1x2 (Reinforced)": {
+      "src": "Black Marble 1x2 (Reinforced)",
+      "zh": "黑大理石 1×2（加固）"
+    },
+    "Dvergr Wood Pole": {
+      "src": "Dvergr Wood Pole",
+      "zh": "矮人木柱"
+    },
+    "Rock (Large Boulder)": {
+      "src": "Rock (Large Boulder)",
+      "zh": "岩石（巨石）"
+    },
+    "Rock (Black)": {
+      "src": "Rock (Black)",
+      "zh": "岩石（黑色）"
+    },
+    "Rock (Black, Alt)": {
+      "src": "Rock (Black, Alt)",
+      "zh": "岩石（黑色，变体）"
+    },
+    "Wood Plank": {
+      "src": "Wood Plank",
+      "zh": "木板"
+    },
+    "Stone Floor 4x4": {
+      "src": "Stone Floor 4x4",
+      "zh": "石地板 4×4"
+    },
+    "Stone Floor 4x4 (2)": {
+      "src": "Stone Floor 4x4 (2)",
+      "zh": "石地板 4×4（2）"
+    },
+    "Crystallized Tar": {
+      "src": "Crystallized Tar",
+      "zh": "结晶沥青"
+    },
+    "Charred Skull": {
+      "src": "Charred Skull",
+      "zh": "焦黑头骨"
+    }
+  }
+}

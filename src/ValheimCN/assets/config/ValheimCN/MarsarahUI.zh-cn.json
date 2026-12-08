@@ -1,0 +1,3961 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Marsarah.MarsarahUI",
+    "targetName": "MarsarahUI",
+    "targetVersion": "1.4.0",
+    "displayName": "MarsarahUI - 玛莎拉UI",
+    "md5": "b3f931b1a76c04111ec74ce286268ad2",
+    "size": 1118720
+  },
+  "objects": {
+    "config_section": {
+      "01 - General & HUD (Local)": "01 - 通用与 HUD（本地）",
+      "02 - Information Rail (Local)": "02 - 信息栏（本地）",
+      "03 - Items & Interaction (Local)": "03 - 物品与交互（本地）",
+      "04 - Detailed Hovers (Local)": "04 - 详细悬停（本地）",
+      "05 - Notifications (Local)": "05 - 通知（本地）",
+      "06 - Server Overrides (Synced)": "06 - 服务器覆盖（同步）"
+    },
+    "config": {
+      "01 - General & HUD (Local)::UI Style": {
+        "name": "界面样式",
+        "desc": {
+          "src": "Choose the shared visual style used by supported MarsarahUI elements, including the information rail, summon counter, enhanced notifications, and other HUD elements that use the shared style.",
+          "zh": "选择受支持界面元素共用的外观样式，包括信息栏、召唤计数、增强通知，以及其他使用这套样式的界面元素。"
+        },
+        "value:Style1": "样式 1",
+        "value:Style2": "样式 2",
+        "value:Style3": "样式 3"
+      },
+      "01 - General & HUD (Local)::UI Animations": {
+        "name": "界面动画",
+        "desc": {
+          "src": "Animate supported MarsarahUI elements such as the information rail, summon counter, and enhanced notifications. Disable this if you experience UI-related performance issues.",
+          "zh": "为信息栏、召唤计数、增强通知等受支持的界面元素添加动画。如果你遇到界面卡顿，请关闭此项。"
+        }
+      },
+      "01 - General & HUD (Local)::UI Display Mode": {
+        "name": "界面显示方式",
+        "desc": {
+          "src": "Choose whether supported UI elements, including the information rail, summon counter, and sailing HUD, display icons or text labels.",
+          "zh": "选择受支持的界面元素（信息栏、召唤计数、航行界面等）显示图标还是文字。"
+        },
+        "value:Icons": "图标",
+        "value:Text": "文字"
+      },
+      "01 - General & HUD (Local)::Better Loading Tips": {
+        "name": "增强加载提示",
+        "desc": {
+          "src": "Replaces the vanilla loading tips with a larger selection of more useful gameplay tips.",
+          "zh": "用一批更实用的游戏技巧替换原版的加载提示。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Current Day": {
+        "name": "显示天数",
+        "desc": {
+          "src": "Shows the current day above the minimap.",
+          "zh": "在小地图上方显示当前是第几天。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Current Time": {
+        "name": "显示时间",
+        "desc": {
+          "src": "Shows the current time above the minimap. Choose between 24-hour digital clock, 12-hour digital clock, day phases, or off.",
+          "zh": "在小地图上方显示当前时间，可选 24 小时制数字时钟、12 小时制数字时钟、时段名称或关闭。"
+        },
+        "value:DigitalClock": "数字时钟",
+        "value:DigitalClock12Hour": "12 小时制时钟",
+        "value:DayPhases": "白天阶段",
+        "value:Off": "关闭"
+      },
+      "01 - General & HUD (Local)::Color Day Phases": {
+        "name": "时段文字着色",
+        "desc": {
+          "src": "Colors the Day Phases time display based on the current phase of the day. Only applies when Show Current Time is set to DayPhases.",
+          "zh": "按当天所处时段给时段名称时间显示着色。仅在「显示时间」设为时段名称时生效。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Weather Forecast Indicator": {
+        "name": "天气预测指示",
+        "desc": {
+          "src": "Shows the next scheduled weather as an icon at the bottom-right of the minimap and the remaining time to that weather.",
+          "zh": "在小地图右下角用图标显示下一次天气变化，以及距离这场天气还有多久。"
+        }
+      },
+      "01 - General & HUD (Local)::Smart Biome Indicator": {
+        "name": "智能群系指示",
+        "desc": {
+          "src": "Shows smart biome text on the minimap (colored according to worn armor relative to current biome).",
+          "zh": "在小地图上显示当前生物群系文字，并按身上护甲与该群系的匹配程度着色。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Boat Speed": {
+        "name": "显示船速",
+        "desc": {
+          "src": "Shows the controlled boat's speed near the sailing controls.",
+          "zh": "在航行操控旁显示当前所控船只的速度。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Boat Health": {
+        "name": "显示船体生命",
+        "desc": {
+          "src": "Shows the controlled boat's health as a bar near the sailing controls.",
+          "zh": "在航行操控旁以血条形式显示当前所控船只的生命。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Online Players": {
+        "name": "显示在线人数",
+        "desc": {
+          "src": "Displays the number of online players in the bottom-right corner. Player names can be toggled with the Home key. Not displayed if only one player is online.",
+          "zh": "在右下角显示在线人数，按 Home 键可切换是否显示玩家名。只有一名玩家在线时不显示。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Boss Power Expiration Message": {
+        "name": "英灵之力失效提示",
+        "desc": {
+          "src": "Displays a message in the center of the screen when any Forsaken Power expires.",
+          "zh": "当任意英灵之力失效时，在屏幕中央显示提示。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Heat Meter in Ashlands": {
+        "name": "灰烬之地体温计",
+        "desc": {
+          "src": "Shows a heat meter at the top-center of the screen when in Ashlands water or lava.",
+          "zh": "身处灰烬之地的海水或岩浆中时，在屏幕顶部中央显示体温计量条。"
+        }
+      },
+      "01 - General & HUD (Local)::Show Raid Timer": {
+        "name": "显示袭击计时器",
+        "desc": {
+          "src": "Shows the remaining duration beneath the vanilla raid title while the raid banner is visible.",
+          "zh": "当袭击横幅可见时，在原版袭击标题下方显示剩余时长。"
+        }
+      },
+      "01 - General & HUD (Local)::Status Effects Under Minimap": {
+        "name": "状态效果移到小地图下",
+        "desc": {
+          "src": "Moves status effects below the minimap and displays them in a more compact layout.",
+          "zh": "把状态效果图标移到小地图下方，并用更紧凑的方式排列。"
+        }
+      },
+      "01 - General & HUD (Local)::Global Chat By Default": {
+        "name": "聊天默认全服可见",
+        "desc": {
+          "src": "Makes regular chat messages visible to all players regardless of distance.",
+          "zh": "让普通聊天消息无视距离，对所有玩家可见。"
+        }
+      },
+      "01 - General & HUD (Local)::Logon Screen Character Statistics": {
+        "name": "角色选择界面统计",
+        "desc": {
+          "src": "Displays statistics and notable facts for the selected character on the character selection screen.",
+          "zh": "在角色选择界面显示所选角色的统计数据与趣事。"
+        }
+      },
+      "02 - Information Rail (Local)::Information Rail X/Y Position": {
+        "name": "信息栏 X/Y 位置",
+        "desc": {
+          "src": "Sets the exact X and Y position of the information rail.",
+          "zh": "设置信息栏的精确 X、Y 位置。"
+        }
+      },
+      "02 - Information Rail (Local)::Information Rail Scale": {
+        "name": "信息栏大小",
+        "desc": {
+          "src": "Sets the scale of the information rail as a percentage. 100 is the default size.",
+          "zh": "以百分比设置信息栏的大小。100 为默认大小。"
+        }
+      },
+      "02 - Information Rail (Local)::Inventory Weight and Free Slots": {
+        "name": "负重与剩余格子",
+        "desc": {
+          "src": "Choose whether the bottom-left information rail displays inventory weight, free slots, both, or neither.",
+          "zh": "选择左下角信息栏显示负重、剩余格子、两者都显示，还是都不显示。"
+        },
+        "value:WeightAndFreeSlots": "重量与空槽位",
+        "value:WeightOnly": "仅重量",
+        "value:FreeSlotsOnly": "仅空槽位",
+        "value:Off": "关闭"
+      },
+      "02 - Information Rail (Local)::Enemy Detector": {
+        "name": "敌人探测",
+        "desc": {
+          "src": "Choose whether nearby hostile enemies are shown in one consolidated counter, split into normal, tough, and boss counters, or enemy detection is disabled.",
+          "zh": "选择附近敌对生物的计数方式：合并为一个计数、按普通／精英／英灵分开计数，或关闭敌人探测。"
+        },
+        "value:Consolidated": "合并",
+        "value:Split": "拆分",
+        "value:Off": "关闭"
+      },
+      "02 - Information Rail (Local)::Enemy Detector Position": {
+        "name": "敌人探测位置",
+        "desc": {
+          "src": "Choose whether the enemy detector is displayed in the bottom-left information rail or separately at the top-center of the screen.",
+          "zh": "选择敌人探测显示在左下角信息栏里，还是单独显示在屏幕顶部中央。"
+        },
+        "value:TopCenter": "顶中",
+        "value:InformationRail": "信息栏"
+      },
+      "02 - Information Rail (Local)::Enemy Rail X/Y Position": {
+        "name": "敌人栏 X/Y 位置",
+        "desc": {
+          "src": "Sets the exact X and Y position of the top-center enemy rail.",
+          "zh": "设置顶部居中敌人栏的精确 X、Y 位置。"
+        }
+      },
+      "02 - Information Rail (Local)::Enemy Rail Scale": {
+        "name": "敌人栏大小",
+        "desc": {
+          "src": "Sets the scale of the top-center enemy rail as a percentage. 100 is the default size.",
+          "zh": "以百分比设置顶部居中敌人栏的大小。100 为默认大小。"
+        }
+      },
+      "02 - Information Rail (Local)::Show Summon Counter": {
+        "name": "显示召唤计数",
+        "desc": {
+          "src": "Shows number of summoned skeletons from the Dead Raiser.",
+          "zh": "显示亡灵之杖召唤出的骷髅数量。"
+        }
+      },
+      "02 - Information Rail (Local)::Summon Counter X/Y Position": {
+        "name": "召唤计数 X/Y 位置",
+        "desc": {
+          "src": "Sets the exact X and Y position of the summon counter.",
+          "zh": "设置召唤计数的精确 X、Y 位置。"
+        }
+      },
+      "02 - Information Rail (Local)::Summon Counter Scale": {
+        "name": "召唤计数大小",
+        "desc": {
+          "src": "Sets the scale of the summon counter as a percentage. 100 is the default size.",
+          "zh": "以百分比设置召唤计数的大小。100 为默认大小。"
+        }
+      },
+      "02 - Information Rail (Local)::Show Skill Progress": {
+        "name": "显示技能进度",
+        "desc": {
+          "src": "Shows skill progress while advancing toward the next skill level.",
+          "zh": "在技能升级过程中显示当前进度。"
+        }
+      },
+      "02 - Information Rail (Local)::Skill Progress Bar Color": {
+        "name": "技能进度条颜色",
+        "desc": {
+          "src": "Choose the color of the skill progress bar shown at the bottom while advancing toward the next skill level.",
+          "zh": "选择底部技能进度条的颜色，它在技能升级过程中显示。"
+        },
+        "value:Gold": "金",
+        "value:White": "白",
+        "value:Green": "绿",
+        "value:Blue": "蓝",
+        "value:Cyan": "青",
+        "value:Red": "红",
+        "value:Purple": "紫"
+      },
+      "02 - Information Rail (Local)::Skill Progress Percentage Location": {
+        "name": "进度百分比位置",
+        "desc": {
+          "src": "Choose whether the skill progress percentage is shown in the enhanced notification area or in the information rail. When Notification Mode is Vanilla, the percentage is always shown in the information rail.",
+          "zh": "选择技能进度百分比显示在增强通知区还是信息栏。当通知模式为原版时，百分比始终显示在信息栏。"
+        },
+        "value:NotificationArea": "通知区",
+        "value:InformationRail": "信息栏"
+      },
+      "03 - Items & Interaction (Local)::Biome-Sorted Crafting Tabs": {
+        "name": "按生物群系分类的制作页签",
+        "desc": {
+          "src": "Organizes crafting recipes into contextual tabs (separated by biome and type). Choose Scrolling, MultipleRows, or Off.",
+          "zh": "把制作配方整理到按情境分组的页签中（按生物群系和类型划分）。可选「滚动」「多行」或「关闭」。"
+        },
+        "value:Scrolling": "滚动",
+        "value:MultipleRows": "多行",
+        "value:Off": "关闭"
+      },
+      "03 - Items & Interaction (Local)::Show Owned Resources In Build Menu": {
+        "name": "建造菜单显示已有资源",
+        "desc": {
+          "src": "Displays the total amount of resources in the player's inventory in addition to the required resource amount for the selected piece or recipe in the build or crafting menu.",
+          "zh": "在建造／制作界面中，除了所需资源数量外，还显示背包里已有的资源总量。"
+        }
+      },
+      "03 - Items & Interaction (Local)::Enemy Nameplate Mode": {
+        "name": "敌人名牌模式",
+        "desc": {
+          "src": "Changes the way enemy nameplates are displayed by changing bar style and colors and alerted/aggravated status. Has different ways of showing HP.",
+          "zh": "改变敌人血条样式、配色以及警戒／激怒状态的显示方式，并提供多种血量显示形式。"
+        },
+        "value:BarsOnly": "仅条形",
+        "value:BarsWithHealth": "条带生命值",
+        "value:BarsWithPercent": "条带百分比",
+        "value:BarsWithBoth": "条带两者",
+        "value:Off": "关闭"
+      },
+      "03 - Items & Interaction (Local)::Show Taming Progress": {
+        "name": "显示驯化进度",
+        "desc": {
+          "src": "Displays current taming percentage of animals that are acclimatizing under the HP bar. This is independent of Enemy Nameplate Mode.",
+          "zh": "在血条下方显示正在驯服动物的当前驯化进度，与敌人名牌模式相互独立。"
+        }
+      },
+      "03 - Items & Interaction (Local)::Item Quality Indicator Mode": {
+        "name": "品质指示模式",
+        "desc": {
+          "src": "Changes the way item quality is displayed by converting the vanilla number to symbols.",
+          "zh": "把原版的品质数字换成符号来显示物品品质。"
+        },
+        "value:Horizontal": "水平的",
+        "value:Vertical": "垂直的",
+        "value:Off": "关闭"
+      },
+      "03 - Items & Interaction (Local)::Symbol For Item Quality": {
+        "name": "品质指示符号",
+        "desc": {
+          "src": "Choose the symbol used for the item quality indicator. Requires Item Quality Indicator Mode to be enabled.",
+          "zh": "选择物品品质指示使用的符号。需要先开启物品品质指示。"
+        },
+        "value:Star": "星形",
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:EmptyDiamond": "空心菱形"
+      },
+      "03 - Items & Interaction (Local)::Color For Item Quality": {
+        "name": "品质指示颜色",
+        "desc": {
+          "src": "Choose the color used for the item quality indicator. Requires Item Quality Indicator Mode to be enabled.",
+          "zh": "选择物品品质指示使用的颜色。需要先开启物品品质指示。"
+        },
+        "value:White": "白色",
+        "value:Yellow": "黄色",
+        "value:Green": "绿色",
+        "value:Red": "红色",
+        "value:Blue": "蓝色",
+        "value:Cyan": "青色"
+      },
+      "03 - Items & Interaction (Local)::Better Item Durability Bar": {
+        "name": "耐久条着色",
+        "desc": {
+          "src": "Colors the item durability bar according to current durability and modifies the sprite texture.",
+          "zh": "按当前耐久力给物品耐久条着色，并调整其贴图。"
+        }
+      },
+      "04 - Detailed Hovers (Local)::Detailed Hover Information": {
+        "name": "详细悬停信息",
+        "desc": {
+          "src": "Controls the style of detailed hover information, or disables all detailed hovers.",
+          "zh": "选择详细悬停信息的样式，或关闭全部详细悬停。"
+        },
+        "value:ColoredText": "彩色文字",
+        "value:WhiteText": "白色文本",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Container Contents Mode": {
+        "name": "箱子内容显示方式",
+        "desc": {
+          "src": "Choose how container contents are displayed when hovering: horizontal icons, vertical icons, text, or off.",
+          "zh": "选择悬停时箱子内容的显示方式：横向图标、纵向图标、文字或关闭。"
+        },
+        "value:IconsHorizontal": "图标横排",
+        "value:IconsVertical": "图标竖排",
+        "value:Text": "文本",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Container Contents Icon X/Y Offset": {
+        "name": "箱子内容图标 X/Y 位置微调",
+        "desc": {
+          "src": "Adjusts the X and Y position of container content icons relative to their default hover position.",
+          "zh": "相对默认的悬停位置，调整箱子内容图标在 X 与 Y 方向上的位置。"
+        }
+      },
+      "04 - Detailed Hovers (Local)::Container Contents Icon Scale": {
+        "name": "箱子内容图标缩放",
+        "desc": {
+          "src": "Sets the scale of the container contents icons and item counts as a percentage. 100 is the default size.",
+          "zh": "以百分比设置箱子内容图标与物品数量的缩放。100 为默认大小。"
+        }
+      },
+      "04 - Detailed Hovers (Local)::Container Hover Mode": {
+        "name": "箱子悬停方式",
+        "desc": {
+          "src": "Choose the method of displaying Container hover info, or Off to disable it.",
+          "zh": "选择箱子悬停信息的显示方式，或选关闭以停用。"
+        },
+        "value:CurrentPerMax": "当前/最大",
+        "value:AmountOfFreeSlots": "空槽位数量",
+        "value:Percent": "百分比",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Beehive Hover Mode": {
+        "name": "蜂箱悬停方式",
+        "desc": {
+          "src": "Choose the method of displaying Beehive hover info, or Off to disable it.",
+          "zh": "选择蜂箱悬停信息的显示方式，或选关闭以停用。"
+        },
+        "value:RemainingTime": "剩余时间",
+        "value:Percent": "百分比",
+        "value:PercentAndTime": "百分比与时间",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Plant Hover Mode": {
+        "name": "作物悬停方式",
+        "desc": {
+          "src": "Choose the method of displaying Plant hover info, or Off to disable it.",
+          "zh": "选择作物悬停信息的显示方式，或选关闭以停用。"
+        },
+        "value:RemainingTime": "剩余时间",
+        "value:Percent": "百分比",
+        "value:PercentAndTime": "百分比与时间",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Fermenter Hover Mode": {
+        "name": "发酵桶悬停方式",
+        "desc": {
+          "src": "Choose the method of displaying Fermenter hover info, or Off to disable it.",
+          "zh": "选择发酵桶悬停信息的显示方式，或选关闭以停用。"
+        },
+        "value:RemainingTime": "剩余时间",
+        "value:Percent": "百分比",
+        "value:PercentAndTime": "百分比与时间",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Cooking Station Hover Mode": {
+        "name": "烹饪台悬停方式",
+        "desc": {
+          "src": "Choose the method of displaying Cooking Station hover info, or Off to disable it.",
+          "zh": "选择烹饪台悬停信息的显示方式，或选关闭以停用。"
+        },
+        "value:RemainingTime": "剩余时间",
+        "value:Percent": "百分比",
+        "value:PercentAndTime": "百分比与时间",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Smelter Hover Mode": {
+        "name": "熔炉悬停方式",
+        "desc": {
+          "src": "Choose the method of displaying Smelter hover info, or Off to disable it.",
+          "zh": "选择熔炉悬停信息的显示方式，或选关闭以停用。"
+        },
+        "value:RemainingTime": "剩余时间",
+        "value:Off": "关闭"
+      },
+      "04 - Detailed Hovers (Local)::Egg Hover Mode": {
+        "name": "蛋悬停方式",
+        "desc": {
+          "src": "Choose the method of displaying Egg hatching hover info, or Off to disable it.",
+          "zh": "选择蛋孵化悬停信息的显示方式，或选关闭以停用。"
+        },
+        "value:RemainingTime": "剩余时间",
+        "value:Percent": "百分比",
+        "value:PercentAndTime": "百分比与时间",
+        "value:Off": "关闭"
+      },
+      "05 - Notifications (Local)::Notification Mode": {
+        "name": "通知模式",
+        "desc": {
+          "src": "Choose whether transient notifications use the enhanced MarsarahUI notification stack, or the vanilla Valheim notification system.",
+          "zh": "选择临时通知使用 MarsarahUI 的增强通知列表，还是游戏原版的通知系统。"
+        },
+        "value:Enhanced": "增强",
+        "value:Vanilla": "原版"
+      },
+      "05 - Notifications (Local)::Notification X/Y Position": {
+        "name": "通知位置 XY",
+        "desc": {
+          "src": "Sets the exact X and Y position of the enhanced notification stack.",
+          "zh": "设定增强通知列表的精确 X、Y 坐标。"
+        }
+      },
+      "05 - Notifications (Local)::Notification Scale": {
+        "name": "通知大小",
+        "desc": {
+          "src": "Sets the scale of the enhanced notification stack as a percentage. 100 is the default size.",
+          "zh": "以百分比设定增强通知列表的大小，100 即默认尺寸。"
+        }
+      },
+      "05 - Notifications (Local)::Notification Duration": {
+        "name": "通知持续时间",
+        "desc": {
+          "src": "Sets how many seconds enhanced notifications remain visible before disappearing.",
+          "zh": "设定增强通知在消失前停留多少秒。"
+        }
+      },
+      "05 - Notifications (Local)::Maximum Visible Notifications": {
+        "name": "最多同时提示数",
+        "desc": {
+          "src": "Sets the maximum number of enhanced notifications that can be visible at the same time.",
+          "zh": "设定增强通知同时最多能显示几条。"
+        }
+      },
+      "06 - Server Overrides (Synced)::Lock Server Overrides": {
+        "name": "锁定服务器覆盖",
+        "desc": {
+          "src": "If on, only server admins can change Server Override settings. Local UI settings are never affected.",
+          "zh": "开启后，只有服务器管理员能改动服务器覆盖设置。本地界面设置不受影响。"
+        }
+      },
+      "06 - Server Overrides (Synced)::Enable Server Overrides": {
+        "name": "启用服务器覆盖",
+        "desc": {
+          "src": "If on, the server can override selected UI settings for connected players. Settings left as UserChoice continue to use each player's local UI preference.",
+          "zh": "开启后，服务器可以覆盖在线玩家的部分界面设置。仍设为「由玩家决定」的项目继续使用各玩家本地的偏好。"
+        }
+      },
+      "06 - Server Overrides (Synced)::Information Rail Display Mode Override": {
+        "name": "信息栏显示覆盖",
+        "desc": {
+          "src": "Overrides the player's local Information Rail Display Mode setting.",
+          "zh": "覆盖玩家本地的信息栏显示方式设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:Icons": "图标",
+        "value:Text": "文字"
+      },
+      "06 - Server Overrides (Synced)::Enemy Detector Override": {
+        "name": "敌人探测覆盖",
+        "desc": {
+          "src": "Overrides the player's local Enemy Detector setting.",
+          "zh": "覆盖玩家本地的敌人探测设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Biome-Sorted Crafting Tabs Override": {
+        "name": "群系分类页覆盖",
+        "desc": {
+          "src": "Overrides the player's local Biome-Sorted Crafting Tabs setting.",
+          "zh": "覆盖玩家本地的群系分类制作页设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:Scrolling": "滚动",
+        "value:MultipleRows": "多行",
+        "value:Off": "关"
+      },
+      "06 - Server Overrides (Synced)::Current Day Override": {
+        "name": "当前天数覆盖",
+        "desc": {
+          "src": "Overrides the player's local Current Day setting.",
+          "zh": "覆盖玩家本地的当前天数设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Current Time Override": {
+        "name": "当前时间覆盖",
+        "desc": {
+          "src": "Overrides the player's local Current Time setting.",
+          "zh": "覆盖玩家本地的当前时间设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:DigitalClock": "数字时钟",
+        "value:DigitalClock12Hour": "数字时钟（12 小时）",
+        "value:DayPhases": "昼夜时段",
+        "value:Off": "关"
+      },
+      "06 - Server Overrides (Synced)::Weather Forecast Override": {
+        "name": "天气预报覆盖",
+        "desc": {
+          "src": "Overrides the player's local Weather Forecast setting.",
+          "zh": "覆盖玩家本地的天气预报设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Smart Biome Override": {
+        "name": "智能群系覆盖",
+        "desc": {
+          "src": "Overrides the player's local Smart Biome setting.",
+          "zh": "覆盖玩家本地的智能群系设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Ashlands Heat Meter Override": {
+        "name": "酷热槽覆盖",
+        "desc": {
+          "src": "Overrides the player's local Ashlands Heat Meter setting.",
+          "zh": "覆盖玩家本地的灰烬之地酷热槽设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Enemy Nameplate Mode Override": {
+        "name": "敌人名牌覆盖",
+        "desc": {
+          "src": "Overrides the player's local Enemy Nameplate Mode setting.",
+          "zh": "覆盖玩家本地的敌人名牌显示模式设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:BarsOnly": "仅状态条",
+        "value:BarsWithHealth": "状态条+生命",
+        "value:BarsWithPercent": "状态条+百分比",
+        "value:BarsWithBoth": "状态条+数值",
+        "value:Off": "关"
+      },
+      "06 - Server Overrides (Synced)::Taming Progress Override": {
+        "name": "驯养进度覆盖",
+        "desc": {
+          "src": "Overrides the player's local Taming Progress setting.",
+          "zh": "覆盖玩家本地的驯养进度设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Detailed Hover Information Override": {
+        "name": "详细悬停信息",
+        "desc": {
+          "src": "Choose whether Detailed Hover Information uses the player's local setting, is forced on, or is forced off.",
+          "zh": "选择「详细悬停信息」是沿用玩家本地设置、强制开启，还是强制关闭。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Container Contents Override": {
+        "name": "容器内容覆盖",
+        "desc": {
+          "src": "Overrides the player's local Container Contents setting.",
+          "zh": "覆盖玩家本地的容器内容设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Global Chat By Default Override": {
+        "name": "默认全局聊天覆盖",
+        "desc": {
+          "src": "Overrides the player's local Global Chat By Default setting.",
+          "zh": "覆盖玩家本地的默认全局聊天设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:ForceOn": "强制开启",
+        "value:ForceOff": "强制关闭"
+      },
+      "06 - Server Overrides (Synced)::Notification Mode Override": {
+        "name": "通知模式覆盖",
+        "desc": {
+          "src": "Overrides the player's local Notification Mode setting.",
+          "zh": "覆盖玩家本地的通知模式设置。"
+        },
+        "value:UserChoice": "由用户决定",
+        "value:Enhanced": "增强",
+        "value:Vanilla": "原版"
+      }
+    }
+  },
+  "strings": {
+    "BlackForest": {
+      "src": "BlackForest",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:MarsarahUI.Managers.GearProgressionManager..cctor",
+        "method:MarsarahUI.Patches.UI.UISmartBiome.GetBiomeDisplayName"
+      ],
+      "seg": "native"
+    },
+    "Black forest": {
+      "src": "Black forest",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UISmartBiome.GetBiomeDisplayName"
+      ],
+      "seg": "native"
+    },
+    "Ashlands": {
+      "src": "Ashlands",
+      "zh": "灰烬之地",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UISmartBiome.GetBiomeDisplayName"
+      ],
+      "seg": "native"
+    },
+    "Meadows": {
+      "src": "Meadows",
+      "zh": "青青草原",
+      "homes": [
+        "method:MarsarahUI.Managers.GearProgressionManager..cctor"
+      ],
+      "seg": "native"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽",
+      "homes": [
+        "method:MarsarahUI.Managers.GearProgressionManager..cctor"
+      ],
+      "seg": "native"
+    },
+    "Mountain": {
+      "src": "Mountain",
+      "zh": "凛冽雪山",
+      "homes": [
+        "method:MarsarahUI.Managers.GearProgressionManager..cctor"
+      ],
+      "seg": "native"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "homes": [
+        "method:MarsarahUI.Managers.GearProgressionManager..cctor"
+      ],
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "homes": [
+        "method:MarsarahUI.Managers.GearProgressionManager..cctor"
+      ],
+      "seg": "native"
+    },
+    "NotoEmoji-Regular SDF": {
+      "src": "NotoEmoji-Regular SDF",
+      "zh": "NotoEmoji-Regular SDF",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIAshlandsHeatLevel.CreateUI",
+        "method:MarsarahUI.Patches.UI.UIController/HudAwakePatch/<>c.<Prefix>b__0_0"
+      ],
+      "seg": "names"
+    },
+    "The Forest Remembers": {
+      "src": "The Forest Remembers",
+      "zh": "森林记着你",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Curiosity Won": {
+      "src": "Curiosity Won",
+      "zh": "好奇心害死猫",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Occupational Hazard": {
+      "src": "Occupational Hazard",
+      "zh": "工伤事故",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Flight Test Failed": {
+      "src": "Flight Test Failed",
+      "zh": "飞行测试失败",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Workplace Safety Violation": {
+      "src": "Workplace Safety Violation",
+      "zh": "违规操作",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Disposal Error": {
+      "src": "Disposal Error",
+      "zh": "销毁失误",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Hostile Waters": {
+      "src": "Hostile Waters",
+      "zh": "凶险水域",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Swimming Lessons Recommended": {
+      "src": "Swimming Lessons Recommended",
+      "zh": "建议报名游泳课",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Ventilation Required": {
+      "src": "Ventilation Required",
+      "zh": "此处需要通风",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Own Worst Enemy": {
+      "src": "Own Worst Enemy",
+      "zh": "自己最大的敌人",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Fire Safety Optional": {
+      "src": "Fire Safety Optional",
+      "zh": "防火？不存在的",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Poison Control": {
+      "src": "Poison Control",
+      "zh": "毒素中毒",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Treasure Hunter": {
+      "src": "Treasure Hunter",
+      "zh": "寻宝者",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Mountain Goat": {
+      "src": "Mountain Goat",
+      "zh": "山羊成精",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Wood Cutting": {
+      "src": "Wood Cutting",
+      "zh": "伐木",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Professional Rock Argument": {
+      "src": "Professional Rock Argument",
+      "zh": "专业跟石头吵架",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Not Today": {
+      "src": "Not Today",
+      "zh": "命不该绝",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "Fish Fear Me": {
+      "src": "Fish Fear Me",
+      "zh": "鱼见了我都怕",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "names"
+    },
+    "MarsarahUI Raid Timer": {
+      "src": "MarsarahUI Raid Timer",
+      "zh": "MarsarahUI 袭击计时器",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIRaidTimer.EnsureTimerExists"
+      ],
+      "seg": "names"
+    },
+    "Swamp Summer": {
+      "src": "Swamp Summer",
+      "zh": "沼泽之夏",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeWeatherName"
+      ],
+      "seg": "names"
+    },
+    "DeepForest Mist": {
+      "src": "DeepForest Mist",
+      "zh": "深林迷雾",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor"
+      ],
+      "seg": "names"
+    },
+    "Gear Upgrade Unlock": {
+      "src": "Gear Upgrade Unlock",
+      "zh": "装备升级解锁",
+      "homes": [
+        "method:MarsarahUI.Managers.CompatibilityManager.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Early Linen Cape": {
+      "src": "Early Linen Cape",
+      "zh": "早期亚麻披风",
+      "homes": [
+        "method:MarsarahUI.Managers.CompatibilityManager.Initialize"
+      ],
+      "seg": "names"
+    },
+    "UI Style": {
+      "src": "UI Style",
+      "zh": "界面样式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "UI Animations": {
+      "src": "UI Animations",
+      "zh": "界面动画",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Better Loading Tips": {
+      "src": "Better Loading Tips",
+      "zh": "增强加载提示",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Smart Biome Indicator": {
+      "src": "Smart Biome Indicator",
+      "zh": "智能群系指示",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Enemy Detector": {
+      "src": "Enemy Detector",
+      "zh": "敌人探测",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Biome-Sorted Crafting Tabs": {
+      "src": "Biome-Sorted Crafting Tabs",
+      "zh": "按生物群系分类的制作页签",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Detailed Hover Information": {
+      "src": "Detailed Hover Information",
+      "zh": "详细悬停信息",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Maximum Visible Notifications": {
+      "src": "Maximum Visible Notifications",
+      "zh": "最多同时提示数",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Enemy Detector Override": {
+      "src": "Enemy Detector Override",
+      "zh": "敌人探测覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Current Day Override": {
+      "src": "Current Day Override",
+      "zh": "显示天数覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Current Time Override": {
+      "src": "Current Time Override",
+      "zh": "显示时间覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Weather Forecast Override": {
+      "src": "Weather Forecast Override",
+      "zh": "天气预测覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Smart Biome Override": {
+      "src": "Smart Biome Override",
+      "zh": "智能群系覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Taming Progress Override": {
+      "src": "Taming Progress Override",
+      "zh": "驯化进度覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Container Contents Override": {
+      "src": "Container Contents Override",
+      "zh": "箱子内容覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "names"
+    },
+    "Ready": {
+      "src": "Ready",
+      "zh": "就绪",
+      "homes": [
+        "method:DetailedHoverFermenter_Patch.GetFermenterHover"
+      ],
+      "seg": "hover"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "homes": [
+        "method:EggGrowHoverPatch.GetEggHover"
+      ],
+      "seg": "hover"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命",
+      "homes": [
+        "method:EnemyHud_ShowHud_CustomBar_Patch.Postfix",
+        "method:EnemyHud_UpdateHuds_CustomBar_Patch.Postfix",
+        "method:EnemyHud_ShowHud_Taming_Patch.Postfix"
+      ],
+      "seg": "hud"
+    },
+    "Online players UI hidden.": {
+      "src": "Online players UI hidden.",
+      "zh": "已隐藏在线玩家界面。",
+      "homes": [
+        "method:OnlinePlayers_HUDUpdatePatch.Postfix"
+      ],
+      "seg": "hud"
+    },
+    "Night": {
+      "src": "Night",
+      "zh": "夜晚",
+      "homes": [
+        "method:TimeAndDay_HUDUpdatePatch.GetColorFromString"
+      ],
+      "seg": "hud"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:UICraftingTabs.GetRecipeFromRecipeData"
+      ],
+      "seg": "dialogs"
+    },
+    "MEADOWS": {
+      "src": "MEADOWS",
+      "zh": "青青草原",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "BLACK FOREST": {
+      "src": "BLACK FOREST",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "SWAMP": {
+      "src": "SWAMP",
+      "zh": "泥泞沼泽",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "MOUNTAIN": {
+      "src": "MOUNTAIN",
+      "zh": "凛冽雪山",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "PLAINS": {
+      "src": "PLAINS",
+      "zh": "北境平原",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "OCEAN": {
+      "src": "OCEAN",
+      "zh": "无尽之海",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "MISTLANDS": {
+      "src": "MISTLANDS",
+      "zh": "迷雾之地",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "ASHLANDS": {
+      "src": "ASHLANDS",
+      "zh": "灰烬之地",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "DEEP NORTH": {
+      "src": "DEEP NORTH",
+      "zh": "北方深境",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "OTHER": {
+      "src": "OTHER",
+      "zh": "其他",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "UTILITY": {
+      "src": "UTILITY",
+      "zh": "实用",
+      "homes": [
+        "method:UICraftingTabs.GetTabLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:UICraftingTabs.CreateCustomCraftingTab"
+      ],
+      "seg": "dialogs"
+    },
+    "Weapons and armor can be crafted and upgraded using Workbenches or Forges.": {
+      "src": "Weapons and armor can be crafted and upgraded using Workbenches or Forges.",
+      "zh": "武器和防具可以在工作台或熔炉处制作并升级。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Eating food increases your health and stamina pools. Try to balance your three food slots accordingly.": {
+      "src": "Eating food increases your health and stamina pools. Try to balance your three food slots accordingly.",
+      "zh": "进食会增加你的生命值和耐力值。 尽量尝试摄入不同的食物，营养均衡。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Crafting stations can be upgraded by building extensions in their proximity.": {
+      "src": "Crafting stations can be upgraded by building extensions in their proximity.",
+      "zh": "在制作站附近建造对应的扩建部件，就能升级该制作站。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "There are four principal crafting types: woodworking, masonry, smithing, and cooking.": {
+      "src": "There are four principal crafting types: woodworking, masonry, smithing, and cooking.",
+      "zh": "你有四种手工技能：木工，石工，锻造和烹饪。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Enemies won't spawn near player built structures, such as crafting tables and camp fires.": {
+      "src": "Enemies won't spawn near player built structures, such as crafting tables and camp fires.",
+      "zh": "敌人不会在玩家的修建的建筑物附近有复活点（如：制作台，营火等等）",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Sitting is the safest way to travel while on a boat.": {
+      "src": "Sitting is the safest way to travel while on a boat.",
+      "zh": "航海时最安全的姿势便是坐着。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Upon your arrival in Valheim, try to find stones and branches on the ground to build your first weapon.": {
+      "src": "Upon your arrival in Valheim, try to find stones and branches on the ground to build your first weapon.",
+      "zh": "当你到达英灵神殿的时候，尝试在地上找到石头和树枝以制作你的第一个武器。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Venturing outside at night is more dangerous. Be prepared if you plan to go out during that time.": {
+      "src": "Venturing outside at night is more dangerous. Be prepared if you plan to go out during that time.",
+      "zh": "夜里外出更危险，打算夜行就要做好准备。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Hunting deer with a ranged weapon provides a good source of meat and skin.": {
+      "src": "Hunting deer with a ranged weapon provides a good source of meat and skin.",
+      "zh": "用远程武器猎杀鹿是不错的肉和皮毛来源。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Build a rudimentary shelter as soon as possible, to take refuge during your first nights. It can be used as a temporary home until you find a good spot for a better one.": {
+      "src": "Build a rudimentary shelter as soon as possible, to take refuge during your first nights. It can be used as a temporary home until you find a good spot for a better one.",
+      "zh": "尽快搭个简陋的庇护所，好度过最初的几个夜晚；找到合适地点前它可以当临时据点。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Different enemies are resistant to different damage types. If you see grey damage indicators when attacking, try changing the weapon.": {
+      "src": "Different enemies are resistant to different damage types. If you see grey damage indicators when attacking, try changing the weapon.",
+      "zh": "不同敌人抗性不同，砍出灰色伤害数字就说明这把武器不对路，换一把试试。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Claiming a bed after building it will set your spawn point to its location when dying.": {
+      "src": "Claiming a bed after building it will set your spawn point to its location when dying.",
+      "zh": "建好床后认领它，死亡时就会在床边复活。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Attacking with knives and bows while sneaking confers a large damage bonus.": {
+      "src": "Attacking with knives and bows while sneaking confers a large damage bonus.",
+      "zh": "在潜行时使用匕首和弓箭会造成超额的伤害。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Birds are a good source of feathers. They will stay close to the ground while the weather is bad.": {
+      "src": "Birds are a good source of feathers. They will stay close to the ground while the weather is bad.",
+      "zh": "鸟类是羽毛的来源，天气不好的时候它们会待在地面上。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Weapons, armor, and tools can be repaired for free at a Workbench or Forge by interacting with the hammer icon while crafting.": {
+      "src": "Weapons, armor, and tools can be repaired for free at a Workbench or Forge by interacting with the hammer icon while crafting.",
+      "zh": "在工作台或熔炉的制作界面点锤子图标，可以免费修理武器、防具和工具。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Some resources require better tools to harvest them.": {
+      "src": "Some resources require better tools to harvest them.",
+      "zh": "有些资源需要更高级的工具才能采集。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Being rested helps to regenerate stamina and health faster.": {
+      "src": "Being rested helps to regenerate stamina and health faster.",
+      "zh": "当你在休息后的状态，你的生命值和耐力值恢复速度回加快。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Yellow damage numbers indicate a weakness, grey numbers indicate a resistance.": {
+      "src": "Yellow damage numbers indicate a weakness, grey numbers indicate a resistance.",
+      "zh": "当你的输出的伤害显示为黄色时，表明目标被削弱了，如果显示为灰色，则表明目标对此类伤害有抗性。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Use the hoe in combination with the pickaxe to flatten the ground. This will make it much easier to construct buildings.": {
+      "src": "Use the hoe in combination with the pickaxe to flatten the ground. This will make it much easier to construct buildings.",
+      "zh": "锄头配合十字镐可以平整地面，盖房子会轻松很多。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Build a cart to haul heavy goods over longer distances. Carts cannot go through portals.": {
+      "src": "Build a cart to haul heavy goods over longer distances. Carts cannot go through portals.",
+      "zh": "造一辆推车来长途运输重物，但推车没法穿过传送门。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Boats are controlled by interacting with the steering oar.": {
+      "src": "Boats are controlled by interacting with the steering oar.",
+      "zh": "通过操控操纵杆来控制船只走向。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Defeating a Forsaken will drop items that will give you a general idea of what to do next.": {
+      "src": "Defeating a Forsaken will drop items that will give you a general idea of what to do next.",
+      "zh": "击败英灵掉落的物品，会提示你下一步该做什么。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Cooking meat over a fire or eating fruit is a good way to get fed. Later on, they can be cooked using a cauldron.": {
+      "src": "Cooking meat over a fire or eating fruit is a good way to get fed. Later on, they can be cooked using a cauldron.",
+      "zh": "烤肉或直接吃果子都能填饱肚子，后期可以用锅来烹饪。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "You can filter map pins by type by right clicking on them. (DPad Right)": {
+      "src": "You can filter map pins by type by right clicking on them. (DPad Right)",
+      "zh": "右键点击地图标记以按类型筛选。（方向键右）",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "If no arrow has been manually selected when using a bow, arrows are automatically selected in ascending order beginning from the leftmost column and going right.": {
+      "src": "If no arrow has been manually selected when using a bow, arrows are automatically selected in ascending order beginning from the leftmost column and going right.",
+      "zh": "如果在使用弓箭时没有手动选择箭头，则会从物品栏最左边开始按升序自动选择箭头。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Build a Fermenter to craft different potions from base meads. The right potion used at the right time and place can be the difference between life and death.": {
+      "src": "Build a Fermenter to craft different potions from base meads. The right potion used at the right time and place can be the difference between life and death.",
+      "zh": "建一个发酵桶，用基酒酿造各种药水；在正确的时机用对药水，往往就是生与死的区别。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Killing bee nests can provide the means to make your own honey.": {
+      "src": "Killing bee nests can provide the means to make your own honey.",
+      "zh": "打掉野外的蜂巢，就能自己养蜂产蜜了。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "The more comfort items are installed in your home (e.g., fire, rugs, furniture, etc), the longer the rested bonus will be.": {
+      "src": "The more comfort items are installed in your home (e.g., fire, rugs, furniture, etc), the longer the rested bonus will be.",
+      "zh": "家里摆放的舒适物品越多（篝火、地毯、家具等），「休息」增益持续得越久。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "When fighting a Forsaken, make sure you bring your best gear, food, and potions.": {
+      "src": "When fighting a Forsaken, make sure you bring your best gear, food, and potions.",
+      "zh": "打英灵前，记得带上最好的装备、食物和药水。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "All build pieces require a certain crafting station nearby (e.g., Workbench, Forge, Stonecutter). If you want to build outside their range, either move them closer or build new ones.": {
+      "src": "All build pieces require a certain crafting station nearby (e.g., Workbench, Forge, Stonecutter). If you want to build outside their range, either move them closer or build new ones.",
+      "zh": "所有建筑构件都需要附近有对应的制作站（工作台、熔炉、切石机）。想在覆盖范围外建造，就把制作站搬近点，或者再造一个。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Building paths and roads can make carrying material with a cart a lot easier.": {
+      "src": "Building paths and roads can make carrying material with a cart a lot easier.",
+      "zh": "修路能让推车运材料省事很多。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Item stacks can be split using SHIFT + Left Click in chests or inventory.": {
+      "src": "Item stacks can be split using SHIFT + Left Click in chests or inventory.",
+      "zh": "在箱子或背包里按住 SHIFT + 左键，可以拆分物品堆。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Item stacks can be fully transferred to/from containers by dragging or pressing CTRL + Left Click.": {
+      "src": "Item stacks can be fully transferred to/from containers by dragging or pressing CTRL + Left Click.",
+      "zh": "拖动或按 CTRL + 左键，可以把整堆物品快速存入／取出容器。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "If you run out of stamina while swimming, you will drown.": {
+      "src": "If you run out of stamina while swimming, you will drown.",
+      "zh": "游泳时耐力耗尽会淹死。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "The HUD can be toggled with the CTRL + F3 keys.": {
+      "src": "The HUD can be toggled with the CTRL + F3 keys.",
+      "zh": "按 CTRL + F3 可以隐藏／显示界面。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Parrying with a shield or weapon means blocking at the very last moment of an enemy attack before hitting you. If done right, the enemy will be staggered.": {
+      "src": "Parrying with a shield or weapon means blocking at the very last moment of an enemy attack before hitting you. If done right, the enemy will be staggered.",
+      "zh": "弹反就是在敌人攻击命中前的一瞬间举盾或举武器格挡，成功会让敌人踉跄。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Don't be afraid to retreat from a fight. It is better to come back to it prepared than naked.": {
+      "src": "Don't be afraid to retreat from a fight. It is better to come back to it prepared than naked.",
+      "zh": "该撤就撤，回去做好准备再来打，总比光着身子硬上强。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Sheathing or unsheathing equipped weapons and shields can be done by pressing R. Walking and running with unsheathed weapons will slow you down.": {
+      "src": "Sheathing or unsheathing equipped weapons and shields can be done by pressing R. Walking and running with unsheathed weapons will slow you down.",
+      "zh": "按 R 可以收起或拔出已装备的武器和盾牌；拿着武器走路奔跑会变慢。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Old buildings can be found throughout Valheim. They can be either renovated for shelter, or torn down for resources.": {
+      "src": "Old buildings can be found throughout Valheim. They can be either renovated for shelter, or torn down for resources.",
+      "zh": "英灵神殿各处都能找到废弃建筑，可以修整后当庇护所，也能拆掉取材料。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Some animals can be tamed.": {
+      "src": "Some animals can be tamed.",
+      "zh": "部分动物可以被驯服。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Sitting next to a lit fire in any open space provides a level 1 rested bonus.": {
+      "src": "Sitting next to a lit fire in any open space provides a level 1 rested bonus.",
+      "zh": "在任何空地点起的篝火旁坐下，就能获得 1 级「休息」增益。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Holding the interact key on a container will place matching item stacks from your inventory into it.": {
+      "src": "Holding the interact key on a container will place matching item stacks from your inventory into it.",
+      "zh": "长按交互键对准容器，会把背包里同类物品整堆放进去。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "The rested effect also increases skill experience gain, making it worthwhile to stay rested while exploring, fighting, and gathering.": {
+      "src": "The rested effect also increases skill experience gain, making it worthwhile to stay rested while exploring, fighting, and gathering.",
+      "zh": "「休息」效果还会提高技能熟练度的获取速度，探索、战斗和采集时都值得保持休息状态。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Your rested duration is determined by the highest comfort level you've recently rested at, so improving your home has benefits even after you leave it.": {
+      "src": "Your rested duration is determined by the highest comfort level you've recently rested at, so improving your home has benefits even after you leave it.",
+      "zh": "「休息」时长取决于你最近休息过的最高舒适度，所以把家装修好，出门在外也受益。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Blocking is more effective when you have enough health to withstand the incoming attack. Strong enemies can stagger you through an insufficient block.": {
+      "src": "Blocking is more effective when you have enough health to withstand the incoming attack. Strong enemies can stagger you through an insufficient block.",
+      "zh": "血量充足时格挡才更有效，强敌能直接打穿不足的格挡并让你踉跄。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Portals cannot normally transport metals or ores, but processed equipment made from those materials can pass through them.": {
+      "src": "Portals cannot normally transport metals or ores, but processed equipment made from those materials can pass through them.",
+      "zh": "传送门通常无法运送金属和矿石，但用这些材料加工好的装备可以通过。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Different shields are suited to different playstyles. Bucklers reward well-timed parries, while tower shields favor stronger regular blocking.": {
+      "src": "Different shields are suited to different playstyles. Bucklers reward well-timed parries, while tower shields favor stronger regular blocking.",
+      "zh": "不同盾牌适合不同打法：小圆盾奖励时机精准的弹反，塔盾更适合硬扛普通格挡。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Enemy stars greatly increase their health and damage, but starred enemies also provide more resources when defeated.": {
+      "src": "Enemy stars greatly increase their health and damage, but starred enemies also provide more resources when defeated.",
+      "zh": "敌人带星会大幅提高其生命和伤害，但击败后也能获得更多资源。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Sneaking uses stamina while moving near enemies. The eye indicator shows how visible you currently are.": {
+      "src": "Sneaking uses stamina while moving near enemies. The eye indicator shows how visible you currently are.",
+      "zh": "在敌人附近潜行会消耗耐力，眼睛图标表示你当前的暴露程度。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "You can mark locations on the map and name your pins. Marking crypts, caves, resources, and unfinished areas can save a lot of searching later.": {
+      "src": "You can mark locations on the map and name your pins. Marking crypts, caves, resources, and unfinished areas can save a lot of searching later.",
+      "zh": "可以在地图上标记地点并给标记命名。把地穴、洞穴、资源点和未完成的工程都标记起来，能省下大量翻找的时间。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Hold the Shift key while building to disable snapping temporarily, allowing pieces to be positioned more freely.": {
+      "src": "Hold the Shift key while building to disable snapping temporarily, allowing pieces to be positioned more freely.",
+      "zh": "建造时按住 Shift 可临时关闭吸附，让构件摆放更自由。",
+      "homes": [
+        "method:UILoadscreenTips..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Boat HP": {
+      "src": "Boat HP",
+      "zh": "船体生命",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Boat Speed": {
+      "src": "Boat Speed",
+      "zh": "船速",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "CHARACTER STATISTICS": {
+      "src": "CHARACTER STATISTICS",
+      "zh": "角色统计",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=#FFA626>COMBAT & SURVIVAL</color>\nFoes Dispatched\nBosses Demoted\nValhalla Rejections\nLongest Survival\nArrows Liberated\nWalks of Shame\n\n<color=#FFA626>CRAFT & HOMESTEAD</color>\nItems Crafted\nItems Upgraded\nPieces Built\nRocks and Ores Brutally Smashed\nTrees Brutally Murdered\nCreatures Tamed\nFish Acquired Legally\nTime at Home\n\n<color=#FFA626>TRAVEL & EXPLORATION</color>\nDistance Traveled\nDistance Sailed\nPortals Used\nJumps": {
+      "src": "<color=#FFA626>COMBAT & SURVIVAL</color>\nFoes Dispatched\nBosses Demoted\nValhalla Rejections\nLongest Survival\nArrows Liberated\nWalks of Shame\n\n<color=#FFA626>CRAFT & HOMESTEAD</color>\nItems Crafted\nItems Upgraded\nPieces Built\nRocks and Ores Brutally Smashed\nTrees Brutally Murdered\nCreatures Tamed\nFish Acquired Legally\nTime at Home\n\n<color=#FFA626>TRAVEL & EXPLORATION</color>\nDistance Traveled\nDistance Sailed\nPortals Used\nJumps",
+      "zh": "<color=#FFA626>战斗与生存</color>\n消灭敌人\n斩落首领\n被瓦尔哈拉拒收\n最长生存时间\n回收的箭矢\n跑尸次数\n\n<color=#FFA626>制作与家园</color>\n制作物品\n升级物品\n建造部件\n猛砸的岩石与矿石\n惨遭毒手的树木\n驯服的生物\n合法获得的鱼\n在家时间\n\n<color=#FFA626>旅行与探索</color>\n步行距离\n航行距离\n传送门使用次数\n跳跃次数",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "NOTABLE RANDOM FACT": {
+      "src": "NOTABLE RANDOM FACT",
+      "zh": "值得一提的趣事",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Playtime:": {
+      "src": "Playtime:",
+      "zh": "游戏时长：",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "{0:N0}": {
+      "src": "{0:N0}",
+      "zh": "{0:N0}",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Summons": {
+      "src": "Summons",
+      "zh": "召唤物",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIAshlandsHeatLevel/HeatLevel_HUDUpdatePatch"
+      ],
+      "seg": "tips"
+    },
+    "Created boat health indicator.": {
+      "src": "Created boat health indicator.",
+      "zh": "已创建船只生命指示条。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIBoatHealth.CreateUI"
+      ],
+      "seg": "tips"
+    },
+    "Created shared sailing HUD area.": {
+      "src": "Created shared sailing HUD area.",
+      "zh": "已创建共享航行界面区域。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIBoatSpeed.CreateUI"
+      ],
+      "seg": "tips"
+    },
+    "Stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIBossPowerExpiration/StatusEffectStopPatch"
+      ],
+      "seg": "tips"
+    },
+    "Killed by a falling tree": {
+      "src": "Killed by a falling tree",
+      "zh": "被倒下的树砸死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Claimed by the edge of the world": {
+      "src": "Claimed by the edge of the world",
+      "zh": "掉出世界边缘消失",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by a cart": {
+      "src": "Killed by a cart",
+      "zh": "被自己推的车撞死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by a catapult": {
+      "src": "Killed by a catapult",
+      "zh": "被投石机送上天",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by a drawbridge": {
+      "src": "Killed by a drawbridge",
+      "zh": "被吊桥拍死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by the obliterator": {
+      "src": "Killed by the obliterator",
+      "zh": "被焚化炉销毁",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Security System Working as Intended": {
+      "src": "Security System Working as Intended",
+      "zh": "安防系统正常运转",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by a turret": {
+      "src": "Killed by a turret",
+      "zh": "被炮塔打死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Captain Went Down With the Ship": {
+      "src": "Captain Went Down With the Ship",
+      "zh": "船长与船同沉",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by a boat": {
+      "src": "Killed by a boat",
+      "zh": "被自己的船送走",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "The Floor Was Lava": {
+      "src": "The Floor Was Lava",
+      "zh": "地板是岩浆",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by Ashlands lava": {
+      "src": "Killed by Ashlands lava",
+      "zh": "死于灰烬之地岩浆",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Killed by the Ashlands ocean": {
+      "src": "Killed by the Ashlands ocean",
+      "zh": "死于灰烬之地凶海",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Natural Enemy: Gravity": {
+      "src": "Natural Enemy: Gravity",
+      "zh": "天敌：重力",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Died from falling": {
+      "src": "Died from falling",
+      "zh": "摔死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Died from smoke inhalation": {
+      "src": "Died from smoke inhalation",
+      "zh": "被烟呛死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Died by your own hand": {
+      "src": "Died by your own hand",
+      "zh": "死在自己手里",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Burned to death": {
+      "src": "Burned to death",
+      "zh": "被烧死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Should Have Packed a Cloak": {
+      "src": "Should Have Packed a Cloak",
+      "zh": "早该带件斗篷",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Frozen to death": {
+      "src": "Frozen to death",
+      "zh": "被冻死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Died from poison": {
+      "src": "Died from poison",
+      "zh": "被毒死",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "time": {
+      "src": "time",
+      "zh": "时间",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.AddDeathFact",
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Master of Everything": {
+      "src": "Master of Everything",
+      "zh": "样样精通",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Reached level 100 in every skill.": {
+      "src": "Reached level 100 in every skill.",
+      "zh": "所有技能都练到了 100 级。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Still Faster Than a Boat": {
+      "src": "Still Faster Than a Boat",
+      "zh": "还是比船快",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Swim": {
+      "src": "Swim",
+      "zh": "游泳",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "You Were Never Here": {
+      "src": "You Were Never Here",
+      "zh": "这里没人来过",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Sneak": {
+      "src": "Sneak",
+      "zh": "潜行",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "The Forest Definitely Remembers": {
+      "src": "The Forest Definitely Remembers",
+      "zh": "森林这回真记住你了",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Pickaxes": {
+      "src": "Pickaxes",
+      "zh": "镐类",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Blocking": {
+      "src": "Blocking",
+      "zh": "格挡",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Cardio Is a Lifestyle": {
+      "src": "Cardio Is a Lifestyle",
+      "zh": "跑步是种生活方式",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Run": {
+      "src": "Run",
+      "zh": "奔跑",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Fishing": {
+      "src": "Fishing",
+      "zh": "钓鱼",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Born in the Saddle": {
+      "src": "Born in the Saddle",
+      "zh": "生在马背上",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Ride": {
+      "src": "Ride",
+      "zh": "骑乘",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Outstanding in the Field": {
+      "src": "Outstanding in the Field",
+      "zh": "田间最靓的仔",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Farming": {
+      "src": "Farming",
+      "zh": "耕作",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Yes, Chef": {
+      "src": "Yes, Chef",
+      "zh": "收到，主厨",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "Cooking": {
+      "src": "Cooking",
+      "zh": "烹饪",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "The Saga Has Just Begun": {
+      "src": "The Saga Has Just Begun",
+      "zh": "传奇才刚开始",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "No particularly notable exploits yet.": {
+      "src": "No particularly notable exploits yet.",
+      "zh": "还没有什么拿得出手的事迹。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ],
+      "seg": "tips"
+    },
+    "This chest is sealed.": {
+      "src": "This chest is sealed.",
+      "zh": "这个箱子被锁住了。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIContainerContents.GetContainerInventoryList"
+      ],
+      "seg": "tips"
+    },
+    "Bottom": {
+      "src": "Bottom",
+      "zh": "底部",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIController.CreateUnityBorderLayer"
+      ],
+      "seg": "tips"
+    },
+    "{0}s": {
+      "src": "{0}s",
+      "zh": "{0}秒",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers.FormatTime"
+      ],
+      "seg": "tips"
+    },
+    "Contents hidden by ward.": {
+      "src": "Contents hidden by ward.",
+      "zh": "内容被守护石隐藏了。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers/DetailedHoverContainer_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Human": {
+      "src": "Human",
+      "zh": "人类",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector.ShouldIgnoreCharacter"
+      ],
+      "seg": "tips"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bjorn": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Abomination": {
+      "src": "Abomination",
+      "zh": "邪煞之树",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Serpent": {
+      "src": "Serpent",
+      "zh": "蛟龙",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Edge": {
+      "src": "Edge",
+      "zh": "边缘",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.CreateSeparator"
+      ],
+      "seg": "tips"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.CreateInventoryElements"
+      ],
+      "seg": "tips"
+    },
+    "Slots": {
+      "src": "Slots",
+      "zh": "槽位",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.UpdateInventoryElements"
+      ],
+      "seg": "tips"
+    },
+    "Tough": {
+      "src": "Tough",
+      "zh": "坚韧",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.UpdateEnemyElements"
+      ],
+      "seg": "tips"
+    },
+    "Boss": {
+      "src": "Boss",
+      "zh": "首领",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.UpdateEnemyElements"
+      ],
+      "seg": "tips"
+    },
+    "Neutral": {
+      "src": "Neutral",
+      "zh": "中立",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.UpdateEnemyElements"
+      ],
+      "seg": "tips"
+    },
+    "Restored vanilla item quality indicators.": {
+      "src": "Restored vanilla item quality indicators.",
+      "zh": "已恢复原版物品品质指示。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIItemQuality.RestoreAllVanillaStyles"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UILoadscreenTips/ExtraLoadingTipsUpdate_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Notification": {
+      "src": "Notification",
+      "zh": "通知",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UINotifications.AddNotification"
+      ],
+      "seg": "tips"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UINotifications.AddNotification"
+      ],
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UINotifications.AddNotification",
+        "method:MarsarahUI.Patches.UI.UIStatusEffects.CaptureVanillaLayout",
+        "method:MarsarahUI.Patches.UI.UIStatusEffects.GetStatusEffectRefs"
+      ],
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UINotifications.AddNotification"
+      ],
+      "seg": "tips"
+    },
+    "Created raid timer below the vanilla raid title.": {
+      "src": "Created raid timer below the vanilla raid title.",
+      "zh": "在原版袭击标题下方创建了袭击计时器。",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIRaidTimer.EnsureTimerExists"
+      ],
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIStatusEffects.CaptureVanillaLayout",
+        "method:MarsarahUI.Patches.UI.UIStatusEffects.GetStatusEffectRefs"
+      ],
+      "seg": "tips"
+    },
+    "Cooldown": {
+      "src": "Cooldown",
+      "zh": "冷却",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIStatusEffects.CaptureVanillaLayout",
+        "method:MarsarahUI.Patches.UI.UIStatusEffects.GetStatusEffectRefs"
+      ],
+      "seg": "tips"
+    },
+    "Summer": {
+      "src": "Summer",
+      "zh": "夏",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeSeasonSuffix"
+      ],
+      "seg": "tips"
+    },
+    "Fall": {
+      "src": "Fall",
+      "zh": "坠落",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeSeasonSuffix"
+      ],
+      "seg": "tips"
+    },
+    "Winter": {
+      "src": "Winter",
+      "zh": "冬",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeSeasonSuffix",
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeWeatherName"
+      ],
+      "seg": "tips"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "下雪",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor",
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeWeatherName"
+      ],
+      "seg": "tips"
+    },
+    "Rain": {
+      "src": "Rain",
+      "zh": "下雨",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor",
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeWeatherName"
+      ],
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor",
+        "method:MarsarahUI.Patches.UI.UIWeather.NormalizeWeatherName"
+      ],
+      "seg": "tips"
+    },
+    "Misty": {
+      "src": "Misty",
+      "zh": "迷雾",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Thunderstorm": {
+      "src": "Thunderstorm",
+      "zh": "雷暴",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Heath clear": {
+      "src": "Heath clear",
+      "zh": "荒原晴",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Snowstorm": {
+      "src": "Snowstorm",
+      "zh": "暴风雪",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIWeather..cctor"
+      ],
+      "seg": "tips"
+    },
+    "3 - Balance (Synced with Server)": {
+      "src": "3 - Balance (Synced with Server)",
+      "zh": "3 - 平衡（与服务器同步）",
+      "homes": [
+        "method:MarsarahUI.Managers.CompatibilityManager.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Choose the shared visual style used by supported MarsarahUI elements, including the information rail, summon counter, enhanced notifications, and other HUD elements that use the shared style.": {
+      "src": "Choose the shared visual style used by supported MarsarahUI elements, including the information rail, summon counter, enhanced notifications, and other HUD elements that use the shared style.",
+      "zh": "选择受支持界面元素共用的外观样式，包括信息栏、召唤计数、增强通知，以及其他使用这套样式的界面元素。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "01 - General & HUD (Local)": {
+      "src": "01 - General & HUD (Local)",
+      "zh": "01 - 通用与 HUD（本地）",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Animate supported MarsarahUI elements such as the information rail, summon counter, and enhanced notifications. Disable this if you experience UI-related performance issues.": {
+      "src": "Animate supported MarsarahUI elements such as the information rail, summon counter, and enhanced notifications. Disable this if you experience UI-related performance issues.",
+      "zh": "为信息栏、召唤计数、增强通知等受支持的界面元素添加动画。如果你遇到界面卡顿，请关闭此项。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "UI Display Mode": {
+      "src": "UI Display Mode",
+      "zh": "界面显示方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose whether supported UI elements, including the information rail, summon counter, and sailing HUD, display icons or text labels.": {
+      "src": "Choose whether supported UI elements, including the information rail, summon counter, and sailing HUD, display icons or text labels.",
+      "zh": "选择受支持的界面元素（信息栏、召唤计数、航行界面等）显示图标还是文字。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Replaces the vanilla loading tips with a larger selection of more useful gameplay tips.": {
+      "src": "Replaces the vanilla loading tips with a larger selection of more useful gameplay tips.",
+      "zh": "用一批更实用的游戏技巧替换原版的加载提示。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Current Day": {
+      "src": "Show Current Day",
+      "zh": "显示天数",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows the current day above the minimap.": {
+      "src": "Shows the current day above the minimap.",
+      "zh": "在小地图上方显示当前是第几天。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Current Time": {
+      "src": "Show Current Time",
+      "zh": "显示时间",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows the current time above the minimap. Choose between 24-hour digital clock, 12-hour digital clock, day phases, or off.": {
+      "src": "Shows the current time above the minimap. Choose between 24-hour digital clock, 12-hour digital clock, day phases, or off.",
+      "zh": "在小地图上方显示当前时间，可选 24 小时制数字时钟、12 小时制数字时钟、时段名称或关闭。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Color Day Phases": {
+      "src": "Color Day Phases",
+      "zh": "时段文字着色",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Colors the Day Phases time display based on the current phase of the day. Only applies when Show Current Time is set to DayPhases.": {
+      "src": "Colors the Day Phases time display based on the current phase of the day. Only applies when Show Current Time is set to DayPhases.",
+      "zh": "按当天所处时段给时段名称时间显示着色。仅在「显示时间」设为时段名称时生效。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Weather Forecast Indicator": {
+      "src": "Show Weather Forecast Indicator",
+      "zh": "天气预测指示",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows the next scheduled weather as an icon at the bottom-right of the minimap and the remaining time to that weather.": {
+      "src": "Shows the next scheduled weather as an icon at the bottom-right of the minimap and the remaining time to that weather.",
+      "zh": "在小地图右下角用图标显示下一次天气变化，以及距离这场天气还有多久。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows smart biome text on the minimap (colored according to worn armor relative to current biome).": {
+      "src": "Shows smart biome text on the minimap (colored according to worn armor relative to current biome).",
+      "zh": "在小地图上显示当前生物群系文字，并按身上护甲与该群系的匹配程度着色。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Boat Speed": {
+      "src": "Show Boat Speed",
+      "zh": "显示船速",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows the controlled boat's speed near the sailing controls.": {
+      "src": "Shows the controlled boat's speed near the sailing controls.",
+      "zh": "在航行操控旁显示当前所控船只的速度。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Boat Health": {
+      "src": "Show Boat Health",
+      "zh": "显示船体生命",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows the controlled boat's health as a bar near the sailing controls.": {
+      "src": "Shows the controlled boat's health as a bar near the sailing controls.",
+      "zh": "在航行操控旁以血条形式显示当前所控船只的生命。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Online Players": {
+      "src": "Show Online Players",
+      "zh": "显示在线人数",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Displays the number of online players in the bottom-right corner. Player names can be toggled with the Home key. Not displayed if only one player is online.": {
+      "src": "Displays the number of online players in the bottom-right corner. Player names can be toggled with the Home key. Not displayed if only one player is online.",
+      "zh": "在右下角显示在线人数，按 Home 键可切换是否显示玩家名。只有一名玩家在线时不显示。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Boss Power Expiration Message": {
+      "src": "Show Boss Power Expiration Message",
+      "zh": "英灵之力失效提示",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Displays a message in the center of the screen when any Forsaken Power expires.": {
+      "src": "Displays a message in the center of the screen when any Forsaken Power expires.",
+      "zh": "当任意英灵之力失效时，在屏幕中央显示提示。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Heat Meter in Ashlands": {
+      "src": "Show Heat Meter in Ashlands",
+      "zh": "灰烬之地体温计",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows a heat meter at the top-center of the screen when in Ashlands water or lava.": {
+      "src": "Shows a heat meter at the top-center of the screen when in Ashlands water or lava.",
+      "zh": "身处灰烬之地的海水或岩浆中时，在屏幕顶部中央显示体温计量条。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Raid Timer": {
+      "src": "Show Raid Timer",
+      "zh": "显示袭击计时器",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows the remaining duration beneath the vanilla raid title while the raid banner is visible.": {
+      "src": "Shows the remaining duration beneath the vanilla raid title while the raid banner is visible.",
+      "zh": "当袭击横幅可见时，在原版袭击标题下方显示剩余时长。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Status Effects Under Minimap": {
+      "src": "Status Effects Under Minimap",
+      "zh": "状态效果移到小地图下",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Moves status effects below the minimap and displays them in a more compact layout.": {
+      "src": "Moves status effects below the minimap and displays them in a more compact layout.",
+      "zh": "把状态效果图标移到小地图下方，并用更紧凑的方式排列。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Global Chat By Default": {
+      "src": "Global Chat By Default",
+      "zh": "聊天默认全服可见",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Makes regular chat messages visible to all players regardless of distance.": {
+      "src": "Makes regular chat messages visible to all players regardless of distance.",
+      "zh": "让普通聊天消息无视距离，对所有玩家可见。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Logon Screen Character Statistics": {
+      "src": "Logon Screen Character Statistics",
+      "zh": "角色选择界面统计",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Displays statistics and notable facts for the selected character on the character selection screen.": {
+      "src": "Displays statistics and notable facts for the selected character on the character selection screen.",
+      "zh": "在角色选择界面显示所选角色的统计数据与趣事。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Information Rail X/Y Position": {
+      "src": "Information Rail X/Y Position",
+      "zh": "信息栏 X/Y 位置",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the exact X and Y position of the information rail.": {
+      "src": "Sets the exact X and Y position of the information rail.",
+      "zh": "设置信息栏的精确 X、Y 位置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "02 - Information Rail (Local)": {
+      "src": "02 - Information Rail (Local)",
+      "zh": "02 - 信息栏（本地）",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Information Rail Scale": {
+      "src": "Information Rail Scale",
+      "zh": "信息栏缩放",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the scale of the information rail as a percentage. 100 is the default size.": {
+      "src": "Sets the scale of the information rail as a percentage. 100 is the default size.",
+      "zh": "以百分比设置信息栏的缩放。100 为默认大小。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Inventory Weight and Free Slots": {
+      "src": "Inventory Weight and Free Slots",
+      "zh": "负重与剩余格子",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose whether the bottom-left information rail displays inventory weight, free slots, both, or neither.": {
+      "src": "Choose whether the bottom-left information rail displays inventory weight, free slots, both, or neither.",
+      "zh": "选择左下角信息栏显示负重、剩余格子、两者都显示，还是都不显示。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose whether nearby hostile enemies are shown in one consolidated counter, split into normal, tough, and boss counters, or enemy detection is disabled.": {
+      "src": "Choose whether nearby hostile enemies are shown in one consolidated counter, split into normal, tough, and boss counters, or enemy detection is disabled.",
+      "zh": "选择附近敌对生物的计数方式：合并为一个计数、按普通／精英／英灵分开计数，或关闭敌人探测。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enemy Detector Position": {
+      "src": "Enemy Detector Position",
+      "zh": "敌人探测位置",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose whether the enemy detector is displayed in the bottom-left information rail or separately at the top-center of the screen.": {
+      "src": "Choose whether the enemy detector is displayed in the bottom-left information rail or separately at the top-center of the screen.",
+      "zh": "选择敌人探测显示在左下角信息栏里，还是单独显示在屏幕顶部中央。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enemy Rail X/Y Position": {
+      "src": "Enemy Rail X/Y Position",
+      "zh": "敌人栏 X/Y 位置",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the exact X and Y position of the top-center enemy rail.": {
+      "src": "Sets the exact X and Y position of the top-center enemy rail.",
+      "zh": "设置顶部居中敌人栏的精确 X、Y 位置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enemy Rail Scale": {
+      "src": "Enemy Rail Scale",
+      "zh": "敌人栏缩放",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the scale of the top-center enemy rail as a percentage. 100 is the default size.": {
+      "src": "Sets the scale of the top-center enemy rail as a percentage. 100 is the default size.",
+      "zh": "以百分比设置顶部居中敌人栏的缩放。100 为默认大小。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Summon Counter": {
+      "src": "Show Summon Counter",
+      "zh": "显示召唤计数",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows number of summoned skeletons from the Dead Raiser.": {
+      "src": "Shows number of summoned skeletons from the Dead Raiser.",
+      "zh": "显示亡灵之杖召唤出的骷髅数量。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Summon Counter X/Y Position": {
+      "src": "Summon Counter X/Y Position",
+      "zh": "召唤计数 X/Y 位置",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the exact X and Y position of the summon counter.": {
+      "src": "Sets the exact X and Y position of the summon counter.",
+      "zh": "设置召唤计数的精确 X、Y 位置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Summon Counter Scale": {
+      "src": "Summon Counter Scale",
+      "zh": "召唤计数缩放",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the scale of the summon counter as a percentage. 100 is the default size.": {
+      "src": "Sets the scale of the summon counter as a percentage. 100 is the default size.",
+      "zh": "以百分比设置召唤计数的缩放。100 为默认大小。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Skill Progress": {
+      "src": "Show Skill Progress",
+      "zh": "显示技能进度",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows skill progress while advancing toward the next skill level.": {
+      "src": "Shows skill progress while advancing toward the next skill level.",
+      "zh": "在技能升级过程中显示当前进度。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Skill Progress Bar Color": {
+      "src": "Skill Progress Bar Color",
+      "zh": "技能进度条颜色",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the color of the skill progress bar shown at the bottom while advancing toward the next skill level.": {
+      "src": "Choose the color of the skill progress bar shown at the bottom while advancing toward the next skill level.",
+      "zh": "选择底部技能进度条的颜色，它在技能升级过程中显示。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Skill Progress Percentage Location": {
+      "src": "Skill Progress Percentage Location",
+      "zh": "进度百分比位置",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose whether the skill progress percentage is shown in the enhanced notification area or in the information rail. When Notification Mode is Vanilla, the percentage is always shown in the information rail.": {
+      "src": "Choose whether the skill progress percentage is shown in the enhanced notification area or in the information rail. When Notification Mode is Vanilla, the percentage is always shown in the information rail.",
+      "zh": "选择技能进度百分比显示在增强通知区还是信息栏。当通知模式为原版时，百分比始终显示在信息栏。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Organizes crafting recipes into contextual tabs (separated by biome and type). Choose Scrolling, MultipleRows, or Off.": {
+      "src": "Organizes crafting recipes into contextual tabs (separated by biome and type). Choose Scrolling, MultipleRows, or Off.",
+      "zh": "把制作配方整理到按情境分组的页签中（按生物群系和类型划分）。可选「滚动」「多行」或「关闭」。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "03 - Items & Interaction (Local)": {
+      "src": "03 - Items & Interaction (Local)",
+      "zh": "03 - 物品与交互（本地）",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Owned Resources In Build Menu": {
+      "src": "Show Owned Resources In Build Menu",
+      "zh": "建造菜单显示已有资源",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Displays the total amount of resources in the player's inventory in addition to the required resource amount for the selected piece or recipe in the build or crafting menu.": {
+      "src": "Displays the total amount of resources in the player's inventory in addition to the required resource amount for the selected piece or recipe in the build or crafting menu.",
+      "zh": "在建造／制作界面中，除了所需资源数量外，还显示背包里已有的资源总量。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enemy Nameplate Mode": {
+      "src": "Enemy Nameplate Mode",
+      "zh": "敌人名牌模式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Changes the way enemy nameplates are displayed by changing bar style and colors and alerted/aggravated status. Has different ways of showing HP.": {
+      "src": "Changes the way enemy nameplates are displayed by changing bar style and colors and alerted/aggravated status. Has different ways of showing HP.",
+      "zh": "改变敌人血条样式、配色以及警戒／激怒状态的显示方式，并提供多种血量显示形式。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Taming Progress": {
+      "src": "Show Taming Progress",
+      "zh": "显示驯化进度",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Displays current taming percentage of animals that are acclimatizing under the HP bar. This is independent of Enemy Nameplate Mode.": {
+      "src": "Displays current taming percentage of animals that are acclimatizing under the HP bar. This is independent of Enemy Nameplate Mode.",
+      "zh": "在血条下方显示正在驯服动物的当前驯化进度，与敌人名牌模式相互独立。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Item Quality Indicator Mode": {
+      "src": "Item Quality Indicator Mode",
+      "zh": "品质指示模式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Changes the way item quality is displayed by converting the vanilla number to symbols.": {
+      "src": "Changes the way item quality is displayed by converting the vanilla number to symbols.",
+      "zh": "把原版的品质数字换成符号来显示物品品质。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Symbol For Item Quality": {
+      "src": "Symbol For Item Quality",
+      "zh": "品质指示符号",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the symbol used for the item quality indicator. Requires Item Quality Indicator Mode to be enabled.": {
+      "src": "Choose the symbol used for the item quality indicator. Requires Item Quality Indicator Mode to be enabled.",
+      "zh": "选择物品品质指示使用的符号。需要先开启物品品质指示。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Color For Item Quality": {
+      "src": "Color For Item Quality",
+      "zh": "品质指示颜色",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the color used for the item quality indicator. Requires Item Quality Indicator Mode to be enabled.": {
+      "src": "Choose the color used for the item quality indicator. Requires Item Quality Indicator Mode to be enabled.",
+      "zh": "选择物品品质指示使用的颜色。需要先开启物品品质指示。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Better Item Durability Bar": {
+      "src": "Better Item Durability Bar",
+      "zh": "耐久条着色",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Colors the item durability bar according to current durability and modifies the sprite texture.": {
+      "src": "Colors the item durability bar according to current durability and modifies the sprite texture.",
+      "zh": "按当前耐久力给物品耐久条着色，并调整其贴图。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Controls the style of detailed hover information, or disables all detailed hovers.": {
+      "src": "Controls the style of detailed hover information, or disables all detailed hovers.",
+      "zh": "选择详细悬停信息的样式，或关闭全部详细悬停。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "04 - Detailed Hovers (Local)": {
+      "src": "04 - Detailed Hovers (Local)",
+      "zh": "04 - 详细悬停（本地）",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Container Contents Mode": {
+      "src": "Container Contents Mode",
+      "zh": "箱子内容显示方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose how container contents are displayed when hovering: horizontal icons, vertical icons, text, or off.": {
+      "src": "Choose how container contents are displayed when hovering: horizontal icons, vertical icons, text, or off.",
+      "zh": "选择悬停时箱子内容的显示方式：横向图标、纵向图标、文字或关闭。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Container Contents Icon X/Y Offset": {
+      "src": "Container Contents Icon X/Y Offset",
+      "zh": "箱子内容图标 X/Y 位置微调",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Adjusts the X and Y position of container content icons relative to their default hover position.": {
+      "src": "Adjusts the X and Y position of container content icons relative to their default hover position.",
+      "zh": "相对默认的悬停位置，调整箱子内容图标在 X 与 Y 方向上的位置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Container Contents Icon Scale": {
+      "src": "Container Contents Icon Scale",
+      "zh": "箱子内容图标缩放",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the scale of the container contents icons and item counts as a percentage. 100 is the default size.": {
+      "src": "Sets the scale of the container contents icons and item counts as a percentage. 100 is the default size.",
+      "zh": "以百分比设置箱子内容图标与物品数量的缩放。100 为默认大小。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Container Hover Mode": {
+      "src": "Container Hover Mode",
+      "zh": "箱子悬停方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the method of displaying Container hover info, or Off to disable it.": {
+      "src": "Choose the method of displaying Container hover info, or Off to disable it.",
+      "zh": "选择箱子悬停信息的显示方式，或选关闭以停用。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Beehive Hover Mode": {
+      "src": "Beehive Hover Mode",
+      "zh": "蜂箱悬停方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the method of displaying Beehive hover info, or Off to disable it.": {
+      "src": "Choose the method of displaying Beehive hover info, or Off to disable it.",
+      "zh": "选择蜂箱悬停信息的显示方式，或选关闭以停用。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant Hover Mode": {
+      "src": "Plant Hover Mode",
+      "zh": "作物悬停方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the method of displaying Plant hover info, or Off to disable it.": {
+      "src": "Choose the method of displaying Plant hover info, or Off to disable it.",
+      "zh": "选择作物悬停信息的显示方式，或选关闭以停用。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fermenter Hover Mode": {
+      "src": "Fermenter Hover Mode",
+      "zh": "发酵桶悬停方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the method of displaying Fermenter hover info, or Off to disable it.": {
+      "src": "Choose the method of displaying Fermenter hover info, or Off to disable it.",
+      "zh": "选择发酵桶悬停信息的显示方式，或选关闭以停用。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cooking Station Hover Mode": {
+      "src": "Cooking Station Hover Mode",
+      "zh": "烹饪台悬停方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the method of displaying Cooking Station hover info, or Off to disable it.": {
+      "src": "Choose the method of displaying Cooking Station hover info, or Off to disable it.",
+      "zh": "选择烹饪台悬停信息的显示方式，或选关闭以停用。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Smelter Hover Mode": {
+      "src": "Smelter Hover Mode",
+      "zh": "熔炉悬停方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the method of displaying Smelter hover info, or Off to disable it.": {
+      "src": "Choose the method of displaying Smelter hover info, or Off to disable it.",
+      "zh": "选择熔炉悬停信息的显示方式，或选关闭以停用。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Egg Hover Mode": {
+      "src": "Egg Hover Mode",
+      "zh": "蛋悬停方式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose the method of displaying Egg hatching hover info, or Off to disable it.": {
+      "src": "Choose the method of displaying Egg hatching hover info, or Off to disable it.",
+      "zh": "选择蛋孵化悬停信息的显示方式，或选关闭以停用。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Notification Mode": {
+      "src": "Notification Mode",
+      "zh": "通知模式",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose whether transient notifications use the enhanced MarsarahUI notification stack, or the vanilla Valheim notification system.": {
+      "src": "Choose whether transient notifications use the enhanced MarsarahUI notification stack, or the vanilla Valheim notification system.",
+      "zh": "选择临时通知使用 MarsarahUI 的增强通知列表，还是游戏原版的通知系统。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "05 - Notifications (Local)": {
+      "src": "05 - Notifications (Local)",
+      "zh": "05 - 通知（本地）",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Notification X/Y Position": {
+      "src": "Notification X/Y Position",
+      "zh": "通知位置 XY",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the exact X and Y position of the enhanced notification stack.": {
+      "src": "Sets the exact X and Y position of the enhanced notification stack.",
+      "zh": "设定增强通知列表的精确 X、Y 坐标。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Notification Scale": {
+      "src": "Notification Scale",
+      "zh": "通知大小",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the scale of the enhanced notification stack as a percentage. 100 is the default size.": {
+      "src": "Sets the scale of the enhanced notification stack as a percentage. 100 is the default size.",
+      "zh": "以百分比设定增强通知列表的大小，100 即默认尺寸。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Notification Duration": {
+      "src": "Notification Duration",
+      "zh": "通知持续时间",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets how many seconds enhanced notifications remain visible before disappearing.": {
+      "src": "Sets how many seconds enhanced notifications remain visible before disappearing.",
+      "zh": "设定增强通知在消失前停留多少秒。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the maximum number of enhanced notifications that can be visible at the same time.": {
+      "src": "Sets the maximum number of enhanced notifications that can be visible at the same time.",
+      "zh": "设定增强通知同时最多能显示几条。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Lock Server Overrides": {
+      "src": "Lock Server Overrides",
+      "zh": "锁定服务器覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "If on, only server admins can change Server Override settings. Local UI settings are never affected.": {
+      "src": "If on, only server admins can change Server Override settings. Local UI settings are never affected.",
+      "zh": "开启后只有服务器管理员能修改服务器覆盖设置。本地界面设置始终不受影响。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "06 - Server Overrides (Synced)": {
+      "src": "06 - Server Overrides (Synced)",
+      "zh": "06 - 服务器覆盖（同步）",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable Server Overrides": {
+      "src": "Enable Server Overrides",
+      "zh": "启用服务器覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "If on, the server can override selected UI settings for connected players. Settings left as UserChoice continue to use each player's local UI preference.": {
+      "src": "If on, the server can override selected UI settings for connected players. Settings left as UserChoice continue to use each player's local UI preference.",
+      "zh": "开启后服务器可为连接的玩家覆盖部分界面设置。设为「UserChoice」的项目仍沿用玩家各自的本地偏好。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Information Rail Display Mode Override": {
+      "src": "Information Rail Display Mode Override",
+      "zh": "信息栏显示模式覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Information Rail Display Mode setting.": {
+      "src": "Overrides the player's local Information Rail Display Mode setting.",
+      "zh": "覆盖玩家本地的信息栏显示模式设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Enemy Detector setting.": {
+      "src": "Overrides the player's local Enemy Detector setting.",
+      "zh": "覆盖玩家本地的敌人探测设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Biome-Sorted Crafting Tabs Override": {
+      "src": "Biome-Sorted Crafting Tabs Override",
+      "zh": "按生物群系分类的制作页签覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Biome-Sorted Crafting Tabs setting.": {
+      "src": "Overrides the player's local Biome-Sorted Crafting Tabs setting.",
+      "zh": "覆盖玩家本地的「按生物群系分类的制作页签」设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Current Day setting.": {
+      "src": "Overrides the player's local Current Day setting.",
+      "zh": "覆盖玩家本地的「显示天数」设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Current Time setting.": {
+      "src": "Overrides the player's local Current Time setting.",
+      "zh": "覆盖玩家本地的「显示时间」设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Weather Forecast setting.": {
+      "src": "Overrides the player's local Weather Forecast setting.",
+      "zh": "覆盖玩家本地的天气预报设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Smart Biome setting.": {
+      "src": "Overrides the player's local Smart Biome setting.",
+      "zh": "覆盖玩家本地的智能群系指示设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ashlands Heat Meter Override": {
+      "src": "Ashlands Heat Meter Override",
+      "zh": "灰烬之地体温计覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Ashlands Heat Meter setting.": {
+      "src": "Overrides the player's local Ashlands Heat Meter setting.",
+      "zh": "覆盖玩家本地的灰烬之地体温计设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enemy Nameplate Mode Override": {
+      "src": "Enemy Nameplate Mode Override",
+      "zh": "敌人名牌模式覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Enemy Nameplate Mode setting.": {
+      "src": "Overrides the player's local Enemy Nameplate Mode setting.",
+      "zh": "覆盖玩家本地的敌人名牌模式设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Taming Progress setting.": {
+      "src": "Overrides the player's local Taming Progress setting.",
+      "zh": "覆盖玩家本地的驯化进度设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Detailed Hover Information Override": {
+      "src": "Detailed Hover Information Override",
+      "zh": "详细悬停覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose whether Detailed Hover Information uses the player's local setting, is forced on, or is forced off.": {
+      "src": "Choose whether Detailed Hover Information uses the player's local setting, is forced on, or is forced off.",
+      "zh": "选择详细悬停信息沿用玩家本地设置、强制开启还是强制关闭。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Container Contents setting.": {
+      "src": "Overrides the player's local Container Contents setting.",
+      "zh": "覆盖玩家本地的箱子内容显示设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Global Chat By Default Override": {
+      "src": "Global Chat By Default Override",
+      "zh": "聊天全服可见覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Global Chat By Default setting.": {
+      "src": "Overrides the player's local Global Chat By Default setting.",
+      "zh": "覆盖玩家本地的「聊天默认全服可见」设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Notification Mode Override": {
+      "src": "Notification Mode Override",
+      "zh": "通知模式覆盖",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Overrides the player's local Notification Mode setting.": {
+      "src": "Overrides the player's local Notification Mode setting.",
+      "zh": "覆盖玩家本地的通知模式设置。",
+      "homes": [
+        "method:MarsarahUI.Managers.ConfigManager/Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "| Station:": {
+      "src": "| Station:",
+      "zh": "| 制作站："
+    },
+    "Power Expired": {
+      "src": "Power Expired",
+      "zh": "英灵之力已失效"
+    },
+    "The Finishing Touch": {
+      "src": "The Finishing Touch",
+      "zh": "临门一脚",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "The Ones That Got Away": {
+      "src": "The Ones That Got Away",
+      "zh": "跑掉的那些",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "Odin's HR Has Been Notified": {
+      "src": "Odin's HR Has Been Notified",
+      "zh": "奥丁的人事部已收到通知",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "Necromancy Is a Hobby": {
+      "src": "Necromancy Is a Hobby",
+      "zh": "亡灵法师的日常",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "Retrieval Specialist": {
+      "src": "Retrieval Specialist",
+      "zh": "遗物回收专家",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "Born in a Barn": {
+      "src": "Born in a Barn",
+      "zh": "你家是谷仓吗",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "Thar She Blows": {
+      "src": "Thar She Blows",
+      "zh": "看，它在喷水",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "Measure Twice, Build Once?": {
+      "src": "Measure Twice, Build Once?",
+      "zh": "三思而后建？",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    "Free Slots:": {
+      "src": "Free Slots:",
+      "zh": "空余栏位："
+    },
+    "Time Left:": {
+      "src": "Time Left:",
+      "zh": "剩余时间："
+    },
+    "Hatching soon": {
+      "src": "Hatching soon",
+      "zh": "即将孵化",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers/EggGrowHoverPatch.GetEggHover"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "Playtime: {0}",
+      "replacement": "游戏时长：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:UICharacterStatistics::FormatPlaytime"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.UpdateStatistics"
+      ]
+    },
+    {
+      "template": "\n{0:N0}\n{1:N0}\n{2:N0}\n{3:N0} days\n{4:N0}\n{5:N0}\n\n\n{6:N0}\n{7:N0}\n{8:N0}\n{9:N0}\n{10:N0}\n{11:N0}\n{12:N0}\n{13}\n\n\n{14:N1} km\n{15:N1} km\n{16:N0}\n{17:N0}",
+      "replacement": "\n{0:N0}\n{1:N0}\n{2:N0}\n{3:N0} 天\n{4:N0}\n{5:N0}\n\n\n{6:N0}\n{7:N0}\n{8:N0}\n{9:N0}\n{10:N0}\n{11:N0}\n{12:N0}\n{13}\n\n\n{14:N1} 公里\n{15:N1} 公里\n{16:N0}\n{17:N0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "call:UICharacterStatistics::FormatTime",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.UpdateStatistics"
+      ]
+    },
+    {
+      "template": "{0:N0} days",
+      "replacement": "{0:N0}天",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.UpdateStatistics"
+      ]
+    },
+    {
+      "template": "{0:N1} km",
+      "replacement": "{0:N1}公里",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.UpdateStatistics"
+      ]
+    },
+    {
+      "template": "{0:N0}h {1:00}m",
+      "replacement": "{0:N0}小时{1:00}分",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.FormatTime"
+      ]
+    },
+    {
+      "template": "Dealt the final blow to {0:N0} bosses.",
+      "replacement": "对 {0:N0} 个 Boss 造成了最后一击。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Lost {0:N0} hooked fish.",
+      "replacement": "跑掉了 {0:N0} 条上钩的鱼。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Hit a raven {0:N0} {1}.",
+      "replacement": "打中渡鸦 {0:N0} {1}。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "call:UICharacterStatistics::Pluralize"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Summoned {0:N0} skeletons.",
+      "replacement": "召唤了 {0:N0} 具骷髅。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Recovered {0:N0} other players' tombstones.",
+      "replacement": "找回了 {0:N0} 座他人的墓石。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Opened {0:N0} more doors than you closed.",
+      "replacement": "开门比你关门多 {0:N0} 次。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Sank {0:N0} {1}.",
+      "replacement": "沉了 {0:N0} {1}。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "call:UICharacterStatistics::Pluralize"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Discovered {0:N0} hidden treasures.",
+      "replacement": "发现了 {0:N0} 处隐藏宝藏。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Sailed {0:N1} km at the helm.",
+      "replacement": "掌舵航行了 {0:N1} 公里。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "Removed {0:N0} pieces after building {1:N0}.",
+      "replacement": "建了 {1:N0} 件后拆除了 {0:N0} 件。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.GetRandomNotableFact"
+      ]
+    },
+    {
+      "template": "{0} {1:N0} {2}.",
+      "replacement": "{0} {1:N0} {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_S",
+        "op:Box",
+        "call:UICharacterStatistics::Pluralize"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.AddDeathFact"
+      ]
+    },
+    {
+      "template": "Reached level 100 in {0}.",
+      "replacement": "已在 {0} 达到 100 级。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_S"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICharacterStatistics.AddSkillFact"
+      ]
+    },
+    {
+      "template": "+{0} Others",
+      "replacement": "+{0} 其他",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIContainerContents.ShowIcons"
+      ]
+    },
+    {
+      "template": "{0}\nContents hidden by ward.",
+      "replacement": "{0}\n内容已被结界隐藏。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Localization::Localize"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers/DetailedHoverContainer_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "Online: {0}",
+      "replacement": "在线：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIOnlinePlayers/OnlinePlayers_HUDUpdatePatch.Postfix"
+      ]
+    },
+    {
+      "template": "Taming: {0}%",
+      "replacement": "驯服：{0}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UITamingProgress.UpdateTamingText"
+      ]
+    },
+    {
+      "template": "Day {0}",
+      "replacement": "第 {0} 天",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UITimeAndDay/TimeAndDay_HUDUpdatePatch.Postfix"
+      ]
+    },
+    {
+      "template": "Applied crafting recipe order for {0} / {1}: {2} recipes.",
+      "replacement": "已为 {0} / {1} 应用制作配方顺序：{2} 个配方。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:UICraftingTabs.ApplyRecipeSorting"
+      ]
+    },
+    {
+      "template": "{0} crafting filter: {1} -> {2} recipes",
+      "replacement": "{0} 制作筛选：{1} -> {2} 个配方",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UICraftingTabs/UpdateRecipeList_Patch.Prefix"
+      ]
+    },
+    {
+      "template": "R {0:0.00}",
+      "replacement": "R {0:0.00}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ]
+    },
+    {
+      "template": "{0}h {1}m {2}s",
+      "replacement": "{0}小时{1}分{2}秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers.FormatTime"
+      ]
+    },
+    {
+      "template": "{0}m {1}s",
+      "replacement": "{0}米 {1}秒",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers.FormatTime"
+      ]
+    },
+    {
+      "template": "Applied information rail transform: position {0}, scale {1}%.",
+      "replacement": "已应用信息栏变换：位置 {0}，缩放 {1}%。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.ApplyInfoRailTransform"
+      ]
+    },
+    {
+      "template": "Applied enemy rail transform: position {0}, scale {1}%.",
+      "replacement": "已应用敌人栏变换：位置 {0}，缩放 {1}%。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.ApplyEnemyRailTransform"
+      ]
+    },
+    {
+      "template": "{0}x {1}",
+      "replacement": "{0}× {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIItemQuality.DrawSymbols"
+      ]
+    },
+    {
+      "template": "Intercepted TopLeft notification '{0}' through {1}. Amount: {2}, Icon: {3}.",
+      "replacement": "已截获左上角通知「{0}」（经由 {1}）。数量：{2}，图标：{3}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UINotifications.HandleTopLeftMessage"
+      ]
+    },
+    {
+      "template": "Merged item notification '{0}'. New amount: {1}.",
+      "replacement": "已合并物品通知「{0}」。新数量：{1}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UINotifications.AddNotification"
+      ]
+    },
+    {
+      "template": "Added {0} notification: '{1}' x{2}.",
+      "replacement": "已添加 {0} 条通知：「{1}」x{2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UINotifications.AddNotification"
+      ]
+    },
+    {
+      "template": "Applied summon counter transform: position {0}, scale {1}%.",
+      "replacement": "已应用召唤计数器变换：位置 {0}，缩放 {1}%。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UISummonDisplay.ApplySummonCounterTransform"
+      ]
+    },
+    {
+      "template": "{0} Power Expired",
+      "replacement": "{0} 之力已失效",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIBossPowerExpiration/StatusEffectStopPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} \nWind: {1}\n{2}",
+      "replacement": "{0} \n风：{1}\n{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers.GetSmelterHover"
+      ]
+    },
+    {
+      "template": "{0}\nTime Left: {1}",
+      "replacement": "{0}\n剩余时间：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIDetailedHovers/CookingStation_AddFoodSwitchHoverPatch/<>c__DisplayClass0_0.<Postfix>b__1"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_race_human_name": {
+      "src": "Human",
+      "zh": "人类",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector.ShouldIgnoreCharacter"
+      ]
+    },
+    "vnpc_n_m0": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIEnemyDetector..cctor"
+      ]
+    },
+    "sls_cfg_dist_bosses": {
+      "src": "Boss",
+      "zh": "首领",
+      "homes": [
+        "method:MarsarahUI.Patches.UI.UIInfoRail.UpdateEnemyElements"
+      ]
+    }
+  },
+  "officialKeys": [
+    "BlackForest",
+    "Black forest",
+    "Ashlands",
+    "Meadows",
+    "Swamp",
+    "Mountain",
+    "Plains",
+    "Mistlands",
+    "OCEAN",
+    "DEEP NORTH",
+    "BLACK FOREST"
+  ]
+}

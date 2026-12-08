@@ -1,0 +1,561 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondDualMastery",
+    "targetName": "BalrondDualMastery",
+    "targetVersion": "0.3.14",
+    "displayName": "Balrond DualMastery - 双持精通",
+    "md5": "fc996d94f790006c02fe8760adbf34b3",
+    "size": 316416
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Equipment": "2 - 装备",
+      "3 - Combat": "3 - 战斗",
+      "4 - Skill": "4 - 技能",
+      "5 - Animation": "5 - 动画"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "When enabled on a server, synchronized gameplay settings are controlled by the server.",
+          "zh": "服务器上启用时，同步的游戏设置由服务器控制。"
+        }
+      },
+      "1 - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable paired one-handed weapon behavior.",
+          "zh": "启用成对手持单手武器行为。"
+        }
+      },
+      "2 - Equipment::Allow Mixed Weapon Skills": {
+        "name": "允许混合武器技能",
+        "desc": {
+          "src": "Allow the two equipped weapons to use different weapon skill categories.",
+          "zh": "允许两把装备的武器使用不同的武器技能类别。"
+        }
+      },
+      "2 - Equipment::Separate Back Weapons": {
+        "name": "分离背部武器",
+        "desc": {
+          "src": "Offset the second holstered weapon so paired weapons do not overlap. Client-side visual setting.",
+          "zh": "偏差第二把收纳的武器，使成对手武器不重叠。客户端视觉设置。"
+        }
+      },
+      "2 - Equipment::Replace Offhand Modifier": {
+        "name": "替换副手修饰键",
+        "desc": {
+          "src": "Local modifier for replacing only the left-hand item. Without the modifier, selecting a supported one-handed weapon immediately makes it the main hand and moves the previous main weapon to the off-hand. Selecting an incompatible/2H/tool item follows normal vanilla equip behavior.",
+          "zh": "仅替换左手物品的修饰键。不按修饰键时，选中支持的单手武器会立即成为主手武器，原主手武器移到副手。选中不兼容/双手/工具类物品时按原版装备行为处理。"
+        }
+      },
+      "3 - Combat::Offhand Damage At Skill 0": {
+        "name": "副手伤害（技能 0）",
+        "desc": {
+          "src": "Off-hand damage multiplier at 0 Dual Mastery.",
+          "zh": "双持精通 0 级时的副手伤害倍率。"
+        }
+      },
+      "3 - Combat::Offhand Damage At Skill 100": {
+        "name": "副手伤害（技能 100）",
+        "desc": {
+          "src": "Off-hand damage multiplier at 100 Dual Mastery.",
+          "zh": "双持精通 100 级时的副手伤害倍率。"
+        }
+      },
+      "3 - Combat::Dual Wield Damage Scale": {
+        "name": "双持伤害倍率",
+        "desc": {
+          "src": "Global balance scale applied to the off-hand strike after mastery and secondary multipliers. 1.0 restores legacy 0.2.7 damage.",
+          "zh": "精通与次级倍率之后作用于副手攻击的全局平衡倍率。1.0 恢复旧版 0.2.7 的伤害。"
+        }
+      },
+      "3 - Combat::Secondary Damage Multiplier": {
+        "name": "次级伤害倍率",
+        "desc": {
+          "src": "Additional multiplier applied to the off-hand strike during a secondary attack.",
+          "zh": "次级攻击时作用于副手攻击的额外倍率。"
+        }
+      },
+      "3 - Combat::Offhand Force At Skill 0": {
+        "name": "副手冲击力（技能 0）",
+        "desc": {
+          "src": "Off-hand force/stagger multiplier at 0 Dual Mastery.",
+          "zh": "双持精通 0 级时的副手冲击力/踉跄倍率。"
+        }
+      },
+      "3 - Combat::Offhand Force At Skill 100": {
+        "name": "副手冲击力（技能 100）",
+        "desc": {
+          "src": "Off-hand force/stagger multiplier at 100 Dual Mastery.",
+          "zh": "双持精通 100 级时的副手冲击力/踉跄倍率。"
+        }
+      },
+      "3 - Combat::Primary Extra Resource Ratio": {
+        "name": "主手额外资源比例",
+        "desc": {
+          "src": "Fraction of the off-hand attack resource cost added to a primary paired attack.",
+          "zh": "加到主手成对攻击的副手攻击资源消耗比例。"
+        }
+      },
+      "3 - Combat::Secondary Extra Resource Ratio": {
+        "name": "副手额外资源比例",
+        "desc": {
+          "src": "Fraction of the off-hand attack resource cost added to a secondary paired attack.",
+          "zh": "加到副手成对攻击的副手攻击资源消耗比例。"
+        }
+      },
+      "3 - Combat::Resource Discount At Skill 100": {
+        "name": "资源折扣（技能 100）",
+        "desc": {
+          "src": "Maximum reduction of the off-hand resource surcharge at 100 Dual Mastery.",
+          "zh": "双持精通 100 级时副手资源附加费的最大减免。"
+        }
+      },
+      "4 - Skill::Mastery Progression Enabled": {
+        "name": "精通进度启用",
+        "desc": {
+          "src": "Grant Dual Mastery XP after successful paired attacks. If SkillsReworked is installed it owns the live progression/death/load rules; otherwise Dual Mastery uses its native persistent backend. A local mirror is maintained in both modes for fallback/migration.",
+          "zh": "成功打出成对攻击后授予双精通经验。若已安装 SkillsReworked，则由其接管实时成长/死亡/载入规则；否则双精通使用自身持久化后端。两种模式下都会维护本地镜像以供回退/迁移。"
+        }
+      },
+      "4 - Skill::Primary Attack XP": {
+        "name": "主攻经验",
+        "desc": {
+          "src": "RaiseSkill factor granted to the persistent Dual Mastery skill after a successful primary paired attack.",
+          "zh": "主手配对攻击命中后，为常驻的「双持精通」技能提供的提升倍率。"
+        }
+      },
+      "4 - Skill::Secondary Attack XP": {
+        "name": "副攻经验",
+        "desc": {
+          "src": "RaiseSkill factor granted to the persistent Dual Mastery skill after a successful secondary paired attack.",
+          "zh": "副手配对攻击命中后，为常驻的「双持精通」技能提供的提升倍率。"
+        }
+      },
+      "4 - Skill::Mastery XP Multiplier": {
+        "name": "精通经验倍率",
+        "desc": {
+          "src": "Global multiplier applied to the Dual Mastery RaiseSkill factor.",
+          "zh": "作用于双持精通经验获取的全局倍率。"
+        }
+      },
+      "5 - Animation::Primary Animation Speed": {
+        "name": "主手动画速度",
+        "desc": {
+          "src": "Playback multiplier for primary paired attacks. Primary clips ignore their legacy authored Speed=0.7 marker, so 2.0 means an actual 2x gameplay cadence. Mounted OdinHorse combat keeps OdinHorse's own cadence.",
+          "zh": "主手成对武器攻击动画的播放速度倍率。"
+        }
+      },
+      "5 - Animation::Secondary Animation Speed": {
+        "name": "副手动画速度",
+        "desc": {
+          "src": "Additional playback multiplier for secondary paired attacks. The authored SPEED AnimationEvent inside the active Dual Mastery clip is applied first; this setting is a server-controlled tuning multiplier on top of it. Mounted OdinHorse combat keeps OdinHorse's own cadence.",
+          "zh": "副手成对武器攻击动画的播放速度倍率。"
+        }
+      },
+      "5 - Animation::Extra Primary Swing Audio": {
+        "name": "额外主手挥击音效",
+        "desc": {
+          "src": "Play the extra non-damaging swing sounds authored for the paired primary animations. This is client-side only. Disable it as a diagnostic/fallback if a third-party weapon uses unusually heavy custom start-effect audio prefabs.",
+          "zh": "播放为配套主攻动画额外制作的无伤害挥击音效。仅客户端生效。如果第三方武器使用了过于繁重的自定义起手音效预制件，可禁用此项作为诊断/回退手段。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Separate Back Weapons": {
+      "src": "Separate Back Weapons",
+      "zh": "分离背部武器",
+      "seg": "names"
+    },
+    "Mastery Progression Enabled": {
+      "src": "Mastery Progression Enabled",
+      "zh": "精通进度启用",
+      "seg": "names"
+    },
+    "Primary Attack XP": {
+      "src": "Primary Attack XP",
+      "zh": "主攻经验",
+      "seg": "names"
+    },
+    "Secondary Attack XP": {
+      "src": "Secondary Attack XP",
+      "zh": "副攻经验",
+      "seg": "names"
+    },
+    "Primary Animation Speed": {
+      "src": "Primary Animation Speed",
+      "zh": "主手动画速度",
+      "seg": "names"
+    },
+    "Secondary Animation Speed": {
+      "src": "Secondary Animation Speed",
+      "zh": "副手动画速度",
+      "seg": "names"
+    },
+    "Better Archery": {
+      "src": "Better Archery",
+      "zh": "更好的射箭",
+      "seg": "names"
+    },
+    "Odin Horse": {
+      "src": "Odin Horse",
+      "zh": "奥丁战马",
+      "seg": "names"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Dual Mastery skill ID 874298 is occupied by another mod; command ignored.": {
+      "src": "Dual Mastery skill ID 874298 is occupied by another mod; command ignored.",
+      "zh": "双持精通技能 ID 874298 已被其他模组占用；命令已忽略。",
+      "seg": "tips"
+    },
+    "Dual Mastery skill ID 874298 is occupied by another mod; reset ignored.": {
+      "src": "Dual Mastery skill ID 874298 is occupied by another mod; reset ignored.",
+      "zh": "双持精通技能 ID 874298 已被其他模组占用；重置已忽略。",
+      "seg": "tips"
+    },
+    "Shield": {
+      "src": "Shield",
+      "zh": "盾牌",
+      "seg": "tips"
+    },
+    "Torch": {
+      "src": "Torch",
+      "zh": "火把",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "seg": "tips"
+    },
+    "When enabled on a server, synchronized gameplay settings are controlled by the server.": {
+      "src": "When enabled on a server, synchronized gameplay settings are controlled by the server.",
+      "zh": "服务器上启用时，同步的游戏设置由服务器控制。",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Enable paired one-handed weapon behavior.": {
+      "src": "Enable paired one-handed weapon behavior.",
+      "zh": "启用成对手持单手武器行为。",
+      "seg": "tips"
+    },
+    "2 - Equipment": {
+      "src": "2 - Equipment",
+      "zh": "2 - 装备",
+      "seg": "tips"
+    },
+    "Allow Mixed Weapon Skills": {
+      "src": "Allow Mixed Weapon Skills",
+      "zh": "允许混合武器技能",
+      "seg": "tips"
+    },
+    "Allow the two equipped weapons to use different weapon skill categories.": {
+      "src": "Allow the two equipped weapons to use different weapon skill categories.",
+      "zh": "允许两把装备的武器使用不同的武器技能类别。",
+      "seg": "tips"
+    },
+    "Offset the second holstered weapon so paired weapons do not overlap. Client-side visual setting.": {
+      "src": "Offset the second holstered weapon so paired weapons do not overlap. Client-side visual setting.",
+      "zh": "偏差第二把收纳的武器，使成对手武器不重叠。客户端视觉设置。",
+      "seg": "tips"
+    },
+    "Replace Offhand Modifier": {
+      "src": "Replace Offhand Modifier",
+      "zh": "替换副手修饰键",
+      "seg": "tips"
+    },
+    "Local modifier for replacing only the left-hand item. Without the modifier, selecting a supported one-handed weapon immediately makes it the main hand and moves the previous main weapon to the off-hand. Selecting an incompatible/2H/tool item follows normal vanilla equip behavior.": {
+      "src": "Local modifier for replacing only the left-hand item. Without the modifier, selecting a supported one-handed weapon immediately makes it the main hand and moves the previous main weapon to the off-hand. Selecting an incompatible/2H/tool item follows normal vanilla equip behavior.",
+      "zh": "仅替换左手物品的修饰键。不按修饰键时，选中支持的单手武器会立即成为主手武器，原主手武器移到副手。选中不兼容/双手/工具类物品时按原版装备行为处理。",
+      "seg": "tips"
+    },
+    "3 - Combat": {
+      "src": "3 - Combat",
+      "zh": "3 - 战斗",
+      "seg": "tips"
+    },
+    "Offhand Damage At Skill 0": {
+      "src": "Offhand Damage At Skill 0",
+      "zh": "副手伤害（技能 0）",
+      "seg": "tips"
+    },
+    "Off-hand damage multiplier at 0 Dual Mastery.": {
+      "src": "Off-hand damage multiplier at 0 Dual Mastery.",
+      "zh": "双持精通 0 级时的副手伤害倍率。",
+      "seg": "tips"
+    },
+    "Offhand Damage At Skill 100": {
+      "src": "Offhand Damage At Skill 100",
+      "zh": "副手伤害（技能 100）",
+      "seg": "tips"
+    },
+    "Off-hand damage multiplier at 100 Dual Mastery.": {
+      "src": "Off-hand damage multiplier at 100 Dual Mastery.",
+      "zh": "双持精通 100 级时的副手伤害倍率。",
+      "seg": "tips"
+    },
+    "Dual Wield Damage Scale": {
+      "src": "Dual Wield Damage Scale",
+      "zh": "双持伤害倍率",
+      "seg": "tips"
+    },
+    "Global balance scale applied to the off-hand strike after mastery and secondary multipliers. 1.0 restores legacy 0.2.7 damage.": {
+      "src": "Global balance scale applied to the off-hand strike after mastery and secondary multipliers. 1.0 restores legacy 0.2.7 damage.",
+      "zh": "精通与次级倍率之后作用于副手攻击的全局平衡倍率。1.0 恢复旧版 0.2.7 的伤害。",
+      "seg": "tips"
+    },
+    "Secondary Damage Multiplier": {
+      "src": "Secondary Damage Multiplier",
+      "zh": "次级伤害倍率",
+      "seg": "tips"
+    },
+    "Additional multiplier applied to the off-hand strike during a secondary attack.": {
+      "src": "Additional multiplier applied to the off-hand strike during a secondary attack.",
+      "zh": "次级攻击时作用于副手攻击的额外倍率。",
+      "seg": "tips"
+    },
+    "Offhand Force At Skill 0": {
+      "src": "Offhand Force At Skill 0",
+      "zh": "副手冲击力（技能 0）",
+      "seg": "tips"
+    },
+    "Off-hand force/stagger multiplier at 0 Dual Mastery.": {
+      "src": "Off-hand force/stagger multiplier at 0 Dual Mastery.",
+      "zh": "双持精通 0 级时的副手冲击力/踉跄倍率。",
+      "seg": "tips"
+    },
+    "Offhand Force At Skill 100": {
+      "src": "Offhand Force At Skill 100",
+      "zh": "副手冲击力（技能 100）",
+      "seg": "tips"
+    },
+    "Off-hand force/stagger multiplier at 100 Dual Mastery.": {
+      "src": "Off-hand force/stagger multiplier at 100 Dual Mastery.",
+      "zh": "双持精通 100 级时的副手冲击力/踉跄倍率。",
+      "seg": "tips"
+    },
+    "Primary Extra Resource Ratio": {
+      "src": "Primary Extra Resource Ratio",
+      "zh": "主手额外资源比例",
+      "seg": "tips"
+    },
+    "Fraction of the off-hand attack resource cost added to a primary paired attack.": {
+      "src": "Fraction of the off-hand attack resource cost added to a primary paired attack.",
+      "zh": "加到主手成对攻击的副手攻击资源消耗比例。",
+      "seg": "tips"
+    },
+    "Secondary Extra Resource Ratio": {
+      "src": "Secondary Extra Resource Ratio",
+      "zh": "副手额外资源比例",
+      "seg": "tips"
+    },
+    "Fraction of the off-hand attack resource cost added to a secondary paired attack.": {
+      "src": "Fraction of the off-hand attack resource cost added to a secondary paired attack.",
+      "zh": "加到副手成对攻击的副手攻击资源消耗比例。",
+      "seg": "tips"
+    },
+    "Resource Discount At Skill 100": {
+      "src": "Resource Discount At Skill 100",
+      "zh": "资源折扣（技能 100）",
+      "seg": "tips"
+    },
+    "Maximum reduction of the off-hand resource surcharge at 100 Dual Mastery.": {
+      "src": "Maximum reduction of the off-hand resource surcharge at 100 Dual Mastery.",
+      "zh": "双持精通 100 级时副手资源附加费的最大减免。",
+      "seg": "tips"
+    },
+    "4 - Skill": {
+      "src": "4 - Skill",
+      "zh": "4 - 技能",
+      "seg": "tips"
+    },
+    "Grant Dual Mastery XP after successful paired attacks. If SkillsReworked is installed it owns the live progression/death/load rules; otherwise Dual Mastery uses its native persistent backend. A local mirror is maintained in both modes for fallback/migration.": {
+      "src": "Grant Dual Mastery XP after successful paired attacks. If SkillsReworked is installed it owns the live progression/death/load rules; otherwise Dual Mastery uses its native persistent backend. A local mirror is maintained in both modes for fallback/migration.",
+      "zh": "成功完成配对攻击后授予双持精通经验。若安装了 SkillsReworked，则由其负责实时的成长/死亡/加载规则；否则双持精通使用自带的持久化后端。两种模式下都会维护本地镜像，以备回退/迁移之用。",
+      "seg": "tips"
+    },
+    "RaiseSkill factor granted to the persistent Dual Mastery skill after a successful primary paired attack.": {
+      "src": "RaiseSkill factor granted to the persistent Dual Mastery skill after a successful primary paired attack.",
+      "zh": "主手配对攻击命中后，为常驻的「双持精通」技能提供的提升倍数。",
+      "seg": "tips"
+    },
+    "RaiseSkill factor granted to the persistent Dual Mastery skill after a successful secondary paired attack.": {
+      "src": "RaiseSkill factor granted to the persistent Dual Mastery skill after a successful secondary paired attack.",
+      "zh": "副手配对攻击命中后，为常驻的「双持精通」技能提供的提升倍数。",
+      "seg": "tips"
+    },
+    "Mastery XP Multiplier": {
+      "src": "Mastery XP Multiplier",
+      "zh": "精通经验倍率",
+      "seg": "tips"
+    },
+    "Global multiplier applied to the Dual Mastery RaiseSkill factor.": {
+      "src": "Global multiplier applied to the Dual Mastery RaiseSkill factor.",
+      "zh": "作用于双持精通 RaiseSkill 倍率的全局倍率。",
+      "seg": "tips"
+    },
+    "5 - Animation": {
+      "src": "5 - Animation",
+      "zh": "5 - 动画",
+      "seg": "tips"
+    },
+    "Playback multiplier for primary paired attacks. Primary clips ignore their legacy authored Speed=0.7 marker, so 2.0 means an actual 2x gameplay cadence. Mounted OdinHorse combat keeps OdinHorse's own cadence.": {
+      "src": "Playback multiplier for primary paired attacks. Primary clips ignore their legacy authored Speed=0.7 marker, so 2.0 means an actual 2x gameplay cadence. Mounted OdinHorse combat keeps OdinHorse's own cadence.",
+      "zh": "主手成对武器攻击动画的播放速度倍率。",
+      "seg": "tips"
+    },
+    "Additional playback multiplier for secondary paired attacks. The authored SPEED AnimationEvent inside the active Dual Mastery clip is applied first; this setting is a server-controlled tuning multiplier on top of it. Mounted OdinHorse combat keeps OdinHorse's own cadence.": {
+      "src": "Additional playback multiplier for secondary paired attacks. The authored SPEED AnimationEvent inside the active Dual Mastery clip is applied first; this setting is a server-controlled tuning multiplier on top of it. Mounted OdinHorse combat keeps OdinHorse's own cadence.",
+      "zh": "副手成对攻击的额外播放倍率。先应用双持精通动画剪辑内置的 SPEED 动画事件，此设置为服务器控制的调优倍率。骑乘 Odin Horse 作战时保持其自身节奏。",
+      "seg": "tips"
+    },
+    "Extra Primary Swing Audio": {
+      "src": "Extra Primary Swing Audio",
+      "zh": "额外主手挥击音效",
+      "seg": "tips"
+    },
+    "Play the extra non-damaging swing sounds authored for the paired primary animations. This is client-side only. Disable it as a diagnostic/fallback if a third-party weapon uses unusually heavy custom start-effect audio prefabs.": {
+      "src": "Play the extra non-damaging swing sounds authored for the paired primary animations. This is client-side only. Disable it as a diagnostic/fallback if a third-party weapon uses unusually heavy custom start-effect audio prefabs.",
+      "zh": "播放为配对主攻击动画制作的额外无伤害挥击音效。此功能仅在客户端生效。若第三方武器使用了异常庞大的自定义起手特效音频 prefab，可禁用此选项作为诊断/回退手段。",
+      "seg": "tips"
+    },
+    "Skills Reworked": {
+      "src": "Skills Reworked",
+      "zh": "技能重制",
+      "seg": "tips"
+    },
+    "block idle": {
+      "src": "block idle",
+      "zh": "格挡待机",
+      "seg": "tips"
+    },
+    "combo 3": {
+      "src": "combo 3",
+      "zh": "连击 3",
+      "seg": "tips"
+    },
+    "combo 2": {
+      "src": "combo 2",
+      "zh": "连击 2",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Dual Mastery raised by": {
+      "src": "Dual Mastery raised by",
+      "zh": "双持精通提升了"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "未初始化的 JsonData",
+      "from": "legacy"
+    },
+    "Inventory.AddItem sentinel guard": {
+      "src": "Inventory.AddItem sentinel guard",
+      "zh": "Inventory.AddItem 哨兵守卫",
+      "from": "legacy"
+    },
+    "fight idle": {
+      "src": "fight idle",
+      "zh": "战斗待机",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    },
+    "driver-agnostic bow intent": {
+      "src": "driver-agnostic bow intent",
+      "zh": "与驱动无关的弓箭意图",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_armpaint_slot_shield": {
+      "src": "Shield",
+      "zh": "盾牌"
+    },
+    "sls_cfg_button_save": {
+      "src": "Save",
+      "zh": "保存"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Dual Mastery raised by {0}",
+      "replacement": "双持精通提升 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balrond.DualMastery.Progression.MasterySkillPatches.RaiseCustomSkill"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

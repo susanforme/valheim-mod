@@ -1,0 +1,775 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "rollstuhltreter.valheim.autopoimarker",
+    "targetName": "AutoPOIMarker",
+    "targetVersion": "2.0.1",
+    "displayName": "Auto POI Marker - 自动地图标记",
+    "md5": "58c7b8ccb8149392773245bf54e42795",
+    "size": 38400
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Black Forest": "黑暗林山",
+      "Swamp": "泥泞沼泽",
+      "Mountains": "高山",
+      "Plains": "北境平原",
+      "Mistlands": "迷雾之地",
+      "Ashlands": "灰烬之地",
+      "Deep North": "北方深境",
+      "Traders and Bosses": "商人与Boss",
+      "Additional POIs": "额外兴趣点",
+      "Display": "显示",
+      "Portals": "传送门",
+      "Debug": "调试"
+    },
+    "config": {
+      "General::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable nearby dungeon and point-of-interest discovery.",
+          "zh": "启用附近的地下城与兴趣点探测。"
+        }
+      },
+      "General::DetectionRadius": {
+        "name": "探测半径",
+        "desc": {
+          "src": "World-space radius in meters used to discover a location.",
+          "zh": "用于发现位置的世界空间半径（单位：米）。"
+        }
+      },
+      "Black Forest::MarkBurialChambers": {
+        "name": "标记诡秘墓穴",
+        "desc": {
+          "src": "Mark Burial Chambers.",
+          "zh": "标记诡秘墓穴。"
+        }
+      },
+      "Black Forest::MarkTrollCaves": {
+        "name": "标记巨魔洞穴",
+        "desc": {
+          "src": "Mark Troll Caves.",
+          "zh": "标记巨魔洞穴。"
+        }
+      },
+      "Black Forest::MarkCopperDeposits": {
+        "name": "标记铜矿源",
+        "desc": {
+          "src": "Mark nearby Copper Deposits.",
+          "zh": "标记附近的铜矿源。"
+        }
+      },
+      "Swamp::MarkSunkenCrypts": {
+        "name": "标记地下圣堂",
+        "desc": {
+          "src": "Mark Sunken Crypts.",
+          "zh": "标记地下圣堂。"
+        }
+      },
+      "Swamp::MarkFireGeysers": {
+        "name": "标记火焰间歇泉",
+        "desc": {
+          "src": "Mark Fire Geysers and Surtling spawns.",
+          "zh": "标记火焰间歇泉与焰灵生成点。"
+        }
+      },
+      "Mountains::MarkFrostCaves": {
+        "name": "标记冰霜洞穴",
+        "desc": {
+          "src": "Mark Frost Caves.",
+          "zh": "标记冰霜洞穴。"
+        }
+      },
+      "Mountains::MarkSilverVeins": {
+        "name": "标记银矿脉",
+        "desc": {
+          "src": "Mark nearby Silver Veins.",
+          "zh": "标记附近的银矿脉。"
+        }
+      },
+      "Mountains::MarkDragonNests": {
+        "name": "标记霜龙巢穴",
+        "desc": {
+          "src": "Mark Dragon Nests.",
+          "zh": "标记霜龙巢穴。"
+        }
+      },
+      "Plains::MarkFulingVillages": {
+        "name": "标记丑地精村落",
+        "desc": {
+          "src": "Mark Fuling Villages.",
+          "zh": "标记丑地精村落。"
+        }
+      },
+      "Plains::MarkTarPits": {
+        "name": "标记沥青坑",
+        "desc": {
+          "src": "Mark Tar Pits.",
+          "zh": "标记沥青坑。"
+        }
+      },
+      "Plains::MarkFulingOutpostsAndTowers": {
+        "name": "标记丑地精前哨与石塔",
+        "desc": {
+          "src": "Mark Fuling Outposts and Stone Towers.",
+          "zh": "标记丑地精前哨与石塔。"
+        }
+      },
+      "Mistlands::MarkYggdrasilRoots": {
+        "name": "标记世界之树根",
+        "desc": {
+          "src": "Mark nearby Yggdrasil Roots.",
+          "zh": "标记附近的古老之根。"
+        }
+      },
+      "Mistlands::MarkInfestedMines": {
+        "name": "标记腐疫矿区",
+        "desc": {
+          "src": "Mark Infested Mines.",
+          "zh": "标记腐疫矿区。"
+        }
+      },
+      "Mistlands::MarkDvergrOutposts": {
+        "name": "标记矮人前哨",
+        "desc": {
+          "src": "Mark Dvergr Outposts and Towers.",
+          "zh": "标记矮人前哨与高塔。"
+        }
+      },
+      "Mistlands::MarkExcavationSites": {
+        "name": "标记挖掘点",
+        "desc": {
+          "src": "Mark Excavation Sites.",
+          "zh": "标记挖掘点。"
+        }
+      },
+      "Mistlands::MarkHarbours": {
+        "name": "标记港口",
+        "desc": {
+          "src": "Mark Dvergr Harbours.",
+          "zh": "标记矮人港口。"
+        }
+      },
+      "Mistlands::MarkGiantRemains": {
+        "name": "标记巨人遗骸",
+        "desc": {
+          "src": "Mark Giant Remains containing Soft Tissue.",
+          "zh": "标记含有软组织的巨人遗骸。"
+        }
+      },
+      "Ashlands::MarkCharredFortresses": {
+        "name": "标记灰烬城堡",
+        "desc": {
+          "src": "Mark Charred Fortresses.",
+          "zh": "标记灰烬城堡。"
+        }
+      },
+      "Ashlands::MarkPutridHoles": {
+        "name": "标记腐朽之穴",
+        "desc": {
+          "src": "Mark Putrid Holes.",
+          "zh": "标记腐朽之穴。"
+        }
+      },
+      "Ashlands::MarkFlametalOreVeins": {
+        "name": "标记焰金属矿脉",
+        "desc": {
+          "src": "Mark nearby Flametal Ore Veins.",
+          "zh": "标记附近的焰金属矿脉。"
+        }
+      },
+      "Deep North::MarkAbandonedVillages": {
+        "name": "标记废弃村落",
+        "desc": {
+          "src": "Mark Abandoned Villages.",
+          "zh": "标记废弃村落。"
+        }
+      },
+      "Deep North::MarkWindingTunnels": {
+        "name": "标记蜿蜒隧道",
+        "desc": {
+          "src": "Mark Winding Tunnels.",
+          "zh": "标记蜿蜒隧道。"
+        }
+      },
+      "Deep North::MarkMorkhallaGates": {
+        "name": "标记魔阁哈拉之门",
+        "desc": {
+          "src": "Mark Gates of Morkhalla.",
+          "zh": "标记魔阁哈拉之门。"
+        }
+      },
+      "Deep North::MarkJotunInvasions": {
+        "name": "标记霜巨人入侵",
+        "desc": {
+          "src": "Mark Jotun Invasions when available.",
+          "zh": "若可用，标记霜巨人入侵。"
+        }
+      },
+      "Traders and Bosses::MarkTraders": {
+        "name": "标记商人营地",
+        "desc": {
+          "src": "Mark trader camps in any biome.",
+          "zh": "标记任意生物群系中的商人营地。"
+        }
+      },
+      "Traders and Bosses::MarkBosses": {
+        "name": "标记Boss祭坛",
+        "desc": {
+          "src": "Mark boss altars and entrances in any biome.",
+          "zh": "标记任意生物群系中的首领祭坛与入口。"
+        }
+      },
+      "Additional POIs::AdditionalPoiNames": {
+        "name": "额外兴趣点名称",
+        "desc": {
+          "src": "Additional POI name fragments to mark, separated by commas.",
+          "zh": "要标记的额外兴趣点名称片段，用逗号分隔。"
+        }
+      },
+      "Display::ShowNotification": {
+        "name": "显示通知",
+        "desc": {
+          "src": "Show a large centered notification when a configured location is discovered.",
+          "zh": "当发现已配置的位置时，显示居中的大幅通知。"
+        }
+      },
+      "Display::MarkOnMap": {
+        "name": "在地图上标记",
+        "desc": {
+          "src": "Add the discovered location to the map.",
+          "zh": "将已发现的地点添加到地图。"
+        }
+      },
+      "Portals::MarkPortals": {
+        "name": "标记传送门",
+        "desc": {
+          "src": "Mark nearby named portals with Valheim's portal icon. Existing portal pins are left unchanged.",
+          "zh": "用《英灵神殿》的传送门图标标记附近已命名的传送门。已有的传送门标记保持不变。"
+        }
+      },
+      "Display::MarkerOverrides": {
+        "name": "标记覆盖",
+        "desc": {
+          "src": "Optional prefab-name overrides, separated by commas. 1 = dot, 2 = hammer, 3 = campfire. Example: rock4_copper \"1\", SunkenCrypt4 \"2\"",
+          "zh": "可选的预制体名称覆盖项，以逗号分隔。1 = 圆点，2 = 锤子，3 = 营火。示例：rock4_copper \"1\", SunkenCrypt4 \"2\""
+        }
+      },
+      "Debug::EnableDebugLogging": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Write detailed local POI discovery diagnostics to BepInEx/LogOutput.log. Disable this after testing.",
+          "zh": "将本地兴趣点发现的详细诊断写入 BepInEx/LogOutput.log。测试完成后请关闭。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Black Forest": {
+      "src": "Black Forest",
+      "zh": "黑暗林山",
+      "seg": "native"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽",
+      "seg": "native"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "seg": "native"
+    },
+    "Ashlands": {
+      "src": "Ashlands",
+      "zh": "灰烬之地",
+      "seg": "native"
+    },
+    "Deep North": {
+      "src": "Deep North",
+      "zh": "北方深境",
+      "seg": "native"
+    },
+    "Ancient Root": {
+      "src": "Ancient Root",
+      "zh": "古老之根",
+      "seg": "names"
+    },
+    "Silver Vein": {
+      "src": "Silver Vein",
+      "zh": "银矿脉",
+      "seg": "names"
+    },
+    "Guard Tower": {
+      "src": "Guard Tower",
+      "zh": "守卫塔",
+      "seg": "names"
+    },
+    "Giant Remains": {
+      "src": "Giant Remains",
+      "zh": "巨人遗骸",
+      "seg": "names"
+    },
+    "Bog Witch": {
+      "src": "Bog Witch",
+      "zh": "沼泽女巫",
+      "seg": "names"
+    },
+    "Infested Mine": {
+      "src": "Infested Mine",
+      "zh": "腐疫矿区",
+      "seg": "names"
+    },
+    "Putrid Hole": {
+      "src": "Putrid Hole",
+      "zh": "腐朽之穴",
+      "seg": "names"
+    },
+    "Infested Tree": {
+      "src": "Infested Tree",
+      "zh": "虫巢之树",
+      "seg": "names"
+    },
+    "found!": {
+      "src": "found!",
+      "zh": "找到了！",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Ancient Root found!": {
+      "src": "Ancient Root found!",
+      "zh": "发现古老之根！",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Auto POI Marker": {
+      "src": "Auto POI Marker",
+      "zh": "自动兴趣点标记",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Enable": {
+      "src": "Enable",
+      "zh": "启用",
+      "seg": "tips"
+    },
+    "Enable nearby dungeon and point-of-interest discovery.": {
+      "src": "Enable nearby dungeon and point-of-interest discovery.",
+      "zh": "启用附近的地下城与兴趣点探测。",
+      "seg": "tips"
+    },
+    "World-space radius in meters used to discover a location.": {
+      "src": "World-space radius in meters used to discover a location.",
+      "zh": "用于发现位置的世界空间半径（单位：米）。",
+      "seg": "tips"
+    },
+    "Display": {
+      "src": "Display",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Show a large centered notification when a configured location is discovered.": {
+      "src": "Show a large centered notification when a configured location is discovered.",
+      "zh": "当发现已配置的位置时，显示居中的大幅通知。",
+      "seg": "tips"
+    },
+    "Add the discovered location to the map.": {
+      "src": "Add the discovered location to the map.",
+      "zh": "将已发现的地点添加到地图。",
+      "seg": "tips"
+    },
+    "Portals": {
+      "src": "Portals",
+      "zh": "传送门",
+      "seg": "tips"
+    },
+    "Mark nearby named portals with Valheim's portal icon. Existing portal pins are left unchanged.": {
+      "src": "Mark nearby named portals with Valheim's portal icon. Existing portal pins are left unchanged.",
+      "zh": "用《英灵神殿》的传送门图标标记附近已命名的传送门。已有的传送门标记保持不变。",
+      "seg": "tips"
+    },
+    "Optional prefab-name overrides, separated by commas. 1 = dot, 2 = hammer, 3 = campfire. Example: rock4_copper \"1\", SunkenCrypt4 \"2\"": {
+      "src": "Optional prefab-name overrides, separated by commas. 1 = dot, 2 = hammer, 3 = campfire. Example: rock4_copper \"1\", SunkenCrypt4 \"2\"",
+      "zh": "可选的预制体名称覆盖项，以逗号分隔。1 = 圆点，2 = 锤子，3 = 营火。示例：rock4_copper \"1\", SunkenCrypt4 \"2\"",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Write detailed local POI discovery diagnostics to BepInEx/LogOutput.log. Disable this after testing.": {
+      "src": "Write detailed local POI discovery diagnostics to BepInEx/LogOutput.log. Disable this after testing.",
+      "zh": "将本地兴趣点发现的详细诊断写入 BepInEx/LogOutput.log。测试完成后请关闭。",
+      "seg": "tips"
+    },
+    "Plugin initialized. Waiting for a world and player.": {
+      "src": "Plugin initialized. Waiting for a world and player.",
+      "zh": "插件已初始化，等待进入世界与角色。",
+      "seg": "tips"
+    },
+    "Mark Burial Chambers.": {
+      "src": "Mark Burial Chambers.",
+      "zh": "标记诡秘墓穴。",
+      "seg": "tips"
+    },
+    "Mark Troll Caves.": {
+      "src": "Mark Troll Caves.",
+      "zh": "标记巨魔洞穴。",
+      "seg": "tips"
+    },
+    "Mark nearby Copper Deposits.": {
+      "src": "Mark nearby Copper Deposits.",
+      "zh": "标记附近的铜矿源。",
+      "seg": "tips"
+    },
+    "Mark Sunken Crypts.": {
+      "src": "Mark Sunken Crypts.",
+      "zh": "标记地下圣堂。",
+      "seg": "tips"
+    },
+    "Mark Fire Geysers and Surtling spawns.": {
+      "src": "Mark Fire Geysers and Surtling spawns.",
+      "zh": "标记火焰间歇泉与焰灵生成点。",
+      "seg": "tips"
+    },
+    "Mountains": {
+      "src": "Mountains",
+      "zh": "凛冽雪山",
+      "seg": "tips"
+    },
+    "Mark Frost Caves.": {
+      "src": "Mark Frost Caves.",
+      "zh": "标记冰霜洞穴。",
+      "seg": "tips"
+    },
+    "Mark nearby Silver Veins.": {
+      "src": "Mark nearby Silver Veins.",
+      "zh": "标记附近的银矿脉。",
+      "seg": "tips"
+    },
+    "Mark Dragon Nests.": {
+      "src": "Mark Dragon Nests.",
+      "zh": "标记霜龙巢穴。",
+      "seg": "tips"
+    },
+    "Mark Fuling Villages.": {
+      "src": "Mark Fuling Villages.",
+      "zh": "标记丑地精村落。",
+      "seg": "tips"
+    },
+    "Mark Tar Pits.": {
+      "src": "Mark Tar Pits.",
+      "zh": "标记沥青坑。",
+      "seg": "tips"
+    },
+    "Mark Fuling Outposts and Stone Towers.": {
+      "src": "Mark Fuling Outposts and Stone Towers.",
+      "zh": "标记丑地精前哨与石塔。",
+      "seg": "tips"
+    },
+    "Mark nearby Yggdrasil Roots.": {
+      "src": "Mark nearby Yggdrasil Roots.",
+      "zh": "标记附近的古老之根。",
+      "seg": "tips"
+    },
+    "Mark Infested Mines.": {
+      "src": "Mark Infested Mines.",
+      "zh": "标记腐疫矿区。",
+      "seg": "tips"
+    },
+    "Mark Dvergr Outposts and Towers.": {
+      "src": "Mark Dvergr Outposts and Towers.",
+      "zh": "标记矮人前哨与高塔。",
+      "seg": "tips"
+    },
+    "Mark Excavation Sites.": {
+      "src": "Mark Excavation Sites.",
+      "zh": "标记挖掘点。",
+      "seg": "tips"
+    },
+    "Mark Dvergr Harbours.": {
+      "src": "Mark Dvergr Harbours.",
+      "zh": "标记矮人港口。",
+      "seg": "tips"
+    },
+    "Mark Giant Remains containing Soft Tissue.": {
+      "src": "Mark Giant Remains containing Soft Tissue.",
+      "zh": "标记含有软组织的巨人遗骸。",
+      "seg": "tips"
+    },
+    "Mark Charred Fortresses.": {
+      "src": "Mark Charred Fortresses.",
+      "zh": "标记灰烬城堡。",
+      "seg": "tips"
+    },
+    "Mark Putrid Holes.": {
+      "src": "Mark Putrid Holes.",
+      "zh": "标记腐朽之穴。",
+      "seg": "tips"
+    },
+    "Mark nearby Flametal Ore Veins.": {
+      "src": "Mark nearby Flametal Ore Veins.",
+      "zh": "标记附近的焰金属矿脉。",
+      "seg": "tips"
+    },
+    "Mark Abandoned Villages.": {
+      "src": "Mark Abandoned Villages.",
+      "zh": "标记废弃村落。",
+      "seg": "tips"
+    },
+    "Mark Winding Tunnels.": {
+      "src": "Mark Winding Tunnels.",
+      "zh": "标记蜿蜒隧道。",
+      "seg": "tips"
+    },
+    "Mark Gates of Morkhalla.": {
+      "src": "Mark Gates of Morkhalla.",
+      "zh": "标记魔阁哈拉之门。",
+      "seg": "tips"
+    },
+    "Mark Jotun Invasions when available.": {
+      "src": "Mark Jotun Invasions when available.",
+      "zh": "若可用，标记霜巨人入侵。",
+      "seg": "tips"
+    },
+    "Traders and Bosses": {
+      "src": "Traders and Bosses",
+      "zh": "商人与首领",
+      "seg": "tips"
+    },
+    "Mark trader camps in any biome.": {
+      "src": "Mark trader camps in any biome.",
+      "zh": "标记任意生物群系中的商人营地。",
+      "seg": "tips"
+    },
+    "Mark boss altars and entrances in any biome.": {
+      "src": "Mark boss altars and entrances in any biome.",
+      "zh": "标记任意生物群系中的首领祭坛与入口。",
+      "seg": "tips"
+    },
+    "Additional POIs": {
+      "src": "Additional POIs",
+      "zh": "额外兴趣点",
+      "seg": "tips"
+    },
+    "Additional POI name fragments to mark, separated by commas.": {
+      "src": "Additional POI name fragments to mark, separated by commas.",
+      "zh": "要标记的额外兴趣点名称片段，用逗号分隔。",
+      "seg": "tips"
+    },
+    "World location list is unavailable. Continuing with server-loaded locations.": {
+      "src": "World location list is unavailable. Continuing with server-loaded locations.",
+      "zh": "世界位置列表不可用，将改用服务器加载的位置继续。",
+      "seg": "tips"
+    },
+    "Starting location index build.": {
+      "src": "Starting location index build.",
+      "zh": "开始构建位置索引。",
+      "seg": "tips"
+    },
+    "Copper Deposit": {
+      "src": "Copper Deposit",
+      "zh": "铜矿源",
+      "seg": "tips"
+    },
+    "Location proxy spawned without an instantiated location object.": {
+      "src": "Location proxy spawned without an instantiated location object.",
+      "zh": "位置代理已生成，但未实例化位置对象。",
+      "seg": "tips"
+    },
+    "Flametal Ore Vein": {
+      "src": "Flametal Ore Vein",
+      "zh": "焰金属矿脉",
+      "seg": "tips"
+    },
+    "Unknown location": {
+      "src": "Unknown location",
+      "zh": "未知位置",
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} found!",
+      "replacement": "{0} 找到了！",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:AutoPOIMarkerPlugin::GetDisplayName"
+      ],
+      "homes": [
+        "method:AutoPOIMarkerPlugin.ScanNearbyLocations"
+      ]
+    },
+    {
+      "template": "{0}Scan at ({0:0}, {1:0}): candidates={2}, nearby={3}, accepted={4}, pinsAdded={5}.{1}{2}{3}{4}{5}{6}",
+      "replacement": "{0}在 ({0:0}, {1:0}) 扫描：candidates={2}, nearby={3}, accepted={4}, pinsAdded={5}.{1}{2}{3}{4}{5}{6}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CultureInfo::get_InvariantCulture",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:AutoPOIMarkerPlugin.ScanNearbyLocations"
+      ]
+    },
+    {
+      "template": "{0}Root scan: registered={0}, nearby={1}, pinsAdded={2}.{1}{2}{3}",
+      "replacement": "{0}根扫描：registered={0}, nearby={1}, pinsAdded={2}.{1}{2}{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CultureInfo::get_InvariantCulture",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:AutoPOIMarkerPlugin.ScanKnownYggdrasilRoots"
+      ]
+    },
+    {
+      "template": "{0} {1} InfestedMine",
+      "replacement": "{0} {1} 腐疫矿区",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_0",
+        "op:Ldarg_1"
+      ],
+      "homes": [
+        "method:AutoPOIMarkerPlugin.GetSearchText"
+      ]
+    },
+    {
+      "template": "Location index ready. locations={0}, cells={1}, networkLocations={2}, roots={3}.",
+      "replacement": "地点索引就绪。locations={0}, cells={1}, networkLocations={2}, roots={3}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.BuildLocationIndexStep"
+      ]
+    },
+    {
+      "template": "Scan at ({0:0}, {1:0}): candidates={2}, nearby={3}, accepted={4}, pinsAdded={5}.",
+      "replacement": "在 ({0:0}, {1:0}) 扫描：candidates={2}, nearby={3}, accepted={4}, pinsAdded={5}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.ScanNearbyLocations"
+      ]
+    },
+    {
+      "template": "Root scan: registered={0}, nearby={1}, pinsAdded={2}.",
+      "replacement": "根扫描：registered={0}, nearby={1}, pinsAdded={2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.ScanKnownYggdrasilRoots"
+      ]
+    },
+    {
+      "template": "Registered Ancient Root at ({0:0}, {1:0}).",
+      "replacement": "已在 ({0:0}, {1:0}) 注册远古之根。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.RegisterYggdrasilRoot"
+      ]
+    },
+    {
+      "template": "Registered server location '{0}' / '{1}' at ({2:0}, {3:0}), biome={4}, dungeon={5}, accepted={6}.",
+      "replacement": "已注册服务器地点 '{0}' / '{1}'，位于 ({2:0}, {3:0})，biome={4}, dungeon={5}, accepted={6}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.RegisterLoadedLocation"
+      ]
+    },
+    {
+      "template": "{0}Location index ready. locations={0}, cells={1}, networkLocations={2}, roots={3}.{1}{2}{3}{4}",
+      "replacement": "{0}地点索引就绪。locations={0}, cells={1}, networkLocations={2}, roots={3}.{1}{2}{3}{4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.BuildLocationIndexStep"
+      ]
+    },
+    {
+      "template": "{0}Registered Ancient Root at ({0:0}, {1:0}).{1}{2}",
+      "replacement": "{0}已在 ({0:0}, {1:0}) 注册远古之根。{1}{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.RegisterYggdrasilRoot"
+      ]
+    },
+    {
+      "template": "{0}Registered server location '{0}' / '{1}' at ({2:0}, {3:0}), biome={4}, dungeon={5}, accepted={6}.{1}{2}{3}{4}{5}{6}{7}",
+      "replacement": "{0}已注册服务器地点 '{0}' / '{1}'，位于 ({2:0}, {3:0})，biome={4}, dungeon={5}, accepted={6}.{1}{2}{3}{4}{5}{6}{7}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoPOIMarkerPlugin.RegisterLoadedLocation"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_admin_faction_forestmonsters": {
+      "src": "Black Forest",
+      "zh": "黑暗林山"
+    },
+    "mp_backpack_biome_swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽"
+    },
+    "mp_admin_faction_mountainmonsters": {
+      "src": "Mountains",
+      "zh": "凛冽雪山"
+    },
+    "mp_admin_faction_plainsmonsters": {
+      "src": "Plains",
+      "zh": "北境平原"
+    },
+    "mp_admin_faction_mistlandsmonsters": {
+      "src": "Mistlands",
+      "zh": "迷雾之地"
+    },
+    "mp_admin_faction_deepnorth": {
+      "src": "Deep North",
+      "zh": "北方深境"
+    }
+  }
+}

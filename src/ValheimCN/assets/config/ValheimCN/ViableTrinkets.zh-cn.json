@@ -1,0 +1,920 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "devon752.ViableTrinkets",
+    "targetName": "ViableTrinkets",
+    "targetVersion": "1.1.0",
+    "displayName": "Viable Trinkets - 实用饰品",
+    "md5": "e109c08c0ed26e7e713622136fc2bc27",
+    "size": 76800
+  },
+  "objects": {
+    "config_section": {
+      "00 - General": "00 - 通用",
+      "01 - Heart of the Forest": "01 - 森林之心",
+      "02 - Bronze Pendant": "02 - 青铜吊坠",
+      "03 - Iron Brooch": "03 - 铁胸针",
+      "04 - Nimble Anklet": "04 - 灵巧脚环",
+      "05 - Fins of Destiny": "05 - 命运之鳍",
+      "06 - Wolf Sight": "06 - 狼之视界",
+      "07 - Crystal Heart": "07 - 水晶之心",
+      "08 - Bracelets of the Brave": "08 - 勇者手镯",
+      "09 - Resounding Shackle": "09 - 回响枷锁",
+      "10 - Evasion Mantle": "10 - 闪避披风",
+      "11 - Pulsating Earrings": "11 - 搏动耳环",
+      "12 - Jörmundling": "12 - 约尔蒙德之环",
+      "13 - Brimstone": "13 - 硫磺",
+      "14 - Witch Crown": "14 - 女巫王冠",
+      "15 - Neckstabber": "15 - 刺颈者"
+    },
+    "config": {
+      "00 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If enabled, only the host/server config is applied. Clients receive these values and cannot override them.",
+          "zh": "开启后只采用主机/服务器端的配置，客户端接收这些数值且无法覆盖。"
+        }
+      },
+      "00 - General::Enable Diagnostics": {
+        "name": "启用诊断",
+        "desc": {
+          "src": "When enabled, dumps StatusEffect field values to the BepInEx log for debugging. Leave off for normal play.",
+          "zh": "开启后会把状态效果各字段的值写进 BepInEx 日志以便排查。正常游玩请关闭。"
+        }
+      },
+      "00 - General::Global Duration (s)": {
+        "name": "全局持续（秒）",
+        "desc": {
+          "src": "How long timed trinket adrenaline effects last, in seconds. Brimstone ignores this (instant).",
+          "zh": "限时饰品的肾上腺素效果持续秒数。硫磺石不受此限（立即生效）。"
+        }
+      },
+      "00 - General::Global Adrenaline Cost": {
+        "name": "全局肾上腺素消耗",
+        "desc": {
+          "src": "Adrenaline required to activate any trinket.\nSame cost for all trinkets.",
+          "zh": "激活任何饰品所需的肾上腺素。\n所有饰品消耗相同。"
+        }
+      },
+      "00 - General::Amount of adrenaline on kill": {
+        "name": "击杀获得的肾上腺素质",
+        "desc": {
+          "src": "Flat adrenaline granted on kill.\n0 = off (vanilla).",
+          "zh": "每次击杀获得的肾上腺素质。\n0 = 关闭（原版）。"
+        }
+      },
+      "01 - Heart of the Forest::Health Regen %": {
+        "name": "生命回复 %",
+        "desc": {
+          "src": "Bonus health regeneration while the effect is active.\n100 = +100% health regen",
+          "zh": "效果生效期间额外提高的生命回复。\n100 = +100% 生命回复"
+        }
+      },
+      "02 - Bronze Pendant::Stamina Regen %": {
+        "name": "体力回复 %",
+        "desc": {
+          "src": "Bonus stamina regeneration while the effect is active.\n60 = +60% stamina regen",
+          "zh": "效果生效期间额外提高的体力回复。\n60 = +60% 体力回复"
+        }
+      },
+      "03 - Iron Brooch::Armor %": {
+        "name": "护甲 %",
+        "desc": {
+          "src": "Bonus body armor while active.\n50 = +50% armor.",
+          "zh": "生效期间额外提高的身体护甲。\n50 = +50% 护甲。"
+        }
+      },
+      "03 - Iron Brooch::Move Speed Penalty %": {
+        "name": "移速惩罚 %",
+        "desc": {
+          "src": "Movement speed change while active. Negative values slow you.\n-10 = 10% slower",
+          "zh": "生效期间的移速变化，负值会减速。\n-10 = 慢 10%"
+        }
+      },
+      "03 - Iron Brooch::Block Armor %": {
+        "name": "格挡护甲 %",
+        "desc": {
+          "src": "Bonus block armor while active.\n50 = +50% block armor",
+          "zh": "生效期间额外提高的格挡护甲。\n50 = +50% 格挡护甲"
+        }
+      },
+      "04 - Nimble Anklet::Move Speed %": {
+        "name": "移速 %",
+        "desc": {
+          "src": "Bonus movement speed while active.\n15 = +15% move speed",
+          "zh": "生效期间额外提高的移动速度。\n15 = +15% 移速"
+        }
+      },
+      "04 - Nimble Anklet::Jump Height Bonus": {
+        "name": "跳跃高度加成",
+        "desc": {
+          "src": "Bonus jump height multiplier.\n0.30 = +30% jump height",
+          "zh": "跳跃高度加成倍率。\n0.30 = +30% 跳跃高度"
+        }
+      },
+      "04 - Nimble Anklet::Stamina Restore": {
+        "name": "体力恢复",
+        "desc": {
+          "src": "Flat stamina restored when the Nimble Anklet adrenaline effect activates.",
+          "zh": "灵巧脚链的肾上腺素效果触发时立即恢复的体力点数。"
+        }
+      },
+      "05 - Fins of Destiny::Regen % while Wet": {
+        "name": "潮湿时回复 %",
+        "desc": {
+          "src": "Bonus health and stamina regeneration only while Wet.\n100 = +100% health and stamina regen when wet",
+          "zh": "仅在潮湿状态下额外提高的生命与体力回复。\n100 = 潮湿时 +100% 生命与体力回复"
+        }
+      },
+      "05 - Fins of Destiny::Speed % while Wet": {
+        "name": "潮湿时速度 %",
+        "desc": {
+          "src": "Bonus movement speed only while Wet.\n20 = +20% move speed when wet",
+          "zh": "仅在潮湿状态下额外提高的移动速度。\n20 = 潮湿时 +20% 移速"
+        }
+      },
+      "06 - Wolf Sight::Pierce Damage %": {
+        "name": "戳刺伤害 %",
+        "desc": {
+          "src": "Bonus pierce damage while active.\n30 = +30% pierce damage",
+          "zh": "生效期间额外提高的戳刺伤害。\n30 = +30% 戳刺伤害"
+        }
+      },
+      "07 - Crystal Heart::Physical Resistance level": {
+        "name": "物理抗性等级",
+        "desc": {
+          "src": "Resistance applied to Blunt, Slash and Pierce.\nSlightlyResistant = 25%, Resistant = 50%, VeryResistant = 75%",
+          "zh": "对锤击、劈砍与戳刺的抗性。\nSlightlyResistant = 25%，Resistant = 50%，VeryResistant = 75%"
+        },
+        "value:SlightlyResistant": "低抗性",
+        "value:Resistant": "抗性",
+        "value:VeryResistant": "高抗性",
+        "value": {
+          "src": "Resistant",
+          "zh": "抗性"
+        }
+      },
+      "07 - Crystal Heart::Move Speed Penalty %": {
+        "name": "移速惩罚 %",
+        "desc": {
+          "src": "Movement speed change while active. Negative values slow you.\n-25 = 25% slower",
+          "zh": "生效期间的移速变化，负值会减速。\n-25 = 慢 25%"
+        }
+      },
+      "08 - Bracelets of the Brave::Blunt Damage %": {
+        "name": "锤击伤害 %",
+        "desc": {
+          "src": "Bonus blunt damage while active.\n30 = +30% blunt damage",
+          "zh": "生效期间额外提高的锤击伤害。\n30 = +30% 锤击伤害"
+        }
+      },
+      "09 - Resounding Shackle::Slash Damage %": {
+        "name": "劈砍伤害 %",
+        "desc": {
+          "src": "Bonus slash damage while active.\n30 = +30% slash damage",
+          "zh": "生效期间额外提高的劈砍伤害。\n30 = +30% 劈砍伤害"
+        }
+      },
+      "10 - Evasion Mantle::Block Stamina Use %": {
+        "name": "格挡体力消耗 %",
+        "desc": {
+          "src": "Change to stamina used when blocking.\n-50 = 50% less block stamina cost",
+          "zh": "格挡时体力消耗的变化。\n-50 = 格挡体力消耗减少 50%"
+        }
+      },
+      "10 - Evasion Mantle::Parry Bonus": {
+        "name": "招架加成",
+        "desc": {
+          "src": "Parry bonus multiplier while active. It is multiplicative with the regular item parry bonus.\n0.5 = +50%",
+          "zh": "生效期间的招架加成倍率，与物品本身的招架加成相乘叠加。\n0.5 = +50%"
+        }
+      },
+      "10 - Evasion Mantle::Dodge Skill Level": {
+        "name": "闪避技能等级",
+        "desc": {
+          "src": "Flat Dodge skill levels added while active.\n25 = +25 dodge skill levels",
+          "zh": "生效期间直接增加的闪避技能等级。\n25 = 闪避技能 +25 级"
+        }
+      },
+      "11 - Pulsating Earrings::Eitr Regen %": {
+        "name": "埃达之能回复 %",
+        "desc": {
+          "src": "Bonus eitr regeneration while active.\n60 = +60% eitr regen",
+          "zh": "生效期间额外提高的埃达之能回复。\n60 = +60% 埃达之能回复"
+        }
+      },
+      "12 - Jörmundling::Elemental damage%": {
+        "name": "元素伤害 %",
+        "desc": {
+          "src": "Bonus fire, frost, lightning, poison and spirit damage while active.\n25 = +25% to each",
+          "zh": "生效期间额外提高的火焰、冰霜、闪电、蛊毒与精神伤害。\n25 = 各项 +25%"
+        }
+      },
+      "13 - Brimstone::Health Restore": {
+        "name": "生命恢复",
+        "desc": {
+          "src": "Flat health restored instantly on use.",
+          "zh": "使用时立即恢复的生命点数。"
+        }
+      },
+      "13 - Brimstone::Stamina Restore": {
+        "name": "体力恢复",
+        "desc": {
+          "src": "Flat stamina restored instantly on use.",
+          "zh": "使用时立即恢复的体力点数。"
+        }
+      },
+      "14 - Witch Crown::Elemental Resistance level": {
+        "name": "元素抗性等级",
+        "desc": {
+          "src": "Resistance applied to Fire, Frost and Lightning.\nSlightlyResistant = 25%, Resistant = 50%, VeryResistant = 75%",
+          "zh": "对火焰、冰霜与闪电的抗性。\nSlightlyResistant = 25%，Resistant = 50%，VeryResistant = 75%"
+        },
+        "value:SlightlyResistant": "低抗性",
+        "value:Resistant": "抗性",
+        "value:VeryResistant": "高抗性",
+        "value": {
+          "src": "SlightlyResistant",
+          "zh": ""
+        }
+      },
+      "14 - Witch Crown::Eitr Restore": {
+        "name": "埃达之能恢复",
+        "desc": {
+          "src": "Flat eitr restored when the Witch Crown adrenaline effect activates.",
+          "zh": "女巫之冠的肾上腺素效果触发时立即恢复的埃达之能。"
+        }
+      },
+      "15 - Neckstabber::Poison Damage": {
+        "name": "蛊毒伤害",
+        "desc": {
+          "src": "Flat poison damage added to each attack while active. This is not too much.\n120 = Poison damage: 120",
+          "zh": "生效期间每次攻击附加的固定蛊毒伤害。不算太夸张。\n120 = 蛊毒伤害：120"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Viable Trinkets": {
+      "src": "Viable Trinkets",
+      "zh": "实用护符",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin",
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Parry Bonus": {
+      "src": "Parry Bonus",
+      "zh": "招架加成",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Dodge Skill Level": {
+      "src": "Dodge Skill Level",
+      "zh": "闪避技能等级",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Poison Damage": {
+      "src": "Poison Damage",
+      "zh": "蛊毒伤害",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "VeryResistant": {
+      "src": "VeryResistant",
+      "zh": "超强抗性",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm",
+      "zhsrc": "reuse"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "潮湿",
+      "homes": [
+        "method:ViableTrinkets.SE_FinsOfDestiny..cctor",
+        "method:ViableTrinkets.SE_FinsOfDestiny.IsCharacterWet"
+      ],
+      "seg": "tips"
+    },
+    "SE": {
+      "src": "SE",
+      "zh": "东南",
+      "homes": [
+        "method:ViableTrinkets.TrinketData.ApplyAll"
+      ],
+      "seg": "tips"
+    },
+    "While 'Wet':\nHealth & Stamina regen: +": {
+      "src": "While 'Wet':\nHealth & Stamina regen: +",
+      "zh": "潮湿时：\n生命与体力回复：+",
+      "homes": [
+        "method:ViableTrinkets.TrinketData.BuildFinsSE"
+      ],
+      "seg": "tips"
+    },
+    "%\nMovement speed: +": {
+      "src": "%\nMovement speed: +",
+      "zh": "",
+      "homes": [
+        "method:ViableTrinkets.TrinketData.BuildFinsSE"
+      ],
+      "seg": "tips"
+    },
+    "Block armour": {
+      "src": "Block armour",
+      "zh": "格挡护甲",
+      "homes": [
+        "method:ViableTrinkets.TrinketData.IsIronBroochEffect"
+      ],
+      "seg": "tips"
+    },
+    "Block armor": {
+      "src": "Block armor",
+      "zh": "格挡护甲",
+      "homes": [
+        "method:ViableTrinkets.TrinketData.IsIronBroochEffect"
+      ],
+      "seg": "tips"
+    },
+    "00 - General": {
+      "src": "00 - General",
+      "zh": "00 - 通用",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, only the host/server config is applied. Clients receive these values and cannot override them.": {
+      "src": "If enabled, only the host/server config is applied. Clients receive these values and cannot override them.",
+      "zh": "开启后只采用主机/服务器端的配置，客户端接收这些数值且无法覆盖。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enable Diagnostics": {
+      "src": "Enable Diagnostics",
+      "zh": "启用诊断",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, dumps StatusEffect field values to the BepInEx log for debugging. Leave off for normal play.": {
+      "src": "When enabled, dumps StatusEffect field values to the BepInEx log for debugging. Leave off for normal play.",
+      "zh": "开启后会把状态效果各字段的值写进 BepInEx 日志以便排查。正常游玩请关闭。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Global Duration (s)": {
+      "src": "Global Duration (s)",
+      "zh": "全局持续（秒）",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How long timed trinket adrenaline effects last, in seconds. Brimstone ignores this (instant).": {
+      "src": "How long timed trinket adrenaline effects last, in seconds. Brimstone ignores this (instant).",
+      "zh": "限时护符的肾上腺素效果持续秒数。硫磺石不受此限（立即生效）。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Global Adrenaline Cost": {
+      "src": "Global Adrenaline Cost",
+      "zh": "全局肾上腺素消耗",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Adrenaline required to activate any trinket.\nSame cost for all trinkets.": {
+      "src": "Adrenaline required to activate any trinket.\nSame cost for all trinkets.",
+      "zh": "激活任何护符所需的肾上腺素。\n所有护符消耗相同。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Amount of adrenaline on kill": {
+      "src": "Amount of adrenaline on kill",
+      "zh": "击杀获得的肾上腺素质",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "01 - Heart of the Forest": {
+      "src": "01 - Heart of the Forest",
+      "zh": "01 - 森林之心",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Health Regen %": {
+      "src": "Health Regen %",
+      "zh": "生命回复 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus health regeneration while the effect is active.\n100 = +100% health regen": {
+      "src": "Bonus health regeneration while the effect is active.\n100 = +100% health regen",
+      "zh": "效果生效期间额外提高的生命回复。\n100 = +100% 生命回复",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "02 - Bronze Pendant": {
+      "src": "02 - Bronze Pendant",
+      "zh": "02 - 青铜吊坠",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stamina Regen %": {
+      "src": "Stamina Regen %",
+      "zh": "体力回复 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus stamina regeneration while the effect is active.\n60 = +60% stamina regen": {
+      "src": "Bonus stamina regeneration while the effect is active.\n60 = +60% stamina regen",
+      "zh": "效果生效期间额外提高的体力回复。\n60 = +60% 体力回复",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "03 - Iron Brooch": {
+      "src": "03 - Iron Brooch",
+      "zh": "03 - 铁胸针",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Armor %": {
+      "src": "Armor %",
+      "zh": "护甲 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus body armor while active.\n50 = +50% armor.": {
+      "src": "Bonus body armor while active.\n50 = +50% armor.",
+      "zh": "生效期间额外提高的身体护甲。\n50 = +50% 护甲。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Move Speed Penalty %": {
+      "src": "Move Speed Penalty %",
+      "zh": "移速惩罚 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Movement speed change while active. Negative values slow you.\n-10 = 10% slower": {
+      "src": "Movement speed change while active. Negative values slow you.\n-10 = 10% slower",
+      "zh": "生效期间的移速变化，负值会减速。\n-10 = 慢 10%",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Block Armor %": {
+      "src": "Block Armor %",
+      "zh": "格挡护甲 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus block armor while active.\n50 = +50% block armor": {
+      "src": "Bonus block armor while active.\n50 = +50% block armor",
+      "zh": "生效期间额外提高的格挡护甲。\n50 = +50% 格挡护甲",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "04 - Nimble Anklet": {
+      "src": "04 - Nimble Anklet",
+      "zh": "04 - 灵巧脚链",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Move Speed %": {
+      "src": "Move Speed %",
+      "zh": "移速 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus movement speed while active.\n15 = +15% move speed": {
+      "src": "Bonus movement speed while active.\n15 = +15% move speed",
+      "zh": "生效期间额外提高的移动速度。\n15 = +15% 移速",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Jump Height Bonus": {
+      "src": "Jump Height Bonus",
+      "zh": "跳跃高度加成",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus jump height multiplier.\n0.30 = +30% jump height": {
+      "src": "Bonus jump height multiplier.\n0.30 = +30% jump height",
+      "zh": "跳跃高度加成倍率。\n0.30 = +30% 跳跃高度",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stamina Restore": {
+      "src": "Stamina Restore",
+      "zh": "体力恢复",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Flat stamina restored when the Nimble Anklet adrenaline effect activates.": {
+      "src": "Flat stamina restored when the Nimble Anklet adrenaline effect activates.",
+      "zh": "灵巧脚链的肾上腺素效果触发时立即恢复的体力点数。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "05 - Fins of Destiny": {
+      "src": "05 - Fins of Destiny",
+      "zh": "05 - 命运之鳍",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Regen % while Wet": {
+      "src": "Regen % while Wet",
+      "zh": "潮湿时回复 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus health and stamina regeneration only while Wet.\n100 = +100% health and stamina regen when wet": {
+      "src": "Bonus health and stamina regeneration only while Wet.\n100 = +100% health and stamina regen when wet",
+      "zh": "仅在潮湿状态下额外提高的生命与体力回复。\n100 = 潮湿时 +100% 生命与体力回复",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Speed % while Wet": {
+      "src": "Speed % while Wet",
+      "zh": "潮湿时速度 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus movement speed only while Wet.\n20 = +20% move speed when wet": {
+      "src": "Bonus movement speed only while Wet.\n20 = +20% move speed when wet",
+      "zh": "仅在潮湿状态下额外提高的移动速度。\n20 = 潮湿时 +20% 移速",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "06 - Wolf Sight": {
+      "src": "06 - Wolf Sight",
+      "zh": "06 - 狼之视野",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Pierce Damage %": {
+      "src": "Pierce Damage %",
+      "zh": "戳刺伤害 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus pierce damage while active.\n30 = +30% pierce damage": {
+      "src": "Bonus pierce damage while active.\n30 = +30% pierce damage",
+      "zh": "生效期间额外提高的戳刺伤害。\n30 = +30% 戳刺伤害",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "07 - Crystal Heart": {
+      "src": "07 - Crystal Heart",
+      "zh": "07 - 水晶之心",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Physical Resistance level": {
+      "src": "Physical Resistance level",
+      "zh": "物理抗性等级",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Resistant": {
+      "src": "Resistant",
+      "zh": "抗性",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Resistance applied to Blunt, Slash and Pierce.\nSlightlyResistant = 25%, Resistant = 50%, VeryResistant = 75%": {
+      "src": "Resistance applied to Blunt, Slash and Pierce.\nSlightlyResistant = 25%, Resistant = 50%, VeryResistant = 75%",
+      "zh": "对锤击、劈砍与戳刺的抗性。\nSlightlyResistant = 25%，Resistant = 50%，VeryResistant = 75%",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Movement speed change while active. Negative values slow you.\n-25 = 25% slower": {
+      "src": "Movement speed change while active. Negative values slow you.\n-25 = 25% slower",
+      "zh": "生效期间的移速变化，负值会减速。\n-25 = 慢 25%",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "08 - Bracelets of the Brave": {
+      "src": "08 - Bracelets of the Brave",
+      "zh": "08 - 勇者手镯",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Blunt Damage %": {
+      "src": "Blunt Damage %",
+      "zh": "锤击伤害 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus blunt damage while active.\n30 = +30% blunt damage": {
+      "src": "Bonus blunt damage while active.\n30 = +30% blunt damage",
+      "zh": "生效期间额外提高的锤击伤害。\n30 = +30% 锤击伤害",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "09 - Resounding Shackle": {
+      "src": "09 - Resounding Shackle",
+      "zh": "09 - 回响镣铐",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Slash Damage %": {
+      "src": "Slash Damage %",
+      "zh": "劈砍伤害 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus slash damage while active.\n30 = +30% slash damage": {
+      "src": "Bonus slash damage while active.\n30 = +30% slash damage",
+      "zh": "生效期间额外提高的劈砍伤害。\n30 = +30% 劈砍伤害",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "10 - Evasion Mantle": {
+      "src": "10 - Evasion Mantle",
+      "zh": "10 - 闪避披风",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Block Stamina Use %": {
+      "src": "Block Stamina Use %",
+      "zh": "格挡体力消耗 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Change to stamina used when blocking.\n-50 = 50% less block stamina cost": {
+      "src": "Change to stamina used when blocking.\n-50 = 50% less block stamina cost",
+      "zh": "格挡时体力消耗的变化。\n-50 = 格挡体力消耗减少 50%",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Parry bonus multiplier while active. It is multiplicative with the regular item parry bonus.\n0.5 = +50%": {
+      "src": "Parry bonus multiplier while active. It is multiplicative with the regular item parry bonus.\n0.5 = +50%",
+      "zh": "生效期间的招架加成倍率，与物品本身的招架加成相乘叠加。\n0.5 = +50%",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Flat Dodge skill levels added while active.\n25 = +25 dodge skill levels": {
+      "src": "Flat Dodge skill levels added while active.\n25 = +25 dodge skill levels",
+      "zh": "生效期间直接增加的闪避技能等级。\n25 = 闪避技能 +25 级",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "11 - Pulsating Earrings": {
+      "src": "11 - Pulsating Earrings",
+      "zh": "11 - 脉动耳环",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Eitr Regen %": {
+      "src": "Eitr Regen %",
+      "zh": "埃达之能回复 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus eitr regeneration while active.\n60 = +60% eitr regen": {
+      "src": "Bonus eitr regeneration while active.\n60 = +60% eitr regen",
+      "zh": "生效期间额外提高的埃达之能回复。\n60 = +60% 埃达之能回复",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Elemental damage%": {
+      "src": "Elemental damage%",
+      "zh": "元素伤害 %",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bonus fire, frost, lightning, poison and spirit damage while active.\n25 = +25% to each": {
+      "src": "Bonus fire, frost, lightning, poison and spirit damage while active.\n25 = +25% to each",
+      "zh": "生效期间额外提高的火焰、冰霜、闪电、蛊毒与精神伤害。\n25 = 各项 +25%",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "13 - Brimstone": {
+      "src": "13 - Brimstone",
+      "zh": "13 - 硫磺石",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Health Restore": {
+      "src": "Health Restore",
+      "zh": "生命恢复",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Flat health restored instantly on use.": {
+      "src": "Flat health restored instantly on use.",
+      "zh": "使用时立即恢复的生命点数。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Flat stamina restored instantly on use.": {
+      "src": "Flat stamina restored instantly on use.",
+      "zh": "使用时立即恢复的体力点数。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "14 - Witch Crown": {
+      "src": "14 - Witch Crown",
+      "zh": "14 - 女巫之冠",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Elemental Resistance level": {
+      "src": "Elemental Resistance level",
+      "zh": "元素抗性等级",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Resistance applied to Fire, Frost and Lightning.\nSlightlyResistant = 25%, Resistant = 50%, VeryResistant = 75%": {
+      "src": "Resistance applied to Fire, Frost and Lightning.\nSlightlyResistant = 25%, Resistant = 50%, VeryResistant = 75%",
+      "zh": "对火焰、冰霜与闪电的抗性。\nSlightlyResistant = 25%，Resistant = 50%，VeryResistant = 75%",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Eitr Restore": {
+      "src": "Eitr Restore",
+      "zh": "埃达之能恢复",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Flat eitr restored when the Witch Crown adrenaline effect activates.": {
+      "src": "Flat eitr restored when the Witch Crown adrenaline effect activates.",
+      "zh": "女巫之冠的肾上腺素效果触发时立即恢复的埃达之能。",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "15 - Neckstabber": {
+      "src": "15 - Neckstabber",
+      "zh": "15 - 刺颈者",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Flat poison damage added to each attack while active. This is not too much.\n120 = Poison damage: 120": {
+      "src": "Flat poison damage added to each attack while active. This is not too much.\n120 = Poison damage: 120",
+      "zh": "生效期间每次攻击附加的固定蛊毒伤害。不算太夸张。\n120 = 蛊毒伤害：120",
+      "homes": [
+        "method:ViableTrinkets.ViableTrinketsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Poison: +": {
+      "src": "Poison: +",
+      "zh": "蛊毒：+",
+      "homes": [
+        "method:ViableTrinkets.TrinketData.BuildNeckstabberSE"
+      ]
+    }
+  }
+}

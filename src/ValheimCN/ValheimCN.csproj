@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ValheimCN</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>annotations</Nullable>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="assets/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <PackageReference Include="CoffeeNova.Valheim.ManagedReferences" Version="1.2214.6" GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" IncludeAssets="compile" PrivateAssets="all" />
+    <Reference Include="BepInEx">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_valheim">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/assembly_valheim.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_guiutils">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/assembly_guiutils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(PkgCoffeeNova_Valheim_ManagedReferences)/lib/net46/UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="EmbedValheimCNAssets" BeforeTargets="AssignTargetPaths">
+    <PropertyGroup>
+      <ValheimCNAssetArchive>$(IntermediateOutputPath)ValheimCN.assets.zip</ValheimCNAssetArchive>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <ZipDirectory SourceDirectory="$(MSBuildProjectDirectory)/assets"
+                  DestinationFile="$(ValheimCNAssetArchive)"
+                  Overwrite="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(ValheimCNAssetArchive)" LogicalName="ValheimCN.Assets.zip" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,324 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "branchofyore.pockettent",
+    "targetName": "PocketTent",
+    "targetVersion": "0.1.1",
+    "displayName": "Pocket Tent - 便携帐篷",
+    "md5": "888aa2e247ac8975c407e744d4136166",
+    "size": 3082240
+  },
+  "objects": {
+    "config": {},
+    "config_section": {}
+  },
+  "strings": {
+    "Tent Cloth": {
+      "src": "Tent Cloth",
+      "zh": "帐篷布",
+      "seg": "names"
+    },
+    "Ignore Raycast": {
+      "src": "Ignore Raycast",
+      "zh": "忽略射线检测",
+      "seg": "names"
+    },
+    "Pocket Tent Interior": {
+      "src": "Pocket Tent Interior",
+      "zh": "便携帐篷内部",
+      "seg": "names"
+    },
+    "Perkins's Tent": {
+      "src": "Perkins's Tent",
+      "zh": "Perkins 的帐篷",
+      "homes": [
+        "method:TentEntrance.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "Perkins's Tent\n[<color=yellow>$KEY_Use</color>] Enter\n[<color=yellow>Shift + $KEY_Use</color>] Pack": {
+      "src": "Perkins's Tent\n[<color=yellow>$KEY_Use</color>] Enter\n[<color=yellow>Shift + $KEY_Use</color>] Pack",
+      "zh": "珀金斯的帐篷\n[<color=yellow>$KEY_Use</color>] 进入\n[<color=yellow>Shift + $KEY_Use</color>] 收起",
+      "homes": [
+        "method:TentEntrance.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Tent entrance": {
+      "src": "Tent entrance",
+      "zh": "帐篷入口",
+      "homes": [
+        "method:TentExit.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow>$KEY_Use</color>] Leave tent": {
+      "src": "[<color=yellow>$KEY_Use</color>] Leave tent",
+      "zh": "[<color=yellow>$KEY_Use</color>] 离开帐篷",
+      "homes": [
+        "method:TentExit.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Rolled tent bundle": {
+      "src": "Rolled tent bundle",
+      "zh": "卷起的帐篷",
+      "seg": "tips"
+    },
+    "Folded hide panel": {
+      "src": "Folded hide panel",
+      "zh": "折叠兽皮",
+      "seg": "tips"
+    },
+    "Dark rolled end": {
+      "src": "Dark rolled end",
+      "zh": "深色卷头",
+      "seg": "tips"
+    },
+    "Spiral of rolled leather": {
+      "src": "Spiral of rolled leather",
+      "zh": "皮革卷纹",
+      "seg": "tips"
+    },
+    "Wide leather strap": {
+      "src": "Wide leather strap",
+      "zh": "宽皮条",
+      "seg": "tips"
+    },
+    "Buckle edge": {
+      "src": "Buckle edge",
+      "zh": "扣边",
+      "seg": "tips"
+    },
+    "Buckle tongue": {
+      "src": "Buckle tongue",
+      "zh": "扣舌",
+      "seg": "tips"
+    },
+    "Iron tent peg": {
+      "src": "Iron tent peg",
+      "zh": "铁帐篷钉",
+      "seg": "tips"
+    },
+    "Peg hooked head": {
+      "src": "Peg hooked head",
+      "zh": "带钩钉头",
+      "seg": "tips"
+    },
+    "Pointed iron peg": {
+      "src": "Pointed iron peg",
+      "zh": "尖头铁钉",
+      "seg": "tips"
+    },
+    "Coiled hemp rope": {
+      "src": "Coiled hemp rope",
+      "zh": "盘起的麻绳",
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "seg": "tips"
+    },
+    "time": {
+      "src": "time",
+      "zh": "时间",
+      "seg": "tips"
+    },
+    "Received request": {
+      "src": "Received request",
+      "zh": "已收到请求",
+      "seg": "tips"
+    },
+    "Can't be placed in a tent": {
+      "src": "Can't be placed in a tent",
+      "zh": "无法在帐篷内放置",
+      "seg": "tips"
+    },
+    "Pitch the tent outside.": {
+      "src": "Pitch the tent outside.",
+      "zh": "在室外搭帐篷。",
+      "seg": "tips"
+    },
+    "You already have a tent pitched. Pack it before placing another.": {
+      "src": "You already have a tent pitched. Pack it before placing another.",
+      "zh": "你已搭好一顶帐篷。放置另一顶前请先收起。",
+      "seg": "tips"
+    },
+    "Find level, dry ground outside.": {
+      "src": "Find level, dry ground outside.",
+      "zh": "在室外寻找平坦干燥的地面。",
+      "seg": "tips"
+    },
+    "Find gentler ground for the tent.": {
+      "src": "Find gentler ground for the tent.",
+      "zh": "为帐篷寻找更平缓的地面。",
+      "seg": "tips"
+    },
+    "Prototype room limit reached.": {
+      "src": "Prototype room limit reached.",
+      "zh": "已达到原型房间上限。",
+      "seg": "tips"
+    },
+    "Tent pitched. Interact with the opening to enter.": {
+      "src": "Tent pitched. Interact with the opening to enter.",
+      "zh": "帐篷已搭好。与入口交互即可进入。",
+      "seg": "tips"
+    },
+    "Exit denied: player is not registered in room": {
+      "src": "Exit denied: player is not registered in room",
+      "zh": "拒绝离开：玩家未登记在该房间中",
+      "seg": "tips"
+    },
+    "Only the tent owner can pack it.": {
+      "src": "Only the tent owner can pack it.",
+      "zh": "只有帐篷主人可以收起它。",
+      "seg": "tips"
+    },
+    "Someone is still inside. The tent cannot be packed.": {
+      "src": "Someone is still inside. The tent cannot be packed.",
+      "zh": "仍有人在内部。无法收起帐篷。",
+      "seg": "tips"
+    },
+    "Tent packed. Use the hammer to pitch it elsewhere.": {
+      "src": "Tent packed. Use the hammer to pitch it elsewhere.",
+      "zh": "帐篷已收起。使用锤子可在别处搭起。",
+      "seg": "tips"
+    },
+    "Used to pitch your tent with a hammer. Returned when you pack the tent. Its interior stays in this world.": {
+      "src": "Used to pitch your tent with a hammer. Returned when you pack the tent. Its interior stays in this world.",
+      "zh": "用于用锤子搭起你的帐篷。收起帐篷时返还。其内部保留在此世界中。",
+      "seg": "tips"
+    },
+    "Requires one Tent Cloth. One tent per player. Remove with the hammer to recover the cloth and keep the interior.": {
+      "src": "Requires one Tent Cloth. One tent per player. Remove with the hammer to recover the cloth and keep the interior.",
+      "zh": "需要一块帐篷布。每名玩家一顶帐篷。用锤子移除可取回布料并保留内部。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Furniture": {
+      "src": "Furniture",
+      "zh": "家具",
+      "seg": "tips"
+    },
+    "Use the hammer to place your tent.": {
+      "src": "Use the hammer to place your tent.",
+      "zh": "使用锤子放置你的帐篷。",
+      "seg": "tips"
+    },
+    "Tent placement is already pending.": {
+      "src": "Tent placement is already pending.",
+      "zh": "帐篷放置已在进行中。",
+      "seg": "tips"
+    },
+    "Requires one Tent Cloth": {
+      "src": "Requires one Tent Cloth",
+      "zh": "需要一块帐篷布",
+      "seg": "tips"
+    },
+    "Hammer removal target": {
+      "src": "Hammer removal target",
+      "zh": "锤子移除目标",
+      "seg": "tips"
+    },
+    "Hemp cord": {
+      "src": "Hemp cord",
+      "zh": "麻绳",
+      "seg": "tips"
+    },
+    "Leather seam binding": {
+      "src": "Leather seam binding",
+      "zh": "皮革缝边",
+      "seg": "tips"
+    },
+    "Canvas tent form": {
+      "src": "Canvas tent form",
+      "zh": "帆布帐篷骨架",
+      "seg": "tips"
+    },
+    "Brown canvas": {
+      "src": "Brown canvas",
+      "zh": "棕色帆布",
+      "seg": "tips"
+    },
+    "Dark entrance": {
+      "src": "Dark entrance",
+      "zh": "深色入口",
+      "seg": "tips"
+    },
+    "Entrance interaction": {
+      "src": "Entrance interaction",
+      "zh": "入口交互",
+      "seg": "tips"
+    },
+    "Tent warmth": {
+      "src": "Tent warmth",
+      "zh": "帐篷保暖",
+      "seg": "tips"
+    },
+    "Back wall": {
+      "src": "Back wall",
+      "zh": "后墙",
+      "seg": "tips"
+    },
+    "Front wall": {
+      "src": "Front wall",
+      "zh": "前墙",
+      "seg": "tips"
+    },
+    "Left wall": {
+      "src": "Left wall",
+      "zh": "左墙",
+      "seg": "tips"
+    },
+    "Right wall": {
+      "src": "Right wall",
+      "zh": "右墙",
+      "seg": "tips"
+    },
+    "Hanging leather roof": {
+      "src": "Hanging leather roof",
+      "zh": "悬挂皮顶",
+      "seg": "tips"
+    },
+    "Warm interior light": {
+      "src": "Warm interior light",
+      "zh": "温暖的内部灯光",
+      "seg": "tips"
+    },
+    "Hanging lantern": {
+      "src": "Hanging lantern",
+      "zh": "悬挂提灯",
+      "seg": "tips"
+    },
+    "Lantern timber rim": {
+      "src": "Lantern timber rim",
+      "zh": "提灯木框",
+      "seg": "tips"
+    },
+    "Exit flap": {
+      "src": "Exit flap",
+      "zh": "出口盖",
+      "seg": "tips"
+    }
+  },
+  "tokens": {
+    "mp_goals_stat_BuildClusterFurniture": {
+      "src": "Furniture",
+      "zh": "家具"
+    },
+    "mp_admin_clear": {
+      "src": "Clear",
+      "zh": "清除"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  },
+  "patterns": []
+}

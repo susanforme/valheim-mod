@@ -1,0 +1,2165 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.harrison.valheim.epicclasssystem",
+    "targetName": "HarrisonEpicClassSystem",
+    "targetVersion": "0.0.26",
+    "displayName": "Harrison Epic Class System - 史诗职业体系",
+    "md5": "d1a28357bead06b0b14c73bdd98bc050",
+    "size": 569856
+  },
+  "objects": {
+    "config_section": {
+      "Class Reset": "职业重置",
+      "Awakening Trials": "觉醒试炼",
+      "Class Ceremony": "职业仪式",
+      "Awakening Stones": "觉醒石",
+      "Harrison Class Altar": "Harrison 职业祭坛",
+      "Equipment Suitability": "装备适配",
+      "Class Progression": "职业成长",
+      "Awakening Requirements": "觉醒需求",
+      "Server Balance": "服务器平衡",
+      "Class Mastery": "职业精通"
+    },
+    "config": {
+      "Class Reset::MythicCoins": {
+        "name": "神话金币",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Awakening Trials::MythicKills": {
+        "name": "神话击杀数",
+        "desc": {
+          "src": "Nonnegative amount before preset scaling. Zero disables this requirement/reward.",
+          "zh": "预设倍率生效前的非负数值。设为 0 则关闭该需求/奖励。"
+        }
+      },
+      "Class Ceremony::EmoteEnabled": {
+        "name": "启用表情动作",
+        "desc": {
+          "src": "Play the native Kneel emote after successful selection/awakening. Disable to isolate conflicts with animation or race mods; progression still completes.",
+          "zh": "选择/觉醒成功后播放游戏自带的「跪下」表情。禁用以排查与动画或种族模组的冲突；成长流程仍会完成。"
+        }
+      },
+      "Class Ceremony::EffectsEnabled": {
+        "name": "启用特效",
+        "desc": {
+          "src": "Spawn native Forsaken startup visuals/audio after successful selection/awakening. Disable to isolate conflicts with effect mods; progression still completes.",
+          "zh": "选择/觉醒成功后播放游戏自带的放逐之力启动特效/音效。禁用以排查与特效模组的冲突；成长流程仍会完成。"
+        }
+      },
+      "Awakening Stones::IncludeExtraMaterials": {
+        "name": "包含额外材料",
+        "desc": {
+          "src": "Also consume the materials in Awakening Requirements. False uses family stones only; preserves older configured material lists without charging them.",
+          "zh": "同时消耗「觉醒需求」中的材料。关闭时仅使用家族石；旧版配置的材料清单会保留但不再收取。"
+        }
+      },
+      "Class Reset::LightDropChancePercent": {
+        "name": "Light 掉落概率百分比",
+        "desc": {
+          "src": "Chance per non-player creature death, in percent (0.1 means one in 1000). Only the creature's network owner rolls. 0 disables drops.",
+          "zh": "每只非玩家生物死亡时的掉落几率，按百分比计（0.1 表示千分之一）。只有该生物的网络归属者会进行判定。设为 0 则关闭掉落。"
+        }
+      },
+      "Class Reset::BaseLight": {
+        "name": "基础 Light",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Class Reset::FirstLight": {
+        "name": "首次 Light",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Class Reset::SecondLight": {
+        "name": "二次 Light",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Class Reset::MythicLight": {
+        "name": "神话 Light",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Class Reset::BaseCoins": {
+        "name": "基础金币",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Class Reset::FirstCoins": {
+        "name": "首次金币",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Class Reset::SecondCoins": {
+        "name": "二次金币",
+        "desc": {
+          "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+          "zh": "在该觉醒等级重置所消耗的数量。设为 0 则免除这项材料消耗。"
+        }
+      },
+      "Harrison Class Altar::HammerIconYawOffset": {
+        "name": "锤子图标偏航偏移",
+        "desc": {
+          "src": "Additional yaw in degrees for the rendered Hammer icon; does not rotate the placed altar. Restart after changing.",
+          "zh": "渲染出的锤子图标的额外水平旋转角度（度）；不会旋转已放置的祭坛。修改后需重启。"
+        }
+      },
+      "Equipment Suitability::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable equipment buffs, class drawbacks and equipment penalties.",
+          "zh": "启用装备增益、职业缺陷与装备惩罚。"
+        }
+      },
+      "Equipment Suitability::PenaltiesEnabled": {
+        "name": "启用惩罚",
+        "desc": {
+          "src": "Enable inherent class drawbacks and wrong-equipment penalties.",
+          "zh": "启用职业固有缺陷与错误装备惩罚。"
+        }
+      },
+      "Equipment Suitability::BaseCritChancePercent": {
+        "name": "基础暴击率百分比",
+        "desc": {
+          "src": "Base HECS critical-hit chance for assigned classes; equipment and class modifiers add percentage points. Final chance is capped at 75 percent.",
+          "zh": "已分配职业的基础暴击几率；装备和职业修正会在此基础上按百分点累加。最终几率上限为 75%。"
+        }
+      },
+      "Equipment Suitability::CritDamageMultiplier": {
+        "name": "暴击伤害倍率",
+        "desc": {
+          "src": "Damage multiplier for an HECS critical hit. Rolls apply to skill-based damage hits, not passive damage without a skill.",
+          "zh": "暴击造成的伤害倍率。仅在基于技能的伤害命中上判定，对没有技能来源的被动伤害不生效。"
+        }
+      },
+      "Equipment Suitability::ClassDrawbackScale": {
+        "name": "职业缺陷系数",
+        "desc": {
+          "src": "Scale inherent class drawbacks. 0 disables these drawbacks.",
+          "zh": "职业固有缺陷的强度倍率。设为 0 则关闭这些缺陷。"
+        }
+      },
+      "Equipment Suitability::WrongEquipmentPenaltyScale": {
+        "name": "错误装备惩罚系数",
+        "desc": {
+          "src": "Scale wrong weapon, missing required shield, and mismatched armor penalties.",
+          "zh": "错误武器、缺少所需盾牌以及护甲不匹配这三类惩罚的强度倍率。"
+        }
+      },
+      "Equipment Suitability::RoleBonusScale": {
+        "name": "职责加成系数",
+        "desc": {
+          "src": "Scale extra health, stamina, eitr, movement, regen and attack speed bonuses. 0 disables these extra bonuses.",
+          "zh": "额外生命、耐力、精气、移动、回复与攻击速度加成的倍率。设为 0 则关闭这些额外加成。"
+        }
+      },
+      "Equipment Suitability::RoleGrowthPerPromotionPercent": {
+        "name": "每次晋升职责成长百分比",
+        "desc": {
+          "src": "Percent of the base role bonus added per promotion rank; 25 gives scales 1/1.25/1.5/1.75.",
+          "zh": "每次晋升在基础职责加成之上再增加的百分比；设为 25 时依次为 1/1.25/1.5/1.75 倍。"
+        }
+      },
+      "Equipment Suitability::BaseDamagePercent": {
+        "name": "基础伤害百分比",
+        "desc": {
+          "src": "Extra damage percent for suitable weapon hits.",
+          "zh": "使用适配武器命中时获得的额外伤害百分比。"
+        }
+      },
+      "Equipment Suitability::DamagePerPromotionPercent": {
+        "name": "每次晋升伤害百分比",
+        "desc": {
+          "src": "Added damage percent per promotion rank.",
+          "zh": "每次晋升额外增加的伤害百分比。"
+        }
+      },
+      "Equipment Suitability::BaseArmorPercent": {
+        "name": "基础护甲百分比",
+        "desc": {
+          "src": "Extra body armor percent when both chest and legs match the recommended armor category.",
+          "zh": "当胸甲和腿甲都与推荐护甲类别匹配时，获得的额外身体护甲百分比。"
+        }
+      },
+      "Equipment Suitability::ArmorPerPromotionPercent": {
+        "name": "每次晋升护甲百分比",
+        "desc": {
+          "src": "Added armor percent per promotion rank.",
+          "zh": "每次晋升额外增加的护甲百分比。"
+        }
+      },
+      "Class Progression::FirstPromotionLevel": {
+        "name": "首次晋升等级",
+        "desc": {
+          "src": "Required WackyEpicMMOSystem level for the first promotion. The branch is chosen at the Harrison Class Altar.",
+          "zh": "首次晋升所需的 WackyEpicMMOSystem 等级。分支在 Harrison 职业祭坛处选择。"
+        }
+      },
+      "Class Progression::SecondPromotionLevel": {
+        "name": "二次晋升等级",
+        "desc": {
+          "src": "Required WackyEpicMMOSystem level for the second awakening at the Harrison Class Altar.",
+          "zh": "在 Harrison 职业祭坛进行二次觉醒所需的 WackyEpicMMOSystem 等级。"
+        }
+      },
+      "Class Progression::MythicPromotionLevel": {
+        "name": "神话晋升等级",
+        "desc": {
+          "src": "Required WackyEpicMMOSystem level for the mythic awakening at the Harrison Class Altar.",
+          "zh": "在 Harrison 职业祭坛进行神话觉醒所需的 WackyEpicMMOSystem 等级。"
+        }
+      },
+      "Harrison Class Altar::BuildRequirements": {
+        "name": "建造材料需求",
+        "desc": {
+          "src": "Materials required to build the Harrison Class Altar. Format: PrefabName:Amount,PrefabName:Amount",
+          "zh": "建造哈里森职业祭坛所需材料。格式：PrefabName:数量,PrefabName:数量"
+        },
+        "value": {
+          "src": "Wood:1,Stone:1",
+          "zh": ""
+        }
+      },
+      "Harrison Class Altar::HoverNameEnglish": {
+        "name": "英文悬停名称",
+        "desc": {
+          "src": "Hover name shown when Valheim is using English.",
+          "zh": "游戏语言为英语时显示的悬停名称。"
+        },
+        "value": {
+          "src": "Harrison Class Altar",
+          "zh": ""
+        }
+      },
+      "Harrison Class Altar::HoverNameVietnamese": {
+        "name": "越南文悬停名称",
+        "desc": {
+          "src": "Hover name shown when Valheim is using Vietnamese.",
+          "zh": "游戏语言为越南语时显示的悬停名称。"
+        },
+        "value": {
+          "src": "Harrison Class Altar",
+          "zh": ""
+        }
+      },
+      "Harrison Class Altar::InteractionTextEnglish": {
+        "name": "英文交互文本",
+        "desc": {
+          "src": "Interaction prompt shown next to the Use key when Valheim is using English.",
+          "zh": "游戏语言为英语时，「使用」键旁显示的交互提示。"
+        },
+        "value": {
+          "src": "Interact with Class Altar",
+          "zh": ""
+        }
+      },
+      "Harrison Class Altar::InteractionTextVietnamese": {
+        "name": "越南文交互文本",
+        "desc": {
+          "src": "Interaction prompt shown next to the Use key when Valheim is using Vietnamese.",
+          "zh": "游戏语言为越南语时，「使用」键旁显示的交互提示。"
+        },
+        "value": {
+          "src": "Tương tác với Class Altar",
+          "zh": ""
+        }
+      },
+      "Awakening Requirements::FirstPromotion": {
+        "name": "首次晋升",
+        "desc": {
+          "src": "Materials consumed by the first awakening.",
+          "zh": "第一次觉醒消耗的材料。"
+        },
+        "value": {
+          "src": "SurtlingCore:5,Ruby:2",
+          "zh": ""
+        }
+      },
+      "Awakening Requirements::SecondPromotion": {
+        "name": "二次晋升",
+        "desc": {
+          "src": "Materials consumed by the second awakening.",
+          "zh": "第二次觉醒消耗的材料。"
+        },
+        "value": {
+          "src": "SurtlingCore:10,Ruby:5",
+          "zh": ""
+        }
+      },
+      "Awakening Requirements::MythicPromotion": {
+        "name": "神话晋升",
+        "desc": {
+          "src": "Materials consumed by the mythic awakening.",
+          "zh": "神话觉醒消耗的材料。"
+        },
+        "value": {
+          "src": "BlackCore:5,Thunderstone:3",
+          "zh": ""
+        }
+      },
+      "Server Balance::Preset": {
+        "name": "预设",
+        "desc": {
+          "src": "Casual: half awakening/reset costs and trials, half default penalties, 1.5x mastery XP. Standard: unchanged. Hardcore: 1.5x costs/trials/default penalties, 0.75x mastery XP. Explicit per-class balance values remain final. Every peer must use the same config.",
+          "zh": "休闲：觉醒/重置消耗与试炼减半，默认惩罚减半，精通经验 1.5 倍。标准：不变。硬核：消耗/试炼/默认惩罚 1.5 倍，精通经验 0.75 倍。明确的单职业平衡数值始终优先生效。所有玩家必须使用相同配置。"
+        }
+      },
+      "Awakening Trials::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Require themed creature kills since choosing a class or the last awakening. Disabling retains progress.",
+          "zh": "要求自选择职业或上次觉醒以来击杀对应主题生物。禁用会保留进度。"
+        }
+      },
+      "Awakening Trials::FirstKills": {
+        "name": "首次击杀数",
+        "desc": {
+          "src": "Nonnegative amount before preset scaling. Zero disables this requirement/reward.",
+          "zh": "预设倍率生效前的非负数值。设为 0 则关闭该需求/奖励。"
+        }
+      },
+      "Awakening Trials::SecondKills": {
+        "name": "二次击杀数",
+        "desc": {
+          "src": "Nonnegative amount before preset scaling. Zero disables this requirement/reward.",
+          "zh": "预设倍率生效前的非负数值。设为 0 则关闭该需求/奖励。"
+        }
+      },
+      "Class Mastery::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Earn persistent family mastery from creature kills. Disable to stop earning and remove the bonus while retaining saved XP.",
+          "zh": "通过击杀生物获得持久的家族精通。禁用后停止累积并移除加成，但保留已存经验。"
+        }
+      },
+      "Class Mastery::KillExperience": {
+        "name": "击杀经验值",
+        "desc": {
+          "src": "Nonnegative amount before preset scaling. Zero disables this requirement/reward.",
+          "zh": "预设倍率生效前的非负数值。设为 0 则关闭该需求/奖励。"
+        }
+      },
+      "Class Mastery::BossExperience": {
+        "name": "Boss 经验值",
+        "desc": {
+          "src": "Nonnegative amount before preset scaling. Zero disables this requirement/reward.",
+          "zh": "预设倍率生效前的非负数值。设为 0 则关闭该需求/奖励。"
+        }
+      },
+      "Class Mastery::ExperiencePerLevel": {
+        "name": "每级经验值",
+        "desc": {
+          "src": "XP needed from mastery level 0 to 1. Later level costs add ExperienceIncreasePerLevel for each level. Presets scale XP rewards.",
+          "zh": "从精通 0 级升到 1 级所需的经验值。之后每级的所需经验按“每级经验递增”逐级叠加。预设会按倍率放大经验奖励。"
+        }
+      },
+      "Class Mastery::ExperienceIncreasePerLevel": {
+        "name": "每级经验递增",
+        "desc": {
+          "src": "Extra XP added to the cost of each successive mastery level. With base 300 and increase 300, costs are 300/600/900/1200/1500. Zero keeps a flat cost.",
+          "zh": "每升一级精通时，在上一级所需经验基础上额外增加的经验值。基础 300、递增 300 时，各级消耗依次为 300/600/900/1200/1500。设为 0 则每级消耗保持不变。"
+        }
+      },
+      "Class Mastery::MaxLevel": {
+        "name": "最大等级",
+        "desc": {
+          "src": "Maximum mastery level.",
+          "zh": "精通等级上限。"
+        }
+      },
+      "Class Mastery::DamagePercentPerLevel": {
+        "name": "每级伤害百分比",
+        "desc": {
+          "src": "Additional suitable-weapon damage percentage points per family mastery level.",
+          "zh": "每提升一级本系精通，使用适配武器命中时额外增加的伤害百分点。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "No Class": {
+      "src": "No Class",
+      "zh": "无职业",
+      "seg": "names"
+    },
+    "Confirm Reset Class": {
+      "src": "Confirm Reset Class",
+      "zh": "确认重置职业",
+      "seg": "names"
+    },
+    "Mythic Awakening Complete": {
+      "src": "Mythic Awakening Complete",
+      "zh": "神话觉醒完成",
+      "seg": "names"
+    },
+    "Mythic Promotion": {
+      "src": "Mythic Promotion",
+      "zh": "神话晋阶",
+      "seg": "names"
+    },
+    "Second Promotion": {
+      "src": "Second Promotion",
+      "zh": "二次晋阶",
+      "seg": "names"
+    },
+    "First Promotion": {
+      "src": "First Promotion",
+      "zh": "首次晋阶",
+      "seg": "names"
+    },
+    "Average Strength/Intellect": {
+      "src": "Average Strength/Intellect",
+      "zh": "力量/智力平均值",
+      "seg": "names"
+    },
+    "Awakening Stones": {
+      "src": "Awakening Stones",
+      "zh": "觉醒石",
+      "seg": "names"
+    },
+    "Class Reset": {
+      "src": "Class Reset",
+      "zh": "重置职业",
+      "seg": "names"
+    },
+    "Class Ceremony": {
+      "src": "Class Ceremony",
+      "zh": "职业仪式",
+      "seg": "names"
+    },
+    "Harrison Class Altar": {
+      "src": "Harrison Class Altar",
+      "zh": "哈里森职业祭坛",
+      "seg": "names"
+    },
+    "Equipment Suitability": {
+      "src": "Equipment Suitability",
+      "zh": "装备适配",
+      "seg": "names"
+    },
+    "Class Progression": {
+      "src": "Class Progression",
+      "zh": "职业进度",
+      "seg": "names"
+    },
+    "Awakening Requirements": {
+      "src": "Awakening Requirements",
+      "zh": "觉醒需求",
+      "seg": "names"
+    },
+    "Awakening Trials": {
+      "src": "Awakening Trials",
+      "zh": "觉醒试炼",
+      "seg": "names"
+    },
+    "Class Mastery": {
+      "src": "Class Mastery",
+      "zh": "职业精通",
+      "seg": "names"
+    },
+    "Harrison Class System": {
+      "src": "Harrison Class System",
+      "zh": "哈里森职业系统",
+      "seg": "names"
+    },
+    "Heavy chest + legs": {
+      "src": "Heavy chest + legs",
+      "zh": "重甲胸甲 + 腿甲",
+      "homes": [
+        "method:ClassEquipmentSuitability.Describe"
+      ],
+      "seg": "dialogs"
+    },
+    "Sword, axe / two-handed axe, or spear (shield optional)": {
+      "src": "Sword, axe / two-handed axe, or spear (shield optional)",
+      "zh": "剑、斧／双手斧，或矛（可加盾）",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Sword + shield": {
+      "src": "Sword + shield",
+      "zh": "剑 + 盾",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Axe or two-handed axe": {
+      "src": "Axe or two-handed axe",
+      "zh": "斧或双手斧",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Sword or spear": {
+      "src": "Sword or spear",
+      "zh": "剑或矛",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Elemental or blood magic staff": {
+      "src": "Elemental or blood magic staff",
+      "zh": "元素法杖或血魔法法杖",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Elemental magic staff": {
+      "src": "Elemental magic staff",
+      "zh": "元素法杖",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Blood or elemental magic staff": {
+      "src": "Blood or elemental magic staff",
+      "zh": "血魔法法杖或元素法杖",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Bow, crossbow, or spear": {
+      "src": "Bow, crossbow, or spear",
+      "zh": "弓、弩或矛",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Bow": {
+      "src": "Bow",
+      "zh": "弓",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Spear or bow": {
+      "src": "Spear or bow",
+      "zh": "矛或弓",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Crossbow": {
+      "src": "Crossbow",
+      "zh": "弩",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Knife, sword, or fist weapon": {
+      "src": "Knife, sword, or fist weapon",
+      "zh": "匕首、剑或拳套",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Knife": {
+      "src": "Knife",
+      "zh": "匕首",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Sword": {
+      "src": "Sword",
+      "zh": "剑",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Knife or fist weapon": {
+      "src": "Knife or fist weapon",
+      "zh": "匕首或拳套",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Sword, mace, or polearm (shield optional)": {
+      "src": "Sword, mace, or polearm (shield optional)",
+      "zh": "剑、锤或长柄武器（可加盾）",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Sword or mace + shield": {
+      "src": "Sword or mace + shield",
+      "zh": "剑或锤 + 盾",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Mace or polearm": {
+      "src": "Mace or polearm",
+      "zh": "锤或长柄武器",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Mace + shield": {
+      "src": "Mace + shield",
+      "zh": "锤 + 盾",
+      "homes": [
+        "method:ClassEquipmentSuitability.BuildProfile"
+      ],
+      "seg": "dialogs"
+    },
+    "Light chest + legs (robes allowed)": {
+      "src": "Light chest + legs (robes allowed)",
+      "zh": "轻甲胸甲 + 腿甲（可穿长袍）",
+      "homes": [
+        "method:ClassEquipmentSuitability.Describe"
+      ],
+      "seg": "dialogs"
+    },
+    "-1 keeps the existing global/rank or family value. 0 disables this modifier. Explicit values are final and are not scaled again.": {
+      "src": "-1 keeps the existing global/rank or family value. 0 disables this modifier. Explicit values are final and are not scaled again.",
+      "zh": "-1 表示沿用现有的全局／等级或同倍数值。0 表示关闭该修正项。填写的具体数值即为最终值，不会再按倍率二次调整。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "DropChancePercent": {
+      "src": "DropChancePercent",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Independent drop chance per non-player creature death, in percent. 0.5 means one in 200 on average; 0 disables this stone's drops. The network owner rolls once.": {
+      "src": "Independent drop chance per non-player creature death, in percent. 0.5 means one in 200 on average; 0 disables this stone's drops. The network owner rolls once.",
+      "zh": "每只非玩家生物死亡时的独立掉落概率，单位为百分比。0.5 表示平均每 200 只出 1 个；0 表示该觉醒石不再掉落。由联机房主掷一次骰。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Amount": {
+      "src": "Amount",
+      "zh": "数量",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Matching family awakening stones consumed at this rank. 0 removes this stone cost.": {
+      "src": "Matching family awakening stones consumed at this rank. 0 removes this stone cost.",
+      "zh": "达到此晋阶等级时消耗的同系觉醒石数量。0 表示不再消耗觉醒石。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Class data is not loaded.": {
+      "src": "Class data is not loaded.",
+      "zh": "职业数据尚未加载。",
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "seg": "tips"
+    },
+    "Change Class": {
+      "src": "Change Class",
+      "zh": "更换职业",
+      "seg": "tips"
+    },
+    "Choose a starting class": {
+      "src": "Choose a starting class",
+      "zh": "选择初始职业",
+      "seg": "tips"
+    },
+    "Browse each class, review its role and promotion paths, then confirm your choice.": {
+      "src": "Browse each class, review its role and promotion paths, then confirm your choice.",
+      "zh": "逐个浏览职业，查看其定位与晋阶路线，然后确认你的选择。",
+      "seg": "tips"
+    },
+    "No further awakening is available.": {
+      "src": "No further awakening is available.",
+      "zh": "没有可用的后续觉醒。",
+      "seg": "tips"
+    },
+    "Choose First Promotion": {
+      "src": "Choose First Promotion",
+      "zh": "选择首次晋阶",
+      "seg": "tips"
+    },
+    "Changing class will reset all HECS class progression. Click Confirm Reset Class to continue.": {
+      "src": "Changing class will reset all HECS class progression. Click Confirm Reset Class to continue.",
+      "zh": "更换职业将清空全部 HECS 职业进度。点击「确认重置职业」继续。",
+      "seg": "tips"
+    },
+    "Class reset requires Light of the God and coins. Check the required amounts.": {
+      "src": "Class reset requires Light of the God and coins. Check the required amounts.",
+      "zh": "重置职业需要神明之光与货币。请查看所需数量。",
+      "seg": "tips"
+    },
+    "HARRISON CLASS ALTAR": {
+      "src": "HARRISON CLASS ALTAR",
+      "zh": "哈里森职业祭坛",
+      "seg": "tips"
+    },
+    "CHOOSE YOUR STARTING CLASS": {
+      "src": "CHOOSE YOUR STARTING CLASS",
+      "zh": "选择你的初始职业",
+      "seg": "tips"
+    },
+    "Class Effects": {
+      "src": "Class Effects",
+      "zh": "职业效果",
+      "seg": "tips"
+    },
+    "< Previous": {
+      "src": "< Previous",
+      "zh": "< 上一项",
+      "seg": "tips"
+    },
+    "Next >": {
+      "src": "Next >",
+      "zh": "下一个 >",
+      "seg": "tips"
+    },
+    "Choose carefully. Changing class later requires rare materials.\n\nConfirm this class or Cancel to keep browsing.": {
+      "src": "Choose carefully. Changing class later requires rare materials.\n\nConfirm this class or Cancel to keep browsing.",
+      "zh": "请谨慎选择。日后更换职业需要稀有材料。\n\n确认选择该职业，或点击取消继续浏览。",
+      "seg": "tips"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "seg": "tips"
+    },
+    "No promotion paths are configured.": {
+      "src": "No promotion paths are configured.",
+      "zh": "未配置任何晋阶路线。",
+      "seg": "tips"
+    },
+    "Promotion Paths:": {
+      "src": "Promotion Paths:",
+      "zh": "晋阶路线：",
+      "seg": "tips"
+    },
+    "Class image unavailable": {
+      "src": "Class image unavailable",
+      "zh": "职业图像不可用",
+      "seg": "tips"
+    },
+    "Back to Current Class": {
+      "src": "Back to Current Class",
+      "zh": "返回当前职业",
+      "seg": "tips"
+    },
+    "Mythic awakening complete.\nNo further awakening is available.": {
+      "src": "Mythic awakening complete.\nNo further awakening is available.",
+      "zh": "神话觉醒完成。\n没有可用的后续觉醒。",
+      "seg": "tips"
+    },
+    "No valid promotion path is available.": {
+      "src": "No valid promotion path is available.",
+      "zh": "没有可用的晋阶路线。",
+      "seg": "tips"
+    },
+    "Reset class progression? Your level is kept. Click Confirm Reset.": {
+      "src": "Reset class progression? Your level is kept. Click Confirm Reset.",
+      "zh": "重置职业进度？你的等级会保留。点击「确认重置」继续。",
+      "seg": "tips"
+    },
+    "Mythic awakening complete.": {
+      "src": "Mythic awakening complete.",
+      "zh": "神话觉醒完成。",
+      "seg": "tips"
+    },
+    "RESET CLASS": {
+      "src": "RESET CLASS",
+      "zh": "重置职业",
+      "seg": "tips"
+    },
+    "reset\nYour class, branch and awakenings will be cleared.\nYour level and attributes are kept.": {
+      "src": "reset\nYour class, branch and awakenings will be cleared.\nYour level and attributes are kept.",
+      "zh": "重置\n你的职业、分支与觉醒记录将被清空。\n你的等级与属性会保留。",
+      "seg": "tips"
+    },
+    "Items consumed on confirmation:": {
+      "src": "Items consumed on confirmation:",
+      "zh": "确认后消耗的物品：",
+      "seg": "tips"
+    },
+    "Bring all required materials to reset your class.": {
+      "src": "Bring all required materials to reset your class.",
+      "zh": "带齐重置职业所需的全部材料。",
+      "seg": "tips"
+    },
+    "Ready to reset. Spent awakening materials are not refunded.": {
+      "src": "Ready to reset. Spent awakening materials are not refunded.",
+      "zh": "已可重置。已消耗的觉醒材料不会退还。",
+      "seg": "tips"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "seg": "tips"
+    },
+    "Base": {
+      "src": "Base",
+      "zh": "基础",
+      "seg": "tips"
+    },
+    "No materials required.": {
+      "src": "No materials required.",
+      "zh": "无需材料。",
+      "seg": "tips"
+    },
+    "Light of the God": {
+      "src": "Light of the God",
+      "zh": "神明之光",
+      "seg": "tips"
+    },
+    "players": {
+      "src": "players",
+      "zh": "玩家",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "A rare crimson divine light. Bring it with coins to the Harrison Class Altar to reset your class.": {
+      "src": "A rare crimson divine light. Bring it with coins to the Harrison Class Altar to reset your class.",
+      "zh": "一缕罕见的绯红神光。带上它与货币前往哈里森职业祭坛，即可重置职业。",
+      "seg": "tips"
+    },
+    "altar close": {
+      "src": "altar close",
+      "zh": "祭坛关闭",
+      "seg": "tips"
+    },
+    "class-change notification": {
+      "src": "class-change notification",
+      "zh": "职业变更通知",
+      "seg": "tips"
+    },
+    "awakening notification": {
+      "src": "awakening notification",
+      "zh": "觉醒通知",
+      "seg": "tips"
+    },
+    "No class effects. Choose a class at the Harrison Class Altar.": {
+      "src": "No class effects. Choose a class at the Harrison Class Altar.",
+      "zh": "尚无职业效果。请在哈里森职业祭坛处选择职业。",
+      "seg": "tips"
+    },
+    "Equipment damage": {
+      "src": "Equipment damage",
+      "zh": "装备伤害",
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "seg": "tips"
+    },
+    "Maximum health": {
+      "src": "Maximum health",
+      "zh": "生命值上限",
+      "seg": "tips"
+    },
+    "Maximum stamina": {
+      "src": "Maximum stamina",
+      "zh": "耐力上限",
+      "seg": "tips"
+    },
+    "Maximum eitr": {
+      "src": "Maximum eitr",
+      "zh": "埃达之能上限",
+      "seg": "tips"
+    },
+    "Movement speed": {
+      "src": "Movement speed",
+      "zh": "移动速度",
+      "seg": "tips"
+    },
+    "Health regeneration": {
+      "src": "Health regeneration",
+      "zh": "生命回复",
+      "seg": "tips"
+    },
+    "Stamina regeneration": {
+      "src": "Stamina regeneration",
+      "zh": "耐力回复",
+      "seg": "tips"
+    },
+    "Eitr regeneration": {
+      "src": "Eitr regeneration",
+      "zh": "埃达之能回复",
+      "seg": "tips"
+    },
+    "Carry weight": {
+      "src": "Carry weight",
+      "zh": "负重",
+      "seg": "tips"
+    },
+    "Attack speed": {
+      "src": "Attack speed",
+      "zh": "攻击速度",
+      "seg": "tips"
+    },
+    "Strength": {
+      "src": "Strength",
+      "zh": "力量",
+      "seg": "tips"
+    },
+    "Intellect": {
+      "src": "Intellect",
+      "zh": "智力",
+      "seg": "tips"
+    },
+    "Agility": {
+      "src": "Agility",
+      "zh": "敏捷",
+      "seg": "tips"
+    },
+    "bow/crossbow pierce/elemental": {
+      "src": "bow/crossbow pierce/elemental",
+      "zh": "弓/弩：穿透/元素",
+      "seg": "tips"
+    },
+    "knife slash/pierce": {
+      "src": "knife slash/pierce",
+      "zh": "匕首：劈砍/戳刺",
+      "seg": "tips"
+    },
+    "No class attribute passive.": {
+      "src": "No class attribute passive.",
+      "zh": "无职业属性被动效果。",
+      "seg": "tips"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "数值",
+      "seg": "tips"
+    },
+    "Penalties disabled": {
+      "src": "Penalties disabled",
+      "zh": "惩罚已关闭",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Class mastery disabled": {
+      "src": "Class mastery disabled",
+      "zh": "职业精通已关闭",
+      "seg": "tips"
+    },
+    "Trial: disabled / no kills required": {
+      "src": "Trial: disabled / no kills required",
+      "zh": "试炼：已关闭／无需击杀",
+      "seg": "tips"
+    },
+    "Warrior": {
+      "src": "Warrior",
+      "zh": "战士",
+      "seg": "tips"
+    },
+    "A durable frontline fighter built around strength, pressure, and battlefield control.": {
+      "src": "A durable frontline fighter built around strength, pressure, and battlefield control.",
+      "zh": "以力量、压迫与控场为核心的前排硬汉。",
+      "seg": "tips"
+    },
+    "Mage": {
+      "src": "Mage",
+      "zh": "法师",
+      "seg": "tips"
+    },
+    "A spell-focused class that trades durability for magical power, control, and elemental versatility.": {
+      "src": "A spell-focused class that trades durability for magical power, control, and elemental versatility.",
+      "zh": "以法术为核心的职业，用生存能力换取魔法威力、控场能力与元素灵活性。",
+      "seg": "tips"
+    },
+    "Hunter": {
+      "src": "Hunter",
+      "zh": "猎人",
+      "seg": "tips"
+    },
+    "A mobile ranged specialist focused on precision, survival, tracking, and sustained pressure from distance.": {
+      "src": "A mobile ranged specialist focused on precision, survival, tracking, and sustained pressure from distance.",
+      "zh": "机动性强的远程专精职业，擅长精准射击、生存、追踪与远距离持续施压。",
+      "seg": "tips"
+    },
+    "Rogue": {
+      "src": "Rogue",
+      "zh": "盗贼",
+      "seg": "tips"
+    },
+    "A fast close-range class built around agility, burst damage, positioning, and evasive play.": {
+      "src": "A fast close-range class built around agility, burst damage, positioning, and evasive play.",
+      "zh": "围绕敏捷、爆发伤害、走位与闪避构筑的近战快攻职业。",
+      "seg": "tips"
+    },
+    "Paladin": {
+      "src": "Paladin",
+      "zh": "圣武士",
+      "seg": "tips"
+    },
+    "A resilient holy warrior combining melee combat, protection, support, and disciplined endurance.": {
+      "src": "A resilient holy warrior combining melee combat, protection, support, and disciplined endurance.",
+      "zh": "坚韧的圣武士，将近战作战、防护、辅助与自律的耐力融为一体。",
+      "seg": "tips"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "seg": "tips"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "tips"
+    },
+    "Materials": {
+      "src": "Materials",
+      "zh": "材料",
+      "seg": "tips"
+    },
+    "Extra materials required for this target class, in addition to its family Awakening Stones. Prefab:Amount comma-separated; leave empty for stones only. Existing global extra-material lists are independently controlled by IncludeExtraMaterials.": {
+      "src": "Extra materials required for this target class, in addition to its family Awakening Stones. Prefab:Amount comma-separated; leave empty for stones only. Existing global extra-material lists are independently controlled by IncludeExtraMaterials.",
+      "zh": "选择该目标职业时，除同系觉醒石之外还需额外消耗的材料。格式为 Prefab:Amount，用英文逗号分隔；留空则只需觉醒石。已有的全局额外材料清单由 IncludeExtraMaterials 单独控制。",
+      "seg": "tips"
+    },
+    "Class": {
+      "src": "Class",
+      "zh": "职业",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Suitable-weapon damage bonus, percent.": {
+      "src": "Suitable-weapon damage bonus, percent.",
+      "zh": "适配武器的伤害加成，百分比。",
+      "seg": "tips"
+    },
+    "Matching chest-and-legs armor bonus, percent.": {
+      "src": "Matching chest-and-legs armor bonus, percent.",
+      "zh": "胸甲与腿甲匹配的护甲加成，百分比。",
+      "seg": "tips"
+    },
+    "Wrong-weapon or missing-shield damage penalty magnitude, percent.": {
+      "src": "Wrong-weapon or missing-shield damage penalty magnitude, percent.",
+      "zh": "武器用错或缺少盾牌时的伤害惩罚幅度，百分比。",
+      "seg": "tips"
+    },
+    "Wrong-weapon attack-speed penalty magnitude, percent.": {
+      "src": "Wrong-weapon attack-speed penalty magnitude, percent.",
+      "zh": "武器用错时的攻击速度惩罚幅度，百分比。",
+      "seg": "tips"
+    },
+    "Wrong-weapon critical-chance penalty magnitude, percentage points.": {
+      "src": "Wrong-weapon critical-chance penalty magnitude, percentage points.",
+      "zh": "武器用错时的暴击率惩罚幅度，百分点。",
+      "seg": "tips"
+    },
+    "Armor penalty magnitude for two mismatched pieces, percent; one piece applies half.": {
+      "src": "Armor penalty magnitude for two mismatched pieces, percent; one piece applies half.",
+      "zh": "两件护甲不匹配时的惩罚幅度（百分比）；只错一件时按一半计算。",
+      "seg": "tips"
+    },
+    "Class attribute damage bonus per point, percent.": {
+      "src": "Class attribute damage bonus per point, percent.",
+      "zh": "每点职业属性提供的伤害加成，百分比。",
+      "seg": "tips"
+    },
+    "Maximum class attribute damage bonus, percent.": {
+      "src": "Maximum class attribute damage bonus, percent.",
+      "zh": "职业属性伤害加成上限，百分比。",
+      "seg": "tips"
+    },
+    "Play the native Kneel emote after successful selection/awakening. Disable to isolate conflicts with animation or race mods; progression still completes.": {
+      "src": "Play the native Kneel emote after successful selection/awakening. Disable to isolate conflicts with animation or race mods; progression still completes.",
+      "zh": "选择/觉醒成功后播放原版下跪动作。与动画或种族模组冲突时可关闭；流程照常完成。",
+      "seg": "tips"
+    },
+    "Spawn native Forsaken startup visuals/audio after successful selection/awakening. Disable to isolate conflicts with effect mods; progression still completes.": {
+      "src": "Spawn native Forsaken startup visuals/audio after successful selection/awakening. Disable to isolate conflicts with effect mods; progression still completes.",
+      "zh": "选择/觉醒成功后播放原版\"被遗弃者\"开局特效与音效。与特效模组冲突时可关闭；流程照常完成。",
+      "seg": "tips"
+    },
+    "Mythic": {
+      "src": "Mythic",
+      "zh": "神话",
+      "seg": "tips"
+    },
+    "Also consume the materials in Awakening Requirements. False uses family stones only; preserves older configured material lists without charging them.": {
+      "src": "Also consume the materials in Awakening Requirements. False uses family stones only; preserves older configured material lists without charging them.",
+      "zh": "同时消耗觉醒需求中列出的材料。关闭则只使用同系觉醒石；已配置的旧材料清单会被保留但不实际扣除。",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Enable equipment buffs, class drawbacks and equipment penalties.": {
+      "src": "Enable equipment buffs, class drawbacks and equipment penalties.",
+      "zh": "启用装备增益、职业固有劣势与装备惩罚。",
+      "seg": "tips"
+    },
+    "Enable inherent class drawbacks and wrong-equipment penalties.": {
+      "src": "Enable inherent class drawbacks and wrong-equipment penalties.",
+      "zh": "启用职业固有劣势与错误装备惩罚。",
+      "seg": "tips"
+    },
+    "Materials required to build the Harrison Class Altar. Format: PrefabName:Amount,PrefabName:Amount": {
+      "src": "Materials required to build the Harrison Class Altar. Format: PrefabName:Amount,PrefabName:Amount",
+      "zh": "建造哈里森职业祭坛所需的材料。格式：PrefabName:Amount,PrefabName:Amount",
+      "seg": "tips"
+    },
+    "Hover name shown when Valheim is using English.": {
+      "src": "Hover name shown when Valheim is using English.",
+      "zh": "英灵神殿使用英文界面时显示的悬停名称。",
+      "seg": "tips"
+    },
+    "Hover name shown when Valheim is using Vietnamese.": {
+      "src": "Hover name shown when Valheim is using Vietnamese.",
+      "zh": "英灵神殿使用越南语界面时显示的悬停名称。",
+      "seg": "tips"
+    },
+    "Interact with Class Altar": {
+      "src": "Interact with Class Altar",
+      "zh": "与职业祭坛互动",
+      "seg": "tips"
+    },
+    "Interaction prompt shown next to the Use key when Valheim is using English.": {
+      "src": "Interaction prompt shown next to the Use key when Valheim is using English.",
+      "zh": "英灵神殿使用英文界面时，显示在使用键旁的互动提示文字。",
+      "seg": "tips"
+    },
+    "Interaction prompt shown next to the Use key when Valheim is using Vietnamese.": {
+      "src": "Interaction prompt shown next to the Use key when Valheim is using Vietnamese.",
+      "zh": "英灵神殿使用越南语界面时，显示在使用键旁的互动提示文字。",
+      "seg": "tips"
+    },
+    "Materials consumed by the first awakening.": {
+      "src": "Materials consumed by the first awakening.",
+      "zh": "首次觉醒消耗的材料。",
+      "seg": "tips"
+    },
+    "Materials consumed by the second awakening.": {
+      "src": "Materials consumed by the second awakening.",
+      "zh": "第二次觉醒消耗的材料。",
+      "seg": "tips"
+    },
+    "Materials consumed by the mythic awakening.": {
+      "src": "Materials consumed by the mythic awakening.",
+      "zh": "神话觉醒消耗的材料。",
+      "seg": "tips"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命",
+      "seg": "tips"
+    },
+    "Stamina": {
+      "src": "Stamina",
+      "zh": "耐力",
+      "seg": "tips"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "seg": "tips"
+    },
+    "CarryWeight": {
+      "src": "CarryWeight",
+      "zh": "负重",
+      "seg": "tips"
+    },
+    "Server Balance": {
+      "src": "Server Balance",
+      "zh": "服务器平衡",
+      "seg": "tips"
+    },
+    "Preset": {
+      "src": "Preset",
+      "zh": "预设",
+      "seg": "tips"
+    },
+    "Casual: half awakening/reset costs and trials, half default penalties, 1.5x mastery XP. Standard: unchanged. Hardcore: 1.5x costs/trials/default penalties, 0.75x mastery XP. Explicit per-class balance values remain final. Every peer must use the same config.": {
+      "src": "Casual: half awakening/reset costs and trials, half default penalties, 1.5x mastery XP. Standard: unchanged. Hardcore: 1.5x costs/trials/default penalties, 0.75x mastery XP. Explicit per-class balance values remain final. Every peer must use the same config.",
+      "zh": "休闲：觉醒／重置消耗与试炼减半，默认惩罚减半，精通经验 ×1.5。标准：保持不变。硬核：消耗／试炼／默认惩罚 ×1.5，精通经验 ×0.75。各职业单独设置的平衡数值仍为最终值。所有联机玩家必须使用相同配置。",
+      "seg": "tips"
+    },
+    "Require themed creature kills since choosing a class or the last awakening. Disabling retains progress.": {
+      "src": "Require themed creature kills since choosing a class or the last awakening. Disabling retains progress.",
+      "zh": "要求自选定职业或上次觉醒以来击杀指定主题的生物。关闭后保留当前进度。",
+      "seg": "tips"
+    },
+    "Comma-separated vanilla/modded creature prefab names. * accepts any creature. Players and tamed creatures never count.": {
+      "src": "Comma-separated vanilla/modded creature prefab names. * accepts any creature. Players and tamed creatures never count.",
+      "zh": "原版／MOD 生物的 prefab 名称，用英文逗号分隔。填 * 表示任意生物。玩家与已驯服的生物永远不计入。",
+      "seg": "tips"
+    },
+    "Earn persistent family mastery from creature kills. Disable to stop earning and remove the bonus while retaining saved XP.": {
+      "src": "Earn persistent family mastery from creature kills. Disable to stop earning and remove the bonus while retaining saved XP.",
+      "zh": "通过击杀生物积累永久的同系精通。关闭后停止累积并移除该加成，但已保存的经验值保留。",
+      "seg": "tips"
+    },
+    "Runestone": {
+      "src": "Runestone",
+      "zh": "符文石",
+      "seg": "tips"
+    },
+    "Interaction": {
+      "src": "Interaction",
+      "zh": "交互",
+      "seg": "tips"
+    },
+    "A class shrine built on a stone foundation with a front stone stair, ancient runestone, Eikthyr's offering bowl, and two ceremonial braziers.": {
+      "src": "A class shrine built on a stone foundation with a front stone stair, ancient runestone, Eikthyr's offering bowl, and two ceremonial braziers.",
+      "zh": "一座建在石头地基上的职业神龛，正面带石阶、古老的符文石、赤血灵鹿的献祭碗与两座仪式火盆。",
+      "seg": "tips"
+    },
+    "Fireplace": {
+      "src": "Fireplace",
+      "zh": "壁炉",
+      "seg": "tips"
+    },
+    "Smelter": {
+      "src": "Smelter",
+      "zh": "冶炼炉",
+      "seg": "tips"
+    },
+    "Localization": {
+      "src": "Localization",
+      "zh": "本地化",
+      "seg": "tips"
+    },
+    "HarrisonEpicClassSystem loaded. Awakening levels:": {
+      "src": "HarrisonEpicClassSystem loaded. Awakening levels:",
+      "zh": "HarrisonEpicClassSystem 已加载。觉醒等级："
+    },
+    "Suggested Armor:": {
+      "src": "Suggested Armor:",
+      "zh": "推荐护甲："
+    },
+    "Light chest + legs / robes": {
+      "src": "Light chest + legs / robes",
+      "zh": " 轻甲胸+腿甲 / 长袍"
+    },
+    "Attribute passive:": {
+      "src": "Attribute passive:",
+      "zh": "属性被动："
+    },
+    "Awakening Stone": {
+      "src": "Awakening Stone",
+      "zh": "觉醒石"
+    },
+    "One wrong armor piece: half penalty.\nEmpty slots: no mismatch penalty.": {
+      "src": "One wrong armor piece: half penalty.\nEmpty slots: no mismatch penalty.",
+      "zh": "错穿一件护甲：惩罚减半。\n空槽位：不产生不匹配惩罚。"
+    },
+    "Equipment bonuses disabled": {
+      "src": "Equipment bonuses disabled",
+      "zh": " 装备加成已禁用"
+    },
+    "Awakening Class": {
+      "src": "Awakening Class",
+      "zh": "觉醒职业"
+    },
+    "Amount consumed to reset at this awakening rank. 0 removes this material cost.": {
+      "src": "Amount consumed to reset at this awakening rank. 0 removes this material cost.",
+      "zh": "在觉醒的这个阶段重置时消耗的数量。0 表示不再消耗该材料。",
+      "from": "legacy"
+    },
+    "Chance per non-player creature death, in percent (0.1 means one in 1000). Only the creature's network owner rolls. 0 disables drops.": {
+      "src": "Chance per non-player creature death, in percent (0.1 means one in 1000). Only the creature's network owner rolls. 0 disables drops.",
+      "zh": "每只非玩家生物死亡时的掉落概率，单位为百分比（0.1 表示每 1000 只出 1 个）。仅由该生物的联机房主掷骰。0 表示不掉落。",
+      "from": "legacy"
+    },
+    "Additional yaw in degrees for the rendered Hammer icon; does not rotate the placed altar. Restart after changing.": {
+      "src": "Additional yaw in degrees for the rendered Hammer icon; does not rotate the placed altar. Restart after changing.",
+      "zh": "渲染出的锤头图标额外附加的偏转角度（度）；不会旋转已放置的祭坛。修改后需重启游戏。",
+      "from": "legacy"
+    },
+    "Base HECS critical-hit chance for assigned classes; equipment and class modifiers add percentage points. Final chance is capped at 75 percent.": {
+      "src": "Base HECS critical-hit chance for assigned classes; equipment and class modifiers add percentage points. Final chance is capped at 75 percent.",
+      "zh": "已分配职业的 HECS 基础暴击率；装备与职业修正是以百分点叠加。最终暴击率上限为百分之 75。",
+      "from": "legacy"
+    },
+    "Damage multiplier for an HECS critical hit. Rolls apply to skill-based damage hits, not passive damage without a skill.": {
+      "src": "Damage multiplier for an HECS critical hit. Rolls apply to skill-based damage hits, not passive damage without a skill.",
+      "zh": "HECS 暴击的伤害倍率。暴击判定只作用于技能造成的伤害，不作用于没有技能的被动伤害。",
+      "from": "legacy"
+    },
+    "Scale inherent class drawbacks. 0 disables these drawbacks.": {
+      "src": "Scale inherent class drawbacks. 0 disables these drawbacks.",
+      "zh": "职业固有劣势的强度倍数。0 表示不启用这些劣势。",
+      "from": "legacy"
+    },
+    "Scale wrong weapon, missing required shield, and mismatched armor penalties.": {
+      "src": "Scale wrong weapon, missing required shield, and mismatched armor penalties.",
+      "zh": "武器用错、缺少必要盾牌、护甲不匹配等惩罚的强度倍数。",
+      "from": "legacy"
+    },
+    "Scale extra health, stamina, eitr, movement, regen and attack speed bonuses. 0 disables these extra bonuses.": {
+      "src": "Scale extra health, stamina, eitr, movement, regen and attack speed bonuses. 0 disables these extra bonuses.",
+      "zh": "额外生命、耐力、埃达之能、移动速度、回复与攻击速度加成的强度倍数。0 表示不启用这些额外加成。",
+      "from": "legacy"
+    },
+    "Percent of the base role bonus added per promotion rank; 25 gives scales 1/1.25/1.5/1.75.": {
+      "src": "Percent of the base role bonus added per promotion rank; 25 gives scales 1/1.25/1.5/1.75.",
+      "zh": "每提升一个晋阶等级额外获得的基础定位加成百分比；25 表示各阶倍率为 1/1.25/1.5/1.75。",
+      "from": "legacy"
+    },
+    "Extra damage percent for suitable weapon hits.": {
+      "src": "Extra damage percent for suitable weapon hits.",
+      "zh": "使用适配武器命中时额外获得的伤害百分比。",
+      "from": "legacy"
+    },
+    "Added damage percent per promotion rank.": {
+      "src": "Added damage percent per promotion rank.",
+      "zh": "每提升一个晋阶等级增加的伤害百分比。",
+      "from": "legacy"
+    },
+    "Extra body armor percent when both chest and legs match the recommended armor category.": {
+      "src": "Extra body armor percent when both chest and legs match the recommended armor category.",
+      "zh": "胸甲与腿甲同时符合推荐护甲类别时，额外获得的身体护甲百分比。",
+      "from": "legacy"
+    },
+    "Added armor percent per promotion rank.": {
+      "src": "Added armor percent per promotion rank.",
+      "zh": "每提升一个晋阶等级增加的护甲百分比。",
+      "from": "legacy"
+    },
+    "Required WackyEpicMMOSystem level for the first promotion. The branch is chosen at the Harrison Class Altar.": {
+      "src": "Required WackyEpicMMOSystem level for the first promotion. The branch is chosen at the Harrison Class Altar.",
+      "zh": "首次晋阶所需的 WackyEpicMMOSystem 等级。分支在哈里森职业祭坛处选择。",
+      "from": "legacy"
+    },
+    "Required WackyEpicMMOSystem level for the second awakening at the Harrison Class Altar.": {
+      "src": "Required WackyEpicMMOSystem level for the second awakening at the Harrison Class Altar.",
+      "zh": "在哈里森职业祭坛处进行第二次觉醒所需的 WackyEpicMMOSystem 等级。",
+      "from": "legacy"
+    },
+    "Required WackyEpicMMOSystem level for the mythic awakening at the Harrison Class Altar.": {
+      "src": "Required WackyEpicMMOSystem level for the mythic awakening at the Harrison Class Altar.",
+      "zh": "在哈里森职业祭坛处进行神话觉醒所需的 WackyEpicMMOSystem 等级。",
+      "from": "legacy"
+    },
+    "XP needed from mastery level 0 to 1. Later level costs add ExperienceIncreasePerLevel for each level. Presets scale XP rewards.": {
+      "src": "XP needed from mastery level 0 to 1. Later level costs add ExperienceIncreasePerLevel for each level. Presets scale XP rewards.",
+      "zh": "精通等级从 0 升到 1 所需的经验值。之后每一级的消耗都在此基础上各增加 ExperienceIncreasePerLevel。预设会按倍率调整经验奖励。",
+      "from": "legacy"
+    },
+    "Extra XP added to the cost of each successive mastery level. With base 300 and increase 300, costs are 300/600/900/1200/1500. Zero keeps a flat cost.": {
+      "src": "Extra XP added to the cost of each successive mastery level. With base 300 and increase 300, costs are 300/600/900/1200/1500. Zero keeps a flat cost.",
+      "zh": "每一级精通消耗的额外经验值递增量。基础 300、递增 300 时，各级消耗为 300/600/900/1200/1500。设为 0 则每级消耗保持不变。",
+      "from": "legacy"
+    },
+    "Maximum mastery level.": {
+      "src": "Maximum mastery level.",
+      "zh": "精通等级上限。",
+      "from": "legacy"
+    },
+    "Additional suitable-weapon damage percentage points per family mastery level.": {
+      "src": "Additional suitable-weapon damage percentage points per family mastery level.",
+      "zh": "每级同系精通额外增加的适配武器伤害百分点。",
+      "from": "legacy"
+    },
+    "Nonnegative amount before preset scaling. Zero disables this requirement/reward.": {
+      "src": "Nonnegative amount before preset scaling. Zero disables this requirement/reward.",
+      "zh": "应用预设倍率前的数量，不能为负。设为 0 表示关闭该项需求／奖励。",
+      "from": "legacy"
+    },
+    "Awaken": {
+      "src": "Awaken",
+      "zh": "觉醒",
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderCurrentClass"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Level: {0}",
+      "replacement": "等级：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RefreshPolished"
+      ]
+    },
+    {
+      "template": "Required Level: {0}/{1}",
+      "replacement": "所需等级：{0}/{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RefreshPolished"
+      ]
+    },
+    {
+      "template": "Level: {0}/{1}",
+      "replacement": "等级：{0}/{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RefreshPolished"
+      ]
+    },
+    {
+      "template": "Awaken to {0}",
+      "replacement": "觉醒为 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RefreshPolished"
+      ]
+    },
+    {
+      "template": "Choose {0}",
+      "replacement": "选择 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderFallbackBaseClassSelection"
+      ]
+    },
+    {
+      "template": "Choose {0}?",
+      "replacement": "选择 {0}？",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderBaseClassConfirmation"
+      ]
+    },
+    {
+      "template": "Confirm {0}",
+      "replacement": "确认 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderBaseClassConfirmation"
+      ]
+    },
+    {
+      "template": "Current Class: {0}\nLevel: {1}",
+      "replacement": "当前职业：{0}\n等级：{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderAwakeningBrowser"
+      ]
+    },
+    {
+      "template": "Current Class: {0}",
+      "replacement": "当前职业：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderAwakeningBrowser"
+      ]
+    },
+    {
+      "template": "First Promotion\n{0} → {1} → {2}",
+      "replacement": "首次晋升\n{0} → {1} → {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderAwakeningBrowser"
+      ]
+    },
+    {
+      "template": "Required Level: {0} / {1}",
+      "replacement": "所需等级：{0} / {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderAwakeningBrowser"
+      ]
+    },
+    {
+      "template": "Trial: {0}/{1} kills — {2}",
+      "replacement": "试炼：{0}/{1} 击杀 —— {2}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Call"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderAwakeningBrowser"
+      ]
+    },
+    {
+      "template": "Stage: {0}\n{1}",
+      "replacement": "阶段：{0}\n{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ClassAltarUI::StageLabel",
+        "call:ClassProgressionTasks::MasteryText"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderCurrentClass"
+      ]
+    },
+    {
+      "template": "Stage: {0}",
+      "replacement": "阶段：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ClassAltarUI::StageLabel"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderCurrentClass"
+      ]
+    },
+    {
+      "template": "{0} reset\nYour class, branch and awakenings will be cleared.\nYour level and attributes are kept.",
+      "replacement": "{0} 已重置\n你的职业、分支与觉醒将被清除。\n你的等级与属性将保留。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ClassAltarUI::StageLabel"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderResetConfirmation"
+      ]
+    },
+    {
+      "template": "{0} reset",
+      "replacement": "{0} 已重置",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ClassAltarUI::StageLabel"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderResetConfirmation"
+      ]
+    },
+    {
+      "template": "CLASS EFFECTS: {0}",
+      "replacement": "职业效果：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderAbilities"
+      ]
+    },
+    {
+      "template": "Light of the God   {0} / {1}",
+      "replacement": "神之光辉   {0} / {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderMaterialIcons"
+      ]
+    },
+    {
+      "template": "CURRENT CLASS  |  Level {0}",
+      "replacement": "当前职业  |  等级 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderCurrentClass"
+      ]
+    },
+    {
+      "template": "Next awakening: level {0}.\nSelect Awaken to review the next class and materials.",
+      "replacement": "下次觉醒：{0} 级。\n选择「觉醒」查看下一职业与所需材料。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderCurrentClass"
+      ]
+    },
+    {
+      "template": "A rare awakening stone for the {0} class family. Bring it to the Harrison Class Altar.",
+      "replacement": "{0} 职业家族的稀有觉醒石。请带到 Harrison 职业祭坛。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Items.AwakeningStoneItems.Register"
+      ]
+    },
+    {
+      "template": "{0}: +{1:0.##}% {2} damage per point ({3:0.##}% cap).",
+      "replacement": "{0}：每点 {2} 伤害 +{1:0.##}%（上限 {3:0.##}%）。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEffectsDescription.AttributePassive"
+      ]
+    },
+    {
+      "template": "Wrong weapon / missing required shield:\n-{0:0.#}% damage, -{1:0.#}% attack speed, -{2:0.#} pp crit chance",
+      "replacement": "武器不符 / 缺少所需盾牌：\n伤害 -{0:0.#}%，攻击速度 -{1:0.#}%，暴击几率 -{2:0.#} 个百分点",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.Describe"
+      ]
+    },
+    {
+      "template": "-{0:0.#}% armor",
+      "replacement": "护甲 -{0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.Describe"
+      ]
+    },
+    {
+      "template": "{0:0.#} max health",
+      "replacement": "生命上限 {0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#} max stamina",
+      "replacement": "耐力上限 {0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#} max eitr",
+      "replacement": "埃达之能上限 {0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#}% movement",
+      "replacement": "移动 {0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#}% stamina regen",
+      "replacement": "耐力回复 {0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#}% eitr regen",
+      "replacement": "埃达之能回复 {0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#}% attack speed",
+      "replacement": "攻击速度 {0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#} carry weight",
+      "replacement": "负重 {0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#}% health regen",
+      "replacement": "生命回复 {0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "{0:0.#} pp crit chance",
+      "replacement": "暴击几率 {0:0.#} 个百分点",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentPenalties.DescribeStats"
+      ]
+    },
+    {
+      "template": "Weapon: +{0:P0} damage, +{1:0.#}% attack speed",
+      "replacement": "武器：伤害 +{0:P0}，攻击速度 +{1:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeWeapon"
+      ]
+    },
+    {
+      "template": "+{0:0.#} pp crit chance\nBase crit: {1:0.#}% / {2:0.##}x damage",
+      "replacement": "暴击几率 +{0:0.#} 个百分点\n基础暴击：{1:0.#}% / {2:0.##} 倍伤害",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeWeapon"
+      ]
+    },
+    {
+      "template": "Armor: +{0:P0} armor",
+      "replacement": "护甲：护甲值 +{0:P0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#} max health",
+      "replacement": "生命上限 +{0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#} max stamina",
+      "replacement": "耐力上限 +{0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#} max eitr",
+      "replacement": "埃达之能上限 +{0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#}% movement",
+      "replacement": "移动 +{0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#}% stamina regen",
+      "replacement": "耐力回复 +{0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#}% eitr regen",
+      "replacement": "埃达之能回复 +{0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#} carry weight",
+      "replacement": "负重 +{0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "+{0:0.#}% health regen",
+      "replacement": "生命回复 +{0:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEquipmentRoleBonuses.DescribeArmor"
+      ]
+    },
+    {
+      "template": "{0} listener {1}.{2} failed: {3}",
+      "replacement": "{0} 监听器 {1}.{2} 失败：{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassEvents.InvokeSubscribers"
+      ]
+    },
+    {
+      "template": "{0}/{1} XP to next",
+      "replacement": "距下一级 {0}/{1} 经验",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassProgressionTasks.MasteryText"
+      ]
+    },
+    {
+      "template": "Mastery {0}/{1} | {2} | +{3:0.#}% suitable-weapon damage",
+      "replacement": "精通 {0}/{1} | {2} | 适用武器伤害 +{3:0.#}%",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.ClassProgressionTasks.MasteryText"
+      ]
+    },
+    {
+      "template": "Aligned '{0}' to foundation: stairTop={1:F3},",
+      "replacement": "已将 '{0}' 对齐到地基：stairTop={1:F3}，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Altar.AltarRegistrar.SnapVisualTopToSurface"
+      ]
+    },
+    {
+      "template": "Snapped '{0}' onto foundation: bottom={1:F3},",
+      "replacement": "已将 '{0}' 吸附到地基上：bottom={1:F3}，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Altar.AltarRegistrar.SnapVisualBottomToSurface"
+      ]
+    },
+    {
+      "template": "Mythic awakening complete.\n{0} → {1} → {2}",
+      "replacement": "神话觉醒完成。\n{0} → {1} → {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderCurrentClass"
+      ]
+    },
+    {
+      "template": "{0}\n\nAttribute passive:\n{1}",
+      "replacement": "{0}\n\n属性被动：\n{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.UI.ClassAltarUI.RenderAbilities"
+      ]
+    },
+    {
+      "template": "{0} Awakening Stone",
+      "replacement": "{0} 觉醒之石",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Core.AwakeningStonePolicy.DisplayName"
+      ]
+    },
+    {
+      "template": "Awakening Class {0}",
+      "replacement": "觉醒职业 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Config.ClassAwakeningMaterials.Initialize"
+      ]
+    },
+    {
+      "template": "Class {0}",
+      "replacement": "职业 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Config.ClassBalanceConfig.Initialize"
+      ]
+    },
+    {
+      "template": "{0} -1 keeps the existing global/rank or family value. 0 disables this modifier. Explicit values are final and are not scaled again.",
+      "replacement": "{0} 为 -1 时保留现有的全局/阶位或族系数值，为 0 时停用此修饰符。显式数值即最终值，不会再被缩放。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HarrisonEpicClassSystem.Config.ClassBalanceConfig.BindNumber"
+      ]
+    },
+    {
+      "template": "First Promotion",
+      "replacement": "首次晋升",
+      "scope": "local"
+    },
+    {
+      "template": "Mythic awakening complete.",
+      "replacement": "神话觉醒完成。",
+      "scope": "local"
+    }
+  ],
+  "tokens": {
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "rov_compendium_dvergar_weapon_crossbow": {
+      "src": "Crossbow",
+      "zh": "弩"
+    },
+    "mp_compb_role_Warrior": {
+      "src": "Warrior",
+      "zh": "战士"
+    },
+    "mp_norse_m_fjadrir": {
+      "src": "Feathers",
+      "zh": "羽毛"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mp_choice_preset": {
+      "src": "Preset",
+      "zh": "预设"
+    },
+    "mp_rarity_stone_name": {
+      "src": "Runestone",
+      "zh": "符文石"
+    },
+    "jotunn_cat_harrison_class_system": {
+      "src": "Harrison Class System",
+      "zh": "哈里森职业系统"
+    },
+    "mp_deed_hunter_100_name": {
+      "src": "Hunter",
+      "zh": "猎人"
+    },
+    "mp_tabs_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "vnpc_opt_back": {
+      "src": "Back",
+      "zh": "返回"
+    },
+    "vnpc_keep_players": {
+      "src": "players",
+      "zh": "玩家"
+    },
+    "vnpc_crole_mage": {
+      "src": "Mage",
+      "zh": "法师"
+    },
+    "vnpc_job_hunter": {
+      "src": "Hunter",
+      "zh": "猎人"
+    },
+    "vnpc_ocat_materials": {
+      "src": "Materials",
+      "zh": "材料"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "vnpc_roster_hp": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "mod_epicloot_me_increaseeitr_prefix1": {
+      "src": "Eitr",
+      "zh": "埃达之能"
+    }
+  }
+}

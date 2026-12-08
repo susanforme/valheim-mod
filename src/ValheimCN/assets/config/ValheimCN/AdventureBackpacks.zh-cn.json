@@ -1,0 +1,4797 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "vapok.mods.adventurebackpacks",
+    "targetName": "AdventureBackpacks",
+    "targetVersion": "2.4.6",
+    "displayName": "Adventure Backpacks - 冒险背包",
+    "md5": "15ae4d1de7ccfbdcae21e1a281eca912",
+    "size": 12646912
+  },
+  "objects": {
+    "config_section": {
+      "Log Output Configuration": "日志输出配置",
+      "Local Config": "本地配置",
+      "Effect: Feather Fall": "效果：羽落",
+      "Effect: Cold Immunity": "效果：寒冷免疫",
+      "Effect: Demister": "效果：驱雾",
+      "Wisplight Client Settings": "冥火客户端设置",
+      "Effect: Water Resistance": "效果：水抗性",
+      "Effect: Frost Resistance": "效果：冰霜抗性",
+      "Effect: Troll Armor Set": "效果：巨魔护甲套装",
+      "Backpack: Satchel": "背包：挎包",
+      "Backpack: Rugged Backpack": "背包：粗犷背包",
+      "Backpack: Bloodbag Wetpack": "背包：血囊防水包",
+      "Backpack: Arctic Sherpa Pack": "背包：极地雪巴包",
+      "Backpack: Lox Hide Knappsack": "背包：牛龙皮背包",
+      "Backpack: Explorers Wisppack": "背包：探险者鬼火包",
+      "Backpack: Cinderward Pack": "背包：烬护背包",
+      "Backpack: Frostbound Haversack": "背包：霜缚行囊",
+      "Backpack: Old Rugged Backpack": "背包：旧粗犷背包",
+      "Backpack: Old Arctic Backpack": "背包：旧极地背包",
+      "Automation (Local Only)": "自动化（仅本地）"
+    },
+    "config": {
+      "Log Output Configuration::Logging Enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Toggles Log Output",
+          "zh": "开关日志输出。"
+        }
+      },
+      "Log Output Configuration::Log Level": {
+        "name": "日志级别",
+        "desc": {
+          "src": "Minimum Log Level to Output",
+          "zh": "输出的最低日志级别。"
+        },
+        "value:Debug": "调试",
+        "value:Info": "信息",
+        "value:Warning": "警告",
+        "value:Error": "错误",
+        "value:Fatal": "致命错误"
+      },
+      "Local Config::Show Splash on Startup": {
+        "name": "启动时显示启动画面",
+        "desc": {
+          "src": "If enabled, displays the mod overview and links splash screen on game startup.",
+          "zh": "启用后，游戏启动时显示模组概览与相关链接的启动画面。"
+        }
+      },
+      "Local Config::Enable Anonymous Telemetry": {
+        "name": "启用匿名遥测",
+        "desc": {
+          "src": "If enabled, sends anonymous mod launch and heartbeat telemetry to help improve mod stability and track active versions.",
+          "zh": "启用后，发送匿名的模组启动与心跳遥测数据，用于改善模组稳定性并统计在用版本。"
+        }
+      },
+      "Local Config::Send Error Reports": {
+        "name": "发送错误报告",
+        "desc": {
+          "src": "If enabled, sends anonymous mod crash and error logs to help identify and resolve bugs.",
+          "zh": "启用后，发送匿名的崩溃与错误日志，用于定位并修复问题。"
+        }
+      },
+      "Local Config::Open Backpack": {
+        "name": "打开背包",
+        "desc": {
+          "src": "Hotkey to open backpack. [Not Synced with Server]",
+          "zh": "打开背包的快捷键。 [未与服务器同步]"
+        }
+      },
+      "Local Config::Quickdrop Backpack": {
+        "name": "快速丢弃背包",
+        "desc": {
+          "src": "Hotkey to quickly drop backpack while on the run. [Not Synced with Server]",
+          "zh": "奔跑途中快速丢下背包的快捷键。 [未与服务器同步]"
+        }
+      },
+      "Local Config::Open with Inventory": {
+        "name": "随物品栏一起打开",
+        "desc": {
+          "src": "If enabled, both backpack and inventory will open when Inventory is opened. [Not Synced with Server]",
+          "zh": "启用后，打开物品栏时背包也会一并打开。 [未与服务器同步]"
+        }
+      },
+      "Local Config::Open with Crafting Station": {
+        "name": "使用制作台打开",
+        "desc": {
+          "src": "If enabled, the backpack panel will automatically open alongside crafting stations (workbench, forge, cauldron, modded stations). [Not Synced with Server]",
+          "zh": "使用制作台打开"
+        }
+      },
+      "Local Config::Open with Interactive Hover": {
+        "name": "交互悬停时打开",
+        "desc": {
+          "src": "If enabled, backpack will only open while hovering over equipped backpack and pressing hotkey.  This option overrides Open with Inventory. [Not Synced with Server]",
+          "zh": "启用后，仅在鼠标悬停于已装备的背包并按快捷键时打开背包。该选项优先于「随物品栏一起打开」。 [未与服务器同步]"
+        }
+      },
+      "Local Config::Enable Container Tabs": {
+        "name": "启用容器标签页",
+        "desc": {
+          "src": "If enabled, allows toggling between an opened container (such as a chest) and your equipped backpack using tab buttons or the backpack hotkey. [Not Synced with Server]",
+          "zh": "启用容器标签页"
+        }
+      },
+      "Local Config::Container Tabs Gamepad Button": {
+        "name": "容器标签页手柄按键",
+        "desc": {
+          "src": "The gamepad button or combo used to toggle container tabs when focused on the container. Defaults to JoyRTrigger + JoyRStick (RT + R3). Set to None to disable gamepad toggling. [Not Synced with Server]",
+          "zh": "容器标签页手柄按键"
+        },
+        "value:JoyRStick": "",
+        "value:JoyLStick": "",
+        "value:JoyTabLeft": "",
+        "value:JoyTabRight": "",
+        "value:JoyButtonY": "",
+        "value:JoyButtonX": "",
+        "value:JoyButtonA": "",
+        "value:JoyButtonB": "",
+        "value:JoyBack": "",
+        "value:JoyStart": "",
+        "value:JoyDPadUp": "",
+        "value:JoyDPadDown": "",
+        "value:JoyDPadLeft": "",
+        "value:JoyDPadRight": "",
+        "value:JoyLTrigger": "",
+        "value:JoyRTrigger": "",
+        "value:JoyLTrigger + JoyButtonY": "",
+        "value:JoyLTrigger + JoyTabLeft": "",
+        "value:JoyLTrigger + JoyTabRight": "",
+        "value:JoyLTrigger + JoyRStick": "",
+        "value:JoyLTrigger + JoyLStick": "",
+        "value:JoyRTrigger + JoyButtonY": "",
+        "value:JoyRTrigger + JoyRStick": "",
+        "value:JoyTabLeft + JoyTabRight": "",
+        "value:None": "无",
+        "value": {
+          "src": "JoyRTrigger + JoyRStick",
+          "zh": ""
+        }
+      },
+      "Local Config::Close Inventory": {
+        "name": "关闭物品栏",
+        "desc": {
+          "src": "If enabled, both backpack and inventory will close with Open Backpack keybind is pressed while Inventory is open. [Not Synced with Server]",
+          "zh": "启用后，物品栏打开时按下「打开背包」快捷键会同时关闭背包与物品栏。 [未与服务器同步]"
+        }
+      },
+      "Local Config::Outward Mode": {
+        "name": "外开模式",
+        "desc": {
+          "src": "You can use a hotkey to quickly drop your equipped backpack in order to run faster away from danger. [Not Synced with Server]",
+          "zh": "可用快捷键迅速丢下已装备的背包，以便更快逃离危险。 [未与服务器同步]"
+        }
+      },
+      "Local Config::Replace Shader": {
+        "name": "替换着色器",
+        "desc": {
+          "src": "Toggle To use the Material Shader Replacer (Requires Game Restart) [Not Synced with Server]",
+          "zh": "开关材质着色器替换功能（需要重启游戏）。 [未与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effect Enabled": {
+        "name": "启用效果",
+        "desc": {
+          "src": "When activated allows you to slow fall gracefully and without damage from high elevations. [Synced with Server]",
+          "zh": "激活后可从容缓降，从高处落下不受伤害。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effect Enabled": {
+        "name": "启用效果",
+        "desc": {
+          "src": "When activated keeps you from feeling cold. Does not prevent freezing. [Synced with Server]",
+          "zh": "激活后使你不再感到寒冷，但无法抵御冰冻。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effect Enabled": {
+        "name": "启用效果",
+        "desc": {
+          "src": "When activated provides you with the Wisplight Effect, which clears mist from a small area around you while in the Mistlands. [Synced with Server]",
+          "zh": "激活后为你提供冥火效果，身处迷雾之地时可清除身边小范围内的迷雾。 [与服务器同步]"
+        }
+      },
+      "Wisplight Client Settings::Wisplight Effect Key Toggle": {
+        "name": "冥火效果快捷键",
+        "desc": {
+          "src": "Hotkey to turn Wisplight on and off [Not Synced with Server]",
+          "zh": "开关冥火的快捷键。 [未与服务器同步]"
+        }
+      },
+      "Wisplight Client Settings::Wisplight Biome Logic": {
+        "name": "冥火生物群系自动逻辑",
+        "desc": {
+          "src": "If enabled, the Wisplight will automatically turn on when entering Mistlands, and turn off when exiting. [Not Synced with Server]",
+          "zh": "启用后，进入迷雾之地时自动开启冥火，离开时自动关闭。 [未与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effect Enabled": {
+        "name": "启用效果",
+        "desc": {
+          "src": "When activated allows you to stay dry from the rain. Will still get wet if swimming. [Synced with Server]",
+          "zh": "激活后可免于被雨水淋湿，但游泳时仍会湿身。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effect Enabled": {
+        "name": "启用效果",
+        "desc": {
+          "src": "When activated allows you to stay warm in freezing conditions, negating the freezing debuff. [Synced with Server]",
+          "zh": "激活后可在严寒环境中保持温暖，抵消冰冻减益。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effect Enabled": {
+        "name": "启用效果",
+        "desc": {
+          "src": "When activated the backpack acts as the Shoulder Set piece of the Troll Armor Set allowing the set to complete for the Sneak Effect [Synced with Server]",
+          "zh": "激活后该背包视作巨魔皮套装的护肩部件，可凑齐套装以触发潜行效果。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Satchel::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Satchel::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Satchel::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 等级 2",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 等级 3",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 等级 4",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: Meadows": {
+        "name": "生效品质等级：青青草原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Rugged Backpack::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Rugged Backpack::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Rugged Backpack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 等级 2",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 等级 3",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 等级 4",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: BlackForest": {
+        "name": "生效品质等级：黑暗林山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: BlackForest": {
+        "name": "生效品质等级：黑暗林山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Bloodbag Wetpack::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Bloodbag Wetpack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 等级 2",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 等级 3",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 等级 4",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: Swamp": {
+        "name": "生效品质等级：泥泞沼泽",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: Swamp": {
+        "name": "生效品质等级：泥泞沼泽",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Arctic Sherpa Pack::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Arctic Sherpa Pack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 等级 2",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 等级 3",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 等级 4",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: Mountains": {
+        "name": "生效品质等级：凛冽雪山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: Mountains": {
+        "name": "生效品质等级：凛冽雪山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: Mountains": {
+        "name": "生效品质等级：凛冽雪山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Lox Hide Knappsack::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Lox Hide Knappsack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 等级 2",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 等级 3",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 等级 4",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: Plains": {
+        "name": "生效品质等级：北境平原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: Plains": {
+        "name": "生效品质等级：北境平原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Explorers Wisppack::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Explorers Wisppack::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Explorers Wisppack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 等级 2",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 等级 3",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 等级 4",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: Mistlands": {
+        "name": "生效品质等级：迷雾之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: Mistlands": {
+        "name": "生效品质等级：迷雾之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: Mistlands": {
+        "name": "生效品质等级：迷雾之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: Mistlands": {
+        "name": "生效品质等级：迷雾之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Cinderward Pack::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Cinderward Pack::Backpack Biome": {
+        "name": "背包群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "这个背包从哪个群系获取效果。[与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "沼泽",
+        "value:Mountains": "山地",
+        "value:Plains": "平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "极北之地",
+        "value:EffectBiome1": "",
+        "value:EffectBiome2": "",
+        "value:EffectBiome3": "",
+        "value:EffectBiome4": "",
+        "value:EffectBiome5": ""
+      },
+      "Backpack: Cinderward Pack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 1 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 2 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 3 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 4 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Custom Effect Name": {
+        "name": "自定义效果名",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义状态效果的名称，留空则用默认名称。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Weight Multiplier": {
+        "name": "重量折算",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包里物品的重量按这个比例计算。设为 100%（1.0）就是不减重。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "背着背包时，负重上限增加这么多（再乘以物品等级）。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Armor Per Level": {
+        "name": "每级护甲",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每提升一级品质所提供的护甲值。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Speed Modifier": {
+        "name": "速度影响",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "背着背包会让你慢这么多。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Scale Speed Modifier By Level": {
+        "name": "减速随等级",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包升级会减轻减速（按品质等级分摊）。禁用则各品质等级的减速都一样。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Heat Resistance": {
+        "name": "耐热性",
+        "desc": {
+          "src": "Heat resistance per item level. Reduces lava damage and delays boiling water damage. Does nothing against burning. [Synced with Server]",
+          "zh": "每级物品品质提供的耐热。减轻岩浆伤害，延后沸水烫伤。对普通火焰灼烧无效。[与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: Ashlands": {
+        "name": "生效品质等级：灰烬之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: Ashlands": {
+        "name": "生效品质等级：灰烬之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Model Style": {
+        "name": "模型样式",
+        "desc": {
+          "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Modern": "现代",
+        "value:Classic": "经典"
+      },
+      "Backpack: Frostbound Haversack::Texture Pack": {
+        "name": "材质包",
+        "desc": {
+          "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart) [Not Synced with Server]",
+          "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）[不与服务器同步]"
+        },
+        "value:Native": "原版风格",
+        "value": {
+          "src": "Native",
+          "zh": ""
+        }
+      },
+      "Backpack: Frostbound Haversack::Backpack Biome": {
+        "name": "背包群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "这个背包从哪个群系获取效果。[与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "沼泽",
+        "value:Mountains": "山地",
+        "value:Plains": "平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "极北之地",
+        "value:EffectBiome1": "",
+        "value:EffectBiome2": "",
+        "value:EffectBiome3": "",
+        "value:EffectBiome4": "",
+        "value:EffectBiome5": ""
+      },
+      "Backpack: Frostbound Haversack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 1 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Backpack Size - Level 2": {
+        "name": "背包尺寸 - 2 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Backpack Size - Level 3": {
+        "name": "背包尺寸 - 3 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Backpack Size - Level 4": {
+        "name": "背包尺寸 - 4 级",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽、高）。\n除非你想把存档搞坏，宽度最多填 8。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Custom Effect Name": {
+        "name": "自定义效果名",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义状态效果的名称，留空则用默认名称。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Weight Multiplier": {
+        "name": "重量折算",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包里物品的重量按这个比例计算。设为 100%（1.0）就是不减重。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "背着背包时，负重上限增加这么多（再乘以物品等级）。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Armor Per Level": {
+        "name": "每级护甲",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每提升一级品质所提供的护甲值。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Speed Modifier": {
+        "name": "速度影响",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "背着背包会让你慢这么多。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Scale Speed Modifier By Level": {
+        "name": "减速随等级",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包升级会减轻减速（按品质等级分摊）。禁用则各品质等级的减速都一样。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Second Wind Effect": {
+        "name": "回气效果",
+        "desc": {
+          "src": "Status effect prefab applied when the adrenaline bar fills while wearing a level 4 pack. Empty disables it. Potion_stamina_medium is 160 stamina over 2 seconds. [Synced with Server]",
+          "zh": "背包达到 4 级后，血怒条充满时触发的状态效果。留空则不触发。Potion_stamina_medium 相当于 2 秒内回复 160 耐力。[与服务器同步]"
+        },
+        "value": {
+          "src": "Potion_stamina_medium",
+          "zh": ""
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: DeepNorth": {
+        "name": "生效品质等级：北方深境",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: DeepNorth": {
+        "name": "生效品质等级：北方深境",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Old Rugged Backpack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Rugged Backpack::Prevent freezing/cold?": {
+        "name": "防止冰冻/寒冷？",
+        "desc": {
+          "src": "Wearing the backpack protects you against freezing/cold, just like capes. [Synced with Server]",
+          "zh": "佩戴该背包可像披风一样抵御冰冻/寒冷。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Backpack Biome": {
+        "name": "背包生物群系",
+        "desc": {
+          "src": "The Biome this bag will draw it's effects from. [Synced with Server]",
+          "zh": "该背包获取效果所依据的生物群系。 [与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:BlackForest": "黑暗林山",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountains": "凛冽雪山",
+        "value:Plains": "北境平原",
+        "value:Mistlands": "迷雾之地",
+        "value:Ashlands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:EffectBiome1": "群系效果 1",
+        "value:EffectBiome2": "群系效果 2",
+        "value:EffectBiome3": "群系效果 3",
+        "value:EffectBiome4": "群系效果 4",
+        "value:EffectBiome5": "群系效果 5"
+      },
+      "Backpack: Old Arctic Backpack::Backpack Size - Level 1": {
+        "name": "背包尺寸 - 等级 1",
+        "desc": {
+          "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things. [Synced with Server]",
+          "zh": "背包尺寸（宽 × 高）。\n宽度最大为 8，再大就可能出问题。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Show Status Effect": {
+        "name": "显示状态效果",
+        "desc": {
+          "src": "Toggles the visibility of the Backpack Status Effect [Synced with Server]",
+          "zh": "开关背包状态效果的显示。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Custom Effect Name": {
+        "name": "自定义效果名称",
+        "desc": {
+          "src": "Set your own effect name. Leave Empty to use Default Effect name [Synced with Server]",
+          "zh": "自定义效果名称。留空则使用默认效果名称。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Weight Multiplier": {
+        "name": "重量倍率",
+        "desc": {
+          "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction. [Synced with Server]",
+          "zh": "背包内物品的重量乘以该值。设为 100% 或 1.0 表示不减重。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Carry Bonus": {
+        "name": "负重加成",
+        "desc": {
+          "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack. [Synced with Server]",
+          "zh": "佩戴背包时增加的最大负重（会乘以物品等级）。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Armor Per Level": {
+        "name": "每级护甲值",
+        "desc": {
+          "src": "The armor value per quality level provided by the backpack. [Synced with Server]",
+          "zh": "背包每个品质等级提供的护甲值。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Speed Modifier": {
+        "name": "移动速度修正",
+        "desc": {
+          "src": "Wearing the backpack slows you down by this much. [Synced with Server]",
+          "zh": "佩戴背包时的移动速度降低幅度。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Scale Speed Modifier By Level": {
+        "name": "按等级调整速度倍率",
+        "desc": {
+          "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels. [Synced with Server]",
+          "zh": "启用后，背包每提升一个品质等级就会降低速度修正（按等级均分）。停用后，速度修正在所有品质等级下保持不变。 [与服务器同步]"
+        }
+      },
+      "Backpack: Old Arctic Backpack::Prevent freezing/cold?": {
+        "name": "防止冰冻/寒冷？",
+        "desc": {
+          "src": "Wearing the backpack protects you against freezing/cold, just like capes. [Synced with Server]",
+          "zh": "佩戴该背包可像披风一样抵御冰冻/寒冷。 [与服务器同步]"
+        }
+      },
+      "Local Config::Enable Quick Right Click Item Transfer": {
+        "name": "启用右键快速转移物品",
+        "desc": {
+          "src": "When enabled, can move items to/from player inventory to container, by right clicking. [Not Synced with Server]",
+          "zh": "启用后，可右键在玩家物品栏与容器之间来回移动物品。 [未与服务器同步]"
+        }
+      },
+      "Automation (Local Only)::Enable Craft From Backpack": {
+        "name": "可从背包取物制作",
+        "desc": {
+          "src": "When enabled, materials from the equipped backpack are considered when crafting or building. [Not Synced with Server]",
+          "zh": "启用后，制作或建造时会把装备背包中的材料纳入计算。 [不与服务器同步]"
+        }
+      },
+      "Automation (Local Only)::Enable Craft Output To Backpack": {
+        "name": "制作产物放入背包",
+        "desc": {
+          "src": "When enabled and player inventory is full, newly crafted items will be placed into the equipped backpack if space is available. [Not Synced with Server]",
+          "zh": "启用后，若玩家背包已满，新制作的物品若有空间会放入装备背包。 [不与服务器同步]"
+        }
+      },
+      "Automation (Local Only)::Material Consumption Priority": {
+        "name": "材料消耗优先级",
+        "desc": {
+          "src": "Determines whether materials are drawn from the player inventory or the equipped backpack first during crafting and building. [Not Synced with Server]",
+          "zh": "决定制作或建造时优先从玩家背包还是装备背包调取材料。 [不与服务器同步]"
+        },
+        "value:PlayerInventoryFirst": "物品栏优先",
+        "value:BackpackFirst": "背包优先"
+      },
+      "Automation (Local Only)::Leave One Item In Backpack": {
+        "name": "背包内保留一件物品",
+        "desc": {
+          "src": "When enabled, at least one item of each resource type will remain in the backpack and will not be consumed or counted during crafting and building. [Not Synced with Server]",
+          "zh": "启用后，每种资源至少会在背包中保留一件，制作或建造时不被消耗或计入。 [不与服务器同步]"
+        }
+      },
+      "Automation (Local Only)::Display Total Ingredient Count": {
+        "name": "显示材料总数",
+        "desc": {
+          "src": "When enabled, requirement amounts in the crafting panel display as 'Available/Required' to reflect backpack contents. [Not Synced with Server]",
+          "zh": "启用后，制作面板中的材料需求量会显示为「已有/所需」，并计入背包内的物品。 [未与服务器同步]"
+        }
+      },
+      "Automation (Local Only)::Ingredient Count Match Pattern": {
+        "name": "材料数量的匹配规则",
+        "desc": {
+          "src": "Regex pattern used to detect if another mod has already formatted the requirement count label (e.g. '123/50' or '50(123)'). If matched, AdventureBackpacks will not overwrite it. [Not Synced with Server]",
+          "zh": "用于识别材料数量标签是否已被其他 MOD 改写过（例如 '123/50' 或 '50(123)'）的匹配规则。一旦匹配，冒险背包就不会覆盖它。 [未与服务器同步]"
+        },
+        "value": {
+          "src": "\\d+[/(]\\d+",
+          "zh": ""
+        }
+      },
+      "Automation (Local Only)::Enable Auto Store to Backpack": {
+        "name": "自动存入背包",
+        "desc": {
+          "src": "When enabled, picked up or looted items already present in the equipped backpack are automatically stored in the backpack. [Not Synced with Server]",
+          "zh": "启用后，拾取或战利品中已存在于装备背包的物品会自动存入背包。 [不与服务器同步]"
+        }
+      },
+      "Automation (Local Only)::Enable Inventory Overflow To Backpack": {
+        "name": "物品栏溢出至背包",
+        "desc": {
+          "src": "When enabled, if the player inventory is full, picked up or looted items will automatically overflow into the equipped backpack if space is available. [Not Synced with Server]",
+          "zh": "启用后，若玩家背包已满，拾取或战利品会若有空间自动溢出到装备背包。 [不与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: Meadows": {
+        "name": "生效品质等级：青青草原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: BlackForest": {
+        "name": "生效品质等级：黑暗林山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: Swamp": {
+        "name": "生效品质等级：泥泞沼泽",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: Plains": {
+        "name": "生效品质等级：北境平原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: Ashlands": {
+        "name": "生效品质等级：灰烬之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: DeepNorth": {
+        "name": "生效品质等级：北方深境",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: EffectBiome1": {
+        "name": "生效品质等级：效果生物群系 1",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: EffectBiome2": {
+        "name": "生效品质等级：效果生物群系 2",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: EffectBiome3": {
+        "name": "生效品质等级：效果生物群系 3",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: EffectBiome4": {
+        "name": "生效品质等级：效果生物群系 4",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Feather Fall::Effective Quality Level: EffectBiome5": {
+        "name": "生效品质等级：效果生物群系 5",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: EffectBiome1": {
+        "name": "生效品质等级：效果生物群系 1",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: EffectBiome2": {
+        "name": "生效品质等级：效果生物群系 2",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: EffectBiome3": {
+        "name": "生效品质等级：效果生物群系 3",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: EffectBiome4": {
+        "name": "生效品质等级：效果生物群系 4",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Cold Immunity::Effective Quality Level: EffectBiome5": {
+        "name": "生效品质等级：效果生物群系 5",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: Meadows": {
+        "name": "生效品质等级：青青草原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: BlackForest": {
+        "name": "生效品质等级：黑暗林山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: Swamp": {
+        "name": "生效品质等级：泥泞沼泽",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: Mountains": {
+        "name": "生效品质等级：凛冽雪山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: Plains": {
+        "name": "生效品质等级：北境平原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: Ashlands": {
+        "name": "生效品质等级：灰烬之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: DeepNorth": {
+        "name": "生效品质等级：北方深境",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: EffectBiome1": {
+        "name": "生效品质等级：效果生物群系 1",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: EffectBiome2": {
+        "name": "生效品质等级：效果生物群系 2",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: EffectBiome3": {
+        "name": "生效品质等级：效果生物群系 3",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: EffectBiome4": {
+        "name": "生效品质等级：效果生物群系 4",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Demister::Effective Quality Level: EffectBiome5": {
+        "name": "生效品质等级：效果生物群系 5",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: Meadows": {
+        "name": "生效品质等级：青青草原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: BlackForest": {
+        "name": "生效品质等级：黑暗林山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: Mountains": {
+        "name": "生效品质等级：凛冽雪山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: Plains": {
+        "name": "生效品质等级：北境平原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: Mistlands": {
+        "name": "生效品质等级：迷雾之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: Ashlands": {
+        "name": "生效品质等级：灰烬之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: DeepNorth": {
+        "name": "生效品质等级：北方深境",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: EffectBiome1": {
+        "name": "生效品质等级：效果生物群系 1",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: EffectBiome2": {
+        "name": "生效品质等级：效果生物群系 2",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: EffectBiome3": {
+        "name": "生效品质等级：效果生物群系 3",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: EffectBiome4": {
+        "name": "生效品质等级：效果生物群系 4",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Water Resistance::Effective Quality Level: EffectBiome5": {
+        "name": "生效品质等级：效果生物群系 5",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: Meadows": {
+        "name": "生效品质等级：青青草原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: BlackForest": {
+        "name": "生效品质等级：黑暗林山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: Swamp": {
+        "name": "生效品质等级：泥泞沼泽",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: EffectBiome1": {
+        "name": "生效品质等级：效果生物群系 1",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: EffectBiome2": {
+        "name": "生效品质等级：效果生物群系 2",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: EffectBiome3": {
+        "name": "生效品质等级：效果生物群系 3",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: EffectBiome4": {
+        "name": "生效品质等级：效果生物群系 4",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Frost Resistance::Effective Quality Level: EffectBiome5": {
+        "name": "生效品质等级：效果生物群系 5",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: Meadows": {
+        "name": "生效品质等级：青青草原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: Swamp": {
+        "name": "生效品质等级：泥泞沼泽",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: Mountains": {
+        "name": "生效品质等级：凛冽雪山",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: Plains": {
+        "name": "生效品质等级：北境平原",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: Mistlands": {
+        "name": "生效品质等级：迷雾之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: Ashlands": {
+        "name": "生效品质等级：灰烬之地",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: DeepNorth": {
+        "name": "生效品质等级：北方深境",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: EffectBiome1": {
+        "name": "生效品质等级：效果生物群系 1",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: EffectBiome2": {
+        "name": "生效品质等级：效果生物群系 2",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: EffectBiome3": {
+        "name": "生效品质等级：效果生物群系 3",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: EffectBiome4": {
+        "name": "生效品质等级：效果生物群系 4",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Effect: Troll Armor Set::Effective Quality Level: EffectBiome5": {
+        "name": "生效品质等级：效果生物群系 5",
+        "desc": {
+          "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome. [Synced with Server]",
+          "zh": "背包产生该效果所需的品质等级。设为 0 则该生物群系不生效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where Backpack: Satchel is available. [Synced with Server]",
+          "zh": "可制作「背包：小肩包」的制作台。 [与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Satchel::Custom Crafting Station": {
+        "name": "自定义制作台",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Crafting Station Level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Satchel. [Synced with Server]",
+          "zh": "制作「背包：小肩包」所需的制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Maximum Crafting Station Level": {
+        "name": "制作台最高等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Satchel. [Synced with Server]",
+          "zh": "升级与维修「背包：小肩包」所需的最高制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Satchel [Synced with Server]",
+          "zh": "制作「背包：小肩包」是否只需其中一种材料。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Backpack: Satchel::Quality Multiplier": {
+        "name": "品质倍率",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Satchel. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作「背包：小肩包」时，按材料品质提升产出数量。仅在「只需一种材料」开启时有效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Satchel [Synced with Server]",
+          "zh": "制作「背包：小肩包」的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "CapeDeerHide:1,DeerHide:8,BoneFragments:2",
+          "zh": ""
+        }
+      },
+      "Backpack: Satchel::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Satchel [Synced with Server]",
+          "zh": "升级「背包：小肩包」每级所需的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "LeatherScraps:5,DeerHide:3",
+          "zh": ""
+        }
+      },
+      "Backpack: Satchel::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Satchel drops [Synced with Server]",
+          "zh": "启用「背包：小肩包」掉落。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Satchel drops from [Synced with Server]",
+          "zh": "「背包：小肩包」的掉落来源生物。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Greyling:0.002:1:,Eikthyr:0.04:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Satchel::Adjust Drop Count By Level": {
+        "name": "按等级调整掉落数量",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的等级/星级倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Satchel::Adjust Drop Count by World Scaling": {
+        "name": "按世界难度调整掉落数量",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的世界难度倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where Backpack: Rugged Backpack is available. [Synced with Server]",
+          "zh": "可制作「背包：耐用背包」的制作台。 [与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Rugged Backpack::Custom Crafting Station": {
+        "name": "自定义制作台",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Crafting Station Level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Rugged Backpack. [Synced with Server]",
+          "zh": "制作「背包：耐用背包」所需的制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Maximum Crafting Station Level": {
+        "name": "制作台最高等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Rugged Backpack. [Synced with Server]",
+          "zh": "升级与维修「背包：耐用背包」所需的最高制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Rugged Backpack [Synced with Server]",
+          "zh": "制作「背包：耐用背包」是否只需其中一种材料。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Backpack: Rugged Backpack::Quality Multiplier": {
+        "name": "品质倍率",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Rugged Backpack. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作「背包：耐用背包」时，按材料品质提升产出数量。仅在「只需一种材料」开启时有效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Rugged Backpack [Synced with Server]",
+          "zh": "制作「背包：耐用背包」的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "CapeTrollHide:1,Copper:5",
+          "zh": ""
+        }
+      },
+      "Backpack: Rugged Backpack::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Rugged Backpack [Synced with Server]",
+          "zh": "升级「背包：耐用背包」每级所需的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "TrollHide:3,Bronze:3",
+          "zh": ""
+        }
+      },
+      "Backpack: Rugged Backpack::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Rugged Backpack drops [Synced with Server]",
+          "zh": "启用「背包：耐用背包」掉落。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Rugged Backpack drops from [Synced with Server]",
+          "zh": "「背包：耐用背包」的掉落来源生物。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Greydwarf:0.002:1:,Greydwarf_Elite:0.004:1:,Greydwarf_Shaman:0.004:1:,Troll:0.01:1:,Bjorn:0.04:1:,gd_king:0.08:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Rugged Backpack::Adjust Drop Count By Level": {
+        "name": "按等级调整掉落数量",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的等级/星级倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Rugged Backpack::Adjust Drop Count by World Scaling": {
+        "name": "按世界难度调整掉落数量",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的世界难度倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where Backpack: Bloodbag Wetpack is available. [Synced with Server]",
+          "zh": "可制作「背包：密封背包」的制作台。 [与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Bloodbag Wetpack::Custom Crafting Station": {
+        "name": "自定义制作台",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Crafting Station Level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Bloodbag Wetpack. [Synced with Server]",
+          "zh": "制作「背包：密封背包」所需的制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Maximum Crafting Station Level": {
+        "name": "制作台最高等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Bloodbag Wetpack. [Synced with Server]",
+          "zh": "升级与维修「背包：密封背包」所需的最高制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Bloodbag Wetpack [Synced with Server]",
+          "zh": "制作「背包：密封背包」是否只需其中一种材料。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Backpack: Bloodbag Wetpack::Quality Multiplier": {
+        "name": "品质倍率",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Bloodbag Wetpack. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作「背包：密封背包」时，按材料品质提升产出数量。仅在「只需一种材料」开启时有效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Bloodbag Wetpack [Synced with Server]",
+          "zh": "制作「背包：密封背包」的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Bloodbag:10,Root:4,Guck:4",
+          "zh": ""
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Bloodbag Wetpack [Synced with Server]",
+          "zh": "升级「背包：密封背包」每级所需的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Bloodbag:2,Iron:5",
+          "zh": ""
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Bloodbag Wetpack drops [Synced with Server]",
+          "zh": "启用「背包：密封背包」掉落。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Bloodbag Wetpack drops from [Synced with Server]",
+          "zh": "「背包：密封背包」的掉落来源生物。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Draugr:0.002:1:,Draugr_Ranged:0.004:1:,Draugr_Elite:0.004:1:,Abomination:0.008:1:,Bonemass:0.04:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Adjust Drop Count By Level": {
+        "name": "按等级调整掉落数量",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的等级/星级倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Bloodbag Wetpack::Adjust Drop Count by World Scaling": {
+        "name": "按世界难度调整掉落数量",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的世界难度倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where Backpack: Arctic Sherpa Pack is available. [Synced with Server]",
+          "zh": "可制作「背包：山地背包」的制作台。 [与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Arctic Sherpa Pack::Custom Crafting Station": {
+        "name": "自定义制作台",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Crafting Station Level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Arctic Sherpa Pack. [Synced with Server]",
+          "zh": "制作「背包：山地背包」所需的制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Maximum Crafting Station Level": {
+        "name": "制作台最高等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Arctic Sherpa Pack. [Synced with Server]",
+          "zh": "升级与维修「背包：山地背包」所需的最高制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Arctic Sherpa Pack [Synced with Server]",
+          "zh": "制作「背包：山地背包」是否只需其中一种材料。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Backpack: Arctic Sherpa Pack::Quality Multiplier": {
+        "name": "品质倍率",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Arctic Sherpa Pack. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作「背包：山地背包」时，按材料品质提升产出数量。仅在「只需一种材料」开启时有效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Arctic Sherpa Pack [Synced with Server]",
+          "zh": "制作「背包：山地背包」的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "CapeWolf:1,WolfHairBundle:10",
+          "zh": ""
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Arctic Sherpa Pack [Synced with Server]",
+          "zh": "升级「背包：山地背包」每级所需的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "WolfPelt:5,Silver:5",
+          "zh": ""
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Arctic Sherpa Pack drops [Synced with Server]",
+          "zh": "启用「背包：山地背包」掉落。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Arctic Sherpa Pack drops from [Synced with Server]",
+          "zh": "「背包：山地背包」的掉落来源生物。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Fenring_Cultist:0.002:1:,Ulv:0.001:1:,Fenring:0.008:1:,Dragon:0.04:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Adjust Drop Count By Level": {
+        "name": "按等级调整掉落数量",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的等级/星级倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Arctic Sherpa Pack::Adjust Drop Count by World Scaling": {
+        "name": "按世界难度调整掉落数量",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的世界难度倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where Backpack: Lox Hide Knappsack is available. [Synced with Server]",
+          "zh": "可制作「背包：平原牦牛背包」的制作台。 [与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Lox Hide Knappsack::Custom Crafting Station": {
+        "name": "自定义制作台",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Crafting Station Level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Lox Hide Knappsack. [Synced with Server]",
+          "zh": "制作「背包：平原牦牛背包」所需的制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Maximum Crafting Station Level": {
+        "name": "制作台最高等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Lox Hide Knappsack. [Synced with Server]",
+          "zh": "升级与维修「背包：平原牦牛背包」所需的最高制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Lox Hide Knappsack [Synced with Server]",
+          "zh": "制作「背包：平原牦牛背包」是否只需其中一种材料。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Backpack: Lox Hide Knappsack::Quality Multiplier": {
+        "name": "品质倍率",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Lox Hide Knappsack. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作「背包：平原牦牛背包」时，按材料品质提升产出数量。仅在「只需一种材料」开启时有效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Lox Hide Knappsack [Synced with Server]",
+          "zh": "制作「背包：平原牦牛背包」的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "CapeLox:1,Tar:5,BlackMetal:5",
+          "zh": ""
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Lox Hide Knappsack [Synced with Server]",
+          "zh": "升级「背包：平原牦牛背包」每级所需的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "LoxPelt:2,BlackMetal:5",
+          "zh": ""
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Lox Hide Knappsack drops [Synced with Server]",
+          "zh": "启用「背包：平原牦牛背包」掉落。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Lox Hide Knappsack drops from [Synced with Server]",
+          "zh": "「背包：平原牦牛背包」的掉落来源生物。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Goblin:0.002:1:,GoblinArcher:0.002:1:,GoblinBrute:0.002:1:,GoblinShaman:0.002:1:,Unbjorn:0.02:1:,GoblinKing:0.04:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Adjust Drop Count By Level": {
+        "name": "按等级调整掉落数量",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的等级/星级倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Lox Hide Knappsack::Adjust Drop Count by World Scaling": {
+        "name": "按世界难度调整掉落数量",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的世界难度倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where Backpack: Explorers Wisppack is available. [Synced with Server]",
+          "zh": "可制作「背包：探险背包」的制作台。 [与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Explorers Wisppack::Custom Crafting Station": {
+        "name": "自定义制作台",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Crafting Station Level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Explorers Wisppack. [Synced with Server]",
+          "zh": "制作「背包：探险背包」所需的制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Maximum Crafting Station Level": {
+        "name": "制作台最高等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Explorers Wisppack. [Synced with Server]",
+          "zh": "升级与维修「背包：探险背包」所需的最高制作台等级。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Explorers Wisppack [Synced with Server]",
+          "zh": "制作「背包：探险背包」是否只需其中一种材料。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Backpack: Explorers Wisppack::Quality Multiplier": {
+        "name": "品质倍率",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Explorers Wisppack. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作「背包：探险背包」时，按材料品质提升产出数量。仅在「只需一种材料」开启时有效。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Explorers Wisppack [Synced with Server]",
+          "zh": "制作「背包：探险背包」的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "CapeFeather:1,ScaleHide:5,Eitr:10",
+          "zh": ""
+        }
+      },
+      "Backpack: Explorers Wisppack::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Explorers Wisppack [Synced with Server]",
+          "zh": "升级「背包：探险背包」每级所需的物品消耗。 [与服务器同步]"
+        },
+        "value": {
+          "src": "ScaleHide:4,Eitr:2,Softtissue:5",
+          "zh": ""
+        }
+      },
+      "Backpack: Explorers Wisppack::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Explorers Wisppack drops [Synced with Server]",
+          "zh": "启用「背包：探险背包」掉落。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Explorers Wisppack drops from [Synced with Server]",
+          "zh": "「背包：探险背包」的掉落来源生物。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Dverger:0.002:1:,DvergerMage:0.002:1:,DvergerMageFire:0.002:1:,DvergerMageIce:0.002:1:,DvergerMageSupport:0.002:1:,SeekerQueen:0.08:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Explorers Wisppack::Adjust Drop Count By Level": {
+        "name": "按等级调整掉落数量",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的等级/星级倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Explorers Wisppack::Adjust Drop Count by World Scaling": {
+        "name": "按世界难度调整掉落数量",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "启用掉落物的世界难度倍率。 [与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Crafting Station": {
+        "name": "制作站",
+        "desc": {
+          "src": "Crafting station where Backpack: Cinderward Pack is available. [Synced with Server]",
+          "zh": "在哪个制作站可以制作背包：烬护背包。[与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "背包",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "坩埚",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "法师台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "料理台",
+        "value:MeadKetill": "药酒锅",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Cinderward Pack::Custom Crafting Station": {
+        "name": "自定义制作站",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Crafting Station Level": {
+        "name": "制作站等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Cinderward Pack. [Synced with Server]",
+          "zh": "制作背包：烬护背包所需的制作站等级。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Maximum Crafting Station Level": {
+        "name": "最高制作站等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Cinderward Pack. [Synced with Server]",
+          "zh": "升级和修理背包：烬护背包所需的最高制作站等级。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Cinderward Pack [Synced with Server]",
+          "zh": "制作背包：烬护背包时，是否只要其中一种材料就够。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Backpack: Cinderward Pack::Quality Multiplier": {
+        "name": "品质产量",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Cinderward Pack. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作背包：烬护背包时，按材料的品质提高产出数量。仅在启用「只需一种材料」时有效。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Cinderward Pack [Synced with Server]",
+          "zh": "制作背包：烬护背包所需的材料。[与服务器同步]"
+        },
+        "value": {
+          "src": "CapeAsh:1,AskHide:6,FlametalNew:5,MorgenSinew:2",
+          "zh": ""
+        }
+      },
+      "Backpack: Cinderward Pack::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Cinderward Pack [Synced with Server]",
+          "zh": "背包：烬护背包每升一级所需的材料。[与服务器同步]"
+        },
+        "value": {
+          "src": "AskHide:2,FlametalNew:3,CharredBone:5",
+          "zh": ""
+        }
+      },
+      "Backpack: Cinderward Pack::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Cinderward Pack drops [Synced with Server]",
+          "zh": "开启背包：烬护背包的掉落。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Cinderward Pack drops from [Synced with Server]",
+          "zh": "哪些生物会掉落背包：烬护背包。[与服务器同步]"
+        },
+        "value": {
+          "src": "Charred_Melee:0.002:1:,Charred_Archer:0.002:1:,Charred_Mage:0.002:1:,Charred_Twitcher:0.001:1:,Morgen:0.005:1:,Fader:0.08:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Cinderward Pack::Adjust Drop Count By Level": {
+        "name": "掉落随等级",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "掉落数量受生物等级/星级影响。[与服务器同步]"
+        }
+      },
+      "Backpack: Cinderward Pack::Adjust Drop Count by World Scaling": {
+        "name": "掉落随世界强度",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "掉落数量受世界强度影响。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Crafting Station": {
+        "name": "制作站",
+        "desc": {
+          "src": "Crafting station where Backpack: Frostbound Haversack is available. [Synced with Server]",
+          "zh": "在哪个制作站可以制作背包：霜缚行囊。[与服务器同步]"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "背包",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "坩埚",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "法师台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "料理台",
+        "value:MeadKetill": "药酒锅",
+        "value:Custom": "自定义"
+      },
+      "Backpack: Frostbound Haversack::Custom Crafting Station": {
+        "name": "自定义制作站",
+        "desc": {
+          "src": " [Synced with Server]",
+          "zh": " [与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Crafting Station Level": {
+        "name": "制作站等级",
+        "desc": {
+          "src": "Required crafting station level to craft Backpack: Frostbound Haversack. [Synced with Server]",
+          "zh": "制作背包：霜缚行囊所需的制作站等级。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Maximum Crafting Station Level": {
+        "name": "最高制作站等级",
+        "desc": {
+          "src": "Maximum crafting station level to upgrade and repair Backpack: Frostbound Haversack. [Synced with Server]",
+          "zh": "升级和修理背包：霜缚行囊所需的最高制作站等级。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Require only one resource": {
+        "name": "只需一种材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Backpack: Frostbound Haversack [Synced with Server]",
+          "zh": "制作背包：霜缚行囊时，是否只要其中一种材料就够。[与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Backpack: Frostbound Haversack::Quality Multiplier": {
+        "name": "品质产量",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Backpack: Frostbound Haversack. Only works, if Require Only One Resource is true. [Synced with Server]",
+          "zh": "制作背包：霜缚行囊时，按材料的品质提高产出数量。仅在启用「只需一种材料」时有效。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft Backpack: Frostbound Haversack [Synced with Server]",
+          "zh": "制作背包：霜缚行囊所需的材料。[与服务器同步]"
+        },
+        "value": {
+          "src": "CapeDeepNorth:1,MooseHide:6,MooseSinew:2,FrostCore:3",
+          "zh": ""
+        }
+      },
+      "Backpack: Frostbound Haversack::Upgrading Costs": {
+        "name": "升级材料",
+        "desc": {
+          "src": "Item costs per level to upgrade Backpack: Frostbound Haversack [Synced with Server]",
+          "zh": "背包：霜缚行囊每升一级所需的材料。[与服务器同步]"
+        },
+        "value": {
+          "src": "MooseHide:3,MooseSinew:1,Ice:10",
+          "zh": ""
+        }
+      },
+      "Backpack: Frostbound Haversack::Drops Enabled": {
+        "name": "启用掉落",
+        "desc": {
+          "src": "Enables Backpack: Frostbound Haversack drops [Synced with Server]",
+          "zh": "开启背包：霜缚行囊的掉落。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Creatures Backpack: Frostbound Haversack drops from [Synced with Server]",
+          "zh": "哪些生物会掉落背包：霜缚行囊。[与服务器同步]"
+        },
+        "value": {
+          "src": "Moose:0.002:1:,JotunWarrior:0.002:1:,JotunWitch:0.002:1:,TrollFrost:0.01:1:,FrozenKing:0.08:1:",
+          "zh": ""
+        }
+      },
+      "Backpack: Frostbound Haversack::Adjust Drop Count By Level": {
+        "name": "掉落随等级",
+        "desc": {
+          "src": "Enables Level/Star Factor on Drops [Synced with Server]",
+          "zh": "掉落数量受生物等级/星级影响。[与服务器同步]"
+        }
+      },
+      "Backpack: Frostbound Haversack::Adjust Drop Count by World Scaling": {
+        "name": "掉落随世界强度",
+        "desc": {
+          "src": "Enables Scaling Factor on Drops [Synced with Server]",
+          "zh": "掉落数量受世界强度影响。[与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Adventure Backpacks": {
+      "src": "Adventure Backpacks",
+      "zh": "冒险背包",
+      "homes": [
+        "method:AdventureBackpacks.AdventureBackpacks",
+        "method:AdventureBackpacks.AdventureBackpacks.get_DisplayName"
+      ],
+      "seg": "names"
+    },
+    "Material Consumption Priority": {
+      "src": "Material Consumption Priority",
+      "zh": "材料消耗优先级",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "names"
+    },
+    "Close Inventory": {
+      "src": "Close Inventory",
+      "zh": "关闭物品栏",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "names"
+    },
+    "Replace Shader": {
+      "src": "Replace Shader",
+      "zh": "替换着色器",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "names"
+    },
+    "Backpack Biome": {
+      "src": "Backpack Biome",
+      "zh": "背包生物群系",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterBackpackBiome"
+      ],
+      "seg": "names"
+    },
+    "Heat Resistance": {
+      "src": "Heat Resistance",
+      "zh": "耐热性",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterHeatResistance"
+      ],
+      "seg": "names"
+    },
+    "Carry Bonus": {
+      "src": "Carry Bonus",
+      "zh": "负重加成",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterCarryBonus"
+      ],
+      "seg": "names"
+    },
+    "Model Style": {
+      "src": "Model Style",
+      "zh": "模型样式",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory.ResolveModelBundle"
+      ],
+      "seg": "names"
+    },
+    "Texture Pack": {
+      "src": "Texture Pack",
+      "zh": "材质包",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory.ResolveModelBundle"
+      ],
+      "seg": "names"
+    },
+    "Feather Fall": {
+      "src": "Feather Fall",
+      "zh": "轻羽之落",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "names"
+    },
+    "Wisplight Biome Logic": {
+      "src": "Wisplight Biome Logic",
+      "zh": "冥火生物群系自动逻辑",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Demister.RegisterEffectConfiguration"
+      ],
+      "seg": "names"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "homes": [
+        "method:ContainerTabs.InitializeWithContainer",
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "dialogs"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:ContainerTabs.IsGamepadButtonTriggered",
+        "method:ContainerTabs.ResetGamepadButtonStatus"
+      ],
+      "seg": "dialogs"
+    },
+    "JoyRTrigger + JoyRStick": {
+      "src": "JoyRTrigger + JoyRStick",
+      "zh": "JoyRTrigger + JoyRStick",
+      "homes": [
+        "method:ContainerTabs.CheckGamepadInput"
+      ],
+      "seg": "dialogs"
+    },
+    "Model Style (Requires Game Restart)": {
+      "src": "Model Style (Requires Game Restart)",
+      "zh": "模型样式（需重启游戏）",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Texture Pack (Requires Game Restart)": {
+      "src": "Texture Pack (Requires Game Restart)",
+      "zh": "材质包（需重启游戏）",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "A feature-rich backpack progression system with custom models, effects, and inventory mechanics.": {
+      "src": "A feature-rich backpack progression system with custom models, effects, and inventory mechanics.",
+      "zh": "功能丰富的背包进阶系统，拥有专属模型、状态效果与物品栏机制。",
+      "homes": [
+        "method:AdventureBackpacks.AdventureBackpacks.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Forward": {
+      "src": "Forward",
+      "zh": "前进",
+      "homes": [
+        "method:AdventureBackpacks.AdventureBackpacks.Update"
+      ],
+      "seg": "tips"
+    },
+    "Backward": {
+      "src": "Backward",
+      "zh": "后退",
+      "homes": [
+        "method:AdventureBackpacks.AdventureBackpacks.Update"
+      ],
+      "seg": "tips"
+    },
+    "Necromancy Armor Effect": {
+      "src": "Necromancy Armor Effect",
+      "zh": "死灵护甲",
+      "homes": [
+        "method:AdventureBackpacks.Compats.ChebsNecromancy.SetupNecromancyBackpackUsingApi"
+      ],
+      "seg": "tips"
+    },
+    "When activated the backpack provides the Necromancy Armor effect from Cheb's Necromancy": {
+      "src": "When activated the backpack provides the Necromancy Armor effect from Cheb's Necromancy",
+      "zh": "启用后，背包会提供《亡灵法师》模组的亡灵护甲效果。",
+      "homes": [
+        "method:AdventureBackpacks.Compats.ChebsNecromancy.SetupNecromancyBackpackUsingApi"
+      ],
+      "seg": "tips"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "homes": [
+        "method:AdventureBackpacks.Compats.ChebsNecromancy.SetupNecromancyBackpackUsingApi"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:AdventureBackpacks.Patches.InventoryGuiPatches/InventoryGuiUpdateTranspiler"
+      ],
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "毛皮",
+      "homes": [
+        "method:AdventureBackpacks.Patches.InventoryGuiPatches/InventoryGuiHidePatch",
+        "method:AdventureBackpacks.Patches.InventoryGuiPatches/InventoryGuiUpdateTranspiler/<Transpiler>d__1.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "homes": [
+        "method:AdventureBackpacks.Patches.InventoryGuiPatches/InventoryGuiShowPatch",
+        "method:AdventureBackpacks.Patches.InventoryGuiPatches/InventoryGuiUpdateTranspiler/<Transpiler>d__1.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Legacy reflection shim maintained for backward compatibility. Use CraftingContext and CraftFromBackpack directly.": {
+      "src": "Legacy reflection shim maintained for backward compatibility. Use CraftingContext and CraftFromBackpack directly.",
+      "zh": "为向后兼容而保留的旧反射垫片。请直接使用 CraftingContext 与 CraftFromBackpack。",
+      "homes": [
+        "method:AdventureBackpacks.Patches.PlayerPatches.AdjustCountIfEquipped"
+      ],
+      "seg": "tips"
+    },
+    "Automation (Local Only)": {
+      "src": "Automation (Local Only)",
+      "zh": "自动化（仅本地）",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile",
+        "method:AdventureBackpacks.Features.StoreToBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Craft From Backpack": {
+      "src": "Enable Craft From Backpack",
+      "zh": "可从背包取物制作",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, materials from the equipped backpack are considered when crafting or building.": {
+      "src": "When enabled, materials from the equipped backpack are considered when crafting or building.",
+      "zh": "开启后，制作与建造时会将已装备背包中的材料计入。",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Craft Output To Backpack": {
+      "src": "Enable Craft Output To Backpack",
+      "zh": "制作产物放入背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled and player inventory is full, newly crafted items will be placed into the equipped backpack if space is available.": {
+      "src": "When enabled and player inventory is full, newly crafted items will be placed into the equipped backpack if space is available.",
+      "zh": "开启后，若玩家物品栏已满，新制作的物品在有空位时会放入已装备的背包。",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Determines whether materials are drawn from the player inventory or the equipped backpack first during crafting and building.": {
+      "src": "Determines whether materials are drawn from the player inventory or the equipped backpack first during crafting and building.",
+      "zh": "决定制作与建造时优先从玩家物品栏还是已装备背包取用材料。",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Leave One Item In Backpack": {
+      "src": "Leave One Item In Backpack",
+      "zh": "背包内保留一件物品",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, at least one item of each resource type will remain in the backpack and will not be consumed or counted during crafting and building.": {
+      "src": "When enabled, at least one item of each resource type will remain in the backpack and will not be consumed or counted during crafting and building.",
+      "zh": "开启后，背包中每种材料至少保留 1 个，制作与建造时不会被消耗或计入。",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Display Total Ingredient Count": {
+      "src": "Display Total Ingredient Count",
+      "zh": "显示材料总数",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, requirement amounts in the crafting panel display as 'Available/Required' to reflect backpack contents.": {
+      "src": "When enabled, requirement amounts in the crafting panel display as 'Available/Required' to reflect backpack contents.",
+      "zh": "开启后，制作面板的材料数量以「拥有/所需」显示，计入背包内容。",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Ingredient Count Match Pattern": {
+      "src": "Ingredient Count Match Pattern",
+      "zh": "材料数量的匹配规则",
+      "homes": [
+        "method:AdventureBackpacks.Features.CraftFromBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Quick Right Click Item Transfer": {
+      "src": "Enable Quick Right Click Item Transfer",
+      "zh": "启用右键快速转移物品",
+      "homes": [
+        "method:AdventureBackpacks.Features.QuickTransfer.RegisterConfiguraitonFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, can move items to/from player inventory to container, by right clicking.": {
+      "src": "When enabled, can move items to/from player inventory to container, by right clicking.",
+      "zh": "开启后，可用右键在玩家物品栏与容器之间移动物品。",
+      "homes": [
+        "method:AdventureBackpacks.Features.QuickTransfer.RegisterConfiguraitonFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Auto Store to Backpack": {
+      "src": "Enable Auto Store to Backpack",
+      "zh": "自动存入背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.StoreToBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, picked up or looted items already present in the equipped backpack are automatically stored in the backpack.": {
+      "src": "When enabled, picked up or looted items already present in the equipped backpack are automatically stored in the backpack.",
+      "zh": "开启后，拾取或搜到的物品若已装备背包中已有同款，会自动存入背包。",
+      "homes": [
+        "method:AdventureBackpacks.Features.StoreToBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Inventory Overflow To Backpack": {
+      "src": "Enable Inventory Overflow To Backpack",
+      "zh": "物品栏溢出至背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.StoreToBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, if the player inventory is full, picked up or looted items will automatically overflow into the equipped backpack if space is available.": {
+      "src": "When enabled, if the player inventory is full, picked up or looted items will automatically overflow into the equipped backpack if space is available.",
+      "zh": "开启后，玩家物品栏已满时，拾取或搜到的物品在有空位时会自动溢入已装备的背包。",
+      "homes": [
+        "method:AdventureBackpacks.Features.StoreToBackpack.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.GetSingleButtonDisplayName"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey to open backpack.": {
+      "src": "Hotkey to open backpack.",
+      "zh": "打开背包的快捷键。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey to quickly drop backpack while on the run.": {
+      "src": "Hotkey to quickly drop backpack while on the run.",
+      "zh": "奔跑中快速丢下背包的快捷键。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Open with Inventory": {
+      "src": "Open with Inventory",
+      "zh": "随物品栏一起打开",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, both backpack and inventory will open when Inventory is opened.": {
+      "src": "If enabled, both backpack and inventory will open when Inventory is opened.",
+      "zh": "开启后，打开物品栏时会同时打开背包。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Open with Crafting Station": {
+      "src": "Open with Crafting Station",
+      "zh": "随制作台一同打开",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, the backpack panel will automatically open alongside crafting stations (workbench, forge, cauldron, modded stations).": {
+      "src": "If enabled, the backpack panel will automatically open alongside crafting stations (workbench, forge, cauldron, modded stations).",
+      "zh": "启用后，打开制作台（工作台、锻炉、大锅、MOD 工作站）时背包面板会自动一同打开。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Open with Interactive Hover": {
+      "src": "Open with Interactive Hover",
+      "zh": "交互悬停时打开",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, backpack will only open while hovering over equipped backpack and pressing hotkey.  This option overrides Open with Inventory.": {
+      "src": "If enabled, backpack will only open while hovering over equipped backpack and pressing hotkey.  This option overrides Open with Inventory.",
+      "zh": "开启后，仅在准星指向已装备背包并按快捷键时才会打开背包。此选项优先于「随物品栏打开」。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Enable Container Tabs": {
+      "src": "Enable Container Tabs",
+      "zh": "启用容器标签页",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, allows toggling between an opened container (such as a chest) and your equipped backpack using tab buttons or the backpack hotkey.": {
+      "src": "If enabled, allows toggling between an opened container (such as a chest) and your equipped backpack using tab buttons or the backpack hotkey.",
+      "zh": "启用后，可通过标签页按钮或背包快捷键在已打开的容器（如箱子）与已装备的背包之间切换。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Container Tabs Gamepad Button": {
+      "src": "Container Tabs Gamepad Button",
+      "zh": "容器标签页手柄按钮",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "The gamepad button or combo used to toggle container tabs when focused on the container. Defaults to JoyRTrigger + JoyRStick (RT + R3). Set to None to disable gamepad toggling.": {
+      "src": "The gamepad button or combo used to toggle container tabs when focused on the container. Defaults to JoyRTrigger + JoyRStick (RT + R3). Set to None to disable gamepad toggling.",
+      "zh": "焦点位于容器时，用于切换容器标签页的手柄按键或组合。默认为 JoyRTrigger + JoyRStick（RT + R3）。设置为 None 可禁用手柄切换。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "JoyLTrigger + JoyButtonY": {
+      "src": "JoyLTrigger + JoyButtonY",
+      "zh": "JoyLTrigger + JoyButtonY",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "JoyLTrigger + JoyTabLeft": {
+      "src": "JoyLTrigger + JoyTabLeft",
+      "zh": "JoyLTrigger + JoyTabLeft",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "JoyLTrigger + JoyTabRight": {
+      "src": "JoyLTrigger + JoyTabRight",
+      "zh": "JoyLTrigger + JoyTabRight",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "JoyLTrigger + JoyRStick": {
+      "src": "JoyLTrigger + JoyRStick",
+      "zh": "JoyLTrigger + JoyRStick",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "JoyLTrigger + JoyLStick": {
+      "src": "JoyLTrigger + JoyLStick",
+      "zh": "JoyLTrigger + JoyLStick",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "JoyRTrigger + JoyButtonY": {
+      "src": "JoyRTrigger + JoyButtonY",
+      "zh": "JoyRTrigger + JoyButtonY",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "JoyTabLeft + JoyTabRight": {
+      "src": "JoyTabLeft + JoyTabRight",
+      "zh": "JoyTabLeft + JoyTabRight",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, both backpack and inventory will close with Open Backpack keybind is pressed while Inventory is open.": {
+      "src": "If enabled, both backpack and inventory will close with Open Backpack keybind is pressed while Inventory is open.",
+      "zh": "开启后，物品栏打开时按下「打开背包」键会同时关闭两者。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Outward Mode": {
+      "src": "Outward Mode",
+      "zh": "外开模式",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "You can use a hotkey to quickly drop your equipped backpack in order to run faster away from danger.": {
+      "src": "You can use a hotkey to quickly drop your equipped backpack in order to run faster away from danger.",
+      "zh": "可用快捷键快速丢下已装备的背包，好跑得更快脱离危险。",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Toggle To use the Material Shader Replacer (Requires Game Restart)": {
+      "src": "Toggle To use the Material Shader Replacer (Requires Game Restart)",
+      "zh": "是否启用材质着色器替换器（需重启游戏）",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Backpack size (width, height).\nMax width is 8 unless you want to break things.": {
+      "src": "Backpack size (width, height).\nMax width is 8 unless you want to break things.",
+      "zh": "背包尺寸（宽，高）。\n宽度上限为 8，除非你想把游戏搞坏。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterBackpackSize"
+      ],
+      "seg": "tips"
+    },
+    "Weight Multiplier": {
+      "src": "Weight Multiplier",
+      "zh": "重量倍率",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterWeightMultiplier"
+      ],
+      "seg": "tips"
+    },
+    "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction.": {
+      "src": "The weight of items stored in the backpack gets multiplied by this value. Setting to 100% or 1.0 disables weight reduction.",
+      "zh": "背包内物品重量按此数值折算。设为 100% 或 1.0 即不减重。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterWeightMultiplier"
+      ],
+      "seg": "tips"
+    },
+    "The Biome this bag will draw it's effects from.": {
+      "src": "The Biome this bag will draw it's effects from.",
+      "zh": "该背包从哪种生物群系获取效果。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterBackpackBiome"
+      ],
+      "seg": "tips"
+    },
+    "Heat resistance per item level. Reduces lava damage and delays boiling water damage. Does nothing against burning.": {
+      "src": "Heat resistance per item level. Reduces lava damage and delays boiling water damage. Does nothing against burning.",
+      "zh": "每级物品品质提供的耐热。减轻岩浆伤害，延后沸水烫伤。对普通火焰灼烧无效。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterHeatResistance"
+      ],
+      "seg": "tips"
+    },
+    "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack.": {
+      "src": "Increases your carry capacity by this much (multiplied by item level) while wearing the backpack.",
+      "zh": "穿戴背包时负重上限提升此数值（乘以物品等级）。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterCarryBonus"
+      ],
+      "seg": "tips"
+    },
+    "Show Status Effect": {
+      "src": "Show Status Effect",
+      "zh": "显示状态效果",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterStatusEffectInfo"
+      ],
+      "seg": "tips"
+    },
+    "Toggles the visibility of the Backpack Status Effect": {
+      "src": "Toggles the visibility of the Backpack Status Effect",
+      "zh": "是否显示背包状态效果图标",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterStatusEffectInfo"
+      ],
+      "seg": "tips"
+    },
+    "Custom Effect Name": {
+      "src": "Custom Effect Name",
+      "zh": "自定义效果名称",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterStatusEffectInfo"
+      ],
+      "seg": "tips"
+    },
+    "Set your own effect name. Leave Empty to use Default Effect name": {
+      "src": "Set your own effect name. Leave Empty to use Default Effect name",
+      "zh": "自定义效果名称。留空则使用默认名称",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterStatusEffectInfo"
+      ],
+      "seg": "tips"
+    },
+    "Armor Per Level": {
+      "src": "Armor Per Level",
+      "zh": "每级护甲值",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterArmorPerLevel"
+      ],
+      "seg": "tips"
+    },
+    "The armor value per quality level provided by the backpack.": {
+      "src": "The armor value per quality level provided by the backpack.",
+      "zh": "背包每级品质提供的护甲值。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterArmorPerLevel"
+      ],
+      "seg": "tips"
+    },
+    "Speed Modifier": {
+      "src": "Speed Modifier",
+      "zh": "移动速度修正",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterSpeedMod"
+      ],
+      "seg": "tips"
+    },
+    "Wearing the backpack slows you down by this much.": {
+      "src": "Wearing the backpack slows you down by this much.",
+      "zh": "穿戴背包会降低此幅度的移速。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterSpeedMod"
+      ],
+      "seg": "tips"
+    },
+    "Scale Speed Modifier By Level": {
+      "src": "Scale Speed Modifier By Level",
+      "zh": "按等级调整速度倍率",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterSpeedMod"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels.": {
+      "src": "When enabled, the speed modifier is reduced as the backpack is upgraded (divided by quality level). When disabled, the speed modifier remains constant across all quality levels.",
+      "zh": "开启后，背包升级时减速幅度会递减（除以品质等级）。关闭后，所有品质等级的减速幅度保持不变。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterSpeedMod"
+      ],
+      "seg": "tips"
+    },
+    "Prevent freezing/cold?": {
+      "src": "Prevent freezing/cold?",
+      "zh": "防止冰冻/寒冷？",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterEnableFreezing"
+      ],
+      "seg": "tips"
+    },
+    "Wearing the backpack protects you against freezing/cold, just like capes.": {
+      "src": "Wearing the backpack protects you against freezing/cold, just like capes.",
+      "zh": "穿戴背包可抵御冻僵/寒冷，效果与披风相同。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterEnableFreezing"
+      ],
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackBlackForest..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackBlackForest..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackBlackForest..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Bjorn": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackBlackForest..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackMeadows..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Softtissue": {
+      "src": "Softtissue",
+      "zh": "软组织",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackMistlands..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackMistlands..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fader": {
+      "src": "Fader",
+      "zh": "青焰龙王",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackAshlands..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ice": {
+      "src": "Ice",
+      "zh": "冰",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackDeepNorth..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Moose": {
+      "src": "Moose",
+      "zh": "驼鹿",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackDeepNorth..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Second Wind Effect": {
+      "src": "Second Wind Effect",
+      "zh": "回气效果",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackDeepNorth.RegisterSecondWind"
+      ],
+      "seg": "tips"
+    },
+    "Status effect prefab applied when the adrenaline bar fills while wearing a level 4 pack. Empty disables it. Potion_stamina_medium is 160 stamina over 2 seconds.": {
+      "src": "Status effect prefab applied when the adrenaline bar fills while wearing a level 4 pack. Empty disables it. Potion_stamina_medium is 160 stamina over 2 seconds.",
+      "zh": "背包达到 4 级后，血怒条充满时触发的状态效果。留空则不触发。Potion_stamina_medium 相当于 2 秒内回复 160 耐力。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackDeepNorth.RegisterSecondWind"
+      ],
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackMountains..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackMountains..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Dragon": {
+      "src": "Dragon",
+      "zh": "龙",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackMountains..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackPlains..ctor"
+      ],
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackPlains..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "丑地精",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackPlains..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackSwamp..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackSwamp..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackSwamp..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackSwamp..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Abomination": {
+      "src": "Abomination",
+      "zh": "邪煞之树",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackSwamp..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackSwamp..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart)": {
+      "src": "Select the visual model style for this backpack. Modern features detailed models. Classic uses the original mod model. (Requires Game Restart)",
+      "zh": "选择这个背包的外观样式。「现代」模型更精细，「经典」沿用 MOD 最初的模型。（需重启游戏）",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory.ResolveModelBundle"
+      ],
+      "seg": "tips"
+    },
+    "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart)": {
+      "src": "Select the active texture/visual pack for this backpack. 'Native' uses default mod assets. (Requires Game Restart)",
+      "zh": "选择这个背包使用的材质包。「原生」即 MOD 自带的默认材质。（需重启游戏）",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory.ResolveModelBundle"
+      ],
+      "seg": "tips"
+    },
+    "Native": {
+      "src": "Native",
+      "zh": "原生",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory.ResolveModelBundle",
+        "method:AdventureBackpacks.Assets.Factories.VisualPackRegistry.GetAvailablePacksFor",
+        "method:AdventureBackpacks.Assets.Factories.VisualPackRegistry.GetDefaultPackFor",
+        "method:AdventureBackpacks.Assets.Factories.VisualPackRegistry.TryGetOverride"
+      ],
+      "seg": "tips"
+    },
+    "Adventure Backpacks: Game restart required for model changes to take effect.": {
+      "src": "Adventure Backpacks: Game restart required for model changes to take effect.",
+      "zh": "冒险背包：模型改动需重启游戏后生效。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory/<>c__DisplayClass11_0.<ResolveModelBundle>b__0"
+      ],
+      "seg": "tips"
+    },
+    "Adventure Backpacks: Game restart required for texture pack changes to take effect.": {
+      "src": "Adventure Backpacks: Game restart required for texture pack changes to take effect.",
+      "zh": "冒险背包：材质包改动需重启游戏后生效。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory/<>c__DisplayClass11_0.<ResolveModelBundle>b__1"
+      ],
+      "seg": "tips"
+    },
+    "When activated allows you to slow fall gracefully and without damage from high elevations.": {
+      "src": "When activated allows you to slow fall gracefully and without damage from high elevations.",
+      "zh": "激活后可缓慢下落，从高处落地既从容又无伤。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "When activated keeps you from feeling cold. Does not prevent freezing.": {
+      "src": "When activated keeps you from feeling cold. Does not prevent freezing.",
+      "zh": "激活后不会感到寒冷，但不能防止冻僵。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "Demister": {
+      "src": "Demister",
+      "zh": "除雾器",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Demister.HasActiveStatusEffect",
+        "method:AdventureBackpacks.Assets.Effects.Demister.LoadStatusEffect",
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "When activated provides you with the Wisplight Effect, which clears mist from a small area around you while in the Mistlands.": {
+      "src": "When activated provides you with the Wisplight Effect, which clears mist from a small area around you while in the Mistlands.",
+      "zh": "激活后获得冥火之光效果，在迷雾之地时清除身边小范围迷雾。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "When activated allows you to stay dry from the rain. Will still get wet if swimming.": {
+      "src": "When activated allows you to stay dry from the rain. Will still get wet if swimming.",
+      "zh": "激活后雨天不会淋湿。游泳仍会湿身。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "When activated allows you to stay warm in freezing conditions, negating the freezing debuff.": {
+      "src": "When activated allows you to stay warm in freezing conditions, negating the freezing debuff.",
+      "zh": "激活后在极寒环境中保持温暖，免除冻僵减益。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "Troll Armor Set": {
+      "src": "Troll Armor Set",
+      "zh": "巨魔皮套装",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "When activated the backpack acts as the Shoulder Set piece of the Troll Armor Set allowing the set to complete for the Sneak Effect": {
+      "src": "When activated the backpack acts as the Shoulder Set piece of the Troll Armor Set allowing the set to complete for the Sneak Effect",
+      "zh": "激活后背包视作巨魔护甲套装的肩部部件，凑齐套装即可获得潜行效果",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ],
+      "seg": "tips"
+    },
+    "Cold": {
+      "src": "Cold",
+      "zh": "冷",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.ColdResistance.LoadExternalStatusEffect"
+      ],
+      "seg": "tips"
+    },
+    "Wisplight Client Settings": {
+      "src": "Wisplight Client Settings",
+      "zh": "冥火客户端设置",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Demister.RegisterEffectConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Wisplight Effect Key Toggle": {
+      "src": "Wisplight Effect Key Toggle",
+      "zh": "冥火效果快捷键",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Demister.RegisterEffectConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey to turn Wisplight on and off": {
+      "src": "Hotkey to turn Wisplight on and off",
+      "zh": "开关冥火之光的快捷键",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Demister.RegisterEffectConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, the Wisplight will automatically turn on when entering Mistlands, and turn off when exiting.": {
+      "src": "If enabled, the Wisplight will automatically turn on when entering Mistlands, and turn off when exiting.",
+      "zh": "开启后，进入迷雾之地自动点亮冥火之光，离开时自动熄灭。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Demister.RegisterEffectConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Effect:": {
+      "src": "Effect:",
+      "zh": "效果：",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.EffectsBase..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Effect Enabled": {
+      "src": "Effect Enabled",
+      "zh": "启用效果",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.EffectsBase.RegisterEffectConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Quality Level needed to apply effect to backpack. Zero disables effect for Biome.": {
+      "src": "Quality Level needed to apply effect to backpack. Zero disables effect for Biome.",
+      "zh": "背包获得效果所需的品质等级。0 表示该生物群系不生效。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.EffectsBase.RegisterEffectBiomeQuality"
+      ],
+      "seg": "tips"
+    },
+    "Freezing": {
+      "src": "Freezing",
+      "zh": "冻僵",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.FrostResistance.LoadExternalStatusEffect"
+      ],
+      "seg": "tips"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "湿",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Waterproof.LoadExternalStatusEffect"
+      ],
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "damage dealt by": {
+      "src": "damage dealt by",
+      "zh": "造成的伤害来自",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "Damage Per Level": {
+      "src": "Damage Per Level",
+      "zh": "每级伤害",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "damage dealt increase per level for": {
+      "src": "damage dealt increase per level for",
+      "zh": "每级伤害提升，针对",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "Individual costs per upgrade level": {
+      "src": "Individual costs per upgrade level",
+      "zh": "每级升级单独消耗材料",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass88_0.<drawRequirementsConfigTable>b__0",
+        "method:ItemManager.Item/<>c__DisplayClass90_0.<DrawRequirementsConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Requirement": {
+      "src": "+ Add Requirement",
+      "zh": "+ 添加需求",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass90_1.<DrawRequirementsConfigTableUgui>g__RenderQualityRows|5"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Creature Drop": {
+      "src": "+ Add Creature Drop",
+      "zh": "+ 添加生物掉落",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass91_0.<DrawDropsConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "Found invalid prefab name": {
+      "src": "Found invalid prefab name",
+      "zh": "发现无效的预制体名称",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature/DropList/<>c__DisplayClass5_0.<UpdateDrops>b__0"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Drop": {
+      "src": "+ Add Drop",
+      "zh": "+ 添加掉落",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature/<>c__DisplayClass38_0.<drawConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>BaitMeBruh!</b></color>   <color=#00f59b>v1.0.3</color>": {
+      "src": "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>BaitMeBruh!</b></color>   <color=#00f59b>v1.0.3</color>",
+      "zh": "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>BaitMeBruh!</b></color>   <color=#00f59b>v1.0.3</color>",
+      "seg": "tips"
+    },
+    "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>No Fog Bruh</b></color>   <color=#00f59b>v2.1.4</color>": {
+      "src": "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>No Fog Bruh</b></color>   <color=#00f59b>v2.1.4</color>",
+      "zh": "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>No Fog Bruh</b></color>   <color=#00f59b>v2.1.4</color>",
+      "seg": "tips"
+    },
+    "Configurable fog and environmental mist removal across biomes and weather conditions.": {
+      "src": "Configurable fog and environmental mist removal across biomes and weather conditions.",
+      "zh": "可按群系和天气自由关掉雾气与环境迷雾。",
+      "seg": "tips"
+    },
+    "<color=#64f0fc><b>[ ! ] DATA DISCLOSURE:</b></color>": {
+      "src": "<color=#64f0fc><b>[ ! ] DATA DISCLOSURE:</b></color>",
+      "zh": "",
+      "seg": "tips"
+    },
+    "Backpack Item:": {
+      "src": "Backpack Item:",
+      "zh": "背包物品："
+    },
+    "Enables the effect.": {
+      "src": "Enables the effect.",
+      "zh": "启用该效果。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.EffectsBase..ctor"
+      ]
+    },
+    "Effective Quality Level:": {
+      "src": "Effective Quality Level:",
+      "zh": "实际品质等级："
+    },
+    "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>": {
+      "src": "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>",
+      "zh": "<color=#7b9ab9>// 正在连接 vapok.io/privacy-policy……</color>\n<color=#64f0fc><b>",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashModalComponent/<FetchPrivacyPolicyCoroutine>d__118.MoveNext"
+      ]
+    },
+    "Key": {
+      "src": "Key",
+      "zh": "按键",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.SetupHintRow"
+      ],
+      "seg": "tips"
+    },
+    "Camera": {
+      "src": "Camera",
+      "zh": "视角",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass85_0.<SnapshotItem>g__Do|0"
+      ],
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光照",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass85_0.<SnapshotItem>g__Do|0"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "IL_{0}: Opcode: {1} Operand: {2}",
+      "replacement": "IL_{0}: 操作码: {1} 操作数: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Patches.HumanoidPatches/HumanoidUpdateEquipmentStatusEffectsPatch.<Transpiler>g__LogMessage|1_0",
+        "method:AdventureBackpacks.Patches.InventoryGuiPatches/InventoryGuiUpdateTranspiler.<Transpiler>g__LogMessage|1_0",
+        "method:AdventureBackpacks.Patches.ItemDropPatches/ItemDataGetWeightTranspiler.<Transpiler>g__LogMessage|1_0"
+      ]
+    },
+    {
+      "template": "Process Cache Removing {0} for Date {1} with a difference of {2} total seconds.",
+      "replacement": "处理缓存：正在移除 {0}，日期 {1}，相差共 {2} 秒。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Patches.InventoryPatches.ProcessItemsAddedQueue"
+      ]
+    },
+    {
+      "template": "Changed Inventory: {0} (HashCode: {1})",
+      "replacement": "变更背包: {0}（HashCode: {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Patches.InventoryPatches/InventoryChangedPatch.Postfix"
+      ]
+    },
+    {
+      "template": "Backpack Inventory: {0} (HashCode: {1})",
+      "replacement": "背包物品栏: {0}（HashCode: {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Patches.InventoryPatches/InventoryChangedPatch.Postfix"
+      ]
+    },
+    {
+      "template": "[Serialize() - {0}-Q{1}] Starting..",
+      "replacement": "[Serialize() - {0}-Q{1}] 开始..",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Serialize"
+      ]
+    },
+    {
+      "template": "[Serialize() - {0}-Q{1}] Standard Inventory.Save threw an exception ({2}: {3}). Falling back to direct item serialization.",
+      "replacement": "[Serialize() - {0}-Q{1}] 标准 Inventory.Save 抛出异常（{2}：{3}）。回退为直接序列化物品。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Serialize"
+      ]
+    },
+    {
+      "template": "[Serialize() - {0}-Q{1}] Value = {2}",
+      "replacement": "[Serialize() - {0}-Q{1}] 值 = {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Serialize"
+      ]
+    },
+    {
+      "template": "[Deserialize() - {0}-Q{1}] Starting.. data length: {2}",
+      "replacement": "[Deserialize() - {0}-Q{1}] 开始.. 数据长度: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Deserialize"
+      ]
+    },
+    {
+      "template": "[Deserialize() - {0}-Q{1}] Inventory Count Before Load: {2}",
+      "replacement": "[Deserialize() - {0}-Q{1}] 加载前背包数量: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Deserialize"
+      ]
+    },
+    {
+      "template": "[Deserialize() - {0}-Q{1}] Inventory Count After Load: {2}",
+      "replacement": "[Deserialize() - {0}-Q{1}] 加载后背包数量: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Deserialize"
+      ]
+    },
+    {
+      "template": "[FirstLoad - {0}-Q{1}] {2}",
+      "replacement": "[FirstLoad - {0}-Q{1}] {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.FirstLoad"
+      ]
+    },
+    {
+      "template": "[FirstLoad - {0}-Q{1}] Backpack null, creating...",
+      "replacement": "[FirstLoad - {0}-Q{1}] 背包为空，正在创建...",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.FirstLoad"
+      ]
+    },
+    {
+      "template": "[Load - {0}-Q{1}] Starting.",
+      "replacement": "[Load - {0}-Q{1}] 开始。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Load"
+      ]
+    },
+    {
+      "template": "[Load - {0}-Q{1}] Value = {2}",
+      "replacement": "[Load - {0}-Q{1}] 值 = {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Load"
+      ]
+    },
+    {
+      "template": "[Load - {0}-Q{1}] Backpack null, creating...",
+      "replacement": "[Load - {0}-Q{1}] 背包为空，正在创建...",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Load"
+      ]
+    },
+    {
+      "template": "[Save() - {0}-Q{1}] Starting Value = {2}",
+      "replacement": "[Save() - {0}-Q{1}] 起始值 = {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Save"
+      ]
+    },
+    {
+      "template": "[Save() - {0}-Q{1}] Starting backpack count {2}",
+      "replacement": "[Save() - {0}-Q{1}] 起始背包数量 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Save"
+      ]
+    },
+    {
+      "template": "[Save() - {0}-Q{1}] Ending backpack count {2}",
+      "replacement": "[Save() - {0}-Q{1}] 结束背包数量 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Save"
+      ]
+    },
+    {
+      "template": "[Save(Inventory) - {0}-Q{1}] Ignoring save: inventory argument was null.",
+      "replacement": "[Save(Inventory) - {0}-Q{1}] 忽略保存: inventory 参数为 null。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Save"
+      ]
+    },
+    {
+      "template": "[Save(Inventory) - {0}-Q{1}] Starting backpack count {2}",
+      "replacement": "[Save(Inventory) - {0}-Q{1}] 起始背包数量 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Components.BackpackComponent.Save"
+      ]
+    },
+    {
+      "template": "[{0}]Called by: {1}.{2}",
+      "replacement": "[{0}]调用者: {1}.{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.ValidateBackpackInventorySizing"
+      ]
+    },
+    {
+      "template": "[{0}]### Current Inventory Dimensions: {1}x{2}, Slot Count: {3}",
+      "replacement": "[{0}]### 当前背包尺寸: {1}x{2}，栏位数量: {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.ValidateBackpackInventorySizing"
+      ]
+    },
+    {
+      "template": "[{0}] Resizing backpack inventory from ({1}x{2}) to ({3}x{4})",
+      "replacement": "[{0}] 正在将背包物品栏从（{1}x{2}）调整为（{3}x{4}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.ValidateBackpackInventorySizing"
+      ]
+    },
+    {
+      "template": "[{0}]Number of Items: {1}",
+      "replacement": "[{0}]物品数量: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.<PerformYardSale>g__EmtpyInventory|16_0"
+      ]
+    },
+    {
+      "template": "[{0}]Inventory Count: {1}",
+      "replacement": "[{0}]背包数量: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.<PerformYardSale>g__EmtpyInventory|16_0"
+      ]
+    },
+    {
+      "template": "[{0}] Number of {1}: {2}",
+      "replacement": "[{0}] {1} 数量: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.<PerformYardSale>g__EmtpyInventory|16_0"
+      ]
+    },
+    {
+      "template": "[{0}] Stack Size of {1}: {2}",
+      "replacement": "[{0}] {1} 的堆叠大小: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.<PerformYardSale>g__EmtpyInventory|16_0"
+      ]
+    },
+    {
+      "template": "[{0}] Inventory Count (end): {1}",
+      "replacement": "[{0}] 背包数量（结束）: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Backpacks.<PerformYardSale>g__EmtpyInventory|16_0"
+      ]
+    },
+    {
+      "template": "Backpack Size - Level {0}",
+      "replacement": "背包容量 - {0} 级",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.RegisterBackpackSize"
+      ]
+    },
+    {
+      "template": "Upgrade level {0}:",
+      "replacement": "升级等级 {0}：",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass88_0.<drawRequirementsConfigTable>b__0",
+        "method:ItemManager.Item/<>c__DisplayClass90_0.<DrawRequirementsConfigTableUgui>g__Render|0"
+      ]
+    },
+    {
+      "template": "Telemetry send failed: {0} (HTTP {1})",
+      "replacement": "遥测发送失败: {0}（HTTP {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Vapok.Common.Managers.Telemetry.TelemetryRunner/<PostPayloadRoutine>d__16.MoveNext"
+      ]
+    },
+    {
+      "template": "Backpack: {0}",
+      "replacement": "背包: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem..ctor"
+      ]
+    },
+    {
+      "template": "Effective Quality Level: {0}",
+      "replacement": "有效品质等级: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.EffectsBase.RegisterEffectBiomeQuality"
+      ]
+    },
+    {
+      "template": "{0} damage dealt by {1}.",
+      "replacement": "{0} 由 {1} 造成的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "{0} Damage",
+      "replacement": "{0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "{0} damage dealt increase per level for {1}.",
+      "replacement": "{0} 为 {1} 每级提升的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "{0} Damage Per Level",
+      "replacement": "{0} 每级伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>{0}</b></color>",
+      "replacement": "<color=#7b9ab9>// 正在连接 vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>{0}</b></color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashModalComponent/<FetchPrivacyPolicyCoroutine>d__82.MoveNext"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_tabs_dir_forward": {
+      "src": "Forward",
+      "zh": "前进",
+      "homes": [
+        "method:AdventureBackpacks.AdventureBackpacks.Update"
+      ]
+    },
+    "mp_tabs_dir_backward": {
+      "src": "Backward",
+      "zh": "后退",
+      "homes": [
+        "method:AdventureBackpacks.AdventureBackpacks.Update"
+      ]
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "载货",
+      "homes": [
+        "method:APIManager.Patcher/AssemblyLoadInterceptor.TargetMethod",
+        "method:AdventureBackpacks.Patches.ContainerPatches/ContainerLoadPatch",
+        "method:Vapok.Common.Managers.ItemInfo..cctor"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.GetSingleButtonDisplayName",
+        "method:AdventureBackpacks.Patches.FejdStartupPatches/FejdStartupAwakePatch",
+        "method:Vapok.Common.Managers.PieceManager.MaterialReplacer..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature/DropList",
+        "method:Vapok.Common.Managers.ForeignItemInfo.get_Item"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "zhsrc": "reuse"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackBlackForest..ctor"
+      ]
+    },
+    "vnpc_n_m0": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackBlackForest..ctor"
+      ]
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackPlains..ctor"
+      ]
+    },
+    "mp_choice_guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItems.BackpackSwamp..ctor"
+      ]
+    },
+    "mp_panel_cmd_demister": {
+      "src": "Demister",
+      "zh": "除雾器",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Effects.Demister.HasActiveStatusEffect",
+        "method:AdventureBackpacks.Assets.Effects.Demister.LoadStatusEffect",
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ]
+    },
+    "mp_panel_type_armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "homes": [
+        "method:ItemManager.Item.Patch_FejdStartup"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_norse_m_hljod": {
+      "src": "Hidden",
+      "zh": "隐藏",
+      "homes": [
+        "method:Vapok.Common.Shared.ConfigurationManagerAttributes.SetFromAttributes"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mod_epicloot_cfg_page_advanced": {
+      "src": "Advanced",
+      "zh": "高级",
+      "homes": [
+        "method:Vapok.Common.Shared.ConfigurationManagerAttributes.SetFromAttributes"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_house_mood_content": {
+      "src": "Content",
+      "zh": "内容",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashModalComponent.BuildEnvelope"
+      ]
+    },
+    "mp_choice_bottom": {
+      "src": "Bottom",
+      "zh": "底部",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashGamepadController.CreateFocusReticle"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mod_epicloot_skills_col_skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "zhsrc": "reuse"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature.Patch_FejdStartup"
+      ],
+      "zhsrc": "reuse"
+    },
+    "vapok_mod_item_backpack_meadows": {
+      "src": "Satchel",
+      "zh": "小肩包"
+    },
+    "vapok_mod_item_backpack_meadows_description": {
+      "src": "A small backpack capable of holding things.",
+      "zh": "比较初始的背包，只能装少量物品，适合在青青草原使用"
+    },
+    "vapok_mod_item_backpack_blackforest": {
+      "src": "Rugged Backpack",
+      "zh": "耐用背包"
+    },
+    "vapok_mod_item_backpack_blackforest_description": {
+      "src": "A rugged backpack, complete with buckles and fine leather straps.",
+      "zh": "有搭扣的皮革背包，适合在黑暗林山使用"
+    },
+    "vapok_mod_item_backpack_swamp": {
+      "src": "Bloodbag Wetpack",
+      "zh": "密封背包"
+    },
+    "vapok_mod_item_backpack_swamp_description": {
+      "src": "A durable backpack sealed using waterproof blood bags.",
+      "zh": "用防水血袋封住的背包，适合在泥泞沼泽使用"
+    },
+    "vapok_mod_item_backpack_mountains": {
+      "src": "Arctic Sherpa Pack",
+      "zh": "山地背包"
+    },
+    "vapok_mod_item_backpack_mountains_description": {
+      "src": "An arctic backpack, fit for long treks through the mountains.",
+      "zh": "带有一块帘布的防寒背包，适合在凛冽雪山使用"
+    },
+    "vapok_mod_item_backpack_plains": {
+      "src": "Lox Hide Knappsack",
+      "zh": "牛牛背包"
+    },
+    "vapok_mod_item_backpack_plains_description": {
+      "src": "An adventuring backpack made from extremely durable lox hide.",
+      "zh": "用牦牛皮缝制的坚固背包，适合在北境平原使用"
+    },
+    "vapok_mod_item_backpack_mistlands": {
+      "src": "Explorers Wisppack",
+      "zh": "探险背包"
+    },
+    "vapok_mod_item_backpack_mistlands_description": {
+      "src": "A finely crafted, mystical backpack. Complete with it's own Box of Holding. No one is quite sure how it works.",
+      "zh": "一款制作精良的神秘背包，它能够带你从高处缓降，适合在迷雾之地使用"
+    },
+    "vapok_mod_item_backpack_ashlands": {
+      "src": "Cinderward Pack",
+      "zh": "烬护背包"
+    },
+    "vapok_mod_item_backpack_ashlands_description": {
+      "src": "Flametal ribs and charred bone keep the heat off your back. Not the flames, just the heat.",
+      "zh": "焰金属骨架配灰烬之骨，把热浪挡在背后。挡得住高温，挡不住明火。"
+    },
+    "vapok_mod_item_backpack_deepnorth": {
+      "src": "Frostbound Haversack",
+      "zh": "霜缚行囊"
+    },
+    "vapok_mod_item_backpack_deepnorth_description": {
+      "src": "Moose hide over a frost core. Heavy, warm, and it seems to know when you are about to go down.",
+      "zh": "驼鹿皮裹着霜核。沉、暖，而且它好像总知道你什么时候要倒下。"
+    },
+    "vapok_mod_item_rugged_backpack": {
+      "src": "Old Rugged Backpack",
+      "zh": "小赤佬背包(弃用)"
+    },
+    "vapok_mod_item_rugged_backpack_description": {
+      "src": "A rugged backpack, complete with buckles and fine leather straps.",
+      "zh": "有搭扣的皮革背包，适合在黑暗林山使用"
+    },
+    "vapok_mod_item_arctic_backpack": {
+      "src": "Old Arctic Backpack",
+      "zh": "老毕登背包(弃用)"
+    },
+    "vapok_mod_item_arctic_backpack_description": {
+      "src": "An arctic backpack, fit for long treks through the mountains.",
+      "zh": "带有一块帘布的防寒背包，适合在凛冽雪山使用"
+    },
+    "vapok_mod_no_inception1": {
+      "src": "Do not anger the gods.",
+      "zh": "别惹众神生气"
+    },
+    "vapok_mod_no_inception2": {
+      "src": "You have been warned.",
+      "zh": "你被警告了，注意点"
+    },
+    "vapok_mod_no_inception3": {
+      "src": "You have angered the gods!",
+      "zh": "你惹众神生气了！"
+    },
+    "vapok_mod_no_inception4": {
+      "src": "Sigh... Thor will deal with you soon.",
+      "zh": "呵呵... 众神很快就会收拾你的"
+    },
+    "vapok_mod_no_inception5": {
+      "src": "Thor has stripped you of your powers!!",
+      "zh": "众神夺走了你的力量！！"
+    },
+    "vapok_mod_thor_saves_contents": {
+      "src": "That backpack had stuff in it. Thor saved it for you.",
+      "zh": "你的背包里有东西，托尔为你保留了它"
+    },
+    "vapok_mod_useful_backpack": {
+      "src": "Your backpack feels useful.",
+      "zh": "你的背包看起很有用.."
+    },
+    "vapok_mod_you_droped_bag": {
+      "src": "You dropped a backpack!",
+      "zh": "你的背包掉了！"
+    },
+    "vapok_mod_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "vapok_mod_effect": {
+      "src": "Effect",
+      "zh": "效果"
+    },
+    "vapok_mod_quick_drop_unavailable": {
+      "src": "Quick Drop Unavailable.",
+      "zh": "快速放置不可用。"
+    },
+    "vapok_mod_se_cold_immunity": {
+      "src": "Cold Immunity",
+      "zh": "耐冷",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ]
+    },
+    "vapok_mod_se_frost_resistance": {
+      "src": "Frost Resistance",
+      "zh": "抗霜",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ]
+    },
+    "vapok_mod_se_wet_resistance": {
+      "src": "Water Resistance",
+      "zh": "防水",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.EffectsFactory.RegisterEffects"
+      ]
+    },
+    "vapok_mod_yard_sale_blocked": {
+      "src": "Could not empty backpack; item removal was blocked. Backpack was not moved.",
+      "zh": "无法清空背包；物品移除被阻挡。背包未移动。"
+    },
+    "item_friendlyskeletonwand_spectralshroud_backpack": {
+      "src": "Spectral Shroud of Holding",
+      "zh": "灵体储物披风"
+    },
+    "vapok_mod_backpack": {
+      "src": "Backpack",
+      "zh": "背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints",
+        "method:AdventureBackpacks.Features.ContainerTabs.EnsureTabBar",
+        "method:AdventureBackpacks.Features.ContainerTabs.InitializeWithContainer"
+      ]
+    },
+    "vapok_mod_open_backpack": {
+      "src": "Open Backpack",
+      "zh": "打开背包",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings",
+        "method:AdventureBackpacks.Patches.ItemDropPatches/ItemDataGetTooltipPatch.Postfix"
+      ]
+    },
+    "vapok_mod_close_backpack": {
+      "src": "Close Backpack",
+      "zh": "关闭背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints",
+        "method:AdventureBackpacks.Patches.ItemDropPatches/ItemDataGetTooltipPatch.Postfix"
+      ]
+    },
+    "vapok_mod_switch_container": {
+      "src": "Switch Container",
+      "zh": "切换容器",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints"
+      ]
+    },
+    "vapok_mod_drop_backpack": {
+      "src": "Drop Backpack",
+      "zh": "丢下背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints"
+      ]
+    },
+    "vapok_mod_quickdrop_backpack": {
+      "src": "Quickdrop Backpack",
+      "zh": "快速丢下背包",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings",
+        "method:AdventureBackpacks.Patches.ItemDropPatches/ItemDataGetTooltipPatch.Postfix"
+      ]
+    },
+    "vapok_mod_quickdrop": {
+      "src": "Quickdrop",
+      "zh": "快速丢弃"
+    },
+    "ramp_paint_none": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:AdventureBackpacks.Configuration.ConfigRegistry.InitializeConfigurationSettings",
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints",
+        "method:AdventureBackpacks.Features.ContainerTabs.IsGamepadButtonTriggered",
+        "method:AdventureBackpacks.Features.ContainerTabs.ResetGamepadButtonStatus"
+      ]
+    },
+    "rov_menu_back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.GetSingleButtonDisplayName"
+      ]
+    }
+  },
+  "officialKeys": [
+    "Ashlands",
+    "BlackForest",
+    "DeepNorth",
+    "Meadows",
+    "Mistlands",
+    "Plains",
+    "Swamp"
+  ]
+}

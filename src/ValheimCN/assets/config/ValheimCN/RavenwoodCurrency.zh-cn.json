@@ -1,0 +1,3369 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "ravenwood.currency",
+    "targetName": "RavenwoodCurrency",
+    "targetVersion": "1.0.3",
+    "displayName": "RavenwoodCurrency - 货币",
+    "md5": "0b953f33d73dee75b8eeb375740aacdc",
+    "size": 86160384
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Building": "建造",
+      "Boss Drops": "首领掉落",
+      "Monster Drops": "怪物掉落"
+    },
+    "config": {
+      "General::Allow coin sales to traders": {
+        "name": "允许向商人出售金币",
+        "desc": {
+          "src": "When enabled, each coin can be sold to a trader for its face value. Enabled by default.",
+          "zh": "开启后，每枚硬币都能按面值卖给商人。默认开启。"
+        }
+      },
+      "General::Enable boss coin drops": {
+        "name": "启用首领金币掉落",
+        "desc": {
+          "src": "Enable all configured Ravenwood coin drops from bosses.",
+          "zh": "启用全部已配置的 Ravenwood Boss 掉币。"
+        }
+      },
+      "General::Enable monster coin drops": {
+        "name": "启用怪物金币掉落",
+        "desc": {
+          "src": "Enable all configured Ravenwood coin drops from regular monsters.",
+          "zh": "启用全部已配置的 Ravenwood 普通怪物掉币。"
+        }
+      },
+      "Building::Table build cost": {
+        "name": "桌子建造花费",
+        "desc": {
+          "src": "Build requirements in [Prefab][Amount] format.",
+          "zh": "建造消耗，格式为 [预制体][数量]。"
+        },
+        "value": {
+          "src": "[Coins][100]",
+          "zh": ""
+        }
+      },
+      "Building::Chest build cost": {
+        "name": "箱子建造花费",
+        "desc": {
+          "src": "Build requirements in [Prefab][Amount] format.",
+          "zh": "建造消耗，格式为 [预制体][数量]。"
+        },
+        "value": {
+          "src": "[RWc_Deer][1][RWc_Bear][1][RWc_Snake][1][RWc_Wolf][1]",
+          "zh": ""
+        }
+      },
+      "Building::Chest width": {
+        "name": "箱子宽度",
+        "desc": {
+          "src": "Standalone chest inventory width.",
+          "zh": "独立箱子物品栏宽度。"
+        }
+      },
+      "Building::Chest height": {
+        "name": "箱子高度",
+        "desc": {
+          "src": "Standalone chest inventory height.",
+          "zh": "独立箱子物品栏高度。"
+        }
+      },
+      "Boss Drops::Eikthyr Gold chance": {
+        "name": "赤血灵鹿掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Elder Gold chance": {
+        "name": "古树长老掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Bonemass Gold chance": {
+        "name": "邪骨浊灵掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Moder Gold chance": {
+        "name": "摩德尔掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Yagluth Gold chance": {
+        "name": "亚格鲁斯掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Queen Gold chance": {
+        "name": "蚁后掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Fader Gold chance": {
+        "name": "青焰龙王掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Deep North boss Gold chance": {
+        "name": "极北 Boss掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Moder Mithril chance": {
+        "name": "摩德尔掉落秘银币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Fader Mithril chance": {
+        "name": "青焰龙王掉落秘银币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Eikthyr Copper chance": {
+        "name": "赤血灵鹿掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Elder Copper chance": {
+        "name": "古树长老掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Bonemass Copper chance": {
+        "name": "邪骨浊灵掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Moder Copper chance": {
+        "name": "摩德尔掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Yagluth Copper chance": {
+        "name": "亚格鲁斯掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Queen Copper chance": {
+        "name": "蚁后掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Fader Copper chance": {
+        "name": "青焰龙王掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Deep North boss Copper chance": {
+        "name": "极北 Boss掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Eikthyr Copper minimum amount": {
+        "name": "赤血灵鹿掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Eikthyr Copper maximum amount": {
+        "name": "赤血灵鹿掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Elder Copper minimum amount": {
+        "name": "古树长老掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Elder Copper maximum amount": {
+        "name": "古树长老掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Bonemass Copper minimum amount": {
+        "name": "邪骨浊灵掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Bonemass Copper maximum amount": {
+        "name": "邪骨浊灵掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Copper minimum amount": {
+        "name": "摩德尔掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Copper maximum amount": {
+        "name": "摩德尔掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Copper minimum amount": {
+        "name": "亚格鲁斯掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Copper maximum amount": {
+        "name": "亚格鲁斯掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Copper minimum amount": {
+        "name": "蚁后掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Copper maximum amount": {
+        "name": "蚁后掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Copper minimum amount": {
+        "name": "青焰龙王掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Copper maximum amount": {
+        "name": "青焰龙王掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Copper minimum amount": {
+        "name": "极北 Boss掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Copper maximum amount": {
+        "name": "极北 Boss掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Elder Bronze chance": {
+        "name": "古树长老掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Bonemass Bronze chance": {
+        "name": "邪骨浊灵掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Moder Bronze chance": {
+        "name": "摩德尔掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Yagluth Bronze chance": {
+        "name": "亚格鲁斯掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Queen Bronze chance": {
+        "name": "蚁后掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Fader Bronze chance": {
+        "name": "青焰龙王掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Deep North boss Bronze chance": {
+        "name": "极北 Boss掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Bonemass Iron chance": {
+        "name": "邪骨浊灵掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Moder Iron chance": {
+        "name": "摩德尔掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Yagluth Iron chance": {
+        "name": "亚格鲁斯掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Queen Iron chance": {
+        "name": "蚁后掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Fader Iron chance": {
+        "name": "青焰龙王掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Deep North boss Iron chance": {
+        "name": "极北 Boss掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Moder Silver chance": {
+        "name": "摩德尔掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Yagluth Silver chance": {
+        "name": "亚格鲁斯掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Queen Silver chance": {
+        "name": "蚁后掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Fader Silver chance": {
+        "name": "青焰龙王掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Deep North boss Silver chance": {
+        "name": "极北 Boss掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this boss coin drop.",
+          "zh": "该 Boss 掉落此币的概率（百分比）。"
+        }
+      },
+      "Boss Drops::Elder Bronze minimum amount": {
+        "name": "古树长老掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Elder Bronze maximum amount": {
+        "name": "古树长老掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Bonemass Bronze minimum amount": {
+        "name": "邪骨浊灵掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Bonemass Bronze maximum amount": {
+        "name": "邪骨浊灵掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Bronze minimum amount": {
+        "name": "摩德尔掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Bronze maximum amount": {
+        "name": "摩德尔掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Bronze minimum amount": {
+        "name": "亚格鲁斯掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Bronze maximum amount": {
+        "name": "亚格鲁斯掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Bronze minimum amount": {
+        "name": "蚁后掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Bronze maximum amount": {
+        "name": "蚁后掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Bronze minimum amount": {
+        "name": "青焰龙王掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Bronze maximum amount": {
+        "name": "青焰龙王掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Bronze minimum amount": {
+        "name": "极北 Boss掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Bronze maximum amount": {
+        "name": "极北 Boss掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Bonemass Iron minimum amount": {
+        "name": "邪骨浊灵掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Bonemass Iron maximum amount": {
+        "name": "邪骨浊灵掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Iron minimum amount": {
+        "name": "摩德尔掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Iron maximum amount": {
+        "name": "摩德尔掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Iron minimum amount": {
+        "name": "亚格鲁斯掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Iron maximum amount": {
+        "name": "亚格鲁斯掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Iron minimum amount": {
+        "name": "蚁后掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Iron maximum amount": {
+        "name": "蚁后掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Iron minimum amount": {
+        "name": "青焰龙王掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Iron maximum amount": {
+        "name": "青焰龙王掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Iron minimum amount": {
+        "name": "极北 Boss掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Iron maximum amount": {
+        "name": "极北 Boss掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Silver minimum amount": {
+        "name": "摩德尔掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Moder Silver maximum amount": {
+        "name": "摩德尔掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Silver minimum amount": {
+        "name": "亚格鲁斯掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Yagluth Silver maximum amount": {
+        "name": "亚格鲁斯掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Silver minimum amount": {
+        "name": "蚁后掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Queen Silver maximum amount": {
+        "name": "蚁后掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Silver minimum amount": {
+        "name": "青焰龙王掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Fader Silver maximum amount": {
+        "name": "青焰龙王掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Silver minimum amount": {
+        "name": "极北 Boss掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss Silver maximum amount": {
+        "name": "极北 Boss掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Boss Drops::Deep North boss prefab": {
+        "name": "北境深处首领预制体名",
+        "desc": {
+          "src": "Internal prefab name for the Deep North boss. Change this when the final/custom boss prefab name is known.",
+          "zh": "极北 Boss 的内部预制体名。确定最终或自定义 Boss 的预制体名后再改。"
+        },
+        "value": {
+          "src": "DeepNorthBoss",
+          "zh": ""
+        }
+      },
+      "Monster Drops::Greyling Copper chance": {
+        "name": "灰矮人幼仔掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Greydwarf Copper chance": {
+        "name": "灰矮人掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Greydwarf Shaman Copper chance": {
+        "name": "灰矮人萨满掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Greydwarf Brute Copper chance": {
+        "name": "灰矮人暴徒掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Skeleton Copper chance": {
+        "name": "骷髅掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Troll Copper chance": {
+        "name": "巨魔掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Draugr Copper chance": {
+        "name": "尸鬼掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Draugr Elite Copper chance": {
+        "name": "尸鬼精英掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Dverger Rogue/Mage Copper chance": {
+        "name": "德瓦格游侠/法师掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Greyling Copper minimum amount": {
+        "name": "灰矮人幼仔掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greyling Copper maximum amount": {
+        "name": "灰矮人幼仔掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Copper minimum amount": {
+        "name": "灰矮人掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Copper maximum amount": {
+        "name": "灰矮人掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Shaman Copper minimum amount": {
+        "name": "灰矮人萨满掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Shaman Copper maximum amount": {
+        "name": "灰矮人萨满掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Brute Copper minimum amount": {
+        "name": "灰矮人暴徒掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Brute Copper maximum amount": {
+        "name": "灰矮人暴徒掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Skeleton Copper minimum amount": {
+        "name": "骷髅掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Skeleton Copper maximum amount": {
+        "name": "骷髅掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Troll Copper minimum amount": {
+        "name": "巨魔掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Troll Copper maximum amount": {
+        "name": "巨魔掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Copper minimum amount": {
+        "name": "尸鬼掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Copper maximum amount": {
+        "name": "尸鬼掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Elite Copper minimum amount": {
+        "name": "尸鬼精英掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Elite Copper maximum amount": {
+        "name": "尸鬼精英掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Copper minimum amount": {
+        "name": "哥布林掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Copper maximum amount": {
+        "name": "哥布林掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Copper minimum amount": {
+        "name": "哥布林萨满掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Copper maximum amount": {
+        "name": "哥布林萨满掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Brute Copper minimum amount": {
+        "name": "哥布林狂战士掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Brute Copper maximum amount": {
+        "name": "哥布林狂战士掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Dverger Rogue/Mage Copper minimum amount": {
+        "name": "德瓦格游侠/法师掉落铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Dverger Rogue/Mage Copper maximum amount": {
+        "name": "德瓦格游侠/法师掉落铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Bronze chance": {
+        "name": "灰矮人掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Greydwarf Shaman Bronze chance": {
+        "name": "灰矮人萨满掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Greydwarf Brute Bronze chance": {
+        "name": "灰矮人暴徒掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Troll Bronze chance": {
+        "name": "巨魔掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Skeleton Bronze chance": {
+        "name": "骷髅掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Rancid Remains Bronze chance": {
+        "name": "腐臭遗骸掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Draugr Iron chance": {
+        "name": "尸鬼掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Draugr Elite Iron chance": {
+        "name": "尸鬼精英掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Wraith Iron chance": {
+        "name": "怨灵掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Surtling Iron chance": {
+        "name": "火灵掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Ulv Silver chance": {
+        "name": "雪原狼掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Cultist Silver chance": {
+        "name": "异教徒掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Fenring Silver chance": {
+        "name": "狼人芬里尔掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Stone Golem Silver chance": {
+        "name": "石魔掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Wraith Silver chance": {
+        "name": "怨灵掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Dverger Silver chance": {
+        "name": "德瓦格掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Iron chance": {
+        "name": "哥布林掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Bronze chance": {
+        "name": "哥布林掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Copper chance": {
+        "name": "哥布林掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Iron chance": {
+        "name": "哥布林萨满掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Bronze chance": {
+        "name": "哥布林萨满掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Copper chance": {
+        "name": "哥布林萨满掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Brute Iron chance": {
+        "name": "哥布林狂战士掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Brute Bronze chance": {
+        "name": "哥布林狂战士掉落青铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Goblin Brute Copper chance": {
+        "name": "哥布林狂战士掉落铜币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Valkyrie Gold chance": {
+        "name": "女武神掉落金币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Valkyrie Silver chance": {
+        "name": "女武神掉落银币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Ashlands Charred Iron chance": {
+        "name": "灰烬之地焦骸掉落铁币的概率",
+        "desc": {
+          "src": "Percent chance for this monster coin drop.",
+          "zh": "该怪物掉落此币的概率（百分比）。"
+        }
+      },
+      "Monster Drops::Greydwarf Bronze minimum amount": {
+        "name": "灰矮人掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Bronze maximum amount": {
+        "name": "灰矮人掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Shaman Bronze minimum amount": {
+        "name": "灰矮人萨满掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Shaman Bronze maximum amount": {
+        "name": "灰矮人萨满掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Brute Bronze minimum amount": {
+        "name": "灰矮人暴徒掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Greydwarf Brute Bronze maximum amount": {
+        "name": "灰矮人暴徒掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Troll Bronze minimum amount": {
+        "name": "巨魔掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Troll Bronze maximum amount": {
+        "name": "巨魔掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Skeleton Bronze minimum amount": {
+        "name": "骷髅掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Skeleton Bronze maximum amount": {
+        "name": "骷髅掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Rancid Remains Bronze minimum amount": {
+        "name": "腐臭遗骸掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Rancid Remains Bronze maximum amount": {
+        "name": "腐臭遗骸掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Bronze minimum amount": {
+        "name": "哥布林掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Bronze maximum amount": {
+        "name": "哥布林掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Bronze minimum amount": {
+        "name": "哥布林萨满掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Bronze maximum amount": {
+        "name": "哥布林萨满掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Brute Bronze minimum amount": {
+        "name": "哥布林狂战士掉落青铜币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Brute Bronze maximum amount": {
+        "name": "哥布林狂战士掉落青铜币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Iron minimum amount": {
+        "name": "尸鬼掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Iron maximum amount": {
+        "name": "尸鬼掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Elite Iron minimum amount": {
+        "name": "尸鬼精英掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Draugr Elite Iron maximum amount": {
+        "name": "尸鬼精英掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Wraith Iron minimum amount": {
+        "name": "怨灵掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Wraith Iron maximum amount": {
+        "name": "怨灵掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Surtling Iron minimum amount": {
+        "name": "火灵掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Surtling Iron maximum amount": {
+        "name": "火灵掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Iron minimum amount": {
+        "name": "哥布林掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Iron maximum amount": {
+        "name": "哥布林掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Iron minimum amount": {
+        "name": "哥布林萨满掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Shaman Iron maximum amount": {
+        "name": "哥布林萨满掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Brute Iron minimum amount": {
+        "name": "哥布林狂战士掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Goblin Brute Iron maximum amount": {
+        "name": "哥布林狂战士掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Ashlands Charred Iron minimum amount": {
+        "name": "灰烬之地焦骸掉落铁币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Ashlands Charred Iron maximum amount": {
+        "name": "灰烬之地焦骸掉落铁币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Ulv Silver minimum amount": {
+        "name": "雪原狼掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Ulv Silver maximum amount": {
+        "name": "雪原狼掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Cultist Silver minimum amount": {
+        "name": "异教徒掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Cultist Silver maximum amount": {
+        "name": "异教徒掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Fenring Silver minimum amount": {
+        "name": "狼人芬里尔掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Fenring Silver maximum amount": {
+        "name": "狼人芬里尔掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Stone Golem Silver minimum amount": {
+        "name": "石魔掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Stone Golem Silver maximum amount": {
+        "name": "石魔掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Wraith Silver minimum amount": {
+        "name": "怨灵掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Wraith Silver maximum amount": {
+        "name": "怨灵掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Dverger Silver minimum amount": {
+        "name": "德瓦格掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Dverger Silver maximum amount": {
+        "name": "德瓦格掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Valkyrie Silver minimum amount": {
+        "name": "女武神掉落银币的最小数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      },
+      "Monster Drops::Valkyrie Silver maximum amount": {
+        "name": "女武神掉落银币的最大数量",
+        "desc": {
+          "src": "Number of coins dropped.",
+          "zh": "掉落的硬币数量。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Boss Drops": {
+      "src": "Boss Drops",
+      "zh": "Boss 掉落",
+      "seg": "names"
+    },
+    "Monster Drops": {
+      "src": "Monster Drops",
+      "zh": "怪物掉落",
+      "seg": "names"
+    },
+    "Copper Deer Statue": {
+      "src": "Copper Deer Statue",
+      "zh": "铜鹿像",
+      "seg": "names"
+    },
+    "Bronze Bear Statue": {
+      "src": "Bronze Bear Statue",
+      "zh": "青铜熊像",
+      "seg": "names"
+    },
+    "Iron Snake Statue": {
+      "src": "Iron Snake Statue",
+      "zh": "铁蛇像",
+      "seg": "names"
+    },
+    "Silver Wolf Statue": {
+      "src": "Silver Wolf Statue",
+      "zh": "银狼像",
+      "seg": "names"
+    },
+    "Gold Lion Statue": {
+      "src": "Gold Lion Statue",
+      "zh": "金狮像",
+      "seg": "names"
+    },
+    "Mithril Raven Statue": {
+      "src": "Mithril Raven Statue",
+      "zh": "秘银渡鸦像",
+      "seg": "names"
+    },
+    "Copper Coin": {
+      "src": "Copper Coin",
+      "zh": "铜币",
+      "seg": "names"
+    },
+    "Bronze Coin": {
+      "src": "Bronze Coin",
+      "zh": "青铜币",
+      "seg": "names"
+    },
+    "Iron Coin": {
+      "src": "Iron Coin",
+      "zh": "铁币",
+      "seg": "names"
+    },
+    "Silver Coin": {
+      "src": "Silver Coin",
+      "zh": "银币",
+      "seg": "names"
+    },
+    "Gold Coin": {
+      "src": "Gold Coin",
+      "zh": "金币",
+      "seg": "names"
+    },
+    "Mithril Coin": {
+      "src": "Mithril Coin",
+      "zh": "秘银币",
+      "seg": "names"
+    },
+    "Copper Bar": {
+      "src": "Copper Bar",
+      "zh": "铜锭",
+      "seg": "names"
+    },
+    "Bronze Bar": {
+      "src": "Bronze Bar",
+      "zh": "青铜锭",
+      "seg": "names"
+    },
+    "Iron Bar": {
+      "src": "Iron Bar",
+      "zh": "铁锭",
+      "seg": "names"
+    },
+    "Silver Bar": {
+      "src": "Silver Bar",
+      "zh": "银锭",
+      "seg": "names"
+    },
+    "Copper Coins": {
+      "src": "Copper Coins",
+      "zh": "铜币",
+      "seg": "names"
+    },
+    "Black Metal Bar": {
+      "src": "Black Metal Bar",
+      "zh": "黑金属锭",
+      "seg": "names"
+    },
+    "Flametal Bar": {
+      "src": "Flametal Bar",
+      "zh": "焰金属锭",
+      "seg": "names"
+    },
+    "Bronze Coins": {
+      "src": "Bronze Coins",
+      "zh": "青铜币",
+      "seg": "names"
+    },
+    "Iron Coins": {
+      "src": "Iron Coins",
+      "zh": "铁币",
+      "seg": "names"
+    },
+    "Silver Coins": {
+      "src": "Silver Coins",
+      "zh": "银币",
+      "seg": "names"
+    },
+    "Gold Coins": {
+      "src": "Gold Coins",
+      "zh": "金币",
+      "seg": "names"
+    },
+    "Vanilla Coins": {
+      "src": "Vanilla Coins",
+      "zh": "原版金币",
+      "seg": "names"
+    },
+    "Ravenwood Currency": {
+      "src": "Ravenwood Currency",
+      "zh": "渡鸦木货币",
+      "seg": "names"
+    },
+    "Ravenwood Currency Chest": {
+      "src": "Ravenwood Currency Chest",
+      "zh": "Ravenwood 货币箱",
+      "homes": [
+        "method:TableChestInteract.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "Ravenwood Currency Chest\n[<color=yellow><b>E</b></color>] Open": {
+      "src": "Ravenwood Currency Chest\n[<color=yellow><b>E</b></color>] Open",
+      "zh": "Ravenwood 货币箱\n[<color=yellow><b>E</b></color>] 打开",
+      "homes": [
+        "method:TableChestInteract.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Ravenwood Material Exchange\n[<color=yellow><b>E</b></color>] Trade materials for coins": {
+      "src": "Ravenwood Material Exchange\n[<color=yellow><b>E</b></color>] Trade materials for coins",
+      "zh": "Ravenwood 材料兑换所\n[<color=yellow><b>E</b></color>] 用材料兑换金币",
+      "homes": [
+        "method:MaterialExchangeInteract.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Ravenwood Coin Exchange\n[<color=yellow><b>E</b></color>] Exchange coin denominations": {
+      "src": "Ravenwood Coin Exchange\n[<color=yellow><b>E</b></color>] Exchange coin denominations",
+      "zh": "Ravenwood 金币兑换所\n[<color=yellow><b>E</b></color>] 兑换面额",
+      "homes": [
+        "method:CoinExchangeInteract.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Vanilla Coin Exchange\n[<color=yellow><b>E</b></color>] Purchase Ravenwood coins with Valheim Coins": {
+      "src": "Vanilla Coin Exchange\n[<color=yellow><b>E</b></color>] Purchase Ravenwood coins with Valheim Coins",
+      "zh": "原版金币兑换所\n[<color=yellow><b>E</b></color>] 用英灵神殿金币购买 Ravenwood 金币",
+      "homes": [
+        "method:VanillaCoinExchangeInteract.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Ravenwood Currency Table": {
+      "src": "Ravenwood Currency Table",
+      "zh": "Ravenwood 货币兑换台",
+      "homes": [
+        "method:CurrencyTableCraftingStationGuard.IsCurrencyTable"
+      ],
+      "seg": "dialogs"
+    },
+    "Ravenwood exchange menu is not available yet.": {
+      "src": "Ravenwood exchange menu is not available yet.",
+      "zh": "Ravenwood 兑换菜单尚未开放。",
+      "homes": [
+        "method:ExchangeMenu.Show"
+      ],
+      "seg": "dialogs"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:ExchangeMenu.GetTradeLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:ExchangeMenu.GetTradeLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:ExchangeMenu.GetTradeLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:ExchangeMenu.GetTradeLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "homes": [
+        "method:ExchangeMenu.GetTradeLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Select a trade. Materials are taken from your inventory.": {
+      "src": "Select a trade. Materials are taken from your inventory.",
+      "zh": "选择一笔交易，材料会从你的行囊中取出。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Ravenwood Material Exchange": {
+      "src": "Ravenwood Material Exchange",
+      "zh": "Ravenwood 材料兑换",
+      "homes": [
+        "api:Text.set_text",
+        "method:MaterialExchangeInteract.GetHoverName"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "★ Rank": {
+      "src": "★ Rank",
+      "zh": "★ 等级",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Ravenwood Coin Exchange": {
+      "src": "Ravenwood Coin Exchange",
+      "zh": "Ravenwood 货币兑换",
+      "homes": [
+        "api:Text.set_text",
+        "method:CoinExchangeInteract.GetHoverName"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Trade upward or break a coin into the next lower denomination": {
+      "src": "Trade upward or break a coin into the next lower denomination",
+      "zh": "向上兑换，或将一枚币拆成下一档小币",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Vanilla Coin Exchange": {
+      "src": "Vanilla Coin Exchange",
+      "zh": "原版货币兑换",
+      "homes": [
+        "api:Text.set_text",
+        "method:VanillaCoinExchangeInteract.GetHoverName"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Purchase Ravenwood coins with Valheim Coins": {
+      "src": "Purchase Ravenwood coins with Valheim Coins",
+      "zh": "用英灵神殿金币购买 Ravenwood 硬币",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "seg": "tips"
+    },
+    "Dragon": {
+      "src": "Dragon",
+      "zh": "龙",
+      "seg": "tips"
+    },
+    "Fader": {
+      "src": "Fader",
+      "zh": "青焰龙王",
+      "seg": "tips"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "seg": "tips"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "seg": "tips"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "哥布林",
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "seg": "tips"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "seg": "tips"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Allow coin sales to traders": {
+      "src": "Allow coin sales to traders",
+      "zh": "允许向商人出售硬币",
+      "seg": "tips"
+    },
+    "When enabled, each coin can be sold to a trader for its face value. Enabled by default.": {
+      "src": "When enabled, each coin can be sold to a trader for its face value. Enabled by default.",
+      "zh": "开启后，每枚硬币都能按面值卖给商人。默认开启。",
+      "seg": "tips"
+    },
+    "Enable boss coin drops": {
+      "src": "Enable boss coin drops",
+      "zh": "启用 Boss 掉币",
+      "seg": "tips"
+    },
+    "Enable all configured Ravenwood coin drops from bosses.": {
+      "src": "Enable all configured Ravenwood coin drops from bosses.",
+      "zh": "启用全部已配置的 Ravenwood Boss 掉币。",
+      "seg": "tips"
+    },
+    "Enable monster coin drops": {
+      "src": "Enable monster coin drops",
+      "zh": "启用怪物掉币",
+      "seg": "tips"
+    },
+    "Enable all configured Ravenwood coin drops from regular monsters.": {
+      "src": "Enable all configured Ravenwood coin drops from regular monsters.",
+      "zh": "启用全部已配置的 Ravenwood 普通怪物掉币。",
+      "seg": "tips"
+    },
+    "Building": {
+      "src": "Building",
+      "zh": "建造",
+      "seg": "tips"
+    },
+    "Table build cost": {
+      "src": "Table build cost",
+      "zh": "兑换台建造消耗",
+      "seg": "tips"
+    },
+    "Build requirements in [Prefab][Amount] format.": {
+      "src": "Build requirements in [Prefab][Amount] format.",
+      "zh": "建造消耗，格式为 [预制体][数量]。",
+      "seg": "tips"
+    },
+    "Chest build cost": {
+      "src": "Chest build cost",
+      "zh": "储物箱建造消耗",
+      "seg": "tips"
+    },
+    "Chest width": {
+      "src": "Chest width",
+      "zh": "储物箱宽度",
+      "seg": "tips"
+    },
+    "Chest height": {
+      "src": "Chest height",
+      "zh": "储物箱高度",
+      "seg": "tips"
+    },
+    "Eikthyr Gold chance": {
+      "src": "Eikthyr Gold chance",
+      "zh": "赤血灵鹿掉落金币的概率",
+      "seg": "tips"
+    },
+    "Elder Gold chance": {
+      "src": "Elder Gold chance",
+      "zh": "古树长老掉落金币的概率",
+      "seg": "tips"
+    },
+    "Bonemass Gold chance": {
+      "src": "Bonemass Gold chance",
+      "zh": "邪骨浊灵掉落金币的概率",
+      "seg": "tips"
+    },
+    "Moder Gold chance": {
+      "src": "Moder Gold chance",
+      "zh": "冰霜龙母尔掉落金币的概率",
+      "seg": "tips"
+    },
+    "Yagluth Gold chance": {
+      "src": "Yagluth Gold chance",
+      "zh": "亚格鲁斯掉落金币的概率",
+      "seg": "tips"
+    },
+    "Queen Gold chance": {
+      "src": "Queen Gold chance",
+      "zh": "蚁后掉落金币的概率",
+      "seg": "tips"
+    },
+    "Fader Gold chance": {
+      "src": "Fader Gold chance",
+      "zh": "青焰龙王掉落金币的概率",
+      "seg": "tips"
+    },
+    "Deep North boss Gold chance": {
+      "src": "Deep North boss Gold chance",
+      "zh": "极北 Boss掉落金币的概率",
+      "seg": "tips"
+    },
+    "Moder Mithril chance": {
+      "src": "Moder Mithril chance",
+      "zh": "冰霜龙母尔掉落秘银币的概率",
+      "seg": "tips"
+    },
+    "Fader Mithril chance": {
+      "src": "Fader Mithril chance",
+      "zh": "青焰龙王掉落秘银币的概率",
+      "seg": "tips"
+    },
+    "Eikthyr Copper chance": {
+      "src": "Eikthyr Copper chance",
+      "zh": "赤血灵鹿掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Elder Copper chance": {
+      "src": "Elder Copper chance",
+      "zh": "古树长老掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Bonemass Copper chance": {
+      "src": "Bonemass Copper chance",
+      "zh": "邪骨浊灵掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Moder Copper chance": {
+      "src": "Moder Copper chance",
+      "zh": "冰霜龙母尔掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Yagluth Copper chance": {
+      "src": "Yagluth Copper chance",
+      "zh": "亚格鲁斯掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Queen Copper chance": {
+      "src": "Queen Copper chance",
+      "zh": "蚁后掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Fader Copper chance": {
+      "src": "Fader Copper chance",
+      "zh": "青焰龙王掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Deep North boss Copper chance": {
+      "src": "Deep North boss Copper chance",
+      "zh": "极北 Boss掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Eikthyr Copper minimum amount": {
+      "src": "Eikthyr Copper minimum amount",
+      "zh": "赤血灵鹿掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Eikthyr Copper maximum amount": {
+      "src": "Eikthyr Copper maximum amount",
+      "zh": "赤血灵鹿掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Elder Copper minimum amount": {
+      "src": "Elder Copper minimum amount",
+      "zh": "古树长老掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Elder Copper maximum amount": {
+      "src": "Elder Copper maximum amount",
+      "zh": "古树长老掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Bonemass Copper minimum amount": {
+      "src": "Bonemass Copper minimum amount",
+      "zh": "邪骨浊灵掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Bonemass Copper maximum amount": {
+      "src": "Bonemass Copper maximum amount",
+      "zh": "邪骨浊灵掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Moder Copper minimum amount": {
+      "src": "Moder Copper minimum amount",
+      "zh": "冰霜龙母尔掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Moder Copper maximum amount": {
+      "src": "Moder Copper maximum amount",
+      "zh": "冰霜龙母尔掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Yagluth Copper minimum amount": {
+      "src": "Yagluth Copper minimum amount",
+      "zh": "亚格鲁斯掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Yagluth Copper maximum amount": {
+      "src": "Yagluth Copper maximum amount",
+      "zh": "亚格鲁斯掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Queen Copper minimum amount": {
+      "src": "Queen Copper minimum amount",
+      "zh": "蚁后掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Queen Copper maximum amount": {
+      "src": "Queen Copper maximum amount",
+      "zh": "蚁后掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Fader Copper minimum amount": {
+      "src": "Fader Copper minimum amount",
+      "zh": "青焰龙王掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Fader Copper maximum amount": {
+      "src": "Fader Copper maximum amount",
+      "zh": "青焰龙王掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Deep North boss Copper minimum amount": {
+      "src": "Deep North boss Copper minimum amount",
+      "zh": "极北 Boss掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Deep North boss Copper maximum amount": {
+      "src": "Deep North boss Copper maximum amount",
+      "zh": "极北 Boss掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Elder Bronze chance": {
+      "src": "Elder Bronze chance",
+      "zh": "古树长老掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Bonemass Bronze chance": {
+      "src": "Bonemass Bronze chance",
+      "zh": "邪骨浊灵掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Moder Bronze chance": {
+      "src": "Moder Bronze chance",
+      "zh": "冰霜龙母尔掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Yagluth Bronze chance": {
+      "src": "Yagluth Bronze chance",
+      "zh": "亚格鲁斯掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Queen Bronze chance": {
+      "src": "Queen Bronze chance",
+      "zh": "蚁后掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Fader Bronze chance": {
+      "src": "Fader Bronze chance",
+      "zh": "青焰龙王掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Deep North boss Bronze chance": {
+      "src": "Deep North boss Bronze chance",
+      "zh": "极北 Boss掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Bonemass Iron chance": {
+      "src": "Bonemass Iron chance",
+      "zh": "邪骨浊灵掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Moder Iron chance": {
+      "src": "Moder Iron chance",
+      "zh": "冰霜龙母尔掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Yagluth Iron chance": {
+      "src": "Yagluth Iron chance",
+      "zh": "亚格鲁斯掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Queen Iron chance": {
+      "src": "Queen Iron chance",
+      "zh": "蚁后掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Fader Iron chance": {
+      "src": "Fader Iron chance",
+      "zh": "青焰龙王掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Deep North boss Iron chance": {
+      "src": "Deep North boss Iron chance",
+      "zh": "极北 Boss掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Moder Silver chance": {
+      "src": "Moder Silver chance",
+      "zh": "冰霜龙母尔掉落银币的概率",
+      "seg": "tips"
+    },
+    "Yagluth Silver chance": {
+      "src": "Yagluth Silver chance",
+      "zh": "亚格鲁斯掉落银币的概率",
+      "seg": "tips"
+    },
+    "Queen Silver chance": {
+      "src": "Queen Silver chance",
+      "zh": "蚁后掉落银币的概率",
+      "seg": "tips"
+    },
+    "Fader Silver chance": {
+      "src": "Fader Silver chance",
+      "zh": "青焰龙王掉落银币的概率",
+      "seg": "tips"
+    },
+    "Deep North boss Silver chance": {
+      "src": "Deep North boss Silver chance",
+      "zh": "极北 Boss掉落银币的概率",
+      "seg": "tips"
+    },
+    "Elder Bronze minimum amount": {
+      "src": "Elder Bronze minimum amount",
+      "zh": "古树长老掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Elder Bronze maximum amount": {
+      "src": "Elder Bronze maximum amount",
+      "zh": "古树长老掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Bonemass Bronze minimum amount": {
+      "src": "Bonemass Bronze minimum amount",
+      "zh": "邪骨浊灵掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Bonemass Bronze maximum amount": {
+      "src": "Bonemass Bronze maximum amount",
+      "zh": "邪骨浊灵掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Moder Bronze minimum amount": {
+      "src": "Moder Bronze minimum amount",
+      "zh": "冰霜龙母尔掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Moder Bronze maximum amount": {
+      "src": "Moder Bronze maximum amount",
+      "zh": "冰霜龙母尔掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Yagluth Bronze minimum amount": {
+      "src": "Yagluth Bronze minimum amount",
+      "zh": "亚格鲁斯掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Yagluth Bronze maximum amount": {
+      "src": "Yagluth Bronze maximum amount",
+      "zh": "亚格鲁斯掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Queen Bronze minimum amount": {
+      "src": "Queen Bronze minimum amount",
+      "zh": "蚁后掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Queen Bronze maximum amount": {
+      "src": "Queen Bronze maximum amount",
+      "zh": "蚁后掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Fader Bronze minimum amount": {
+      "src": "Fader Bronze minimum amount",
+      "zh": "青焰龙王掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Fader Bronze maximum amount": {
+      "src": "Fader Bronze maximum amount",
+      "zh": "青焰龙王掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Deep North boss Bronze minimum amount": {
+      "src": "Deep North boss Bronze minimum amount",
+      "zh": "极北 Boss掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Deep North boss Bronze maximum amount": {
+      "src": "Deep North boss Bronze maximum amount",
+      "zh": "极北 Boss掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Bonemass Iron minimum amount": {
+      "src": "Bonemass Iron minimum amount",
+      "zh": "邪骨浊灵掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Bonemass Iron maximum amount": {
+      "src": "Bonemass Iron maximum amount",
+      "zh": "邪骨浊灵掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Moder Iron minimum amount": {
+      "src": "Moder Iron minimum amount",
+      "zh": "冰霜龙母尔掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Moder Iron maximum amount": {
+      "src": "Moder Iron maximum amount",
+      "zh": "冰霜龙母尔掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Yagluth Iron minimum amount": {
+      "src": "Yagluth Iron minimum amount",
+      "zh": "亚格鲁斯掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Yagluth Iron maximum amount": {
+      "src": "Yagluth Iron maximum amount",
+      "zh": "亚格鲁斯掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Queen Iron minimum amount": {
+      "src": "Queen Iron minimum amount",
+      "zh": "蚁后掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Queen Iron maximum amount": {
+      "src": "Queen Iron maximum amount",
+      "zh": "蚁后掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Fader Iron minimum amount": {
+      "src": "Fader Iron minimum amount",
+      "zh": "青焰龙王掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Fader Iron maximum amount": {
+      "src": "Fader Iron maximum amount",
+      "zh": "青焰龙王掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Deep North boss Iron minimum amount": {
+      "src": "Deep North boss Iron minimum amount",
+      "zh": "极北 Boss掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Deep North boss Iron maximum amount": {
+      "src": "Deep North boss Iron maximum amount",
+      "zh": "极北 Boss掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Moder Silver minimum amount": {
+      "src": "Moder Silver minimum amount",
+      "zh": "冰霜龙母尔掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Moder Silver maximum amount": {
+      "src": "Moder Silver maximum amount",
+      "zh": "冰霜龙母尔掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Yagluth Silver minimum amount": {
+      "src": "Yagluth Silver minimum amount",
+      "zh": "亚格鲁斯掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Yagluth Silver maximum amount": {
+      "src": "Yagluth Silver maximum amount",
+      "zh": "亚格鲁斯掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Queen Silver minimum amount": {
+      "src": "Queen Silver minimum amount",
+      "zh": "蚁后掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Queen Silver maximum amount": {
+      "src": "Queen Silver maximum amount",
+      "zh": "蚁后掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Fader Silver minimum amount": {
+      "src": "Fader Silver minimum amount",
+      "zh": "青焰龙王掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Fader Silver maximum amount": {
+      "src": "Fader Silver maximum amount",
+      "zh": "青焰龙王掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Deep North boss Silver minimum amount": {
+      "src": "Deep North boss Silver minimum amount",
+      "zh": "极北 Boss掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Deep North boss Silver maximum amount": {
+      "src": "Deep North boss Silver maximum amount",
+      "zh": "极北 Boss掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Deep North boss prefab": {
+      "src": "Deep North boss prefab",
+      "zh": "极北 Boss 预制体",
+      "seg": "tips"
+    },
+    "Internal prefab name for the Deep North boss. Change this when the final/custom boss prefab name is known.": {
+      "src": "Internal prefab name for the Deep North boss. Change this when the final/custom boss prefab name is known.",
+      "zh": "极北 Boss 的内部预制体名。确定最终或自定义 Boss 的预制体名后再改。",
+      "seg": "tips"
+    },
+    "Greyling Copper chance": {
+      "src": "Greyling Copper chance",
+      "zh": "灰矮人幼仔掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Greydwarf Copper chance": {
+      "src": "Greydwarf Copper chance",
+      "zh": "灰矮人掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Greydwarf Shaman Copper chance": {
+      "src": "Greydwarf Shaman Copper chance",
+      "zh": "灰矮人萨满掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Greydwarf Brute Copper chance": {
+      "src": "Greydwarf Brute Copper chance",
+      "zh": "灰矮人暴徒掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Skeleton Copper chance": {
+      "src": "Skeleton Copper chance",
+      "zh": "骷髅掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Troll Copper chance": {
+      "src": "Troll Copper chance",
+      "zh": "巨魔掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Draugr Copper chance": {
+      "src": "Draugr Copper chance",
+      "zh": "尸鬼掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Draugr Elite Copper chance": {
+      "src": "Draugr Elite Copper chance",
+      "zh": "尸鬼精英掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Dverger Rogue/Mage Copper chance": {
+      "src": "Dverger Rogue/Mage Copper chance",
+      "zh": "德瓦格游侠/法师掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Greyling Copper minimum amount": {
+      "src": "Greyling Copper minimum amount",
+      "zh": "灰矮人幼仔掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Greyling Copper maximum amount": {
+      "src": "Greyling Copper maximum amount",
+      "zh": "灰矮人幼仔掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Greydwarf Copper minimum amount": {
+      "src": "Greydwarf Copper minimum amount",
+      "zh": "灰矮人掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Greydwarf Copper maximum amount": {
+      "src": "Greydwarf Copper maximum amount",
+      "zh": "灰矮人掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Greydwarf Shaman Copper minimum amount": {
+      "src": "Greydwarf Shaman Copper minimum amount",
+      "zh": "灰矮人萨满掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Greydwarf Shaman Copper maximum amount": {
+      "src": "Greydwarf Shaman Copper maximum amount",
+      "zh": "灰矮人萨满掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Greydwarf Brute Copper minimum amount": {
+      "src": "Greydwarf Brute Copper minimum amount",
+      "zh": "灰矮人暴徒掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Greydwarf Brute Copper maximum amount": {
+      "src": "Greydwarf Brute Copper maximum amount",
+      "zh": "灰矮人暴徒掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Skeleton Copper minimum amount": {
+      "src": "Skeleton Copper minimum amount",
+      "zh": "骷髅掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Skeleton Copper maximum amount": {
+      "src": "Skeleton Copper maximum amount",
+      "zh": "骷髅掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Troll Copper minimum amount": {
+      "src": "Troll Copper minimum amount",
+      "zh": "巨魔掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Troll Copper maximum amount": {
+      "src": "Troll Copper maximum amount",
+      "zh": "巨魔掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Draugr Copper minimum amount": {
+      "src": "Draugr Copper minimum amount",
+      "zh": "尸鬼掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Draugr Copper maximum amount": {
+      "src": "Draugr Copper maximum amount",
+      "zh": "尸鬼掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Draugr Elite Copper minimum amount": {
+      "src": "Draugr Elite Copper minimum amount",
+      "zh": "尸鬼精英掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Draugr Elite Copper maximum amount": {
+      "src": "Draugr Elite Copper maximum amount",
+      "zh": "尸鬼精英掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Copper minimum amount": {
+      "src": "Goblin Copper minimum amount",
+      "zh": "哥布林掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Copper maximum amount": {
+      "src": "Goblin Copper maximum amount",
+      "zh": "哥布林掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Shaman Copper minimum amount": {
+      "src": "Goblin Shaman Copper minimum amount",
+      "zh": "哥布林萨满掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Shaman Copper maximum amount": {
+      "src": "Goblin Shaman Copper maximum amount",
+      "zh": "哥布林萨满掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Brute Copper minimum amount": {
+      "src": "Goblin Brute Copper minimum amount",
+      "zh": "哥布林狂战士掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Brute Copper maximum amount": {
+      "src": "Goblin Brute Copper maximum amount",
+      "zh": "哥布林狂战士掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Dverger Rogue/Mage Copper minimum amount": {
+      "src": "Dverger Rogue/Mage Copper minimum amount",
+      "zh": "德瓦格游侠/法师掉落铜币的最小数量",
+      "seg": "tips"
+    },
+    "Dverger Rogue/Mage Copper maximum amount": {
+      "src": "Dverger Rogue/Mage Copper maximum amount",
+      "zh": "德瓦格游侠/法师掉落铜币的最大数量",
+      "seg": "tips"
+    },
+    "Greydwarf Bronze chance": {
+      "src": "Greydwarf Bronze chance",
+      "zh": "灰矮人掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Greydwarf Shaman Bronze chance": {
+      "src": "Greydwarf Shaman Bronze chance",
+      "zh": "灰矮人萨满掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Greydwarf Brute Bronze chance": {
+      "src": "Greydwarf Brute Bronze chance",
+      "zh": "灰矮人暴徒掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Troll Bronze chance": {
+      "src": "Troll Bronze chance",
+      "zh": "巨魔掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Skeleton Bronze chance": {
+      "src": "Skeleton Bronze chance",
+      "zh": "骷髅掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Rancid Remains Bronze chance": {
+      "src": "Rancid Remains Bronze chance",
+      "zh": "腐臭遗骸掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Draugr Iron chance": {
+      "src": "Draugr Iron chance",
+      "zh": "尸鬼掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Draugr Elite Iron chance": {
+      "src": "Draugr Elite Iron chance",
+      "zh": "尸鬼精英掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Wraith Iron chance": {
+      "src": "Wraith Iron chance",
+      "zh": "怨灵掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Surtling Iron chance": {
+      "src": "Surtling Iron chance",
+      "zh": "火灵掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Ulv Silver chance": {
+      "src": "Ulv Silver chance",
+      "zh": "雪原狼掉落银币的概率",
+      "seg": "tips"
+    },
+    "Cultist Silver chance": {
+      "src": "Cultist Silver chance",
+      "zh": "异教徒掉落银币的概率",
+      "seg": "tips"
+    },
+    "Fenring Silver chance": {
+      "src": "Fenring Silver chance",
+      "zh": "狼人芬里尔掉落银币的概率",
+      "seg": "tips"
+    },
+    "Stone Golem Silver chance": {
+      "src": "Stone Golem Silver chance",
+      "zh": "石魔掉落银币的概率",
+      "seg": "tips"
+    },
+    "Wraith Silver chance": {
+      "src": "Wraith Silver chance",
+      "zh": "怨灵掉落银币的概率",
+      "seg": "tips"
+    },
+    "Dverger Silver chance": {
+      "src": "Dverger Silver chance",
+      "zh": "德瓦格掉落银币的概率",
+      "seg": "tips"
+    },
+    "Goblin Iron chance": {
+      "src": "Goblin Iron chance",
+      "zh": "哥布林掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Goblin Bronze chance": {
+      "src": "Goblin Bronze chance",
+      "zh": "哥布林掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Goblin Copper chance": {
+      "src": "Goblin Copper chance",
+      "zh": "哥布林掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Goblin Shaman Iron chance": {
+      "src": "Goblin Shaman Iron chance",
+      "zh": "哥布林萨满掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Goblin Shaman Bronze chance": {
+      "src": "Goblin Shaman Bronze chance",
+      "zh": "哥布林萨满掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Goblin Shaman Copper chance": {
+      "src": "Goblin Shaman Copper chance",
+      "zh": "哥布林萨满掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Goblin Brute Iron chance": {
+      "src": "Goblin Brute Iron chance",
+      "zh": "哥布林狂战士掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Goblin Brute Bronze chance": {
+      "src": "Goblin Brute Bronze chance",
+      "zh": "哥布林狂战士掉落青铜币的概率",
+      "seg": "tips"
+    },
+    "Goblin Brute Copper chance": {
+      "src": "Goblin Brute Copper chance",
+      "zh": "哥布林狂战士掉落铜币的概率",
+      "seg": "tips"
+    },
+    "Valkyrie Gold chance": {
+      "src": "Valkyrie Gold chance",
+      "zh": "女武神掉落金币的概率",
+      "seg": "tips"
+    },
+    "Valkyrie Silver chance": {
+      "src": "Valkyrie Silver chance",
+      "zh": "女武神掉落银币的概率",
+      "seg": "tips"
+    },
+    "Ashlands Charred Iron chance": {
+      "src": "Ashlands Charred Iron chance",
+      "zh": "灰烬之地焦骸掉落铁币的概率",
+      "seg": "tips"
+    },
+    "Greydwarf Bronze minimum amount": {
+      "src": "Greydwarf Bronze minimum amount",
+      "zh": "灰矮人掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Greydwarf Bronze maximum amount": {
+      "src": "Greydwarf Bronze maximum amount",
+      "zh": "灰矮人掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Greydwarf Shaman Bronze minimum amount": {
+      "src": "Greydwarf Shaman Bronze minimum amount",
+      "zh": "灰矮人萨满掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Greydwarf Shaman Bronze maximum amount": {
+      "src": "Greydwarf Shaman Bronze maximum amount",
+      "zh": "灰矮人萨满掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Greydwarf Brute Bronze minimum amount": {
+      "src": "Greydwarf Brute Bronze minimum amount",
+      "zh": "灰矮人暴徒掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Greydwarf Brute Bronze maximum amount": {
+      "src": "Greydwarf Brute Bronze maximum amount",
+      "zh": "灰矮人暴徒掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Troll Bronze minimum amount": {
+      "src": "Troll Bronze minimum amount",
+      "zh": "巨魔掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Troll Bronze maximum amount": {
+      "src": "Troll Bronze maximum amount",
+      "zh": "巨魔掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Skeleton Bronze minimum amount": {
+      "src": "Skeleton Bronze minimum amount",
+      "zh": "骷髅掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Skeleton Bronze maximum amount": {
+      "src": "Skeleton Bronze maximum amount",
+      "zh": "骷髅掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Rancid Remains Bronze minimum amount": {
+      "src": "Rancid Remains Bronze minimum amount",
+      "zh": "腐臭遗骸掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Rancid Remains Bronze maximum amount": {
+      "src": "Rancid Remains Bronze maximum amount",
+      "zh": "腐臭遗骸掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Bronze minimum amount": {
+      "src": "Goblin Bronze minimum amount",
+      "zh": "哥布林掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Bronze maximum amount": {
+      "src": "Goblin Bronze maximum amount",
+      "zh": "哥布林掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Shaman Bronze minimum amount": {
+      "src": "Goblin Shaman Bronze minimum amount",
+      "zh": "哥布林萨满掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Shaman Bronze maximum amount": {
+      "src": "Goblin Shaman Bronze maximum amount",
+      "zh": "哥布林萨满掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Brute Bronze minimum amount": {
+      "src": "Goblin Brute Bronze minimum amount",
+      "zh": "哥布林狂战士掉落青铜币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Brute Bronze maximum amount": {
+      "src": "Goblin Brute Bronze maximum amount",
+      "zh": "哥布林狂战士掉落青铜币的最大数量",
+      "seg": "tips"
+    },
+    "Draugr Iron minimum amount": {
+      "src": "Draugr Iron minimum amount",
+      "zh": "尸鬼掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Draugr Iron maximum amount": {
+      "src": "Draugr Iron maximum amount",
+      "zh": "尸鬼掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Draugr Elite Iron minimum amount": {
+      "src": "Draugr Elite Iron minimum amount",
+      "zh": "尸鬼精英掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Draugr Elite Iron maximum amount": {
+      "src": "Draugr Elite Iron maximum amount",
+      "zh": "尸鬼精英掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Wraith Iron minimum amount": {
+      "src": "Wraith Iron minimum amount",
+      "zh": "怨灵掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Wraith Iron maximum amount": {
+      "src": "Wraith Iron maximum amount",
+      "zh": "怨灵掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Surtling Iron minimum amount": {
+      "src": "Surtling Iron minimum amount",
+      "zh": "火灵掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Surtling Iron maximum amount": {
+      "src": "Surtling Iron maximum amount",
+      "zh": "火灵掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Iron minimum amount": {
+      "src": "Goblin Iron minimum amount",
+      "zh": "哥布林掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Iron maximum amount": {
+      "src": "Goblin Iron maximum amount",
+      "zh": "哥布林掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Shaman Iron minimum amount": {
+      "src": "Goblin Shaman Iron minimum amount",
+      "zh": "哥布林萨满掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Shaman Iron maximum amount": {
+      "src": "Goblin Shaman Iron maximum amount",
+      "zh": "哥布林萨满掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Goblin Brute Iron minimum amount": {
+      "src": "Goblin Brute Iron minimum amount",
+      "zh": "哥布林狂战士掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Goblin Brute Iron maximum amount": {
+      "src": "Goblin Brute Iron maximum amount",
+      "zh": "哥布林狂战士掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Ashlands Charred Iron minimum amount": {
+      "src": "Ashlands Charred Iron minimum amount",
+      "zh": "灰烬之地焦骸掉落铁币的最小数量",
+      "seg": "tips"
+    },
+    "Ashlands Charred Iron maximum amount": {
+      "src": "Ashlands Charred Iron maximum amount",
+      "zh": "灰烬之地焦骸掉落铁币的最大数量",
+      "seg": "tips"
+    },
+    "Ulv Silver minimum amount": {
+      "src": "Ulv Silver minimum amount",
+      "zh": "雪原狼掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Ulv Silver maximum amount": {
+      "src": "Ulv Silver maximum amount",
+      "zh": "雪原狼掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Cultist Silver minimum amount": {
+      "src": "Cultist Silver minimum amount",
+      "zh": "异教徒掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Cultist Silver maximum amount": {
+      "src": "Cultist Silver maximum amount",
+      "zh": "异教徒掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Fenring Silver minimum amount": {
+      "src": "Fenring Silver minimum amount",
+      "zh": "狼人芬里尔掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Fenring Silver maximum amount": {
+      "src": "Fenring Silver maximum amount",
+      "zh": "狼人芬里尔掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Stone Golem Silver minimum amount": {
+      "src": "Stone Golem Silver minimum amount",
+      "zh": "石魔掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Stone Golem Silver maximum amount": {
+      "src": "Stone Golem Silver maximum amount",
+      "zh": "石魔掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Wraith Silver minimum amount": {
+      "src": "Wraith Silver minimum amount",
+      "zh": "怨灵掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Wraith Silver maximum amount": {
+      "src": "Wraith Silver maximum amount",
+      "zh": "怨灵掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Dverger Silver minimum amount": {
+      "src": "Dverger Silver minimum amount",
+      "zh": "德瓦格掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Dverger Silver maximum amount": {
+      "src": "Dverger Silver maximum amount",
+      "zh": "德瓦格掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Valkyrie Silver minimum amount": {
+      "src": "Valkyrie Silver minimum amount",
+      "zh": "女武神掉落银币的最小数量",
+      "seg": "tips"
+    },
+    "Valkyrie Silver maximum amount": {
+      "src": "Valkyrie Silver maximum amount",
+      "zh": "女武神掉落银币的最大数量",
+      "seg": "tips"
+    },
+    "Upgrade 1: Copper Bars create 2 Copper Coins.": {
+      "src": "Upgrade 1: Copper Bars create 2 Copper Coins.",
+      "zh": "升级 1：铜锭可铸 2 枚铜币。",
+      "seg": "tips"
+    },
+    "Upgrade 2: Bronze Bars create 2 Bronze Coins.": {
+      "src": "Upgrade 2: Bronze Bars create 2 Bronze Coins.",
+      "zh": "升级 2：青铜锭可铸 2 枚青铜币。",
+      "seg": "tips"
+    },
+    "Upgrade 3: Iron Bars create 2 Iron Coins.": {
+      "src": "Upgrade 3: Iron Bars create 2 Iron Coins.",
+      "zh": "升级 3：铁锭可铸 2 枚铁币。",
+      "seg": "tips"
+    },
+    "Upgrade 4: Copper Bars create 3 Copper Coins.": {
+      "src": "Upgrade 4: Copper Bars create 3 Copper Coins.",
+      "zh": "升级 4：铜锭可铸 3 枚铜币。",
+      "seg": "tips"
+    },
+    "Upgrade 5: Copper Bars create 4 Copper Coins.": {
+      "src": "Upgrade 5: Copper Bars create 4 Copper Coins.",
+      "zh": "升级 5：铜锭可铸 4 枚铜币。",
+      "seg": "tips"
+    },
+    "Upgrade 6: Bronze Bars create 3 Bronze Coins.": {
+      "src": "Upgrade 6: Bronze Bars create 3 Bronze Coins.",
+      "zh": "升级 6：青铜锭可铸 3 枚青铜币。",
+      "seg": "tips"
+    },
+    "coins": {
+      "src": "coins",
+      "zh": "金币",
+      "seg": "tips"
+    },
+    "Trade materials for coins and exchange coin denominations.": {
+      "src": "Trade materials for coins and exchange coin denominations.",
+      "zh": "以材料铸币，亦可兑换币值。",
+      "seg": "tips"
+    },
+    "A standalone Ravenwood storage chest.": {
+      "src": "A standalone Ravenwood storage chest.",
+      "zh": "独立的 Ravenwood 储物箱。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工作台",
+      "seg": "tips"
+    },
+    "1 Copper Bar  →  1 Copper Coin": {
+      "src": "1 Copper Bar  →  1 Copper Coin",
+      "zh": "1 铜锭  →  1 铜币",
+      "seg": "tips"
+    },
+    "1 Bronze Bar  →  1 Bronze Coin": {
+      "src": "1 Bronze Bar  →  1 Bronze Coin",
+      "zh": "1 青铜锭  →  1 青铜币",
+      "seg": "tips"
+    },
+    "1 Iron Bar  →  1 Iron Coin": {
+      "src": "1 Iron Bar  →  1 Iron Coin",
+      "zh": "1 铁锭  →  1 铁币",
+      "seg": "tips"
+    },
+    "1 Silver Bar  →  1 Silver Coin": {
+      "src": "1 Silver Bar  →  1 Silver Coin",
+      "zh": "1 银锭  →  1 银币",
+      "seg": "tips"
+    },
+    "5 Copper  →  1 Bronze": {
+      "src": "5 Copper  →  1 Bronze",
+      "zh": "5 铜币  →  1 青铜币",
+      "seg": "tips"
+    },
+    "10 Copper  →  1 Iron": {
+      "src": "10 Copper  →  1 Iron",
+      "zh": "10 铜币  →  1 铁币",
+      "seg": "tips"
+    },
+    "25 Copper  →  1 Silver": {
+      "src": "25 Copper  →  1 Silver",
+      "zh": "25 铜币  →  1 银币",
+      "seg": "tips"
+    },
+    "100 Copper + 1 Black Metal Bar  →  1 Gold": {
+      "src": "100 Copper + 1 Black Metal Bar  →  1 Gold",
+      "zh": "100 铜币 + 1 Black Metal Bar  →  1 金币",
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "tips"
+    },
+    "1000 Copper + 1 Flametal Bar  →  1 Mithril": {
+      "src": "1000 Copper + 1 Flametal Bar  →  1 Mithril",
+      "zh": "1000 铜币 + 1 Flametal Bar  →  1 秘银币",
+      "seg": "tips"
+    },
+    "Flametal": {
+      "src": "Flametal",
+      "zh": "焰金属",
+      "seg": "tips"
+    },
+    "2 Bronze  →  1 Iron": {
+      "src": "2 Bronze  →  1 Iron",
+      "zh": "2 青铜币  →  1 铁币",
+      "seg": "tips"
+    },
+    "5 Bronze  →  1 Silver": {
+      "src": "5 Bronze  →  1 Silver",
+      "zh": "5 青铜币  →  1 银币",
+      "seg": "tips"
+    },
+    "20 Bronze + 1 Black Metal Bar  →  1 Gold": {
+      "src": "20 Bronze + 1 Black Metal Bar  →  1 Gold",
+      "zh": "20 青铜币 + 1 Black Metal Bar  →  1 金币",
+      "seg": "tips"
+    },
+    "200 Bronze + 1 Flametal Bar  →  1 Mithril": {
+      "src": "200 Bronze + 1 Flametal Bar  →  1 Mithril",
+      "zh": "200 青铜币 + 1 Flametal Bar  →  1 秘银币",
+      "seg": "tips"
+    },
+    "5 Iron  →  2 Silver": {
+      "src": "5 Iron  →  2 Silver",
+      "zh": "5 铁币  →  2 银币",
+      "seg": "tips"
+    },
+    "10 Iron + 1 Black Metal Bar  →  1 Gold": {
+      "src": "10 Iron + 1 Black Metal Bar  →  1 Gold",
+      "zh": "10 铁币 + 1 Black Metal Bar  →  1 金币",
+      "seg": "tips"
+    },
+    "100 Iron + 1 Flametal Bar  →  1 Mithril": {
+      "src": "100 Iron + 1 Flametal Bar  →  1 Mithril",
+      "zh": "100 铁币 + 1 Flametal Bar  →  1 秘银币",
+      "seg": "tips"
+    },
+    "4 Silver + 1 Black Metal Bar  →  1 Gold": {
+      "src": "4 Silver + 1 Black Metal Bar  →  1 Gold",
+      "zh": "4 银币 + 1 Black Metal Bar  →  1 金币",
+      "seg": "tips"
+    },
+    "40 Silver + 1 Flametal Bar  →  1 Mithril": {
+      "src": "40 Silver + 1 Flametal Bar  →  1 Mithril",
+      "zh": "40 银币 + 1 Flametal Bar  →  1 秘银币",
+      "seg": "tips"
+    },
+    "10 Gold + 1 Flametal Bar  →  1 Mithril": {
+      "src": "10 Gold + 1 Flametal Bar  →  1 Mithril",
+      "zh": "10 金币 + 1 Flametal Bar  →  1 秘银币",
+      "seg": "tips"
+    },
+    "1 Mithril  →  10 Gold": {
+      "src": "1 Mithril  →  10 Gold",
+      "zh": "1 秘银币  →  10 金币",
+      "seg": "tips"
+    },
+    "1 Gold  →  4 Silver": {
+      "src": "1 Gold  →  4 Silver",
+      "zh": "1 金币  →  4 银币",
+      "seg": "tips"
+    },
+    "2 Silver  →  5 Iron": {
+      "src": "2 Silver  →  5 Iron",
+      "zh": "2 银币  →  5 铁币",
+      "seg": "tips"
+    },
+    "1 Iron  →  2 Bronze": {
+      "src": "1 Iron  →  2 Bronze",
+      "zh": "1 铁币  →  2 青铜币",
+      "seg": "tips"
+    },
+    "1 Bronze  →  5 Copper": {
+      "src": "1 Bronze  →  5 Copper",
+      "zh": "1 青铜币  →  5 铜币",
+      "seg": "tips"
+    },
+    "Purchase 1 Copper Coin  →  5 Coins": {
+      "src": "Purchase 1 Copper Coin  →  5 Coins",
+      "zh": "购买 1 铜币  →  5 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 10 Copper Coins  →  50 Coins": {
+      "src": "Purchase 10 Copper Coins  →  50 Coins",
+      "zh": "购买 10 铜币  →  50 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 25 Copper Coins  →  150 Coins": {
+      "src": "Purchase 25 Copper Coins  →  150 Coins",
+      "zh": "购买 25 铜币  →  150 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 100 Copper Coins  →  500 Coins": {
+      "src": "Purchase 100 Copper Coins  →  500 Coins",
+      "zh": "购买 100 铜币  →  500 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 1 Bronze Coin  →  10 Coins": {
+      "src": "Purchase 1 Bronze Coin  →  10 Coins",
+      "zh": "购买 1 青铜币  →  10 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 10 Bronze Coins  →  100 Coins": {
+      "src": "Purchase 10 Bronze Coins  →  100 Coins",
+      "zh": "购买 10 青铜币  →  100 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 25 Bronze Coins  →  250 Coins": {
+      "src": "Purchase 25 Bronze Coins  →  250 Coins",
+      "zh": "购买 25 青铜币  →  250 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 100 Bronze Coins  →  1000 Coins": {
+      "src": "Purchase 100 Bronze Coins  →  1000 Coins",
+      "zh": "购买 100 青铜币  →  1000 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 1 Iron Coin  →  20 Coins": {
+      "src": "Purchase 1 Iron Coin  →  20 Coins",
+      "zh": "购买 1 铁币  →  20 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 10 Iron Coins  →  200 Coins": {
+      "src": "Purchase 10 Iron Coins  →  200 Coins",
+      "zh": "购买 10 铁币  →  200 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 25 Iron Coins  →  500 Coins": {
+      "src": "Purchase 25 Iron Coins  →  500 Coins",
+      "zh": "购买 25 铁币  →  500 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 100 Iron Coins  →  2000 Coins": {
+      "src": "Purchase 100 Iron Coins  →  2000 Coins",
+      "zh": "购买 100 铁币  →  2000 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 1 Silver Coin  →  50 Coins": {
+      "src": "Purchase 1 Silver Coin  →  50 Coins",
+      "zh": "购买 1 银币  →  50 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 10 Silver Coins  →  500 Coins": {
+      "src": "Purchase 10 Silver Coins  →  500 Coins",
+      "zh": "购买 10 银币  →  500 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 25 Silver Coins  →  1250 Coins": {
+      "src": "Purchase 25 Silver Coins  →  1250 Coins",
+      "zh": "购买 25 银币  →  1250 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 100 Silver Coins  →  5000 Coins": {
+      "src": "Purchase 100 Silver Coins  →  5000 Coins",
+      "zh": "购买 100 银币  →  5000 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 1 Gold Coin  →  200 Coins": {
+      "src": "Purchase 1 Gold Coin  →  200 Coins",
+      "zh": "购买 1 金币  →  200 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 10 Gold Coins  →  2000 Coins": {
+      "src": "Purchase 10 Gold Coins  →  2000 Coins",
+      "zh": "购买 10 金币  →  2000 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 25 Gold Coins  →  5000 Coins": {
+      "src": "Purchase 25 Gold Coins  →  5000 Coins",
+      "zh": "购买 25 金币  →  5000 枚金币",
+      "seg": "tips"
+    },
+    "Purchase 1 Mithril Coin  →  5000 Coins": {
+      "src": "Purchase 1 Mithril Coin  →  5000 Coins",
+      "zh": "购买 1 秘银币  →  5000 枚金币",
+      "seg": "tips"
+    },
+    "No player or trade was available.": {
+      "src": "No player or trade was available.",
+      "zh": "未找到玩家或交易对象。",
+      "seg": "tips"
+    },
+    "Player inventory is unavailable.": {
+      "src": "Player inventory is unavailable.",
+      "zh": "无法访问玩家行囊。",
+      "seg": "tips"
+    },
+    "This Valheim version has no compatible inventory removal method.": {
+      "src": "This Valheim version has no compatible inventory removal method.",
+      "zh": "当前英灵神殿版本没有兼容的行囊扣除方法。",
+      "seg": "tips"
+    },
+    "Trade complete. Your inventory was full, so the coins were placed at your feet.": {
+      "src": "Trade complete. Your inventory was full, so the coins were placed at your feet.",
+      "zh": "交易完成。行囊已满，硬币掉在了你脚边。",
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "seg": "tips"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "seg": "tips"
+    },
+    "Ravenwood currency worth": {
+      "src": "Ravenwood currency worth",
+      "zh": "乌鸦币价值"
+    },
+    "Standalone chest inventory width.": {
+      "src": "Standalone chest inventory width.",
+      "zh": "独立箱子物品栏宽度。",
+      "from": "legacy"
+    },
+    "Standalone chest inventory height.": {
+      "src": "Standalone chest inventory height.",
+      "zh": "独立箱子物品栏高度。",
+      "from": "legacy"
+    },
+    "Percent chance for this boss coin drop.": {
+      "src": "Percent chance for this boss coin drop.",
+      "zh": "该首领币的掉落几率（百分比）。",
+      "from": "legacy"
+    },
+    "Percent chance for this monster coin drop.": {
+      "src": "Percent chance for this monster coin drop.",
+      "zh": "该怪物币的掉落几率（百分比）。",
+      "from": "legacy"
+    },
+    "Number of coins dropped.": {
+      "src": "Number of coins dropped.",
+      "zh": "掉落的硬币数量。",
+      "from": "legacy"
+    },
+    "The output coin prefab is not registered:": {
+      "src": "The output coin prefab is not registered:",
+      "zh": "输出硬币 prefab 未注册：",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "★ Rank {0}",
+      "replacement": "★ 阶位 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:RavenwoodCurrency.ExchangeMenu.Populate"
+      ]
+    },
+    {
+      "template": "The output coin prefab is not registered: {0}",
+      "replacement": "输出硬币 prefab 未注册：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ExchangeOption::get_OutputPrefab"
+      ],
+      "homes": [
+        "method:RavenwoodCurrency.ExchangeService.TryExecute"
+      ]
+    },
+    {
+      "template": "Trade complete: received {0} {1}.",
+      "replacement": "交易完成：获得 {0} {1}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "field:SharedData.m_name"
+      ],
+      "homes": [
+        "method:RavenwoodCurrency.ExchangeService.TryExecute"
+      ]
+    },
+    {
+      "template": "Need {0} {1}; you have {2}.",
+      "replacement": "需要 {0} {1}；你拥有 {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:ExchangeIngredient::get_DisplayName",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:RavenwoodCurrency.ExchangeService.TryBuildRemovalPlan"
+      ]
+    },
+    {
+      "template": "Ravenwood currency worth {0} value.",
+      "replacement": "Ravenwood 货币，面值 {0}。"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Open",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 打开"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Trade materials for coins",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 用材料兑换硬币"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Exchange coin denominations",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 兑换不同面额的硬币"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Purchase Ravenwood coins with Valheim Coins",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 用英灵神殿金币购买 Ravenwood 硬币"
+    },
+    {
+      "pattern": "Trade complete: received ",
+      "replacement": "交易完成，获得 ",
+      "chain": true
+    },
+    {
+      "template": "Ravenwood Currency Chest\n[<color=yellow><b>E</b></color>] Open",
+      "replacement": "Ravenwood 货币箱\n[<color=yellow><b>E</b></color>] 打开"
+    },
+    {
+      "template": "Ravenwood Material Exchange\n[<color=yellow><b>E</b></color>] Trade materials for coins",
+      "replacement": "Ravenwood 材料兑换\n[<color=yellow><b>E</b></color>] 用材料兑换硬币"
+    },
+    {
+      "template": "Ravenwood Coin Exchange\n[<color=yellow><b>E</b></color>] Exchange coin denominations",
+      "replacement": "Ravenwood 货币兑换\n[<color=yellow><b>E</b></color>] 兑换不同面额的硬币"
+    },
+    {
+      "template": "Vanilla Coin Exchange\n[<color=yellow><b>E</b></color>] Purchase Ravenwood coins with Valheim Coins",
+      "replacement": "原版货币兑换\n[<color=yellow><b>E</b></color>] 用英灵神殿金币购买 Ravenwood 硬币"
+    }
+  ],
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "载入"
+    },
+    "mp_hb_p_build_title": {
+      "src": "Building",
+      "zh": "建造"
+    },
+    "vnpc_coins": {
+      "src": "coins",
+      "zh": "金币"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工作台"
+    }
+  }
+}

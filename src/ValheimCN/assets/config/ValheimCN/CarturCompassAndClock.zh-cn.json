@@ -1,0 +1,509 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.jekkle.valheim.carturcompassandclock",
+    "targetName": "CarturCompassAndClock",
+    "targetVersion": "1.5.6",
+    "displayName": "Cartur'sCompassandClock - 罗盘与时钟",
+    "md5": "ad885839847246f25c6b618a0833d3e6",
+    "size": 1139712
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Layout": "布局"
+    },
+    "config": {
+      "General::PinRange": {
+        "name": "标记显示范围",
+        "desc": {
+          "src": "Only show map pins within this many meters.",
+          "zh": "只显示这个距离（米）以内的地图标记。"
+        }
+      },
+      "General::DeathMarkers": {
+        "name": "死亡标记",
+        "desc": {
+          "src": "Which grave markers the compass draws. All: every death pin still on your map, at any distance - graves ignore PinRange, so a long-lived character shows every grave it ever left. InRange: graves obey PinRange like everything else, so the one you just made still shows while you walk back to it and the old ones stop crowding the bar. Off: no grave markers at all. This only changes the compass; your map is untouched either way.",
+          "zh": "决定罗盘绘制哪些墓碑标记。全部：地图上所有还存在的死亡标记，不论多远——墓碑不受标记显示范围限制，所以一个玩了很久的角色会显示它留下的每一个墓碑。范围内：墓碑和其它标记一样遵守标记显示范围，你刚留下的那个在你往回走的路上会一直显示，旧的自然就不再挤满罗盘。关闭：完全不显示墓碑标记。这只影响罗盘，地图本身怎么都不会被改动。"
+        },
+        "value:All": "全部",
+        "value:InRange": "范围内",
+        "value:Off": "关闭"
+      },
+      "General::FieldOfView": {
+        "name": "罗盘视野角度",
+        "desc": {
+          "src": "Total degrees of heading visible across the compass window.",
+          "zh": "罗盘窗口内可见的航向总角度（度）。"
+        }
+      },
+      "Layout::FrameWidth": {
+        "name": "框体宽度",
+        "desc": {
+          "src": "Frame width, in reference-resolution pixels (1920x1080 basis - scales with screen size). Height follows the frame image's aspect ratio.",
+          "zh": "边框宽度，单位为参考分辨率像素（以 1920x1080 为基准，随屏幕尺寸调整）。高度按边框图片的长宽比自动决定。"
+        }
+      },
+      "Layout::FrameOffsetX": {
+        "name": "框体水平偏移",
+        "desc": {
+          "src": "Distance right of screen centre to the middle of the frame, in reference-resolution pixels (1920x1080 basis). Negative moves it left.",
+          "zh": "从屏幕中心向右到边框中心的距离，单位为参考分辨率像素（以 1920x1080 为基准）。负值则向左移动。"
+        }
+      },
+      "Layout::FrameOffsetY": {
+        "name": "框体垂直偏移",
+        "desc": {
+          "src": "Distance from the top of the screen down to the frame's top edge, in reference-resolution pixels (1920x1080 basis). The clock sits directly above the frame.",
+          "zh": "从屏幕顶部向下到边框上边缘的距离，单位为参考分辨率像素（以 1920x1080 为基准）。时钟位于边框正上方。"
+        }
+      },
+      "General::ShowClock": {
+        "name": "显示时钟",
+        "desc": {
+          "src": "Show the clock above the compass. Off hides it completely; the compass stays.",
+          "zh": "在罗盘上方显示时钟。关闭则完全隐藏，罗盘仍在。"
+        }
+      },
+      "General::TwelveHourClock": {
+        "name": "十二小时制",
+        "desc": {
+          "src": "Show the clock as 12-hour with AM/PM (1:05 PM). Off is 24-hour (13:05).",
+          "zh": "开启后时钟以 12 小时制加 AM/PM 显示（1:05 PM）；关闭则为 24 小时制（13:05）。"
+        }
+      },
+      "General::ShowDay": {
+        "name": "显示日期",
+        "desc": {
+          "src": "Show the time of day and the day number with the clock (Morning, Day 12 - 8:30 AM). Off shows the time alone.",
+          "zh": "时钟上显示时段与天数（清晨、第 12 天 - 上午 8:30）。关闭后只显示时间。"
+        }
+      },
+      "General::ClockFormat": {
+        "name": "时钟格式",
+        "desc": {
+          "src": "Custom clock text (Discord request). Empty keeps the built-in text, which TwelveHourClock and ShowDay control. Tokens: {phase} Morning/Afternoon/Night, {day} Day 12, {daynum} 12, {time} as TwelveHourClock says, {time12} 1:05 PM, {time24} 13:05, {hour} 13, {hour12} 1, {minute} 05, {ampm} PM. Words follow the game language. Example: {day} | {time24}. Unknown tokens are shown as typed.",
+          "zh": "自定义时钟文字（Discord 用户请求）。留空则沿用内置文字，由 TwelveHourClock 和 ShowDay 控制。可用变量：{phase} 上午/下午/夜晚，{day} 第 12 天，{daynum} 12，{time} 同 TwelveHourClock，{time12} 1:05 PM，{time24} 13:05，{hour} 13，{hour12} 1，{minute} 05，{ampm} PM。文字随游戏语言变化。示例：{day} | {time24}。无法识别的变量按原样显示。"
+        }
+      },
+      "General::ClockTextSize": {
+        "name": "时钟字号",
+        "desc": {
+          "src": "Size of the clock text. Separate from FrameWidth, so the clock can be bigger or smaller than the compass.",
+          "zh": "时钟文字的大小。与 FrameWidth 相互独立，因此时钟可以比罗盘大或小。"
+        }
+      },
+      "Layout::Opacity": {
+        "name": "不透明度",
+        "desc": {
+          "src": "How solid the compass and clock are. 1 is fully solid, lower lets the game show through.",
+          "zh": "罗盘与时钟的不透明度。1 为完全不透明，数值越低越能透出游戏画面。"
+        }
+      },
+      "Layout::Style": {
+        "name": "样式",
+        "desc": {
+          "src": "Bronze is the bronze frame. Rune is a flat dark panel with a thin black border, matching Cartur's RuneUI. Auto picks Rune when Cartur's RuneUI is installed, Bronze otherwise.",
+          "zh": "青铜＝青铜边框。符文＝深色平板加一圈细黑边，与 Cartur 的 RuneUI 风格一致。自动：装了 Cartur 的 RuneUI 就用符文，否则用青铜。"
+        },
+        "value:Auto": "自动",
+        "value:Bronze": "青铜",
+        "value:Rune": "符文",
+        "value": {
+          "src": "Auto",
+          "zh": ""
+        }
+      },
+      "General::ShowPinNames": {
+        "name": "显示标记名称",
+        "desc": {
+          "src": "Show the name and distance of the pin nearest the center of the compass, under the frame.",
+          "zh": "开启后，在罗盘外框下方显示最靠近罗盘中心的那个标记的名称与距离。"
+        }
+      },
+      "Layout::EditMode": {
+        "name": "编辑模式",
+        "desc": {
+          "src": "Draw a box around the compass and let you drag it to move it, or drag the grip on its right edge to resize it. The compass stays on screen while this is on, even in menus. Turn it off when you are happy with it.",
+          "zh": "开启后在罗盘周围画一个框，可以拖动它移动位置，或拖动它右边缘的把手调整大小。开启期间即使在菜单里罗盘也会一直留在屏幕上。调到满意后关掉它。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "native"
+    },
+    "Rune": {
+      "src": "Rune",
+      "zh": "符文",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "{ampm}": {
+      "src": "{ampm}",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Cartur's Compass and Clock": {
+      "src": "Cartur's Compass and Clock",
+      "zh": "Cartur 的罗盘与时钟",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Only show map pins within this many meters.": {
+      "src": "Only show map pins within this many meters.",
+      "zh": "只显示这个距离（米）以内的地图标记。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Which grave markers the compass draws. All: every death pin still on your map, at any distance - graves ignore PinRange, so a long-lived character shows every grave it ever left. InRange: graves obey PinRange like everything else, so the one you just made still shows while you walk back to it and the old ones stop crowding the bar. Off: no grave markers at all. This only changes the compass; your map is untouched either way.": {
+      "src": "Which grave markers the compass draws. All: every death pin still on your map, at any distance - graves ignore PinRange, so a long-lived character shows every grave it ever left. InRange: graves obey PinRange like everything else, so the one you just made still shows while you walk back to it and the old ones stop crowding the bar. Off: no grave markers at all. This only changes the compass; your map is untouched either way.",
+      "zh": "决定罗盘绘制哪些墓碑标记。全部：地图上所有还存在的死亡标记，不论多远——墓碑不受标记显示范围限制，所以一个玩了很久的角色会显示它留下的每一个墓碑。范围内：墓碑和其它标记一样遵守标记显示范围，你刚留下的那个在你往回走的路上会一直显示，旧的自然就不再挤满罗盘。关闭：完全不显示墓碑标记。这只影响罗盘，地图本身怎么都不会被改动。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Total degrees of heading visible across the compass window.": {
+      "src": "Total degrees of heading visible across the compass window.",
+      "zh": "罗盘窗口内可见的航向总角度（度）。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Layout": {
+      "src": "Layout",
+      "zh": "布局",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Frame width, in reference-resolution pixels (1920x1080 basis - scales with screen size). Height follows the frame image's aspect ratio.": {
+      "src": "Frame width, in reference-resolution pixels (1920x1080 basis - scales with screen size). Height follows the frame image's aspect ratio.",
+      "zh": "边框宽度，单位为参考分辨率像素（以 1920x1080 为基准，随屏幕尺寸缩放）。高度按边框图片的长宽比自动决定。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Distance right of screen centre to the middle of the frame, in reference-resolution pixels (1920x1080 basis). Negative moves it left.": {
+      "src": "Distance right of screen centre to the middle of the frame, in reference-resolution pixels (1920x1080 basis). Negative moves it left.",
+      "zh": "从屏幕中心向右到边框中心的距离，单位为参考分辨率像素（以 1920x1080 为基准）。负值则向左移动。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Distance from the top of the screen down to the frame's top edge, in reference-resolution pixels (1920x1080 basis). The clock sits directly above the frame.": {
+      "src": "Distance from the top of the screen down to the frame's top edge, in reference-resolution pixels (1920x1080 basis). The clock sits directly above the frame.",
+      "zh": "从屏幕顶部向下到边框上边缘的距离，单位为参考分辨率像素（以 1920x1080 为基准）。时钟位于边框正上方。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the clock above the compass. Off hides it completely; the compass stays.": {
+      "src": "Show the clock above the compass. Off hides it completely; the compass stays.",
+      "zh": "在罗盘上方显示时钟。关闭则完全隐藏，罗盘仍在。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the clock as 12-hour with AM/PM (1:05 PM). Off is 24-hour (13:05).": {
+      "src": "Show the clock as 12-hour with AM/PM (1:05 PM). Off is 24-hour (13:05).",
+      "zh": "开启后时钟以 12 小时制加 AM/PM 显示（1:05 PM）；关闭则为 24 小时制（13:05）。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the time of day and the day number with the clock (Morning, Day 12 - 8:30 AM). Off shows the time alone.": {
+      "src": "Show the time of day and the day number with the clock (Morning, Day 12 - 8:30 AM). Off shows the time alone.",
+      "zh": "时钟上显示时段与天数（清晨、第 12 天 - 上午 8:30）。关闭后只显示时间。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Custom clock text (Discord request). Empty keeps the built-in text, which TwelveHourClock and ShowDay control. Tokens: {phase} Morning/Afternoon/Night, {day} Day 12, {daynum} 12, {time} as TwelveHourClock says, {time12} 1:05 PM, {time24} 13:05, {hour} 13, {hour12} 1, {minute} 05, {ampm} PM. Words follow the game language. Example: {day} | {time24}. Unknown tokens are shown as typed.": {
+      "src": "Custom clock text (Discord request). Empty keeps the built-in text, which TwelveHourClock and ShowDay control. Tokens: {phase} Morning/Afternoon/Night, {day} Day 12, {daynum} 12, {time} as TwelveHourClock says, {time12} 1:05 PM, {time24} 13:05, {hour} 13, {hour12} 1, {minute} 05, {ampm} PM. Words follow the game language. Example: {day} | {time24}. Unknown tokens are shown as typed.",
+      "zh": "自定义时钟文字（Discord 用户请求）。留空则沿用内置文字，由 TwelveHourClock 和 ShowDay 控制。可用变量：{phase} 上午/下午/夜晚，{day} 第 12 天，{daynum} 12，{time} 同 TwelveHourClock，{time12} 1:05 PM，{time24} 13:05，{hour} 13，{hour12} 1，{minute} 05，{ampm} PM。文字随游戏语言变化。示例：{day} | {time24}。无法识别的变量按原样显示。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Opacity": {
+      "src": "Opacity",
+      "zh": "不透明度",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Style": {
+      "src": "Style",
+      "zh": "样式",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Auto": {
+      "src": "Auto",
+      "zh": "自动",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake",
+        "method:CarturCompassAndClock.Plugin.get_Rune"
+      ],
+      "seg": "tips"
+    },
+    "Bronze is the bronze frame. Rune is a flat dark panel with a thin black border, matching Cartur's RuneUI. Auto picks Rune when Cartur's RuneUI is installed, Bronze otherwise.": {
+      "src": "Bronze is the bronze frame. Rune is a flat dark panel with a thin black border, matching Cartur's RuneUI. Auto picks Rune when Cartur's RuneUI is installed, Bronze otherwise.",
+      "zh": "青铜＝青铜边框。符文＝深色平板加一圈细黑边，与 Cartur 的 RuneUI 风格一致。自动：装了 Cartur 的 RuneUI 就用符文，否则用青铜。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the name and distance of the pin nearest the center of the compass, under the frame.": {
+      "src": "Show the name and distance of the pin nearest the center of the compass, under the frame.",
+      "zh": "开启后，在罗盘外框下方显示最靠近罗盘中心的那个标记的名称与距离。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Draw a box around the compass and let you drag it to move it, or drag the grip on its right edge to resize it. The compass stays on screen while this is on, even in menus. Turn it off when you are happy with it.": {
+      "src": "Draw a box around the compass and let you drag it to move it, or drag the grip on its right edge to resize it. The compass stays on screen while this is on, even in menus. Turn it off when you are happy with it.",
+      "zh": "开启后在罗盘周围画一个框，可以拖动它移动位置，或拖动它右边缘的把手调整大小。开启期间即使在菜单里罗盘也会一直留在屏幕上。调到满意后关掉它。",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "NE": {
+      "src": "NE",
+      "zh": "东北",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.BuildUi"
+      ],
+      "seg": "tips"
+    },
+    "SE": {
+      "src": "SE",
+      "zh": "东南",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.BuildUi"
+      ],
+      "seg": "tips"
+    },
+    "SW": {
+      "src": "SW",
+      "zh": "西南",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.BuildUi"
+      ],
+      "seg": "tips"
+    },
+    "NW": {
+      "src": "NW",
+      "zh": "西北",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.BuildUi"
+      ],
+      "seg": "tips"
+    },
+    "Clock": {
+      "src": "Clock",
+      "zh": "时钟",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.BuildUi"
+      ],
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.CreateMarker",
+        "method:CarturCompassAndClock.Plugin.UpdatePins"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor",
+        "method:CarturCompassAndClock.Plugin.Phrasebook"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.LootedChestType"
+      ],
+      "seg": "tips"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.LootedChestType"
+      ],
+      "seg": "tips"
+    },
+    "For": {
+      "src": "For",
+      "zh": "用于",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.PinColour"
+      ],
+      "seg": "tips"
+    },
+    "Night": {
+      "src": "Night",
+      "zh": "夜晚",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Home": {
+      "src": "Home",
+      "zh": "家",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}:{1:D2} {2}",
+      "replacement": "{0}:{1:D2} {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Update"
+      ]
+    },
+    {
+      "template": "{0}, {1}{2} - {3}:{4:D2} {5}",
+      "replacement": "{0}, {1}{2} - {3}:{4:D2} {5}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Plugin::PhaseName",
+        "op:Ldelem_Ref",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.Update"
+      ]
+    },
+    {
+      "template": "{0} ({1}m)",
+      "replacement": "{0}（{1} 米）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "local:29",
+        "op:Box"
+      ],
+      "homes": [
+        "method:CarturCompassAndClock.Plugin.UpdatePins"
+      ]
+    },
+    {
+      "template": "Day {0}",
+      "replacement": "第 {0} 天",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor"
+      ]
+    },
+    {
+      "template": "Tag {0}",
+      "replacement": "标签 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor"
+      ]
+    },
+    {
+      "template": "Jour {0}",
+      "replacement": "第 {0} 天",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor"
+      ]
+    },
+    {
+      "template": "Giorno {0}",
+      "replacement": "第 {0} 天",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor"
+      ]
+    },
+    {
+      "template": "Dia {0}",
+      "replacement": "第 {0} 天",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:CarturCompassAndClock.Plugin..cctor"
+      ]
+    }
+  ],
+  "tokens": {}
+}

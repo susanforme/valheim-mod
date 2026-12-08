@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "maximods.valheim.multicraft",
+    "targetName": "MultiCraft",
+    "targetVersion": "1.5.0",
+    "displayName": "MultiCraft - 批量制作",
+    "md5": "55dead4067273102ed181da2a407835a",
+    "size": 23040
+  },
+  "objects": {
+    "config_section": {
+      "MultiCraft": "批量制作",
+      "Compatibility": "兼容性",
+      "UI": "界面",
+      "Gamepad": "手柄"
+    },
+    "config": {
+      "MultiCraft::CapMaximumCrafts": {
+        "name": "限制最大制作数量",
+        "desc": {
+          "src": "Caps the maximum amount to craft to the maximum possible to craft.",
+          "zh": "制作数量不能超过当前最多可制作的数量。"
+        }
+      },
+      "Compatibility::DisableVanillaMultiCraft": {
+        "name": "禁用原版批量制作",
+        "desc": {
+          "src": "Disables Valheim's built-in \"Craft x5\" shortcut (Left Shift on keyboard, Left Stick click on controller) while MultiCraft is active, including the \" x 5\" suffix on the craft button.",
+          "zh": "启用批量制作模组时，禁用原版「制作 ×5」快捷操作（键盘左 Shift 或按下手柄左摇杆），同时隐藏制作按钮上的「×5」后缀。"
+        }
+      },
+      "UI::GreyOutPlusAtMax": {
+        "name": "达到上限时置灰加号",
+        "desc": {
+          "src": "Greys out the + button once the craft amount reaches the maximum craftable with the materials available.",
+          "zh": "当制作数量达到现有材料所能制作的上限时，将加号按钮置灰。"
+        }
+      },
+      "Gamepad::EnableGamepadInput": {
+        "name": "启用手柄输入",
+        "desc": {
+          "src": "Enables controller input for the craft amount. D-Pad Left/Right steps the amount; hold Left Trigger for bulk steps, hold Right Trigger to jump to the maximum (or back to 1).",
+          "zh": "允许用手柄调整制作数量。方向键左右逐步调整，按住左扳机批量调整，按住右扳机直接调到上限或回到 1。"
+        }
+      },
+      "Gamepad::GamepadBulkStep": {
+        "name": "手柄批量调整步长",
+        "desc": {
+          "src": "How much the amount changes when Left Trigger is held while pressing D-Pad Left/Right.",
+          "zh": "按住左扳机并按方向键左右时，每次调整的制作数量。"
+        }
+      },
+      "UI::ShowCraftAmountHints": {
+        "name": "显示制作数量提示",
+        "desc": {
+          "src": "Adds entries to the inventory hint bar describing the bulk and maximum craft-amount shortcuts.",
+          "zh": "在物品栏的快捷键提示中显示批量调整和调到制作上限的操作。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Craft max": {
+      "src": "Craft max",
+      "zh": "制作最大数量"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^Craft \\+(\\d+)$",
+      "replacement": "制作数量 +$1",
+      "scope": "local"
+    }
+  ]
+}

@@ -1,0 +1,1764 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "mkova.GearAndStorage",
+    "targetName": "GearAndStorage",
+    "targetVersion": "0.5.17",
+    "displayName": "Gear and Storage - 装备与储物",
+    "md5": "d50eb5959b16eb1360683e86bcd4662c",
+    "size": 1932288
+  },
+  "objects": {
+    "config_section": {
+      "Crafting": "制作",
+      "CoinPouch": "钱袋",
+      "Furnaces": "熔炉",
+      "Player": "玩家",
+      "QuickSlots": "快捷槽位",
+      "Equipment": "装备",
+      "Protection": "防护",
+      "Portals": "传送门",
+      "Production": "生产",
+      "Journal": "日志",
+      "Quests": "任务",
+      "Controls": "控制",
+      "QuestsUI": "任务界面",
+      "QuickStack": "快速堆叠",
+      "Stacks": "堆叠",
+      "Trash": "丢弃",
+      "Weight": "重量",
+      "Workstations": "工作站"
+    },
+    "config": {
+      "Crafting::CraftFromChests": {
+        "name": "从箱子取料制作",
+        "desc": {
+          "src": "Use materials from nearby accessible closed chests for crafting, upgrades and building. One toggle and range for all three. Furnace feeding is separate.",
+          "zh": "制作、升级和建造都从附近可访问的关闭箱子中取材料。三者共用一个开关和范围。熔炉添料单独设置。"
+        }
+      },
+      "Crafting::ChestRange": {
+        "name": "箱子范围"
+      },
+      "CoinPouch::AutoDeposit": {
+        "name": "自动存入钱袋",
+        "desc": {
+          "src": "Automatically store ordinary picked-up coins and quest coin rewards in the equipped pouch. Overflow stays in normal inventory.",
+          "zh": "自动把捡到的普通硬币和任务硬币奖励存进已装备的钱袋。超出部分仍留在普通背包。"
+        }
+      },
+      "Furnaces::AutoFeedCoalAndOre": {
+        "name": "自动添加木炭和矿石",
+        "desc": {
+          "src": "Automatically supply coal and raw ore from accessible closed chests within a fixed 10 metres of the furnace. Only coal-fuelled furnaces and accepted raw ores; no wood, food or refined bars. Output collection has its own Production setting.",
+          "zh": "自动从熔炉周围固定10米内可访问的关闭箱子中补充木炭和原矿。只对烧煤的熔炉和受支持的原矿生效；不含木材、食物或精炼锭。产出收取另有独立的产出设置。"
+        }
+      },
+      "Player::InventoryRows": {
+        "name": "背包行数"
+      },
+      "QuickSlots::Count": {
+        "name": "数量"
+      },
+      "QuickSlots::HudPosition": {
+        "name": "HUD 位置",
+        "desc": {
+          "src": "HUD position in pixels from the lower left corner.",
+          "zh": "HUD位置（像素），以屏幕左下角为原点。"
+        }
+      },
+      "QuickSlots::AnchorAboveGuardianPower": {
+        "name": "置于守卫之力上方",
+        "desc": {
+          "src": "Center the quick bar above the guardian power (Eikthyr) icon. Disable to use HudPosition.",
+          "zh": "把快捷栏居中放在守护力量（赤血灵鹿）图标上方。关闭后改用HudPosition。"
+        }
+      },
+      "QuickSlots::GuardianPowerOffset": {
+        "name": "守卫之力偏移",
+        "desc": {
+          "src": "Offset in screen pixels from the top of the guardian power display: X horizontal, Y gap above it.",
+          "zh": "相对守护力量图标上沿的屏幕像素偏差：X为水平方向，Y为上间距。"
+        }
+      },
+      "Equipment::PanelPosition": {
+        "name": "面板位置",
+        "desc": {
+          "src": "Slot panel offset from the upper right corner of the player inventory.",
+          "zh": "快捷栏面板相对玩家背包右上角的偏差。"
+        }
+      },
+      "Protection::ProtectFromStackAll": {
+        "name": "不被全部堆叠",
+        "desc": {
+          "src": "Keep equipment and quick slot items out of bulk container stacking.",
+          "zh": "让装备和快捷栏物品不参与容器批量堆叠。"
+        }
+      },
+      "Portals::UnlockOnTrophyAtAltar": {
+        "name": "献祭战利品解锁生物群系",
+        "desc": {
+          "src": "Permanently unlock the biome for this world when its boss trophy is mounted at the sacrificial stones. Boss kills and decorative item stands do not count.",
+          "zh": "当首领奖杯被放上献祭石时，永久为本世界解锁该群系。击杀首领和摆放装饰性物品台都不算。"
+        }
+      },
+      "Production::StoreOutputInChests": {
+        "name": "产出存入箱子"
+      },
+      "Production::ChestRange": {
+        "name": "箱子范围"
+      },
+      "Journal::AutoAcceptNext": {
+        "name": "自动接受下一任务",
+        "desc": {
+          "src": "Automatically accept the next pending quest in the completed quest's journal line after rewards are granted. Local player preference; toggle in the quest journal.",
+          "zh": "发放奖励后，自动接受已完成任务日志线中的下一个待接任务。属玩家本地偏好，可在任务日志中切换。"
+        }
+      },
+      "Quests::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Read quest JSON files from GearAndStorage/Quests. One accepted quest, cumulative gather objectives and automatic rewards.",
+          "zh": "从GearAndStorage/Quests读取任务JSON文件。同时只能接一个任务，采集目标累计计算，奖励自动发放。"
+        }
+      },
+      "Controls::QuestJournal": {
+        "name": "任务日志",
+        "desc": {
+          "src": "Open the quest journal.",
+          "zh": "打开任务日志。"
+        }
+      },
+      "QuestsUI::Offset": {
+        "name": "偏移",
+        "desc": {
+          "src": "Quest tracker offset from its position to the left of the minimap: X right, Y down, in screen pixels.",
+          "zh": "任务追踪器相对小地图左侧默认位置的偏差：X向右，Y向下，单位为屏幕像素。"
+        }
+      },
+      "QuestsUI::Width": {
+        "name": "宽度"
+      },
+      "QuickStack::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Stack matching items into accessible nearby chests. A single key press waits for ownership and the matching inventory revision.",
+          "zh": "把可堆叠的匹配物品放入附近可访问的箱子。按一次键会等待箱子归属与库存版本同步。"
+        }
+      },
+      "QuickStack::Range": {
+        "name": "范围"
+      },
+      "QuickStack::ProtectHotbar": {
+        "name": "保护快捷栏",
+        "desc": {
+          "src": "Keep the first inventory row. Equipment and quick slots are always protected.",
+          "zh": "保留背包第一行。装备和快捷栏始终受保护。"
+        }
+      },
+      "Controls::QuickStack": {
+        "name": "快速堆叠",
+        "desc": {
+          "src": "Quick stack nearby chests.",
+          "zh": "快速收纳附近箱子"
+        }
+      },
+      "Stacks::IncreasePercent": {
+        "name": "增加百分比"
+      },
+      "Trash::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show the inventory trash button. Removing dragged items always requires confirmation. Equipment, quick slots and game quest items are protected. No recycling rewards.",
+          "zh": "显示背包回收按钮。删除拖入的物品始终需要确认。装备、快捷栏与游戏任务物品受保护。不返还任何回收奖励。"
+        }
+      },
+      "Weight::ReductionPercent": {
+        "name": "降低百分比"
+      },
+      "Weight::BaseCarryCapacity": {
+        "name": "基础负重"
+      },
+      "Workstations::SharedBuildArea": {
+        "name": "共享建造区域",
+        "desc": {
+          "src": "Share building station requirements through connected workbenches. A new workbench centre must be inside another workbench radius. Crafting, repair and upgrade levels remain local.",
+          "zh": "通过相连的工作台共享建造站需求。新工作台中心必须位于另一个工作台半径内。制作、修理和升级等级仍为本地。"
+        }
+      },
+      "Workstations::BaseBuildRange": {
+        "name": "基础建造范围"
+      },
+      "Workstations::ConnectedBuildRange": {
+        "name": "连接建造范围"
+      },
+      "QuickSlots::Hotkey4": {
+        "name": "快捷键4",
+        "desc": {
+          "src": "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).",
+          "zh": "每按一次键使用该快捷栏，移动或冲刺时同样有效。字母按当前键盘布局显示；需按住指定修饰键（LeftAlt指左侧Alt）。"
+        }
+      },
+      "Portals.Items::Mistlands": {
+        "name": "迷雾之地",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "Portals.Trophies::Meadows": {
+        "name": "青青草原",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Storage.WoodChest::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Requested rows. Occupied cells are preserved when shrinking.",
+          "zh": "请求的行数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Portals.Trophies::Plains": {
+        "name": "北境平原",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Production::SapCollector": {
+        "name": "树汁提取器",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "QuickSlots::Hotkey3": {
+        "name": "快捷键3",
+        "desc": {
+          "src": "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).",
+          "zh": "每按一次键使用该快捷栏，移动或冲刺时同样有效。字母按当前键盘布局显示；需按住指定修饰键（LeftAlt指左侧Alt）。"
+        }
+      },
+      "Storage.Cart::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Requested columns. Occupied cells are preserved when shrinking.",
+          "zh": "请求的列数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Storage.ReinforcedChest::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Requested columns. Occupied cells are preserved when shrinking.",
+          "zh": "请求的列数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Production::BlastFurnace": {
+        "name": "高炉",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Production::Windmill": {
+        "name": "风车",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Portals.Items::AshLands": {
+        "name": "灰烬之地",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "Storage.Longship::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Requested columns. Occupied cells are preserved when shrinking.",
+          "zh": "请求的列数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Storage.WoodChest::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Requested columns. Occupied cells are preserved when shrinking.",
+          "zh": "请求的列数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Portals.Items::Mountain": {
+        "name": "凛冽雪山",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "Portals.Items::DeepNorth": {
+        "name": "北方深境",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "Storage.BlackMetalChest::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Requested columns. Occupied cells are preserved when shrinking.",
+          "zh": "请求的列数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Storage.PersonalChest::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Requested rows. Occupied cells are preserved when shrinking.",
+          "zh": "请求的行数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Production::SpinningWheel": {
+        "name": "纺车",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Storage.Karve::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Requested rows. Occupied cells are preserved when shrinking.",
+          "zh": "请求的行数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Production::CookingStation": {
+        "name": "烹饪台",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Storage.ReinforcedChest::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Requested rows. Occupied cells are preserved when shrinking.",
+          "zh": "请求的行数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Portals.Items::Swamp": {
+        "name": "泥泞沼泽",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "Portals.Trophies::Mistlands": {
+        "name": "迷雾之地",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Storage.Longship::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Requested rows. Occupied cells are preserved when shrinking.",
+          "zh": "请求的行数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Production::Smelter": {
+        "name": "冶炼炉",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Portals.Trophies::AshLands": {
+        "name": "灰烬之地",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Portals.Trophies::BlackForest": {
+        "name": "黑暗林山",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Portals.Trophies::Ocean": {
+        "name": "无尽之海",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Storage.BlackMetalChest::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Requested rows. Occupied cells are preserved when shrinking.",
+          "zh": "请求的行数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Production::EitrRefinery": {
+        "name": "埃达之能提炼器",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Production::IronCookingStation": {
+        "name": "铁制烹饪台",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Portals.Trophies::DeepNorth": {
+        "name": "北方深境",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Production::Fermenter": {
+        "name": "发酵桶",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Portals.Trophies::Swamp": {
+        "name": "泥泞沼泽",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "Storage.PersonalChest::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Requested columns. Occupied cells are preserved when shrinking.",
+          "zh": "请求的列数。缩小时已占用的格子会保留。"
+        }
+      },
+      "QuickSlots::Hotkey2": {
+        "name": "快捷键2",
+        "desc": {
+          "src": "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).",
+          "zh": "每按一次键使用该快捷栏，移动或冲刺时同样有效。字母按当前键盘布局显示；需按住指定修饰键（LeftAlt指左侧Alt）。"
+        }
+      },
+      "Production::CharcoalKiln": {
+        "name": "木炭窑",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Portals.Items::Meadows": {
+        "name": "青青草原",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "Storage.Cart::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Requested rows. Occupied cells are preserved when shrinking.",
+          "zh": "请求的行数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Production::Oven": {
+        "name": "烤炉",
+        "desc": {
+          "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+          "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+        }
+      },
+      "Portals.Items::Plains": {
+        "name": "北境平原",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "QuickSlots::Hotkey1": {
+        "name": "快捷键1",
+        "desc": {
+          "src": "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).",
+          "zh": "每按一次键使用该快捷栏，移动或冲刺时同样有效。字母按当前键盘布局显示；需按住指定修饰键（LeftAlt指左侧Alt）。"
+        }
+      },
+      "Portals.Items::Ocean": {
+        "name": "无尽之海",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "QuickSlots::Hotkey6": {
+        "name": "快捷键6",
+        "desc": {
+          "src": "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).",
+          "zh": "每按一次键使用该快捷栏，移动或冲刺时同样有效。字母按当前键盘布局显示；需按住指定修饰键（LeftAlt指左侧Alt）。"
+        }
+      },
+      "Portals.Items::BlackForest": {
+        "name": "黑暗林山",
+        "desc": {
+          "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+          "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+        }
+      },
+      "Portals.Trophies::Mountain": {
+        "name": "凛冽雪山",
+        "desc": {
+          "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+          "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+        }
+      },
+      "QuickSlots::Hotkey5": {
+        "name": "快捷键5",
+        "desc": {
+          "src": "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).",
+          "zh": "每按一次键使用该快捷栏，移动或冲刺时同样有效。字母按当前键盘布局显示；需按住指定修饰键（LeftAlt指左侧Alt）。"
+        }
+      },
+      "Storage.Karve::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Requested columns. Occupied cells are preserved when shrinking.",
+          "zh": "请求的列数。缩小时已占用的格子会保留。"
+        }
+      },
+      "Portals::AllowMistlands": {
+        "name": "允许迷雾之地物品",
+        "desc": {
+          "src": "Additionally allow restricted items of Mistlands even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用迷雾之地的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowAshLands": {
+        "name": "允许灰烬之地物品",
+        "desc": {
+          "src": "Additionally allow restricted items of AshLands even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用灰烬之地的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowSwamp": {
+        "name": "允许泥泞沼泽物品",
+        "desc": {
+          "src": "Additionally allow restricted items of Swamp even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用泥泞沼泽的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowBlackForest": {
+        "name": "允许黑暗林山物品",
+        "desc": {
+          "src": "Additionally allow restricted items of BlackForest even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用黑暗林山的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowMeadows": {
+        "name": "允许青青草原物品",
+        "desc": {
+          "src": "Additionally allow restricted items of Meadows even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用青青草原的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowOcean": {
+        "name": "允许无尽之海物品",
+        "desc": {
+          "src": "Additionally allow restricted items of Ocean even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用无尽之海的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowMountain": {
+        "name": "允许凛冽雪山物品",
+        "desc": {
+          "src": "Additionally allow restricted items of Mountain even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用凛冽雪山的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowPlains": {
+        "name": "允许北境平原物品",
+        "desc": {
+          "src": "Additionally allow restricted items of Plains even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用北境平原的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      },
+      "Portals::AllowDeepNorth": {
+        "name": "允许北方深境物品",
+        "desc": {
+          "src": "Additionally allow restricted items of DeepNorth even before the trophy unlock. False does not revoke an altar unlock.",
+          "zh": "即使尚未通过奖杯解锁，也额外允许使用北方深境的受限物品。设为False不会撤销已在祭坛获得的解锁。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Přetáhni sem nepotřebný předmět. Odstranění nejdříve potvrdíš.": {
+      "src": "Přetáhni sem nepotřebný předmět. Odstranění nejdříve potvrdíš.",
+      "zh": "把不需要的物品拖到这里。删除前会先请你确认。",
+      "homes": [
+        "method:TrashUi.UpdateTooltip"
+      ]
+    },
+    "Example quest": {
+      "src": "Example quest",
+      "zh": "示例任务"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家"
+    },
+    "Equipment": {
+      "src": "Equipment",
+      "zh": "装备"
+    },
+    "Protection": {
+      "src": "Protection",
+      "zh": "防护"
+    },
+    "Storage": {
+      "src": "Storage",
+      "zh": "存储"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量"
+    },
+    "Stacks": {
+      "src": "Stacks",
+      "zh": "堆叠"
+    },
+    "Portals": {
+      "src": "Portals",
+      "zh": "传送门"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作"
+    },
+    "Furnaces": {
+      "src": "Furnaces",
+      "zh": "熔炉"
+    },
+    "Production": {
+      "src": "Production",
+      "zh": "生产"
+    },
+    "Workstations": {
+      "src": "Workstations",
+      "zh": "工作台"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "按键设置"
+    },
+    "Quests": {
+      "src": "Quests",
+      "zh": "任务"
+    },
+    "Trash": {
+      "src": "Trash",
+      "zh": "垃圾桶"
+    },
+    "Journal": {
+      "src": "Journal",
+      "zh": "日志"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用"
+    },
+    "Creatures": {
+      "src": "Creatures",
+      "zh": "生物"
+    },
+    "Hotkey": {
+      "src": "Hotkey",
+      "zh": "快捷键"
+    },
+    "Columns": {
+      "src": "Columns",
+      "zh": "列数"
+    },
+    "Rows": {
+      "src": "Rows",
+      "zh": "行数"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "矿车"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船"
+    },
+    "Longship": {
+      "src": "Longship",
+      "zh": "维京长船"
+    },
+    "Meadows": {
+      "src": "Meadows",
+      "zh": "青青草原"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地"
+    },
+    "Ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海"
+    },
+    "Smelter": {
+      "src": "Smelter",
+      "zh": "冶炼炉"
+    },
+    "Windmill": {
+      "src": "Windmill",
+      "zh": "风车"
+    },
+    "Oven": {
+      "src": "Oven",
+      "zh": "烤炉"
+    },
+    "Fermenter": {
+      "src": "Fermenter",
+      "zh": "发酵桶"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围"
+    },
+    "HEAD": {
+      "src": "HEAD",
+      "zh": "头部"
+    },
+    "CHEST": {
+      "src": "CHEST",
+      "zh": "上装"
+    },
+    "LEGS": {
+      "src": "LEGS",
+      "zh": "腿部"
+    },
+    "CAPE": {
+      "src": "CAPE",
+      "zh": "披风"
+    },
+    "UTILITY 1": {
+      "src": "UTILITY 1",
+      "zh": "工具 1"
+    },
+    "UTILITY 2": {
+      "src": "UTILITY 2",
+      "zh": "工具 2"
+    },
+    "TRINKET": {
+      "src": "TRINKET",
+      "zh": "护符"
+    },
+    "stack.skipped": {
+      "src": "Unavailable chests: {0}.",
+      "zh": " 无法使用的箱子：{0}。"
+    },
+    "Neznámá dovednost:": {
+      "src": "Unknown skill:",
+      "zh": "未知技能："
+    },
+    "questů": {
+      "src": "quests",
+      "zh": " 个任务"
+    },
+    "Normal": {
+      "src": "Normal",
+      "zh": "普通"
+    },
+    "Hard": {
+      "src": "Hard",
+      "zh": "困难"
+    },
+    "HUD position in pixels from the lower left corner.": {
+      "src": "HUD position in pixels from the lower left corner.",
+      "zh": "HUD位置（像素），以屏幕左下角为原点。"
+    },
+    "Center the quick bar above the guardian power (Eikthyr) icon. Disable to use HudPosition.": {
+      "src": "Center the quick bar above the guardian power (Eikthyr) icon. Disable to use HudPosition.",
+      "zh": "把快捷栏居中放在守护力量（赤血灵鹿）图标上方。关闭后改用HudPosition。"
+    },
+    "Offset in screen pixels from the top of the guardian power display: X horizontal, Y gap above it.": {
+      "src": "Offset in screen pixels from the top of the guardian power display: X horizontal, Y gap above it.",
+      "zh": "相对守护力量图标上沿的屏幕像素偏差：X为水平方向，Y为上间距。"
+    },
+    "Slot panel offset from the upper right corner of the player inventory.": {
+      "src": "Slot panel offset from the upper right corner of the player inventory.",
+      "zh": "快捷栏面板相对玩家背包右上角的偏差。"
+    },
+    "Keep equipment and quick slot items out of bulk container stacking.": {
+      "src": "Keep equipment and quick slot items out of bulk container stacking.",
+      "zh": "让装备和快捷栏物品不参与容器批量堆叠。"
+    },
+    "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).": {
+      "src": "Use this quick slot once per key press, also while moving or sprinting. Letters follow the current keyboard layout; hold the specified modifiers (LeftAlt is the left Alt).",
+      "zh": "每按一次键使用该快捷栏，移动或冲刺时同样有效。字母按当前键盘布局显示；需按住指定修饰键（LeftAlt指左侧Alt）。"
+    },
+    "Automatically supply coal and raw ore from accessible closed chests within a fixed 10 metres of the furnace. Only coal-fuelled furnaces and accepted raw ores; no wood, food or refined bars. Output collection has its own Production setting.": {
+      "src": "Automatically supply coal and raw ore from accessible closed chests within a fixed 10 metres of the furnace. Only coal-fuelled furnaces and accepted raw ores; no wood, food or refined bars. Output collection has its own Production setting.",
+      "zh": "自动从熔炉周围固定10米内可访问的关闭箱子中补充木炭和原矿。只对烧煤的熔炉和受支持的原矿生效；不含木材、食物或精炼锭。产出收取另有独立的产出设置。"
+    },
+    "Use materials from nearby accessible closed chests for crafting, upgrades and building. One toggle and range for all three. Furnace feeding is separate.": {
+      "src": "Use materials from nearby accessible closed chests for crafting, upgrades and building. One toggle and range for all three. Furnace feeding is separate.",
+      "zh": "制作、升级和建造都从附近可访问的关闭箱子中取材料。三者共用一个开关和范围。熔炉添料单独设置。"
+    },
+    "Permanently unlock the biome for this world when its boss trophy is mounted at the sacrificial stones. Boss kills and decorative item stands do not count.": {
+      "src": "Permanently unlock the biome for this world when its boss trophy is mounted at the sacrificial stones. Boss kills and decorative item stands do not count.",
+      "zh": "当首领奖杯被放上献祭石时，永久为本世界解锁该群系。击杀首领和摆放装饰性物品台都不算。"
+    },
+    "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.": {
+      "src": "Comma-separated item prefab names assigned to this biome. Unknown items remain blocked; extend for modded items.",
+      "zh": "归属该群系的物品prefab名，逗号分隔。未识别的物品仍会被封锁；MOD物品需自行补充。"
+    },
+    "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.": {
+      "src": "Boss trophy prefab mounted on a guardian-power altar. Empty means no automatic trophy unlock for this biome.",
+      "zh": "摆在守护力量祭坛上的首领奖杯prefab。留空表示该群系不靠奖杯自动解锁。"
+    },
+    "Automatically store finished output from this station in accessible closed chests. Server controlled.": {
+      "src": "Automatically store finished output from this station in accessible closed chests. Server controlled.",
+      "zh": "自动把该工作站产出的成品存入可访问的关闭箱子。由服务器控制。"
+    },
+    "Automatically accept the next pending quest in the completed quest's journal line after rewards are granted. Local player preference; toggle in the quest journal.": {
+      "src": "Automatically accept the next pending quest in the completed quest's journal line after rewards are granted. Local player preference; toggle in the quest journal.",
+      "zh": "奖励发放后，自动接取已完成任务在任务日志中列出的下一个待办任务。属于本地玩家偏好，可在任务日志里切换。"
+    },
+    "Open the quest journal.": {
+      "src": "Open the quest journal.",
+      "zh": "打开任务日志。"
+    },
+    "Quest tracker offset from its position to the left of the minimap: X right, Y down, in screen pixels.": {
+      "src": "Quest tracker offset from its position to the left of the minimap: X right, Y down, in screen pixels.",
+      "zh": "任务追踪器相对小地图左侧默认位置的偏差：X向右，Y向下，单位为屏幕像素。"
+    },
+    "Read quest JSON files from GearAndStorage/Quests. One accepted quest, cumulative gather objectives and automatic rewards.": {
+      "src": "Read quest JSON files from GearAndStorage/Quests. One accepted quest, cumulative gather objectives and automatic rewards.",
+      "zh": "从GearAndStorage/Quests读取任务JSON文件。同时只能接一个任务，采集目标累计计算，奖励自动发放。"
+    },
+    "Stack matching items into accessible nearby chests. A single key press waits for ownership and the matching inventory revision.": {
+      "src": "Stack matching items into accessible nearby chests. A single key press waits for ownership and the matching inventory revision.",
+      "zh": "把可堆叠的匹配物品放入附近可访问的箱子。按一次键会等待箱子归属与库存版本同步。"
+    },
+    "Keep the first inventory row. Equipment and quick slots are always protected.": {
+      "src": "Keep the first inventory row. Equipment and quick slots are always protected.",
+      "zh": "保留背包第一行。装备和快捷栏始终受保护。"
+    },
+    "Quick stack nearby chests.": {
+      "src": "Quick stack nearby chests.",
+      "zh": "快速收纳附近箱子"
+    },
+    "Extra stack capacity: 0 disables; 50 = 1.5x, 100 = 2x, 500 = 6x. Stackable items only. Fractions round up. Existing larger stacks are preserved when lowering the limit.": {
+      "src": "Extra stack capacity: 0 disables; 50 = 1.5x, 100 = 2x, 500 = 6x. Stackable items only. Fractions round up. Existing larger stacks are preserved when lowering the limit.",
+      "zh": "额外堆叠上限：0为关闭；50 = 1.5x，100 = 2x，500 = 6x。仅对可堆叠物品生效。零头向上取整。下调上限时，已存在的较大堆叠予以保留。"
+    },
+    "Show the inventory trash button. Removing dragged items always requires confirmation. Equipment, quick slots and game quest items are protected. No recycling rewards.": {
+      "src": "Show the inventory trash button. Removing dragged items always requires confirmation. Equipment, quick slots and game quest items are protected. No recycling rewards.",
+      "zh": "显示背包回收按钮。删除拖入的物品始终需要确认。装备、快捷栏与游戏任务物品受保护。不返还任何回收奖励。"
+    },
+    "Base carry capacity in steps of 50 (vanilla 300). Equipment bonuses and the world carry modifier remain separate.": {
+      "src": "Base carry capacity in steps of 50 (vanilla 300). Equipment bonuses and the world carry modifier remain separate.",
+      "zh": "基础负重上限，每档 50（原版300）。装备加成与世界负重修正另行计算。"
+    },
+    "Share building station requirements through connected workbenches. A new workbench centre must be inside another workbench radius. Crafting, repair and upgrade levels remain local.": {
+      "src": "Share building station requirements through connected workbenches. A new workbench centre must be inside another workbench radius. Crafting, repair and upgrade levels remain local.",
+      "zh": "通过相连的工作台共享建造站需求。新工作台中心必须位于另一个工作台半径内。制作、修理和升级等级仍为本地。"
+    },
+    "COIN POUCH": {
+      "src": "COIN POUCH",
+      "zh": "钱袋"
+    },
+    "Meadows pouch": {
+      "src": "Meadows pouch",
+      "zh": "青青草原钱袋"
+    },
+    "Black Forest pouch": {
+      "src": "Black Forest pouch",
+      "zh": "黑暗林山钱袋"
+    },
+    "Swamp pouch": {
+      "src": "Swamp pouch",
+      "zh": "泥泞沼泽钱袋"
+    },
+    "Mountain pouch": {
+      "src": "Mountain pouch",
+      "zh": "凛冽雪山钱袋"
+    },
+    "Plains pouch": {
+      "src": "Plains pouch",
+      "zh": "北境平原钱袋"
+    },
+    "Mistlands pouch": {
+      "src": "Mistlands pouch",
+      "zh": "迷雾之地钱袋"
+    },
+    "Ashlands pouch": {
+      "src": "Ashlands pouch",
+      "zh": "灰烬之地钱袋"
+    },
+    "Deep North pouch": {
+      "src": "Deep North pouch",
+      "zh": "北方深境钱袋"
+    },
+    "Coin storage. Equip in the pouch slot. Coins inside add no weight.": {
+      "src": "Coin storage. Equip in the pouch slot. Coins inside add no weight.",
+      "zh": "存放硬币。装备在钱袋栏位。袋内硬币不占负重。"
+    },
+    "Empty the coin pouch before deleting it.": {
+      "src": "Empty the coin pouch before deleting it.",
+      "zh": "删除钱袋前请先清空。"
+    },
+    "coins": {
+      "src": "coins",
+      "zh": "金币"
+    },
+    "Passive (Epic Loot)": {
+      "src": "Passive (Epic Loot)",
+      "zh": "被动（Epic Loot）"
+    },
+    "Withdraw amount": {
+      "src": "Withdraw amount",
+      "zh": "取出数量"
+    },
+    "Move pouch": {
+      "src": "Move pouch",
+      "zh": "移动钱袋"
+    },
+    "Next tier": {
+      "src": "Next tier",
+      "zh": "下一级"
+    },
+    "Upgrade at workbench": {
+      "src": "Upgrade at workbench",
+      "zh": "在工作台升级"
+    },
+    "Pouch upgraded. Coins preserved.": {
+      "src": "Pouch upgraded. Coins preserved.",
+      "zh": "钱袋已升级。硬币已保留。"
+    },
+    "Missing materials or workbench requirements.": {
+      "src": "Missing materials or workbench requirements.",
+      "zh": "材料不足或不满足工作台要求。"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "Automatically store ordinary picked-up coins and quest coin rewards in the equipped pouch. Overflow stays in normal inventory.": {
+      "src": "Automatically store ordinary picked-up coins and quest coin rewards in the equipped pouch. Overflow stays in normal inventory.",
+      "zh": "自动把捡到的普通硬币和任务硬币奖励存进已装备的钱袋。超出部分仍留在普通背包。"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语"
+    },
+    "even before the trophy unlock. False does not revoke an altar unlock.": {
+      "src": "even before the trophy unlock. False does not revoke an altar unlock.",
+      "zh": "即使尚未通过奖杯解锁也生效。设为False不会撤销已在祭坛获得的解锁。"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "Carapace": {
+      "src": "Carapace",
+      "zh": "甲壳"
+    },
+    "Softtissue": {
+      "src": "Softtissue",
+      "zh": "软组织"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "物品栏"
+    },
+    "Gold": {
+      "src": "Gold",
+      "zh": "黄金"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "Confirm": {
+      "src": "Confirm",
+      "zh": "确认"
+    },
+    "Progress": {
+      "src": "Progress",
+      "zh": "进度"
+    },
+    "{\n  \"Quests\": [\n    {\n      \"ID\": \"gearandstorage_first_supplies\",\n      \"Title\": \"První zásoby\",\n      \"Goal\": \"Po přijetí questu získej dřevo a kámen na začátek výpravy.\",\n      \"Rarity\": \"Common\",\n      \"PreReqID\": null,\n      \"KillReqs\": [],\n      \"GatherReqs\": [\n        { \"Prefab\": \"Wood\", \"Amount\": 10 },\n        { \"Prefab\": \"Stone\", \"Amount\": 5 }\n      ],\n      \"RewardItems\": [{ \"Prefab\": \"Coins\", \"Amount\": 10 }],\n      \"SkillRewards\": []\n    }\n  ]\n}": {
+      "src": "{\n  \"Quests\": [\n    {\n      \"ID\": \"gearandstorage_first_supplies\",\n      \"Title\": \"První zásoby\",\n      \"Goal\": \"Po přijetí questu získej dřevo a kámen na začátek výpravy.\",\n      \"Rarity\": \"Common\",\n      \"PreReqID\": null,\n      \"KillReqs\": [],\n      \"GatherReqs\": [\n        { \"Prefab\": \"Wood\", \"Amount\": 10 },\n        { \"Prefab\": \"Stone\", \"Amount\": 5 }\n      ],\n      \"RewardItems\": [{ \"Prefab\": \"Coins\", \"Amount\": 10 }],\n      \"SkillRewards\": []\n    }\n  ]\n}",
+      "zh": "{\n  \"Quests\": [\n    {\n      \"ID\": \"gearandstorage_first_supplies\",\n      \"Title\": \"首批物资\",\n      \"Goal\": \"接取任务后，取得木材与石头，为启程远行做好准备。\",\n      \"Rarity\": \"Common\",\n      \"PreReqID\": null,\n      \"KillReqs\": [],\n      \"GatherReqs\": [\n        { \"Prefab\": \"Wood\", \"Amount\": 10 },\n        { \"Prefab\": \"Stone\", \"Amount\": 5 }\n      ],\n      \"RewardItems\": [{ \"Prefab\": \"Coins\", \"Amount\": 10 }],\n      \"SkillRewards\": []\n    }\n  ]\n}"
+    },
+    "Common": {
+      "src": "Common",
+      "zh": "普通"
+    },
+    "Duplicate quest ID ignored:": {
+      "src": "Duplicate quest ID ignored:",
+      "zh": "已忽略重复的任务 ID："
+    },
+    "Quest kill extension:": {
+      "src": "Quest kill extension:",
+      "zh": "任务击杀扩展："
+    },
+    "hand_0000": {
+      "src": " Unavailable chests: {0}.",
+      "zh": " 无法使用的箱子：{0}。"
+    },
+    "hand_0001": {
+      "src": " quests",
+      "zh": " 个任务"
+    },
+    "hand_0002": {
+      "src": "ACTIVE QUEST",
+      "zh": "当前任务"
+    },
+    "hand_0003": {
+      "src": "Abandon quest",
+      "zh": "放弃任务"
+    },
+    "hand_0004": {
+      "src": "Abandon unavailable quest",
+      "zh": "放弃失效的任务"
+    },
+    "hand_0005": {
+      "src": "Above guardian power",
+      "zh": "守护之力上方"
+    },
+    "hand_0006": {
+      "src": "Accept",
+      "zh": "接受"
+    },
+    "hand_0007": {
+      "src": "Accept next quest automatically",
+      "zh": "自动接受下一个任务"
+    },
+    "hand_0008": {
+      "src": "Accepted: ",
+      "zh": "已接受："
+    },
+    "hand_0009": {
+      "src": "Active quest",
+      "zh": "进行中的任务"
+    },
+    "hand_0010": {
+      "src": "Additionally allow restricted items of {0} even before the trophy unlock. False does not revoke an altar unlock.",
+      "zh": "在战利品解锁之前，也允许 {0} 的受限物品。设为 False 不会撤销祭坛解锁。"
+    },
+    "hand_0011": {
+      "src": "After accepting the quest, gather wood and stone to begin your journey.",
+      "zh": "接受任务后，收集木材和石头，开启你的旅程。"
+    },
+    "hand_0012": {
+      "src": "All quests in this line are completed.",
+      "zh": "此线路的任务已全部完成。"
+    },
+    "hand_0013": {
+      "src": "Allow transport",
+      "zh": "允许传送"
+    },
+    "hand_0014": {
+      "src": "Ashlands",
+      "zh": "灰烬之地"
+    },
+    "hand_0015": {
+      "src": "Automatic coin storage",
+      "zh": "自动存入金币"
+    },
+    "hand_0016": {
+      "src": "Automatically accept the next quest in this line",
+      "zh": "自动接受此线路的下一个任务"
+    },
+    "hand_0017": {
+      "src": "Base build range",
+      "zh": "基础建造范围"
+    },
+    "hand_0018": {
+      "src": "Base carry capacity",
+      "zh": "基础负重"
+    },
+    "hand_0019": {
+      "src": "Black Forest",
+      "zh": "黑暗林山"
+    },
+    "hand_0020": {
+      "src": "Black metal chest",
+      "zh": "黑金属箱"
+    },
+    "hand_0021": {
+      "src": "Blast furnace",
+      "zh": "高炉"
+    },
+    "hand_0022": {
+      "src": "Building radius in metres for standalone stations when SharedBuildArea is enabled.",
+      "zh": "启用共享建造区时，独立设备按此半径（米）计算。"
+    },
+    "hand_0023": {
+      "src": "CANCEL",
+      "zh": "取消"
+    },
+    "hand_0026": {
+      "src": "COMPLETED",
+      "zh": "已完成"
+    },
+    "hand_0028": {
+      "src": "Character changed. Deletion cancelled.",
+      "zh": "角色已变更，删除已取消。"
+    },
+    "hand_0029": {
+      "src": "Charcoal kiln",
+      "zh": "炭窑"
+    },
+    "hand_0030": {
+      "src": "Chest range",
+      "zh": "箱子范围"
+    },
+    "hand_0031": {
+      "src": "Click: withdraw coins. Shift: split stack. Right-click: unequip. Ctrl + right-click: upgrade at workbench.",
+      "zh": "点击：取出金币。Shift：拆分叠。右键：卸下。Ctrl+右键：在工作台升级。"
+    },
+    "hand_0033": {
+      "src": "Close [",
+      "zh": "关闭 ["
+    },
+    "hand_0034": {
+      "src": "Coin pouch",
+      "zh": "钱袋"
+    },
+    "hand_0036": {
+      "src": "Compact quest tracker width in pixels. Height follows its content.",
+      "zh": "紧凑任务追踪器的宽度（像素）。高度随内容变化。"
+    },
+    "hand_0037": {
+      "src": "Complete first: ",
+      "zh": "需先完成："
+    },
+    "hand_0038": {
+      "src": "Completed — free up normal inventory space for the reward.",
+      "zh": "已完成——请腾出普通物品栏空间领取奖励。"
+    },
+    "hand_0039": {
+      "src": "Completed: ",
+      "zh": "已完成："
+    },
+    "hand_0040": {
+      "src": "Connected build range",
+      "zh": "连接后建造范围"
+    },
+    "hand_0042": {
+      "src": "Cooking station",
+      "zh": "烹饪台"
+    },
+    "hand_0043": {
+      "src": "Could not delete the item.",
+      "zh": "无法删除该物品。"
+    },
+    "hand_0044": {
+      "src": "Could not load quest progress. See the log for details.",
+      "zh": "任务进度读取失败，详见日志。"
+    },
+    "hand_0045": {
+      "src": "Craft from chests",
+      "zh": "从箱子制作"
+    },
+    "hand_0047": {
+      "src": "Creature families (JSON)",
+      "zh": "生物家族 (JSON)"
+    },
+    "hand_0049": {
+      "src": "DELETE",
+      "zh": "删除"
+    },
+    "hand_0050": {
+      "src": "DELETE ITEM?",
+      "zh": "删除物品？"
+    },
+    "hand_0051": {
+      "src": "Deep North",
+      "zh": "北方深境"
+    },
+    "hand_0052": {
+      "src": "Deleted: ",
+      "zh": "已删除："
+    },
+    "hand_0053": {
+      "src": "Distance from player in metres.",
+      "zh": "距玩家的距离（米）。"
+    },
+    "hand_0054": {
+      "src": "Drag a stack to normal inventory. Shift: choose amount.",
+      "zh": "把整叠拖到普通物品栏。Shift：选择数量。"
+    },
+    "hand_0055": {
+      "src": "Drag an unwanted item here. You will confirm before deleting it.",
+      "zh": "把不要的物品拖到这里。删除前会再次确认。"
+    },
+    "hand_0056": {
+      "src": "Easy",
+      "zh": "简单"
+    },
+    "hand_0057": {
+      "src": "Easy: basic mobs with 1 star. Normal: 1–2 stars. Hard: 2–3 stars. Very hard: 3–4 stars, mostly elites and one miniboss per zone. Quest rewards never change.",
+      "zh": "简单：1 星普通怪。普通：1–2 星。困难：2–3 星。非常困难：3–4 星，多为精英，每区域一只小首领。任务奖励不受影响。"
+    },
+    "hand_0058": {
+      "src": "Eitr refinery",
+      "zh": "埃达精炼器"
+    },
+    "hand_0059": {
+      "src": "Eitr regeneration",
+      "zh": "埃达之能回复"
+    },
+    "hand_0060": {
+      "src": "Enable personal quest hunting zones. Server controls this setting in multiplayer.",
+      "zh": "启用个人任务狩猎区域。联机时由服务器控制此设置。"
+    },
+    "hand_0063": {
+      "src": "Equipment and quick slots are protected. Move the item to the normal inventory first.",
+      "zh": "装备区与快捷栏位受保护。先把物品移到普通物品栏。"
+    },
+    "hand_0064": {
+      "src": "Equipment panel position",
+      "zh": "装备面板位置"
+    },
+    "hand_0066": {
+      "src": "Fire resistance",
+      "zh": "火焰抗性"
+    },
+    "hand_0067": {
+      "src": "First supplies",
+      "zh": "首批补给"
+    },
+    "hand_0068": {
+      "src": "Frost resistance",
+      "zh": "抗冰霜"
+    },
+    "hand_0070": {
+      "src": "Further adventures",
+      "zh": "更进一步"
+    },
+    "hand_0071": {
+      "src": "Gather: ",
+      "zh": "收集："
+    },
+    "hand_0073": {
+      "src": "Getting started",
+      "zh": "起步"
+    },
+    "hand_0074": {
+      "src": "Guardian power offset",
+      "zh": "守护之力偏差"
+    },
+    "hand_0076": {
+      "src": "HUD position",
+      "zh": "HUD 位置"
+    },
+    "hand_0078": {
+      "src": "Health regeneration",
+      "zh": "生命恢复"
+    },
+    "hand_0080": {
+      "src": "Hunt: {0} ({1})",
+      "zh": "猎杀：{0}（{1}）"
+    },
+    "hand_0081": {
+      "src": "Hunting circle radius in metres. New zones only. Search distance is 500-1000m from quest acceptance.",
+      "zh": "狩猎圈半径（米）。仅对新区域生效。搜索距离为接受任务地点 500–1000 米。"
+    },
+    "hand_0082": {
+      "src": "Hunting leader: {0}",
+      "zh": "头领：{0}"
+    },
+    "hand_0083": {
+      "src": "Hunting zone: {0} — red circle on the map. Spawning starts when you enter.",
+      "zh": "狩猎区域：{0}——地图上的红圈。进入后开始刷新。"
+    },
+    "hand_0084": {
+      "src": "Hunting zones are waiting for the server. The server also needs GaS-QuestSpawner {0}.",
+      "zh": "狩猎区域等待服务器确认。服务器还需安装 GaS-QuestSpawner {0}。"
+    },
+    "hand_0085": {
+      "src": "Install Epic Loot to enable the passive.",
+      "zh": "安装 Epic Loot 后此被动才生效。"
+    },
+    "hand_0086": {
+      "src": "Inventory rows",
+      "zh": "物品栏行数"
+    },
+    "hand_0087": {
+      "src": "Iron cooking station",
+      "zh": "铁烹饪台"
+    },
+    "hand_0088": {
+      "src": "Items have not loaded yet.",
+      "zh": "物品尚未加载完成。"
+    },
+    "hand_0091": {
+      "src": "Kill: ",
+      "zh": "击杀："
+    },
+    "hand_0093": {
+      "src": "LINE ",
+      "zh": "线路 "
+    },
+    "hand_0094": {
+      "src": "Loading progress…",
+      "zh": "正在加载进度……"
+    },
+    "hand_0096": {
+      "src": "Maximum distance from the player in metres.",
+      "zh": "距玩家的最大距离（米）。"
+    },
+    "hand_0097": {
+      "src": "Maximum distance from the producing machine to a chest in metres. Server controlled.",
+      "zh": "生产设备到箱子的最大距离（米）。由服务器控制。"
+    },
+    "hand_0099": {
+      "src": "Minimum normal inventory rows; purchased rows and recovery space are preserved.",
+      "zh": "普通物品栏最少行数；已购买的行与回收空间会保留。"
+    },
+    "hand_0100": {
+      "src": "Missing quest creature: ",
+      "zh": "缺少任务生物："
+    },
+    "hand_0101": {
+      "src": "Missing quest item: ",
+      "zh": "缺少任务物品："
+    },
+    "hand_0102": {
+      "src": "Missing reward item: ",
+      "zh": "缺少奖励物品："
+    },
+    "hand_0104": {
+      "src": "Mountains",
+      "zh": "凛冽雪山"
+    },
+    "hand_0106": {
+      "src": "Movement speed",
+      "zh": "移动速度"
+    },
+    "hand_0107": {
+      "src": "Next line →",
+      "zh": "下一条线路 →"
+    },
+    "hand_0109": {
+      "src": "No accessible chest in range.",
+      "zh": "范围内没有可用箱子。"
+    },
+    "hand_0110": {
+      "src": "No active quest. Journal: ",
+      "zh": "没有进行中的任务。日志："
+    },
+    "hand_0111": {
+      "src": "No completed quests yet.",
+      "zh": "还没有已完成的任务。"
+    },
+    "hand_0112": {
+      "src": "No matching items to store or no free space.",
+      "zh": "没有可存放的物品，或没有空余空间。"
+    },
+    "hand_0113": {
+      "src": "No natural spawn rules are loaded for {0}. You can still complete the quest normally.",
+      "zh": "{0} 没有加载自然生成规则。你仍可正常完成任务。"
+    },
+    "hand_0114": {
+      "src": "No suitable zone for {0} within 500–1000 m of where you accepted the quest. You can complete it normally.",
+      "zh": "接受任务地点 500–1000 米内没有适合 {0} 的区域。你仍可正常完成。"
+    },
+    "hand_0115": {
+      "src": "No unfinished quests match your search.",
+      "zh": "没有符合搜索条件的未完成任务。"
+    },
+    "hand_0117": {
+      "src": "Not enough inventory space.",
+      "zh": "物品栏空间不足。"
+    },
+    "hand_0118": {
+      "src": "Number of quick slots",
+      "zh": "快捷栏位数量"
+    },
+    "hand_0120": {
+      "src": "Off",
+      "zh": "关闭"
+    },
+    "hand_0121": {
+      "src": "On",
+      "zh": "开启"
+    },
+    "hand_0122": {
+      "src": "One active quest was restored; the others can be accepted later.",
+      "zh": "已恢复一个进行中的任务；其余稍后可再接受。"
+    },
+    "hand_0124": {
+      "src": "Page →",
+      "zh": "下一页 →"
+    },
+    "hand_0125": {
+      "src": "Permanently deletes the item. No materials returned.",
+      "zh": "永久删除该物品，不返还任何材料。"
+    },
+    "hand_0126": {
+      "src": "Personal chest",
+      "zh": "私人箱"
+    },
+    "hand_0127": {
+      "src": "Place an item from your own inventory in the trash.",
+      "zh": "只能放你自己物品栏里的物品。"
+    },
+    "hand_0130": {
+      "src": "Poison resistance",
+      "zh": "抗毒"
+    },
+    "hand_0132": {
+      "src": "Portals: items",
+      "zh": "传送门：物品"
+    },
+    "hand_0133": {
+      "src": "Portals: trophies",
+      "zh": "传送门：战利品"
+    },
+    "hand_0134": {
+      "src": "Pouch data cannot be read. Contents preserved.",
+      "zh": "钱袋数据无法读取，内容已保留。"
+    },
+    "hand_0136": {
+      "src": "Protect during bulk stacking",
+      "zh": "批量堆叠时保护"
+    },
+    "hand_0137": {
+      "src": "Protect hotbar",
+      "zh": "保护快捷栏"
+    },
+    "hand_0139": {
+      "src": "QUEST COMPLETED: ",
+      "zh": "任务完成："
+    },
+    "hand_0140": {
+      "src": "QUEST JOURNAL",
+      "zh": "任务日志"
+    },
+    "hand_0141": {
+      "src": "Quest abandoned.",
+      "zh": "已放弃任务。"
+    },
+    "hand_0142": {
+      "src": "Quest interface",
+      "zh": "任务界面"
+    },
+    "hand_0143": {
+      "src": "Quest items cannot be deleted.",
+      "zh": "任务物品不能删除。"
+    },
+    "hand_0144": {
+      "src": "Quest journal",
+      "zh": "任务日志"
+    },
+    "hand_0146": {
+      "src": "Quick slots",
+      "zh": "快捷栏位"
+    },
+    "hand_0147": {
+      "src": "Quick slots. Removed slots return items to normal inventory.",
+      "zh": "快捷栏位。移除的槽位会把物品退回普通物品栏。"
+    },
+    "hand_0148": {
+      "src": "Quick stack",
+      "zh": "快速存放"
+    },
+    "hand_0150": {
+      "src": "Reduce all item weights by this percentage. 100 means zero weight.",
+      "zh": "按此百分比减少所有物品重量。100 表示零重量。"
+    },
+    "hand_0151": {
+      "src": "Reinforced chest",
+      "zh": "加固箱"
+    },
+    "hand_0152": {
+      "src": "Requested columns. Occupied cells are preserved when shrinking.",
+      "zh": "期望的列数。缩小时已占用的格子会保留。"
+    },
+    "hand_0153": {
+      "src": "Requested rows. Occupied cells are preserved when shrinking.",
+      "zh": "期望的行数。缩小时已占用的格子会保留。"
+    },
+    "hand_0154": {
+      "src": "Reward: ",
+      "zh": "奖励："
+    },
+    "hand_0156": {
+      "src": "Sap collector",
+      "zh": "树液收集器"
+    },
+    "hand_0157": {
+      "src": "Search unfinished quests in this line:",
+      "zh": "搜索此线路中未完成的任务："
+    },
+    "hand_0158": {
+      "src": "Shared build area",
+      "zh": "共享建造区"
+    },
+    "hand_0160": {
+      "src": "Spinning wheel",
+      "zh": "纺车"
+    },
+    "hand_0161": {
+      "src": "Stack increase (%)",
+      "zh": "堆叠提升 (%)"
+    },
+    "hand_0163": {
+      "src": "Stamina regeneration",
+      "zh": "耐力恢复"
+    },
+    "hand_0165": {
+      "src": "Store output in chests",
+      "zh": "产出存入箱子"
+    },
+    "hand_0166": {
+      "src": "Stored {0} items in {1} chests.",
+      "zh": "已把 {0} 件物品存入 {1} 个箱子。"
+    },
+    "hand_0167": {
+      "src": "Supply coal and ore",
+      "zh": "供应木炭与矿石"
+    },
+    "hand_0169": {
+      "src": "TRASH",
+      "zh": "垃圾"
+    },
+    "hand_0171": {
+      "src": "Target prefab -> Strong, Large and Boss prefab. Missing family uses stronger target variants. Boss means a named ordinary creature; true game bosses are always rejected. Stars follow difficulty. Restart after editing configuration files.",
+      "zh": "目标 prefab → 强壮、大型与首领 prefab。缺少家族信息时使用更强的变体。首领指有名字的普通生物；游戏真首领一律拒绝。星级随难度。改完配置文件后需重启。"
+    },
+    "hand_0172": {
+      "src": "The active quest is missing from the server files.",
+      "zh": "进行中的任务在服务器文件中已不存在。"
+    },
+    "hand_0173": {
+      "src": "The item has changed. Place it in the trash again.",
+      "zh": "物品已变化，请重新放入垃圾桶。"
+    },
+    "hand_0174": {
+      "src": "The item or quantity is no longer available.",
+      "zh": "物品或数量已不存在。"
+    },
+    "hand_0175": {
+      "src": "The server has no quest*.json files in BepInEx/config/GearAndStorage/Quests.",
+      "zh": "服务器在 BepInEx/config/GearAndStorage/Quests 中没有任何 quest*.json 文件。"
+    },
+    "hand_0176": {
+      "src": "Tracker offset",
+      "zh": "追踪器偏差"
+    },
+    "hand_0177": {
+      "src": "Tracker width",
+      "zh": "追踪器宽度"
+    },
+    "hand_0179": {
+      "src": "Trash is unavailable right now.",
+      "zh": "垃圾桶当前不可用。"
+    },
+    "hand_0180": {
+      "src": "Unknown skill: ",
+      "zh": "未知技能："
+    },
+    "hand_0181": {
+      "src": "Unlock with altar trophy",
+      "zh": "用祭坛战利品解锁"
+    },
+    "hand_0183": {
+      "src": "Very hard",
+      "zh": "非常困难"
+    },
+    "hand_0185": {
+      "src": "Weight reduction (%)",
+      "zh": "减重 (%)"
+    },
+    "hand_0188": {
+      "src": "Wood chest",
+      "zh": "木箱"
+    },
+    "hand_0189": {
+      "src": "Workbench radius after a stonecutter is connected. Cannot effectively be smaller than BaseBuildRange.",
+      "zh": "连接切石机后的工作台半径。实际效果不会小于基础建造范围。"
+    },
+    "hand_0191": {
+      "src": "You can accept one quest at a time. Gathering counts from acceptance; items are not handed in.",
+      "zh": "同时只能接受一个任务。收集从接受时开始计数；物品无需上交。"
+    },
+    "hand_0192": {
+      "src": "Zone difficulty",
+      "zh": "区域难度"
+    },
+    "hand_0193": {
+      "src": "Zone radius",
+      "zh": "区域半径"
+    },
+    "hand_0194": {
+      "src": "Zone {0}: no safe spawn location right now (terrain, base or creature rules).",
+      "zh": "区域 {0}：当前没有安全的刷新点（地形、基地或生物规则所限）。"
+    },
+    "hand_0196": {
+      "src": "none",
+      "zh": "无"
+    },
+    "hand_0197": {
+      "src": "← Page",
+      "zh": "← 上一页"
+    },
+    "hand_0198": {
+      "src": "← Previous line",
+      "zh": "← 上一条线路"
+    },
+    "hand_0199": {
+      "src": "Deleted:",
+      "zh": "已删除："
+    },
+    "hand_0200": {
+      "src": "Missing quest item:",
+      "zh": "缺少任务物品："
+    },
+    "hand_0201": {
+      "src": "Missing quest creature:",
+      "zh": "缺少任务生物："
+    },
+    "hand_0202": {
+      "src": "Accepted:",
+      "zh": "已接受："
+    },
+    "hand_0203": {
+      "src": "Missing reward item:",
+      "zh": "缺少奖励物品："
+    },
+    "hand_0204": {
+      "src": "Completed:",
+      "zh": "已完成："
+    },
+    "hand_0205": {
+      "src": "Reward:",
+      "zh": "奖励："
+    },
+    "hand_0206": {
+      "src": "QUEST COMPLETED:",
+      "zh": "任务完成："
+    },
+    "hand_0207": {
+      "src": "Kill:",
+      "zh": "击杀："
+    },
+    "hand_0208": {
+      "src": "Gather:",
+      "zh": "收集："
+    },
+    "hand_0209": {
+      "src": "No active quest. Journal:",
+      "zh": "没有进行中的任务。日志："
+    },
+    "hand_0210": {
+      "src": "LINE",
+      "zh": "线路"
+    },
+    "hand_0211": {
+      "src": "Complete first:",
+      "zh": "需先完成："
+    },
+    "Click": {
+      "src": "withdraw coins. Shift: split stack. Right-click: unequip. Ctrl + right-click: upgrade at workbench.\tClick: withdraw coins. Shift: split stack. Right-click: unequip. Ctrl + right-click: upgrade at workbench.\tKliknutí: vybrat mince. Shift: rozdělit stack. Pravé tlačítko: sundat. Ctrl + pravé tlačítko: vylepšit u pracovního stolu.\tKlicken: Münzen entnehmen. Umschalt: Stapel teilen. Rechtsklick: ablegen. Strg + Rechtsklick: an der Werkbank verbessern.",
+      "zh": "点击：取出硬币。Shift：拆分堆叠。右键：卸下。Ctrl + 右键：在工作台升级。"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{{ Quest = {0}, Key = {1}, Title = {2} }}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`3.ToString"
+      ]
+    },
+    {
+      "template": "No active quest. Journal: {0}",
+      "replacement": "没有进行中的任务。日志：{0}"
+    }
+  ],
+  "tokens": {}
+}

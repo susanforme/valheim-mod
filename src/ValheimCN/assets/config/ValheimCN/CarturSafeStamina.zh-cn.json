@@ -1,0 +1,171 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.jekkle.valheim.cartursafestamina",
+    "targetName": "CarturSafeStamina",
+    "targetVersion": "1.0.13",
+    "displayName": "Cartur Safe Stamina - 安全耐力",
+    "md5": "b8e6249a1fad426e53eedd6b140f9356",
+    "size": 12288
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用"
+    },
+    "config": {
+      "General::SafeRadius": {
+        "name": "安全半径",
+        "desc": {
+          "src": "No stamina cost for sprint/jump/build/swim/attacks/sneak when no enemy is within this many meters.",
+          "zh": "当这个距离（米）内没有敌人时，疾跑／跳跃／建造／游泳／攻击／潜行都不消耗耐力。"
+        }
+      },
+      "General::AffectSprint": {
+        "name": "影响冲刺",
+        "desc": {
+          "src": "Free sprint stamina when safe.",
+          "zh": "安全时疾跑不消耗耐力。"
+        }
+      },
+      "General::AffectJump": {
+        "name": "影响跳跃",
+        "desc": {
+          "src": "Free jump stamina when safe.",
+          "zh": "安全时跳跃不消耗耐力。"
+        }
+      },
+      "General::AffectBuild": {
+        "name": "影响建造",
+        "desc": {
+          "src": "Free build/repair/remove stamina when safe. Covers every build tool, so planting with the cultivator and levelling with the hoe are free too.",
+          "zh": "安全时建造/修理/拆除不消耗耐力。覆盖所有建造工具，因此用耕耘锄种植、用锄头平整地面也同样免费。"
+        }
+      },
+      "General::AffectSwim": {
+        "name": "影响游泳",
+        "desc": {
+          "src": "Free swim stamina when safe. Note this also removes the drowning risk while safe, since drowning only starts once stamina is empty.",
+          "zh": "安全时游泳不消耗耐力。注意：耐力见底才会开始溺水，所以安全时也不会溺水。"
+        }
+      },
+      "General::AffectAttacks": {
+        "name": "影响攻击",
+        "desc": {
+          "src": "Free attack stamina when safe - chopping wood, mining, and weapon swings all pay through the same cost.",
+          "zh": "安全时攻击不消耗耐力—— 砍树、采矿、挥动武器走的都是同一份耐力开销。"
+        }
+      },
+      "General::AffectSneak": {
+        "name": "影响潜行",
+        "desc": {
+          "src": "Free sneak/crouch stamina when safe.",
+          "zh": "安全时潜行／蹲下不消耗耐力。"
+        }
+      },
+      "General::AffectEncumbered": {
+        "name": "影响超重状态",
+        "desc": {
+          "src": "Over the weight limit and safe: walking costs no stamina and stamina refills. Off by default, so being over-loaded costs you as in vanilla.",
+          "zh": "超重且安全时：行走不消耗耐力且耐力自动回复。默认关闭，超重时与原版一样消耗耐力。"
+        }
+      },
+      "General::IgnoredCreatures": {
+        "name": "忽略的生物",
+        "desc": {
+          "src": "Comma-separated creatures that never count as an enemy nearby, by prefab name or by the name shown in game (e.g. T.W.I.G). For modded creatures that are hostile by faction but never fight.",
+          "zh": "用逗号分隔的生物列表，这些生物靠近时永远不算敌人，可写 prefab 名或游戏内显示名（例如 T.W.I.G）。用于那些阵营上敌对但从不出手的 MOD 生物。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Cartur's Safe Stamina": {
+      "src": "Cartur's Safe Stamina",
+      "zh": "Cartur 的安全耐力",
+      "homes": [
+        "method:CarturSafeStamina.Plugin"
+      ],
+      "seg": "names"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "No stamina cost for sprint/jump/build/swim/attacks/sneak when no enemy is within this many meters.": {
+      "src": "No stamina cost for sprint/jump/build/swim/attacks/sneak when no enemy is within this many meters.",
+      "zh": "当这个距离（米）内没有敌人时，疾跑／跳跃／建造／游泳／攻击／潜行都不消耗耐力。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Free sprint stamina when safe.": {
+      "src": "Free sprint stamina when safe.",
+      "zh": "安全时疾跑不消耗耐力。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Free jump stamina when safe.": {
+      "src": "Free jump stamina when safe.",
+      "zh": "安全时跳跃不消耗耐力。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Free build/repair/remove stamina when safe. Covers every build tool, so planting with the cultivator and levelling with the hoe are free too.": {
+      "src": "Free build/repair/remove stamina when safe. Covers every build tool, so planting with the cultivator and levelling with the hoe are free too.",
+      "zh": "安全时建造/修理/拆除不消耗耐力。覆盖所有建造工具，因此用耕耘锄种植、用锄头平整地面也同样免费。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Free swim stamina when safe. Note this also removes the drowning risk while safe, since drowning only starts once stamina is empty.": {
+      "src": "Free swim stamina when safe. Note this also removes the drowning risk while safe, since drowning only starts once stamina is empty.",
+      "zh": "安全时游泳不消耗耐力。注意：耐力见底才会开始溺水，所以安全时也不会溺水。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Free attack stamina when safe - chopping wood, mining, and weapon swings all pay through the same cost.": {
+      "src": "Free attack stamina when safe - chopping wood, mining, and weapon swings all pay through the same cost.",
+      "zh": "安全时攻击不消耗耐力—— 砍树、采矿、挥动武器走的都是同一份耐力开销。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Free sneak/crouch stamina when safe.": {
+      "src": "Free sneak/crouch stamina when safe.",
+      "zh": "安全时潜行／蹲下不消耗耐力。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Over the weight limit and safe: walking costs no stamina and stamina refills. Off by default, so being over-loaded costs you as in vanilla.": {
+      "src": "Over the weight limit and safe: walking costs no stamina and stamina refills. Off by default, so being over-loaded costs you as in vanilla.",
+      "zh": "超重但处于安全状态时：行走不消耗耐力且耐力会回复。默认关闭，超重时仍按原版规则消耗。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated creatures that never count as an enemy nearby, by prefab name or by the name shown in game (e.g. T.W.I.G). For modded creatures that are hostile by faction but never fight.": {
+      "src": "Comma-separated creatures that never count as an enemy nearby, by prefab name or by the name shown in game (e.g. T.W.I.G). For modded creatures that are hostile by faction but never fight.",
+      "zh": "用逗号分隔的生物列表，这些生物靠近时永远不算敌人，可写 prefab 名或游戏内显示名（例如 T.W.I.G）。用于那些阵营上敌对但从不出手的 MOD 生物。",
+      "homes": [
+        "method:CarturSafeStamina.Plugin.Awake"
+      ],
+      "seg": "tips"
+    }
+  }
+}

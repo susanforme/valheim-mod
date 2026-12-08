@@ -1,0 +1,3978 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "kajetan.valheim.enemyhudrework",
+    "targetName": "EnemyHudRework",
+    "targetVersion": "0.9.2",
+    "displayName": "EnemyHUD - 敌人信息条重制",
+    "md5": "1789cd35bb88163a66fdda1dd07e54b2",
+    "size": 283648
+  },
+  "objects": {
+    "config_section": {
+      "01 - General": "01 - 通用",
+      "02 - Nameplates": "02 - 名牌",
+      "03 - Boss Bar": "03 - 首领血条",
+      "04 - Custom Bars": "04 - 自定义条",
+      "05 - Visibility": "05 - 可见性",
+      "06 - Damage Icons": "06 - 伤害图标",
+      "07 - Hit Predictions": "07 - 命中预测",
+      "08 - Icon Shapes and Colors": "08 - 图标形状与颜色",
+      "09 - Fine Tuning": "09 - 微调",
+      "10 - Multiplayer": "10 - 联机",
+      "11 - Debug": "11 - 调试",
+      "General": "通用",
+      "Enemy Health Bar": "敌人血条",
+      "Boss Health Bar": "Boss 血条",
+      "Player Health Bar": "玩家血条",
+      "DPS Meter": "DPS 统计",
+      "Text": "文本",
+      "Stagger Bar": "踉跄条",
+      "Bars": "血条",
+      "Multiplayer": "多人游戏",
+      "Colors": "颜色",
+      "Debug": "调试",
+      "Troubleshooting / Debug": "故障排查 / 调试"
+    },
+    "config": {
+      "01 - General::Preset": {
+        "name": "预设",
+        "desc": {
+          "src": "Author's Choice applies my preferred settings, Vanilla a vanilla-style starting point. Picking either one overwrites the settings below.",
+          "zh": "作者之选套用我推荐的设置，原版风格则给出一个原版手感的起点。选任一项都会覆盖下面的设置。"
+        },
+        "value:Author's Choice": "作者的选择",
+        "value:Vanilla": "原版",
+        "value": {
+          "src": "Author's Choice",
+          "zh": ""
+        }
+      },
+      "02 - Nameplates::Transparent background": {
+        "name": "透明背景",
+        "desc": {
+          "src": "Make the gray background behind every bar the mod touches (health, stagger, bubble) see-through, like your own HUD bars.",
+          "zh": "把本 MOD 涉及的每根条（生命、踉跄、护盾）背后的灰底改为透明，与你自己的 HUD 条一致。"
+        }
+      },
+      "02 - Nameplates::Creature HP numbers": {
+        "name": "生物生命数值",
+        "desc": {
+          "src": "HP numbers on creature bars: current HP, current/max HP, percentage, or None.",
+          "zh": "生物血条上的数值：当前生命、当前/最大生命、百分比，或 None（不显示）。"
+        },
+        "value:Current HP": "当前生命",
+        "value:Current HP/Max HP": "当前/最大生命",
+        "value:Percentage": "百分比",
+        "value:None": "无",
+        "value": {
+          "src": "Current HP/Max HP",
+          "zh": ""
+        }
+      },
+      "02 - Nameplates::Player HP numbers": {
+        "name": "玩家生命数值",
+        "desc": {
+          "src": "HP numbers on other players' bars: current HP, current/max HP, percentage, or None.",
+          "zh": "其他玩家血条上的数值：当前生命、当前/最大生命、百分比，或 None（不显示）。"
+        },
+        "value:Current HP": "当前生命",
+        "value:Current HP/Max HP": "当前/最大生命",
+        "value:Percentage": "百分比",
+        "value:None": "无",
+        "value": {
+          "src": "Current HP/Max HP",
+          "zh": ""
+        }
+      },
+      "02 - Nameplates::Double size creature bars": {
+        "name": "生物血条加粗一倍",
+        "desc": {
+          "src": "Doubles the thickness of creature health bars while keeping their width.",
+          "zh": "生物血条厚度加倍，宽度不变。"
+        }
+      },
+      "02 - Nameplates::Double size player bars": {
+        "name": "玩家血条加粗一倍",
+        "desc": {
+          "src": "Doubles the thickness of other players' health bars while keeping their width.",
+          "zh": "其他玩家血条厚度加倍，宽度不变。"
+        }
+      },
+      "02 - Nameplates::Uppercase creature names": {
+        "name": "生物名称大写",
+        "desc": {
+          "src": "Show creature names in uppercase.",
+          "zh": "以大写显示生物名称。"
+        }
+      },
+      "02 - Nameplates::Star count past two stars": {
+        "name": "超过两颗星时的星数",
+        "desc": {
+          "src": "Creatures with more than two stars (from level mods) show one star and the count next to it, instead of the game's nothing. Also keeps other mods from switching the stars around. Off is the game's own stars.",
+          "zh": "星级高于两星（来自等级类 MOD）的生物只画一颗星、旁边写星数，而不是像原版那样什么都不显示。同时阻止其他 MOD 来回改星。设为关闭则用游戏原本的星级。"
+        }
+      },
+      "02 - Nameplates::Critical hit flash": {
+        "name": "暴击闪烁",
+        "desc": {
+          "src": "A creature bar's frame flashes white, like the game's own flashes, when a backstab or a hit on a staggered creature lands. Never on the killing blow.",
+          "zh": "背刺或击中处于踉跄状态的生物时，生物血条外框像游戏自带的那样闪白。致命一击不闪。"
+        }
+      },
+      "02 - Nameplates::Status effects": {
+        "name": "状态效果",
+        "desc": {
+          "src": "Icons left of a creature's or player's health bar while they're burning, frozen, shocked, poisoned or hit by spirit: the same icons as those damage types. With Icon style on Game icons, the game's own status icons instead. Other players need Enemy HUD for theirs to show.",
+          "zh": "生物或玩家处于燃烧、冰冻、电击、中毒或被精神伤害击中时，血条左侧显示的图标：与对应伤害类型相同的图标。若「图标风格」设为「游戏图标」，改用游戏自带的状态图标。其他玩家需装有 Enemy HUD 才能看到自己的。"
+        }
+      },
+      "02 - Nameplates::Other status effects": {
+        "name": "其他状态效果",
+        "desc": {
+          "src": "The game's icons, right of the health bar, for other effects that change the creature or player itself: its resistances, speed, damage, stagger or armor (wet, tarred, harpooned, resistance meads...). Effects that don't (cold, rested...) aren't shown, except wet, which makes fire burn faster. Players have their own list, see Player nameplate effects.",
+          "zh": "血条右侧显示游戏图标，用于其他会改变生物或玩家自身的效果：抗性、速度、伤害、踉跄或护甲（潮湿、沾焦油、被鱼叉钉住、抗性蜜酒……）。不改变这些的效果不显示（寒冷、休息好了……），但潮湿例外，它会让火焰烧得更快。玩家另有自己的列表，见「玩家名牌效果」。"
+        }
+      },
+      "02 - Nameplates::Player nameplate effects": {
+        "name": "玩家名牌效果",
+        "desc": {
+          "src": "Status effect icons right of other players' health bars: rested, encumbered, their Forsaken power, wet, then cold or freezing, in that order. Other players need Enemy HUD for theirs to show.",
+          "zh": "其他玩家血条右侧的状态图标：休息好了、超重、他们的遗弃之力、潮湿，然后是寒冷或冰冻，按此顺序。其他玩家需装有 Enemy HUD 才能看到。"
+        }
+      },
+      "02 - Nameplates::Awareness display": {
+        "name": "警觉显示",
+        "desc": {
+          "src": "How a creature shows that it noticed you. Pastel: soft name colors. Normal: stronger Valheim name colors. Icons: the vanilla awareness icons. None: nothing.",
+          "zh": "生物察觉你时的提示方式。Pastel：柔和的名称颜色。Normal：更浓的英灵神殿配色。Icons：原版的察觉图标。None：不提示。"
+        },
+        "value:Pastel": "柔和",
+        "value:Normal": "普通",
+        "value:Icons": "图标",
+        "value:None": "无"
+      },
+      "03 - Boss Bar::HP numbers": {
+        "name": "生命数值",
+        "desc": {
+          "src": "HP numbers on boss bars: current HP, current/max HP, percentage, or None.",
+          "zh": "首领血条上的数值：当前生命、当前/最大生命、百分比，或 None（不显示）。"
+        },
+        "value:Current HP": "当前生命",
+        "value:Current HP/Max HP": "当前/最大生命",
+        "value:Percentage": "百分比",
+        "value:None": "无",
+        "value": {
+          "src": "Current HP/Max HP",
+          "zh": ""
+        }
+      },
+      "03 - Boss Bar::HP numbers position": {
+        "name": "数值位置",
+        "desc": {
+          "src": "Tracked follows the right edge of the boss health fill, never past the bar's left end. Centered keeps the HP numbers and DPS in the middle of the bar.",
+          "zh": "Tracked 跟随首领血量的填充右缘移动，不会越过血条左端。Centered 把生命数值与 DPS 固定放在血条中间。"
+        },
+        "value:Tracked": "已追踪",
+        "value:Centered": "居中"
+      },
+      "03 - Boss Bar::DPS": {
+        "name": "DPS",
+        "desc": {
+          "src": "Damage per second under the boss HP numbers, from all damage the boss takes. On shows the number (230), On + DPS adds the label (230 DPS).",
+          "zh": "首领生命数值下方显示每秒伤害，统计首领受到的全部伤害。On 只显示数字（230），On + DPS 再带上标签（230 DPS）。"
+        },
+        "value:On": "开启",
+        "value:On + DPS": "开启＋每秒伤害",
+        "value:Off": "关闭",
+        "value": {
+          "src": "On + DPS",
+          "zh": ""
+        }
+      },
+      "03 - Boss Bar::Name color": {
+        "name": "名称颜色",
+        "desc": {
+          "src": "Boss name color: Pastel is soft pink, Vanilla is Valheim red, White is white.",
+          "zh": "首领名称颜色：Pastel 为柔和粉色，Vanilla 为英灵神殿红，White 为白色。"
+        },
+        "value:Pastel": "柔和",
+        "value:Vanilla": "原版",
+        "value:White": "白色"
+      },
+      "04 - Custom Bars::Stagger bar": {
+        "name": "踉跄条",
+        "desc": {
+          "src": "A stagger meter under creature and player health bars, styled after your own. It fills as they take stagger damage and flashes when they stagger.",
+          "zh": "生物与玩家血条下方的踉跄条，样式仿照你自己的。受到踉跄伤害时逐渐填满，进入踉跄时闪烁。"
+        }
+      },
+      "04 - Custom Bars::Stagger recovery overlay": {
+        "name": "踉跄恢复叠层",
+        "desc": {
+          "src": "During a stagger, a yellow layer recedes across the stagger bar over the creature's real stagger time (the window in which your hits deal double damage).",
+          "zh": "踉跄期间，一层黄色按该生物真实的踉跄时长（你的攻击造成双倍伤害的窗口）沿踉跄条退去。"
+        }
+      },
+      "04 - Custom Bars::Bubble bar on nameplates": {
+        "name": "名牌上的护盾条",
+        "desc": {
+          "src": "A bar above the health bar of anyone inside a protective bubble (Staff of Protection, fuling shamans), showing how much it can still take. Purple on friendlies, blue on enemies. Other players need Enemy HUD for theirs to show.",
+          "zh": "处于护盾内（守护法杖、丑地精萨满）的人，血条上方多一条护盾条，显示还能挡多少。友方为紫色，敌方为蓝色。其他玩家需装有 Enemy HUD 才能看到。"
+        }
+      },
+      "04 - Custom Bars::Bubble bar on your HUD": {
+        "name": "自己 HUD 上的护盾条",
+        "desc": {
+          "src": "A bar right of your own health bar while you're inside a bubble. The forsaken power moves over to make room.",
+          "zh": "你在护盾内时，自己血条右侧出现一条护盾条。遗弃之力会挪开让出位置。"
+        }
+      },
+      "05 - Visibility::Reveal on hit or parry": {
+        "name": "击中或招架后亮出名牌",
+        "desc": {
+          "src": "Show a creature's bar for 3 seconds after you hit it or parry its attack; each one restarts the timer. While revealed it also counts as hovered for the hover settings below.",
+          "zh": "击中或招架某生物的进攻后，显示其血条 3 秒，每次命中都重新计时。亮出期间也算「悬停」，适用下面的悬停设置。"
+        }
+      },
+      "05 - Visibility::Keep nameplates on screen": {
+        "name": "名牌保持在屏幕内",
+        "desc": {
+          "src": "Keep visible creature nameplates within the screen edges. Ones above the screen slide along the top edge.",
+          "zh": "可见的生物名牌限制在屏幕边缘以内。位于屏幕上方的会贴着上沿滑动。"
+        }
+      },
+      "05 - Visibility::Show far creatures you look at": {
+        "name": "显示远处注视的生物",
+        "desc": {
+          "src": "A creature's bar also shows when you look at it from further away than the game shows bars (up to 50 m, as far as the game lets you look at creatures). It goes away again when you look away (after the hover delay).",
+          "zh": "你从超出游戏显示距离的地方看向某生物时也显示它的血条（最远 50 米，即游戏允许你注视生物的极限距离）。移开视线后（经过悬停延迟）消失。"
+        }
+      },
+      "05 - Visibility::Creature HP numbers only on hover": {
+        "name": "生物生命数值仅在悬停时显示",
+        "desc": {
+          "src": "HP numbers only show on the creature you're looking at, or just hit or parried. Bosses always show theirs.",
+          "zh": "生命数值只在正注视、刚击中或刚招架的生物上显示。首领始终显示。"
+        }
+      },
+      "05 - Visibility::Player HP numbers only on hover": {
+        "name": "玩家生命数值仅在悬停时显示",
+        "desc": {
+          "src": "HP numbers on other players' bars only show on the player your crosshair is on.",
+          "zh": "其他玩家血条上的数值只在准星所指的玩家上显示。"
+        }
+      },
+      "05 - Visibility::Damage icons only on hover": {
+        "name": "伤害图标仅在悬停时显示",
+        "desc": {
+          "src": "Damage type icons only show on the creature you're looking at, or just hit or parried. Bosses always show theirs. Works together with Limited mode.",
+          "zh": "伤害类型图标只在正注视、刚击中或刚招架的生物上显示。首领始终显示。与「精简模式」配合生效。"
+        }
+      },
+      "05 - Visibility::Fade creature nameplates unless hovered": {
+        "name": "未悬停时淡化生物名牌",
+        "desc": {
+          "src": "Dim creature nameplates to 10% unless you're looking at that creature, or just hit or parried it. Bosses always show fully.",
+          "zh": "除正注视、刚击中或刚招架的生物外，生物名牌淡化到 10%。首领始终完整显示。"
+        }
+      },
+      "05 - Visibility::Fade player nameplates unless hovered": {
+        "name": "未悬停时淡化玩家名牌",
+        "desc": {
+          "src": "Dim other players' nameplates to 10% unless your crosshair is on them.",
+          "zh": "准星未指向其他玩家时，其名牌淡化到 10%。"
+        }
+      },
+      "06 - Damage Icons::Limited mode": {
+        "name": "精简模式",
+        "desc": {
+          "src": "The damage types your weapon in hand (plus its ammo) can deal. Highlight: their icons are a little bigger and brighter, every other icon still shows. Limited: only their icons show. Off: all icons the same.",
+          "zh": "你手中武器（及其弹药）能造成的伤害类型。Highlight：这些类型的图标略大略亮，其余图标照常显示。Limited：只显示这些图标。Off：所有图标一视同仁。"
+        },
+        "value:Off": "关闭",
+        "value:Highlight": "高亮",
+        "value:Limited": "有限"
+      },
+      "06 - Damage Icons::Hit response": {
+        "name": "命中反馈",
+        "desc": {
+          "src": "When a creature is hit by a damage type it's weak to, that icon flashes white and swells for a moment; types it resists or is immune to go darker and shrink instead.",
+          "zh": "生物被自己弱点的伤害类型击中时，该图标闪白并短暂放大；被其抗性或免疫的类型击中时，则变暗缩小。"
+        }
+      },
+      "06 - Damage Icons::Nameplate icons": {
+        "name": "名牌图标",
+        "desc": {
+          "src": "Damage type icons at the right end of a nameplate's star row: weaknesses in color, resistances in faint gray. Read from the creature itself, so modded creatures work too.",
+          "zh": "名牌星级行右端的伤害类型图标：弱点用彩色，抗性用淡灰。数据直接读自生物本身，改过的生物也适用。"
+        },
+        "value:Both": "两者",
+        "value:WeaknessesOnly": "仅弱点",
+        "value:ResistancesOnly": "仅抗性",
+        "value:Off": "关闭"
+      },
+      "06 - Damage Icons::Resistances for player nameplates": {
+        "name": "玩家名牌的抗性",
+        "desc": {
+          "src": "Shows other players' damage type icons too, with the same settings as other nameplates: what their armor and status effects make them weak or resistant to. Limited mode doesn't apply to them, as they're there to help in multiplayer.",
+          "zh": "也显示其他玩家的伤害类型图标，设置与其他名牌相同：其护甲与状态效果带来的弱点或抗性。「精简模式」不适用于他们，因为这功能是为联机互助而设的。"
+        }
+      },
+      "06 - Damage Icons::Boss icons": {
+        "name": "首领图标",
+        "desc": {
+          "src": "Damage type icons on boss bars: weaknesses left of the name, resistances right of it.",
+          "zh": "首领血条上的伤害类型图标：弱点在名称左侧，抗性在右侧。"
+        },
+        "value:Both": "两者",
+        "value:WeaknessesOnly": "仅弱点",
+        "value:ResistancesOnly": "仅抗性",
+        "value:Off": "关闭"
+      },
+      "06 - Damage Icons::Immunities": {
+        "name": "免疫",
+        "desc": {
+          "src": "Damage types a creature is immune to, as darker icons after its resistances. Notable only leaves out spirit, chop and pickaxe, which most creatures are immune to; All shows every immunity. With All, Limited mode is recommended to keep it uncluttered.",
+          "zh": "生物免疫的伤害类型，以更暗的图标排在抗性之后。Notable 只略去精神、切剁与镐击——多数生物都免疫这三类；All 显示全部免疫。选 All 时建议开启精简模式，免得杂乱。"
+        },
+        "value:Off": "关闭",
+        "value:Notable": "重要",
+        "value:All": "全部"
+      },
+      "06 - Damage Icons::Icon style": {
+        "name": "图标风格",
+        "desc": {
+          "src": "The look of every icon the mod draws: weaknesses, resistances, immunities and status effects. Shapes are made to be told apart at a glance at this size, with the shapes and colors set in Icon Shapes and Colors. Game icons uses the game's own skill and status effect icons instead (axe for chop, clubs for blunt, the poison effect for poison, ectoplasm for spirit...). NOT recommended: they are detailed pictures, hard to tell apart this small.",
+          "zh": "本 MOD 绘制的所有图标外观：弱点、抗性、免疫与状态效果。形状是为这种尺寸下一眼可辨而设计的，形状与颜色在「图标形状与颜色」里设置。Game icons 改用游戏自带的技能与状态图标（切剁用斧、锤击用棍棒、蛊毒用中毒效果、精神用灵质……）。不推荐：那些是精细图片，这么小很难分辨。"
+        },
+        "value:Shapes": "形状",
+        "value:GameIcons": "游戏图标"
+      },
+      "06 - Damage Icons::Icons in item tooltips": {
+        "name": "物品提示里的图标",
+        "desc": {
+          "src": "Item tooltips show each damage type's icon in front of its line (\"Slash: 20\"), in the icon style and colors set here.",
+          "zh": "物品提示为每行伤害类型在行首加上对应图标（「劈砍：20」），风格与颜色沿用此处的设置。"
+        }
+      },
+      "07 - Hit Predictions::Hit predictions": {
+        "name": "命中预测",
+        "desc": {
+          "src": "On the enemy you are looking at, show the part of its health bar that one hit with your weapon would take off, and how far it would push its stagger bar. Uses the typical hit by default (see Damage roll). Bare hands show nothing.",
+          "zh": "在你正注视的敌人身上，显示你手中武器一次攻击会削掉血条的那一段，以及会把踉跄条推多远。默认按「典型一击」计算（见「伤害浮动」）。空手不显示。"
+        }
+      },
+      "07 - Hit Predictions::High contrast": {
+        "name": "高对比度",
+        "desc": {
+          "src": "Show the health prediction in the yellow of the bar's damage trail and the stagger prediction in the game's UI blue, instead of the quieter defaults (the health bar's own red at half brightness, and the gray trail of your own stamina bar).",
+          "zh": "生命预测用血条伤害残影的黄色、踉跄预测用游戏界面的蓝色，代替更低调的默认色（血条自身的红色减半亮度，以及你自己耐力条的灰色残影）。"
+        }
+      },
+      "07 - Hit Predictions::Attack": {
+        "name": "攻击",
+        "desc": {
+          "src": "Which attack the predictions show when you are not attacking. While you do an attack, it always shows that one.",
+          "zh": "未出手时预测采用哪种攻击。你正在出手时，则始终显示当前这一次。"
+        },
+        "value:Primary, secondary while using it": "主要，使用时显示次要",
+        "value:Secondary, primary while using it": "次要，使用时显示主要",
+        "value": {
+          "src": "Primary, secondary while using it",
+          "zh": ""
+        }
+      },
+      "07 - Hit Predictions::Damage roll": {
+        "name": "伤害浮动",
+        "desc": {
+          "src": "Every hit rolls its damage between a low and a high value, all equally likely. Typical hit shows the middle of that range; Weakest possible hit shows the bottom, so it never promises more than you deal.",
+          "zh": "每次命中都会在最低与最高之间随机取值，概率均等。Typical hit 取区间中值；Weakest possible hit 取下限，因此绝不会承诺打出更多。"
+        },
+        "value:Typical hit": "普通命中",
+        "value:Weakest possible hit": "最弱命中",
+        "value": {
+          "src": "Typical hit",
+          "zh": ""
+        }
+      },
+      "08 - Icon Shapes and Colors::Resistance color": {
+        "name": "抗性颜色",
+        "desc": {
+          "src": "Color of every resistance icon.",
+          "zh": "所有抗性图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Blunt icon": {
+        "name": "锤击图标",
+        "desc": {
+          "src": "Shape of the blunt icon.",
+          "zh": "锤击图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Blunt color": {
+        "name": "锤击颜色",
+        "desc": {
+          "src": "Color of the blunt icon when the creature is weak to it.",
+          "zh": "生物弱锤击时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Slash icon": {
+        "name": "劈砍图标",
+        "desc": {
+          "src": "Shape of the slash icon.",
+          "zh": "劈砍图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Slash color": {
+        "name": "劈砍颜色",
+        "desc": {
+          "src": "Color of the slash icon when the creature is weak to it.",
+          "zh": "生物弱劈砍时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Pierce icon": {
+        "name": "戳刺图标",
+        "desc": {
+          "src": "Shape of the pierce icon.",
+          "zh": "戳刺图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Pierce color": {
+        "name": "戳刺颜色",
+        "desc": {
+          "src": "Color of the pierce icon when the creature is weak to it.",
+          "zh": "生物弱戳刺时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Fire icon": {
+        "name": "火焰图标",
+        "desc": {
+          "src": "Shape of the fire icon.",
+          "zh": "火焰图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Fire color": {
+        "name": "火焰颜色",
+        "desc": {
+          "src": "Color of the fire icon when the creature is weak to it.",
+          "zh": "生物弱火焰时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Frost icon": {
+        "name": "冰霜图标",
+        "desc": {
+          "src": "Shape of the frost icon.",
+          "zh": "冰霜图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Frost color": {
+        "name": "冰霜颜色",
+        "desc": {
+          "src": "Color of the frost icon when the creature is weak to it.",
+          "zh": "生物弱冰霜时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Lightning icon": {
+        "name": "闪电图标",
+        "desc": {
+          "src": "Shape of the lightning icon.",
+          "zh": "闪电图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Lightning color": {
+        "name": "闪电颜色",
+        "desc": {
+          "src": "Color of the lightning icon when the creature is weak to it.",
+          "zh": "生物弱闪电时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Poison icon": {
+        "name": "蛊毒图标",
+        "desc": {
+          "src": "Shape of the poison icon.",
+          "zh": "蛊毒图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Poison color": {
+        "name": "蛊毒颜色",
+        "desc": {
+          "src": "Color of the poison icon when the creature is weak to it.",
+          "zh": "生物弱蛊毒时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Spirit icon": {
+        "name": "精神图标",
+        "desc": {
+          "src": "Shape of the spirit icon.",
+          "zh": "精神图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Spirit color": {
+        "name": "精神颜色",
+        "desc": {
+          "src": "Color of the spirit icon when the creature is weak to it.",
+          "zh": "生物弱精神时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Pickaxe icon": {
+        "name": "镐击图标",
+        "desc": {
+          "src": "Shape of the pickaxe icon.",
+          "zh": "镐击图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Pickaxe color": {
+        "name": "镐击颜色",
+        "desc": {
+          "src": "Color of the pickaxe icon when the creature is weak to it.",
+          "zh": "生物弱镐击时该图标的颜色。"
+        }
+      },
+      "08 - Icon Shapes and Colors::Chop icon": {
+        "name": "切剁图标",
+        "desc": {
+          "src": "Shape of the chop icon.",
+          "zh": "切剁图标的形状。"
+        },
+        "value:Circle": "圆形",
+        "value:Diamond": "菱形",
+        "value:Chevron": "山形",
+        "value:Triangle": "三角形",
+        "value:Hexagon": "六边形",
+        "value:SlantedRhombus": "斜菱形",
+        "value:UpsideDownTriangle": "倒三角",
+        "value:Square": "方形",
+        "value:UpsideDownChevron": "倒山形",
+        "value:SidewaysTriangle": "侧三角"
+      },
+      "08 - Icon Shapes and Colors::Chop color": {
+        "name": "切剁颜色",
+        "desc": {
+          "src": "Color of the chop icon when the creature is weak to it.",
+          "zh": "生物弱切剁时该图标的颜色。"
+        }
+      },
+      "09 - Fine Tuning::Text size": {
+        "name": "文字大小",
+        "desc": {
+          "src": "Scale of the mod's numbers: HP numbers on all bars and the boss DPS. 1.0 is the original size.",
+          "zh": "本 MOD 数字的缩放：所有血条上的生命数值与首领 DPS。1.0 为原始大小。"
+        }
+      },
+      "09 - Fine Tuning::Icon size": {
+        "name": "图标大小",
+        "desc": {
+          "src": "Size of the damage type icons, relative to the level stars. 1.0 is exactly star size.",
+          "zh": "伤害类型图标的大小，相对星级而言。1.0 正好等于星星的大小。"
+        }
+      },
+      "09 - Fine Tuning::Icons per row": {
+        "name": "每行图标数",
+        "desc": {
+          "src": "How many icons fit in a creature's star row before the next row starts below.",
+          "zh": "生物星级行里一行能放几个图标，超出后换到下方下一行。"
+        }
+      },
+      "09 - Fine Tuning::Star row height": {
+        "name": "星级行高度",
+        "desc": {
+          "src": "Height of the level stars and damage type icons under the bar. 0 is the vanilla height; lower numbers move them down, higher up. They still drop below the stagger bar when it shows.",
+          "zh": "血条下方星级与伤害类型图标的高度。0 为原版高度；数值越小越往下，越大越往上。显示踉跄条时仍会落到其下方。"
+        }
+      },
+      "09 - Fine Tuning::Stagger bar gap": {
+        "name": "踉跄条间距",
+        "desc": {
+          "src": "Space between the health bar and the stagger bar. Higher moves the stagger bar lower; the star row moves with it.",
+          "zh": "血条与踉跄条之间的空隙。数值越大踉跄条越低，星级行随之移动。"
+        }
+      },
+      "09 - Fine Tuning::Boss icon height": {
+        "name": "首领图标高度",
+        "desc": {
+          "src": "Height of the boss icons. 0 stands them on the name's baseline; lower moves them down.",
+          "zh": "首领图标的高度。0 使其立于名称基线上；更小的值把它往下移。"
+        }
+      },
+      "09 - Fine Tuning::Boss icon spacing": {
+        "name": "首领图标间距",
+        "desc": {
+          "src": "Space between the boss name and its icons, on both sides. Higher moves weaknesses further left and resistances further right.",
+          "zh": "首领名称与两侧图标之间的空隙。数值越大，弱点越靠左，抗性越靠右。"
+        }
+      },
+      "09 - Fine Tuning::Hover delay": {
+        "name": "悬停延迟",
+        "desc": {
+          "src": "For the hover settings in Visibility: how many seconds a creature or player still counts as hovered after you look away (or after a hit or parry reveal ends). 0 is right away.",
+          "zh": "用于「可见性」里的悬停设置：移开视线（或击中、招架的高亮结束后）生物或玩家还算「悬停」的秒数。0 为立即失效。"
+        }
+      },
+      "09 - Fine Tuning::Limited mode delay": {
+        "name": "精简模式延迟",
+        "desc": {
+          "src": "How many seconds icons for a weapon you switched away from stay shown in Limited mode. 0 hides them right away.",
+          "zh": "换下的武器，其图标在精简模式下还会继续显示几秒。0 为立即隐藏。"
+        }
+      },
+      "10 - Multiplayer::Sync info": {
+        "name": "同步信息",
+        "desc": {
+          "src": "Share what only your game knows with other players who have Enemy HUD: stagger, bubbles, status effects, critical hits and hit responses of creatures your game runs. Off keeps it all to yourself (and others won't see those for your creatures).",
+          "zh": "把你游戏才知道的信息共享给装了 Enemy HUD 的其他玩家：你这边运行的生物的踉跄、护盾、状态效果、暴击与命中反馈。关闭则一切只留给自己（别人也看不到你这些生物的对应信息）。"
+        }
+      },
+      "11 - Debug::Test boss bar": {
+        "name": "测试首领血条",
+        "desc": {
+          "src": "Show a test boss bar using your own character's health and resistances.",
+          "zh": "用你自己角色的生命与抗性显示一条测试用首领血条。"
+        }
+      },
+      "11 - Debug::See your own nameplate": {
+        "name": "查看自己的名牌",
+        "desc": {
+          "src": "Show your own multiplayer nameplate above your character.",
+          "zh": "在你角色上方显示你自己的联机名牌。"
+        }
+      },
+      "General::Preset": {
+        "name": "预设",
+        "desc": {
+          "src": "Select Author's Choice to apply my preferred Enemy HUD settings, or Vanilla to restore a vanilla-style HUD starting point. Selecting either preset applies its values to the options below.",
+          "zh": "选「作者推荐」套用我调好的敌人 HUD 设置，选「原版」恢复到原版风格的起点。选任一套预设都会把数值填进下面的选项。"
+        },
+        "value:Author's Choice": "作者推荐",
+        "value:Vanilla": "原版",
+        "value": {
+          "src": "Author's Choice",
+          "zh": ""
+        }
+      },
+      "Enemy Health Bar::Health display": {
+        "name": "生命值显示",
+        "desc": {
+          "src": "Choose enemy HP text: current HP, current/max HP, percentage, or None to hide the counter.",
+          "zh": "选择敌人血量文字：当前生命、当前/最大生命、百分比，或「无」隐藏计数。"
+        },
+        "value:Current HP": "当前生命值",
+        "value:Current HP/Max HP": "当前生命/最大生命",
+        "value:Percentage": "百分比",
+        "value:None": "无",
+        "value": {
+          "src": "Current HP/Max HP",
+          "zh": ""
+        }
+      },
+      "Enemy Health Bar::Double size": {
+        "name": "双倍大小",
+        "desc": {
+          "src": "Doubles the thickness of enemy HP bars while keeping their width.",
+          "zh": "敌人血条加厚一倍，宽度不变。"
+        }
+      },
+      "Boss Health Bar::Health display": {
+        "name": "生命值显示",
+        "desc": {
+          "src": "Choose boss HP text: current HP, current/max HP, percentage, or None to hide the counter.",
+          "zh": "选择首领血量文字：当前生命、当前/最大生命、百分比，或「无」隐藏计数。"
+        },
+        "value:Current HP": "当前生命值",
+        "value:Current HP/Max HP": "当前生命/最大生命",
+        "value:Percentage": "百分比",
+        "value:None": "无",
+        "value": {
+          "src": "Current HP/Max HP",
+          "zh": ""
+        }
+      },
+      "Boss Health Bar::Health counter position": {
+        "name": "生命值数字位置",
+        "desc": {
+          "src": "Tracked follows the right edge of the boss health fill. Centered places HP and DPS text in the middle of the boss bar.",
+          "zh": "「跟随」贴着首领血条的右边缘。「居中」把生命和 DPS 文字放在首领条中间。"
+        },
+        "value:Tracked": "已追踪",
+        "value:Centered": "居中"
+      },
+      "Boss Health Bar::Boss name color": {
+        "name": "Boss 名称颜色",
+        "desc": {
+          "src": "Choose the boss name color: Pastel uses soft pink, Vanilla uses Valheim red, and White uses white.",
+          "zh": "选择首领名字颜色：「粉彩」用柔和的粉色，「原版」用英灵神殿的红色，「白色」用白色。"
+        },
+        "value:Pastel": "粉彩",
+        "value:Vanilla": "原版",
+        "value:White": "白色"
+      },
+      "Player Health Bar::Health display": {
+        "name": "生命值显示",
+        "desc": {
+          "src": "Choose the text above other players: current HP, current/max HP, percentage, or None to hide the counter.",
+          "zh": "选择其他玩家头顶的文字：当前生命、当前/最大生命、百分比，或「无」隐藏计数。"
+        },
+        "value:Current HP": "当前生命值",
+        "value:Current HP/Max HP": "当前生命/最大生命",
+        "value:Percentage": "百分比",
+        "value:None": "无",
+        "value": {
+          "src": "Current HP/Max HP",
+          "zh": ""
+        }
+      },
+      "Player Health Bar::Double size": {
+        "name": "双倍大小",
+        "desc": {
+          "src": "Doubles the thickness of multiplayer player HP bars while keeping their width.",
+          "zh": "多人游戏里玩家血条加厚一倍，宽度不变。"
+        }
+      },
+      "DPS Meter::Enemy DPS": {
+        "name": "敌人 DPS",
+        "desc": {
+          "src": "Choose DPS display: On shows the number (23); On + DPS adds its label (23 DPS); Off hides the counter.",
+          "zh": "选择 DPS 显示方式：开启显示数字（23）；「开启 + DPS」再带上标签（23 DPS）；关闭则隐藏计数。"
+        },
+        "value:On": "开启",
+        "value:On + DPS": "开启 + 每秒伤害",
+        "value:Off": "关闭",
+        "value": {
+          "src": "Off",
+          "zh": ""
+        }
+      },
+      "DPS Meter::Boss DPS": {
+        "name": "首领 DPS",
+        "desc": {
+          "src": "Choose boss DPS display: On shows the number (230); On + DPS adds its label (230 DPS); Off hides the counter.",
+          "zh": "选择首领 DPS 显示方式：开启显示数字（230）；「开启 + DPS」再带上标签（230 DPS）；关闭则隐藏计数。"
+        },
+        "value:On": "开启",
+        "value:On + DPS": "开启 + 每秒伤害",
+        "value:Off": "关闭",
+        "value": {
+          "src": "On + DPS",
+          "zh": ""
+        }
+      },
+      "DPS Meter::Player DPS": {
+        "name": "玩家 DPS",
+        "desc": {
+          "src": "Choose DPS display: On shows the number (23); On + DPS adds its label (23 DPS); Off hides the counter.",
+          "zh": "选择 DPS 显示方式：开启显示数字（23）；「开启 + DPS」再带上标签（23 DPS）；关闭则隐藏计数。"
+        },
+        "value:On": "开启",
+        "value:On + DPS": "开启 + 每秒伤害",
+        "value:Off": "关闭",
+        "value": {
+          "src": "Off",
+          "zh": ""
+        }
+      },
+      "Enemy Health Bar::Keep bars on screen": {
+        "name": "血条常驻屏幕",
+        "desc": {
+          "src": "Keep visible enemy nameplates within the screen edges. Nameplates above the screen track horizontally along the top edge.",
+          "zh": "让可见的敌人名牌留在屏幕边缘内。跑到屏幕上方的名牌会沿着上边缘横向跟随。"
+        }
+      },
+      "Enemy Health Bar::Show on damage": {
+        "name": "受伤时显示",
+        "desc": {
+          "src": "Reveal an enemy health bar for 3 seconds after you successfully damage it. Each additional hit from you restarts the timer. Killing blows leave the current visibility unchanged.",
+          "zh": "你打伤敌人后，它的血条会显示 3 秒。你每再打中一次就重新计时。最后一击不改变当前的显示状态。"
+        }
+      },
+      "Enemy Health Bar::Critical hit flash": {
+        "name": "暴击闪烁",
+        "desc": {
+          "src": "Show a brief white outline flash on an enemy HP bar when a backstab or stagger-critical lands.",
+          "zh": "背刺或踉跄暴击命中时，敌人血条上闪一下白色描边。"
+        }
+      },
+      "Text::HP and percent font size": {
+        "name": "生命值与百分比字号",
+        "desc": {
+          "src": "Scale HP and percentage text on health bars. 1.0 uses the original size; higher numbers make text larger.",
+          "zh": "缩放血条上的生命值和百分比文字。1.0 是原始大小；数值越大字越大。"
+        }
+      },
+      "Text::DPS font size": {
+        "name": "DPS 字号",
+        "desc": {
+          "src": "Scale DPS counter text. 1.0 uses the original size; higher numbers make text larger.",
+          "zh": "缩放 DPS 计数的文字。1.0 是原始大小；数值越大字越大。"
+        }
+      },
+      "Player Health Bar::Fade unfocused player nameplates": {
+        "name": "淡出未聚焦的玩家名牌",
+        "desc": {
+          "src": "Fade other player nameplates to 25% opacity until your crosshair aims directly at that player; the targeted player stays fully visible.",
+          "zh": "其他玩家的名牌淡到 25% 不透明度，直到你的准星直接对着那个人；被瞄准的玩家保持完全可见。"
+        }
+      },
+      "Stagger Bar::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show a stagger meter beneath enemy HP bars. The meter fills as enemies take stagger damage.",
+          "zh": "在敌人血条下面显示一条踉跄条。敌人累积踉跄伤害时，这条会涨。"
+        }
+      },
+      "Stagger Bar::VerticalOffset": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Adjust the vertical gap between enemy HP and stagger bars. Higher values move stagger bars lower.",
+          "zh": "调整敌人血条和踉跄条之间的上下间距。数值越大，踉跄条越靠下。"
+        }
+      },
+      "Stagger Bar::StarVerticalOffset": {
+        "name": "星级垂直偏移",
+        "desc": {
+          "src": "Adjust how far star icons move down when the stagger bar appears. Higher values add more space.",
+          "zh": "调整踉跄条出现时星标往下挪多少。数值越大，留的空越多。"
+        }
+      },
+      "Stagger Bar::HideForNonStaggerableEnemies": {
+        "name": "对不可踉跄敌人隐藏",
+        "desc": {
+          "src": "Automatically hide the stagger meter on enemies with no stagger threshold.",
+          "zh": "对没有踉跄上限的敌人自动隐藏踉跄条。"
+        }
+      },
+      "Bars::Transparent bar background": {
+        "name": "血条背景透明",
+        "desc": {
+          "src": "Make the solid gray background behind health and stagger bars see-through, like the player's own HUD bars.",
+          "zh": "把血条和踉跄条后面那块实心灰底变透明，和你自己的 HUD 血条一样。"
+        }
+      },
+      "Stagger Bar::Recovery overlay": {
+        "name": "恢复遮罩",
+        "desc": {
+          "src": "Show a yellow layer inside the enemy stagger bar during a stagger. It recedes from right to left over the enemy's actual stagger time (the window in which your hits deal double damage), revealing the orange bar beneath.",
+          "zh": "敌人踉跄时，在踉跄条里显示一层黄色。它会按敌人实际的踉跄时间（你打它双倍伤害的那段）从右往左退去，露出下面的橙色条。"
+        }
+      },
+      "Enemy Health Bar::Awareness display": {
+        "name": "警觉显示",
+        "desc": {
+          "src": "How an enemy shows that it noticed you. Pastel: soft name colors. Normal: stronger Valheim name colors. Icons: the vanilla awareness icons. None: no awareness display at all.",
+          "zh": "敌人怎么表示它注意到你了。「粉彩」：柔和的名字颜色。「普通」：更浓的英灵神殿名字颜色。「图标」：原版的警觉图标。「无」：完全不显示。"
+        },
+        "value:Pastel": "粉彩",
+        "value:Normal": "普通",
+        "value:Icons": "图标",
+        "value:None": "无"
+      },
+      "Enemy Health Bar::Uppercase names": {
+        "name": "名字大写",
+        "desc": {
+          "src": "Display ordinary enemy names in uppercase letters.",
+          "zh": "普通敌人的名字用大写字母显示。"
+        }
+      },
+      "Multiplayer::SyncStaggerPercentage": {
+        "name": "同步踉跄百分比",
+        "desc": {
+          "src": "Synchronize enemy stagger-meter progress between players through Valheim network data.",
+          "zh": "通过英灵神殿的网络数据，在玩家之间同步敌人的踉跄进度。"
+        }
+      },
+      "Multiplayer::SyncIntervalSeconds": {
+        "name": "同步间隔（秒）",
+        "desc": {
+          "src": "Minimum number of seconds between multiplayer stagger updates per enemy. Lower values update more frequently.",
+          "zh": "每个敌人两次多人踉跄同步之间最少隔多少秒。数值越小同步越频繁。"
+        }
+      },
+      "Multiplayer::SyncMinimumDelta": {
+        "name": "同步最小差值",
+        "desc": {
+          "src": "Minimum change in stagger-meter progress (0 to 1) before sending another multiplayer update. Smaller values capture finer changes.",
+          "zh": "踉跄进度变化超过多少（0 到 1）才再同步一次。数值越小，越细微的变化也能同步。"
+        }
+      },
+      "Colors::Health bars": {
+        "name": "血条",
+        "desc": {
+          "src": "Default health-fill color for enemies, bosses, players, and friendly creatures. Specific bar color settings take priority. Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.",
+          "zh": "敌人、首领、玩家和友方生物血条的默认填充色。单独设置的血条颜色优先。输入十六进制颜色，例如 #E75D16 或 #E75D16FF。留空则用原来的颜色。"
+        }
+      },
+      "Colors::Player health bars": {
+        "name": "玩家血条",
+        "desc": {
+          "src": "Health-fill color for multiplayer player nameplates. Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.",
+          "zh": "多人游戏里玩家名牌的血条填充色。输入十六进制颜色，例如 #E75D16 或 #E75D16FF。留空则用原来的颜色。"
+        }
+      },
+      "Colors::Enemy health bars": {
+        "name": "敌人血条",
+        "desc": {
+          "src": "Health-fill color for hostile enemy nameplates. Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.",
+          "zh": "敌对生物名牌的血条填充色。输入十六进制颜色，例如 #E75D16 或 #E75D16FF。留空则用原来的颜色。"
+        }
+      },
+      "Colors::Friendly health bars": {
+        "name": "友方血条",
+        "desc": {
+          "src": "Health-fill color for friendly and tamed creature nameplates. Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.",
+          "zh": "友方和驯服生物名牌的血条填充色。输入十六进制颜色，例如 #E75D16 或 #E75D16FF。留空则用原来的颜色。"
+        }
+      },
+      "Colors::Stagger bar": {
+        "name": "踉跄条",
+        "desc": {
+          "src": "Fill color of the enemy stagger meter before and during a stagger. Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.",
+          "zh": "敌人踉跄条的填充色，踉跄前和踉跄中都用它。输入十六进制颜色，例如 #E75D16 或 #E75D16FF。留空则用原来的颜色。"
+        }
+      },
+      "Colors::Recovery overlay": {
+        "name": "恢复遮罩",
+        "desc": {
+          "src": "Color of the recovery layer that shrinks across the stagger meter while an enemy recovers. Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.",
+          "zh": "敌人恢复时，在踉跄条上逐渐退去的那层遮罩的颜色。输入十六进制颜色，例如 #E75D16 或 #E75D16FF。留空则用原来的颜色。"
+        }
+      },
+      "Debug::(Debug) Player boss health bar": {
+        "name": "（调试）玩家 Boss 血条",
+        "desc": {
+          "src": "Show a test boss health bar using the current and maximum HP of your character.",
+          "zh": "用你自己当前和最大的生命值，显示一条测试用的首领血条。"
+        }
+      },
+      "Debug::See your own nameplate": {
+        "name": "显示自己的名牌",
+        "desc": {
+          "src": "Display your own multiplayer nameplate above your character for testing.",
+          "zh": "在自己头顶显示你自己的多人名牌，方便测试。"
+        }
+      },
+      "Troubleshooting / Debug::(Debug) Player boss health bar": {
+        "name": "(调试) 玩家 Boss 血条",
+        "desc": {
+          "src": "Show a test boss health bar using the current and maximum HP of your character.",
+          "zh": "用你自己当前和最大的生命值，显示一条测试用的首领血条。"
+        }
+      },
+      "Troubleshooting / Debug::See your own nameplate": {
+        "name": "查看自己的名牌",
+        "desc": {
+          "src": "Display your own multiplayer nameplate above your character for testing.",
+          "zh": "在自己头顶显示你自己的多人名牌，方便测试。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Wire's Enemy HUD": {
+      "src": "Wire's Enemy HUD",
+      "zh": "Wire 的敌人 HUD",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin"
+      ],
+      "seg": "names"
+    },
+    "Off": {
+      "src": "Off",
+      "zh": "关",
+      "homes": [
+        "method:EnemyHudReworkPlugin.get_BossDpsOn",
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.ApplyVanillaVisualValues",
+        "method:EnemyHudReworkPlugin.<BindConfig>b__157_2"
+      ],
+      "seg": "hud"
+    },
+    "On + DPS": {
+      "src": "On + DPS",
+      "zh": "开启 + DPS",
+      "homes": [
+        "method:EnemyHudReworkPlugin.UpdateBossDps",
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.ApplyPreset"
+      ],
+      "seg": "hud"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:EnemyHudReworkPlugin.LayoutBossDps",
+        "method:EnemyHudReworkPlugin.ApplyVanillaVisualValues",
+        "method:EnemyHudReworkPlugin.UpdateHealthValue",
+        "method:EnemyHudReworkPlugin..cctor",
+        "method:EnemyHudReworkPlugin.<BindConfig>b__157_2"
+      ],
+      "seg": "hud"
+    },
+    "Bubble bar on nameplates": {
+      "src": "Bubble bar on nameplates",
+      "zh": "名牌上的气泡血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "A bar above the health bar of anyone inside a protective bubble (Staff of Protection, fuling shamans), showing how much it can still take. Purple on friendlies, blue on enemies. Other players need Enemy HUD for theirs to show.": {
+      "src": "A bar above the health bar of anyone inside a protective bubble (Staff of Protection, fuling shamans), showing how much it can still take. Purple on friendlies, blue on enemies. Other players need Enemy HUD for theirs to show.",
+      "zh": "处于护盾内（守护法杖、丑地精萨满）的人，血条上方多一条护盾条，显示还能挡多少。友方为紫色，敌方为蓝色。其他玩家需装有 Enemy HUD 才能看到。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Bubble bar on your HUD": {
+      "src": "Bubble bar on your HUD",
+      "zh": "你的 HUD 上的气泡血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "A bar right of your own health bar while you're inside a bubble. The forsaken power moves over to make room.": {
+      "src": "A bar right of your own health bar while you're inside a bubble. The forsaken power moves over to make room.",
+      "zh": "你在护盾内时，自己血条右侧出现一条护盾条。遗弃之力会挪开让出位置。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "02 - Enemy Bars": {
+      "src": "02 - Enemy Bars",
+      "zh": "02 - 敌人血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig",
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Bubble bars": {
+      "src": "Bubble bars",
+      "zh": "气泡血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig"
+      ],
+      "seg": "hud"
+    },
+    "Both": {
+      "src": "Both",
+      "zh": "两者",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig"
+      ],
+      "seg": "hud"
+    },
+    "Hud": {
+      "src": "Hud",
+      "zh": "界面",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindBubbleConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "08 - Icon Shapes and Colors": {
+      "src": "08 - Icon Shapes and Colors",
+      "zh": "08 - 图标形状与颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorSections",
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "Resistance color": {
+      "src": "Resistance color",
+      "zh": "抗性颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorSections"
+      ],
+      "seg": "hud"
+    },
+    "Color of every resistance icon.": {
+      "src": "Color of every resistance icon.",
+      "zh": "所有抗性图标的颜色。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorSections"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "08 - Bar Colors": {
+      "src": "08 - Bar Colors",
+      "zh": "08 - 血条颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "09 - Text Colors": {
+      "src": "09 - Text Colors",
+      "zh": "09 - 文本颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "Colors": {
+      "src": "Colors",
+      "zh": "颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "08 - Colors": {
+      "src": "08 - Colors",
+      "zh": "08 - 颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "10 - Icon Colors": {
+      "src": "10 - Icon Colors",
+      "zh": "10 - 图标颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "08 - Icon Colors": {
+      "src": "08 - Icon Colors",
+      "zh": "08 - 图标颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "13 - Hit Predictions": {
+      "src": "13 - Hit Predictions",
+      "zh": "13 - 命中预测",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "07 - Hit Predictions": {
+      "src": "07 - Hit Predictions",
+      "zh": "07 - 命中预测",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout",
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "14 - Bubble Bar": {
+      "src": "14 - Bubble Bar",
+      "zh": "14 - 气泡血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "12 - Bubble Bar": {
+      "src": "12 - Bubble Bar",
+      "zh": "12 - 气泡血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "09 - Hit Predictions": {
+      "src": "09 - Hit Predictions",
+      "zh": "09 - 命中预测",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "10 - Hit Predictions": {
+      "src": "10 - Hit Predictions",
+      "zh": "10 - 命中预测",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "11 - Hit Predictions": {
+      "src": "11 - Hit Predictions",
+      "zh": "11 - 命中预测",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "10 - Icon Shapes and Colors": {
+      "src": "10 - Icon Shapes and Colors",
+      "zh": "10 - 图标形状与颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "06 - Icon Shapes and Colors": {
+      "src": "06 - Icon Shapes and Colors",
+      "zh": "06 - 图标形状与颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "08 - Damage Icons": {
+      "src": "08 - Damage Icons",
+      "zh": "08 - 伤害图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "13 - Debug": {
+      "src": "13 - Debug",
+      "zh": "13 - 调试",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "11 - Debug": {
+      "src": "11 - Debug",
+      "zh": "11 - 调试",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout",
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "10 - Debug": {
+      "src": "10 - Debug",
+      "zh": "10 - 调试",
+      "homes": [
+        "method:EnemyHudReworkPlugin.MigrateLayout"
+      ],
+      "seg": "hud"
+    },
+    "Features": {
+      "src": "Features",
+      "zh": "功能",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "01 - General": {
+      "src": "01 - General",
+      "zh": "01 - 通用",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Preset": {
+      "src": "Preset",
+      "zh": "预设",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Author's Choice": {
+      "src": "Author's Choice",
+      "zh": "作者推荐",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Author's Choice applies my preferred settings, Vanilla a vanilla-style starting point. Picking either one overwrites the settings below.": {
+      "src": "Author's Choice applies my preferred settings, Vanilla a vanilla-style starting point. Picking either one overwrites the settings below.",
+      "zh": "作者之选套用我推荐的设置，原版风格则给出一个原版手感的起点。选任一项都会覆盖下面的设置。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Vanilla": {
+      "src": "Vanilla",
+      "zh": "原版",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.ApplyPreset"
+      ],
+      "seg": "hud"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "02 - Nameplates": {
+      "src": "02 - Nameplates",
+      "zh": "02 - 名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Transparent background": {
+      "src": "Transparent background",
+      "zh": "透明背景",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Make the gray background behind every bar the mod touches (health, stagger, bubble) see-through, like your own HUD bars.": {
+      "src": "Make the gray background behind every bar the mod touches (health, stagger, bubble) see-through, like your own HUD bars.",
+      "zh": "把本 MOD 涉及的每根条（生命、踉跄、护盾）背后的灰底改为透明，与你自己的 HUD 条一致。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Transparent bar background": {
+      "src": "Transparent bar background",
+      "zh": "血条背景透明",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Creature HP numbers": {
+      "src": "Creature HP numbers",
+      "zh": "生物生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Current HP": {
+      "src": "Current HP",
+      "zh": "当前生命值",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.ApplyPreset",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "HP numbers on creature bars: current HP, current/max HP, percentage, or None.": {
+      "src": "HP numbers on creature bars: current HP, current/max HP, percentage, or None.",
+      "zh": "生物血条上的数值：当前生命、当前/最大生命、百分比，或 None（不显示）。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Enemy Health Bar": {
+      "src": "Enemy Health Bar",
+      "zh": "敌人血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Health display": {
+      "src": "Health display",
+      "zh": "生命值显示",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Player HP numbers": {
+      "src": "Player HP numbers",
+      "zh": "玩家生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Current HP/Max HP": {
+      "src": "Current HP/Max HP",
+      "zh": "当前生命值/最大生命值",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.ApplyPreset",
+        "method:EnemyHudReworkPlugin.GetHealthDisplayMode",
+        "method:EnemyHudReworkPlugin.UpdateHealthValue",
+        "api:TMP_Text.set_text",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "hud"
+    },
+    "HP numbers on other players' bars: current HP, current/max HP, percentage, or None.": {
+      "src": "HP numbers on other players' bars: current HP, current/max HP, percentage, or None.",
+      "zh": "其他玩家血条上的数值：当前生命、当前/最大生命、百分比，或 None（不显示）。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Player Health Bar": {
+      "src": "Player Health Bar",
+      "zh": "玩家血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Double size creature bars": {
+      "src": "Double size creature bars",
+      "zh": "生物血条双倍大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Doubles the thickness of creature health bars while keeping their width.": {
+      "src": "Doubles the thickness of creature health bars while keeping their width.",
+      "zh": "生物血条厚度加倍，宽度不变。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Double size": {
+      "src": "Double size",
+      "zh": "双倍厚度",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Double size player bars": {
+      "src": "Double size player bars",
+      "zh": "玩家血条双倍大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Doubles the thickness of other players' health bars while keeping their width.": {
+      "src": "Doubles the thickness of other players' health bars while keeping their width.",
+      "zh": "其他玩家血条厚度加倍，宽度不变。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Uppercase creature names": {
+      "src": "Uppercase creature names",
+      "zh": "生物名称大写",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Show creature names in uppercase.": {
+      "src": "Show creature names in uppercase.",
+      "zh": "以大写显示生物名称。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Uppercase names": {
+      "src": "Uppercase names",
+      "zh": "名字大写",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Star count past two stars": {
+      "src": "Star count past two stars",
+      "zh": "超过两星后的星数显示",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Creatures with more than two stars (from level mods) show one star and the count next to it, instead of the game's nothing. Also keeps other mods from switching the stars around. Off is the game's own stars.": {
+      "src": "Creatures with more than two stars (from level mods) show one star and the count next to it, instead of the game's nothing. Also keeps other mods from switching the stars around. Off is the game's own stars.",
+      "zh": "星级高于两星（来自等级类 MOD）的生物只画一颗星、旁边写星数，而不是像原版那样什么都不显示。同时阻止其他 MOD 来回改星。设为关闭则用游戏原本的星级。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Critical hit flash": {
+      "src": "Critical hit flash",
+      "zh": "暴击闪烁",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "A creature bar's frame flashes white, like the game's own flashes, when a backstab or a hit on a staggered creature lands. Never on the killing blow.": {
+      "src": "A creature bar's frame flashes white, like the game's own flashes, when a backstab or a hit on a staggered creature lands. Never on the killing blow.",
+      "zh": "背刺或击中处于踉跄状态的生物时，生物血条外框像游戏自带的那样闪白。致命一击不闪。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Status effects": {
+      "src": "Status effects",
+      "zh": "状态效果",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Icons left of a creature's or player's health bar while they're burning, frozen, shocked, poisoned or hit by spirit: the same icons as those damage types. With Icon style on Game icons, the game's own status icons instead. Other players need Enemy HUD for theirs to show.": {
+      "src": "Icons left of a creature's or player's health bar while they're burning, frozen, shocked, poisoned or hit by spirit: the same icons as those damage types. With Icon style on Game icons, the game's own status icons instead. Other players need Enemy HUD for theirs to show.",
+      "zh": "生物或玩家处于燃烧、冰冻、电击、中毒或被精神伤害击中时，血条左侧显示的图标：与对应伤害类型相同的图标。若「图标风格」设为「游戏图标」，改用游戏自带的状态图标。其他玩家需装有 Enemy HUD 才能看到自己的。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Other status effects": {
+      "src": "Other status effects",
+      "zh": "其他状态效果",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "The game's icons, right of the health bar, for other effects that change the creature or player itself: its resistances, speed, damage, stagger or armor (wet, tarred, harpooned, resistance meads...). Effects that don't (cold, rested...) aren't shown, except wet, which makes fire burn faster. Players have their own list, see Player nameplate effects.": {
+      "src": "The game's icons, right of the health bar, for other effects that change the creature or player itself: its resistances, speed, damage, stagger or armor (wet, tarred, harpooned, resistance meads...). Effects that don't (cold, rested...) aren't shown, except wet, which makes fire burn faster. Players have their own list, see Player nameplate effects.",
+      "zh": "血条右侧显示游戏图标，用于其他会改变生物或玩家自身的效果：抗性、速度、伤害、踉跄或护甲（潮湿、沾焦油、被鱼叉钉住、抗性蜜酒……）。不改变这些的效果不显示（寒冷、休息好了……），但潮湿例外，它会让火焰烧得更快。玩家另有自己的列表，见「玩家名牌效果」。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Player nameplate effects": {
+      "src": "Player nameplate effects",
+      "zh": "玩家名牌效果",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Status effect icons right of other players' health bars: rested, encumbered, their Forsaken power, wet, then cold or freezing, in that order. Other players need Enemy HUD for theirs to show.": {
+      "src": "Status effect icons right of other players' health bars: rested, encumbered, their Forsaken power, wet, then cold or freezing, in that order. Other players need Enemy HUD for theirs to show.",
+      "zh": "其他玩家血条右侧的状态图标：休息好了、超重、他们的遗弃之力、潮湿，然后是寒冷或冰冻，按此顺序。其他玩家需装有 Enemy HUD 才能看到。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Awareness display": {
+      "src": "Awareness display",
+      "zh": "警觉显示",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "How a creature shows that it noticed you. Pastel: soft name colors. Normal: stronger Valheim name colors. Icons: the vanilla awareness icons. None: nothing.": {
+      "src": "How a creature shows that it noticed you. Pastel: soft name colors. Normal: stronger Valheim name colors. Icons: the vanilla awareness icons. None: nothing.",
+      "zh": "生物察觉你时的提示方式。Pastel：柔和的名称颜色。Normal：更浓的英灵神殿配色。Icons：原版的察觉图标。None：不提示。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Normal": {
+      "src": "Normal",
+      "zh": "普通",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "03 - Boss Bar": {
+      "src": "03 - Boss Bar",
+      "zh": "03 - 首领血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "HP numbers": {
+      "src": "HP numbers",
+      "zh": "生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "HP numbers on boss bars: current HP, current/max HP, percentage, or None.": {
+      "src": "HP numbers on boss bars: current HP, current/max HP, percentage, or None.",
+      "zh": "首领血条上的数值：当前生命、当前/最大生命、百分比，或 None（不显示）。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Boss Health Bar": {
+      "src": "Boss Health Bar",
+      "zh": "首领血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "HP numbers position": {
+      "src": "HP numbers position",
+      "zh": "生命数字位置",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Tracked follows the right edge of the boss health fill, never past the bar's left end. Centered keeps the HP numbers and DPS in the middle of the bar.": {
+      "src": "Tracked follows the right edge of the boss health fill, never past the bar's left end. Centered keeps the HP numbers and DPS in the middle of the bar.",
+      "zh": "Tracked 跟随首领血量的填充右缘移动，不会越过血条左端。Centered 把生命数值与 DPS 固定放在血条中间。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Health counter position": {
+      "src": "Health counter position",
+      "zh": "生命值计数位置",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Damage per second under the boss HP numbers, from all damage the boss takes. On shows the number (230), On + DPS adds the label (230 DPS).": {
+      "src": "Damage per second under the boss HP numbers, from all damage the boss takes. On shows the number (230), On + DPS adds the label (230 DPS).",
+      "zh": "首领生命数值下方显示每秒伤害，统计首领受到的全部伤害。On 只显示数字（230），On + DPS 再带上标签（230 DPS）。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "DPS Meter": {
+      "src": "DPS Meter",
+      "zh": "DPS 计量表",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Boss DPS": {
+      "src": "Boss DPS",
+      "zh": "首领 DPS",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Name color": {
+      "src": "Name color",
+      "zh": "名称颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Boss name color: Pastel is soft pink, Vanilla is Valheim red, White is white.": {
+      "src": "Boss name color: Pastel is soft pink, Vanilla is Valheim red, White is white.",
+      "zh": "首领名称颜色：Pastel 为柔和粉色，Vanilla 为英灵神殿红，White 为白色。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Boss name color": {
+      "src": "Boss name color",
+      "zh": "首领名称颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "04 - Custom Bars": {
+      "src": "04 - Custom Bars",
+      "zh": "04 - 自定义血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Stagger bar": {
+      "src": "Stagger bar",
+      "zh": "踉跄条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "A stagger meter under creature and player health bars, styled after your own. It fills as they take stagger damage and flashes when they stagger.": {
+      "src": "A stagger meter under creature and player health bars, styled after your own. It fills as they take stagger damage and flashes when they stagger.",
+      "zh": "生物与玩家血条下方的踉跄条，样式仿照你自己的。受到踉跄伤害时逐渐填满，进入踉跄时闪烁。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Stagger Bar": {
+      "src": "Stagger Bar",
+      "zh": "踉跄条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Stagger recovery overlay": {
+      "src": "Stagger recovery overlay",
+      "zh": "踉跄恢复覆盖层",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "During a stagger, a yellow layer recedes across the stagger bar over the creature's real stagger time (the window in which your hits deal double damage).": {
+      "src": "During a stagger, a yellow layer recedes across the stagger bar over the creature's real stagger time (the window in which your hits deal double damage).",
+      "zh": "踉跄期间，一层黄色按该生物真实的踉跄时长（你的攻击造成双倍伤害的窗口）沿踉跄条退去。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Recovery overlay": {
+      "src": "Recovery overlay",
+      "zh": "恢复遮罩",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Show on damage": {
+      "src": "Show on damage",
+      "zh": "受击时显示",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Show on parry": {
+      "src": "Show on parry",
+      "zh": "招架时显示",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "05 - Visibility": {
+      "src": "05 - Visibility",
+      "zh": "05 - 可见性",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Reveal on hit or parry": {
+      "src": "Reveal on hit or parry",
+      "zh": "命中或招架时显示",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Show a creature's bar for 3 seconds after you hit it or parry its attack; each one restarts the timer. While revealed it also counts as hovered for the hover settings below.": {
+      "src": "Show a creature's bar for 3 seconds after you hit it or parry its attack; each one restarts the timer. While revealed it also counts as hovered for the hover settings below.",
+      "zh": "击中或招架某生物的进攻后，显示其血条 3 秒，每次命中都重新计时。亮出期间也算「悬停」，适用下面的悬停设置。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Keep nameplates on screen": {
+      "src": "Keep nameplates on screen",
+      "zh": "名牌保持在屏幕上",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Keep visible creature nameplates within the screen edges. Ones above the screen slide along the top edge.": {
+      "src": "Keep visible creature nameplates within the screen edges. Ones above the screen slide along the top edge.",
+      "zh": "可见的生物名牌限制在屏幕边缘以内。位于屏幕上方的会贴着上沿滑动。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Keep bars on screen": {
+      "src": "Keep bars on screen",
+      "zh": "血条保持在屏幕内",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Show far creatures you look at": {
+      "src": "Show far creatures you look at",
+      "zh": "显示你注视的远处生物",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "A creature's bar also shows when you look at it from further away than the game shows bars (up to 50 m, as far as the game lets you look at creatures). It goes away again when you look away (after the hover delay).": {
+      "src": "A creature's bar also shows when you look at it from further away than the game shows bars (up to 50 m, as far as the game lets you look at creatures). It goes away again when you look away (after the hover delay).",
+      "zh": "你从超出游戏显示距离的地方看向某生物时也显示它的血条（最远 50 米，即游戏允许你注视生物的极限距离）。移开视线后（经过悬停延迟）消失。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Creature HP numbers only on hover": {
+      "src": "Creature HP numbers only on hover",
+      "zh": "仅在悬停时显示生物生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "HP numbers only show on the creature you're looking at, or just hit or parried. Bosses always show theirs.": {
+      "src": "HP numbers only show on the creature you're looking at, or just hit or parried. Bosses always show theirs.",
+      "zh": "生命数值只在正注视、刚击中或刚招架的生物上显示。首领始终显示。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Player HP numbers only on hover": {
+      "src": "Player HP numbers only on hover",
+      "zh": "仅在悬停时显示玩家生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "HP numbers on other players' bars only show on the player your crosshair is on.": {
+      "src": "HP numbers on other players' bars only show on the player your crosshair is on.",
+      "zh": "其他玩家血条上的数值只在准星所指的玩家上显示。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Damage icons only on hover": {
+      "src": "Damage icons only on hover",
+      "zh": "仅在悬停时显示伤害图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Damage type icons only show on the creature you're looking at, or just hit or parried. Bosses always show theirs. Works together with Limited mode.": {
+      "src": "Damage type icons only show on the creature you're looking at, or just hit or parried. Bosses always show theirs. Works together with Limited mode.",
+      "zh": "伤害类型图标只在正注视、刚击中或刚招架的生物上显示。首领始终显示。与「精简模式」配合生效。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Fade creature nameplates unless hovered": {
+      "src": "Fade creature nameplates unless hovered",
+      "zh": "未悬停时淡化生物名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Dim creature nameplates to 10% unless you're looking at that creature, or just hit or parried it. Bosses always show fully.": {
+      "src": "Dim creature nameplates to 10% unless you're looking at that creature, or just hit or parried it. Bosses always show fully.",
+      "zh": "除正注视、刚击中或刚招架的生物外，生物名牌淡化到 10%。首领始终完整显示。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Fade player nameplates unless hovered": {
+      "src": "Fade player nameplates unless hovered",
+      "zh": "未悬停时淡化玩家名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Dim other players' nameplates to 10% unless your crosshair is on them.": {
+      "src": "Dim other players' nameplates to 10% unless your crosshair is on them.",
+      "zh": "准星未指向其他玩家时，其名牌淡化到 10%。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Fade unfocused player nameplates": {
+      "src": "Fade unfocused player nameplates",
+      "zh": "淡化未瞄准的玩家名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "03 - Weakness Icons": {
+      "src": "03 - Weakness Icons",
+      "zh": "03 - 弱点图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Enemy weaknesses": {
+      "src": "Enemy weaknesses",
+      "zh": "敌人弱点",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Enemy resistances": {
+      "src": "Enemy resistances",
+      "zh": "敌人抗性",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Boss weaknesses": {
+      "src": "Boss weaknesses",
+      "zh": "首领弱点",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Boss resistances": {
+      "src": "Boss resistances",
+      "zh": "首领抗性",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Weakness icons": {
+      "src": "Weakness icons",
+      "zh": "弱点图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Resistance icons": {
+      "src": "Resistance icons",
+      "zh": "抗性图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "06 - Damage Icons": {
+      "src": "06 - Damage Icons",
+      "zh": "06 - 伤害图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Limited mode": {
+      "src": "Limited mode",
+      "zh": "限定模式",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "The damage types your weapon in hand (plus its ammo) can deal. Highlight: their icons are a little bigger and brighter, every other icon still shows. Limited: only their icons show. Off: all icons the same.": {
+      "src": "The damage types your weapon in hand (plus its ammo) can deal. Highlight: their icons are a little bigger and brighter, every other icon still shows. Limited: only their icons show. Off: all icons the same.",
+      "zh": "你手中武器（及其弹药）能造成的伤害类型。Highlight：这些类型的图标略大略亮，其余图标照常显示。Limited：只显示这些图标。Off：所有图标一视同仁。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Hit response": {
+      "src": "Hit response",
+      "zh": "命中反馈",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "When a creature is hit by a damage type it's weak to, that icon flashes white and swells for a moment; types it resists or is immune to go darker and shrink instead.": {
+      "src": "When a creature is hit by a damage type it's weak to, that icon flashes white and swells for a moment; types it resists or is immune to go darker and shrink instead.",
+      "zh": "生物被自己弱点的伤害类型击中时，该图标闪白并短暂放大；被其抗性或免疫的类型击中时，则变暗缩小。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Nameplate icons": {
+      "src": "Nameplate icons",
+      "zh": "名牌图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Damage type icons at the right end of a nameplate's star row: weaknesses in color, resistances in faint gray. Read from the creature itself, so modded creatures work too.": {
+      "src": "Damage type icons at the right end of a nameplate's star row: weaknesses in color, resistances in faint gray. Read from the creature itself, so modded creatures work too.",
+      "zh": "名牌星级行右端的伤害类型图标：弱点用彩色，抗性用淡灰。数据直接读自生物本身，改过的生物也适用。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Resistances for player nameplates": {
+      "src": "Resistances for player nameplates",
+      "zh": "玩家名牌的抗性",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Shows other players' damage type icons too, with the same settings as other nameplates: what their armor and status effects make them weak or resistant to. Limited mode doesn't apply to them, as they're there to help in multiplayer.": {
+      "src": "Shows other players' damage type icons too, with the same settings as other nameplates: what their armor and status effects make them weak or resistant to. Limited mode doesn't apply to them, as they're there to help in multiplayer.",
+      "zh": "也显示其他玩家的伤害类型图标，设置与其他名牌相同：其护甲与状态效果带来的弱点或抗性。「精简模式」不适用于他们，因为这功能是为联机互助而设的。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Boss icons": {
+      "src": "Boss icons",
+      "zh": "首领图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Damage type icons on boss bars: weaknesses left of the name, resistances right of it.": {
+      "src": "Damage type icons on boss bars: weaknesses left of the name, resistances right of it.",
+      "zh": "首领血条上的伤害类型图标：弱点在名称左侧，抗性在右侧。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Damage types a creature is immune to, as darker icons after its resistances. Notable only leaves out spirit, chop and pickaxe, which most creatures are immune to; All shows every immunity. With All, Limited mode is recommended to keep it uncluttered.": {
+      "src": "Damage types a creature is immune to, as darker icons after its resistances. Notable only leaves out spirit, chop and pickaxe, which most creatures are immune to; All shows every immunity. With All, Limited mode is recommended to keep it uncluttered.",
+      "zh": "生物免疫的伤害类型，以更暗的图标排在抗性之后。Notable 只略去精神、切剁与镐击——多数生物都免疫这三类；All 显示全部免疫。选 All 时建议开启精简模式，免得杂乱。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Icon style": {
+      "src": "Icon style",
+      "zh": "图标样式",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Icons in item tooltips": {
+      "src": "Icons in item tooltips",
+      "zh": "物品悬浮提示中的图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Item tooltips show each damage type's icon in front of its line (\"Slash: 20\"), in the icon style and colors set here.": {
+      "src": "Item tooltips show each damage type's icon in front of its line (\"Slash: 20\"), in the icon style and colors set here.",
+      "zh": "物品提示为每行伤害类型在行首加上对应图标（「劈砍：20」），风格与颜色沿用此处的设置。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "09 - Fine Tuning": {
+      "src": "09 - Fine Tuning",
+      "zh": "09 - 细调",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Text size": {
+      "src": "Text size",
+      "zh": "文字大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Scale of the mod's numbers: HP numbers on all bars and the boss DPS. 1.0 is the original size.": {
+      "src": "Scale of the mod's numbers: HP numbers on all bars and the boss DPS. 1.0 is the original size.",
+      "zh": "本 MOD 数字的缩放：所有血条上的生命数值与首领 DPS。1.0 为原始大小。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin.DropRetiredSettings",
+        "method:EnemyHudReworkPlugin.DecorateTooltip"
+      ],
+      "seg": "hud"
+    },
+    "HP and percent font size": {
+      "src": "HP and percent font size",
+      "zh": "生命值与百分比字体大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Icon size": {
+      "src": "Icon size",
+      "zh": "图标大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Size of the damage type icons, relative to the level stars. 1.0 is exactly star size.": {
+      "src": "Size of the damage type icons, relative to the level stars. 1.0 is exactly star size.",
+      "zh": "伤害类型图标的大小，相对星级而言。1.0 正好等于星星的大小。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Icons per row": {
+      "src": "Icons per row",
+      "zh": "每行图标数",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "How many icons fit in a creature's star row before the next row starts below.": {
+      "src": "How many icons fit in a creature's star row before the next row starts below.",
+      "zh": "生物星级行里一行能放几个图标，超出后换到下方下一行。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Star row height": {
+      "src": "Star row height",
+      "zh": "星行高度",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Height of the level stars and damage type icons under the bar. 0 is the vanilla height; lower numbers move them down, higher up. They still drop below the stagger bar when it shows.": {
+      "src": "Height of the level stars and damage type icons under the bar. 0 is the vanilla height; lower numbers move them down, higher up. They still drop below the stagger bar when it shows.",
+      "zh": "血条下方星级与伤害类型图标的高度。0 为原版高度；数值越小越往下，越大越往上。显示踉跄条时仍会落到其下方。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Stagger bar gap": {
+      "src": "Stagger bar gap",
+      "zh": "踉跄条间隙",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Space between the health bar and the stagger bar. Higher moves the stagger bar lower; the star row moves with it.": {
+      "src": "Space between the health bar and the stagger bar. Higher moves the stagger bar lower; the star row moves with it.",
+      "zh": "血条与踉跄条之间的空隙。数值越大踉跄条越低，星级行随之移动。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Boss icon height": {
+      "src": "Boss icon height",
+      "zh": "首领图标高度",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Height of the boss icons. 0 stands them on the name's baseline; lower moves them down.": {
+      "src": "Height of the boss icons. 0 stands them on the name's baseline; lower moves them down.",
+      "zh": "首领图标的高度。0 使其立于名称基线上；更小的值把它往下移。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Boss icon spacing": {
+      "src": "Boss icon spacing",
+      "zh": "首领图标间距",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Space between the boss name and its icons, on both sides. Higher moves weaknesses further left and resistances further right.": {
+      "src": "Space between the boss name and its icons, on both sides. Higher moves weaknesses further left and resistances further right.",
+      "zh": "首领名称与两侧图标之间的空隙。数值越大，弱点越靠左，抗性越靠右。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Hover delay": {
+      "src": "Hover delay",
+      "zh": "悬停延迟",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "For the hover settings in Visibility: how many seconds a creature or player still counts as hovered after you look away (or after a hit or parry reveal ends). 0 is right away.": {
+      "src": "For the hover settings in Visibility: how many seconds a creature or player still counts as hovered after you look away (or after a hit or parry reveal ends). 0 is right away.",
+      "zh": "用于「可见性」里的悬停设置：移开视线（或击中、招架的高亮结束后）生物或玩家还算「悬停」的秒数。0 为立即失效。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Limited mode delay": {
+      "src": "Limited mode delay",
+      "zh": "限定模式延迟",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "How many seconds icons for a weapon you switched away from stay shown in Limited mode. 0 hides them right away.": {
+      "src": "How many seconds icons for a weapon you switched away from stay shown in Limited mode. 0 hides them right away.",
+      "zh": "换下的武器，其图标在精简模式下还会继续显示几秒。0 为立即隐藏。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "10 - Multiplayer": {
+      "src": "10 - Multiplayer",
+      "zh": "10 - 多人",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Sync info": {
+      "src": "Sync info",
+      "zh": "同步信息",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Share what only your game knows with other players who have Enemy HUD: stagger, bubbles, status effects, critical hits and hit responses of creatures your game runs. Off keeps it all to yourself (and others won't see those for your creatures).": {
+      "src": "Share what only your game knows with other players who have Enemy HUD: stagger, bubbles, status effects, critical hits and hit responses of creatures your game runs. Off keeps it all to yourself (and others won't see those for your creatures).",
+      "zh": "把你游戏才知道的信息共享给装了 Enemy HUD 的其他玩家：你这边运行的生物的踉跄、护盾、状态效果、暴击与命中反馈。关闭则一切只留给自己（别人也看不到你这些生物的对应信息）。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Multiplayer": {
+      "src": "Multiplayer",
+      "zh": "多人游戏",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "11 - Multiplayer": {
+      "src": "11 - Multiplayer",
+      "zh": "11 - 多人",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Sync stagger": {
+      "src": "Sync stagger",
+      "zh": "同步踉跄",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Test boss bar": {
+      "src": "Test boss bar",
+      "zh": "测试首领血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Show a test boss bar using your own character's health and resistances.": {
+      "src": "Show a test boss bar using your own character's health and resistances.",
+      "zh": "用你自己角色的生命与抗性显示一条测试用首领血条。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "(Debug) Player boss health bar": {
+      "src": "(Debug) Player boss health bar",
+      "zh": "（调试）玩家首领血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "12 - Debug": {
+      "src": "12 - Debug",
+      "zh": "12 - 调试",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "See your own nameplate": {
+      "src": "See your own nameplate",
+      "zh": "查看自己的名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Show your own multiplayer nameplate above your character.": {
+      "src": "Show your own multiplayer nameplate above your character.",
+      "zh": "在你角色上方显示你自己的联机名牌。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Enemy DPS": {
+      "src": "Enemy DPS",
+      "zh": "敌人 DPS",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Player DPS": {
+      "src": "Player DPS",
+      "zh": "玩家 DPS",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "DPS font size": {
+      "src": "DPS font size",
+      "zh": "DPS 字体大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "04 - Stagger Bar": {
+      "src": "04 - Stagger Bar",
+      "zh": "04 - 踉跄条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Star row drop": {
+      "src": "Star row drop",
+      "zh": "星行下沉",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Weakness display": {
+      "src": "Weakness display",
+      "zh": "弱点显示",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Weakness ring": {
+      "src": "Weakness ring",
+      "zh": "弱点环",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Weakness hit flash": {
+      "src": "Weakness hit flash",
+      "zh": "弱点命中闪光",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Low-health priority threshold (%)": {
+      "src": "Low-health priority threshold (%)",
+      "zh": "低生命优先阈值（%）",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Status Effects": {
+      "src": "Status Effects",
+      "zh": "状态效果",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Color": {
+      "src": "Color",
+      "zh": "颜色",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Show recovery overlay": {
+      "src": "Show recovery overlay",
+      "zh": "显示恢复遮罩",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "09 - Multiplayer": {
+      "src": "09 - Multiplayer",
+      "zh": "09 - 多人",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Sync interval (seconds)": {
+      "src": "Sync interval (seconds)",
+      "zh": "同步间隔（秒）",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Sync minimum change": {
+      "src": "Sync minimum change",
+      "zh": "同步最小变化",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "07 - Appearance": {
+      "src": "07 - Appearance",
+      "zh": "07 - 外观",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Health segments": {
+      "src": "Health segments",
+      "zh": "生命分段",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Boss DPS text size": {
+      "src": "Boss DPS text size",
+      "zh": "首领 DPS 文本大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Hide on unstaggerable enemies": {
+      "src": "Hide on unstaggerable enemies",
+      "zh": "对无法踉跄的敌人隐藏",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Damage icons in tooltips": {
+      "src": "Damage icons in tooltips",
+      "zh": "悬浮提示中的伤害图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin.DropRetiredSettings"
+      ],
+      "seg": "hud"
+    },
+    "Effect": {
+      "src": "Effect",
+      "zh": "效果",
+      "homes": [
+        "method:EnemyHudReworkPlugin.UpdateOtherEffects"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Hit predictions": {
+      "src": "Hit predictions",
+      "zh": "命中预测",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud"
+    },
+    "On the enemy you are looking at, show the part of its health bar that one hit with your weapon would take off, and how far it would push its stagger bar. Uses the typical hit by default (see Damage roll). Bare hands show nothing.": {
+      "src": "On the enemy you are looking at, show the part of its health bar that one hit with your weapon would take off, and how far it would push its stagger bar. Uses the typical hit by default (see Damage roll). Bare hands show nothing.",
+      "zh": "在你正注视的敌人身上，显示你手中武器一次攻击会削掉血条的那一段，以及会把踉跄条推多远。默认按「典型一击」计算（见「伤害浮动」）。空手不显示。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "High contrast": {
+      "src": "High contrast",
+      "zh": "高对比度",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Show the health prediction in the yellow of the bar's damage trail and the stagger prediction in the game's UI blue, instead of the quieter defaults (the health bar's own red at half brightness, and the gray trail of your own stamina bar).": {
+      "src": "Show the health prediction in the yellow of the bar's damage trail and the stagger prediction in the game's UI blue, instead of the quieter defaults (the health bar's own red at half brightness, and the gray trail of your own stamina bar).",
+      "zh": "生命预测用血条伤害残影的黄色、踉跄预测用游戏界面的蓝色，代替更低调的默认色（血条自身的红色减半亮度，以及你自己耐力条的灰色残影）。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Primary, secondary while using it": {
+      "src": "Primary, secondary while using it",
+      "zh": "主手，使用中为副手",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud"
+    },
+    "Which attack the predictions show when you are not attacking. While you do an attack, it always shows that one.": {
+      "src": "Which attack the predictions show when you are not attacking. While you do an attack, it always shows that one.",
+      "zh": "未出手时预测采用哪种攻击。你正在出手时，则始终显示当前这一次。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Secondary, primary while using it": {
+      "src": "Secondary, primary while using it",
+      "zh": "副手，使用中为主手",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig",
+        "method:EnemyHudReworkPlugin.EnsureBaseHit"
+      ],
+      "seg": "hud"
+    },
+    "Hit prediction attack": {
+      "src": "Hit prediction attack",
+      "zh": "命中预测攻击",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud"
+    },
+    "Damage roll": {
+      "src": "Damage roll",
+      "zh": "伤害浮动",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud"
+    },
+    "Typical hit": {
+      "src": "Typical hit",
+      "zh": "典型命中",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud"
+    },
+    "Every hit rolls its damage between a low and a high value, all equally likely. Typical hit shows the middle of that range; Weakest possible hit shows the bottom, so it never promises more than you deal.": {
+      "src": "Every hit rolls its damage between a low and a high value, all equally likely. Typical hit shows the middle of that range; Weakest possible hit shows the bottom, so it never promises more than you deal.",
+      "zh": "每次命中都会在最低与最高之间随机取值，概率均等。Typical hit 取区间中值；Weakest possible hit 取下限，因此绝不会承诺打出更多。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "seg": "hud",
+      "zhsrc": "corpus"
+    },
+    "Weakest possible hit": {
+      "src": "Weakest possible hit",
+      "zh": "最弱的可能命中",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindHitPredictionConfig",
+        "method:EnemyHudReworkPlugin.EnsureBaseHit"
+      ],
+      "seg": "hud"
+    },
+    "Status": {
+      "src": "Status",
+      "zh": "状态",
+      "homes": [
+        "method:EnemyHudReworkPlugin.UpdateStatusIcons"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Font scale applied: HP x": {
+      "src": "Font scale applied: HP x",
+      "zh": "已应用字体缩放：生命 ×",
+      "homes": [
+        "method:EnemyHudReworkPlugin.ReportFontIfAdjusted"
+      ],
+      "seg": "hud"
+    },
+    "Burning": {
+      "src": "Burning",
+      "zh": "燃烧",
+      "homes": [
+        "method:EnemyHudReworkPlugin.FindGameIcon"
+      ],
+      "seg": "hud"
+    },
+    "Frost": {
+      "src": "Frost",
+      "zh": "冰霜",
+      "homes": [
+        "method:EnemyHudReworkPlugin.FindGameIcon",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Lightning": {
+      "src": "Lightning",
+      "zh": "闪电",
+      "homes": [
+        "method:EnemyHudReworkPlugin.FindGameIcon",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Poison": {
+      "src": "Poison",
+      "zh": "蛊毒",
+      "homes": [
+        "method:EnemyHudReworkPlugin.FindGameIcon",
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "灵质",
+      "homes": [
+        "method:EnemyHudReworkPlugin.FindGameIcon"
+      ],
+      "seg": "hud"
+    },
+    "Blunt": {
+      "src": "Blunt",
+      "zh": "锤击",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Slash": {
+      "src": "Slash",
+      "zh": "劈砍",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Pierce": {
+      "src": "Pierce",
+      "zh": "戳刺",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "Fire": {
+      "src": "Fire",
+      "zh": "火焰",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Spirit": {
+      "src": "Spirit",
+      "zh": "精神",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Pickaxe": {
+      "src": "Pickaxe",
+      "zh": "镐",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Chop": {
+      "src": "Chop",
+      "zh": "切剁",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "02 - Creature Bars": {
+      "src": "02 - Creature Bars",
+      "zh": "02 - 生物血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "02 - In-World Nameplates": {
+      "src": "02 - In-World Nameplates",
+      "zh": "02 - 世界内名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "06 - Player Nameplates": {
+      "src": "06 - Player Nameplates",
+      "zh": "06 - 玩家名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "09 - Player Nameplates": {
+      "src": "09 - Player Nameplates",
+      "zh": "09 - 玩家名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "08 - Player Nameplates": {
+      "src": "08 - Player Nameplates",
+      "zh": "08 - 玩家名牌",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "05 - Boss Bar": {
+      "src": "05 - Boss Bar",
+      "zh": "05 - 首领血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "08 - Boss Bar": {
+      "src": "08 - Boss Bar",
+      "zh": "08 - 首领血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "07 - Boss Bar": {
+      "src": "07 - Boss Bar",
+      "zh": "07 - 首领血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "03 - HUD": {
+      "src": "03 - HUD",
+      "zh": "03 - HUD",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Boss HP numbers": {
+      "src": "Boss HP numbers",
+      "zh": "首领生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Health text position": {
+      "src": "Health text position",
+      "zh": "生命文本位置",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Boss HP numbers position": {
+      "src": "Boss HP numbers position",
+      "zh": "首领生命数字位置",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "07 - Stagger Bar": {
+      "src": "07 - Stagger Bar",
+      "zh": "07 - 踉跄条",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "03 - Modded Bars": {
+      "src": "03 - Modded Bars",
+      "zh": "03 - 模组血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "03 - Visibility": {
+      "src": "03 - Visibility",
+      "zh": "03 - 可见性",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "04 - Visibility": {
+      "src": "04 - Visibility",
+      "zh": "04 - 可见性",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Dynamic HP numbers": {
+      "src": "Dynamic HP numbers",
+      "zh": "动态生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "04 - Focus": {
+      "src": "04 - Focus",
+      "zh": "04 - 聚焦",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "05 - Focus": {
+      "src": "05 - Focus",
+      "zh": "05 - 聚焦",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Creature HP numbers only on focus": {
+      "src": "Creature HP numbers only on focus",
+      "zh": "仅在聚焦时显示生物生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Player HP numbers only on focus": {
+      "src": "Player HP numbers only on focus",
+      "zh": "仅在聚焦时显示玩家生命数字",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Dynamic mode": {
+      "src": "Dynamic mode",
+      "zh": "动态模式",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Dynamic icons": {
+      "src": "Dynamic icons",
+      "zh": "动态图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Damage icons only on focus": {
+      "src": "Damage icons only on focus",
+      "zh": "仅在聚焦时显示伤害图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Fade unless looked at": {
+      "src": "Fade unless looked at",
+      "zh": "未注视时淡化",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Fade creatures out of focus": {
+      "src": "Fade creatures out of focus",
+      "zh": "非聚焦时淡化生物",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Fade creatures unless hovered": {
+      "src": "Fade creatures unless hovered",
+      "zh": "未悬停时淡化生物",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Fade unless aimed at": {
+      "src": "Fade unless aimed at",
+      "zh": "未瞄准时淡化",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Fade players unless aimed at": {
+      "src": "Fade players unless aimed at",
+      "zh": "未瞄准时淡化玩家",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Fade players out of focus": {
+      "src": "Fade players out of focus",
+      "zh": "非聚焦时淡化玩家",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Fade players unless hovered": {
+      "src": "Fade players unless hovered",
+      "zh": "未悬停时淡化玩家",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "05 - Damage Icons": {
+      "src": "05 - Damage Icons",
+      "zh": "05 - 伤害图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Enemy icons": {
+      "src": "Enemy icons",
+      "zh": "敌人图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Creature icons": {
+      "src": "Creature icons",
+      "zh": "生物图标",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "HP text size": {
+      "src": "HP text size",
+      "zh": "生命文本大小",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "11 - Fine Tuning": {
+      "src": "11 - Fine Tuning",
+      "zh": "11 - 细调",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Gap below health bar": {
+      "src": "Gap below health bar",
+      "zh": "血条下方间隙",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Dynamic mode delay": {
+      "src": "Dynamic mode delay",
+      "zh": "动态模式延迟",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Look-away delay": {
+      "src": "Look-away delay",
+      "zh": "移开视线延迟",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Focus delay": {
+      "src": "Focus delay",
+      "zh": "聚焦延迟",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "12 - Multiplayer": {
+      "src": "12 - Multiplayer",
+      "zh": "12 - 多人",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "fire": {
+      "src": "fire",
+      "zh": "火焰",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "frost": {
+      "src": "frost",
+      "zh": "冰霜",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "lightning": {
+      "src": "lightning",
+      "zh": "闪电",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud",
+      "zhsrc": "reuse"
+    },
+    "poison": {
+      "src": "poison",
+      "zh": "蛊毒",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "spirit": {
+      "src": "spirit",
+      "zh": "精神",
+      "homes": [
+        "method:EnemyHudReworkPlugin..cctor"
+      ],
+      "seg": "hud"
+    },
+    "DPS": {
+      "src": "DPS",
+      "zh": "DPS",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "EVIL": {
+      "src": "EVIL",
+      "zh": "敌对",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "ALTER EGO": {
+      "src": "ALTER EGO",
+      "zh": "另一个自我",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin/RememberLocalOutgoingDamage"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:EnemyHudRework.BubblePatches/CharacterStart"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:EnemyHudRework.BubblePatches/ShieldEnd"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Shape of the": {
+      "src": "Shape of the",
+      "zh": "形状："
+    },
+    "Color of the": {
+      "src": "Color of the",
+      "zh": "颜色："
+    },
+    "icon when the creature is weak to it.": {
+      "src": "icon when the creature is weak to it.",
+      "zh": "生物对其有弱点时显示的图标。"
+    },
+    "Health bars": {
+      "src": "Health bars",
+      "zh": "血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Default health-fill color for enemies, bosses, players, and friendly creatures. Specific bar color settings take priority.": {
+      "src": "Default health-fill color for enemies, bosses, players, and friendly creatures. Specific bar color settings take priority.",
+      "zh": "敌人、首领、玩家和友方生物血条的默认填充色。单独设置的血条颜色优先。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Player health bars": {
+      "src": "Player health bars",
+      "zh": "玩家血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Health-fill color for multiplayer player nameplates.": {
+      "src": "Health-fill color for multiplayer player nameplates.",
+      "zh": "多人游戏里玩家名牌的血条填充色。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Enemy health bars": {
+      "src": "Enemy health bars",
+      "zh": "敌人血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Health-fill color for hostile enemy nameplates.": {
+      "src": "Health-fill color for hostile enemy nameplates.",
+      "zh": "敌对生物名牌的血条填充色。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Friendly health bars": {
+      "src": "Friendly health bars",
+      "zh": "友方血条",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Health-fill color for friendly and tamed creature nameplates.": {
+      "src": "Health-fill color for friendly and tamed creature nameplates.",
+      "zh": "友方和驯服生物名牌的血条填充色。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Fill color of the enemy stagger meter before and during a stagger.": {
+      "src": "Fill color of the enemy stagger meter before and during a stagger.",
+      "zh": "敌人踉跄条的填充色，踉跄前和踉跄中都用它。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Color of the recovery layer that shrinks across the stagger meter while an enemy recovers.": {
+      "src": "Color of the recovery layer that shrinks across the stagger meter while an enemy recovers.",
+      "zh": "敌人恢复时，在踉跄条上逐渐退去的那层遮罩的颜色。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindColorConfig"
+      ],
+      "seg": "hud"
+    },
+    "Select Author's Choice to apply my preferred Enemy HUD settings, or Vanilla to restore a vanilla-style HUD starting point. Selecting either preset applies its values to the options below.": {
+      "src": "Select Author's Choice to apply my preferred Enemy HUD settings, or Vanilla to restore a vanilla-style HUD starting point. Selecting either preset applies its values to the options below.",
+      "zh": "选「作者推荐」套用我调好的敌人 HUD 设置，选「原版」恢复到原版风格的起点。选任一套预设都会把数值填进下面的选项。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindPresetConfig"
+      ],
+      "seg": "hud"
+    },
+    "Choose DPS display: On shows the number (23); On + DPS adds its label (23 DPS); Off hides the counter.": {
+      "src": "Choose DPS display: On shows the number (23); On + DPS adds its label (23 DPS); Off hides the counter.",
+      "zh": "选择 DPS 显示方式：开启显示数字（23）；「开启 + DPS」再带上标签（23 DPS）；关闭则隐藏计数。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindDpsConfig"
+      ],
+      "seg": "hud"
+    },
+    "Choose boss DPS display: On shows the number (230); On + DPS adds its label (230 DPS); Off hides the counter.": {
+      "src": "Choose boss DPS display: On shows the number (230); On + DPS adds its label (230 DPS); Off hides the counter.",
+      "zh": "选择首领 DPS 显示方式：开启显示数字（230）；「开启 + DPS」再带上标签（230 DPS）；关闭则隐藏计数。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindDpsConfig"
+      ],
+      "seg": "hud"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:EnemyHudReworkPlugin.SetupDpsUi",
+        "method:EnemyHudReworkPlugin.SetupHud",
+        "method:EnemyHudReworkPlugin.CreateHealthValue",
+        "method:EnemyHudReworkPlugin.CreateDebugBossHud"
+      ],
+      "seg": "hud"
+    },
+    "Make the solid gray background behind health and stagger bars see-through, like the player's own HUD bars.": {
+      "src": "Make the solid gray background behind health and stagger bars see-through, like the player's own HUD bars.",
+      "zh": "把血条和踉跄条后面那块实心灰底变透明，和你自己的 HUD 血条一样。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindEnhancedOptions"
+      ],
+      "seg": "hud"
+    },
+    "Show a yellow layer inside the enemy stagger bar during a stagger. It recedes from right to left over the enemy's actual stagger time (the window in which your hits deal double damage), revealing the orange bar beneath.": {
+      "src": "Show a yellow layer inside the enemy stagger bar during a stagger. It recedes from right to left over the enemy's actual stagger time (the window in which your hits deal double damage), revealing the orange bar beneath.",
+      "zh": "敌人踉跄时，在踉跄条里显示一层黄色。它会按敌人实际的踉跄时间（你打它双倍伤害的那段）从右往左退去，露出下面的橙色条。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindEnhancedOptions"
+      ],
+      "seg": "hud"
+    },
+    "Fade other player nameplates to 25% opacity until your crosshair aims directly at that player; the targeted player stays fully visible.": {
+      "src": "Fade other player nameplates to 25% opacity until your crosshair aims directly at that player; the targeted player stays fully visible.",
+      "zh": "其他玩家的名牌淡到 25% 不透明度，直到你的准星直接对着那个人；被瞄准的玩家保持完全可见。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindPlayerFocusConfig"
+      ],
+      "seg": "hud"
+    },
+    "Choose enemy HP text: current HP, current/max HP, percentage, or None to hide the counter.": {
+      "src": "Choose enemy HP text: current HP, current/max HP, percentage, or None to hide the counter.",
+      "zh": "选择敌人血量文字：当前生命、当前/最大生命、百分比，或「无」隐藏计数。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Doubles the thickness of enemy HP bars while keeping their width.": {
+      "src": "Doubles the thickness of enemy HP bars while keeping their width.",
+      "zh": "敌人血条加厚一倍，宽度不变。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Choose boss HP text: current HP, current/max HP, percentage, or None to hide the counter.": {
+      "src": "Choose boss HP text: current HP, current/max HP, percentage, or None to hide the counter.",
+      "zh": "选择首领血量文字：当前生命、当前/最大生命、百分比，或「无」隐藏计数。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Tracked follows the right edge of the boss health fill. Centered places HP and DPS text in the middle of the boss bar.": {
+      "src": "Tracked follows the right edge of the boss health fill. Centered places HP and DPS text in the middle of the boss bar.",
+      "zh": "「跟随」贴着首领血条的右边缘。「居中」把生命和 DPS 文字放在首领条中间。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Choose the boss name color: Pastel uses soft pink, Vanilla uses Valheim red, and White uses white.": {
+      "src": "Choose the boss name color: Pastel uses soft pink, Vanilla uses Valheim red, and White uses white.",
+      "zh": "选择首领名字颜色：「粉彩」用柔和的粉色，「原版」用英灵神殿的红色，「白色」用白色。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Choose the text above other players: current HP, current/max HP, percentage, or None to hide the counter.": {
+      "src": "Choose the text above other players: current HP, current/max HP, percentage, or None to hide the counter.",
+      "zh": "选择其他玩家头顶的文字：当前生命、当前/最大生命、百分比，或「无」隐藏计数。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Doubles the thickness of multiplayer player HP bars while keeping their width.": {
+      "src": "Doubles the thickness of multiplayer player HP bars while keeping their width.",
+      "zh": "多人游戏里玩家血条加厚一倍，宽度不变。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Show a stagger meter beneath enemy HP bars. The meter fills as enemies take stagger damage.": {
+      "src": "Show a stagger meter beneath enemy HP bars. The meter fills as enemies take stagger damage.",
+      "zh": "在敌人血条下面显示一条踉跄条。敌人累积踉跄伤害时，这条会涨。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Adjust the vertical gap between enemy HP and stagger bars. Higher values move stagger bars lower.": {
+      "src": "Adjust the vertical gap between enemy HP and stagger bars. Higher values move stagger bars lower.",
+      "zh": "调整敌人血条和踉跄条之间的上下间距。数值越大，踉跄条越靠下。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Adjust how far star icons move down when the stagger bar appears. Higher values add more space.": {
+      "src": "Adjust how far star icons move down when the stagger bar appears. Higher values add more space.",
+      "zh": "调整踉跄条出现时星标往下挪多少。数值越大，留的空越多。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Automatically hide the stagger meter on enemies with no stagger threshold.": {
+      "src": "Automatically hide the stagger meter on enemies with no stagger threshold.",
+      "zh": "对没有踉跄上限的敌人自动隐藏踉跄条。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "How an enemy shows that it noticed you. Pastel: soft name colors. Normal: stronger Valheim name colors. Icons: the vanilla awareness icons. None: no awareness display at all.": {
+      "src": "How an enemy shows that it noticed you. Pastel: soft name colors. Normal: stronger Valheim name colors. Icons: the vanilla awareness icons. None: no awareness display at all.",
+      "zh": "敌人怎么表示它注意到你了。「粉彩」：柔和的名字颜色。「普通」：更浓的英灵神殿名字颜色。「图标」：原版的警觉图标。「无」：完全不显示。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Display ordinary enemy names in uppercase letters.": {
+      "src": "Display ordinary enemy names in uppercase letters.",
+      "zh": "普通敌人的名字用大写字母显示。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Synchronize enemy stagger-meter progress between players through Valheim network data.": {
+      "src": "Synchronize enemy stagger-meter progress between players through Valheim network data.",
+      "zh": "通过英灵神殿的网络数据，在玩家之间同步敌人的踉跄进度。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Minimum number of seconds between multiplayer stagger updates per enemy. Lower values update more frequently.": {
+      "src": "Minimum number of seconds between multiplayer stagger updates per enemy. Lower values update more frequently.",
+      "zh": "每个敌人两次多人踉跄同步之间最少隔多少秒。数值越小同步越频繁。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Minimum change in stagger-meter progress (0 to 1) before sending another multiplayer update. Smaller values capture finer changes.": {
+      "src": "Minimum change in stagger-meter progress (0 to 1) before sending another multiplayer update. Smaller values capture finer changes.",
+      "zh": "踉跄进度变化超过多少（0 到 1）才再同步一次。数值越小，越细微的变化也能同步。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Show a test boss health bar using the current and maximum HP of your character.": {
+      "src": "Show a test boss health bar using the current and maximum HP of your character.",
+      "zh": "用你自己当前和最大的生命值，显示一条测试用的首领血条。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Display your own multiplayer nameplate above your character for testing.": {
+      "src": "Display your own multiplayer nameplate above your character for testing.",
+      "zh": "在自己头顶显示你自己的多人名牌，方便测试。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindConfig"
+      ],
+      "seg": "hud"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命",
+      "homes": [
+        "method:EnemyHudReworkPlugin.SetupHud",
+        "method:EnemyHudReworkPlugin.CreateDebugBossHud"
+      ],
+      "seg": "hud"
+    },
+    "Stagger": {
+      "src": "Stagger",
+      "zh": "踉跄",
+      "homes": [
+        "method:EnemyHudReworkPlugin.CreateStaggerBar"
+      ],
+      "seg": "hud"
+    },
+    "Keep visible enemy nameplates within the screen edges. Nameplates above the screen track horizontally along the top edge.": {
+      "src": "Keep visible enemy nameplates within the screen edges. Nameplates above the screen track horizontally along the top edge.",
+      "zh": "让可见的敌人名牌留在屏幕边缘内。跑到屏幕上方的名牌会沿着上边缘横向跟随。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindVisibilityOptions"
+      ],
+      "seg": "hud"
+    },
+    "Reveal an enemy health bar for 3 seconds after you successfully damage it. Each additional hit from you restarts the timer. Killing blows leave the current visibility unchanged.": {
+      "src": "Reveal an enemy health bar for 3 seconds after you successfully damage it. Each additional hit from you restarts the timer. Killing blows leave the current visibility unchanged.",
+      "zh": "你打伤敌人后，它的血条会显示 3 秒。你每再打中一次就重新计时。最后一击不改变当前的显示状态。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindVisibilityOptions"
+      ],
+      "seg": "hud"
+    },
+    "Show a brief white outline flash on an enemy HP bar when a backstab or stagger-critical lands.": {
+      "src": "Show a brief white outline flash on an enemy HP bar when a backstab or stagger-critical lands.",
+      "zh": "背刺或踉跄暴击命中时，敌人血条上闪一下白色描边。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindVisibilityOptions"
+      ],
+      "seg": "hud"
+    },
+    "Scale HP and percentage text on health bars. 1.0 uses the original size; higher numbers make text larger.": {
+      "src": "Scale HP and percentage text on health bars. 1.0 uses the original size; higher numbers make text larger.",
+      "zh": "缩放血条上的生命值和百分比文字。1.0 是原始大小；数值越大字越大。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindVisibilityOptions"
+      ],
+      "seg": "hud"
+    },
+    "Scale DPS counter text. 1.0 uses the original size; higher numbers make text larger.": {
+      "src": "Scale DPS counter text. 1.0 uses the original size; higher numbers make text larger.",
+      "zh": "缩放 DPS 计数的文字。1.0 是原始大小；数值越大字越大。",
+      "homes": [
+        "method:EnemyHudReworkPlugin.BindVisibilityOptions"
+      ],
+      "seg": "hud"
+    },
+    "HealthNumberMode": {
+      "src": "HealthNumberMode",
+      "zh": "HealthNumberMode",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "ShowMaxHealth": {
+      "src": "ShowMaxHealth",
+      "zh": "ShowMaxHealth",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "DoubleHealthBarThickness": {
+      "src": "DoubleHealthBarThickness",
+      "zh": "DoubleHealthBarThickness",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "HealthDisplay": {
+      "src": "HealthDisplay",
+      "zh": "HealthDisplay",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Troubleshooting / Debug": {
+      "src": "Troubleshooting / Debug",
+      "zh": "疑难排查 / 调试",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.": {
+      "src": "Enter a hex color such as #E75D16 or #E75D16FF. Leave empty for the original color.",
+      "zh": "输入十六进制颜色，例如 #E75D16 或 #E75D16FF。留空则用原来的颜色。"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} DPS",
+      "replacement": "{0} DPS",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.UpdateBossDps"
+      ]
+    },
+    {
+      "template": "EVIL {0} ALTER EGO",
+      "replacement": "邪恶的 {0} 分身",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::ToUpperInvariant"
+      ],
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.UpdateDebugBossHud"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_choice_both": {
+      "src": "Both",
+      "zh": "两者",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.BindBubbleConfig"
+      ]
+    },
+    "mp_panel_grp_features": {
+      "src": "Features",
+      "zh": "功能",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudRework.EnemyHudReworkPlugin.DropRetiredSettings"
+      ]
+    },
+    "mp_choice_preset": {
+      "src": "Preset",
+      "zh": "预设",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.BindConfig"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudRework.EnemyHudReworkPlugin.DecorateTooltip",
+        "method:EnemyHudRework.EnemyHudReworkPlugin.DropRetiredSettings"
+      ]
+    },
+    "ecr_book_col_attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.BindHitPredictionConfig"
+      ],
+      "zhsrc": "reuse"
+    },
+    "vc_grimpybox_ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "灵质",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.FindGameIcon"
+      ]
+    },
+    "ecr_recap_type_blunt": {
+      "src": "blunt",
+      "zh": "锤击",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "ecr_recap_type_slash": {
+      "src": "slash",
+      "zh": "劈砍",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "ecr_recap_type_pierce": {
+      "src": "pierce",
+      "zh": "戳刺",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "ecr_recap_type_chop": {
+      "src": "chop",
+      "zh": "伐木",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:EnemyHudRework.BubblePatches/HudAwake"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:EnemyHudRework.BubblePatches/CharacterStart"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_siege_board_stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:EnemyHudRework.BubblePatches/ShieldEnd"
+      ],
+      "zhsrc": "reuse"
+    },
+    "ramp_paint_none": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:EnemyHudRework.EnemyHudReworkPlugin.<BindConfig>b__118_0",
+        "method:EnemyHudRework.EnemyHudReworkPlugin.ApplyVanillaVisualValues",
+        "method:EnemyHudRework.EnemyHudReworkPlugin.BindConfig",
+        "method:EnemyHudRework.EnemyHudReworkPlugin.LayoutBossDps",
+        "method:EnemyHudRework.EnemyHudReworkPlugin.UpdateHealthValue"
+      ]
+    }
+  }
+}

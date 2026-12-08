@@ -1,0 +1,481 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "ZenDragon.Zen.ModLib",
+    "targetName": "Zen.ModLib",
+    "targetVersion": "1.15.3",
+    "displayName": "Zen.ModLib - Zen 系列基础库",
+    "md5": "b728d05ca170123ccd3a353f7408c74a",
+    "size": 279040
+  },
+  "objects": {
+    "config_section": {
+      "Admin": "管理员",
+      "BugFix": "问题修复",
+      "Compatibility": "兼容性",
+      "Compendium": "游戏指南",
+      "Console": "控制台",
+      "Diagnostics": "诊断",
+      "General": "通用",
+      "Input": "输入",
+      "Optimizations": "性能优化",
+      "_Author": "作者",
+      "_Debug": "调试"
+    },
+    "config": {
+      "_Author::Website": {
+        "name": "作者网站",
+        "desc": {
+          "src": "ZenDragon\nLike my mods?",
+          "zh": "ZenDragon\n喜欢我的 MOD 吗？"
+        }
+      },
+      "_Debug::Enable Logging": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Generate additional debug information in the logs for this mod.\r\nThis will cause a performance hit and should only be used for debugging.",
+          "zh": "在日志中写入此 MOD 的额外调试信息。会影响性能，仅在排查问题时使用。"
+        }
+      },
+      "_Debug::Allow Debug Logs": {
+        "name": "允许生成调试日志",
+        "desc": {
+          "src": "Must be enabled by admin for any ZenMods to generate debug logs.\r\nIf disabled prevents ZenMods from generating debug logs while connected to live servers.\r\nSingle-player, multiplayer hosts, and dedicated servers ignore this config.",
+          "zh": "管理员开启后，Zen 系列 MOD 才能在连接服务器时生成调试日志。对单人游戏、多人游戏主机和专用服务器无效。"
+        }
+      },
+      "_Debug::Enable All Logs": {
+        "name": "记录全部调试日志",
+        "desc": {
+          "src": "Enable all debug flags for all ZenMods. Caution this will reduce performance! Useful only for internal testing.",
+          "zh": "开启所有 Zen 系列 MOD 的全部调试日志，会降低性能，仅供内部测试。"
+        }
+      },
+      "_Debug::Enable Message Cache": {
+        "name": "启用消息缓存",
+        "desc": {
+          "src": "Cache the results of Interop SendMessage calls to improve performance.\r\nThis is primarily a developer debug option, end users probably never need to disable this.",
+          "zh": "缓存 Interop SendMessage 调用的结果以提高性能。主要供开发调试使用。"
+        }
+      },
+      "_Debug::Enable Prefab Lookup Cache": {
+        "name": "启用预制体查找缓存",
+        "desc": {
+          "src": "Cache the results of prefab lookups that are not found in the JVL cache.\r\nThis is primarily a developer debug option, end users probably never need to disable this.",
+          "zh": "缓存未在 Jötunn 缓存中找到的预制体查询结果。主要供开发调试使用。"
+        }
+      },
+      "_Debug::Enable Valheim Version Check": {
+        "name": "检查英灵神殿版本",
+        "desc": {
+          "src": "Verify the version of Valheim is compatible with this mod.\r\nDisabling this is not recommended and can lead to unpredictable runtime errors.\r\nRequired versions: ",
+          "zh": "检查当前游戏版本是否与此 MOD 兼容。关闭可能引发不可预料的运行错误。"
+        }
+      },
+      "_Debug::Enable Highlight Outline": {
+        "name": "启用高亮轮廓",
+        "desc": {
+          "src": "Dev debugging, you should never need to disable this.\r\nToggle the display of piece highlight outlines.\r\n[logout required for changes to take effect]",
+          "zh": "显示选中建筑的高亮轮廓。此选项主要用于开发调试。\n更改后需退出当前游戏存档再进入。"
+        }
+      },
+      "Diagnostics::Sanitize Data": {
+        "name": "校验物品及配方数据",
+        "desc": {
+          "src": "Sanitize item and recipe data to ensure they are properly indexed.",
+          "zh": "校验物品和配方数据，使其正确编入索引。"
+        }
+      },
+      "Diagnostics::Sanitize Data After Sync": {
+        "name": "同步后重新校验数据",
+        "desc": {
+          "src": "Run data sanitization again after sync to compensate for some mods not registering items correctly.\r\nEnable this if you see errors that say: \"Exception: Unable to locate item prefab. Missing dropPrefab and sharedData index\"",
+          "zh": "同步后再校验一次数据，以处理部分 MOD 没有正确注册物品的情况。\n若出现“无法找到物品预制体，缺少 dropPrefab 和 sharedData 索引”错误，可开启此项。"
+        }
+      },
+      "Compatibility::Use Mod Seasons Fuel Burn Rates": {
+        "name": "采用 Seasons 燃料消耗速度",
+        "desc": {
+          "src": "Enable fireplace burn rate calculations from the Seasons mod if it is installed.\r\nIf unsure just leave this enabled, it has no effect if Seasons is not installed.",
+          "zh": "已安装 Seasons 时，按该 MOD 的规则计算炉火燃料消耗速度。未安装时此选项不生效。"
+        }
+      },
+      "Compatibility::Update KeyHints": {
+        "name": "更新按键提示",
+        "desc": {
+          "src": "Noramlly ZenMods update the KeyHints at the bottom of the screen to reflect the new controls and behaviors.\r\nIf other mods alter the node structure of the key hints then there can be conflicts and errors.\r\nDisable this if you are having conflicts and would like ZenMods to ignore attempts to update the KeyHints.",
+          "zh": "Zen 系列 MOD 通常会更新屏幕底部的按键提示，显示新的控制方式和操作。若有其他 MOD 改动了提示节点结构并引发冲突，可关闭此项。"
+        }
+      },
+      "Admin::Allow Dedicated Server Admin Commands": {
+        "name": "允许专用服务器管理员命令",
+        "desc": {
+          "src": "Allow admins to run admin-only console commands while connected to a dedicated server.\r\nDoes not affect non-admin players.\r\n[This feature is disabled if the mod \"Server DevCommands\" is installed]",
+          "zh": "允许管理员连接专用服务器后运行管理控制台命令。对非管理员无效。若安装了 Server DevCommands，此选项不生效。"
+        }
+      },
+      "Admin::Enter Private Areas": {
+        "name": "进入受保护区域",
+        "desc": {
+          "src": "If you are admin you can enter warded areas or private chests.\r\n/devcommands context must be enabled to enter private areas.\r\n[This feature is disabled if the mod \"Server DevCommands\" is installed]",
+          "zh": "管理员可进入守护石保护的区域或打开个人宝箱。需要先启用 /devcommands 模式。若安装了 Server DevCommands，此选项不生效。"
+        }
+      },
+      "Admin::Unencumbered Gods": {
+        "name": "无敌模式免除超重",
+        "desc": {
+          "src": "Gods have no burdens, you are never encumbered while in god mode.\r\n[This feature is disabled if the mod \"Server DevCommands\" is installed]",
+          "zh": "在无敌模式中不会因负重而进入超重状态。若安装了 Server DevCommands，此选项不生效。"
+        }
+      },
+      "Admin::Login Auto DevCommands": {
+        "name": "登录时自动启用开发者命令",
+        "desc": {
+          "src": "If you are admin automatically enable /devcommands context on login. \r\nPower user mode. Run commands with cheats enabled.\r\n[This feature requires \"Allow Dedicated Server Admin Commands\" to be enabled]",
+          "zh": "管理员登录时自动开启 /devcommands 模式，允许使用作弊命令。需要先开启“允许专用服务器管理员命令”。"
+        }
+      },
+      "Admin::Login Auto God Mode": {
+        "name": "登录时自动启用无敌模式",
+        "desc": {
+          "src": "If you are admin automatically enable /god mode on login.\r\nYou can not die.\r\n[This feature requires \"Allow Dedicated Server Admin Commands\" to be enabled]",
+          "zh": "管理员登录时自动开启 /god 模式，角色不会死亡。需要先开启“允许专用服务器管理员命令”。"
+        }
+      },
+      "Admin::Login Auto Ghost Mode": {
+        "name": "登录时自动启用幽灵模式",
+        "desc": {
+          "src": "If you are admin automatically enable /ghost mode on login.\r\nMonsters will not attack you.\r\n[This feature requires \"Allow Dedicated Server Admin Commands\" to be enabled]",
+          "zh": "管理员登录时自动开启 /ghost 模式，怪物不会攻击你。需要先开启“允许专用服务器管理员命令”。"
+        }
+      },
+      "Admin::Login Auto NoCost Mode": {
+        "name": "登录时自动启用免材料模式",
+        "desc": {
+          "src": "If you are admin automatically enable /nocost mode on login. \r\nBuilding and crafting are free.\r\n[This feature requires \"Allow Dedicated Server Admin Commands\" to be enabled]",
+          "zh": "管理员登录时自动开启 /nocost 模式，建造和制作不消耗材料。需要先开启“允许专用服务器管理员命令”。"
+        }
+      },
+      "Admin::Map Teleport Key": {
+        "name": "地图传送修饰键",
+        "desc": {
+          "src": "If you are admin hold this key and middle click the map to teleport.\r\n/devcommands context must be enabled before you can teleport on the map.\r\n[This feature is disabled if the mod \"Server DevCommands\" is installed]",
+          "zh": "管理员按住此键并用中键点击地图即可传送，需要先启用 /devcommands 模式。若安装了 Server DevCommands，此选项不生效。"
+        }
+      },
+      "Admin::Show Status Indicators": {
+        "name": "显示管理员模式状态",
+        "desc": {
+          "src": "Show the current status of admin modes in the HUD as icons on the bottom left corner.\r\nThe icons are: DevCommands, God, Ghost, NoCost, EnterPrivateAreas",
+          "zh": "在屏幕左下角以图标显示当前开启的管理员模式：开发者命令、无敌、幽灵、免材料和进入受保护区域。"
+        }
+      },
+      "Admin::Run Slash Commands From Chat": {
+        "name": "从聊天框运行斜杠命令",
+        "desc": {
+          "src": "Admins can run commands from chat with the slash (/) prefix\r\n/devcommands context must be enabled prior to using other admin slash commands.\r\n[This feature is disabled if the mod \"Server DevCommands\" is installed]",
+          "zh": "允许管理员在聊天框输入以 / 开头的命令。执行其他管理员斜杠命令前须先启用 /devcommands 模式。若安装了 Server DevCommands，此选项不生效。"
+        }
+      },
+      "Admin::Admin Only Show Build Author": {
+        "name": "仅管理员可见建造者",
+        "desc": {
+          "src": "Must be admin to see build piece author when hovering on a piece.\r\n(Vanilla: false)",
+          "zh": "开启后，只有管理员把准星指向建筑部件时能看到建造者。原版默认关闭。"
+        }
+      },
+      "Console::Allow Console": {
+        "name": "允许玩家使用控制台",
+        "desc": {
+          "src": "Toggle for server-wide access to the console for all players connected to the server.\r\nNOTE: Admin can always access the console.",
+          "zh": "控制是否允许所有连接此服务器的玩家打开控制台。管理员始终可以使用。"
+        }
+      },
+      "Console::Command Relay": {
+        "name": "命令转发",
+        "desc": {
+          "src": "Maintenance: Allow server admins to run console commands as another player.\r\nUseful for admins to update or fix problems with player characters.\r\nCan be changed while the game is running via Configuration Manager.\r\nIf this mod is installed on the server then the admin can toggle this for everyone.\r\nIf not installed on the server then the receiver must manually enable this to allow access.\r\nDisable this when not in use to prevent griefing.\r\nMust be admin to use this command and in the devcommands context.\r\nSyntax: relay <player> <command>",
+          "zh": "维护功能，允许服务器管理员以其他玩家身份执行控制台命令，以更新角色或修复问题。可在游戏内的配置管理器中切换。服务器安装此 MOD 时可统一设置权限，否则接收者须主动授权。不使用时应关闭。只有处于 devcommands 模式的管理员可运行。语法：relay <player> <command>。"
+        }
+      },
+      "Console::Require Admin": {
+        "name": "仅管理员可用的命令",
+        "desc": {
+          "src": "Comma separated list of commands that are forced to be admin-only devcommands context.\r\n[restart required for changes to take effect]",
+          "zh": "以逗号分隔。列出的命令只允许管理员在 devcommands 模式中使用。\n更改后需重新启动游戏。"
+        }
+      },
+      "Console::Use Quoted Arguments": {
+        "name": "允许引用参数",
+        "desc": {
+          "src": "If your command arguments have spaces in them such as \"Player Name\" \r\nthen quotes can be used to wrap the argument and pass it as a single token to the command.",
+          "zh": "命令参数中有空格时，可用引号包住整段内容，例如 \"Player Name\"，将它作为一个参数传给命令。"
+        }
+      },
+      "Optimizations::Network - RPC NoSpam Everyone - Active": {
+        "name": "网络 - 限制全体 RPC 广播",
+        "desc": {
+          "src": "This is the feature master switch.\r\nBy default vanilla broadcasts many RPCs to everyone on the server for even basic things like footsteps or trees growing.\r\nThis feature limits the broadcast of location based RPCs only to players nearby. This reduces network traffic between server and client.\r\nAll ZNetView messages that target Everybody are restricted to only players within the area of the origin.\r\n(vanilla: false)",
+          "zh": "此功能的总开关。原版连脚步、树木生长等基础事件都会向服务器上的所有玩家广播 RPC。开启后，与位置有关的 RPC 仅广播给附近玩家，减少服务器与客户端之间的流量。目标为全体的 ZNetView 消息只发给来源位置附近的玩家。原版默认关闭。"
+        }
+      },
+      "Optimizations::Network - RPC NoSpam Everyone - From Client": {
+        "name": "网络 - 限制客户端全体 RPC",
+        "desc": {
+          "src": "Prevent the client from sending messages to the server that target Everybody if nobody else is near the client.\r\nThis reduces client-to-server network traffic when players are isolated in an area.\r\n[NOTE: if you use EWP the server will not get RPC messages from the client for your server-side scripts if this is enabled]\r\n(vanilla: false)\r\n[Network - RPC NoSpam Everyone - Active must be enabled]",
+          "zh": "客户端附近没有其他玩家时，阻止它发送目标为全体的消息，减少玩家独处时发往服务器的流量。\n如果使用 EWP，开启此项可能使服务器端脚本收不到这些客户端 RPC。原版默认关闭。需要先开启“网络 - 限制全体 RPC 广播”。"
+        }
+      },
+      "Optimizations::Network - RPC NoSpam Everyone - Nearby Only": {
+        "name": "网络 - 仅向附近玩家发送的 RPC",
+        "desc": {
+          "src": "List of additional messages which are not related to ZNetView that still need to be proximity filtered instead of globally broadcast.\r\nThis only affects RPCs which target Everybody.\r\n[Network - RPC NoSpam Everyone - Active must be enabled]",
+          "zh": "列出不属于 ZNetView、仍需按距离过滤的附加消息。仅影响目标为全体的 RPC。需要先开启“网络 - 限制全体 RPC 广播”。"
+        }
+      },
+      "Optimizations::Network - RPC NoSpam Everyone - Global Allow": {
+        "name": "网络 - 始终全局广播的 RPC",
+        "desc": {
+          "src": "List of RPC messages that are always allowed to be sent to everyone regardless of distance.\r\n[Network - RPC NoSpam Everyone - Active must be enabled]",
+          "zh": "列出的 RPC 始终发给所有玩家，不受距离限制。需要先开启“网络 - 限制全体 RPC 广播”。"
+        }
+      },
+      "Optimizations::Network - Dedicated Server - SendToPeers Sync": {
+        "name": "网络 - 专用服务器同步发送 ZDO",
+        "desc": {
+          "src": "When this is enabled dedicated servers will send every peer's ZDO data in the same frame update. However, it will increase server work per frame.\r\nThis has no effect on single player games or hosted games.\r\nNOTE: This is similar to the mod \"ReturnToSender\" You should not use both this feature and that mod at the same time, pick one.\r\nExplanation: The vanilla ZDOMan.SendZDOToPeers2 function splits the sending of ZDO data up over multiple frame updates asynchronously.\r\nThat is good if you are playing a hosted game because it will keep your host pc's framerate up when dealing with many peers.\r\nHowever, a dedicated server runs headless. spreading the zdo updates over multiple frames can cause clients to have packets arriving a bit later than needed.\r\n(vanilla: false)",
+          "zh": "专用服务器在同一帧向所有客户端发送其 ZDO 数据，增加每帧服务器负担，对单人或玩家主机无效。\n原版的 ZDOMan.SendZDOToPeers2 会将发送工作异步分摊到多帧，有助于主机保持帧率，但可能使专用服务器更新到达较晚。此功能与 ReturnToSender 类似，请勿同时使用。原版默认关闭。"
+        }
+      },
+      "BugFix::Verify Fire Is Lit": {
+        "name": "检查炉火是否点燃",
+        "desc": {
+          "src": "As of Valheim Version: 0.220.5 (n-34) vanilla code is wrong.\r\nIt is not checking if the fire is lit under a cauldron, just that it's a burning area.\r\nThis fix verifies that the fire is actually lit.",
+          "zh": "在原版 0.220.5（n-34）中，游戏只检查铸铁锅下方是否是燃烧区域。此修复会确认炉火实际已点燃。"
+        }
+      },
+      "BugFix::Fix Run Attack Stamina Drain": {
+        "name": "修复跑步攻击额外消耗耐力",
+        "desc": {
+          "src": "Prevent excess stamina drain when running and then attacking without releasing the move button.\r\nIn vanilla, it will keep draining your stamina as if you are running even though you are no longer running when you attack.",
+          "zh": "跑步时未松开移动键便发动攻击，不再持续按跑步状态消耗耐力。\n原版会在攻击使角色停止奔跑后继续消耗跑步耐力。"
+        }
+      },
+      "BugFix::Apply Player Key": {
+        "name": "修复击杀首领的玩家进度标记",
+        "desc": {
+          "src": "Vanilla has a bug where it does not apply the player key on boss death.\r\nThis mostly affects Hildir's Quest when PlayerEvents is enabled.\r\nThis option is here to turn this fix off if IG later fixes the bug.",
+          "zh": "修复击杀首领时没有设置玩家进度标记的问题，主要影响启用 PlayerEvents 的希尔德任务。若游戏日后修复此问题，可关闭此项。"
+        }
+      },
+      "BugFix::Apply Player Key Distance": {
+        "name": "玩家进度标记生效距离",
+        "desc": {
+          "src": "The max distance that other players can be from the boss when it dies to still get the key applied.",
+          "zh": "首领死亡时，其他玩家能获得进度标记的最大距离。"
+        }
+      },
+      "BugFix::Fix Fuel Leak": {
+        "name": "修复添加燃料时的资源丢失",
+        "desc": {
+          "src": "Prevent loss of resources when ZDO owner lags while another player adds fuel/ore to piece.\r\nForce claim ownership of the ZDO. The resource has already been removed from inventory.",
+          "zh": "当拥有 ZDO 的玩家延迟过高时，防止另一位玩家向建筑添加燃料或矿石时丢失资源。资源已从物品栏扣除，本修复会强制取得 ZDO 的所有权。"
+        }
+      },
+      "BugFix::Fix Wolf Eat Meats": {
+        "name": "修复狼可食用肉类",
+        "desc": {
+          "src": "List of additional meats that wolves will eat.\r\n[restart required for changes to take effect]",
+          "zh": "狼可以食用的额外肉类列表。\n更改后需重新启动游戏。"
+        }
+      },
+      "BugFix::Fix Exploit - Chair Bypass": {
+        "name": "修复用椅子穿门穿墙",
+        "desc": {
+          "src": "Prevent players from clipping through doors and walls with chairs.",
+          "zh": "防止玩家利用椅子穿过门和墙。"
+        }
+      },
+      "BugFix::Fix Exploit - Too Hard Msg": {
+        "name": "隐藏“太硬了”提示",
+        "desc": {
+          "src": "Suppress the Too Hard message when slamming the ground to find silver.",
+          "zh": "砸击地面寻找银矿时不再显示“太硬了”提示。"
+        }
+      },
+      "BugFix::Fix Exploit - Attack Animation": {
+        "name": "修复攻击动画取消问题",
+        "desc": {
+          "src": "Prevent various fast attack exploits that use animation cancelling or emote spam.\r\nThis will make the melee & bow animations uninterruptable.",
+          "zh": "防止用取消动画或反复触发动作的方式加速攻击。近战和弓箭攻击动画将无法打断。"
+        }
+      },
+      "BugFix::Fix Gamepad - Drop TriggerL + X": {
+        "name": "修复手柄 LT + X 丢弃物品",
+        "desc": {
+          "src": "Prevent Gamepad TriggerL + X from droping items from your inventory.  It should not.",
+          "zh": "阻止手柄 LT + X 异常丢弃物品栏中的物品。"
+        }
+      },
+      "BugFix::Fix Icon Swap Trophy And Achievements": {
+        "name": "修复成就和战利品图标互换",
+        "desc": {
+          "src": "The icon and trophy are backwards.  The trophy icon is achievements and achievements icon is trophies.\r\nThis option flips the icons so they are correct.\r\n[logout required for changes to take effect]",
+          "zh": "将被对调的成就图标和战利品图标恢复到正确位置。\n更改后需退出当前游戏存档再进入。"
+        }
+      },
+      "BugFix::Fix Alt Dodge Require Movement And No UI": {
+        "name": "修复辅助闪避条件",
+        "desc": {
+          "src": "Can no longer dodge if the UI is open and can not dodge unless movement is also applied.",
+          "zh": "界面打开或没有移动输入时，禁止触发闪避。"
+        }
+      },
+      "Compendium::Enable Help Info": {
+        "name": "在游戏指南中显示帮助",
+        "desc": {
+          "src": "Populate the Compendium (aka Raven Menu) with help info for installed Zen Mods.",
+          "zh": "将已安装的 Zen 系列 MOD 的帮助条目加入游戏指南（渡鸦菜单）。"
+        }
+      },
+      "Compendium::Insertion Index": {
+        "name": "帮助条目插入位置",
+        "desc": {
+          "src": "Index position in the Compendium to insert help info entries.\r\n-1 will add to the end of the list.\r\n0 will add to the top of the list.\r\n2 will add after the \"Message log\" entry.",
+          "zh": "设置帮助条目在游戏指南中的插入位置。\n-1：列表末尾。\n0：列表最前。\n2：“消息日志”一项后面。"
+        }
+      },
+      "Compendium::Label Prefix": {
+        "name": "帮助条目标题前缀",
+        "desc": {
+          "src": "Prefix each help info entry in the Compendium with this string.",
+          "zh": "给每条帮助条目的标题添加此前缀。"
+        }
+      },
+      "General::Allow Achievements With DevCommands": {
+        "name": "使用开发者命令时仍记录成就",
+        "desc": {
+          "src": "Achievements will be recorded even if dev commands are used.\r\nIgnore flags applied to items if dev commands are used.\r\nThis setting is applied to all players on the server.\r\n[Same logic as the vanilla command: yesiuseddevcommandsbutiwantmyachievementsanyway]",
+          "zh": "使用开发者命令仍可记录成就，且忽略此类命令施加给物品的标记。对服务器上的所有玩家生效。等同于原版命令 yesiuseddevcommandsbutiwantmyachievementsanyway。"
+        }
+      },
+      "General::Default Highlight Color": {
+        "name": "默认高亮颜色",
+        "desc": {
+          "src": "Default highlight color when outlining pieces.",
+          "zh": "建筑轮廓的默认高亮颜色。"
+        }
+      },
+      "General::Remove Rich Text From Translations": {
+        "name": "移除译文中的富文本标签",
+        "desc": {
+          "src": "Comma separated list of regex patterns matched against the translation keys. \r\nMatched keys have their translations stripped of rich text tags.\r\nSome mods add rich text tags like <color> to their translations.\r\nIn order to provide a consistent UI theme you can remove those tags from the translations of matched keys.\r\nIf you don't want to remove any tags then leave the list empty. (Default is to remove the rich text on RtD mods)\r\nIf you need help with regex patterns then check out https://regex101.com/ or ask an AI.",
+          "zh": "用逗号分隔正则表达式，以匹配翻译键。匹配的译文会移除富文本标签（如 <color>），使界面风格统一。留空则保留所有标签。默认处理 RtD 系列 MOD。可在 https://regex101.com/ 查看正则表达式的用法。"
+        }
+      },
+      "Input::Alternate Interact Key": {
+        "name": "辅助交互键",
+        "desc": {
+          "src": "Single key to use for alternative interaction instead of Shift + E\r\nThis is a single button that can be pressed instead of a button combo for alternative ineract behavior.\r\nDedicated button: cleaner UI, simpler controls, less keystrokes.\r\nIf set to None then the vanilla key combo Shift + E is used instead.\r\n(Vanilla: None)",
+          "zh": "用一个独立按键代替 Shift + E，可减少按键次数。设为 None 时沿用原版的 Shift + E。原版默认为 None。"
+        },
+        "value:None": "无"
+      },
+      "Input::Alternate Interact Use Shift+E": {
+        "name": "保留 Shift + E 辅助交互",
+        "desc": {
+          "src": "Disabling this can prevent accidentially invoking Shift+E when Alternate Interact Key is defined.\r\nFor example, can be useful when trying to run and press E at the same time.\r\nNOTE: If you use other mods and disable this they won't detect the Shift input key.\r\nHowever, if they are designed to detect alt interact via vanilla inputs then \r\nyou should be able to use the Alternate Interact Key instead.\r\nNOTE: This option has no effect if Alternate Interact Key is set to None\r\n(Vanilla: true)",
+          "zh": "配置独立辅助交互键后，关闭此项可在奔跑时按 E，避免意外触发辅助交互。部分 MOD 可能无法再检测到 Shift；按原版方式检测辅助交互的 MOD 仍可通过独立按键使用。独立按键设为 None 时本项无效。原版默认开启。"
+        }
+      },
+      "Input::Gamepad Remap Rule": {
+        "name": "手柄按键重新映射规则",
+        "desc": {
+          "src": "Some ZenMods add extra button inputs that do not fit on the standard vanilla gamepad layouts.  In these cases the inputs are remapped to make room for the new inputs.\r\nAll new inputs are documented in the Pause Menu when using a Gamepad.\r\n- Automatic: Let Zen.ModLib decide when to remap the Gamepad based on installed mods.\r\n- Always: Remap is always applied, even if not needed by a ZenMod.\r\n- Never: Remap is never applied. (This can cause some ZenMods that depend on the remap to not work correctly with Gamepad)\r\n[restart required for changes to take effect]",
+          "zh": "部分 Zen 系列 MOD 会添加操作，超出原版手柄布局能容纳的按键。重新映射可为新操作腾出按键。使用手柄时可在暂停菜单查看新操作。\n自动：Zen.ModLib 根据已安装的 MOD 决定是否重新映射。\n始终：无论是否有 MOD 需要，均重新映射。\n从不：不重新映射，依赖此功能的 MOD 可能无法正确使用手柄。\n更改后需重新启动游戏。"
+        },
+        "value:Automatic": "自动",
+        "value:Always": "始终",
+        "value:Never": "从不"
+      },
+      "Input::Gamepad Radial Menu": {
+        "name": "启用手柄轮盘菜单",
+        "desc": {
+          "src": "Enable or disable the radial menu activation when using a gamepad.  \r\nIf this is disabled the menu can only be activated via keyboard.\r\n[restart required for changes to take effect]",
+          "zh": "允许或禁止用手柄打开轮盘菜单。关闭后只能用键盘打开。\n更改后需重新启动游戏。"
+        }
+      },
+      "Input::Gamepad Radial Menu Duration": {
+        "name": "手柄轮盘菜单长按时间",
+        "desc": {
+          "src": "How long to hold the button before activating the radial menu on gamepad. (Vanilla: 0.33)",
+          "zh": "打开轮盘菜单前需按住手柄按钮的时长。原版为 0.33 秒。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Repaired Pieces: 0": {
+      "src": "Repaired Pieces: 0",
+      "zh": "已修理建筑部件：0"
+    },
+    "Repaired Pieces: x1": {
+      "src": "Repaired Pieces: x1",
+      "zh": "已修理建筑部件：x1"
+    },
+    "Repaired Pieces:": {
+      "src": "Repaired Pieces:",
+      "zh": "已修理建筑部件："
+    }
+  },
+  "tokens": {
+    "input_interact_alt": {
+      "src": "InteractAlt",
+      "zh": "辅助交互"
+    },
+    "time_day0": {
+      "src": "Less than a day",
+      "zh": "不到一天"
+    },
+    "time_day1": {
+      "src": "day",
+      "zh": "天"
+    },
+    "time_dayN": {
+      "src": "days",
+      "zh": "天"
+    },
+    "time_hour0": {
+      "src": "Less than an hour",
+      "zh": "不到一小时"
+    },
+    "time_hour1": {
+      "src": "hour",
+      "zh": "小时"
+    },
+    "time_hourN": {
+      "src": "hours",
+      "zh": "小时"
+    },
+    "time_minute0": {
+      "src": "Less than a minute",
+      "zh": "不到一分钟"
+    },
+    "time_minute1": {
+      "src": "minute",
+      "zh": "分钟"
+    },
+    "time_minuteN": {
+      "src": "minutes",
+      "zh": "分钟"
+    },
+    "time_second1": {
+      "src": "second",
+      "zh": "秒"
+    },
+    "time_secondN": {
+      "src": "seconds",
+      "zh": "秒"
+    }
+  }
+}

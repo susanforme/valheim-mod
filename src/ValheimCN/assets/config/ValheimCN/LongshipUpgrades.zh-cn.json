@@ -1,0 +1,582 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "shudnal.LongshipUpgrades",
+    "targetName": "LongshipUpgrades",
+    "targetVersion": "1.0.24",
+    "displayName": "LongshipUpgrades - 长船升级",
+    "md5": "9e751e82bb5b07981f642121f010891f",
+    "size": 1244160
+  },
+  "objects": {
+    "config_section": {
+      "Container": "货舱",
+      "General": "通用",
+      "Hint": "提示",
+      "Hull": "船体",
+      "Item stand": "战利品展示架",
+      "Lantern": "灯笼",
+      "Map table": "制图台",
+      "Mast": "桅杆",
+      "Style": "外观",
+      "Tent": "遮篷",
+      "Turrets": "炮塔",
+      "Wisp torch": "冥火之光"
+    },
+    "config": {
+      "Container::Enable upgrades": {
+        "name": "启用货舱升级",
+        "desc": {
+          "src": "Container upgrades. Pls be aware items in upgraded slots will be unavailable after mod disabling. But it will drop on ship destruction.",
+          "zh": "启用货舱升级。停用 MOD 后将无法取用扩展格中的物品，船只被毁时这些物品仍会掉落。"
+        }
+      },
+      "Container::Upgrade - Lvl 1 - Container Width": {
+        "name": "一级升级 - 货舱宽度",
+        "desc": {
+          "src": "Width of ship container after first upgrade.",
+          "zh": "完成一级升级后，货舱的宽度。"
+        }
+      },
+      "Container::Upgrade - Lvl 1 - Recipe": {
+        "name": "一级升级 - 配方",
+        "desc": {
+          "src": "Container lvl 1 upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "货舱一级升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Container::Upgrade - Lvl 1 - Station level": {
+        "name": "一级升级 - 制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Container::Upgrade - Lvl 1 - Station name": {
+        "name": "一级升级 - 制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Container::Upgrade - Lvl 1 - Station range": {
+        "name": "一级升级 - 制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Container::Upgrade - Lvl 2 - Container Height": {
+        "name": "二级升级 - 货舱高度",
+        "desc": {
+          "src": "Height of ship container after second upgrade.",
+          "zh": "完成二级升级后，货舱的高度。"
+        }
+      },
+      "Container::Upgrade - Lvl 2 - Recipe": {
+        "name": "二级升级 - 配方",
+        "desc": {
+          "src": "Container lvl 2 upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "货舱二级升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Container::Upgrade - Lvl 2 - Station level": {
+        "name": "二级升级 - 制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Container::Upgrade - Lvl 2 - Station name": {
+        "name": "二级升级 - 制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Container::Upgrade - Lvl 2 - Station range": {
+        "name": "二级升级 - 制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Configuration is locked and can be changed by server admins only.",
+          "zh": "锁定后，只有服务器管理员可以修改配置。"
+        }
+      },
+      "General::Logging enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Enable logging.",
+          "zh": "启用日志记录。"
+        }
+      },
+      "General::Only creator can change trophy": {
+        "name": "仅建造者可以更换战利品",
+        "desc": {
+          "src": "Only ship's creator can put and get trophy from stand.",
+          "zh": "只有造船者可以在展示架上放置或取下战利品。"
+        }
+      },
+      "General::Only creator can upgrade ship": {
+        "name": "仅建造者可以升级船只",
+        "desc": {
+          "src": "Only ship's creator can upgrade it.",
+          "zh": "只有造船者可以升级这艘船。"
+        }
+      },
+      "Hint::Entry amount color": {
+        "name": "物品数量颜色",
+        "desc": {
+          "src": "Color for amount.",
+          "zh": "物品数量的显示颜色。"
+        }
+      },
+      "Hint::Entry item name color": {
+        "name": "物品名称颜色",
+        "desc": {
+          "src": "Color for item name.",
+          "zh": "物品名称的显示颜色。"
+        }
+      },
+      "Hint::Hint color": {
+        "name": "提示颜色",
+        "desc": {
+          "src": "Color of hint in upgrade tooltip.",
+          "zh": "升级提示的文字颜色。"
+        }
+      },
+      "Hint::Station color": {
+        "name": "制作台颜色",
+        "desc": {
+          "src": "Color of hint in upgrade tooltip.",
+          "zh": "升级提示中制作台的显示颜色。"
+        }
+      },
+      "Hull::Enable upgrades": {
+        "name": "启用船体升级",
+        "desc": {
+          "src": "Health upgrades.",
+          "zh": "启用提升船体耐久度的升级。"
+        }
+      },
+      "Hull::Upgrade - Lvl 1 - Health": {
+        "name": "一级升级 - 耐久度",
+        "desc": {
+          "src": "Health of ship hull after first upgrade.",
+          "zh": "完成一级升级后，船体的耐久度。"
+        }
+      },
+      "Hull::Upgrade - Lvl 1 - Recipe": {
+        "name": "一级升级 - 配方",
+        "desc": {
+          "src": "Hull lvl 1 upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "船体一级升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Hull::Upgrade - Lvl 1 - Station level": {
+        "name": "一级升级 - 制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Hull::Upgrade - Lvl 1 - Station name": {
+        "name": "一级升级 - 制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Hull::Upgrade - Lvl 1 - Station range": {
+        "name": "一级升级 - 制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Hull::Upgrade - Lvl 2 - Ashlands protection": {
+        "name": "二级升级 - 灰烬之地防护",
+        "desc": {
+          "src": "Should ship be protected from ashlands ocean after second upgrade. If disabled - second upgrade will not be available.",
+          "zh": "完成二级升级后，保护船只免受灰烬之地海水的侵蚀。关闭此设置会让二级升级不可用。"
+        }
+      },
+      "Hull::Upgrade - Lvl 2 - Health": {
+        "name": "二级升级 - 耐久度",
+        "desc": {
+          "src": "Health of ship hull after second upgrade. Set to 0 to disable upgrade.",
+          "zh": "完成二级升级后，船体的耐久度。设为 0 时停用该升级。"
+        }
+      },
+      "Hull::Upgrade - Lvl 2 - Recipe": {
+        "name": "二级升级 - 配方",
+        "desc": {
+          "src": "Hull lvl 2 upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "船体二级升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Hull::Upgrade - Lvl 2 - Station level": {
+        "name": "二级升级 - 制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Hull::Upgrade - Lvl 2 - Station name": {
+        "name": "二级升级 - 制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Hull::Upgrade - Lvl 2 - Station range": {
+        "name": "二级升级 - 制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Item stand::Enabled": {
+        "name": "启用战利品展示架",
+        "desc": {
+          "src": "Enable item stand on bow for trophy.",
+          "zh": "在船首放置可展示战利品的架子。"
+        }
+      },
+      "Item stand::Forsaken power enabled": {
+        "name": "启用放逐之力",
+        "desc": {
+          "src": "Boss trophies brings an option to cast another Forsaken power while on ship.",
+          "zh": "在船上可通过首领战利品施展另一种放逐之力。"
+        }
+      },
+      "Item stand::Trophy rescale": {
+        "name": "战利品缩放",
+        "desc": {
+          "src": "Some trophies are ginormous. Set smaller scale for them. Trophy rehook required to apply changes.",
+          "zh": "调整展示战利品的大小，例如缩小体型过大的战利品。重新悬挂战利品后生效。"
+        }
+      },
+      "Item stand::Trophy speaking disabled": {
+        "name": "关闭战利品语音",
+        "desc": {
+          "src": "Trophis will not do random speak. World restart or ship rebuild required to apply changes.",
+          "zh": "战利品不再随机说话。重启世界或重建船只后生效。"
+        }
+      },
+      "Lantern::Enable upgrades": {
+        "name": "启用灯笼升级",
+        "desc": {
+          "src": "Lantern upgrades requires mast to be upgraded.",
+          "zh": "需要先升级桅杆，才能安装灯笼。"
+        }
+      },
+      "Lantern::Light auto enabled and disabled": {
+        "name": "自动开关灯",
+        "desc": {
+          "src": "Light will be automatically enabled in night time or dark environments and automatically disabled in day light",
+          "zh": "入夜或进入黑暗环境时自动点亮灯笼，白天自动熄灭。"
+        }
+      },
+      "Lantern::Light color": {
+        "name": "灯光颜色",
+        "desc": {
+          "src": "Color of lantern light. Switch light to apply changes.",
+          "zh": "灯笼的灯光颜色。开关灯笼后生效。"
+        }
+      },
+      "Lantern::Light switch enabled": {
+        "name": "启用手动开关灯",
+        "desc": {
+          "src": "Enable manual light switch. World restart or ship rebuild required to apply changes.",
+          "zh": "允许手动开关灯笼。重启世界或重建船只后生效。"
+        }
+      },
+      "Lantern::Make removable": {
+        "name": "允许拆卸灯笼",
+        "desc": {
+          "src": "Make lantern removable. World restart or ship rebuild required to apply changes.",
+          "zh": "允许拆下灯笼。重启世界或重建船只后生效。"
+        }
+      },
+      "Lantern::Recipe": {
+        "name": "升级配方",
+        "desc": {
+          "src": "Lantern upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "灯笼升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Lantern::Station level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Lantern::Station name": {
+        "name": "制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Lantern::Station range": {
+        "name": "制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Map table::Enable upgrades": {
+        "name": "启用制图台升级",
+        "desc": {
+          "src": "Cartography table allows to exchange map data between players. Disabling this permanently clears recorded map data from all longships, including unloaded ships. Ship upgrades, cargo, personal exploration and land-based map tables are not affected. The server checks for remaining map data before every world save while this setting is disabled. Before disabling or uninstalling Longship Upgrades, disable this setting, complete a successful world save, then stop the server or game and remove the mod.",
+          "zh": "制图台可让玩家交换地图数据。关闭此设置会永久清除所有长船（包括未加载的长船）记录的地图数据。船只升级、货舱、个人探索进度和陆地制图台不受影响。关闭后，服务器会在每次保存世界前检查是否还有残留数据。停用或卸载 Longship Upgrades 前，请先关闭此设置，成功保存一次世界，再退出服务器或游戏并移除 MOD。"
+        }
+      },
+      "Map table::Recipe": {
+        "name": "升级配方",
+        "desc": {
+          "src": "Map Table upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "制图台升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Map table::Station level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Map table::Station name": {
+        "name": "制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Map table::Station range": {
+        "name": "制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Mast::Enable upgrades": {
+        "name": "启用桅杆升级",
+        "desc": {
+          "src": "Mast upgrade also makes lantern, tent and wisp torch upgrades possible.",
+          "zh": "升级桅杆后才能安装灯笼、遮篷和冥火之光。"
+        }
+      },
+      "Mast::Make removable": {
+        "name": "允许拆卸桅杆",
+        "desc": {
+          "src": "Enable mast removal. World restart or ship rebuild required to apply changes.",
+          "zh": "允许拆下桅杆。重启世界或重建船只后生效。"
+        }
+      },
+      "Mast::Recipe": {
+        "name": "升级配方",
+        "desc": {
+          "src": "Mast upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "桅杆升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Mast::Station level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Mast::Station name": {
+        "name": "制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Mast::Station range": {
+        "name": "制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Style::Change heads": {
+        "name": "更换船首像",
+        "desc": {
+          "src": "Change ship's head style.",
+          "zh": "允许更换船首像样式。"
+        }
+      },
+      "Style::Change sail color": {
+        "name": "更换船帆颜色",
+        "desc": {
+          "src": "Change sail colors. World restart or ship rebuild required to apply changes.",
+          "zh": "允许更换船帆颜色。重启世界或重建船只后生效。"
+        }
+      },
+      "Style::Change shields color": {
+        "name": "更换盾牌颜色",
+        "desc": {
+          "src": "Change shields colors. World restart or ship rebuild required to apply changes.",
+          "zh": "允许更换盾牌颜色。重启世界或重建船只后生效。"
+        }
+      },
+      "Style::Change tent color": {
+        "name": "更换遮篷颜色",
+        "desc": {
+          "src": "Change tent colors. World restart or ship rebuild required to apply changes.",
+          "zh": "允许更换遮篷颜色。重启世界或重建船只后生效。"
+        }
+      },
+      "Style::Max sails amount": {
+        "name": "最多船帆样式数",
+        "desc": {
+          "src": "Maximum amount of sail variants. If 0 - amount is taken from custom textures count. ",
+          "zh": "船帆样式上限。设为 0 时按自定义贴图数量计算。"
+        }
+      },
+      "Style::Max shields amount": {
+        "name": "最多盾牌样式数",
+        "desc": {
+          "src": "Maximum amount of shield variants. If 0 - amount is taken from custom textures count.\n By default every custom texture counts as 3 shields. World restart or ship rebuild required to apply changes.",
+          "zh": "盾牌样式上限。设为 0 时按自定义贴图数量计算，默认每张贴图算作三面盾牌。重启世界或重建船只后生效。"
+        }
+      },
+      "Style::Max tents amount": {
+        "name": "最多遮篷样式数",
+        "desc": {
+          "src": "Maximum amount of tent variants. If 0 - amount is taken from custom textures count. World restart or ship rebuild required to apply changes.",
+          "zh": "遮篷样式上限。设为 0 时按自定义贴图数量计算。重启世界或重建船只后生效。"
+        }
+      },
+      "Tent::Enable upgrades": {
+        "name": "启用遮篷升级",
+        "desc": {
+          "src": "Tent upgrades requires mast to be upgraded.",
+          "zh": "需要先升级桅杆，才能安装遮篷。"
+        }
+      },
+      "Tent::Heat enabled": {
+        "name": "启用遮篷供暖",
+        "desc": {
+          "src": "Enable heat zone under the tent to get place to rest. Enabled lantern required.",
+          "zh": "在遮篷下创建温暖的休息区域。需要点亮灯笼。"
+        }
+      },
+      "Tent::Make removable": {
+        "name": "允许拆卸遮篷",
+        "desc": {
+          "src": "Enable tent removal. World restart or ship rebuild required to apply changes.",
+          "zh": "允许拆下遮篷。重启世界或重建船只后生效。"
+        }
+      },
+      "Tent::Recipe": {
+        "name": "升级配方",
+        "desc": {
+          "src": "Tent upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "遮篷升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Tent::Station level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Tent::Station name": {
+        "name": "制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Tent::Station range": {
+        "name": "制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Turrets::Enable upgrades": {
+        "name": "启用炮塔升级",
+        "desc": {
+          "src": "Enable turrets upgrades.",
+          "zh": "允许安装炮塔。"
+        }
+      },
+      "Turrets::Recipe": {
+        "name": "升级配方",
+        "desc": {
+          "src": "Turrets upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "炮塔升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Turrets::Station level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Turrets::Station name": {
+        "name": "制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Turrets::Station range": {
+        "name": "制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      },
+      "Wisp torch::Enable upgrades": {
+        "name": "启用冥火之光升级",
+        "desc": {
+          "src": "Wisp torch pushes away the surrounding magic mist.",
+          "zh": "冥火之光可驱散周围的魔法迷雾。"
+        }
+      },
+      "Wisp torch::Recipe": {
+        "name": "升级配方",
+        "desc": {
+          "src": "Wisp Torch upgrade recipe. Item identifiers accept prefab names or localization tokens without case sensitivity. World restart or ship rebuild required to apply changes.",
+          "zh": "冥火之光升级配方。物品可用预制体名称或本地化键指定，不区分大小写。重启世界或重建船只后生效。"
+        }
+      },
+      "Wisp torch::Station level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Station level. At least one station in the range must meet the level requirement.",
+          "zh": "制作台所需等级。范围内至少要有一座制作台达到此等级。"
+        }
+      },
+      "Wisp torch::Station name": {
+        "name": "制作台名称",
+        "desc": {
+          "src": "Station localization token or prefab name. Matching is case-insensitive. The center of the ship is the starting point of the check.",
+          "zh": "制作台的本地化键或预制体名称，不区分大小写。以船体中心为起点检查。"
+        }
+      },
+      "Wisp torch::Station range": {
+        "name": "制作台范围",
+        "desc": {
+          "src": "Station range check. You don't have to park the ship inside your main house to be able to upgrade it.",
+          "zh": "制作台的检查范围。只要在范围内即可升级，无需把船停进主屋。"
+        }
+      }
+    }
+  }
+}

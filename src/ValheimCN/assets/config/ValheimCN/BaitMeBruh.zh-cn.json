@@ -1,0 +1,2554 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "vapok.mods.BaitMeBruh",
+    "targetName": "BaitMeBruh",
+    "targetVersion": "1.0.3",
+    "displayName": "BaitMeBruh! - 鱼饵捕捞",
+    "md5": "b8fa9cdd8590c9e012e087f50e8cba3e",
+    "size": 6802432
+  },
+  "objects": {
+    "config_section": {
+      "Log Output Configuration": "日志输出配置",
+      "Local Config": "本地配置",
+      "Server Settings": "服务器设置",
+      "UI Settings": "界面设置",
+      "Trap Settings": "陷阱设置",
+      "Recipe: Primitive Fishing Rod": "配方：简易鱼竿",
+      "Recipe: Coastal Fish Net Kit": "配方：近海渔网套件",
+      "Recipe: Deep-Sea Anchored Net Kit": "配方：深海锚定网套件",
+      "Recipe: Fishing Bait (Meadows)": "配方：鱼饵（青青草原）",
+      "Recipe: Mossy Fishing Bait (Black Forest)": "配方：苔藓鱼饵（黑暗林山）",
+      "Recipe: Sticky Fishing Bait (Swamp)": "配方：粘稠鱼饵（泥泞沼泽）",
+      "Recipe: Cold Fishing Bait (Frost Caves)": "配方：寒冷鱼饵（冰霜洞穴）",
+      "Recipe: Stingy Fishing Bait (Plains)": "配方：尖刺鱼饵（北境平原）",
+      "Recipe: Heavy Fishing Bait (Ocean)": "配方：沉重鱼饵（无尽之海）",
+      "Recipe: Misty Fishing Bait (Mistlands)": "配方：迷雾鱼饵（迷雾之地）",
+      "Recipe: Hot Fishing Bait (Ashlands)": "配方：炽热鱼饵（灰烬之地）",
+      "Recipe: Frosty Fishing Bait (Deep North)": "配方：严霜鱼饵（北方深境）",
+      "Recipe: Trollfish Chowder": "配方：巨魔鱼浓汤",
+      "Recipe: Frostbite Mead Base": "配方：霜咬蜜酒主成分",
+      "Recipe: Black Soup (Fish Broth)": "配方：黑血汤（鱼汤）",
+      "Recipe: Mariners Mead Base": "配方：水手蜜酒主成分",
+      "Recipe: Puffer Poison Mead Base": "配方：河豚蛊毒蜜酒主成分",
+      "Recipe: Glowfin Eitr Mead Base": "配方：辉鳍埃达之能蜜酒主成分",
+      "Food: Trollfish Chowder": "食物：巨魔鱼浓汤",
+      "Effect: Trollfish Chowder (Trolls Guile)": "效果：巨魔鱼浓汤（巨魔诡计）",
+      "Cooking: Campfire Fish": "烹饪：篝火烤鱼"
+    },
+    "config": {
+      "Log Output Configuration::Logging Enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Toggles Log Output",
+          "zh": "切换日志输出"
+        }
+      },
+      "Log Output Configuration::Log Level": {
+        "name": "日志级别",
+        "desc": {
+          "src": "Minimum Log Level to Output",
+          "zh": "输出到日志的最低等级"
+        },
+        "value:Debug": "调试",
+        "value:Info": "信息",
+        "value:Warning": "警告",
+        "value:Error": "错误",
+        "value:Fatal": "致命"
+      },
+      "Local Config::Show Splash on Startup": {
+        "name": "启动时显示启动画面",
+        "desc": {
+          "src": "If enabled, displays the mod overview and links splash screen on game startup.",
+          "zh": "开启后，游戏启动时会显示本 MOD 的简介和链接页。"
+        }
+      },
+      "Local Config::Enable Anonymous Telemetry": {
+        "name": "启用匿名遥测",
+        "desc": {
+          "src": "If enabled, sends anonymous mod launch and heartbeat telemetry to help improve mod stability and track active versions.",
+          "zh": "开启后，会发送匿名的 MOD 启动和心跳数据，帮助改进 MOD 稳定性并掌握仍在使用的版本。"
+        }
+      },
+      "Local Config::Send Error Reports": {
+        "name": "发送错误报告",
+        "desc": {
+          "src": "If enabled, sends anonymous mod crash and error logs to help identify and resolve bugs.",
+          "zh": "开启后，会发送匿名的 MOD 崩溃和错误日志，帮助定位并修复问题。"
+        }
+      },
+      "Server Settings::Enable BaitMeBruh": {
+        "name": "启用 BaitMeBruh",
+        "desc": {
+          "src": "If enabled, enables BaitMeBruh features. [Synced with Server]",
+          "zh": "开启后即启用 BaitMeBruh 的功能。[与服务器同步]"
+        }
+      },
+      "UI Settings::HUD Horizontal Offset": {
+        "name": "界面横向偏移",
+        "desc": {
+          "src": "Horizontal pixel offset of the fishing tension and retrieval HUD relative to screen center. Negative values offset to the left. [Not Synced with Server]",
+          "zh": "钓鱼的张力和收线界面相对于屏幕中心的横向像素偏移。负值向左偏。[不与服务器同步]"
+        }
+      },
+      "UI Settings::HUD Vertical Offset": {
+        "name": "界面纵向偏移",
+        "desc": {
+          "src": "Vertical pixel offset of the fishing tension and retrieval HUD relative to screen center. Negative values offset downward. [Not Synced with Server]",
+          "zh": "钓鱼张力与收线界面相对于屏幕中心的纵向像素偏移。负值向下偏移。[不与服务器同步]"
+        }
+      },
+      "UI Settings::Switch Bait Key": {
+        "name": "切换鱼饵按键",
+        "desc": {
+          "src": "Key to cycle through fishing bait types in inventory while holding a fishing rod before casting. [Not Synced with Server]",
+          "zh": "手持鱼竿、尚未抛竿时，在背包里循环切换鱼饵类型的按键。 [不与服务器同步]"
+        }
+      },
+      "UI Settings::Switch Bait Gamepad Button": {
+        "name": "切换鱼饵手柄键",
+        "desc": {
+          "src": "Gamepad button name to cycle through fishing bait types while holding a fishing rod before casting. [Not Synced with Server]",
+          "zh": "手持鱼竿、尚未抛竿时切换鱼饵类型的手柄按键名称。[不与服务器同步]"
+        },
+        "value": {
+          "src": "JoyRBumper",
+          "zh": ""
+        }
+      },
+      "Trap Settings::Bait Creel Proximity Distance": {
+        "name": "鱼饵篓生效距离",
+        "desc": {
+          "src": "Minimum distance (in meters) required between Bait Creels before waters become overcrowded. [Synced with Server]",
+          "zh": "钓饵篓之间必须保持的最小距离（米），否则水域会变得过于拥挤。[与服务器同步]"
+        }
+      },
+      "Trap Settings::Bait Produced Per Chum": {
+        "name": "每份诱饵产出的鱼饵",
+        "desc": {
+          "src": "Number of bait yields produced per Neck Tail added as chum to the Bait Creel. [Synced with Server]",
+          "zh": "每往鱼饵篓里加入一条蜥蜴精尾巴作诱饵，能产出多少份鱼饵。[与服务器同步]"
+        }
+      },
+      "Trap Settings::Bait Creel Minutes Per Bait": {
+        "name": "鱼饵篓每份鱼饵分钟数",
+        "desc": {
+          "src": "Real-world minutes required for the Bait Creel to produce one unit of bait. [Synced with Server]",
+          "zh": "鱼饵篓产出一个鱼饵所需的现实时间（分钟）。 [与服务器同步]"
+        }
+      },
+      "Recipe: Primitive Fishing Rod::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Primitive Fishing Rod::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Primitive Fishing Rod::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Primitive Fishing Rod::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Primitive Fishing Rod::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Wood:5,LeatherScraps:4,BoneFragments:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Coastal Fish Net Kit::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Coastal Fish Net Kit::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Coastal Fish Net Kit::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Coastal Fish Net Kit::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Coastal Fish Net Kit::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "RoundLog:15,BronzeNails:18,TrollHide:4,Stone:4",
+          "zh": ""
+        }
+      },
+      "Recipe: Deep-Sea Anchored Net Kit::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Deep-Sea Anchored Net Kit::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        },
+        "value": {
+          "src": "forge",
+          "zh": ""
+        }
+      },
+      "Recipe: Deep-Sea Anchored Net Kit::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Deep-Sea Anchored Net Kit::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Deep-Sea Anchored Net Kit::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "ElderBark:15,IronNails:12,Chain:4,Guck:4",
+          "zh": ""
+        }
+      },
+      "Recipe: Fishing Bait (Meadows)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Fishing Bait (Meadows)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Fishing Bait (Meadows)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Fishing Bait (Meadows)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Fishing Bait (Meadows)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "NeckTail:5,Honey:2,BoneFragments:10",
+          "zh": ""
+        }
+      },
+      "Recipe: Mossy Fishing Bait (Black Forest)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Mossy Fishing Bait (Black Forest)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Mossy Fishing Bait (Black Forest)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Mossy Fishing Bait (Black Forest)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Mossy Fishing Bait (Black Forest)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,TrollHide:4,AncientSeed:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Sticky Fishing Bait (Swamp)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Sticky Fishing Bait (Swamp)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Sticky Fishing Bait (Swamp)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Sticky Fishing Bait (Swamp)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Sticky Fishing Bait (Swamp)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,Bloodbag:4,Entrails:4",
+          "zh": ""
+        }
+      },
+      "Recipe: Cold Fishing Bait (Frost Caves)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Cold Fishing Bait (Frost Caves)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Cold Fishing Bait (Frost Caves)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Cold Fishing Bait (Frost Caves)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Cold Fishing Bait (Frost Caves)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,WolfFang:6,FreezeGland:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Stingy Fishing Bait (Plains)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Stingy Fishing Bait (Plains)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Stingy Fishing Bait (Plains)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Stingy Fishing Bait (Plains)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Stingy Fishing Bait (Plains)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,Needle:4,Cloudberry:4",
+          "zh": ""
+        }
+      },
+      "Recipe: Heavy Fishing Bait (Ocean)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Heavy Fishing Bait (Ocean)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Heavy Fishing Bait (Ocean)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Heavy Fishing Bait (Ocean)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Heavy Fishing Bait (Ocean)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,SerpentScale:2,Guck:4",
+          "zh": ""
+        }
+      },
+      "Recipe: Misty Fishing Bait (Mistlands)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Misty Fishing Bait (Mistlands)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Misty Fishing Bait (Mistlands)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Misty Fishing Bait (Mistlands)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Misty Fishing Bait (Mistlands)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,Carapace:2,RoyalJelly:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Hot Fishing Bait (Ashlands)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Hot Fishing Bait (Ashlands)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Hot Fishing Bait (Ashlands)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Hot Fishing Bait (Ashlands)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Hot Fishing Bait (Ashlands)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,CharredBone:4,SulfurStone:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Frosty Fishing Bait (Deep North)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Frosty Fishing Bait (Deep North)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Frosty Fishing Bait (Deep North)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Frosty Fishing Bait (Deep North)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Frosty Fishing Bait (Deep North)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "FishingBait:20,FreezeGland:4,Feathers:4",
+          "zh": ""
+        }
+      },
+      "Recipe: Trollfish Chowder::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Trollfish Chowder::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Trollfish Chowder::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Trollfish Chowder::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Trollfish Chowder::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Fish5:1,MushroomYellow:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Frostbite Mead Base::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Frostbite Mead Base::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Frostbite Mead Base::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Frostbite Mead Base::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Frostbite Mead Base::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Fish4_cave:1,Honey:10,Thistle:5,WolfFang:1",
+          "zh": ""
+        }
+      },
+      "Recipe: Black Soup (Fish Broth)::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Black Soup (Fish Broth)::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Black Soup (Fish Broth)::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Black Soup (Fish Broth)::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Black Soup (Fish Broth)::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Fish6:1,Honey:2,Turnip:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Mariners Mead Base::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Mariners Mead Base::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Mariners Mead Base::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Mariners Mead Base::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Mariners Mead Base::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Fish3:1,Honey:10,Cloudberry:2",
+          "zh": ""
+        }
+      },
+      "Recipe: Puffer Poison Mead Base::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Puffer Poison Mead Base::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Puffer Poison Mead Base::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Puffer Poison Mead Base::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Puffer Poison Mead Base::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Fish12:1,Honey:10,Thistle:4",
+          "zh": ""
+        }
+      },
+      "Recipe: Glowfin Eitr Mead Base::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables or disables this crafting recipe. [Synced with Server]",
+          "zh": "启用或禁用此制造配方。[与服务器同步]"
+        }
+      },
+      "Recipe: Glowfin Eitr Mead Base::Crafting Station": {
+        "name": "工作台",
+        "desc": {
+          "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none). [Synced with Server]",
+          "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。[与服务器同步]"
+        }
+      },
+      "Recipe: Glowfin Eitr Mead Base::Min Station Level": {
+        "name": "最低工作台等级",
+        "desc": {
+          "src": "Minimum crafting station level required. [Synced with Server]",
+          "zh": "所需的最低工作台等级。[与服务器同步]"
+        }
+      },
+      "Recipe: Glowfin Eitr Mead Base::Craft Amount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Number of items produced per craft. [Synced with Server]",
+          "zh": "每次制作产出的物品数量。[与服务器同步]"
+        }
+      },
+      "Recipe: Glowfin Eitr Mead Base::Crafting Costs": {
+        "name": "制作花费",
+        "desc": {
+          "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2). [Synced with Server]",
+          "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Fish9:1,Honey:10,Magecap:2",
+          "zh": ""
+        }
+      },
+      "Food: Trollfish Chowder::Health": {
+        "name": "生命值",
+        "desc": {
+          "src": "Health bonus granted by Trollfish Chowder. [Synced with Server]",
+          "zh": "巨魔鱼浓汤提供的生命值加成。[与服务器同步]"
+        }
+      },
+      "Food: Trollfish Chowder::Stamina": {
+        "name": "耐力",
+        "desc": {
+          "src": "Stamina bonus granted by Trollfish Chowder. [Synced with Server]",
+          "zh": "巨魔鱼浓汤提供的耐力加成。[与服务器同步]"
+        }
+      },
+      "Food: Trollfish Chowder::Duration": {
+        "name": "持续时间",
+        "desc": {
+          "src": "Duration in seconds the food remains active in the stomach (1200s = 20 minutes). [Synced with Server]",
+          "zh": "食物在胃中保持生效的持续时间（秒）（1200 秒 = 20 分钟）。[与服务器同步]"
+        }
+      },
+      "Food: Trollfish Chowder::Health Regen": {
+        "name": "生命值恢复",
+        "desc": {
+          "src": "Health regeneration per tick provided by Trollfish Chowder. [Synced with Server]",
+          "zh": "巨魔鱼浓汤提供的每次生命值恢复量。[与服务器同步]"
+        }
+      },
+      "Effect: Trollfish Chowder (Trolls Guile)::Sneak Skill Modifier": {
+        "name": "潜行技能加成",
+        "desc": {
+          "src": "Sneak skill level modifier granted while the effect is active. [Synced with Server]",
+          "zh": "效果激活期间获得的潜行技能等级加成。[与服务器同步]"
+        }
+      },
+      "Effect: Trollfish Chowder (Trolls Guile)::Effect Duration": {
+        "name": "效果持续时间",
+        "desc": {
+          "src": "Duration in seconds of the Troll's Guile sneak bonus effect. [Synced with Server]",
+          "zh": "巨魔诡计潜行加成效果的持续时间（秒）。[与服务器同步]"
+        }
+      },
+      "Cooking: Campfire Fish::Cook Time": {
+        "name": "烹饪时间",
+        "desc": {
+          "src": "Cooking time in seconds required to spit-roast whole fish on a cooking station. [Synced with Server]",
+          "zh": "在烹饪架上整条叉烤鱼所需的秒数。[与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:BaitMeBruh.Content.TrapPieceManager.RegisterBaitCreel"
+      ],
+      "seg": "native"
+    },
+    "item_fishingrod_primitive": {
+      "src": "Primitive Fishing Rod",
+      "zh": "简易鱼竿",
+      "seg": "items"
+    },
+    "item_fishingrod_primitive_desc": {
+      "src": "A simple hazel switch with bone hook and gut line. Perfect for catching fish in shallow Meadows streams.",
+      "zh": "一根简单的榛木条，配有骨钩和肠线。非常适合在青青草原的浅溪中捕鱼。",
+      "seg": "items"
+    },
+    "item_fishnet_coastal": {
+      "src": "Coastal Fish Net Kit",
+      "zh": "近海渔网套件",
+      "seg": "items"
+    },
+    "item_fishnet_coastal_desc": {
+      "src": "A prefabricated timber-framed net kit, bundled and ready for ocean deployment via hammer. Requires no nearby crafting bench to place.",
+      "zh": "预制的木框渔网套件，可直接用锤子放置在水中。无需附近的制作台即可建造。",
+      "seg": "items"
+    },
+    "item_fishnet_deep": {
+      "src": "Deep-Sea Net Kit",
+      "zh": "深海渔网套件",
+      "seg": "items"
+    },
+    "item_fishnet_deep_desc": {
+      "src": "A heavy forged mooring buoy and iron-weighted net kit, bundled for pelagic deployment from boats. Requires no nearby forge to place.",
+      "zh": "锻造系泊浮标与铁重渔网套件，用于从船只上进行远洋布放。无需附近的熔炉即可建造。",
+      "seg": "items"
+    },
+    "item_fish1_desc": {
+      "src": "A freshwater Perch. Can be roasted whole directly over a campfire cooking rack.",
+      "zh": "一条淡水鲈鱼。可以直接放在营火烤架上整条烤制。",
+      "seg": "items"
+    },
+    "item_fish2_desc": {
+      "src": "A predatory Pike. Can be roasted whole directly over a campfire cooking rack.",
+      "zh": "一条凶猛的白斑狗鱼。可以直接放在营火烤架上整条烤制。",
+      "seg": "items"
+    },
+    "item_trollfish_chowder": {
+      "src": "Trollfish Chowder",
+      "zh": "巨魔鱼浓汤",
+      "seg": "items"
+    },
+    "item_trollfish_chowder_desc": {
+      "src": "A rich, hearty chowder brewed from fresh Black Forest trollfish and yellow mushrooms. Fortifies the body with great stamina and sharpens sneaking instincts.",
+      "zh": "由黑暗林山新鲜巨魔鱼和黄蘑菇精心熬制的浓郁汤羹。赋予极高耐力并敏锐潜行感知。",
+      "seg": "items"
+    },
+    "item_fishingbait_desc": {
+      "src": "Common earthworms and grubs. Preferred by Meadows fish. Inhabitants of deeper biomes crave specialized regional baits.",
+      "zh": "普通的蚯蚓和幼虫。青青草原鱼类的最爱。更深地带的鱼类渴求专门的区域鱼饵。",
+      "seg": "items"
+    },
+    "piece_bait_creel_desc": {
+      "src": "A woven wicker creel submerged in shallow waters. Chummed with fresh neck tail to attract and gather native fishing bait.",
+      "zh": "浸泡在浅水中的编织柳条篓。用新鲜的蜥蜴精尾巴做饵料，以吸引并收集本地鱼饵。",
+      "seg": "pieces"
+    },
+    "piece_fishnet_coastal_desc": {
+      "src": "A weighted net suspended in coastal waters to capture local freshwater and near-shore fish over time.",
+      "zh": "悬挂在近海水域的加重渔网，随着时间的推移捕获本地淡水鱼和近岸鱼类。",
+      "seg": "pieces"
+    },
+    "piece_fishnet_deep_desc": {
+      "src": "A heavy anchored deep-water net deployed from vessels to harvest pelagic ocean and deep shelf fish.",
+      "zh": "从船只上投放的沉重锚定深水渔网，用于捕获远洋及深海大陆架鱼类。",
+      "seg": "pieces"
+    },
+    "Switch Bait": {
+      "src": "Switch Bait",
+      "zh": "切换鱼饵",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ],
+      "seg": "names"
+    },
+    "Min Station Level": {
+      "src": "Min Station Level",
+      "zh": "最低工作台等级",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "names"
+    },
+    "Cook Time": {
+      "src": "Cook Time",
+      "zh": "烹饪时间",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "names"
+    },
+    "UI Settings": {
+      "src": "UI Settings",
+      "zh": "界面设置",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "names"
+    },
+    "Switch Bait Key": {
+      "src": "Switch Bait Key",
+      "zh": "切换鱼饵按键",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "names"
+    },
+    "Trap Settings": {
+      "src": "Trap Settings",
+      "zh": "陷阱设置",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "names"
+    },
+    "Track": {
+      "src": "Track",
+      "zh": "追踪",
+      "homes": [
+        "method:FishingTensionHud.BuildUi"
+      ],
+      "seg": "hud"
+    },
+    "<color=#FFD700>• MORNING BITE</color>": {
+      "src": "<color=#FFD700>• MORNING BITE</color>",
+      "zh": "<color=#FFD700>• 清晨鱼讯</color>",
+      "homes": [
+        "method:FishingTensionHud.Update"
+      ],
+      "seg": "hud"
+    },
+    "LINE BREAK RISK!": {
+      "src": "LINE BREAK RISK!",
+      "zh": "断线危险！",
+      "homes": [
+        "method:FishingTensionHud.Update"
+      ],
+      "seg": "hud"
+    },
+    "No Bait": {
+      "src": "No Bait",
+      "zh": "无鱼饵",
+      "homes": [
+        "method:FishingTensionHud.UpdateBaitDisplay"
+      ],
+      "seg": "hud"
+    },
+    "No Bait in Bags": {
+      "src": "No Bait in Bags",
+      "zh": "背包中无鱼饵",
+      "homes": [
+        "method:FishingTensionHud.UpdateBaitDisplay"
+      ],
+      "seg": "hud"
+    },
+    "Ready to Cast": {
+      "src": "Ready to Cast",
+      "zh": "准备抛竿",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "STRIKE!": {
+      "src": "STRIKE!",
+      "zh": "上钩！",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Casting...": {
+      "src": "Casting...",
+      "zh": "施法中…",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=#FFD700><b><size=22>HOOKED!</size></b></color>": {
+      "src": "<color=#FFD700><b><size=22>HOOKED!</size></b></color>",
+      "zh": "<color=#FFD700><b><size=22>上钩了！</size></b></color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<b><size=22>STRIKE!</size></b>": {
+      "src": "<b><size=22>STRIKE!</size></b>",
+      "zh": "<b><size=22>咬钩！</size></b>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "RB": {
+      "src": "RB",
+      "zh": "RB",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "msg_trap_too_shallow": {
+      "src": "Water too shallow",
+      "zh": "水太浅",
+      "seg": "tips"
+    },
+    "msg_trap_too_deep": {
+      "src": "Water too deep",
+      "zh": "水太深",
+      "seg": "tips"
+    },
+    "msg_trap_full": {
+      "src": "Trap full",
+      "zh": "陷阱已满",
+      "seg": "tips"
+    },
+    "msg_trap_active": {
+      "src": "Trap Active",
+      "zh": "陷阱工作中",
+      "seg": "tips"
+    },
+    "msg_trap_depth": {
+      "src": "Depth",
+      "zh": "深度",
+      "seg": "tips"
+    },
+    "msg_trap_crowded": {
+      "src": "Waters crowded (Creels too close)",
+      "zh": "水域过于拥挤（鱼篓距离太近）",
+      "seg": "tips"
+    },
+    "msg_trap_needs_chum": {
+      "src": "Requires Chum (Neck Tail)",
+      "zh": "需要诱饵（蜥蜴精尾巴）",
+      "seg": "tips"
+    },
+    "msg_trap_chum": {
+      "src": "Chum",
+      "zh": "诱饵",
+      "seg": "tips"
+    },
+    "msg_trap_add_chum": {
+      "src": "Add Neck Tail",
+      "zh": "添加蜥蜴精尾巴",
+      "seg": "tips"
+    },
+    "msg_trap_needs_bait": {
+      "src": "Requires Fishing Bait",
+      "zh": "需要鱼饵",
+      "seg": "tips"
+    },
+    "msg_trap_add_bait": {
+      "src": "Add Fishing Bait",
+      "zh": "添加鱼饵",
+      "seg": "tips"
+    },
+    "msg_trap_bait": {
+      "src": "Bait",
+      "zh": "鱼饵",
+      "seg": "tips"
+    },
+    "msg_trap_fuel_full": {
+      "src": "Bait / Chum already full",
+      "zh": "鱼饵 / 诱饵已满",
+      "seg": "tips"
+    },
+    "msg_trap_chum_added": {
+      "src": "Bait / Chum added",
+      "zh": "诱饵已添加",
+      "seg": "tips"
+    },
+    "msg_trap_bait_added": {
+      "src": "Bait added",
+      "zh": "鱼饵已添加",
+      "seg": "tips"
+    },
+    "msg_trap_bait_converted_basic": {
+      "src": "Bait ineffective in this biome: degraded to basic bait",
+      "zh": "鱼饵在此生态群落无效：已降级为基础鱼饵",
+      "seg": "tips"
+    },
+    "msg_trap_bait_mismatch": {
+      "src": "Net is already baited with a different bait type",
+      "zh": "渔网已装有其他类型的鱼饵",
+      "seg": "tips"
+    },
+    "msg_trap_dormant": {
+      "src": "Trap Dormant (Needs Bait)",
+      "zh": "陷阱休眠中（需要鱼饵）",
+      "seg": "tips"
+    },
+    "msg_bait_salvaged": {
+      "src": "Master Angler: Bait salvaged!",
+      "zh": "垂钓大师：成功回收鱼饵！",
+      "seg": "tips"
+    },
+    "se_trollfish_chowder": {
+      "src": "Troll's Guile",
+      "zh": "巨魔的狡黠",
+      "seg": "tips"
+    },
+    "se_trollfish_chowder_tooltip": {
+      "src": "Camouflaging oils heighten stealth instincts.",
+      "zh": "伪装之油提升潜行本能。",
+      "seg": "tips"
+    },
+    "tutorial_gc_primitiverod_topic": {
+      "src": "Angler's Craft",
+      "zh": "垂钓者的工艺",
+      "seg": "tips"
+    },
+    "tutorial_gc_primitiverod_label": {
+      "src": "Fishing Rod",
+      "zh": "鱼竿",
+      "seg": "tips"
+    },
+    "tutorial_gc_primitiverod_text": {
+      "src": "A fine tool, Viking! But a bare hook tempts no fish in these waters. Construct a submerged Bait Creel along the shore to gather worms and grubs. Riverbank Necks provide the pungent meat needed to chum the creel and draw native bait inside!",
+      "zh": "好工具，维京人！但光秃秃的鱼钩在这些水域引不来鱼。在岸边建造浸入水中的鱼饵篓来收集蠕虫。河岸边的蜥蜴精能提供肉料诱饵，吸引本地鱼饵入篓！",
+      "seg": "tips"
+    },
+    "tutorial_gc_baitcreel_label": {
+      "src": "Bait Creel",
+      "zh": "鱼饵篓",
+      "seg": "tips"
+    },
+    "tutorial_gc_baitcreel_text": {
+      "src": "A clever contraption, Viking! This submerged creel slowly gathers native bait from the surrounding waters. You must exercise patience while it works. Once bait has settled inside, extract it. Remember: each land's waters yield their own unique lures, and different fish crave distinct fare!",
+      "zh": "巧妙的装置，维京人！这只沉入水中的篓子会从周围水域缓慢汇集本地鱼饵。请耐心等待它发挥作用。一旦鱼饵聚集，便可取出。记住：每片土地的水域都有独特的诱饵，不同的鱼类口味也大相径庭！",
+      "seg": "tips"
+    },
+    "tutorial_gc_firstfish_topic": {
+      "src": "A Viking's Catch",
+      "zh": "维京人的渔获",
+      "seg": "tips"
+    },
+    "tutorial_gc_firstfish_label": {
+      "src": "Fish",
+      "zh": "鱼类",
+      "seg": "tips"
+    },
+    "tutorial_gc_firstfish_text": {
+      "src": "Well reeled, Viking! The waters of Valheim teem with bounty. Small fish can be roasted whole over a simple campfire, or prepared in rich broths at the cauldron. Remember that larger catches resist fiercely—watch your line tension and never haul against a struggling fish!",
+      "zh": "收线漂亮，维京人！瓦尔海姆的水域物产丰饶。小鱼可直接在营火上整条烘烤，或在铁锅中熬成浓汤。记住，大鱼挣扎极其凶猛——注意鱼线张力，切勿硬拉挣扎中的大鱼！",
+      "seg": "tips"
+    },
+    "tutorial_gc_coastalnet_topic": {
+      "src": "Coastal Fish Net",
+      "zh": "近海渔网",
+      "seg": "tips"
+    },
+    "tutorial_gc_coastalnet_label": {
+      "src": "Coastal Net",
+      "zh": "近海网",
+      "seg": "tips"
+    },
+    "tutorial_gc_coastalnet_text": {
+      "src": "A buoyant timber frame for coastal waters! Passive fish nets require fishing bait to attract prey. Load the net with bait native to this biome to snare regional fish. Beware: if loaded with bait foreign to these waters, the bait degrades to common bait. A single bait sustains the net for four catches.",
+      "zh": "近海水域的浮动木框渔网！被动渔网需要鱼饵来吸引猎物。装入当前生态群落原生的鱼饵以捕获本地鱼类。警告：若装入非本地鱼饵，将退化为普通鱼饵。一份鱼饵可维持四次捕获。",
+      "seg": "tips"
+    },
+    "tutorial_gc_deepnet_topic": {
+      "src": "Deep-Sea Anchored Net",
+      "zh": "深海锚定网",
+      "seg": "tips"
+    },
+    "tutorial_gc_deepnet_label": {
+      "src": "Deep-Sea Net",
+      "zh": "深海网",
+      "seg": "tips"
+    },
+    "tutorial_gc_deepnet_text": {
+      "src": "An oceanic mooring buoy built to ride the heavy ocean swells! Anchored in deep water, this heavy net traps pelagic fish when baited with Ocean bait, or deep-dwelling species when positioned in matching biomes. Like coastal nets, unmatched bait degrades to standard bait. Tend your nets regularly, Viking, for two fish will fill its hold.",
+      "zh": "专为承受狂暴海浪而造的大洋系泊浮标！锚定在深水之中，配合大洋鱼饵可捕获远洋鱼类，或在匹配的生态群落捕获深栖鱼种。与近海网一样，不匹配的鱼饵会降为标准鱼饵。定期检查渔网，维京人，两条鱼即可装满网兜。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_meadows_topic": {
+      "src": "Meadows Bait",
+      "zh": "草原鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_meadows_text": {
+      "src": "Common earthworms and shoreline grubs. These simple morsels tempt the Perch and Pike native to the gentle streams and calm coasts of the Meadows. Fish of deeper, perilous lands will pay them no heed.",
+      "zh": "普通的蚯蚓和岸边幼虫。这些简单的美味吸引着草原平静小溪与温和海岸的鲈鱼与狗鱼。更深更凶险区域的鱼儿对它们不屑一顾。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_forest_topic": {
+      "src": "Mossy Bait",
+      "zh": "苔藓鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_forest_text": {
+      "src": "Pungent bait steeped in ancient forest moss and troll grease. The wary Trollfish that swim in the dark waters of the Black Forest are drawn to its earthy scent.",
+      "zh": "浸透古老森林苔藓与巨魔油脂的辛香鱼饵。游弋在黑暗林山幽暗水域中的谨慎巨魔鱼会被其泥土芬芳所吸引。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_swamp_topic": {
+      "src": "Sticky Bait",
+      "zh": "粘稠鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_swamp_text": {
+      "src": "A foul lure laced with leech blood and entrails. Only the hardy Giant Herring lurking beneath the murk of the sunken Swamps will strike at such rot.",
+      "zh": "混有水蛭鲜血与内脏的腥臭鱼饵。只有潜伏在沼泽泥泞暗处的坚韧大西洋鲱鱼才会对这种腐肉动心。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_cave_topic": {
+      "src": "Cold Bait",
+      "zh": "寒冷鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_cave_text": {
+      "src": "Chilled with frost glands from high peaks. In the subterranean lakes hidden inside mountain frost caves, the elusive blind Tetra fish hunger for this freezing morsel.",
+      "zh": "用高耸山巅的冰霜腺体冷藏。在山地霜洞幽暗的地下湖中，机警的盲眼四脂鲤极度渴望这种冰封美味。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_ocean_topic": {
+      "src": "Ocean Bait",
+      "zh": "大洋鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_ocean_text": {
+      "src": "Scented with sea-chitin and serpent flesh. The great pelagic wanderers of the open sea—the mighty Tuna and deep Coral Cod—will ignore humble freshwater worms, but they cannot resist this ocean feast.",
+      "zh": "充满甲壳素与海蛇肉香。公海中的远洋游荡者——威武的金枪鱼与深海珊瑚鳕——虽会无视淡水蠕虫，却无法抗拒这场大洋盛宴。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_plains_topic": {
+      "src": "Stingy Bait",
+      "zh": "尖刺鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_plains_text": {
+      "src": "Barbed with Deathsquito needles and sweetened with cloudberry nectar. The sun-scaled Grouper inhabiting the warm coastal rivers of the Plains hunt eagerly for this sharp treat.",
+      "zh": "带倒钩的杀人蜂毒针，辅以云莓花蜜浸润。北风平原温暖沿海河流中的金鳞石斑鱼极其贪婪地追逐这口带刺甜点。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_mistlands_topic": {
+      "src": "Misty Bait",
+      "zh": "迷雾鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_mistlands_text": {
+      "src": "Infused with royal jelly and seeker carapace. Through the blinding mists of these jagged valleys, bioluminescent Anglerfish and toxic Pufferfish are lured by its sweet, radiant aroma.",
+      "zh": "注入蜂王浆与搜求者甲壳。在崎岖山谷盲目的迷雾中，发光的安康鱼与剧毒的河豚被其甘甜发光的香气深深吸引。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_ashlands_topic": {
+      "src": "Hot Bait",
+      "zh": "炽热鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_ashlands_text": {
+      "src": "Forged in sulfur stone and charred ash. In the boiling southern seas, the armored Magmafish swim through liquid fire; only this heat-tempered bait can survive their scalding strike.",
+      "zh": "在硫磺石与焦黑灰烬中锻造。在沸腾的南部海域，披甲岩浆鱼游弋于烈火流浆之中；唯有这种耐热炼制的鱼饵方能经受住它们的灼热咬击。",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_deepnorth_topic": {
+      "src": "Frosty Bait",
+      "zh": "严霜鱼饵",
+      "seg": "tips"
+    },
+    "tutorial_gc_bait_deepnorth_text": {
+      "src": "Woven with downy feathers and permafrost crystals. The legendary Northern Salmon of the frozen northern wastes require a bait hardy enough to withstand endless winter.",
+      "zh": "以绒羽和永冻结晶编织而成。冰封极北荒原上传奇的北极鲑鱼需要一种足以抵抗无尽严冬的坚韧鱼饵。",
+      "seg": "tips"
+    },
+    "hud_fishing_line": {
+      "src": "Line:",
+      "zh": "线长：",
+      "seg": "tips",
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.UpdateBaitDisplay"
+      ]
+    },
+    "hud_fishing_pull": {
+      "src": "Pull",
+      "zh": "提竿",
+      "seg": "tips",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ]
+    },
+    "hud_fishing_reel": {
+      "src": "Reel",
+      "zh": "收线",
+      "seg": "tips",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ]
+    },
+    "An immersive fishing overhaul featuring dynamic line tension, rod progression, coastal traps, and deep-sea angling.": {
+      "src": "An immersive fishing overhaul featuring dynamic line tension, rod progression, coastal traps, and deep-sea angling.",
+      "zh": "一套沉浸式钓鱼改良：动态鱼线张力、鱼竿升级、近岸渔具和深海垂钓。",
+      "homes": [
+        "method:BaitMeBruh.BaitMeBruh.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key": {
+      "src": "Key",
+      "zh": "按键",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Release": {
+      "src": "Release",
+      "zh": "放线",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Strike": {
+      "src": "Strike",
+      "zh": "刺鱼",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Open": {
+      "src": "Open",
+      "zh": "打开",
+      "homes": [
+        "method:BaitMeBruh.Patches.RadialBaseOpenPatch"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Enables or disables this crafting recipe.": {
+      "src": "Enables or disables this crafting recipe.",
+      "zh": "启用或禁用此制造配方。",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none).": {
+      "src": "Crafting station required to craft this item (e.g. piece_workbench, piece_cauldron, forge, none).",
+      "zh": "制作此物品所需的工作台（例如 piece_workbench、piece_cauldron、forge、none）。",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Minimum crafting station level required.": {
+      "src": "Minimum crafting station level required.",
+      "zh": "所需的最低工作台等级。",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Craft Amount": {
+      "src": "Craft Amount",
+      "zh": "制作数量",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Number of items produced per craft.": {
+      "src": "Number of items produced per craft.",
+      "zh": "每次制作产出的物品数量。",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2).": {
+      "src": "Item costs to craft in ItemName:Amount format, separated by commas (e.g. Wood:5,Stone:2).",
+      "zh": "制作所需的物品消耗，写法为「物品名:数量」，用逗号分隔（例如 Wood:5,Stone:2）。",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.RegisterConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:BaitMeBruh.Content.ConfigurableRecipe.GetStationString",
+        "method:BaitMeBruh.Content.ConfigurableRecipe.ResolveStationComponent"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Coastal Fish Net Kit": {
+      "src": "Recipe: Coastal Fish Net Kit",
+      "zh": "配方：近海渔网套件",
+      "homes": [
+        "method:BaitMeBruh.Content.NetKitManager.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Deep-Sea Anchored Net Kit": {
+      "src": "Recipe: Deep-Sea Anchored Net Kit",
+      "zh": "配方：深海锚定网套件",
+      "homes": [
+        "method:BaitMeBruh.Content.NetKitManager.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Primitive Fishing Rod": {
+      "src": "Recipe: Primitive Fishing Rod",
+      "zh": "配方：简易鱼竿",
+      "homes": [
+        "method:BaitMeBruh.Content.RodManager.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "homes": [
+        "method:BaitMeBruh.Content.TrapPieceManager.RegisterBaitCreel",
+        "method:BaitMeBruh.Content.TrapPieceManager.RegisterCoastalNet",
+        "method:BaitMeBruh.Content.TrapPieceManager.RegisterDeepNet"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Fishing Bait (Meadows)": {
+      "src": "Recipe: Fishing Bait (Meadows)",
+      "zh": "配方：鱼饵（青青草原）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Mossy Fishing Bait (Black Forest)": {
+      "src": "Recipe: Mossy Fishing Bait (Black Forest)",
+      "zh": "配方：苔藓鱼饵（黑暗林山）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Sticky Fishing Bait (Swamp)": {
+      "src": "Recipe: Sticky Fishing Bait (Swamp)",
+      "zh": "配方：粘稠鱼饵（泥泞沼泽）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Cold Fishing Bait (Frost Caves)": {
+      "src": "Recipe: Cold Fishing Bait (Frost Caves)",
+      "zh": "配方：寒冷鱼饵（冰霜洞穴）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Stingy Fishing Bait (Plains)": {
+      "src": "Recipe: Stingy Fishing Bait (Plains)",
+      "zh": "配方：尖刺鱼饵（北境平原）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Heavy Fishing Bait (Ocean)": {
+      "src": "Recipe: Heavy Fishing Bait (Ocean)",
+      "zh": "配方：沉重鱼饵（无尽之海）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Misty Fishing Bait (Mistlands)": {
+      "src": "Recipe: Misty Fishing Bait (Mistlands)",
+      "zh": "配方：迷雾鱼饵（迷雾之地）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Hot Fishing Bait (Ashlands)": {
+      "src": "Recipe: Hot Fishing Bait (Ashlands)",
+      "zh": "配方：炽热鱼饵（灰烬之地）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Frosty Fishing Bait (Deep North)": {
+      "src": "Recipe: Frosty Fishing Bait (Deep North)",
+      "zh": "配方：严霜鱼饵（北方深境）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.BaitFactory.CreateAssets"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Trollfish Chowder": {
+      "src": "Recipe: Trollfish Chowder",
+      "zh": "配方：巨魔鱼浓汤",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Frostbite Mead Base": {
+      "src": "Recipe: Frostbite Mead Base",
+      "zh": "配方：霜咬蜜酒主成分",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Black Soup (Fish Broth)": {
+      "src": "Recipe: Black Soup (Fish Broth)",
+      "zh": "配方：黑血汤（鱼汤）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Mariner's Mead Base": {
+      "src": "Recipe: Mariner's Mead Base",
+      "zh": "配方：水手蜜酒主成分",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Puffer Poison Mead Base": {
+      "src": "Recipe: Puffer Poison Mead Base",
+      "zh": "配方：河豚蛊毒蜜酒主成分",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: Glowfin Eitr Mead Base": {
+      "src": "Recipe: Glowfin Eitr Mead Base",
+      "zh": "配方：辉鳍埃达之能蜜酒主成分",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Food: Trollfish Chowder": {
+      "src": "Food: Trollfish Chowder",
+      "zh": "食物：巨魔鱼浓汤",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Health bonus granted by Trollfish Chowder.": {
+      "src": "Health bonus granted by Trollfish Chowder.",
+      "zh": "巨魔鱼浓汤提供的生命值加成。",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Stamina bonus granted by Trollfish Chowder.": {
+      "src": "Stamina bonus granted by Trollfish Chowder.",
+      "zh": "巨魔鱼浓汤提供的耐力加成。",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Duration in seconds the food remains active in the stomach (1200s = 20 minutes).": {
+      "src": "Duration in seconds the food remains active in the stomach (1200s = 20 minutes).",
+      "zh": "食物在胃中保持生效的持续时间（秒）（1200 秒 = 20 分钟）。",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Health regeneration per tick provided by Trollfish Chowder.": {
+      "src": "Health regeneration per tick provided by Trollfish Chowder.",
+      "zh": "巨魔鱼浓汤提供的每次生命值恢复量。",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Effect: Trollfish Chowder (Troll's Guile)": {
+      "src": "Effect: Trollfish Chowder (Troll's Guile)",
+      "zh": "效果：巨魔鱼浓汤（巨魔诡计）",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Sneak Skill Modifier": {
+      "src": "Sneak Skill Modifier",
+      "zh": "潜行技能加成",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Sneak skill level modifier granted while the effect is active.": {
+      "src": "Sneak skill level modifier granted while the effect is active.",
+      "zh": "效果激活期间获得的潜行技能等级加成。",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Effect Duration": {
+      "src": "Effect Duration",
+      "zh": "效果持续时间",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Duration in seconds of the Troll's Guile sneak bonus effect.": {
+      "src": "Duration in seconds of the Troll's Guile sneak bonus effect.",
+      "zh": "巨魔诡计潜行加成效果的持续时间（秒）。",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Cooking: Campfire Fish": {
+      "src": "Cooking: Campfire Fish",
+      "zh": "烹饪：篝火烤鱼",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Cooking time in seconds required to spit-roast whole fish on a cooking station.": {
+      "src": "Cooking time in seconds required to spit-roast whole fish on a cooking station.",
+      "zh": "在烹饪架上整条叉烤鱼所需的秒数。",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.RegisterConfigurations"
+      ],
+      "seg": "tips"
+    },
+    "Bowl": {
+      "src": "Bowl",
+      "zh": "碗",
+      "homes": [
+        "method:BaitMeBruh.Content.Factories.FoodFactory.SetupVisualShaders"
+      ],
+      "seg": "tips"
+    },
+    "Server Settings": {
+      "src": "Server Settings",
+      "zh": "服务器设置",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Enable BaitMeBruh": {
+      "src": "Enable BaitMeBruh",
+      "zh": "启用 BaitMeBruh",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, enables BaitMeBruh features.": {
+      "src": "If enabled, enables BaitMeBruh features.",
+      "zh": "开启后即启用 BaitMeBruh 的功能。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "HUD Horizontal Offset": {
+      "src": "HUD Horizontal Offset",
+      "zh": "界面横向偏移",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Horizontal pixel offset of the fishing tension and retrieval HUD relative to screen center. Negative values offset to the left.": {
+      "src": "Horizontal pixel offset of the fishing tension and retrieval HUD relative to screen center. Negative values offset to the left.",
+      "zh": "钓鱼的张力和收线界面相对于屏幕中心的横向像素偏移。负值向左偏。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "HUD Vertical Offset": {
+      "src": "HUD Vertical Offset",
+      "zh": "界面纵向偏移",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Vertical pixel offset of the fishing tension and retrieval HUD relative to screen center. Negative values offset downward.": {
+      "src": "Vertical pixel offset of the fishing tension and retrieval HUD relative to screen center. Negative values offset downward.",
+      "zh": "钓鱼张力与收线界面相对于屏幕中心的纵向像素偏移。负值向下偏移。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Key to cycle through fishing bait types in inventory while holding a fishing rod before casting.": {
+      "src": "Key to cycle through fishing bait types in inventory while holding a fishing rod before casting.",
+      "zh": "手持鱼竿、尚未抛竿时，在背包里循环切换鱼饵类型的按键。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Switch Bait Gamepad Button": {
+      "src": "Switch Bait Gamepad Button",
+      "zh": "切换鱼饵手柄键",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Gamepad button name to cycle through fishing bait types while holding a fishing rod before casting.": {
+      "src": "Gamepad button name to cycle through fishing bait types while holding a fishing rod before casting.",
+      "zh": "手持鱼竿、尚未抛竿时切换鱼饵类型的手柄按键名称。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Bait Creel Proximity Distance": {
+      "src": "Bait Creel Proximity Distance",
+      "zh": "鱼饵篓生效距离",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Minimum distance (in meters) required between Bait Creels before waters become overcrowded.": {
+      "src": "Minimum distance (in meters) required between Bait Creels before waters become overcrowded.",
+      "zh": "钓饵篓之间必须保持的最小距离（米），否则水域会变得过于拥挤。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Bait Produced Per Chum": {
+      "src": "Bait Produced Per Chum",
+      "zh": "每份诱饵产出的鱼饵",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Number of bait yields produced per Neck Tail added as chum to the Bait Creel.": {
+      "src": "Number of bait yields produced per Neck Tail added as chum to the Bait Creel.",
+      "zh": "每往鱼饵篓里加入一条蜥蜴精尾巴作诱饵，能产出多少份鱼饵。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Bait Creel Minutes Per Bait": {
+      "src": "Bait Creel Minutes Per Bait",
+      "zh": "鱼饵篓每份鱼饵分钟数",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Real-world minutes required for the Bait Creel to produce one unit of bait.": {
+      "src": "Real-world minutes required for the Bait Creel to produce one unit of bait.",
+      "zh": "鱼饵篓产出一个鱼饵所需的现实时间（分钟）。",
+      "homes": [
+        "method:BaitMeBruh.Configuration.ConfigRegistry.InitializeConfigurationSettings"
+      ],
+      "seg": "tips"
+    },
+    "Line broke": {
+      "src": "Line broke",
+      "zh": "鱼线断了",
+      "homes": [
+        "method:BaitMeBruh.Components.FishingProjectileWatcher.FixedUpdate"
+      ],
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "damage dealt by": {
+      "src": "damage dealt by",
+      "zh": "造成的伤害",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "Damage Per Level": {
+      "src": "Damage Per Level",
+      "zh": "每级伤害",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "damage dealt increase per level for": {
+      "src": "damage dealt increase per level for",
+      "zh": "每级伤害提升：",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "Camera": {
+      "src": "Camera",
+      "zh": "镜头",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass85_0.<SnapshotItem>g__Do|0"
+      ],
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "轻型",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass85_0.<SnapshotItem>g__Do|0"
+      ],
+      "seg": "tips"
+    },
+    "Individual costs per upgrade level": {
+      "src": "Individual costs per upgrade level",
+      "zh": "每级升级单独计算花费",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass88_0.<drawRequirementsConfigTable>b__0",
+        "method:ItemManager.Item/<>c__DisplayClass90_0.<DrawRequirementsConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Requirement": {
+      "src": "+ Add Requirement",
+      "zh": "+ 添加需求条件",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass90_1.<DrawRequirementsConfigTableUgui>g__RenderQualityRows|5"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Creature Drop": {
+      "src": "+ Add Creature Drop",
+      "zh": "+ 添加生物掉落",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass91_0.<DrawDropsConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "Found invalid prefab name": {
+      "src": "Found invalid prefab name",
+      "zh": "发现无效的预制体名称",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature/DropList/<>c__DisplayClass5_0.<UpdateDrops>b__0"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Drop": {
+      "src": "+ Add Drop",
+      "zh": "+ 添加掉落",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature/<>c__DisplayClass38_0.<drawConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "FUEL THE DEV: $$$ ]": {
+      "src": "FUEL THE DEV: $$$ ]",
+      "zh": "请开发者喝杯咖啡：$$$ ]",
+      "seg": "tips"
+    },
+    "[ > WEBSITE ]": {
+      "src": "[ > WEBSITE ]",
+      "zh": "[ > 网站 ]",
+      "seg": "tips"
+    },
+    "DISCORD ]": {
+      "src": "DISCORD ]",
+      "zh": "DISCORD ]",
+      "seg": "tips"
+    },
+    "[ PRIVACY POLICY ]": {
+      "src": "[ PRIVACY POLICY ]",
+      "zh": "[ 隐私政策 ]",
+      "seg": "tips"
+    },
+    "[ OK / PROCEED >_ ]": {
+      "src": "[ OK / PROCEED >_ ]",
+      "zh": "[ 确定 / 继续 >_ ]",
+      "seg": "tips"
+    },
+    "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>BaitMeBruh!</b></color>   <color=#00f59b>v1.0.2</color>": {
+      "src": "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>BaitMeBruh!</b></color>   <color=#00f59b>v1.0.2</color>",
+      "zh": "<color=#64f0fc>[ > ]</color> <color=#ffffff><b>BaitMeBruh!</b></color>   <color=#00f59b>v1.0.2</color>",
+      "seg": "tips"
+    },
+    "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>": {
+      "src": "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>",
+      "zh": "<color=#7b9ab9>// 正在连接 vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashModalComponent/<FetchPrivacyPolicyCoroutine>d__118.MoveNext"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "CAST: {0}m / {1}m <color=#FFD700>• MORNING BITE</color>",
+      "replacement": "抛竿：{0}m / {1}m <color=#FFD700>• 晨间咬钩</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    {
+      "template": "CAST: {0}m / {1}m (<color=#FF3333><b>{2}</b></color>) <color=#FFD700>• MORNING BITE</color>",
+      "replacement": "抛竿：{0}m / {1}m（<color=#FF3333><b>{2}</b></color>）<color=#FFD700>• 晨间咬钩</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "call:Localization::Localize"
+      ],
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    {
+      "template": "CASTING • {0}m",
+      "replacement": "抛竿中 • {0}m",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    {
+      "template": "RELEASE REEL! • {0}m",
+      "replacement": "松开卷线器！• {0}m",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    {
+      "template": "REELING • {0}m",
+      "replacement": "收线中 • {0}m",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    {
+      "template": "RETRIEVING • {0}m",
+      "replacement": "收回中 • {0}m",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    {
+      "template": "CAST: {0}m / {1}m{2}",
+      "replacement": "抛竿：{0}m / {1}m{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ]
+    },
+    {
+      "template": "CAST: {0}m / {1}m (<color=#FF3333><b>{2}</b></color>){3}",
+      "replacement": "抛竿：{0}m / {1}m（<color=#FF3333><b>{2}</b></color>）{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FishingTensionHud.Update"
+      ]
+    },
+    {
+      "template": "( {0} x {1} / {2} )\n[<color=yellow><b>$KEY_Use</b></color>] $piece_beehive_extract",
+      "replacement": "( {0} x {1} / {2} )\n[<color=yellow><b>$KEY_Use</b></color>] $piece_beehive_extract",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PassiveTrap.GetHoverText"
+      ]
+    },
+    {
+      "template": "$msg_trap_active ($msg_trap_depth: {0:F1}m)",
+      "replacement": "$msg_trap_active ($msg_trap_depth: {0:F1}m)",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BaitMeBruh.Components.PassiveTrap.Interact"
+      ]
+    },
+    {
+      "template": "<color=#80d0ff>$msg_trap_active</color> ($msg_trap_depth: {0:F1}m)",
+      "replacement": "<color=#80d0ff>$msg_trap_active</color> ($msg_trap_depth: {0:F1}m)",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PassiveTrap.GetStatusHoverText"
+      ]
+    },
+    {
+      "template": "Upgrade level {0}:",
+      "replacement": "升级等级 {0}：",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass88_0.<drawRequirementsConfigTable>b__0",
+        "method:ItemManager.Item/<>c__DisplayClass90_0.<DrawRequirementsConfigTableUgui>g__Render|0"
+      ]
+    },
+    {
+      "template": "Telemetry send failed: {0} (HTTP {1})",
+      "replacement": "数据上报失败：{0}（HTTP {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Vapok.Common.Managers.Telemetry.TelemetryRunner/<PostPayloadRoutine>d__16.MoveNext"
+      ]
+    }
+  ],
+  "tokens": {
+    "hud_fishing_ready_to_cast": {
+      "src": "Ready to Cast",
+      "zh": "准备抛竿",
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.BuildUi",
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    "hud_fishing_casting": {
+      "src": "Casting...",
+      "zh": "施法中…",
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    },
+    "hud_fishing_line": {
+      "src": "Line:",
+      "zh": "线长：",
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.UpdateBaitDisplay"
+      ]
+    },
+    "hud_fishing_no_bait": {
+      "src": "No Bait",
+      "zh": "无鱼饵",
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.UpdateBaitDisplay"
+      ]
+    },
+    "hud_fishing_no_bait_in_bags": {
+      "src": "No Bait in Bags",
+      "zh": "背包中无鱼饵",
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.UpdateBaitDisplay"
+      ]
+    },
+    "hud_fishing_switch_bait": {
+      "src": "Switch Bait",
+      "zh": "切换鱼饵",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ]
+    },
+    "hud_fishing_pull": {
+      "src": "Pull",
+      "zh": "提竿",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ]
+    },
+    "hud_fishing_reel": {
+      "src": "Reel",
+      "zh": "收线",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ]
+    },
+    "hud_fishing_release": {
+      "src": "Release",
+      "zh": "放线",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ]
+    },
+    "hud_fishing_strike": {
+      "src": "Strike",
+      "zh": "刺鱼",
+      "homes": [
+        "method:BaitMeBruh.Patches.KeyHintsUpdateHintsPatch.Postfix"
+      ]
+    },
+    "item_fishingrod_primitive": {
+      "src": "Primitive Fishing Rod",
+      "zh": "简易鱼竿"
+    },
+    "item_fishingrod_primitive_desc": {
+      "src": "A simple hazel switch with bone hook and gut line. Perfect for catching fish in shallow Meadows streams.",
+      "zh": "一根简单的榛木条，配有骨钩和肠线。非常适合在青青草原的浅溪中捕鱼。"
+    },
+    "piece_bait_creel": {
+      "src": "Bait Creel",
+      "zh": "鱼饵篓"
+    },
+    "piece_bait_creel_desc": {
+      "src": "A woven wicker creel submerged in shallow waters. Chummed with fresh neck tail to attract and gather native fishing bait.",
+      "zh": "浸泡在浅水中的编织柳条篓。用新鲜的蜥蜴精尾巴做饵料，以吸引并收集本地鱼饵。"
+    },
+    "piece_fishnet_coastal": {
+      "src": "Coastal Fish Net",
+      "zh": "近海渔网"
+    },
+    "piece_fishnet_coastal_desc": {
+      "src": "A weighted net suspended in coastal waters to capture local freshwater and near-shore fish over time.",
+      "zh": "悬挂在近海水域的加重渔网，随着时间的推移捕获本地淡水鱼和近岸鱼类。"
+    },
+    "item_fishnet_coastal": {
+      "src": "Coastal Fish Net Kit",
+      "zh": "近海渔网套件"
+    },
+    "item_fishnet_coastal_desc": {
+      "src": "A prefabricated timber-framed net kit, bundled and ready for ocean deployment via hammer. Requires no nearby crafting bench to place.",
+      "zh": "预制的木框渔网套件，可直接用锤子放置在水中。无需附近的制作台即可建造。"
+    },
+    "piece_fishnet_deep": {
+      "src": "Deep-Sea Anchored Net",
+      "zh": "深海锚定网"
+    },
+    "piece_fishnet_deep_desc": {
+      "src": "A heavy anchored deep-water net deployed from vessels to harvest pelagic ocean and deep shelf fish.",
+      "zh": "从船只上投放的沉重锚定深水渔网，用于捕获远洋及深海大陆架鱼类。"
+    },
+    "item_fishnet_deep": {
+      "src": "Deep-Sea Net Kit",
+      "zh": "深海渔网套件"
+    },
+    "item_fishnet_deep_desc": {
+      "src": "A heavy forged mooring buoy and iron-weighted net kit, bundled for pelagic deployment from boats. Requires no nearby forge to place.",
+      "zh": "锻造系泊浮标与铁重渔网套件，用于从船只上进行远洋布放。无需附近的熔炉即可建造。"
+    },
+    "msg_trap_too_shallow": {
+      "src": "Water too shallow",
+      "zh": "水太浅"
+    },
+    "msg_trap_too_deep": {
+      "src": "Water too deep",
+      "zh": "水太深"
+    },
+    "msg_trap_full": {
+      "src": "Trap full",
+      "zh": "陷阱已满"
+    },
+    "msg_trap_active": {
+      "src": "Trap Active",
+      "zh": "陷阱工作中"
+    },
+    "msg_trap_depth": {
+      "src": "Depth",
+      "zh": "深度"
+    },
+    "msg_trap_crowded": {
+      "src": "Waters crowded (Creels too close)",
+      "zh": "水域过于拥挤（鱼篓距离太近）"
+    },
+    "msg_trap_needs_chum": {
+      "src": "Requires Chum (Neck Tail)",
+      "zh": "需要诱饵（蜥蜴精尾巴）"
+    },
+    "msg_trap_chum": {
+      "src": "Chum",
+      "zh": "诱饵"
+    },
+    "msg_trap_add_chum": {
+      "src": "Add Neck Tail",
+      "zh": "添加蜥蜴精尾巴"
+    },
+    "msg_trap_needs_bait": {
+      "src": "Requires Fishing Bait",
+      "zh": "需要鱼饵"
+    },
+    "msg_trap_add_bait": {
+      "src": "Add Fishing Bait",
+      "zh": "添加鱼饵"
+    },
+    "msg_trap_bait": {
+      "src": "Bait",
+      "zh": "鱼饵"
+    },
+    "msg_trap_fuel_full": {
+      "src": "Bait / Chum already full",
+      "zh": "鱼饵 / 诱饵已满"
+    },
+    "msg_trap_chum_added": {
+      "src": "Bait / Chum added",
+      "zh": "诱饵已添加"
+    },
+    "msg_trap_bait_added": {
+      "src": "Bait added",
+      "zh": "鱼饵已添加"
+    },
+    "msg_trap_bait_converted_basic": {
+      "src": "Bait ineffective in this biome: degraded to basic bait",
+      "zh": "鱼饵在此生态群落无效：已降级为基础鱼饵"
+    },
+    "msg_trap_bait_mismatch": {
+      "src": "Net is already baited with a different bait type",
+      "zh": "渔网已装有其他类型的鱼饵"
+    },
+    "msg_trap_dormant": {
+      "src": "Trap Dormant (Needs Bait)",
+      "zh": "陷阱休眠中（需要鱼饵）"
+    },
+    "msg_bait_salvaged": {
+      "src": "Master Angler: Bait salvaged!",
+      "zh": "垂钓大师：成功回收鱼饵！"
+    },
+    "item_fish1_desc": {
+      "src": "A freshwater Perch. Can be roasted whole directly over a campfire cooking rack.",
+      "zh": "一条淡水鲈鱼。可以直接放在营火烤架上整条烤制。"
+    },
+    "item_fish2_desc": {
+      "src": "A predatory Pike. Can be roasted whole directly over a campfire cooking rack.",
+      "zh": "一条凶猛的白斑狗鱼。可以直接放在营火烤架上整条烤制。"
+    },
+    "item_trollfish_chowder": {
+      "src": "Trollfish Chowder",
+      "zh": "巨魔鱼浓汤"
+    },
+    "item_trollfish_chowder_desc": {
+      "src": "A rich, hearty chowder brewed from fresh Black Forest trollfish and yellow mushrooms. Fortifies the body with great stamina and sharpens sneaking instincts.",
+      "zh": "由黑暗林山新鲜巨魔鱼和黄蘑菇精心熬制的浓郁汤羹。赋予极高耐力并敏锐潜行感知。"
+    },
+    "se_trollfish_chowder": {
+      "src": "Troll's Guile",
+      "zh": "巨魔的狡黠"
+    },
+    "se_trollfish_chowder_tooltip": {
+      "src": "Camouflaging oils heighten stealth instincts.",
+      "zh": "伪装之油提升潜行本能。"
+    },
+    "item_fishingbait_desc": {
+      "src": "Common earthworms and grubs. Preferred by Meadows fish. Inhabitants of deeper biomes crave specialized regional baits.",
+      "zh": "普通的蚯蚓和幼虫。青青草原鱼类的最爱。更深地带的鱼类渴求专门的区域鱼饵。"
+    },
+    "tutorial_gc_primitiverod_topic": {
+      "src": "Angler's Craft",
+      "zh": "垂钓者的工艺"
+    },
+    "tutorial_gc_primitiverod_label": {
+      "src": "Fishing Rod",
+      "zh": "鱼竿"
+    },
+    "tutorial_gc_primitiverod_text": {
+      "src": "A fine tool, Viking! But a bare hook tempts no fish in these waters. Construct a submerged Bait Creel along the shore to gather worms and grubs. Riverbank Necks provide the pungent meat needed to chum the creel and draw native bait inside!",
+      "zh": "好工具，维京人！但光秃秃的鱼钩在这些水域引不来鱼。在岸边建造浸入水中的鱼饵篓来收集蠕虫。河岸边的蜥蜴精能提供肉料诱饵，吸引本地鱼饵入篓！"
+    },
+    "tutorial_gc_baitcreel_topic": {
+      "src": "Bait Creel",
+      "zh": "鱼饵篓"
+    },
+    "tutorial_gc_baitcreel_label": {
+      "src": "Bait Creel",
+      "zh": "鱼饵篓"
+    },
+    "tutorial_gc_baitcreel_text": {
+      "src": "A clever contraption, Viking! This submerged creel slowly gathers native bait from the surrounding waters. You must exercise patience while it works. Once bait has settled inside, extract it. Remember: each land's waters yield their own unique lures, and different fish crave distinct fare!",
+      "zh": "巧妙的装置，维京人！这只沉入水中的篓子会从周围水域缓慢汇集本地鱼饵。请耐心等待它发挥作用。一旦鱼饵聚集，便可取出。记住：每片土地的水域都有独特的诱饵，不同的鱼类口味也大相径庭！"
+    },
+    "tutorial_gc_firstfish_topic": {
+      "src": "A Viking's Catch",
+      "zh": "维京人的渔获"
+    },
+    "tutorial_gc_firstfish_label": {
+      "src": "Fish",
+      "zh": "鱼类"
+    },
+    "tutorial_gc_firstfish_text": {
+      "src": "Well reeled, Viking! The waters of Valheim teem with bounty. Small fish can be roasted whole over a simple campfire, or prepared in rich broths at the cauldron. Remember that larger catches resist fiercely—watch your line tension and never haul against a struggling fish!",
+      "zh": "收线漂亮，维京人！瓦尔海姆的水域物产丰饶。小鱼可直接在营火上整条烘烤，或在铁锅中熬成浓汤。记住，大鱼挣扎极其凶猛——注意鱼线张力，切勿硬拉挣扎中的大鱼！"
+    },
+    "tutorial_gc_coastalnet_topic": {
+      "src": "Coastal Fish Net",
+      "zh": "近海渔网"
+    },
+    "tutorial_gc_coastalnet_label": {
+      "src": "Coastal Net",
+      "zh": "近海网"
+    },
+    "tutorial_gc_coastalnet_text": {
+      "src": "A buoyant timber frame for coastal waters! Passive fish nets require fishing bait to attract prey. Load the net with bait native to this biome to snare regional fish. Beware: if loaded with bait foreign to these waters, the bait degrades to common bait. A single bait sustains the net for four catches.",
+      "zh": "近海水域的浮动木框渔网！被动渔网需要鱼饵来吸引猎物。装入当前生态群落原生的鱼饵以捕获本地鱼类。警告：若装入非本地鱼饵，将退化为普通鱼饵。一份鱼饵可维持四次捕获。"
+    },
+    "tutorial_gc_deepnet_topic": {
+      "src": "Deep-Sea Anchored Net",
+      "zh": "深海锚定网"
+    },
+    "tutorial_gc_deepnet_label": {
+      "src": "Deep-Sea Net",
+      "zh": "深海网"
+    },
+    "tutorial_gc_deepnet_text": {
+      "src": "An oceanic mooring buoy built to ride the heavy ocean swells! Anchored in deep water, this heavy net traps pelagic fish when baited with Ocean bait, or deep-dwelling species when positioned in matching biomes. Like coastal nets, unmatched bait degrades to standard bait. Tend your nets regularly, Viking, for two fish will fill its hold.",
+      "zh": "专为承受狂暴海浪而造的大洋系泊浮标！锚定在深水之中，配合大洋鱼饵可捕获远洋鱼类，或在匹配的生态群落捕获深栖鱼种。与近海网一样，不匹配的鱼饵会降为标准鱼饵。定期检查渔网，维京人，两条鱼即可装满网兜。"
+    },
+    "tutorial_gc_bait_meadows_topic": {
+      "src": "Meadows Bait",
+      "zh": "草原鱼饵"
+    },
+    "tutorial_gc_bait_meadows_text": {
+      "src": "Common earthworms and shoreline grubs. These simple morsels tempt the Perch and Pike native to the gentle streams and calm coasts of the Meadows. Fish of deeper, perilous lands will pay them no heed.",
+      "zh": "普通的蚯蚓和岸边幼虫。这些简单的美味吸引着草原平静小溪与温和海岸的鲈鱼与狗鱼。更深更凶险区域的鱼儿对它们不屑一顾。"
+    },
+    "tutorial_gc_bait_forest_topic": {
+      "src": "Mossy Bait",
+      "zh": "苔藓鱼饵"
+    },
+    "tutorial_gc_bait_forest_text": {
+      "src": "Pungent bait steeped in ancient forest moss and troll grease. The wary Trollfish that swim in the dark waters of the Black Forest are drawn to its earthy scent.",
+      "zh": "浸透古老森林苔藓与巨魔油脂的辛香鱼饵。游弋在黑暗林山幽暗水域中的谨慎巨魔鱼会被其泥土芬芳所吸引。"
+    },
+    "tutorial_gc_bait_swamp_topic": {
+      "src": "Sticky Bait",
+      "zh": "粘稠鱼饵"
+    },
+    "tutorial_gc_bait_swamp_text": {
+      "src": "A foul lure laced with leech blood and entrails. Only the hardy Giant Herring lurking beneath the murk of the sunken Swamps will strike at such rot.",
+      "zh": "混有水蛭鲜血与内脏的腥臭鱼饵。只有潜伏在沼泽泥泞暗处的坚韧大西洋鲱鱼才会对这种腐肉动心。"
+    },
+    "tutorial_gc_bait_cave_topic": {
+      "src": "Cold Bait",
+      "zh": "寒冷鱼饵"
+    },
+    "tutorial_gc_bait_cave_text": {
+      "src": "Chilled with frost glands from high peaks. In the subterranean lakes hidden inside mountain frost caves, the elusive blind Tetra fish hunger for this freezing morsel.",
+      "zh": "用高耸山巅的冰霜腺体冷藏。在山地霜洞幽暗的地下湖中，机警的盲眼四脂鲤极度渴望这种冰封美味。"
+    },
+    "tutorial_gc_bait_ocean_topic": {
+      "src": "Ocean Bait",
+      "zh": "大洋鱼饵"
+    },
+    "tutorial_gc_bait_ocean_text": {
+      "src": "Scented with sea-chitin and serpent flesh. The great pelagic wanderers of the open sea—the mighty Tuna and deep Coral Cod—will ignore humble freshwater worms, but they cannot resist this ocean feast.",
+      "zh": "充满甲壳素与海蛇肉香。公海中的远洋游荡者——威武的金枪鱼与深海珊瑚鳕——虽会无视淡水蠕虫，却无法抗拒这场大洋盛宴。"
+    },
+    "tutorial_gc_bait_plains_topic": {
+      "src": "Stingy Bait",
+      "zh": "尖刺鱼饵"
+    },
+    "tutorial_gc_bait_plains_text": {
+      "src": "Barbed with Deathsquito needles and sweetened with cloudberry nectar. The sun-scaled Grouper inhabiting the warm coastal rivers of the Plains hunt eagerly for this sharp treat.",
+      "zh": "带倒钩的杀人蜂毒针，辅以云莓花蜜浸润。北风平原温暖沿海河流中的金鳞石斑鱼极其贪婪地追逐这口带刺甜点。"
+    },
+    "tutorial_gc_bait_mistlands_topic": {
+      "src": "Misty Bait",
+      "zh": "迷雾鱼饵"
+    },
+    "tutorial_gc_bait_mistlands_text": {
+      "src": "Infused with royal jelly and seeker carapace. Through the blinding mists of these jagged valleys, bioluminescent Anglerfish and toxic Pufferfish are lured by its sweet, radiant aroma.",
+      "zh": "注入蜂王浆与搜求者甲壳。在崎岖山谷盲目的迷雾中，发光的安康鱼与剧毒的河豚被其甘甜发光的香气深深吸引。"
+    },
+    "tutorial_gc_bait_ashlands_topic": {
+      "src": "Hot Bait",
+      "zh": "炽热鱼饵"
+    },
+    "tutorial_gc_bait_ashlands_text": {
+      "src": "Forged in sulfur stone and charred ash. In the boiling southern seas, the armored Magmafish swim through liquid fire; only this heat-tempered bait can survive their scalding strike.",
+      "zh": "在硫磺石与焦黑灰烬中锻造。在沸腾的南部海域，披甲岩浆鱼游弋于烈火流浆之中；唯有这种耐热炼制的鱼饵方能经受住它们的灼热咬击。"
+    },
+    "tutorial_gc_bait_deepnorth_topic": {
+      "src": "Frosty Bait",
+      "zh": "严霜鱼饵"
+    },
+    "tutorial_gc_bait_deepnorth_text": {
+      "src": "Woven with downy feathers and permafrost crystals. The legendary Northern Salmon of the frozen northern wastes require a bait hardy enough to withstand endless winter.",
+      "zh": "以绒羽和永冻结晶编织而成。冰封极北荒原上传奇的北极鲑鱼需要一种足以抵抗无尽严冬的坚韧鱼饵。"
+    },
+    "hud_fishing_line_break_risk": {
+      "src": "LINE BREAK RISK!",
+      "zh": "断线危险！",
+      "homes": [
+        "method:BaitMeBruh.UI.FishingTensionHud.Update"
+      ]
+    }
+  }
+}

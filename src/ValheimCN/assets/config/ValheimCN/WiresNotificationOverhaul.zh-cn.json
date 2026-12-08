@@ -1,0 +1,1939 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "wire.valheim.notificationoverhaul",
+    "targetName": "WiresNotificationOverhaul",
+    "targetVersion": "1.1.9",
+    "displayName": "NotificationOverhaul - 通知提示重制",
+    "md5": "5aadbe147dcac1f1acb3b57a4d2006f1",
+    "size": 68608
+  },
+  "objects": {
+    "config_section": {
+      "2- General": "2 - 通用",
+      "3- Notification Sources": "3- 通知来源",
+      "3- Position": "3- 位置",
+      "4- XP Notifications": "4- 经验通知"
+    },
+    "config": {
+      "2- General::Compact Mode": {
+        "name": "紧凑模式",
+        "desc": {
+          "src": "Show short, icon-first notification text. Yellow center-screen messages are compacted only when moved into the left stack.",
+          "zh": "显示简短、图标优先的通知文字。黄色屏幕中央消息仅在移入左侧堆叠时才会被压缩。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "3- Notification Sources::Grouped Unlock Notifications": {
+        "name": "合并解锁提示",
+        "desc": {
+          "src": "Replace vanilla unlock popups and generic new-unlocks count with one stacked message per actual crafting station/category, cycling the icons of the exact unlocks every 0.5 seconds. Unlocks and compendium history remain intact.",
+          "zh": "把原版的解锁弹窗和笼统的「新解锁」计数，换成每个制作站／分类各一条堆叠消息，图标每 0.5 秒轮换显示具体解锁内容。已解锁状态与图鉴记录都不受影响。"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "3- Position::Position Preset": {
+        "name": "位置预设",
+        "desc": {
+          "src": "Apply a preset to Notification Text Alignment and Notification Panel Position. You can freely edit both afterward. Default = top left; NearCrosshair = to the left of the crosshair; BottomRight = screen corner.",
+          "zh": "为「通知文本对齐」和「通知面板位置」套用预设。之后两者仍可自由修改。默认＝左上；准星近旁＝准星左侧；右下＝屏幕角落。"
+        },
+        "value:Default": "默认",
+        "value:NearCrosshair": "准星附近",
+        "value:BottomRight": "右下"
+      },
+      "3- Position::Notification Text Alignment": {
+        "name": "通知文本对齐",
+        "desc": {
+          "src": "Left puts icons before left-aligned text. Right puts icons after right-aligned text. Presets set this automatically, but manual changes are respected.",
+          "zh": "左对齐＝图标放在左对齐文字之前；右对齐＝图标放在右对齐文字之后。预设会自动设置此项，手动修改同样会被保留。"
+        },
+        "value:Left": "左",
+        "value:Right": "右"
+      },
+      "2- General::Icon Size": {
+        "name": "图标大小",
+        "desc": {
+          "src": "Size of notification icons in UI units, in all placements.",
+          "zh": "通知图标的大小，以界面单位计，适用于所有摆放方式。"
+        }
+      },
+      "2- General::Notification Duration": {
+        "name": "通知持续时间",
+        "desc": {
+          "src": "How long the notification stays visible.",
+          "zh": "通知在屏幕上停留多久。"
+        }
+      },
+      "2- General::Max Visible Notifications": {
+        "name": "最多显示的通知数量",
+        "desc": {
+          "src": "How many notifications are visible at the same time.",
+          "zh": "同时最多显示几条通知。"
+        }
+      },
+      "2- General::Pickup Notifications Only": {
+        "name": "仅显示拾取通知",
+        "desc": {
+          "src": "Only pickup notifications are added to the custom notification panel.",
+          "zh": "只有拾取通知会进入自定义通知面板。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "3- Position::Notification Panel Position": {
+        "name": "通知面板位置",
+        "desc": {
+          "src": "Editable hard panel coordinates. The selected preset fills in this value once; editing it later moves the notifications without being overridden.",
+          "zh": "可手动编辑的面板固定坐标。所选预设只会填入一次；之后编辑该值可直接移动通知，不会被预设覆盖。"
+        }
+      },
+      "2- General::Text Font Size": {
+        "name": "文字字体大小",
+        "desc": {
+          "src": "Notification panel text font size.",
+          "zh": "通知面板的文字大小。"
+        }
+      },
+      "2- General::Text Color": {
+        "name": "文字颜色",
+        "desc": {
+          "src": "Notification text color.",
+          "zh": "通知文字的颜色。"
+        }
+      },
+      "3- Notification Sources::Move Center Notifications To Stack": {
+        "name": "将居中通知移入堆叠",
+        "desc": {
+          "src": "Move Valheim's large yellow center-screen notifications into the left notification stack instead.",
+          "zh": "把原版屏幕中央的大号黄色通知改到左侧通知堆叠里显示。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "3- Notification Sources::Preserve Center Message Color": {
+        "name": "保留居中消息颜色",
+        "desc": {
+          "src": "Keep the original yellow center-message color when those messages are moved into the left stack.",
+          "zh": "这些消息移到左侧堆叠后，仍保留原版中央消息的黄色。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "4- XP Notifications::XP Gain Notifications": {
+        "name": "经验获取通知",
+        "desc": {
+          "src": "Show skill XP gains in the notification stack, not only level-ups.",
+          "zh": "在通知堆叠里显示技能经验的获取，而不只是升级提示。"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "4- XP Notifications::No Notifications For Running And Jumping": {
+        "name": "奔跑与跳跃不显示提示",
+        "desc": {
+          "src": "With XP Gain Notifications, leave out Run and Jump XP, which come in about once a second while you move. Their level-ups still show.",
+          "zh": "启用「经验获得提示」时，略去奔跑与跳跃经验——移动时它们大约每秒来一次。其升级提示仍会显示。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "4- XP Notifications::Show Current / Required XP": {
+        "name": "当前／所需经验",
+        "desc": {
+          "src": "With XP Gain Notifications, show current XP toward the next level out of the XP required for that level.",
+          "zh": "开启「经验获取通知」时，显示当前经验以及升到下一级所需的经验。"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "4- XP Notifications::Show XP Progress As Percent": {
+        "name": "以百分比显示经验进度",
+        "desc": {
+          "src": "With XP Gain Notifications, show how far the skill is toward its next level in percent, with one decimal (100.5/200xp shows as 50.3%). Takes the place of the gained XP and of Show Current / Required XP.",
+          "zh": "启用「经验获得提示」时，以百分比（保留一位小数）显示技能距下一级的进度（100.5/200xp 显示为 50.3%）。它取代获得经验提示与「当前／所需经验」。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "4- XP Notifications::In-World XP Popups": {
+        "name": "场景内经验提示",
+        "desc": {
+          "src": "Show each XP gain as a popup on your character, in the same style as damage numbers. Works with or without XP Gain Notifications. Only you see them.",
+          "zh": "把每次经验获取像伤害数字那样弹在角色身上。开不开经验通知都能用，只有你自己看得到。"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "4- XP Notifications::No In-World Popups For Movement Skills": {
+        "name": "移动技能不弹提示",
+        "desc": {
+          "src": "Skip in-world popups for Run, Jump, Swim, Ride and Sneak, which gain XP about once a second while moving. The notification stack is unaffected.",
+          "zh": "跑步、跳跃、游泳、骑乘和潜行在移动时大约每秒都会获得经验，这些技能就不在角色身上弹提示了，通知堆叠不受影响。"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      }
+    }
+  },
+  "strings": {
+    "Wire's Notification Overhaul": {
+      "src": "Wire's Notification Overhaul",
+      "zh": "Wire 的通知提示重制",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin"
+      ],
+      "seg": "names"
+    },
+    "Grouped Unlock Notifications": {
+      "src": "Grouped Unlock Notifications",
+      "zh": "合并解锁提示",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "names"
+    },
+    "Max Visible Notifications": {
+      "src": "Max Visible Notifications",
+      "zh": "最多显示的通知数量",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "names"
+    },
+    "Pickup Notifications Only": {
+      "src": "Pickup Notifications Only",
+      "zh": "仅显示拾取通知",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "names"
+    },
+    "XP Gain Notifications": {
+      "src": "XP Gain Notifications",
+      "zh": "经验获取通知",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "names"
+    },
+    "In-World XP Popups": {
+      "src": "In-World XP Popups",
+      "zh": "场景内经验提示",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "names"
+    },
+    "Notification Placement": {
+      "src": "Notification Placement",
+      "zh": "通知摆放",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate"
+      ],
+      "seg": "names"
+    },
+    "You are now feeling rested": {
+      "src": "You are now feeling rested",
+      "zh": "你已获得休息效果",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Detect"
+      ],
+      "seg": "tips"
+    },
+    "Requires roof": {
+      "src": "Requires roof",
+      "zh": "需要屋顶",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.CompactV11..cctor",
+        "method:WiresNotificationOverhaul.ContextIcons.Choose"
+      ],
+      "seg": "tips"
+    },
+    "Requires shelter": {
+      "src": "Requires shelter",
+      "zh": "需要遮蔽",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.CompactV11..cctor",
+        "method:WiresNotificationOverhaul.ContextIcons.Choose"
+      ],
+      "seg": "tips"
+    },
+    "Requires station": {
+      "src": "Requires station",
+      "zh": "需要制作站",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Requires nearby fire": {
+      "src": "Requires nearby fire",
+      "zh": "需要附近有火",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.CompactV11..cctor",
+        "method:WiresNotificationOverhaul.ContextIcons.Choose"
+      ],
+      "seg": "tips"
+    },
+    "new unlocks": {
+      "src": "new unlocks",
+      "zh": "项新解锁",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "Inventory full": {
+      "src": "Inventory full",
+      "zh": "容器已满",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Missing requirement": {
+      "src": "Missing requirement",
+      "zh": "缺少条件",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "^You need a fire nearby[.!]?$": {
+      "src": "^You need a fire nearby[.!]?$",
+      "zh": "^You need a fire nearby[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "Need nearby fire": {
+      "src": "Need nearby fire",
+      "zh": "附近需要火源",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "Nothing to stack": {
+      "src": "Nothing to stack",
+      "zh": "没有可堆叠的物品",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Skills lowered": {
+      "src": "Skills lowered",
+      "zh": "技能已降低",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "Join code copied": {
+      "src": "Join code copied",
+      "zh": "加入代码已复制",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "Broken": {
+      "src": "Broken",
+      "zh": "破损",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "Rested": {
+      "src": "Rested",
+      "zh": "休息好了",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor",
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.ContextIcons.Choose",
+        "method:WiresNotificationOverhaul.ContextIcons.RestingIcon"
+      ],
+      "seg": "tips"
+    },
+    "Expired": {
+      "src": "Expired",
+      "zh": "已过期",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "Available": {
+      "src": "Available",
+      "zh": "可用",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ],
+      "seg": "tips"
+    },
+    "disabl|no longer (?:earn|get)|cannot (?:earn|get)|won.t (?:earn|get)": {
+      "src": "disabl|no longer (?:earn|get)|cannot (?:earn|get)|won.t (?:earn|get)",
+      "zh": "disabl|no longer (?:earn|get)|cannot (?:earn|get)|won.t (?:earn|get)",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ],
+      "seg": "tips"
+    },
+    "Achievements disabled": {
+      "src": "Achievements disabled",
+      "zh": "成就已禁用",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ],
+      "seg": "tips"
+    },
+    "World saved": {
+      "src": "World saved",
+      "zh": "世界已保存",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage",
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Automatic pickup": {
+      "src": "Automatic pickup",
+      "zh": "自动拾取",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ],
+      "seg": "tips"
+    },
+    "^automatic pickup": {
+      "src": "^automatic pickup",
+      "zh": "^automatic pickup",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ],
+      "seg": "tips"
+    },
+    "Auto pickup": {
+      "src": "Auto pickup",
+      "zh": "自动拾取",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ],
+      "seg": "tips"
+    },
+    "Unlocked": {
+      "src": "Unlocked",
+      "zh": "已解锁",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ],
+      "seg": "tips"
+    },
+    "^you (?:have )?(?:successfully )?": {
+      "src": "^you (?:have )?(?:successfully )?",
+      "zh": "^you (?:have )?(?:successfully )?",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ],
+      "seg": "tips"
+    },
+    "warming up": {
+      "src": "warming up",
+      "zh": "正在回暖",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.SimplifyStatusSentence"
+      ],
+      "seg": "tips"
+    },
+    "Warming up": {
+      "src": "Warming up",
+      "zh": "正在暖和起来",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.SimplifyStatusSentence",
+        "method:WiresNotificationOverhaul.StatusMessageFormatter.MatchEffect"
+      ],
+      "seg": "tips"
+    },
+    "no longer wet": {
+      "src": "no longer wet",
+      "zh": "不再潮湿",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.SimplifyStatusSentence"
+      ],
+      "seg": "tips"
+    },
+    "on fire": {
+      "src": "on fire",
+      "zh": "着火了",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.SimplifyStatusSentence"
+      ],
+      "seg": "tips"
+    },
+    "Burning": {
+      "src": "Burning",
+      "zh": "燃烧中",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor",
+        "method:WiresNotificationOverhaul.CompactFormat.SimplifyStatusSentence"
+      ],
+      "seg": "tips"
+    },
+    "Freezing": {
+      "src": "Freezing",
+      "zh": "冻僵",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cold": {
+      "src": "Cold",
+      "zh": "冷",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "湿",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Warm": {
+      "src": "Warm",
+      "zh": "温暖",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Smoked": {
+      "src": "Smoked",
+      "zh": "烟熏了",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comfortable": {
+      "src": "Comfortable",
+      "zh": "舒适",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hunted": {
+      "src": "Hunted",
+      "zh": "被猎杀",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor",
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactLocalization.get_IsEnglish"
+      ],
+      "seg": "tips"
+    },
+    "^(?:This |The )?crafting station needs a roof[.!]?$": {
+      "src": "^(?:This |The )?crafting station needs a roof[.!]?$",
+      "zh": "^(?:This |The )?crafting station needs a roof[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:This |The )?crafting station (?:is )?too exposed[.!]?$": {
+      "src": "^(?:This |The )?crafting station (?:is )?too exposed[.!]?$",
+      "zh": "^(?:This |The )?crafting station (?:is )?too exposed[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:This |The )?station (?:is )?too exposed[.!]?$": {
+      "src": "^(?:This |The )?station (?:is )?too exposed[.!]?$",
+      "zh": "^(?:This |The )?station (?:is )?too exposed[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:This |The )?(?:crafting )?station requires (?:a )?roof[.!]?$": {
+      "src": "^(?:This |The )?(?:crafting )?station requires (?:a )?roof[.!]?$",
+      "zh": "^(?:This |The )?(?:crafting )?station requires (?:a )?roof[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:You need (?:a )?roof|Roof required|Requires a roof)[.!]?$": {
+      "src": "^(?:You need (?:a )?roof|Roof required|Requires a roof)[.!]?$",
+      "zh": "^(?:You need (?:a )?roof|Roof required|Requires a roof)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:You need to be sheltered|Shelter required|Not enough shelter)[.!]?$": {
+      "src": "^(?:You need to be sheltered|Shelter required|Not enough shelter)[.!]?$",
+      "zh": "^(?:You need to be sheltered|Shelter required|Not enough shelter)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:You need a fire nearby|A nearby fire is required)[.!]?$": {
+      "src": "^(?:You need a fire nearby|A nearby fire is required)[.!]?$",
+      "zh": "^(?:You need a fire nearby|A nearby fire is required)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:You need a crafting station|Crafting station required)[.!]?$": {
+      "src": "^(?:You need a crafting station|Crafting station required)[.!]?$",
+      "zh": "^(?:You need a crafting station|Crafting station required)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Nothing to (?:quick )?stack[.!]?$": {
+      "src": "^Nothing to (?:quick )?stack[.!]?$",
+      "zh": "^Nothing to (?:quick )?stack[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Stacked 0 items?[.!]?$": {
+      "src": "^Stacked 0 items?[.!]?$",
+      "zh": "^Stacked 0 items?[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Nothing stacked": {
+      "src": "Nothing stacked",
+      "zh": "没有可堆叠的物品",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stacked $1": {
+      "src": "Stacked $1",
+      "zh": "已堆叠 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Nothing to restock[.!]?$": {
+      "src": "^Nothing to restock[.!]?$",
+      "zh": "^Nothing to restock[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Nothing to restock": {
+      "src": "Nothing to restock",
+      "zh": "没有需要补给的物品",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Restock failed ($1/$2)": {
+      "src": "Restock failed ($1/$2)",
+      "zh": "补给失败（$1/$2）",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Restocked ($1/$2)": {
+      "src": "Restocked ($1/$2)",
+      "zh": "已补给（$1/$2）",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Restocked ($1)": {
+      "src": "Restocked ($1)",
+      "zh": "已补给（$1）",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Can.t trash favorited item[.!]?$": {
+      "src": "^Can.t trash favorited item[.!]?$",
+      "zh": "^Can.t trash favorited item[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Favorited item protected": {
+      "src": "Favorited item protected",
+      "zh": "收藏的物品已受保护",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Can.t trash flag a favorited item[.!]?$": {
+      "src": "^Can.t trash flag a favorited item[.!]?$",
+      "zh": "^Can.t trash flag a favorited item[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Favorited item: can't trash-flag": {
+      "src": "Favorited item: can't trash-flag",
+      "zh": "收藏物品：不能标记为丢弃",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Settings disallow trashing of item in hotkey bar[.!]?$": {
+      "src": "^Settings disallow trashing of item in hotkey bar[.!]?$",
+      "zh": "^Settings disallow trashing of item in hotkey bar[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hotbar item protected": {
+      "src": "Hotbar item protected",
+      "zh": "快捷栏物品已受保护",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Can.t favorite a trash flagged item[.!]?$": {
+      "src": "^Can.t favorite a trash flagged item[.!]?$",
+      "zh": "^Can.t favorite a trash flagged item[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Trash-flagged item: can't favorite": {
+      "src": "Trash-flagged item: can't favorite",
+      "zh": "已标记丢弃的物品：不能收藏",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:You (?:have |do )?not have|You need) enough (stamina|eitr|health)[.!]?$": {
+      "src": "^(?:You (?:have |do )?not have|You need) enough (stamina|eitr|health)[.!]?$",
+      "zh": "^(?:You (?:have |do )?not have|You need) enough (stamina|eitr|health)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Not enough $1": {
+      "src": "Not enough $1",
+      "zh": "$1 不足",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:don.t|do not) have enough (stamina|eitr|health)[.!]?$": {
+      "src": "^You (?:don.t|do not) have enough (stamina|eitr|health)[.!]?$",
+      "zh": "^You (?:don.t|do not) have enough (stamina|eitr|health)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You are (?:now )?(?:over[- ]encumbered|encumbered|overburdened|overloaded)[.!]?$": {
+      "src": "^You are (?:now )?(?:over[- ]encumbered|encumbered|overburdened|overloaded)[.!]?$",
+      "zh": "^You are (?:now )?(?:over[- ]encumbered|encumbered|overburdened|overloaded)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:can.t|cannot) carry any more[.!]?$": {
+      "src": "^You (?:can.t|cannot) carry any more[.!]?$",
+      "zh": "^You (?:can.t|cannot) carry any more[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You need more free inventory space[.!]?$": {
+      "src": "^You need more free inventory space[.!]?$",
+      "zh": "^You need more free inventory space[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Need inventory space": {
+      "src": "Need inventory space",
+      "zh": "背包空间不足",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:There is |You have )no (?:more )?(?:room|space) in your inventory[.!]?$": {
+      "src": "^(?:There is |You have )no (?:more )?(?:room|space) in your inventory[.!]?$",
+      "zh": "^(?:There is |You have )no (?:more )?(?:room|space) in your inventory[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:are )?(?:too far away|out of range)(?: to interact)?[.!]?$": {
+      "src": "^You (?:are )?(?:too far away|out of range)(?: to interact)?[.!]?$",
+      "zh": "^You (?:are )?(?:too far away|out of range)(?: to interact)?[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Too far away": {
+      "src": "Too far away",
+      "zh": "距离太远",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:are |were )?unable to equip (.+)[.!]?$": {
+      "src": "^You (?:are |were )?unable to equip (.+)[.!]?$",
+      "zh": "^You (?:are |were )?unable to equip (.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Can't equip $1": {
+      "src": "Can't equip $1",
+      "zh": "无法装备 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You need (?:to have )?a (.+) nearby[.!]?$": {
+      "src": "^You need (?:to have )?a (.+) nearby[.!]?$",
+      "zh": "^You need (?:to have )?a (.+) nearby[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Need nearby $1": {
+      "src": "Need nearby $1",
+      "zh": "附近需要 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You need (?:a |an )?(.+) to (?:craft|build|repair) (.+)[.!]?$": {
+      "src": "^You need (?:a |an )?(.+) to (?:craft|build|repair) (.+)[.!]?$",
+      "zh": "^You need (?:a |an )?(.+) to (?:craft|build|repair) (.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Need $1 for $2": {
+      "src": "Need $1 for $2",
+      "zh": "需要 $1 才能做 $2",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Saving world": {
+      "src": "Saving world",
+      "zh": "正在保存世界",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "World saved ($1$2)": {
+      "src": "World saved ($1$2)",
+      "zh": "世界已保存（$1$2）",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:World (?:has been )?saved|World save completed|Save completed)[.!]?$": {
+      "src": "^(?:World (?:has been )?saved|World save completed|Save completed)[.!]?$",
+      "zh": "^(?:World (?:has been )?saved|World save completed|Save completed)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:Your )?spawn point (?:is now )?(?:set|updated)[.!]?$": {
+      "src": "^(?:Your )?spawn point (?:is now )?(?:set|updated)[.!]?$",
+      "zh": "^(?:Your )?spawn point (?:is now )?(?:set|updated)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Spawn point set": {
+      "src": "Spawn point set",
+      "zh": "重生点已设置",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:recovered|retrieved) (?:your )?items[.!]?$": {
+      "src": "^You (?:have )?(?:recovered|retrieved) (?:your )?items[.!]?$",
+      "zh": "^You (?:have )?(?:recovered|retrieved) (?:your )?items[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Items recovered": {
+      "src": "Items recovered",
+      "zh": "物品已取回",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^Your (items|equipment) (?:have been |were )?recovered[.!]?$": {
+      "src": "^Your (items|equipment) (?:have been |were )?recovered[.!]?$",
+      "zh": "^Your (items|equipment) (?:have been |were )?recovered[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "$1 recovered": {
+      "src": "$1 recovered",
+      "zh": "$1 已取回",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:are )?(?:now )?being hunted[.!]?$": {
+      "src": "^You (?:are )?(?:now )?being hunted[.!]?$",
+      "zh": "^You (?:are )?(?:now )?being hunted[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You are (?:no longer|not) sheltered[.!]?$": {
+      "src": "^You are (?:no longer|not) sheltered[.!]?$",
+      "zh": "^You are (?:no longer|not) sheltered[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:connected|linked) (?:the )?portal[.!]?$": {
+      "src": "^You (?:have )?(?:connected|linked) (?:the )?portal[.!]?$",
+      "zh": "^You (?:have )?(?:connected|linked) (?:the )?portal[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Portal connected": {
+      "src": "Portal connected",
+      "zh": "传送门已连接",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:Portal|The portal) (?:is )?(?:not connected|unconnected)[.!]?$": {
+      "src": "^(?:Portal|The portal) (?:is )?(?:not connected|unconnected)[.!]?$",
+      "zh": "^(?:Portal|The portal) (?:is )?(?:not connected|unconnected)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Portal unconnected": {
+      "src": "Portal unconnected",
+      "zh": "传送门未连接",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:Your )?portal destination (?:is )?missing[.!]?$": {
+      "src": "^(?:Your )?portal destination (?:is )?missing[.!]?$",
+      "zh": "^(?:Your )?portal destination (?:is )?missing[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "No portal destination": {
+      "src": "No portal destination",
+      "zh": "传送门没有目的地",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?(?:crafted|created) (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?(?:crafted|created) (.+)[.!]?$",
+      "zh": "^You (?:have )?(?:successfully )?(?:crafted|created) (.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Crafted $1": {
+      "src": "Crafted $1",
+      "zh": "已制作 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?upgraded (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?upgraded (.+)[.!]?$",
+      "zh": "^You (?:have )?(?:successfully )?upgraded (.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Upgraded $1": {
+      "src": "Upgraded $1",
+      "zh": "已升级 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?repaired (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?repaired (.+)[.!]?$",
+      "zh": "^You (?:have )?(?:successfully )?repaired (.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Repaired $1": {
+      "src": "Repaired $1",
+      "zh": "已修复 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?learned (?:how to make |the recipe for )(.+)[.!]?$": {
+      "src": "^You (?:have )?learned (?:how to make |the recipe for )(.+)[.!]?$",
+      "zh": "^You (?:have )?learned (?:how to make |the recipe for )(.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Recipe: $1": {
+      "src": "Recipe: $1",
+      "zh": "配方：$1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Quest: $1": {
+      "src": "Quest: $1",
+      "zh": "任务：$1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Completed: $1": {
+      "src": "Completed: $1",
+      "zh": "已完成：$1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "$1 complete: $2": {
+      "src": "$1 complete: $2",
+      "zh": "$1 完成：$2",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?enchanted (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?enchanted (.+)[.!]?$",
+      "zh": "^You (?:have )?(?:successfully )?enchanted (.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enchanted $1": {
+      "src": "Enchanted $1",
+      "zh": "已附魔 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?augmented (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?augmented (.+)[.!]?$",
+      "zh": "^You (?:have )?(?:successfully )?augmented (.+)[.!]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Augmented $1": {
+      "src": "Augmented $1",
+      "zh": "强化 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?disenchanted (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?disenchanted (.+)[.!]?$",
+      "zh": "^(?:你)?(?:已经)?(?:成功)?(?:分解|驱散)了?\\s*(.+?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Disenchanted $1": {
+      "src": "Disenchanted $1",
+      "zh": "分解 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?sold (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?sold (.+)[.!]?$",
+      "zh": "^(?:你)?(?:已经)?(?:成功)?(?:卖出|出售|卖)了?\\s*(.+?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sold $1": {
+      "src": "Sold $1",
+      "zh": "卖出 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?purchased (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?purchased (.+)[.!]?$",
+      "zh": "^(?:你)?(?:已经)?(?:成功)?(?:购买|买入|买)了?\\s*(.+?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bought $1": {
+      "src": "Bought $1",
+      "zh": "购入 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:successfully )?bought (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:successfully )?bought (.+)[.!]?$",
+      "zh": "^(?:你)?(?:已经)?(?:成功)?(?:购买|买入|买)了?\\s*(.+?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "$1 level $2": {
+      "src": "$1 level $2",
+      "zh": "$1 等级 $2",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?caught (?:a |an )?(.+)[.!]?$": {
+      "src": "^You (?:have )?caught (?:a |an )?(.+)[.!]?$",
+      "zh": "^(?:你)?(?:已经)?(?:成功)?(?:钓到|钓上了?)\\s*(.+?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Caught $1": {
+      "src": "Caught $1",
+      "zh": "钓到 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?hooked (?:a |an )?(.+)[.!]?$": {
+      "src": "^You (?:have )?hooked (?:a |an )?(.+)[.!]?$",
+      "zh": "^(?:你)?(?:已经)?(?:成功)?(?:上钩|咬钩|钓上了?)\\s*(.+?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hooked $1": {
+      "src": "Hooked $1",
+      "zh": "上钩 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^(?:Your )?fishing line (?:has )?(?:snapped|broken)[.!]?$": {
+      "src": "^(?:Your )?fishing line (?:has )?(?:snapped|broken)[.!]?$",
+      "zh": "^(?:你的)?(?:钓鱼)?线(?:已经)?(?:断了|绷断了?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Line snapped": {
+      "src": "Line snapped",
+      "zh": "鱼线断了",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?run out of (.+ bait)[.!]?$": {
+      "src": "^You (?:have )?run out of (.+ bait)[.!]?$",
+      "zh": "^(?:你)?(?:的)?(.+?饵)(?:已经)?用完了?[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Out of $1": {
+      "src": "Out of $1",
+      "zh": "$1 已用完",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "^You (?:have )?(?:collected|harvested|gathered) (.+)[.!]?$": {
+      "src": "^You (?:have )?(?:collected|harvested|gathered) (.+)[.!]?$",
+      "zh": "^(?:你)?(?:已经)?(?:成功)?(?:采集|收获|拾取|收集)了?\\s*(.+?)[.!。]?$",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Gathered $1": {
+      "src": "Gathered $1",
+      "zh": "采集 $1",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ],
+      "seg": "tips"
+    },
+    "new unlock": {
+      "src": "new unlock",
+      "zh": "新解锁",
+      "homes": [
+        "method:WiresNotificationOverhaul.NotificationSystem.TryShowGroupedUnlock"
+      ],
+      "seg": "tips"
+    },
+    "Potion expired": {
+      "src": "Potion expired",
+      "zh": "药水已失效",
+      "homes": [
+        "method:WiresNotificationOverhaul.NotificationSystem.ShowPotionEffectEnded"
+      ],
+      "seg": "tips"
+    },
+    "Potion available": {
+      "src": "Potion available",
+      "zh": "药水可用",
+      "homes": [
+        "method:WiresNotificationOverhaul.NotificationSystem.ShowPotionEffectEnded"
+      ],
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:WiresNotificationOverhaul.NotificationSystem.CreateEntry"
+      ],
+      "seg": "tips"
+    },
+    "mead": {
+      "src": "mead",
+      "zh": "蜜酒",
+      "homes": [
+        "method:WiresNotificationOverhaul.PotionEffectTracker.IsCooldownMead"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:WiresNotificationOverhaul.SEManPotionExpiryPatch"
+      ],
+      "seg": "tips"
+    },
+    "2- General": {
+      "src": "2- General",
+      "zh": "2- 通用",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate",
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Compact Mode": {
+      "src": "Compact Mode",
+      "zh": "紧凑模式",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show short, icon-first notification text. Yellow center-screen messages are compacted only when moved into the left stack.": {
+      "src": "Show short, icon-first notification text. Yellow center-screen messages are compacted only when moved into the left stack.",
+      "zh": "显示简短、图标优先的通知文字。黄色屏幕中央消息仅在移入左侧堆叠时才会被压缩。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "3- Notification Sources": {
+      "src": "3- Notification Sources",
+      "zh": "3- 通知来源",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Replace vanilla unlock popups and generic new-unlocks count with one stacked message per actual crafting station/category, cycling the icons of the exact unlocks every 0.5 seconds. Unlocks and compendium history remain intact.": {
+      "src": "Replace vanilla unlock popups and generic new-unlocks count with one stacked message per actual crafting station/category, cycling the icons of the exact unlocks every 0.5 seconds. Unlocks and compendium history remain intact.",
+      "zh": "把原版的解锁弹窗和笼统的「新解锁」计数，换成每个制作站／分类各一条堆叠消息，图标每 0.5 秒轮换显示具体解锁内容。已解锁状态与图鉴记录都不受影响。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "3- Position": {
+      "src": "3- Position",
+      "zh": "3- 位置",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate",
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Position Preset": {
+      "src": "Position Preset",
+      "zh": "位置预设",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate",
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Apply a preset to Notification Text Alignment and Notification Panel Position. You can freely edit both afterward. Default = top left; NearCrosshair = to the left of the crosshair; BottomRight = screen corner.": {
+      "src": "Apply a preset to Notification Text Alignment and Notification Panel Position. You can freely edit both afterward. Default = top left; NearCrosshair = to the left of the crosshair; BottomRight = screen corner.",
+      "zh": "给「通知文本对齐」和「通知面板位置」套用一个预设，套用之后这两项仍可随意改动。Default（默认）= 左上角；NearCrosshair（靠近准星）= 准星左侧；BottomRight（右下）= 屏幕右下角。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Notification Text Alignment": {
+      "src": "Notification Text Alignment",
+      "zh": "通知文本对齐",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate",
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Left puts icons before left-aligned text. Right puts icons after right-aligned text. Presets set this automatically, but manual changes are respected.": {
+      "src": "Left puts icons before left-aligned text. Right puts icons after right-aligned text. Presets set this automatically, but manual changes are respected.",
+      "zh": "左对齐时图标排在文字前面，右对齐时图标排在文字后面。预设会自动设置这一项，但你手动改过之后就以你的改动为准。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Icon Size": {
+      "src": "Icon Size",
+      "zh": "图标尺寸",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Notification Duration": {
+      "src": "Notification Duration",
+      "zh": "通知持续时间",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "How long the notification stays visible.": {
+      "src": "How long the notification stays visible.",
+      "zh": "一条通知保持显示的时长。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "How many notifications are visible at the same time.": {
+      "src": "How many notifications are visible at the same time.",
+      "zh": "同一时刻最多显示多少条通知。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Only pickup notifications are added to the custom notification panel.": {
+      "src": "Only pickup notifications are added to the custom notification panel.",
+      "zh": "开启后，只有拾取通知会被加进自定义通知面板。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Notification Panel Position": {
+      "src": "Notification Panel Position",
+      "zh": "通知面板位置",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate",
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Editable hard panel coordinates. The selected preset fills in this value once; editing it later moves the notifications without being overridden.": {
+      "src": "Editable hard panel coordinates. The selected preset fills in this value once; editing it later moves the notifications without being overridden.",
+      "zh": "可直接修改的面板坐标数值。选定预设时会往里写入一次坐标；之后再改动这里就能挪动通知位置，不会被预设覆盖。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Text Font Size": {
+      "src": "Text Font Size",
+      "zh": "文字字体大小",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Notification panel text font size.": {
+      "src": "Notification panel text font size.",
+      "zh": "通知面板中文字的字体大小。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Text Color": {
+      "src": "Text Color",
+      "zh": "文字颜色",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Notification text color.": {
+      "src": "Notification text color.",
+      "zh": "通知文字的颜色。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Move Center Notifications To Stack": {
+      "src": "Move Center Notifications To Stack",
+      "zh": "将居中通知移入堆叠",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Move Valheim's large yellow center-screen notifications into the left notification stack instead.": {
+      "src": "Move Valheim's large yellow center-screen notifications into the left notification stack instead.",
+      "zh": "开启后，英灵神殿原本显示在屏幕正中的黄色大字通知会改为移进左侧的通知堆叠。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Preserve Center Message Color": {
+      "src": "Preserve Center Message Color",
+      "zh": "保留居中消息颜色",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Keep the original yellow center-message color when those messages are moved into the left stack.": {
+      "src": "Keep the original yellow center-message color when those messages are moved into the left stack.",
+      "zh": "开启后，居中消息被移进左侧堆叠时仍保留原本的黄色。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "4- XP Notifications": {
+      "src": "4- XP Notifications",
+      "zh": "4- 经验通知",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show skill XP gains in the notification stack, not only level-ups.": {
+      "src": "Show skill XP gains in the notification stack, not only level-ups.",
+      "zh": "在通知堆叠里显示技能经验的获取，而不只是升级提示。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "No Notifications For Running And Jumping": {
+      "src": "No Notifications For Running And Jumping",
+      "zh": "奔跑与跳跃不显示提示",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "With XP Gain Notifications, leave out Run and Jump XP, which come in about once a second while you move. Their level-ups still show.": {
+      "src": "With XP Gain Notifications, leave out Run and Jump XP, which come in about once a second while you move. Their level-ups still show.",
+      "zh": "启用「经验获得提示」时，略去奔跑与跳跃经验——移动时它们大约每秒来一次。其升级提示仍会显示。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show Current / Required XP": {
+      "src": "Show Current / Required XP",
+      "zh": "显示当前/所需经验",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "With XP Gain Notifications, show current XP toward the next level out of the XP required for that level.": {
+      "src": "With XP Gain Notifications, show current XP toward the next level out of the XP required for that level.",
+      "zh": "开启「经验获取通知」时，显示当前经验以及升到下一级所需的经验。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show XP Progress As Percent": {
+      "src": "Show XP Progress As Percent",
+      "zh": "以百分比显示经验进度",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "With XP Gain Notifications, show how far the skill is toward its next level in percent, with one decimal (100.5/200xp shows as 50.3%). Takes the place of the gained XP and of Show Current / Required XP.": {
+      "src": "With XP Gain Notifications, show how far the skill is toward its next level in percent, with one decimal (100.5/200xp shows as 50.3%). Takes the place of the gained XP and of Show Current / Required XP.",
+      "zh": "启用「经验获得提示」时，以百分比（保留一位小数）显示技能距下一级的进度（100.5/200xp 显示为 50.3%）。它取代获得经验提示与「当前／所需经验」。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show each XP gain as a popup on your character, in the same style as damage numbers. Works with or without XP Gain Notifications. Only you see them.": {
+      "src": "Show each XP gain as a popup on your character, in the same style as damage numbers. Works with or without XP Gain Notifications. Only you see them.",
+      "zh": "把每次经验获取像伤害数字那样弹在角色身上。开不开经验通知都能用，只有你自己看得到。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "No In-World Popups For Movement Skills": {
+      "src": "No In-World Popups For Movement Skills",
+      "zh": "移动技能不弹提示",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Skip in-world popups for Run, Jump, Swim, Ride and Sneak, which gain XP about once a second while moving. The notification stack is unaffected.": {
+      "src": "Skip in-world popups for Run, Jump, Swim, Ride and Sneak, which gain XP about once a second while moving. The notification stack is unaffected.",
+      "zh": "跑步、跳跃、游泳、骑乘和潜行在移动时大约每秒都会获得经验，这些技能就不在角色身上弹提示了，通知堆叠不受影响。",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Near Crosshair Offset": {
+      "src": "Near Crosshair Offset",
+      "zh": "准星旁偏移量",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate"
+      ],
+      "seg": "tips"
+    },
+    "Bottom Right Offset": {
+      "src": "Bottom Right Offset",
+      "zh": "右下角偏移量",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate"
+      ],
+      "seg": "tips"
+    },
+    "Icons On Right": {
+      "src": "Icons On Right",
+      "zh": "图标在右",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate"
+      ],
+      "seg": "tips"
+    },
+    "Notifications Panel Position": {
+      "src": "Notifications Panel Position",
+      "zh": "通知面板位置",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate"
+      ],
+      "seg": "tips"
+    },
+    "[3- Position]": {
+      "src": "[3- Position]",
+      "zh": "[3- 位置]",
+      "homes": [
+        "method:WiresNotificationOverhaul.PositionSettingsMigration.Migrate",
+        "method:WiresNotificationOverhaul.PositionSettingsMigration/<>c.<Migrate>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "poison": {
+      "src": "poison",
+      "zh": "中毒",
+      "homes": [
+        "method:WiresNotificationOverhaul.StatusMessageFormatter.MatchEffect"
+      ],
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category",
+        "method:WiresNotificationOverhaul.UnlockCapture/RecipeContext.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category",
+        "method:WiresNotificationOverhaul.UnlockCapture/PieceContext.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Cooking": {
+      "src": "Cooking",
+      "zh": "烹饪",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category",
+        "method:WiresNotificationOverhaul.UnlockCapture/PieceContext.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Stations": {
+      "src": "Stations",
+      "zh": "制作站",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category",
+        "method:WiresNotificationOverhaul.UnlockCapture/StationContext.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Materials": {
+      "src": "Materials",
+      "zh": "材料",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category"
+      ],
+      "seg": "tips"
+    },
+    "Trophies": {
+      "src": "Trophies",
+      "zh": "战利品",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category"
+      ],
+      "seg": "tips"
+    },
+    "Items": {
+      "src": "Items",
+      "zh": "物品",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category"
+      ],
+      "seg": "tips"
+    },
+    "Position Preset =": {
+      "src": "Position Preset =",
+      "zh": "位置预设 ="
+    },
+    "Notification Text Alignment =": {
+      "src": "Notification Text Alignment =",
+      "zh": "通知文本对齐 ="
+    },
+    "Notification Panel Position =": {
+      "src": "Notification Panel Position =",
+      "zh": "通知面板位置 ="
+    },
+    "No longer poisoned": {
+      "src": "No longer poisoned",
+      "zh": "不再中毒",
+      "homes": [
+        "method:WiresNotificationOverhaul.StatusMessageFormatter.MatchEffect"
+      ]
+    },
+    "No longer": {
+      "src": "No longer",
+      "zh": "不再"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:WiresNotificationOverhaul.NotificationSystem.CreateEntry"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} x{1}",
+      "replacement": "{0} ×{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_2",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ]
+    },
+    {
+      "template": "+{0} new unlocks",
+      "replacement": "+{0} 项新解锁",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Capture::get_Value"
+      ],
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ]
+    },
+    {
+      "template": "Rested ({0})",
+      "replacement": "休息充足（{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Capture::get_Value"
+      ],
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.Text"
+      ]
+    },
+    {
+      "template": "World saved ({0})",
+      "replacement": "世界已保存（{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::Replace"
+      ],
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.ShortenMessage"
+      ]
+    },
+    {
+      "template": "LVL. <color={0}>{1}</color>",
+      "replacement": "等级 <color={0}>{1}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_S",
+        "call:Capture::get_Value"
+      ],
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.SkillLevelText"
+      ]
+    },
+    {
+      "template": "^(?:World (?:is )?saving|Saving (?:the )?world)(?:\\.{0,3})$",
+      "replacement": "正在保存世界",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ]
+    },
+    {
+      "template": "^you (?:are|feel) (?:now )?{0}$",
+      "replacement": "^you (?:are|feel) (?:now )?{0}$",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Regex::Escape"
+      ],
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat.SimplifyStatusSentence"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} [Synced with Server]",
+      "replacement": "{0} [已与服务器同步]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:WiresNotificationOverhaul.WiresNotificationOverhaulPlugin.BindSynced"
+      ]
+    }
+  ],
+  "tokens": {
+    "hc_msg_rested_suffix": {
+      "src": "Rested",
+      "zh": "休息好了",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor",
+        "method:WiresNotificationOverhaul.CompactFormat.Text",
+        "method:WiresNotificationOverhaul.ContextIcons.Choose",
+        "method:WiresNotificationOverhaul.ContextIcons.RestingIcon"
+      ]
+    },
+    "mp_choice_warm": {
+      "src": "Warm",
+      "zh": "温暖",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor"
+      ]
+    },
+    "mp_siegescale_tier_hunted": {
+      "src": "Hunted",
+      "zh": "被猎杀",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactFormat..cctor",
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ]
+    },
+    "mp_stor_restock_nothing": {
+      "src": "Nothing to restock",
+      "zh": "没有需要补给的物品",
+      "homes": [
+        "method:WiresNotificationOverhaul.CompactV11..cctor"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "ecr_recap_type_freezing": {
+      "src": "freezing",
+      "zh": "",
+      "homes": [
+        "method:WiresNotificationOverhaul.StatusMessageFormatter.MatchEffect"
+      ]
+    },
+    "gs_perk_discovery": {
+      "src": "Discovery",
+      "zh": "发现",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Localize"
+      ]
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:WiresNotificationOverhaul.UnlockCapture.Category",
+        "method:WiresNotificationOverhaul.UnlockCapture/PieceContext.Prefix"
+      ]
+    }
+  }
+}

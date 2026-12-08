@@ -1,0 +1,3060 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "RustyMods.Seasonality",
+    "targetName": "Seasonality",
+    "targetVersion": "3.8.6",
+    "displayName": "Seasonality - 四季更迭",
+    "md5": "edd712733f6b2d0eb557d73f4151cfb3",
+    "size": 957952
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "1 - Settings": "1 - 设置",
+      "Fall": "秋季",
+      "2 - HUD": "2 - HUD 显示",
+      "Winter": "冬季",
+      "Summer": "夏季",
+      "Spring": "春季",
+      "Tweaks": "调整"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - General::Log Levels": {
+        "name": "日志级别",
+        "desc": {
+          "src": "Set log levels [Not Synced with Server]",
+          "zh": "设置日志级别。[不与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Fatal": "致命",
+        "value:Error": "错误",
+        "value:Warning": "警告",
+        "value:Message": "消息",
+        "value:Info": "信息",
+        "value:Debug": "调试",
+        "value:All": "全部"
+      },
+      "1 - Settings::Season": {
+        "name": "季节",
+        "desc": {
+          "src": "Set current season [Synced with Server]",
+          "zh": "设置当前季节。[与服务器同步]"
+        },
+        "value:Summer": "夏季",
+        "value:Fall": "秋季",
+        "value:Winter": "冬季",
+        "value:Spring": "春季"
+      },
+      "1 - Settings::Sleep Override": {
+        "name": "睡眠切换季节",
+        "desc": {
+          "src": "If on, season changes when players sleep, instead of on timer end [Synced with Server]",
+          "zh": "开启后，季节会在玩家睡觉时切换，而不是等计时结束才切换。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - Settings::Fade To Black": {
+        "name": "黑屏渐变",
+        "desc": {
+          "src": "If on, screen fades to black when season is changing [Synced with Server]",
+          "zh": "开启后，季节切换时屏幕会渐变为黑屏。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - Settings::Fade Length (seconds)": {
+        "name": "渐变时长（秒）",
+        "desc": {
+          "src": "Set length of fade to black [Synced with Server]",
+          "zh": "设置黑屏渐变的时长，单位为秒。[与服务器同步]"
+        }
+      },
+      "1 - Settings::Fade Immune": {
+        "name": "渐变期间无敌",
+        "desc": {
+          "src": "If on, player immune while fading to black [Synced with Server]",
+          "zh": "开启后，玩家在黑屏渐变期间免疫伤害。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - Settings::Modifiers Enabled": {
+        "name": "启用修饰效果",
+        "desc": {
+          "src": "If on, season status effect modifiers are enabled [Synced with Server]",
+          "zh": "开启后，季节状态效果带来的各项数值修饰生效。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - Settings::Texture Folder": {
+        "name": "贴图文件夹",
+        "desc": {
+          "src": "Set the root folder to register textures [Synced with Server]",
+          "zh": "设置用于注册贴图的根目录。[与服务器同步]"
+        },
+        "value": {
+          "src": "Default",
+          "zh": ""
+        }
+      },
+      "1 - Settings::Particles": {
+        "name": "粒子效果",
+        "desc": {
+          "src": "If on, particles are affected [Synced with Server]",
+          "zh": "开启后，粒子效果也会随季节变化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Fall::Fall Objects": {
+        "name": "秋季物件",
+        "desc": {
+          "src": "List of objects affected by random fall colors [Synced with Server]",
+          "zh": "受秋季随机配色影响的物件列表。[与服务器同步]"
+        },
+        "value": {
+          "src": "Beech1,Birch1,Birch2,Birch1_aut,Birch2_aut,Beech_small1,Beech_small2,YggaShoot1,YggaShoot2,YggaShoot3,YggaShoot_small1,Oak1,vfx_beech_cut,vfx_birch1_cut,vfx_birch2_cut,vfx_birch1_aut_cut,vfx_birch2_aut_cut,vfx_oak_cut,vfx_beech_small1_destroy,vfx_beech_small2_destroy,vfx_yggashoot_cut,vfx_yggashoot_small1_destroy",
+          "zh": ""
+        }
+      },
+      "Fall::Fall Materials": {
+        "name": "秋季材质",
+        "desc": {
+          "src": "List of materials affected by random fall colors [Synced with Server]",
+          "zh": "受秋季随机配色影响的材质列表。[与服务器同步]"
+        }
+      },
+      "2 - HUD::Display Timer": {
+        "name": "显示计时器",
+        "desc": {
+          "src": "If on, timer is displayed [Synced with Server]",
+          "zh": "开启后，显示距离季节结束的倒计时。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2 - HUD::Display Type": {
+        "name": "显示位置",
+        "desc": {
+          "src": "Set where the name of season is displayed [Synced with Server]",
+          "zh": "设置季节名称显示的位置。[与服务器同步]"
+        },
+        "value:Above": "上方",
+        "value:Below": "下方"
+      },
+      "2 - HUD::Display Season": {
+        "name": "显示季节",
+        "desc": {
+          "src": "If on, season is displayed as a status effect [Synced with Server]",
+          "zh": "开启后，季节会作为一个状态效果显示。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2 - HUD::Display Weather": {
+        "name": "显示天气",
+        "desc": {
+          "src": "If on, weather environments are displayed as status effect [Synced with Server]",
+          "zh": "开启后，天气环境会作为状态效果显示。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2 - HUD::Weather Timer": {
+        "name": "天气计时器",
+        "desc": {
+          "src": "If on, weather timer is displayed [Synced with Server]",
+          "zh": "开启后，显示距离天气结束的倒计时。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - Settings::Weather Enabled": {
+        "name": "启用天气",
+        "desc": {
+          "src": "If on, plugin overrides weather [Synced with Server]",
+          "zh": "开启后，天气由本插件接管。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - Settings::Weather Length (minutes)": {
+        "name": "天气时长（分钟）",
+        "desc": {
+          "src": "Set length of environment weather [Synced with Server]",
+          "zh": "设置环境天气的持续时间，单位为分钟。[与服务器同步]"
+        }
+      },
+      "Winter::Water Freezes": {
+        "name": "水面结冰",
+        "desc": {
+          "src": "If on, water freezes and players can walk on it [Synced with Server]",
+          "zh": "开启后，水面会结冰，玩家可以在冰面上行走。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Winter::Always Cold": {
+        "name": "始终寒冷",
+        "desc": {
+          "src": "If on, winter is always cold, and applies Cold Status Effect [Synced with Server]",
+          "zh": "开启后，冬季始终保持寒冷，并施加「寒冷」状态效果。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Summer::Never Cold": {
+        "name": "永不寒冷",
+        "desc": {
+          "src": "If on, summer is always warm and never applies Cold Status Effect [Synced with Server]",
+          "zh": "开启后，夏天始终温暖，不再施加寒冷状态效果 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Winter::Spawn Ice Shelves": {
+        "name": "生成冰架",
+        "desc": {
+          "src": "If on, ice shelves spawn around coastlines [Synced with Server]",
+          "zh": "开启后，海岸线附近会生成冰架。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Fall::Random Colors": {
+        "name": "随机配色",
+        "desc": {
+          "src": "If on, random colors are applied to targeted prefabs [Synced with Server]",
+          "zh": "开启后，对指定预制体应用随机配色。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Fall::Color 1": {
+        "name": "颜色 1",
+        "desc": {
+          "src": "Set fall color 1 [Synced with Server]",
+          "zh": "设置秋季配色 1。[与服务器同步]"
+        }
+      },
+      "Fall::Color 2": {
+        "name": "颜色 2",
+        "desc": {
+          "src": "Set fall color 2 [Synced with Server]",
+          "zh": "设置秋季配色 2。[与服务器同步]"
+        }
+      },
+      "Fall::Color 3": {
+        "name": "颜色 3",
+        "desc": {
+          "src": "Set fall color 3 [Synced with Server]",
+          "zh": "设置秋季配色 3。[与服务器同步]"
+        }
+      },
+      "Fall::Color 4": {
+        "name": "颜色 4",
+        "desc": {
+          "src": "Set fall color 4 [Synced with Server]",
+          "zh": "设置秋季配色 4。[与服务器同步]"
+        }
+      },
+      "1 - General::Fix Shaders": {
+        "name": "修复着色器",
+        "desc": {
+          "src": "If on, plugin will try to fix shaders [Synced with Server]",
+          "zh": "开启后，插件会尝试修复着色器。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - Settings::Affect Armor": {
+        "name": "影响护甲",
+        "desc": {
+          "src": "If on, armor will change colors based on season [Synced with Server]",
+          "zh": "影响护甲"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Winter::Add Snow": {
+        "name": "追加积雪",
+        "desc": {
+          "src": "If on, deep north snow will be added to objects if possible during winter, and removed if not winter. [Synced with Server]",
+          "zh": "开启后，冬季会尽可能给物体加上极北之地的积雪，非冬季则移除。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Winter::Snow Build Up Rate": {
+        "name": "积雪速度",
+        "desc": {
+          "src": "Snow buildup rate per frame, 0 = no snow buildup, 1 = instant max snow [Synced with Server]",
+          "zh": "每帧的积雪累积速率，0 = 不积雪，1 = 立刻达到最厚 [与服务器同步]"
+        }
+      },
+      "Summer::In-Game Duration": {
+        "name": "游戏内时长",
+        "desc": {
+          "src": "Set length of summer, days, hours, minutes (30min real-time = 1 day [Synced with Server]",
+          "zh": "设置夏季的长度，按天、小时、分钟计（现实 30 分钟 = 游戏内 1 天）。[与服务器同步]"
+        }
+      },
+      "Summer::Carry Weight": {
+        "name": "负重上限",
+        "desc": {
+          "src": "Increase or decrease max carry weight [Synced with Server]",
+          "zh": "增加或减少最大负重。[与服务器同步]"
+        }
+      },
+      "Summer::Health Regeneration": {
+        "name": "生命回复",
+        "desc": {
+          "src": "Multiply the amount of health regeneration from food [Synced with Server]",
+          "zh": "食物提供的生命回复量倍率。[与服务器同步]"
+        }
+      },
+      "Summer::Damage": {
+        "name": "伤害",
+        "desc": {
+          "src": "Multiply the amount of damage inflicted on enemies [Synced with Server]",
+          "zh": "对敌人造成伤害的倍率。[与服务器同步]"
+        }
+      },
+      "Summer::Speed": {
+        "name": "移动速度",
+        "desc": {
+          "src": "Multiply the speed [Synced with Server]",
+          "zh": "移动速度倍率。[与服务器同步]"
+        }
+      },
+      "Summer::Eitr Regeneration": {
+        "name": "埃达之能回复",
+        "desc": {
+          "src": "Multiply the amount of eitr regeneration from food [Synced with Server]",
+          "zh": "食物提供的埃达之能回复量倍率。[与服务器同步]"
+        }
+      },
+      "Summer::Raise Skill": {
+        "name": "技能提升",
+        "desc": {
+          "src": "Multiply the amount of experience gained for skills [Synced with Server]",
+          "zh": "技能获取经验的倍率。[与服务器同步]"
+        }
+      },
+      "Summer::Stamina Regeneration": {
+        "name": "耐力回复",
+        "desc": {
+          "src": "Multiply the amount of stamina regeneration [Synced with Server]",
+          "zh": "耐力回复量的倍率。[与服务器同步]"
+        }
+      },
+      "Summer::Meadows Weather": {
+        "name": "青青草原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::Swamp Weather": {
+        "name": "泥泞沼泽天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::Mountain Weather": {
+        "name": "凛冽雪山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::BlackForest Weather": {
+        "name": "黑暗林山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::Plains Weather": {
+        "name": "北境平原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::Ocean Weather": {
+        "name": "无尽之海天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::Mistlands Weather": {
+        "name": "迷雾之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::Land Weather": {
+        "name": "陆地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::In-Game Duration": {
+        "name": "游戏内时长",
+        "desc": {
+          "src": "Set length of fall, days, hours, minutes (30min real-time = 1 day [Synced with Server]",
+          "zh": "设置秋季的长度，按天、小时、分钟计（现实 30 分钟 = 游戏内 1 天）。[与服务器同步]"
+        }
+      },
+      "Fall::Carry Weight": {
+        "name": "负重上限",
+        "desc": {
+          "src": "Increase or decrease max carry weight [Synced with Server]",
+          "zh": "增加或减少最大负重。[与服务器同步]"
+        }
+      },
+      "Fall::Health Regeneration": {
+        "name": "生命回复",
+        "desc": {
+          "src": "Multiply the amount of health regeneration from food [Synced with Server]",
+          "zh": "食物提供的生命回复量倍率。[与服务器同步]"
+        }
+      },
+      "Fall::Damage": {
+        "name": "伤害",
+        "desc": {
+          "src": "Multiply the amount of damage inflicted on enemies [Synced with Server]",
+          "zh": "对敌人造成伤害的倍率。[与服务器同步]"
+        }
+      },
+      "Fall::Speed": {
+        "name": "移动速度",
+        "desc": {
+          "src": "Multiply the speed [Synced with Server]",
+          "zh": "移动速度倍率。[与服务器同步]"
+        }
+      },
+      "Fall::Eitr Regeneration": {
+        "name": "埃达之能回复",
+        "desc": {
+          "src": "Multiply the amount of eitr regeneration from food [Synced with Server]",
+          "zh": "食物提供的埃达之能回复量倍率。[与服务器同步]"
+        }
+      },
+      "Fall::Raise Skill": {
+        "name": "技能提升",
+        "desc": {
+          "src": "Multiply the amount of experience gained for skills [Synced with Server]",
+          "zh": "技能获取经验的倍率。[与服务器同步]"
+        }
+      },
+      "Fall::Stamina Regeneration": {
+        "name": "耐力回复",
+        "desc": {
+          "src": "Multiply the amount of stamina regeneration [Synced with Server]",
+          "zh": "耐力回复量的倍率。[与服务器同步]"
+        }
+      },
+      "Fall::Meadows Weather": {
+        "name": "青青草原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::Swamp Weather": {
+        "name": "泥泞沼泽天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::Mountain Weather": {
+        "name": "凛冽雪山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::BlackForest Weather": {
+        "name": "黑暗林山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::Plains Weather": {
+        "name": "北境平原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::Ocean Weather": {
+        "name": "无尽之海天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::Mistlands Weather": {
+        "name": "迷雾之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::Land Weather": {
+        "name": "陆地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Winter::In-Game Duration": {
+        "name": "游戏内时长",
+        "desc": {
+          "src": "Set length of winter, days, hours, minutes (30min real-time = 1 day [Synced with Server]",
+          "zh": "设置冬季的长度，按天、小时、分钟计（现实 30 分钟 = 游戏内 1 天）。[与服务器同步]"
+        }
+      },
+      "Winter::Carry Weight": {
+        "name": "负重上限",
+        "desc": {
+          "src": "Increase or decrease max carry weight [Synced with Server]",
+          "zh": "增加或减少最大负重。[与服务器同步]"
+        }
+      },
+      "Winter::Health Regeneration": {
+        "name": "生命回复",
+        "desc": {
+          "src": "Multiply the amount of health regeneration from food [Synced with Server]",
+          "zh": "食物提供的生命回复量倍率。[与服务器同步]"
+        }
+      },
+      "Winter::Damage": {
+        "name": "伤害",
+        "desc": {
+          "src": "Multiply the amount of damage inflicted on enemies [Synced with Server]",
+          "zh": "对敌人造成伤害的倍率。[与服务器同步]"
+        }
+      },
+      "Winter::Speed": {
+        "name": "移动速度",
+        "desc": {
+          "src": "Multiply the speed [Synced with Server]",
+          "zh": "移动速度倍率。[与服务器同步]"
+        }
+      },
+      "Winter::Eitr Regeneration": {
+        "name": "埃达之能回复",
+        "desc": {
+          "src": "Multiply the amount of eitr regeneration from food [Synced with Server]",
+          "zh": "食物提供的埃达之能回复量倍率。[与服务器同步]"
+        }
+      },
+      "Winter::Raise Skill": {
+        "name": "技能提升",
+        "desc": {
+          "src": "Multiply the amount of experience gained for skills [Synced with Server]",
+          "zh": "技能获取经验的倍率。[与服务器同步]"
+        }
+      },
+      "Winter::Stamina Regeneration": {
+        "name": "耐力回复",
+        "desc": {
+          "src": "Multiply the amount of stamina regeneration [Synced with Server]",
+          "zh": "耐力回复量的倍率。[与服务器同步]"
+        }
+      },
+      "Winter::Meadows Weather": {
+        "name": "青青草原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        },
+        "value": {
+          "src": "WarmSnow:1,Warm_Twilight_Snow:0.5,WarmSnowStorm:0.1",
+          "zh": ""
+        }
+      },
+      "Winter::Swamp Weather": {
+        "name": "泥泞沼泽天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        },
+        "value": {
+          "src": "WarmSnow:1,Warm_Twilight_Snow:0.5,WarmSnowStorm:0.1",
+          "zh": ""
+        }
+      },
+      "Winter::Mountain Weather": {
+        "name": "凛冽雪山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Winter::BlackForest Weather": {
+        "name": "黑暗林山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        },
+        "value": {
+          "src": "WarmSnow:1,Warm_Twilight_Snow:0.5,WarmSnowStorm:0.1",
+          "zh": ""
+        }
+      },
+      "Winter::Plains Weather": {
+        "name": "北境平原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        },
+        "value": {
+          "src": "WarmSnow:1,Warm_Twilight_Snow:0.5,WarmSnowStorm:0.1",
+          "zh": ""
+        }
+      },
+      "Winter::Ocean Weather": {
+        "name": "无尽之海天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        },
+        "value": {
+          "src": "WarmSnow:1,Warm_Twilight_Snow:0.5,WarmSnowStorm:0.1",
+          "zh": ""
+        }
+      },
+      "Winter::Mistlands Weather": {
+        "name": "迷雾之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        },
+        "value": {
+          "src": "WarmSnow:1,Warm_Twilight_Snow:0.5,WarmSnowStorm:0.1",
+          "zh": ""
+        }
+      },
+      "Winter::Land Weather": {
+        "name": "陆地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::In-Game Duration": {
+        "name": "游戏内时长",
+        "desc": {
+          "src": "Set length of spring, days, hours, minutes (30min real-time = 1 day [Synced with Server]",
+          "zh": "设置春季的长度，按天、小时、分钟计（现实 30 分钟 = 游戏内 1 天）。[与服务器同步]"
+        }
+      },
+      "Spring::Carry Weight": {
+        "name": "负重上限",
+        "desc": {
+          "src": "Increase or decrease max carry weight [Synced with Server]",
+          "zh": "增加或减少最大负重。[与服务器同步]"
+        }
+      },
+      "Spring::Health Regeneration": {
+        "name": "生命回复",
+        "desc": {
+          "src": "Multiply the amount of health regeneration from food [Synced with Server]",
+          "zh": "食物提供的生命回复量倍率。[与服务器同步]"
+        }
+      },
+      "Spring::Damage": {
+        "name": "伤害",
+        "desc": {
+          "src": "Multiply the amount of damage inflicted on enemies [Synced with Server]",
+          "zh": "对敌人造成伤害的倍率。[与服务器同步]"
+        }
+      },
+      "Spring::Speed": {
+        "name": "移动速度",
+        "desc": {
+          "src": "Multiply the speed [Synced with Server]",
+          "zh": "移动速度倍率。[与服务器同步]"
+        }
+      },
+      "Spring::Eitr Regeneration": {
+        "name": "埃达之能回复",
+        "desc": {
+          "src": "Multiply the amount of eitr regeneration from food [Synced with Server]",
+          "zh": "食物提供的埃达之能回复量倍率。[与服务器同步]"
+        }
+      },
+      "Spring::Raise Skill": {
+        "name": "技能提升",
+        "desc": {
+          "src": "Multiply the amount of experience gained for skills [Synced with Server]",
+          "zh": "技能获取经验的倍率。[与服务器同步]"
+        }
+      },
+      "Spring::Stamina Regeneration": {
+        "name": "耐力回复",
+        "desc": {
+          "src": "Multiply the amount of stamina regeneration [Synced with Server]",
+          "zh": "耐力回复量的倍率。[与服务器同步]"
+        }
+      },
+      "Spring::Meadows Weather": {
+        "name": "青青草原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::Swamp Weather": {
+        "name": "泥泞沼泽天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::Mountain Weather": {
+        "name": "凛冽雪山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::BlackForest Weather": {
+        "name": "黑暗林山天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::Plains Weather": {
+        "name": "北境平原天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::Ocean Weather": {
+        "name": "无尽之海天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::Mistlands Weather": {
+        "name": "迷雾之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::Land Weather": {
+        "name": "陆地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Tweaks::Pickable Enabled": {
+        "name": "启用采摘物调整",
+        "desc": {
+          "src": "If on, pickable tweaks are enabled [Synced with Server]",
+          "zh": "开启后，可采摘物随季节变化的调整生效。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Plants Tweaks": {
+        "name": "植物调整",
+        "desc": {
+          "src": "If on, plant tweaks are enabled [Synced with Server]",
+          "zh": "开启后，植物随季节变化的调整生效。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Frozen Fish": {
+        "name": "冻鱼",
+        "desc": {
+          "src": "If on, fish cannot be picked up during winter [Synced with Server]",
+          "zh": "开启后，冬季无法捡起鱼。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Spawns Enabled": {
+        "name": "启用生成调整",
+        "desc": {
+          "src": "If on, spawns are modified per season [Synced with Server]",
+          "zh": "开启后，生物生成会随季节变化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Trader Enabled": {
+        "name": "启用商人调整",
+        "desc": {
+          "src": "If on, trader has extra items for sale depending on season [Synced with Server]",
+          "zh": "开启后，商人会根据季节上架额外商品。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Summer Items": {
+        "name": "夏季商品",
+        "desc": {
+          "src": "Set summer items added to trader [Synced with Server]",
+          "zh": "设置夏季追加到商人货架的商品。[与服务器同步]"
+        },
+        "value": {
+          "src": "HelmetMidsummerCrown:1:300",
+          "zh": ""
+        }
+      },
+      "Tweaks::Fall Items": {
+        "name": "秋季商品",
+        "desc": {
+          "src": "Set fall items added to trader [Synced with Server]",
+          "zh": "设置秋季追加到商人货架的商品。[与服务器同步]"
+        },
+        "value": {
+          "src": "HelmetPointyHat:1:300",
+          "zh": ""
+        }
+      },
+      "Tweaks::Winter Items": {
+        "name": "冬季商品",
+        "desc": {
+          "src": "Set fall items added to trader [Synced with Server]",
+          "zh": "设置冬季追加到商人货架的商品。[与服务器同步]"
+        }
+      },
+      "Tweaks::Spring Items": {
+        "name": "春季商品",
+        "desc": {
+          "src": "Set fall items added to trader [Synced with Server]",
+          "zh": "设置春季追加到商人货架的商品。[与服务器同步]"
+        }
+      },
+      "Tweaks::Build Pieces Enabled": {
+        "name": "启用建筑部件",
+        "desc": {
+          "src": "If on, seasonal build pieces enabled [Synced with Server]",
+          "zh": "开启后，启用季节性建筑部件。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Winter Pieces": {
+        "name": "冬季建筑部件",
+        "desc": {
+          "src": "Set added winter pieces [Synced with Server]",
+          "zh": "设置冬季新增的建筑部件。[与服务器同步]"
+        }
+      },
+      "Tweaks::Spring Pieces": {
+        "name": "春季建筑部件",
+        "desc": {
+          "src": "Set added spring pieces [Synced with Server]",
+          "zh": "设置春季新增的建筑部件。[与服务器同步]"
+        }
+      },
+      "Tweaks::Fall Pieces": {
+        "name": "秋季建筑部件",
+        "desc": {
+          "src": "Set added fall pieces [Synced with Server]",
+          "zh": "设置秋季新增的建筑部件。[与服务器同步]"
+        }
+      },
+      "Tweaks::Summer Pieces": {
+        "name": "夏季建筑部件",
+        "desc": {
+          "src": "Set added summer pieces [Synced with Server]",
+          "zh": "设置夏季新增的建筑部件。[与服务器同步]"
+        }
+      },
+      "Tweaks::Beehive Summer": {
+        "name": "蜂房·夏季",
+        "desc": {
+          "src": "If on, beehive interactable during summer [Synced with Server]",
+          "zh": "开启后，夏季可以收取蜂房。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Beehive Fall": {
+        "name": "蜂房·秋季",
+        "desc": {
+          "src": "If on, beehive interactable during fall [Synced with Server]",
+          "zh": "开启后，秋季可以收取蜂房。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Beehive Spring": {
+        "name": "蜂房·春季",
+        "desc": {
+          "src": "If on, beehive interactable during spring [Synced with Server]",
+          "zh": "开启后，春季可以收取蜂房。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Tweaks::Beehive Winter": {
+        "name": "蜂房·冬季",
+        "desc": {
+          "src": "If on, beehive interactable during winter [Synced with Server]",
+          "zh": "开启后，冬季可以收取蜂房。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Winter::Wet Freezes": {
+        "name": "湿身冻结",
+        "desc": {
+          "src": "If on, player will freeze if wet during winter [Synced with Server]",
+          "zh": "开启后，玩家在冬季身上潮湿时会被冻住。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Summer::AshLands Weather": {
+        "name": "灰烬之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Summer::DeepNorth Weather": {
+        "name": "北方深境天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::AshLands Weather": {
+        "name": "灰烬之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Fall::DeepNorth Weather": {
+        "name": "北方深境天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Winter::AshLands Weather": {
+        "name": "灰烬之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Winter::DeepNorth Weather": {
+        "name": "北方深境天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::AshLands Weather": {
+        "name": "灰烬之地天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      },
+      "Spring::DeepNorth Weather": {
+        "name": "北方深境天气",
+        "desc": {
+          "src": "List of environment names and weights, [env]:[weight],[env]:[weight],... [Synced with Server]",
+          "zh": "环境名称与权重列表，格式 [环境]:[权重],[环境]:[权重],...。[与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "se_skill_modifier": {
+      "src": "Experience modifier",
+      "zh": "经验加成",
+      "zhsrc": "official-token",
+      "seg": "skills"
+    },
+    "Seasonality Ice": {
+      "src": "Seasonality Ice",
+      "zh": "季节 冰",
+      "homes": [
+        "method:Seasonality.SeasonalIce/<>c.<Setup>b__9_0"
+      ],
+      "seg": "names"
+    },
+    "Beehive Summer": {
+      "src": "Beehive Summer",
+      "zh": "蜂房·夏季",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Beehive Fall": {
+      "src": "Beehive Fall",
+      "zh": "蜂房·秋季",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Beehive Spring": {
+      "src": "Beehive Spring",
+      "zh": "蜂房·春季",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Beehive Winter": {
+      "src": "Beehive Winter",
+      "zh": "蜂房·冬季",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Winter Pieces": {
+      "src": "Winter Pieces",
+      "zh": "冬季建筑部件",
+      "homes": [
+        "method:Seasonality.BuildTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Spring Pieces": {
+      "src": "Spring Pieces",
+      "zh": "春季建筑部件",
+      "homes": [
+        "method:Seasonality.BuildTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Fall Pieces": {
+      "src": "Fall Pieces",
+      "zh": "秋季建筑部件",
+      "homes": [
+        "method:Seasonality.BuildTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Summer Pieces": {
+      "src": "Summer Pieces",
+      "zh": "夏季建筑部件",
+      "homes": [
+        "method:Seasonality.BuildTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Frozen Fish": {
+      "src": "Frozen Fish",
+      "zh": "冻鱼",
+      "homes": [
+        "method:Seasonality.FishTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Pickable Enabled": {
+      "src": "Pickable Enabled",
+      "zh": "启用采摘物调整",
+      "homes": [
+        "method:Seasonality.PickableTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Plants Tweaks": {
+      "src": "Plants Tweaks",
+      "zh": "植物调整",
+      "homes": [
+        "method:Seasonality.PlantTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Trader Enabled": {
+      "src": "Trader Enabled",
+      "zh": "启用商人调整",
+      "homes": [
+        "method:Seasonality.TraderTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Summer Items": {
+      "src": "Summer Items",
+      "zh": "夏季商品",
+      "homes": [
+        "method:Seasonality.TraderTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Fall Items": {
+      "src": "Fall Items",
+      "zh": "秋季商品",
+      "homes": [
+        "method:Seasonality.TraderTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Winter Items": {
+      "src": "Winter Items",
+      "zh": "冬季商品",
+      "homes": [
+        "method:Seasonality.TraderTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Spring Items": {
+      "src": "Spring Items",
+      "zh": "春季商品",
+      "homes": [
+        "method:Seasonality.TraderTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Wet Freezes": {
+      "src": "Wet Freezes",
+      "zh": "湿身冻结",
+      "homes": [
+        "method:Seasonality.WetTweaks.Setup"
+      ],
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:Seasonality.ConfigManager..cctor"
+      ],
+      "seg": "names"
+    },
+    "Sleep Override": {
+      "src": "Sleep Override",
+      "zh": "睡眠切换季节",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Fade To Black": {
+      "src": "Fade To Black",
+      "zh": "黑屏渐变",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Fade Immune": {
+      "src": "Fade Immune",
+      "zh": "渐变期间无敌",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Texture Folder": {
+      "src": "Texture Folder",
+      "zh": "贴图文件夹",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Fall Objects": {
+      "src": "Fall Objects",
+      "zh": "秋季物件",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Fall Materials": {
+      "src": "Fall Materials",
+      "zh": "秋季材质",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Weather Timer": {
+      "src": "Weather Timer",
+      "zh": "天气计时器",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Weather Enabled": {
+      "src": "Weather Enabled",
+      "zh": "启用天气",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Water Freezes": {
+      "src": "Water Freezes",
+      "zh": "水面结冰",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Fix Shaders": {
+      "src": "Fix Shaders",
+      "zh": "修复着色器",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "names"
+    },
+    "Hidden/Interal - Flare": {
+      "src": "Hidden/Interal - Flare",
+      "zh": "隐藏/内部 - 光晕",
+      "homes": [
+        "method:Seasonality.TextureReplacer..cctor"
+      ],
+      "seg": "names"
+    },
+    "TextMeshPro/Distance Field": {
+      "src": "TextMeshPro/Distance Field",
+      "zh": "TextMeshPro/距离场",
+      "homes": [
+        "method:Seasonality.TextureReplacer..cctor"
+      ],
+      "seg": "names"
+    },
+    "UI/Heat Distort": {
+      "src": "UI/Heat Distort",
+      "zh": "UI/热扭曲",
+      "homes": [
+        "method:Seasonality.TextureReplacer..cctor"
+      ],
+      "seg": "names"
+    },
+    "Carry Weight": {
+      "src": "Carry Weight",
+      "zh": "负重上限",
+      "homes": [
+        "method:SE_Season.GetTooltipString",
+        "method:SE_Season.GetToolTip"
+      ],
+      "seg": "hover"
+    },
+    "Health Regeneration": {
+      "src": "Health Regeneration",
+      "zh": "生命回复",
+      "homes": [
+        "method:SE_Season.GetTooltipString"
+      ],
+      "seg": "hover"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:SE_Season.GetTooltipString"
+      ],
+      "seg": "hover"
+    },
+    "Speed": {
+      "src": "Speed",
+      "zh": "移动速度",
+      "homes": [
+        "method:SE_Season.GetTooltipString"
+      ],
+      "seg": "hover"
+    },
+    "Eitr Regeneration": {
+      "src": "Eitr Regeneration",
+      "zh": "埃达之能回复",
+      "homes": [
+        "method:SE_Season.GetTooltipString"
+      ],
+      "seg": "hover"
+    },
+    "Raise Skill": {
+      "src": "Raise Skill",
+      "zh": "技能提升",
+      "homes": [
+        "method:SE_Season.GetTooltipString"
+      ],
+      "seg": "hover"
+    },
+    "Stamina Regeneration": {
+      "src": "Stamina Regeneration",
+      "zh": "耐力回复",
+      "homes": [
+        "method:SE_Season.GetTooltipString"
+      ],
+      "seg": "hover"
+    },
+    "_tooltip": {
+      "src": "_tooltip",
+      "zh": "",
+      "homes": [
+        "method:SE_Season.GetTooltipString",
+        "method:SE_WeatherMan.GetTooltipString"
+      ],
+      "seg": "hover"
+    },
+    "season_spring": {
+      "src": "Spring",
+      "zh": "春",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "season_summer": {
+      "src": "Summer",
+      "zh": "夏",
+      "zhsrc": "official-token",
+      "seg": "tips",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ]
+    },
+    "season_fall": {
+      "src": "Autumn",
+      "zh": "秋",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "season_winter": {
+      "src": "Winter",
+      "zh": "冬",
+      "zhsrc": "official-token",
+      "seg": "tips",
+      "homes": [
+        "method:Seasonality.Configs.Init",
+        "method:Seasonality.WetTweaks.Setup"
+      ]
+    },
+    "season_spring_tooltip": {
+      "src": "No spring chicken",
+      "zh": "老当益壮",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "season_summer_tooltip": {
+      "src": "Make hay while the sun shines",
+      "zh": "趁晴晒草",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "season_fall_tooltip": {
+      "src": "Turn a new leaf",
+      "zh": "焕然一新",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "season_winter_tooltip": {
+      "src": "On thin ice",
+      "zh": "如履薄冰",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "msg_spring": {
+      "src": "Beneath the thaw, where winter yields,\nVikings gather on verdant fields.\nWith tales of glory, they raise their song,\nIn spring's embrace, they still stand strong",
+      "zh": "冰消雪融，寒冬退让，\n维京战士齐聚青青草场。\n唱起荣耀的传说与战歌，\n春光怀抱中，他们依然坚强",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "msg_summer": {
+      "src": "In summer's heat, the longships glide,\nO'er sparkling waves, with fearless stride.\nBeneath the sun's fierce, golden gleam,\nThe vikings spirit reigns supreme",
+      "zh": "盛夏骄阳，长船滑行，\n踏碎粼粼波光，无畏前行。\n烈日金辉普照大地，\n维京之魂至高无上",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "msg_fall": {
+      "src": "As leaves descend, in hues so bright,\nA tapestry of autumn's flight.\nThrough misty morns and harvest cheer,\nThe viking heart holds ever near.",
+      "zh": "落叶纷飞，色彩斑斓，\n织就秋日的锦绣画卷。\n雾霭清晨，丰收欢宴，\n维京之心永远相伴。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "msg_winter": {
+      "src": "In frosty realms where icy winds wail,\nThe viking's fire, it shall not fail.\nAmidst the snow, a warrior's plight,\nIn winter's grip, they stand and fight.",
+      "zh": "霜封大地，寒风哀嚎，\n维京的火焰永不熄灭。\n风雪之中，勇士迎难而上，\n寒冬束缚里，他们屹立而战。",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "msg_ready": {
+      "src": "Ready",
+      "zh": "就绪",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "se_damage": {
+      "src": "Damage modifier",
+      "zh": "伤害加成",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "label_day": {
+      "src": "day",
+      "zh": "天",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "label_days": {
+      "src": "days",
+      "zh": "天",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "cannot_pick": {
+      "src": "Cannot Pick",
+      "zh": "无法采摘",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "winter_cannot_grow": {
+      "src": "Too cold to grow",
+      "zh": "天气太冷，无法生长",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "fall_cannot_grow": {
+      "src": "Cannot grow",
+      "zh": "无法生长",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "spring_cannot_grow": {
+      "src": "Cannot grow",
+      "zh": "无法生长",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "summer_cannot_grow": {
+      "src": "Cannot grow",
+      "zh": "无法生长",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_clear": {
+      "src": "Clear",
+      "zh": "晴朗",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_misty": {
+      "src": "Misty",
+      "zh": "薄雾",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_darklands_dark": {
+      "src": "Darklands Dark",
+      "zh": "极黑之地暗夜",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_heath_clear": {
+      "src": "Heath Clear",
+      "zh": "荒野晴空",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_gd_king": {
+      "src": "Forest King",
+      "zh": "森林之王",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_lightrain": {
+      "src": "Light Rain",
+      "zh": "小雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_thunderstorm": {
+      "src": "Thunder Storm",
+      "zh": "雷暴",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_goblinking": {
+      "src": "Goblin King",
+      "zh": "地精之王",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_nofogts": {
+      "src": "Clear Thunder Storm",
+      "zh": "晴空雷暴",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_swamp_rain": {
+      "src": "Swamp Rain",
+      "zh": "沼泽雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_bonemass": {
+      "src": "Swamp King",
+      "zh": "沼泽之王",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_twilight_clear": {
+      "src": "Twilight Clear",
+      "zh": "暮光晴空",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_twilight_snow": {
+      "src": "Twilight Snow",
+      "zh": "暮光细雪",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_twilight_snowstorm": {
+      "src": "Twilight Snow Storm",
+      "zh": "暮光暴雪",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_snowstorm": {
+      "src": "Snow Storm",
+      "zh": "暴雪",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_moder": {
+      "src": "Dragon Queen",
+      "zh": "龙后",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ash_rain": {
+      "src": "Ash Rain",
+      "zh": "灰烬雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_sunken_crypts": {
+      "src": "Sunken Crypt",
+      "zh": "地下圣堂",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_mistlands_clear": {
+      "src": "Mistland Clear",
+      "zh": "迷雾荒境晴空",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_mistlands_rain": {
+      "src": "Mistland Rain",
+      "zh": "迷雾荒境雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_mistlands_thunder": {
+      "src": "Mistland Thunder",
+      "zh": "迷雾荒境雷雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_infected_mine": {
+      "src": "Infected Mine",
+      "zh": "腐疫矿区",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_seeker_queen": {
+      "src": "Seeker Queen",
+      "zh": "邪蛛女王",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_crypt": {
+      "src": "Crypt",
+      "zh": "墓穴",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_caves": {
+      "src": "Caves",
+      "zh": "洞穴",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_snow": {
+      "src": "Snow",
+      "zh": "降雪",
+      "zhsrc": "official-token",
+      "seg": "tips",
+      "homes": [
+        "method:Seasonality.WeatherManager.RegisterEnvironments"
+      ]
+    },
+    "weather_rain": {
+      "src": "Rain",
+      "zh": "降雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ashlands_ashrain": {
+      "src": "Ashrain",
+      "zh": "灰烬雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ashlands_clear": {
+      "src": "Hel Clear",
+      "zh": "死域晴空",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ashlands_seastorm": {
+      "src": "Hel Sea Storm",
+      "zh": "死域海暴",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ashlands_cinderrain": {
+      "src": "Cinder Rain",
+      "zh": "余烬雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_deepforest_mist": {
+      "src": "Forest Mist",
+      "zh": "森林迷雾",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_warmsnow": {
+      "src": "Warm Snow",
+      "zh": "暖雪",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_warmsnowstorm": {
+      "src": "Warm Snow Storm",
+      "zh": "暖暴雪",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_nightfrost": {
+      "src": "Night Frost",
+      "zh": "夜霜",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_swamprain": {
+      "src": "Acid Rain",
+      "zh": "酸雨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_gdking": {
+      "src": "Greydwarf King",
+      "zh": "灰矮人之王",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_queen": {
+      "src": "Queen",
+      "zh": "女王",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ashlands_storm": {
+      "src": "Ash Storm",
+      "zh": "灰烬风暴",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ashlands_misty": {
+      "src": "Ash Mist",
+      "zh": "灰烬迷雾",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_fader": {
+      "src": "Fader",
+      "zh": "青焰龙王",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_warm_twilight_snowstorm": {
+      "src": "Twilight Snow Storm",
+      "zh": "暮光暴雪",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_caveshildir": {
+      "src": "Caves",
+      "zh": "洞穴",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_eikthyr_no_lightning": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_jotuninvasion_swamp": {
+      "src": "North Snow",
+      "zh": "北方雪原",
+      "seg": "tips"
+    },
+    "weather_jotuninvasion_meadows": {
+      "src": "North Snow",
+      "zh": "北方雪原",
+      "seg": "tips"
+    },
+    "weather_jotuninvasion_mountain": {
+      "src": "North Snow",
+      "zh": "北方雪原",
+      "seg": "tips"
+    },
+    "weather_jotuninvasion_blackforest": {
+      "src": "North Snow",
+      "zh": "北方雪原",
+      "seg": "tips"
+    },
+    "weather_jotuninvasion_plains": {
+      "src": "North Snow",
+      "zh": "北方雪原",
+      "seg": "tips"
+    },
+    "weather_joruninvasion_mistlands": {
+      "src": "North Snow",
+      "zh": "北方雪原",
+      "seg": "tips"
+    },
+    "weather_morkhalla": {
+      "src": "Morkhalla",
+      "zh": "莫克哈拉",
+      "seg": "tips"
+    },
+    "weather_thehollow": {
+      "src": "The Hollow",
+      "zh": "空谷",
+      "seg": "tips"
+    },
+    "weather_dn_bossroom": {
+      "src": "The End",
+      "zh": "终末",
+      "seg": "tips"
+    },
+    "weather_clear_tooltip": {
+      "src": "The weather is clear and peaceful",
+      "zh": "天气晴朗而安宁",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_misty_tooltip": {
+      "src": "The gods do not engage with visionaries",
+      "zh": "众神不与空想者往来",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_darkland_dark_tooltip": {
+      "src": "A true warrior is never afraid of the dark",
+      "zh": "真正的勇士从不畏惧黑暗",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_deep_forest_mist_tooltip": {
+      "src": "Be careful of the deep forest mist",
+      "zh": "当心森林深处的迷雾",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_gd_king_tooltip": {
+      "src": "The energy of the forest swells into the sky",
+      "zh": "森林的能量直冲云霄",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_rain_tooltip": {
+      "src": "A great day to stay indoors",
+      "zh": "今天适合宅在家里",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_lightrain_tooltip": {
+      "src": "Time to hunt the necks",
+      "zh": "是猎杀蜥蜴精的时候了",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_thunderstorm_tooltip": {
+      "src": "The gods are enraged",
+      "zh": "众神震怒",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_eikthyr_tooltip": {
+      "src": "The might of Eikthyr thunders through the air",
+      "zh": "赤血灵鹿的神力在空中轰鸣",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_goblinking_tooltip": {
+      "src": "The air is charged with the king's energy",
+      "zh": "空气中激荡着王者之力",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_nofogts_tooltip": {
+      "src": "The rain hits different these days",
+      "zh": "如今这场雨别有一番滋味",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_swamp_rain_tooltip": {
+      "src": "There is a hint of acidity to these rain drops",
+      "zh": "这些雨滴带着一丝酸味",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_bonemass_tooltip": {
+      "src": "The gaseous might of the swamps is palpable",
+      "zh": "沼泽的毒雾之力扑面而来",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_snow_tooltip": {
+      "src": "The air is cold and frigid",
+      "zh": "空气寒冷刺骨",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_twilight_clear_tooltip": {
+      "src": "The calm before the storm",
+      "zh": "风暴前的宁静",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_twilight_snow_tooltip": {
+      "src": "Beautiful comes in a multitude of shapes",
+      "zh": "美有万千形态",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_twilight_snowstorm_tooltip": {
+      "src": "The frozen sky is cold and terrifying",
+      "zh": "冰封的天空寒冷而可怖",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_snowstorm_tooltip": {
+      "src": "A true viking knows how to navigate through the harshest of weathers",
+      "zh": "真正的维京人懂得在最恶劣的天气中前行",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_moder_tooltip": {
+      "src": "Something powerful is soaring through the frigid skies",
+      "zh": "某个强大的存在正翱翔于严寒的天空",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_ash_rain_tooltip": {
+      "src": "Not even Hela can withstand the burning temperature",
+      "zh": "就连海拉也扛不住这灼热的温度",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_crypt_tooltip": {
+      "src": "Eerie times calls for tempered measures",
+      "zh": "诡异之时，更需沉着应对",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_sunken_crypt_tooltip": {
+      "src": "The sound of gutters radiate through the land",
+      "zh": "拖拽之声回荡在大地",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_caves_tooltip": {
+      "src": "The shallow bowels of the mountains calls for you",
+      "zh": "大山浅层的腹地在呼唤你",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_mistlands_clear_tooltip": {
+      "src": "The weather clears, yet the dread increases",
+      "zh": "天空放晴，恐惧却愈加深重",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_mistlands_rain_tooltip": {
+      "src": "The gods cry upon your arrival",
+      "zh": "众神为你的到来而哭泣",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_mistlands_thunder_tooltip": {
+      "src": "The sky breaks open to reveal magical moments",
+      "zh": "天空裂开，显现出魔幻的时刻",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_infected_mine_tooltip": {
+      "src": "The time to fret was long ago",
+      "zh": "担惊受怕早已是过去的事了",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_queen_tooltip": {
+      "src": "This is when you display your bravery",
+      "zh": "现在正是展现你勇气的时候",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "weather_warm_twilight_snow_tooltip": {
+      "src": "Beautiful comes in a multitude of shapes",
+      "zh": "美有万千形态",
+      "zhsrc": "official-token",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:LocalizationManager.Localizer.LoadLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:LocalizationManager.Localizer..cctor",
+        "method:Seasonality.FrozenWaterLOD/Game_Start_Patch"
+      ],
+      "seg": "tips"
+    },
+    "Seasonality Ice Shore 1": {
+      "src": "Seasonality Ice Shore 1",
+      "zh": "季节 冰岸 1",
+      "homes": [
+        "method:Seasonality.SeasonalIce/<>c.<Setup>b__9_1"
+      ],
+      "seg": "tips"
+    },
+    "Seasonality Ice Shore 2": {
+      "src": "Seasonality Ice Shore 2",
+      "zh": "季节 冰岸 2",
+      "homes": [
+        "method:Seasonality.SeasonalIce/<>c.<Setup>b__9_1"
+      ],
+      "seg": "tips"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "水",
+      "homes": [
+        "method:Seasonality.FrozenZones/Character_UpdateWalking_Patch.ForceSlipOnWater"
+      ],
+      "seg": "tips"
+    },
+    "Tweaks": {
+      "src": "Tweaks",
+      "zh": "调整",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup",
+        "method:Seasonality.BuildTweaks.Setup",
+        "method:Seasonality.FishTweaks.Setup",
+        "method:Seasonality.PickableTweaks.Setup",
+        "method:Seasonality.PlantTweaks.Setup",
+        "method:Seasonality.SpawnTweaks.Setup",
+        "method:Seasonality.TraderTweaks.Setup",
+        "method:Seasonality.TweaksManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "If on, beehive interactable during summer": {
+      "src": "If on, beehive interactable during summer",
+      "zh": "开启后，夏季可以收取蜂房。",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, beehive interactable during fall": {
+      "src": "If on, beehive interactable during fall",
+      "zh": "开启后，秋季可以收取蜂房。",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, beehive interactable during spring": {
+      "src": "If on, beehive interactable during spring",
+      "zh": "开启后，春季可以收取蜂房。",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, beehive interactable during winter": {
+      "src": "If on, beehive interactable during winter",
+      "zh": "开启后，冬季可以收取蜂房。",
+      "homes": [
+        "method:Seasonality.BeeHiveTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "Build Pieces Enabled": {
+      "src": "Build Pieces Enabled",
+      "zh": "启用建筑部件",
+      "homes": [
+        "method:Seasonality.BuildTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, seasonal build pieces enabled": {
+      "src": "If on, seasonal build pieces enabled",
+      "zh": "开启后，启用季节性建筑部件。",
+      "homes": [
+        "method:Seasonality.BuildTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, fish cannot be picked up during winter": {
+      "src": "If on, fish cannot be picked up during winter",
+      "zh": "开启后，冬季无法捡起鱼。",
+      "homes": [
+        "method:Seasonality.FishTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, pickable tweaks are enabled": {
+      "src": "If on, pickable tweaks are enabled",
+      "zh": "开启后，可采摘物随季节变化的调整生效。",
+      "homes": [
+        "method:Seasonality.PickableTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, plant tweaks are enabled": {
+      "src": "If on, plant tweaks are enabled",
+      "zh": "开启后，植物随季节变化的调整生效。",
+      "homes": [
+        "method:Seasonality.PlantTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "_cannot_grow</color>": {
+      "src": "_cannot_grow</color>",
+      "zh": "_cannot_grow</color>",
+      "homes": [
+        "method:Seasonality.PlantTweaks/Plant_GetHoverText_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Spawns Enabled": {
+      "src": "Spawns Enabled",
+      "zh": "启用生成调整",
+      "homes": [
+        "method:Seasonality.SpawnTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, spawns are modified per season": {
+      "src": "If on, spawns are modified per season",
+      "zh": "开启后，生物生成会随季节变化。",
+      "homes": [
+        "method:Seasonality.SpawnTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:Seasonality.SpawnTweaks/SpawnSystem_Spawn_Patch"
+      ],
+      "seg": "tips"
+    },
+    "If on, trader has extra items for sale depending on season": {
+      "src": "If on, trader has extra items for sale depending on season",
+      "zh": "开启后，商人会根据季节上架额外商品。",
+      "homes": [
+        "method:Seasonality.TraderTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "Winter": {
+      "src": "Winter",
+      "zh": "冬季",
+      "homes": [
+        "method:Seasonality.Configs.Init",
+        "method:Seasonality.WetTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "If on, player will freeze if wet during winter": {
+      "src": "If on, player will freeze if wet during winter",
+      "zh": "开启后，玩家在冬季身上潮湿时会被冻住。",
+      "homes": [
+        "method:Seasonality.WetTweaks.Setup"
+      ],
+      "seg": "tips"
+    },
+    "use help to list out commands": {
+      "src": "use help to list out commands",
+      "zh": "使用 help 列出所有命令",
+      "homes": [
+        "method:Seasonality.SeasonCommands.Setup"
+      ],
+      "seg": "tips"
+    },
+    "List of weather names": {
+      "src": "List of weather names",
+      "zh": "天气名称列表",
+      "homes": [
+        "method:Seasonality.SeasonCommands.Setup"
+      ],
+      "seg": "tips"
+    },
+    "search materials": {
+      "src": "search materials",
+      "zh": "搜索材质",
+      "homes": [
+        "method:Seasonality.SeasonCommands.Setup"
+      ],
+      "seg": "tips"
+    },
+    "[materialName<string>] prints material data": {
+      "src": "[materialName<string>] prints material data",
+      "zh": "[材质名<字符串>] 打印材质数据",
+      "homes": [
+        "method:Seasonality.SeasonCommands.Setup"
+      ],
+      "seg": "tips"
+    },
+    "search cached textures": {
+      "src": "search cached textures",
+      "zh": "搜索已缓存贴图",
+      "homes": [
+        "method:Seasonality.SeasonCommands.Setup"
+      ],
+      "seg": "tips"
+    },
+    "Set current season, admin only": {
+      "src": "Set current season, admin only",
+      "zh": "设置当前季节，仅限管理员",
+      "homes": [
+        "method:Seasonality.SeasonCommands.Setup"
+      ],
+      "seg": "tips"
+    },
+    "[prefabName or empty] to save textures to disk": {
+      "src": "[prefabName or empty] to save textures to disk",
+      "zh": "[预制体名或留空] 将贴图保存到磁盘",
+      "homes": [
+        "method:Seasonality.SeasonCommands.Setup"
+      ],
+      "seg": "tips"
+    },
+    "Register a custom command with the prefix seasonality": {
+      "src": "Register a custom command with the prefix seasonality",
+      "zh": "注册以 seasonality 为前缀的自定义命令",
+      "homes": [
+        "method:Seasonality.SeasonCommands/SeasonCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:Seasonality.ConfigManager..cctor",
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置会被锁定，只有服务器管理员能修改。",
+      "homes": [
+        "method:Seasonality.ConfigManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Log Levels": {
+      "src": "Log Levels",
+      "zh": "日志级别",
+      "homes": [
+        "method:Seasonality.ConfigManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Set log levels": {
+      "src": "Set log levels",
+      "zh": "设置日志级别。",
+      "homes": [
+        "method:Seasonality.ConfigManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "1 - Settings": {
+      "src": "1 - Settings",
+      "zh": "1 - 设置",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set current season": {
+      "src": "Set current season",
+      "zh": "设置当前季节。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, season changes when players sleep, instead of on timer end": {
+      "src": "If on, season changes when players sleep, instead of on timer end",
+      "zh": "开启后，季节会在玩家睡觉时切换，而不是等计时结束才切换。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, screen fades to black when season is changing": {
+      "src": "If on, screen fades to black when season is changing",
+      "zh": "开启后，季节切换时屏幕会渐变为黑屏。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Fade Length (seconds)": {
+      "src": "Fade Length (seconds)",
+      "zh": "渐变时长（秒）",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set length of fade to black": {
+      "src": "Set length of fade to black",
+      "zh": "设置黑屏渐变的时长，单位为秒。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, player immune while fading to black": {
+      "src": "If on, player immune while fading to black",
+      "zh": "开启后，玩家在黑屏渐变期间免疫伤害。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Modifiers Enabled": {
+      "src": "Modifiers Enabled",
+      "zh": "启用修饰效果",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, season status effect modifiers are enabled": {
+      "src": "If on, season status effect modifiers are enabled",
+      "zh": "开启后，季节状态效果带来的各项数值修饰生效。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set the root folder to register textures": {
+      "src": "Set the root folder to register textures",
+      "zh": "设置用于注册贴图的根目录。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, particles are affected": {
+      "src": "If on, particles are affected",
+      "zh": "开启后，粒子效果也会随季节变化。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Fall": {
+      "src": "Fall",
+      "zh": "秋季",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "2 - HUD": {
+      "src": "2 - HUD",
+      "zh": "2 - HUD 显示",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Display Timer": {
+      "src": "Display Timer",
+      "zh": "显示计时器",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, timer is displayed": {
+      "src": "If on, timer is displayed",
+      "zh": "开启后，显示距离季节结束的倒计时。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Display Type": {
+      "src": "Display Type",
+      "zh": "显示位置",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set where the name of season is displayed": {
+      "src": "Set where the name of season is displayed",
+      "zh": "设置季节名称显示的位置。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Display Season": {
+      "src": "Display Season",
+      "zh": "显示季节",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, season is displayed as a status effect": {
+      "src": "If on, season is displayed as a status effect",
+      "zh": "开启后，季节会作为一个状态效果显示。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Display Weather": {
+      "src": "Display Weather",
+      "zh": "显示天气",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, weather environments are displayed as status effect": {
+      "src": "If on, weather environments are displayed as status effect",
+      "zh": "开启后，天气环境会作为状态效果显示。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, weather timer is displayed": {
+      "src": "If on, weather timer is displayed",
+      "zh": "开启后，显示距离天气结束的倒计时。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, plugin overrides weather": {
+      "src": "If on, plugin overrides weather",
+      "zh": "开启后，天气由本插件接管。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Weather Length (minutes)": {
+      "src": "Weather Length (minutes)",
+      "zh": "天气时长（分钟）",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set length of environment weather": {
+      "src": "Set length of environment weather",
+      "zh": "设置环境天气的持续时间，单位为分钟。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, water freezes and players can walk on it": {
+      "src": "If on, water freezes and players can walk on it",
+      "zh": "开启后，水面会结冰，玩家可以在冰面上行走。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Always Cold": {
+      "src": "Always Cold",
+      "zh": "始终寒冷",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, winter is always cold, and applies Cold Status Effect": {
+      "src": "If on, winter is always cold, and applies Cold Status Effect",
+      "zh": "开启后，冬季始终保持寒冷，并施加「寒冷」状态效果。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Summer": {
+      "src": "Summer",
+      "zh": "夏季",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Never Cold": {
+      "src": "Never Cold",
+      "zh": "永不寒冷",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "If on, summer is always warm and never applies Cold Status Effect": {
+      "src": "If on, summer is always warm and never applies Cold Status Effect",
+      "zh": "开启后夏季始终温暖，永不施加寒冷状态。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Spawn Ice Shelves": {
+      "src": "Spawn Ice Shelves",
+      "zh": "生成冰架",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, ice shelves spawn around coastlines": {
+      "src": "If on, ice shelves spawn around coastlines",
+      "zh": "开启后，海岸线附近会生成冰架。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Random Colors": {
+      "src": "Random Colors",
+      "zh": "随机配色",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, random colors are applied to targeted prefabs": {
+      "src": "If on, random colors are applied to targeted prefabs",
+      "zh": "开启后，对指定预制体应用随机配色。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Color 1": {
+      "src": "Color 1",
+      "zh": "颜色 1",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set fall color 1": {
+      "src": "Set fall color 1",
+      "zh": "设置秋季配色 1。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Color 2": {
+      "src": "Color 2",
+      "zh": "颜色 2",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set fall color 2": {
+      "src": "Set fall color 2",
+      "zh": "设置秋季配色 2。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Color 3": {
+      "src": "Color 3",
+      "zh": "颜色 3",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set fall color 3": {
+      "src": "Set fall color 3",
+      "zh": "设置秋季配色 3。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Color 4": {
+      "src": "Color 4",
+      "zh": "颜色 4",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Set fall color 4": {
+      "src": "Set fall color 4",
+      "zh": "设置秋季配色 4。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, plugin will try to fix shaders": {
+      "src": "If on, plugin will try to fix shaders",
+      "zh": "开启后，插件会尝试修复着色器。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Affect Armor": {
+      "src": "Affect Armor",
+      "zh": "影响护甲",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, armor will change colors based on season": {
+      "src": "If on, armor will change colors based on season",
+      "zh": "若开启，护甲将根据季节改变颜色",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Add Snow": {
+      "src": "Add Snow",
+      "zh": "追加积雪",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, deep north snow will be added to objects if possible during winter, and removed if not winter.": {
+      "src": "If on, deep north snow will be added to objects if possible during winter, and removed if not winter.",
+      "zh": "开启后，冬季会尽可能给物体加上极北积雪，非冬季则移除。",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Snow Build Up Rate": {
+      "src": "Snow Build Up Rate",
+      "zh": "积雪速度",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "In-Game Duration": {
+      "src": "In-Game Duration",
+      "zh": "游戏内时长",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "seg": "tips"
+    },
+    "Increase or decrease max carry weight": {
+      "src": "Increase or decrease max carry weight",
+      "zh": "增加或减少最大负重。",
+      "homes": [
+        "method:Seasonality.Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the amount of health regeneration from food": {
+      "src": "Multiply the amount of health regeneration from food",
+      "zh": "食物提供的生命回复量倍率。",
+      "homes": [
+        "method:Seasonality.Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the amount of damage inflicted on enemies": {
+      "src": "Multiply the amount of damage inflicted on enemies",
+      "zh": "对敌人造成伤害的倍率。",
+      "homes": [
+        "method:Seasonality.Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the speed": {
+      "src": "Multiply the speed",
+      "zh": "移动速度倍率。",
+      "homes": [
+        "method:Seasonality.Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the amount of eitr regeneration from food": {
+      "src": "Multiply the amount of eitr regeneration from food",
+      "zh": "食物提供的埃达之能回复量倍率。",
+      "homes": [
+        "method:Seasonality.Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the amount of experience gained for skills": {
+      "src": "Multiply the amount of experience gained for skills",
+      "zh": "技能获取经验的倍率。",
+      "homes": [
+        "method:Seasonality.Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the amount of stamina regeneration": {
+      "src": "Multiply the amount of stamina regeneration",
+      "zh": "耐力回复量的倍率。",
+      "homes": [
+        "method:Seasonality.Configs..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Setup special cases": {
+      "src": "Setup special cases",
+      "zh": "设置特殊情况",
+      "homes": [
+        "method:Seasonality.TextureReplacer.Setup"
+      ],
+      "seg": "tips"
+    },
+    "Using registered materials, clone fall variants": {
+      "src": "Using registered materials, clone fall variants",
+      "zh": "使用已注册材质，克隆秋季变体",
+      "homes": [
+        "method:Seasonality.TextureReplacer.SetupFallMaterials"
+      ],
+      "seg": "tips"
+    },
+    "Find all materials in resources, and register": {
+      "src": "Find all materials in resources, and register",
+      "zh": "在资源中查找所有材质并注册",
+      "homes": [
+        "method:Seasonality.TextureReplacer.Load"
+      ],
+      "seg": "tips"
+    },
+    "GUI/Text Shader": {
+      "src": "GUI/Text Shader",
+      "zh": "GUI/文字着色器",
+      "homes": [
+        "method:Seasonality.TextureReplacer..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:Seasonality.SeasonTime/ZNet_Save_Patch"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "雪",
+      "homes": [
+        "method:Seasonality.WeatherManager.RegisterEnvironments"
+      ],
+      "seg": "tips"
+    },
+    "Saved Textures": {
+      "src": "Saved Textures",
+      "zh": "已保存贴图",
+      "homes": [
+        "method:Seasonality.SeasonCommands/<>c.<Setup>b__1_11"
+      ]
+    },
+    "Set length of": {
+      "src": "Set length of",
+      "zh": "设置时长："
+    },
+    "Modifiers Enabled:": {
+      "src": "Modifiers Enabled:",
+      "zh": "已启用的修改器："
+    },
+    "Reset scheduled season change": {
+      "src": "Reset scheduled season change",
+      "zh": "重置已计划的季节切换",
+      "seg": "tips"
+    },
+    "Set added winter pieces": {
+      "src": "Set added winter pieces",
+      "zh": "设置新增的冬季部件",
+      "from": "legacy"
+    },
+    "Set added spring pieces": {
+      "src": "Set added spring pieces",
+      "zh": "设置新增的春季部件",
+      "from": "legacy"
+    },
+    "Set added fall pieces": {
+      "src": "Set added fall pieces",
+      "zh": "设置新增的秋季部件",
+      "from": "legacy"
+    },
+    "Set added summer pieces": {
+      "src": "Set added summer pieces",
+      "zh": "设置新增的夏季部件",
+      "from": "legacy"
+    },
+    "Set summer items added to trader": {
+      "src": "Set summer items added to trader",
+      "zh": "设置商人处新增的夏季物品",
+      "from": "legacy"
+    },
+    "Set fall items added to trader": {
+      "src": "Set fall items added to trader",
+      "zh": "设置商人处新增的秋季物品",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "List of objects affected by random fall colors": {
+      "src": "List of objects affected by random fall colors",
+      "zh": "受随机秋季色彩影响的对象列表",
+      "from": "legacy"
+    },
+    "List of materials affected by random fall colors": {
+      "src": "List of materials affected by random fall colors",
+      "zh": "受随机秋季色彩影响的材质列表",
+      "from": "legacy"
+    },
+    "List of environment names and weights, [env]:[weight],[env]:[weight],...": {
+      "src": "List of environment names and weights, [env]:[weight],[env]:[weight],...",
+      "zh": "环境名称及权重列表，格式为 [环境]:[权重],[环境]:[权重],...",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}... {1} more.",
+      "replacement": "{0}... 还有 {1} 个。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:TMP_Text::get_text",
+        "op:Box"
+      ],
+      "homes": [
+        "method:Seasonality.SeasonCommands/Terminal_UpdateSearch_Patch.HandleSearch"
+      ]
+    },
+    {
+      "template": "... {0} more.",
+      "replacement": "……还有 {0} 条。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ]
+    },
+    {
+      "template": "{0} Weather",
+      "replacement": "{0} 天气",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ]
+    },
+    {
+      "template": "\n <color=red>${0}_cannot_grow</color>",
+      "replacement": "\n <color=red>${0}_无法生长</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Seasonality.PlantTweaks/Plant_GetHoverText_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "[Success]: {0}",
+      "replacement": "[成功]: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Seasonality.Records.LogSuccess"
+      ]
+    },
+    {
+      "template": "{0}{1}Seasonality{2}Saved Textures",
+      "replacement": "{0}{1}Seasonality{2}已保存纹理",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Seasonality.SeasonCommands/<>c.<Setup>b__1_12"
+      ]
+    },
+    {
+      "template": "{0}{1}Seasonality{2}Saved Textures{3}{4}",
+      "replacement": "{0}{1}Seasonality{2}已保存纹理{3}{4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Seasonality.SeasonCommands/<>c.<Setup>b__1_12"
+      ]
+    },
+    {
+      "template": "Set length of {0}, days, hours, minutes (30min real-time = 1 day",
+      "replacement": "设置 {0} 的时长，天、小时、分钟（30 分钟现实时间 = 1 天",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:LocalizationManager.Localizer..cctor",
+        "method:Seasonality.FrozenWaterLOD/Game_Start_Patch"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:Seasonality.ConfigManager.Start",
+        "method:Seasonality.PrefabManager.Start",
+        "method:Seasonality.RandomColors/ZNetScene_Awake_Patch",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:Seasonality.SpawnTweaks/SpawnSystem_Spawn_Patch"
+      ]
+    },
+    "mp_radialhud_season": {
+      "src": "Season",
+      "zh": "季节",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ]
+    },
+    "ecf_affix_emberheart_short": {
+      "src": "Never Cold",
+      "zh": "永不寒冷",
+      "homes": [
+        "method:Seasonality.Configs.Init"
+      ],
+      "zhsrc": "reuse"
+    },
+    "tag_status_healthregen_bal": {
+      "src": "Health Regeneration",
+      "zh": "生命回复",
+      "homes": [
+        "method:Seasonality.Configs..cctor",
+        "method:Seasonality.SE_Season.GetTooltipString",
+        "method:Seasonality.SE_Season.ModifyHealthRegen"
+      ]
+    },
+    "ecr_book_col_speed": {
+      "src": "Speed",
+      "zh": "移动速度",
+      "homes": [
+        "method:Seasonality.Configs..cctor",
+        "method:Seasonality.SE_Season.GetTooltipString",
+        "method:Seasonality.SE_Season.ModifySpeed"
+      ]
+    },
+    "tag_status_staminaregen_bal": {
+      "src": "Stamina Regeneration",
+      "zh": "耐力回复",
+      "homes": [
+        "method:Seasonality.Configs..cctor",
+        "method:Seasonality.SE_Season.GetTooltipString",
+        "method:Seasonality.SE_Season.ModifyStaminaRegen"
+      ]
+    },
+    "mp_area_time": {
+      "src": "Hours",
+      "zh": "小时",
+      "homes": [
+        "method:Seasonality.StatusEffectConfig.Draw"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "weather_jotuninvasion_swamp": {
+      "src": "North Snow",
+      "zh": "北方雪原"
+    },
+    "weather_jotuninvasion_meadows": {
+      "src": "North Snow",
+      "zh": "北方雪原"
+    },
+    "weather_jotuninvasion_mountain": {
+      "src": "North Snow",
+      "zh": "北方雪原"
+    },
+    "weather_jotuninvasion_blackforest": {
+      "src": "North Snow",
+      "zh": "北方雪原"
+    },
+    "weather_jotuninvasion_plains": {
+      "src": "North Snow",
+      "zh": "北方雪原"
+    },
+    "weather_joruninvasion_mistlands": {
+      "src": "North Snow",
+      "zh": "北方雪原"
+    },
+    "weather_morkhalla": {
+      "src": "Morkhalla",
+      "zh": "莫克哈拉"
+    },
+    "weather_thehollow": {
+      "src": "The Hollow",
+      "zh": "空谷"
+    },
+    "weather_dn_bossroom": {
+      "src": "The End",
+      "zh": "终末"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_qol_weather_snow": {
+      "src": "Snow",
+      "zh": "雪"
+    },
+    "mp_choice_winter": {
+      "src": "Winter",
+      "zh": "冬季"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    }
+  }
+}

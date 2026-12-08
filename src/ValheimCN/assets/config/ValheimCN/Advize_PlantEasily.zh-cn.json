@@ -1,0 +1,1333 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "advize.PlantEasily",
+    "targetName": "Advize_PlantEasily",
+    "targetVersion": "2.3.1",
+    "displayName": "PlantEasily - 轻松种植",
+    "md5": "22bf13ecce549df82d893ae0697f1152",
+    "size": 84480
+  },
+  "objects": {
+    "config_section": {
+      "Controls": "控制",
+      "Difficulty": "难度",
+      "General": "通用",
+      "Grid": "网格",
+      "Harvesting": "收割",
+      "Performance": "性能",
+      "Pickables": "可采集物",
+      "UI": "界面"
+    },
+    "config": {
+      "Controls::EnableModKey": {
+        "name": "模组开关按键",
+        "desc": {
+          "src": "Key to toggle on/off all mod features.",
+          "zh": "一键开关本 MOD 全部功能的按键。"
+        }
+      },
+      "Controls::EnableSnappingKey": {
+        "name": "吸附开关按键",
+        "desc": {
+          "src": "Key to toggle on/off piece snapping functionality.",
+          "zh": "开关部件吸附功能的按键。"
+        }
+      },
+      "Controls::ToggleAutoReplantKey": {
+        "name": "自动补种开关按键",
+        "desc": {
+          "src": "Key to toggle on/off the [Harvesting]ReplantOnHarvest setting.",
+          "zh": "开关 [Harvesting]ReplantOnHarvest 设置的按键。"
+        }
+      },
+      "Controls::IncreaseXKey": {
+        "name": "增加列数按键",
+        "desc": {
+          "src": "Key to increase number of grid columns.",
+          "zh": "增加网格列数的按键。"
+        }
+      },
+      "Controls::IncreaseYKey": {
+        "name": "增加行数按键",
+        "desc": {
+          "src": "Key to increase number of grid rows.",
+          "zh": "增加网格行数的按键。"
+        }
+      },
+      "Controls::DecreaseXKey": {
+        "name": "减少列数按键",
+        "desc": {
+          "src": "Key to decrease number of grid columns.",
+          "zh": "减少网格列数的按键。"
+        }
+      },
+      "Controls::DecreaseYKey": {
+        "name": "减少行数按键",
+        "desc": {
+          "src": "Key to decrease number of grid rows.",
+          "zh": "减少网格行数的按键。"
+        }
+      },
+      "Controls::KeyboardModifierKey": {
+        "name": "键盘修饰键",
+        "desc": {
+          "src": "Modifier key when using keyboard controls.",
+          "zh": "使用键盘操作时的修饰键。"
+        }
+      },
+      "Controls::GamepadModifierKey": {
+        "name": "手柄修饰键",
+        "desc": {
+          "src": "Modifier key when using gamepad controls.",
+          "zh": "使用手柄操作时的修饰键。"
+        }
+      },
+      "Controls::KeyboardHarvestModifierKey": {
+        "name": "键盘批量收割修饰键",
+        "desc": {
+          "src": "Modifier key to enable bulk harvest when using keyboard controls.",
+          "zh": "使用键盘操作时，启用批量收割的修饰键。"
+        }
+      },
+      "Difficulty::PreventPartialPlanting": {
+        "name": "禁止部分种植",
+        "desc": {
+          "src": "Prevents placement of resources when any placement ghosts are invalid for any reason.",
+          "zh": "开启后，只要有任何一个放置虚影因任何原因无效，就无法放置资源。"
+        }
+      },
+      "Difficulty::PreventInvalidPlanting": {
+        "name": "禁止无效种植",
+        "desc": {
+          "src": "Prevents plants from being placed where they will be unable to grow.",
+          "zh": "开启后，禁止把植株种在它无法生长的位置。"
+        }
+      },
+      "Difficulty::UseStamina": {
+        "name": "使用耐力",
+        "desc": {
+          "src": "Consume stamina for every piece placed.",
+          "zh": "开启后，每放置一个部件都会消耗耐力。"
+        }
+      },
+      "Difficulty::UseDurability": {
+        "name": "消耗耐久力",
+        "desc": {
+          "src": "Decrease durability of cultivator for every piece placed.",
+          "zh": "开启后，每放置一个部件都会减少耕耘机的耐久。"
+        }
+      },
+      "General::ModActive": {
+        "name": "启用模组",
+        "desc": {
+          "src": "Enables all mod features.",
+          "zh": "开启后启用本模组的全部功能。"
+        }
+      },
+      "General::SnapActive": {
+        "name": "启用网格吸附",
+        "desc": {
+          "src": "Enables the grid snapping feature.",
+          "zh": "开启后启用网格吸附功能。"
+        }
+      },
+      "General::Rows": {
+        "name": "行数",
+        "desc": {
+          "src": "Number of rows for planting grid aka height.",
+          "zh": "种植网格的行数，也就是高度。"
+        }
+      },
+      "General::Columns": {
+        "name": "列数",
+        "desc": {
+          "src": "Number of columns for planting grid aka width.",
+          "zh": "种植网格的列数，也就是宽度。"
+        }
+      },
+      "General::RandomizeRotation": {
+        "name": "随机旋转",
+        "desc": {
+          "src": "Randomizes rotation of pieces once placed.",
+          "zh": "开启后，部件放置完成时会随机改变朝向。"
+        }
+      },
+      "General::EnableScatter": {
+        "name": "启用散布",
+        "desc": {
+          "src": "Enables subtle randomization of placement to prevent grids from looking overly uniform. Controls both positional scatter and rotational tilt.",
+          "zh": "开启后，放置位置会做轻微随机化，避免网格看起来过于整齐划一。此项同时控制位置散布和旋转倾斜。"
+        }
+      },
+      "General::PositionScatterRadius": {
+        "name": "位置散布半径",
+        "desc": {
+          "src": "Applies small random offsets to the X/Z position of placed pieces. Keep values low (0.01–0.05) to avoid visible grid distortion, especially in large grids.",
+          "zh": "给已放置部件的 X/Z 坐标加上小幅随机偏差。数值请保持在较低范围（0.01–0.05），否则网格会明显变形，网格越大越明显。"
+        }
+      },
+      "General::RotationScatterAngle": {
+        "name": "旋转散布角度",
+        "desc": {
+          "src": "Applies small random X/Z tilt to placed pieces. Recommended values: 1–3 degrees. Excessive tilt may interfere with crop growth or placement clearance.",
+          "zh": "给已放置部件加上小幅的 X/Z 倾斜。建议取值 1–3 度；倾斜过大会影响作物生长或放置间距判定。"
+        }
+      },
+      "General::EnableDebugMessages": {
+        "name": "启用调试消息",
+        "desc": {
+          "src": "Enable mod debug messages in console.",
+          "zh": "开启后在控制台输出本模组的调试消息。"
+        }
+      },
+      "Grid::GloballyAlignGridDirections": {
+        "name": "全局对齐网格方向",
+        "desc": {
+          "src": "When set to true, new grid placements will have their column and row directions align with the global grid.",
+          "zh": "开启后，新建网格的行、列方向会与全局网格对齐。"
+        }
+      },
+      "Grid::MinimizeGridSpacing": {
+        "name": "最小化网格间距",
+        "desc": {
+          "src": "Allows for tighter grids, but with varying spacing used between diverse/distinct plants. ",
+          "zh": "开启后网格可以更紧凑，但不同种类的植株之间会采用不相同的间距。"
+        }
+      },
+      "Grid::GridSnappingStyle": {
+        "name": "网格吸附方式",
+        "desc": {
+          "src": "Determines grid snapping style. Intelligent will attempt to prevent a new grid from overlapping with an old one. Legacy will allow any orientation of new rows and columns.",
+          "zh": "决定网格的吸附方式。智能会尽量避免新网格与已有网格重叠；传统则允许新的行、列采用任意朝向。"
+        },
+        "value:Intelligent": "智能",
+        "value:Legacy": "旧版"
+      },
+      "Grid::ForceAltPlacement": {
+        "name": "强制替代放置",
+        "desc": {
+          "src": "When enabled, alternate placement mode for the cultivator is always used. Alternate placement mode allows free rotation when snapping to a single piece.",
+          "zh": "开启后，耕耘机始终使用替代放置模式。替代放置模式在吸附到单个部件时允许自由旋转。"
+        }
+      },
+      "Grid::PreferCardinalSnapping": {
+        "name": "优先正方向吸附",
+        "desc": {
+          "src": "Prefer cardinal snap points over diagonal snap points when snapping to existing grids.",
+          "zh": "开启后，吸附到已有网格时优先使用正方向的吸附点，而不是斜向吸附点。"
+        }
+      },
+      "Grid::ExtraCropSpacing": {
+        "name": "作物额外间距",
+        "desc": {
+          "src": "Adds extra spacing between crops. Accepts negative values to decrease spacing (not recommended).",
+          "zh": "给作物之间增加额外间距。可以填负数来缩小间距（不建议）。"
+        }
+      },
+      "Grid::ExtraSaplingSpacing": {
+        "name": "树苗额外间距",
+        "desc": {
+          "src": "Adds extra spacing between saplings. Accepts negative values to decrease spacing (not recommended).",
+          "zh": "给树苗之间增加额外间距。可以填负数来缩小间距（不建议）。"
+        }
+      },
+      "Harvesting::EnableBulkHarvest": {
+        "name": "启用批量收割",
+        "desc": {
+          "src": "Enables the ability to harvest multiple resources at once.",
+          "zh": "开启后可以一次收割多个资源。"
+        }
+      },
+      "Harvesting::HarvestStyle": {
+        "name": "收割方式",
+        "desc": {
+          "src": "Determines bulk harvest style. LikeResources only harvests resources of the type you've interacted with. AllResources harvests all eligible resources.",
+          "zh": "决定批量收割的方式。同类资源只收割你交互到的那一种资源；全部资源则收割范围内所有符合条件的资源。"
+        },
+        "value:LikeResources": "同类资源",
+        "value:AllResources": "全部资源"
+      },
+      "Harvesting::HarvestRadius": {
+        "name": "收割半径",
+        "desc": {
+          "src": "Determines radius used to search for resources when bulk harvesting.",
+          "zh": "批量收割时搜索资源的半径。"
+        }
+      },
+      "Harvesting::ReplantOnHarvest": {
+        "name": "收获时补种",
+        "desc": {
+          "src": "Enables automatic replanting of crops when harvested, provided you have the resources.",
+          "zh": "开启后，收获作物时会自动补种，前提是身上材料够。"
+        }
+      },
+      "Harvesting::ReplantStyle": {
+        "name": "补种方式",
+        "desc": {
+          "src": "Determines which crop is automatically replanted after harvesting. HarvestedCrop always replants the harvested crop. SelectedCrop replants the last valid crop selected in the cultivator build menu, or the harvested crop if no selection exists.",
+          "zh": "决定收割后自动补种哪种作物。HarvestedCrop 总是补种刚收割的作物；SelectedCrop 补种耕耘器建造菜单里最后选中的有效作物，若没有选中则补种刚收割的作物。"
+        },
+        "value:HarvestedCrop": "已收获的作物",
+        "value:SelectedCrop": "选中的作物"
+      },
+      "Performance::MaxConcurrentPlacements": {
+        "name": "同时放置上限",
+        "desc": {
+          "src": "Maximum amount of pieces that can be placed at once with the cultivator.",
+          "zh": "用耕耘机一次最多能放置的部件数量。"
+        }
+      },
+      "Performance::GhostUpdateBatchSize": {
+        "name": "虚影更新批量大小",
+        "desc": {
+          "src": "This value determines how many placement ghosts can update their positions, rotations, etc. per frame. Reducing this value will improve performance during placement and snapping.",
+          "zh": "决定每帧最多允许多少个放置虚影更新位置、朝向等信息。调低这个值可以提升放置与吸附时的性能。"
+        }
+      },
+      "Performance::BulkPlantingBatchSize": {
+        "name": "批量种植批量大小",
+        "desc": {
+          "src": "This value determines how many concurrent pieces can be placed per frame. Increase to speed up planting. Reduce this value if the game hangs when placing too many pieces at once.",
+          "zh": "决定每帧最多同时放置多少个部件。调高可以加快种植速度；如果一次放置太多导致游戏卡住，就调低这个值。"
+        }
+      },
+      "Pickables::PreventOverlappingPlacements": {
+        "name": "防止重叠放置",
+        "desc": {
+          "src": "Prevents placement of pickable resources on top of colliding obstructions.",
+          "zh": "开启后，禁止把可采集资源种在会与之碰撞的障碍物上。"
+        }
+      },
+      "Pickables::DefaultGridSpacing": {
+        "name": "默认网格间距",
+        "desc": {
+          "src": "Determines default distance/spacing between pickable resources when planting.",
+          "zh": "种植可采集资源时，决定它们之间的默认距离/间距。"
+        }
+      },
+      "UI::ShowCost": {
+        "name": "显示消耗",
+        "desc": {
+          "src": "Update resource cost in build UI.",
+          "zh": "开启后在建造界面里更新资源消耗显示。"
+        }
+      },
+      "UI::CostDisplayStyle": {
+        "name": "消耗显示方式",
+        "desc": {
+          "src": "Determines display style of the ShowCost setting. TotalCount shows total number of pieces to be placed. FullCost shows combined resoure cost of all pieces.",
+          "zh": "决定「显示消耗」的显示形式。总数量显示待放置部件的总个数；总消耗显示所有部件合计的资源消耗。"
+        },
+        "value:TotalCount": "总数",
+        "value:FullCost": "全额消耗"
+      },
+      "UI::CostDisplayLocation": {
+        "name": "消耗显示位置",
+        "desc": {
+          "src": "Determines whether to prepend or append text to the resource cost in build UI. LeftSide or RightSide will prepend or append respectively.",
+          "zh": "决定建造界面里的资源消耗文字是加在前面还是后面。左侧为加在前面，右侧为加在后面。"
+        },
+        "value:LeftSide": "左侧",
+        "value:RightSide": "右侧"
+      },
+      "UI::ShowHUDKeyHints": {
+        "name": "建造 HUD 按键提示",
+        "desc": {
+          "src": "Show KeyHints in build HUD.",
+          "zh": "开启后在建造 HUD 中显示按键提示。"
+        }
+      },
+      "UI::ShowHoverKeyHints": {
+        "name": "悬停文本按键提示",
+        "desc": {
+          "src": "Show KeyHints in hover text.",
+          "zh": "开启后在悬停文本中显示按键提示。"
+        }
+      },
+      "UI::ShowHoverReplantHint": {
+        "name": "悬停文本补种提示",
+        "desc": {
+          "src": "Show crop to be replanted upon harvest in hover text.",
+          "zh": "开启后在悬停文本中显示收获后将要补种的作物。"
+        }
+      },
+      "UI::ShowGhostsDuringPlacement": {
+        "name": "放置时显示虚影",
+        "desc": {
+          "src": "Show silhouettes of placement ghosts during placement.",
+          "zh": "开启后，放置过程中显示放置虚影的轮廓。"
+        }
+      },
+      "UI::ShowGridDirections": {
+        "name": "显示网格方向",
+        "desc": {
+          "src": "Render lines indicating direction of rows and columns.",
+          "zh": "开启后绘制线条指示行与列的方向。"
+        }
+      },
+      "UI::ShowSnapDirection": {
+        "name": "显示吸附方向",
+        "desc": {
+          "src": "Render a line from root placement ghost to the position it's snapping from.",
+          "zh": "开启后，从根放置虚影到它所吸附的位置之间绘制一条线。"
+        }
+      },
+      "UI::HighlightRootGhost": {
+        "name": "高亮根虚影",
+        "desc": {
+          "src": "Highlight the root placement ghost while bulk planting.",
+          "zh": "开启后，批量种植时高亮显示根放置虚影。"
+        }
+      },
+      "UI::RootGhostHighlightColor": {
+        "name": "根虚影高亮颜色",
+        "desc": {
+          "src": "Highlight color for root placement ghost when [UI]HighlightRootGhost is enabled.",
+          "zh": "[界面]高亮根虚影 开启时，根放置虚影用的高亮颜色。"
+        }
+      },
+      "UI::RowStartColor": {
+        "name": "行起始颜色",
+        "desc": {
+          "src": "Starting color for row direction when [UI]ShowGridDirections is enabled.",
+          "zh": "[界面]显示网格方向 开启时，行方向的起始颜色。"
+        }
+      },
+      "UI::RowEndColor": {
+        "name": "行结束颜色",
+        "desc": {
+          "src": "Ending color for row direction when [UI]ShowGridDirections is enabled.",
+          "zh": "[界面]显示网格方向 开启时，行方向的结束颜色。"
+        }
+      },
+      "UI::ColumnStartColor": {
+        "name": "列起始颜色",
+        "desc": {
+          "src": "Starting color for column direction when [UI]ShowGridDirections is enabled.",
+          "zh": "[界面]显示网格方向 开启时，列方向的起始颜色。"
+        }
+      },
+      "UI::ColumnEndColor": {
+        "name": "列结束颜色",
+        "desc": {
+          "src": "Ending color for column direction when [UI]ShowGridDirections is enabled.",
+          "zh": "[界面]显示网格方向 开启时，列方向的结束颜色。"
+        }
+      },
+      "UI::SnapStartColor": {
+        "name": "吸附起始颜色",
+        "desc": {
+          "src": "Starting color for snap direction when [UI]ShowGridDirections is enabled.",
+          "zh": "[界面]显示网格方向 开启时，吸附方向的起始颜色。"
+        }
+      },
+      "UI::SnapEndColor": {
+        "name": "吸附结束颜色",
+        "desc": {
+          "src": "Ending color for snap direction when [UI]ShowGridDirections is enabled.",
+          "zh": "[界面]显示网格方向 开启时，吸附方向的结束颜色。"
+        }
+      },
+      "Pickables::Placeable_Stone GridSpacing": {
+        "name": "石头网格间距"
+      }
+    }
+  },
+  "strings": {
+    "Controls": {
+      "src": "Controls",
+      "zh": "控制",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle on/off all mod features. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Key to toggle on/off all mod features. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "开关本模组全部功能的按键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle on/off piece snapping functionality. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Key to toggle on/off piece snapping functionality. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "开关部件吸附功能的按键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle on/off the [Harvesting]ReplantOnHarvest setting. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Key to toggle on/off the [Harvesting]ReplantOnHarvest setting. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "开关 [收割]收获时补种 这一项的按键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to increase number of grid columns. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Key to increase number of grid columns. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "增加网格列数的按键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to increase number of grid rows. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Key to increase number of grid rows. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "增加网格行数的按键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to decrease number of grid columns. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Key to decrease number of grid columns. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "减少网格列数的按键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to decrease number of grid rows. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Key to decrease number of grid rows. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "减少网格行数的按键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key when using keyboard controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Modifier key when using keyboard controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "使用键盘操作时的修饰键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key when using gamepad controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Modifier key when using gamepad controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "使用手柄操作时的修饰键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key to enable bulk harvest when using keyboard controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Modifier key to enable bulk harvest when using keyboard controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "使用键盘操作时启用批量收割的修饰键。按键名参见 https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Difficulty": {
+      "src": "Difficulty",
+      "zh": "难度",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Prevents placement of resources when any placement ghosts are invalid for any reason.": {
+      "src": "Prevents placement of resources when any placement ghosts are invalid for any reason.",
+      "zh": "开启后，只要有任何一个放置虚影因任何原因无效，就无法放置资源。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Prevents plants from being placed where they will be unable to grow.": {
+      "src": "Prevents plants from being placed where they will be unable to grow.",
+      "zh": "开启后，禁止把植株种在它无法生长的位置。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Consume stamina for every piece placed.": {
+      "src": "Consume stamina for every piece placed.",
+      "zh": "开启后，每放置一个部件都会消耗耐力。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Decrease durability of cultivator for every piece placed.": {
+      "src": "Decrease durability of cultivator for every piece placed.",
+      "zh": "开启后，每放置一个部件都会减少耕耘机的耐久。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enables all mod features.": {
+      "src": "Enables all mod features.",
+      "zh": "开启后启用本模组的全部功能。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enables the grid snapping feature.": {
+      "src": "Enables the grid snapping feature.",
+      "zh": "开启后启用网格吸附功能。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Rows": {
+      "src": "Rows",
+      "zh": "行数",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Number of rows for planting grid aka height.": {
+      "src": "Number of rows for planting grid aka height.",
+      "zh": "种植网格的行数，也就是高度。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Columns": {
+      "src": "Columns",
+      "zh": "列数",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Number of columns for planting grid aka width.": {
+      "src": "Number of columns for planting grid aka width.",
+      "zh": "种植网格的列数，也就是宽度。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Randomizes rotation of pieces once placed.": {
+      "src": "Randomizes rotation of pieces once placed.",
+      "zh": "开启后，部件放置完成时会随机改变朝向。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enables subtle randomization of placement to prevent grids from looking overly uniform. Controls both positional scatter and rotational tilt.": {
+      "src": "Enables subtle randomization of placement to prevent grids from looking overly uniform. Controls both positional scatter and rotational tilt.",
+      "zh": "开启后，放置位置会做轻微随机化，避免网格看起来过于整齐划一。此项同时控制位置散布和旋转倾斜。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Applies small random offsets to the X/Z position of placed pieces. Keep values low (0.01–0.05) to avoid visible grid distortion, especially in large grids.": {
+      "src": "Applies small random offsets to the X/Z position of placed pieces. Keep values low (0.01–0.05) to avoid visible grid distortion, especially in large grids.",
+      "zh": "给已放置部件的 X/Z 坐标加上小幅随机偏差。数值请保持在较低范围（0.01–0.05），否则网格会明显变形，网格越大越明显。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Applies small random X/Z tilt to placed pieces. Recommended values: 1–3 degrees. Excessive tilt may interfere with crop growth or placement clearance.": {
+      "src": "Applies small random X/Z tilt to placed pieces. Recommended values: 1–3 degrees. Excessive tilt may interfere with crop growth or placement clearance.",
+      "zh": "给已放置部件加上小幅的 X/Z 倾斜。建议取值 1–3 度；倾斜过大会影响作物生长或放置间距判定。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable mod debug messages in console.": {
+      "src": "Enable mod debug messages in console.",
+      "zh": "开启后在控制台输出本模组的调试消息。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Grid": {
+      "src": "Grid",
+      "zh": "网格",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "When set to true, new grid placements will have their column and row directions align with the global grid.": {
+      "src": "When set to true, new grid placements will have their column and row directions align with the global grid.",
+      "zh": "开启后，新建网格的行、列方向会与全局网格对齐。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Determines grid snapping style. Intelligent will attempt to prevent a new grid from overlapping with an old one. Legacy will allow any orientation of new rows and columns.": {
+      "src": "Determines grid snapping style. Intelligent will attempt to prevent a new grid from overlapping with an old one. Legacy will allow any orientation of new rows and columns.",
+      "zh": "决定网格的吸附方式。智能会尽量避免新网格与已有网格重叠；传统则允许新的行、列采用任意朝向。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, alternate placement mode for the cultivator is always used. Alternate placement mode allows free rotation when snapping to a single piece.": {
+      "src": "When enabled, alternate placement mode for the cultivator is always used. Alternate placement mode allows free rotation when snapping to a single piece.",
+      "zh": "开启后，耕耘机始终使用替代放置模式。替代放置模式在吸附到单个部件时允许自由旋转。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Prefer cardinal snap points over diagonal snap points when snapping to existing grids.": {
+      "src": "Prefer cardinal snap points over diagonal snap points when snapping to existing grids.",
+      "zh": "开启后，吸附到已有网格时优先使用正方向的吸附点，而不是斜向吸附点。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Adds extra spacing between crops. Accepts negative values to decrease spacing (not recommended).": {
+      "src": "Adds extra spacing between crops. Accepts negative values to decrease spacing (not recommended).",
+      "zh": "给作物之间增加额外间距。可以填负数来缩小间距（不建议）。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Adds extra spacing between saplings. Accepts negative values to decrease spacing (not recommended).": {
+      "src": "Adds extra spacing between saplings. Accepts negative values to decrease spacing (not recommended).",
+      "zh": "给树苗之间增加额外间距。可以填负数来缩小间距（不建议）。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Harvesting": {
+      "src": "Harvesting",
+      "zh": "收割",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enables the ability to harvest multiple resources at once.": {
+      "src": "Enables the ability to harvest multiple resources at once.",
+      "zh": "开启后可以一次收割多个资源。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Determines bulk harvest style. LikeResources only harvests resources of the type you've interacted with. AllResources harvests all eligible resources.": {
+      "src": "Determines bulk harvest style. LikeResources only harvests resources of the type you've interacted with. AllResources harvests all eligible resources.",
+      "zh": "决定批量收割的方式。同类资源只收割你交互到的那一种资源；全部资源则收割范围内所有符合条件的资源。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Determines radius used to search for resources when bulk harvesting.": {
+      "src": "Determines radius used to search for resources when bulk harvesting.",
+      "zh": "批量收割时搜索资源的半径。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enables automatic replanting of crops when harvested, provided you have the resources.": {
+      "src": "Enables automatic replanting of crops when harvested, provided you have the resources.",
+      "zh": "开启后，收获作物时会自动补种，前提是身上材料够。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Determines which crop is automatically replanted after harvesting. HarvestedCrop always replants the harvested crop. SelectedCrop replants the last valid crop selected in the cultivator build menu, or the harvested crop if no selection exists.": {
+      "src": "Determines which crop is automatically replanted after harvesting. HarvestedCrop always replants the harvested crop. SelectedCrop replants the last valid crop selected in the cultivator build menu, or the harvested crop if no selection exists.",
+      "zh": "决定收割后自动补种哪种作物。HarvestedCrop 总是补种刚收割的作物；SelectedCrop 补种耕耘器建造菜单里最后选中的有效作物，若没有选中则补种刚收割的作物。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Performance": {
+      "src": "Performance",
+      "zh": "性能",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of pieces that can be placed at once with the cultivator.": {
+      "src": "Maximum amount of pieces that can be placed at once with the cultivator.",
+      "zh": "用耕耘机一次最多能放置的部件数量。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "This value determines how many placement ghosts can update their positions, rotations, etc. per frame. Reducing this value will improve performance during placement and snapping.": {
+      "src": "This value determines how many placement ghosts can update their positions, rotations, etc. per frame. Reducing this value will improve performance during placement and snapping.",
+      "zh": "决定每帧最多允许多少个放置虚影更新位置、朝向等信息。调低这个值可以提升放置与吸附时的性能。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "This value determines how many concurrent pieces can be placed per frame. Increase to speed up planting. Reduce this value if the game hangs when placing too many pieces at once.": {
+      "src": "This value determines how many concurrent pieces can be placed per frame. Increase to speed up planting. Reduce this value if the game hangs when placing too many pieces at once.",
+      "zh": "决定每帧最多同时放置多少个部件。调高可以加快种植速度；如果一次放置太多导致游戏卡住，就调低这个值。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Pickables": {
+      "src": "Pickables",
+      "zh": "可采集物",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor",
+        "method:Advize_PlantEasily.ModConfig.BindPickableSpacingSettings"
+      ],
+      "seg": "tips"
+    },
+    "Prevents placement of pickable resources on top of colliding obstructions.": {
+      "src": "Prevents placement of pickable resources on top of colliding obstructions.",
+      "zh": "开启后，禁止把可采集资源种在会与之碰撞的障碍物上。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Determines default distance/spacing between pickable resources when planting.": {
+      "src": "Determines default distance/spacing between pickable resources when planting.",
+      "zh": "种植可采集资源时，决定它们之间的默认距离/间距。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "UI": {
+      "src": "UI",
+      "zh": "界面",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Update resource cost in build UI.": {
+      "src": "Update resource cost in build UI.",
+      "zh": "开启后在建造界面里更新资源消耗显示。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Determines display style of the ShowCost setting. TotalCount shows total number of pieces to be placed. FullCost shows combined resoure cost of all pieces.": {
+      "src": "Determines display style of the ShowCost setting. TotalCount shows total number of pieces to be placed. FullCost shows combined resoure cost of all pieces.",
+      "zh": "决定「显示消耗」的显示形式。总数量显示待放置部件的总个数；总消耗显示所有部件合计的资源消耗。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Determines whether to prepend or append text to the resource cost in build UI. LeftSide or RightSide will prepend or append respectively.": {
+      "src": "Determines whether to prepend or append text to the resource cost in build UI. LeftSide or RightSide will prepend or append respectively.",
+      "zh": "决定建造界面里的资源消耗文字是加在前面还是后面。左侧为加在前面，右侧为加在后面。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show KeyHints in build HUD.": {
+      "src": "Show KeyHints in build HUD.",
+      "zh": "开启后在建造 HUD 中显示按键提示。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show KeyHints in hover text.": {
+      "src": "Show KeyHints in hover text.",
+      "zh": "开启后在悬停文本中显示按键提示。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show crop to be replanted upon harvest in hover text.": {
+      "src": "Show crop to be replanted upon harvest in hover text.",
+      "zh": "开启后在悬停文本中显示收获后将要补种的作物。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show silhouettes of placement ghosts during placement.": {
+      "src": "Show silhouettes of placement ghosts during placement.",
+      "zh": "开启后，放置过程中显示放置虚影的轮廓。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Render lines indicating direction of rows and columns.": {
+      "src": "Render lines indicating direction of rows and columns.",
+      "zh": "开启后绘制线条指示行与列的方向。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Render a line from root placement ghost to the position it's snapping from.": {
+      "src": "Render a line from root placement ghost to the position it's snapping from.",
+      "zh": "开启后，从根放置虚影到它所吸附的位置之间绘制一条线。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Highlight the root placement ghost while bulk planting.": {
+      "src": "Highlight the root placement ghost while bulk planting.",
+      "zh": "开启后，批量种植时高亮显示根放置虚影。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Highlight color for root placement ghost when [UI]HighlightRootGhost is enabled.": {
+      "src": "Highlight color for root placement ghost when [UI]HighlightRootGhost is enabled.",
+      "zh": "[界面]高亮根虚影 开启时，根放置虚影用的高亮颜色。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Starting color for row direction when [UI]ShowGridDirections is enabled.": {
+      "src": "Starting color for row direction when [UI]ShowGridDirections is enabled.",
+      "zh": "[界面]显示网格方向 开启时，行方向的起始颜色。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ending color for row direction when [UI]ShowGridDirections is enabled.": {
+      "src": "Ending color for row direction when [UI]ShowGridDirections is enabled.",
+      "zh": "[界面]显示网格方向 开启时，行方向的结束颜色。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Starting color for column direction when [UI]ShowGridDirections is enabled.": {
+      "src": "Starting color for column direction when [UI]ShowGridDirections is enabled.",
+      "zh": "[界面]显示网格方向 开启时，列方向的起始颜色。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ending color for column direction when [UI]ShowGridDirections is enabled.": {
+      "src": "Ending color for column direction when [UI]ShowGridDirections is enabled.",
+      "zh": "[界面]显示网格方向 开启时，列方向的结束颜色。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Starting color for snap direction when [UI]ShowGridDirections is enabled.": {
+      "src": "Starting color for snap direction when [UI]ShowGridDirections is enabled.",
+      "zh": "[界面]显示网格方向 开启时，吸附方向的起始颜色。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ending color for snap direction when [UI]ShowGridDirections is enabled.": {
+      "src": "Ending color for snap direction when [UI]ShowGridDirections is enabled.",
+      "zh": "[界面]显示网格方向 开启时，吸附方向的结束颜色。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle on/off all mod features.": {
+      "src": "Key to toggle on/off all mod features.",
+      "zh": "开关本模组全部功能的按键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_0"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle on/off piece snapping functionality.": {
+      "src": "Key to toggle on/off piece snapping functionality.",
+      "zh": "开关部件吸附功能的按键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_1"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle on/off the [Harvesting]ReplantOnHarvest setting.": {
+      "src": "Key to toggle on/off the [Harvesting]ReplantOnHarvest setting.",
+      "zh": "开关 [收割]收获时补种 这一项的按键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_2"
+      ],
+      "seg": "tips"
+    },
+    "Key to increase number of grid columns.": {
+      "src": "Key to increase number of grid columns.",
+      "zh": "增加网格列数的按键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_3"
+      ],
+      "seg": "tips"
+    },
+    "Key to increase number of grid rows.": {
+      "src": "Key to increase number of grid rows.",
+      "zh": "增加网格行数的按键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_4"
+      ],
+      "seg": "tips"
+    },
+    "Key to decrease number of grid columns.": {
+      "src": "Key to decrease number of grid columns.",
+      "zh": "减少网格列数的按键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_5"
+      ],
+      "seg": "tips"
+    },
+    "Key to decrease number of grid rows.": {
+      "src": "Key to decrease number of grid rows.",
+      "zh": "减少网格行数的按键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_6"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key when using keyboard controls.": {
+      "src": "Modifier key when using keyboard controls.",
+      "zh": "使用键盘操作时的修饰键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_7"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key when using gamepad controls.": {
+      "src": "Modifier key when using gamepad controls.",
+      "zh": "使用手柄操作时的修饰键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_8"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key to enable bulk harvest when using keyboard controls.": {
+      "src": "Modifier key to enable bulk harvest when using keyboard controls.",
+      "zh": "使用键盘操作时启用批量收割的修饰键。",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig/<>c.<.ctor>b__59_9"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:Advize_PlantEasily.CollisionScanner..cctor",
+        "method:Advize_PlantEasily.ModUtils..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:Advize_PlantEasily.KeyHintPatches.Start"
+      ],
+      "seg": "tips"
+    },
+    "Arrow": {
+      "src": "Arrow",
+      "zh": "箭头",
+      "homes": [
+        "method:Advize_PlantEasily.KeyHintPatches.KeyCodeToLocalizableString"
+      ],
+      "seg": "tips"
+    },
+    "Text - Copy Alt1/2": {
+      "src": "Text - Copy Alt1/2",
+      "zh": "文本 - 复制 Alt1/2",
+      "homes": [
+        "method:Advize_PlantEasily.KeyHintPatches/<>c.<CreateGamepadHints>b__11_0"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:Advize_PlantEasily.InputPatches.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "A stable mod GUID is required.": {
+      "src": "A stable mod GUID is required.",
+      "zh": "需要一个稳定的模组 GUID。",
+      "homes": [
+        "method:ConditionalConfigSyncAPI.ConfigSync..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Failed to register config entry '": {
+      "src": "Failed to register config entry '",
+      "zh": "未能注册配置项 '",
+      "homes": [
+        "method:ConditionalConfigSyncAPI.ConfigSync.RegisterConfigEntry"
+      ],
+      "seg": "tips"
+    },
+    "Failed to register locking config entry '": {
+      "src": "Failed to register locking config entry '",
+      "zh": "未能注册锁定配置项 '",
+      "homes": [
+        "method:ConditionalConfigSyncAPI.ConfigSync.RegisterLockingConfigEntry"
+      ],
+      "seg": "tips"
+    },
+    "Conditional Config Sync returned no consumer context.": {
+      "src": "Conditional Config Sync returned no consumer context.",
+      "zh": "Conditional Config Sync 未返回任何消费方上下文。",
+      "homes": [
+        "method:ConditionalConfigSyncAPI.ConfigSync.EnsureContext"
+      ],
+      "seg": "tips"
+    },
+    "The installed Conditional Config Sync version does not expose the optional soft-dependency bridge.": {
+      "src": "The installed Conditional Config Sync version does not expose the optional soft-dependency bridge.",
+      "zh": "当前安装的 Conditional Config Sync 版本未提供可选的软依赖桥接。",
+      "homes": [
+        "method:ConditionalConfigSyncAPI.ConfigSync.EnsureBridge"
+      ],
+      "seg": "tips"
+    },
+    "The installed Conditional Config Sync soft-dependency bridge is incomplete or incompatible.": {
+      "src": "The installed Conditional Config Sync soft-dependency bridge is incomplete or incompatible.",
+      "zh": "当前安装的 Conditional Config Sync 软依赖桥接不完整或不兼容。",
+      "homes": [
+        "method:ConditionalConfigSyncAPI.ConfigSync.EnsureBridge"
+      ],
+      "seg": "tips"
+    },
+    "The installed Conditional Config Sync soft-dependency bridge version is not supported.": {
+      "src": "The installed Conditional Config Sync soft-dependency bridge version is not supported.",
+      "zh": "当前安装的 Conditional Config Sync 软依赖桥接版本不受支持。",
+      "homes": [
+        "method:ConditionalConfigSyncAPI.ConfigSync.EnsureBridge"
+      ],
+      "seg": "tips"
+    },
+    "Determines distance/spacing between": {
+      "src": "Determines distance/spacing between",
+      "zh": "决定以下对象间的距离/间距"
+    },
+    "when planting.": {
+      "src": "when planting.",
+      "zh": "种植时"
+    },
+    "Replant as: <color=green>": {
+      "src": "Replant as: <color=green>",
+      "zh": "补种为：<color=green>"
+    },
+    "Grid Size": {
+      "src": "Grid Size",
+      "zh": "网格大小",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Copy": {
+      "src": "Copy",
+      "zh": "复制",
+      "seg": "tips"
+    },
+    "Resize Grid": {
+      "src": "Resize Grid",
+      "zh": "调整网格大小",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Resize Grid {0} + ",
+      "replacement": "调整网格大小 {0} + ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ZInput::GetBoundKeyString"
+      ],
+      "homes": [
+        "method:Advize_PlantEasily.KeyHintPatches.UpdateGamepadHints"
+      ]
+    },
+    {
+      "template": "modActive was {0} setting to {1}",
+      "replacement": "modActive 原为 {0}，正设置为 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.InputPatches.Prefix"
+      ]
+    },
+    {
+      "template": "PlantEasily.ModActive: {0}",
+      "replacement": "PlantEasily.ModActive: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.InputPatches.Prefix"
+      ]
+    },
+    {
+      "template": "snapActive was {0} setting to {1}",
+      "replacement": "snapActive 原为 {0}，正设置为 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.InputPatches.Prefix"
+      ]
+    },
+    {
+      "template": "PlantEasily.SnapActive: {0}",
+      "replacement": "PlantEasily.SnapActive: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.InputPatches.Prefix"
+      ]
+    },
+    {
+      "template": "replantOnHarvest was {0} setting to {1}",
+      "replacement": "replantOnHarvest 原为 {0}，正设置为 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.InputPatches.Prefix"
+      ]
+    },
+    {
+      "template": "PlantEasily.ReplantOnHarvest: {0}",
+      "replacement": "PlantEasily.ReplantOnHarvest: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.InputPatches.Prefix"
+      ]
+    },
+    {
+      "template": "({0}) plantable pickables detected:",
+      "replacement": "（{0}）检测到可种植的采集物：",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.ModInitPatches.Postfix"
+      ]
+    },
+    {
+      "template": "({0}) modded crops detected:",
+      "replacement": "（{0}）检测到 MOD 作物：",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.ModInitPatches.Postfix"
+      ]
+    },
+    {
+      "template": "Determines distance/spacing between {0} when planting.",
+      "replacement": "决定种植 {0} 时的间距。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig.BindPickableSpacingSettings"
+      ]
+    },
+    {
+      "template": "{0} GridSpacing",
+      "replacement": "{0} 种植间距",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.ModConfig.BindPickableSpacingSettings"
+      ]
+    },
+    {
+      "template": "{0}\nReplant as: <color=green>{1}</color>",
+      "replacement": "{0}\n补种为：<color=green>{1}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEasily.HoverTextPatches.Postfix"
+      ]
+    },
+    {
+      "pattern": "Replant as: ",
+      "replacement": "补种为："
+    }
+  ],
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:Advize_PlantEasily.KeyHintPatches.Start"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:Advize_PlantEasily.ModInitPatches"
+      ],
+      "zhsrc": "reuse"
+    },
+    "sighsorry_portalrules_quantity": {
+      "src": "x{0}",
+      "zh": "x{0}",
+      "homes": [
+        "method:Advize_PlantEasily.UIPatches.Postfix"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_hb_a_perf_title": {
+      "src": "Performance",
+      "zh": "性能"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "mp_panel_copy": {
+      "src": "Copy",
+      "zh": "复制"
+    }
+  }
+}

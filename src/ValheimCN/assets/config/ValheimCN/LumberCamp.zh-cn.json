@@ -1,0 +1,1052 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.noodle.lumbercamp",
+    "targetName": "LumberCamp",
+    "targetVersion": "1.0.1",
+    "displayName": "LumberCamp - 伐木营地",
+    "md5": "8eebf4c120e3109e8f23292941f8ccd4",
+    "size": 92160
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Work": "工作",
+      "Worker": "工人",
+      "Cost": "成本",
+      "Progression": "进度",
+      "Map": "地图",
+      "Debug": "调试"
+    },
+    "config": {
+      "General::AdminOnlyPlacement": {
+        "name": "仅管理员可放置",
+        "desc": {
+          "src": "Only server admins may build or remove a Lumber Camp. It is the only thing admin rights cover: a camp that exists is run by whoever walks up to it, so anyone can hire, pause, set the radius, pick the trees and move the chests about.",
+          "zh": "只有服务器管理员可以建造或拆除伐木营。管理员权限也仅限于此：营地一旦建成，谁走近都能操作——任何人都可以雇佣、暂停、设置半径、勾选树木以及搬动箱子。"
+        }
+      },
+      "General::MaxWorkersPerCamp": {
+        "name": "每营地最大工人数",
+        "desc": {
+          "src": "How many lumberjacks one camp can employ.",
+          "zh": "一个营地能雇佣多少名樵夫。"
+        }
+      },
+      "General::MaxWorkersTotal": {
+        "name": "工人总数上限",
+        "desc": {
+          "src": "Hard cap on lumberjacks across the whole world. Counts the ones currently loaded, which is all of them for a single player.",
+          "zh": "全世界樵夫数量的硬性上限。统计的是当前已加载的樵夫——单人游戏里即为全部。"
+        }
+      },
+      "Work::DefaultWorkRadius": {
+        "name": "默认工作半径",
+        "desc": {
+          "src": "Work radius in metres a new camp starts with. Each camp can change its own radius from the panel.",
+          "zh": "新建营地的初始工作半径（米）。每个营地都能在面板中更改自己的半径。"
+        }
+      },
+      "Work::MaxWorkRadius": {
+        "name": "最大工作半径",
+        "desc": {
+          "src": "The largest work radius a camp's panel will allow.",
+          "zh": "营地面板允许的最大工作半径。"
+        }
+      },
+      "Work::CleanupOvershootPercent": {
+        "name": "清理超出百分比",
+        "desc": {
+          "src": "How far past the work radius, as a percentage of it, a lumberjack will still finish a felled log or clear a stump. A tree on the edge falls outward, so its log lands outside; without this the mess is left there forever. Standing trees are never taken from outside the radius, whatever this is set to.",
+          "zh": "超出工作半径多少（按其百分比计），樵夫仍会去处理倒下的原木或清理树桩。边缘的树会向外倒下，原木因此落在半径之外；没有这项，那堆狼藉就会永远留在那儿。无论此项设为多少，半径外的立木都不会被砍伐。"
+        }
+      },
+      "Work::ChestAssignRange": {
+        "name": "箱子分配范围",
+        "desc": {
+          "src": "How far from the camp a chest may be for 'Add nearest chest' to pick it up.",
+          "zh": "「添加最近的箱子」能拾取的距离上限：箱子离营地多远仍可被选中。"
+        }
+      },
+      "Work::BagSlots": {
+        "name": "背包格数",
+        "desc": {
+          "src": "How many stacks a lumberjack carries before walking them to a chest. A stack of wood is 50. Cargo only: his axe, his suit and the seed stack he keeps back for replanting are none of them.",
+          "zh": "樵夫搬去箱子前能携带多少堆。一堆木材为 50。仅计货物：他的斧头、他身上穿的衣装，以及他留下用于补种的那堆种子，都不算在内。"
+        }
+      },
+      "Work::DefaultReplant": {
+        "name": "默认补种",
+        "desc": {
+          "src": "Whether a new camp replants saplings after clearing a stump. Unless FreeReplant is on, it needs the matching seed or cone in the lumberjack's bag. Each camp can toggle this.",
+          "zh": "新营地清除树桩后是否补种树苗。除非开启 FreeReplant，否则需要伐木工的袋子里有对应的种子或球果。每个营地可单独开关此选项。"
+        }
+      },
+      "Work::FreeReplant": {
+        "name": "免费补种",
+        "desc": {
+          "src": "Replant without spending anything: a cleared stump gets its sapling whether or not the lumberjack carries the seed, and seeds are stored with the rest of the wood instead of kept in the bag. Off makes each sapling cost its seed or cone, as it would a player.",
+          "zh": "免费补种：清除树桩后无论如何都会补上树苗，无需伐木工携带种子，且种子会与其他木材一起存放而非留在袋中。关闭后，每棵树苗都要消耗对应的种子或球果，与玩家手动补种相同。"
+        }
+      },
+      "Work::PickupOnlyTreeDrops": {
+        "name": "只拾取树木掉落物",
+        "desc": {
+          "src": "Lumberjacks pick up only what trees, logs and stumps drop: wood, resin, feathers, seeds and cones. Off makes them gather any loose item inside the work radius, including things you dropped.",
+          "zh": "伐木工只拾取树木、原木和树桩的掉落物：木材、树脂、羽毛、种子和球果。关闭后，他们会拾取工作半径内的任何散落物品，包括你丢下的东西。"
+        }
+      },
+      "Worker::ChopDamage": {
+        "name": "砍伐伤害",
+        "desc": {
+          "src": "Chop damage per swing of the lumberjack's axe. A beech has 80 health, an oak 200, a fir 60. The axe does nothing but chop.",
+          "zh": "樵夫斧头每次挥砍的砍伐伤害。山毛榉有 80 点生命，橡树 200，冷杉 60。这把斧头只砍树，不做他用。"
+        }
+      },
+      "Worker::ToolTier": {
+        "name": "工具等级",
+        "desc": {
+          "src": "Tool tier of the lumberjack's axe. 0 is a stone axe, 2 bronze, 3 iron and can fell oaks, 4 blackmetal and beyond.",
+          "zh": "樵夫斧头的工具等级。0 为石斧，2 为青铜，3 为铁质且能砍伐橡树，4 为黑金属及以上。"
+        }
+      },
+      "Worker::ThinkInterval": {
+        "name": "决策间隔",
+        "desc": {
+          "src": "Seconds between a lumberjack's decisions. Lower is snappier and costs a little more CPU per lumberjack.",
+          "zh": "樵夫每次决策之间的间隔秒数。数值越低响应越灵敏，但每名樵夫会多占一点 CPU。"
+        }
+      },
+      "Cost::BuildCost": {
+        "name": "建造成本",
+        "desc": {
+          "src": "What the camp costs to build: item prefab and amount, comma separated.",
+          "zh": "建造营地所需的花费：物品 prefab 与数量，以逗号分隔。"
+        },
+        "value": {
+          "src": "Wood:20,Stone:10,Resin:5",
+          "zh": ""
+        }
+      },
+      "Cost::CraftingStation": {
+        "name": "制作站",
+        "desc": {
+          "src": "Crafting station that must be nearby to build a camp, by prefab name. Empty means none.",
+          "zh": "建造营地时附近必须存在的制作站，按 prefab 名称填写。留空表示无要求。"
+        }
+      },
+      "Progression::BossGating": {
+        "name": "首领解锁门槛",
+        "desc": {
+          "src": "Gate each kind of tree behind a boss. Until the boss that opens the tree's biome is dead, that tree cannot be ticked in a camp's panel and lumberjacks leave it standing. Out of the box a camp is always one biome ahead of the boss you last killed, because that is as far as you can walk to fetch a cone anyway. Off lets a camp cut everything from the day it is built.",
+          "zh": "每种树都需击败对应的首领后才可砍伐。在开启该树所在生物群系的首领被击败之前，无法在营地面板中勾选该树，伐木工也会对其视而不见。默认情况下，营地总是比你最近击败的首领领先一个生物群系，因为反正你也只能走到那里去捡球果。关闭后，营地从建成之日起即可砍伐一切。"
+        }
+      },
+      "Progression::BeechBoss": {
+        "name": "山毛榉门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Beech. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「山毛榉」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        },
+        "value": {
+          "src": "--",
+          "zh": ""
+        }
+      },
+      "Progression::BirchBoss": {
+        "name": "桦树门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Birch. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「桦树」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        }
+      },
+      "Progression::FirBoss": {
+        "name": "冷杉门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Fir. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「冷杉」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        }
+      },
+      "Progression::PineBoss": {
+        "name": "松树门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Pine. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「松树」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        }
+      },
+      "Progression::OakBoss": {
+        "name": "橡树门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Oak. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「橡树」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        }
+      },
+      "Progression::AncientBoss": {
+        "name": "古树门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Ancient (swamp). '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「古树（沼泽）」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        }
+      },
+      "Progression::YggdrasilBoss": {
+        "name": "世界之树门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Yggdrasil shoot. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「世界之树根」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        }
+      },
+      "Progression::AshwoodBoss": {
+        "name": "灰烬之木门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Ashwood. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「灰烬之木」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        }
+      },
+      "Progression::OtherBoss": {
+        "name": "其他门槛首领",
+        "desc": {
+          "src": "Key of the boss that must be defeated before a camp will cut Other trees. '--' means no boss is required. The vanilla keys, the same ones Portal Progression uses, are defeated_eikthyr, defeated_gdking, defeated_bonemass, defeated_dragon, defeated_goblinking, defeated_queen, defeated_frozenking, defeated_fader; a key another mod sets works too. Only read while BossGating is on.",
+          "zh": "营地开始砍伐「其他树木」前必须击败的首领键。'--' 表示无需任何首领。原版键（与「传送门进度」相同）为 defeated_eikthyr、defeated_gdking、defeated_bonemass、defeated_dragon、defeated_goblinking、defeated_queen、defeated_frozenking、defeated_fader；其他 MOD 设置的键同样有效。仅在「首领门槛」开启时读取。"
+        },
+        "value": {
+          "src": "--",
+          "zh": ""
+        }
+      },
+      "Map::MapMarkers": {
+        "name": "地图标记",
+        "desc": {
+          "src": "Show every lumberjack on the minimap and the map as a blue arrow pointing the way he faces. Your own setting; a server does not change it.",
+          "zh": "在小地图与大地图上，以指向其朝向的蓝色箭头显示每名樵夫。这是你自己的设置，服务器不会更改它。"
+        }
+      },
+      "Debug::DebugLogging": {
+        "name": "调试日志",
+        "desc": {
+          "src": "Log every decision a lumberjack makes. Noisy; for bug reports.",
+          "zh": "记录樵夫的每一个决策。非常刷屏，供报错排查用。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "The Elder": {
+      "src": "The Elder",
+      "zh": "古树长老",
+      "seg": "names"
+    },
+    "The Queen": {
+      "src": "The Queen",
+      "zh": "蛊虫之后",
+      "seg": "names"
+    },
+    "Lumber Camp": {
+      "src": "Lumber Camp",
+      "zh": "伐木营地",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Hire a lumberjack": {
+      "src": "Hire a lumberjack",
+      "zh": "雇佣樵夫",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Send one home": {
+      "src": "Send one home",
+      "zh": "遣返一名樵夫",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Store wood now": {
+      "src": "Store wood now",
+      "zh": "立即存放木材",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Storage": {
+      "src": "Storage",
+      "zh": "储物",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Add nearest chest": {
+      "src": "Add nearest chest",
+      "zh": "添加最近的箱子",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Clear chests": {
+      "src": "Clear chests",
+      "zh": "清空箱子指派",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Work area": {
+      "src": "Work area",
+      "zh": "工作区域",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Replant a sapling after clearing a stump": {
+      "src": "Replant a sapling after clearing a stump",
+      "zh": "清理树桩后补种树苗",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Trees to cut": {
+      "src": "Trees to cut",
+      "zh": "可砍伐的树木",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "seg": "dialogs"
+    },
+    "Pause work": {
+      "src": "Pause work",
+      "zh": "暂停工作",
+      "homes": [
+        "api:Text.set_text",
+        "method:CampPanel.EnsureBuilt"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Resume work": {
+      "src": "Resume work",
+      "zh": "继续工作",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Bag full and every chest is full": {
+      "src": "Bag full and every chest is full",
+      "zh": "背包已满，且所有箱子也满",
+      "seg": "tips"
+    },
+    "Bag full and no chest assigned": {
+      "src": "Bag full and no chest assigned",
+      "zh": "背包已满，且未指派箱子",
+      "seg": "tips"
+    },
+    "Picking up": {
+      "src": "Picking up",
+      "zh": "拾取中",
+      "seg": "tips"
+    },
+    "Nothing left to cut": {
+      "src": "Nothing left to cut",
+      "zh": "没有可砍的树了",
+      "seg": "tips"
+    },
+    "Nothing left to cut; holding wood": {
+      "src": "Nothing left to cut; holding wood",
+      "zh": "没有可砍的树了；正抱着木材",
+      "seg": "tips"
+    },
+    "Carrying wood to a chest": {
+      "src": "Carrying wood to a chest",
+      "zh": "正把木材搬往箱子",
+      "seg": "tips"
+    },
+    "Felling": {
+      "src": "Felling",
+      "zh": "伐木",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "stump but carries no": {
+      "src": "stump but carries no",
+      "zh": "树桩但不携带",
+      "seg": "tips"
+    },
+    "Waiting for someone to close the chest": {
+      "src": "Waiting for someone to close the chest",
+      "zh": "等待有人关上箱子",
+      "seg": "tips"
+    },
+    "chest stayed open": {
+      "src": "chest stayed open",
+      "zh": "箱子一直开着",
+      "seg": "tips"
+    },
+    "no room in": {
+      "src": "no room in",
+      "zh": "没有空位：",
+      "seg": "tips"
+    },
+    "Waiting for its camp": {
+      "src": "Waiting for its camp",
+      "zh": "等待它的营地",
+      "seg": "tips"
+    },
+    "Metres above the piece origin to float the hover text.": {
+      "src": "Metres above the piece origin to float the hover text.",
+      "zh": "悬停文本浮起于建造件原点之上的米数。",
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "seg": "tips"
+    },
+    "Other": {
+      "src": "Other",
+      "zh": "其他",
+      "seg": "tips"
+    },
+    "Camp back at work": {
+      "src": "Camp back at work",
+      "zh": "营地恢复工作",
+      "seg": "tips"
+    },
+    "Camp paused": {
+      "src": "Camp paused",
+      "zh": "营地已暂停",
+      "seg": "tips"
+    },
+    "Lumberjacks will leave stumps bare": {
+      "src": "Lumberjacks will leave stumps bare",
+      "zh": "樵夫会留下光秃的树桩",
+      "seg": "tips"
+    },
+    "Lumberjacks will replant saplings": {
+      "src": "Lumberjacks will replant saplings",
+      "zh": "樵夫会补种树苗",
+      "seg": "tips"
+    },
+    "This camp employs one lumberjack": {
+      "src": "This camp employs one lumberjack",
+      "zh": "本营地雇佣了一名樵夫",
+      "seg": "tips"
+    },
+    "Every lumberjack in the world is already hired": {
+      "src": "Every lumberjack in the world is already hired",
+      "zh": "世上所有樵夫都已被雇佣",
+      "seg": "tips"
+    },
+    "No lumberjack to send home": {
+      "src": "No lumberjack to send home",
+      "zh": "没有可遣返的樵夫",
+      "seg": "tips"
+    },
+    "That chest cannot be assigned": {
+      "src": "That chest cannot be assigned",
+      "zh": "该箱子无法被指派",
+      "seg": "tips"
+    },
+    "That chest is too far from the camp": {
+      "src": "That chest is too far from the camp",
+      "zh": "该箱子离营地太远",
+      "seg": "tips"
+    },
+    "That chest is already assigned": {
+      "src": "That chest is already assigned",
+      "zh": "该箱子已被指派",
+      "seg": "tips"
+    },
+    "Chest assignments cleared; nothing was taken out of them": {
+      "src": "Chest assignments cleared; nothing was taken out of them",
+      "zh": "箱子指派已清空；未从中取出任何东西",
+      "seg": "tips"
+    },
+    "Lumberjacks will store what they carry": {
+      "src": "Lumberjacks will store what they carry",
+      "zh": "樵夫会存放随身携带之物",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "How many lumberjacks one camp can employ.": {
+      "src": "How many lumberjacks one camp can employ.",
+      "zh": "一个营地能雇佣多少名樵夫。",
+      "seg": "tips"
+    },
+    "Hard cap on lumberjacks across the whole world. Counts the ones currently loaded, which is all of them for a single player.": {
+      "src": "Hard cap on lumberjacks across the whole world. Counts the ones currently loaded, which is all of them for a single player.",
+      "zh": "全世界樵夫数量的硬性上限。统计的是当前已加载的樵夫——单人游戏里即为全部。",
+      "seg": "tips"
+    },
+    "Work": {
+      "src": "Work",
+      "zh": "工作",
+      "seg": "tips"
+    },
+    "Work radius in metres a new camp starts with. Each camp can change its own radius from the panel.": {
+      "src": "Work radius in metres a new camp starts with. Each camp can change its own radius from the panel.",
+      "zh": "新建营地的初始工作半径（米）。每个营地都能在面板中更改自己的半径。",
+      "seg": "tips"
+    },
+    "The largest work radius a camp's panel will allow.": {
+      "src": "The largest work radius a camp's panel will allow.",
+      "zh": "营地面板允许的最大工作半径。",
+      "seg": "tips"
+    },
+    "How far past the work radius, as a percentage of it, a lumberjack will still finish a felled log or clear a stump. A tree on the edge falls outward, so its log lands outside; without this the mess is left there forever. Standing trees are never taken from outside the radius, whatever this is set to.": {
+      "src": "How far past the work radius, as a percentage of it, a lumberjack will still finish a felled log or clear a stump. A tree on the edge falls outward, so its log lands outside; without this the mess is left there forever. Standing trees are never taken from outside the radius, whatever this is set to.",
+      "zh": "超出工作半径多少（按其百分比计），樵夫仍会去处理倒下的原木或清理树桩。边缘的树会向外倒下，原木因此落在半径之外；没有这项，那堆狼藉就会永远留在那儿。无论此项设为多少，半径外的立木都不会被砍伐。",
+      "seg": "tips"
+    },
+    "How far from the camp a chest may be for 'Add nearest chest' to pick it up.": {
+      "src": "How far from the camp a chest may be for 'Add nearest chest' to pick it up.",
+      "zh": "「添加最近的箱子」能拾取的距离上限：箱子离营地多远仍可被选中。",
+      "seg": "tips"
+    },
+    "How many stacks a lumberjack carries before walking them to a chest. A stack of wood is 50. Cargo only: his axe, his suit and the seed stack he keeps back for replanting are none of them.": {
+      "src": "How many stacks a lumberjack carries before walking them to a chest. A stack of wood is 50. Cargo only: his axe, his suit and the seed stack he keeps back for replanting are none of them.",
+      "zh": "樵夫搬去箱子前能携带多少堆。一堆木材为 50。仅计货物：他的斧头、他身上穿的衣装，以及他留下用于补种的那堆种子，都不算在内。",
+      "seg": "tips"
+    },
+    "Worker": {
+      "src": "Worker",
+      "zh": "工人",
+      "seg": "tips"
+    },
+    "Chop damage per swing of the lumberjack's axe. A beech has 80 health, an oak 200, a fir 60. The axe does nothing but chop.": {
+      "src": "Chop damage per swing of the lumberjack's axe. A beech has 80 health, an oak 200, a fir 60. The axe does nothing but chop.",
+      "zh": "樵夫斧头每次挥砍的砍伐伤害。山毛榉有 80 点生命，橡树 200，冷杉 60。这把斧头只砍树，不做他用。",
+      "seg": "tips"
+    },
+    "Tool tier of the lumberjack's axe. 0 is a stone axe, 2 bronze, 3 iron and can fell oaks, 4 blackmetal and beyond.": {
+      "src": "Tool tier of the lumberjack's axe. 0 is a stone axe, 2 bronze, 3 iron and can fell oaks, 4 blackmetal and beyond.",
+      "zh": "樵夫斧头的工具等级。0 为石斧，2 为青铜，3 为铁质且能砍伐橡树，4 为黑金属及以上。",
+      "seg": "tips"
+    },
+    "Seconds between a lumberjack's decisions. Lower is snappier and costs a little more CPU per lumberjack.": {
+      "src": "Seconds between a lumberjack's decisions. Lower is snappier and costs a little more CPU per lumberjack.",
+      "zh": "樵夫每次决策之间的间隔秒数。数值越低响应越灵敏，但每名樵夫会多占一点 CPU。",
+      "seg": "tips"
+    },
+    "Cost": {
+      "src": "Cost",
+      "zh": "消耗",
+      "seg": "tips"
+    },
+    "Progression": {
+      "src": "Progression",
+      "zh": "进度推进",
+      "seg": "tips"
+    },
+    "Boss": {
+      "src": "Boss",
+      "zh": "首领",
+      "seg": "tips"
+    },
+    "Map": {
+      "src": "Map",
+      "zh": "地图",
+      "seg": "tips"
+    },
+    "Show every lumberjack on the minimap and the map as a blue arrow pointing the way he faces. Your own setting; a server does not change it.": {
+      "src": "Show every lumberjack on the minimap and the map as a blue arrow pointing the way he faces. Your own setting; a server does not change it.",
+      "zh": "在小地图与大地图上，以指向其朝向的蓝色箭头显示每名樵夫。这是你自己的设置，服务器不会更改它。",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Log every decision a lumberjack makes. Noisy; for bug reports.": {
+      "src": "Log every decision a lumberjack makes. Noisy; for bug reports.",
+      "zh": "记录樵夫的每一个决策。非常刷屏，供报错排查用。",
+      "seg": "tips"
+    },
+    "Eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "seg": "tips"
+    },
+    "Moder": {
+      "src": "Moder",
+      "zh": "冰霜龙母",
+      "seg": "tips"
+    },
+    "Yagluth": {
+      "src": "Yagluth",
+      "zh": "亚格鲁斯",
+      "seg": "tips"
+    },
+    "the Deep North boss": {
+      "src": "the Deep North boss",
+      "zh": "北方深境的首领",
+      "seg": "tips"
+    },
+    "Fader": {
+      "src": "Fader",
+      "zh": "青焰龙王",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Hires a Dvergr lumberjack who fells the trees around the camp, splits the logs, clears the stumps and stores the wood in the chests you assign.": {
+      "src": "Hires a Dvergr lumberjack who fells the trees around the camp, splits the logs, clears the stumps and stores the wood in the chests you assign.",
+      "zh": "雇佣一名矮人樵夫，砍倒营地周围的树木，劈开原木，清理树桩，并把木材存进你指派的箱子。",
+      "seg": "tips"
+    },
+    "Lumberjack": {
+      "src": "Lumberjack",
+      "zh": "伐木工",
+      "seg": "tips"
+    },
+    "Lumberjack's tool": {
+      "src": "Lumberjack's tool",
+      "zh": "樵夫的工具",
+      "seg": "tips"
+    },
+    "Issued by a lumber camp. Good for trees and nothing else.": {
+      "src": "Issued by a lumber camp. Good for trees and nothing else.",
+      "zh": "由伐木营地配发。除了砍树，别无所长。",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Only admins can build a lumber camp": {
+      "src": "Only admins can build a lumber camp",
+      "zh": "只有管理员能建造伐木营地",
+      "seg": "tips"
+    },
+    "Only admins can remove a lumber camp": {
+      "src": "Only admins can remove a lumber camp",
+      "zh": "只有管理员能移除伐木营地",
+      "seg": "tips"
+    },
+    "Ancient": {
+      "src": "Ancient",
+      "zh": "远古",
+      "seg": "tips"
+    },
+    "Ancient (swamp)": {
+      "src": "Ancient (swamp)",
+      "zh": "古树（沼泽）",
+      "seg": "tips"
+    },
+    "Yggdrasil shoot": {
+      "src": "Yggdrasil shoot",
+      "zh": "世界之树根",
+      "seg": "tips"
+    },
+    "Other trees": {
+      "src": "Other trees",
+      "zh": "其他树木",
+      "seg": "tips"
+    },
+    "Oak": {
+      "src": "Oak",
+      "zh": "橡树",
+      "seg": "tips"
+    },
+    "Ashwood": {
+      "src": "Ashwood",
+      "zh": "灰烬之木",
+      "seg": "tips"
+    },
+    "small tree": {
+      "src": "small tree",
+      "zh": "小树",
+      "seg": "tips"
+    },
+    "No seed to replant a": {
+      "src": "No seed to replant a",
+      "zh": "没有种子来补种"
+    },
+    "Planted a": {
+      "src": "Planted a",
+      "zh": "已种下"
+    },
+    "Only server admins may build or remove a Lumber Camp. It is the only thing admin rights cover: a camp that exists is run by whoever walks up to it, so anyone can hire, pause, set the radius, pick the trees and move the chests about.": {
+      "src": "Only server admins may build or remove a Lumber Camp. It is the only thing admin rights cover: a camp that exists is run by whoever walks up to it, so anyone can hire, pause, set the radius, pick the trees and move the chests about.",
+      "zh": "只有服务器管理员可以建造或拆除伐木营。管理员权限也仅限于此：营地一旦建成，谁走近都能操作——任何人都可以雇佣、暂停、设置半径、勾选树木以及搬动箱子。",
+      "from": "legacy"
+    },
+    "Whether a new camp replants saplings after clearing a stump. Unless FreeReplant is on, it needs the matching seed or cone in the lumberjack's bag. Each camp can toggle this.": {
+      "src": "Whether a new camp replants saplings after clearing a stump. Unless FreeReplant is on, it needs the matching seed or cone in the lumberjack's bag. Each camp can toggle this.",
+      "zh": "新营地清除树桩后是否补种树苗。除非开启 FreeReplant，否则需要伐木工的袋子里有对应的种子或球果。每个营地可单独开关此选项。",
+      "from": "legacy"
+    },
+    "Replant without spending anything: a cleared stump gets its sapling whether or not the lumberjack carries the seed, and seeds are stored with the rest of the wood instead of kept in the bag. Off makes each sapling cost its seed or cone, as it would a player.": {
+      "src": "Replant without spending anything: a cleared stump gets its sapling whether or not the lumberjack carries the seed, and seeds are stored with the rest of the wood instead of kept in the bag. Off makes each sapling cost its seed or cone, as it would a player.",
+      "zh": "免费补种：清除树桩后无论如何都会补上树苗，无需伐木工携带种子，且种子会与其他木材一起存放而非留在袋中。关闭后，每棵树苗都要消耗对应的种子或球果，与玩家手动补种相同。",
+      "from": "legacy"
+    },
+    "Lumberjacks pick up only what trees, logs and stumps drop: wood, resin, feathers, seeds and cones. Off makes them gather any loose item inside the work radius, including things you dropped.": {
+      "src": "Lumberjacks pick up only what trees, logs and stumps drop: wood, resin, feathers, seeds and cones. Off makes them gather any loose item inside the work radius, including things you dropped.",
+      "zh": "伐木工只拾取树木、原木和树桩的掉落物：木材、树脂、羽毛、种子和球果。关闭后，他们会拾取工作半径内的任何散落物品，包括你丢下的东西。",
+      "from": "legacy"
+    },
+    "What the camp costs to build: item prefab and amount, comma separated.": {
+      "src": "What the camp costs to build: item prefab and amount, comma separated.",
+      "zh": "建造营地所需的花费：物品 prefab 与数量，以逗号分隔。",
+      "from": "legacy"
+    },
+    "Crafting station that must be nearby to build a camp, by prefab name. Empty means none.": {
+      "src": "Crafting station that must be nearby to build a camp, by prefab name. Empty means none.",
+      "zh": "建造营地时附近必须存在的制作站，按 prefab 名称填写。留空表示无要求。",
+      "from": "legacy"
+    },
+    "Gate each kind of tree behind a boss. Until the boss that opens the tree's biome is dead, that tree cannot be ticked in a camp's panel and lumberjacks leave it standing. Out of the box a camp is always one biome ahead of the boss you last killed, because that is as far as you can walk to fetch a cone anyway. Off lets a camp cut everything from the day it is built.": {
+      "src": "Gate each kind of tree behind a boss. Until the boss that opens the tree's biome is dead, that tree cannot be ticked in a camp's panel and lumberjacks leave it standing. Out of the box a camp is always one biome ahead of the boss you last killed, because that is as far as you can walk to fetch a cone anyway. Off lets a camp cut everything from the day it is built.",
+      "zh": "每种树都需击败对应的首领后才可砍伐。在开启该树所在生物群系的首领被击败之前，无法在营地面板中勾选该树，伐木工也会对其视而不见。默认情况下，营地总是比你最近击败的首领领先一个生物群系，因为反正你也只能走到那里去捡球果。关闭后，营地从建成之日起即可砍伐一切。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Radius: {0:0} m",
+      "replacement": "半径：{0:0} 米",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:LumberCampMod.CampPanel.Refresh"
+      ]
+    },
+    {
+      "template": "  , {0} waits on {1}.",
+      "replacement": "  ，{0} 正等待 {1}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:List`1::ToArray",
+        "call:Enumerator::get_Current"
+      ],
+      "homes": [
+        "method:LumberCampMod.CampPanel.GateNote"
+      ]
+    },
+    {
+      "template": "Paused.  Radius {0:0} m.  Replanting on.\nLumberjacks: {1} of {2}\n  • Idle (carrying {3} stack)\nChests: {4} assigned, {5} empty slots",
+      "replacement": "已暂停。  半径 {0:0} 米。  补种已开启。\n伐木工：{2} 名中的 {1} 名\n  • 空闲（携带 {3} 组）\n宝箱：已分配 {4}，空槽位 {5}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LumberCampMod.LumberCamp.StatusSummary"
+      ]
+    },
+    {
+      "template": "Paused.  Radius {0:0} m.  Replanting on.",
+      "replacement": "已暂停。  半径 {0:0} 米。  补种已开启。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:LumberCampMod.LumberCamp.StatusSummary"
+      ]
+    },
+    {
+      "template": "  • Idle (carrying {0} stack)",
+      "replacement": "  • 空闲（携带 {0} 组）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:LumberCampMod.LumberCamp.StatusSummary"
+      ]
+    },
+    {
+      "template": "Chests: {0} assigned, {1} empty slots",
+      "replacement": "宝箱：已分配 {0}，空槽位 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LumberCampMod.LumberCamp.StatusSummary"
+      ]
+    },
+    {
+      "template": "(animation '{0}', range {1:0.00}m,",
+      "replacement": "（动画 '{0}'，范围 {1:0.00}米，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberAxe.Build"
+      ]
+    },
+    {
+      "template": "ray width {0:0.00}m, height {1:0.00}m,",
+      "replacement": "射线宽度 {0:0.00}米，高度 {1:0.00}米，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberAxe.Build"
+      ]
+    },
+    {
+      "template": "Cleared {0} stray piece(s) of Dvergr gear near a lumber camp",
+      "replacement": "已清除伐木营地附近 {0} 个散落的矮人装备部件",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.SweepStrayGear"
+      ]
+    },
+    {
+      "template": "(first at {0}).",
+      "replacement": "（首个在 {0}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.SweepStrayGear"
+      ]
+    },
+    {
+      "template": "No unassigned chest within {0:0} m of the camp",
+      "replacement": "营地 {0:0} 米范围内没有未分配的箱子",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.RequestAddChest"
+      ]
+    },
+    {
+      "template": "Work radius set to {0:0} m",
+      "replacement": "工作半径已设为 {0:0} 米",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.RPC_SetRadius"
+      ]
+    },
+    {
+      "template": "This camp employs at most {0} lumberjacks",
+      "replacement": "这个营地最多雇 {0} 名伐木工",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.RPC_AddWorker"
+      ]
+    },
+    {
+      "template": "Lumberjack hired ({0} at this camp)",
+      "replacement": "已雇伐木工（本营地 {0} 名）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.RPC_AddWorker"
+      ]
+    },
+    {
+      "template": "Lumberjack sent home ({0} left). It dropped what it carried.",
+      "replacement": "伐木工已被遣回（剩 {0} 名）。它丢下了携带的物品。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.RPC_RemoveWorker"
+      ]
+    },
+    {
+      "template": "Chest assigned ({0} in use)",
+      "replacement": "已分配箱子（使用中 {0} 个）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.RPC_AddChest"
+      ]
+    },
+    {
+      "template": "· Lumberjacks: {0} · Chests: {1} · Radius: {2:0} m",
+      "replacement": "· 伐木工：{0} · 箱子：{1} · 半径：{2:0} 米",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCamp.GetHoverText"
+      ]
+    },
+    {
+      "template": "(carrying {0} stack{1})",
+      "replacement": "（携带 {0} 组{1}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCampMod.LumberCamp.StatusSummary"
+      ]
+    },
+    {
+      "template": "Picking up {0}",
+      "replacement": "正在拾取 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:LumberCampMod.LumberAI.Think"
+      ]
+    },
+    {
+      "template": "{0} a {1}",
+      "replacement": "{0} 和 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberAI.Think"
+      ]
+    },
+    {
+      "template": "No seed to replant a {0}",
+      "replacement": "没有种子可补种 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberAI.TickReplant"
+      ]
+    },
+    {
+      "template": "Planted a {0} sapling",
+      "replacement": "种下了一棵 {0} 树苗",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.LumberAI.TickReplant"
+      ]
+    },
+    {
+      "template": "{0} log",
+      "replacement": "{0} 原木",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LumberCampMod.Choppable.Describe"
+      ]
+    }
+  ],
+  "tokens": {
+    "piece_lumbercamp": {
+      "src": "Lumber Camp",
+      "zh": "伐木营地"
+    },
+    "mp_goals_stat_BuildClusterStorage": {
+      "src": "Storage",
+      "zh": "物品栏"
+    },
+    "smx_feeder_idle": {
+      "src": "Idle",
+      "zh": "待机"
+    },
+    "label_cost": {
+      "src": "Cost",
+      "zh": "成本"
+    },
+    "piece_lumbercamp_desc": {
+      "src": "Hires a Dvergr lumberjack who fells the trees around the camp, splits the logs, clears the stumps and stores the wood in the chests you assign.",
+      "zh": "雇佣一名矮人樵夫，砍倒营地周围的树木，劈开原木，清理树桩，并把木材存进你指派的箱子。"
+    },
+    "lc_worker": {
+      "src": "Lumberjack",
+      "zh": "伐木工"
+    },
+    "lc_axe": {
+      "src": "Lumberjack's tool",
+      "zh": "樵夫的工具"
+    },
+    "lc_axe_desc": {
+      "src": "Issued by a lumber camp. Good for trees and nothing else.",
+      "zh": "由伐木营地配发。除了砍树，别无所长。"
+    },
+    "mp_norse_vs_birk": {
+      "src": "Birch",
+      "zh": "桦树"
+    },
+    "mod_epicloot_shardcategory_boss": {
+      "src": "Boss",
+      "zh": "首领"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "vnpc_ocat_other": {
+      "src": "Other",
+      "zh": "其他"
+    },
+    "vnpc_opt_job": {
+      "src": "Work",
+      "zh": "工作"
+    },
+    "vnpc_role_worker": {
+      "src": "Worker",
+      "zh": "工人"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    }
+  },
+  "tables": {
+    "LumberCampMod.LumberCampPlugin": {
+      "piece_lumbercamp": "Lumber Camp",
+      "piece_lumbercamp_desc": "Hires a Dvergr lumberjack who fells the trees around the camp, splits the logs, clears the stumps and stores the wood in the chests you assign.",
+      "lc_worker": "Lumberjack",
+      "lc_axe": "Lumberjack's tool",
+      "lc_axe_desc": "Issued by a lumber camp. Good for trees and nothing else."
+    }
+  }
+}

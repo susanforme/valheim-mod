@@ -1,0 +1,1150 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "blacks7ar.LazyVikings",
+    "targetName": "LazyVikings",
+    "targetVersion": "1.2.5",
+    "displayName": "LazyVikings - 懒人维京",
+    "md5": "2b8217160e24e2ade56a3548c7dbc65f",
+    "size": 86016
+  },
+  "objects": {
+    "config_section": {
+      "01- ServerSync": "01- 服务器同步",
+      "02- General": "02- 通用",
+      "03- Beehive": "03- 蜂巢",
+      "04- Blast Furnace": "04- 高炉",
+      "05- Cooking Station": "05- 烹饪台",
+      "06- Eitr Refinery": "06- 埃达之能精炼厂",
+      "07- Fermenter": "07- 发酵桶",
+      "08- Hot Tub": "08- 热水浴缸",
+      "09- Iron Cooking Station": "09- 铁制烹饪台",
+      "10- Kiln": "10- 窑",
+      "11- SapCollector": "11- 树液采集器",
+      "12- Smelter": "12- 熔炉",
+      "13- Spinning Wheel": "13- 纺车",
+      "14- Stone Oven": "14- 石炉",
+      "15- Windmill": "15- 风车",
+      "16- Fireplace": "16- 火炉"
+    },
+    "config": {
+      "01- ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If On, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "若开启，配置将被锁定，仅服务器管理员可更改。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "02- General::Leave One": {
+        "name": "保留一个",
+        "desc": {
+          "src": "If On, always leaves one item of each material on the container. [Synced with Server]",
+          "zh": "开启后，容器里每种材料都始终至少保留一个。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "02- General::Must Have": {
+        "name": "必须已有",
+        "desc": {
+          "src": "If On, only deposits items to containers if the item already exist on that container. [Synced with Server]",
+          "zh": "开启后，只有当容器里已经有该物品时，才会往里存入。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "03- Beehive::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables beehive automation. [Synced with Server]",
+          "zh": "开启/关闭蜂巢自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "03- Beehive::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Beehives container detection range. [Synced with Server]",
+          "zh": "蜂巢的容器检测范围。[与服务器同步]"
+        }
+      },
+      "04- Blast Furnace::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables blast furnace automation. [Synced with Server]",
+          "zh": "开启/关闭高炉自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "04- Blast Furnace::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "04- Blast Furnace::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Blast furnace container detection range. [Synced with Server]",
+          "zh": "高炉的容器检测范围。[与服务器同步]"
+        }
+      },
+      "04- Blast Furnace::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for blast furnaces. [Synced with Server]",
+          "zh": "开启后，高炉将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "04- Blast Furnace::Allow All Ores": {
+        "name": "允许所有矿石",
+        "desc": {
+          "src": "If On, all ores will be process by the blast furnace. [Synced with Server]",
+          "zh": "开启后，所有矿石都会由高炉加工。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "05- Cooking Station::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables cooking station automation. [Synced with Server]",
+          "zh": "开启/关闭烹饪台自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "05- Cooking Station::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "05- Cooking Station::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Cooking station container detection radius. [Synced with Server]",
+          "zh": "烹饪台的容器检测半径。[与服务器同步]"
+        }
+      },
+      "05- Cooking Station::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, Ignores private area check for cooking stations. [Synced with Server]",
+          "zh": "开启后，烹饪台将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "06- Eitr Refinery::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables eitr refinery automation. [Synced with Server]",
+          "zh": "开启/关闭埃达之能精炼厂自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "06- Eitr Refinery::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "06- Eitr Refinery::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Eitr refinery container detection range. [Synced with Server]",
+          "zh": "埃达之能精炼厂的容器检测范围。[与服务器同步]"
+        }
+      },
+      "06- Eitr Refinery::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for eitr refinerys. [Synced with Server]",
+          "zh": "开启后，埃达之能精炼厂将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "07- Fermenter::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables fermenter automation. [Synced with Server]",
+          "zh": "开启/关闭发酵桶自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "07- Fermenter::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "07- Fermenter::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Fermenter container detection range. [Synced with Server]",
+          "zh": "发酵桶的容器检测范围。[与服务器同步]"
+        }
+      },
+      "07- Fermenter::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for fermenters. [Synced with Server]",
+          "zh": "开启后，发酵桶将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "08- Hot Tub::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disable hot tub automation. [Synced with Server]",
+          "zh": "开启/关闭热水浴缸自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "08- Hot Tub::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Hot tub container detection range. [Synced with Server]",
+          "zh": "热水浴缸的容器检测范围。[与服务器同步]"
+        }
+      },
+      "08- Hot Tub::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for hot tubs. [Synced with Server]",
+          "zh": "开启后，热水浴缸将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "09- Iron Cooking Station::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables iron cooking station. [Synced with Server]",
+          "zh": "开启/关闭铁制烹饪台。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "09- Iron Cooking Station::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "09- Iron Cooking Station::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Iron cooking station container detection range. [Synced with Server]",
+          "zh": "铁制烹饪台的容器检测范围。[与服务器同步]"
+        }
+      },
+      "09- Iron Cooking Station::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for iron cooking stations. [Synced with Server]",
+          "zh": "开启后，铁制烹饪台将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "10- Kiln::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables kiln automation. [Synced with Server]",
+          "zh": "开启/关闭窑自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "10- Kiln::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "10- Kiln::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Kiln container detection range. [Synced with Server]",
+          "zh": "窑的容器检测范围。[与服务器同步]"
+        }
+      },
+      "10- Kiln::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for kilns. [Synced with Server]",
+          "zh": "开启后，窑将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "10- Kiln::Process All Woods": {
+        "name": "加工所有木材",
+        "desc": {
+          "src": "If On, finewood and corewood will also be process into coal. [Synced with Server]",
+          "zh": "开启后，细木和芯木也会被烧成木炭。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "10- Kiln::Product Threshold": {
+        "name": "产物阈值",
+        "desc": {
+          "src": "Kiln's product threshold before it stops auto fueling.\nNOTE: Set to 0 to disable. [Synced with Server]",
+          "zh": "炭窑产物达到此数量后停止自动添柴。\n注意：设为 0 可关闭该功能。[与服务器同步]"
+        }
+      },
+      "11- SapCollector::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables sap collector automation. [Synced with Server]",
+          "zh": "开启/关闭树液采集器自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "11- SapCollector::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "SapCollector container detection range. [Synced with Server]",
+          "zh": "树液采集器的容器检测范围。[与服务器同步]"
+        }
+      },
+      "12- Smelter::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables smelter automation. [Synced with Server]",
+          "zh": "开启/关闭熔炉自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "12- Smelter::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "12- Smelter::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Smelter container detection range. [Synced with Server]",
+          "zh": "熔炉的容器检测范围。[与服务器同步]"
+        }
+      },
+      "12- Smelter::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for smelters. [Synced with Server]",
+          "zh": "开启后，熔炉将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "13- Spinning Wheel::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables spinning wheel automation. [Synced with Server]",
+          "zh": "开启/关闭纺车自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "13- Spinning Wheel::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "13- Spinning Wheel::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Spinning wheel container detection range. [Synced with Server]",
+          "zh": "纺车的容器检测范围。[与服务器同步]"
+        }
+      },
+      "13- Spinning Wheel::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for spinning wheels. [Synced with Server]",
+          "zh": "开启后，纺车将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "14- Stone Oven::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables stone oven automation. [Synced with Server]",
+          "zh": "开启/关闭石炉自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "14- Stone Oven::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "14- Stone Oven::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Stone oven container detection range. [Synced with Server]",
+          "zh": "石炉的容器检测范围。[与服务器同步]"
+        }
+      },
+      "14- Stone Oven::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for stone ovens. [Synced with Server]",
+          "zh": "开启后，石炉将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "15- Windmill::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables windmill automation. [Synced with Server]",
+          "zh": "开启/关闭风车自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "15- Windmill::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。[与服务器同步]"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "15- Windmill::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Windmill container detection range. [Synced with Server]",
+          "zh": "风车的容器检测范围。[与服务器同步]"
+        }
+      },
+      "15- Windmill::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for windmills. [Synced with Server]",
+          "zh": "开启后，风车将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "16- Fireplace::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disable fire pits, torches and other lights automation. [Synced with Server]",
+          "zh": "开启/关闭火坑、火把和其他照明的自动化。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "16- Fireplace::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Fireplace container detection range. [Synced with Server]",
+          "zh": "火炉的容器检测范围。[与服务器同步]"
+        }
+      },
+      "16- Fireplace::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for fire pits, torches and other lights. [Synced with Server]",
+          "zh": "开启后，火坑、火把和其他照明将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Leave One": {
+      "src": "Leave One",
+      "zh": "保留一个",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Must Have": {
+      "src": "Must Have",
+      "zh": "必须已有",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Process All Woods": {
+      "src": "Process All Woods",
+      "zh": "加工所有木材",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Enable/Disables steel kiln automation.": {
+      "src": "Enable/Disables steel kiln automation.",
+      "zh": "开启/关闭钢制窑自动化。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Steel Kiln container detection range.": {
+      "src": "Steel Kiln container detection range.",
+      "zh": "钢制窑的容器检测范围。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "If On, ignores private area check for steel kiln.": {
+      "src": "If On, ignores private area check for steel kiln.",
+      "zh": "开启后，钢制窑将忽略私人区域检测。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Enable/Disables steel slack tub automation.": {
+      "src": "Enable/Disables steel slack tub automation.",
+      "zh": "开启/关闭钢制淬火槽自动化。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Steel slack tub container detection range.": {
+      "src": "Steel slack tub container detection range.",
+      "zh": "钢制淬火槽的容器检测范围。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "If On, ignores private area check for steel slack tub.": {
+      "src": "If On, ignores private area check for steel slack tub.",
+      "zh": "开启后，钢制淬火槽将忽略私人区域检测。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "01- ServerSync": {
+      "src": "01- ServerSync",
+      "zh": "01- 服务器同步",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "02- General": {
+      "src": "02- General",
+      "zh": "02- 通用",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "03- Beehive": {
+      "src": "03- Beehive",
+      "zh": "03- 蜂巢",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enable": {
+      "src": "Enable",
+      "zh": "启用",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Radius": {
+      "src": "Radius",
+      "zh": "半径",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "04- Blast Furnace": {
+      "src": "04- Blast Furnace",
+      "zh": "04- 高炉",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore Private Area Check": {
+      "src": "Ignore Private Area Check",
+      "zh": "忽略私人区域检测",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Allow All Ores": {
+      "src": "Allow All Ores",
+      "zh": "允许所有矿石",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "05- Cooking Station": {
+      "src": "05- Cooking Station",
+      "zh": "05- 烹饪台",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "06- Eitr Refinery": {
+      "src": "06- Eitr Refinery",
+      "zh": "06- 埃达之能精炼厂",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "07- Fermenter": {
+      "src": "07- Fermenter",
+      "zh": "07- 发酵桶",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "08- Hot Tub": {
+      "src": "08- Hot Tub",
+      "zh": "08- 热水浴缸",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "09- Iron Cooking Station": {
+      "src": "09- Iron Cooking Station",
+      "zh": "09- 铁制烹饪台",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "10- Kiln": {
+      "src": "10- Kiln",
+      "zh": "10- 窑",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Product Threshold": {
+      "src": "Product Threshold",
+      "zh": "产物阈值",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "11- SapCollector": {
+      "src": "11- SapCollector",
+      "zh": "11- 树液采集器",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "12- Smelter": {
+      "src": "12- Smelter",
+      "zh": "12- 熔炉",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "13- Spinning Wheel": {
+      "src": "13- Spinning Wheel",
+      "zh": "13- 纺车",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "14- Stone Oven": {
+      "src": "14- Stone Oven",
+      "zh": "14- 石炉",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "15- Windmill": {
+      "src": "15- Windmill",
+      "zh": "15- 风车",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "16- Fireplace": {
+      "src": "16- Fireplace",
+      "zh": "16- 火炉",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "17- Steel Kiln": {
+      "src": "17- Steel Kiln",
+      "zh": "17- 钢制窑",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "18- Steel Slack Tub": {
+      "src": "18- Steel Slack Tub",
+      "zh": "18- 钢制淬火槽",
+      "homes": [
+        "method:LazyVikings.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Spawn_Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix"
+      ],
+      "seg": "tips"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "If On, the configuration is locked and can be changed by server admins only.": {
+      "src": "If On, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置将锁定，仅服务器管理员可更改。",
+      "from": "legacy"
+    },
+    "If On, always leaves one item of each material on the container.": {
+      "src": "If On, always leaves one item of each material on the container.",
+      "zh": "开启后，容器内每种材料始终保留 1 个。",
+      "from": "legacy"
+    },
+    "If On, only deposits items to containers if the item already exist on that container.": {
+      "src": "If On, only deposits items to containers if the item already exist on that container.",
+      "zh": "开启后，只往已存放同类物品的容器中存入物品。",
+      "from": "legacy"
+    },
+    "Enable/Disables beehive automation.": {
+      "src": "Enable/Disables beehive automation.",
+      "zh": "启用/禁用蜂房自动化。",
+      "from": "legacy"
+    },
+    "Beehives container detection range.": {
+      "src": "Beehives container detection range.",
+      "zh": "蜂房的容器检测范围。",
+      "from": "legacy"
+    },
+    "Enable/Disables blast furnace automation.": {
+      "src": "Enable/Disables blast furnace automation.",
+      "zh": "启用/禁用高炉自动化。",
+      "from": "legacy"
+    },
+    "Choose what to automate.": {
+      "src": "Choose what to automate.",
+      "zh": "选择要自动化的内容。",
+      "from": "legacy"
+    },
+    "Blast furnace container detection range.": {
+      "src": "Blast furnace container detection range.",
+      "zh": "高炉的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for blast furnaces.": {
+      "src": "If On, ignores private area check for blast furnaces.",
+      "zh": "开启后，高炉将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "If On, all ores will be process by the blast furnace.": {
+      "src": "If On, all ores will be process by the blast furnace.",
+      "zh": "开启后，高炉将处理所有矿石。",
+      "from": "legacy"
+    },
+    "Enable/Disables cooking station automation.": {
+      "src": "Enable/Disables cooking station automation.",
+      "zh": "启用/禁用烹饪台自动化。",
+      "from": "legacy"
+    },
+    "Cooking station container detection radius.": {
+      "src": "Cooking station container detection radius.",
+      "zh": "烹饪台的容器检测半径。",
+      "from": "legacy"
+    },
+    "If On, Ignores private area check for cooking stations.": {
+      "src": "If On, Ignores private area check for cooking stations.",
+      "zh": "开启后，烹饪台将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disables eitr refinery automation.": {
+      "src": "Enable/Disables eitr refinery automation.",
+      "zh": "启用/禁用埃达之能提炼器自动化。",
+      "from": "legacy"
+    },
+    "Eitr refinery container detection range.": {
+      "src": "Eitr refinery container detection range.",
+      "zh": "埃达之能提炼器的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for eitr refinerys.": {
+      "src": "If On, ignores private area check for eitr refinerys.",
+      "zh": "开启后，埃达之能提炼器将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disables fermenter automation.": {
+      "src": "Enable/Disables fermenter automation.",
+      "zh": "启用/禁用发酵桶自动化。",
+      "from": "legacy"
+    },
+    "Fermenter container detection range.": {
+      "src": "Fermenter container detection range.",
+      "zh": "发酵桶的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for fermenters.": {
+      "src": "If On, ignores private area check for fermenters.",
+      "zh": "开启后，发酵桶将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disable hot tub automation.": {
+      "src": "Enable/Disable hot tub automation.",
+      "zh": "启用/禁用浴缸自动化。",
+      "from": "legacy"
+    },
+    "Hot tub container detection range.": {
+      "src": "Hot tub container detection range.",
+      "zh": "浴缸的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for hot tubs.": {
+      "src": "If On, ignores private area check for hot tubs.",
+      "zh": "开启后，浴缸将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disables iron cooking station.": {
+      "src": "Enable/Disables iron cooking station.",
+      "zh": "启用/禁用铁制烹饪台。",
+      "from": "legacy"
+    },
+    "Iron cooking station container detection range.": {
+      "src": "Iron cooking station container detection range.",
+      "zh": "铁制烹饪台的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for iron cooking stations.": {
+      "src": "If On, ignores private area check for iron cooking stations.",
+      "zh": "开启后，铁制烹饪台将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disables kiln automation.": {
+      "src": "Enable/Disables kiln automation.",
+      "zh": "启用/禁用木炭窑自动化。",
+      "from": "legacy"
+    },
+    "Kiln container detection range.": {
+      "src": "Kiln container detection range.",
+      "zh": "木炭窑的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for kilns.": {
+      "src": "If On, ignores private area check for kilns.",
+      "zh": "开启后，木炭窑将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "If On, finewood and corewood will also be process into coal.": {
+      "src": "If On, finewood and corewood will also be process into coal.",
+      "zh": "开启后，细木和芯木也将被烧成木炭。",
+      "from": "legacy"
+    },
+    "Kiln's product threshold before it stops auto fueling.\nNOTE: Set to 0 to disable.": {
+      "src": "Kiln's product threshold before it stops auto fueling.\nNOTE: Set to 0 to disable.",
+      "zh": "木炭窑产品达到该数量后停止自动添加燃料。\n注意：设为 0 表示禁用。",
+      "from": "legacy"
+    },
+    "Enable/Disables sap collector automation.": {
+      "src": "Enable/Disables sap collector automation.",
+      "zh": "启用/禁用树汁收集器自动化。",
+      "from": "legacy"
+    },
+    "SapCollector container detection range.": {
+      "src": "SapCollector container detection range.",
+      "zh": "树汁收集器的容器检测范围。",
+      "from": "legacy"
+    },
+    "Enable/Disables smelter automation.": {
+      "src": "Enable/Disables smelter automation.",
+      "zh": "启用/禁用冶炼炉自动化。",
+      "from": "legacy"
+    },
+    "Smelter container detection range.": {
+      "src": "Smelter container detection range.",
+      "zh": "冶炼炉的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for smelters.": {
+      "src": "If On, ignores private area check for smelters.",
+      "zh": "开启后，冶炼炉将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disables spinning wheel automation.": {
+      "src": "Enable/Disables spinning wheel automation.",
+      "zh": "启用/禁用纺车自动化。",
+      "from": "legacy"
+    },
+    "Spinning wheel container detection range.": {
+      "src": "Spinning wheel container detection range.",
+      "zh": "纺车的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for spinning wheels.": {
+      "src": "If On, ignores private area check for spinning wheels.",
+      "zh": "开启后，纺车将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disables stone oven automation.": {
+      "src": "Enable/Disables stone oven automation.",
+      "zh": "启用/禁用石砌烤炉自动化。",
+      "from": "legacy"
+    },
+    "Stone oven container detection range.": {
+      "src": "Stone oven container detection range.",
+      "zh": "石砌烤炉的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for stone ovens.": {
+      "src": "If On, ignores private area check for stone ovens.",
+      "zh": "开启后，石砌烤炉将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disables windmill automation.": {
+      "src": "Enable/Disables windmill automation.",
+      "zh": "启用/禁用风车自动化。",
+      "from": "legacy"
+    },
+    "Windmill container detection range.": {
+      "src": "Windmill container detection range.",
+      "zh": "风车的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for windmills.": {
+      "src": "If On, ignores private area check for windmills.",
+      "zh": "开启后，风车将忽略私人区域检查。",
+      "from": "legacy"
+    },
+    "Enable/Disable fire pits, torches and other lights automation.": {
+      "src": "Enable/Disable fire pits, torches and other lights automation.",
+      "zh": "启用/禁用火坑、火把及其他灯具的自动化。",
+      "from": "legacy"
+    },
+    "Fireplace container detection range.": {
+      "src": "Fireplace container detection range.",
+      "zh": "壁炉的容器检测范围。",
+      "from": "legacy"
+    },
+    "If On, ignores private area check for fire pits, torches and other lights.": {
+      "src": "If On, ignores private area check for fire pits, torches and other lights.",
+      "zh": "开启后，火坑、火把及其他灯具将忽略私人区域检查。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{{ container = {0}, item = {1} }}",
+      "replacement": "{{ container = {0}, item = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`2.ToString"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Spawn_Prefix"
+      ]
+    },
+    "carturpins_copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    }
+  }
+}

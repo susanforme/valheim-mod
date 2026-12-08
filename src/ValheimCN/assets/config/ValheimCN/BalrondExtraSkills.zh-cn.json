@@ -1,0 +1,4486 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondExtraSkills",
+    "targetName": "BalrondExtraSkills",
+    "targetVersion": "0.4.6",
+    "displayName": "Balrond ExtraSkills - 额外技能",
+    "md5": "1b57307a7af30ce05500fbde70edaccb",
+    "size": 7158272
+  },
+  "objects": {
+    "config_section": {
+      "00 - General": "00 - 通用",
+      "01 - Progression": "01 - 成长",
+      "02 - Total Level": "02 - 总等级",
+      "03 - Total Level HUD": "03 - 总等级 HUD",
+      "10 - BES - Vitality": "10 - BES - 活力",
+      "11 - BES - Arcana": "11 - BES - 秘术",
+      "12 - BES - Endurance": "12 - BES - 耐力",
+      "13 - BES - Exploration": "13 - BES - 探索",
+      "14 - BES - Fortitude": "14 - BES - 坚韧",
+      "15 - BES - Hauling": "15 - BES - 负重",
+      "16 - BES - Sailing": "16 - BES - 航行",
+      "17 - BES - Taming": "17 - BES - 驯养",
+      "30 - Vanilla - Pickaxes": "30 - 原版 - 镐",
+      "31 - Vanilla - Wood Cutting": "31 - 原版 - 伐木",
+      "32 - Vanilla - Sneak": "32 - 原版 - 潜行",
+      "33 - Vanilla - Farming & Foraging": "33 - 原版 - 农耕与采集",
+      "40 - Combat Identities": "40 - 战斗特性",
+      "50 - Crafting": "50 - 制作",
+      "51 - Cooking": "51 - 烹饪",
+      "60 - XP Multipliers": "60 - 经验倍率",
+      "99 - Debug": "99 - 调试"
+    },
+    "config": {
+      "00 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Server owns synchronized gameplay settings while connected.",
+          "zh": "联机时，同步的游戏玩法设置由服务器掌控。"
+        }
+      },
+      "00 - General::Global XP Multiplier": {
+        "name": "全局经验倍率",
+        "desc": {
+          "src": "Global multiplier applied to skill XP.",
+          "zh": "应用于技能经验的全局倍率。"
+        }
+      },
+      "01 - Progression::Skill Floors Enabled": {
+        "name": "启用技能下限",
+        "desc": {
+          "src": "Legacy option: applies while Recovery Mode is Legacy. Permanent milestones 25→0, 50→25, 75→50, 100→75.",
+          "zh": "永久里程碑：25→0、50→25、75→50、100→75。"
+        }
+      },
+      "01 - Progression::Recovery Mode": {
+        "name": "恢复模式",
+        "desc": {
+          "src": "Legacy preserves old Skill Floors Enabled behavior. Off: no protection. SkillFloors: use milestone floors. CatchUpXp: bonus use-XP while below the previous record (native skills only).",
+          "zh": "Legacy 保持旧版「启用技能下限」的行为。Off 不做保护。SkillFloors 采用里程碑下限。CatchUpXp 在低于历史最高值时给予额外使用经验（仅原版技能）。"
+        },
+        "value:Legacy": "旧版",
+        "value:Off": "关闭",
+        "value:SkillFloors": "",
+        "value:CatchUpXp": "追赶经验"
+      },
+      "01 - Progression::Catch-Up Bonus Per Lost Level": {
+        "name": "每落后一级的追赶加成",
+        "desc": {
+          "src": "Extra XP multiplier per lost continuous skill level while catching up. 0.15 = +15% per level.",
+          "zh": "追赶时每落后一级技能追加的经验倍率。0.15 表示每级 +15%。"
+        }
+      },
+      "01 - Progression::Catch-Up Maximum Bonus": {
+        "name": "追赶加成上限",
+        "desc": {
+          "src": "Maximum EXTRA catch-up multiplier. 1.5 = total x2.5. Inactive once the former highest whole level is reached.",
+          "zh": "追赶额外倍率的上限。1.5 表示合计 2.5 倍。达到此前最高整级后不再生效。"
+        }
+      },
+      "01 - Progression::Protect Mastered Skills At 100": {
+        "name": "保护已达 100 级的精通技能",
+        "desc": {
+          "src": "If enabled, a skill that unlocked the 100 milestone cannot lose levels on death.",
+          "zh": "开启后，已解锁 100 级里程碑的技能不会在死亡时掉级。"
+        }
+      },
+      "02 - Total Level::Progression Provider": {
+        "name": "成长体系提供方",
+        "desc": {
+          "src": "Auto uses SkillsReworked Character Level/XP when available, otherwise native continuous skill average.",
+          "zh": "自动模式：若检测到 SkillsReworked，则使用它的角色等级/经验，否则使用原生的连续技能平均值。"
+        },
+        "value:Auto": "自动",
+        "value:NativeSkills": "原生技能",
+        "value:SkillsReworked": "技能重构"
+      },
+      "02 - Total Level::Excluded Skill IDs": {
+        "name": "排除的技能 ID",
+        "desc": {
+          "src": "Comma separated numeric skill IDs excluded from Total Level.",
+          "zh": "不计入总等级的技能 ID，多个数字 ID 之间用逗号分隔。"
+        }
+      },
+      "03 - Total Level HUD::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show the lightweight Total Level HUD.",
+          "zh": "显示精简版总等级 HUD。"
+        }
+      },
+      "03 - Total Level HUD::Position X": {
+        "name": "X 位置",
+        "desc": {
+          "src": "Local HUD X position. Shift+LMB drag also updates it.",
+          "zh": "本地 HUD 的 X 位置。按住 Shift + 鼠标左键拖动也会更新它。"
+        }
+      },
+      "03 - Total Level HUD::Position Y": {
+        "name": "Y 位置",
+        "desc": {
+          "src": "Local HUD Y position. Shift+LMB drag also updates it.",
+          "zh": "本地 HUD 的 Y 位置。按住 Shift + 鼠标左键拖动也会更新它。"
+        }
+      },
+      "03 - Total Level HUD::Scale": {
+        "name": "大小",
+        "desc": {
+          "src": "Local HUD scale. Ctrl+LMB drag also updates it.",
+          "zh": "本地 HUD 的大小。按住 Ctrl + 鼠标左键拖动也会更新它。"
+        }
+      },
+      "03 - Total Level HUD::Show Percent": {
+        "name": "显示百分比",
+        "desc": {
+          "src": "Show progress percentage next to the bar.",
+          "zh": "在进度条旁显示进度百分比。"
+        }
+      },
+      "03 - Total Level HUD::Show Skill Average With SkillsReworked": {
+        "name": "使用 SkillsReworked 时也显示技能平均值",
+        "desc": {
+          "src": "When SkillsReworked owns primary level/XP, also show BES skill average.",
+          "zh": "当主等级/经验由 SkillsReworked 掌管时，同时显示 BES 技能平均值。"
+        }
+      },
+      "10 - BES - Vitality::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the Vitality custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用活力。"
+        }
+      },
+      "10 - BES - Vitality::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Vitality XP multiplier.",
+          "zh": "活力的经验倍率。"
+        }
+      },
+      "10 - BES - Vitality::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Vitality effect multiplier.",
+          "zh": "活力的效果倍率。"
+        }
+      },
+      "10 - BES - Vitality::Health Bonus At 100": {
+        "name": "100 级时的生命加成",
+        "desc": {
+          "src": "Signed effect becomes ±this value with NegativeSkills.",
+          "zh": "配合 NegativeSkills 时，带正负号的效果会变为 ±此值。"
+        }
+      },
+      "10 - BES - Vitality::Health Regen Bonus % At 100": {
+        "name": "100 级生命回复加成 %",
+        "desc": {
+          "src": "Health regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.",
+          "zh": "技能 100 级时的生命回复修正。默认 +10%；从 0 级起线性提升，负技能按镜像取值。"
+        }
+      },
+      "10 - BES - Vitality::Food XP Per Health": {
+        "name": "每点食物生命值的经验",
+        "desc": {
+          "src": "XP per food-health value.",
+          "zh": "按食物提供的生命值给予经验。"
+        }
+      },
+      "10 - BES - Vitality::Max Food XP Per Eat": {
+        "name": "每次进食的最大食物经验",
+        "desc": {
+          "src": "Cap per successful EatFood.",
+          "zh": "每次成功进食（EatFood）的经验上限。"
+        }
+      },
+      "10 - BES - Vitality::Sleep XP": {
+        "name": "睡眠经验",
+        "desc": {
+          "src": "XP after a real sleep/wake transition.",
+          "zh": "完成一次真实的入睡/醒来过程后给予经验。"
+        }
+      },
+      "10 - BES - Vitality::Sleep XP Cooldown": {
+        "name": "睡眠经验冷却",
+        "desc": {
+          "src": "Anti-duplicate cooldown.",
+          "zh": "防止重复计数的冷却时间。"
+        }
+      },
+      "11 - BES - Arcana::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the Arcana custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用秘术。"
+        }
+      },
+      "11 - BES - Arcana::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Arcana XP multiplier.",
+          "zh": "秘术的经验倍率。"
+        }
+      },
+      "11 - BES - Arcana::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Arcana effect multiplier.",
+          "zh": "秘术的效果倍率。"
+        }
+      },
+      "11 - BES - Arcana::Eitr Bonus At 100": {
+        "name": "100 级时的埃达之能加成",
+        "desc": {
+          "src": "Signed effect becomes ±this value with NegativeSkills.",
+          "zh": "配合 NegativeSkills 时，带正负号的效果会变为 ±此值。"
+        }
+      },
+      "11 - BES - Arcana::Eitr Regen Bonus % At 100": {
+        "name": "100 级埃达之能回复加成 %",
+        "desc": {
+          "src": "Eitr regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.",
+          "zh": "技能 100 级时的埃达之能回复修正。默认 +10%；从 0 级起线性提升，负技能按镜像取值。"
+        }
+      },
+      "11 - BES - Arcana::Food XP Per Eitr": {
+        "name": "每点食物埃达之能的经验",
+        "desc": {
+          "src": "XP per Eitr food value.",
+          "zh": "按食物提供的埃达之能给予经验。"
+        }
+      },
+      "11 - BES - Arcana::Max Food XP Per Eat": {
+        "name": "每次进食的最大食物经验",
+        "desc": {
+          "src": "Cap per successful EatFood.",
+          "zh": "每次成功进食（EatFood）的经验上限。"
+        }
+      },
+      "11 - BES - Arcana::XP Per Eitr Spent": {
+        "name": "每点已消耗埃达之能的经验",
+        "desc": {
+          "src": "XP for actually spent Eitr.",
+          "zh": "按实际消耗的埃达之能给予经验。"
+        }
+      },
+      "11 - BES - Arcana::Max XP Per Spend Event": {
+        "name": "单次消耗事件的经验上限",
+        "desc": {
+          "src": "Cap for one Eitr spend event.",
+          "zh": "单次埃达之能消耗事件的经验上限。"
+        }
+      },
+      "12 - BES - Endurance::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the BES Endurance custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用耐力。"
+        }
+      },
+      "12 - BES - Endurance::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Endurance XP multiplier.",
+          "zh": "耐力的经验倍率。"
+        }
+      },
+      "12 - BES - Endurance::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Endurance effect multiplier.",
+          "zh": "耐力的效果倍率。"
+        }
+      },
+      "12 - BES - Endurance::Stamina Bonus At 100": {
+        "name": "100 级时的耐力加成",
+        "desc": {
+          "src": "Signed effect becomes ±this value with NegativeSkills.",
+          "zh": "配合 NegativeSkills 时，带正负号的效果会变为 ±此值。"
+        }
+      },
+      "12 - BES - Endurance::Stamina Regen Bonus % At 100": {
+        "name": "100 级耐力回复加成 %",
+        "desc": {
+          "src": "Stamina regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.",
+          "zh": "技能 100 级时的耐力回复修正。默认 +10%；从 0 级起线性提升，负技能按镜像取值。"
+        }
+      },
+      "12 - BES - Endurance::Cycle Rearm Fraction": {
+        "name": "循环启动比例",
+        "desc": {
+          "src": "Cycle arms at this fraction of max stamina.",
+          "zh": "耐力回升到最大耐力的该比例时，循环重新进入待发状态。"
+        }
+      },
+      "12 - BES - Endurance::Cycle Trigger Fraction": {
+        "name": "循环完成比例",
+        "desc": {
+          "src": "Cycle completes below this fraction.",
+          "zh": "耐力低于该比例时，循环结算完成。"
+        }
+      },
+      "12 - BES - Endurance::Minimum Stamina Spent": {
+        "name": "最低耐力消耗",
+        "desc": {
+          "src": "Minimum spent stamina before XP can be awarded.",
+          "zh": "给予经验前需要消耗的最低耐力。"
+        }
+      },
+      "12 - BES - Endurance::XP Per Stamina Spent": {
+        "name": "每点消耗耐力的经验",
+        "desc": {
+          "src": "XP per stamina spent in a valid cycle.",
+          "zh": "在一次有效循环中，按消耗的耐力给予经验。"
+        }
+      },
+      "12 - BES - Endurance::Max XP Per Cycle": {
+        "name": "每次循环的经验上限",
+        "desc": {
+          "src": "XP cap per exertion cycle.",
+          "zh": "每次体力消耗循环的经验上限。"
+        }
+      },
+      "12 - BES - Endurance::Legacy Exhausted Threshold": {
+        "name": "旧版力竭界限",
+        "desc": {
+          "src": "Compatibility-only legacy config; cycle fraction is authoritative.",
+          "zh": "仅为兼容保留的旧版配置；实际以循环比例为准。"
+        }
+      },
+      "13 - BES - Exploration::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the Exploration custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用探索。"
+        }
+      },
+      "13 - BES - Exploration::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Exploration XP multiplier.",
+          "zh": "探索的经验倍率。"
+        }
+      },
+      "13 - BES - Exploration::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Exploration effect multiplier.",
+          "zh": "探索的效果倍率。"
+        }
+      },
+      "13 - BES - Exploration::Base Radius": {
+        "name": "基础半径",
+        "desc": {
+          "src": "Reference minimap reveal radius.",
+          "zh": "小地图探索范围的基准半径。"
+        }
+      },
+      "13 - BES - Exploration::Bonus Pixel Rings At 100": {
+        "name": "100 级时的额外像素环",
+        "desc": {
+          "src": "Map reveal bonus at level 100.",
+          "zh": "100 级时的地图探索加成。"
+        }
+      },
+      "13 - BES - Exploration::Minimum Radius Multiplier": {
+        "name": "最小半径倍率",
+        "desc": {
+          "src": "Safety floor for negative Exploration.",
+          "zh": "探索等级为负时的半径下限保护。"
+        }
+      },
+      "13 - BES - Exploration::XP Per New Pixel": {
+        "name": "每个新像素的经验",
+        "desc": {
+          "src": "XP per newly revealed minimap pixel.",
+          "zh": "按新探索出的小地图像素给予经验。"
+        }
+      },
+      "13 - BES - Exploration::Max Pixel XP Per Pass": {
+        "name": "每轮探索的像素经验上限",
+        "desc": {
+          "src": "XP cap per map explore pass.",
+          "zh": "每轮地图探索的经验上限。"
+        }
+      },
+      "13 - BES - Exploration::Biome Discovery XP": {
+        "name": "生物群系发现经验",
+        "desc": {
+          "src": "XP for a new biome.",
+          "zh": "发现新生物群系时给予的经验。"
+        }
+      },
+      "13 - BES - Exploration::Location Discovery XP": {
+        "name": "地点发现经验",
+        "desc": {
+          "src": "XP for a new named location.",
+          "zh": "发现新的具名地点时给予的经验。"
+        }
+      },
+      "14 - BES - Fortitude::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the Fortitude custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用坚韧。"
+        }
+      },
+      "14 - BES - Fortitude::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Fortitude XP multiplier.",
+          "zh": "坚韧的经验倍率。"
+        }
+      },
+      "14 - BES - Fortitude::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Fortitude effect multiplier.",
+          "zh": "坚韧的效果倍率。"
+        }
+      },
+      "14 - BES - Fortitude::Armor Bonus At 100": {
+        "name": "100 级时的护甲加成",
+        "desc": {
+          "src": "Signed effect becomes ±this value with NegativeSkills.",
+          "zh": "配合 NegativeSkills 时，带正负号的效果会变为 ±此值。"
+        }
+      },
+      "14 - BES - Fortitude::XP Per HP Lost": {
+        "name": "每点损失生命值的经验",
+        "desc": {
+          "src": "XP per HP actually lost.",
+          "zh": "按实际损失的生命值给予经验。"
+        }
+      },
+      "14 - BES - Fortitude::Max XP Per Hit": {
+        "name": "每次受击的经验上限",
+        "desc": {
+          "src": "Cap per damage event.",
+          "zh": "每次受伤事件的经验上限。"
+        }
+      },
+      "14 - BES - Fortitude::Elemental XP Multiplier": {
+        "name": "元素伤害经验倍率",
+        "desc": {
+          "src": "Multiplier for elemental/environment-like damage.",
+          "zh": "元素伤害与环境类伤害的经验倍率。"
+        }
+      },
+      "14 - BES - Fortitude::Environmental XP Multiplier": {
+        "name": "环境伤害经验倍率",
+        "desc": {
+          "src": "Multiplier for environmental damage.",
+          "zh": "环境伤害的经验倍率。"
+        }
+      },
+      "14 - BES - Fortitude::Self And Fall XP Multiplier": {
+        "name": "自伤与坠落经验倍率",
+        "desc": {
+          "src": "Default zero to prevent deliberate self/fall farming.",
+          "zh": "默认为 0，以防刻意用自伤或坠落刷经验。"
+        }
+      },
+      "15 - BES - Hauling::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the Hauling custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用负重。"
+        }
+      },
+      "15 - BES - Hauling::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Hauling XP multiplier.",
+          "zh": "负重的经验倍率。"
+        }
+      },
+      "15 - BES - Hauling::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Hauling effect multiplier.",
+          "zh": "负重的效果倍率。"
+        }
+      },
+      "15 - BES - Hauling::Carry Weight Bonus At 100": {
+        "name": "100 级时的负重加成",
+        "desc": {
+          "src": "Signed effect becomes ±this value with NegativeSkills.",
+          "zh": "配合 NegativeSkills 时，带正负号的效果会变为 ±此值。"
+        }
+      },
+      "15 - BES - Hauling::Training Load Threshold": {
+        "name": "训练负重上限",
+        "desc": {
+          "src": "Minimum load/capacity ratio.",
+          "zh": "触发训练所需的最低负重/负重上限比例。"
+        }
+      },
+      "15 - BES - Hauling::XP Per Meter": {
+        "name": "每米经验",
+        "desc": {
+          "src": "Base XP per valid meter.",
+          "zh": "每米有效移动距离的基础经验。"
+        }
+      },
+      "15 - BES - Hauling::Award Distance": {
+        "name": "结算距离",
+        "desc": {
+          "src": "Batch distance between skill writes.",
+          "zh": "累计多少距离后批量写入技能数据。"
+        }
+      },
+      "15 - BES - Hauling::Max Load XP Multiplier": {
+        "name": "最大超载经验倍率",
+        "desc": {
+          "src": "Maximum overload training multiplier.",
+          "zh": "超载训练时的最大经验倍率。"
+        }
+      },
+      "15 - BES - Hauling::Teleport Distance Cutoff": {
+        "name": "传送距离上限",
+        "desc": {
+          "src": "Movement above this per update is ignored.",
+          "zh": "每次更新移动量超过此值将被忽略。"
+        }
+      },
+      "15 - BES - Hauling::Fallback Carry Weight": {
+        "name": "备用负重值",
+        "desc": {
+          "src": "Fallback capacity for training threshold.",
+          "zh": "无法取得实际负重时，用于计算训练上限的替代负重上限。"
+        }
+      },
+      "16 - BES - Sailing::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the Sailing custom skill (15007). Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用航行技能 15007。"
+        }
+      },
+      "16 - BES - Sailing::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Sailing XP multiplier.",
+          "zh": "航行的经验倍率。"
+        }
+      },
+      "16 - BES - Sailing::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Sailing effect multiplier.",
+          "zh": "航行的效果倍率。"
+        }
+      },
+      "16 - BES - Sailing::XP Per Meter": {
+        "name": "每米经验",
+        "desc": {
+          "src": "Only the helmsman earns this XP.",
+          "zh": "只有掌舵者能获得这份经验。"
+        }
+      },
+      "16 - BES - Sailing::Award Distance": {
+        "name": "结算距离",
+        "desc": {
+          "src": "Distance batched before awarding XP.",
+          "zh": "累计多少航行距离后结算经验。"
+        }
+      },
+      "16 - BES - Sailing::Steering Response At 100": {
+        "name": "100 级时的转向响应",
+        "desc": {
+          "src": "+10% default; signed with NegativeSkills.",
+          "zh": "默认 +10%；配合 NegativeSkills 时按正负号取反。"
+        }
+      },
+      "16 - BES - Sailing::Acceleration At 100": {
+        "name": "100 级时的加速度",
+        "desc": {
+          "src": "+5% propulsion response at skill 100.",
+          "zh": "默认 +5%；不提供最高航速加成。"
+        }
+      },
+      "16 - BES - Sailing::Top Speed Bonus At 100": {
+        "name": "100 级最高航速加成",
+        "desc": {
+          "src": "Additional sail-force/top-speed layer for the active helmsman. Default 0% to preserve the previous BES balance; server owners can opt in. Signed with NegativeSkills.",
+          "zh": "为当前掌舵者叠加的帆力/最高航速加成层。默认 0%，保持此前的 BES 平衡；服务器管理员可自行开启。安装 NegativeSkills 时按符号取反。"
+        }
+      },
+      "16 - BES - Sailing::Collision Damage Reduction At 100": {
+        "name": "100 级碰撞伤害减免",
+        "desc": {
+          "src": "Reduces ship collision and water-impact damage while this player is the helmsman. Default 20% at skill 100.",
+          "zh": "该玩家掌舵时降低船只碰撞与水面撞击伤害。默认技能 100 级时 20%。"
+        }
+      },
+      "16 - BES - Sailing::Headwind Assist": {
+        "name": "顶风助力",
+        "desc": {
+          "src": "Narrow the vanilla dead-headwind zone as Sailing rises. Uses the vanilla 0.75/0.80 wind-dot edge and interpolates toward the configured level-100 thresholds.",
+          "zh": "随航行等级提升收窄原版的顶风失效区。基于原版 0.75/0.80 的风向点积边界，向设定的 100 级的临界值平滑过渡。"
+        }
+      },
+      "16 - BES - Sailing::Level 100 Dead Zone Start": {
+        "name": "100 级死角起点",
+        "desc": {
+          "src": "Vanilla starts losing sail force near wind-dot 0.75. At Sailing 100 this moves toward this value. Default 0.92.",
+          "zh": "原版在风向点积接近 0.75 时开始损失帆力。航行 100 级时此边界向该值移动。默认 0.92。"
+        }
+      },
+      "16 - BES - Sailing::Level 100 Dead Zone End": {
+        "name": "100 级死角终点",
+        "desc": {
+          "src": "Vanilla reaches zero sail force near wind-dot 0.80. At Sailing 100 this moves toward this value. Default 0.97.",
+          "zh": "原版在风向点积接近 0.80 时帆力归零。航行 100 级时此边界向该值移动。默认 0.97。"
+        }
+      },
+      "17 - BES - Taming::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the Taming custom skill (15008). Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+          "zh": "启用自定义技能「驯养」（15008）。停用后会从游戏的技能列表、命令、经验与效果中移除该技能，同时保留已存进度，便于之后安全重新启用。"
+        }
+      },
+      "17 - BES - Taming::XP Multiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Taming XP multiplier.",
+          "zh": "驯养经验倍率。"
+        }
+      },
+      "17 - BES - Taming::Effect Multiplier": {
+        "name": "效果倍率",
+        "desc": {
+          "src": "Taming effect multiplier.",
+          "zh": "驯养效果倍率。"
+        }
+      },
+      "17 - BES - Taming::Taming Time Reduction At 100": {
+        "name": "100 级驯服时间缩短",
+        "desc": {
+          "src": "Reduces required taming time for the nearby responsible player. Default 30% at skill 100.",
+          "zh": "为附近对应的玩家缩短所需驯服时间。技能 100 级时默认缩短 30%。"
+        }
+      },
+      "17 - BES - Taming::Progress XP Per Full Tame": {
+        "name": "完全驯服经验",
+        "desc": {
+          "src": "Total XP distributed gradually across 0-100% observed taming progress. Default 15 XP for a complete tame, plus completion XP.",
+          "zh": "总 XP 会随驯服进度 0-100% 逐步发放。默认完全驯服一次给 15 XP，另有完成奖励。"
+        }
+      },
+      "17 - BES - Taming::Tame Completion XP": {
+        "name": "驯服完成经验",
+        "desc": {
+          "src": "Additional XP awarded when a nearby creature transitions to tamed.",
+          "zh": "附近生物被驯服时额外获得的经验。"
+        }
+      },
+      "17 - BES - Taming::Successful Breeding XP": {
+        "name": "繁殖成功经验",
+        "desc": {
+          "src": "XP awarded when a nearby tame successfully becomes pregnant.",
+          "zh": "周围驯服生物成功怀孕时获得的经验。"
+        }
+      },
+      "17 - BES - Taming::Influence Radius": {
+        "name": "影响半径",
+        "desc": {
+          "src": "Maximum distance used to associate taming and breeding events with the closest player.",
+          "zh": "将驯服与繁殖事件关联到最近玩家的最大距离。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Additional Pickaxe Damage": {
+        "name": "额外镐击伤害",
+        "desc": {
+          "src": "Existing BES extra pickaxe damage layer.",
+          "zh": "BES 已有的额外镐击伤害层。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Damage Bonus Multiplier": {
+        "name": "伤害加成倍率",
+        "desc": {
+          "src": "Multiplier for the BES damage layer.",
+          "zh": "BES 伤害层的倍率。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Damage Bonus At 100": {
+        "name": "100 级时的伤害加成",
+        "desc": {
+          "src": "Default +25%; negative skill mirrors it downward.",
+          "zh": "默认 +25%；技能等级为负时对称地反向降低。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Improvised Mining": {
+        "name": "临时采矿",
+        "desc": {
+          "src": "Small chance for qualifying non-pickaxe physical hits to add tiny pickaxe damage to mineables.",
+          "zh": "符合条件的非镐类物理攻击有较小几率对可采矿物附加少量镐击伤害。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Improvised Mining Chance At 100": {
+        "name": "100 级时的临时采矿几率",
+        "desc": {
+          "src": "Default 8% at Pickaxes 100.",
+          "zh": "镐技能 100 级时默认为 8%。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Improvised Pickaxe Damage": {
+        "name": "临时采矿伤害",
+        "desc": {
+          "src": "Tiny fixed pickaxe component; target drop logic remains untouched.",
+          "zh": "固定的少量镐击伤害；目标的掉落逻辑不受影响。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Additional Stamina Reduction": {
+        "name": "额外耐力消耗降低",
+        "desc": {
+          "src": "Existing BES pickaxe stamina effect.",
+          "zh": "BES 已有的镐类耐力效果。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Stamina Effect Multiplier": {
+        "name": "耐力效果倍率",
+        "desc": {
+          "src": "Multiplier for BES stamina effect.",
+          "zh": "BES 耐力效果的倍率。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Stamina Reduction At 100": {
+        "name": "100 级时的耐力消耗降低",
+        "desc": {
+          "src": "Default -25%; negative skill increases cost symmetrically.",
+          "zh": "默认 -25%；技能等级为负时对称地提高消耗。"
+        }
+      },
+      "30 - Vanilla - Pickaxes::Minimum Cost Multiplier": {
+        "name": "最低消耗倍率",
+        "desc": {
+          "src": "Safety floor for final stamina cost.",
+          "zh": "最终耐力消耗的下限保护。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Additional Chop Damage": {
+        "name": "额外劈砍伤害",
+        "desc": {
+          "src": "Existing BES chop damage layer.",
+          "zh": "BES 已有的劈砍伤害层。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Chop Bonus Multiplier": {
+        "name": "劈砍加成倍率",
+        "desc": {
+          "src": "Multiplier for BES chop effect.",
+          "zh": "BES 劈砍效果的倍率。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Chop Bonus At 100": {
+        "name": "100 级时的劈砍加成",
+        "desc": {
+          "src": "Default +25%; negative skill mirrors downward.",
+          "zh": "默认 +25%；技能等级为负时对称地反向降低。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Minimum Chop To Scale": {
+        "name": "劈砍加成的最低伤害",
+        "desc": {
+          "src": "Minimum existing chop damage.",
+          "zh": "参与加成所需的最低原有劈砍伤害。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Virtual Chop": {
+        "name": "虚拟劈砍",
+        "desc": {
+          "src": "Allows physical attacks to gain a small tree-only chop component at non-negative skill.",
+          "zh": "技能等级不为负时，允许物理攻击附带少量仅对树木生效的劈砍成分。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Virtual Chop Multiplier": {
+        "name": "虚拟劈砍倍率",
+        "desc": {
+          "src": "Multiplier for virtual chop.",
+          "zh": "虚拟劈砍的倍率。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Virtual Chop At 100": {
+        "name": "100 级时的虚拟劈砍",
+        "desc": {
+          "src": "Up to 12% physical damage converted at 100.",
+          "zh": "100 级时最多将 12% 的物理伤害转换为劈砍。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Virtual Chop Only Without Chop Damage": {
+        "name": "仅在无劈砍伤害时启用虚拟劈砍",
+        "desc": {
+          "src": "Avoid stacking virtual chop onto real axes.",
+          "zh": "避免虚拟劈砍与真正的斧头伤害叠加。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Additional Seed Return": {
+        "name": "额外种子返还",
+        "desc": {
+          "src": "Plantable trees felled with Wood Cutting can drop extra matching seed items. Uses plant/cultivator data and does not replace vanilla drops.",
+          "zh": "用伐木砍伐的可种植树木可额外掉落对应的种子。基于种植/锄头数据，不会替换原版掉落。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Additional Seed Chance At 100": {
+        "name": "100 级额外种子概率",
+        "desc": {
+          "src": "Chance per configured extra-seed roll. Default 100% at Wood Cutting 100, scaling linearly from 0.",
+          "zh": "每次额外种子判定的概率。默认伐木 100 级时 100%，从 0 级起线性提升。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Maximum Additional Seeds": {
+        "name": "额外种子上限",
+        "desc": {
+          "src": "Maximum extra seed rolls when a mapped plantable tree is felled.",
+          "zh": "砍伐已映射可种植树木时的额外种子判定次数上限。"
+        }
+      },
+      "31 - Vanilla - Wood Cutting::Tree Seed Overrides": {
+        "name": "树木种子覆盖",
+        "desc": {
+          "src": "Optional comma-separated maturePrefab:seedPrefab mappings for modded trees, e.g. MyTree:MyTreeSeeds. Automatic Plant/Piece discovery is used first.",
+          "zh": "可选的模组树木映射，格式为 成熟体预制件:种子预制件，逗号分隔，如 MyTree:MyTreeSeeds。优先使用 Plant/Piece 自动发现。"
+        }
+      },
+      "32 - Vanilla - Sneak::Crouch Speed Identity": {
+        "name": "潜行速度特性",
+        "desc": {
+          "src": "Existing BES Sneak speed identity.",
+          "zh": "BES 已有的潜行速度特性。"
+        }
+      },
+      "32 - Vanilla - Sneak::Speed Bonus At 100": {
+        "name": "100 级时的速度加成",
+        "desc": {
+          "src": "Default +20%; negative skill mirrors downward.",
+          "zh": "默认 +20%；技能等级为负时对称地反向降低。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Farming Enhancements": {
+        "name": "农耕增强",
+        "desc": {
+          "src": "Enable BES Farming/Foraging additions. The vanilla Farming skill itself is never disabled.",
+          "zh": "启用 BES 的农耕/采集扩展。原版农耕技能本身不会被停用。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Bonus Harvest Chance At 100": {
+        "name": "100 级额外收获概率",
+        "desc": {
+          "src": "Exposes the vanilla Pickable max-level Farming bonus chance. Default 25% at Farming 100.",
+          "zh": "原版可采物满级农耕加成概率。默认农耕 100 级时 25%。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Bonus Harvest Amount": {
+        "name": "额外收获数量",
+        "desc": {
+          "src": "Exposes the vanilla Pickable bonus amount used when the Farming bonus roll succeeds. Default +1.",
+          "zh": "原版可采物加成数量，农耕加成判定成功时生效。默认 +1。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Foraging AOE Harvest": {
+        "name": "采集范围收获",
+        "desc": {
+          "src": "At the configured Farming level, one successful wild pick can harvest a limited number of nearby eligible respawning Pickables through their normal Interact path.",
+          "zh": "达到设定的农耕等级后，一次成功的野外采集可通过常规交互路径，连带收获周围有限数量内符合条件的可再生可采物。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Foraging AOE Unlock Level": {
+        "name": "采集范围解锁等级",
+        "desc": {
+          "src": "Farming level required to unlock the AOE forage helper.",
+          "zh": "解锁采集范围助手的农耕等级。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Foraging AOE Radius At Unlock": {
+        "name": "解锁时采集范围半径",
+        "desc": {
+          "src": "AOE radius at the unlock level.",
+          "zh": "解锁等级时的采集范围半径。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Foraging AOE Radius At 100": {
+        "name": "100 级采集范围半径",
+        "desc": {
+          "src": "AOE radius at Farming 100.",
+          "zh": "农耕 100 级时的采集范围半径。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Foraging AOE Max Extra Pickables At 100": {
+        "name": "100 级采集范围额外可采物上限",
+        "desc": {
+          "src": "Maximum number of additional nearby Pickables triggered by one interaction at Farming 100.",
+          "zh": "农耕 100 级时，一次交互可连带触发的周围额外可采物数量上限。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Foraging AOE Respawning Pickables Only": {
+        "name": "采集范围仅限可再生可采物",
+        "desc": {
+          "src": "Safety default: AOE only affects Pickables with a positive respawn time, excluding one-off/special pickups and planted crops.",
+          "zh": "安全默认：采集范围只影响可再生时间为正的可采物，排除一次性/特殊拾取物与已种植作物。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Growth Time Information": {
+        "name": "生长时间信息",
+        "desc": {
+          "src": "Show approximate remaining grow time on Plant hover text once the Farming threshold is reached.",
+          "zh": "达到农耕临界值后，在植物的悬停提示中显示大约剩余生长时间。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Growth Time Info Unlock Level": {
+        "name": "生长时间信息解锁等级",
+        "desc": {
+          "src": "Farming level required for plant growth-time information.",
+          "zh": "查看植物生长时间信息所需的农耕等级。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Foraging Respawn Information": {
+        "name": "采集可再生信息",
+        "desc": {
+          "src": "Show the configured respawn cycle for unavailable respawning Pickables once the Farming threshold is reached.",
+          "zh": "达到农耕临界值后，在未就绪的可再生可采物上显示设定的再生周期。"
+        }
+      },
+      "33 - Vanilla - Farming & Foraging::Respawn Info Unlock Level": {
+        "name": "可再生信息解锁等级",
+        "desc": {
+          "src": "Farming level required for Pickable respawn information.",
+          "zh": "查看可采物可再生周期信息所需的农耕等级。"
+        }
+      },
+      "40 - Combat Identities::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable the small BES identity layer for weapon skills.",
+          "zh": "为武器技能启用 BES 这层小幅特性。"
+        }
+      },
+      "40 - Combat Identities::Power Budget At 100": {
+        "name": "100 级时的强度额度",
+        "desc": {
+          "src": "Common maximum identity budget; default 4%.",
+          "zh": "各技能共用的特性强度上限，默认 4%。"
+        }
+      },
+      "50 - Crafting::Safe Extra Yield Eligibility": {
+        "name": "额外产出适用条件",
+        "desc": {
+          "src": "Extra yield is eligible only when recipe.m_amount >= 2 and output maxStackSize > 1; bonus is always +1 item.",
+          "zh": "仅当配方的 recipe.m_amount >= 2 且产出物 maxStackSize > 1 时才可能获得额外产出，额外产出固定为 +1 个物品。"
+        }
+      },
+      "50 - Crafting::Gear Crafting XP": {
+        "name": "装备制作经验",
+        "desc": {
+          "src": "Different Crafting XP multipliers for gear categories. Crafting and new items only; no building, repair or upgrades.",
+          "zh": "为不同装备类别设置不同的制作经验倍率。只对制作新物品生效，不含建造、修理与升级。"
+        }
+      },
+      "50 - Crafting::Gear XP - Ammunition": {
+        "name": "装备经验 - 弹药",
+        "desc": {
+          "src": "XP multiplier when crafting ammo.",
+          "zh": "制作弹药时的经验倍率。"
+        }
+      },
+      "50 - Crafting::Gear XP - Capes": {
+        "name": "装备经验 - 披风",
+        "desc": {
+          "src": "XP multiplier when crafting shoulder equipment/capes.",
+          "zh": "制作肩部装备/披风时的经验倍率。"
+        }
+      },
+      "50 - Crafting::Gear XP - Armor": {
+        "name": "装备经验 - 护甲",
+        "desc": {
+          "src": "XP multiplier for helmets, chest and leg armor.",
+          "zh": "头盔、上装与腿甲的经验倍率。"
+        }
+      },
+      "50 - Crafting::Gear XP - Shields": {
+        "name": "装备经验 - 盾牌",
+        "desc": {
+          "src": "XP multiplier for shields.",
+          "zh": "盾牌的经验倍率。"
+        }
+      },
+      "50 - Crafting::Gear XP - One-Handed": {
+        "name": "装备经验 - 单手武器",
+        "desc": {
+          "src": "XP multiplier for one-handed weapons.",
+          "zh": "单手武器的经验倍率。"
+        }
+      },
+      "50 - Crafting::Gear XP - Bows": {
+        "name": "装备经验 - 弓",
+        "desc": {
+          "src": "XP multiplier for bows and bows-classed ranged weapons.",
+          "zh": "弓以及归为弓类的远程武器的经验倍率。"
+        }
+      },
+      "50 - Crafting::Gear XP - Two-Handed": {
+        "name": "装备经验 - 双手武器",
+        "desc": {
+          "src": "XP multiplier for two-handed weapons.",
+          "zh": "双手武器的经验倍率。"
+        }
+      },
+      "50 - Crafting::Blacksmithing Material Efficiency": {
+        "name": "锻造材料节省",
+        "desc": {
+          "src": "Crafting-level-gated deterministic material savings on NEW gear only. Per-player UI, checks and consumption; incompatible upgrade/only-one recipes stay vanilla. Overrides Material Mastery refund when active.",
+          "zh": "仅对全新装备生效、按制作等级决定的固定材料节省。界面、判定与消耗都按玩家各自计算；不兼容升级的配方与「只能做一件」的配方仍走原版。开启后会覆盖材料精通的返还效果。"
+        }
+      },
+      "50 - Crafting::Material Mastery": {
+        "name": "材质精通",
+        "desc": {
+          "src": "Small chance to save bulk input from the highest-quantity requirement.",
+          "zh": "有较小几率省下需求数量最高的那份大宗材料。"
+        }
+      },
+      "50 - Crafting::Material Mastery Max Chance At 100": {
+        "name": "材质精通在满级(100)时的最大触发几率",
+        "desc": {
+          "src": "Chance caps at 5% by default for 100+ required units.",
+          "zh": "需求数量达到 100 及以上时，几率默认上限为 5%。"
+        }
+      },
+      "50 - Crafting::Material Mastery Minimum Requirement": {
+        "name": "材质精通最低要求",
+        "desc": {
+          "src": "Below this quantity the feature does not apply.",
+          "zh": "需求数量低于该值时，此功能不生效。"
+        }
+      },
+      "50 - Crafting::Material Mastery Max Saved": {
+        "name": "材质精通最大保存值",
+        "desc": {
+          "src": "Hard cap on saved units.",
+          "zh": "省下材料数量的硬上限。"
+        }
+      },
+      "51 - Cooking::Kitchen Mastery": {
+        "name": "烹饪精通",
+        "desc": {
+          "src": "Enable Cooking process improvements.",
+          "zh": "启用烹饪流程优化。"
+        }
+      },
+      "51 - Cooking::Cooking Speed At 100": {
+        "name": "100 级时的烹饪速度",
+        "desc": {
+          "src": "Small maximum cooking speed improvement.",
+          "zh": "烹饪速度的最大提升幅度，幅度较小。"
+        }
+      },
+      "51 - Cooking::Burn Grace At 100": {
+        "name": "100 级时的烧焦宽限",
+        "desc": {
+          "src": "Reserved burn-window extension target; applied only where the station implementation exposes a safe timer.",
+          "zh": "预留的烧焦窗口延长目标；仅在制作台实现提供了安全计时器时才生效。"
+        }
+      },
+      "51 - Cooking::Affect Fermenter": {
+        "name": "影响发酵桶",
+        "desc": {
+          "src": "Disabled by default to avoid interfering with BAO alchemy production chains.",
+          "zh": "默认关闭，以免干扰 BAO 的炼金生产链。"
+        }
+      },
+      "60 - XP Multipliers::Swords XP": {
+        "name": "剑经验",
+        "desc": {
+          "src": "XP multiplier for Swords.",
+          "zh": "剑的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Knives XP": {
+        "name": "刀经验",
+        "desc": {
+          "src": "XP multiplier for Knives.",
+          "zh": "刀的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Clubs XP": {
+        "name": "棍经验",
+        "desc": {
+          "src": "XP multiplier for Clubs.",
+          "zh": "棍的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Polearms XP": {
+        "name": "长柄武器经验",
+        "desc": {
+          "src": "XP multiplier for Polearms.",
+          "zh": "长柄武器的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Spears XP": {
+        "name": "矛经验",
+        "desc": {
+          "src": "XP multiplier for Spears.",
+          "zh": "矛的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Blocking XP": {
+        "name": "格挡经验",
+        "desc": {
+          "src": "XP multiplier for Blocking.",
+          "zh": "格挡的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Axes XP": {
+        "name": "斧经验",
+        "desc": {
+          "src": "XP multiplier for Axes.",
+          "zh": "斧的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Bows XP": {
+        "name": "弓经验",
+        "desc": {
+          "src": "XP multiplier for Bows.",
+          "zh": "弓的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::ElementalMagic XP": {
+        "name": "元素魔法经验",
+        "desc": {
+          "src": "XP multiplier for ElementalMagic.",
+          "zh": "元素魔法的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::BloodMagic XP": {
+        "name": "嗜血魔法经验",
+        "desc": {
+          "src": "XP multiplier for BloodMagic.",
+          "zh": "嗜血魔法的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Unarmed XP": {
+        "name": "小拳拳经验",
+        "desc": {
+          "src": "XP multiplier for Unarmed.",
+          "zh": "小拳拳的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Pickaxes XP": {
+        "name": "镐经验",
+        "desc": {
+          "src": "XP multiplier for Pickaxes.",
+          "zh": "镐的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::WoodCutting XP": {
+        "name": "伐木经验",
+        "desc": {
+          "src": "XP multiplier for WoodCutting.",
+          "zh": "伐木的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Crossbows XP": {
+        "name": "弩经验",
+        "desc": {
+          "src": "XP multiplier for Crossbows.",
+          "zh": "弩的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Jump XP": {
+        "name": "跳跃经验",
+        "desc": {
+          "src": "XP multiplier for Jump.",
+          "zh": "跳跃的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Sneak XP": {
+        "name": "潜行经验",
+        "desc": {
+          "src": "XP multiplier for Sneak.",
+          "zh": "潜行的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Run XP": {
+        "name": "跑经验",
+        "desc": {
+          "src": "XP multiplier for Run.",
+          "zh": "跑的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Swim XP": {
+        "name": "游泳经验",
+        "desc": {
+          "src": "XP multiplier for Swim.",
+          "zh": "游泳的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Fishing XP": {
+        "name": "钓鱼经验",
+        "desc": {
+          "src": "XP multiplier for Fishing.",
+          "zh": "钓鱼的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Cooking XP": {
+        "name": "烹饪经验",
+        "desc": {
+          "src": "XP multiplier for Cooking.",
+          "zh": "烹饪的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Farming XP": {
+        "name": "耕作经验",
+        "desc": {
+          "src": "XP multiplier for Farming.",
+          "zh": "耕作的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Crafting XP": {
+        "name": "制作经验",
+        "desc": {
+          "src": "XP multiplier for Crafting.",
+          "zh": "制作的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Dodge XP": {
+        "name": "闪避经验",
+        "desc": {
+          "src": "XP multiplier for Dodge.",
+          "zh": "闪避的经验倍率。"
+        }
+      },
+      "60 - XP Multipliers::Ride XP": {
+        "name": "乘骑经验",
+        "desc": {
+          "src": "XP multiplier for Ride.",
+          "zh": "乘骑的经验倍率。"
+        }
+      },
+      "99 - Debug::Log Skill XP Events": {
+        "name": "记录技能经验事件",
+        "desc": {
+          "src": "Verbose XP diagnostics.",
+          "zh": "输出详细的经验诊断信息。"
+        }
+      },
+      "99 - Debug::Log Compatibility": {
+        "name": "记录兼容性",
+        "desc": {
+          "src": "Log compatibility provider detection.",
+          "zh": "记录兼容性与提供方的检测结果。"
+        }
+      },
+      "17 - BES - Taming::Better Offspring Unlock Level": {
+        "name": "优质后代解锁等级",
+        "desc": {
+          "src": "Taming level where the better-offspring star roll starts.",
+          "zh": "开始优质后代星级判定的驯养等级。"
+        }
+      },
+      "17 - BES - Taming::Better Offspring Star Chance At 100": {
+        "name": "100 级优质后代星级概率",
+        "desc": {
+          "src": "Chance at skill 100 to raise vanilla m_minOffspringLevel by one for that birth attempt. Default 15%.",
+          "zh": "技能 100 级时，本次生育将原版 m_minOffspringLevel 提高 1 级的概率。默认 15%。"
+        }
+      },
+      "17 - BES - Taming::Hunger Info Unlock Level": {
+        "name": "饥饿状态信息解锁等级",
+        "desc": {
+          "src": "Taming level required to show hungry/fed state in tame hover text.",
+          "zh": "在驯服生物悬停提示中显示饥饿/饱食状态所需的驯养等级。"
+        }
+      },
+      "17 - BES - Taming::Tamed Loot Bonus Amount": {
+        "name": "驯服生物战利品数量",
+        "desc": {
+          "src": "Number of additional items added to a successful generated tamed-creature drop stack. Default +1.",
+          "zh": "驯服生物掉落堆叠成功生成时额外增加的物品数量。默认 +1。"
+        }
+      },
+      "17 - BES - Taming::Pregnancy Info Unlock Level": {
+        "name": "怀孕状态信息解锁等级",
+        "desc": {
+          "src": "Taming level required to show pregnancy state in tame hover text.",
+          "zh": "在驯服生物悬停提示中显示怀孕状态所需的驯养等级。"
+        }
+      },
+      "17 - BES - Taming::Tamed Loot Bonus Chance At 100": {
+        "name": "100 级驯服生物战利品概率",
+        "desc": {
+          "src": "Per generated tamed-creature drop stack, chance to add the configured bonus amount. Default 25% at skill 100.",
+          "zh": "每个生成的驯服生物掉落堆叠，有概率追加设定的加成数量。默认技能 100 级时 25%。"
+        }
+      },
+      "17 - BES - Taming::Offspring Star Cap": {
+        "name": "后代星级上限",
+        "desc": {
+          "src": "Maximum resulting star count allowed by the BES bonus (2 means level 3 / two stars). Other mods may still apply their own levels.",
+          "zh": "BES 加成允许的最终星级上限（2 表示 3 级/两颗星）。其他 MOD 仍可应用各自的等级。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Catch-Up Maximum Bonus": {
+      "src": "Catch-Up Maximum Bonus",
+      "zh": "追赶最大加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Progression Provider": {
+      "src": "Progression Provider",
+      "zh": "成长体系提供方",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Sleep XP": {
+      "src": "Sleep XP",
+      "zh": "睡眠经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Sleep XP Cooldown": {
+      "src": "Sleep XP Cooldown",
+      "zh": "睡眠经验冷却",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Cycle Rearm Fraction": {
+      "src": "Cycle Rearm Fraction",
+      "zh": "循环启动比例",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Cycle Trigger Fraction": {
+      "src": "Cycle Trigger Fraction",
+      "zh": "循环完成比例",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Minimum Stamina Spent": {
+      "src": "Minimum Stamina Spent",
+      "zh": "最低耐力消耗",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Biome Discovery XP": {
+      "src": "Biome Discovery XP",
+      "zh": "生物群系发现经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Location Discovery XP": {
+      "src": "Location Discovery XP",
+      "zh": "地点发现经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "XP Per Meter": {
+      "src": "XP Per Meter",
+      "zh": "每米经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Award Distance": {
+      "src": "Award Distance",
+      "zh": "结算距离",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Teleport Distance Cutoff": {
+      "src": "Teleport Distance Cutoff",
+      "zh": "传送距离上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Fallback Carry Weight": {
+      "src": "Fallback Carry Weight",
+      "zh": "备用负重值",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Headwind Assist": {
+      "src": "Headwind Assist",
+      "zh": "顶风助力",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Tame Completion XP": {
+      "src": "Tame Completion XP",
+      "zh": "驯服完成经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Successful Breeding XP": {
+      "src": "Successful Breeding XP",
+      "zh": "繁殖成功经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Improvised Mining": {
+      "src": "Improvised Mining",
+      "zh": "临时采矿",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Improvised Pickaxe Damage": {
+      "src": "Improvised Pickaxe Damage",
+      "zh": "临时采矿伤害",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Virtual Chop": {
+      "src": "Virtual Chop",
+      "zh": "虚拟劈砍",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Maximum Additional Seeds": {
+      "src": "Maximum Additional Seeds",
+      "zh": "额外种子上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Tree Seed Overrides": {
+      "src": "Tree Seed Overrides",
+      "zh": "树木种子覆盖",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Crouch Speed Identity": {
+      "src": "Crouch Speed Identity",
+      "zh": "潜行速度特性",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Farming Enhancements": {
+      "src": "Farming Enhancements",
+      "zh": "农耕增强",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Foraging AOE Harvest": {
+      "src": "Foraging AOE Harvest",
+      "zh": "采集范围收获",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Growth Time Information": {
+      "src": "Growth Time Information",
+      "zh": "生长时间信息",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Foraging Respawn Information": {
+      "src": "Foraging Respawn Information",
+      "zh": "采集可再生信息",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear Crafting XP": {
+      "src": "Gear Crafting XP",
+      "zh": "装备制作经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear XP - Ammunition": {
+      "src": "Gear XP - Ammunition",
+      "zh": "装备经验 - 弹药",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear XP - Capes": {
+      "src": "Gear XP - Capes",
+      "zh": "装备经验 - 披风",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear XP - Armor": {
+      "src": "Gear XP - Armor",
+      "zh": "装备经验 - 护甲",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear XP - Shields": {
+      "src": "Gear XP - Shields",
+      "zh": "装备经验 - 盾",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear XP - One-Handed": {
+      "src": "Gear XP - One-Handed",
+      "zh": "装备经验 - 单手",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear XP - Bows": {
+      "src": "Gear XP - Bows",
+      "zh": "装备经验 - 弓",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Gear XP - Two-Handed": {
+      "src": "Gear XP - Two-Handed",
+      "zh": "装备经验 - 双手",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Blacksmithing Material Efficiency": {
+      "src": "Blacksmithing Material Efficiency",
+      "zh": "锻造材料效率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Material Mastery": {
+      "src": "Material Mastery",
+      "zh": "材质精通",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Kitchen Mastery": {
+      "src": "Kitchen Mastery",
+      "zh": "烹饪精通",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Dual Mastery": {
+      "src": "Dual Mastery",
+      "zh": "双持精通",
+      "homes": [
+        "method:BalrondExtraSkills.JsonLoader.SeedSkillsReworkedAliases"
+      ],
+      "seg": "names"
+    },
+    "Better Archery": {
+      "src": "Better Archery",
+      "zh": "更佳射术",
+      "homes": [
+        "method:BalrondExtraSkills.Compatibility.ModPresenceCompat.get_IsBetterArcheryActive"
+      ],
+      "seg": "names"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondSkillLevelupMessagePatch/Player_Message_SkillupTokenFix"
+      ],
+      "seg": "tips"
+    },
+    "BES custom skill": {
+      "src": "BES custom skill",
+      "zh": "BES 自定义技能",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondSkillSystem.RaiseSkill"
+      ],
+      "seg": "tips"
+    },
+    "Endurance": {
+      "src": "Endurance",
+      "zh": "耐力",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondSkillSystem.IsPlainEnduranceAlias",
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondSkillSystem/Skills_Save_CustomSkillStorage_Patch",
+        "method:BalrondExtraSkills.BesSkillSaveGuard.GetSavePatchOwners"
+      ],
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondSkillSystem/Skills_Load_CustomSkillStorage_Patch"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondTranslator.GetMergedLanguage",
+        "method:BalrondExtraSkills.BesLocalization.English",
+        "method:BalrondExtraSkills.JsonLoader.ValidateRequiredSkillKeys",
+        "method:BalrondExtraSkills.TranslationPatches.GetTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Vitality": {
+      "src": "Vitality",
+      "zh": "活力",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Exploration": {
+      "src": "Exploration",
+      "zh": "探索",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor",
+        "method:BalrondExtraSkills.ExplorationSkill.Award"
+      ],
+      "seg": "tips"
+    },
+    "Hauling": {
+      "src": "Hauling",
+      "zh": "搬运",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sailing": {
+      "src": "Sailing",
+      "zh": "航行",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Taming": {
+      "src": "Taming",
+      "zh": "驯服",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Raises maximum health and health regeneration.": {
+      "src": "Raises maximum health and health regeneration.",
+      "zh": "提升最大生命值与生命回复速度。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Raises maximum Eitr and Eitr regeneration.": {
+      "src": "Raises maximum Eitr and Eitr regeneration.",
+      "zh": "提升最大埃达之能与埃达之能回复速度。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Raises maximum stamina and stamina regeneration.": {
+      "src": "Raises maximum stamina and stamina regeneration.",
+      "zh": "提升最大耐力与耐力回复速度。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Expands map discovery radius.": {
+      "src": "Expands map discovery radius.",
+      "zh": "扩大地图探索半径。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Increases armor.": {
+      "src": "Increases armor.",
+      "zh": "提升护甲。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Increases carry weight.": {
+      "src": "Increases carry weight.",
+      "zh": "提升负重。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Improves ship handling and reduces collision damage.": {
+      "src": "Improves ship handling and reduces collision damage.",
+      "zh": "改善船只操控并降低撞击伤害。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Speeds basic taming. Progressing taming and successful breeding train the skill.": {
+      "src": "Speeds basic taming. Progressing taming and successful breeding train the skill.",
+      "zh": "加快基础驯服速度。驯服取得进展、繁育成功都会提升该技能。",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:BalrondExtraSkills.BesSkillSaveGuard.GetSavePatchOwners"
+      ],
+      "seg": "tips"
+    },
+    "translation loading": {
+      "src": "translation loading",
+      "zh": "翻译文件载入",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "Harmony compatibility registration": {
+      "src": "Harmony compatibility registration",
+      "zh": "Harmony 兼容性注册",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "Harmony diagnostics": {
+      "src": "Harmony diagnostics",
+      "zh": "Harmony 诊断",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "localization refresh": {
+      "src": "localization refresh",
+      "zh": "本地化刷新",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "embedded asset loading": {
+      "src": "embedded asset loading",
+      "zh": "内嵌资源载入",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "skill definition refresh": {
+      "src": "skill definition refresh",
+      "zh": "技能定义刷新",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "SkillsReworked compatibility warmup": {
+      "src": "SkillsReworked compatibility warmup",
+      "zh": "SkillsReworked 兼容预热",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "OdinHorse compatibility warmup": {
+      "src": "OdinHorse compatibility warmup",
+      "zh": "OdinHorse 兼容预热",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "MonsterMayhem Taming compatibility warmup": {
+      "src": "MonsterMayhem Taming compatibility warmup",
+      "zh": "MonsterMayhem 驯化兼容性预热",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "Total Level HUD initialization": {
+      "src": "Total Level HUD initialization",
+      "zh": "总等级 HUD 初始化",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "compatibility report": {
+      "src": "compatibility report",
+      "zh": "兼容性报告",
+      "homes": [
+        "method:BalrondExtraSkills.BesBootstrap.Start"
+      ],
+      "seg": "tips"
+    },
+    "Fists": {
+      "src": "Fists",
+      "zh": "小拳拳",
+      "homes": [
+        "method:BalrondExtraSkills.VanillaSkillTypes..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Unarmed": {
+      "src": "Unarmed",
+      "zh": "徒手",
+      "homes": [
+        "method:BalrondExtraSkills.VanillaSkillTypes..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "homes": [
+        "method:BalrondExtraSkills.ShaderReplacment.checkNaming",
+        "method:BalrondExtraSkills.ShaderReplacment.setProperValue"
+      ],
+      "seg": "tips"
+    },
+    "Particles/Standard Surface2": {
+      "src": "Particles/Standard Surface2",
+      "zh": "Particles/Standard Surface2",
+      "homes": [
+        "method:BalrondExtraSkills.ShaderReplacment..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Particles/Standard Unlit2": {
+      "src": "Particles/Standard Unlit2",
+      "zh": "Particles/Standard Unlit2",
+      "homes": [
+        "method:BalrondExtraSkills.ShaderReplacment..ctor"
+      ],
+      "seg": "tips"
+    },
+    "00 - General": {
+      "src": "00 - General",
+      "zh": "00 - 通用",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Server owns synchronized gameplay settings while connected.": {
+      "src": "Server owns synchronized gameplay settings while connected.",
+      "zh": "联机时，同步的游戏玩法设置由服务器掌控。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Global XP Multiplier": {
+      "src": "Global XP Multiplier",
+      "zh": "全局经验倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Global multiplier applied to skill XP.": {
+      "src": "Global multiplier applied to skill XP.",
+      "zh": "应用于技能经验的全局倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "01 - Progression": {
+      "src": "01 - Progression",
+      "zh": "01 - 成长",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skill Floors Enabled": {
+      "src": "Skill Floors Enabled",
+      "zh": "启用技能下限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Legacy option: applies while Recovery Mode is Legacy. Permanent milestones 25→0, 50→25, 75→50, 100→75.": {
+      "src": "Legacy option: applies while Recovery Mode is Legacy. Permanent milestones 25→0, 50→25, 75→50, 100→75.",
+      "zh": "永久里程碑：25→0、50→25、75→50、100→75。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Recovery Mode": {
+      "src": "Recovery Mode",
+      "zh": "恢复模式",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Legacy preserves old Skill Floors Enabled behavior. Off: no protection. SkillFloors: use milestone floors. CatchUpXp: bonus use-XP while below the previous record (native skills only).": {
+      "src": "Legacy preserves old Skill Floors Enabled behavior. Off: no protection. SkillFloors: use milestone floors. CatchUpXp: bonus use-XP while below the previous record (native skills only).",
+      "zh": "Legacy 保持旧版「启用技能下限」的行为。Off 不做保护。SkillFloors 采用里程碑下限。CatchUpXp 在低于历史最高值时给予额外使用经验（仅原版技能）。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Catch-Up Bonus Per Lost Level": {
+      "src": "Catch-Up Bonus Per Lost Level",
+      "zh": "每落后一级的追赶加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Extra XP multiplier per lost continuous skill level while catching up. 0.15 = +15% per level.": {
+      "src": "Extra XP multiplier per lost continuous skill level while catching up. 0.15 = +15% per level.",
+      "zh": "追赶时每落后一级技能追加的经验倍率。0.15 表示每级 +15%。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Maximum EXTRA catch-up multiplier. 1.5 = total x2.5. Inactive once the former highest whole level is reached.": {
+      "src": "Maximum EXTRA catch-up multiplier. 1.5 = total x2.5. Inactive once the former highest whole level is reached.",
+      "zh": "追赶额外倍率的上限。1.5 表示合计 2.5 倍。达到此前最高整级后不再生效。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Protect Mastered Skills At 100": {
+      "src": "Protect Mastered Skills At 100",
+      "zh": "保护已达 100 级的精通技能",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, a skill that unlocked the 100 milestone cannot lose levels on death.": {
+      "src": "If enabled, a skill that unlocked the 100 milestone cannot lose levels on death.",
+      "zh": "开启后，已解锁 100 级里程碑的技能不会在死亡时掉级。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "02 - Total Level": {
+      "src": "02 - Total Level",
+      "zh": "02 - 总等级",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Auto uses SkillsReworked Character Level/XP when available, otherwise native continuous skill average.": {
+      "src": "Auto uses SkillsReworked Character Level/XP when available, otherwise native continuous skill average.",
+      "zh": "自动模式：若检测到 SkillsReworked，则使用它的角色等级/经验，否则使用原生的连续技能平均值。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Excluded Skill IDs": {
+      "src": "Excluded Skill IDs",
+      "zh": "排除的技能 ID",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated numeric skill IDs excluded from Total Level.": {
+      "src": "Comma separated numeric skill IDs excluded from Total Level.",
+      "zh": "不计入总等级的技能 ID，多个数字 ID 之间用逗号分隔。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "03 - Total Level HUD": {
+      "src": "03 - Total Level HUD",
+      "zh": "03 - 总等级 HUD",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show the lightweight Total Level HUD.": {
+      "src": "Show the lightweight Total Level HUD.",
+      "zh": "显示精简版总等级 HUD。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Position X": {
+      "src": "Position X",
+      "zh": "X 位置",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Local HUD X position. Shift+LMB drag also updates it.": {
+      "src": "Local HUD X position. Shift+LMB drag also updates it.",
+      "zh": "本地 HUD 的 X 位置。按住 Shift + 鼠标左键拖动也会更新它。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Position Y": {
+      "src": "Position Y",
+      "zh": "Y 位置",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Local HUD Y position. Shift+LMB drag also updates it.": {
+      "src": "Local HUD Y position. Shift+LMB drag also updates it.",
+      "zh": "本地 HUD 的 Y 位置。按住 Shift + 鼠标左键拖动也会更新它。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Local HUD scale. Ctrl+LMB drag also updates it.": {
+      "src": "Local HUD scale. Ctrl+LMB drag also updates it.",
+      "zh": "本地 HUD 的大小。按住 Ctrl + 鼠标左键拖动也会更新它。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Percent": {
+      "src": "Show Percent",
+      "zh": "显示百分比",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show progress percentage next to the bar.": {
+      "src": "Show progress percentage next to the bar.",
+      "zh": "在进度条旁显示进度百分比。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show Skill Average With SkillsReworked": {
+      "src": "Show Skill Average With SkillsReworked",
+      "zh": "使用 SkillsReworked 时也显示技能平均值",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "When SkillsReworked owns primary level/XP, also show BES skill average.": {
+      "src": "When SkillsReworked owns primary level/XP, also show BES skill average.",
+      "zh": "当主等级/经验由 SkillsReworked 掌管时，同时显示 BES 技能平均值。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "10 - BES - Vitality": {
+      "src": "10 - BES - Vitality",
+      "zh": "10 - BES - 活力",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Vitality custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the Vitality custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用活力。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP Multiplier": {
+      "src": "XP Multiplier",
+      "zh": "经验倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Vitality XP multiplier.": {
+      "src": "Vitality XP multiplier.",
+      "zh": "活力的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Effect Multiplier": {
+      "src": "Effect Multiplier",
+      "zh": "效果倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Vitality effect multiplier.": {
+      "src": "Vitality effect multiplier.",
+      "zh": "活力的效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Health Bonus At 100": {
+      "src": "Health Bonus At 100",
+      "zh": "100 级时的生命加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Signed effect becomes ±this value with NegativeSkills.": {
+      "src": "Signed effect becomes ±this value with NegativeSkills.",
+      "zh": "配合 NegativeSkills 时，带正负号的效果会变为 ±此值。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Health Regen Bonus % At 100": {
+      "src": "Health Regen Bonus % At 100",
+      "zh": "100 级生命回复加成 %",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Health regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.": {
+      "src": "Health regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.",
+      "zh": "技能 100 级时的生命回复修正。默认 +10%；从 0 级起线性提升，负技能按镜像取值。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Food XP Per Health": {
+      "src": "Food XP Per Health",
+      "zh": "每点食物生命值的经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP per food-health value.": {
+      "src": "XP per food-health value.",
+      "zh": "按食物提供的生命值给予经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Max Food XP Per Eat": {
+      "src": "Max Food XP Per Eat",
+      "zh": "每次进食的最大食物经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cap per successful EatFood.": {
+      "src": "Cap per successful EatFood.",
+      "zh": "每次成功进食（EatFood）的经验上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP after a real sleep/wake transition.": {
+      "src": "XP after a real sleep/wake transition.",
+      "zh": "完成一次真实的入睡/醒来过程后给予经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Anti-duplicate cooldown.": {
+      "src": "Anti-duplicate cooldown.",
+      "zh": "防止重复计数的冷却时间。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "11 - BES - Arcana": {
+      "src": "11 - BES - Arcana",
+      "zh": "11 - BES - 秘术",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Arcana custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the Arcana custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用秘术。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Arcana XP multiplier.": {
+      "src": "Arcana XP multiplier.",
+      "zh": "秘术的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Arcana effect multiplier.": {
+      "src": "Arcana effect multiplier.",
+      "zh": "秘术的效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Eitr Bonus At 100": {
+      "src": "Eitr Bonus At 100",
+      "zh": "100 级时的埃达之能加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Eitr Regen Bonus % At 100": {
+      "src": "Eitr Regen Bonus % At 100",
+      "zh": "100 级埃达之能回复加成 %",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Eitr regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.": {
+      "src": "Eitr regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.",
+      "zh": "技能 100 级时的埃达之能回复修正。默认 +10%；从 0 级起线性提升，负技能按镜像取值。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Food XP Per Eitr": {
+      "src": "Food XP Per Eitr",
+      "zh": "每点食物埃达之能的经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP per Eitr food value.": {
+      "src": "XP per Eitr food value.",
+      "zh": "按食物提供的埃达之能给予经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP Per Eitr Spent": {
+      "src": "XP Per Eitr Spent",
+      "zh": "每点已消耗埃达之能的经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP for actually spent Eitr.": {
+      "src": "XP for actually spent Eitr.",
+      "zh": "按实际消耗的埃达之能给予经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Max XP Per Spend Event": {
+      "src": "Max XP Per Spend Event",
+      "zh": "单次消耗事件的经验上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cap for one Eitr spend event.": {
+      "src": "Cap for one Eitr spend event.",
+      "zh": "单次埃达之能消耗事件的经验上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "12 - BES - Endurance": {
+      "src": "12 - BES - Endurance",
+      "zh": "12 - BES - 耐力",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the BES Endurance custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the BES Endurance custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用耐力。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Endurance XP multiplier.": {
+      "src": "Endurance XP multiplier.",
+      "zh": "耐力的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Endurance effect multiplier.": {
+      "src": "Endurance effect multiplier.",
+      "zh": "耐力的效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Stamina Bonus At 100": {
+      "src": "Stamina Bonus At 100",
+      "zh": "100 级时的耐力加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Stamina Regen Bonus % At 100": {
+      "src": "Stamina Regen Bonus % At 100",
+      "zh": "100 级耐力回复加成 %",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Stamina regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.": {
+      "src": "Stamina regeneration modifier at skill 100. Default +10%; scales linearly from 0 at skill 0 and mirrors for negative skills.",
+      "zh": "技能 100 级时的耐力回复修正。默认 +10%；从 0 级起线性提升，负技能按镜像取值。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cycle arms at this fraction of max stamina.": {
+      "src": "Cycle arms at this fraction of max stamina.",
+      "zh": "耐力回升到最大耐力的该比例时，循环重新进入待发状态。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cycle completes below this fraction.": {
+      "src": "Cycle completes below this fraction.",
+      "zh": "耐力低于该比例时，循环结算完成。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Minimum spent stamina before XP can be awarded.": {
+      "src": "Minimum spent stamina before XP can be awarded.",
+      "zh": "给予经验前需要消耗的最低耐力。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP Per Stamina Spent": {
+      "src": "XP Per Stamina Spent",
+      "zh": "每点消耗耐力的经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP per stamina spent in a valid cycle.": {
+      "src": "XP per stamina spent in a valid cycle.",
+      "zh": "在一次有效循环中，按消耗的耐力给予经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Max XP Per Cycle": {
+      "src": "Max XP Per Cycle",
+      "zh": "每次循环的经验上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP cap per exertion cycle.": {
+      "src": "XP cap per exertion cycle.",
+      "zh": "每次体力消耗循环的经验上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Legacy Exhausted Threshold": {
+      "src": "Legacy Exhausted Threshold",
+      "zh": "旧版力竭界限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Compatibility-only legacy config; cycle fraction is authoritative.": {
+      "src": "Compatibility-only legacy config; cycle fraction is authoritative.",
+      "zh": "仅为兼容保留的旧版配置；实际以循环比例为准。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "13 - BES - Exploration": {
+      "src": "13 - BES - Exploration",
+      "zh": "13 - BES - 探索",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Exploration custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the Exploration custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用探索。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Exploration XP multiplier.": {
+      "src": "Exploration XP multiplier.",
+      "zh": "探索的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Exploration effect multiplier.": {
+      "src": "Exploration effect multiplier.",
+      "zh": "探索的效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Base Radius": {
+      "src": "Base Radius",
+      "zh": "基础半径",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reference minimap reveal radius.": {
+      "src": "Reference minimap reveal radius.",
+      "zh": "小地图探索范围的基准半径。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Bonus Pixel Rings At 100": {
+      "src": "Bonus Pixel Rings At 100",
+      "zh": "100 级时的额外像素环",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Map reveal bonus at level 100.": {
+      "src": "Map reveal bonus at level 100.",
+      "zh": "100 级时的地图探索加成。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Minimum Radius Multiplier": {
+      "src": "Minimum Radius Multiplier",
+      "zh": "最小半径倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Safety floor for negative Exploration.": {
+      "src": "Safety floor for negative Exploration.",
+      "zh": "探索等级为负时的半径下限保护。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP Per New Pixel": {
+      "src": "XP Per New Pixel",
+      "zh": "每个新像素的经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP per newly revealed minimap pixel.": {
+      "src": "XP per newly revealed minimap pixel.",
+      "zh": "按新探索出的小地图像素给予经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Max Pixel XP Per Pass": {
+      "src": "Max Pixel XP Per Pass",
+      "zh": "每轮探索的像素经验上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP cap per map explore pass.": {
+      "src": "XP cap per map explore pass.",
+      "zh": "每轮地图探索的经验上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP for a new biome.": {
+      "src": "XP for a new biome.",
+      "zh": "发现新生物群系时给予的经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP for a new named location.": {
+      "src": "XP for a new named location.",
+      "zh": "发现新的具名地点时给予的经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "14 - BES - Fortitude": {
+      "src": "14 - BES - Fortitude",
+      "zh": "14 - BES - 坚韧",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Fortitude custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the Fortitude custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用坚韧。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fortitude XP multiplier.": {
+      "src": "Fortitude XP multiplier.",
+      "zh": "坚韧的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fortitude effect multiplier.": {
+      "src": "Fortitude effect multiplier.",
+      "zh": "坚韧的效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Armor Bonus At 100": {
+      "src": "Armor Bonus At 100",
+      "zh": "100 级时的护甲加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP Per HP Lost": {
+      "src": "XP Per HP Lost",
+      "zh": "每点损失生命值的经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP per HP actually lost.": {
+      "src": "XP per HP actually lost.",
+      "zh": "按实际损失的生命值给予经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Max XP Per Hit": {
+      "src": "Max XP Per Hit",
+      "zh": "每次受击的经验上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cap per damage event.": {
+      "src": "Cap per damage event.",
+      "zh": "每次受伤事件的经验上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Elemental XP Multiplier": {
+      "src": "Elemental XP Multiplier",
+      "zh": "元素伤害经验倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiplier for elemental/environment-like damage.": {
+      "src": "Multiplier for elemental/environment-like damage.",
+      "zh": "元素伤害与环境类伤害的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Environmental XP Multiplier": {
+      "src": "Environmental XP Multiplier",
+      "zh": "环境伤害经验倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiplier for environmental damage.": {
+      "src": "Multiplier for environmental damage.",
+      "zh": "环境伤害的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Self And Fall XP Multiplier": {
+      "src": "Self And Fall XP Multiplier",
+      "zh": "自伤与坠落经验倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Default zero to prevent deliberate self/fall farming.": {
+      "src": "Default zero to prevent deliberate self/fall farming.",
+      "zh": "默认为 0，以防刻意用自伤或坠落刷经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "15 - BES - Hauling": {
+      "src": "15 - BES - Hauling",
+      "zh": "15 - BES - 负重",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Hauling custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the Hauling custom skill. Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用负重。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Hauling XP multiplier.": {
+      "src": "Hauling XP multiplier.",
+      "zh": "负重的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Hauling effect multiplier.": {
+      "src": "Hauling effect multiplier.",
+      "zh": "负重的效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Carry Weight Bonus At 100": {
+      "src": "Carry Weight Bonus At 100",
+      "zh": "100 级时的负重加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Training Load Threshold": {
+      "src": "Training Load Threshold",
+      "zh": "训练负重上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Minimum load/capacity ratio.": {
+      "src": "Minimum load/capacity ratio.",
+      "zh": "触发训练所需的最低负重/负重上限比例。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Base XP per valid meter.": {
+      "src": "Base XP per valid meter.",
+      "zh": "每米有效移动距离的基础经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Batch distance between skill writes.": {
+      "src": "Batch distance between skill writes.",
+      "zh": "累计多少距离后批量写入技能数据。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Max Load XP Multiplier": {
+      "src": "Max Load XP Multiplier",
+      "zh": "最大超载经验倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum overload training multiplier.": {
+      "src": "Maximum overload training multiplier.",
+      "zh": "超载训练时的最大经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Movement above this per update is ignored.": {
+      "src": "Movement above this per update is ignored.",
+      "zh": "每次更新移动量超过此值将被忽略。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fallback capacity for training threshold.": {
+      "src": "Fallback capacity for training threshold.",
+      "zh": "无法取得实际负重时，用于计算训练上限的替代负重上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "16 - BES - Sailing": {
+      "src": "16 - BES - Sailing",
+      "zh": "16 - BES - 航行",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Sailing custom skill (15007). Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the Sailing custom skill (15007). Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用航行技能 15007。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Sailing XP multiplier.": {
+      "src": "Sailing XP multiplier.",
+      "zh": "航行的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Sailing effect multiplier.": {
+      "src": "Sailing effect multiplier.",
+      "zh": "航行的效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Only the helmsman earns this XP.": {
+      "src": "Only the helmsman earns this XP.",
+      "zh": "只有掌舵者能获得这份经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Distance batched before awarding XP.": {
+      "src": "Distance batched before awarding XP.",
+      "zh": "累计多少航行距离后结算经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Steering Response At 100": {
+      "src": "Steering Response At 100",
+      "zh": "100 级时的转向响应",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "+10% default; signed with NegativeSkills.": {
+      "src": "+10% default; signed with NegativeSkills.",
+      "zh": "默认 +10%；配合 NegativeSkills 时按正负号取反。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Acceleration At 100": {
+      "src": "Acceleration At 100",
+      "zh": "100 级时的加速度",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "+5% propulsion response at skill 100.": {
+      "src": "+5% propulsion response at skill 100.",
+      "zh": "默认 +5%；不提供最高航速加成。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Top Speed Bonus At 100": {
+      "src": "Top Speed Bonus At 100",
+      "zh": "100 级最高航速加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional sail-force/top-speed layer for the active helmsman. Default 0% to preserve the previous BES balance; server owners can opt in. Signed with NegativeSkills.": {
+      "src": "Additional sail-force/top-speed layer for the active helmsman. Default 0% to preserve the previous BES balance; server owners can opt in. Signed with NegativeSkills.",
+      "zh": "为当前掌舵者叠加的帆力/最高航速加成层。默认 0%，保持此前的 BES 平衡；服务器管理员可自行开启。安装 NegativeSkills 时按符号取反。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Collision Damage Reduction At 100": {
+      "src": "Collision Damage Reduction At 100",
+      "zh": "100 级碰撞伤害减免",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reduces ship collision and water-impact damage while this player is the helmsman. Default 20% at skill 100.": {
+      "src": "Reduces ship collision and water-impact damage while this player is the helmsman. Default 20% at skill 100.",
+      "zh": "该玩家掌舵时降低船只碰撞与水面撞击伤害。默认技能 100 级时 20%。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Narrow the vanilla dead-headwind zone as Sailing rises. Uses the vanilla 0.75/0.80 wind-dot edge and interpolates toward the configured level-100 thresholds.": {
+      "src": "Narrow the vanilla dead-headwind zone as Sailing rises. Uses the vanilla 0.75/0.80 wind-dot edge and interpolates toward the configured level-100 thresholds.",
+      "zh": "随航行等级提升收窄原版的顶风失效区。基于原版 0.75/0.80 的风向点积边界，向设定的 100 级的临界值平滑过渡。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Level 100 Dead Zone Start": {
+      "src": "Level 100 Dead Zone Start",
+      "zh": "100 级死角起点",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Vanilla starts losing sail force near wind-dot 0.75. At Sailing 100 this moves toward this value. Default 0.92.": {
+      "src": "Vanilla starts losing sail force near wind-dot 0.75. At Sailing 100 this moves toward this value. Default 0.92.",
+      "zh": "原版在风向点积接近 0.75 时开始损失帆力。航行 100 级时此边界向该值移动。默认 0.92。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Level 100 Dead Zone End": {
+      "src": "Level 100 Dead Zone End",
+      "zh": "100 级死角终点",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Vanilla reaches zero sail force near wind-dot 0.80. At Sailing 100 this moves toward this value. Default 0.97.": {
+      "src": "Vanilla reaches zero sail force near wind-dot 0.80. At Sailing 100 this moves toward this value. Default 0.97.",
+      "zh": "原版在风向点积接近 0.80 时帆力归零。航行 100 级时此边界向该值移动。默认 0.97。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "17 - BES - Taming": {
+      "src": "17 - BES - Taming",
+      "zh": "17 - BES - 驯养",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Taming custom skill (15008). Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.": {
+      "src": "Enable the Taming custom skill (15008). Disabled removes it from game-facing skill lists, commands, XP and effects while preserving stored progression for safe re-enable.",
+      "zh": "启用自定义技能「驯养」（15008）。停用后会从游戏的技能列表、命令、经验与效果中移除该技能，同时保留已存进度，便于之后安全重新启用。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Taming XP multiplier.": {
+      "src": "Taming XP multiplier.",
+      "zh": "驯养经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Taming effect multiplier.": {
+      "src": "Taming effect multiplier.",
+      "zh": "驯养效果倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Taming Time Reduction At 100": {
+      "src": "Taming Time Reduction At 100",
+      "zh": "100 级驯服时间缩短",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reduces required taming time for the nearby responsible player. Default 30% at skill 100.": {
+      "src": "Reduces required taming time for the nearby responsible player. Default 30% at skill 100.",
+      "zh": "缩短附近负责人所需的驯化时间。技能 100 级时默认 30%。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Progress XP Per Full Tame": {
+      "src": "Progress XP Per Full Tame",
+      "zh": "每次完整驯化的进度经验",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Total XP distributed gradually across 0-100% observed taming progress. Default 15 XP for a complete tame, plus completion XP.": {
+      "src": "Total XP distributed gradually across 0-100% observed taming progress. Default 15 XP for a complete tame, plus completion XP.",
+      "zh": "总 XP 会随驯服进度 0-100% 逐步发放。默认完全驯服一次给 15 XP，另有完成奖励。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional XP awarded when a nearby creature transitions to tamed.": {
+      "src": "Additional XP awarded when a nearby creature transitions to tamed.",
+      "zh": "附近生物完成驯化时奖励的额外经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "XP awarded when a nearby tame successfully becomes pregnant.": {
+      "src": "XP awarded when a nearby tame successfully becomes pregnant.",
+      "zh": "周围驯服生物成功怀孕时获得的经验。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Influence Radius": {
+      "src": "Influence Radius",
+      "zh": "影响半径",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum distance used to associate taming and breeding events with the closest player.": {
+      "src": "Maximum distance used to associate taming and breeding events with the closest player.",
+      "zh": "将驯化与繁殖事件归到最近玩家时使用的最大距离。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "30 - Vanilla - Pickaxes": {
+      "src": "30 - Vanilla - Pickaxes",
+      "zh": "30 - 原版 - 镐",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional Pickaxe Damage": {
+      "src": "Additional Pickaxe Damage",
+      "zh": "额外镐击伤害",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Existing BES extra pickaxe damage layer.": {
+      "src": "Existing BES extra pickaxe damage layer.",
+      "zh": "BES 已有的额外镐击伤害层。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Damage Bonus Multiplier": {
+      "src": "Damage Bonus Multiplier",
+      "zh": "伤害加成倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiplier for the BES damage layer.": {
+      "src": "Multiplier for the BES damage layer.",
+      "zh": "BES 伤害层的倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Damage Bonus At 100": {
+      "src": "Damage Bonus At 100",
+      "zh": "100 级时的伤害加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Default +25%; negative skill mirrors it downward.": {
+      "src": "Default +25%; negative skill mirrors it downward.",
+      "zh": "默认 +25%；技能等级为负时对称地反向降低。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Small chance for qualifying non-pickaxe physical hits to add tiny pickaxe damage to mineables.": {
+      "src": "Small chance for qualifying non-pickaxe physical hits to add tiny pickaxe damage to mineables.",
+      "zh": "符合条件的非镐类物理攻击有较小几率对可采矿物附加少量镐击伤害。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Improvised Mining Chance At 100": {
+      "src": "Improvised Mining Chance At 100",
+      "zh": "100 级时的临时采矿几率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Default 8% at Pickaxes 100.": {
+      "src": "Default 8% at Pickaxes 100.",
+      "zh": "镐技能 100 级时默认为 8%。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Tiny fixed pickaxe component; target drop logic remains untouched.": {
+      "src": "Tiny fixed pickaxe component; target drop logic remains untouched.",
+      "zh": "固定的少量镐击伤害；目标的掉落逻辑不受影响。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional Stamina Reduction": {
+      "src": "Additional Stamina Reduction",
+      "zh": "额外耐力消耗降低",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Existing BES pickaxe stamina effect.": {
+      "src": "Existing BES pickaxe stamina effect.",
+      "zh": "BES 已有的镐类耐力效果。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Stamina Effect Multiplier": {
+      "src": "Stamina Effect Multiplier",
+      "zh": "耐力效果倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiplier for BES stamina effect.": {
+      "src": "Multiplier for BES stamina effect.",
+      "zh": "BES 耐力效果的倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Stamina Reduction At 100": {
+      "src": "Stamina Reduction At 100",
+      "zh": "100 级时的耐力消耗降低",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Default -25%; negative skill increases cost symmetrically.": {
+      "src": "Default -25%; negative skill increases cost symmetrically.",
+      "zh": "默认 -25%；技能等级为负时对称地提高消耗。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Minimum Cost Multiplier": {
+      "src": "Minimum Cost Multiplier",
+      "zh": "最低消耗倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Safety floor for final stamina cost.": {
+      "src": "Safety floor for final stamina cost.",
+      "zh": "最终耐力消耗的下限保护。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "31 - Vanilla - Wood Cutting": {
+      "src": "31 - Vanilla - Wood Cutting",
+      "zh": "31 - 原版 - 伐木",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional Chop Damage": {
+      "src": "Additional Chop Damage",
+      "zh": "额外劈砍伤害",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Existing BES chop damage layer.": {
+      "src": "Existing BES chop damage layer.",
+      "zh": "BES 已有的劈砍伤害层。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Chop Bonus Multiplier": {
+      "src": "Chop Bonus Multiplier",
+      "zh": "劈砍加成倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiplier for BES chop effect.": {
+      "src": "Multiplier for BES chop effect.",
+      "zh": "BES 劈砍效果的倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Chop Bonus At 100": {
+      "src": "Chop Bonus At 100",
+      "zh": "100 级时的劈砍加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Default +25%; negative skill mirrors downward.": {
+      "src": "Default +25%; negative skill mirrors downward.",
+      "zh": "默认 +25%；技能等级为负时对称地反向降低。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Minimum Chop To Scale": {
+      "src": "Minimum Chop To Scale",
+      "zh": "劈砍加成的最低伤害",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Minimum existing chop damage.": {
+      "src": "Minimum existing chop damage.",
+      "zh": "参与加成所需的最低原有劈砍伤害。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Allows physical attacks to gain a small tree-only chop component at non-negative skill.": {
+      "src": "Allows physical attacks to gain a small tree-only chop component at non-negative skill.",
+      "zh": "技能等级不为负时，允许物理攻击附带少量仅对树木生效的劈砍成分。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Virtual Chop Multiplier": {
+      "src": "Virtual Chop Multiplier",
+      "zh": "虚拟劈砍倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Multiplier for virtual chop.": {
+      "src": "Multiplier for virtual chop.",
+      "zh": "虚拟劈砍的倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Virtual Chop At 100": {
+      "src": "Virtual Chop At 100",
+      "zh": "100 级时的虚拟劈砍",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Up to 12% physical damage converted at 100.": {
+      "src": "Up to 12% physical damage converted at 100.",
+      "zh": "100 级时最多将 12% 的物理伤害转换为劈砍。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Virtual Chop Only Without Chop Damage": {
+      "src": "Virtual Chop Only Without Chop Damage",
+      "zh": "仅在无劈砍伤害时启用虚拟劈砍",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Avoid stacking virtual chop onto real axes.": {
+      "src": "Avoid stacking virtual chop onto real axes.",
+      "zh": "避免虚拟劈砍与真正的斧头伤害叠加。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional Seed Return": {
+      "src": "Additional Seed Return",
+      "zh": "额外种子返还",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Plantable trees felled with Wood Cutting can drop extra matching seed items. Uses plant/cultivator data and does not replace vanilla drops.": {
+      "src": "Plantable trees felled with Wood Cutting can drop extra matching seed items. Uses plant/cultivator data and does not replace vanilla drops.",
+      "zh": "用伐木砍伐的可种植树木可额外掉落对应的种子。基于种植/锄头数据，不会替换原版掉落。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional Seed Chance At 100": {
+      "src": "Additional Seed Chance At 100",
+      "zh": "100 级额外种子概率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Chance per configured extra-seed roll. Default 100% at Wood Cutting 100, scaling linearly from 0.": {
+      "src": "Chance per configured extra-seed roll. Default 100% at Wood Cutting 100, scaling linearly from 0.",
+      "zh": "每次额外种子判定的概率。默认伐木 100 级时 100%，从 0 级起线性提升。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum extra seed rolls when a mapped plantable tree is felled.": {
+      "src": "Maximum extra seed rolls when a mapped plantable tree is felled.",
+      "zh": "砍伐已映射可种植树木时的额外种子判定次数上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Optional comma-separated maturePrefab:seedPrefab mappings for modded trees, e.g. MyTree:MyTreeSeeds. Automatic Plant/Piece discovery is used first.": {
+      "src": "Optional comma-separated maturePrefab:seedPrefab mappings for modded trees, e.g. MyTree:MyTreeSeeds. Automatic Plant/Piece discovery is used first.",
+      "zh": "可选的模组树木映射，格式为 成熟体预制件:种子预制件，逗号分隔，如 MyTree:MyTreeSeeds。优先使用 Plant/Piece 自动发现。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "32 - Vanilla - Sneak": {
+      "src": "32 - Vanilla - Sneak",
+      "zh": "32 - 原版 - 潜行",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Existing BES Sneak speed identity.": {
+      "src": "Existing BES Sneak speed identity.",
+      "zh": "BES 已有的潜行速度特性。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Speed Bonus At 100": {
+      "src": "Speed Bonus At 100",
+      "zh": "100 级时的速度加成",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Default +20%; negative skill mirrors downward.": {
+      "src": "Default +20%; negative skill mirrors downward.",
+      "zh": "默认 +20%；技能等级为负时对称地反向降低。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "33 - Vanilla - Farming & Foraging": {
+      "src": "33 - Vanilla - Farming & Foraging",
+      "zh": "33 - 原版 - 农耕与采集",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable BES Farming/Foraging additions. The vanilla Farming skill itself is never disabled.": {
+      "src": "Enable BES Farming/Foraging additions. The vanilla Farming skill itself is never disabled.",
+      "zh": "启用 BES 的农耕/采集扩展。原版农耕技能本身不会被停用。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Bonus Harvest Chance At 100": {
+      "src": "Bonus Harvest Chance At 100",
+      "zh": "100 级额外收获概率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Exposes the vanilla Pickable max-level Farming bonus chance. Default 25% at Farming 100.": {
+      "src": "Exposes the vanilla Pickable max-level Farming bonus chance. Default 25% at Farming 100.",
+      "zh": "原版可采物满级农耕加成概率。默认农耕 100 级时 25%。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Bonus Harvest Amount": {
+      "src": "Bonus Harvest Amount",
+      "zh": "额外收获数量",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Exposes the vanilla Pickable bonus amount used when the Farming bonus roll succeeds. Default +1.": {
+      "src": "Exposes the vanilla Pickable bonus amount used when the Farming bonus roll succeeds. Default +1.",
+      "zh": "原版可采物加成数量，农耕加成判定成功时生效。默认 +1。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "At the configured Farming level, one successful wild pick can harvest a limited number of nearby eligible respawning Pickables through their normal Interact path.": {
+      "src": "At the configured Farming level, one successful wild pick can harvest a limited number of nearby eligible respawning Pickables through their normal Interact path.",
+      "zh": "达到设定的农耕等级后，一次成功的野外采集可通过常规交互路径，连带收获周围有限数量内符合条件的可再生可采物。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Foraging AOE Unlock Level": {
+      "src": "Foraging AOE Unlock Level",
+      "zh": "采集范围解锁等级",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Farming level required to unlock the AOE forage helper.": {
+      "src": "Farming level required to unlock the AOE forage helper.",
+      "zh": "解锁采集范围助手的农耕等级。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Foraging AOE Radius At Unlock": {
+      "src": "Foraging AOE Radius At Unlock",
+      "zh": "解锁时采集范围半径",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "AOE radius at the unlock level.": {
+      "src": "AOE radius at the unlock level.",
+      "zh": "解锁等级时的采集范围半径。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Foraging AOE Radius At 100": {
+      "src": "Foraging AOE Radius At 100",
+      "zh": "100 级采集范围半径",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "AOE radius at Farming 100.": {
+      "src": "AOE radius at Farming 100.",
+      "zh": "农耕 100 级时的采集范围半径。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Foraging AOE Max Extra Pickables At 100": {
+      "src": "Foraging AOE Max Extra Pickables At 100",
+      "zh": "100 级采集范围额外可采物上限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum number of additional nearby Pickables triggered by one interaction at Farming 100.": {
+      "src": "Maximum number of additional nearby Pickables triggered by one interaction at Farming 100.",
+      "zh": "农耕 100 级时，一次交互可连带触发的周围额外可采物数量上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Foraging AOE Respawning Pickables Only": {
+      "src": "Foraging AOE Respawning Pickables Only",
+      "zh": "采集范围仅限可再生可采物",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Safety default: AOE only affects Pickables with a positive respawn time, excluding one-off/special pickups and planted crops.": {
+      "src": "Safety default: AOE only affects Pickables with a positive respawn time, excluding one-off/special pickups and planted crops.",
+      "zh": "安全默认：采集范围只影响可再生时间为正的可采物，排除一次性/特殊拾取物与已种植作物。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show approximate remaining grow time on Plant hover text once the Farming threshold is reached.": {
+      "src": "Show approximate remaining grow time on Plant hover text once the Farming threshold is reached.",
+      "zh": "达到农耕临界值后，在植物的悬停提示中显示大约剩余生长时间。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Growth Time Info Unlock Level": {
+      "src": "Growth Time Info Unlock Level",
+      "zh": "生长时间信息解锁等级",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Farming level required for plant growth-time information.": {
+      "src": "Farming level required for plant growth-time information.",
+      "zh": "查看植物生长时间信息所需的农耕等级。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Show the configured respawn cycle for unavailable respawning Pickables once the Farming threshold is reached.": {
+      "src": "Show the configured respawn cycle for unavailable respawning Pickables once the Farming threshold is reached.",
+      "zh": "达到农耕临界值后，在未就绪的可再生可采物上显示设定的再生周期。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Respawn Info Unlock Level": {
+      "src": "Respawn Info Unlock Level",
+      "zh": "可再生信息解锁等级",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Farming level required for Pickable respawn information.": {
+      "src": "Farming level required for Pickable respawn information.",
+      "zh": "查看可采物可再生周期信息所需的农耕等级。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "40 - Combat Identities": {
+      "src": "40 - Combat Identities",
+      "zh": "40 - 战斗特性",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable the small BES identity layer for weapon skills.": {
+      "src": "Enable the small BES identity layer for weapon skills.",
+      "zh": "为武器技能启用 BES 这层小幅特性。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Power Budget At 100": {
+      "src": "Power Budget At 100",
+      "zh": "100 级时的强度额度",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Common maximum identity budget; default 4%.": {
+      "src": "Common maximum identity budget; default 4%.",
+      "zh": "各技能共用的特性强度上限，默认 4%。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "50 - Crafting": {
+      "src": "50 - Crafting",
+      "zh": "50 - 制作",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Safe Extra Yield Eligibility": {
+      "src": "Safe Extra Yield Eligibility",
+      "zh": "额外产出适用条件",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Extra yield is eligible only when recipe.m_amount >= 2 and output maxStackSize > 1; bonus is always +1 item.": {
+      "src": "Extra yield is eligible only when recipe.m_amount >= 2 and output maxStackSize > 1; bonus is always +1 item.",
+      "zh": "仅当配方的 recipe.m_amount >= 2 且产出物 maxStackSize > 1 时才可能获得额外产出，额外产出固定为 +1 个物品。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Different Crafting XP multipliers for gear categories. Crafting and new items only; no building, repair or upgrades.": {
+      "src": "Different Crafting XP multipliers for gear categories. Crafting and new items only; no building, repair or upgrades.",
+      "zh": "为不同装备类别设置不同的制作经验倍率。只对制作新物品生效，不含建造、修理与升级。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "XP multiplier when crafting ammo.": {
+      "src": "XP multiplier when crafting ammo.",
+      "zh": "制作弹药时的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "XP multiplier when crafting shoulder equipment/capes.": {
+      "src": "XP multiplier when crafting shoulder equipment/capes.",
+      "zh": "制作肩部装备/披风时的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "XP multiplier for helmets, chest and leg armor.": {
+      "src": "XP multiplier for helmets, chest and leg armor.",
+      "zh": "头盔、上装与腿甲的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "XP multiplier for shields.": {
+      "src": "XP multiplier for shields.",
+      "zh": "盾牌的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "XP multiplier for one-handed weapons.": {
+      "src": "XP multiplier for one-handed weapons.",
+      "zh": "单手武器的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "XP multiplier for bows and bows-classed ranged weapons.": {
+      "src": "XP multiplier for bows and bows-classed ranged weapons.",
+      "zh": "弓以及归为弓类的远程武器的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "XP multiplier for two-handed weapons.": {
+      "src": "XP multiplier for two-handed weapons.",
+      "zh": "双手武器的经验倍率。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Crafting-level-gated deterministic material savings on NEW gear only. Per-player UI, checks and consumption; incompatible upgrade/only-one recipes stay vanilla. Overrides Material Mastery refund when active.": {
+      "src": "Crafting-level-gated deterministic material savings on NEW gear only. Per-player UI, checks and consumption; incompatible upgrade/only-one recipes stay vanilla. Overrides Material Mastery refund when active.",
+      "zh": "仅对全新装备生效、按制作等级决定的固定材料节省。界面、判定与消耗都按玩家各自计算；不兼容升级的配方与「只能做一件」的配方仍走原版。开启后会覆盖材料精通的返还效果。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Small chance to save bulk input from the highest-quantity requirement.": {
+      "src": "Small chance to save bulk input from the highest-quantity requirement.",
+      "zh": "有较小几率省下需求数量最高的那份大宗材料。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Material Mastery Max Chance At 100": {
+      "src": "Material Mastery Max Chance At 100",
+      "zh": "材质精通在满级(100)时的最大触发几率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Chance caps at 5% by default for 100+ required units.": {
+      "src": "Chance caps at 5% by default for 100+ required units.",
+      "zh": "需求数量达到 100 及以上时，几率默认上限为 5%。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Material Mastery Minimum Requirement": {
+      "src": "Material Mastery Minimum Requirement",
+      "zh": "材质精通最低要求",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Below this quantity the feature does not apply.": {
+      "src": "Below this quantity the feature does not apply.",
+      "zh": "需求数量低于该值时，此功能不生效。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Material Mastery Max Saved": {
+      "src": "Material Mastery Max Saved",
+      "zh": "材质精通最大保存值",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Hard cap on saved units.": {
+      "src": "Hard cap on saved units.",
+      "zh": "省下材料数量的硬上限。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "51 - Cooking": {
+      "src": "51 - Cooking",
+      "zh": "51 - 烹饪",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable Cooking process improvements.": {
+      "src": "Enable Cooking process improvements.",
+      "zh": "启用烹饪流程优化。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cooking Speed At 100": {
+      "src": "Cooking Speed At 100",
+      "zh": "100 级时的烹饪速度",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Small maximum cooking speed improvement.": {
+      "src": "Small maximum cooking speed improvement.",
+      "zh": "烹饪速度的最大提升幅度，幅度较小。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Burn Grace At 100": {
+      "src": "Burn Grace At 100",
+      "zh": "100 级时的烧焦宽限",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reserved burn-window extension target; applied only where the station implementation exposes a safe timer.": {
+      "src": "Reserved burn-window extension target; applied only where the station implementation exposes a safe timer.",
+      "zh": "预留的烧焦窗口延长目标；仅在制作台实现提供了安全计时器时才生效。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Affect Fermenter": {
+      "src": "Affect Fermenter",
+      "zh": "影响发酵桶",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Disabled by default to avoid interfering with BAO alchemy production chains.": {
+      "src": "Disabled by default to avoid interfering with BAO alchemy production chains.",
+      "zh": "默认关闭，以免干扰 BAO 的炼金生产链。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "99 - Debug": {
+      "src": "99 - Debug",
+      "zh": "99 - 调试",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Log Skill XP Events": {
+      "src": "Log Skill XP Events",
+      "zh": "记录技能经验事件",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Verbose XP diagnostics.": {
+      "src": "Verbose XP diagnostics.",
+      "zh": "输出详细的经验诊断信息。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Log Compatibility": {
+      "src": "Log Compatibility",
+      "zh": "记录兼容性",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Log compatibility provider detection.": {
+      "src": "Log compatibility provider detection.",
+      "zh": "记录兼容性与提供方的检测结果。",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Explore": {
+      "src": "Explore",
+      "zh": "探索",
+      "homes": [
+        "method:BalrondExtraSkills.ExplorationSkill/ExplorationPatches/Minimap_Explore_VectorRadius_Patch",
+        "method:BalrondExtraSkills.PatchDiagnostics.Report"
+      ],
+      "seg": "tips"
+    },
+    "Arcana food": {
+      "src": "Arcana food",
+      "zh": "秘术·食物",
+      "homes": [
+        "method:BalrondExtraSkills.ArcanaSkill/EatPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Arcana spend": {
+      "src": "Arcana spend",
+      "zh": "秘术·消耗",
+      "homes": [
+        "method:BalrondExtraSkills.ArcanaSkill/SpendPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Endurance cycle": {
+      "src": "Endurance cycle",
+      "zh": "耐力·循环",
+      "homes": [
+        "method:BalrondExtraSkills.EnduranceSkill.Observe"
+      ],
+      "seg": "tips"
+    },
+    "Fortitude damage": {
+      "src": "Fortitude damage",
+      "zh": "坚韧·伤害",
+      "homes": [
+        "method:BalrondExtraSkills.FortitudeSkill.OnDamageTaken"
+      ],
+      "seg": "tips"
+    },
+    "Hauling distance": {
+      "src": "Hauling distance",
+      "zh": "负重·距离",
+      "homes": [
+        "method:BalrondExtraSkills.HaulingSkill.TrackMovement"
+      ],
+      "seg": "tips"
+    },
+    "Stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:BalrondExtraSkills.SailingSkill.IsActivelyPropelled"
+      ],
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:BalrondExtraSkills.SailingSkill.IsActivelyPropelled"
+      ],
+      "seg": "tips"
+    },
+    "Sailing distance": {
+      "src": "Sailing distance",
+      "zh": "航行·距离",
+      "homes": [
+        "method:BalrondExtraSkills.SailingSkill.OnPlayerStatsUpdate"
+      ],
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:BalrondExtraSkills.SailingSkill/ShipCollisionDamagePatch"
+      ],
+      "seg": "tips"
+    },
+    "Boat": {
+      "src": "Boat",
+      "zh": "船",
+      "homes": [
+        "method:BalrondExtraSkills.SailingSkill/ShipCollisionDamagePatch.IsBoatImpact"
+      ],
+      "seg": "tips"
+    },
+    "Taming progress": {
+      "src": "Taming progress",
+      "zh": "驯服进度",
+      "homes": [
+        "method:BalrondExtraSkills.TamingIntegrationApi.ReportProgress"
+      ],
+      "seg": "tips"
+    },
+    "Taming completion": {
+      "src": "Taming completion",
+      "zh": "驯服完成",
+      "homes": [
+        "method:BalrondExtraSkills.TamingIntegrationApi.ReportCompletion"
+      ],
+      "seg": "tips"
+    },
+    "Taming breeding": {
+      "src": "Taming breeding",
+      "zh": "驯服繁殖",
+      "homes": [
+        "method:BalrondExtraSkills.TamingIntegrationApi.ReportBreeding"
+      ],
+      "seg": "tips"
+    },
+    "Vitality food": {
+      "src": "Vitality food",
+      "zh": "活力·食物",
+      "homes": [
+        "method:BalrondExtraSkills.VitalitySkill.AwardFood"
+      ],
+      "seg": "tips"
+    },
+    "Vitality sleep": {
+      "src": "Vitality sleep",
+      "zh": "活力·睡眠",
+      "homes": [
+        "method:BalrondExtraSkills.VitalitySkill/SleepPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:BalrondExtraSkills.SkillTooltipEnhancements.TryApplyDynamicHeight"
+      ],
+      "seg": "tips"
+    },
+    "Ammo": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "homes": [
+        "method:BalrondExtraSkills.BlacksmithingCrafting.Classify"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Helmet": {
+      "src": "Helmet",
+      "zh": "头盔",
+      "homes": [
+        "method:BalrondExtraSkills.BlacksmithingCrafting.Classify"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "homes": [
+        "method:BalrondExtraSkills.BlacksmithingCrafting.Classify"
+      ],
+      "seg": "tips"
+    },
+    "Legs": {
+      "src": "Legs",
+      "zh": "腿甲",
+      "homes": [
+        "method:BalrondExtraSkills.BlacksmithingCrafting.Classify"
+      ],
+      "seg": "tips"
+    },
+    "Shield": {
+      "src": "Shield",
+      "zh": "盾",
+      "homes": [
+        "method:BalrondExtraSkills.BlacksmithingCrafting.Classify"
+      ],
+      "seg": "tips"
+    },
+    "Bow": {
+      "src": "Bow",
+      "zh": "",
+      "homes": [
+        "method:BalrondExtraSkills.BlacksmithingCrafting.Classify"
+      ],
+      "seg": "tips"
+    },
+    "Conversion": {
+      "src": "Conversion",
+      "zh": "转换",
+      "homes": [
+        "method:BalrondExtraSkills.KitchenMastery.ApplyRecursive",
+        "method:BalrondExtraSkills.KitchenMastery.CouldContainConversion"
+      ],
+      "seg": "tips"
+    },
+    "time": {
+      "src": "time",
+      "zh": "时间",
+      "homes": [
+        "method:BalrondExtraSkills.KitchenMastery.GetPlan"
+      ],
+      "seg": "tips"
+    },
+    "Apply": {
+      "src": "Apply",
+      "zh": "应用",
+      "homes": [
+        "method:BalrondExtraSkills.Compatibility.SkillsReworkedCompat.EnsureInitialized"
+      ],
+      "seg": "tips"
+    },
+    "Refresh": {
+      "src": "Refresh",
+      "zh": "刷新",
+      "homes": [
+        "method:BalrondExtraSkills.Compatibility.SkillsReworkedCompat.EnsureInitialized"
+      ],
+      "seg": "tips"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "homes": [
+        "method:BalrondExtraSkills.Compatibility.SkillsReworkedCompat/<>c.<EnsureInitialized>b__44_1",
+        "method:BalrondExtraSkills.Compatibility.SkillsReworkedCompat/<>c.<EnsureInitialized>b__44_5"
+      ],
+      "seg": "tips"
+    },
+    "Attribute": {
+      "src": "Attribute",
+      "zh": "属性",
+      "homes": [
+        "method:BalrondExtraSkills.Compatibility.SkillsReworkedCompat/<>c.<EnsureInitialized>b__44_12",
+        "method:BalrondExtraSkills.Compatibility.SkillsReworkedCompat/<>c.<EnsureInitialized>b__44_3"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ],
+      "seg": "tips"
+    },
+    "[BES save guard] Pre-save validation failed:": {
+      "src": "[BES save guard] Pre-save validation failed:",
+      "zh": "[BES 存档保护] 保存前校验失败："
+    },
+    "BalrondExtraSkills: Failed during Harmony shutdown.": {
+      "src": "BalrondExtraSkills: Failed during Harmony shutdown.",
+      "zh": "BalrondExtraSkills: Harmony 卸载过程中失败。"
+    },
+    "failed. Remaining independent systems will continue.": {
+      "src": "failed. Remaining independent systems will continue.",
+      "zh": "失败。其余独立系统将继续运行。"
+    },
+    "LoadSkillIcons failed:": {
+      "src": "LoadSkillIcons failed:",
+      "zh": "LoadSkillIcons 失败："
+    },
+    "60 - XP Multipliers": {
+      "src": "60 - XP Multipliers",
+      "zh": "60 - 经验倍率",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig.BindVanillaXp"
+      ]
+    },
+    "XP multiplier for": {
+      "src": "XP multiplier for",
+      "zh": "以下内容的经验倍率："
+    },
+    "BalrondExtraSkills: Json Files Language:": {
+      "src": "BalrondExtraSkills: Json Files Language:",
+      "zh": "BalrondExtraSkills: Json 文件语言："
+    },
+    "[BES bootstrap FATAL] Startup failed after Launch was instantiated. Full exception follows:": {
+      "src": "[BES bootstrap FATAL] Startup failed after Launch was instantiated. Full exception follows:",
+      "zh": "【BES 启动致命错误】Launch 实例化后启动失败。完整异常如下："
+    },
+    "BalrondExtraSkills: Failed during shutdown.": {
+      "src": "BalrondExtraSkills: Failed during shutdown.",
+      "zh": "BalrondExtraSkills: 关闭过程中失败。"
+    },
+    "Permanent milestones: 25→0, 50→25, 75→50, 100→75.": {
+      "src": "Permanent milestones: 25→0, 50→25, 75→50, 100→75.",
+      "zh": "永久里程碑：25→0、50→25、75→50、100→75。",
+      "seg": "tips"
+    },
+    "Speeds taming and improves offspring and tamed-creature loot.": {
+      "src": "Speeds taming and improves offspring and tamed-creature loot.",
+      "zh": "加快驯服速度，改善后代及已驯服生物的掉落物。",
+      "from": "legacy"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "JsonData 未初始化",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    },
+    "XP awarded when a nearby creature transitions to tamed.": {
+      "src": "XP awarded when a nearby creature transitions to tamed.",
+      "zh": "周围生物完成驯服时获得的经验。",
+      "from": "legacy"
+    },
+    "Arcana": {
+      "src": "Arcana",
+      "zh": "奥秘",
+      "from": "legacy"
+    },
+    "Fortitude": {
+      "src": "Fortitude",
+      "zh": "坚韧",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondSkillSystem/Skills_Awake_Patch",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载",
+      "homes": [
+        "method:BalrondExtraSkills.BalrondSkillSystem/Skills_Load_CustomSkillStorage_Patch"
+      ]
+    },
+    "mp_pack_skill_exploration": {
+      "src": "Exploration",
+      "zh": "探索",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor",
+        "method:BalrondExtraSkills.ExplorationSkill.Award"
+      ]
+    },
+    "gs_page_husbandry_heading_taming": {
+      "src": "Taming",
+      "zh": "驯服",
+      "homes": [
+        "method:BalrondExtraSkills.BesLocalization..cctor"
+      ]
+    },
+    "mod_epicloot_skills_col_skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "zhsrc": "reuse"
+    },
+    "ecf_table_pill_prefix": {
+      "src": "Prefix",
+      "zh": "前缀",
+      "homes": [
+        "method:BalrondExtraSkills.HarmonyCompat..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_siege_board_stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:BalrondExtraSkills.SailingSkill.IsActivelyPropelled"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:BalrondExtraSkills.SkillTooltipEnhancements.TryApplyDynamicHeight"
+      ]
+    },
+    "mp_armpaint_apply": {
+      "src": "Apply",
+      "zh": "应用",
+      "homes": [
+        "method:BalrondExtraSkills.Compatibility.SkillsReworkedCompat.EnsureInitialized"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ]
+    },
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义"
+    },
+    "vnpc_quest_deadline": {
+      "src": "time",
+      "zh": "期限"
+    },
+    "vnpc_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "mp_barr_refresh": {
+      "src": "Refresh",
+      "zh": "刷新"
+    }
+  },
+  "officialKeys": [
+    "$tag_bes_console_totallevel_description",
+    "$tag_bes_console_skillinfo_description",
+    "$tag_bes_console_compat_description"
+  ],
+  "patterns": [
+    {
+      "template": "XP multiplier for {0}.",
+      "replacement": "{0} 的经验倍率。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig.BindVanillaXp"
+      ]
+    },
+    {
+      "template": "{0} XP",
+      "replacement": "{0} 经验",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondExtraSkills.ExtraSkillsConfig.BindVanillaXp"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tables": {
+    "BalrondExtraSkills.BesLocalization": {
+      "skill_15001": "Vitality",
+      "skill_15002": "Arcana",
+      "skill_15003": "Endurance",
+      "skill_15004": "Exploration",
+      "skill_15005": "Fortitude",
+      "skill_15006": "Hauling",
+      "skill_15007": "Sailing",
+      "skill_15008": "Taming",
+      "tag_skill_vitalityskill_bal": "Vitality",
+      "tag_skill_vitalityskill_bal_description": "Raises maximum health and health regeneration.",
+      "tag_skill_arcanaskill_bal": "Arcana",
+      "tag_skill_arcanaskill_bal_description": "Raises maximum Eitr and Eitr regeneration.",
+      "tag_skill_enduranceskill_bal": "Endurance",
+      "tag_skill_enduranceskill_bal_description": "Raises maximum stamina and stamina regeneration.",
+      "tag_skill_explorationskill_bal": "Exploration",
+      "tag_skill_explorationskill_bal_description": "Expands map discovery radius.",
+      "tag_skill_fortitudeskill_bal": "Fortitude",
+      "tag_skill_fortitudeskill_bal_description": "Increases armor.",
+      "tag_skill_haulingskill_bal": "Hauling",
+      "tag_skill_haulingskill_bal_description": "Increases carry weight.",
+      "tag_skill_sailingskill_bal": "Sailing",
+      "tag_skill_sailingskill_bal_description": "Improves ship handling and reduces collision damage.",
+      "tag_skill_tamingskill_bal": "Taming",
+      "tag_skill_tamingskill_bal_description": "Speeds basic taming. Progressing taming and successful breeding train the skill."
+    }
+  }
+}

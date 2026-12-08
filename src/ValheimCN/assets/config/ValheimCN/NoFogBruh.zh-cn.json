@@ -1,0 +1,1936 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "vapok.mods.nofogbruh",
+    "targetName": "NoFogBruh",
+    "targetVersion": "2.1.4",
+    "displayName": "No Fog Bruh - 无雾",
+    "md5": "d076c32d289d2786166848cd3094d3b6",
+    "size": 461824
+  },
+  "objects": {
+    "config_section": {
+      "Log Output Configuration": "日志输出配置",
+      "Local Config": "本地配置",
+      "General": "通用",
+      "Ocean": "无尽之海",
+      "Black Forest": "黑暗林山",
+      "Mountain": "凛冽雪山",
+      "Mistlands": "迷雾之地",
+      "Ashlands": "灰烬之地",
+      "Deep North": "北方深境",
+      "Weather Events - World": "天气事件 - 世界",
+      "Weather Events - Boss": "天气事件 - 首领战",
+      "Weather Events - Dungeon": "天气事件 - 地牢",
+      "Weather Events - Raid": "天气事件 - 袭击"
+    },
+    "config": {
+      "Log Output Configuration::Logging Enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Toggles Log Output",
+          "zh": "开关日志输出"
+        }
+      },
+      "Log Output Configuration::Log Level": {
+        "name": "日志级别",
+        "desc": {
+          "src": "Minimum Log Level to Output",
+          "zh": "输出的最低日志级别"
+        },
+        "value:Debug": "调试",
+        "value:Info": "信息",
+        "value:Warning": "警告",
+        "value:Error": "错误",
+        "value:Fatal": "致命错误"
+      },
+      "Local Config::Show Splash on Startup": {
+        "name": "启动时显示欢迎页",
+        "desc": {
+          "src": "If enabled, displays the mod overview and links splash screen on game startup.",
+          "zh": "开启后，游戏启动时显示模组简介与相关链接的欢迎页。"
+        }
+      },
+      "Local Config::Enable Anonymous Telemetry": {
+        "name": "匿名遥测",
+        "desc": {
+          "src": "If enabled, sends anonymous mod launch and heartbeat telemetry to help improve mod stability and track active versions.",
+          "zh": "开启后，发送匿名的模组启动与心跳遥测，用于改善模组稳定性并统计活跃版本。"
+        }
+      },
+      "Local Config::Send Error Reports": {
+        "name": "发送错误报告",
+        "desc": {
+          "src": "If enabled, sends anonymous mod crash and error logs to help identify and resolve bugs.",
+          "zh": "开启后，发送匿名的模组崩溃与错误日志，用于定位并修复问题。"
+        }
+      },
+      "General::Enable Fog Component": {
+        "name": "启用雾效组件",
+        "desc": {
+          "src": "When enabled, will enable fog as the Allfather imagined. When disabled, there will be no fog. [Not Synced with Server]",
+          "zh": "开启后，按众神之父设想的样子启用雾气；关闭后则完全不出现雾。[未与服务器同步]"
+        }
+      },
+      "General::Enable Ambient Occlusion Component": {
+        "name": "环境光遮蔽雾",
+        "desc": {
+          "src": "Enables the overall occlusion fog that gives Valheim it's soft glow [Not Synced with Server]",
+          "zh": "启用整体遮蔽雾，它让英灵神殿呈现出柔和的辉光 [未与服务器同步]"
+        }
+      },
+      "General::Enable Ground Mist": {
+        "name": "地面薄雾",
+        "desc": {
+          "src": "Enables Ground mist nearby the player [Not Synced with Server]",
+          "zh": "在玩家附近启用地面薄雾 [未与服务器同步]"
+        }
+      },
+      "General::Enable Fog Clouds": {
+        "name": "雾云",
+        "desc": {
+          "src": "Enables Fog Clouds [Not Synced with Server]",
+          "zh": "启用雾云 [未与服务器同步]"
+        }
+      },
+      "General::Enable Distant Fog": {
+        "name": "远景雾",
+        "desc": {
+          "src": "Enables Distant Fog visuals [Not Synced with Server]",
+          "zh": "启用远景雾特效 [未与服务器同步]"
+        }
+      },
+      "General::Enable Mist Emitters": {
+        "name": "粒子雾发射器",
+        "desc": {
+          "src": "Enables Mist Emitters for Particle Mist [Not Synced with Server]",
+          "zh": "为粒子雾启用雾发射器 [未与服务器同步]"
+        }
+      },
+      "Ocean::Enable Ocean Mist": {
+        "name": "海上雾气",
+        "desc": {
+          "src": "Enables the mist when in Ocean [Not Synced with Server]",
+          "zh": "身处无尽之海时启用雾气 [未与服务器同步]"
+        }
+      },
+      "Black Forest::Enable Troll Cave Mist": {
+        "name": "巨魔洞穴雾气",
+        "desc": {
+          "src": "Enables mist and fog on the interior parts of Troll Caves [Synced with Server]",
+          "zh": "启用巨魔洞穴内部的雾气 [与服务器同步]"
+        }
+      },
+      "Mountain::Enable Mountain Cave Mist": {
+        "name": "冰霜洞穴雾气",
+        "desc": {
+          "src": "Enables mist and fog on the interior parts of Mountains Caves [Synced with Server]",
+          "zh": "启用冰霜洞穴内部的雾气 [与服务器同步]"
+        }
+      },
+      "Mountain::Enable Snow Glint": {
+        "name": "雪面反光",
+        "desc": {
+          "src": "Enables blinding snow surface glint and specular reflections in Mountain snowfields [Not Synced with Server]",
+          "zh": "启用雪山雪原上刺眼的雪面反光与镜面反射 [未与服务器同步]"
+        }
+      },
+      "Mountain::Enable Snowstorm / Blizzard Fog": {
+        "name": "暴风雪雾气",
+        "desc": {
+          "src": "Enables snowstorm, blizzard, and snow fog effects [Not Synced with Server]",
+          "zh": "启用暴风雪、雪暴与雪雾效果 [未与服务器同步]"
+        }
+      },
+      "Mistlands::Enable Mistlands Global Mist": {
+        "name": "迷雾之地全局雾",
+        "desc": {
+          "src": "Enables magical mist in Mistlands [Synced with Server]",
+          "zh": "启用迷雾之地的魔幻雾气 [与服务器同步]"
+        }
+      },
+      "Mistlands::Enable Particle Mist": {
+        "name": "粒子雾",
+        "desc": {
+          "src": "Enables dynamic volumetric particle mist in mist areas [Synced with Server]",
+          "zh": "在有雾区域启用动态体积粒子雾 [与服务器同步]"
+        }
+      },
+      "Ashlands::Enable Ashlands Global Mist": {
+        "name": "灰烬之地全局雾",
+        "desc": {
+          "src": "Enables smokey mist in Ashlands [Not Synced with Server]",
+          "zh": "在灰烬之地启用烟气弥漫的雾 [未与服务器同步]"
+        }
+      },
+      "Ashlands::Enable Ashlands FaderFX": {
+        "name": "灰烬之地渐隐特效",
+        "desc": {
+          "src": "Enables fader effects that occur in Ashlands causing a foggy occlusion [Not Synced with Server]",
+          "zh": "启用灰烬之地的渐隐特效，它会造成雾蒙蒙的遮蔽 [未与服务器同步]"
+        }
+      },
+      "Deep North::Enable Deep North Global Mist": {
+        "name": "北方深境全局雾",
+        "desc": {
+          "src": "Enables mist and fader effects in Deep North [Not Synced with Server]",
+          "zh": "启用北方深境的雾气与渐隐特效 [未与服务器同步]"
+        }
+      },
+      "Deep North::Enable Deep North FaderFX": {
+        "name": "北方深境渐隐特效",
+        "desc": {
+          "src": "Enables fader effects that occur in Deep North causing a foggy occlusion [Not Synced with Server]",
+          "zh": "启用北方深境的渐隐特效，它会造成雾蒙蒙的遮蔽 [未与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Misty Weather": {
+        "name": "启用浓雾天气",
+        "desc": {
+          "src": "Enables dense fog weather in Meadows, Black Forest, Plains, and Ocean. [Synced with Server]",
+          "zh": "在青青草原、黑暗林山、北境平原与无尽之海启用浓雾天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Deep Forest Mist Weather": {
+        "name": "启用密林雾气天气",
+        "desc": {
+          "src": "Enables mist and fog weather in Black Forest. [Synced with Server]",
+          "zh": "在黑暗林山启用薄雾与雾气天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Rain Weather": {
+        "name": "启用降雨天气",
+        "desc": {
+          "src": "Enables standard rain in Meadows, Black Forest, Plains, and Ocean. [Synced with Server]",
+          "zh": "在青青草原、黑暗林山、北境平原与无尽之海启用常规降雨。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Light Rain Weather": {
+        "name": "启用小雨天气",
+        "desc": {
+          "src": "Enables light rain and drizzle in Meadows, Plains, and Ocean. [Synced with Server]",
+          "zh": "在青青草原、北境平原与无尽之海启用小雨与毛毛雨。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Thunderstorm Weather": {
+        "name": "启用雷暴天气",
+        "desc": {
+          "src": "Enables heavy thunderstorms and sea storms in Meadows, Plains, and Ocean. [Synced with Server]",
+          "zh": "在青青草原、北境平原与无尽之海启用强雷暴与海上风暴。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Swamp Rain Weather": {
+        "name": "启用沼泽阴雨天气",
+        "desc": {
+          "src": "Enables continuous rain and gloom in Swamp. [Synced with Server]",
+          "zh": "在泥泞沼泽启用连绵阴雨与阴郁天色。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Snow Weather": {
+        "name": "启用降雪天气",
+        "desc": {
+          "src": "Enables snowfall in Mountain and Deep North. [Synced with Server]",
+          "zh": "在凛冽雪山与北方深境启用降雪。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Snowstorm Weather": {
+        "name": "启用暴风雪天气",
+        "desc": {
+          "src": "Enables snowstorms and blizzards in Mountain and Deep North. [Synced with Server]",
+          "zh": "在凛冽雪山与北方深境启用暴风雪与雪暴。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Twilight Snow Weather": {
+        "name": "启用暮色降雪天气",
+        "desc": {
+          "src": "Enables twilight snowfall in Mountain. [Synced with Server]",
+          "zh": "在凛冽雪山启用暮色降雪。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Twilight Snowstorm Weather": {
+        "name": "启用暮色暴风雪天气",
+        "desc": {
+          "src": "Enables twilight snowstorms in Mountain. [Synced with Server]",
+          "zh": "在凛冽雪山启用暮色暴风雪。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Mistlands Rain Weather": {
+        "name": "启用迷雾之地降雨天气",
+        "desc": {
+          "src": "Enables rainfall in Mistlands. [Synced with Server]",
+          "zh": "在迷雾之地启用降雨。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Mistlands Thunder Weather": {
+        "name": "启用迷雾之地雷暴天气",
+        "desc": {
+          "src": "Enables thunderstorms in Mistlands. [Synced with Server]",
+          "zh": "在迷雾之地启用雷暴。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Ashlands Mist Weather": {
+        "name": "启用灰烬之地雾霾天气",
+        "desc": {
+          "src": "Enables foggy mist weather in Ashlands. [Synced with Server]",
+          "zh": "在灰烬之地启用雾霾天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Ashlands Ash Rain Weather": {
+        "name": "启用灰烬之地降灰天气",
+        "desc": {
+          "src": "Enables ash rain in Ashlands. [Synced with Server]",
+          "zh": "在灰烬之地启用降灰。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Ashlands Cinder Rain Weather": {
+        "name": "启用灰烬之地炭雨天气",
+        "desc": {
+          "src": "Enables cinder rain in Ashlands. [Synced with Server]",
+          "zh": "在灰烬之地启用炭雨。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Ashlands Storm Weather": {
+        "name": "启用灰烬之地暴风天气",
+        "desc": {
+          "src": "Enables heavy storms in Ashlands. [Synced with Server]",
+          "zh": "在灰烬之地启用强风暴。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Ashlands Meteor Shower Weather": {
+        "name": "启用灰烬之地流星雨天气",
+        "desc": {
+          "src": "Enables meteor showers in Ashlands. [Synced with Server]",
+          "zh": "在灰烬之地启用流星雨。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Ashlands Sea Storm Weather": {
+        "name": "启用灰烬之地海上风暴天气",
+        "desc": {
+          "src": "Enables boiling sea storms in Ashlands. [Synced with Server]",
+          "zh": "在灰烬之地启用沸腾的海上风暴。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Legacy Ash Rain Weather": {
+        "name": "启用旧版降灰天气",
+        "desc": {
+          "src": "Enables legacy ash rain in Ashlands. [Synced with Server]",
+          "zh": "在灰烬之地启用旧版降灰。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Darklands Dark Weather": {
+        "name": "启用暗黑之地昏暗天气",
+        "desc": {
+          "src": "Enables darklands environmental darkness. [Synced with Server]",
+          "zh": "启用暗黑之地的环境昏暗效果。 [与服务器同步]"
+        }
+      },
+      "Weather Events - World::Enable Internal NoFog Weather": {
+        "name": "启用内部无雾雷暴天气",
+        "desc": {
+          "src": "Enables internal nofog thunderstorm weather. [Synced with Server]",
+          "zh": "启用内部无雾雷暴天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable Eikthyr Weather": {
+        "name": "启用赤血灵鹿天气",
+        "desc": {
+          "src": "Enables storm and lightning weather during Eikthyr boss fight. [Synced with Server]",
+          "zh": "在与赤血灵鹿的首领战中启用暴风雨与闪电天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable Eikthyr No Lightning Weather": {
+        "name": "启用赤血灵鹿无闪电天气",
+        "desc": {
+          "src": "Enables storm without lightning during Eikthyr boss fight. [Synced with Server]",
+          "zh": "在与赤血灵鹿的首领战中启用无闪电的暴风雨天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable The Elder Weather": {
+        "name": "启用古树长老天气",
+        "desc": {
+          "src": "Enables overcast root weather during The Elder boss fight. [Synced with Server]",
+          "zh": "在与古树长老的首领战中启用阴沉的树根天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable Bonemass Weather": {
+        "name": "启用邪骨恶灵天气",
+        "desc": {
+          "src": "Enables murky swamp weather during Bonemass boss fight. [Synced with Server]",
+          "zh": "在与邪骨恶灵的首领战中启用阴暗的沼泽天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable Moder Weather": {
+        "name": "启用冰霜龙母天气",
+        "desc": {
+          "src": "Enables freezing blizzard weather during Moder boss fight. [Synced with Server]",
+          "zh": "在与冰霜龙母的首领战中启用严寒的暴风雪天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable Yagluth Weather": {
+        "name": "启用亚格鲁斯天气",
+        "desc": {
+          "src": "Enables fiery atmospheric weather during Yagluth boss fight. [Synced with Server]",
+          "zh": "在与亚格鲁斯的首领战中启用炽烈的天候环境。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable The Queen Weather": {
+        "name": "启用蛊虫之后天气",
+        "desc": {
+          "src": "Enables infested chamber weather during The Queen boss fight. [Synced with Server]",
+          "zh": "在与蛊虫之后的首领战中启用虫巢密室的天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable Fader Weather": {
+        "name": "启用青焰龙王天气",
+        "desc": {
+          "src": "Enables ash vortex weather during Fader boss fight. [Synced with Server]",
+          "zh": "在与青焰龙王的首领战中启用灰烬漩涡天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Boss::Enable Deep North Boss Room Weather": {
+        "name": "启用北方深境首领房天气",
+        "desc": {
+          "src": "Enables Deep North boss arena weather. [Synced with Server]",
+          "zh": "启用北方深境首领竞技场的天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Dungeon::Enable Burial Chambers Weather": {
+        "name": "启用诡秘墓穴天气",
+        "desc": {
+          "src": "Enables interior crypt gloom in Black Forest Burial Chambers. [Synced with Server]",
+          "zh": "在黑暗林山诡秘墓穴内部启用阴森的幽暗天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Dungeon::Enable Sunken Crypt Weather": {
+        "name": "启用地下圣堂天气",
+        "desc": {
+          "src": "Enables interior wet gloom in Swamp Sunken Crypts. [Synced with Server]",
+          "zh": "在泥泞沼泽地下圣堂内部启用潮湿的幽暗天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Dungeon::Enable Mountain Caves Weather": {
+        "name": "启用冰霜洞穴天气",
+        "desc": {
+          "src": "Enables interior mist and cold in Mountain Frost Caves. [Synced with Server]",
+          "zh": "在凛冽雪山冰霜洞穴内部启用薄雾与寒冷天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Dungeon::Enable Hildir Frost Caves Weather": {
+        "name": "启用希尔德冰霜洞穴天气",
+        "desc": {
+          "src": "Enables interior mist in Hildir Mountain Caves. [Synced with Server]",
+          "zh": "在希尔德冰霜洞穴内部启用薄雾天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Dungeon::Enable Hildir Sunken Crypt Weather": {
+        "name": "启用希尔德地下圣堂天气",
+        "desc": {
+          "src": "Enables interior mist in Hildir Sunken Crypts. [Synced with Server]",
+          "zh": "在希尔德地下圣堂内部启用薄雾天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Dungeon::Enable Infected Mine Weather": {
+        "name": "启用腐疫矿区天气",
+        "desc": {
+          "src": "Enables interior mist and spores in Mistlands Infected Mines. [Synced with Server]",
+          "zh": "在迷雾之地腐疫矿区内部启用薄雾与孢子天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Ghosts Raid Weather": {
+        "name": "启用幽灵袭击天气",
+        "desc": {
+          "src": "Enables ghostly mist during ghost raid encounters. [Synced with Server]",
+          "zh": "在幽灵袭击期间启用鬼魅雾气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Meadows Invasion Raid Weather": {
+        "name": "启用青青草原入侵袭击天气",
+        "desc": {
+          "src": "Enables atmospheric distortion during Meadows Jotun invasions. [Synced with Server]",
+          "zh": "在青青草原的尤顿入侵期间启用大气扰动。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Black Forest Invasion Raid Weather": {
+        "name": "启用黑暗林山入侵袭击天气",
+        "desc": {
+          "src": "Enables atmospheric distortion during Black Forest Jotun invasions. [Synced with Server]",
+          "zh": "在黑暗林山的尤顿入侵期间启用大气扰动。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Swamp Invasion Raid Weather": {
+        "name": "启用泥泞沼泽入侵袭击天气",
+        "desc": {
+          "src": "Enables atmospheric distortion during Swamp Jotun invasions. [Synced with Server]",
+          "zh": "在泥泞沼泽的尤顿入侵期间启用大气扰动。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Mountain Invasion Raid Weather": {
+        "name": "启用凛冽雪山入侵袭击天气",
+        "desc": {
+          "src": "Enables atmospheric distortion during Mountain Jotun invasions. [Synced with Server]",
+          "zh": "在凛冽雪山的尤顿入侵期间启用大气扰动。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Plains Invasion Raid Weather": {
+        "name": "启用北境平原入侵袭击天气",
+        "desc": {
+          "src": "Enables atmospheric distortion during Plains Jotun invasions. [Synced with Server]",
+          "zh": "在北境平原的尤顿入侵期间启用大气扰动。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Mistlands Invasion Raid Weather": {
+        "name": "启用迷雾之地入侵袭击天气",
+        "desc": {
+          "src": "Enables atmospheric distortion during Mistlands Jotun invasions. [Synced with Server]",
+          "zh": "在迷雾之地的尤顿入侵期间启用大气扰动。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable Morkhalla Raid Weather": {
+        "name": "启用魔阁哈拉袭击天气",
+        "desc": {
+          "src": "Enables Morkhalla event weather. [Synced with Server]",
+          "zh": "启用魔阁哈拉活动的天气。 [与服务器同步]"
+        }
+      },
+      "Weather Events - Raid::Enable The Hollow Raid Weather": {
+        "name": "启用空洞袭击天气",
+        "desc": {
+          "src": "Enables The Hollow event weather. [Synced with Server]",
+          "zh": "启用空洞活动的天气。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "native"
+    },
+    "Black Forest": {
+      "src": "Black Forest",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "native"
+    },
+    "Mountain": {
+      "src": "Mountain",
+      "zh": "凛冽雪山",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "native"
+    },
+    "Ashlands": {
+      "src": "Ashlands",
+      "zh": "灰烬之地",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "native"
+    },
+    "Deep North": {
+      "src": "Deep North",
+      "zh": "北方深境",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "native"
+    },
+    "No Fog Bruh": {
+      "src": "No Fog Bruh",
+      "zh": "无雾",
+      "homes": [
+        "method:NoFogBruh.NoFogBruh",
+        "method:NoFogBruh.NoFogBruh.get_DisplayName"
+      ],
+      "seg": "names"
+    },
+    "Weather Events - World": {
+      "src": "Weather Events - World",
+      "zh": "天气事件 - 世界",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.DetermineSection",
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "names"
+    },
+    "DeepForest Mist": {
+      "src": "DeepForest Mist",
+      "zh": "密林雾气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "names"
+    },
+    "Weather Events - Boss": {
+      "src": "Weather Events - Boss",
+      "zh": "天气事件 - 首领战",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.DetermineSection",
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "names"
+    },
+    "Weather Events - Raid": {
+      "src": "Weather Events - Raid",
+      "zh": "天气事件 - 袭击",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.DetermineSection",
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "names"
+    },
+    "Configurable fog and environmental mist removal across biomes and weather conditions.": {
+      "src": "Configurable fog and environmental mist removal across biomes and weather conditions.",
+      "zh": "可按生物群系与天气分别开关的雾气与环境迷雾移除。",
+      "homes": [
+        "method:NoFogBruh.NoFogBruh.Awake"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Fog Component": {
+      "src": "Enable Fog Component",
+      "zh": "启用雾效组件",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, will enable fog as the Allfather imagined. When disabled, there will be no fog.": {
+      "src": "When enabled, will enable fog as the Allfather imagined. When disabled, there will be no fog.",
+      "zh": "开启后，按众神之父设想的样子启用雾气；关闭后则完全不出现雾。",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ambient Occlusion Component": {
+      "src": "Enable Ambient Occlusion Component",
+      "zh": "环境光遮蔽雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables the overall occlusion fog that gives Valheim it's soft glow": {
+      "src": "Enables the overall occlusion fog that gives Valheim it's soft glow",
+      "zh": "启用整体遮蔽雾，它让英灵神殿呈现出柔和的辉光",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ground Mist": {
+      "src": "Enable Ground Mist",
+      "zh": "地面薄雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables Ground mist nearby the player": {
+      "src": "Enables Ground mist nearby the player",
+      "zh": "在玩家附近启用地面薄雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Fog Clouds": {
+      "src": "Enable Fog Clouds",
+      "zh": "雾云",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables Fog Clouds": {
+      "src": "Enables Fog Clouds",
+      "zh": "启用雾云",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Distant Fog": {
+      "src": "Enable Distant Fog",
+      "zh": "远景雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables Distant Fog visuals": {
+      "src": "Enables Distant Fog visuals",
+      "zh": "启用远景雾特效",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mist Emitters": {
+      "src": "Enable Mist Emitters",
+      "zh": "粒子雾发射器",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables Mist Emitters for Particle Mist": {
+      "src": "Enables Mist Emitters for Particle Mist",
+      "zh": "为粒子雾启用雾发射器",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ocean Mist": {
+      "src": "Enable Ocean Mist",
+      "zh": "海上雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables the mist when in Ocean": {
+      "src": "Enables the mist when in Ocean",
+      "zh": "身处无尽之海时启用雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Troll Cave Mist": {
+      "src": "Enable Troll Cave Mist",
+      "zh": "巨魔洞穴雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables mist and fog on the interior parts of Troll Caves": {
+      "src": "Enables mist and fog on the interior parts of Troll Caves",
+      "zh": "启用巨魔洞穴内部的雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mountain Cave Mist": {
+      "src": "Enable Mountain Cave Mist",
+      "zh": "冰霜洞穴雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables mist and fog on the interior parts of Mountains Caves": {
+      "src": "Enables mist and fog on the interior parts of Mountains Caves",
+      "zh": "启用冰霜洞穴内部的雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Snow Glint": {
+      "src": "Enable Snow Glint",
+      "zh": "雪面反光",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables blinding snow surface glint and specular reflections in Mountain snowfields": {
+      "src": "Enables blinding snow surface glint and specular reflections in Mountain snowfields",
+      "zh": "启用雪山雪原上刺眼的雪面反光与镜面反射",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Snowstorm / Blizzard Fog": {
+      "src": "Enable Snowstorm / Blizzard Fog",
+      "zh": "暴风雪雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables snowstorm, blizzard, and snow fog effects": {
+      "src": "Enables snowstorm, blizzard, and snow fog effects",
+      "zh": "启用暴风雪、雪暴与雪雾效果",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mistlands Global Mist": {
+      "src": "Enable Mistlands Global Mist",
+      "zh": "迷雾之地全局雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables magical mist in Mistlands": {
+      "src": "Enables magical mist in Mistlands",
+      "zh": "启用迷雾之地的魔幻雾气",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Particle Mist": {
+      "src": "Enable Particle Mist",
+      "zh": "粒子雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables dynamic volumetric particle mist in mist areas": {
+      "src": "Enables dynamic volumetric particle mist in mist areas",
+      "zh": "在有雾区域启用动态体积粒子雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands Global Mist": {
+      "src": "Enable Ashlands Global Mist",
+      "zh": "灰烬之地全局雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables smokey mist in Ashlands": {
+      "src": "Enables smokey mist in Ashlands",
+      "zh": "在灰烬之地启用烟气弥漫的雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands FaderFX": {
+      "src": "Enable Ashlands FaderFX",
+      "zh": "灰烬之地渐隐特效",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables fader effects that occur in Ashlands causing a foggy occlusion": {
+      "src": "Enables fader effects that occur in Ashlands causing a foggy occlusion",
+      "zh": "启用灰烬之地的渐隐特效，它会造成雾蒙蒙的遮蔽",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Deep North Global Mist": {
+      "src": "Enable Deep North Global Mist",
+      "zh": "北方深境全局雾",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables mist and fader effects in Deep North": {
+      "src": "Enables mist and fader effects in Deep North",
+      "zh": "启用北方深境的雾气与渐隐特效",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Deep North FaderFX": {
+      "src": "Enable Deep North FaderFX",
+      "zh": "北方深境渐隐特效",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables fader effects that occur in Deep North causing a foggy occlusion": {
+      "src": "Enables fader effects that occur in Deep North causing a foggy occlusion",
+      "zh": "启用北方深境的渐隐特效，它会造成雾蒙蒙的遮蔽",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:NoFogBruh.Features.DisableFogComponent/EnvManUpdatePatch"
+      ],
+      "seg": "tips"
+    },
+    "Misty": {
+      "src": "Misty",
+      "zh": "迷雾",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Misty Weather": {
+      "src": "Enable Misty Weather",
+      "zh": "启用浓雾天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables dense fog weather in Meadows, Black Forest, Plains, and Ocean.": {
+      "src": "Enables dense fog weather in Meadows, Black Forest, Plains, and Ocean.",
+      "zh": "在青青草原、黑暗林山、北境平原与无尽之海启用浓雾天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Deep Forest Mist Weather": {
+      "src": "Enable Deep Forest Mist Weather",
+      "zh": "启用密林雾气天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables mist and fog weather in Black Forest.": {
+      "src": "Enables mist and fog weather in Black Forest.",
+      "zh": "在黑暗林山启用薄雾与雾气天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Rain": {
+      "src": "Rain",
+      "zh": "下雨",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Rain Weather": {
+      "src": "Enable Rain Weather",
+      "zh": "启用降雨天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables standard rain in Meadows, Black Forest, Plains, and Ocean.": {
+      "src": "Enables standard rain in Meadows, Black Forest, Plains, and Ocean.",
+      "zh": "在青青草原、黑暗林山、北境平原与无尽之海启用常规降雨。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Light Rain Weather": {
+      "src": "Enable Light Rain Weather",
+      "zh": "启用小雨天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables light rain and drizzle in Meadows, Plains, and Ocean.": {
+      "src": "Enables light rain and drizzle in Meadows, Plains, and Ocean.",
+      "zh": "在青青草原、北境平原与无尽之海启用小雨与毛毛雨。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Thunderstorm Weather": {
+      "src": "Enable Thunderstorm Weather",
+      "zh": "启用雷暴天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables heavy thunderstorms and sea storms in Meadows, Plains, and Ocean.": {
+      "src": "Enables heavy thunderstorms and sea storms in Meadows, Plains, and Ocean.",
+      "zh": "在青青草原、北境平原与无尽之海启用强雷暴与海上风暴。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Swamp Rain Weather": {
+      "src": "Enable Swamp Rain Weather",
+      "zh": "启用沼泽阴雨天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables continuous rain and gloom in Swamp.": {
+      "src": "Enables continuous rain and gloom in Swamp.",
+      "zh": "在泥泞沼泽启用连绵阴雨与阴郁天色。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "下雪",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Snow Weather": {
+      "src": "Enable Snow Weather",
+      "zh": "启用降雪天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables snowfall in Mountain and Deep North.": {
+      "src": "Enables snowfall in Mountain and Deep North.",
+      "zh": "在凛冽雪山与北方深境启用降雪。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Snowstorm Weather": {
+      "src": "Enable Snowstorm Weather",
+      "zh": "启用暴风雪天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables snowstorms and blizzards in Mountain and Deep North.": {
+      "src": "Enables snowstorms and blizzards in Mountain and Deep North.",
+      "zh": "在凛冽雪山与北方深境启用暴风雪与雪暴。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Twilight Snow Weather": {
+      "src": "Enable Twilight Snow Weather",
+      "zh": "启用暮色降雪天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables twilight snowfall in Mountain.": {
+      "src": "Enables twilight snowfall in Mountain.",
+      "zh": "在凛冽雪山启用暮色降雪。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Twilight Snowstorm Weather": {
+      "src": "Enable Twilight Snowstorm Weather",
+      "zh": "启用暮色暴风雪天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables twilight snowstorms in Mountain.": {
+      "src": "Enables twilight snowstorms in Mountain.",
+      "zh": "在凛冽雪山启用暮色暴风雪。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mistlands Rain Weather": {
+      "src": "Enable Mistlands Rain Weather",
+      "zh": "启用迷雾之地降雨天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables rainfall in Mistlands.": {
+      "src": "Enables rainfall in Mistlands.",
+      "zh": "在迷雾之地启用降雨。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mistlands Thunder Weather": {
+      "src": "Enable Mistlands Thunder Weather",
+      "zh": "启用迷雾之地雷暴天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables thunderstorms in Mistlands.": {
+      "src": "Enables thunderstorms in Mistlands.",
+      "zh": "在迷雾之地启用雷暴。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands Mist Weather": {
+      "src": "Enable Ashlands Mist Weather",
+      "zh": "启用灰烬之地雾霾天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables foggy mist weather in Ashlands.": {
+      "src": "Enables foggy mist weather in Ashlands.",
+      "zh": "在灰烬之地启用雾霾天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands Ash Rain Weather": {
+      "src": "Enable Ashlands Ash Rain Weather",
+      "zh": "启用灰烬之地降灰天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables ash rain in Ashlands.": {
+      "src": "Enables ash rain in Ashlands.",
+      "zh": "在灰烬之地启用降灰。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands Cinder Rain Weather": {
+      "src": "Enable Ashlands Cinder Rain Weather",
+      "zh": "启用灰烬之地炭雨天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables cinder rain in Ashlands.": {
+      "src": "Enables cinder rain in Ashlands.",
+      "zh": "在灰烬之地启用炭雨。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands Storm Weather": {
+      "src": "Enable Ashlands Storm Weather",
+      "zh": "启用灰烬之地暴风天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables heavy storms in Ashlands.": {
+      "src": "Enables heavy storms in Ashlands.",
+      "zh": "在灰烬之地启用强风暴。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands Meteor Shower Weather": {
+      "src": "Enable Ashlands Meteor Shower Weather",
+      "zh": "启用灰烬之地流星雨天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables meteor showers in Ashlands.": {
+      "src": "Enables meteor showers in Ashlands.",
+      "zh": "在灰烬之地启用流星雨。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ashlands Sea Storm Weather": {
+      "src": "Enable Ashlands Sea Storm Weather",
+      "zh": "启用灰烬之地海上风暴天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables boiling sea storms in Ashlands.": {
+      "src": "Enables boiling sea storms in Ashlands.",
+      "zh": "在灰烬之地启用沸腾的海上风暴。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Ashrain": {
+      "src": "Ashrain",
+      "zh": "灰烬雨",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Legacy Ash Rain Weather": {
+      "src": "Enable Legacy Ash Rain Weather",
+      "zh": "启用旧版降灰天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables legacy ash rain in Ashlands.": {
+      "src": "Enables legacy ash rain in Ashlands.",
+      "zh": "在灰烬之地启用旧版降灰。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Darklands Dark Weather": {
+      "src": "Enable Darklands Dark Weather",
+      "zh": "启用暗黑之地昏暗天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables darklands environmental darkness.": {
+      "src": "Enables darklands environmental darkness.",
+      "zh": "启用暗黑之地的环境昏暗效果。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Internal NoFog Weather": {
+      "src": "Enable Internal NoFog Weather",
+      "zh": "启用内部无雾雷暴天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables internal nofog thunderstorm weather.": {
+      "src": "Enables internal nofog thunderstorm weather.",
+      "zh": "启用内部无雾雷暴天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Eikthyr Weather": {
+      "src": "Enable Eikthyr Weather",
+      "zh": "启用赤血灵鹿天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables storm and lightning weather during Eikthyr boss fight.": {
+      "src": "Enables storm and lightning weather during Eikthyr boss fight.",
+      "zh": "在与赤血灵鹿的首领战中启用暴风雨与闪电天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Eikthyr No Lightning Weather": {
+      "src": "Enable Eikthyr No Lightning Weather",
+      "zh": "启用赤血灵鹿无闪电天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables storm without lightning during Eikthyr boss fight.": {
+      "src": "Enables storm without lightning during Eikthyr boss fight.",
+      "zh": "在与赤血灵鹿的首领战中启用无闪电的暴风雨天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable The Elder Weather": {
+      "src": "Enable The Elder Weather",
+      "zh": "启用古树长老天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables overcast root weather during The Elder boss fight.": {
+      "src": "Enables overcast root weather during The Elder boss fight.",
+      "zh": "在与古树长老的首领战中启用阴沉的树根天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Bonemass Weather": {
+      "src": "Enable Bonemass Weather",
+      "zh": "启用邪骨恶灵天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables murky swamp weather during Bonemass boss fight.": {
+      "src": "Enables murky swamp weather during Bonemass boss fight.",
+      "zh": "在与邪骨恶灵的首领战中启用阴暗的沼泽天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Moder": {
+      "src": "Moder",
+      "zh": "冰霜龙母",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Moder Weather": {
+      "src": "Enable Moder Weather",
+      "zh": "启用冰霜龙母天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables freezing blizzard weather during Moder boss fight.": {
+      "src": "Enables freezing blizzard weather during Moder boss fight.",
+      "zh": "在与冰霜龙母的首领战中启用严寒的暴风雪天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Yagluth Weather": {
+      "src": "Enable Yagluth Weather",
+      "zh": "启用亚格鲁斯天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables fiery atmospheric weather during Yagluth boss fight.": {
+      "src": "Enables fiery atmospheric weather during Yagluth boss fight.",
+      "zh": "在与亚格鲁斯的首领战中启用炽烈的天候环境。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Queen": {
+      "src": "Queen",
+      "zh": "女王",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable The Queen Weather": {
+      "src": "Enable The Queen Weather",
+      "zh": "启用蛊虫之后天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables infested chamber weather during The Queen boss fight.": {
+      "src": "Enables infested chamber weather during The Queen boss fight.",
+      "zh": "在与蛊虫之后的首领战中启用虫巢密室的天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Fader": {
+      "src": "Fader",
+      "zh": "青焰龙王",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Fader Weather": {
+      "src": "Enable Fader Weather",
+      "zh": "启用青焰龙王天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables ash vortex weather during Fader boss fight.": {
+      "src": "Enables ash vortex weather during Fader boss fight.",
+      "zh": "在与青焰龙王的首领战中启用灰烬漩涡天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Deep North Boss Room Weather": {
+      "src": "Enable Deep North Boss Room Weather",
+      "zh": "启用北方深境首领房天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables Deep North boss arena weather.": {
+      "src": "Enables Deep North boss arena weather.",
+      "zh": "启用北方深境首领竞技场的天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Weather Events - Dungeon": {
+      "src": "Weather Events - Dungeon",
+      "zh": "天气事件 - 地牢",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.DetermineSection",
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Crypt": {
+      "src": "Crypt",
+      "zh": "地穴",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Burial Chambers Weather": {
+      "src": "Enable Burial Chambers Weather",
+      "zh": "启用诡秘墓穴天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables interior crypt gloom in Black Forest Burial Chambers.": {
+      "src": "Enables interior crypt gloom in Black Forest Burial Chambers.",
+      "zh": "在黑暗林山诡秘墓穴内部启用阴森的幽暗天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Sunken Crypt Weather": {
+      "src": "Enable Sunken Crypt Weather",
+      "zh": "启用地下圣堂天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables interior wet gloom in Swamp Sunken Crypts.": {
+      "src": "Enables interior wet gloom in Swamp Sunken Crypts.",
+      "zh": "在泥泞沼泽地下圣堂内部启用潮湿的幽暗天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Caves": {
+      "src": "Caves",
+      "zh": "洞穴",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mountain Caves Weather": {
+      "src": "Enable Mountain Caves Weather",
+      "zh": "启用冰霜洞穴天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables interior mist and cold in Mountain Frost Caves.": {
+      "src": "Enables interior mist and cold in Mountain Frost Caves.",
+      "zh": "在凛冽雪山冰霜洞穴内部启用薄雾与寒冷天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hildir Frost Caves Weather": {
+      "src": "Enable Hildir Frost Caves Weather",
+      "zh": "启用希尔德冰霜洞穴天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables interior mist in Hildir Mountain Caves.": {
+      "src": "Enables interior mist in Hildir Mountain Caves.",
+      "zh": "在希尔德冰霜洞穴内部启用薄雾天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Hildir Sunken Crypt Weather": {
+      "src": "Enable Hildir Sunken Crypt Weather",
+      "zh": "启用希尔德地下圣堂天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables interior mist in Hildir Sunken Crypts.": {
+      "src": "Enables interior mist in Hildir Sunken Crypts.",
+      "zh": "在希尔德地下圣堂内部启用薄雾天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Infected Mine Weather": {
+      "src": "Enable Infected Mine Weather",
+      "zh": "启用腐疫矿区天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables interior mist and spores in Mistlands Infected Mines.": {
+      "src": "Enables interior mist and spores in Mistlands Infected Mines.",
+      "zh": "在迷雾之地腐疫矿区内部启用薄雾与孢子天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Ghosts": {
+      "src": "Ghosts",
+      "zh": "幽灵",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ghosts Raid Weather": {
+      "src": "Enable Ghosts Raid Weather",
+      "zh": "启用幽灵袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables ghostly mist during ghost raid encounters.": {
+      "src": "Enables ghostly mist during ghost raid encounters.",
+      "zh": "在幽灵袭击期间启用鬼魅雾气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Meadows Invasion Raid Weather": {
+      "src": "Enable Meadows Invasion Raid Weather",
+      "zh": "启用青青草原入侵袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables atmospheric distortion during Meadows Jotun invasions.": {
+      "src": "Enables atmospheric distortion during Meadows Jotun invasions.",
+      "zh": "在青青草原的尤顿入侵期间启用大气扰动。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Black Forest Invasion Raid Weather": {
+      "src": "Enable Black Forest Invasion Raid Weather",
+      "zh": "启用黑暗林山入侵袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables atmospheric distortion during Black Forest Jotun invasions.": {
+      "src": "Enables atmospheric distortion during Black Forest Jotun invasions.",
+      "zh": "在黑暗林山的尤顿入侵期间启用大气扰动。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Swamp Invasion Raid Weather": {
+      "src": "Enable Swamp Invasion Raid Weather",
+      "zh": "启用泥泞沼泽入侵袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables atmospheric distortion during Swamp Jotun invasions.": {
+      "src": "Enables atmospheric distortion during Swamp Jotun invasions.",
+      "zh": "在泥泞沼泽的尤顿入侵期间启用大气扰动。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mountain Invasion Raid Weather": {
+      "src": "Enable Mountain Invasion Raid Weather",
+      "zh": "启用凛冽雪山入侵袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables atmospheric distortion during Mountain Jotun invasions.": {
+      "src": "Enables atmospheric distortion during Mountain Jotun invasions.",
+      "zh": "在凛冽雪山的尤顿入侵期间启用大气扰动。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Plains Invasion Raid Weather": {
+      "src": "Enable Plains Invasion Raid Weather",
+      "zh": "启用北境平原入侵袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables atmospheric distortion during Plains Jotun invasions.": {
+      "src": "Enables atmospheric distortion during Plains Jotun invasions.",
+      "zh": "在北境平原的尤顿入侵期间启用大气扰动。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Mistlands Invasion Raid Weather": {
+      "src": "Enable Mistlands Invasion Raid Weather",
+      "zh": "启用迷雾之地入侵袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables atmospheric distortion during Mistlands Jotun invasions.": {
+      "src": "Enables atmospheric distortion during Mistlands Jotun invasions.",
+      "zh": "在迷雾之地的尤顿入侵期间启用大气扰动。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable Morkhalla Raid Weather": {
+      "src": "Enable Morkhalla Raid Weather",
+      "zh": "启用魔阁哈拉袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables Morkhalla event weather.": {
+      "src": "Enables Morkhalla event weather.",
+      "zh": "启用魔阁哈拉活动的天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable The Hollow Raid Weather": {
+      "src": "Enable The Hollow Raid Weather",
+      "zh": "启用空洞袭击天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enables The Hollow event weather.": {
+      "src": "Enables The Hollow event weather.",
+      "zh": "启用空洞活动的天气。",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterConfigurationFile"
+      ],
+      "seg": "tips"
+    },
+    "Enable": {
+      "src": "Enable",
+      "zh": "启用",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterDynamicEnvironment"
+      ],
+      "seg": "tips"
+    },
+    "Weather": {
+      "src": "Weather",
+      "zh": "天气",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterDynamicEnvironment"
+      ],
+      "seg": "tips"
+    },
+    "boss": {
+      "src": "boss",
+      "zh": "首领",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.DetermineSection"
+      ],
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.GetFallbackEnvironment"
+      ],
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "damage dealt by": {
+      "src": "damage dealt by",
+      "zh": "造成的伤害来源为",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "Damage Per Level": {
+      "src": "Damage Per Level",
+      "zh": "每级伤害",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "damage dealt increase per level for": {
+      "src": "damage dealt increase per level for",
+      "zh": "每级伤害提升，对象为",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ],
+      "seg": "tips"
+    },
+    "Camera": {
+      "src": "Camera",
+      "zh": "相机",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass85_0.<SnapshotItem>g__Do|0"
+      ],
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光亮",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass85_0.<SnapshotItem>g__Do|0"
+      ],
+      "seg": "tips"
+    },
+    "Individual costs per upgrade level": {
+      "src": "Individual costs per upgrade level",
+      "zh": "各升级等级单独设置花费",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass88_0.<drawRequirementsConfigTable>b__0",
+        "method:ItemManager.Item/<>c__DisplayClass90_0.<DrawRequirementsConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Requirement": {
+      "src": "+ Add Requirement",
+      "zh": "+ 添加需求",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass90_1.<DrawRequirementsConfigTableUgui>g__RenderQualityRows|5"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Creature Drop": {
+      "src": "+ Add Creature Drop",
+      "zh": "+ 添加生物掉落",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass91_0.<DrawDropsConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "Found invalid prefab name": {
+      "src": "Found invalid prefab name",
+      "zh": "发现无效的 prefab 名称",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature/DropList/<>c__DisplayClass5_0.<UpdateDrops>b__0"
+      ],
+      "seg": "tips"
+    },
+    "+ Add Drop": {
+      "src": "+ Add Drop",
+      "zh": "+ 添加掉落",
+      "homes": [
+        "method:Vapok.Common.Managers.Creature.Creature/<>c__DisplayClass38_0.<drawConfigTableUgui>g__Render|0"
+      ],
+      "seg": "tips"
+    },
+    "weather event.": {
+      "src": "weather event.",
+      "zh": "天气事件。"
+    },
+    "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>": {
+      "src": "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>",
+      "zh": "<color=#7b9ab9>// 正在连接 vapok.io/privacy-policy……</color>\n<color=#64f0fc><b>",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashModalComponent/<FetchPrivacyPolicyCoroutine>d__118.MoveNext"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "Upgrade level {0}:",
+      "replacement": "升级等级 {0}：",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass88_0.<drawRequirementsConfigTable>b__0",
+        "method:ItemManager.Item/<>c__DisplayClass90_0.<DrawRequirementsConfigTableUgui>g__Render|0"
+      ]
+    },
+    {
+      "template": "Telemetry send failed: {0} (HTTP {1})",
+      "replacement": "遥测发送失败：{0}（HTTP {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Vapok.Common.Managers.Telemetry.TelemetryRunner/<PostPayloadRoutine>d__16.MoveNext"
+      ]
+    },
+    {
+      "template": "Enables {0} weather event.",
+      "replacement": "启用 {0} 天气事件。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterDynamicEnvironment"
+      ]
+    },
+    {
+      "template": "Enable {0} Weather",
+      "replacement": "启用 {0} 天气",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NoFogBruh.Features.WeatherEventsComponent.RegisterDynamicEnvironment"
+      ]
+    },
+    {
+      "template": "{0} damage dealt by {1}.",
+      "replacement": "{0} 由 {1} 造成的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "{0} Damage",
+      "replacement": "{0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "{0} damage dealt increase per level for {1}.",
+      "replacement": "{0} 为 {1} 每级提升的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "{0} Damage Per Level",
+      "replacement": "{0} 每级伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass65_0.<Patch_FejdStartup>g__SetDmg|73"
+      ]
+    },
+    {
+      "template": "<color=#7b9ab9>// CONNECTING TO vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>{0}</b></color>",
+      "replacement": "<color=#7b9ab9>// 正在连接 vapok.io/privacy-policy...</color>\n<color=#64f0fc><b>{0}</b></color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashModalComponent/<FetchPrivacyPolicyCoroutine>d__82.MoveNext"
+      ]
+    }
+  ],
+  "tokens": {}
+}

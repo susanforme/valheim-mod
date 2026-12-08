@@ -1,0 +1,3813 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "gbv.valheim.runemark",
+    "targetName": "Runemark",
+    "targetVersion": "0.5.2",
+    "displayName": "Runemark - 符文印记",
+    "md5": "c048c879274567d45262214dbb9f7126",
+    "size": 3978240
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Loot": "战利品",
+      "Display": "显示",
+      "Audio": "音频",
+      "Runestone": "符文石"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch. Turn off to stop generating and applying magic items without uninstalling. Items that already exist keep their data and get it back when this is turned on again.",
+          "zh": "总开关。关闭后即停止生成与施加魔法物品，无需卸载 MOD。已存在的物品会保留数据，重新开启后恢复。"
+        }
+      },
+      "Loot::CreatureDrops": {
+        "name": "生物掉落",
+        "desc": {
+          "src": "Add Runemark loot to creature drop tables.",
+          "zh": "在生物掉落表中加入符文印记战利品。"
+        }
+      },
+      "Loot::ChestDrops": {
+        "name": "宝箱掉落",
+        "desc": {
+          "src": "Add Runemark loot to chests the first time they are populated. Chests that have already been populated in this world are never revisited.",
+          "zh": "首次生成箱子时加入符文印记战利品。本世界中已生成过的箱子不会再被补加。"
+        }
+      },
+      "Loot::ItemDropMultiplier": {
+        "name": "物品掉落倍率",
+        "desc": {
+          "src": "Scales how often magic ITEMS drop, on top of everything in the loot table. 1 is the table as written, 0.5 halves it, 2 doubles it, 0 turns magic gear off entirely and leaves runes alone. Server setting: on a dedicated server or a host this is the value everyone plays with, and changing it here on a client connected to a server does nothing.",
+          "zh": "调整魔法物品的掉落频率，在战利品表之上生效。1 即按表掉落，0.5 减半，2 翻倍，0 彻底关闭魔法装备（符文不受影响）。服务器设置：在专用服务器或主机上，此值对所有人生效；客户端连服时在此修改无效。"
+        }
+      },
+      "Loot::RuneDropMultiplier": {
+        "name": "符文掉落倍率",
+        "desc": {
+          "src": "The same, for RUNES. Worth knowing before you tune anything: runes are far more common than magic items by design, so 'too much is dropping' is usually this dial rather than the one above. Server setting, as above.",
+          "zh": "同上，但作用于符文。调整前值得一知：设计上符文本就比魔法物品常见得多，所以「掉得太多」通常该拧这个旋钮，而不是上面那个。同为服务器设置。"
+        }
+      },
+      "General::VerboseLogging": {
+        "name": "详细日志",
+        "desc": {
+          "src": "Log every roll. Noisy. Useful when tuning drop rates.",
+          "zh": "记录每一次掷点。非常刷屏，调掉落率时有用。"
+        }
+      },
+      "Display::AffixDescriptions": {
+        "name": "词缀说明",
+        "desc": {
+          "src": "Show a short line under each affix in the tooltip explaining what it does. Turn off once everyone knows them and you want shorter tooltips.",
+          "zh": "在提示框中每个词缀下方显示一行简短说明。等大家都背熟了想省点地方，再关掉不迟。"
+        }
+      },
+      "Display::RarityBorders": {
+        "name": "稀有度边框",
+        "desc": {
+          "src": "Draw a frame around magic items in the inventory and container grids. Each rarity gets its own frame, not just its own colour.",
+          "zh": "在物品栏与容器格子中为魔法物品画出边框。每个品质有专属边框样式，不只是换个颜色。"
+        }
+      },
+      "Display::TooltipBorders": {
+        "name": "提示框边框",
+        "desc": {
+          "src": "Draw the rarity frame around the item tooltip as well as the inventory slot.",
+          "zh": "品质边框同样画在物品提示框上，而不只是物品格子。"
+        }
+      },
+      "Audio::DropSound": {
+        "name": "掉落音效",
+        "desc": {
+          "src": "Play a sound when a magic item lands in the world, whether a creature dropped it or a player threw it away. Which sound is per rarity, set in the rarity block of the loot table so the server controls the ladder.",
+          "zh": "魔法物品落地时播放音效，无论它是生物掉落还是玩家丢弃。每种品质各有音效，在战利品表的品质段设置，由服务器掌控。"
+        }
+      },
+      "Audio::DropSoundMinRarity": {
+        "name": "掉落音效最低稀有度",
+        "desc": {
+          "src": "Lowest rarity index that makes a sound. Raise it if the common tiers get noisy.",
+          "zh": "播放音效的最低品质。低阶太吵就调高。"
+        }
+      },
+      "Audio::DropSoundVolume": {
+        "name": "掉落音效音量",
+        "desc": {
+          "src": "Volume of custom .wav drop sounds, 0 to 1. Game sound prefabs carry their own volume and ignore this.",
+          "zh": "自定义 .wav 掉落音效的音量，0 到 1。游戏自带音效预制体各有其音量，不受此项影响。"
+        }
+      },
+      "Audio::DropSoundSpatial": {
+        "name": "掉落音效空间化",
+        "desc": {
+          "src": "Play custom drop sounds positionally, so they fade with distance and tell you which way to look. Turn it off for a flat sound at full volume anywhere inside DropSoundMaxDistance.",
+          "zh": "自定义掉落音效按空间位置播放，随距离衰减，帮你辨别方向。关掉则改为在音效距离内全音量平铺播放。"
+        }
+      },
+      "Audio::DropSoundMaxDistance": {
+        "name": "掉落音效最大距离",
+        "desc": {
+          "src": "Metres. A drop further away than this makes no sound at all. Creatures kill each other all over the loaded world, and their drops are as real as yours, so without a limit you hear chimes for items a hundred metres away with nothing in sight.",
+          "zh": "米。超过此距离的掉落完全不发声。整个已加载世界里生物都在互相厮杀，它们的掉落和你的一样真实——没有这个限制，你会听见一百米外看不见的东西叮当作响。"
+        }
+      },
+      "Display::WeaponEffects": {
+        "name": "武器特效",
+        "desc": {
+          "src": "Weapons with an elemental affix give off matching sparks while equipped. The element you are wielding is published to other players, so they see it too.",
+          "zh": "带元素词缀的武器在持握时迸出相应的火花。你所持的元素会同步给其他玩家，他们也看得见。"
+        }
+      },
+      "Display::WeaponEffectLight": {
+        "name": "武器特效光照",
+        "desc": {
+          "src": "Elemental weapons also cast a faint light. Turn off to save a little frame time in crowded fights.",
+          "zh": "元素武器会散发微光。混战时若想省点帧数，可以关掉。"
+        }
+      },
+      "Display::GroundBeam": {
+        "name": "地面光柱",
+        "desc": {
+          "src": "Magic items lying on the ground get a coloured pillar of light in their rarity colour, so you can spot them from a distance.",
+          "zh": "掉落在地的魔法物品会立起一根品质颜色的光柱，远处的掉落一眼可见。"
+        }
+      },
+      "Display::GroundBeamLight": {
+        "name": "地面光柱光照",
+        "desc": {
+          "src": "Also cast real light on the surroundings from the beam. Turn off if you have a lot of drops on screen and want the frames back.",
+          "zh": "光柱同时照亮周围环境。屏幕上掉落太多、想要帧数的话就关掉。"
+        }
+      },
+      "Display::GroundBeamMinRarity": {
+        "name": "地面光柱最低稀有度",
+        "desc": {
+          "src": "Lowest rarity index that gets a beam. 0 shows every magic item; raise it if the common tiers end up too noisy.",
+          "zh": "立起光柱的最低品质。0 显示所有魔法物品；低阶太吵就调高。"
+        }
+      },
+      "Display::MapPins": {
+        "name": "地图标记",
+        "desc": {
+          "src": "Mark magic items lying on the ground with a star on the map and minimap, in their rarity colour. Useful when the beam is behind a hill or under trees.",
+          "zh": "在地图与小地图上，以品质颜色的星标标记掉落在地的魔法物品。光柱被山坡或树冠挡住时特别有用。"
+        }
+      },
+      "Display::MapPinMinRarity": {
+        "name": "地图标记最低稀有度",
+        "desc": {
+          "src": "Lowest rarity index that gets a map star. 0 marks every magic item; raise it to keep the map for the good stuff.",
+          "zh": "上地图星标的最低品质。0 标记所有魔法物品；想让地图只留给好东西就调高。"
+        }
+      },
+      "Runestone::ContainerRange": {
+        "name": "容器范围",
+        "desc": {
+          "src": "How far the Runestone reaches into nearby chests for runes and ochre, in metres. 0 uses only what you are carrying. Chests behind someone else's ward, set to private, or open at the time are never counted. Adjustable live from the slider in the panel.",
+          "zh": "符文石可从附近箱子提取符文与赭石的范围（米）。0 表示只用手上携带的。处于他人守护石后、设为私人或当时正被打开的箱子不计入。可在面板滑块中实时调整。"
+        }
+      },
+      "Runestone::DrawFromBank": {
+        "name": "从银行支取",
+        "desc": {
+          "src": "Spend from your Huskarl bank instead of your pockets and nearby chests. The bank becomes the ONLY source while this is on, which is the point: what you are carrying is left alone. Does nothing without Huskarl installed and an account, and the toggle in the Runestone panel is hidden in that case. Your own setting, not the server's.",
+          "zh": "改为从你的 Huskarl 银行支取，而不是口袋与附近的箱子。开启后银行成为唯一来源，这正是要点：随身携带的物资不受影响。未安装 Huskarl 且没有账户时不起作用，此时符文石面板上的开关会隐藏。这是你自己的设置，而非服务器的。"
+        }
+      },
+      "Runestone::InscribeOchre": {
+        "name": "刻录赭石消耗",
+        "desc": {
+          "src": "What one throw of the runes costs in Ochre. Raised from 25 in 0.5.0, because at 25 the throw was cheap enough not to be a decision. Server setting: on a dedicated server or a host this is the price everyone pays, and changing it here on a client connected to a server does nothing. This entry, not the loot table's inscribeOchre key, is what decides the price.",
+          "zh": "掷一次符文镌刻要花多少赭石。0.5.0 起由 25 上调——25 太便宜，掷一次根本不值得犹豫。服务器设置：在专用服务器或主机上，这是所有人支付的价格；客户端连服时在此修改无效。决定价格的是这一项，而不是战利品表里的 inscribeOchre 键。"
+        }
+      },
+      "Runestone::InscribeOchreStep": {
+        "name": "刻录赭石递增量",
+        "desc": {
+          "src": "Extra Ochre added to a throw for every throw that item has already had, so feeding one item in over and over gets steadily dearer. Counted on the ITEM, so starting again with a freshly crafted one resets it - that is the intended way out, and it costs ore and a trip instead. 0 restores the flat price. Server setting, as above.",
+          "zh": "物品每被投掷过一次，下一次投掷就多加一份赭石，因此反复投入同一件物品会越来越贵。按物品计数：换一件新做的重新开始即可清零——这是预期的解决办法，代价是矿石和一趟跑腿。设为 0 则恢复固定价格。同上，为服务器设置。"
+        }
+      },
+      "Runestone::RecarveRunes": {
+        "name": "重刻符文消耗",
+        "desc": {
+          "src": "Runes to recarve a mark into a different one, of the item's own standing. Raised from 2 in 0.4.7, because swapping a mark is the larger change and was costing less than rerolling one. Server setting: this entry, not the loot table's recarveRunes key, is what decides the price.",
+          "zh": "把印记重刻为另一枚印记所需的符文数，按物品自身等阶计算。0.4.7 起由 2 上调，因为更换印记是更大的改动，此前却比重新掷一枚还便宜。服务器设置：决定价格的是本项，而非战利品表中的 recarveRunes 键。"
+        }
+      },
+      "Runestone::RecarveOchre": {
+        "name": "重刻赭石消耗",
+        "desc": {
+          "src": "Ochre to recarve a mark, on top of the runes. Only charged from the tier set by the loot table's ochreFromTier. Server setting, as above.",
+          "zh": "重刻印记所需的赭石，在符文之外另计。仅按战利品表 ochreFromTier 设定的档位收取。同上，为服务器设置。"
+        }
+      },
+      "Runestone::DeepenRunes": {
+        "name": "加深符文消耗",
+        "desc": {
+          "src": "Runes to deepen a mark, which rerolls its value and keeps the mark. Raised from 1 in 0.4.6: at one rune a bad roll could simply be spun until it was not, for a price nobody noticed, which made the roll itself meaningless. Server setting, as above.",
+          "zh": "深化印记所需的符文数，深化会重掷其数值并保留印记。0.4.6 起由 1 上调：只花一枚符文就能把差的结果一直重掷到满意，代价低到没人察觉，判定本身就失去了意义。同上，为服务器设置。"
+        }
+      },
+      "Runestone::DeepenOchre": {
+        "name": "加深赭石消耗",
+        "desc": {
+          "src": "Ochre to deepen a mark, on top of the runes. Only charged from the tier set by the loot table's ochreFromTier. Server setting, as above.",
+          "zh": "深化印记所需的赭石，在符文之外另计。仅按战利品表 ochreFromTier 设定的档位收取。同上，为服务器设置。"
+        }
+      },
+      "Runestone::DeepenEscalation": {
+        "name": "加深递增倍率",
+        "desc": {
+          "src": "What each repeat deepening of the SAME mark multiplies the price by, compounding. 1 is a flat price. This is the brake on deepening: rerolling a number is always worth another go at a flat price, so the only question becomes how long you can be bothered. Applies immediately to gear that already exists, because the count is kept on the item. Server setting, as above.",
+          "zh": "对同一枚印记反复深化时，价格每次乘以的倍率，逐次复利。1 表示固定价格。这是对深化的刹车：固定价格下，重掷一个数值永远值得再来一次，唯一的问题只剩你愿意耗多久。对已有装备立即生效，因为次数记在物品上。同上，为服务器设置。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Very Resistant": {
+      "src": "Very Resistant",
+      "zh": "超强抗性",
+      "seg": "names"
+    },
+    "Slightly Resistant": {
+      "src": "Slightly Resistant",
+      "zh": "轻微抗性",
+      "seg": "names"
+    },
+    "Particles/Standard Unlit": {
+      "src": "Particles/Standard Unlit",
+      "zh": "Particles/Standard Unlit",
+      "seg": "names"
+    },
+    "Runestone": {
+      "src": "Runestone",
+      "zh": "符文石",
+      "homes": [
+        "method:RunestoneStation.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "Runestone  <color=#D9C08A>": {
+      "src": "Runestone  <color=#D9C08A>",
+      "zh": "符文石  <color=#D9C08A>",
+      "homes": [
+        "method:RunestoneStation.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Work the runes": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Work the runes",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 加工符文",
+      "homes": [
+        "method:RunestoneStation.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "x": {
+      "src": "x",
+      "zh": "x",
+      "homes": [
+        "method:RunestonePanel.DrawFuseButtons",
+        "method:RunestonePanel.DrawAmounts"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "reuse"
+    },
+    "Needs": {
+      "src": "Needs",
+      "zh": "需要",
+      "homes": [
+        "method:RunestonePanel.DrawUpgrade",
+        "method:RunestonePanel.DrawInscribeConfirm",
+        "method:RunestonePanel.DrawAfterReel",
+        "method:RunestonePanel.DrawFuseButtons"
+      ],
+      "seg": "dialogs"
+    },
+    "Worked": {
+      "src": "Worked",
+      "zh": "已奏效",
+      "homes": [
+        "method:RunestonePanel.DrawAffixList"
+      ],
+      "seg": "dialogs"
+    },
+    "weight": {
+      "src": "weight",
+      "zh": "重量",
+      "homes": [
+        "method:LootTable.ToJson",
+        "method:LootTable.FromJson"
+      ],
+      "seg": "dialogs"
+    },
+    "Ghost": {
+      "src": "Ghost",
+      "zh": "幽灵",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Bjorn": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Hatchling": {
+      "src": "Hatchling",
+      "zh": "龙崽",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Moose": {
+      "src": "Moose",
+      "zh": "驼鹿",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Seal": {
+      "src": "Seal",
+      "zh": "海豹",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Abomination": {
+      "src": "Abomination",
+      "zh": "邪煞之树",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Deer": {
+      "src": "Deer",
+      "zh": "鹿",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Hare": {
+      "src": "Hare",
+      "zh": "野兔",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Serpent": {
+      "src": "Serpent",
+      "zh": "蛟龙",
+      "homes": [
+        "method:LootTable.Defaults"
+      ],
+      "seg": "dialogs"
+    },
+    "RUNESTONE": {
+      "src": "RUNESTONE",
+      "zh": "符文石",
+      "homes": [
+        "method:RunestonePanel.DrawMasthead"
+      ],
+      "seg": "dialogs"
+    },
+    "RANK": {
+      "src": "RANK",
+      "zh": "等级",
+      "homes": [
+        "method:RunestonePanel.DrawMasthead"
+      ],
+      "seg": "dialogs"
+    },
+    "Upgrade": {
+      "src": "Upgrade",
+      "zh": "升级",
+      "homes": [
+        "method:RunestonePanel.DrawMasthead"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:RunestonePanel.DrawMasthead",
+        "method:RunestonePanel.DrawFooter"
+      ],
+      "seg": "dialogs"
+    },
+    "What it takes to improve this Runestone.": {
+      "src": "What it takes to improve this Runestone.",
+      "zh": "升级这座符文石所需的代价。",
+      "homes": [
+        "method:RunestonePanel.DrawMasthead"
+      ],
+      "seg": "dialogs"
+    },
+    "Spend what you are carrying, plus any chests within reach.": {
+      "src": "Spend what you are carrying, plus any chests within reach.",
+      "zh": "支取随身携带的物资，以及范围内所有箱子。",
+      "homes": [
+        "method:RunestonePanel.DrawSourceSwitch"
+      ],
+      "seg": "dialogs"
+    },
+    "Spend from your Huskarl bank. What you are carrying, and your chests, are left alone. This is your own bank on this world, and nobody else's.": {
+      "src": "Spend from your Huskarl bank. What you are carrying, and your chests, are left alone. This is your own bank on this world, and nobody else's.",
+      "zh": "从你的 Huskarl 银行支取。随身携带的物资与你的箱子不受影响。这是你在本世界的私人银行，与他人无关。",
+      "homes": [
+        "method:RunestonePanel.DrawSourceSwitch"
+      ],
+      "seg": "dialogs"
+    },
+    "chests": {
+      "src": "chests",
+      "zh": "箱子",
+      "homes": [
+        "method:RunestonePanel.DrawRangeSlider"
+      ],
+      "seg": "dialogs"
+    },
+    "chest": {
+      "src": "chest",
+      "zh": "箱子",
+      "homes": [
+        "method:RunestonePanel.DrawRangeSlider"
+      ],
+      "seg": "dialogs"
+    },
+    "CARRIED ONLY": {
+      "src": "CARRIED ONLY",
+      "zh": "仅限随身",
+      "homes": [
+        "method:RunestonePanel.DrawRangeSlider"
+      ],
+      "seg": "dialogs"
+    },
+    "All items": {
+      "src": "All items",
+      "zh": "所有物品",
+      "homes": [
+        "method:RunestonePanel.DrawAffixList",
+        "method:RunestonePanel.DrawInscribeConfirm",
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Never worked": {
+      "src": "Never worked",
+      "zh": "从未加工",
+      "homes": [
+        "method:RunestonePanel.DrawAffixList"
+      ],
+      "seg": "dialogs"
+    },
+    "recut how deep this mark runs": {
+      "src": "recut how deep this mark runs",
+      "zh": "重刻这道印记的深浅",
+      "homes": [
+        "method:RunestonePanel.DrawAffixRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Click to": {
+      "src": "Click to",
+      "zh": "点击以",
+      "homes": [
+        "method:RunestonePanel.DrawAffixRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Already at the cap from your other gear. This does nothing.": {
+      "src": "Already at the cap from your other gear. This does nothing.",
+      "zh": "你的其他装备已达上限。此举没有效果。",
+      "homes": [
+        "method:RunestonePanel.CapNote"
+      ],
+      "seg": "dialogs"
+    },
+    "Choose what replaces": {
+      "src": "Choose what replaces",
+      "zh": "选择替换为",
+      "homes": [
+        "method:RunestonePanel.DrawOffered"
+      ],
+      "seg": "dialogs"
+    },
+    "Already paid for, whichever you take.": {
+      "src": "Already paid for, whichever you take.",
+      "zh": "无论选哪个，费用都已经付过了。",
+      "homes": [
+        "method:RunestonePanel.DrawOffered"
+      ],
+      "seg": "dialogs"
+    },
+    "Click to carve this one in.": {
+      "src": "Click to carve this one in.",
+      "zh": "点击镌入这道印记。",
+      "homes": [
+        "method:RunestonePanel.DrawOffered"
+      ],
+      "seg": "dialogs"
+    },
+    "Keep": {
+      "src": "Keep",
+      "zh": "保留",
+      "homes": [
+        "method:RunestonePanel.DrawOffered"
+      ],
+      "seg": "dialogs"
+    },
+    "Raising it is paid for in runes, so a better stone is earned at the one you have.": {
+      "src": "Raising it is paid for in runes, so a better stone is earned at the one you have.",
+      "zh": "升级以符文支付——更好的石头，得靠手头这座自己挣出来。",
+      "homes": [
+        "method:RunestonePanel.DrawUpgrade"
+      ],
+      "seg": "dialogs"
+    },
+    "Rank": {
+      "src": "Rank",
+      "zh": "等级",
+      "homes": [
+        "method:RunestonePanel.DrawUpgrade"
+      ],
+      "seg": "dialogs"
+    },
+    "Spend": {
+      "src": "Spend",
+      "zh": "花费",
+      "homes": [
+        "method:RunestonePanel.DrawUpgrade",
+        "method:RunestonePanel.DrawInscribeConfirm"
+      ],
+      "seg": "dialogs"
+    },
+    "After rank": {
+      "src": "After rank",
+      "zh": "达到等级后",
+      "homes": [
+        "method:RunestonePanel.DrawUpgrade"
+      ],
+      "seg": "dialogs"
+    },
+    "The stone decides the standing. You are paying for the throw.": {
+      "src": "The stone decides the standing. You are paying for the throw.",
+      "zh": "阶别由石头决定。你付的是这一掷的价钱。",
+      "homes": [
+        "method:RunestonePanel.DrawInscribeConfirm"
+      ],
+      "seg": "dialogs"
+    },
+    "This will replace every mark it already carries.": {
+      "src": "This will replace every mark it already carries.",
+      "zh": "这会替换它身上的所有印记。",
+      "homes": [
+        "method:RunestonePanel.DrawInscribeConfirm"
+      ],
+      "seg": "dialogs"
+    },
+    "THE ODDS": {
+      "src": "THE ODDS",
+      "zh": "几率",
+      "homes": [
+        "method:RunestonePanel.DrawInscribeConfirm"
+      ],
+      "seg": "dialogs"
+    },
+    "Cut The Marks": {
+      "src": "Cut The Marks",
+      "zh": "镌刻印记",
+      "homes": [
+        "method:RunestonePanel.DrawInscribeConfirm"
+      ],
+      "seg": "dialogs"
+    },
+    "ITS NAME": {
+      "src": "ITS NAME",
+      "zh": "其名",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "A name is cut once. This one is set for good, and nothing at the stone will\ntake it off or change it.": {
+      "src": "A name is cut once. This one is set for good, and nothing at the stone will\ntake it off or change it.",
+      "zh": "名字只能刻一次。这一个已经定死，符文石这里没有任何工序\n能把它取下或更改。",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "THE NAME": {
+      "src": "THE NAME",
+      "zh": "名称",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "letters left": {
+      "src": "letters left",
+      "zh": "剩余字符",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "IT WILL READ": {
+      "src": "IT WILL READ",
+      "zh": "镌文预览",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "A name is cut once. It cannot be changed or taken off afterwards.": {
+      "src": "A name is cut once. It cannot be changed or taken off afterwards.",
+      "zh": "名字只能镌刻一次。此后无法更改，也无法取下。",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Cut The Name": {
+      "src": "Cut The Name",
+      "zh": "镌刻之名",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Press Again To Cut": {
+      "src": "Press Again To Cut",
+      "zh": "再按一次以镌刻",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Type a name first.": {
+      "src": "Type a name first.",
+      "zh": "请先输入名字。",
+      "homes": [
+        "method:RunestonePanel.DrawNameEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Skip": {
+      "src": "Skip",
+      "zh": "跳过",
+      "homes": [
+        "method:RunestonePanel.DrawReel"
+      ],
+      "seg": "dialogs"
+    },
+    "You have": {
+      "src": "You have",
+      "zh": "你有",
+      "homes": [
+        "method:RunestonePanel.DrawAfterReel"
+      ],
+      "seg": "dialogs"
+    },
+    "Cut Again": {
+      "src": "Cut Again",
+      "zh": "再次镌刻",
+      "homes": [
+        "method:RunestonePanel.DrawAfterReel"
+      ],
+      "seg": "dialogs"
+    },
+    "Done": {
+      "src": "Done",
+      "zh": "完成",
+      "homes": [
+        "method:RunestonePanel.DrawAfterReel"
+      ],
+      "seg": "dialogs"
+    },
+    "COULD BE CARVED": {
+      "src": "COULD BE CARVED",
+      "zh": "可镌刻",
+      "homes": [
+        "method:RunestonePanel.DrawReference"
+      ],
+      "seg": "dialogs"
+    },
+    "HOW DEEP IT COULD GO": {
+      "src": "HOW DEEP IT COULD GO",
+      "zh": "可刻多深",
+      "homes": [
+        "method:RunestonePanel.DrawReference"
+      ],
+      "seg": "dialogs"
+    },
+    "Nothing can go on this.": {
+      "src": "Nothing can go on this.",
+      "zh": "这件东西刻不上任何印记。",
+      "homes": [
+        "method:RunestonePanel.DrawReference"
+      ],
+      "seg": "dialogs"
+    },
+    "No marks.": {
+      "src": "No marks.",
+      "zh": "没有印记。",
+      "homes": [
+        "method:RunestonePanel.DrawReference"
+      ],
+      "seg": "dialogs"
+    },
+    "Nothing to work up.": {
+      "src": "Nothing to work up.",
+      "zh": "没有可精炼的东西。",
+      "homes": [
+        "method:RunestonePanel.DrawFuseButtons"
+      ],
+      "seg": "dialogs"
+    },
+    "ALL": {
+      "src": "ALL",
+      "zh": "全部",
+      "homes": [
+        "method:RunestonePanel.DrawFuseButtons"
+      ],
+      "seg": "dialogs"
+    },
+    "Nothing here to break apart.\nBring magic gear you have no use for, or trophies.": {
+      "src": "Nothing here to break apart.\nBring magic gear you have no use for, or trophies.",
+      "zh": "这里没有可拆解的东西。\n带上你用不上的魔法装备，或者战利品。",
+      "homes": [
+        "method:RunestonePanel.EmptyMessage"
+      ],
+      "seg": "dialogs"
+    },
+    "No runes to work up.\nBreak some magic gear apart first.": {
+      "src": "No runes to work up.\nBreak some magic gear apart first.",
+      "zh": "没有可精炼的符文。\n先拆几件魔法装备。",
+      "homes": [
+        "method:RunestonePanel.EmptyMessage"
+      ],
+      "seg": "dialogs"
+    },
+    "No marked gear on you.\nBring something that already carries runes.": {
+      "src": "No marked gear on you.\nBring something that already carries runes.",
+      "zh": "你身上没有刻印的装备。\n带点已经带符文的装备来。",
+      "homes": [
+        "method:RunestonePanel.EmptyMessage"
+      ],
+      "seg": "dialogs"
+    },
+    "No plain gear on you.\nBring equipment with no marks on it yet.": {
+      "src": "No plain gear on you.\nBring equipment with no marks on it yet.",
+      "zh": "你身上没有可镌刻的普通装备。\n带点还没刻过印记的装备来。",
+      "homes": [
+        "method:RunestonePanel.EmptyMessage"
+      ],
+      "seg": "dialogs"
+    },
+    "Click again to break it. This cannot be undone.": {
+      "src": "Click again to break it. This cannot be undone.",
+      "zh": "再点一次即可拆解。此操作无法撤销。",
+      "homes": [
+        "method:RunestonePanel.DrawItemRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Locked. Unlock it with the padlock before this can be used.": {
+      "src": "Locked. Unlock it with the padlock before this can be used.",
+      "zh": "已锁定。请先用挂锁图标解锁才能使用。",
+      "homes": [
+        "method:RunestonePanel.ActionHint"
+      ],
+      "seg": "dialogs"
+    },
+    "Break this apart. Asks once more before it does.": {
+      "src": "Break this apart. Asks once more before it does.",
+      "zh": "拆解此物。执行前会再确认一次。",
+      "homes": [
+        "method:RunestonePanel.ActionHint"
+      ],
+      "seg": "dialogs"
+    },
+    "Click to see its marks. Nothing is spent until you pick one.": {
+      "src": "Click to see its marks. Nothing is spent until you pick one.",
+      "zh": "点击查看它的印记。选定之前不会消耗任何东西。",
+      "homes": [
+        "method:RunestonePanel.ActionHint"
+      ],
+      "seg": "dialogs"
+    },
+    "Click to choose a standing. Nothing is spent until you pick one.": {
+      "src": "Click to choose a standing. Nothing is spent until you pick one.",
+      "zh": "点击选择阶别。选定之前不会消耗任何东西。",
+      "homes": [
+        "method:RunestonePanel.ActionHint"
+      ],
+      "seg": "dialogs"
+    },
+    "Click to give it a name of your own. One name only, so choose well.": {
+      "src": "Click to give it a name of your own. One name only, so choose well.",
+      "zh": "点击为它刻上你取的名字。仅此一次机会，务必斟酌。",
+      "homes": [
+        "method:RunestonePanel.ActionHint"
+      ],
+      "seg": "dialogs"
+    },
+    "Not yet implemented.": {
+      "src": "Not yet implemented.",
+      "zh": "尚未实现。",
+      "homes": [
+        "method:RunestonePanel.ActionHint"
+      ],
+      "seg": "dialogs"
+    },
+    "Click to lock, so this item cannot be used up by mistake.": {
+      "src": "Click to lock, so this item cannot be used up by mistake.",
+      "zh": "点击上锁，防止这件物品被误用消耗。",
+      "homes": [
+        "method:RunestonePanel.DrawLockToggle"
+      ],
+      "seg": "dialogs"
+    },
+    "Locked. Nothing here will consume it. Click to unlock.": {
+      "src": "Locked. Nothing here will consume it. Click to unlock.",
+      "zh": "已锁定。任何操作都不会消耗它。点击解锁。",
+      "homes": [
+        "method:RunestonePanel.DrawLockToggle"
+      ],
+      "seg": "dialogs"
+    },
+    "Open": {
+      "src": "Open",
+      "zh": "打开",
+      "homes": [
+        "method:RunestonePanel.LockTexture"
+      ],
+      "seg": "dialogs"
+    },
+    "ESC TO CLOSE": {
+      "src": "ESC TO CLOSE",
+      "zh": "按 ESC 关闭",
+      "homes": [
+        "method:RunestonePanel.DrawFooter"
+      ],
+      "seg": "dialogs"
+    },
+    "Break a magic item apart for runes of its own standing. Trophies grind down to ochre.": {
+      "src": "Break a magic item apart for runes of its own standing. Trophies grind down to ochre.",
+      "zh": "把一件魔法物品拆解成同阶的符文。战利品则研磨成赭石。",
+      "homes": [
+        "method:RunestonePanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Work four runes of one standing into a single rune of the next.": {
+      "src": "Work four runes of one standing into a single rune of the next.",
+      "zh": "将四枚同阶符文精炼成一枚高一阶的符文。",
+      "homes": [
+        "method:RunestonePanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Cut one mark off an item and carve a different one in its place.": {
+      "src": "Cut one mark off an item and carve a different one in its place.",
+      "zh": "削去物品上的一道印记，在原处镌上另一道。",
+      "homes": [
+        "method:RunestonePanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Deepen a mark already cut, keeping what it does and changing only how much.": {
+      "src": "Deepen a mark already cut, keeping what it does and changing only how much.",
+      "zh": "加深已有的印记：效果不变，只变强弱。",
+      "homes": [
+        "method:RunestonePanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pay a flat price and let the stone decide the standing. Rerolls what is already there.": {
+      "src": "Pay a flat price and let the stone decide the standing. Rerolls what is already there.",
+      "zh": "支付一笔固定费用，交给符文石决定阶别。会重掷已有的印记。",
+      "homes": [
+        "method:RunestonePanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Cut a name of your own into your finest gear. Free, permanent, and one name per item.": {
+      "src": "Cut a name of your own into your finest gear. Free, permanent, and one name per item.",
+      "zh": "在你最好的装备上刻下自己的名字。免费、永久，每件物品仅限一个名字。",
+      "homes": [
+        "method:RunestonePanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Runemark: you need to be an admin or the host to do that.": {
+      "src": "Runemark: you need to be an admin or the host to do that.",
+      "zh": "符文印记：你必须是管理员或主机才能这么做。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: no local player. Load into a world first.": {
+      "src": "Runemark: no local player. Load into a world first.",
+      "zh": "符文印记：没有本地玩家。请先载入一个世界。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: your inventory is full.": {
+      "src": "Runemark: your inventory is full.",
+      "zh": "符文印记：你的背包已满。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "m": {
+      "src": "m",
+      "zh": "米",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "(CARRIED ONLY - the slider is at zero, so no chest is read at all)": {
+      "src": "(CARRIED ONLY - the slider is at zero, so no chest is read at all)",
+      "zh": "（仅随身——滑块为零，完全不会读取箱子）",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "The Runestone is set to BANK, so chests are ignored entirely. Switch the strip back to CARRIED to spend from them.": {
+      "src": "The Runestone is set to BANK, so chests are ignored entirely. Switch the strip back to CARRIED to spend from them.",
+      "zh": "符文石已设为「银行」，因此完全忽略箱子。把收支条切回「随身」即可从箱子支取。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Measured from you. The scan measures from the stone.": {
+      "src": "Measured from you. The scan measures from the stone.",
+      "zh": "以你为起点测量。扫描则以符文石为起点。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "(unknown affix)": {
+      "src": "(unknown affix)",
+      "zh": "（未知词缀）",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: nothing in your inventory carries Runemark data.": {
+      "src": "Runemark: nothing in your inventory carries Runemark data.",
+      "zh": "符文印记：你的背包里没有任何物品带有符文印记数据。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: the Runestone is in your build menu, under Crafting.": {
+      "src": "Runemark: the Runestone is in your build menu, under Crafting.",
+      "zh": "符文印记：符文石在你的建造菜单里，「制作」分类下。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: no Runestone within 12m. Build one first, or run 'runemark_station teach' if it is not in your build menu.": {
+      "src": "Runemark: no Runestone within 12m. Build one first, or run 'runemark_station teach' if it is not in your build menu.",
+      "zh": "符文印记：12 米内没有符文石。请先建造一座；若它不在你的建造菜单里，可运行 'runemark_station teach'。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: could not write to that Runestone. Its network view is not ready yet; try again in a moment.": {
+      "src": "Runemark: could not write to that Runestone. Its network view is not ready yet; try again in a moment.",
+      "zh": "符文印记：无法写入那座符文石。它的网络视图尚未就绪，请稍后再试。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: load into a world first.": {
+      "src": "Runemark: load into a world first.",
+      "zh": "符文印记：请先载入一个世界。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "enchanting materials are registered.": {
+      "src": "enchanting materials are registered.",
+      "zh": "附魔材料已登记。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Enchanting materials NOT fully registered:": {
+      "src": "Enchanting materials NOT fully registered:",
+      "zh": "附魔材料未完全注册：",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "nothing": {
+      "src": "nothing",
+      "zh": "无",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Everything resolves.": {
+      "src": "Everything resolves.",
+      "zh": "全部解析成功。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "container rules.": {
+      "src": "container rules.",
+      "zh": "容器规则。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "rune (no stars)": {
+      "src": "rune (no stars)",
+      "zh": "符文（无星）",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: the server owns the loot table. Change it on the server, or in singleplayer.": {
+      "src": "Runemark: the server owns the loot table. Change it on the server, or in singleplayer.",
+      "zh": "符文印记：战利品表归服务器所有。请在服务器上修改，或在单人游戏中修改。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: say 'items' or 'runes'.": {
+      "src": "Runemark: say 'items' or 'runes'.",
+      "zh": "符文印记：请说 'items' 或 'runes'。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Built in, one per rarity:": {
+      "src": "Built in, one per rarity:",
+      "zh": "内置音效，每种品质各一：",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "(a file here replaces the built-in of the same name):": {
+      "src": "(a file here replaces the built-in of the same name):",
+      "zh": "（此处的文件会替换同名的内置音效）：",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "(none yet, drop .wav files there)": {
+      "src": "(none yet, drop .wav files there)",
+      "zh": "（暂无，可把 .wav 文件放进去）",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Runemark: no sfx prefabs matched. Load into a world first, or widen the filter.": {
+      "src": "Runemark: no sfx prefabs matched. Load into a world first, or widen the filter.",
+      "zh": "符文印记：没有匹配的音效预制体。请先载入一个世界，或放宽筛选条件。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "markable items did not match.": {
+      "src": "markable items did not match.",
+      "zh": "可附魔物品不匹配。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Resistant": {
+      "src": "Resistant",
+      "zh": "抗性",
+      "seg": "tips"
+    },
+    "Keen": {
+      "src": "Keen",
+      "zh": "锋锐",
+      "seg": "tips"
+    },
+    "Raises blunt, slash and pierce damage.": {
+      "src": "Raises blunt, slash and pierce damage.",
+      "zh": "锤击、劈砍与戳刺伤害提高。",
+      "seg": "tips"
+    },
+    "Ember": {
+      "src": "Ember",
+      "zh": "余烬",
+      "seg": "tips"
+    },
+    "Adds fire damage to every hit.": {
+      "src": "Adds fire damage to every hit.",
+      "zh": "每次攻击附加火焰伤害。",
+      "seg": "tips"
+    },
+    "Rime": {
+      "src": "Rime",
+      "zh": "霜花",
+      "seg": "tips"
+    },
+    "Adds frost damage, which also slows.": {
+      "src": "Adds frost damage, which also slows.",
+      "zh": "附加冰霜伤害，并能减速。",
+      "seg": "tips"
+    },
+    "Storm": {
+      "src": "Storm",
+      "zh": "风暴",
+      "seg": "tips"
+    },
+    "Adds lightning damage to every hit.": {
+      "src": "Adds lightning damage to every hit.",
+      "zh": "每次攻击附加闪电伤害。",
+      "seg": "tips"
+    },
+    "Venom": {
+      "src": "Venom",
+      "zh": "毒液",
+      "seg": "tips"
+    },
+    "Adds poison damage over time.": {
+      "src": "Adds poison damage over time.",
+      "zh": "附加持续的蛊毒伤害。",
+      "seg": "tips"
+    },
+    "Barrow": {
+      "src": "Barrow",
+      "zh": "古坟",
+      "seg": "tips"
+    },
+    "Adds spirit damage. Undead only.": {
+      "src": "Adds spirit damage. Undead only.",
+      "zh": "附加精神伤害。仅对亡灵有效。",
+      "seg": "tips"
+    },
+    "Warded": {
+      "src": "Warded",
+      "zh": "结界护体",
+      "seg": "tips"
+    },
+    "Raises this piece's armour.": {
+      "src": "Raises this piece's armour.",
+      "zh": "这件护甲的护甲值提高。",
+      "seg": "tips"
+    },
+    "Bulwark": {
+      "src": "Bulwark",
+      "zh": "壁垒",
+      "seg": "tips"
+    },
+    "Blocks absorb more damage.": {
+      "src": "Blocks absorb more damage.",
+      "zh": "格挡吸收更多伤害。",
+      "seg": "tips"
+    },
+    "Sturdy": {
+      "src": "Sturdy",
+      "zh": "结实",
+      "seg": "tips"
+    },
+    "Raises maximum durability.": {
+      "src": "Raises maximum durability.",
+      "zh": "最大耐久力提高。",
+      "seg": "tips"
+    },
+    "light": {
+      "src": "light",
+      "zh": "微光",
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光亮",
+      "seg": "tips"
+    },
+    "This item weighs less.": {
+      "src": "This item weighs less.",
+      "zh": "这件物品更轻。",
+      "seg": "tips"
+    },
+    "Carry more before being encumbered.": {
+      "src": "Carry more before being encumbered.",
+      "zh": "负重上限提高，更晚超重。",
+      "seg": "tips"
+    },
+    "Swift": {
+      "src": "Swift",
+      "zh": "迅捷",
+      "seg": "tips"
+    },
+    "Move faster on foot.": {
+      "src": "Move faster on foot.",
+      "zh": "步行速度更快。",
+      "seg": "tips"
+    },
+    "Health regenerates faster.": {
+      "src": "Health regenerates faster.",
+      "zh": "生命恢复更快。",
+      "seg": "tips"
+    },
+    "Stamina regenerates faster.": {
+      "src": "Stamina regenerates faster.",
+      "zh": "耐力恢复更快。",
+      "seg": "tips"
+    },
+    "Seidr": {
+      "src": "Seidr",
+      "zh": "赛德巫术",
+      "seg": "tips"
+    },
+    "Eitr regenerates faster.": {
+      "src": "Eitr regenerates faster.",
+      "zh": "埃达之能恢复更快。",
+      "seg": "tips"
+    },
+    "Attacking costs less stamina.": {
+      "src": "Attacking costs less stamina.",
+      "zh": "攻击耗耐降低。",
+      "seg": "tips"
+    },
+    "Braced": {
+      "src": "Braced",
+      "zh": "稳固",
+      "seg": "tips"
+    },
+    "Blocking costs less stamina.": {
+      "src": "Blocking costs less stamina.",
+      "zh": "格挡耗耐降低。",
+      "seg": "tips"
+    },
+    "Jumping costs less stamina.": {
+      "src": "Jumping costs less stamina.",
+      "zh": "跳跃耗耐降低。",
+      "seg": "tips"
+    },
+    "Harder to spot while sneaking.": {
+      "src": "Harder to spot while sneaking.",
+      "zh": "潜行时更难被发现。",
+      "seg": "tips"
+    },
+    "Swim faster.": {
+      "src": "Swim faster.",
+      "zh": "游得更快。",
+      "seg": "tips"
+    },
+    "Steady": {
+      "src": "Steady",
+      "zh": "沉稳",
+      "seg": "tips"
+    },
+    "Drawing costs less stamina.": {
+      "src": "Drawing costs less stamina.",
+      "zh": "拉弓耗耐降低。",
+      "seg": "tips"
+    },
+    "Drawing costs less eitr.": {
+      "src": "Drawing costs less eitr.",
+      "zh": "施法耗埃达之能降低。",
+      "seg": "tips"
+    },
+    "Repelling": {
+      "src": "Repelling",
+      "zh": "驱散",
+      "seg": "tips"
+    },
+    "Blocked attackers are thrown back harder.": {
+      "src": "Blocked attackers are thrown back harder.",
+      "zh": "被格挡的攻击者被弹得更远。",
+      "seg": "tips"
+    },
+    "Parries absorb more.": {
+      "src": "Parries absorb more.",
+      "zh": "招架吸收更多伤害。",
+      "seg": "tips"
+    },
+    "Harder to stagger.": {
+      "src": "Harder to stagger.",
+      "zh": "更难被击出踉跄。",
+      "seg": "tips"
+    },
+    "Jump higher.": {
+      "src": "Jump higher.",
+      "zh": "跳得更高。",
+      "seg": "tips"
+    },
+    "Dodging costs less stamina.": {
+      "src": "Dodging costs less stamina.",
+      "zh": "闪避耗耐降低。",
+      "seg": "tips"
+    },
+    "Running costs less stamina.": {
+      "src": "Running costs less stamina.",
+      "zh": "奔跑耗耐降低。",
+      "seg": "tips"
+    },
+    "All skills rise faster.": {
+      "src": "All skills rise faster.",
+      "zh": "全部技能精进更快。",
+      "seg": "tips"
+    },
+    "Raises this weapon's own skill.": {
+      "src": "Raises this weapon's own skill.",
+      "zh": "该武器对应技能等级提高。",
+      "seg": "tips"
+    },
+    "Resists fire.": {
+      "src": "Resists fire.",
+      "zh": "火焰抗性。",
+      "seg": "tips"
+    },
+    "Resists frost.": {
+      "src": "Resists frost.",
+      "zh": "冰霜抗性。",
+      "seg": "tips"
+    },
+    "Grounded": {
+      "src": "Grounded",
+      "zh": "接地",
+      "seg": "tips"
+    },
+    "Resists lightning.": {
+      "src": "Resists lightning.",
+      "zh": "闪电抗性。",
+      "seg": "tips"
+    },
+    "Resists poison.": {
+      "src": "Resists poison.",
+      "zh": "蛊毒抗性。",
+      "seg": "tips"
+    },
+    "The wind is always with your ship.": {
+      "src": "The wind is always with your ship.",
+      "zh": "你的船永远顺风。",
+      "seg": "tips"
+    },
+    "Nearby animals tame faster.": {
+      "src": "Nearby animals tame faster.",
+      "zh": "附近动物驯服更快。",
+      "seg": "tips"
+    },
+    "Worth more to a trader.": {
+      "src": "Worth more to a trader.",
+      "zh": "卖给商人更值钱。",
+      "seg": "tips"
+    },
+    "Reloads faster.": {
+      "src": "Reloads faster.",
+      "zh": "装填更快。",
+      "seg": "tips"
+    },
+    "Take less falling damage.": {
+      "src": "Take less falling damage.",
+      "zh": "坠落伤害降低。",
+      "seg": "tips"
+    },
+    "You fall more slowly.": {
+      "src": "You fall more slowly.",
+      "zh": "下落得更慢。",
+      "seg": "tips"
+    },
+    "Raises all your armour.": {
+      "src": "Raises all your armour.",
+      "zh": "你的全部护甲提高。",
+      "seg": "tips"
+    },
+    "Swimming costs less stamina.": {
+      "src": "Swimming costs less stamina.",
+      "zh": "游泳耗耐降低。",
+      "seg": "tips"
+    },
+    "Padded": {
+      "src": "Padded",
+      "zh": "衬垫",
+      "seg": "tips"
+    },
+    "Sneaking costs less stamina.": {
+      "src": "Sneaking costs less stamina.",
+      "zh": "潜行耗耐降低。",
+      "seg": "tips"
+    },
+    "Building and farming cost less stamina.": {
+      "src": "Building and farming cost less stamina.",
+      "zh": "建造与耕作耗耐降低。",
+      "seg": "tips"
+    },
+    "Adrenaline builds faster.": {
+      "src": "Adrenaline builds faster.",
+      "zh": "血怒积攒更快。",
+      "seg": "tips"
+    },
+    "Slowly heals you over time.": {
+      "src": "Slowly heals you over time.",
+      "zh": "随时间缓慢治愈你。",
+      "seg": "tips"
+    },
+    "All your fire damage is raised.": {
+      "src": "All your fire damage is raised.",
+      "zh": "你的全部火焰伤害提高。",
+      "seg": "tips"
+    },
+    "All your frost damage is raised.": {
+      "src": "All your frost damage is raised.",
+      "zh": "你的全部冰霜伤害提高。",
+      "seg": "tips"
+    },
+    "All your lightning damage is raised.": {
+      "src": "All your lightning damage is raised.",
+      "zh": "你的全部闪电伤害提高。",
+      "seg": "tips"
+    },
+    "Ambush": {
+      "src": "Ambush",
+      "zh": "伏击",
+      "seg": "tips"
+    },
+    "Backstabs hit harder.": {
+      "src": "Backstabs hit harder.",
+      "zh": "背刺伤害更高。",
+      "seg": "tips"
+    },
+    "Honed": {
+      "src": "Honed",
+      "zh": "磨砺",
+      "seg": "tips"
+    },
+    "Raises damage with this weapon's own skill.": {
+      "src": "Raises damage with this weapon's own skill.",
+      "zh": "该武器对应技能的伤害提高。",
+      "seg": "tips"
+    },
+    "All your poison damage is raised.": {
+      "src": "All your poison damage is raised.",
+      "zh": "你的全部蛊毒伤害提高。",
+      "seg": "tips"
+    },
+    "All your spirit damage is raised.": {
+      "src": "All your spirit damage is raised.",
+      "zh": "你的全部精神伤害提高。",
+      "seg": "tips"
+    },
+    "All your blunt damage is raised.": {
+      "src": "All your blunt damage is raised.",
+      "zh": "你的全部锤击伤害提高。",
+      "seg": "tips"
+    },
+    "All your slashing damage is raised.": {
+      "src": "All your slashing damage is raised.",
+      "zh": "你的全部劈砍伤害提高。",
+      "seg": "tips"
+    },
+    "Piercing": {
+      "src": "Piercing",
+      "zh": "戳刺",
+      "seg": "tips"
+    },
+    "All your piercing damage is raised.": {
+      "src": "All your piercing damage is raised.",
+      "zh": "你的全部戳刺伤害提高。",
+      "seg": "tips"
+    },
+    "A following wind speeds you on.": {
+      "src": "A following wind speeds you on.",
+      "zh": "顺风助你前行。",
+      "seg": "tips"
+    },
+    "Ashlands heat builds more slowly.": {
+      "src": "Ashlands heat builds more slowly.",
+      "zh": "灰烬之地的灼热积攒得更慢。",
+      "seg": "tips"
+    },
+    "Fells trees faster.": {
+      "src": "Fells trees faster.",
+      "zh": "砍伐树木更快。",
+      "seg": "tips"
+    },
+    "Breaks rock and ore faster.": {
+      "src": "Breaks rock and ore faster.",
+      "zh": "开采岩石与矿石更快。",
+      "seg": "tips"
+    },
+    "Conduit": {
+      "src": "Conduit",
+      "zh": "导体",
+      "seg": "tips"
+    },
+    "This costs less eitr to use.": {
+      "src": "This costs less eitr to use.",
+      "zh": "使用它消耗的埃达之能更少。",
+      "seg": "tips"
+    },
+    "Enduring": {
+      "src": "Enduring",
+      "zh": "坚忍",
+      "seg": "tips"
+    },
+    "This wears out more slowly.": {
+      "src": "This wears out more slowly.",
+      "zh": "这件物品损耗得更慢。",
+      "seg": "tips"
+    },
+    "Some pieces cost nothing to build.": {
+      "src": "Some pieces cost nothing to build.",
+      "zh": "建造部件时有机会不耗材料。",
+      "seg": "tips"
+    },
+    "Hits the undead harder.": {
+      "src": "Hits the undead harder.",
+      "zh": "对亡灵伤害更高。",
+      "seg": "tips"
+    },
+    "Hits beasts and forest kin harder.": {
+      "src": "Hits beasts and forest kin harder.",
+      "zh": "对野兽与林中生灵伤害更高。",
+      "seg": "tips"
+    },
+    "Hits bosses harder.": {
+      "src": "Hits bosses harder.",
+      "zh": "对首领伤害更高。",
+      "seg": "tips"
+    },
+    "Drinks a little life from each hit.": {
+      "src": "Drinks a little life from each hit.",
+      "zh": "每次命中吸取少量生命。",
+      "seg": "tips"
+    },
+    "Attackers take a share back.": {
+      "src": "Attackers take a share back.",
+      "zh": "攻击者会反受部分伤害。",
+      "seg": "tips"
+    },
+    "The rain never soaks you.": {
+      "src": "The rain never soaks you.",
+      "zh": "雨水再也打不湿你。",
+      "seg": "tips"
+    },
+    "Pushes back the mist.": {
+      "src": "Pushes back the mist.",
+      "zh": "驱散迷雾。",
+      "seg": "tips"
+    },
+    "of Edges": {
+      "src": "of Edges",
+      "zh": "锋锐",
+      "seg": "tips"
+    },
+    "Burning": {
+      "src": "Burning",
+      "zh": "燃烧中",
+      "seg": "tips"
+    },
+    "of Embers": {
+      "src": "of Embers",
+      "zh": "余烬",
+      "seg": "tips"
+    },
+    "of Rime": {
+      "src": "of Rime",
+      "zh": "霜凇",
+      "seg": "tips"
+    },
+    "of Storms": {
+      "src": "of Storms",
+      "zh": "风暴",
+      "seg": "tips"
+    },
+    "Venomous": {
+      "src": "Venomous",
+      "zh": "剧毒",
+      "seg": "tips"
+    },
+    "of Venom": {
+      "src": "of Venom",
+      "zh": "剧毒",
+      "seg": "tips"
+    },
+    "of the Barrow": {
+      "src": "of the Barrow",
+      "zh": "古冢",
+      "seg": "tips"
+    },
+    "of Warding": {
+      "src": "of Warding",
+      "zh": "守护",
+      "seg": "tips"
+    },
+    "of the Bulwark": {
+      "src": "of the Bulwark",
+      "zh": "壁垒",
+      "seg": "tips"
+    },
+    "of Endurance": {
+      "src": "of Endurance",
+      "zh": "坚韧",
+      "seg": "tips"
+    },
+    "of Feathers": {
+      "src": "of Feathers",
+      "zh": "羽翼",
+      "seg": "tips"
+    },
+    "Stout": {
+      "src": "Stout",
+      "zh": "厚重",
+      "seg": "tips"
+    },
+    "of Bearing": {
+      "src": "of Bearing",
+      "zh": "仪态",
+      "seg": "tips"
+    },
+    "of Swiftness": {
+      "src": "of Swiftness",
+      "zh": "迅捷",
+      "seg": "tips"
+    },
+    "of Mending": {
+      "src": "of Mending",
+      "zh": "愈合",
+      "seg": "tips"
+    },
+    "of Vigour": {
+      "src": "of Vigour",
+      "zh": "活力",
+      "seg": "tips"
+    },
+    "of Seidr": {
+      "src": "of Seidr",
+      "zh": "巫咒",
+      "seg": "tips"
+    },
+    "of Measure": {
+      "src": "of Measure",
+      "zh": "度量",
+      "seg": "tips"
+    },
+    "of Bracing": {
+      "src": "of Bracing",
+      "zh": "支撑",
+      "seg": "tips"
+    },
+    "of Bounding": {
+      "src": "of Bounding",
+      "zh": "腾跃",
+      "seg": "tips"
+    },
+    "of Shadows": {
+      "src": "of Shadows",
+      "zh": "暗影",
+      "seg": "tips"
+    },
+    "of the Otter": {
+      "src": "of the Otter",
+      "zh": "水獭",
+      "seg": "tips"
+    },
+    "of Steadiness": {
+      "src": "of Steadiness",
+      "zh": "沉稳",
+      "seg": "tips"
+    },
+    "of Whispers": {
+      "src": "of Whispers",
+      "zh": "低语",
+      "seg": "tips"
+    },
+    "of Repelling": {
+      "src": "of Repelling",
+      "zh": "斥御",
+      "seg": "tips"
+    },
+    "Rebuking": {
+      "src": "Rebuking",
+      "zh": "斥退",
+      "seg": "tips"
+    },
+    "of Rebuke": {
+      "src": "of Rebuke",
+      "zh": "斥责",
+      "seg": "tips"
+    },
+    "of the Rooted": {
+      "src": "of the Rooted",
+      "zh": "盘根",
+      "seg": "tips"
+    },
+    "of Leaping": {
+      "src": "of Leaping",
+      "zh": "跃动",
+      "seg": "tips"
+    },
+    "of Nimbleness": {
+      "src": "of Nimbleness",
+      "zh": "轻捷",
+      "seg": "tips"
+    },
+    "of Long Strides": {
+      "src": "of Long Strides",
+      "zh": "远行",
+      "seg": "tips"
+    },
+    "of Learning": {
+      "src": "of Learning",
+      "zh": "学识",
+      "seg": "tips"
+    },
+    "of Practice": {
+      "src": "of Practice",
+      "zh": "练达",
+      "seg": "tips"
+    },
+    "of Ashes": {
+      "src": "of Ashes",
+      "zh": "灰烬",
+      "seg": "tips"
+    },
+    "of Winter": {
+      "src": "of Winter",
+      "zh": "严冬",
+      "seg": "tips"
+    },
+    "of Grounding": {
+      "src": "of Grounding",
+      "zh": "扎根",
+      "seg": "tips"
+    },
+    "of Cold Blood": {
+      "src": "of Cold Blood",
+      "zh": "寒血",
+      "seg": "tips"
+    },
+    "of Fair Winds": {
+      "src": "of Fair Winds",
+      "zh": "顺风",
+      "seg": "tips"
+    },
+    "of Beasts": {
+      "src": "of Beasts",
+      "zh": "野兽",
+      "seg": "tips"
+    },
+    "of Worth": {
+      "src": "of Worth",
+      "zh": "价值",
+      "seg": "tips"
+    },
+    "of Quick Hands": {
+      "src": "of Quick Hands",
+      "zh": "快手",
+      "seg": "tips"
+    },
+    "of Featherfall": {
+      "src": "of Featherfall",
+      "zh": "轻羽",
+      "seg": "tips"
+    },
+    "of Drifting": {
+      "src": "of Drifting",
+      "zh": "漂移",
+      "seg": "tips"
+    },
+    "of the Plate": {
+      "src": "of the Plate",
+      "zh": "板甲",
+      "seg": "tips"
+    },
+    "of Tides": {
+      "src": "of Tides",
+      "zh": "潮汐",
+      "seg": "tips"
+    },
+    "of Soft Steps": {
+      "src": "of Soft Steps",
+      "zh": "轻步",
+      "seg": "tips"
+    },
+    "of the Homestead": {
+      "src": "of the Homestead",
+      "zh": "家园",
+      "seg": "tips"
+    },
+    "of Fury": {
+      "src": "of Fury",
+      "zh": "狂怒",
+      "seg": "tips"
+    },
+    "of Knitting": {
+      "src": "of Knitting",
+      "zh": "编织",
+      "seg": "tips"
+    },
+    "of Kindling": {
+      "src": "of Kindling",
+      "zh": "引燃",
+      "seg": "tips"
+    },
+    "of Hoarfrost": {
+      "src": "of Hoarfrost",
+      "zh": "霜华",
+      "seg": "tips"
+    },
+    "of Thunder": {
+      "src": "of Thunder",
+      "zh": "雷霆",
+      "seg": "tips"
+    },
+    "of Ambush": {
+      "src": "of Ambush",
+      "zh": "伏击",
+      "seg": "tips"
+    },
+    "of the Honed Edge": {
+      "src": "of the Honed Edge",
+      "zh": "利刃",
+      "seg": "tips"
+    },
+    "of Blight": {
+      "src": "of Blight",
+      "zh": "枯萎",
+      "seg": "tips"
+    },
+    "of Hallowing": {
+      "src": "of Hallowing",
+      "zh": "祝圣",
+      "seg": "tips"
+    },
+    "of Crushing": {
+      "src": "of Crushing",
+      "zh": "碎击",
+      "seg": "tips"
+    },
+    "of Cleaving": {
+      "src": "of Cleaving",
+      "zh": "劈斩",
+      "seg": "tips"
+    },
+    "of Piercing": {
+      "src": "of Piercing",
+      "zh": "戳刺",
+      "seg": "tips"
+    },
+    "of the Gale": {
+      "src": "of the Gale",
+      "zh": "疾风",
+      "seg": "tips"
+    },
+    "of Cinders": {
+      "src": "of Cinders",
+      "zh": "炭烬",
+      "seg": "tips"
+    },
+    "of Hewing": {
+      "src": "of Hewing",
+      "zh": "伐木",
+      "seg": "tips"
+    },
+    "of Delving": {
+      "src": "of Delving",
+      "zh": "采掘",
+      "seg": "tips"
+    },
+    "of the Conduit": {
+      "src": "of the Conduit",
+      "zh": "导流",
+      "seg": "tips"
+    },
+    "of Long Use": {
+      "src": "of Long Use",
+      "zh": "耐用",
+      "seg": "tips"
+    },
+    "of Thrift": {
+      "src": "of Thrift",
+      "zh": "省料",
+      "seg": "tips"
+    },
+    "of the Barrow Wight": {
+      "src": "of the Barrow Wight",
+      "zh": "亡灵克星",
+      "seg": "tips"
+    },
+    "of the Hunt": {
+      "src": "of the Hunt",
+      "zh": "野兽克星",
+      "seg": "tips"
+    },
+    "of Giants": {
+      "src": "of Giants",
+      "zh": "巨人克星",
+      "seg": "tips"
+    },
+    "of Thirst": {
+      "src": "of Thirst",
+      "zh": "汲血",
+      "seg": "tips"
+    },
+    "of Bristles": {
+      "src": "of Bristles",
+      "zh": "棘刺",
+      "seg": "tips"
+    },
+    "of Dry Cloth": {
+      "src": "of Dry Cloth",
+      "zh": "避雨",
+      "seg": "tips"
+    },
+    "of the Wisp": {
+      "src": "of the Wisp",
+      "zh": "驱雾",
+      "seg": "tips"
+    },
+    "Terminal.InitTerminal command registration": {
+      "src": "Terminal.InitTerminal command registration",
+      "zh": "Terminal.InitTerminal 命令注册",
+      "seg": "tips"
+    },
+    "always": {
+      "src": "always",
+      "zh": "恒常",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "items": {
+      "src": "items",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "(none)": {
+      "src": "(none)",
+      "zh": "（无）",
+      "seg": "tips"
+    },
+    "Runemark: nothing matched": {
+      "src": "Runemark: nothing matched",
+      "zh": "符文印记：没有匹配项",
+      "seg": "tips"
+    },
+    "Runemark: no spawners matched": {
+      "src": "Runemark: no spawners matched",
+      "zh": "符文印记：没有匹配的生成器",
+      "seg": "tips"
+    },
+    "<color=orange>NO RULE</color>": {
+      "src": "<color=orange>NO RULE</color>",
+      "zh": "<color=orange>无对应规则</color>",
+      "seg": "tips"
+    },
+    "with none.": {
+      "src": "with none.",
+      "zh": "均无。",
+      "seg": "tips"
+    },
+    "only the server or host can change the loot table.": {
+      "src": "only the server or host can change the loot table.",
+      "zh": "只有服务器或房主才能修改战利品表。",
+      "seg": "tips"
+    },
+    "ZNet.Awake config sync registration": {
+      "src": "ZNet.Awake config sync registration",
+      "zh": "ZNet.Awake 配置同步注册",
+      "seg": "tips"
+    },
+    "ZNet.OnDestroy config reset": {
+      "src": "ZNet.OnDestroy config reset",
+      "zh": "ZNet.OnDestroy 配置重置",
+      "seg": "tips"
+    },
+    "Ochre +": {
+      "src": "Ochre +",
+      "zh": "赭石 +",
+      "seg": "tips"
+    },
+    "Wisplight": {
+      "src": "Wisplight",
+      "zh": "冥火之光",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Shaft": {
+      "src": "Shaft",
+      "zh": "柄",
+      "seg": "tips"
+    },
+    "Glow": {
+      "src": "Glow",
+      "zh": "辉光",
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/Additive": {
+      "src": "Legacy Shaders/Particles/Additive",
+      "zh": "Legacy Shaders/Particles/Additive",
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/Alpha Blended Premultiply": {
+      "src": "Legacy Shaders/Particles/Alpha Blended Premultiply",
+      "zh": "Legacy Shaders/Particles/Alpha Blended Premultiply",
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/~Additive-Multiply": {
+      "src": "Legacy Shaders/Particles/~Additive-Multiply",
+      "zh": "Legacy Shaders/Particles/~Additive-Multiply",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "ItemDrop.Start beam attach": {
+      "src": "ItemDrop.Start beam attach",
+      "zh": "ItemDrop.Start 光束挂载",
+      "seg": "tips"
+    },
+    "chance": {
+      "src": "chance",
+      "zh": "几率",
+      "seg": "tips"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "seg": "tips"
+    },
+    "d": {
+      "src": "d",
+      "zh": "天",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Red earth, ground from the bones and hides of the things you have killed.\nA cut rune is only half a rune until it is stained.": {
+      "src": "Red earth, ground from the bones and hides of the things you have killed.\nA cut rune is only half a rune until it is stained.",
+      "zh": "赤色的泥土，由你猎杀之物的骨与皮研磨而成。\n未经染色的刻痕，只是半枚符文。",
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "prefab registration": {
+      "src": "prefab registration",
+      "zh": "预制体登记",
+      "seg": "tips"
+    },
+    "prefab registration report": {
+      "src": "prefab registration report",
+      "zh": "预制体登记报告",
+      "seg": "tips"
+    },
+    "ticked Not For Crafting (Andvari)": {
+      "src": "ticked Not For Crafting (Andvari)",
+      "zh": "已勾选「不可制作」（Andvari）",
+      "seg": "tips"
+    },
+    "somebody has it open": {
+      "src": "somebody has it open",
+      "zh": "正被他人打开",
+      "seg": "tips"
+    },
+    "inside a ward you are not permitted on": {
+      "src": "inside a ward you are not permitted on",
+      "zh": "位于你无权进入的区域内",
+      "seg": "tips"
+    },
+    "set to private by someone else": {
+      "src": "set to private by someone else",
+      "zh": "已被他人设为私有",
+      "seg": "tips"
+    },
+    "has no inventory yet": {
+      "src": "has no inventory yet",
+      "zh": "尚无容器",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "InventoryGui.DoCrafting prefix": {
+      "src": "InventoryGui.DoCrafting prefix",
+      "zh": "InventoryGui.DoCrafting 前缀补丁",
+      "seg": "tips"
+    },
+    "nothing in the slot afterwards, the item was destroyed": {
+      "src": "nothing in the slot afterwards, the item was destroyed",
+      "zh": "槽位随后空空如也，物品已被摧毁",
+      "seg": "tips"
+    },
+    "the slot now holds": {
+      "src": "the slot now holds",
+      "zh": "该槽位现在装着",
+      "seg": "tips"
+    },
+    "it kept its own marks, nothing was replaced": {
+      "src": "it kept its own marks, nothing was replaced",
+      "zh": "它保留了自己的印记，没有任何替换",
+      "seg": "tips"
+    },
+    "Runemark: did not carry marks across an upgrade of": {
+      "src": "Runemark: did not carry marks across an upgrade of",
+      "zh": "符文印记：在升级以下物品时未保留标记",
+      "seg": "tips"
+    },
+    "Attack.DoMeleeAttack (measure)": {
+      "src": "Attack.DoMeleeAttack (measure)",
+      "zh": "Attack.DoMeleeAttack（测量）",
+      "seg": "tips"
+    },
+    "Attack.DoMeleeAttack (restore)": {
+      "src": "Attack.DoMeleeAttack (restore)",
+      "zh": "Attack.DoMeleeAttack（还原）",
+      "seg": "tips"
+    },
+    "<color=#C9A45C>Locked: Runemark will not consume this.</color>": {
+      "src": "<color=#C9A45C>Locked: Runemark will not consume this.</color>",
+      "zh": "<color=#C9A45C>已锁定：符文印记不会消耗这件物品。</color>",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Master switch. Turn off to stop generating and applying magic items without uninstalling. Items that already exist keep their data and get it back when this is turned on again.": {
+      "src": "Master switch. Turn off to stop generating and applying magic items without uninstalling. Items that already exist keep their data and get it back when this is turned on again.",
+      "zh": "总开关。关闭后即停止生成与施加魔法物品，无需卸载 MOD。已存在的物品会保留数据，重新开启后恢复。",
+      "seg": "tips"
+    },
+    "Loot": {
+      "src": "Loot",
+      "zh": "战利品",
+      "seg": "tips"
+    },
+    "Add Runemark loot to creature drop tables.": {
+      "src": "Add Runemark loot to creature drop tables.",
+      "zh": "在生物掉落表中加入符文印记战利品。",
+      "seg": "tips"
+    },
+    "Add Runemark loot to chests the first time they are populated. Chests that have already been populated in this world are never revisited.": {
+      "src": "Add Runemark loot to chests the first time they are populated. Chests that have already been populated in this world are never revisited.",
+      "zh": "首次生成箱子时加入符文印记战利品。本世界中已生成过的箱子不会再被补加。",
+      "seg": "tips"
+    },
+    "Scales how often magic ITEMS drop, on top of everything in the loot table. 1 is the table as written, 0.5 halves it, 2 doubles it, 0 turns magic gear off entirely and leaves runes alone. Server setting: on a dedicated server or a host this is the value everyone plays with, and changing it here on a client connected to a server does nothing.": {
+      "src": "Scales how often magic ITEMS drop, on top of everything in the loot table. 1 is the table as written, 0.5 halves it, 2 doubles it, 0 turns magic gear off entirely and leaves runes alone. Server setting: on a dedicated server or a host this is the value everyone plays with, and changing it here on a client connected to a server does nothing.",
+      "zh": "按此倍数调整魔法物品的掉落频率，在战利品表之上生效。1 即按表掉落，0.5 减半，2 翻倍，0 彻底关闭魔法装备（符文不受影响）。服务器设置：在专用服务器或主机上，此值对所有人生效；客户端连服时在此修改无效。",
+      "seg": "tips"
+    },
+    "The same, for RUNES. Worth knowing before you tune anything: runes are far more common than magic items by design, so 'too much is dropping' is usually this dial rather than the one above. Server setting, as above.": {
+      "src": "The same, for RUNES. Worth knowing before you tune anything: runes are far more common than magic items by design, so 'too much is dropping' is usually this dial rather than the one above. Server setting, as above.",
+      "zh": "同上，但作用于符文。调整前值得一知：设计上符文本就比魔法物品常见得多，所以「掉得太多」通常该拧这个旋钮，而不是上面那个。同为服务器设置。",
+      "seg": "tips"
+    },
+    "Log every roll. Noisy. Useful when tuning drop rates.": {
+      "src": "Log every roll. Noisy. Useful when tuning drop rates.",
+      "zh": "记录每一次掷点。非常刷屏，调掉落率时有用。",
+      "seg": "tips"
+    },
+    "Display": {
+      "src": "Display",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Show a short line under each affix in the tooltip explaining what it does. Turn off once everyone knows them and you want shorter tooltips.": {
+      "src": "Show a short line under each affix in the tooltip explaining what it does. Turn off once everyone knows them and you want shorter tooltips.",
+      "zh": "在提示框中每个词缀下方显示一行简短说明。等大家都背熟了想省点地方，再关掉不迟。",
+      "seg": "tips"
+    },
+    "Draw a frame around magic items in the inventory and container grids. Each rarity gets its own frame, not just its own colour.": {
+      "src": "Draw a frame around magic items in the inventory and container grids. Each rarity gets its own frame, not just its own colour.",
+      "zh": "在物品栏与容器格子中为魔法物品画出边框。每个品质有专属边框样式，不只是换个颜色。",
+      "seg": "tips"
+    },
+    "Draw the rarity frame around the item tooltip as well as the inventory slot.": {
+      "src": "Draw the rarity frame around the item tooltip as well as the inventory slot.",
+      "zh": "品质边框同样画在物品提示框上，而不只是物品格子。",
+      "seg": "tips"
+    },
+    "Audio": {
+      "src": "Audio",
+      "zh": "音频",
+      "seg": "tips"
+    },
+    "Play a sound when a magic item lands in the world, whether a creature dropped it or a player threw it away. Which sound is per rarity, set in the rarity block of the loot table so the server controls the ladder.": {
+      "src": "Play a sound when a magic item lands in the world, whether a creature dropped it or a player threw it away. Which sound is per rarity, set in the rarity block of the loot table so the server controls the ladder.",
+      "zh": "魔法物品落地时播放音效，无论它是生物掉落还是玩家丢弃。每种品质各有音效，在战利品表的品质段设置，由服务器掌控。",
+      "seg": "tips"
+    },
+    "Lowest rarity index that makes a sound. Raise it if the common tiers get noisy.": {
+      "src": "Lowest rarity index that makes a sound. Raise it if the common tiers get noisy.",
+      "zh": "播放音效的最低品质。低阶太吵就调高。",
+      "seg": "tips"
+    },
+    "Volume of custom .wav drop sounds, 0 to 1. Game sound prefabs carry their own volume and ignore this.": {
+      "src": "Volume of custom .wav drop sounds, 0 to 1. Game sound prefabs carry their own volume and ignore this.",
+      "zh": "自定义 .wav 掉落音效的音量，0 到 1。游戏自带音效预制体各有其音量，不受此项影响。",
+      "seg": "tips"
+    },
+    "Play custom drop sounds positionally, so they fade with distance and tell you which way to look. Turn it off for a flat sound at full volume anywhere inside DropSoundMaxDistance.": {
+      "src": "Play custom drop sounds positionally, so they fade with distance and tell you which way to look. Turn it off for a flat sound at full volume anywhere inside DropSoundMaxDistance.",
+      "zh": "自定义掉落音效按空间位置播放，随距离衰减，帮你辨别方向。关掉则改为在音效距离内全音量平铺播放。",
+      "seg": "tips"
+    },
+    "Metres. A drop further away than this makes no sound at all. Creatures kill each other all over the loaded world, and their drops are as real as yours, so without a limit you hear chimes for items a hundred metres away with nothing in sight.": {
+      "src": "Metres. A drop further away than this makes no sound at all. Creatures kill each other all over the loaded world, and their drops are as real as yours, so without a limit you hear chimes for items a hundred metres away with nothing in sight.",
+      "zh": "米。超过此距离的掉落完全不发声。整个已加载世界里生物都在互相厮杀，它们的掉落和你的一样真实——没有这个限制，你会听见一百米外看不见的东西叮当作响。",
+      "seg": "tips"
+    },
+    "Weapons with an elemental affix give off matching sparks while equipped. The element you are wielding is published to other players, so they see it too.": {
+      "src": "Weapons with an elemental affix give off matching sparks while equipped. The element you are wielding is published to other players, so they see it too.",
+      "zh": "带元素词缀的武器在持握时迸出相应的火花。你所持的元素会同步给其他玩家，他们也看得见。",
+      "seg": "tips"
+    },
+    "Elemental weapons also cast a faint light. Turn off to save a little frame time in crowded fights.": {
+      "src": "Elemental weapons also cast a faint light. Turn off to save a little frame time in crowded fights.",
+      "zh": "元素武器会散发微光。混战时若想省点帧数，可以关掉。",
+      "seg": "tips"
+    },
+    "Magic items lying on the ground get a coloured pillar of light in their rarity colour, so you can spot them from a distance.": {
+      "src": "Magic items lying on the ground get a coloured pillar of light in their rarity colour, so you can spot them from a distance.",
+      "zh": "掉落在地的魔法物品会立起一根品质颜色的光柱，远处的掉落一眼可见。",
+      "seg": "tips"
+    },
+    "Also cast real light on the surroundings from the beam. Turn off if you have a lot of drops on screen and want the frames back.": {
+      "src": "Also cast real light on the surroundings from the beam. Turn off if you have a lot of drops on screen and want the frames back.",
+      "zh": "光柱同时照亮周围环境。屏幕上掉落太多、想要帧数的话就关掉。",
+      "seg": "tips"
+    },
+    "Lowest rarity index that gets a beam. 0 shows every magic item; raise it if the common tiers end up too noisy.": {
+      "src": "Lowest rarity index that gets a beam. 0 shows every magic item; raise it if the common tiers end up too noisy.",
+      "zh": "立起光柱的最低品质。0 显示所有魔法物品；低阶太吵就调高。",
+      "seg": "tips"
+    },
+    "Mark magic items lying on the ground with a star on the map and minimap, in their rarity colour. Useful when the beam is behind a hill or under trees.": {
+      "src": "Mark magic items lying on the ground with a star on the map and minimap, in their rarity colour. Useful when the beam is behind a hill or under trees.",
+      "zh": "在地图与小地图上，以品质颜色的星标标记掉落在地的魔法物品。光柱被山坡或树冠挡住时特别有用。",
+      "seg": "tips"
+    },
+    "Lowest rarity index that gets a map star. 0 marks every magic item; raise it to keep the map for the good stuff.": {
+      "src": "Lowest rarity index that gets a map star. 0 marks every magic item; raise it to keep the map for the good stuff.",
+      "zh": "上地图星标的最低品质。0 标记所有魔法物品；想让地图只留给好东西就调高。",
+      "seg": "tips"
+    },
+    "Spend from your Huskarl bank instead of your pockets and nearby chests. The bank becomes the ONLY source while this is on, which is the point: what you are carrying is left alone. Does nothing without Huskarl installed and an account, and the toggle in the Runestone panel is hidden in that case. Your own setting, not the server's.": {
+      "src": "Spend from your Huskarl bank instead of your pockets and nearby chests. The bank becomes the ONLY source while this is on, which is the point: what you are carrying is left alone. Does nothing without Huskarl installed and an account, and the toggle in the Runestone panel is hidden in that case. Your own setting, not the server's.",
+      "zh": "改为从你的 Huskarl 银行支取，而不是口袋与附近的箱子。开启后银行成为唯一来源，这正是要点：随身携带的物资不受影响。未安装 Huskarl 且没有账户时不起作用，此时符文石面板上的开关会隐藏。这是你自己的设置，而非服务器的。",
+      "seg": "tips"
+    },
+    "What one throw of the runes costs in Ochre. Raised from 25 in 0.5.0, because at 25 the throw was cheap enough not to be a decision. Server setting: on a dedicated server or a host this is the price everyone pays, and changing it here on a client connected to a server does nothing. This entry, not the loot table's inscribeOchre key, is what decides the price.": {
+      "src": "What one throw of the runes costs in Ochre. Raised from 25 in 0.5.0, because at 25 the throw was cheap enough not to be a decision. Server setting: on a dedicated server or a host this is the price everyone pays, and changing it here on a client connected to a server does nothing. This entry, not the loot table's inscribeOchre key, is what decides the price.",
+      "zh": "掷一次符文镌刻要花多少赭石。0.5.0 起由 25 上调——25 太便宜，掷一次根本不值得犹豫。服务器设置：在专用服务器或主机上，这是所有人支付的价格；客户端连服时在此修改无效。决定价格的是这一项，而不是战利品表里的 inscribeOchre 键。",
+      "seg": "tips"
+    },
+    "Extra Ochre added to a throw for every throw that item has already had, so feeding one item in over and over gets steadily dearer. Counted on the ITEM, so starting again with a freshly crafted one resets it - that is the intended way out, and it costs ore and a trip instead. 0 restores the flat price. Server setting, as above.": {
+      "src": "Extra Ochre added to a throw for every throw that item has already had, so feeding one item in over and over gets steadily dearer. Counted on the ITEM, so starting again with a freshly crafted one resets it - that is the intended way out, and it costs ore and a trip instead. 0 restores the flat price. Server setting, as above.",
+      "zh": "物品每被投掷过一次，下一次投掷就多加一份赭石，因此反复投入同一件物品会越来越贵。按物品计数：换一件新做的重新开始即可清零——这是预期的解决办法，代价是矿石和一趟跑腿。设为 0 则恢复固定价格。同上，为服务器设置。",
+      "seg": "tips"
+    },
+    "Runes to recarve a mark into a different one, of the item's own standing. Raised from 2 in 0.4.7, because swapping a mark is the larger change and was costing less than rerolling one. Server setting: this entry, not the loot table's recarveRunes key, is what decides the price.": {
+      "src": "Runes to recarve a mark into a different one, of the item's own standing. Raised from 2 in 0.4.7, because swapping a mark is the larger change and was costing less than rerolling one. Server setting: this entry, not the loot table's recarveRunes key, is what decides the price.",
+      "zh": "把印记重刻为另一枚印记所需的符文数，按物品自身等阶计算。0.4.7 起由 2 上调，因为更换印记是更大的改动，此前却比重新掷一枚还便宜。服务器设置：决定价格的是本项，而非战利品表中的 recarveRunes 键。",
+      "seg": "tips"
+    },
+    "Ochre to recarve a mark, on top of the runes. Only charged from the tier set by the loot table's ochreFromTier. Server setting, as above.": {
+      "src": "Ochre to recarve a mark, on top of the runes. Only charged from the tier set by the loot table's ochreFromTier. Server setting, as above.",
+      "zh": "重刻印记所需的赭石，在符文之外另计。仅按战利品表 ochreFromTier 设定的档位收取。同上，为服务器设置。",
+      "seg": "tips"
+    },
+    "Runes to deepen a mark, which rerolls its value and keeps the mark. Raised from 1 in 0.4.6: at one rune a bad roll could simply be spun until it was not, for a price nobody noticed, which made the roll itself meaningless. Server setting, as above.": {
+      "src": "Runes to deepen a mark, which rerolls its value and keeps the mark. Raised from 1 in 0.4.6: at one rune a bad roll could simply be spun until it was not, for a price nobody noticed, which made the roll itself meaningless. Server setting, as above.",
+      "zh": "深化印记所需的符文数，深化会重掷其数值并保留印记。0.4.6 起由 1 上调：只花一枚符文就能把差的结果一直重掷到满意，代价低到没人察觉，判定本身就失去了意义。同上，为服务器设置。",
+      "seg": "tips"
+    },
+    "Ochre to deepen a mark, on top of the runes. Only charged from the tier set by the loot table's ochreFromTier. Server setting, as above.": {
+      "src": "Ochre to deepen a mark, on top of the runes. Only charged from the tier set by the loot table's ochreFromTier. Server setting, as above.",
+      "zh": "深化印记所需的赭石，在符文之外另计。仅按战利品表 ochreFromTier 设定的档位收取。同上，为服务器设置。",
+      "seg": "tips"
+    },
+    "What each repeat deepening of the SAME mark multiplies the price by, compounding. 1 is a flat price. This is the brake on deepening: rerolling a number is always worth another go at a flat price, so the only question becomes how long you can be bothered. Applies immediately to gear that already exists, because the count is kept on the item. Server setting, as above.": {
+      "src": "What each repeat deepening of the SAME mark multiplies the price by, compounding. 1 is a flat price. This is the brake on deepening: rerolling a number is always worth another go at a flat price, so the only question becomes how long you can be bothered. Applies immediately to gear that already exists, because the count is kept on the item. Server setting, as above.",
+      "zh": "对同一枚印记反复深化时，价格每次乘以的倍数，逐次复利。1 表示固定价格。这是对深化的刹车：固定价格下，重掷一个数值永远值得再来一次，唯一的问题只剩你愿意耗多久。对已有装备立即生效，因为次数记在物品上。同上，为服务器设置。",
+      "seg": "tips"
+    },
+    "Runed": {
+      "src": "Runed",
+      "zh": "铭刻",
+      "seg": "tips"
+    },
+    "Your hand at the Runestone. Raises what Inscribe rolls.": {
+      "src": "Your hand at the Runestone. Raises what Inscribe rolls.",
+      "zh": "你亲手执锤的符文工艺。可在「镌刻」结果上再搏一手。",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "A standing stone cut with marks. Break magic items down at it, and work the runes back into gear you care about.": {
+      "src": "A standing stone cut with marks. Break magic items down at it, and work the runes back into gear you care about.",
+      "zh": "一块刻满印记的立石。把魔法物品拆解于此，再将符文回嵌到你珍视的装备上。",
+      "seg": "tips"
+    },
+    "Blade": {
+      "src": "Blade",
+      "zh": "刃",
+      "seg": "tips"
+    },
+    "Shell": {
+      "src": "Shell",
+      "zh": "硬壳",
+      "seg": "tips"
+    },
+    "right": {
+      "src": "right",
+      "zh": "右",
+      "seg": "tips"
+    },
+    "left": {
+      "src": "left",
+      "zh": "左",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Runemark: tooltip border failed:": {
+      "src": "Runemark: tooltip border failed:",
+      "zh": "Runemark: 提示框边框失败："
+    },
+    "OUT OF REACH": {
+      "src": "OUT OF REACH",
+      "zh": "超出范围"
+    },
+    "<color=red>NOTHING</color> - add": {
+      "src": "<color=red>NOTHING</color> - add",
+      "zh": "<color=red>无</color> —— 添加"
+    },
+    "The Runestone is cut deeper. Rank": {
+      "src": "The Runestone is cut deeper. Rank",
+      "zh": "符文石被刻得更深。等级"
+    },
+    "Runemark: could not build the ground beam:": {
+      "src": "Runemark: could not build the ground beam:",
+      "zh": "Runemark: 无法构建地面光束："
+    },
+    "rune, cut from a magic item that was broken apart.\nSpent at a Runestone on work of the same standing.": {
+      "src": "rune, cut from a magic item that was broken apart.\nSpent at a Runestone on work of the same standing.",
+      "zh": "符文，从拆解开的魔法物品上切取。\n需在同等水平的符文石上消耗。"
+    },
+    "Runemark: chest loot failed:": {
+      "src": "Runemark: chest loot failed:",
+      "zh": "Runemark: 箱子战利品失败："
+    },
+    "Needs a rank": {
+      "src": "Needs a rank",
+      "zh": "需要等级"
+    },
+    "in chests nearby": {
+      "src": "in chests nearby",
+      "zh": "附近箱子中"
+    },
+    "on you": {
+      "src": "on you",
+      "zh": "随身"
+    },
+    "recut this mark into a different one": {
+      "src": "recut this mark into a different one",
+      "zh": "把这道印记重刻成别样"
+    },
+    "Capped: only": {
+      "src": "Capped: only",
+      "zh": "已封顶：仅"
+    },
+    "Leave the item as it is. What you paid is spent either way.": {
+      "src": "Leave the item as it is. What you paid is spent either way.",
+      "zh": "保持物品原样。无论怎样，已付的代价不会退还。"
+    },
+    "Click to leave the mark alone.": {
+      "src": "Click to leave the mark alone.",
+      "zh": "点击保留这道印记，不作改动。"
+    },
+    "Upgrade To": {
+      "src": "Upgrade To",
+      "zh": "升级为"
+    },
+    "Cut \"": {
+      "src": "Cut \"",
+      "zh": "刻下「"
+    },
+    "\" into the item, for good.": {
+      "src": "\" into the item, for good.",
+      "zh": "」并永久铭刻于物品。"
+    },
+    "This is final. \"": {
+      "src": "This is final. \"",
+      "zh": "此操作不可撤销。「"
+    },
+    "\" is what it will be called from now on.": {
+      "src": "\" is what it will be called from now on.",
+      "zh": "」将从此成为它的名字。"
+    },
+    "That item is locked.": {
+      "src": "That item is locked.",
+      "zh": "那件物品已被锁定。"
+    },
+    "That item is no longer on you.": {
+      "src": "That item is no longer on you.",
+      "zh": "那件物品已不在你身上。"
+    },
+    "Spend another": {
+      "src": "Spend another",
+      "zh": "再消耗"
+    },
+    "Ochre and throw again.": {
+      "src": "Ochre and throw again.",
+      "zh": "点赭石，再掷一次。"
+    },
+    "Nothing on you is fine enough to name.\nThe stone cuts names into": {
+      "src": "Nothing on you is fine enough to name.\nThe stone cuts names into",
+      "zh": "你身上没有足够好的东西可供命名。\n符文石会把名字刻进"
+    },
+    "all": {
+      "src": "all",
+      "zh": "全部"
+    },
+    "Click again to break": {
+      "src": "Click again to break",
+      "zh": "再次点击以打破"
+    },
+    "Break all": {
+      "src": "Break all",
+      "zh": "全部破坏"
+    },
+    "threw and was ignored, so the game keeps its own behaviour. This is a bug in Runemark; please report it. It will not be reported again this session.": {
+      "src": "threw and was ignored, so the game keeps its own behaviour. This is a bug in Runemark; please report it. It will not be reported again this session.",
+      "zh": "抛出异常已被忽略，游戏保持原有行为。这是 Runemark 的 bug，请上报。本次会话不再重复报告。"
+    },
+    "Runemark: weapon glow failed:": {
+      "src": "Runemark: weapon glow failed:",
+      "zh": "Runemark: 武器发光失败："
+    },
+    "<color=red>not located</color>:": {
+      "src": "<color=red>not located</color>:",
+      "zh": "<color=red>未找到</color>："
+    },
+    "RunestonePanel lock texture": {
+      "src": "RunestonePanel lock texture",
+      "zh": "符文石面板锁定贴图",
+      "from": "legacy"
+    },
+    "m. If one is clearly there, it is not a Container - a few storage pieces from other mods are not.": {
+      "src": "m. If one is clearly there, it is not a Container - a few storage pieces from other mods are not.",
+      "zh": "米。若明显有箱子却未识别，说明它不是 Container——其他模组的部分储物物件不属于此类。",
+      "from": "legacy"
+    },
+    "did not fit)": {
+      "src": "did not fit)",
+      "zh": "未能放入）",
+      "from": "legacy"
+    },
+    "exact source prefabs.": {
+      "src": "exact source prefabs.",
+      "zh": "确切的源预制件。",
+      "from": "legacy"
+    },
+    "x, saved.": {
+      "src": "x, saved.",
+      "zh": "个，已保存。",
+      "from": "legacy"
+    },
+    "Audition one with runemark_playsound <name>, then set it as \"sound\" on a tier in gbv.valheim.runemark.loot.json and run runemark_reload.": {
+      "src": "Audition one with runemark_playsound <name>, then set it as \"sound\" on a tier in gbv.valheim.runemark.loot.json and run runemark_reload.",
+      "zh": "用 runemark_playsound <name> 试听，然后在 gbv.valheim.runemark.loot.json 中把它设为某阶层的 \"sound\"，并运行 runemark_reload。",
+      "from": "legacy"
+    },
+    "How far the Runestone reaches into nearby chests for runes and ochre, in metres. 0 uses only what you are carrying. Chests behind someone else's ward, set to private, or open at the time are never counted. Adjustable live from the slider in the panel.": {
+      "src": "How far the Runestone reaches into nearby chests for runes and ochre, in metres. 0 uses only what you are carrying. Chests behind someone else's ward, set to private, or open at the time are never counted. Adjustable live from the slider in the panel.",
+      "zh": "符文石可从附近箱子提取符文与赭石的范围（米）。0 表示只用手上携带的。处于他人守护石后、设为私人或当时正被打开的箱子不计入。可在面板滑块中实时调整。",
+      "from": "legacy"
+    },
+    "InventoryGrid.UpdateGui border pass": {
+      "src": "InventoryGrid.UpdateGui border pass",
+      "zh": "InventoryGrid.UpdateGui 边框处理",
+      "from": "legacy"
+    },
+    "ZNet.OnDestroy border reset": {
+      "src": "ZNet.OnDestroy border reset",
+      "zh": "ZNet.OnDestroy 边框重置",
+      "from": "legacy"
+    },
+    "Player.OnInventoryChanged / teach Runestone": {
+      "src": "Player.OnInventoryChanged / teach Runestone",
+      "zh": "Player.OnInventoryChanged / 教会符文石",
+      "from": "legacy"
+    },
+    "no VisEquipment on the player.": {
+      "src": "no VisEquipment on the player.",
+      "zh": "玩家身上没有 VisEquipment。",
+      "from": "legacy"
+    },
+    "not a believable weapon size": {
+      "src": "not a believable weapon size",
+      "zh": "不是可信的武器尺寸",
+      "from": "legacy"
+    },
+    "in the bank": {
+      "src": "in the bank",
+      "zh": "存入符文库",
+      "from": "legacy"
+    },
+    "times already": {
+      "src": "times already",
+      "zh": "次了",
+      "from": "legacy"
+    },
+    "of this counts.": {
+      "src": "of this counts.",
+      "zh": "计入。",
+      "from": "legacy"
+    },
+    "as it was.": {
+      "src": "as it was.",
+      "zh": "与原来相同。",
+      "from": "legacy"
+    },
+    "and cut the stone deeper.": {
+      "src": "and cut the stone deeper.",
+      "zh": "并把符文刻得更深。",
+      "from": "legacy"
+    },
+    "and cut fresh marks.": {
+      "src": "and cut fresh marks.",
+      "zh": "并刻上新的符文。",
+      "from": "legacy"
+    },
+    "gear and better.": {
+      "src": "gear and better.",
+      "zh": "装备及以上品质。",
+      "from": "legacy"
+    },
+    "no mesh": {
+      "src": "no mesh",
+      "zh": "无网格",
+      "from": "legacy"
+    },
+    "affixes  weight": {
+      "src": "affixes  weight",
+      "zh": "词缀  权重",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Runemark: '{0}' cannot apply to {1}.",
+      "replacement": "符文印记：'{0}' 无法应用于 {1}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Enumerator::get_Current",
+        "call:ConsoleEventArgs::get_Item"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_0"
+      ]
+    },
+    {
+      "template": "  It can take: , {0}",
+      "replacement": "  可接受：, {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:List`1::ToArray"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_0"
+      ]
+    },
+    {
+      "template": "Runemark: gave you a {0} {1} with {2} affix: , {3}  (seed {4})",
+      "replacement": "符文印记：给你一件带 {2} 词缀的 {0} {1}：, {3}  (种子 {4})",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:MagicItem::get_DisplayName",
+        "call:Affixes::DecorateName",
+        "call:Int32::ToString",
+        "call:List`1::ToArray",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_0"
+      ]
+    },
+    {
+      "template": "Reach is {0}m (CARRIED ONLY - the slider is at zero, so no chest is read at all).",
+      "replacement": "范围为 {0}米（仅限随身 - 滑条为零，因此完全不读取宝箱）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_1"
+      ]
+    },
+    {
+      "template": "  {0}m  {1}  -  {2}",
+      "replacement": "  {0}米  {1}  -  {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString",
+        "call:String::Replace",
+        "local:14"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_1"
+      ]
+    },
+    {
+      "template": "  No containers at all within {0}m. If one is clearly there, it is not a Container - a few storage pieces from other mods are not.",
+      "replacement": "  {0}米 范围内完全没有容器。如果明明有一个，说明它不算 Container——其他 MOD 的一些储物件也不算。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_1"
+      ]
+    },
+    {
+      "template": "{0} of {1} readable. The panel says {2}, which is the last scan from the stone.",
+      "replacement": "{1} 个中可读取 {0} 个。面板显示 {2}，即符文石上次扫描结果。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_1"
+      ]
+    },
+    {
+      "template": "Runemark: could not give you any {0}. Either the prefab is missing or your inventory is full.",
+      "replacement": "符文印记：无法给予你任何 {0}。要么物品缺失，要么你的背包已满。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:MaterialDef.DisplayName"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_3"
+      ]
+    },
+    {
+      "template": "Runemark: gave you {0} {1} ({2} did not fit)",
+      "replacement": "符文印记：给了你 {0} {1}（{2} 个放不下）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "field:MaterialDef.DisplayName",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_3"
+      ]
+    },
+    {
+      "template": "Runemark: that Runestone is level {0} of {1}.",
+      "replacement": "符文印记：该符文石等级为 {0}/{1}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_4"
+      ]
+    },
+    {
+      "template": "Runemark: level has to be between 1 and {0}.",
+      "replacement": "符文印记：等级必须介于 1 与 {0} 之间。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_4"
+      ]
+    },
+    {
+      "template": "Runemark: that Runestone is now level {0}.",
+      "replacement": "符文印记：该符文石现在为 {0} 级。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_4"
+      ]
+    },
+    {
+      "template": "Runemark: checked {0} item prefabs and {1} exact source prefabs.",
+      "replacement": "符文印记：检查了 {0} 个物品预制体和 {1} 个精确来源预制体。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_5"
+      ]
+    },
+    {
+      "template": "All {0} enchanting materials are registered.",
+      "replacement": "全部 {0} 种附魔材料均已注册。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_5"
+      ]
+    },
+    {
+      "template": "Item prefabs not in this install ({0}) - normal without Warfare/Armory, drop rates are unaffected:",
+      "replacement": "本安装中不存在的物品 prefab（{0}）——在没有 Warfare/Armory 时属正常，掉落率不受影响：",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_5"
+      ]
+    },
+    {
+      "template": "Unknown SOURCE prefabs ({0}):",
+      "replacement": "未知的 SOURCE prefab（{0}）：",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_5"
+      ]
+    },
+    {
+      "template": "<color=red>Wildcards matching NOTHING</color> ({0}) - these rules can never fire:",
+      "replacement": "<color=red>没有任何匹配项的通配符</color>（{0}）——这些规则永远不会触发：",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_5"
+      ]
+    },
+    {
+      "template": "      did you mean: {0}",
+      "replacement": "      你是否指的是：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Enumerator::get_Current"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_5"
+      ]
+    },
+    {
+      "template": "Runemark: {0}",
+      "replacement": "符文印记：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConfigSync::ResetToDefaults"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_6"
+      ]
+    },
+    {
+      "template": "Runemark: wrote a fresh loot table to {0}",
+      "replacement": "Runemark：已将新的战利品表写入 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConfigSync::get_ConfigPath"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_6"
+      ]
+    },
+    {
+      "template": "Runemark: drop multipliers back to 1x, a throw back to {0} Ochre.",
+      "replacement": "符文印记：掉落倍数已恢复为 1x，投掷物已恢复为 {0} 赭石。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_6"
+      ]
+    },
+    {
+      "template": "Runemark: loaded {0} creature rules and {1} container rules.",
+      "replacement": "符文印记：加载了 {0} 条生物规则和 {1} 条容器规则。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_6"
+      ]
+    },
+    {
+      "template": "Pushed to {0} peer(s).",
+      "replacement": "已推送到 {0} 个对等端。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_6"
+      ]
+    },
+    {
+      "template": "Runemark: items {0}x, runes {1}x.",
+      "replacement": "符文印记：物品 {0}x，符文 {1}x。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Commands::Fmt",
+        "call:Commands::Fmt"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_7"
+      ]
+    },
+    {
+      "template": "  a greydwarf: {0} item, {1} rune (no stars)",
+      "replacement": "  一只灰矮人：{0} 物品，{1} 符文（无星）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Commands::Pct",
+        "call:Commands::Pct"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_7"
+      ]
+    },
+    {
+      "template": "Usage: runemark_droprate {0} <multiplier>",
+      "replacement": "用法：runemark_droprate {0} <倍率>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::ToLowerInvariant"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_7"
+      ]
+    },
+    {
+      "template": "Runemark: set for this session, but {0}",
+      "replacement": "符文印记：已为本局设定，但 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:DropDials::Apply"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_7"
+      ]
+    },
+    {
+      "template": "Runemark: items {0}x, saved.",
+      "replacement": "符文印记：物品 {0}x，已保存。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Commands::Fmt"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_7"
+      ]
+    },
+    {
+      "template": "{0}  {1}  [item{2}  {3}  on/offslight/resistant/very{4}%-{5}%",
+      "replacement": "{0}  {1}  [物品{2}  {3}  开/关轻微/抗性/超强{4}%-{5}%",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:AffixDef.Key",
+        "field:AffixDef.Name",
+        "op:Ldc_I4_S",
+        "op:Box",
+        "call:Single::ToString",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_8"
+      ]
+    },
+    {
+      "template": "  {0}  {1}  {2}-{3} affixes  weight {4}",
+      "replacement": "  {0}  {1}  {2}-{3} 词缀  权重 {4}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Rarity::Colorize",
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_8"
+      ]
+    },
+    {
+      "template": "Your own sounds in {0} (a file here replaces the built-in of the same name):",
+      "replacement": "你在 {0} 中的自定义音效（此处的文件会替换同名的内置文件）：",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CustomAudio::get_SoundsDirectory"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_9"
+      ]
+    },
+    {
+      "template": "Runemark: {0} sound prefab(s):",
+      "replacement": "Runemark：{0} 个音效 prefab：",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_9"
+      ]
+    },
+    {
+      "template": "Runemark: played your '{0}' ({1}s).",
+      "replacement": "符文印记：播放了你的 '{0}'（{1} 秒）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleEventArgs::get_Item",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_10"
+      ]
+    },
+    {
+      "template": "Sounds folder: {0}",
+      "replacement": "音效文件夹：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CustomAudio::get_SoundsDirectory"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_12"
+      ]
+    },
+    {
+      "template": "Audio enabled: {0}, min rarity: {1}, volume: {2}",
+      "replacement": "音效已启用：{0}，最低稀有度：{1}，音量：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Boolean::ToString",
+        "call:Int32::ToString",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_12"
+      ]
+    },
+    {
+      "template": "Heard within: {0}m, positional (fades with distance)",
+      "replacement": "可听范围：{0}米，空间音效（随距离衰减）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_12"
+      ]
+    },
+    {
+      "template": "armor {0} dmg {1}",
+      "replacement": "护甲 {0} 伤害 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_13"
+      ]
+    },
+    {
+      "template": "{0}{1}q{2}   {3}",
+      "replacement": "{0}{1}q{2}   {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::PadRight",
+        "call:String::PadRight",
+        "call:Int32::ToString",
+        "call:Localization::Localize"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_13"
+      ]
+    },
+    {
+      "template": "Runemark: nothing matched '{0}'. {1} markable items did not match.",
+      "replacement": "符文印记：没有匹配 '{0}'。有 {1} 个可标记物品未匹配。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleEventArgs::get_Item",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_13"
+      ]
+    },
+    {
+      "template": "Runemark: {0} markable items across {1} types.  Filter: '{2}'.",
+      "replacement": "符文印记：共 {1} 类 {0} 个可标记物品。  筛选：'{2}'。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:ConsoleEventArgs::get_Item"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_13"
+      ]
+    },
+    {
+      "template": "Written to {0}",
+      "replacement": "已写入 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Path::Combine"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_13"
+      ]
+    },
+    {
+      "template": "Runemark: no spawners matched '{0}'. Spawn lists load with the world, so try again once you are in.",
+      "replacement": "符文印记：没有匹配 '{0}' 的刷怪点。刷怪列表随世界加载，进入后再试一次。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleEventArgs::get_Item"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_14"
+      ]
+    },
+    {
+      "template": "Runemark: {0} spawning creature(s), {1} covered by a rule, {2} with none.",
+      "replacement": "符文印记：{0} 个生成生物，{1} 个有规则覆盖，{2} 个无规则。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_14"
+      ]
+    },
+    {
+      "template": "{0} ({1})\n  {2}\n\n{3} spawning creature(s), {4} covered by a rule, {5} with none.\n",
+      "replacement": "{0}（{1}）\n  {2}\n\n{3} 个生成生物，{4} 个有规则覆盖，{5} 个无规则。\n",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:KeyValuePair`2::get_Key",
+        "call:Int32::ToString",
+        "call:Enumerator::get_Current",
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_14"
+      ]
+    },
+    {
+      "template": "{0} spawning creature(s), {1} covered by a rule, {2} with none.",
+      "replacement": "{0} 个生成生物，{1} 个有规则覆盖，{2} 个无规则。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_14"
+      ]
+    },
+    {
+      "template": "Weapon effects: {0}, light: {1}",
+      "replacement": "武器效果：{0}，光照：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Boolean::ToString",
+        "call:Boolean::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_15"
+      ]
+    },
+    {
+      "template": "{0} Ochre",
+      "replacement": "{0} 赭石",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.DropDials.AfterTableLoaded"
+      ]
+    },
+    {
+      "template": "{0} hand: {1} <sheathed>  (model '{2}')",
+      "replacement": "{0}手：{1} <已收起>  (模型 '{2}')",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1",
+        "call:Localization::Localize",
+        "call:Object::get_name"
+      ],
+      "homes": [
+        "method:GBV.Runemark.WeaponGlow.Describe"
+      ]
+    },
+    {
+      "template": "    skin '{0}' verts={1} OURS  <color=yellow>USED</color>",
+      "replacement": "    皮肤 '{0}' 顶点={1} 我们的  <color=yellow>已使用</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.WeaponGlow.Describe"
+      ]
+    },
+    {
+      "template": "        on bone '{0}'  reach={1}m  size={2}  at {3}",
+      "replacement": "        骨骼 '{0}'  范围={1}米  大小={2}  位于 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name",
+        "call:Single::ToString",
+        "call:Vector3::ToString",
+        "call:Vector3::ToString"
+      ],
+      "homes": [
+        "method:GBV.Runemark.WeaponGlow.Describe"
+      ]
+    },
+    {
+      "template": "  It can take: {0}",
+      "replacement": "  可放入：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.Commands/<>c.<Register>b__6_0"
+      ]
+    },
+    {
+      "template": "Named {0}, for good.",
+      "replacement": "已永久命名为 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.Enchanting.Rename"
+      ]
+    },
+    {
+      "template": "The Runestone is cut deeper. Rank {0}.",
+      "replacement": "符文石已被刻得更深。阶位 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.Enchanting.Upgrade"
+      ]
+    },
+    {
+      "template": "threw while being checked ({0})",
+      "replacement": "检查时抛出异常（{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.NearbyStock.Rejection"
+      ]
+    },
+    {
+      "template": "the slot now holds {0}",
+      "replacement": "该槽位现在存放 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.InventoryGuiDoCraftingPatch.Postfix"
+      ]
+    },
+    {
+      "template": "Runestone  <color=#D9C08A>{0}</color>\n[<color=yellow><b>$KEY_Use</b></color>] Work the runes",
+      "replacement": "符文石  <color=#D9C08A>{0}</color>\n[<color=yellow><b>$KEY_Use</b></color>] 雕琢符文",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestoneStation.GetHoverText"
+      ]
+    },
+    {
+      "template": "RANK {0}",
+      "replacement": "阶位 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawMasthead"
+      ]
+    },
+    {
+      "template": "{0}  {1} on you",
+      "replacement": "{0}  {1} 在你身上",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawMaterials"
+      ]
+    },
+    {
+      "template": "REACH {0}M",
+      "replacement": "触及 {0}米",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawRangeSlider"
+      ]
+    },
+    {
+      "template": "Worked {0} times already",
+      "replacement": "已使用 {0} 次",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawAffixList"
+      ]
+    },
+    {
+      "template": "Capped: only {0} of this counts.",
+      "replacement": "已达上限：只计入 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.CapNote"
+      ]
+    },
+    {
+      "template": "Choose what replaces {0}.",
+      "replacement": "选择用于替换 {0} 的内容。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawOffered"
+      ]
+    },
+    {
+      "template": "Left {0} as it was.",
+      "replacement": "已将 {0} 保持原样。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawOffered"
+      ]
+    },
+    {
+      "template": "Rank {0}",
+      "replacement": "阶位 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawUpgrade"
+      ]
+    },
+    {
+      "template": "Spend {0} and cut the stone deeper.",
+      "replacement": "花费 {0}，将石头刻得更深。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawUpgrade"
+      ]
+    },
+    {
+      "template": "Upgrade To {0}",
+      "replacement": "升级为 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawUpgrade"
+      ]
+    },
+    {
+      "template": "After rank {0}",
+      "replacement": "{0} 级之后",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawUpgrade"
+      ]
+    },
+    {
+      "template": "Spend {0} and cut fresh marks.",
+      "replacement": "花费 {0}，刻下新的印记。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawInscribeConfirm"
+      ]
+    },
+    {
+      "template": "{0} letters left",
+      "replacement": "剩余 {0} 个字符",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawNameEditor"
+      ]
+    },
+    {
+      "template": "You have {0}",
+      "replacement": "你有 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawAfterReel"
+      ]
+    },
+    {
+      "template": "Spend another {0} Ochre and throw again.",
+      "replacement": "再花 {0} 赭石，重新掷一次。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawAfterReel"
+      ]
+    },
+    {
+      "template": "{0}  to  {1}",
+      "replacement": "{0}  至  {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.DrawReference"
+      ]
+    },
+    {
+      "template": "Nothing on you is fine enough to name.\nThe stone cuts names into {0} gear and better.",
+      "replacement": "你身上没有足够精良、值得命名的物品。\n这块石头能为 {0} 及以上品质的装备刻上名字。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.EmptyMessage"
+      ]
+    },
+    {
+      "template": "all {0} {1}",
+      "replacement": "全部 {0} {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.BreakLabel"
+      ]
+    },
+    {
+      "template": "Click again to break {0}. This cannot be undone.",
+      "replacement": "再次点击以摧毁 {0}。此操作无法撤销。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.ActionHint"
+      ]
+    },
+    {
+      "template": "Break all {0}. Asks once more before it does.",
+      "replacement": "全部拆解 {0} 个。执行前会再确认一次。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GBV.Runemark.RunestonePanel.ActionHint"
+      ]
+    },
+    {
+      "template": "Choose what replaces ",
+      "replacement": "选择用来替换的：",
+      "scope": "local"
+    },
+    {
+      "template": "The Runestone is cut deeper. Rank {0}",
+      "replacement": "符文石被刻得更深。等级 {0}",
+      "scope": "local"
+    }
+  ],
+  "tokens": {
+    "mp_lname_w_storm": {
+      "src": "Storm",
+      "zh": "风暴"
+    },
+    "mp_lname_w_venom": {
+      "src": "Venom",
+      "zh": "蛊毒"
+    },
+    "mp_lname_p_barrow": {
+      "src": "Barrow",
+      "zh": "古冢"
+    },
+    "mp_choice_light": {
+      "src": "Light",
+      "zh": "光辉"
+    },
+    "mp_tameskills_trait_tireless": {
+      "src": "Tireless",
+      "zh": "不知疲倦"
+    },
+    "mp_lname_w_seidr": {
+      "src": "Seidr",
+      "zh": "塞德术"
+    },
+    "mp_ench_always": {
+      "src": "always",
+      "zh": "始终"
+    },
+    "mp_boss_damage_none": {
+      "src": "nothing",
+      "zh": "无"
+    },
+    "mp_rarity_stone_name": {
+      "src": "Runestone",
+      "zh": "符文石"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "mod_epicloot_shardupgrade": {
+      "src": "Upgrade",
+      "zh": "升级"
+    },
+    "mp_lname_n_sword_1": {
+      "src": "Blade",
+      "zh": "刃"
+    },
+    "mp_newest_snap_right": {
+      "src": "right",
+      "zh": "右"
+    },
+    "mp_newest_snap_left": {
+      "src": "left",
+      "zh": "左"
+    },
+    "label_open": {
+      "src": "Open",
+      "zh": "打开"
+    },
+    "sls_cfg_button_save": {
+      "src": "Save",
+      "zh": "保存"
+    },
+    "mp_lname_w_ember": {
+      "src": "Ember",
+      "zh": "余烬"
+    },
+    "vnpc_trait_sturdy": {
+      "src": "Sturdy",
+      "zh": "结实"
+    },
+    "mp_featb_power_light": {
+      "src": "light",
+      "zh": "光"
+    },
+    "vnpc_trait_swift": {
+      "src": "Swift",
+      "zh": "迅捷"
+    },
+    "vnpc_spec_steady": {
+      "src": "Steady",
+      "zh": "稳固"
+    },
+    "vnpc_trait_enduring": {
+      "src": "Enduring",
+      "zh": "忍耐"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "vnpc_items": {
+      "src": "items",
+      "zh": "件物品"
+    },
+    "fairy_fenring_ap_none": {
+      "src": "(none)",
+      "zh": "无"
+    },
+    "vnpc_needs": {
+      "src": "Needs",
+      "zh": "需要"
+    },
+    "fairy_fenring_ap_glow": {
+      "src": "Glow",
+      "zh": "发光"
+    },
+    "vnpc_poach_chance": {
+      "src": "chance",
+      "zh": "几率"
+    },
+    "mp_admin_mode_ghost": {
+      "src": "Ghost",
+      "zh": "幽灵"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "vnpc_slevel_chests": {
+      "src": "chests",
+      "zh": "箱子"
+    },
+    "mp_legend_where_chest": {
+      "src": "chest",
+      "zh": "上装"
+    },
+    "mp_choice_keep": {
+      "src": "Keep",
+      "zh": "保留"
+    },
+    "vnpc_look_done": {
+      "src": "Done",
+      "zh": "完成"
+    },
+    "vnpc_order_break": {
+      "src": "Break",
+      "zh": "破坏取出"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    }
+  }
+}

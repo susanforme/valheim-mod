@@ -1,0 +1,763 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondAchievementRewards",
+    "targetName": "BalrondAchievementRewards",
+    "targetVersion": "0.1.1",
+    "displayName": "Balrond AchievementRewards - 成就奖励",
+    "md5": "ffa6c9c7ae599b479dd384dbf9a79885",
+    "size": 134656
+  },
+  "objects": {
+    "config_section": {
+      "00 - Server": "00 - 服务器",
+      "01 - Rewards": "01 - 奖励",
+      "02 - Achievement System": "02 - 成就系统",
+      "10 - Client Appearance": "10 - 客户端外观",
+      "90 - Diagnostics": "90 - 诊断"
+    },
+    "config": {
+      "00 - Server::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Lock server-synchronized BalrondAchievementRewards settings to the server configuration.",
+          "zh": "将服务器同步的 BalrondAchievementRewards 设置锁定为服务器配置。"
+        }
+      },
+      "01 - Rewards::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable achievement reward titles. Server-synchronized.",
+          "zh": "启用成就奖励称号。服务器同步。"
+        }
+      },
+      "01 - Rewards::Title Rewards": {
+        "name": "称号奖励",
+        "desc": {
+          "src": "Server-synchronized one-to-one mapping from VANILLA Valheim achievements to cosmetic titles. Entries are separated by ';'. Fields: AchievementMatcher|TitleId|DisplayName|NameFormat|OptionalColor. Supported matcher prefixes: id:, name:, auto:. Tokens in NameFormat: {player}, {title}. This mod does not create custom achievements or custom progression conditions.",
+          "zh": "服务器同步的、从原版英灵神殿成就到装饰称号的一对一映射。条目以 ';' 分隔。字段：AchievementMatcher|TitleId|DisplayName|NameFormat|OptionalColor。支持的匹配器前缀：id:、name:、auto:。NameFormat 中的标记：{player}、{title}。本 MOD 不会创建自定义成就或自定义进度条件。"
+        },
+        "value": {
+          "src": "id:AllBosses|forsakensbane|Forsaken's Bane;id:AllBossesHard|doomwalker|Doomwalker;id:AllBossesNormal|realmwarden|Realmwarden;id:AllBuildPieces|masterbuilder|Master Builder;id:AllFoodCooked|masterchef|Master Chef;id:AllFoodEaten|ironstomach|Iron Stomach;id:AllItemCraft|masterartisan|Master Artisan;id:AllMiniBosses|legendhunter|Legend Hunter;id:AllWeaponCraft|arsenalkeeper|Arsenal Keeper;id:Arrived|newblood|New Blood;id:BigFish|masterangler|Master Angler;id:Boss1Eikthyr|stormtouched|Stormtouched;id:Boss2Elder|rootbreaker|Rootbreaker;id:Boss3Bonemass|lightbringer|Lightbringer;id:Boss4Moder|dragonsbane|Dragonsbane;id:Boss5Yagluth|kingsbane|Kingsbane;id:Boss6Queen|hivebreaker|Hivebreaker;id:Boss7Fader|flamebreaker|Flamebreaker;id:Boss8FrozenKing|chainbreaker|Chainbreaker;id:BuildDyrnwyn|flameforged|Flameforged;id:BuildHigh|skybuilder|Skybuilder;id:BuildHighWorld|cloudpiercer|Cloudpiercer;id:BuildHouse|homesteader|Homesteader;id:BuildVillage|hearthjarl|Hearth Jarl;id:ChildOfOdin|odinschosen|Odin's Chosen;id:DeathByAllTypes|deathscompanion|Death's Companion;id:DeathByObliterator|atomized|Atomized;id:DeathByTree|timbered|Timbered;id:DeathByTreeAll|treemagnet|Tree Magnet;id:ExploreNSEW|wayfinder|Wayfinder;id:ExploreNSEWNoMap|pathless|Pathless;id:FindAllTrophies|trophykeeper|Trophy Keeper;id:FirstDeath|returned|Returned;id:GrindBuild|architect|Architect;id:GrindComfort|hearthkeeper|Hearthkeeper;id:GrindCook|cookfireveteran|Cookfire Veteran;id:GrindDays|survivor|Survivor;id:GrindEat|bottomless|Bottomless;id:GrindFish|fishmaster|Fishmaster;id:GrindForager|wildharvester|Wild Harvester;id:GrindHarvest|harvestlord|Harvest Lord;id:GrindHoney|beekeeper|Beekeeper;id:GrindLeviathan|leviathansbane|Leviathan's Bane;id:GrindSail|searover|Sea Rover;id:GrindSailHelm|helmsman|Helmsman;id:GrindTreasure|treasurehunter|Treasure Hunter;id:GrindTrees|woodsman|Woodsman;id:KillAllCreatures|beastbane|Beastbane;id:KillAllCreaturesHard|apexhunter|Apex Hunter;id:KingsQueens|crownbreaker|Crownbreaker;id:MultiplayerBoss|oathbound|Oathbound;id:SailEdge|edgewalker|Edgewalker;id:SoloBoss|lonewolf|Lone Wolf",
+          "zh": ""
+        }
+      },
+      "02 - Achievement System::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable BalrondAchievementRewards achievement reliability, recovery and multiplayer credit fixes. Server-synchronized and lockable.",
+          "zh": "启用 BalrondAchievementRewards 的成就可靠性、恢复与多人归属修复。服务器同步且可锁定。"
+        }
+      },
+      "02 - Achievement System::Allow Modded Sessions": {
+        "name": "允许Mod会话",
+        "desc": {
+          "src": "Allow legitimate achievement progress when Valheim is blocked only because Game.isModded is true. Does not authorize events explicitly marked cheated by vanilla. Server-synchronized.",
+          "zh": "仅当英灵神殿因 Game.isModded 为 true 而被阻止时，允许合法的成就进度。不授权原版明确标记为作弊的事件。服务器同步。"
+        }
+      },
+      "02 - Achievement System::Allow Prior DevCommands": {
+        "name": "允许曾经的DevCommands",
+        "desc": {
+          "src": "Allow new legitimate achievement progress on profiles that previously used devcommands. Per-event cheated provenance remains blocked. Server-synchronized.",
+          "zh": "允许曾在之前使用过 devcommands 的档案获得新的合法成就进度。逐事件的作弊来源仍被拦截。服务器同步。"
+        }
+      },
+      "02 - Achievement System::Allow Achievement-Ineligible World Modifiers": {
+        "name": "允许无成就资格的世界修改器",
+        "desc": {
+          "src": "Allow achievement progress in worlds that vanilla marks achievement-ineligible because of world modifiers. Disabled by default because this can materially change difficulty. Server-synchronized.",
+          "zh": "允许在因世界修饰符而被原版标记为不符合成就资格的世界中推进成就。默认关闭，因为这会实质性改变难度。服务器同步。"
+        }
+      },
+      "02 - Achievement System::Block While Carrying Cheated Items": {
+        "name": "携带作弊物品时阻止",
+        "desc": {
+          "src": "Keep vanilla-cheated/spawned inventory items as an achievement eligibility blocker. BAR never clears ItemData.m_cheated. Strongly recommended for server integrity. Server-synchronized.",
+          "zh": "将原版作弊/生成的库存物品保留为成就资格阻止项。BAR 永远不会清除 ItemData.m_cheated。强烈建议用于服务器完整性。服务器同步。"
+        }
+      },
+      "02 - Achievement System::Historical Progress Backfill": {
+        "name": "历史进度补录",
+        "desc": {
+          "src": "Recover generic achievement progress from Valheim raw lifetime stats. CleanProfilesOnly restores progress lost only to modded-session blocking, but refuses profiles/worlds/items with ambiguous cheated provenance. Always is intentionally permissive and should only be enabled by a server administrator who accepts that historical provenance cannot be reconstructed. Difficulty-specific tracks are never backfilled.",
+          "zh": "从英灵神殿原始终身统计中恢复通用成就进度。CleanProfilesOnly 仅恢复因模组会话阻止而丢失的进度，但拒绝来源不明的作弊档案/世界/物品。Always 刻意宽松，只应由接受历史来源无法重建的服务器管理员启用。难度相关的轨道永不被回填。"
+        },
+        "value:Disabled": "禁用",
+        "value:CleanProfilesOnly": "仅限干净存档",
+        "value:Always": "始终"
+      },
+      "02 - Achievement System::Repair Meta Achievements": {
+        "name": "修复综合成就",
+        "desc": {
+          "src": "Re-evaluate locked vanilla achievements after platform initialization, recovery and successful unlocks so aggregate/meta achievements can arrive when their prerequisites are already satisfied. Server-synchronized.",
+          "zh": "在平台初始化、恢复与成功解锁后重新评估被锁定的原版成就，使汇总/元成就在前置条件已满足时能够到账。服务器同步。"
+        }
+      },
+      "02 - Achievement System::Repair Multiplayer Tree Credit": {
+        "name": "修复多人砍树计数",
+        "desc": {
+          "src": "When the local player actually hits a tree, request vanilla ZNet ownership before damage handling so the correct actor can receive vanilla tree stat credit. No stats are directly granted. Server-synchronized.",
+          "zh": "本地玩家实际砍到树木时，在伤害处理前请求原版 ZNet 归属，使正确的行为者能获得原版树木统计归属。不会直接授予任何统计。服务器同步。"
+        }
+      },
+      "02 - Achievement System::Repair Multiplayer Cooking Credit": {
+        "name": "修复多人烹饪计数",
+        "desc": {
+          "src": "When the local player interacts with a cooking station/oven, request vanilla ZNet ownership before interaction so finished-food credit is assigned by vanilla to the actual actor. No stats are directly granted. Server-synchronized.",
+          "zh": "本地玩家与烹饪台/烤箱交互时，在交互前请求原版 ZNet 归属，使成品食物归属由原版分配给实际行为者。不会直接授予任何统计。服务器同步。"
+        }
+      },
+      "10 - Client Appearance::Show Titles Above Players": {
+        "name": "在玩家头顶显示称号",
+        "desc": {
+          "src": "Show active cosmetic titles in other players' native hover/name HUD. Client-local.",
+          "zh": "在其他玩家的原生悬停/名称 HUD 中显示活动装饰称号。客户端本地。"
+        }
+      },
+      "10 - Client Appearance::Show Own Nameplate": {
+        "name": "显示自己的名牌",
+        "desc": {
+          "src": "Show your own character name and active title above your character using Valheim's native player HUD prefab. Client-local.",
+          "zh": "使用英灵神殿原生的玩家 HUD 预制件，在你的角色头顶显示角色名与活动称号。客户端本地。"
+        }
+      },
+      "10 - Client Appearance::Own Nameplate Vertical Offset": {
+        "name": "自己名牌的垂直偏移",
+        "desc": {
+          "src": "Additional world-space height above the local player's head for the self nameplate. Valheim's native player HUD uses roughly 0.30. Client-local.",
+          "zh": "自身名牌在本地玩家头顶之上的额外世界空间高度。英灵神殿原生玩家 HUD 大约使用 0.30。客户端本地。"
+        }
+      },
+      "10 - Client Appearance::Use Title Colors": {
+        "name": "使用称号颜色",
+        "desc": {
+          "src": "Render optional server-defined title colors using TextMeshPro rich text. Client-local.",
+          "zh": "使用 TextMeshPro 富文本渲染服务器定义的可选称号颜色。客户端本地。"
+        }
+      },
+      "90 - Diagnostics::Verbose Logging": {
+        "name": "详细日志",
+        "desc": {
+          "src": "Write detailed achievement matching and title state diagnostics. Client-local.",
+          "zh": "写入详细的成就匹配与称号状态诊断。客户端本地。"
+        }
+      },
+      "90 - Diagnostics::Write Achievement Dump On Initialize": {
+        "name": "初始化时导出成就清单",
+        "desc": {
+          "src": "Write discovered vanilla achievement identifiers and state to BepInEx/config/BalrondAchievementRewards/achievement_dump.txt after the achievement system initializes. Client-local.",
+          "zh": "在成就系统初始化后，将发现的原版成就标识符与状态写入 BepInEx/config/BalrondAchievementRewards/achievement_dump.txt。客户端本地。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Title Rewards": {
+      "src": "Title Rewards",
+      "zh": "称号奖励",
+      "seg": "names"
+    },
+    "Historical Progress Backfill": {
+      "src": "Historical Progress Backfill",
+      "zh": "历史进度回填",
+      "seg": "names"
+    },
+    "Repair Meta Achievements": {
+      "src": "Repair Meta Achievements",
+      "zh": "修复元成就",
+      "seg": "names"
+    },
+    "{player} the {title}": {
+      "src": "{player} the {title}",
+      "zh": "{player} 的 {title}",
+      "homes": [
+        "method:TitleTextFormatter.FormatHoverName"
+      ],
+      "seg": "hover"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:LocalPlayerTitleHud.Create"
+      ],
+      "seg": "hud"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命值",
+      "homes": [
+        "method:LocalPlayerTitleHud.Create"
+      ],
+      "seg": "hud"
+    },
+    "Stamina": {
+      "src": "Stamina",
+      "zh": "耐力",
+      "homes": [
+        "method:LocalPlayerTitleHud.Create"
+      ],
+      "seg": "hud"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:TitleConfirmationPopup.Show"
+      ],
+      "seg": "dialogs"
+    },
+    "Activate title?": {
+      "src": "Activate title?",
+      "zh": "激活称号？",
+      "homes": [
+        "method:TitleConfirmationPopup.Show"
+      ],
+      "seg": "dialogs"
+    },
+    "No Title": {
+      "src": "No Title",
+      "zh": "无称号",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "✓ No Title": {
+      "src": "✓ No Title",
+      "zh": "✓ 无称号",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "native Achievements menu opened": {
+      "src": "native Achievements menu opened",
+      "zh": "原生成就菜单已打开。",
+      "seg": "tips"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "seg": "tips"
+    },
+    "Achievements": {
+      "src": "Achievements",
+      "zh": "成就",
+      "seg": "tips"
+    },
+    "Title disabled.": {
+      "src": "Title disabled.",
+      "zh": "称号已禁用。",
+      "seg": "tips"
+    },
+    "vanilla achievement matcher is empty.": {
+      "src": "vanilla achievement matcher is empty.",
+      "zh": "原版成就匹配器为空。",
+      "seg": "tips"
+    },
+    "display name is empty.": {
+      "src": "display name is empty.",
+      "zh": "显示名为空。",
+      "seg": "tips"
+    },
+    "display name contains a reserved delimiter ('|' or ';').": {
+      "src": "display name contains a reserved delimiter ('|' or ';').",
+      "zh": "显示名包含保留分隔符（'|' 或 ';'）。",
+      "seg": "tips"
+    },
+    "NameFormat must contain both {player} and {title}.": {
+      "src": "NameFormat must contain both {player} and {title}.",
+      "zh": "NameFormat 必须同时包含 {player} 和 {title}。",
+      "seg": "tips"
+    },
+    "achievement matcher is empty after its prefix.": {
+      "src": "achievement matcher is empty after its prefix.",
+      "zh": "成就匹配器在去掉前缀后为空。",
+      "seg": "tips"
+    },
+    "local player spawned": {
+      "src": "local player spawned",
+      "zh": "本地玩家已生成。",
+      "seg": "tips"
+    },
+    "Achievement title rewards are disabled by the server.": {
+      "src": "Achievement title rewards are disabled by the server.",
+      "zh": "成就称号奖励已被服务器禁用。",
+      "seg": "tips"
+    },
+    "Vanilla achievements are still initializing.": {
+      "src": "Vanilla achievements are still initializing.",
+      "zh": "原版成就仍在初始化。",
+      "seg": "tips"
+    },
+    "Platform achievements are still initializing.": {
+      "src": "Platform achievements are still initializing.",
+      "zh": "平台成就仍在初始化。",
+      "seg": "tips"
+    },
+    "Valheim currently blocks achievement progress for this character/session.": {
+      "src": "Valheim currently blocks achievement progress for this character/session.",
+      "zh": "英灵神殿当前已阻止该角色/会话的成就进度。",
+      "seg": "tips"
+    },
+    "Preferred title is not currently available or its vanilla achievement is no longer unlocked.": {
+      "src": "Preferred title is not currently available or its vanilla achievement is no longer unlocked.",
+      "zh": "偏好的称号当前不可用，或其对应的原版成就已不再解锁。",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "seg": "tips"
+    },
+    "00 - Server": {
+      "src": "00 - Server",
+      "zh": "00 - 服务器",
+      "seg": "tips"
+    },
+    "Lock server-synchronized BalrondAchievementRewards settings to the server configuration.": {
+      "src": "Lock server-synchronized BalrondAchievementRewards settings to the server configuration.",
+      "zh": "将服务器同步的 BalrondAchievementRewards 设置锁定为服务器配置。",
+      "seg": "tips"
+    },
+    "01 - Rewards": {
+      "src": "01 - Rewards",
+      "zh": "01 - 奖励",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Enable achievement reward titles. Server-synchronized.": {
+      "src": "Enable achievement reward titles. Server-synchronized.",
+      "zh": "启用成就奖励称号。服务器同步。",
+      "seg": "tips"
+    },
+    "Server-synchronized one-to-one mapping from VANILLA Valheim achievements to cosmetic titles. Entries are separated by ';'. Fields: AchievementMatcher|TitleId|DisplayName|NameFormat|OptionalColor. Supported matcher prefixes: id:, name:, auto:. Tokens in NameFormat: {player}, {title}. This mod does not create custom achievements or custom progression conditions.": {
+      "src": "Server-synchronized one-to-one mapping from VANILLA Valheim achievements to cosmetic titles. Entries are separated by ';'. Fields: AchievementMatcher|TitleId|DisplayName|NameFormat|OptionalColor. Supported matcher prefixes: id:, name:, auto:. Tokens in NameFormat: {player}, {title}. This mod does not create custom achievements or custom progression conditions.",
+      "zh": "服务器同步的、从原版英灵神殿成就到装饰称号的一对一映射。条目以 ';' 分隔。字段：AchievementMatcher|TitleId|DisplayName|NameFormat|OptionalColor。支持的匹配器前缀：id:、name:、auto:。NameFormat 中的标记：{player}、{title}。本 MOD 不会创建自定义成就或自定义进度条件。",
+      "seg": "tips"
+    },
+    "02 - Achievement System": {
+      "src": "02 - Achievement System",
+      "zh": "02 - 成就系统",
+      "seg": "tips"
+    },
+    "Enable BalrondAchievementRewards achievement reliability, recovery and multiplayer credit fixes. Server-synchronized and lockable.": {
+      "src": "Enable BalrondAchievementRewards achievement reliability, recovery and multiplayer credit fixes. Server-synchronized and lockable.",
+      "zh": "启用 BalrondAchievementRewards 的成就可靠性、恢复与多人归属修复。服务器同步且可锁定。",
+      "seg": "tips"
+    },
+    "Allow Modded Sessions": {
+      "src": "Allow Modded Sessions",
+      "zh": "允许模组会话",
+      "seg": "tips"
+    },
+    "Allow legitimate achievement progress when Valheim is blocked only because Game.isModded is true. Does not authorize events explicitly marked cheated by vanilla. Server-synchronized.": {
+      "src": "Allow legitimate achievement progress when Valheim is blocked only because Game.isModded is true. Does not authorize events explicitly marked cheated by vanilla. Server-synchronized.",
+      "zh": "仅当英灵神殿因 Game.isModded 为 true 而被阻止时，允许合法的成就进度。不授权原版明确标记为作弊的事件。服务器同步。",
+      "seg": "tips"
+    },
+    "Allow Prior DevCommands": {
+      "src": "Allow Prior DevCommands",
+      "zh": "允许历史 DevCommands",
+      "seg": "tips"
+    },
+    "Allow new legitimate achievement progress on profiles that previously used devcommands. Per-event cheated provenance remains blocked. Server-synchronized.": {
+      "src": "Allow new legitimate achievement progress on profiles that previously used devcommands. Per-event cheated provenance remains blocked. Server-synchronized.",
+      "zh": "允许曾在之前使用过 devcommands 的档案获得新的合法成就进度。逐事件的作弊来源仍被拦截。服务器同步。",
+      "seg": "tips"
+    },
+    "Allow Achievement-Ineligible World Modifiers": {
+      "src": "Allow Achievement-Ineligible World Modifiers",
+      "zh": "允许不符合成就资格的世界修饰符",
+      "seg": "tips"
+    },
+    "Allow achievement progress in worlds that vanilla marks achievement-ineligible because of world modifiers. Disabled by default because this can materially change difficulty. Server-synchronized.": {
+      "src": "Allow achievement progress in worlds that vanilla marks achievement-ineligible because of world modifiers. Disabled by default because this can materially change difficulty. Server-synchronized.",
+      "zh": "允许在因世界修饰符而被原版标记为不符合成就资格的世界中推进成就。默认关闭，因为这会实质性改变难度。服务器同步。",
+      "seg": "tips"
+    },
+    "Block While Carrying Cheated Items": {
+      "src": "Block While Carrying Cheated Items",
+      "zh": "携带作弊物品时阻止",
+      "seg": "tips"
+    },
+    "Keep vanilla-cheated/spawned inventory items as an achievement eligibility blocker. BAR never clears ItemData.m_cheated. Strongly recommended for server integrity. Server-synchronized.": {
+      "src": "Keep vanilla-cheated/spawned inventory items as an achievement eligibility blocker. BAR never clears ItemData.m_cheated. Strongly recommended for server integrity. Server-synchronized.",
+      "zh": "将原版作弊/生成的库存物品保留为成就资格阻止项。BAR 永远不会清除 ItemData.m_cheated。强烈建议用于服务器完整性。服务器同步。",
+      "seg": "tips"
+    },
+    "Recover generic achievement progress from Valheim raw lifetime stats. CleanProfilesOnly restores progress lost only to modded-session blocking, but refuses profiles/worlds/items with ambiguous cheated provenance. Always is intentionally permissive and should only be enabled by a server administrator who accepts that historical provenance cannot be reconstructed. Difficulty-specific tracks are never backfilled.": {
+      "src": "Recover generic achievement progress from Valheim raw lifetime stats. CleanProfilesOnly restores progress lost only to modded-session blocking, but refuses profiles/worlds/items with ambiguous cheated provenance. Always is intentionally permissive and should only be enabled by a server administrator who accepts that historical provenance cannot be reconstructed. Difficulty-specific tracks are never backfilled.",
+      "zh": "从英灵神殿原始终身统计中恢复通用成就进度。CleanProfilesOnly 仅恢复因模组会话阻止而丢失的进度，但拒绝来源不明的作弊档案/世界/物品。Always 刻意宽松，只应由接受历史来源无法重建的服务器管理员启用。难度相关的轨道永不被回填。",
+      "seg": "tips"
+    },
+    "Re-evaluate locked vanilla achievements after platform initialization, recovery and successful unlocks so aggregate/meta achievements can arrive when their prerequisites are already satisfied. Server-synchronized.": {
+      "src": "Re-evaluate locked vanilla achievements after platform initialization, recovery and successful unlocks so aggregate/meta achievements can arrive when their prerequisites are already satisfied. Server-synchronized.",
+      "zh": "在平台初始化、恢复与成功解锁后重新评估被锁定的原版成就，使汇总/元成就在前置条件已满足时能够到账。服务器同步。",
+      "seg": "tips"
+    },
+    "Repair Multiplayer Tree Credit": {
+      "src": "Repair Multiplayer Tree Credit",
+      "zh": "修复多人树木归属",
+      "seg": "tips"
+    },
+    "When the local player actually hits a tree, request vanilla ZNet ownership before damage handling so the correct actor can receive vanilla tree stat credit. No stats are directly granted. Server-synchronized.": {
+      "src": "When the local player actually hits a tree, request vanilla ZNet ownership before damage handling so the correct actor can receive vanilla tree stat credit. No stats are directly granted. Server-synchronized.",
+      "zh": "本地玩家实际砍到树木时，在伤害处理前请求原版 ZNet 归属，使正确的行为者能获得原版树木统计归属。不会直接授予任何统计。服务器同步。",
+      "seg": "tips"
+    },
+    "Repair Multiplayer Cooking Credit": {
+      "src": "Repair Multiplayer Cooking Credit",
+      "zh": "修复多人烹饪归属",
+      "seg": "tips"
+    },
+    "When the local player interacts with a cooking station/oven, request vanilla ZNet ownership before interaction so finished-food credit is assigned by vanilla to the actual actor. No stats are directly granted. Server-synchronized.": {
+      "src": "When the local player interacts with a cooking station/oven, request vanilla ZNet ownership before interaction so finished-food credit is assigned by vanilla to the actual actor. No stats are directly granted. Server-synchronized.",
+      "zh": "本地玩家与烹饪台/烤箱交互时，在交互前请求原版 ZNet 归属，使成品食物归属由原版分配给实际行为者。不会直接授予任何统计。服务器同步。",
+      "seg": "tips"
+    },
+    "10 - Client Appearance": {
+      "src": "10 - Client Appearance",
+      "zh": "10 - 客户端外观",
+      "seg": "tips"
+    },
+    "Show Titles Above Players": {
+      "src": "Show Titles Above Players",
+      "zh": "在玩家头顶显示称号",
+      "seg": "tips"
+    },
+    "Show active cosmetic titles in other players' native hover/name HUD. Client-local.": {
+      "src": "Show active cosmetic titles in other players' native hover/name HUD. Client-local.",
+      "zh": "在其他玩家的原生悬停/名称 HUD 中显示活动装饰称号。客户端本地。",
+      "seg": "tips"
+    },
+    "Show Own Nameplate": {
+      "src": "Show Own Nameplate",
+      "zh": "显示自己的名牌",
+      "seg": "tips"
+    },
+    "Show your own character name and active title above your character using Valheim's native player HUD prefab. Client-local.": {
+      "src": "Show your own character name and active title above your character using Valheim's native player HUD prefab. Client-local.",
+      "zh": "使用英灵神殿原生的玩家 HUD 预制件，在你的角色头顶显示角色名与活动称号。客户端本地。",
+      "seg": "tips"
+    },
+    "Own Nameplate Vertical Offset": {
+      "src": "Own Nameplate Vertical Offset",
+      "zh": "自身名牌垂直偏差",
+      "seg": "tips"
+    },
+    "Additional world-space height above the local player's head for the self nameplate. Valheim's native player HUD uses roughly 0.30. Client-local.": {
+      "src": "Additional world-space height above the local player's head for the self nameplate. Valheim's native player HUD uses roughly 0.30. Client-local.",
+      "zh": "自身名牌在本地玩家头顶之上的额外世界空间高度。英灵神殿原生玩家 HUD 大约使用 0.30。客户端本地。",
+      "seg": "tips"
+    },
+    "Use Title Colors": {
+      "src": "Use Title Colors",
+      "zh": "使用称号颜色",
+      "seg": "tips"
+    },
+    "Render optional server-defined title colors using TextMeshPro rich text. Client-local.": {
+      "src": "Render optional server-defined title colors using TextMeshPro rich text. Client-local.",
+      "zh": "使用 TextMeshPro 富文本渲染服务器定义的可选称号颜色。客户端本地。",
+      "seg": "tips"
+    },
+    "90 - Diagnostics": {
+      "src": "90 - Diagnostics",
+      "zh": "90 - 诊断",
+      "seg": "tips"
+    },
+    "Verbose Logging": {
+      "src": "Verbose Logging",
+      "zh": "详细日志",
+      "seg": "tips"
+    },
+    "Write detailed achievement matching and title state diagnostics. Client-local.": {
+      "src": "Write detailed achievement matching and title state diagnostics. Client-local.",
+      "zh": "写入详细的成就匹配与称号状态诊断。客户端本地。",
+      "seg": "tips"
+    },
+    "Write Achievement Dump On Initialize": {
+      "src": "Write Achievement Dump On Initialize",
+      "zh": "初始化时写入成就转储",
+      "seg": "tips"
+    },
+    "Write discovered vanilla achievement identifiers and state to BepInEx/config/BalrondAchievementRewards/achievement_dump.txt after the achievement system initializes. Client-local.": {
+      "src": "Write discovered vanilla achievement identifiers and state to BepInEx/config/BalrondAchievementRewards/achievement_dump.txt after the achievement system initializes. Client-local.",
+      "zh": "在成就系统初始化后，将发现的原版成就标识符与状态写入 BepInEx/config/BalrondAchievementRewards/achievement_dump.txt。客户端本地。",
+      "seg": "tips"
+    },
+    "Achievements manager is active, but no achievement definitions are populated yet.": {
+      "src": "Achievements manager is active, but no achievement definitions are populated yet.",
+      "zh": "成就管理器已激活，但尚未填充任何成就定义。",
+      "seg": "tips"
+    },
+    "achievement support disabled by server policy": {
+      "src": "achievement support disabled by server policy",
+      "zh": "成就支持已被服务器策略禁用",
+      "seg": "tips"
+    },
+    "waiting for authoritative ServerSync policy": {
+      "src": "waiting for authoritative ServerSync policy",
+      "zh": "等待权威的 ServerSync 策略",
+      "seg": "tips"
+    },
+    "vanilla marked this achievement/stat event as cheated": {
+      "src": "vanilla marked this achievement/stat event as cheated",
+      "zh": "原版将此成就/统计事件标记为作弊",
+      "seg": "tips"
+    },
+    "no active player profile": {
+      "src": "no active player profile",
+      "zh": "无活动的玩家档案",
+      "seg": "tips"
+    },
+    "modded sessions are disabled by server policy": {
+      "src": "modded sessions are disabled by server policy",
+      "zh": "模组会话已被服务器策略禁用",
+      "seg": "tips"
+    },
+    "profile has prior devcommand use and the server does not allow it": {
+      "src": "profile has prior devcommand use and the server does not allow it",
+      "zh": "档案有先前的 devcommand 使用记录，且服务器不允许",
+      "seg": "tips"
+    },
+    "world modifiers are achievement-ineligible by server policy": {
+      "src": "world modifiers are achievement-ineligible by server policy",
+      "zh": "世界修饰符因服务器策略而不符合成就资格",
+      "seg": "tips"
+    },
+    "player inventory contains vanilla-cheated items": {
+      "src": "player inventory contains vanilla-cheated items",
+      "zh": "玩家库存包含原版作弊物品",
+      "seg": "tips"
+    },
+    "server policy authorizes this non-cheated event": {
+      "src": "server policy authorizes this non-cheated event",
+      "zh": "服务器策略授权此非作弊事件",
+      "seg": "tips"
+    },
+    "no profile": {
+      "src": "no profile",
+      "zh": "无档案",
+      "seg": "tips"
+    },
+    "historical backfill disabled": {
+      "src": "historical backfill disabled",
+      "zh": "历史回填已禁用",
+      "seg": "tips"
+    },
+    "server explicitly allows unrestricted historical backfill": {
+      "src": "server explicitly allows unrestricted historical backfill",
+      "zh": "服务器明确允许无限制的历史回填",
+      "seg": "tips"
+    },
+    "profile has devcommand history; raw stats have ambiguous provenance": {
+      "src": "profile has devcommand history; raw stats have ambiguous provenance",
+      "zh": "档案有 devcommand 历史；原始统计来源不明确",
+      "seg": "tips"
+    },
+    "world has achievement-affecting modifiers; raw stats have ambiguous provenance": {
+      "src": "world has achievement-affecting modifiers; raw stats have ambiguous provenance",
+      "zh": "世界带有影响成就的修饰符；原始统计来源不明确",
+      "seg": "tips"
+    },
+    "inventory contains cheated items; raw stats have ambiguous provenance": {
+      "src": "inventory contains cheated items; raw stats have ambiguous provenance",
+      "zh": "库存包含作弊物品；原始统计来源不明确",
+      "seg": "tips"
+    },
+    "clean profile/world/inventory; modded-session raw progress may be recovered": {
+      "src": "clean profile/world/inventory; modded-session raw progress may be recovered",
+      "zh": "干净的档案/世界/库存；模组会话的原始进度可被恢复",
+      "seg": "tips"
+    },
+    "periodic readiness check": {
+      "src": "periodic readiness check",
+      "zh": "周期性就绪检查",
+      "seg": "tips"
+    },
+    "synchronized achievement policy changed": {
+      "src": "synchronized achievement policy changed",
+      "zh": "同步的成就策略已变更",
+      "seg": "tips"
+    },
+    "achievement platform initialized": {
+      "src": "achievement platform initialized",
+      "zh": "成就平台已初始化",
+      "seg": "tips"
+    },
+    "achievement unlocked": {
+      "src": "achievement unlocked",
+      "zh": "成就已解锁",
+      "seg": "tips"
+    },
+    "historical recovery": {
+      "src": "historical recovery",
+      "zh": "历史恢复",
+      "seg": "tips"
+    },
+    "cooking station": {
+      "src": "cooking station",
+      "zh": "烹饪台",
+      "seg": "tips"
+    },
+    "vanilla achievement button clicked:": {
+      "src": "vanilla achievement button clicked:",
+      "zh": "已点击原版成就按钮："
+    },
+    "Title already active:": {
+      "src": "Title already active:",
+      "zh": "称号已激活："
+    },
+    "Use this title?": {
+      "src": "Use this title?",
+      "zh": "使用这个称号？"
+    },
+    "Title active:": {
+      "src": "Title active:",
+      "zh": "称号生效中："
+    },
+    "Title unlocked:": {
+      "src": "Title unlocked:",
+      "zh": "称号已解锁："
+    },
+    "Initialization failed; BalrondAchievementRewards is disabling itself for this session:": {
+      "src": "Initialization failed; BalrondAchievementRewards is disabling itself for this session:",
+      "zh": "初始化失败；BalrondAchievementRewards 将在本次会话中自我禁用："
+    },
+    "Runtime update failed:": {
+      "src": "Runtime update failed:",
+      "zh": "运行时更新失败："
+    },
+    "Direct achievement scan failed:": {
+      "src": "Direct achievement scan failed:",
+      "zh": "直接扫描成就失败："
+    },
+    "world provenance could not be verified": {
+      "src": "world provenance could not be verified",
+      "zh": "无法验证世界来源",
+      "from": "legacy"
+    },
+    "inventory provenance could not be verified": {
+      "src": "inventory provenance could not be verified",
+      "zh": "无法验证物品栏来源",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_goals_title": {
+      "src": "Achievements",
+      "zh": "成就"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "sls_cfg_raids_hide_spawns": {
+      "src": "Hide",
+      "zh": "隐藏"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "vnpc_roster_hp": {
+      "src": "Health",
+      "zh": "健康"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Title already active: {0}",
+      "replacement": "称号已生效：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondAchievementRewards.UI.TitleSelectionGui.OnNativeAchievementClicked"
+      ]
+    },
+    {
+      "template": "Title active: {0}",
+      "replacement": "称号已激活：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondAchievementRewards.UI.TitleConfirmationPopup.OnYes"
+      ]
+    },
+    {
+      "template": "expected 3-5 '|' separated fields, got {0}.",
+      "replacement": "期望 3-5 个以 '|' 分隔的字段，实际得到 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondAchievementRewards.Runtime.TitleRewardCatalog.TryParse"
+      ]
+    },
+    {
+      "template": "Unlocked titles: {0}/{1}",
+      "replacement": "已解锁称号：{0}/{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondAchievementRewards.Runtime.TitleRuntime.GetStatusText"
+      ]
+    },
+    {
+      "template": "Title unlocked: {0}",
+      "replacement": "已解锁称号：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondAchievementRewards.Runtime.TitleRuntime.RefreshUnlocks"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

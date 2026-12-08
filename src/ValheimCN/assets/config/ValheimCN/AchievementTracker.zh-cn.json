@@ -1,0 +1,2239 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Slikfoul.AchievementTracker",
+    "targetName": "AchievementTracker",
+    "targetVersion": "1.1.1",
+    "displayName": "AchievementTracker - 成就追踪",
+    "md5": "53b92fe85861ae615a768164d1b1ec8a",
+    "size": 189952
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "Popups": "弹窗",
+      "Tracker": "追踪器",
+      "1. General": "1. 通用",
+      "2. Progress popups": "2. 进度弹窗",
+      "3. On-screen tracker": "3. 屏幕追踪"
+    },
+    "config": {
+      "General::Language": {
+        "name": "语言",
+        "desc": {
+          "src": "Mod interface language. Game = same as the game.",
+          "zh": "MOD 界面语言。Game 表示跟随游戏语言。"
+        },
+        "value:Game": "跟随游戏",
+        "value:English": "英语",
+        "value:Russian": "俄语"
+      },
+      "General::AchievementNames": {
+        "name": "成就名称",
+        "desc": {
+          "src": "Language of achievement names: Game — as in the game, English or Russian — in that language, Both — Russian and English at once.",
+          "zh": "成就名称的语言：Game 跟随游戏语言，English 用英文，Russian 用俄文，Both 表示俄文与英文同时显示。"
+        },
+        "value:Game": "跟随游戏",
+        "value:English": "英语",
+        "value:Russian": "俄语",
+        "value:Both": "两者"
+      },
+      "General::PanelKey": {
+        "name": "面板按键",
+        "desc": {
+          "src": "Key that opens and closes the achievements window.",
+          "zh": "打开和关闭成就窗口的按键。"
+        }
+      },
+      "General::FontSize": {
+        "name": "字号",
+        "desc": {
+          "src": "Text size in the achievements window; list rows and icons grow with it.",
+          "zh": "成就窗口的字号；列表行高与图标会随之放大。"
+        }
+      },
+      "General::WindowWidth": {
+        "name": "窗口宽度",
+        "desc": {
+          "src": "Achievements window width — change it with the bottom-right corner of the window.",
+          "zh": "成就窗口宽度——可拖动窗口右下角调整。"
+        }
+      },
+      "General::WindowHeight": {
+        "name": "窗口高度",
+        "desc": {
+          "src": "Achievements window height — change it with the bottom-right corner of the window.",
+          "zh": "成就窗口高度——可拖动窗口右下角调整。"
+        }
+      },
+      "General::RevealSecrets": {
+        "name": "揭示秘密",
+        "desc": {
+          "src": "Show names and requirements of secret achievements before unlocking them.",
+          "zh": "在你解锁之前，就显示隐藏成就的名称与达成条件。"
+        }
+      },
+      "General::MarkUncrafted": {
+        "name": "标记未制作物品",
+        "desc": {
+          "src": "Mark with a star what is still needed for achievements: unbuilt pieces in the hammer menu, uncrafted items at crafting stations (workbench, forge, cauldron etc.), and in inventory and chests — trophies not yet picked up, food not yet eaten, fish not yet caught, raw ingredients for spit/grill dishes not yet cooked and seeds for plantings not yet made. Hold Alt and hover a starred item to see which achievements need it.",
+          "zh": "用星标标出成就还差什么：锤子菜单里尚未建造的部件，制作台（工作台、锻炉、铸铁锅等）里尚未制作的东西，以及背包和箱子里的——尚未拾取的战利品、尚未吃过的食物、尚未钓到的鱼、烤架与炙叉料理尚未烹饪的原料、尚未种下的种子。按住 Alt 并把鼠标悬停在带星标的物品上，即可看到哪些成就需要它。"
+        }
+      },
+      "Popups::ToastsForAll": {
+        "name": "提示全员可见",
+        "desc": {
+          "src": "Progress popups for all achievements. When off — only for tracked ones.",
+          "zh": "为所有成就显示进度弹窗。关闭后只显示已追踪的成就。"
+        }
+      },
+      "Popups::SkipTracked": {
+        "name": "跳过已追踪",
+        "desc": {
+          "src": "Don't show progress popups for tracked achievements — their progress is already visible in the on-screen panel.",
+          "zh": "不为已追踪的成就显示进度弹窗——它们的进度已经在屏幕面板上可见。"
+        }
+      },
+      "Popups::ToastDuration": {
+        "name": "提示显示时长",
+        "desc": {
+          "src": "How many seconds a progress popup stays on screen.",
+          "zh": "进度弹窗停留在屏幕上的秒数。"
+        }
+      },
+      "Popups::ToastY": {
+        "name": "提示纵向位置",
+        "desc": {
+          "src": "Offset of progress popups from the top of the screen.",
+          "zh": "进度弹窗距离屏幕顶部的位置偏移。"
+        }
+      },
+      "Popups::ToastOpacity": {
+        "name": "提示不透明度",
+        "desc": {
+          "src": "How solid the popup background is: 0 — fully transparent, 100 — solid.",
+          "zh": "弹窗背景的不透明程度：0 为完全透明，100 为完全不透明。"
+        }
+      },
+      "Tracker::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show tracked achievements and skills on screen. Select skills with the checkbox on the left of the skills window or Alt + left-click a skill row.",
+          "zh": "在屏幕上显示已追踪的成就与技能。技能可用技能窗口左侧的勾选框选择，或按住 Alt 左键点击技能行。"
+        }
+      },
+      "Tracker::PositionX": {
+        "name": "位置 X",
+        "desc": {
+          "src": "Offset of the tracked list from the right edge of the screen.",
+          "zh": "追踪列表距离屏幕右边缘的偏移。"
+        }
+      },
+      "Tracker::PositionY": {
+        "name": "位置 Y",
+        "desc": {
+          "src": "Offset of the tracked list from the top of the screen.",
+          "zh": "追踪列表距离屏幕顶部的偏移。"
+        }
+      },
+      "Tracker::Opacity": {
+        "name": "不透明度",
+        "desc": {
+          "src": "How solid the tracked list background is: 0 — fully transparent, 100 — solid.",
+          "zh": "追踪列表背景的不透明程度：0 为完全透明，100 为完全不透明。"
+        }
+      },
+      "Tracker::ListLength": {
+        "name": "列表长度",
+        "desc": {
+          "src": "How many currently doable requirements to list under each tracked achievement. 0 — don't list.",
+          "zh": "每个已追踪成就下列出多少条当前可完成的条件。0 表示不列出。"
+        }
+      },
+      "Tracker::ShowAllRequirements": {
+        "name": "显示全部条件",
+        "desc": {
+          "src": "Off — only requirements you can complete right now are listed under a tracked achievement. On — all unfinished ones, unavailable marked with \"×\".",
+          "zh": "关闭时，已追踪成就下只列出当前能完成的条件。开启后列出全部未完成条件，暂时无法完成的标上「×」。"
+        }
+      },
+      "1. General::Language": {
+        "name": "语言",
+        "desc": {
+          "src": "Mod interface language. Game = same as the game.",
+          "zh": "MOD 界面语言。Game 表示跟随游戏语言。"
+        },
+        "value:Game": "跟随游戏",
+        "value:English": "英语",
+        "value:Russian": "俄语"
+      },
+      "1. General::Achievement names": {
+        "name": "成就名称",
+        "desc": {
+          "src": "Language of achievement names: Game — as in the game, English or Russian — in that language, Both — Russian and English at once.",
+          "zh": "成就名称的语言：Game 跟随游戏语言，English 用英文，Russian 用俄文，Both 表示俄文与英文同时显示。"
+        },
+        "value:Game": "跟随游戏",
+        "value:English": "英语",
+        "value:Russian": "俄语",
+        "value:Both": "两者"
+      },
+      "1. General::Window key": {
+        "name": "窗口按键",
+        "desc": {
+          "src": "Key that opens and closes the achievements window.",
+          "zh": "打开和关闭成就窗口的按键。"
+        }
+      },
+      "1. General::Window font size": {
+        "name": "窗口字号",
+        "desc": {
+          "src": "Text size in the achievements window; list rows and icons grow with it.",
+          "zh": "成就窗口的字号；列表行高与图标会随之放大。"
+        }
+      },
+      "1. General::Window width": {
+        "name": "窗口宽度",
+        "desc": {
+          "src": "Achievements window width — change it with the bottom-right corner of the window.",
+          "zh": "成就窗口宽度——可拖动窗口右下角调整。"
+        }
+      },
+      "1. General::Window height": {
+        "name": "窗口高度",
+        "desc": {
+          "src": "Achievements window height — change it with the bottom-right corner of the window.",
+          "zh": "成就窗口高度——可拖动窗口右下角调整。"
+        }
+      },
+      "1. General::Reveal secrets": {
+        "name": "揭示秘密",
+        "desc": {
+          "src": "Show names and requirements of secret achievements before unlocking them.",
+          "zh": "在你解锁之前，就显示隐藏成就的名称与达成条件。"
+        }
+      },
+      "1. General::Mark unmade items": {
+        "name": "标记未制作物品",
+        "desc": {
+          "src": "Mark with a star what is still needed for achievements: unbuilt pieces in the hammer menu, uncrafted items at crafting stations (workbench, forge, cauldron etc.), and in inventory and chests — trophies not yet picked up, food not yet eaten, fish not yet caught, raw ingredients for spit/grill dishes not yet cooked and seeds for plantings not yet made. Hold Alt and hover a starred item to see which achievements need it.",
+          "zh": "用星标标出成就还差什么：锤子菜单里尚未建造的部件，制作台（工作台、锻炉、铸铁锅等）里尚未制作的东西，以及背包和箱子里的——尚未拾取的战利品、尚未吃过的食物、尚未钓到的鱼、烤架与炙叉料理尚未烹饪的原料、尚未种下的种子。按住 Alt 并把鼠标悬停在带星标的物品上，即可看到哪些成就需要它。"
+        }
+      },
+      "2. Progress popups::For all achievements": {
+        "name": "适用于所有成就",
+        "desc": {
+          "src": "Progress popups for all achievements. When off — only for tracked ones.",
+          "zh": "为所有成就显示进度弹窗。关闭后只显示已追踪的成就。"
+        }
+      },
+      "2. Progress popups::Skip tracked": {
+        "name": "跳过已追踪",
+        "desc": {
+          "src": "Don't show progress popups for tracked achievements — their progress is already visible in the on-screen panel.",
+          "zh": "不为已追踪的成就显示进度弹窗——它们的进度已经在屏幕面板上可见。"
+        }
+      },
+      "2. Progress popups::Duration (sec)": {
+        "name": "持续时间（秒）",
+        "desc": {
+          "src": "How many seconds a progress popup stays on screen.",
+          "zh": "进度弹窗停留在屏幕上的秒数。"
+        }
+      },
+      "2. Progress popups::Vertical position": {
+        "name": "垂直位置",
+        "desc": {
+          "src": "Offset of progress popups from the top of the screen.",
+          "zh": "进度弹窗距离屏幕顶部的位置偏移。"
+        }
+      },
+      "2. Progress popups::Background opacity (%)": {
+        "name": "背景不透明度（%）",
+        "desc": {
+          "src": "How solid the popup background is: 0 — fully transparent, 100 — solid.",
+          "zh": "弹窗背景的不透明程度：0 为完全透明，100 为完全不透明。"
+        }
+      },
+      "3. On-screen tracker::Show on screen": {
+        "name": "在屏幕上显示",
+        "desc": {
+          "src": "Show tracked achievements and skills on screen. Select skills with the checkbox on the left of the skills window or Alt + left-click a skill row.",
+          "zh": "在屏幕上显示已追踪的成就与技能。技能可用技能窗口左侧的勾选框选择，或按住 Alt 左键点击技能行。"
+        }
+      },
+      "3. On-screen tracker::Horizontal position": {
+        "name": "水平位置",
+        "desc": {
+          "src": "Offset of the tracked list from the right edge of the screen.",
+          "zh": "追踪列表距离屏幕右边缘的偏移。"
+        }
+      },
+      "3. On-screen tracker::Vertical position": {
+        "name": "垂直位置",
+        "desc": {
+          "src": "Offset of the tracked list from the top of the screen.",
+          "zh": "追踪列表距离屏幕顶部的偏移。"
+        }
+      },
+      "3. On-screen tracker::Background opacity (%)": {
+        "name": "背景不透明度（%）",
+        "desc": {
+          "src": "How solid the tracked list background is: 0 — fully transparent, 100 — solid.",
+          "zh": "追踪列表背景的不透明程度：0 为完全透明，100 为完全不透明。"
+        }
+      },
+      "3. On-screen tracker::List length": {
+        "name": "列表长度",
+        "desc": {
+          "src": "How many currently doable requirements to list under each tracked achievement. 0 — don't list.",
+          "zh": "每个已追踪成就下列出多少条当前可完成的条件。0 表示不列出。"
+        }
+      },
+      "3. On-screen tracker::Show all requirements": {
+        "name": "显示全部条件",
+        "desc": {
+          "src": "Off — only requirements you can complete right now are listed under a tracked achievement. On — all unfinished ones, unavailable marked with \"×\".",
+          "zh": "关闭时，已追踪成就下只列出当前能完成的条件。开启后列出全部未完成条件，暂时无法完成的标上「×」。"
+        }
+      },
+      "General::ToggleKey": {
+        "name": "切换按键",
+        "desc": {
+          "src": "Opens and closes the tracker.",
+          "zh": "打开或关闭追踪器。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Ashlands": {
+      "src": "Ashlands",
+      "zh": "灰烬之地",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "native"
+    },
+    "Needed for achievements:": {
+      "src": "Needed for achievements:",
+      "zh": "成就所需：",
+      "homes": [
+        "method:CraftMarks.Tooltip"
+      ],
+      "seg": "hover"
+    },
+    "This skill is tracked. Click the checkbox or Alt + left-click the skill to stop tracking.": {
+      "src": "This skill is tracked. Click the checkbox or Alt + left-click the skill to stop tracking.",
+      "zh": "该技能正在被追踪。点击复选框，或按住 Alt 左键点击该技能即可停止追踪。",
+      "homes": [
+        "api:UITooltip.Set"
+      ],
+      "faces": [
+        "api:UITooltip.Set"
+      ],
+      "seg": "hover"
+    },
+    "Explore": {
+      "src": "Explore",
+      "zh": "探索",
+      "homes": [
+        "method:TrackerHud.IsExplore"
+      ],
+      "seg": "hud"
+    },
+    "Tracked achievements": {
+      "src": "Tracked achievements",
+      "zh": "已追踪的成就",
+      "homes": [
+        "method:TrackerHud.EnsureBuilt"
+      ],
+      "seg": "hud"
+    },
+    "Skills": {
+      "src": "Skills",
+      "zh": "技能",
+      "homes": [
+        "method:TrackerHud.EnsureBuilt"
+      ],
+      "seg": "hud"
+    },
+    "Tracked skills": {
+      "src": "Tracked skills",
+      "zh": "已追踪的技能",
+      "homes": [
+        "method:TrackerHud.EnsureBuilt"
+      ],
+      "seg": "hud"
+    },
+    "nothing doable right now": {
+      "src": "nothing doable right now",
+      "zh": "现在没有可做的",
+      "homes": [
+        "method:TrackerHud.SubLine"
+      ],
+      "seg": "hud"
+    },
+    "</b>    <color=#": {
+      "src": "</b>    <color=#",
+      "zh": "</b>    <color=#",
+      "homes": [
+        "method:TrackerHud.ShowToast"
+      ],
+      "seg": "hints"
+    },
+    "Doable now": {
+      "src": "Doable now",
+      "zh": "现可完成",
+      "homes": [
+        "method:AchievementPanel.get_FilterNames"
+      ],
+      "seg": "dialogs"
+    },
+    "Locked": {
+      "src": "Locked",
+      "zh": "已锁定",
+      "homes": [
+        "method:AchievementPanel.get_FilterNames"
+      ],
+      "seg": "dialogs"
+    },
+    "All": {
+      "src": "All",
+      "zh": "全部",
+      "homes": [
+        "method:AchievementPanel.get_FilterNames"
+      ],
+      "seg": "dialogs"
+    },
+    "Achievements are not loaded yet": {
+      "src": "Achievements are not loaded yet",
+      "zh": "成就尚未载入",
+      "homes": [
+        "method:AchievementPanel.Open"
+      ],
+      "seg": "dialogs"
+    },
+    "List": {
+      "src": "List",
+      "zh": "列表",
+      "homes": [
+        "method:AchievementPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Track": {
+      "src": "Track",
+      "zh": "追踪",
+      "homes": [
+        "method:AchievementPanel.Build",
+        "method:AchievementPanel.UpdateDetails"
+      ],
+      "seg": "dialogs"
+    },
+    "— open/close · click an achievement for details · bottom-right corner — resize": {
+      "src": "— open/close · click an achievement for details · bottom-right corner — resize",
+      "zh": "— 开/关 · 点击成就查看详情 · 右下角 — 调整大小",
+      "homes": [
+        "method:AchievementPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:AchievementPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "of": {
+      "src": "of",
+      "zh": "/",
+      "homes": [
+        "method:AchievementPanel.Refresh"
+      ],
+      "seg": "dialogs"
+    },
+    "Nothing here": {
+      "src": "Nothing here",
+      "zh": "这里什么都没有",
+      "homes": [
+        "method:AchievementPanel.Refresh"
+      ],
+      "seg": "dialogs"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:AchievementPanel.BuildRow"
+      ],
+      "seg": "dialogs"
+    },
+    "done": {
+      "src": "done",
+      "zh": "已完成",
+      "homes": [
+        "method:AchievementPanel.BuildRow",
+        "method:TrackerHud.RefreshPinned"
+      ],
+      "seg": "dialogs"
+    },
+    "Select an achievement on the left.": {
+      "src": "Select an achievement on the left.",
+      "zh": "在左侧选择一个成就。",
+      "homes": [
+        "method:AchievementPanel.UpdateDetails"
+      ],
+      "seg": "dialogs"
+    },
+    "Track (show on screen)": {
+      "src": "Track (show on screen)",
+      "zh": "追踪（显示在屏幕上）",
+      "homes": [
+        "method:AchievementPanel.UpdateDetails"
+      ],
+      "seg": "dialogs"
+    },
+    "Untrack": {
+      "src": "Untrack",
+      "zh": "取消追踪",
+      "homes": [
+        "method:AchievementPanel.UpdateDetails"
+      ],
+      "seg": "dialogs"
+    },
+    "Status:": {
+      "src": "Status:",
+      "zh": "状态：",
+      "homes": [
+        "method:AchievementPanel.BuildDetails"
+      ],
+      "seg": "dialogs"
+    },
+    "Skill tracking": {
+      "src": "Skill tracking",
+      "zh": "技能追踪",
+      "homes": [
+        "method:SkillTrackingPanel.Refresh"
+      ],
+      "seg": "dialogs"
+    },
+    "Click the checkbox or Alt + left-click the skill to track its level and experience on screen.": {
+      "src": "Click the checkbox or Alt + left-click the skill to track its level and experience on screen.",
+      "zh": "勾选复选框，或按住 Alt 左键点击技能，即可在屏幕上追踪它的等级和经验。",
+      "homes": [
+        "method:SkillTrackingPanel.Refresh"
+      ],
+      "seg": "dialogs"
+    },
+    "locked": {
+      "src": "locked",
+      "zh": "未解锁",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Maximum level": {
+      "src": "Maximum level",
+      "zh": "最高等级",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "requires world difficulty \"": {
+      "src": "requires world difficulty \"",
+      "zh": "需要世界难度“",
+      "homes": [
+        "method:AchievementTracker.Analyzer.DifficultyLock"
+      ],
+      "seg": "tips"
+    },
+    "\" (now \"": {
+      "src": "\" (now \"",
+      "zh": "\"（现在是 \"",
+      "homes": [
+        "method:AchievementTracker.Analyzer.DifficultyLock"
+      ],
+      "seg": "tips"
+    },
+    "Mod interface language. Game = same as the game.": {
+      "src": "Mod interface language. Game = same as the game.",
+      "zh": "MOD 界面语言。Game＝与游戏一致。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Achievement names": {
+      "src": "Achievement names",
+      "zh": "成就名称",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Language of achievement names: Game — as in the game, English or Russian — in that language, Both — Russian and English at once.": {
+      "src": "Language of achievement names: Game — as in the game, English or Russian — in that language, Both — Russian and English at once.",
+      "zh": "成就名称的语言：Game——跟游戏一致；English 或 Russian——用该语言；Both——俄语和英语同时显示。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Window key": {
+      "src": "Window key",
+      "zh": "窗口按键",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Key that opens and closes the achievements window.": {
+      "src": "Key that opens and closes the achievements window.",
+      "zh": "打开和关闭成就窗口的按键。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Window font size": {
+      "src": "Window font size",
+      "zh": "窗口字号",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Text size in the achievements window; list rows and icons grow with it.": {
+      "src": "Text size in the achievements window; list rows and icons grow with it.",
+      "zh": "成就窗口中的文字大小；列表行与图标会随之变大。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Window width": {
+      "src": "Window width",
+      "zh": "窗口宽度",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Achievements window width — change it with the bottom-right corner of the window.": {
+      "src": "Achievements window width — change it with the bottom-right corner of the window.",
+      "zh": "成就窗口宽度 — 拖动窗口右下角即可调整。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Window height": {
+      "src": "Window height",
+      "zh": "窗口高度",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Achievements window height — change it with the bottom-right corner of the window.": {
+      "src": "Achievements window height — change it with the bottom-right corner of the window.",
+      "zh": "成就窗口高度 — 拖动窗口右下角即可调整。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Reveal secrets": {
+      "src": "Reveal secrets",
+      "zh": "揭示秘密",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show names and requirements of secret achievements before unlocking them.": {
+      "src": "Show names and requirements of secret achievements before unlocking them.",
+      "zh": "在解锁之前显示秘密成就的名称与要求。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mark unmade items": {
+      "src": "Mark unmade items",
+      "zh": "标记未制作的物品",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "For all achievements": {
+      "src": "For all achievements",
+      "zh": "适用于所有成就",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Progress popups for all achievements. When off — only for tracked ones.": {
+      "src": "Progress popups for all achievements. When off — only for tracked ones.",
+      "zh": "是否弹出所有成就的进度提示。关闭后，只提示正在追踪的成就。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip tracked": {
+      "src": "Skip tracked",
+      "zh": "跳过已追踪",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Don't show progress popups for tracked achievements — their progress is already visible in the on-screen panel.": {
+      "src": "Don't show progress popups for tracked achievements — their progress is already visible in the on-screen panel.",
+      "zh": "不显示已追踪成就的进度弹窗——它们的进度在屏幕面板上已经看得到了。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Duration (sec)": {
+      "src": "Duration (sec)",
+      "zh": "持续时间（秒）",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "How many seconds a progress popup stays on screen.": {
+      "src": "How many seconds a progress popup stays on screen.",
+      "zh": "进度弹窗在屏幕上停留多少秒。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Vertical position": {
+      "src": "Vertical position",
+      "zh": "纵向位置",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Offset of progress popups from the top of the screen.": {
+      "src": "Offset of progress popups from the top of the screen.",
+      "zh": "进度弹窗距离屏幕顶部的距离。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Background opacity (%)": {
+      "src": "Background opacity (%)",
+      "zh": "背景不透明度 (%)",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "How solid the popup background is: 0 — fully transparent, 100 — solid.": {
+      "src": "How solid the popup background is: 0 — fully transparent, 100 — solid.",
+      "zh": "弹窗背景的实心程度：0 — 完全透明，100 — 完全不透明。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor",
+        "method:AchievementTracker.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show on screen": {
+      "src": "Show on screen",
+      "zh": "在屏幕上显示",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show tracked achievements and skills on screen. Select skills with the checkbox on the left of the skills window or Alt + left-click a skill row.": {
+      "src": "Show tracked achievements and skills on screen. Select skills with the checkbox on the left of the skills window or Alt + left-click a skill row.",
+      "zh": "在屏幕上显示追踪中的成就与技能。可在技能窗口左侧勾选，或按住 Alt 左键点击某一行技能来选择。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Horizontal position": {
+      "src": "Horizontal position",
+      "zh": "水平位置",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Offset of the tracked list from the right edge of the screen.": {
+      "src": "Offset of the tracked list from the right edge of the screen.",
+      "zh": "追踪列表距离屏幕右边缘的距离。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Offset of the tracked list from the top of the screen.": {
+      "src": "Offset of the tracked list from the top of the screen.",
+      "zh": "追踪列表距离屏幕顶部的距离。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "List length": {
+      "src": "List length",
+      "zh": "列表长度",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "How many currently doable requirements to list under each tracked achievement. 0 — don't list.": {
+      "src": "How many currently doable requirements to list under each tracked achievement. 0 — don't list.",
+      "zh": "每个已追踪的成就下列出多少条当前可完成的要求。0 — 不列出。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Show all requirements": {
+      "src": "Show all requirements",
+      "zh": "显示全部需求",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Off — only requirements you can complete right now are listed under a tracked achievement. On — all unfinished ones, unavailable marked with \"×\".": {
+      "src": "Off — only requirements you can complete right now are listed under a tracked achievement. On — all unfinished ones, unavailable marked with \"×\".",
+      "zh": "关 — 只列出你现在就能完成的需求。开 — 列出所有未完成的需求，暂时无法完成的标上「×」。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Opacity": {
+      "src": "Opacity",
+      "zh": "不透明度",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor",
+        "method:AchievementTracker.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How solid the tracked list background is: 0 — fully transparent, 100 — solid.": {
+      "src": "How solid the tracked list background is: 0 — fully transparent, 100 — solid.",
+      "zh": "追踪列表背景的实心程度：0 — 完全透明，100 — 完全不透明。",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor",
+        "method:AchievementTracker.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "1. General": {
+      "src": "1. General",
+      "zh": "1. 通用",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "2. Progress popups": {
+      "src": "2. Progress popups",
+      "zh": "2. 进度弹窗",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "3. On-screen tracker": {
+      "src": "3. On-screen tracker",
+      "zh": "3. 屏幕追踪器",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:AchievementTracker.CraftMarks.BuildUiUpdate"
+      ],
+      "seg": "tips"
+    },
+    "take into your inventory": {
+      "src": "take into your inventory",
+      "zh": "收进背包",
+      "homes": [
+        "method:AchievementTracker.CraftMarks.Action"
+      ],
+      "seg": "tips"
+    },
+    "catch or gather yourself": {
+      "src": "catch or gather yourself",
+      "zh": "自己钓上来或采到的",
+      "homes": [
+        "method:AchievementTracker.CraftMarks.Action"
+      ],
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:AchievementTracker.CraftMarks.InventoryGuiUpdate"
+      ],
+      "seg": "tips"
+    },
+    "Unknown exploration stat": {
+      "src": "Unknown exploration stat",
+      "zh": "未知的探索统计",
+      "homes": [
+        "method:AchievementTracker.ExploreNavigation.SignedDistance"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:AchievementTracker.GameText.TargetLanguage",
+        "method:AchievementTracker.Names.Achievement"
+      ],
+      "seg": "tips"
+    },
+    "How the game checks it:": {
+      "src": "How the game checks it:",
+      "zh": "游戏的判定方式：",
+      "homes": [
+        "method:AchievementTracker.Guide.Get"
+      ],
+      "seg": "tips"
+    },
+    "kill the listed creatures": {
+      "src": "kill the listed creatures",
+      "zh": "击杀下列生物",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "craft the listed items": {
+      "src": "craft the listed items",
+      "zh": "制作列出的物品",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "place the listed pieces": {
+      "src": "place the listed pieces",
+      "zh": "放置下列建筑部件",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "pick up the listed items": {
+      "src": "pick up the listed items",
+      "zh": "拾取下列物品",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "eat the listed food": {
+      "src": "eat the listed food",
+      "zh": "吃下列出的食物",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "gather the listed things": {
+      "src": "gather the listed things",
+      "zh": "采集下列物品",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "reach the listed stat values": {
+      "src": "reach the listed stat values",
+      "zh": "达到下列属性数值",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "unlock the listed achievements": {
+      "src": "unlock the listed achievements",
+      "zh": "解锁下列成就",
+      "homes": [
+        "method:AchievementTracker.Guide.Generic"
+      ],
+      "seg": "tips"
+    },
+    "Kill every main boss of the world, on any difficulty. It counts if you took part in the kill. Bosses are summoned at their altars with offerings; {$piece_vegvisir} stones show where the altars are.": {
+      "src": "Kill every main boss of the world, on any difficulty. It counts if you took part in the kill. Bosses are summoned at their altars with offerings; {$piece_vegvisir} stones show where the altars are.",
+      "zh": "在任何难度下击杀世界里的所有主线首领。只要你参与了击杀就算数。首领要在它们的祭坛用祭品召唤；{$piece_vegvisir} 石碑会指出祭坛的位置。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Same as {ach:AllBosses}, but each boss must be killed while the world's combat difficulty is {$menu_modifier_hard} or higher. Kills on easier settings don't count and have to be repeated.": {
+      "src": "Same as {ach:AllBosses}, but each boss must be killed while the world's combat difficulty is {$menu_modifier_hard} or higher. Kills on easier settings don't count and have to be repeated.",
+      "zh": "同 {ach:AllBosses}，但每个首领都必须在本世界战斗难度为 {$menu_modifier_hard} 或更高时击杀。较低难度下的击杀不算数，需要重来。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill every main boss on {$menu_modifier_normal} combat difficulty or higher. Kills on {$menu_modifier_easy}, {$menu_modifier_veryeasy} or {$menu_modifier_casual} don't count.": {
+      "src": "Kill every main boss on {$menu_modifier_normal} combat difficulty or higher. Kills on {$menu_modifier_easy}, {$menu_modifier_veryeasy} or {$menu_modifier_casual} don't count.",
+      "zh": "在 {$menu_modifier_normal} 或更高的战斗难度下击杀所有主线首领。在 {$menu_modifier_easy}、{$menu_modifier_veryeasy} 或 {$menu_modifier_casual} 难度下的击杀不算数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Place every build piece at least once, from all tools: {$item_hammer}, {$item_hoe} and {$item_cultivator} (planting saplings and seeds counts too). Most of them unlock as you find new materials.": {
+      "src": "Place every build piece at least once, from all tools: {$item_hammer}, {$item_hoe} and {$item_cultivator} (planting saplings and seeds counts too). Most of them unlock as you find new materials.",
+      "zh": "用全部工具——{$item_hammer}、{$item_hoe} 和 {$item_cultivator}——把每种建筑部件至少放置一次（种树苗和种子也算）。大多数部件会随着你发现新材料而解锁。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cook every dish at least once: on the fire and at kitchen stations like the {$piece_cauldron} and {$piece_oven}. Intermediate items like dough or uncooked pies are on the list too.": {
+      "src": "Cook every dish at least once: on the fire and at kitchen stations like the {$piece_cauldron} and {$piece_oven}. Intermediate items like dough or uncooked pies are on the list too.",
+      "zh": "每种菜至少做一次：包括用火堆以及{$piece_cauldron}、{$piece_oven}等厨房设施。面团、生馅饼这类中间产物也算在内。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Eat every edible item at least once — both cooked dishes and raw food like berries, mushrooms and {$item_honey}.": {
+      "src": "Eat every edible item at least once — both cooked dishes and raw food like berries, mushrooms and {$item_honey}.",
+      "zh": "每种可食用物品都至少吃一次——既包括烹饪菜肴，也包括浆果、蘑菇和 {$item_honey} 这类生食。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Craft every item that has a station recipe: weapons, armor, tools, ammo, materials and more. Upgrading an item you already made doesn't count as a new craft.": {
+      "src": "Craft every item that has a station recipe: weapons, armor, tools, ammo, materials and more. Upgrading an item you already made doesn't count as a new craft.",
+      "zh": "制作每一件有工作台配方的物品：武器、护甲、工具、弹药、材料等等。升级已做过的物品不算新制作。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Defeat all minibosses: {$enemy_skeletonfire}, {$enemy_fenringcultist_hildir}, {$enemy_goblinbrute_hildircombined} and {$enemy_charred_melee_Dyrnwyn}. The first three guard the chests from {$npc_hildir}'s quests — their lairs appear on the map when you take the quest.": {
+      "src": "Defeat all minibosses: {$enemy_skeletonfire}, {$enemy_fenringcultist_hildir}, {$enemy_goblinbrute_hildircombined} and {$enemy_charred_melee_Dyrnwyn}. The first three guard the chests from {$npc_hildir}'s quests — their lairs appear on the map when you take the quest.",
+      "zh": "击败所有小首领：{$enemy_skeletonfire}、{$enemy_fenringcultist_hildir}、{$enemy_goblinbrute_hildircombined} 和 {$enemy_charred_melee_Dyrnwyn}。前三个守卫着 {$npc_hildir} 任务中的宝箱——接下任务后，它们的巢穴就会出现在地图上。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Craft every weapon, including every variant of the same weapon with different effects (for example atgeirs with different magic). Many variants need late-biome materials.": {
+      "src": "Craft every weapon, including every variant of the same weapon with different effects (for example atgeirs with different magic). Many variants need late-biome materials.",
+      "zh": "制作每一件武器，包括同种武器附有不同效果的全部变体（例如附有不同魔法的长柄斧）。许多变体需要后期群系的材料。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Just spawn into a world — it counts on your first entry.": {
+      "src": "Just spawn into a world — it counts on your first entry.",
+      "zh": "只要进入世界就行——你第一次进去时就会算数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Catch a four-star fish (quality 4) with a {$item_fishingrod}. Fish grabbed by hand don't count.": {
+      "src": "Catch a four-star fish (quality 4) with a {$item_fishingrod}. Fish grabbed by hand don't count.",
+      "zh": "用{$item_fishingrod}钓到一条四星鱼（品质 4）。徒手抓的鱼不算数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_eikthyr}. The altar is in the {$biome_meadows} biome; summon with {$item_trophy_deer} ×2.": {
+      "src": "Kill {$enemy_eikthyr}. The altar is in the {$biome_meadows} biome; summon with {$item_trophy_deer} ×2.",
+      "zh": "击杀 {$enemy_eikthyr}。祭坛在{$biome_meadows}群系里；用 {$item_trophy_deer} ×2 召唤。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_gdking}. The altar is in the {$biome_blackforest} biome; summon with {$item_ancientseed} ×3 — it drops when you destroy a {$enemy_greydwarfspawner}.": {
+      "src": "Kill {$enemy_gdking}. The altar is in the {$biome_blackforest} biome; summon with {$item_ancientseed} ×3 — it drops when you destroy a {$enemy_greydwarfspawner}.",
+      "zh": "击杀 {$enemy_gdking}。祭坛在{$biome_blackforest}群系里；用 {$item_ancientseed} ×3 召唤——摧毁 {$enemy_greydwarfspawner} 时会掉落。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_bonemass}. The altar is in the {$biome_swamp} biome; summon with {$item_witheredbone} ×10 from the {$location_sunkencrypt} (opened with a {$item_cryptkey}). It resists slash and pierce — blunt weapons work best.": {
+      "src": "Kill {$enemy_bonemass}. The altar is in the {$biome_swamp} biome; summon with {$item_witheredbone} ×10 from the {$location_sunkencrypt} (opened with a {$item_cryptkey}). It resists slash and pierce — blunt weapons work best.",
+      "zh": "击杀 {$enemy_bonemass}。祭坛在{$biome_swamp}群系里；用 {$item_witheredbone} ×10 召唤，这些来自{$location_sunkencrypt}（需用 {$item_cryptkey} 打开）。它抗劈砍和戳刺——锤击武器最有效。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_dragon}. The altar is in the {$biome_mountain} biome; summon with {$item_dragonegg} ×3.": {
+      "src": "Kill {$enemy_dragon}. The altar is in the {$biome_mountain} biome; summon with {$item_dragonegg} ×3.",
+      "zh": "击杀 {$enemy_dragon}。祭坛在{$biome_mountain}群系里；用 {$item_dragonegg} ×3 召唤。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_goblinking}. The altar is in the {$biome_plains} biome; summon with {$item_goblintotem} ×5.": {
+      "src": "Kill {$enemy_goblinking}. The altar is in the {$biome_plains} biome; summon with {$item_goblintotem} ×5.",
+      "zh": "击杀 {$enemy_goblinking}。祭坛在{$biome_plains}群系里；用 {$item_goblintotem} ×5 召唤。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_seekerqueen} in the {$location_dvergrboss} ({$biome_mistlands} biome). The entrance opens with a {$item_dvergrkey}, assembled from several {$item_dvergrkeyfragment} items found in {$location_dvergrtown} locations.": {
+      "src": "Kill {$enemy_seekerqueen} in the {$location_dvergrboss} ({$biome_mistlands} biome). The entrance opens with a {$item_dvergrkey}, assembled from several {$item_dvergrkeyfragment} items found in {$location_dvergrtown} locations.",
+      "zh": "在{$location_dvergrboss}（{$biome_mistlands}群系）击杀 {$enemy_seekerqueen}。入口需用 {$item_dvergrkey} 打开，这把钥匙由若干 {$item_dvergrkeyfragment} 拼成，后者可在{$location_dvergrtown}找到。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_fader} in the {$biome_ashlands} biome. Summoning needs several {$item_bellfragment} items.": {
+      "src": "Kill {$enemy_fader} in the {$biome_ashlands} biome. Summoning needs several {$item_bellfragment} items.",
+      "zh": "在{$biome_ashlands}群系击杀 {$enemy_fader}。召唤需要若干 {$item_bellfragment}。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill {$enemy_frozenking} in the {$biome_deepnorth} biome (the final phase of the fight counts).": {
+      "src": "Kill {$enemy_frozenking} in the {$biome_deepnorth} biome (the final phase of the fight counts).",
+      "zh": "在{$biome_deepnorth}群系击杀 {$enemy_frozenking}（战斗的最终阶段也算数）。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Assemble {$item_sword_dyrnwyn} from three parts: {$item_Dyrnwyn_blade}, {$item_Dyrnwyn_hilt} and {$item_Dyrnwyn_tip} ({$biome_ashlands} biome). Crafting the sword is what counts.": {
+      "src": "Assemble {$item_sword_dyrnwyn} from three parts: {$item_Dyrnwyn_blade}, {$item_Dyrnwyn_hilt} and {$item_Dyrnwyn_tip} ({$biome_ashlands} biome). Crafting the sword is what counts.",
+      "zh": "用三个部件拼成 {$item_sword_dyrnwyn}：{$item_Dyrnwyn_blade}、{$item_Dyrnwyn_hilt} 和 {$item_Dyrnwyn_tip}（{$biome_ashlands} 群系）。以真正造出这把剑为准。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Place a piece at least 49 m above the ground directly below it. Only pieces on your own foundation count — build a tall tower from the ground up.": {
+      "src": "Place a piece at least 49 m above the ground directly below it. Only pieces on your own foundation count — build a tall tower from the ground up.",
+      "zh": "在离正下方地面至少 49 米高处放置一个部件。只有立在自己地基上的部件才算——从地面往上盖一座高塔吧。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Place a piece at a world height above 432 m (about 400 m above sea level). A tall mountain peak is easiest. It must stand on your own foundation and not inside a dungeon.": {
+      "src": "Place a piece at a world height above 432 m (about 400 m above sea level). A tall mountain peak is easiest. It must stand on your own foundation and not inside a dungeon.",
+      "zh": "在世界高度 432 米以上（约海拔 400 米）放置一个部件。最高的山峰最容易。它必须立在你自己的地基上，且不能在副本里。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Build a house containing all required piece categories: floors, walls, roof, furniture, lighting and so on. Exact counts per category are listed in the requirements below.": {
+      "src": "Build a house containing all required piece categories: floors, walls, roof, furniture, lighting and so on. Exact counts per category are listed in the requirements below.",
+      "zh": "盖一栋包含所有必需部件类别的房子：地板、墙壁、屋顶、家具、照明等等。每个类别的具体数量见下方的要求列表。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Like {ach:BuildHouse}, but village-sized: many buildings, floors, walls, roofs and architecture pieces. Exact counts are listed in the requirements below.": {
+      "src": "Like {ach:BuildHouse}, but village-sized: many buildings, floors, walls, roofs and architecture pieces. Exact counts are listed in the requirements below.",
+      "zh": "和 {ach:BuildHouse} 相似，但规模是一整个村落：许多房屋、地板、墙壁、屋顶和建筑构件。具体数量见下面的要求。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Meta achievement: unlock {ach:ExploreNSEWNoMap}, {ach:AllBossesHard}, {ach:KillAllCreaturesHard} and {ach:GrindDays}.": {
+      "src": "Meta achievement: unlock {ach:ExploreNSEWNoMap}, {ach:AllBossesHard}, {ach:KillAllCreaturesHard} and {ach:GrindDays}.",
+      "zh": "终极成就：解锁 {ach:ExploreNSEWNoMap}、{ach:AllBossesHard}、{ach:KillAllCreaturesHard} 和 {ach:GrindDays}。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Die from every cause in the list below: enemy, falling, drowning, fire, freezing, poison, smoke, the world's edge and more. Only the damage that actually kills you counts.": {
+      "src": "Die from every cause in the list below: enemy, falling, drowning, fire, freezing, poison, smoke, the world's edge and more. Only the damage that actually kills you counts.",
+      "zh": "把下列每一种死因都死上一遍：被敌人杀死、坠落、溺水、火焰、冻死、中毒、烟雾、世界边缘等等。只有真正把你杀死的那次伤害才算数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Die inside the {$piece_incinerator} when it activates.": {
+      "src": "Die inside the {$piece_incinerator} when it activates.",
+      "zh": "在 {$piece_incinerator} 启动时死在它里面。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Get killed by a falling tree or log.": {
+      "src": "Get killed by a falling tree or log.",
+      "zh": "被倒下的树或木头砸死。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Get killed by every kind of tree in the list below. Easiest with low health, standing where the trunk falls.": {
+      "src": "Get killed by every kind of tree in the list below. Easiest with low health, standing where the trunk falls.",
+      "zh": "被下面列表里每一种树砸死。血少时最容易，站在树干倒下的位置就行。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Travel more than 10,350 m from the world centre to the north, south, east and west. That's right at the world's edge, so you'll need a ship. The distance left in each direction is shown in the requirements below.": {
+      "src": "Travel more than 10,350 m from the world centre to the north, south, east and west. That's right at the world's edge, so you'll need a ship. The distance left in each direction is shown in the requirements below.",
+      "zh": "从世界中心向北、南、东、西任一方向行进超过 10,350 米。那正好在世界边缘，所以你需要一艘船。各方向剩余的距离会显示在下面的要求里。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Same as {ach:ExploreNSEW}, but in a world with the {$menu_nomap} modifier. Travel in a normal world doesn't count.": {
+      "src": "Same as {ach:ExploreNSEW}, but in a world with the {$menu_nomap} modifier. Travel in a normal world doesn't count.",
+      "zh": "同 {ach:ExploreNSEW}，但需在带有 {$menu_nomap} 修饰的世界中完成。普通世界中的旅程不算数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pick up at least one trophy of every kind. Creatures don't always drop them, so you may need several kills. Where to find each creature is shown in the requirements below.": {
+      "src": "Pick up at least one trophy of every kind. Creatures don't always drop them, so you may need several kills. Where to find each creature is shown in the requirements below.",
+      "zh": "每种战利品至少捡到一件。生物不一定每次都掉，所以可能要多杀几只。下方需求里写着每种生物在哪找。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Die for the first time.": {
+      "src": "Die for the first time.",
+      "zh": "第一次死亡。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Place 500 build pieces.": {
+      "src": "Place 500 build pieces.",
+      "zh": "放置 500 个建筑部件。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Reach {$se_rested_comfort} level 20. It comes from shelter, fire, a bed, chairs, rugs, banners and other nearby items; only the best item from each group counts.": {
+      "src": "Reach {$se_rested_comfort} level 20. It comes from shelter, fire, a bed, chairs, rugs, banners and other nearby items; only the best item from each group counts.",
+      "zh": "让 {$se_rested_comfort} 达到 20 级。它来自住所、火、床、椅子、地毯、旗帜以及其他附近的物品；每一类里只计入最好的那一件。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cook 100 dishes in total, any kind.": {
+      "src": "Cook 100 dishes in total, any kind.",
+      "zh": "累计烹饪 100 道菜，种类不限。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Survive 30 in-game days in a row without dying. Death resets the counter; your best streak counts.": {
+      "src": "Survive 30 in-game days in a row without dying. Death resets the counter; your best streak counts.",
+      "zh": "连续存活 30 个游戏日且不死。死亡会重置计数，以你最好的连续纪录为准。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Eat 500 food items in total.": {
+      "src": "Eat 500 food items in total.",
+      "zh": "累计食用 500 份食物。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Catch every kind of fish. Different kinds live in different biomes and bite on different bait.": {
+      "src": "Catch every kind of fish. Different kinds live in different biomes and bite on different bait.",
+      "zh": "钓齐所有种类的鱼。不同鱼生活在不同群系，也吃不同的鱼饵。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pick 250 berries and 250 mushrooms (two separate counters).": {
+      "src": "Pick 250 berries and 250 mushrooms (two separate counters).",
+      "zh": "采摘 250 个浆果和 250 个蘑菇（两个独立计数）。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Harvest 500 crops from your fields.": {
+      "src": "Harvest 500 crops from your fields.",
+      "zh": "从你的田地里收获 500 份作物。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Collect 500 {$item_honey} from a {$piece_beehive}. Building a {$piece_beehive} needs a {$item_queenbee}.": {
+      "src": "Collect 500 {$item_honey} from a {$piece_beehive}. Building a {$piece_beehive} needs a {$item_queenbee}.",
+      "zh": "从{$piece_beehive}收集 500 份{$item_honey}。建造{$piece_beehive}需要{$item_queenbee}。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Disturb the huge sea creature that looks like a barnacle-covered island in the {$biome_ocean}: mine it with a pickaxe until it dives.": {
+      "src": "Disturb the huge sea creature that looks like a barnacle-covered island in the {$biome_ocean}: mine it with a pickaxe until it dives.",
+      "zh": "惊扰{$biome_ocean}中那只像长满藤壶的岛屿的巨大海兽：用镐挖它，直到它潜下水去。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sail about 132 km in total (twice around the world). It counts as a passenger too.": {
+      "src": "Sail about 132 km in total (twice around the world). It counts as a passenger too.",
+      "zh": "累计航行约 132 公里（绕世界两圈）。作为乘客也算数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sail about 66 km while manning the helm.": {
+      "src": "Sail about 66 km while manning the helm.",
+      "zh": "掌舵航行约 66 公里。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Find and dig up 10 buried treasure chests.": {
+      "src": "Find and dig up 10 buried treasure chests.",
+      "zh": "找到并挖出 10 个埋藏的宝箱。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cut down 500 trees. Every tree you cut down counts; chopping the fallen logs into pieces does not.": {
+      "src": "Cut down 500 trees. Every tree you cut down counts; chopping the fallen logs into pieces does not.",
+      "zh": "砍倒 500 棵树。每砍倒一棵都算；把倒下的原木劈成小块不算。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill at least one creature of every kind, on any difficulty. Some only appear in dungeons, during raids or in special places — see the hints in the requirements below.": {
+      "src": "Kill at least one creature of every kind, on any difficulty. Some only appear in dungeons, during raids or in special places — see the hints in the requirements below.",
+      "zh": "在任何难度下，击杀每一种生物至少一只。有些只在副本、袭击或特殊地点出现——看下面要求里的提示。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Same as {ach:KillAllCreatures}, but kills only count on {$menu_modifier_hard} combat difficulty or higher.": {
+      "src": "Same as {ach:KillAllCreatures}, but kills only count on {$menu_modifier_hard} combat difficulty or higher.",
+      "zh": "同 {ach:KillAllCreatures}，但只有在战斗难度为 {$menu_modifier_hard} 或更高时击杀才算数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Meta achievement: unlock {ach:AllBosses}, {ach:KillAllCreatures}, {ach:AllItemCraft}, {ach:AllFoodCooked}, {ach:AllBuildPieces} and {ach:ExploreNSEW}.": {
+      "src": "Meta achievement: unlock {ach:AllBosses}, {ach:KillAllCreatures}, {ach:AllItemCraft}, {ach:AllFoodCooked}, {ach:AllBuildPieces} and {ach:ExploreNSEW}.",
+      "zh": "终极成就：解锁 {ach:AllBosses}、{ach:KillAllCreatures}、{ach:AllItemCraft}、{ach:AllFoodCooked}、{ach:AllBuildPieces} 和 {ach:ExploreNSEW}。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill a boss together with a friend: at least two players must damage the boss.": {
+      "src": "Kill a boss together with a friend: at least two players must damage the boss.",
+      "zh": "和朋友一起击杀一个首领：至少要有两名玩家对首领造成伤害。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Sail past the edge of the world and fall off.": {
+      "src": "Sail past the edge of the world and fall off.",
+      "zh": "航行越过世界边缘并坠落。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kill a boss all by yourself: you must be the only player who damaged it.": {
+      "src": "Kill a boss all by yourself: you must be the only player who damaged it.",
+      "zh": "独自击杀一个首领：必须只有你一个玩家对它造成过伤害。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A kill counts for every player who damaged the creature themselves at least once (weapons, arrows, magic) and was in the game when it died — the last hit isn't required. Damage from tamed or summoned creatures doesn't count.": {
+      "src": "A kill counts for every player who damaged the creature themselves at least once (weapons, arrows, magic) and was in the game when it died — the last hit isn't required. Damage from tamed or summoned creatures doesn't count.",
+      "zh": "只要自己至少对生物造成过一次伤害（武器、箭矢、魔法），并在它死亡时身处游戏中，击杀就算数——不需要补上最后一击。驯养或召唤生物造成的伤害不计入。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "a line straight down from the piece (up to 200 m) has to pass through at least {cfg:foundationPieces} build pieces, and more than {cfg:foundationPercent}% of them have to be placed by you; terrain and rock don't count as pieces": {
+      "src": "a line straight down from the piece (up to 200 m) has to pass through at least {cfg:foundationPieces} build pieces, and more than {cfg:foundationPercent}% of them have to be placed by you; terrain and rock don't count as pieces",
+      "zh": "从这个部件垂直向下的那条线（最多 200 米）至少要穿过 {cfg:foundationPieces} 个建筑部件，且其中超过 {cfg:foundationPercent}% 必须是你自己放下的；地形和岩石不算部件",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A day counts at the moment morning comes and the new-day message appears — if you're in the game and alive at that moment (sleeping through the night works too). Days don't count for you while you're offline. Death resets the counter; your best streak counts.": {
+      "src": "A day counts at the moment morning comes and the new-day message appears — if you're in the game and alive at that moment (sleeping through the night works too). Days don't count for you while you're offline. Death resets the counter; your best streak counts.",
+      "zh": "一天的计数发生在清晨到来、新一天的提示出现的那一刻——前提是你当时在游戏中且活着（睡过整夜也算）。离线期间天数不为你累积。死亡会重置计数；按你最好的连续纪录计算。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comfort is checked every 2 seconds where you stand, and your record is kept. The base is 1, shelter adds 1, and comfort pieces within 10 m only count while you're sheltered. Only the best piece from each group (fire, bed, seating and so on) counts, and identical pieces don't stack.": {
+      "src": "Comfort is checked every 2 seconds where you stand, and your record is kept. The base is 1, shelter adds 1, and comfort pieces within 10 m only count while you're sheltered. Only the best piece from each group (fire, bed, seating and so on) counts, and identical pieces don't stack.",
+      "zh": "每隔 2 秒检测你所在位置的舒适程度并记录。基础为 1，有遮蔽再加 1，10 米内的舒适设施只在你处于遮蔽下才算数。每组（火、床、座椅等）只算最好的那件，相同的设施不叠加。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A tree counts for whoever landed the hit that felled it: if a friend hits last, it goes to them.": {
+      "src": "A tree counts for whoever landed the hit that felled it: if a friend hits last, it goes to them.",
+      "zh": "树木的计数归补上最后一击把它伐倒的人：如果最后一下是朋友打的，就算他头上。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A chest counts the first time you open it yourself — separately for each player.": {
+      "src": "A chest counts the first time you open it yourself — separately for each player.",
+      "zh": "箱子在你亲自打开它的那一刻计入——每名玩家各自计数。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "It counts for every player nearby when the creature dives — not only for the one who mined it.": {
+      "src": "It counts for every player nearby when the creature dives — not only for the one who mined it.",
+      "zh": "生物潜入水中时，附近每个玩家都会计入——不只是挖出它的那个人。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Distance counts while you're aboard a ship, including as a passenger.": {
+      "src": "Distance counts while you're aboard a ship, including as a passenger.",
+      "zh": "在船上时（包括作为乘客）也会累计距离。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Only distance covered while you're steering the ship at the helm counts.": {
+      "src": "Only distance covered while you're steering the ship at the helm counts.",
+      "zh": "只有你在舵位掌舵时航行的距离才计入。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Quality is the number on the caught fish's icon; you need a quality 4 fish. Only fish caught with a rod count.": {
+      "src": "Quality is the number on the caught fish's icon; you need a quality 4 fish. Only fish caught with a rod count.",
+      "zh": "品质就是钓到的鱼图标上的那个数字；你需要一条 4 级品质的鱼。只有用鱼竿钓上来的鱼才算。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Only items whose recipe needs a crafting station (workbench, forge and so on) are on the list; things made without a station aren't. Upgrading an item you already made doesn't count.": {
+      "src": "Only items whose recipe needs a crafting station (workbench, forge and so on) are on the list; things made without a station aren't. Upgrading an item you already made doesn't count.",
+      "zh": "只有配方需要工作台（工作台、熔炉之类）的物品才在列表中；不用工作台就能做出来的不算。给已有的物品升级也不算。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A trophy counts the first time it enters your inventory — even one taken from a chest where someone else put it.": {
+      "src": "A trophy counts the first time it enters your inventory — even one taken from a chest where someone else put it.",
+      "zh": "战利品在你第一次把它收进背包时计入——哪怕是从别人放进去的箱子里拿的。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Move beyond 10,350 m from the centre and keep moving: the game checks every 2.5 seconds after movement of more than a metre. Debug flying does not count.": {
+      "src": "Move beyond 10,350 m from the centre and keep moving: the game checks every 2.5 seconds after movement of more than a metre. Debug flying does not count.",
+      "zh": "移动到距中心 10,350 米之外并继续移动：游戏在位移超过 1 米后每 2.5 秒检测一次。调试飞行不计入。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "In a no-map world, move beyond 10,350 m from the centre and keep moving: checks run every 2.5 seconds after movement of more than a metre. Debug flying does not count.": {
+      "src": "In a no-map world, move beyond 10,350 m from the centre and keep moving: checks run every 2.5 seconds after movement of more than a metre. Debug flying does not count.",
+      "zh": "在无地图的世界中，移动到距中心 10,350 米之外并继续移动：位移超过 1 米后每 2.5 秒检测一次。调试飞行不计入。",
+      "homes": [
+        "method:AchievementTracker.Guide..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Explore the far west": {
+      "src": "Explore the far west",
+      "zh": "探索极西",
+      "homes": [
+        "method:AchievementTracker.Names.Stat"
+      ],
+      "seg": "tips"
+    },
+    "Explore the far east": {
+      "src": "Explore the far east",
+      "zh": "探索极东",
+      "homes": [
+        "method:AchievementTracker.Names.Stat"
+      ],
+      "seg": "tips"
+    },
+    "Death by Ashlands lava": {
+      "src": "Death by Ashlands lava",
+      "zh": "死于灰烬之地岩浆",
+      "homes": [
+        "method:AchievementTracker.Names.Stat"
+      ],
+      "seg": "tips"
+    },
+    "mead": {
+      "src": "mead",
+      "zh": "蜜酒",
+      "homes": [
+        "method:AchievementTracker.Names.Stat"
+      ],
+      "seg": "tips"
+    },
+    "Kill:": {
+      "src": "Kill:",
+      "zh": "击杀：",
+      "homes": [
+        "method:AchievementTracker.Names.Requirement"
+      ],
+      "seg": "tips"
+    },
+    "open the achievements window; 'achtracker dump' — dump all achievements to a file; 'achtracker rescan' — rescan dungeons and locations": {
+      "src": "open the achievements window; 'achtracker dump' — dump all achievements to a file; 'achtracker rescan' — rescan dungeons and locations",
+      "zh": "打开成就窗口；'achtracker dump' —— 把所有成就导出到文件；'achtracker rescan' —— 重新扫描地牢和地点",
+      "homes": [
+        "method:AchievementTracker.AchCommand.get_Help"
+      ],
+      "seg": "tips"
+    },
+    "Achievements are not loaded yet — enter a world": {
+      "src": "Achievements are not loaded yet — enter a world",
+      "zh": "成就尚未载入 — 请先进入一个世界",
+      "homes": [
+        "method:AchievementTracker.AchCommand.Run"
+      ],
+      "seg": "tips"
+    },
+    "Location scan restarted — it takes about a minute": {
+      "src": "Location scan restarted — it takes about a minute",
+      "zh": "地点扫描已重新开始——大约需要一分钟",
+      "homes": [
+        "method:AchievementTracker.AchCommand.Run"
+      ],
+      "seg": "tips"
+    },
+    "event only": {
+      "src": "event only",
+      "zh": "仅限活动",
+      "homes": [
+        "method:AchievementTracker.Progression.HomeBiomes"
+      ],
+      "seg": "tips"
+    },
+    "weather not tied to any biome": {
+      "src": "weather not tied to any biome",
+      "zh": "天气不隶属于任何群系",
+      "homes": [
+        "method:AchievementTracker.Progression.HomeBiomes"
+      ],
+      "seg": "tips"
+    },
+    "narrowed by weather": {
+      "src": "narrowed by weather",
+      "zh": "受天气影响而缩小",
+      "homes": [
+        "method:AchievementTracker.Progression.HomeBiomes"
+      ],
+      "seg": "tips"
+    },
+    "weather never occurs there": {
+      "src": "weather never occurs there",
+      "zh": "那里从不会出现天气",
+      "homes": [
+        "method:AchievementTracker.Progression.HomeBiomes"
+      ],
+      "seg": "tips"
+    },
+    "not found yet — explore new places": {
+      "src": "not found yet — explore new places",
+      "zh": "尚未找到 —— 去探索新地方吧",
+      "homes": [
+        "method:AchievementTracker.Progression.Check"
+      ],
+      "seg": "tips"
+    },
+    "Tree": {
+      "src": "Tree",
+      "zh": "树",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ],
+      "seg": "tips"
+    },
+    "need a pickaxe": {
+      "src": "need a pickaxe",
+      "zh": "需要镐",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ],
+      "seg": "tips"
+    },
+    "need an axe": {
+      "src": "need an axe",
+      "zh": "需要斧头",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ],
+      "seg": "tips"
+    },
+    "requires that boss's power": {
+      "src": "requires that boss's power",
+      "zh": "需要那个首领的力量",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ],
+      "seg": "tips"
+    },
+    "defeat at least one boss": {
+      "src": "defeat at least one boss",
+      "zh": "击败至少一个首领",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ],
+      "seg": "tips"
+    },
+    "summoned at the altar with \"": {
+      "src": "summoned at the altar with \"",
+      "zh": "在祭坛上用“",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckCreature"
+      ],
+      "seg": "tips"
+    },
+    "looking up where it lives (scanning locations)…": {
+      "src": "looking up where it lives (scanning locations)…",
+      "zh": "正在查找它的出没地点（扫描地点）…",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckCreature"
+      ],
+      "seg": "tips"
+    },
+    "doesn't appear in the world on its own: only under special conditions (events)": {
+      "src": "doesn't appear in the world on its own: only under special conditions (events)",
+      "zh": "不会自行出现在世界里：只在特殊条件下（事件）出现",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckCreature"
+      ],
+      "seg": "tips"
+    },
+    "not found yet": {
+      "src": "not found yet",
+      "zh": "尚未找到",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckItemSource"
+      ],
+      "seg": "tips"
+    },
+    "recipe not unlocked yet": {
+      "src": "recipe not unlocked yet",
+      "zh": "配方尚未解锁",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckRecipe"
+      ],
+      "seg": "tips"
+    },
+    "recipe not unlocked": {
+      "src": "recipe not unlocked",
+      "zh": "配方未解锁",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckRecipe"
+      ],
+      "seg": "tips"
+    },
+    "blueprint not unlocked yet": {
+      "src": "blueprint not unlocked yet",
+      "zh": "蓝图还没解锁",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckPiece"
+      ],
+      "seg": "tips"
+    },
+    "blueprint not unlocked": {
+      "src": "blueprint not unlocked",
+      "zh": "蓝图尚未解锁",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckPiece"
+      ],
+      "seg": "tips"
+    },
+    "Eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dragon": {
+      "src": "Dragon",
+      "zh": "龙",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fader": {
+      "src": "Fader",
+      "zh": "青焰龙王",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Elder": {
+      "src": "Elder",
+      "zh": "古树长老",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Moder": {
+      "src": "Moder",
+      "zh": "冰霜龙母",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Yagluth": {
+      "src": "Yagluth",
+      "zh": "亚格鲁斯",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Queen": {
+      "src": "Queen",
+      "zh": "蛊虫之后",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Partly doable": {
+      "src": "Partly doable",
+      "zh": "部分可完成",
+      "homes": [
+        "method:AchievementTracker.UiKit.StatusText"
+      ],
+      "seg": "tips"
+    },
+    "Not yet available": {
+      "src": "Not yet available",
+      "zh": "尚不可用",
+      "homes": [
+        "method:AchievementTracker.UiKit.StatusText"
+      ],
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:AchievementTracker.UiKit.Label"
+      ],
+      "seg": "tips"
+    },
+    "Bar": {
+      "src": "Bar",
+      "zh": "进度条",
+      "homes": [
+        "method:AchievementTracker.UiKit.ProgressBar"
+      ],
+      "seg": "tips"
+    },
+    "doable now": {
+      "src": "doable now",
+      "zh": "现在就能做",
+      "homes": [
+        "method:AchievementTracker.AchievementPanel.Refresh"
+      ]
+    },
+    "cook \"": {
+      "src": "cook \"",
+      "zh": "烹饪 \"",
+      "homes": [
+        "method:AchievementTracker.CraftMarks.EnsurePending"
+      ]
+    },
+    "plant \"": {
+      "src": "plant \"",
+      "zh": "种下“",
+      "homes": [
+        "method:AchievementTracker.CraftMarks.EnsurePending"
+      ]
+    },
+    "Build menu stars disabled until restart:": {
+      "src": "Build menu stars disabled until restart:",
+      "zh": "建造菜单的星级显示已禁用，重启后生效："
+    },
+    "Inventory stars disabled until restart:": {
+      "src": "Inventory stars disabled until restart:",
+      "zh": "背包星级显示已禁用，重启后生效："
+    },
+    "Crafting stars disabled until restart:": {
+      "src": "Crafting stars disabled until restart:",
+      "zh": "制作星级已禁用，重启后生效："
+    },
+    "You need to": {
+      "src": "You need to",
+      "zh": "你需要"
+    },
+    "Height is the distance from the piece down to the terrain directly below it: the game measures it with a line straight down, but no further than 200 m (no terrain within 200 m means no reading). The piece also has to sit on your own foundation:": {
+      "src": "Height is the distance from the piece down to the terrain directly below it: the game measures it with a line straight down, but no further than 200 m (no terrain within 200 m means no reading). The piece also has to sit on your own foundation:",
+      "zh": "高度是指部件到它正下方地形的距离：游戏用一条垂直向下的线来测量，但最多只测到 200 米（200 米内没有地形就测不出数值）。而且这个部件必须建在你自己的地基上："
+    },
+    "The piece's world height is used (sea level is 30) and must be above 432; inside dungeons doesn't count. It also has to sit on your own foundation:": {
+      "src": "The piece's world height is used (sea level is 30) and must be above 432; inside dungeons doesn't count. It also has to sit on your own foundation:",
+      "zh": "使用该建筑的世界高度（海平面为 30），且必须高于 432；位于地牢内不算数。它还必须建在你自己的地基上："
+    },
+    "\"All by yourself\" means exactly one player damaged the boss.": {
+      "src": "\"All by yourself\" means exactly one player damaged the boss.",
+      "zh": "「独自一人」指恰好只有一名玩家对首领造成了伤害。"
+    },
+    "\"Together\" means at least two players damaged the boss.": {
+      "src": "\"Together\" means at least two players damaged the boss.",
+      "zh": "「齐心协力」指至少两名玩家对首领造成了伤害。"
+    },
+    "lives in:": {
+      "src": "lives in:",
+      "zh": "出没于："
+    },
+    "in locations:": {
+      "src": "in locations:",
+      "zh": "在以下地点："
+    },
+    "in locations of these biomes:": {
+      "src": "in locations of these biomes:",
+      "zh": "在以下群系的地点中："
+    },
+    "in locations of the": {
+      "src": "in locations of the",
+      "zh": "在以下地点中："
+    },
+    "— no map": {
+      "src": "— no map",
+      "zh": ""
+    },
+    "Pieces of category \"": {
+      "src": "Pieces of category \"",
+      "zh": "分类为 \"",
+      "homes": [
+        "method:AchievementTracker.Names.Stat"
+      ]
+    },
+    "World event:": {
+      "src": "World event:",
+      "zh": "世界事件："
+    },
+    "Stat popups disabled until restart due to an error:": {
+      "src": "Stat popups disabled until restart due to an error:",
+      "zh": "因出错，属性弹窗已禁用，重启前不会恢复："
+    },
+    "defeat the boss:": {
+      "src": "defeat the boss:",
+      "zh": "击败该首领："
+    },
+    "m to go": {
+      "src": "m to go",
+      "zh": "还剩 m"
+    },
+    "requires a world with the \"": {
+      "src": "requires a world with the \"",
+      "zh": "需要一个世界，且其中带有“",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckExplore"
+      ]
+    },
+    "\" modifier": {
+      "src": "\" modifier",
+      "zh": "\" 修正值",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckExplore"
+      ]
+    },
+    "hatches from \"": {
+      "src": "hatches from \"",
+      "zh": "孵化自“",
+      "homes": [
+        "method:AchievementTracker.Progression.DescribeOrigins"
+      ]
+    },
+    "appears in the fight with \"": {
+      "src": "appears in the fight with \"",
+      "zh": "会随之出现在战斗中：\"",
+      "homes": [
+        "method:AchievementTracker.Progression.DescribeOrigins"
+      ]
+    },
+    "born to tamed \"": {
+      "src": "born to tamed \"",
+      "zh": "出生于已驯服的 \"",
+      "homes": [
+        "method:AchievementTracker.Progression.DescribeOrigins"
+      ]
+    },
+    "grows up from \"": {
+      "src": "grows up from \"",
+      "zh": "从“",
+      "homes": [
+        "method:AchievementTracker.Progression.DescribeOrigins"
+      ]
+    },
+    "Skill tracking controls disabled:": {
+      "src": "Skill tracking controls disabled:",
+      "zh": "技能追踪控件已禁用："
+    },
+    "Time spent past the line counts: staying there for at least a second is enough.": {
+      "src": "Time spent past the line counts: staying there for at least a second is enough.",
+      "zh": "越过界线之后停留的时间也算数：待够至少一秒即可。",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} — open/close · click an achievement for details · bottom-right corner — resize",
+      "replacement": "{0} — 开关 · 点击成就查看详情 · 位于右下角 — 可缩放",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        ""
+      ],
+      "homes": [
+        "method:AchievementTracker.AchievementPanel.Build"
+      ]
+    },
+    {
+      "template": "  (now {0}, need <= {1})",
+      "replacement": "  （当前 {0}，需要 ≤ {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Analyzer::Num",
+        "call:Analyzer::Num"
+      ],
+      "homes": [
+        "method:AchievementTracker.AchievementPanel.ReqLine"
+      ]
+    },
+    {
+      "template": "requires world difficulty \"{0}\" (now \"{1}\")",
+      "replacement": "需要世界难度「{0}」（当前「{1}」）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Names::Difficulty",
+        "call:Names::Difficulty"
+      ],
+      "homes": [
+        "method:AchievementTracker.Analyzer.DifficultyLock"
+      ]
+    },
+    {
+      "template": "{0} of {1} remaining doable now. ",
+      "replacement": "{0}/{1} 现在还能完成。 ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:AchievementTracker.Analyzer.Evaluate"
+      ]
+    },
+    {
+      "template": "{0} ({1}): biome={2} area={3} key='{4}' env=[,{5}] event='{6}' -> {7} ({8})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name",
+        "field:Character.m_name",
+        "op:Box",
+        "op:Box",
+        "field:SpawnData.m_requiredGlobalKey",
+        "field:SpawnData.m_requiredEnvironments",
+        "field:SpawnData.m_requiredPersistentEvent",
+        "op:Box",
+        "local:16"
+      ],
+      "homes": [
+        "method:AchievementTracker.Progression.EnsureBuilt"
+      ]
+    },
+    {
+      "template": "need an axe of tier {0} (now none)",
+      "replacement": "需要一把 {0} 级斧头（当前没有）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ]
+    },
+    {
+      "template": "Progress to level {0}: {1}%",
+      "replacement": "升至 {0} 级的进度：{1}%",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:AchievementTracker.TrackerHud.RefreshSkills"
+      ]
+    },
+    {
+      "template": "…and {0} more",
+      "replacement": "…另有 {0} 项",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:AchievementTracker.TrackerHud.SubLine"
+      ]
+    },
+    {
+      "template": "{0}: biome={1} label='{2}' themes={3} creatures=[{4}]",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AchievementTracker.LocationScanner.ReadLocation"
+      ]
+    },
+    {
+      "template": "- {0} '{1}' mod={2} op={3} target={4} cur={5} met={6} avail={7} | {8} | {9}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AchievementTracker.Plugin.Dump"
+      ]
+    },
+    {
+      "template": "event='{0}' -> {1} ({2})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AchievementTracker.Progression.EnsureBuilt"
+      ]
+    },
+    {
+      "template": "of tier {0} (now {1})",
+      "replacement": "{0} 级（当前 {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AchievementTracker.Progression.CheckStat"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_cai_unlock": {
+      "src": "Locked",
+      "zh": "已锁定",
+      "homes": [
+        "method:AchievementTracker.AchievementPanel.get_FilterNames"
+      ]
+    },
+    "ok_recipe_view_list": {
+      "src": "List",
+      "zh": "列表",
+      "homes": [
+        "method:AchievementTracker.AchievementPanel.Build"
+      ]
+    },
+    "ok_tracker_untrack": {
+      "src": "Untrack",
+      "zh": "取消追踪",
+      "homes": [
+        "method:AchievementTracker.AchievementPanel.UpdateDetails"
+      ]
+    },
+    "mp_goals_secrets_show": {
+      "src": "Reveal secrets",
+      "zh": "揭示秘密",
+      "homes": [
+        "method:AchievementTracker.ConfigText..cctor"
+      ]
+    },
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:AchievementTracker.CraftMarks.InventoryGuiUpdate"
+      ]
+    },
+    "carturpins_yagluth": {
+      "src": "Yagluth",
+      "zh": "亚格鲁斯",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ]
+    },
+    "weather_queen": {
+      "src": "Queen",
+      "zh": "蛊虫之后",
+      "homes": [
+        "method:AchievementTracker.Progression..cctor"
+      ]
+    },
+    "mp_hall_pinned": {
+      "src": "Pinned",
+      "zh": "已固定",
+      "homes": [
+        "method:AchievementTracker.TrackerHud.EnsureBuilt"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:AchievementTracker.UiKit.Label"
+      ]
+    },
+    "mp_house_mood_content": {
+      "src": "Content",
+      "zh": "内容",
+      "homes": [
+        "method:AchievementTracker.UiKit.ScrollList"
+      ]
+    }
+  },
+  "tables": {
+    "AchievementTracker.Progression": {
+      "Eikthyr": "$enemy_eikthyr",
+      "Elder": "$enemy_gdking",
+      "Bonemass": "$enemy_bonemass",
+      "Moder": "$enemy_dragon",
+      "Yagluth": "$enemy_goblinking",
+      "Queen": "$enemy_seekerqueen",
+      "Ashlands": "$enemy_fader"
+    }
+  }
+}

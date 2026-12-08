@@ -1,0 +1,5593 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.dfg.pebble",
+    "targetName": "Pebble",
+    "targetVersion": "1.0.8",
+    "displayName": "Pebble - 工匠商人",
+    "md5": "257753d8a8e96e08e45751fcb4b26b70",
+    "size": 205824
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Workshop Piece": "2 - 工坊建筑",
+      "3 - PackGolem": "3 - 驮运石魔",
+      "4 - Wares": "4 - 货品"
+    },
+    "config": {
+      "1 - General::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "Enable Pebble.",
+          "zh": "启用 Pebble。"
+        }
+      },
+      "1 - General::DebugLogging": {
+        "name": "调试日志",
+        "desc": {
+          "src": "Enable verbose debug logs.",
+          "zh": "启用详细调试日志。"
+        }
+      },
+      "1 - General::EnableWebGui": {
+        "name": "启用网页界面",
+        "desc": {
+          "src": "Enable the localhost web management dashboard for Pebble.",
+          "zh": "启用 Pebble 的本机网页管理面板。"
+        }
+      },
+      "1 - General::WebPort": {
+        "name": "网页端口",
+        "desc": {
+          "src": "Localhost port for the Pebble web GUI (default 8789).",
+          "zh": "Pebble 网页面板使用的本机端口（默认 8789）。"
+        }
+      },
+      "2 - Workshop Piece::PieceName": {
+        "name": "建筑名",
+        "desc": {
+          "src": "Name shown in the Hammer menu. An existing config that still says \"Pebble's Workshop\" is shown as Pebble.",
+          "zh": "锤子菜单里显示的名字。旧配置里写着 Pebble's Workshop 的会显示成 Pebble。"
+        },
+        "value": {
+          "src": "Pebble",
+          "zh": ""
+        }
+      },
+      "2 - Workshop Piece::NpcScale": {
+        "name": "NPC 缩放",
+        "desc": {
+          "src": "Scale of Pebble. 2 is twice the model height.",
+          "zh": "Pebble 的缩放。2 = 模型高度翻倍。"
+        }
+      },
+      "2 - Workshop Piece::WorkshopScale": {
+        "name": "工坊缩放",
+        "desc": {
+          "src": "Unused. The stonecutter and the small golem are no longer shown.",
+          "zh": "已弃用。石切机与小石魔不再显示。"
+        }
+      },
+      "2 - Workshop Piece::GolemScale": {
+        "name": "石魔缩放",
+        "desc": {
+          "src": "Unused. The stonecutter and the small golem are no longer shown.",
+          "zh": "已弃用。石切机与小石魔不再显示。"
+        }
+      },
+      "2 - Workshop Piece::BuildStoneCost": {
+        "name": "石料建造消耗",
+        "desc": {
+          "src": "Stone required to build Pebble's Workshop.",
+          "zh": "建造 Pebble 工坊需要的石料。"
+        }
+      },
+      "2 - Workshop Piece::BuildBronzeNailsCost": {
+        "name": "青铜钉建造消耗",
+        "desc": {
+          "src": "Bronze Nails required to build Pebble's Workshop.",
+          "zh": "建造 Pebble 工坊需要的青铜钉。"
+        }
+      },
+      "2 - Workshop Piece::BuildSurtlingCoreCost": {
+        "name": "焰灵之核建造消耗",
+        "desc": {
+          "src": "Surtling Cores required to build Pebble's Workshop.",
+          "zh": "建造 Pebble 工坊需要的焰灵之核。"
+        }
+      },
+      "2 - Workshop Piece::BuildCopperCost": {
+        "name": "铜建造消耗",
+        "desc": {
+          "src": "Copper required to build Pebble's Workshop.",
+          "zh": "建造 Pebble 工坊需要的铜。"
+        }
+      },
+      "2 - Workshop Piece::CleanupStrayGolems": {
+        "name": "清理游荡的石魔",
+        "desc": {
+          "src": "On load, delete StoneGolem objects within CleanupRadius of a Pebble workshop. These are full sized hostile golems that versions up to 1.0.0 accidentally saved into the world; safe to set false if you want to keep anything StoneGolem-shaped near a workshop.",
+          "zh": "载入时，删除 Pebble 工坊 CleanupRadius 范围内的 StoneGolem 物件。这些是 1.0.0 及更早版本误存进世界的全尺寸敌对石魔；如果你想保留工坊附近的石魔状物件，可以关掉。"
+        }
+      },
+      "2 - Workshop Piece::CleanupRadius": {
+        "name": "清理半径",
+        "desc": {
+          "src": "How close a StoneGolem must be to a loaded workshop to count as one of ours, in metres.",
+          "zh": "石魔离已载入的工坊多近（米）才算「本 MOD 的」。"
+        }
+      },
+      "3 - PackGolem::PackUpgradesEnabled": {
+        "name": "启用驮兽升级",
+        "desc": {
+          "src": "Enable backpack slot expansion upgrades.",
+          "zh": "启用背包格扩展升级。"
+        }
+      },
+      "3 - PackGolem::MaxInventoryRows": {
+        "name": "最大背包行数",
+        "desc": {
+          "src": "Maximum inventory rows supported (4=vanilla, 9=max supported by Valheim engine).",
+          "zh": "支持的最大背包行数（4 = 原版，9 = Valheim 引擎上限）。"
+        }
+      },
+      "3 - PackGolem::LiftBeltEnabled": {
+        "name": "启用起重腰带",
+        "desc": {
+          "src": "Enable Pebble's Lift-Harness utility belt.",
+          "zh": "启用 Pebble 的起重背带。"
+        }
+      },
+      "3 - PackGolem::BeltWeightT1": {
+        "name": "腰带负重·1 级",
+        "desc": {
+          "src": "Carry weight bonus for Quality 1 Lift-Harness.",
+          "zh": "1 品起重背带的负重加成。"
+        }
+      },
+      "3 - PackGolem::BeltWeightT2": {
+        "name": "腰带负重·2 级",
+        "desc": {
+          "src": "Carry weight bonus for Quality 2 Lift-Harness.",
+          "zh": "2 品起重背带的负重加成。"
+        }
+      },
+      "3 - PackGolem::BeltWeightT3": {
+        "name": "腰带负重·3 级",
+        "desc": {
+          "src": "Carry weight bonus for Quality 3 Lift-Harness.",
+          "zh": "3 品起重背带的负重加成。"
+        }
+      },
+      "3 - PackGolem::BeltWeightT4": {
+        "name": "腰带负重·4 级",
+        "desc": {
+          "src": "Carry weight bonus for Quality 4 Lift-Harness.",
+          "zh": "4 品起重背带的负重加成。"
+        }
+      },
+      "3 - PackGolem::BeltWeightT5": {
+        "name": "腰带负重·5 级",
+        "desc": {
+          "src": "Carry weight bonus for Quality 5 Lift-Harness.",
+          "zh": "5 品起重背带的负重加成。"
+        }
+      },
+      "3 - PackGolem::BeltStaminaReduction": {
+        "name": "腰带耐力减免",
+        "desc": {
+          "src": "Sprint/jump stamina reduction fraction while carrying over 300kg.",
+          "zh": "负重超过 300 公斤时，冲刺与跳跃的耐力消耗折扣。"
+        }
+      },
+      "4 - Wares::RareCuriosEnabled": {
+        "name": "启用稀有奇珍",
+        "desc": {
+          "src": "Enable the Rare Curios & Catalysts tab in Pebble's shop (Chains, Boss Catalysts, etc.).",
+          "zh": "启用 Pebble 商店里的「稀有奇珍与触媒」分页（锁链、首领触媒等）。"
+        }
+      },
+      "4 - Wares::SellTabEnabled": {
+        "name": "启用出售分页",
+        "desc": {
+          "src": "Enable the Sell & Barter tab to trade valuables and surplus goods for Gold.",
+          "zh": "启用「出售与以物易物」分页，可把贵重品与余货换成金币。"
+        }
+      },
+      "4 - Wares::PotionsEnabled": {
+        "name": "启用药剂",
+        "desc": {
+          "src": "Enable the Potions & Meads tab in Pebble's shop.",
+          "zh": "启用 Pebble 商店的「药剂与蜜酒」分页。"
+        }
+      },
+      "4 - Wares::ProvisionsEnabled": {
+        "name": "启用口粮",
+        "desc": {
+          "src": "Enable the Provisions & Fishing Tackle tab in Pebble's shop.",
+          "zh": "启用 Pebble 商店的「口粮与钓具」分页。"
+        }
+      },
+      "4 - Wares::BountiesEnabled": {
+        "name": "启用悬赏",
+        "desc": {
+          "src": "Enable the Quarry Bounties tab in Pebble's shop.",
+          "zh": "启用 Pebble 商店的「采石悬赏」分页。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "homes": [
+        "method:Pebble.PebbleBank.DeductFunds",
+        "method:Pebble.PebbleBank.Deposit",
+        "method:Pebble.PebbleBank.GetAvailableFunds",
+        "method:Pebble.PebbleBank.GiveCoins",
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard",
+        "method:Pebble.PebbleGUI.DrawBankTab",
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteBackpackUpgrade",
+        "method:Pebble.PebbleGUI.OnGUI",
+        "method:Pebble.PebbleGUI.SellAllValuables",
+        "method:Pebble.PebbleGUI.SellSurplusItem",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.GetBackpackRequirements",
+        "method:Pebble.PebblePricing.GetBeltCraftRequirements",
+        "method:Pebble.PebblePricing.GetBeltUpgradeRequirements",
+        "method:Pebble.PebbleWebGui.HandleState",
+        "method:Pebble.QuestBoard.Pay",
+        "method:Pebble.QuestBoard.RegisterClone"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.GetTotalValuablesGold",
+        "method:Pebble.PebbleGUI.SellAllValuables",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.RegisterClone"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.GetTotalValuablesGold",
+        "method:Pebble.PebbleGUI.SellAllValuables",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.RegisterClone"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.BuyShopItem",
+        "method:Pebble.PebbleGUI.DrawProvisionsTab",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.BuyShopItem",
+        "method:Pebble.PebbleGUI.DrawProvisionsTab",
+        "method:Pebble.PebblePiece.RegisterPiece",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Torch": {
+      "src": "Torch",
+      "zh": "火把",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.BuyShopItem",
+        "method:Pebble.PebbleGUI.DrawProvisionsTab",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Mountain": {
+      "src": "Mountain",
+      "zh": "凛冽雪山",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Ashlands": {
+      "src": "Ashlands",
+      "zh": "灰烬之地",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebblePiece.RegisterPiece",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Leather Scraps": {
+      "src": "Leather Scraps",
+      "zh": "皮碎片",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "BlackForest": {
+      "src": "BlackForest",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Needle": {
+      "src": "Needle",
+      "zh": "毒针",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达精华",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Flametal": {
+      "src": "Flametal",
+      "zh": "上古金属",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Chitin": {
+      "src": "Chitin",
+      "zh": "甲壳素",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Surtling Core": {
+      "src": "Surtling Core",
+      "zh": "焰灵之核",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Hard Antler": {
+      "src": "Hard Antler",
+      "zh": "硬鹿角",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Withered Bone": {
+      "src": "Withered Bone",
+      "zh": "枯骨",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Wishbone": {
+      "src": "Wishbone",
+      "zh": "愿望骨",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Dragon Egg": {
+      "src": "Dragon Egg",
+      "zh": "龙蛋",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Black Core": {
+      "src": "Black Core",
+      "zh": "黑暗之核",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Amber Pearl": {
+      "src": "Amber Pearl",
+      "zh": "琥珀珍珠",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Silver Necklace": {
+      "src": "Silver Necklace",
+      "zh": "银项链",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Black Marble": {
+      "src": "Black Marble",
+      "zh": "黑大理石",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.GetBeltCraftRequirements",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Fine Wood": {
+      "src": "Fine Wood",
+      "zh": "细木",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Yggdrasil Wood": {
+      "src": "Yggdrasil Wood",
+      "zh": "世界之树木",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Deer Hide": {
+      "src": "Deer Hide",
+      "zh": "鹿皮",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.GetBeltCraftRequirements",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Troll Hide": {
+      "src": "Troll Hide",
+      "zh": "巨魔皮",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Wolf Pelt": {
+      "src": "Wolf Pelt",
+      "zh": "狼皮",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Lox Pelt": {
+      "src": "Lox Pelt",
+      "zh": "平原牦牛皮",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Carapace": {
+      "src": "Carapace",
+      "zh": "甲壳",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Bone Fragments": {
+      "src": "Bone Fragments",
+      "zh": "白骨碎片",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Freeze Gland": {
+      "src": "Freeze Gland",
+      "zh": "霜龙淋巴",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Softtissue": {
+      "src": "Softtissue",
+      "zh": "软组织",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Soft Tissue": {
+      "src": "Soft Tissue",
+      "zh": "软组织",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Fishing Rod": {
+      "src": "Fishing Rod",
+      "zh": "鱼竿",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:Pebble.PebblePiece.EnsureHammerEntry",
+        "method:Pebble.PebblePiece.RegisterPiece"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Bronze Nails": {
+      "src": "Bronze Nails",
+      "zh": "青铜钉",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Iron Nails": {
+      "src": "Iron Nails",
+      "zh": "铁钉",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Linen Thread": {
+      "src": "Linen Thread",
+      "zh": "亚麻线",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Black Metal": {
+      "src": "Black Metal",
+      "zh": "黑金属",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Candle Wick": {
+      "src": "Candle Wick",
+      "zh": "烛芯",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Scythe Handle": {
+      "src": "Scythe Handle",
+      "zh": "镰刀把",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Meadows": {
+      "src": "Meadows",
+      "zh": "青青草原",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Black Forest": {
+      "src": "Black Forest",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Copper Ore": {
+      "src": "Copper Ore",
+      "zh": "铜矿",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Greydwarf Eye": {
+      "src": "Greydwarf Eye",
+      "zh": "灰矮人之眼",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Tin Ore": {
+      "src": "Tin Ore",
+      "zh": "锡矿",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Iron Scrap": {
+      "src": "Iron Scrap",
+      "zh": "铁碎屑",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Silver Ore": {
+      "src": "Silver Ore",
+      "zh": "银矿",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Black Metal Scrap": {
+      "src": "Black Metal Scrap",
+      "zh": "黑金属碎片",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Flametal Ore": {
+      "src": "Flametal Ore",
+      "zh": "发光的金属矿",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "coins": {
+      "src": "coins",
+      "zh": "货币",
+      "homes": [
+        "method:Pebble.QuestBoard.RewardText"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Harpoon Longboat": {
+      "src": "Harpoon Longboat",
+      "zh": "鱼叉长船",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "Safe Harbor": {
+      "src": "Safe Harbor",
+      "zh": "安全港湾",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "DFG Hub": {
+      "src": "DFG Hub",
+      "zh": "DFG 中心",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "Viking Vault": {
+      "src": "Viking Vault",
+      "zh": "维京宝库",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "names"
+    },
+    "💎 Rare Curios": {
+      "src": "💎 Rare Curios",
+      "zh": "💎 珍稀古玩",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "names"
+    },
+    "💰 Sell Goods": {
+      "src": "💰 Sell Goods",
+      "zh": "💰 出售货物",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "names"
+    },
+    "🏦 Pebble Bank": {
+      "src": "🏦 Pebble Bank",
+      "zh": "🏦 鹅卵石银行",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "names"
+    },
+    "Inventory Rows": {
+      "src": "Inventory Rows",
+      "zh": "背包行数",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPackGolemTab"
+      ],
+      "seg": "names"
+    },
+    "Utility Exoskeleton": {
+      "src": "Utility Exoskeleton",
+      "zh": "功能外骨骼",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPackGolemTab"
+      ],
+      "seg": "names"
+    },
+    "Pebble's Lift-Harness": {
+      "src": "Pebble's Lift-Harness",
+      "zh": "鹅卵石的助力背架",
+      "homes": [
+        "method:Pebble.PebbleGUI.FindLiftBelt",
+        "method:Pebble.PebbleLiftBelt.RegisterBeltItem",
+        "method:Pebble.SE_PebbleBelt.GetEquippedBelt"
+      ],
+      "seg": "names"
+    },
+    "Hard-to-Farm Items & Catalysts": {
+      "src": "Hard-to-Farm Items & Catalysts",
+      "zh": "难种的材料与触媒",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawRareCuriosTab"
+      ],
+      "seg": "names"
+    },
+    "Gold & Gems": {
+      "src": "Gold & Gems",
+      "zh": "金币与宝石",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "names"
+    },
+    "Pebble's Trade Exchange": {
+      "src": "Pebble's Trade Exchange",
+      "zh": "鹅卵石交易行",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "names"
+    },
+    "Retrieve Coins": {
+      "src": "Retrieve Coins",
+      "zh": "取回金币",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ],
+      "seg": "names"
+    },
+    "Pebble's Hearth Brews": {
+      "src": "Pebble's Hearth Brews",
+      "zh": "鹅卵石的炉边酿造",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPotionsTab"
+      ],
+      "seg": "names"
+    },
+    "Nautical & Survival Supplies": {
+      "src": "Nautical & Survival Supplies",
+      "zh": "航海与生存补给",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawProvisionsTab"
+      ],
+      "seg": "names"
+    },
+    "Swamp & Ocean": {
+      "src": "Swamp & Ocean",
+      "zh": "沼泽与海洋",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase"
+      ],
+      "seg": "names"
+    },
+    "Ashlands & Deep North": {
+      "src": "Ashlands & Deep North",
+      "zh": "灰烬之地与极北之境",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase"
+      ],
+      "seg": "names"
+    },
+    "Ominous Sounder": {
+      "src": "Ominous Sounder",
+      "zh": "不祥探音器",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.FindOminousSounder",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Predator Radar": {
+      "src": "Predator Radar",
+      "zh": "掠食者雷达",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderTab"
+      ],
+      "seg": "names"
+    },
+    "Harmonic Frequencies": {
+      "src": "Harmonic Frequencies",
+      "zh": "谐律频率",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderTab"
+      ],
+      "seg": "names"
+    },
+    "Copper Bar": {
+      "src": "Copper Bar",
+      "zh": "铜锭",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Meadows & Black Forest": {
+      "src": "Meadows & Black Forest",
+      "zh": "草地与黑暗林山",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "names"
+    },
+    "Freeze Glands": {
+      "src": "Freeze Glands",
+      "zh": "冰冻腺",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "names"
+    },
+    "Refined Eitr": {
+      "src": "Refined Eitr",
+      "zh": "埃达之能",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Tune Sensor": {
+      "src": "Tune Sensor",
+      "zh": "调谐传感器",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "names"
+    },
+    "Ymir Flesh": {
+      "src": "Ymir Flesh",
+      "zh": "尤弥尔之身",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Golem Crystal": {
+      "src": "Golem Crystal",
+      "zh": "石魔水晶",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Deathsquito Needle": {
+      "src": "Deathsquito Needle",
+      "zh": "杀人蜂尾针",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Swamp Crypt Key": {
+      "src": "Swamp Crypt Key",
+      "zh": "沼泽墓窖钥匙",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Fuling Totem": {
+      "src": "Fuling Totem",
+      "zh": "丑地精图腾",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Dvergr Extractor": {
+      "src": "Dvergr Extractor",
+      "zh": "矮人提取器",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Quarry Stone": {
+      "src": "Quarry Stone",
+      "zh": "采石场石料",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Tin Bar": {
+      "src": "Tin Bar",
+      "zh": "锡锭",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Bronze Bar": {
+      "src": "Bronze Bar",
+      "zh": "青铜锭",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Iron Bar": {
+      "src": "Iron Bar",
+      "zh": "铁锭",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Silver Bar": {
+      "src": "Silver Bar",
+      "zh": "银锭",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Black Metal Bar": {
+      "src": "Black Metal Bar",
+      "zh": "黑金属锭",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Core Wood": {
+      "src": "Core Wood",
+      "zh": "芯木",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Ancient Bark": {
+      "src": "Ancient Bark",
+      "zh": "古树皮",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Abyssal Chitin": {
+      "src": "Abyssal Chitin",
+      "zh": "深渊甲壳素",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Greydwarf Eyes": {
+      "src": "Greydwarf Eyes",
+      "zh": "灰矮人眼",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Monster Drops": {
+      "src": "Monster Drops",
+      "zh": "怪物掉落",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Red Mushrooms": {
+      "src": "Red Mushrooms",
+      "zh": "红蘑菇",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Yellow Mushrooms": {
+      "src": "Yellow Mushrooms",
+      "zh": "黄蘑菇",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Minor Healing Mead": {
+      "src": "Minor Healing Mead",
+      "zh": "小份治疗蜜酒",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Medium Healing Mead": {
+      "src": "Medium Healing Mead",
+      "zh": "中份治疗蜜酒",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Minor Stamina Mead": {
+      "src": "Minor Stamina Mead",
+      "zh": "小份耐力蜜酒",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Medium Stamina Mead": {
+      "src": "Medium Stamina Mead",
+      "zh": "中份耐力蜜酒",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Poison Resistance Mead": {
+      "src": "Poison Resistance Mead",
+      "zh": "抗毒蜜酒",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Frost Resistance Mead": {
+      "src": "Frost Resistance Mead",
+      "zh": "抗霜蜜酒",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Tasty Mead": {
+      "src": "Tasty Mead",
+      "zh": "美味蜜酒",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Pebble's Workshop": {
+      "src": "Pebble's Workshop",
+      "zh": "鹅卵石的工坊",
+      "homes": [
+        "method:Pebble.PebblePiece.RegisterPiece"
+      ],
+      "seg": "names"
+    },
+    "Wolf Pelts": {
+      "src": "Wolf Pelts",
+      "zh": "狼皮",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Golem Crystals": {
+      "src": "Golem Crystals",
+      "zh": "石魔水晶",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Lox Pelts": {
+      "src": "Lox Pelts",
+      "zh": "平原牦牛皮",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Major Healing Mead": {
+      "src": "Major Healing Mead",
+      "zh": "大份治疗蜜酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Major Stamina Mead": {
+      "src": "Major Stamina Mead",
+      "zh": "高级耐力蜜酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Lingering Stamina Mead": {
+      "src": "Lingering Stamina Mead",
+      "zh": "长效耐力蜜酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Bog Witch": {
+      "src": "Bog Witch",
+      "zh": "沼泽女巫",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Lightfoot Mead": {
+      "src": "Lightfoot Mead",
+      "zh": "轻盈蜜酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Berserkir Mead": {
+      "src": "Berserkir Mead",
+      "zh": "狂战之酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Anti-Sting Concoction": {
+      "src": "Anti-Sting Concoction",
+      "zh": "防叮特调",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Love Potion": {
+      "src": "Love Potion",
+      "zh": "爱之药",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Boss Offerings": {
+      "src": "Boss Offerings",
+      "zh": "首领祭品",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "names"
+    },
+    "Bog Witch Curios": {
+      "src": "Bog Witch Curios",
+      "zh": "沼泽女巫古玩",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Serving Tray": {
+      "src": "Serving Tray",
+      "zh": "餐盘",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "names"
+    },
+    "Troll Trophy": {
+      "src": "Troll Trophy",
+      "zh": "巨魔战利品",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Greydwarf Brute Trophy": {
+      "src": "Greydwarf Brute Trophy",
+      "zh": "灰矮人暴徒战利品",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Surtling Cores": {
+      "src": "Surtling Cores",
+      "zh": "焰灵之核",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Abomination Trophy": {
+      "src": "Abomination Trophy",
+      "zh": "邪煞之树战利品",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Stone Golem Trophy": {
+      "src": "Stone Golem Trophy",
+      "zh": "石魔哥伦战利品",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Serpent Trophy": {
+      "src": "Serpent Trophy",
+      "zh": "蛟龙战利品",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Not Found": {
+      "src": "Not Found",
+      "zh": "",
+      "homes": [
+        "method:Pebble.PebbleWebGui.Handle"
+      ],
+      "seg": "names"
+    },
+    "Method Not Allowed": {
+      "src": "Method Not Allowed",
+      "zh": "",
+      "homes": [
+        "method:Pebble.PebbleWebGui.HandleApply",
+        "method:Pebble.PebbleWebGui.HandleBank",
+        "method:Pebble.PebbleWebGui.HandleDialogApply",
+        "method:Pebble.PebbleWebGui.HandleReset"
+      ],
+      "seg": "names"
+    },
+    "Invalid Config Payload": {
+      "src": "Invalid Config Payload",
+      "zh": "",
+      "homes": [
+        "method:Pebble.PebbleWebGui.HandleApply"
+      ],
+      "seg": "names"
+    },
+    "Invalid Dialog Payload": {
+      "src": "Invalid Dialog Payload",
+      "zh": "",
+      "homes": [
+        "method:Pebble.PebbleWebGui.HandleDialogApply"
+      ],
+      "seg": "names"
+    },
+    "Invalid Bank Payload": {
+      "src": "Invalid Bank Payload",
+      "zh": "",
+      "homes": [
+        "method:Pebble.PebbleWebGui.HandleBank"
+      ],
+      "seg": "names"
+    },
+    "Smooth Skipping Stone": {
+      "src": "Smooth Skipping Stone",
+      "zh": "光滑水漂石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "The Gizzard Grind": {
+      "src": "The Gizzard Grind",
+      "zh": "嗉囊研磨料",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Fine Grit Sack": {
+      "src": "Fine Grit Sack",
+      "zh": "细砂袋",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Sparky Bits": {
+      "src": "Sparky Bits",
+      "zh": "亮片",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Heavy Striker Flint": {
+      "src": "Heavy Striker Flint",
+      "zh": "重型打火燧石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Slingshot Pellets": {
+      "src": "Slingshot Pellets",
+      "zh": "弹弓弹丸",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Leadstone Pellet Pouch": {
+      "src": "Leadstone Pellet Pouch",
+      "zh": "铅弹石袋",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Copper-Specked Gravel": {
+      "src": "Copper-Specked Gravel",
+      "zh": "带铜斑的砾石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Copper Dust Whetstone": {
+      "src": "Copper Dust Whetstone",
+      "zh": "铜屑磨石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "The Mossy Ballast": {
+      "src": "The Mossy Ballast",
+      "zh": "长苔的压舱石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Keel Ballast Stone": {
+      "src": "Keel Ballast Stone",
+      "zh": "龙骨压舱石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Tin-Wash Shingle": {
+      "src": "Tin-Wash Shingle",
+      "zh": "洗锡卵石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Pebble Sifter's Pan": {
+      "src": "Pebble Sifter's Pan",
+      "zh": "鹅卵石的筛盘",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Crypt Mud Slag": {
+      "src": "Crypt Mud Slag",
+      "zh": "墓窖泥渣",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Leech-Stoned Cobbles": {
+      "src": "Leech-Stoned Cobbles",
+      "zh": "水蛭石圆石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Petrified Root Shards": {
+      "src": "Petrified Root Shards",
+      "zh": "石化根碎片",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Petrified Amulet Pebble": {
+      "src": "Petrified Amulet Pebble",
+      "zh": "石化护符卵石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Volcanic Glass Splinters": {
+      "src": "Volcanic Glass Splinters",
+      "zh": "火山玻璃碎片",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Silver-Flecked Hailstones": {
+      "src": "Silver-Flecked Hailstones",
+      "zh": "带银斑的冰雹石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Frost Pebble Talisman": {
+      "src": "Frost Pebble Talisman",
+      "zh": "霜卵石护符",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Glacial Scree": {
+      "src": "Glacial Scree",
+      "zh": "冰川碎石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Glacial Chalk Powder": {
+      "src": "Glacial Chalk Powder",
+      "zh": "冰川白垩粉",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Tar-Coated Basalt": {
+      "src": "Tar-Coated Basalt",
+      "zh": "涂焦玄武岩",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Pitch Basalt Sealant": {
+      "src": "Pitch Basalt Sealant",
+      "zh": "沥青玄武岩封料",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Sun-Baked Steppe Cobbles": {
+      "src": "Sun-Baked Steppe Cobbles",
+      "zh": "晒热的草原圆石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Radiant Bedstone": {
+      "src": "Radiant Bedstone",
+      "zh": "发亮床石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Black Metal Shrapnel": {
+      "src": "Black Metal Shrapnel",
+      "zh": "黑金属碎屑",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Luminescent Mist Shale": {
+      "src": "Luminescent Mist Shale",
+      "zh": "发光雾页岩",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Bioluminescent Trail Pebbles": {
+      "src": "Bioluminescent Trail Pebbles",
+      "zh": "夜光路石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Jotun Puffs": {
+      "src": "Jotun Puffs",
+      "zh": "巨人泡泡",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Petrified Jotun Marbles": {
+      "src": "Petrified Jotun Marbles",
+      "zh": "石化巨人弹珠",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Ancient Bone Marble": {
+      "src": "Ancient Bone Marble",
+      "zh": "远古骨弹珠",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Molten Cinder Grit": {
+      "src": "Molten Cinder Grit",
+      "zh": "熔渣磨料",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Eternal Hot Stone": {
+      "src": "Eternal Hot Stone",
+      "zh": "永恒热石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Multi-Biome Master": {
+      "src": "Multi-Biome Master",
+      "zh": "多群系宗师",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "names"
+    },
+    "Pebble's Welcome": {
+      "src": "Pebble's Welcome",
+      "zh": "鹅卵石的欢迎",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Boar Trophy": {
+      "src": "Boar Trophy",
+      "zh": "鬓猪战利品",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "The Walking Stump": {
+      "src": "The Walking Stump",
+      "zh": "会走路的树桩",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Stone That Walks": {
+      "src": "Stone That Walks",
+      "zh": "会走路的石头",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pebble": {
+      "src": "Pebble",
+      "zh": "小石子",
+      "homes": [
+        "method:PebbleCompanion.GetHoverName",
+        "method:PebbleDialog.get_PluginDir",
+        "method:PebbleDialog.Speak"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Talk": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Talk",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 交谈",
+      "homes": [
+        "method:PebbleCompanion.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "I trade in gold and blood, wanderer. Not pockets full of resin and wood chips.": {
+      "src": "I trade in gold and blood, wanderer. Not pockets full of resin and wood chips.",
+      "zh": "我做的是金币和血的生意，流浪汉。不是装满树脂和木屑的口袋。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Come back when your purse clinks louder than your knees.": {
+      "src": "Come back when your purse clinks louder than your knees.",
+      "zh": "等你的钱袋响得比你的膝盖还响再来吧。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "By Brokkr's beard, even the greydwarfs carry more coin than you.": {
+      "src": "By Brokkr's beard, even the greydwarfs carry more coin than you.",
+      "zh": "凭布洛克那把胡子，连灰矮人的钱都比你多。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "I sell dwarven steel, not charity. Go punch a beech tree.": {
+      "src": "I sell dwarven steel, not charity. Go punch a beech tree.",
+      "zh": "我卖的是矮人钢，不是施舍。去捶棵山毛榉吧。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "What, did a neck rob you on the way over?": {
+      "src": "What, did a neck rob you on the way over?",
+      "zh": "怎么，来的路上被蜥蜴精抢了？",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "My prices are set in stone. Your budget is clearly made of mud.": {
+      "src": "My prices are set in stone. Your budget is clearly made of mud.",
+      "zh": "我的价钱是刻在石头上的。你的预算显然是泥捏的。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "I've seen greylings with better financial planning.": {
+      "src": "I've seen greylings with better financial planning.",
+      "zh": "我见过财务规划比你还强的灰矮人。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Is that a purse, or just a very sad, empty leather bag?": {
+      "src": "Is that a purse, or just a very sad, empty leather bag?",
+      "zh": "那是个钱袋，还只是个非常可怜的空皮包？",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "I accept gold. I do not accept IOUs written on birch bark.": {
+      "src": "I accept gold. I do not accept IOUs written on birch bark.",
+      "zh": "我收金币。我不收写在桦树皮上的欠条。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Window shopping? In Valheim? Watch out, or a mosquito will give you a free piercing while you browse.": {
+      "src": "Window shopping? In Valheim? Watch out, or a mosquito will give you a free piercing while you browse.",
+      "zh": "光看不下手？在英灵神殿？当心点，你逛着逛着就有蚊子免费给你来一记穿刺。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Look all you want, but staring never forged an axe.": {
+      "src": "Look all you want, but staring never forged an axe.",
+      "zh": "看吧看吧，可盯着看永远不会锻出一把斧头。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Careful leaning on that counter—you don't look like you can afford to replace it.": {
+      "src": "Careful leaning on that counter—you don't look like you can afford to replace it.",
+      "zh": "靠着柜台当心点——你看着可赔不起。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "The runes say patience is a virtue. My ledger says otherwise.": {
+      "src": "The runes say patience is a virtue. My ledger says otherwise.",
+      "zh": "符文说耐心是美德。我的账本不这么说。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "You’re breathing on the merchandise. That’ll be two copper coins.": {
+      "src": "You’re breathing on the merchandise. That’ll be two copper coins.",
+      "zh": "你对着货喷气。这要收两枚铜币。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Are you waiting for the prices to drop, or for Yggdrasil to wither? Both will take an eternity.": {
+      "src": "Are you waiting for the prices to drop, or for Yggdrasil to wither? Both will take an eternity.",
+      "zh": "你是在等价钱掉下来，还是在等世界树枯掉？这两样都得等上一辈子。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Go on, keep looking. I'll just stand here and slowly judge your armor.": {
+      "src": "Go on, keep looking. I'll just stand here and slowly judge your armor.",
+      "zh": "接着看吧。我就站这儿，慢慢给你的护甲打分。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Fascinating, isn't it? Try actually buying it next time.": {
+      "src": "Fascinating, isn't it? Try actually buying it next time.",
+      "zh": "挺好看的吧？下次真买一回试试。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Ah, another dead warrior looking for shiny things to die in.": {
+      "src": "Ah, another dead warrior looking for shiny things to die in.",
+      "zh": "啊，又一个来找闪亮东西好去送命的死战士。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Smells like swamp water and desperation. What do you need?": {
+      "src": "Smells like swamp water and desperation. What do you need?",
+      "zh": "闻着像沼泽水和绝望。你要什么？",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Step into the light. If you're a draugr, at least tell me you brought your own coin.": {
+      "src": "Step into the light. If you're a draugr, at least tell me you brought your own coin.",
+      "zh": "走到亮处来。你要是个尸鬼，至少告诉我你自带钱了。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Make it quick. The forge is hot, and my temper is shorter than my stride.": {
+      "src": "Make it quick. The forge is hot, and my temper is shorter than my stride.",
+      "zh": "快点。炉子正热，我的脾气比我的步子还短。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Welcome. Wipe your boots. No, seriously, they're tracking ash everywhere.": {
+      "src": "Welcome. Wipe your boots. No, seriously, they're tracking ash everywhere.",
+      "zh": "欢迎。把靴子擦干净。不，我是认真的，你把灰带得到处都是。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "You survived the wolves to get here? Good. More coin for me.": {
+      "src": "You survived the wolves to get here? Good. More coin for me.",
+      "zh": "你是穿过狼群活着到这儿的？很好。我的金币又多一笔。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Ah, my favorite walking target practice. Welcome back.": {
+      "src": "Ah, my favorite walking target practice. Welcome back.",
+      "zh": "啊，我最喜欢的会走路的靶子。欢迎回来。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Try not to lose that to a falling log on your way home.": {
+      "src": "Try not to lose that to a falling log on your way home.",
+      "zh": "回家路上别让倒下的原木把它砸没了。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "No refunds when you inevitably feed it to a sea serpent.": {
+      "src": "No refunds when you inevitably feed it to a sea serpent.",
+      "zh": "等你把它喂给海蛇的时候，别来找我退款。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "A pleasure doing business. Tell the Valkyries where you bought your gear when they drag you back.": {
+      "src": "A pleasure doing business. Tell the Valkyries where you bought your gear when they drag you back.",
+      "zh": "交易愉快。等女武神把你拖回去的时候，记得告诉她们你的装备在哪买的。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "May Odin bless your path... because you'll need it wearing that.": {
+      "src": "May Odin bless your path... because you'll need it wearing that.",
+      "zh": "愿奥丁保佑你的路……穿成那样你确实需要。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Take care of that. It's probably worth more than your life.": {
+      "src": "Take care of that. It's probably worth more than your life.",
+      "zh": "好好照看它。它大概比你的命还值钱。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Remember, if you die, I call dibs on the scraps!": {
+      "src": "Remember, if you die, I call dibs on the scraps!",
+      "zh": "记住，你要是死了，那些破烂归我！",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "These wooden longhouses are an insult to proper dwarven stonemasonry.": {
+      "src": "These wooden longhouses are an insult to proper dwarven stonemasonry.",
+      "zh": "这些木造长屋是对正经矮人石工的侮辱。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Do you ever think about how much time you spend chopping wood? It's excessive.": {
+      "src": "Do you ever think about how much time you spend chopping wood? It's excessive.",
+      "zh": "你有没有想过你砍柴花了多少时间？太多了。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "*Grumbles softly in dwarven*": {
+      "src": "*Grumbles softly in dwarven*",
+      "zh": "*用矮人语低声嘀咕*",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "If another neck wanders in here, I'm throwing an anvil at it.": {
+      "src": "If another neck wanders in here, I'm throwing an anvil at it.",
+      "zh": "再有一个蜥蜴精晃进来，我就拿铁砧砸它。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Yes, I see you standing there. No, I'm not going to dance for you.": {
+      "src": "Yes, I see you standing there. No, I'm not going to dance for you.",
+      "zh": "对，我看见你站那儿了。不，我不会给你跳舞。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "I miss the mountains. The air was thinner, and there were fewer Vikings.": {
+      "src": "I miss the mountains. The air was thinner, and there were fewer Vikings.",
+      "zh": "我想念山里。那儿空气薄，维京人也少。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Don't mind me, just polishing my wares while you loiter.": {
+      "src": "Don't mind me, just polishing my wares while you loiter.",
+      "zh": "别管我，你在这儿晃着，我擦我的货。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "A fine choice. I made that one myself.": {
+      "src": "A fine choice. I made that one myself.",
+      "zh": "好眼光。那件是我亲手做的。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Ah, you actually have some coin. Good.": {
+      "src": "Ah, you actually have some coin. Good.",
+      "zh": "啊，你还真有点钱。很好。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Excellent doing business with you.": {
+      "src": "Excellent doing business with you.",
+      "zh": "跟你做买卖很愉快。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Don't break it on the first skeleton you see.": {
+      "src": "Don't break it on the first skeleton you see.",
+      "zh": "别在第一具骷髅身上就把它弄坏。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Gold for iron. A fair trade.": {
+      "src": "Gold for iron. A fair trade.",
+      "zh": "铁换金币。公平交易。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Enjoy it. And no refunds.": {
+      "src": "Enjoy it. And no refunds.",
+      "zh": "好好用。还有，不退款。",
+      "homes": [
+        "method:PebbleDialog.EnsureDefaults"
+      ],
+      "seg": "dialogs"
+    },
+    "Ready": {
+      "src": "Ready",
+      "zh": "就绪",
+      "homes": [
+        "method:MyMods.HallClient.get_Ready"
+      ],
+      "seg": "tips"
+    },
+    "Open": {
+      "src": "Open",
+      "zh": "打开",
+      "homes": [
+        "method:MyMods.HallClient.TryOpen"
+      ],
+      "seg": "tips"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:MyMods.HallClient.Close"
+      ],
+      "seg": "tips"
+    },
+    "QoL Vault Buttons": {
+      "src": "QoL Vault Buttons",
+      "zh": "便利宝库按钮",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "tips"
+    },
+    "QoL Inventory Buttons": {
+      "src": "QoL Inventory Buttons",
+      "zh": "便利背包按钮",
+      "homes": [
+        "method:MyMods.Web.WebNav..cctor"
+      ],
+      "seg": "tips"
+    },
+    "File not found in tracks folder": {
+      "src": "File not found in tracks folder",
+      "zh": "",
+      "homes": [
+        "method:Pebble.ClipLibrary/<LoadAll>d__32.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Unsupported WAV format": {
+      "src": "Unsupported WAV format",
+      "zh": "",
+      "homes": [
+        "method:Pebble.ClipLibrary/<LoadAll>d__32.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "MP3 decode failed": {
+      "src": "MP3 decode failed",
+      "zh": "",
+      "homes": [
+        "method:Pebble.ClipLibrary/<LoadAll>d__32.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "unknown error": {
+      "src": "unknown error",
+      "zh": "",
+      "homes": [
+        "method:Pebble.ClipLibrary/<LoadAll>d__32.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Just because I'm made of stone doesn't mean I can't feel the drafts in here.": {
+      "src": "Just because I'm made of stone doesn't mean I can't feel the drafts in here.",
+      "zh": "我虽是石头做的，不代表我感不到这儿的风。",
+      "homes": [
+        "method:Pebble.PebbleDialog/<>c.<EnsureDefaults>b__14_0"
+      ],
+      "seg": "tips"
+    },
+    "If another neck wanders in here, I'm throwing a rock at it.": {
+      "src": "If another neck wanders in here, I'm throwing a rock at it.",
+      "zh": "再有一个蜥蜴精晃进来，我就拿石头砸它。",
+      "homes": [
+        "method:Pebble.PebbleDialog/<>c.<EnsureDefaults>b__14_1"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:Pebble.PebbleGlb.CreateMaterial"
+      ],
+      "seg": "tips"
+    },
+    "type": {
+      "src": "type",
+      "zh": "类型",
+      "homes": [
+        "method:Pebble.PebbleGlb/Doc.GetAccessor"
+      ],
+      "seg": "tips"
+    },
+    "The dwarf looks up from his ledger. What do you need?": {
+      "src": "The dwarf looks up from his ledger. What do you need?",
+      "zh": "矮人从账本上抬起头。你要什么？",
+      "homes": [
+        "method:Pebble.PebbleGUI.Open"
+      ],
+      "seg": "tips"
+    },
+    "✦ PEBBLE'S WORKSHOP ✦": {
+      "src": "✦ PEBBLE'S WORKSHOP ✦",
+      "zh": "✦ 鹅卵石的工坊 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.OnGUI"
+      ],
+      "seg": "tips"
+    },
+    "Artificer Golem • Packworks, Curios & Bank": {
+      "src": "Artificer Golem • Packworks, Curios & Bank",
+      "zh": "工匠石魔 • 背包工坊、古玩与银行",
+      "homes": [
+        "method:Pebble.PebbleGUI.OnGUI"
+      ],
+      "seg": "tips"
+    },
+    "📦 PackGolem": {
+      "src": "📦 PackGolem",
+      "zh": "📦 背包石魔",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "tips"
+    },
+    "🧪 Potions": {
+      "src": "🧪 Potions",
+      "zh": "🧪 药水",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "tips"
+    },
+    "🎣 Provisions": {
+      "src": "🎣 Provisions",
+      "zh": "🎣 补给",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "tips"
+    },
+    "📜 Bounties": {
+      "src": "📜 Bounties",
+      "zh": "📜 悬赏",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "tips"
+    },
+    "📡 Sounder": {
+      "src": "📡 Sounder",
+      "zh": "📡 探音器",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawTabNav"
+      ],
+      "seg": "tips"
+    },
+    "✦ BACKPACK EXPANSION ✦": {
+      "src": "✦ BACKPACK EXPANSION ✦",
+      "zh": "✦ 背包扩容 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPackGolemTab"
+      ],
+      "seg": "tips"
+    },
+    "✦ PEBBLE'S LIFT-HARNESS ✦": {
+      "src": "✦ PEBBLE'S LIFT-HARNESS ✦",
+      "zh": "✦ 鹅卵石的助力背架 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPackGolemTab"
+      ],
+      "seg": "tips"
+    },
+    "✦ Maximum Backpack Capacity Reached! ✦\nYour pack cannot be expanded any further.": {
+      "src": "✦ Maximum Backpack Capacity Reached! ✦\nYour pack cannot be expanded any further.",
+      "zh": "✦ 背包容量已达上限！✦\n你的背包无法再扩容了。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Required Materials:": {
+      "src": "Required Materials:",
+      "zh": "所需材料：",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard"
+      ],
+      "seg": "tips"
+    },
+    "You do not have the required materials in your inventory or vault.": {
+      "src": "You do not have the required materials in your inventory or vault.",
+      "zh": "你的背包或金库里没有所需材料。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Status: <color=#FF8040>Not Owned</color>": {
+      "src": "Status: <color=#FF8040>Not Owned</color>",
+      "zh": "状态：<color=#FF8040>未拥有</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Craft Pebble's Lift-Harness to expand carry weight and reduce sprinting fatigue when laden.": {
+      "src": "Craft Pebble's Lift-Harness to expand carry weight and reduce sprinting fatigue when laden.",
+      "zh": "打造鹅卵石的助力背架，扩大负重上限，并减轻负重奔跑时的疲劳。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Tier 1 Forging Materials:": {
+      "src": "Tier 1 Forging Materials:",
+      "zh": "1 级锻造材料：",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "FORGE LIFT-HARNESS (TIER 1)": {
+      "src": "FORGE LIFT-HARNESS (TIER 1)",
+      "zh": "锻造助力背架（1 级）",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "<color=orange>✦ Pebble forged your Lift-Harness! ✦</color>": {
+      "src": "<color=orange>✦ Pebble forged your Lift-Harness! ✦</color>",
+      "zh": "<color=orange>✦ 鹅卵石为你锻成了助力背架！✦</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Pebble's Lift-Harness forged!": {
+      "src": "Pebble's Lift-Harness forged!",
+      "zh": "鹅卵石的助力背架已锻成！",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Missing materials or funds to forge harness.": {
+      "src": "Missing materials or funds to forge harness.",
+      "zh": "锻造背架的材料或钱不够。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ Masterwork Lift-Harness (Tier 5) ✦\nYour harness is at its absolute pinnacle.": {
+      "src": "✦ Masterwork Lift-Harness (Tier 5) ✦\nYour harness is at its absolute pinnacle.",
+      "zh": "✦ 大师级助力背架（5 级）✦\n你的背架已经到顶了。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Missing materials or funds to upgrade harness.": {
+      "src": "Missing materials or funds to upgrade harness.",
+      "zh": "升级背架的材料或钱不够。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ RARE CURIOS & BOSS OFFERINGS ✦": {
+      "src": "✦ RARE CURIOS & BOSS OFFERINGS ✦",
+      "zh": "✦ 珍稀古玩与首领祭品 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawRareCuriosTab"
+      ],
+      "seg": "tips"
+    },
+    "Buy x1": {
+      "src": "Buy x1",
+      "zh": "买 1 个",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPotionsTab",
+        "method:Pebble.PebbleGUI.DrawRareCuriosTab"
+      ],
+      "seg": "tips"
+    },
+    "Buy x5": {
+      "src": "Buy x5",
+      "zh": "买 5 个",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPotionsTab",
+        "method:Pebble.PebbleGUI.DrawRareCuriosTab"
+      ],
+      "seg": "tips"
+    },
+    "✦ QUICK TREASURE SALE ✦": {
+      "src": "✦ QUICK TREASURE SALE ✦",
+      "zh": "✦ 快速出售宝物 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "Instantly sell all Rubies, Amber, Amber Pearls, and Silver Necklaces for their full gold value.": {
+      "src": "Instantly sell all Rubies, Amber, Amber Pearls, and Silver Necklaces for their full gold value.",
+      "zh": "一次性卖出所有红宝石、琥珀、琥珀珍珠和银项链，按足额金币价结算。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "✦ SEARCHABLE TRADE CATALOGUE & BARTER ✦": {
+      "src": "✦ SEARCHABLE TRADE CATALOGUE & BARTER ✦",
+      "zh": "✦ 可搜索的交易目录与以物易物 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "🔍 Search:": {
+      "src": "🔍 Search:",
+      "zh": "🔍 搜索：",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "Filter: [All Pebble Buys]": {
+      "src": "Filter: [All Pebble Buys]",
+      "zh": "筛选：[鹅卵石全部收购]",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "Filter: [In Pocket Only]": {
+      "src": "Filter: [In Pocket Only]",
+      "zh": "筛选：[仅背包内]",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "No barter items matched your search filter.": {
+      "src": "No barter items matched your search filter.",
+      "zh": "没有以物易物的物品符合你的筛选。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "You have no tradeable surplus materials in your inventory.": {
+      "src": "You have no tradeable surplus materials in your inventory.",
+      "zh": "你的背包里没有可交易的余料。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ],
+      "seg": "tips"
+    },
+    "No treasures to sell.": {
+      "src": "No treasures to sell.",
+      "zh": "没有可卖的宝物。",
+      "homes": [
+        "method:Pebble.PebbleGUI.SellAllValuables"
+      ],
+      "seg": "tips"
+    },
+    "✦ PEBBLE'S VAULT & TREASURY ✦": {
+      "src": "✦ PEBBLE'S VAULT & TREASURY ✦",
+      "zh": "✦ 鹅卵石的金库与宝库 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "Server-Wide Gold Storage": {
+      "src": "Server-Wide Gold Storage",
+      "zh": "全服金币存储",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "VAULT BALANCE": {
+      "src": "VAULT BALANCE",
+      "zh": "金库余额",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "IN POCKET": {
+      "src": "IN POCKET",
+      "zh": "在背包里",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "PURCHASING POWER": {
+      "src": "PURCHASING POWER",
+      "zh": "购买力",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "WEIGHT SAVED": {
+      "src": "WEIGHT SAVED",
+      "zh": "省下的负重",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "<color=#FF6060>☐ DISABLED</color>": {
+      "src": "<color=#FF6060>☐ DISABLED</color>",
+      "zh": "<color=#FF6060>☐ 已关闭</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "<color=#60E070>☑ ENABLED</color>": {
+      "src": "<color=#60E070>☑ ENABLED</color>",
+      "zh": "<color=#60E070>☑ 已启用</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "<color=#90A0B0>— Upgrades & shop purchases draw seamlessly from vault</color>": {
+      "src": "<color=#90A0B0>— Upgrades & shop purchases draw seamlessly from vault</color>",
+      "zh": "<color=#90A0B0>—— 升级与购物可直接从金库扣款</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "Enable Direct Pay": {
+      "src": "Enable Direct Pay",
+      "zh": "启用直接付款",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "Disable Direct Pay": {
+      "src": "Disable Direct Pay",
+      "zh": "关闭直接付款",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "Direct bank purchasing disabled.": {
+      "src": "Direct bank purchasing disabled.",
+      "zh": "已关闭直接从银行购买。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "Direct bank purchasing enabled.": {
+      "src": "Direct bank purchasing enabled.",
+      "zh": "已启用直接从银行购买。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ],
+      "seg": "tips"
+    },
+    "✦ DEPOSIT INTO VAULT ✦": {
+      "src": "✦ DEPOSIT INTO VAULT ✦",
+      "zh": "✦ 存入金库 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Save Carry Weight": {
+      "src": "Save Carry Weight",
+      "zh": "节省负重",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Custom Amount:": {
+      "src": "Custom Amount:",
+      "zh": "自定义金额：",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard",
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Invalid deposit amount or insufficient coins.": {
+      "src": "Invalid deposit amount or insufficient coins.",
+      "zh": "存款金额无效，或金币不足。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ Coins deposited into Pebble's vault reduce your inventory burden immediately.": {
+      "src": "✦ Coins deposited into Pebble's vault reduce your inventory burden immediately.",
+      "zh": "✦ 金币存入鹅卵石的金库，立刻减轻你的负重。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ WITHDRAW FROM VAULT ✦": {
+      "src": "✦ WITHDRAW FROM VAULT ✦",
+      "zh": "✦ 从金库取出 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ],
+      "seg": "tips"
+    },
+    "WITHDRAW 5,000 COINS (Max Stack)": {
+      "src": "WITHDRAW 5,000 COINS (Max Stack)",
+      "zh": "取出 5,000 金币（满堆）",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Invalid withdrawal amount or insufficient vault funds.": {
+      "src": "Invalid withdrawal amount or insufficient vault funds.",
+      "zh": "取款金额无效，或金库余额不足。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ Coins are withdrawn directly into your inventory (stack limit 999 per slot).": {
+      "src": "✦ Coins are withdrawn directly into your inventory (stack limit 999 per slot).",
+      "zh": "✦ 金币直接取进你的背包（每格上限 999）。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ ALCHEMICAL MEADS & DRAUGHTS ✦": {
+      "src": "✦ ALCHEMICAL MEADS & DRAUGHTS ✦",
+      "zh": "✦ 炼金蜜酒与药剂 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPotionsTab"
+      ],
+      "seg": "tips"
+    },
+    "✦ EXPEDITION PROVISIONS & TACKLE ✦": {
+      "src": "✦ EXPEDITION PROVISIONS & TACKLE ✦",
+      "zh": "✦ 远征补给与钓具 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawProvisionsTab"
+      ],
+      "seg": "tips"
+    },
+    "Purchase": {
+      "src": "Purchase",
+      "zh": "购买",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawProvisionsTab"
+      ],
+      "seg": "tips"
+    },
+    "Transaction failed: could not deduct funds.": {
+      "src": "Transaction failed: could not deduct funds.",
+      "zh": "交易失败：无法扣款。",
+      "homes": [
+        "method:Pebble.PebbleGUI.BuyShopItem",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase"
+      ],
+      "seg": "tips"
+    },
+    "You need an Ominous Sounder in your pack or equipped to install this tuning!": {
+      "src": "You need an Ominous Sounder in your pack or equipped to install this tuning!",
+      "zh": "要装这个调校件，你得在背包里或身上带着一件不祥探音器。",
+      "homes": [
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase"
+      ],
+      "seg": "tips"
+    },
+    "Mountains": {
+      "src": "Mountains",
+      "zh": "山地",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "✦ OMINOUS SOUNDER STATUS ✦": {
+      "src": "✦ OMINOUS SOUNDER STATUS ✦",
+      "zh": "✦ 不祥探音器状态 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderTab"
+      ],
+      "seg": "tips"
+    },
+    "✦ ARTIFICER BIOME ATTUNEMENT ✦": {
+      "src": "✦ ARTIFICER BIOME ATTUNEMENT ✦",
+      "zh": "✦ 工匠生物群系调谐 ✦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderTab"
+      ],
+      "seg": "tips"
+    },
+    "The Ominous Sounder is an ancient runic beacon that floats beside you, projecting personal illumination and sounding musical cues when dangerous predators close in.": {
+      "src": "The Ominous Sounder is an ancient runic beacon that floats beside you, projecting personal illumination and sounding musical cues when dangerous predators close in.",
+      "zh": "不祥探音器是一件古老的符文信标，浮在你身边，投出私人照明，并在危险的掠食者逼近时奏出乐音提示。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Artificer Forging Requirements:": {
+      "src": "Artificer Forging Requirements:",
+      "zh": "工匠锻造所需：",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Artificer Fee (Coins)": {
+      "src": "Artificer Fee (Coins)",
+      "zh": "工匠费（金币）",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "FORGE OMINOUS SOUNDER": {
+      "src": "FORGE OMINOUS SOUNDER",
+      "zh": "锻造不祥探音器",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "<color=orange>✦ Pebble forged your Ominous Sounder! ✦</color>": {
+      "src": "<color=orange>✦ Pebble forged your Ominous Sounder! ✦</color>",
+      "zh": "<color=orange>✦ 鹅卵石为你锻成了不祥探音器！✦</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Ominous Sounder forged!": {
+      "src": "Ominous Sounder forged!",
+      "zh": "不祥探音器已锻成！",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Missing materials or funds to forge sounder.": {
+      "src": "Missing materials or funds to forge sounder.",
+      "zh": "锻造探音器的材料或钱不够。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "<color=#40C8FF>In Backpack</color>": {
+      "src": "<color=#40C8FF>In Backpack</color>",
+      "zh": "<color=#40C8FF>在背包里</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "<color=#60E070>Equipped (Active Beacon)</color>": {
+      "src": "<color=#60E070>Equipped (Active Beacon)</color>",
+      "zh": "<color=#60E070>已装备（激活信标）</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Active Biome Threat Sensors:": {
+      "src": "Active Biome Threat Sensors:",
+      "zh": "当前生效的生物群系威胁探测：",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Trolls, Skeletons, Greydwarf Shamans": {
+      "src": "Trolls, Skeletons, Greydwarf Shamans",
+      "zh": "巨魔、骷髅、灰矮人萨满",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Abominations, Wraiths, Serpents, Draugr": {
+      "src": "Abominations, Wraiths, Serpents, Draugr",
+      "zh": "邪煞之树、鬼魅、蛟龙、尸鬼",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Wolves, Drakes, Fenrings, Stone Golems": {
+      "src": "Wolves, Drakes, Fenrings, Stone Golems",
+      "zh": "狼、霜龙、芬里、石魔哥伦",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Lox, Deathsquitos, Fuling Berserkers": {
+      "src": "Lox, Deathsquitos, Fuling Berserkers",
+      "zh": "平原牦牛、杀人蜂、丑地精狂战士",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Gjall, Seekers, Seeker Soldiers, Ticks": {
+      "src": "Gjall, Seekers, Seeker Soldiers, Ticks",
+      "zh": "壁虱后、追猎者、追猎者士兵、壁虱",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Morgens, Fallen Valkyries, Asksvin, Bonemaws": {
+      "src": "Morgens, Fallen Valkyries, Asksvin, Bonemaws",
+      "zh": "莫根、堕落女武神、灰烬刚鬣、骨颌",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "<color=#808080>✗ LOCKED</color>": {
+      "src": "<color=#808080>✗ LOCKED</color>",
+      "zh": "<color=#808080>✗ 未解锁</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "<color=#60E070>✓ ACTIVE</color>": {
+      "src": "<color=#60E070>✓ ACTIVE</color>",
+      "zh": "<color=#60E070>✓ 已激活</color>",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ Sounder Not Detected ✦\nForge or equip an Ominous Sounder to access Pebble's harmonic tuning workshop.": {
+      "src": "✦ Sounder Not Detected ✦\nForge or equip an Ominous Sounder to access Pebble's harmonic tuning workshop.",
+      "zh": "✦ 未检测到探音器 ✦\n锻造或装备一件不祥探音器，才能使用鹅卵石的谐律调校工坊。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✦ Masterwork Sounder (Tier 6) ✦\nYour Ominous Sounder is fully attuned to all realms of Valheim.\nEvery predator frequency resonates with supreme clarity.": {
+      "src": "✦ Masterwork Sounder (Tier 6) ✦\nYour Ominous Sounder is fully attuned to all realms of Valheim.\nEvery predator frequency resonates with supreme clarity.",
+      "zh": "✦ 大师级探音器（6 级）✦\n你的不祥探音器已与英灵神殿诸界完全共鸣。\n每一种掠食者的频率都以至高的清晰度响起。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Roots": {
+      "src": "Roots",
+      "zh": "根系",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Unlocks Abomination, Wraith, and Serpent radar alerts.": {
+      "src": "Unlocks Abomination, Wraith, and Serpent radar alerts.",
+      "zh": "解锁邪煞之树、鬼魅与蛟龙的雷达预警。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Unlocks Wolf, Drake, Fenring, and Stone Golem alerts.": {
+      "src": "Unlocks Wolf, Drake, Fenring, and Stone Golem alerts.",
+      "zh": "解锁狼、霜龙、芬里与石魔哥伦预警。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Unlocks Lox, Deathsquito, and Fuling Berserker alerts.": {
+      "src": "Unlocks Lox, Deathsquito, and Fuling Berserker alerts.",
+      "zh": "解锁平原牦牛、杀人蜂与丑地精狂战士预警。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Unlocks Gjall, Seeker, and Soldier alerts.": {
+      "src": "Unlocks Gjall, Seeker, and Soldier alerts.",
+      "zh": "解锁壁虱后、追猎者与士兵预警。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Unlocks Morgen, Valkyrie, Asksvin, and Bonemaw alerts.": {
+      "src": "Unlocks Morgen, Valkyrie, Asksvin, and Bonemaw alerts.",
+      "zh": "解锁莫根、女武神、灰烬刚鬣与骨颌预警。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "✓ ATTUNED": {
+      "src": "✓ ATTUNED",
+      "zh": "✓ 已调谐",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ],
+      "seg": "tips"
+    },
+    "Bounties are turned off in the Pebble config.": {
+      "src": "Bounties are turned off in the Pebble config.",
+      "zh": "鹅卵石配置里已关闭悬赏。",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBounties"
+      ],
+      "seg": "tips"
+    },
+    "Inventory full - items dropped at your feet!": {
+      "src": "Inventory full - items dropped at your feet!",
+      "zh": "背包已满——物品掉在你脚边！",
+      "homes": [
+        "method:Pebble.PebbleGUI.AddItemToInventory"
+      ],
+      "seg": "tips"
+    },
+    "Heavy iron link forged in crypts. Essential for armor and forge upgrades.": {
+      "src": "Heavy iron link forged in crypts. Essential for armor and forge upgrades.",
+      "zh": "地下城里锻出来的重铁链环。护甲与熔炉升级少不了。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Viscous black pitch excavated from plains tar pits.": {
+      "src": "Viscous black pitch excavated from plains tar pits.",
+      "zh": "从平原焦油池里挖出的黏稠黑沥青。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Hard abyssal barnacle shell harvested from ocean Leviathans.": {
+      "src": "Hard abyssal barnacle shell harvested from ocean Leviathans.",
+      "zh": "从海兽身上采下的坚硬深渊藤壶壳。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Primordial earth-flesh required for Frostner and Iron Sledge.": {
+      "src": "Primordial earth-flesh required for Frostner and Iron Sledge.",
+      "zh": "用于霜纳与铁制大锤的原初地肉。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Smoldering living flame core for smelters and portals.": {
+      "src": "Smoldering living flame core for smelters and portals.",
+      "zh": "用于冶炼炉与传送门的闷烧活焰核心。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Luminous mountain stone crystal with crystalline resonance.": {
+      "src": "Luminous mountain stone crystal with crystalline resonance.",
+      "zh": "带晶体共鸣的发光山石水晶。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Deadly sharp plains needle for needle arrows and Porcupine.": {
+      "src": "Deadly sharp plains needle for needle arrows and Porcupine.",
+      "zh": "用于针刺箭与豪猪锤的锋利平原针。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Eikthyr's shed boss antler for crafting pickaxes.": {
+      "src": "Eikthyr's shed boss antler for crafting pickaxes.",
+      "zh": "赤血灵鹿蜕下的首领鹿角，用于制作镐。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Ancient boss key dropped by The Elder for Sunken Crypts.": {
+      "src": "Ancient boss key dropped by The Elder for Sunken Crypts.",
+      "zh": "古树长老掉下的远古首领钥匙，用于沉没墓窖。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Ancient swamp offering required for Bonemass's altar.": {
+      "src": "Ancient swamp offering required for Bonemass's altar.",
+      "zh": "邪骨恶灵祭坛所需的远古沼泽祭品。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Runic dowsing relic from Bonemass to locate buried silver.": {
+      "src": "Runic dowsing relic from Bonemass to locate buried silver.",
+      "zh": "邪骨恶灵掉下的符文探矿遗物，用来寻找埋藏的银矿。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Runic predator sonar & warning beacon. Base tier attuned to Meadows & Black Forest.": {
+      "src": "Runic predator sonar & warning beacon. Base tier attuned to Meadows & Black Forest.",
+      "zh": "符文掠食者声呐与预警信标。基础等级对应草地与黑暗林山。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Sounder Tuning: Swamp & Ocean": {
+      "src": "Sounder Tuning: Swamp & Ocean",
+      "zh": "探音器调谐：沼泽与海洋",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Attunes Ominous Sounder to Abominations, Wraiths, and Serpents.": {
+      "src": "Attunes Ominous Sounder to Abominations, Wraiths, and Serpents.",
+      "zh": "把不祥探音器调谐到邪煞之树、鬼魅与蛟龙。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Sounder Tuning: Mountain": {
+      "src": "Sounder Tuning: Mountain",
+      "zh": "探音器调谐：山地",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Attunes Ominous Sounder to Wolves, Drakes, and Stone Golems.": {
+      "src": "Attunes Ominous Sounder to Wolves, Drakes, and Stone Golems.",
+      "zh": "把不祥探音器调谐到狼、霜龙与石魔哥伦。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Sounder Tuning: Plains": {
+      "src": "Sounder Tuning: Plains",
+      "zh": "探音器调谐：平原",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Attunes Ominous Sounder to Lox, Deathsquitos, and Berserkers.": {
+      "src": "Attunes Ominous Sounder to Lox, Deathsquitos, and Berserkers.",
+      "zh": "把不祥探音器调谐到平原牦牛、杀人蜂与狂战士。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Sounder Tuning: Mistlands": {
+      "src": "Sounder Tuning: Mistlands",
+      "zh": "探音器调谐：迷雾之地",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Attunes Ominous Sounder to Gjall, Seekers, and Soldiers.": {
+      "src": "Attunes Ominous Sounder to Gjall, Seekers, and Soldiers.",
+      "zh": "把不祥探音器调谐到壁虱后、追猎者与士兵。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Sounder Tuning: Ashlands": {
+      "src": "Sounder Tuning: Ashlands",
+      "zh": "探音器调谐：灰烬之地",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Attunes Ominous Sounder to Morgens, Valkyries, and Asksvin.": {
+      "src": "Attunes Ominous Sounder to Morgens, Valkyries, and Asksvin.",
+      "zh": "把不祥探音器调谐到莫根、女武神与灰烬刚鬣。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Carved goblin idol required for Yagluth's summoning circle.": {
+      "src": "Carved goblin idol required for Yagluth's summoning circle.",
+      "zh": "亚格鲁斯的召唤法阵需要雕花地精神像。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "200kg frozen drake egg required for Moder's mountain altar.": {
+      "src": "200kg frozen drake egg required for Moder's mountain altar.",
+      "zh": "莫德的山间祭坛需要 200 公斤冰冻霜龙蛋。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Infused dark core required for the Galdr Table and Eitr Refinery.": {
+      "src": "Infused dark core required for the Galdr Table and Eitr Refinery.",
+      "zh": "用于符文法桌与埃达精炼厂的灌注暗核。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Precision dwarven valve required to tap Yggdrasil roots.": {
+      "src": "Precision dwarven valve required to tap Yggdrasil roots.",
+      "zh": "接引世界树根所需的精密矮人阀门。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Forage": {
+      "src": "Forage",
+      "zh": "采集",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Raspberries": {
+      "src": "Raspberries",
+      "zh": "覆盆子",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Restores 50 health over 10 seconds.": {
+      "src": "Restores 50 health over 10 seconds.",
+      "zh": "10 秒内恢复 50 点生命。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Restores 75 health over 10 seconds.": {
+      "src": "Restores 75 health over 10 seconds.",
+      "zh": "10 秒内恢复 75 点生命。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Restores 80 stamina over 2 seconds.": {
+      "src": "Restores 80 stamina over 2 seconds.",
+      "zh": "2 秒内恢复 80 点耐力。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Restores 160 stamina over 2 seconds.": {
+      "src": "Restores 160 stamina over 2 seconds.",
+      "zh": "2 秒内恢复 160 点耐力。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Grants 66% poison damage resistance for 10 min.": {
+      "src": "Grants 66% poison damage resistance for 10 min.",
+      "zh": "获得 66% 蛊毒伤害抗性，持续 10 分钟。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Provides immunity to freezing for 10 min.": {
+      "src": "Provides immunity to freezing for 10 min.",
+      "zh": "获得免疫冰冻，持续 10 分钟。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Accelerates stamina regen by +300% for 10 sec.": {
+      "src": "Accelerates stamina regen by +300% for 10 sec.",
+      "zh": "耐力恢复加快 300%，持续 10 秒。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Essential tool for angling in lakes and seas.": {
+      "src": "Essential tool for angling in lakes and seas.",
+      "zh": "在湖海垂钓必备的工具。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Fishing Bait (Pack of 20)": {
+      "src": "Fishing Bait (Pack of 20)",
+      "zh": "鱼饵（20 个一包）",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Standard bait for catching fish along coastlines.": {
+      "src": "Standard bait for catching fish along coastlines.",
+      "zh": "沿海岸钓鱼用的普通鱼饵。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Core Wood (Bundle of 10)": {
+      "src": "Core Wood (Bundle of 10)",
+      "zh": "芯木（10 根一捆）",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Hardy pine timber for sturdy shelter poles.": {
+      "src": "Hardy pine timber for sturdy shelter poles.",
+      "zh": "结实的松木料，可做牢固的棚柱。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Flint (Bundle of 10)": {
+      "src": "Flint (Bundle of 10)",
+      "zh": "燧石（10 块一捆）",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Sharp stone for early arrows, axes and knives.": {
+      "src": "Sharp stone for early arrows, axes and knives.",
+      "zh": "用于早期箭矢、斧与刀的尖锐石头。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Torch (Set of 2)": {
+      "src": "Torch (Set of 2)",
+      "zh": "火把（2 支装）",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Provides light and warm comfort in the dark.": {
+      "src": "Provides light and warm comfort in the dark.",
+      "zh": "在黑暗中提供光亮与温暖舒适。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Quarry Stone (Bundle of 25)": {
+      "src": "Quarry Stone (Bundle of 25)",
+      "zh": "采石场石料（25 块一捆）",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Surplus stone excavated from Pebble's quarry.": {
+      "src": "Surplus stone excavated from Pebble's quarry.",
+      "zh": "从鹅卵石采石场挖出的余石。",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "An articulated load-bearing exoskeleton harness forged by Pebble. Greatly expands carrying capacity and reduces sprinting fatigue under heavy load.": {
+      "src": "An articulated load-bearing exoskeleton harness forged by Pebble. Greatly expands carrying capacity and reduces sprinting fatigue under heavy load.",
+      "zh": "由鹅卵石锻造的关节式承重外骨骼背架。大幅提升负重能力，并减轻重载奔跑时的疲劳。",
+      "homes": [
+        "method:Pebble.PebbleLiftBelt.RegisterBeltItem"
+      ],
+      "seg": "tips"
+    },
+    "Pebble. Talk to upgrade your pack, craft lift-assist harnesses, and buy provisions and draughts.": {
+      "src": "Pebble. Talk to upgrade your pack, craft lift-assist harnesses, and buy provisions and draughts.",
+      "zh": "鹅卵石。跟我说话可以升级背包、打造助力背架，还能买补给和药酒。",
+      "homes": [
+        "method:Pebble.PebblePiece.RegisterPiece"
+      ],
+      "seg": "tips"
+    },
+    "Talk to Pebble.": {
+      "src": "Talk to Pebble.",
+      "zh": "跟鹅卵石说话。",
+      "homes": [
+        "method:Pebble.PebblePiece.RegisterPiece"
+      ],
+      "seg": "tips"
+    },
+    "Bounties": {
+      "src": "Bounties",
+      "zh": "悬赏",
+      "homes": [
+        "method:Pebble.PebblePlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Healing": {
+      "src": "Healing",
+      "zh": "治疗",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Restores 100 health over 10 seconds.": {
+      "src": "Restores 100 health over 10 seconds.",
+      "zh": "10 秒内恢复 100 点生命。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Stamina": {
+      "src": "Stamina",
+      "zh": "耐力",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Restores 240 stamina over 2 seconds.": {
+      "src": "Restores 240 stamina over 2 seconds.",
+      "zh": "2 秒内恢复 240 点耐力。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Accelerates stamina recovery by +25% for 5 min.": {
+      "src": "Accelerates stamina recovery by +25% for 5 min.",
+      "zh": "耐力恢复加快 25%，持续 5 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Barley Wine: Fire Resistance": {
+      "src": "Barley Wine: Fire Resistance",
+      "zh": "大麦酒：抗火",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Grants 50% fire damage resistance for 10 min.": {
+      "src": "Grants 50% fire damage resistance for 10 min.",
+      "zh": "获得 50% 火焰伤害抗性，持续 10 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Tonic of Ratatosk": {
+      "src": "Tonic of Ratatosk",
+      "zh": "拉塔托斯克药剂",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Elixir: Increases movement speed by +15% and Run skill by +10 for 5 min.": {
+      "src": "Bog Witch Elixir: Increases movement speed by +15% and Run skill by +10 for 5 min.",
+      "zh": "沼泽女巫灵药：移动速度提升 15%，奔跑技能 +10，持续 5 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Elixir: Increases jump height by +20% and reduces jump stamina cost by -30% for 5 min.": {
+      "src": "Bog Witch Elixir: Increases jump height by +20% and reduces jump stamina cost by -30% for 5 min.",
+      "zh": "沼泽女巫灵药：跳跃高度提升 20%，跳跃耐力消耗降低 30%，持续 5 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Mead of Troll Endurance": {
+      "src": "Mead of Troll Endurance",
+      "zh": "巨魔之忍蜜酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Elixir: Increases carry weight capacity by +250 kg for 5 min.": {
+      "src": "Bog Witch Elixir: Increases carry weight capacity by +250 kg for 5 min.",
+      "zh": "沼泽女巫灵药：负重上限 +250 公斤，持续 5 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Draught of Vananidir": {
+      "src": "Draught of Vananidir",
+      "zh": "瓦纳蜜酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Elixir: Reduces swimming stamina drain by -50% and increases swim speed by +20% for 5 min.": {
+      "src": "Bog Witch Elixir: Reduces swimming stamina drain by -50% and increases swim speed by +20% for 5 min.",
+      "zh": "沼泽女巫灵药：游泳耐力消耗降低 50%，游泳速度提升 20%，持续 5 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Draught: Reduces attack, block, and dodge stamina costs by -80% but halves max HP for 3 min.": {
+      "src": "Bog Witch Draught: Reduces attack, block, and dodge stamina costs by -80% but halves max HP for 3 min.",
+      "zh": "沼泽女巫药酒：攻击、格挡与闪避的耐力消耗降低 80%，但生命上限减半，持续 3 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Draught: Emits an acrid scent that deters Deathsquitos within 20m for 10 min.": {
+      "src": "Bog Witch Draught: Emits an acrid scent that deters Deathsquitos within 20m for 10 min.",
+      "zh": "沼泽女巫药酒：散发刺鼻气味，驱退 20 米内的杀人蜂，持续 10 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Brew of Animal Whispers": {
+      "src": "Brew of Animal Whispers",
+      "zh": "动物低语酒",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Draught: Halves taming duration for nearby creatures within 60m for 10 min.": {
+      "src": "Bog Witch Draught: Halves taming duration for nearby creatures within 60m for 10 min.",
+      "zh": "沼泽女巫药酒：60 米内的生物驯服时间减半，持续 10 分钟。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Bog Witch Pheromone: Increases starred monster spawn frequency in the area for 10 min.": {
+      "src": "Bog Witch Pheromone: Increases starred monster spawn frequency in the area for 10 min.",
+      "zh": "沼泽女巫费洛蒙：10 分钟内提升该区域带星怪物的刷新频率。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Flame": {
+      "src": "Flame",
+      "zh": "火焰",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ],
+      "seg": "tips"
+    },
+    "Specialized braided wick sold by the Bog Witch for candle illumination.": {
+      "src": "Specialized braided wick sold by the Bog Witch for candle illumination.",
+      "zh": "沼泽女巫贩卖的特制编织烛芯，用于蜡烛照明。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Smooth ash handle sold by the Bog Witch for scythe farming tools.": {
+      "src": "Smooth ash handle sold by the Bog Witch for scythe farming tools.",
+      "zh": "沼泽女巫贩卖的光滑白蜡木柄，用于镰刀类农具。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "Carved oak tray sold by the Bog Witch for feast preparation tables.": {
+      "src": "Carved oak tray sold by the Bog Witch for feast preparation tables.",
+      "zh": "沼泽女巫贩卖的雕花橡木托盘，用于宴席备餐台。",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ],
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable Pebble.": {
+      "src": "Enable Pebble.",
+      "zh": "启用 Pebble。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable verbose debug logs.": {
+      "src": "Enable verbose debug logs.",
+      "zh": "启用详细调试日志。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable the localhost web management dashboard for Pebble.": {
+      "src": "Enable the localhost web management dashboard for Pebble.",
+      "zh": "启用 Pebble 的本机网页管理面板。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Localhost port for the Pebble web GUI (default 8789).": {
+      "src": "Localhost port for the Pebble web GUI (default 8789).",
+      "zh": "Pebble 网页面板使用的本机端口（默认 8789）。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "2 - Workshop Piece": {
+      "src": "2 - Workshop Piece",
+      "zh": "2 - 工坊部件",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Name shown in the Hammer menu. An existing config that still says \"Pebble's Workshop\" is shown as Pebble.": {
+      "src": "Name shown in the Hammer menu. An existing config that still says \"Pebble's Workshop\" is shown as Pebble.",
+      "zh": "锤子菜单里显示的名字。旧配置里写着 Pebble's Workshop 的会显示成 Pebble。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Scale of Pebble. 2 is twice the model height.": {
+      "src": "Scale of Pebble. 2 is twice the model height.",
+      "zh": "Pebble 的缩放。2 = 模型高度翻倍。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Unused. The stonecutter and the small golem are no longer shown.": {
+      "src": "Unused. The stonecutter and the small golem are no longer shown.",
+      "zh": "已弃用。石切机与小石魔不再显示。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Stone required to build Pebble's Workshop.": {
+      "src": "Stone required to build Pebble's Workshop.",
+      "zh": "建造 Pebble 工坊需要的石料。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Bronze Nails required to build Pebble's Workshop.": {
+      "src": "Bronze Nails required to build Pebble's Workshop.",
+      "zh": "建造 Pebble 工坊需要的青铜钉。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Surtling Cores required to build Pebble's Workshop.": {
+      "src": "Surtling Cores required to build Pebble's Workshop.",
+      "zh": "建造 Pebble 工坊需要的焰灵之核。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Copper required to build Pebble's Workshop.": {
+      "src": "Copper required to build Pebble's Workshop.",
+      "zh": "建造 Pebble 工坊需要的铜。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "On load, delete StoneGolem objects within CleanupRadius of a Pebble workshop. These are full sized hostile golems that versions up to 1.0.0 accidentally saved into the world; safe to set false if you want to keep anything StoneGolem-shaped near a workshop.": {
+      "src": "On load, delete StoneGolem objects within CleanupRadius of a Pebble workshop. These are full sized hostile golems that versions up to 1.0.0 accidentally saved into the world; safe to set false if you want to keep anything StoneGolem-shaped near a workshop.",
+      "zh": "载入时，删除 Pebble 工坊 CleanupRadius 范围内的 StoneGolem 物件。这些是 1.0.0 及更早版本误存进世界的全尺寸敌对石魔；如果你想保留工坊附近的石魔状物件，可以关掉。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "How close a StoneGolem must be to a loaded workshop to count as one of ours, in metres.": {
+      "src": "How close a StoneGolem must be to a loaded workshop to count as one of ours, in metres.",
+      "zh": "石魔离已载入的工坊多近（米）才算「本 MOD 的」。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "3 - PackGolem": {
+      "src": "3 - PackGolem",
+      "zh": "3 - 背包石魔",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable backpack slot expansion upgrades.": {
+      "src": "Enable backpack slot expansion upgrades.",
+      "zh": "启用背包格扩展升级。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable Pebble's Lift-Harness utility belt.": {
+      "src": "Enable Pebble's Lift-Harness utility belt.",
+      "zh": "启用 Pebble 的起重背带。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Carry weight bonus for Quality 1 Lift-Harness.": {
+      "src": "Carry weight bonus for Quality 1 Lift-Harness.",
+      "zh": "1 品起重背带的负重加成。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Carry weight bonus for Quality 2 Lift-Harness.": {
+      "src": "Carry weight bonus for Quality 2 Lift-Harness.",
+      "zh": "2 品起重背带的负重加成。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Carry weight bonus for Quality 3 Lift-Harness.": {
+      "src": "Carry weight bonus for Quality 3 Lift-Harness.",
+      "zh": "3 品起重背带的负重加成。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Carry weight bonus for Quality 4 Lift-Harness.": {
+      "src": "Carry weight bonus for Quality 4 Lift-Harness.",
+      "zh": "4 品起重背带的负重加成。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Carry weight bonus for Quality 5 Lift-Harness.": {
+      "src": "Carry weight bonus for Quality 5 Lift-Harness.",
+      "zh": "5 品起重背带的负重加成。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Sprint/jump stamina reduction fraction while carrying over 300kg.": {
+      "src": "Sprint/jump stamina reduction fraction while carrying over 300kg.",
+      "zh": "负重超过 300 公斤时，冲刺与跳跃的耐力消耗折扣。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "4 - Wares": {
+      "src": "4 - Wares",
+      "zh": "4 - 货品",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Rare Curios & Catalysts tab in Pebble's shop (Chains, Boss Catalysts, etc.).": {
+      "src": "Enable the Rare Curios & Catalysts tab in Pebble's shop (Chains, Boss Catalysts, etc.).",
+      "zh": "启用 Pebble 商店里的「稀有奇珍与触媒」分页（锁链、首领触媒等）。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Sell & Barter tab to trade valuables and surplus goods for Gold.": {
+      "src": "Enable the Sell & Barter tab to trade valuables and surplus goods for Gold.",
+      "zh": "启用「出售与以物易物」分页，可把贵重品与余货换成金币。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Potions & Meads tab in Pebble's shop.": {
+      "src": "Enable the Potions & Meads tab in Pebble's shop.",
+      "zh": "启用 Pebble 商店的「药剂与蜜酒」分页。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Provisions & Fishing Tackle tab in Pebble's shop.": {
+      "src": "Enable the Provisions & Fishing Tackle tab in Pebble's shop.",
+      "zh": "启用 Pebble 商店的「口粮与钓具」分页。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Quarry Bounties tab in Pebble's shop.": {
+      "src": "Enable the Quarry Bounties tab in Pebble's shop.",
+      "zh": "启用 Pebble 商店的「采石悬赏」分页。",
+      "homes": [
+        "method:Pebble.PebbleSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Skip to My Lou": {
+      "src": "Skip to My Lou",
+      "zh": "轻跳过河",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "You see that pond over yonder? Needs flat skippers! Not them jagged clunkers you kick around in the dirt—smooth, water-kissed river shingle! Bring me twenty flat ones or keep walkin'!": {
+      "src": "You see that pond over yonder? Needs flat skippers! Not them jagged clunkers you kick around in the dirt—smooth, water-kissed river shingle! Bring me twenty flat ones or keep walkin'!",
+      "zh": "看见那边那个池塘没？我要扁平的水漂石！不是你脚下踢的那种坑坑洼洼的疙瘩——得是水面磨光的河卵石！给我二十块扁的，不然你就接着走你的路！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Now that's what I'm talkin' about! Thin as a wafer, slick as grease. Bet I can get seven skips off the neck pond with these!": {
+      "src": "Now that's what I'm talkin' about! Thin as a wafer, slick as grease. Bet I can get seven skips off the neck pond with these!",
+      "zh": "这才叫货！薄得像薄饼，滑得像抹了油。我打赌我能拿这些在颈湖上打出七个水漂！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Gulls and hens don't got teeth, genius! They swallow little pea-gravel to chew up seed in their guts! My coop's choking on whole barley—go sift me fine creek pebbles!": {
+      "src": "Gulls and hens don't got teeth, genius! They swallow little pea-gravel to chew up seed in their guts! My coop's choking on whole barley—go sift me fine creek pebbles!",
+      "zh": "海鸥和母鸡都没牙，天才！它们吞小豌豆大的砾石，好在嗉囊里磨碎谷粒！我鸡舍里整颗大麦噎得它们难受——去给我筛些细河卵石！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Crunchy! Dump 'em right in the feed trough. Them birds'll grind corn like a watermill now.": {
+      "src": "Crunchy! Dump 'em right in the feed trough. Them birds'll grind corn like a watermill now.",
+      "zh": "脆生生！直接倒进饲料槽。那些鸡现在磨玉米磨得像水磨一样。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "My hearth striker went dull, and I ain't rubbin' two dry twigs together like a savage! I need razor-sharp black flint from the coastline to shower sparks on my tinder!": {
+      "src": "My hearth striker went dull, and I ain't rubbin' two dry twigs together like a savage! I need razor-sharp black flint from the coastline to shower sparks on my tinder!",
+      "zh": "我的打火石钝了，我可不会像野人一样搓两根干树枝！我要海岸线上那种锋利的黑燧石，好往引火物上打火星！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Chipped clean with sharp bevels! One whack and WHOOSH—instant bonfire! Good scroungin'.": {
+      "src": "Chipped clean with sharp bevels! One whack and WHOOSH—instant bonfire! Good scroungin'.",
+      "zh": "削得干干净净，斜角锋利！一敲就轰——立刻生起一堆篝火！捡得好。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Those damn crows keep pickin' at my dried fish racks! Normal rocks fly crooked and miss wide. Round river balls—marble-sized and dense—that's what drops a bird cold!": {
+      "src": "Those damn crows keep pickin' at my dried fish racks! Normal rocks fly crooked and miss wide. Round river balls—marble-sized and dense—that's what drops a bird cold!",
+      "zh": "那些该死的乌鸦老来啄我的鱼干架！普通石头飞得歪、偏得老远。浑圆的河石——弹珠大、够沉——那才打得下鸟来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Perfect spheres! Load 'em in the pocket, snap the leather, and bye-bye crow!": {
+      "src": "Perfect spheres! Load 'em in the pocket, snap the leather, and bye-bye crow!",
+      "zh": "完美的圆球！装进弹袋，扣上皮扣，乌鸦就再见。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "You think miners grab every speck of dust? Hell no! They leave the sparklin' tailings right in the dirt. Go sweep up the green-tinted rock tailings from outside an old copper trench!": {
+      "src": "You think miners grab every speck of dust? Hell no! They leave the sparklin' tailings right in the dirt. Go sweep up the green-tinted rock tailings from outside an old copper trench!",
+      "zh": "你以为矿工会把每粒尘都捡走？才不会！他们把闪光的尾矿就扔在土里。去老铜沟外头，把带绿锈的矿渣扫回来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Look at that metallic sheen! Mortar that down with a pestle and you get prime polishing paste!": {
+      "src": "Look at that metallic sheen! Mortar that down with a pestle and you get prime polishing paste!",
+      "zh": "看看这金属光泽！用杵把它研开，就是上等的抛光膏！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "My trade skiff lists hard to the port side every time the surf rolls in. I need heavy anchor cobbles—the dark, moss-crusted boulders pulled right out of deep forest shade!": {
+      "src": "My trade skiff lists hard to the port side every time the surf rolls in. I need heavy anchor cobbles—the dark, moss-crusted boulders pulled right out of deep forest shade!",
+      "zh": "每次浪一涌，我这艘跑货小船就往左舷歪得厉害。我要重压舱石——那种从密林阴影里挖出来、发黑长苔的大圆石！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Heave 'em into the hull bottom! That'll keep her keel down when the chop gets rough.": {
+      "src": "Heave 'em into the hull bottom! That'll keep her keel down when the chop gets rough.",
+      "zh": "把它们压到船底！浪大的时候能把龙骨压住。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Waterlines in the Black Forest got silver-bright pebbles tucked into the sandbar shallows. Shiny tin pebbles! Go wade around and fish 'em out before the leeches wake up!": {
+      "src": "Waterlines in the Black Forest got silver-bright pebbles tucked into the sandbar shallows. Shiny tin pebbles! Go wade around and fish 'em out before the leeches wake up!",
+      "zh": "黑暗林山的水线处，沙洲浅坑里藏着银亮的卵石。亮闪闪的锡卵石！趁水蛭还没醒，下水摸出来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Bright silvery nodules! These melt down smooth as butter on a hot skillet.": {
+      "src": "Bright silvery nodules! These melt down smooth as butter on a hot skillet.",
+      "zh": "亮银色的结核！化起来顺得像热锅上的黄油。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Down inside them moldy swamp dungeons, the mud dries hard as slate around old iron rivets. Go scrape me some petrified crypt shale! Don't let the blobs dissolve your boots!": {
+      "src": "Down inside them moldy swamp dungeons, the mud dries hard as slate around old iron rivets. Go scrape me some petrified crypt shale! Don't let the blobs dissolve your boots!",
+      "zh": "在发霉的沼泽地下城里，泥巴围着旧铁铆钉干得像石板。去给我刮些石化墓板岩回来！别让那些烂泥怪化掉你的靴子！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Hard as tempered nails! You scrape this grit against a blade and it bites like a serpent.": {
+      "src": "Hard as tempered nails! You scrape this grit against a blade and it bites like a serpent.",
+      "zh": "硬得像回火钉！把这磨砂往刃上一蹭，咬得像蛇牙。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Bog Iron Sharpening Stone": {
+      "src": "Bog Iron Sharpening Stone",
+      "zh": "沼铁磨刀石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Certain river stones in the muck soak up rotten tannin and sour iron mud until they turn pitch black. They make the best sauna stones you ever sat next to—breathe in that hot bog mineral!": {
+      "src": "Certain river stones in the muck soak up rotten tannin and sour iron mud until they turn pitch black. They make the best sauna stones you ever sat next to—breathe in that hot bog mineral!",
+      "zh": "烂泥里某些河石会把腐鞣质和酸铁水吸进去，一直吸到乌黑发亮。那是你挨着坐过最棒的桑拿石——闻闻那股滚烫沼地矿物的味道！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Toss 'em on the braziers! Smells like sulfur and old iron, but it'll clear your sinuses right out.": {
+      "src": "Toss 'em on the braziers! Smells like sulfur and old iron, but it'll clear your sinuses right out.",
+      "zh": "丢到火盆里！闻着像硫磺加陈铁，但能把你的鼻子通得干干净净。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Black Sweat Sauna Rock": {
+      "src": "Black Sweat Sauna Rock",
+      "zh": "黑汗桑拿石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Deep under ancient cypress roots, wood turns to rock over a thousand years. It ain't timber, it's stone! Go chop me chips off petrified stumps in the mire!": {
+      "src": "Deep under ancient cypress roots, wood turns to rock over a thousand years. It ain't timber, it's stone! Go chop me chips off petrified stumps in the mire!",
+      "zh": "远古柏树根底下，木头一千年就变成了石头。那不是木料，是石头！去沼泽里从石化树桩上敲些碎片给我！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Heavy as lead, patterned like tree rings! You can't burn this stuff if you tried.": {
+      "src": "Heavy as lead, patterned like tree rings! You can't burn this stuff if you tried.",
+      "zh": "重得像铅，纹路像年轮！这东西你烧都烧不着。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Way up on the frozen peaks, black glass sticks out of the frost like broken mirrors. Razor obsidian pebbles! Bring 'em in thick leather bags before they slice your pockets open!": {
+      "src": "Way up on the frozen peaks, black glass sticks out of the frost like broken mirrors. Razor obsidian pebbles! Bring 'em in thick leather bags before they slice your pockets open!",
+      "zh": "在冰峰上头，黑玻璃像碎镜子一样从霜里支出来。那是刀片似的黑曜石卵石！拿厚皮袋装回来，别让它们把你口袋划开！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Ouch! Cut myself just openin' the pouch! That's prime razor edge right there.": {
+      "src": "Ouch! Cut myself just openin' the pouch! That's prime razor edge right there.",
+      "zh": "哎哟！光开个袋子就割到手！这可是顶级的锋口。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Glass Edge Scribing Stone": {
+      "src": "Glass Edge Scribing Stone",
+      "zh": "玻璃刃刻石",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Golems break off crushed rubble when they slug each other. Every now and then, you find high-altitude quartz with veins of raw silver trapped inside. Fetch me the shiny tailings!": {
+      "src": "Golems break off crushed rubble when they slug each other. Every now and then, you find high-altitude quartz with veins of raw silver trapped inside. Fetch me the shiny tailings!",
+      "zh": "石魔互殴的时候会崩下碎渣。偶尔能在高处的石英里找到夹着原生银脉的。把那些闪亮的尾矿给我弄来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Ice cold to the touch and rings like a church bell when tapped! Beautiful work.": {
+      "src": "Ice cold to the touch and rings like a church bell when tapped! Beautiful work.",
+      "zh": "摸上去冰凉，一敲响得像教堂钟！好手艺。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Glaciers grind boulders down into blue-tinted dust and powder-smooth talc pebbles over ten winters. Go climb the ice shelf and fill a crate with glacial gravel!": {
+      "src": "Glaciers grind boulders down into blue-tinted dust and powder-smooth talc pebbles over ten winters. Go climb the ice shelf and fill a crate with glacial gravel!",
+      "zh": "冰川用十个冬天把巨石磨成带蓝调的细粉和滑如面粉的滑石卵石。爬上冰盖，装满一箱冰川砾石回来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Soft as flour, cold as ice! Makes climbing ropes grip like a vice.": {
+      "src": "Soft as flour, cold as ice! Makes climbing ropes grip like a vice.",
+      "zh": "细如面粉，冷如冰！能让攀爬绳抓得像老虎钳。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "You ever see what happens to a river rock when it sits in a bubbling tar pit? It bakes into hardened, pitch-black armor aggregate! Fish thirty stones out of the tar pools!": {
+      "src": "You ever see what happens to a river rock when it sits in a bubbling tar pit? It bakes into hardened, pitch-black armor aggregate! Fish thirty stones out of the tar pools!",
+      "zh": "你见过河石掉进冒泡的焦油坑会怎样吗？它会烤成硬邦邦、漆黑发亮的护甲骨料！去焦油池里捞三十块出来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Sticky and waterproof as a drake scale! Smear this aggregate over longboat hulls to stop water rot cold.": {
+      "src": "Sticky and waterproof as a drake scale! Smear this aggregate over longboat hulls to stop water rot cold.",
+      "zh": "黏得牢、防水得像霜龙鳞！把这骨料抹在长船船壳上，水烂立刻止住。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "The wind off the plains strips soil down to golden granite pebbles that soak up heat all day. Lox love rolling on 'em. Bring me fifty sun-baked cobbles to warm my cot!": {
+      "src": "The wind off the plains strips soil down to golden granite pebbles that soak up heat all day. Lox love rolling on 'em. Bring me fifty sun-baked cobbles to warm my cot!",
+      "zh": "平原上的风把土刮到只剩金花岗卵石，它们整天吸热。平原牦牛爱在上面打滚。给我五十块晒热的圆石，暖暖我的床铺！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Still warm from noon! Slip two of these under the wolf skins at night and you sleep like an infant.": {
+      "src": "Still warm from noon! Slip two of these under the wolf skins at night and you sleep like an infant.",
+      "zh": "中午晒的，还热着！夜里往狼皮底下塞两块，睡得跟婴儿一样。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Them little green goblins hammer their blades so sloppily they chip green steel splinters all over their villages! Sweep up their forge floor chips and haul 'em back!": {
+      "src": "Them little green goblins hammer their blades so sloppily they chip green steel splinters all over their villages! Sweep up their forge floor chips and haul 'em back!",
+      "zh": "那些绿皮小地精打铁马虎得很，绿钢碎片崩得满村子都是！把锻造场地上的碎屑扫回来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Green sparklers! Hardest damn grit in the realm. My chisels are gonna stay wicked sharp.": {
+      "src": "Green sparklers! Hardest damn grit in the realm. My chisels are gonna stay wicked sharp.",
+      "zh": "绿色火星子！全境最硬的磨料。我的凿子总算能一直锋利了。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Green Grit Polishing Pouch": {
+      "src": "Green Grit Polishing Pouch",
+      "zh": "绿砂抛光袋",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Out in the thick fog, the damp cliffs sweat glowing blue crust. It flakes off in fragile glowing chips! Go gather luminescent mineral scale without getting speared by a Seeker!": {
+      "src": "Out in the thick fog, the damp cliffs sweat glowing blue crust. It flakes off in fragile glowing chips! Go gather luminescent mineral scale without getting speared by a Seeker!",
+      "zh": "浓雾里，潮湿的崖壁渗出一层会发光的蓝壳，一碰就掉成脆亮的碎鳞！去收集那种发亮矿鳞，别让追猎者把你串了！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "They glow in the dark like trapped starlight! Drop one every ten paces and you'll never lose your trek home.": {
+      "src": "They glow in the dark like trapped starlight! Drop one every ten paces and you'll never lose your trek home.",
+      "zh": "它们像被关住的星光一样在夜里发亮！每走十步扔一块，回家的路就丢不了。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "The giant bones out in the mist didn't just rot—they calcified into huge round mineral nodules like giant ivory marbles! Go crack off ivory-stone chips from ancient ribcages!": {
+      "src": "The giant bones out in the mist didn't just rot—they calcified into huge round mineral nodules like giant ivory marbles! Go crack off ivory-stone chips from ancient ribcages!",
+      "zh": "雾里那些巨人骨头不只是烂掉了——它们钙化成了巨大的圆形矿结核，像巨人的象牙弹珠！去老肋骨上敲些象牙石碎块下来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Heavy marble with white rib-veining. Smooth, sacred, and older than the world tree itself.": {
+      "src": "Heavy marble with white rib-veining. Smooth, sacred, and older than the world tree itself.",
+      "zh": "沉甸甸的大理石，带着白色肋纹。光滑、神圣，比世界树本身还古老。",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Down south where the dirt burns, pebbles don't cool off—they glow cherry red right on the slag bed! Shovel fifty red-hot cinders into an iron bucket and sprint back before it melts through!": {
+      "src": "Down south where the dirt burns, pebbles don't cool off—they glow cherry red right on the slag bed! Shovel fifty red-hot cinders into an iron bucket and sprint back before it melts through!",
+      "zh": "往南走，那地方土都会烧起来，卵石根本凉不下来——在渣床上烧得通红！铲五十块通红的焦渣装进铁桶，赶在它烧穿桶底之前跑回来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Hissing hot! Drop one in a barrel of snow and you get boiling water in three seconds flat. Watch your eyebrows!": {
+      "src": "Hissing hot! Drop one in a barrel of snow and you get boiling water in three seconds flat. Watch your eyebrows!",
+      "zh": "烫得嘶嘶响！丢一块进雪桶，三秒就给你烧开一桶水。小心你的眉毛！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "The Master Mason's Geode": {
+      "src": "The Master Mason's Geode",
+      "zh": "石匠大师的晶洞",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "I'm carvin' the ultimate runic cornerstone, and plain gravel won't cut it! I need river flint, volcanic glass, ancient black marble, and scorched cinder all in one bag! Bring the mother lode!": {
+      "src": "I'm carvin' the ultimate runic cornerstone, and plain gravel won't cut it! I need river flint, volcanic glass, ancient black marble, and scorched cinder all in one bag! Bring the mother lode!",
+      "zh": "我在凿一块终极符文基石，普通砾石可不够看！我要河燧石、火山玻璃、远古黑大理石，还有焦渣，全给我装一袋里！把母矿给我搬来！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "By the Allfather's good eye... crack it open! Look at the crystals inside! You're a proper stone-hound, kid. Earl and the union can eat their hearts out!": {
+      "src": "By the Allfather's good eye... crack it open! Look at the crystals inside! You're a proper stone-hound, kid. Earl and the union can eat their hearts out!",
+      "zh": "凭万灵之父那双好眼……把它敲开！看看里头的水晶！你小子是条正经的石头猎犬。伯爵和行会那帮人眼红去吧！",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Geode of All Realms": {
+      "src": "Geode of All Realms",
+      "zh": "诸界晶洞",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ],
+      "seg": "tips"
+    },
+    "Active": {
+      "src": "Active",
+      "zh": "已激活",
+      "homes": [
+        "method:Pebble.QuestBoard.Draw"
+      ],
+      "seg": "tips"
+    },
+    "No viking is standing here.": {
+      "src": "No viking is standing here.",
+      "zh": "这儿没站着维京人。",
+      "homes": [
+        "method:Pebble.QuestBoard.Draw"
+      ],
+      "seg": "tips"
+    },
+    "Turn a contract in from Active. The reward waits here until you take it.": {
+      "src": "Turn a contract in from Active. The reward waits here until you take it.",
+      "zh": "在「进行中」里交合同。报酬就在这儿等着你来拿。",
+      "homes": [
+        "method:Pebble.QuestBoard.Draw"
+      ],
+      "seg": "tips"
+    },
+    "Nothing is posted. Finished work is under Completed.": {
+      "src": "Nothing is posted. Finished work is under Completed.",
+      "zh": "没有已发布的活。干完的活在「已完成」里。",
+      "homes": [
+        "method:Pebble.QuestBoard.Draw"
+      ],
+      "seg": "tips"
+    },
+    "Turn in": {
+      "src": "Turn in",
+      "zh": "交付",
+      "homes": [
+        "method:Pebble.QuestBoard.DrawRow"
+      ],
+      "seg": "tips"
+    },
+    "Receive rewards": {
+      "src": "Receive rewards",
+      "zh": "领取报酬",
+      "homes": [
+        "method:Pebble.QuestBoard.DrawRow"
+      ],
+      "seg": "tips"
+    },
+    "Turned in. The reward is under Completed.": {
+      "src": "Turned in. The reward is under Completed.",
+      "zh": "已交付。报酬在「已完成」里。",
+      "homes": [
+        "method:Pebble.QuestBoard.TurnIn"
+      ],
+      "seg": "tips"
+    },
+    "Reward taken.": {
+      "src": "Reward taken.",
+      "zh": "报酬已领。",
+      "homes": [
+        "method:Pebble.QuestBoard.Pay"
+      ],
+      "seg": "tips"
+    },
+    "Reward taken. Pebble's stone work is finished.": {
+      "src": "Reward taken. Pebble's stone work is finished.",
+      "zh": "报酬已领。鹅卵石的石工活干完了。",
+      "homes": [
+        "method:Pebble.QuestBoard.Pay"
+      ],
+      "seg": "tips"
+    },
+    "Reward taken. Pebble's next job is under Active.": {
+      "src": "Reward taken. Pebble's next job is under Active.",
+      "zh": "报酬已领。鹅卵石的下一个活在「进行中」。",
+      "homes": [
+        "method:Pebble.QuestBoard.Pay"
+      ],
+      "seg": "tips"
+    },
+    "Reward taken. That bounty is posted again.": {
+      "src": "Reward taken. That bounty is posted again.",
+      "zh": "报酬已领。那个悬赏又重新发布了。",
+      "homes": [
+        "method:Pebble.QuestBoard.Pay"
+      ],
+      "seg": "tips"
+    },
+    "The quarry likes a visitor who can carry a load.": {
+      "src": "The quarry likes a visitor who can carry a load.",
+      "zh": "采石场喜欢能扛东西的访客。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A Bowl for the Hall": {
+      "src": "A Bowl for the Hall",
+      "zh": "给大厅的一只碗",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pebble is cooking and the bowl is empty.": {
+      "src": "Pebble is cooking and the bowl is empty.",
+      "zh": "鹅卵石在做菜，碗是空的。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "The Boar at the Gate": {
+      "src": "The Boar at the Gate",
+      "zh": "门口的野猪",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Something has been rooting up the path.": {
+      "src": "Something has been rooting up the path.",
+      "zh": "有东西一直在路上拱土。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hides for the Benches": {
+      "src": "Hides for the Benches",
+      "zh": "给长凳用的皮子",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "The hall benches are still bare wood.": {
+      "src": "The hall benches are still bare wood.",
+      "zh": "大厅的长凳还是光木板。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Troll on the Road": {
+      "src": "Troll on the Road",
+      "zh": "路上的巨魔",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "It has been sitting on the road again.": {
+      "src": "It has been sitting on the road again.",
+      "zh": "它又躺在路上了。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Brutes in the Firewood": {
+      "src": "Brutes in the Firewood",
+      "zh": "柴垛里的野兽",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "They keep walking off with the kindling.": {
+      "src": "They keep walking off with the kindling.",
+      "zh": "他们老是把引火料顺手带走。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "The swamp grew legs. Bring proof.": {
+      "src": "The swamp grew legs. Bring proof.",
+      "zh": "沼泽长出腿了。拿证据来。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A golem has been counting the quarry as its own.": {
+      "src": "A golem has been counting the quarry as its own.",
+      "zh": "有只石魔一直把采石场当成它自己的地盘。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Something in the Water": {
+      "src": "Something in the Water",
+      "zh": "水里有东西",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "The longship crews will not sail until it is gone.": {
+      "src": "The longship crews will not sail until it is gone.",
+      "zh": "长船船员不肯出航，除非那东西被清掉。",
+      "homes": [
+        "method:Pebble.QuestBoard..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Unsupported audio type": {
+      "src": "Unsupported audio type",
+      "zh": ""
+    },
+    "Pebble: Failed to load dialog config:": {
+      "src": "Pebble: Failed to load dialog config:",
+      "zh": ""
+    },
+    "Pebble: Failed to save dialog config:": {
+      "src": "Pebble: Failed to save dialog config:",
+      "zh": ""
+    },
+    "No Treasures in Inventory": {
+      "src": "No Treasures in Inventory",
+      "zh": "背包里没有宝物",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    "Not in pocket": {
+      "src": "Not in pocket",
+      "zh": "不在背包里",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    "Direct Bank Purchasing:": {
+      "src": "Direct Bank Purchasing:",
+      "zh": "直接从银行购买："
+    },
+    "Your Ominous Sounder is already attuned to": {
+      "src": "Your Ominous Sounder is already attuned to",
+      "zh": "你的不祥探音器已调谐到"
+    },
+    "<color=orange>✦ Pebble attuned your Ominous Sounder to": {
+      "src": "<color=orange>✦ Pebble attuned your Ominous Sounder to",
+      "zh": "<color=orange>✦ 鹅卵石已把你的不祥探音器调谐到"
+    },
+    "<color=orange>Pebble's Lift-Harness</color>": {
+      "src": "<color=orange>Pebble's Lift-Harness</color>",
+      "zh": "<color=orange>鹅卵石的助力背架</color>"
+    },
+    "Pebble: error registering Lift-Harness:": {
+      "src": "Pebble: error registering Lift-Harness:",
+      "zh": ""
+    },
+    "Pebble: error registering workshop piece:": {
+      "src": "Pebble: error registering workshop piece:",
+      "zh": ""
+    },
+    "Pebble: failed to apply Harmony patches:": {
+      "src": "Pebble: failed to apply Harmony patches:",
+      "zh": ""
+    },
+    "Pebble: main thread action error:": {
+      "src": "Pebble: main thread action error:",
+      "zh": ""
+    },
+    "Internal Error:": {
+      "src": "Internal Error:",
+      "zh": ""
+    },
+    "Reward taken": {
+      "src": "Reward taken",
+      "zh": "报酬已领",
+      "homes": [
+        "method:Pebble.QuestBoard.DrawRow"
+      ]
+    },
+    "Reward waiting": {
+      "src": "Reward waiting",
+      "zh": "报酬待领",
+      "homes": [
+        "method:Pebble.QuestBoard.DrawRow"
+      ]
+    },
+    "You are still short on": {
+      "src": "You are still short on",
+      "zh": "你还差着"
+    },
+    "is done. Collect the reward.": {
+      "src": "is done. Collect the reward.",
+      "zh": "已完成。去领报酬。"
+    },
+    "Reward taken:": {
+      "src": "Reward taken:",
+      "zh": "报酬已领："
+    }
+  },
+  "patterns": [
+    {
+      "template": "{{ workshop = {0}, backpackUpgrades = {1}, harnessTiers = {2}, potions = {3}, rareCurios = {4}, provisions = {5}, bounties = {6}, barter = {7}, bank = {8} }}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`9.ToString"
+      ]
+    },
+    {
+      "template": "{{ balance = {0}, hasPlayer = {1}, playerName = {2}, playerCoins = {3} }}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType1`4.ToString"
+      ]
+    },
+    {
+      "template": "{{ action = {0}, amount = {1}, balance = {2} }}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType2`3.ToString"
+      ]
+    },
+    {
+      "template": "<color=orange>✦ Deposited {0:N0} Coins into Pebble's Bank! ✦</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleBank.Deposit"
+      ]
+    },
+    {
+      "template": "Inventory full! {0:N0} Coins dropped at your feet.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleBank.GiveCoins"
+      ]
+    },
+    {
+      "template": "<color=orange>✦ Withdrew {0:N0} Coins from Pebble's Bank! ✦</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleBank.GiveCoins"
+      ]
+    },
+    {
+      "template": "Pebble: NPC placed, about {0:0.00} m tall. Driving '{1}' on {2} bones ({3} rebound). '{4}' blends in when you walk up.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleCompanion.TryStartVisual"
+      ]
+    },
+    {
+      "template": "Pebble: playing '{0}' ({1:0.00}s) by moving {2} bones.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleNpcAnim.Play"
+      ]
+    },
+    {
+      "template": "Pebble: built NPC from {0} ({1:0.00} m in the file). Idle clip '{2}' ({3:0.00}s), talk clip '{4}' ({5:0.00}s).",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGlb.Build"
+      ]
+    },
+    {
+      "template": "Pebble: material shader '{0}', albedo {1}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGlb.CreateMaterial"
+      ]
+    },
+    {
+      "template": "💰 Sell Gems (+{0:N0}g)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.OnGUI"
+      ]
+    },
+    {
+      "template": "<color=#FFD760>Pocket:</color> {0:N0}g   |   <color=#40C8FF>Bank:</color> {1:N0}g",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.OnGUI"
+      ]
+    },
+    {
+      "template": "Current Capacity: <color=#FFD760>{0} Rows</color> ({1} slots)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard"
+      ]
+    },
+    {
+      "template": "Next Upgrade: <color=#40C8FF>{0} Rows</color> ({1} slots) <color=#60E070>[+8 Slots]</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard"
+      ]
+    },
+    {
+      "template": "{0} {1}: {2:N0} / {3:N0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard",
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ]
+    },
+    {
+      "template": "{0} {1}: {2:N0} / {3:N0} (Pocket + Vault)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard",
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ]
+    },
+    {
+      "template": "UPGRADE TO {0} ROWS (+8 SLOTS)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBackpackSubcard"
+      ]
+    },
+    {
+      "template": "<color=orange>✦ Pebble reinforced your backpack to {0} rows! ✦</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.ExecuteBackpackUpgrade"
+      ]
+    },
+    {
+      "template": "Backpack upgraded to {0} rows (+8 slots)!",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.ExecuteBackpackUpgrade"
+      ]
+    },
+    {
+      "template": "Current Harness: <color=#FFD760>Tier {0} / 5</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ]
+    },
+    {
+      "template": "Bonus: <color=#40C8FF>+{0} kg</color> Carry Weight | <color=#60E070>-{1}%</color> Sprint Fatigue",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ]
+    },
+    {
+      "template": "Next Upgrade: <color=#40C8FF>Tier {0}</color> (+{1} kg carry weight)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ]
+    },
+    {
+      "template": "UPGRADE HARNESS TO TIER {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ]
+    },
+    {
+      "template": "<color=orange>✦ Pebble upgraded Lift-Harness to Tier {0}! ✦</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ]
+    },
+    {
+      "template": "Harness upgraded to Tier {0}!",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawLiftHarnessSubcard"
+      ]
+    },
+    {
+      "template": "{0} Coins",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawPotionsTab",
+        "method:Pebble.PebbleGUI.DrawProvisionsTab",
+        "method:Pebble.PebbleGUI.DrawRareCuriosTab"
+      ]
+    },
+    {
+      "template": "💰 SELL ALL TREASURES (+{0:N0}g)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "{0} (Bundle of {1})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "[{0}]  Pebble pays <color=#FFD760>{1} Coins</color> per bundle",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "Carrying: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "Need {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "Sell 1 (+{0}g)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "Sell {0} (+{1}g)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "Sell All (+{0}g)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSellTab"
+      ]
+    },
+    {
+      "template": "Not enough items to complete a bundle of {0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.SellSurplusItem"
+      ]
+    },
+    {
+      "template": "<color=orange>✦ Sold {0}x {1} for +{2} Coins! ✦</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.SellSurplusItem"
+      ]
+    },
+    {
+      "template": "Sold {0}x {1} for {2} Coins!",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.SellSurplusItem"
+      ]
+    },
+    {
+      "template": "<color=orange>✦ Sold {0} treasures for +{1} Coins! ✦</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.SellAllValuables"
+      ]
+    },
+    {
+      "template": "Sold {0} treasures for {1} Coins!",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.SellAllValuables"
+      ]
+    },
+    {
+      "template": "{0:N0} g",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ]
+    },
+    {
+      "template": "-{0:N1} kg",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawBankTab"
+      ]
+    },
+    {
+      "template": "Coins in Pocket: <color=#FFD760>{0:N0} Coins</color> ({1:N1} kg)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ]
+    },
+    {
+      "template": "Deposited {0:N0} Coins into the Vault.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ]
+    },
+    {
+      "template": "💰 DEPOSIT ALL POCKET COINS (+{0:N0}g)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ]
+    },
+    {
+      "template": "Deposited all {0:N0} Coins into the Vault.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawDepositSubcard"
+      ]
+    },
+    {
+      "template": "Vault Balance: <color=#FFD760>{0:N0} Coins</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ]
+    },
+    {
+      "template": "Withdrew {0:N0} Coins from the Vault.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ]
+    },
+    {
+      "template": "WITHDRAW ALL ({0:N0}g)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ]
+    },
+    {
+      "template": "Not enough funds! Need {0:N0} Coins (Available: {1:N0}).",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.BuyShopItem",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase"
+      ]
+    },
+    {
+      "template": "Purchased {0}x {1} for {2:N0} Coins!",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.BuyShopItem"
+      ]
+    },
+    {
+      "template": "Sounder attuned to {0} (Tier {1})!",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase"
+      ]
+    },
+    {
+      "template": "Sounder Status: {0} • <color=#FFD760>Tier {1} / 6</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ]
+    },
+    {
+      "template": "Sensor Range: <color=#40C8FF>{0:N0}m</color>  |  Beacon Light: <color=#FFD760>{1:N0}m</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ]
+    },
+    {
+      "template": "Tier {0}: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard"
+      ]
+    },
+    {
+      "template": "Tier {0}: {1} Tuning",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ]
+    },
+    {
+      "template": "Attuned Ominous Sounder to {0} (Tier {1})!",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard"
+      ]
+    },
+    {
+      "template": "<color=#40C8FF>+{0} kg</color> Carry Weight",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SE_PebbleBelt.GetTooltipString"
+      ]
+    },
+    {
+      "template": "<color=#60E070>-{0}%</color> Sprint/Jump Stamina Drain when laden (>250kg)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SE_PebbleBelt.GetTooltipString"
+      ]
+    }
+  ],
+  "tokens": {
+    "jotunn_cat_dfg": {
+      "src": "DFG",
+      "zh": "",
+      "homes": [
+        "method:Pebble.PebblePiece.EnsureHammerEntry",
+        "method:Pebble.PebblePiece.RegisterPiece"
+      ]
+    },
+    "hs_build_camera_ready": {
+      "src": "Ready",
+      "zh": "就绪",
+      "homes": [
+        "method:MyMods.HallClient.get_Ready"
+      ]
+    },
+    "hs_common_open": {
+      "src": "Open",
+      "zh": "打开",
+      "homes": [
+        "method:MyMods.HallClient.TryOpen"
+      ]
+    },
+    "hs_common_withdraw": {
+      "src": "Withdraw",
+      "zh": "取出",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawWithdrawSubcard"
+      ]
+    },
+    "carturpins_flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebbleGUI.BuyShopItem",
+        "method:Pebble.PebbleGUI.DrawProvisionsTab",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "ecf_table_level_4": {
+      "src": "Mountains",
+      "zh": "山地",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "ecf_table_level_5": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "ecf_table_level_6": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebbleGUI.DrawSounderStatusSubcard",
+        "method:Pebble.PebbleGUI.ExecuteSounderAttunementPurchase",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "enemy_root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:Pebble.PebbleGUI.DrawSounderAttunementSubcard",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "carturpins_chitin": {
+      "src": "Chitin",
+      "zh": "甲壳素",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_surtling_core": {
+      "src": "Surtling Core",
+      "zh": "焰灵之核",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "carturpins_dragon_egg": {
+      "src": "Dragon Egg",
+      "zh": "龙蛋",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_black_core": {
+      "src": "Black Core",
+      "zh": "黑暗之核",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_black_marble": {
+      "src": "Black Marble",
+      "zh": "黑大理石",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "carturpins_dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_mushroom": {
+      "src": "Mushroom",
+      "zh": "蘑菇",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard..cctor"
+      ]
+    },
+    "carturpins_cloudberry": {
+      "src": "Cloudberry",
+      "zh": "云莓",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "carturpins_barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "ecf_class_fishing": {
+      "src": "Fishing Rod",
+      "zh": "鱼竿",
+      "homes": [
+        "method:Pebble.PebbleGUI..cctor",
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "carturpins_bog_witch": {
+      "src": "Bog Witch",
+      "zh": "沼泽女巫",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults",
+        "method:Pebble.PebblePricing.ValidateAndBackfill"
+      ]
+    },
+    "ironbound_ui_section_qualityoflife_provisions_title": {
+      "src": "Provisions",
+      "zh": "补给",
+      "homes": [
+        "method:Pebble.PebblePricing.CreateDefaults"
+      ]
+    },
+    "ecf_table_level_1": {
+      "src": "Meadows",
+      "zh": "青青草原",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "ecf_table_level_2": {
+      "src": "Black Forest",
+      "zh": "黑暗林山",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    },
+    "carturpins_jotun_puffs": {
+      "src": "Jotun Puffs",
+      "zh": "巨人泡泡",
+      "homes": [
+        "method:Pebble.QuestBoard.VendorJobs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,859 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.maxsch.valheim.vnei",
+    "targetName": "VNEI",
+    "targetVersion": "0.17.6",
+    "displayName": "VNEI - 物品配方图鉴",
+    "md5": "6d9e383bc8f46cb805b2b2a726e87ee6",
+    "size": 174080
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Hotkeys": "快捷键",
+      "UI": "界面",
+      "Visual": "视觉",
+      "Cheating": "作弊"
+    },
+    "config": {
+      "General::Use Item Blacklist": {
+        "name": "使用物品黑名单",
+        "desc": {
+          "src": "Disables items that are not used currently in the game. This doesn't include placeholder items but testing objects for the devs or not obtainable items/effects. This list is manual, so please contact me if an item is missing/not on the list.",
+          "zh": "使用物品黑名单"
+        }
+      },
+      "General::Show Only Known": {
+        "name": "只显示已知",
+        "desc": {
+          "src": "Hide unknown items and recipes.",
+          "zh": "仅显示已知"
+        }
+      },
+      "General::Force Show Only Known": {
+        "name": "强制只显示已知",
+        "desc": {
+          "src": "Forces to hide unknown items and recipes, overwriting ShowOnlyKnown if enabled. Synced with the server.",
+          "zh": "强制仅显示已知"
+        }
+      },
+      "General::Show Recent Items": {
+        "name": "显示最近物品",
+        "desc": {
+          "src": "Show the recent viewed items bar in the UI.",
+          "zh": "显示最近物品"
+        }
+      },
+      "Hotkeys::Invert Scroll": {
+        "name": "反转滚动",
+        "desc": {
+          "src": "Inverts scrolling for page switching.",
+          "zh": "反转滚动"
+        }
+      },
+      "Hotkeys::Normalize Scroll": {
+        "name": "统一滚动",
+        "desc": {
+          "src": "Normalize scrolling for page switching. This means that the scroll wheel will only switch one page, even when scrolling faster in one frame. Depending on your Hardware this may not be needed.",
+          "zh": "规范化滚动"
+        }
+      },
+      "Hotkeys::Open UI Hotkey": {
+        "name": "打开界面热键",
+        "desc": {
+          "src": "Hotkey to open and close the UI. Only active when 'Attach To Crafting' is false.",
+          "zh": "打开UI快捷键"
+        }
+      },
+      "Hotkeys::View Recipe Hotkey": {
+        "name": "查看配方热键",
+        "desc": {
+          "src": "Hotkey to quickly view the recipe of an item while hovering over it. Works in the inventory, too.",
+          "zh": "查看配方快捷键"
+        }
+      },
+      "Hotkeys::Item Cheat Mouse Button": {
+        "name": "物品作弊鼠标键",
+        "desc": {
+          "src": "Mouse button to to cheat items. Requires EnableCheating to be active. Only works in a local game, if the user is an admin on a server or if no the no build cost world modifier is enabled.",
+          "zh": "物品作弊鼠标键"
+        },
+        "value:Left": "左",
+        "value:Right": "右",
+        "value:Middle": "中间",
+        "value:None": "无"
+      },
+      "Hotkeys::Remove Recent Item Mouse Button": {
+        "name": "移除最近物品鼠标键",
+        "desc": {
+          "src": "Mouse button to remove an item from the recent viewed item list.",
+          "zh": "移除最近物品鼠标键"
+        },
+        "value:Left": "左",
+        "value:Right": "右",
+        "value:Middle": "中间",
+        "value:None": "无"
+      },
+      "Hotkeys::Go Forward Hotkey": {
+        "name": "前进热键",
+        "desc": {
+          "src": "Hotkey to go forward to the last viewed page in history.",
+          "zh": "前进快捷键"
+        }
+      },
+      "Hotkeys::Go Back Hotkey": {
+        "name": "后退热键",
+        "desc": {
+          "src": "Hotkey to go back to the last viewed page in history.",
+          "zh": "后退快捷键"
+        }
+      },
+      "UI::Items Horizontal": {
+        "name": "物品横向排列",
+        "desc": {
+          "src": "Count of visible horizontal items. Determines the width of the UI. Only active when 'Attach To Crafting' is false. Can be changed while ingame.",
+          "zh": "物品水平排列"
+        }
+      },
+      "UI::Items Vertical": {
+        "name": "物品纵向排列",
+        "desc": {
+          "src": "Count of visible vertical items. Determines the height of the UI. Only active when 'Attach To Crafting' is false. Can be changed while ingame.",
+          "zh": "物品垂直排列"
+        }
+      },
+      "UI::Attach To Crafting": {
+        "name": "附着到制作界面",
+        "desc": {
+          "src": "Bind the UI to the crafting tab instead of floating free. Can be toggled while ingame.",
+          "zh": "附加到制作"
+        }
+      },
+      "UI::Hide GUI At Start": {
+        "name": "启动时隐藏界面",
+        "desc": {
+          "src": "Hide the GUI at startup and use the Hotkey to open it. Only active when 'Attach To Crafting' is false.",
+          "zh": "开始时隐藏GUI"
+        }
+      },
+      "Visual::Background Transparency": {
+        "name": "背景透明度",
+        "desc": {
+          "src": "Transparency of the background image. Values in percent, 0 = full visible, 100 = completely transparent. Only active when 'Attach To Crafting' is false. Can be changed while ingame.",
+          "zh": "背景透明度"
+        }
+      },
+      "Visual::Tab Name": {
+        "name": "标签页名称",
+        "desc": {
+          "src": "Visible name of the tab in the crafting menu.",
+          "zh": "标签页名称"
+        },
+        "value": {
+          "src": "VNEI",
+          "zh": ""
+        }
+      },
+      "Cheating::Enable Cheating": {
+        "name": "启用作弊",
+        "desc": {
+          "src": "Enables to cheat items by right clicking them. Only works in a local game, if the user is an admin on a server or if no the no build cost world modifier is enabled.",
+          "zh": "启用作弊"
+        }
+      },
+      "Cheating::Enable Spawning Creatures": {
+        "name": "启用生物生成",
+        "desc": {
+          "src": "Enables creature cheating, disabled by default to prevent accidents. Requires EnableCheating to be active. Only works in a local game, if the user is an admin on a server or if no the no build cost world modifier is enabled.",
+          "zh": "启用生成生物"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Invert Scroll": {
+      "src": "Invert Scroll",
+      "zh": "反转滚轮方向",
+      "seg": "names"
+    },
+    "Normalize Scroll": {
+      "src": "Normalize Scroll",
+      "zh": "滚轮限速翻页",
+      "seg": "names"
+    },
+    "Attach To Crafting": {
+      "src": "Attach To Crafting",
+      "zh": "固定在制作栏",
+      "seg": "names"
+    },
+    "Background Transparency": {
+      "src": "Background Transparency",
+      "zh": "背景透明度",
+      "seg": "names"
+    },
+    "Internal Name": {
+      "src": "Internal Name",
+      "zh": "内部名",
+      "seg": "names"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:TabButton.Awake"
+      ],
+      "seg": "dialogs"
+    },
+    "UseItemBlacklist": {
+      "src": "UseItemBlacklist",
+      "zh": "使用物品黑名单",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "ShowOnlyKnown": {
+      "src": "ShowOnlyKnown",
+      "zh": "仅显示已知",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "ShowRecentItems": {
+      "src": "ShowRecentItems",
+      "zh": "显示最近物品",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "InvertScroll": {
+      "src": "InvertScroll",
+      "zh": "反转滚动",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "NormalizeScroll": {
+      "src": "NormalizeScroll",
+      "zh": "归一化滚动",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "ItemsHorizontal": {
+      "src": "ItemsHorizontal",
+      "zh": "物品横向排列",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "ItemsVertical": {
+      "src": "ItemsVertical",
+      "zh": "物品纵向排列",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "AttachToCrafting": {
+      "src": "AttachToCrafting",
+      "zh": "附着到制作台",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "HideGUIAtStart": {
+      "src": "HideGUIAtStart",
+      "zh": "启动时隐藏界面",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Transparency": {
+      "src": "Transparency",
+      "zh": "透明度",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "TabName": {
+      "src": "TabName",
+      "zh": "标签页名称",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "EnableCheating": {
+      "src": "EnableCheating",
+      "zh": "启用作弊",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "AllowCreatureSpawn": {
+      "src": "AllowCreatureSpawn",
+      "zh": "允许生物生成",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Use Item Blacklist": {
+      "src": "Use Item Blacklist",
+      "zh": "启用物品黑名单",
+      "seg": "tips"
+    },
+    "Show Only Known": {
+      "src": "Show Only Known",
+      "zh": "只显示已解锁",
+      "seg": "tips"
+    },
+    "Force Show Only Known": {
+      "src": "Force Show Only Known",
+      "zh": "强制只显示已解锁",
+      "seg": "tips"
+    },
+    "Show Recent Items": {
+      "src": "Show Recent Items",
+      "zh": "显示最近查看",
+      "seg": "tips"
+    },
+    "Hotkeys": {
+      "src": "Hotkeys",
+      "zh": "热键",
+      "seg": "tips"
+    },
+    "Open UI Hotkey": {
+      "src": "Open UI Hotkey",
+      "zh": "打开界面热键",
+      "seg": "tips"
+    },
+    "View Recipe Hotkey": {
+      "src": "View Recipe Hotkey",
+      "zh": "查看配方热键",
+      "seg": "tips"
+    },
+    "Item Cheat Mouse Button": {
+      "src": "Item Cheat Mouse Button",
+      "zh": "刷物品鼠标键",
+      "seg": "tips"
+    },
+    "Remove Recent Item Mouse Button": {
+      "src": "Remove Recent Item Mouse Button",
+      "zh": "移除最近项鼠标键",
+      "seg": "tips"
+    },
+    "Go Forward Hotkey": {
+      "src": "Go Forward Hotkey",
+      "zh": "前进热键",
+      "seg": "tips"
+    },
+    "Go Back Hotkey": {
+      "src": "Go Back Hotkey",
+      "zh": "后退热键",
+      "seg": "tips"
+    },
+    "UI": {
+      "src": "UI",
+      "zh": "界面",
+      "seg": "tips"
+    },
+    "Items Horizontal": {
+      "src": "Items Horizontal",
+      "zh": "横向物品数",
+      "seg": "tips"
+    },
+    "Items Vertical": {
+      "src": "Items Vertical",
+      "zh": "纵向物品数",
+      "seg": "tips"
+    },
+    "Hide GUI At Start": {
+      "src": "Hide GUI At Start",
+      "zh": "启动时隐藏界面",
+      "seg": "tips"
+    },
+    "Visual": {
+      "src": "Visual",
+      "zh": "外观",
+      "seg": "tips"
+    },
+    "Tab Name": {
+      "src": "Tab Name",
+      "zh": "页签名",
+      "seg": "tips"
+    },
+    "Cheating": {
+      "src": "Cheating",
+      "zh": "作弊",
+      "seg": "tips"
+    },
+    "Enable Cheating": {
+      "src": "Enable Cheating",
+      "zh": "启用作弊",
+      "seg": "tips"
+    },
+    "Enable Spawning Creatures": {
+      "src": "Enable Spawning Creatures",
+      "zh": "启用生物生成",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Writes all indexed items to a file": {
+      "src": "Writes all indexed items to a file",
+      "zh": "将所有已索引物品写入文件",
+      "seg": "tips"
+    },
+    "Exports icons": {
+      "src": "Exports icons",
+      "zh": "导出图标",
+      "seg": "tips"
+    },
+    "$vnei_all_stations": {
+      "src": "$vnei_all_stations",
+      "zh": "所有制作台",
+      "seg": "tips"
+    },
+    "is not an item": {
+      "src": "is not an item",
+      "zh": "不是物品",
+      "seg": "tips"
+    },
+    "destructible.m_spawnWhenDestroyed is null or not indexed": {
+      "src": "destructible.m_spawnWhenDestroyed is null or not indexed",
+      "zh": "destructible.m_spawnWhenDestroyed 为空或未被索引",
+      "seg": "tips"
+    },
+    "Valheim": {
+      "src": "Valheim",
+      "zh": "英灵神殿",
+      "seg": "tips"
+    },
+    "Localized Name": {
+      "src": "Localized Name",
+      "zh": "显示名",
+      "seg": "tips"
+    },
+    "Item Type": {
+      "src": "Item Type",
+      "zh": "物品类型",
+      "seg": "tips"
+    },
+    "Plant has grownPrefabs": {
+      "src": "Plant has grownPrefabs",
+      "zh": "植株有成熟产物",
+      "seg": "tips"
+    },
+    "No drops in DropTable": {
+      "src": "No drops in DropTable",
+      "zh": "掉落表为空",
+      "seg": "tips"
+    },
+    "growup result": {
+      "src": "growup result",
+      "zh": "成熟产物",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "is PlanBuild PlanPiece": {
+      "src": "is PlanBuild PlanPiece",
+      "zh": "是 PlanBuild 蓝图部件",
+      "seg": "tips"
+    },
+    "is PlanBuild tool piece": {
+      "src": "is PlanBuild tool piece",
+      "zh": "是 PlanBuild 工具部件",
+      "seg": "tips"
+    },
+    "Shows the selection test": {
+      "src": "Shows the selection test",
+      "zh": "显示选择测试",
+      "seg": "tips"
+    },
+    "Local References": {
+      "src": "Local References",
+      "zh": "本地引用",
+      "seg": "tips"
+    },
+    "Search": {
+      "src": "Search",
+      "zh": "搜索",
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "seg": "tips"
+    },
+    "VNEI tab": {
+      "src": "VNEI tab",
+      "zh": "VNEI 页签",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Hoe": {
+      "src": "Hoe",
+      "zh": "锄头",
+      "seg": "tips"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "seg": "tips"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "seg": "tips"
+    },
+    "is defaultItem from": {
+      "src": "is defaultItem from",
+      "zh": "是以下来源的 defaultItem："
+    },
+    "Source Mod": {
+      "src": "Source Mod",
+      "zh": "来源模组"
+    },
+    "Show Generic Items": {
+      "src": "Show Generic Items",
+      "zh": "显示通用物品",
+      "from": "legacy"
+    },
+    "Any item": {
+      "src": "Any item",
+      "zh": "任意物品",
+      "from": "legacy"
+    },
+    "Unknown item": {
+      "src": "Unknown item",
+      "zh": "未知物品",
+      "from": "legacy"
+    },
+    "$1 items in this filter": {
+      "src": "$1 items in this filter",
+      "zh": "$1 件物品符合此筛选",
+      "from": "legacy"
+    },
+    "Show Pieces": {
+      "src": "Show Pieces",
+      "zh": "显示建筑部件",
+      "from": "legacy"
+    },
+    "Show Search": {
+      "src": "Show Search",
+      "zh": "返回搜索",
+      "from": "legacy"
+    },
+    "Obtaining": {
+      "src": "Obtaining",
+      "zh": "获取方式",
+      "from": "legacy"
+    },
+    "Using": {
+      "src": "Using",
+      "zh": "用途",
+      "from": "legacy"
+    },
+    "Recipes": {
+      "src": "Recipes",
+      "zh": "配方",
+      "from": "legacy"
+    },
+    "Show Undefined Items": {
+      "src": "Show Undefined Items",
+      "zh": "显示未分类物品",
+      "from": "legacy"
+    },
+    "Show Creatures": {
+      "src": "Show Creatures",
+      "zh": "显示生物",
+      "from": "legacy"
+    },
+    "Show Food": {
+      "src": "Show Food",
+      "zh": "显示食物",
+      "from": "legacy"
+    },
+    "Show Weapon/Shields": {
+      "src": "Show Weapon/Shields",
+      "zh": "显示武器/盾牌",
+      "from": "legacy"
+    },
+    "Show Armor": {
+      "src": "Show Armor",
+      "zh": "显示护甲",
+      "from": "legacy"
+    },
+    "Show only Favorites": {
+      "src": "Show only Favorites",
+      "zh": "只显示收藏",
+      "from": "legacy"
+    },
+    "Enable cheats": {
+      "src": "Enable cheats",
+      "zh": "启用作弊",
+      "from": "legacy"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "物品栏",
+      "from": "legacy"
+    },
+    "No crafting station": {
+      "src": "No crafting station",
+      "zh": "无需制作台",
+      "from": "legacy"
+    },
+    "Copy display name": {
+      "src": "Copy display name",
+      "zh": "复制显示名",
+      "from": "legacy"
+    },
+    "Copy ItemID": {
+      "src": "Copy ItemID",
+      "zh": "复制物品ID",
+      "from": "legacy"
+    },
+    "Copy mod name": {
+      "src": "Copy mod name",
+      "zh": "复制模组名",
+      "from": "legacy"
+    },
+    "Search...": {
+      "src": "Search...",
+      "zh": "搜索...",
+      "from": "legacy"
+    },
+    "-- invalid item --": {
+      "src": "-- invalid item --",
+      "zh": "——无效物品——",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_cmd_cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "vnei_search": {
+      "src": "Search...",
+      "zh": "搜索..."
+    },
+    "vnei_back_to_search": {
+      "src": "Show Search",
+      "zh": "返回搜索"
+    },
+    "vnei_obtaining": {
+      "src": "Obtaining",
+      "zh": "获取方式"
+    },
+    "vnei_using": {
+      "src": "Using",
+      "zh": "用途"
+    },
+    "vnei_combined_view": {
+      "src": "Recipes",
+      "zh": "配方"
+    },
+    "vnei_category_undefined": {
+      "src": "Show Undefined Items",
+      "zh": "显示未分类物品"
+    },
+    "vnei_category_creature": {
+      "src": "Show Creatures",
+      "zh": "显示生物"
+    },
+    "vnei_category_piece": {
+      "src": "Show Pieces",
+      "zh": "显示建筑部件"
+    },
+    "vnei_category_item": {
+      "src": "Show Generic Items",
+      "zh": "显示通用物品"
+    },
+    "vnei_category_food": {
+      "src": "Show Food",
+      "zh": "显示食物"
+    },
+    "vnei_category_weapon": {
+      "src": "Show Weapon/Shields",
+      "zh": "显示武器/盾牌"
+    },
+    "vnei_category_armor": {
+      "src": "Show Armor",
+      "zh": "显示护甲"
+    },
+    "vnei_category_favorite": {
+      "src": "Show only Favorites",
+      "zh": "只显示收藏"
+    },
+    "vnei_enable_cheats": {
+      "src": "Enable cheats",
+      "zh": "启用作弊"
+    },
+    "vnei_any_item": {
+      "src": "Any item",
+      "zh": "任意物品"
+    },
+    "vnei_unknown_item": {
+      "src": "Unknown item",
+      "zh": "未知物品"
+    },
+    "vnei_items_in_category": {
+      "src": "$1 items in this filter",
+      "zh": "$1 件物品符合此筛选"
+    },
+    "vnei_hand_station": {
+      "src": "Inventory",
+      "zh": "物品栏"
+    },
+    "vnei_no_station": {
+      "src": "No crafting station",
+      "zh": "无需制作台"
+    },
+    "copy_display_name": {
+      "src": "Copy display name",
+      "zh": "复制显示名"
+    },
+    "copy_internal_name": {
+      "src": "Copy ItemID",
+      "zh": "复制物品ID"
+    },
+    "copy_mod_name": {
+      "src": "Copy mod name",
+      "zh": "复制模组名"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  },
+  "patterns": [
+    {
+      "template": "is defaultItem from {0}",
+      "replacement": "是来自 {0} 的 defaultItem",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:VNEI.Logic.Indexing.DisableArray"
+      ]
+    },
+    {
+      "template": "{0}, Description: {1}, Source Mod: {2}",
+      "replacement": "{0}，描述：{1}，来源 MOD：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:VNEI.Logic.Item.PrintItem"
+      ]
+    },
+    {
+      "template": "Previous: {0}, Next: {1}",
+      "replacement": "上一个：{0}，下一个：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:VNEI.UI.HistoryElement.Description"
+      ]
+    },
+    {
+      "template": "{0} items in this filter",
+      "replacement": "{0} 件物品符合此筛选"
+    },
+    {
+      "pattern": "Internal Name: ",
+      "replacement": "内部名称： ",
+      "chain": true
+    },
+    {
+      "pattern": ", Localized Name: ",
+      "replacement": "，本地化名称： ",
+      "chain": true
+    },
+    {
+      "pattern": ", Source Mod: ",
+      "replacement": "，来源模组： ",
+      "chain": true
+    },
+    {
+      "pattern": ", Item Type: ",
+      "replacement": "，物品类型： ",
+      "chain": true
+    }
+  ]
+}

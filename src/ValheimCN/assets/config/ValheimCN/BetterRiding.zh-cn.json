@@ -1,0 +1,2335 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Ygg.BetterRiding",
+    "targetName": "BetterRiding",
+    "targetVersion": "1.0.3",
+    "displayName": "BetterRiding - 骑乘增强",
+    "md5": "2cba34d162d0bd0b82d440b50ac1c2c7",
+    "size": 368128
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Camera": "相机",
+      "10 - Tames": "驯服生物",
+      "10 - Pet Bonding": "宠物羁绊",
+      "Dragon Flight HUD": "飞龙飞行界面",
+      "5 - Mount Controls": "5 - 坐骑控制",
+      "6 - Mount Stamina": "坐骑耐力",
+      "7 - Mount Attacks": "7 - 坐骑攻击",
+      "8 - Flight Visuals": "飞行视觉效果",
+      "09 - Aiming": "09 - 瞄准"
+    },
+    "config": {
+      "General::Force Server Config": {
+        "name": "强制使用服务器配置",
+        "desc": {
+          "src": "Force Server Config [Synced with Server]",
+          "zh": "强制服务器配置 [与服务器同步]"
+        }
+      },
+      "Camera::Max Distance": {
+        "name": "最大距离"
+      },
+      "Camera::Min Distance": {
+        "name": "最小距离"
+      },
+      "10 - Tames::Follow Distance": {
+        "name": "跟随距离",
+        "desc": {
+          "src": "Distance creatures maintain when following [Synced with Server]",
+          "zh": "生物跟随时的保持距离 [与服务器同步]"
+        }
+      },
+      "10 - Pet Bonding::Enable Bonding Restrictions": {
+        "name": "启用羁绊限制",
+        "desc": {
+          "src": "Keeps persistent pet bonding/ownership enabled. Non-owners may still mount, ride, run, and fly saddled dragons, but ownership-only commands remain tied to the bonded playerID. [Synced with Server]",
+          "zh": "保持宠物羁绊/归属系统启用。非主人仍可骑乘、驰骋与飞行已装鞍的飞龙，但仅限主人的指令只对羁绊玩家生效。 [与服务器同步]"
+        }
+      },
+      "10 - Pet Bonding::Enable Lox Bonding": {
+        "name": "启用平原牦牛羁绊",
+        "desc": {
+          "src": "Allow tamed Lox to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+          "zh": "允许驯服的平原牦牛使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]"
+        }
+      },
+      "10 - Pet Bonding::Enable Asksvin Bonding": {
+        "name": "启用灰烬刚鬣羁绊",
+        "desc": {
+          "src": "Allow tamed Asksvin to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+          "zh": "允许驯服的灰烬刚鬣使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]"
+        }
+      },
+      "10 - Pet Bonding::Enable Wolf Bonding": {
+        "name": "启用狼羁绊",
+        "desc": {
+          "src": "Allow tamed Wolf to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+          "zh": "允许驯服的狼使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]"
+        }
+      },
+      "10 - Pet Bonding::Enable Wolf Cub Bonding": {
+        "name": "启用狼宝宝羁绊",
+        "desc": {
+          "src": "Allow tamed Wolf_cub to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+          "zh": "允许驯服的狼宝宝使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]"
+        }
+      },
+      "10 - Pet Bonding::Enable Moose Bonding": {
+        "name": "启用驼鹿羁绊",
+        "desc": {
+          "src": "Allow tamed Moose to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+          "zh": "允许驯服的驼鹿使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]"
+        }
+      },
+      "10 - Pet Bonding::Enable Moose Calf Bonding": {
+        "name": "启用驼鹿幼崽羁绊",
+        "desc": {
+          "src": "Allow tamed Moose_calf to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+          "zh": "允许驯服的驼鹿幼崽使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]"
+        }
+      },
+      "10 - Tames::Enable Passive Aggro": {
+        "name": "启用被动/敌对指令",
+        "desc": {
+          "src": "Enable or disable the dragon Passive/Aggro command system. [Synced with Server]",
+          "zh": "启用或禁用飞龙的「被动/敌对」指令系统。 [与服务器同步]"
+        }
+      },
+      "Dragon Flight HUD::HUD X": {
+        "name": "HUD X 位置",
+        "desc": {
+          "src": "Move full flight HUD left/right.",
+          "zh": "左右移动整个飞行 HUD。"
+        }
+      },
+      "Dragon Flight HUD::HUD Y": {
+        "name": "HUD Y 位置",
+        "desc": {
+          "src": "Move full flight HUD up/down.",
+          "zh": "上下移动整个飞行 HUD。"
+        }
+      },
+      "Dragon Flight HUD::HUD Scale": {
+        "name": "HUD 缩放",
+        "desc": {
+          "src": "Scale full flight HUD.",
+          "zh": "大小整个飞行 HUD。"
+        }
+      },
+      "Dragon Flight HUD::Altitude Bar X": {
+        "name": "高度条 X 位置",
+        "desc": {
+          "src": "Altitude bar X position.",
+          "zh": "高度条 X 位置。"
+        }
+      },
+      "Dragon Flight HUD::Altitude Bar Y": {
+        "name": "高度条 Y 位置",
+        "desc": {
+          "src": "Altitude bar Y position.",
+          "zh": "高度条 Y 位置。"
+        }
+      },
+      "Dragon Flight HUD::Altitude Bar Width": {
+        "name": "高度条宽度",
+        "desc": {
+          "src": "Altitude bar max width.",
+          "zh": "高度条最大宽度。"
+        }
+      },
+      "Dragon Flight HUD::Altitude Bar Height": {
+        "name": "高度条高度",
+        "desc": {
+          "src": "Altitude bar height.",
+          "zh": "高度条高度。"
+        }
+      },
+      "Dragon Flight HUD::Speed Bar X": {
+        "name": "速度条 X 位置",
+        "desc": {
+          "src": "Speed bar X position.",
+          "zh": "速度条 X 位置。"
+        }
+      },
+      "Dragon Flight HUD::Speed Bar Y": {
+        "name": "速度条 Y 位置",
+        "desc": {
+          "src": "Speed bar Y position.",
+          "zh": "速度条 Y 位置。"
+        }
+      },
+      "Dragon Flight HUD::Speed Bar Width": {
+        "name": "速度条宽度",
+        "desc": {
+          "src": "Speed bar max width.",
+          "zh": "速度条最大宽度。"
+        }
+      },
+      "Dragon Flight HUD::Speed Bar Height": {
+        "name": "速度条高度",
+        "desc": {
+          "src": "Speed bar height.",
+          "zh": "速度条高度。"
+        }
+      },
+      "Dragon Flight HUD::Altitude Text X": {
+        "name": "高度数值 X 位置",
+        "desc": {
+          "src": "Altitude number X position.",
+          "zh": "高度数字 X 位置。"
+        }
+      },
+      "Dragon Flight HUD::Altitude Text Y": {
+        "name": "高度数值 Y 位置",
+        "desc": {
+          "src": "Altitude number Y position.",
+          "zh": "高度数字 Y 位置。"
+        }
+      },
+      "Dragon Flight HUD::Altitude Text Size": {
+        "name": "高度数值字号",
+        "desc": {
+          "src": "Altitude number font size.",
+          "zh": "高度数字字号。"
+        }
+      },
+      "Dragon Flight HUD::Speed Text X": {
+        "name": "速度数值 X 位置",
+        "desc": {
+          "src": "Speed number X position.",
+          "zh": "速度数字 X 位置。"
+        }
+      },
+      "Dragon Flight HUD::Speed Text Y": {
+        "name": "速度数值 Y 位置",
+        "desc": {
+          "src": "Speed number Y position.",
+          "zh": "速度数字 Y 位置。"
+        }
+      },
+      "Dragon Flight HUD::Speed Text Size": {
+        "name": "速度数值字号",
+        "desc": {
+          "src": "Speed number font size.",
+          "zh": "速度数字字号。"
+        }
+      },
+      "Dragon Flight HUD::Dash Icon X": {
+        "name": "冲刺图标 X 位置",
+        "desc": {
+          "src": "Move the V dash skill icon left/right.",
+          "zh": "左右移动 V 冲刺技能图标。"
+        }
+      },
+      "Dragon Flight HUD::Dash Icon Y": {
+        "name": "冲刺图标 Y 位置",
+        "desc": {
+          "src": "Move the V dash skill icon up/down.",
+          "zh": "上下移动 V 冲刺技能图标。"
+        }
+      },
+      "5 - Mount Controls::Use Space, Lctrl to Ascend and Descend": {
+        "name": "用空格/左Ctrl 升降",
+        "desc": {
+          "src": "If true, vertical movement is controlled by hotkeys. If false, uses mouse aim [Synced with Server]",
+          "zh": "开启时垂直移动由快捷键控制；关闭时由鼠标瞄准控制 [与服务器同步]"
+        }
+      },
+      "5 - Mount Controls::Ascend Key (Keyboard)": {
+        "name": "上升键（键盘）",
+        "desc": {
+          "src": "Keyboard key to ascend when flying",
+          "zh": "飞行时上升的键盘按键"
+        }
+      },
+      "5 - Mount Controls::Descend Key (Keyboard)": {
+        "name": "下降键（键盘）",
+        "desc": {
+          "src": "Keyboard key to descend when flying",
+          "zh": "飞行时下降的键盘按键"
+        }
+      },
+      "5 - Mount Controls::Flight Toggle Key (Keyboard)": {
+        "name": "飞行切换键（键盘）",
+        "desc": {
+          "src": "Keyboard key to toggle flight mode on/off",
+          "zh": "开关飞行模式的键盘按键"
+        }
+      },
+      "5 - Mount Controls::Ascend Key (Controller)": {
+        "name": "上升键（手柄）",
+        "desc": {
+          "src": "Controller button to ascend when flying (default: Y/Triangle)",
+          "zh": "飞行时上升的手柄按键（默认：Y/△）"
+        }
+      },
+      "5 - Mount Controls::Descend Key (Controller)": {
+        "name": "下降键（手柄）",
+        "desc": {
+          "src": "Controller button to descend when flying (default: A/Cross)",
+          "zh": "飞行时下降的手柄按键（默认：A/✕）"
+        }
+      },
+      "5 - Mount Controls::Flight Toggle Key (Controller)": {
+        "name": "飞行切换键（手柄）",
+        "desc": {
+          "src": "Controller button to toggle flight mode (default: X/Square)",
+          "zh": "开关飞行模式的手柄按键（默认：X/□）"
+        }
+      },
+      "6 - Mount Stamina::Jumping Drains Stamina": {
+        "name": "跳跃消耗耐力",
+        "desc": {
+          "src": "Enable/disable stamina drain for jumping [Synced with Server]",
+          "zh": "启用/禁用跳跃的耐力消耗 [与服务器同步]"
+        }
+      },
+      "6 - Mount Stamina::Attacking Drains Stamina": {
+        "name": "攻击消耗耐力",
+        "desc": {
+          "src": "Enable/disable stamina drain for attacks [Synced with Server]",
+          "zh": "启用/禁用攻击的耐力消耗 [与服务器同步]"
+        }
+      },
+      "6 - Mount Stamina::Jump Stamina Cost": {
+        "name": "跳跃耐力消耗",
+        "desc": {
+          "src": "Amount of stamina drained per jump [Synced with Server]",
+          "zh": "每次跳跃消耗的耐力 [与服务器同步]"
+        }
+      },
+      "6 - Mount Stamina::Attack Stamina Cost": {
+        "name": "攻击耐力消耗",
+        "desc": {
+          "src": "Amount of stamina drained per attack [Synced with Server]",
+          "zh": "每次攻击消耗的耐力 [与服务器同步]"
+        }
+      },
+      "6 - Mount Stamina::Attack Cooldown": {
+        "name": "攻击冷却",
+        "desc": {
+          "src": "Cooldown between attacks for non-dragon saddle mounts such as Lox and Askvin. Configured dragons do not use this cooldown. [Synced with Server]",
+          "zh": "平原牦牛、灰烬刚鬣等非飞龙坐骑的攻击冷却。已配置的飞龙不使用此项冷却。 [与服务器同步]"
+        }
+      },
+      "7 - Mount Attacks::Disable Dragon Mount Attacks": {
+        "name": "禁用飞龙坐骑攻击",
+        "desc": {
+          "src": "When enabled, players cannot manually trigger attacks while riding configured dragons. Dragon AI attacks are still allowed unless Disable All Dragon Attacks is also enabled. [Synced with Server]",
+          "zh": "启用后，骑乘已配置的飞龙时无法手动触发攻击。若「禁用所有飞龙攻击」未同时启用，飞龙 AI 攻击仍然有效。 [与服务器同步]"
+        }
+      },
+      "7 - Mount Attacks::Disable Vanilla Mount Attacks": {
+        "name": "禁用原版坐骑攻击",
+        "desc": {
+          "src": "When enabled, players cannot manually trigger attacks while riding non-dragon saddle mounts such as Lox and Askvin. [Synced with Server]",
+          "zh": "启用后，骑乘平原牦牛、灰烬刚鬣等非飞龙坐骑时无法手动触发攻击。 [与服务器同步]"
+        }
+      },
+      "7 - Mount Attacks::Disable All Dragon Attacks": {
+        "name": "禁用所有飞龙攻击",
+        "desc": {
+          "src": "MASTER DRAGON ATTACK KILL-SWITCH. When enabled, configured dragons cannot attack at all: AI attacks are blocked and players cannot manually trigger dragon attacks while riding. [Synced with Server]",
+          "zh": "飞龙攻击总开关。启用后，已配置的飞龙完全无法攻击：AI 攻击被阻止，骑乘时也无法手动触发飞龙攻击。 [与服务器同步]"
+        }
+      },
+      "7 - Mount Attacks::Third Attack Key": {
+        "name": "第三攻击键",
+        "desc": {
+          "src": "Key to perform the third mount attack",
+          "zh": "执行第三次坐骑攻击的按键"
+        }
+      },
+      "8 - Flight Visuals::Enable Tilt and Banking": {
+        "name": "启用倾斜与侧倾",
+        "desc": {
+          "src": "Enable smooth tilt and banking animations during flight [Synced with Server]",
+          "zh": "启用飞行时平滑的俯仰与侧倾动画 [与服务器同步]"
+        }
+      },
+      "8 - Flight Visuals::Max Bank Angle": {
+        "name": "最大侧倾角",
+        "desc": {
+          "src": "Maximum roll angle when turning (degrees) [Synced with Server]",
+          "zh": "转弯时的最大侧倾角（度） [与服务器同步]"
+        }
+      },
+      "8 - Flight Visuals::Bank Speed": {
+        "name": "侧倾速度",
+        "desc": {
+          "src": "How quickly the mount banks when turning [Synced with Server]",
+          "zh": "坐骑转弯时侧倾的快慢 [与服务器同步]"
+        }
+      },
+      "8 - Flight Visuals::Max Pitch Angle": {
+        "name": "最大俯仰角",
+        "desc": {
+          "src": "Maximum pitch angle when ascending/descending (degrees) [Synced with Server]",
+          "zh": "升降时的最大俯仰角（度） [与服务器同步]"
+        }
+      },
+      "8 - Flight Visuals::Pitch Speed": {
+        "name": "俯仰速度",
+        "desc": {
+          "src": "How quickly the mount pitches up/down [Synced with Server]",
+          "zh": "坐骑俯仰的快慢 [与服务器同步]"
+        }
+      },
+      "8 - Flight Visuals::Tilt Return Smooth Time": {
+        "name": "回平平滑时间",
+        "desc": {
+          "src": "How smoothly the mount returns to level flight [Synced with Server]",
+          "zh": "坐骑恢复平飞的平滑程度 [与服务器同步]"
+        }
+      },
+      "09 - Aiming::01 - Aim Toggle Key": {
+        "name": "01 - 瞄准切换键",
+        "desc": {
+          "src": "Key to toggle aiming mode",
+          "zh": "切换瞄准模式的按键"
+        }
+      },
+      "09 - Aiming::02 - Aim Mode Key": {
+        "name": "02 - 瞄准模式键",
+        "desc": {
+          "src": "Key to cycle through aim modes",
+          "zh": "循环切换瞄准模式的按键"
+        }
+      },
+      "09 - Aiming::03 - First Person": {
+        "name": "第一人称",
+        "desc": {
+          "src": "Enable first-person camera when aiming [Synced with Server]",
+          "zh": "瞄准时启用第一人称视角 [与服务器同步]"
+        }
+      },
+      "09 - Aiming::04 - Origin Bone": {
+        "name": "弹道起点骨骼",
+        "desc": {
+          "src": "Custom bone name for projectile spawn (leave empty for auto-detect) [Synced with Server]",
+          "zh": "投射物起点骨骼的自定义名称（留空自动检测） [与服务器同步]"
+        }
+      },
+      "09 - Aiming::05 - Origin Offset X": {
+        "name": "起点偏差 X",
+        "desc": {
+          "src": "X offset from origin bone [Synced with Server]",
+          "zh": "相对起点骨骼的 X 偏差 [与服务器同步]"
+        }
+      },
+      "09 - Aiming::06 - Origin Offset Y": {
+        "name": "起点偏差 Y",
+        "desc": {
+          "src": "Y offset from origin bone [Synced with Server]",
+          "zh": "相对起点骨骼的 Y 偏差 [与服务器同步]"
+        }
+      },
+      "09 - Aiming::07 - Origin Offset Z": {
+        "name": "起点偏差 Z",
+        "desc": {
+          "src": "Z offset from origin bone [Synced with Server]",
+          "zh": "相对起点骨骼的 Z 偏差 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Max Distance": {
+      "src": "Max Distance",
+      "zh": "最大距离",
+      "seg": "names"
+    },
+    "Min Distance": {
+      "src": "Min Distance",
+      "zh": "最小距离",
+      "seg": "names"
+    },
+    "Follow Distance": {
+      "src": "Follow Distance",
+      "zh": "跟随距离",
+      "seg": "names"
+    },
+    "Dragon Flight HUD": {
+      "src": "Dragon Flight HUD",
+      "zh": "飞龙飞行 HUD",
+      "seg": "names"
+    },
+    "Altitude Bar X": {
+      "src": "Altitude Bar X",
+      "zh": "高度条 X",
+      "seg": "names"
+    },
+    "Altitude Bar Y": {
+      "src": "Altitude Bar Y",
+      "zh": "高度条 Y",
+      "seg": "names"
+    },
+    "Jumping Drains Stamina": {
+      "src": "Jumping Drains Stamina",
+      "zh": "跳跃消耗耐力",
+      "seg": "names"
+    },
+    "Attacking Drains Stamina": {
+      "src": "Attacking Drains Stamina",
+      "zh": "攻击消耗耐力",
+      "seg": "names"
+    },
+    "Jump Stamina Cost": {
+      "src": "Jump Stamina Cost",
+      "zh": "跳跃耐力消耗",
+      "seg": "names"
+    },
+    "Attack Stamina Cost": {
+      "src": "Attack Stamina Cost",
+      "zh": "攻击耐力消耗",
+      "seg": "names"
+    },
+    "Attack Cooldown": {
+      "src": "Attack Cooldown",
+      "zh": "攻击冷却",
+      "seg": "names"
+    },
+    "Third Attack Key": {
+      "src": "Third Attack Key",
+      "zh": "第三攻击键",
+      "seg": "names"
+    },
+    "Max Bank Angle": {
+      "src": "Max Bank Angle",
+      "zh": "最大侧倾角",
+      "seg": "names"
+    },
+    "Bank Speed": {
+      "src": "Bank Speed",
+      "zh": "侧倾速度",
+      "seg": "names"
+    },
+    "Max Pitch Angle": {
+      "src": "Max Pitch Angle",
+      "zh": "最大俯仰角",
+      "seg": "names"
+    },
+    "Pitch Speed": {
+      "src": "Pitch Speed",
+      "zh": "俯仰速度",
+      "seg": "names"
+    },
+    "Mounting & Travel": {
+      "src": "Mounting & Travel",
+      "zh": "骑乘与出行",
+      "seg": "names"
+    },
+    "Companion Commands": {
+      "src": "Companion Commands",
+      "zh": "同伴指令",
+      "seg": "names"
+    },
+    "Companion Management": {
+      "src": "Companion Management",
+      "zh": "同伴管理",
+      "seg": "names"
+    },
+    "BetterRiding Controls": {
+      "src": "BetterRiding Controls",
+      "zh": "BetterRiding 操控",
+      "seg": "names"
+    },
+    "Feeding & Preferred Food": {
+      "src": "Feeding & Preferred Food",
+      "zh": "喂食与偏好食物",
+      "seg": "names"
+    },
+    "Mount Stamina": {
+      "src": "Mount Stamina",
+      "zh": "坐骑耐力",
+      "seg": "names"
+    },
+    "Flying & Dragon Aim": {
+      "src": "Flying & Dragon Aim",
+      "zh": "飞行与飞龙瞄准",
+      "seg": "names"
+    },
+    "Dragon Attacks": {
+      "src": "Dragon Attacks",
+      "zh": "飞龙攻击",
+      "seg": "names"
+    },
+    "Injured Companions": {
+      "src": "Injured Companions",
+      "zh": "受伤的同伴",
+      "seg": "names"
+    },
+    "Bonded Dragon": {
+      "src": "Bonded Dragon",
+      "zh": "羁绊飞龙",
+      "seg": "names"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:DragonInventoryPanel.GetDisplayName"
+      ],
+      "seg": "dialogs"
+    },
+    "Arial.ttf": {
+      "src": "Arial.ttf",
+      "zh": "Arial.ttf",
+      "homes": [
+        "method:DragonInventoryPanel.Initialize",
+        "method:DragonManagementWindow.LoadValheimFont",
+        "method:DragonManagementWindow.CreateText"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "reuse"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:DragonInventoryPanel.CreateItemIcon"
+      ],
+      "seg": "dialogs"
+    },
+    "Stack": {
+      "src": "Stack",
+      "zh": "堆叠",
+      "homes": [
+        "method:DragonInventoryPanel.CreateStackText"
+      ],
+      "seg": "dialogs"
+    },
+    "Dragon": {
+      "src": "Dragon",
+      "zh": "龙",
+      "homes": [
+        "method:DragonManagementWindow.CreatePreviewArea"
+      ],
+      "seg": "dialogs"
+    },
+    "Tame Status": {
+      "src": "Tame Status",
+      "zh": "驯服状态",
+      "homes": [
+        "method:DragonManagementWindow.CreateStatRows"
+      ],
+      "seg": "dialogs"
+    },
+    "Growth": {
+      "src": "Growth",
+      "zh": "成长",
+      "homes": [
+        "method:DragonManagementWindow.CreateStatRows"
+      ],
+      "seg": "dialogs"
+    },
+    "Hunger": {
+      "src": "Hunger",
+      "zh": "饥饿",
+      "homes": [
+        "method:DragonManagementWindow.CreateStatRows"
+      ],
+      "seg": "dialogs"
+    },
+    "Growth Stage": {
+      "src": "Growth Stage",
+      "zh": "成长阶段",
+      "homes": [
+        "method:DragonManagementWindow.CreateStatRows"
+      ],
+      "seg": "dialogs"
+    },
+    "Command": {
+      "src": "Command",
+      "zh": "命令",
+      "homes": [
+        "method:DragonManagementWindow.CreateCommandControls"
+      ],
+      "seg": "dialogs"
+    },
+    "DRAG FOOD ONTO YOUR DRAGON TO FEED": {
+      "src": "DRAG FOOD ONTO YOUR DRAGON TO FEED",
+      "zh": "将食物拖到你的飞龙身上喂食",
+      "homes": [
+        "method:DragonManagementWindow.CreateFeedArea"
+      ],
+      "seg": "dialogs"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:DragonManagementWindow.CreateText"
+      ],
+      "seg": "dialogs"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Tamed": {
+      "src": "Tamed",
+      "zh": "已驯服",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Adult": {
+      "src": "Adult",
+      "zh": "成年",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Juvenile": {
+      "src": "Juvenile",
+      "zh": "幼年",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Ready": {
+      "src": "Ready",
+      "zh": "就绪",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Hungry": {
+      "src": "Hungry",
+      "zh": "饥饿",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Happy": {
+      "src": "Happy",
+      "zh": "快乐",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Instance of the StatusEffect.": {
+      "src": "Instance of the StatusEffect.",
+      "zh": "StatusEffect 的实例。",
+      "seg": "tips"
+    },
+    "Sets the icon for the StatusEffect. Must be 64x64": {
+      "src": "Sets the icon for the StatusEffect. Must be 64x64",
+      "zh": "设置该 StatusEffect 的图标。必须为 64x64",
+      "seg": "tips"
+    },
+    "Sets the in-game name for the StatusEffect": {
+      "src": "Sets the in-game name for the StatusEffect",
+      "zh": "设置该 StatusEffect 在游戏内的名称",
+      "seg": "tips"
+    },
+    "Skill gain factor": {
+      "src": "Skill gain factor",
+      "zh": "技能经验倍率",
+      "seg": "tips"
+    },
+    "The rate at which you gain experience for the skill.": {
+      "src": "The rate at which you gain experience for the skill.",
+      "zh": "你获取该技能经验的速度。",
+      "seg": "tips"
+    },
+    "Skill effect factor": {
+      "src": "Skill effect factor",
+      "zh": "技能效果倍率",
+      "seg": "tips"
+    },
+    "The power of the skill, based on the default power.": {
+      "src": "The power of the skill, based on the default power.",
+      "zh": "技能强度，以默认强度为基准。",
+      "seg": "tips"
+    },
+    "Skill loss": {
+      "src": "Skill loss",
+      "zh": "技能损失",
+      "seg": "tips"
+    },
+    "How much experience to lose on death.": {
+      "src": "How much experience to lose on death.",
+      "zh": "死亡时损失多少经验。",
+      "seg": "tips"
+    },
+    "Skill increased": {
+      "src": "Skill increased",
+      "zh": "技能提升",
+      "seg": "tips"
+    },
+    "Skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "damage dealt by": {
+      "src": "damage dealt by",
+      "zh": "造成的伤害来源为",
+      "seg": "tips"
+    },
+    "Damage Per Level": {
+      "src": "Damage Per Level",
+      "zh": "每级伤害",
+      "seg": "tips"
+    },
+    "damage dealt increase per level for": {
+      "src": "damage dealt increase per level for",
+      "zh": "每级伤害提升，对象为",
+      "seg": "tips"
+    },
+    "Camera": {
+      "src": "Camera",
+      "zh": "摄像机",
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光亮",
+      "seg": "tips"
+    },
+    "Individual costs per upgrade level": {
+      "src": "Individual costs per upgrade level",
+      "zh": "每级升级单独消耗材料",
+      "seg": "tips"
+    },
+    "List of items the creature consumes to get tame.\nFor multiple item names, separate them with a comma.": {
+      "src": "List of items the creature consumes to get tame.\nFor multiple item names, separate them with a comma.",
+      "zh": "该生物为被驯服而消耗的物品列表。\n若有多个物品名，用逗号分隔。",
+      "seg": "tips"
+    },
+    "How long the creature remains fed after eating.": {
+      "src": "How long the creature remains fed after eating.",
+      "zh": "该生物进食后能保持饱食状态的时长。",
+      "seg": "tips"
+    },
+    "Time it takes to tame the creature.": {
+      "src": "Time it takes to tame the creature.",
+      "zh": "驯服该生物所需的时间。",
+      "seg": "tips"
+    },
+    "If the creature spawns tamed.": {
+      "src": "If the creature spawns tamed.",
+      "zh": "该生物生成时是否已驯服。",
+      "seg": "tips"
+    },
+    "The creature faction the creature belongs to.": {
+      "src": "The creature faction the creature belongs to.",
+      "zh": "该生物所属的阵营。",
+      "seg": "tips"
+    },
+    "Sets the time of day the creature can spawn.": {
+      "src": "Sets the time of day the creature can spawn.",
+      "zh": "设置该生物可以生成的时间段。",
+      "seg": "tips"
+    },
+    "Sets the minimum and maximum altitude for the creature to spawn.": {
+      "src": "Sets the minimum and maximum altitude for the creature to spawn.",
+      "zh": "设置该生物生成的最低与最高海拔。",
+      "seg": "tips"
+    },
+    "Sets the minimum and maximum depth of the ocean for the creature to spawn.": {
+      "src": "Sets the minimum and maximum depth of the ocean for the creature to spawn.",
+      "zh": "设置该生物生成所需的海洋最低与最高深度。",
+      "seg": "tips"
+    },
+    "Sets a global key required for the creature to spawn.": {
+      "src": "Sets a global key required for the creature to spawn.",
+      "zh": "设置该生物生成所需的全局钥匙。",
+      "seg": "tips"
+    },
+    "Sets a range for the group size the creature spawns in.": {
+      "src": "Sets a range for the group size the creature spawns in.",
+      "zh": "设置该生物生成时群体规模的范围。",
+      "seg": "tips"
+    },
+    "Sets the biome the creature spawns in.": {
+      "src": "Sets the biome the creature spawns in.",
+      "zh": "设置该生物生成的生物群系。",
+      "seg": "tips"
+    },
+    "Sets spawning area for the creature inside the biome.\nUse SpawnArea.Edge, to make the creature spawn more towards the edge of the biome.\nUse SpawnArea.Center, to make the creature spawn more towards the center of the biome.": {
+      "src": "Sets spawning area for the creature inside the biome.\nUse SpawnArea.Edge, to make the creature spawn more towards the edge of the biome.\nUse SpawnArea.Center, to make the creature spawn more towards the center of the biome.",
+      "zh": "设置该生物在生物群系内的生成区域。\n用 SpawnArea.Edge 让该生物更倾向于在群系边缘生成。\n用 SpawnArea.Center 让该生物更倾向于在群系中心生成。",
+      "seg": "tips"
+    },
+    "Sets the weather condition for the creature to spawn.\nUse the Weather enum for easy configuration.": {
+      "src": "Sets the weather condition for the creature to spawn.\nUse the Weather enum for easy configuration.",
+      "zh": "设置该生物生成所需的天气条件。\n使用 Weather 枚举以便轻松配置。",
+      "seg": "tips"
+    },
+    "Sets altitude relative to the current ground level for the creature to spawn.\nShould be a higher number for flying creatures, so they spawn in the sky.": {
+      "src": "Sets altitude relative to the current ground level for the creature to spawn.\nShould be a higher number for flying creatures, so they spawn in the sky.",
+      "zh": "设置该生物生成时相对于当前地面的高度。\n飞行生物应设为更大的数值，好让它们生成在天上。",
+      "seg": "tips"
+    },
+    "Controls the first AI command right after spawn.\nSet to true for the creature to immediately start to hunt down the player.": {
+      "src": "Controls the first AI command right after spawn.\nSet to true for the creature to immediately start to hunt down the player.",
+      "zh": "控制生成后紧接着的第一条 AI 指令。\n设为 true 可让该生物立即开始追杀玩家。",
+      "seg": "tips"
+    },
+    "The time between attempts to spawn the creature in.": {
+      "src": "The time between attempts to spawn the creature in.",
+      "zh": "尝试生成该生物之间的间隔时间。",
+      "seg": "tips"
+    },
+    "The chance in percent for the creature to spawn, every time Valheim checks if it should spawn.": {
+      "src": "The chance in percent for the creature to spawn, every time Valheim checks if it should spawn.",
+      "zh": "英灵神殿每次检查是否生成该生物时的生成几率，单位为百分比。",
+      "seg": "tips"
+    },
+    "Can be used to make the creature spawn in forests or prevent it from spawning in forests.\nUse the Forest enum for easy configuration.": {
+      "src": "Can be used to make the creature spawn in forests or prevent it from spawning in forests.\nUse the Forest enum for easy configuration.",
+      "zh": "可用于让该生物生成在森林中，或阻止其生成在森林中。\n使用 Forest 枚举以便轻松配置。",
+      "seg": "tips"
+    },
+    "Sets the maximum number of the creature that can be near the player, before Valheim disables its spawn.": {
+      "src": "Sets the maximum number of the creature that can be near the player, before Valheim disables its spawn.",
+      "zh": "设置玩家附近该生物的最大数量，超过后英灵神殿会停止生成。",
+      "seg": "tips"
+    },
+    "Can be tamed": {
+      "src": "Can be tamed",
+      "zh": "可被驯服",
+      "seg": "tips"
+    },
+    "Decides, if the creature can be tamed.": {
+      "src": "Decides, if the creature can be tamed.",
+      "zh": "决定是否可驯服该生物。",
+      "seg": "tips"
+    },
+    "Food items": {
+      "src": "Food items",
+      "zh": "食物物品",
+      "seg": "tips"
+    },
+    "The items the creature consumes to get tame.": {
+      "src": "The items the creature consumes to get tame.",
+      "zh": "该生物驯服时所消耗的物品。",
+      "seg": "tips"
+    },
+    "Fed duration": {
+      "src": "Fed duration",
+      "zh": "饱食时长",
+      "seg": "tips"
+    },
+    "Taming time": {
+      "src": "Taming time",
+      "zh": "驯服时间",
+      "seg": "tips"
+    },
+    "Spawns tamed": {
+      "src": "Spawns tamed",
+      "zh": "生成时已驯服",
+      "seg": "tips"
+    },
+    "Creature faction": {
+      "src": "Creature faction",
+      "zh": "生物阵营",
+      "seg": "tips"
+    },
+    "The faction the creature belongs to.": {
+      "src": "The faction the creature belongs to.",
+      "zh": "该生物所属的阵营。",
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "seg": "tips"
+    },
+    "Configures the spawn for the creature.": {
+      "src": "Configures the spawn for the creature.",
+      "zh": "配置该生物的重生。",
+      "seg": "tips"
+    },
+    "Spawn time": {
+      "src": "Spawn time",
+      "zh": "生成时间",
+      "seg": "tips"
+    },
+    "Configures the time of day for the creature to spawn.": {
+      "src": "Configures the time of day for the creature to spawn.",
+      "zh": "配置该生物生成的时段。",
+      "seg": "tips"
+    },
+    "Required altitude": {
+      "src": "Required altitude",
+      "zh": "所需海拔",
+      "seg": "tips"
+    },
+    "Configures the altitude required for the creature to spawn.": {
+      "src": "Configures the altitude required for the creature to spawn.",
+      "zh": "配置该生物生成所需的海拔高度。",
+      "seg": "tips"
+    },
+    "Required ocean depth": {
+      "src": "Required ocean depth",
+      "zh": "所需海洋深度",
+      "seg": "tips"
+    },
+    "Configures the ocean depth required for the creature to spawn.": {
+      "src": "Configures the ocean depth required for the creature to spawn.",
+      "zh": "配置该生物生成所需的海洋深度。",
+      "seg": "tips"
+    },
+    "Required global key": {
+      "src": "Required global key",
+      "zh": "所需全局密钥",
+      "seg": "tips"
+    },
+    "Configures the global key required for the creature to spawn.": {
+      "src": "Configures the global key required for the creature to spawn.",
+      "zh": "配置该生物生成所需的全局钥匙。",
+      "seg": "tips"
+    },
+    "Group size": {
+      "src": "Group size",
+      "zh": "群体规模",
+      "seg": "tips"
+    },
+    "Configures the size of the groups in which the creature spawns.": {
+      "src": "Configures the size of the groups in which the creature spawns.",
+      "zh": "配置该生物成群生成的规模。",
+      "seg": "tips"
+    },
+    "Biome": {
+      "src": "Biome",
+      "zh": "生态区",
+      "seg": "tips"
+    },
+    "Configures the biome required for the creature to spawn.": {
+      "src": "Configures the biome required for the creature to spawn.",
+      "zh": "配置该生物生成所需的群系。",
+      "seg": "tips"
+    },
+    "Spawn area": {
+      "src": "Spawn area",
+      "zh": "生成区域",
+      "seg": "tips"
+    },
+    "Configures if the creature spawns more towards the center or the edge of the biome.": {
+      "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+      "zh": "配置该生物是更倾向于在群系中心还是边缘生成。",
+      "seg": "tips"
+    },
+    "Required weather": {
+      "src": "Required weather",
+      "zh": "所需天气",
+      "seg": "tips"
+    },
+    "Configures the weather required for the creature to spawn.": {
+      "src": "Configures the weather required for the creature to spawn.",
+      "zh": "配置该生物生成所需的天气。",
+      "seg": "tips"
+    },
+    "Spawn altitude": {
+      "src": "Spawn altitude",
+      "zh": "生成海拔",
+      "seg": "tips"
+    },
+    "Configures the height from the ground in which the creature will spawn.": {
+      "src": "Configures the height from the ground in which the creature will spawn.",
+      "zh": "配置该生物生成的离地高度。",
+      "seg": "tips"
+    },
+    "Can have stars": {
+      "src": "Can have stars",
+      "zh": "可拥有星级",
+      "seg": "tips"
+    },
+    "If the creature can have stars.": {
+      "src": "If the creature can have stars.",
+      "zh": "该生物是否可以拥有星级。",
+      "seg": "tips"
+    },
+    "Hunt player": {
+      "src": "Hunt player",
+      "zh": "猎杀玩家",
+      "seg": "tips"
+    },
+    "Makes the creature immediately hunt down the player after it spawns.": {
+      "src": "Makes the creature immediately hunt down the player after it spawns.",
+      "zh": "使该生物生成后立刻追击玩家。",
+      "seg": "tips"
+    },
+    "Maximum spawn interval": {
+      "src": "Maximum spawn interval",
+      "zh": "最大生成间隔",
+      "seg": "tips"
+    },
+    "Configures the timespan that Valheim has to make the creature spawn.": {
+      "src": "Configures the timespan that Valheim has to make the creature spawn.",
+      "zh": "配置英灵神殿生成该生物所需的时间跨度。",
+      "seg": "tips"
+    },
+    "Spawn chance": {
+      "src": "Spawn chance",
+      "zh": "生成几率",
+      "seg": "tips"
+    },
+    "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.": {
+      "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+      "zh": "每次英灵神殿检查重生时，该生物被生成的概率。",
+      "seg": "tips"
+    },
+    "Forest condition": {
+      "src": "Forest condition",
+      "zh": "森林条件",
+      "seg": "tips"
+    },
+    "If the creature can spawn in forests or cannot spawn in forests. Or both.": {
+      "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+      "zh": "该生物能否在森林中生成，或不能，或两者皆可。",
+      "seg": "tips"
+    },
+    "Maximum creature count": {
+      "src": "Maximum creature count",
+      "zh": "最大生物数量",
+      "seg": "tips"
+    },
+    "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.": {
+      "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+      "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。",
+      "seg": "tips"
+    },
+    "Configures the drops for the creature.": {
+      "src": "Configures the drops for the creature.",
+      "zh": "配置该生物的掉落。",
+      "seg": "tips"
+    },
+    "Drop config": {
+      "src": "Drop config",
+      "zh": "掉落配置",
+      "seg": "tips"
+    },
+    "per level": {
+      "src": "per level",
+      "zh": "每级",
+      "seg": "tips"
+    },
+    "Loot is multiplied by the creature's level.": {
+      "src": "Loot is multiplied by the creature's level.",
+      "zh": "战利品数量乘以生物的等级。",
+      "seg": "tips"
+    },
+    "per player": {
+      "src": "per player",
+      "zh": "每名玩家",
+      "seg": "tips"
+    },
+    "Drops one per player.": {
+      "src": "Drops one per player.",
+      "zh": "每名玩家掉落一个。",
+      "seg": "tips"
+    },
+    "Found invalid prefab name": {
+      "src": "Found invalid prefab name",
+      "zh": "发现无效的 prefab 名称",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Force Server Config": {
+      "src": "Force Server Config",
+      "zh": "强制使用服务器配置",
+      "seg": "tips"
+    },
+    "10 - Tames": {
+      "src": "10 - Tames",
+      "zh": "驯服生物",
+      "seg": "tips"
+    },
+    "Distance creatures maintain when following": {
+      "src": "Distance creatures maintain when following",
+      "zh": "生物跟随时的保持距离",
+      "seg": "tips"
+    },
+    "10 - Pet Bonding": {
+      "src": "10 - Pet Bonding",
+      "zh": "宠物羁绊",
+      "seg": "tips"
+    },
+    "Enable Bonding Restrictions": {
+      "src": "Enable Bonding Restrictions",
+      "zh": "启用羁绊限制",
+      "seg": "tips"
+    },
+    "Keeps persistent pet bonding/ownership enabled. Non-owners may still mount, ride, run, and fly saddled dragons, but ownership-only commands remain tied to the bonded playerID.": {
+      "src": "Keeps persistent pet bonding/ownership enabled. Non-owners may still mount, ride, run, and fly saddled dragons, but ownership-only commands remain tied to the bonded playerID.",
+      "zh": "保持宠物羁绊/归属系统启用。非主人仍可骑乘、驰骋与飞行已装鞍的飞龙，但仅限主人的指令只对羁绊玩家生效。",
+      "seg": "tips"
+    },
+    "Enable Lox Bonding": {
+      "src": "Enable Lox Bonding",
+      "zh": "启用平原牦牛羁绊",
+      "seg": "tips"
+    },
+    "Allow tamed Lox to use BetterRiding bonded ownership and become eligible for the Shift+I management window.": {
+      "src": "Allow tamed Lox to use BetterRiding bonded ownership and become eligible for the Shift+I management window.",
+      "zh": "允许驯服的平原牦牛使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。",
+      "seg": "tips"
+    },
+    "Enable Asksvin Bonding": {
+      "src": "Enable Asksvin Bonding",
+      "zh": "启用灰烬刚鬣羁绊",
+      "seg": "tips"
+    },
+    "Allow tamed Asksvin to use BetterRiding bonded ownership and become eligible for the Shift+I management window.": {
+      "src": "Allow tamed Asksvin to use BetterRiding bonded ownership and become eligible for the Shift+I management window.",
+      "zh": "允许驯服的灰烬刚鬣使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。",
+      "seg": "tips"
+    },
+    "Enable Wolf Bonding": {
+      "src": "Enable Wolf Bonding",
+      "zh": "启用狼羁绊",
+      "seg": "tips"
+    },
+    "Allow tamed Wolf to use BetterRiding bonded ownership and become eligible for the Shift+I management window.": {
+      "src": "Allow tamed Wolf to use BetterRiding bonded ownership and become eligible for the Shift+I management window.",
+      "zh": "允许驯服的狼使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。",
+      "seg": "tips"
+    },
+    "Enable Wolf Cub Bonding": {
+      "src": "Enable Wolf Cub Bonding",
+      "zh": "启用狼宝宝羁绊",
+      "seg": "tips"
+    },
+    "Allow tamed Wolf_cub to use BetterRiding bonded ownership and become eligible for the Shift+I management window.": {
+      "src": "Allow tamed Wolf_cub to use BetterRiding bonded ownership and become eligible for the Shift+I management window.",
+      "zh": "允许驯服的狼宝宝使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。",
+      "seg": "tips"
+    },
+    "Enable Moose Bonding": {
+      "src": "Enable Moose Bonding",
+      "zh": "启用驼鹿羁绊",
+      "seg": "tips"
+    },
+    "Allow tamed Moose to use BetterRiding bonded ownership and become eligible for the Shift+I management window.": {
+      "src": "Allow tamed Moose to use BetterRiding bonded ownership and become eligible for the Shift+I management window.",
+      "zh": "允许驯服的驼鹿使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。",
+      "seg": "tips"
+    },
+    "Enable Moose Calf Bonding": {
+      "src": "Enable Moose Calf Bonding",
+      "zh": "启用驼鹿幼崽羁绊",
+      "seg": "tips"
+    },
+    "Allow tamed Moose_calf to use BetterRiding bonded ownership and become eligible for the Shift+I management window.": {
+      "src": "Allow tamed Moose_calf to use BetterRiding bonded ownership and become eligible for the Shift+I management window.",
+      "zh": "允许驯服的驼鹿幼崽使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。",
+      "seg": "tips"
+    },
+    "Enable Passive Aggro": {
+      "src": "Enable Passive Aggro",
+      "zh": "启用被动/敌对指令",
+      "seg": "tips"
+    },
+    "Enable or disable the dragon Passive/Aggro command system.": {
+      "src": "Enable or disable the dragon Passive/Aggro command system.",
+      "zh": "启用或禁用飞龙的「被动/敌对」指令系统。",
+      "seg": "tips"
+    },
+    "HUD X": {
+      "src": "HUD X",
+      "zh": " HUD 横向位置",
+      "seg": "tips"
+    },
+    "Move full flight HUD left/right.": {
+      "src": "Move full flight HUD left/right.",
+      "zh": "左右移动整个飞行 HUD。",
+      "seg": "tips"
+    },
+    "HUD Y": {
+      "src": "HUD Y",
+      "zh": " HUD 纵向位置",
+      "seg": "tips"
+    },
+    "Move full flight HUD up/down.": {
+      "src": "Move full flight HUD up/down.",
+      "zh": "上下移动整个飞行 HUD。",
+      "seg": "tips"
+    },
+    "HUD Scale": {
+      "src": "HUD Scale",
+      "zh": "HUD 大小",
+      "seg": "tips"
+    },
+    "Scale full flight HUD.": {
+      "src": "Scale full flight HUD.",
+      "zh": "调整整个飞行 HUD。",
+      "seg": "tips"
+    },
+    "Altitude bar X position.": {
+      "src": "Altitude bar X position.",
+      "zh": "高度条 X 位置。",
+      "seg": "tips"
+    },
+    "Altitude bar Y position.": {
+      "src": "Altitude bar Y position.",
+      "zh": "高度条 Y 位置。",
+      "seg": "tips"
+    },
+    "Altitude Bar Width": {
+      "src": "Altitude Bar Width",
+      "zh": "高度条宽度",
+      "seg": "tips"
+    },
+    "Altitude bar max width.": {
+      "src": "Altitude bar max width.",
+      "zh": "高度条最大宽度。",
+      "seg": "tips"
+    },
+    "Altitude Bar Height": {
+      "src": "Altitude Bar Height",
+      "zh": "高度条高度",
+      "seg": "tips"
+    },
+    "Altitude bar height.": {
+      "src": "Altitude bar height.",
+      "zh": "高度条高度。",
+      "seg": "tips"
+    },
+    "Speed Bar X": {
+      "src": "Speed Bar X",
+      "zh": "速度条 X",
+      "seg": "tips"
+    },
+    "Speed bar X position.": {
+      "src": "Speed bar X position.",
+      "zh": "速度条 X 位置。",
+      "seg": "tips"
+    },
+    "Speed Bar Y": {
+      "src": "Speed Bar Y",
+      "zh": "速度条 Y",
+      "seg": "tips"
+    },
+    "Speed bar Y position.": {
+      "src": "Speed bar Y position.",
+      "zh": "速度条 Y 位置。",
+      "seg": "tips"
+    },
+    "Speed Bar Width": {
+      "src": "Speed Bar Width",
+      "zh": "速度条宽度",
+      "seg": "tips"
+    },
+    "Speed bar max width.": {
+      "src": "Speed bar max width.",
+      "zh": "速度条最大宽度。",
+      "seg": "tips"
+    },
+    "Speed Bar Height": {
+      "src": "Speed Bar Height",
+      "zh": "速度条高度",
+      "seg": "tips"
+    },
+    "Speed bar height.": {
+      "src": "Speed bar height.",
+      "zh": "速度条高度。",
+      "seg": "tips"
+    },
+    "Altitude Text X": {
+      "src": "Altitude Text X",
+      "zh": "高度数字 X",
+      "seg": "tips"
+    },
+    "Altitude number X position.": {
+      "src": "Altitude number X position.",
+      "zh": "高度数字 X 位置。",
+      "seg": "tips"
+    },
+    "Altitude Text Y": {
+      "src": "Altitude Text Y",
+      "zh": "高度数字 Y",
+      "seg": "tips"
+    },
+    "Altitude number Y position.": {
+      "src": "Altitude number Y position.",
+      "zh": "高度数字 Y 位置。",
+      "seg": "tips"
+    },
+    "Altitude Text Size": {
+      "src": "Altitude Text Size",
+      "zh": "高度数字字号",
+      "seg": "tips"
+    },
+    "Altitude number font size.": {
+      "src": "Altitude number font size.",
+      "zh": "高度数字字号。",
+      "seg": "tips"
+    },
+    "Speed Text X": {
+      "src": "Speed Text X",
+      "zh": "速度数字 X",
+      "seg": "tips"
+    },
+    "Speed number X position.": {
+      "src": "Speed number X position.",
+      "zh": "速度数字 X 位置。",
+      "seg": "tips"
+    },
+    "Speed Text Y": {
+      "src": "Speed Text Y",
+      "zh": "速度数字 Y",
+      "seg": "tips"
+    },
+    "Speed number Y position.": {
+      "src": "Speed number Y position.",
+      "zh": "速度数字 Y 位置。",
+      "seg": "tips"
+    },
+    "Speed Text Size": {
+      "src": "Speed Text Size",
+      "zh": "速度数字字号",
+      "seg": "tips"
+    },
+    "Speed number font size.": {
+      "src": "Speed number font size.",
+      "zh": "速度数字字号。",
+      "seg": "tips"
+    },
+    "Dash Icon X": {
+      "src": "Dash Icon X",
+      "zh": "冲刺图标 X",
+      "seg": "tips"
+    },
+    "Move the V dash skill icon left/right.": {
+      "src": "Move the V dash skill icon left/right.",
+      "zh": "左右移动 V 冲刺技能图标。",
+      "seg": "tips"
+    },
+    "Dash Icon Y": {
+      "src": "Dash Icon Y",
+      "zh": "冲刺图标 Y",
+      "seg": "tips"
+    },
+    "Move the V dash skill icon up/down.": {
+      "src": "Move the V dash skill icon up/down.",
+      "zh": "上下移动 V 冲刺技能图标。",
+      "seg": "tips"
+    },
+    "5 - Mount Controls": {
+      "src": "5 - Mount Controls",
+      "zh": "坐骑操控",
+      "seg": "tips"
+    },
+    "Use Space, Lctrl to Ascend and Descend": {
+      "src": "Use Space, Lctrl to Ascend and Descend",
+      "zh": "用空格/左Ctrl 升降",
+      "seg": "tips"
+    },
+    "If true, vertical movement is controlled by hotkeys. If false, uses mouse aim": {
+      "src": "If true, vertical movement is controlled by hotkeys. If false, uses mouse aim",
+      "zh": "开启时垂直移动由快捷键控制；关闭时由鼠标瞄准控制",
+      "seg": "tips"
+    },
+    "Ascend Key (Keyboard)": {
+      "src": "Ascend Key (Keyboard)",
+      "zh": "上升键（键盘）",
+      "seg": "tips"
+    },
+    "Keyboard key to ascend when flying": {
+      "src": "Keyboard key to ascend when flying",
+      "zh": "飞行时上升的键盘按键",
+      "seg": "tips"
+    },
+    "Descend Key (Keyboard)": {
+      "src": "Descend Key (Keyboard)",
+      "zh": "下降键（键盘）",
+      "seg": "tips"
+    },
+    "Keyboard key to descend when flying": {
+      "src": "Keyboard key to descend when flying",
+      "zh": "飞行时下降的键盘按键",
+      "seg": "tips"
+    },
+    "Flight Toggle Key (Keyboard)": {
+      "src": "Flight Toggle Key (Keyboard)",
+      "zh": "飞行切换键（键盘）",
+      "seg": "tips"
+    },
+    "Keyboard key to toggle flight mode on/off": {
+      "src": "Keyboard key to toggle flight mode on/off",
+      "zh": "开关飞行模式的键盘按键",
+      "seg": "tips"
+    },
+    "Ascend Key (Controller)": {
+      "src": "Ascend Key (Controller)",
+      "zh": "上升键（手柄）",
+      "seg": "tips"
+    },
+    "Controller button to ascend when flying (default: Y/Triangle)": {
+      "src": "Controller button to ascend when flying (default: Y/Triangle)",
+      "zh": "飞行时上升的手柄按键（默认：Y/△）",
+      "seg": "tips"
+    },
+    "Descend Key (Controller)": {
+      "src": "Descend Key (Controller)",
+      "zh": "下降键（手柄）",
+      "seg": "tips"
+    },
+    "Controller button to descend when flying (default: A/Cross)": {
+      "src": "Controller button to descend when flying (default: A/Cross)",
+      "zh": "飞行时下降的手柄按键（默认：A/✕）",
+      "seg": "tips"
+    },
+    "Flight Toggle Key (Controller)": {
+      "src": "Flight Toggle Key (Controller)",
+      "zh": "飞行切换键（手柄）",
+      "seg": "tips"
+    },
+    "Controller button to toggle flight mode (default: X/Square)": {
+      "src": "Controller button to toggle flight mode (default: X/Square)",
+      "zh": "开关飞行模式的手柄按键（默认：X/□）",
+      "seg": "tips"
+    },
+    "6 - Mount Stamina": {
+      "src": "6 - Mount Stamina",
+      "zh": "坐骑耐力",
+      "seg": "tips"
+    },
+    "Enable/disable stamina drain for jumping": {
+      "src": "Enable/disable stamina drain for jumping",
+      "zh": "启用/禁用跳跃的耐力消耗",
+      "seg": "tips"
+    },
+    "Enable/disable stamina drain for attacks": {
+      "src": "Enable/disable stamina drain for attacks",
+      "zh": "启用/禁用攻击的耐力消耗",
+      "seg": "tips"
+    },
+    "Amount of stamina drained per jump": {
+      "src": "Amount of stamina drained per jump",
+      "zh": "每次跳跃消耗的耐力",
+      "seg": "tips"
+    },
+    "Amount of stamina drained per attack": {
+      "src": "Amount of stamina drained per attack",
+      "zh": "每次攻击消耗的耐力",
+      "seg": "tips"
+    },
+    "Cooldown between attacks for non-dragon saddle mounts such as Lox and Askvin. Configured dragons do not use this cooldown.": {
+      "src": "Cooldown between attacks for non-dragon saddle mounts such as Lox and Askvin. Configured dragons do not use this cooldown.",
+      "zh": "平原牦牛、灰烬刚鬣等非飞龙坐骑的攻击冷却。已配置的飞龙不使用此项冷却。",
+      "seg": "tips"
+    },
+    "7 - Mount Attacks": {
+      "src": "7 - Mount Attacks",
+      "zh": "坐骑攻击",
+      "seg": "tips"
+    },
+    "Disable Dragon Mount Attacks": {
+      "src": "Disable Dragon Mount Attacks",
+      "zh": "禁用飞龙坐骑攻击",
+      "seg": "tips"
+    },
+    "When enabled, players cannot manually trigger attacks while riding configured dragons. Dragon AI attacks are still allowed unless Disable All Dragon Attacks is also enabled.": {
+      "src": "When enabled, players cannot manually trigger attacks while riding configured dragons. Dragon AI attacks are still allowed unless Disable All Dragon Attacks is also enabled.",
+      "zh": "启用后，骑乘已配置的飞龙时无法手动触发攻击。若「禁用所有飞龙攻击」未同时启用，飞龙 AI 攻击仍然有效。",
+      "seg": "tips"
+    },
+    "Disable Vanilla Mount Attacks": {
+      "src": "Disable Vanilla Mount Attacks",
+      "zh": "禁用原版坐骑攻击",
+      "seg": "tips"
+    },
+    "When enabled, players cannot manually trigger attacks while riding non-dragon saddle mounts such as Lox and Askvin.": {
+      "src": "When enabled, players cannot manually trigger attacks while riding non-dragon saddle mounts such as Lox and Askvin.",
+      "zh": "启用后，骑乘平原牦牛、灰烬刚鬣等非飞龙坐骑时无法手动触发攻击。",
+      "seg": "tips"
+    },
+    "Disable All Dragon Attacks": {
+      "src": "Disable All Dragon Attacks",
+      "zh": "禁用所有飞龙攻击",
+      "seg": "tips"
+    },
+    "MASTER DRAGON ATTACK KILL-SWITCH. When enabled, configured dragons cannot attack at all: AI attacks are blocked and players cannot manually trigger dragon attacks while riding.": {
+      "src": "MASTER DRAGON ATTACK KILL-SWITCH. When enabled, configured dragons cannot attack at all: AI attacks are blocked and players cannot manually trigger dragon attacks while riding.",
+      "zh": "飞龙攻击总开关。启用后，已配置的飞龙完全无法攻击：AI 攻击被阻止，骑乘时也无法手动触发飞龙攻击。",
+      "seg": "tips"
+    },
+    "Key to perform the third mount attack": {
+      "src": "Key to perform the third mount attack",
+      "zh": "执行第三次坐骑攻击的按键",
+      "seg": "tips"
+    },
+    "8 - Flight Visuals": {
+      "src": "8 - Flight Visuals",
+      "zh": "飞行视觉效果",
+      "seg": "tips"
+    },
+    "Enable Tilt and Banking": {
+      "src": "Enable Tilt and Banking",
+      "zh": "启用倾斜与侧倾",
+      "seg": "tips"
+    },
+    "Enable smooth tilt and banking animations during flight": {
+      "src": "Enable smooth tilt and banking animations during flight",
+      "zh": "启用飞行时平滑的俯仰与侧倾动画",
+      "seg": "tips"
+    },
+    "Maximum roll angle when turning (degrees)": {
+      "src": "Maximum roll angle when turning (degrees)",
+      "zh": "转弯时的最大侧倾角（度）",
+      "seg": "tips"
+    },
+    "How quickly the mount banks when turning": {
+      "src": "How quickly the mount banks when turning",
+      "zh": "坐骑转弯时侧倾的快慢",
+      "seg": "tips"
+    },
+    "Maximum pitch angle when ascending/descending (degrees)": {
+      "src": "Maximum pitch angle when ascending/descending (degrees)",
+      "zh": "升降时的最大俯仰角（度）",
+      "seg": "tips"
+    },
+    "How quickly the mount pitches up/down": {
+      "src": "How quickly the mount pitches up/down",
+      "zh": "坐骑俯仰的快慢",
+      "seg": "tips"
+    },
+    "Tilt Return Smooth Time": {
+      "src": "Tilt Return Smooth Time",
+      "zh": "回平平滑时间",
+      "seg": "tips"
+    },
+    "How smoothly the mount returns to level flight": {
+      "src": "How smoothly the mount returns to level flight",
+      "zh": "坐骑恢复平飞的平滑程度",
+      "seg": "tips"
+    },
+    "09 - Aiming": {
+      "src": "09 - Aiming",
+      "zh": "瞄准",
+      "seg": "tips"
+    },
+    "01 - Aim Toggle Key": {
+      "src": "01 - Aim Toggle Key",
+      "zh": "瞄准切换键",
+      "seg": "tips"
+    },
+    "Key to toggle aiming mode": {
+      "src": "Key to toggle aiming mode",
+      "zh": "切换瞄准模式的按键",
+      "seg": "tips"
+    },
+    "02 - Aim Mode Key": {
+      "src": "02 - Aim Mode Key",
+      "zh": "瞄准模式切换键",
+      "seg": "tips"
+    },
+    "Key to cycle through aim modes": {
+      "src": "Key to cycle through aim modes",
+      "zh": "循环切换瞄准模式的按键",
+      "seg": "tips"
+    },
+    "03 - First Person": {
+      "src": "03 - First Person",
+      "zh": "第一人称",
+      "seg": "tips"
+    },
+    "Enable first-person camera when aiming": {
+      "src": "Enable first-person camera when aiming",
+      "zh": "瞄准时启用第一人称视角",
+      "seg": "tips"
+    },
+    "04 - Origin Bone": {
+      "src": "04 - Origin Bone",
+      "zh": "弹道起点骨骼",
+      "seg": "tips"
+    },
+    "Custom bone name for projectile spawn (leave empty for auto-detect)": {
+      "src": "Custom bone name for projectile spawn (leave empty for auto-detect)",
+      "zh": "投射物起点骨骼的自定义名称（留空自动检测）",
+      "seg": "tips"
+    },
+    "05 - Origin Offset X": {
+      "src": "05 - Origin Offset X",
+      "zh": "起点偏差 X",
+      "seg": "tips"
+    },
+    "X offset from origin bone": {
+      "src": "X offset from origin bone",
+      "zh": "相对起点骨骼的 X 偏差",
+      "seg": "tips"
+    },
+    "06 - Origin Offset Y": {
+      "src": "06 - Origin Offset Y",
+      "zh": "起点偏差 Y",
+      "seg": "tips"
+    },
+    "Y offset from origin bone": {
+      "src": "Y offset from origin bone",
+      "zh": "相对起点骨骼的 Y 偏差",
+      "seg": "tips"
+    },
+    "07 - Origin Offset Z": {
+      "src": "07 - Origin Offset Z",
+      "zh": "起点偏差 Z",
+      "seg": "tips"
+    },
+    "Z offset from origin bone": {
+      "src": "Z offset from origin bone",
+      "zh": "相对起点骨骼的 Z 偏差",
+      "seg": "tips"
+    },
+    "No item selected.": {
+      "src": "No item selected.",
+      "zh": "未选择物品。",
+      "seg": "tips"
+    },
+    "Player not available.": {
+      "src": "Player not available.",
+      "zh": "玩家不可用。",
+      "seg": "tips"
+    },
+    "Inventory not available.": {
+      "src": "Inventory not available.",
+      "zh": "物品栏不可用。",
+      "seg": "tips"
+    },
+    "This dragon is not tamed.": {
+      "src": "This dragon is not tamed.",
+      "zh": "这头飞龙尚未驯服。",
+      "seg": "tips"
+    },
+    "Dragon has no feeding AI.": {
+      "src": "Dragon has no feeding AI.",
+      "zh": "这头飞龙没有进食 AI。",
+      "seg": "tips"
+    },
+    "Your dragon does not eat that.": {
+      "src": "Your dragon does not eat that.",
+      "zh": "你的飞龙不吃这个。",
+      "seg": "tips"
+    },
+    "That food is no longer in your inventory.": {
+      "src": "That food is no longer in your inventory.",
+      "zh": "该食物已不在你的物品栏中。",
+      "seg": "tips"
+    },
+    "Dragon feeding failed.": {
+      "src": "Dragon feeding failed.",
+      "zh": "喂食失败。",
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "seg": "tips"
+    },
+    "You moved too far away from your pet": {
+      "src": "You moved too far away from your pet",
+      "zh": "你离宠物太远了",
+      "seg": "tips"
+    },
+    "No bonded pet nearby": {
+      "src": "No bonded pet nearby",
+      "zh": "附近没有羁绊宠物",
+      "seg": "tips"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "seg": "tips"
+    },
+    "Moose": {
+      "src": "Moose",
+      "zh": "驼鹿",
+      "seg": "tips"
+    },
+    "<color=#7CFC00>E</color> - Mount / Dismount\n<color=#7CFC00>W</color> - Move Forward\n<color=#7CFC00>S</color> - Halt / Stop\n<color=#7CFC00>F</color> - Fly / Land\n<color=#7CFC00>R</color> - <color=#FF9E29>Auto Fly Toggle</color>: Toggle free movement and look around while traveling.\n<color=#7CFC00>Hold Ctrl</color> - Descend\n<color=#7CFC00>Hold Spacebar</color> - Ascend": {
+      "src": "<color=#7CFC00>E</color> - Mount / Dismount\n<color=#7CFC00>W</color> - Move Forward\n<color=#7CFC00>S</color> - Halt / Stop\n<color=#7CFC00>F</color> - Fly / Land\n<color=#7CFC00>R</color> - <color=#FF9E29>Auto Fly Toggle</color>: Toggle free movement and look around while traveling.\n<color=#7CFC00>Hold Ctrl</color> - Descend\n<color=#7CFC00>Hold Spacebar</color> - Ascend",
+      "zh": "<color=#7CFC00>E</color> - 上龙 / 下龙\n<color=#7CFC00>W</color> - 前进\n<color=#7CFC00>S</color> - 停止\n<color=#7CFC00>F</color> - 起飞 / 降落\n<color=#7CFC00>R</color> - <color=#FF9E29>自动飞行切换</color>：旅行时切换自由移动并环顾四周。\n<color=#7CFC00>按住 Ctrl</color> - 下降\n<color=#7CFC00>按住空格</color> - 上升",
+      "seg": "tips"
+    },
+    "<color=#7CFC00>Shift + B</color> - Recall Companion: Your dragon or pet will rush to your side.\n<color=#7CFC00>Shift + F</color> - Aerial Recall: Flying companions will return to their rider.\n<color=#7CFC00>Shift + V</color> - Stay: Command your companion to stop and remain in place. Flying companions will land and wait.": {
+      "src": "<color=#7CFC00>Shift + B</color> - Recall Companion: Your dragon or pet will rush to your side.\n<color=#7CFC00>Shift + F</color> - Aerial Recall: Flying companions will return to their rider.\n<color=#7CFC00>Shift + V</color> - Stay: Command your companion to stop and remain in place. Flying companions will land and wait.",
+      "zh": "<color=#7CFC00>Shift + B</color> - 召回同伴：你的飞龙或宠物会飞奔到你身边。\n<color=#7CFC00>Shift + F</color> - 空中召回：飞行中的同伴会回到骑手身边。\n<color=#7CFC00>Shift + V</color> - 留下：命令同伴停下待在原地。飞行中的同伴会降落等候。",
+      "seg": "tips"
+    },
+    "Stand near one of your owned companions and press <color=#B266FF>Shift + I</color> to open Companion Management.\n\nFrom this window you can view health, hunger and preferred food, change companion behaviour, and choose the mount's name colour.": {
+      "src": "Stand near one of your owned companions and press <color=#B266FF>Shift + I</color> to open Companion Management.\n\nFrom this window you can view health, hunger and preferred food, change companion behaviour, and choose the mount's name colour.",
+      "zh": "站在你拥有的同伴旁边，按 <color=#B266FF>Shift + I</color> 打开同伴管理。\n\n在此窗口可查看生命值、饥饿度与偏好食物，更改同伴行为，并选择坐骑名字的颜色。",
+      "seg": "tips"
+    },
+    "<color=#FFB81F>MOUNTING & TRAVEL</color>\n<color=#7CFC00>E</color> - Mount / Dismount\n<color=#7CFC00>W</color> - Move Forward\n<color=#7CFC00>S</color> - Halt / Stop\n<color=#7CFC00>F</color> - Fly / Land\n<color=#7CFC00>R</color> - <color=#FF9E29>Auto Fly Toggle</color>: Toggle free movement and look around while traveling\n<color=#7CFC00>Hold Ctrl</color> - Descend\n<color=#7CFC00>Hold Spacebar</color> - Ascend\n\n<color=#FFB81F>COMPANION COMMANDS</color>\n<color=#7CFC00>Shift + B</color> - Recall Companion: Your dragon or pet will rush to your side\n<color=#7CFC00>Shift + F</color> - Aerial Recall: Flying companions will return to their rider\n<color=#7CFC00>Shift + V</color> - Stay: Command your companion to stop and remain in place. Flying companions will land and wait\n\n<color=#FFB81F>COMPANION MANAGEMENT</color>\n<color=#B266FF>Shift + I</color> - Open Companion Management\nView health, hunger and preferred food, change behaviour, and choose the mount's name colour.\n\n<color=#FFB81F>DRAGON ATTACKS</color>\nEach dragon has different attacks!\nLeft Click - Primary Attack\nMiddle Click - Secondary Attack\nV - Third Attack or Defensive Maneuver\n\n<color=#FFB81F>DRAGON AIM</color>\n<color=#7CFC00>Z</color> - Dragon Aim\n<color=#7CFC00>X</color> - Switch Dragon Aim between Third Person and First Person": {
+      "src": "<color=#FFB81F>MOUNTING & TRAVEL</color>\n<color=#7CFC00>E</color> - Mount / Dismount\n<color=#7CFC00>W</color> - Move Forward\n<color=#7CFC00>S</color> - Halt / Stop\n<color=#7CFC00>F</color> - Fly / Land\n<color=#7CFC00>R</color> - <color=#FF9E29>Auto Fly Toggle</color>: Toggle free movement and look around while traveling\n<color=#7CFC00>Hold Ctrl</color> - Descend\n<color=#7CFC00>Hold Spacebar</color> - Ascend\n\n<color=#FFB81F>COMPANION COMMANDS</color>\n<color=#7CFC00>Shift + B</color> - Recall Companion: Your dragon or pet will rush to your side\n<color=#7CFC00>Shift + F</color> - Aerial Recall: Flying companions will return to their rider\n<color=#7CFC00>Shift + V</color> - Stay: Command your companion to stop and remain in place. Flying companions will land and wait\n\n<color=#FFB81F>COMPANION MANAGEMENT</color>\n<color=#B266FF>Shift + I</color> - Open Companion Management\nView health, hunger and preferred food, change behaviour, and choose the mount's name colour.\n\n<color=#FFB81F>DRAGON ATTACKS</color>\nEach dragon has different attacks!\nLeft Click - Primary Attack\nMiddle Click - Secondary Attack\nV - Third Attack or Defensive Maneuver\n\n<color=#FFB81F>DRAGON AIM</color>\n<color=#7CFC00>Z</color> - Dragon Aim\n<color=#7CFC00>X</color> - Switch Dragon Aim between Third Person and First Person",
+      "zh": "<color=#FFB81F>骑乘与出行</color>\n<color=#7CFC00>E</color> - 上龙 / 下龙\n<color=#7CFC00>W</color> - 前进\n<color=#7CFC00>S</color> - 停止\n<color=#7CFC00>F</color> - 起飞 / 降落\n<color=#7CFC00>R</color> - <color=#FF9E29>自动飞行切换</color>：旅行时切换自由移动并环顾四周\n<color=#7CFC00>按住 Ctrl</color> - 下降\n<color=#7CFC00>按住空格</color> - 上升\n\n<color=#FFB81F>同伴指令</color>\n<color=#7CFC00>Shift + B</color> - 召回同伴：你的飞龙或宠物会飞奔到你身边\n<color=#7CFC00>Shift + F</color> - 空中召回：飞行中的同伴会回到骑手身边\n<color=#7CFC00>Shift + V</color> - 留下：命令同伴停下待在原地。飞行中的同伴会降落等候\n\n<color=#FFB81F>同伴管理</color>\n<color=#B266FF>Shift + I</color> - 打开同伴管理\n查看生命值、饥饿度与偏好食物，更改行为，并选择坐骑名字的颜色。\n\n<color=#FFB81F>飞龙攻击</color>\n每头飞龙的攻击方式各不相同！\n左键 - 主攻击\n中键 - 副攻击\nV - 第三攻击或防御机动\n\n<color=#FFB81F>飞龙瞄准</color>\n<color=#7CFC00>Z</color> - 飞龙瞄准\n<color=#7CFC00>X</color> - 在第三人称与第一人称之间切换飞龙瞄准",
+      "seg": "tips"
+    },
+    "Companions have preferred foods.\n\nOpen Companion Management to see the foods accepted by the current creature. Drag a valid food onto the companion's feeding area to feed it.\n\nFeeding time is preserved when supported companions are dismissed and summoned again.": {
+      "src": "Companions have preferred foods.\n\nOpen Companion Management to see the foods accepted by the current creature. Drag a valid food onto the companion's feeding area to feed it.\n\nFeeding time is preserved when supported companions are dismissed and summoned again.",
+      "zh": "同伴各有偏好的食物。\n\n打开「同伴管理」可查看当前生物接受的食物。把合适的食物拖到同伴的进食区域即可喂食。\n\n受支持的同伴被收回后再召唤时，喂食进度会保留。",
+      "seg": "tips"
+    },
+    "Some mounts use stamina for movement and combat actions.\n\nRunning, flying, boosting or attacking may consume stamina depending on the mount and server configuration. Allow stamina to recover before attempting another demanding action.": {
+      "src": "Some mounts use stamina for movement and combat actions.\n\nRunning, flying, boosting or attacking may consume stamina depending on the mount and server configuration. Allow stamina to recover before attempting another demanding action.",
+      "zh": "部分坐骑的移动与战斗动作会消耗耐力。\n\n奔跑、飞行、冲刺或攻击是否消耗耐力取决于坐骑与服务器配置。进行下一个高消耗动作前，先让耐力恢复。",
+      "seg": "tips"
+    },
+    "<color=#7CFC00>F</color> - Fly / Land\n<color=#7CFC00>R</color> - <color=#FF9E29>Auto Fly Toggle</color>: Toggle free movement and look around while traveling.\n<color=#7CFC00>Hold Ctrl</color> - Descend\n<color=#7CFC00>Hold Spacebar</color> - Ascend\n<color=#7CFC00>Shift + F</color> - Aerial Recall: Flying companions will return to their rider.\n\nWhile mounted:\n<color=#7CFC00>Z</color> - Dragon Aim\n<color=#7CFC00>X</color> - Switch Dragon Aim between Third Person and First Person.": {
+      "src": "<color=#7CFC00>F</color> - Fly / Land\n<color=#7CFC00>R</color> - <color=#FF9E29>Auto Fly Toggle</color>: Toggle free movement and look around while traveling.\n<color=#7CFC00>Hold Ctrl</color> - Descend\n<color=#7CFC00>Hold Spacebar</color> - Ascend\n<color=#7CFC00>Shift + F</color> - Aerial Recall: Flying companions will return to their rider.\n\nWhile mounted:\n<color=#7CFC00>Z</color> - Dragon Aim\n<color=#7CFC00>X</color> - Switch Dragon Aim between Third Person and First Person.",
+      "zh": "<color=#7CFC00>F</color> - 起飞 / 降落\n<color=#7CFC00>R</color> - <color=#FF9E29>自动飞行切换</color>：旅行时切换自由移动并环顾四周。\n<color=#7CFC00>按住 Ctrl</color> - 下降\n<color=#7CFC00>按住空格</color> - 上升\n<color=#7CFC00>Shift + F</color> - 空中召回：飞行中的同伴会回到骑手身边。\n\n骑乘时：\n<color=#7CFC00>Z</color> - 飞龙瞄准\n<color=#7CFC00>X</color> - 在第三人称与第一人称之间切换飞龙瞄准。",
+      "seg": "tips"
+    },
+    "Each dragon has different attacks!\n\nLeft Click - Primary Attack\nMiddle Click - Secondary Attack\nV - Third Attack or Defensive Maneuver": {
+      "src": "Each dragon has different attacks!\n\nLeft Click - Primary Attack\nMiddle Click - Secondary Attack\nV - Third Attack or Defensive Maneuver",
+      "zh": "每头飞龙的攻击方式各不相同！\n\n左键 - 主攻击\n中键 - 副攻击\nV - 第三攻击或防御机动",
+      "seg": "tips"
+    },
+    "When a supported companion is defeated, it may become injured instead of permanently consuming its summoning item.\n\nAn injured companion cannot be summoned again until its injury cooldown has expired.": {
+      "src": "When a supported companion is defeated, it may become injured instead of permanently consuming its summoning item.\n\nAn injured companion cannot be summoned again until its injury cooldown has expired.",
+      "zh": "受支持的同伴被击败时可能会受伤倒下，而不是永久消耗其召唤物品。\n\n受伤的同伴在伤势冷却结束前无法再次召唤。",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "No pets nearby": {
+      "src": "No pets nearby",
+      "zh": "附近没有宠物",
+      "seg": "tips"
+    },
+    "No owned pets nearby": {
+      "src": "No owned pets nearby",
+      "zh": "附近没有你的宠物",
+      "seg": "tips"
+    },
+    "Pet bonded to you": {
+      "src": "Pet bonded to you",
+      "zh": "宠物已与你建立羁绊",
+      "seg": "tips"
+    },
+    "Passive": {
+      "src": "Passive",
+      "zh": "被动",
+      "seg": "tips"
+    },
+    "Aggressive": {
+      "src": "Aggressive",
+      "zh": "攻击性",
+      "seg": "tips"
+    },
+    "This beast is bonded to another rider": {
+      "src": "This beast is bonded to another rider",
+      "zh": "这头坐骑已与其他骑手建立羁绊",
+      "seg": "tips"
+    },
+    "Bonded Rider:": {
+      "src": "Bonded Rider:",
+      "zh": "羁绊骑手：",
+      "seg": "tips"
+    },
+    "Follow": {
+      "src": "Follow",
+      "zh": "跟随",
+      "seg": "tips"
+    },
+    "Button": {
+      "src": "Button",
+      "zh": "按键",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Controller A": {
+      "src": "Controller A",
+      "zh": "手柄 A",
+      "seg": "tips"
+    },
+    "Controller B": {
+      "src": "Controller B",
+      "zh": "手柄 B",
+      "seg": "tips"
+    },
+    "Controller X": {
+      "src": "Controller X",
+      "zh": "手柄 X",
+      "seg": "tips"
+    },
+    "Controller Y": {
+      "src": "Controller Y",
+      "zh": "手柄 Y",
+      "seg": "tips"
+    },
+    "Controller LB": {
+      "src": "Controller LB",
+      "zh": "手柄 LB",
+      "seg": "tips"
+    },
+    "Controller RB": {
+      "src": "Controller RB",
+      "zh": "手柄 RB",
+      "seg": "tips"
+    },
+    "Controller Back": {
+      "src": "Controller Back",
+      "zh": "手柄 Back",
+      "seg": "tips"
+    },
+    "Controller Start": {
+      "src": "Controller Start",
+      "zh": "手柄 Start",
+      "seg": "tips"
+    },
+    "Controller L3": {
+      "src": "Controller L3",
+      "zh": "手柄 L3",
+      "seg": "tips"
+    },
+    "Attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "控制",
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "seg": "tips"
+    },
+    "Dragon Aim: Deactivated": {
+      "src": "Dragon Aim: Deactivated",
+      "zh": "飞龙瞄准：已关闭",
+      "seg": "tips"
+    },
+    "Dragon Aim: Activated": {
+      "src": "Dragon Aim: Activated",
+      "zh": "飞龙瞄准：已开启",
+      "seg": "tips"
+    },
+    "Aim View: Third Person": {
+      "src": "Aim View: Third Person",
+      "zh": "瞄准视角：第三人称",
+      "seg": "tips"
+    },
+    "Aim View: First Person": {
+      "src": "Aim View: First Person",
+      "zh": "瞄准视角：第一人称",
+      "seg": "tips"
+    },
+    "Dragon Aim - Third Person": {
+      "src": "Dragon Aim - Third Person",
+      "zh": "飞龙瞄准 - 第三人称",
+      "seg": "tips"
+    },
+    "Dragon Aim - First Person": {
+      "src": "Dragon Aim - First Person",
+      "zh": "飞龙瞄准 - 第一人称",
+      "seg": "tips"
+    },
+    "Head": {
+      "src": "Head",
+      "zh": "头部",
+      "seg": "tips"
+    },
+    "Failed loading embedded AssetBundle 'yggdrahsbetterriding':": {
+      "src": "Failed loading embedded AssetBundle 'yggdrahsbetterriding':",
+      "zh": "加载内嵌 AssetBundle 'yggdrahsbetterriding' 失败："
+    },
+    "BetterRiding Installed: 1.0.3\n Needed:": {
+      "src": "BetterRiding Installed: 1.0.3\n Needed:",
+      "zh": "BetterRiding 已安装：1.0.3\n 所需版本："
+    },
+    "is not hungry.": {
+      "src": "is not hungry.",
+      "zh": "还不饿。"
+    },
+    "Dragon UI feeding failed:": {
+      "src": "Dragon UI feeding failed:",
+      "zh": "龙 UI 喂养失败："
+    },
+    "<color=orange>Growth: 100% - Waiting for rider to dismount</color>": {
+      "src": "<color=orange>Growth: 100% - Waiting for rider to dismount</color>",
+      "zh": "<color=orange>成长：100% - 等待骑手下马</color>"
+    },
+    "This beast is bonded to": {
+      "src": "This beast is bonded to",
+      "zh": "这只猛兽已与"
+    },
+    "<color=orange>Bonded Rider:": {
+      "src": "<color=orange>Bonded Rider:",
+      "zh": "<color=orange>羁绊骑手："
+    },
+    "Controller R3": {
+      "src": "Controller R3",
+      "zh": " 手柄 R3 键"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "Keeps persistent pet bonding/ownership enabled. Non-owners may still mount, ride, run, and fly saddled dragons, but ownership-only commands remain tied to the bonded playerID. [Synced with Server]": {
+      "src": "Keeps persistent pet bonding/ownership enabled. Non-owners may still mount, ride, run, and fly saddled dragons, but ownership-only commands remain tied to the bonded playerID. [Synced with Server]",
+      "zh": "保持宠物羁绊/归属系统启用。非主人仍可骑乘、驰骋与飞行已装鞍的飞龙，但仅限主人的指令只对羁绊玩家生效。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Allow tamed Asksvin to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]": {
+      "src": "Allow tamed Asksvin to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+      "zh": "允许驯服的灰烬刚鬣使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Allow tamed Wolf_cub to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]": {
+      "src": "Allow tamed Wolf_cub to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+      "zh": "允许驯服的狼宝宝使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Allow tamed Moose_calf to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]": {
+      "src": "Allow tamed Moose_calf to use BetterRiding bonded ownership and become eligible for the Shift+I management window. [Synced with Server]",
+      "zh": "允许驯服的驼鹿幼崽使用 BetterRiding 羁绊归属，并可用 Shift+I 打开管理窗口。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Enable or disable the dragon Passive/Aggro command system. [Synced with Server]": {
+      "src": "Enable or disable the dragon Passive/Aggro command system. [Synced with Server]",
+      "zh": "启用或禁用飞龙的「被动/敌对」指令系统。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Cooldown between attacks for non-dragon saddle mounts such as Lox and Askvin. Configured dragons do not use this cooldown. [Synced with Server]": {
+      "src": "Cooldown between attacks for non-dragon saddle mounts such as Lox and Askvin. Configured dragons do not use this cooldown. [Synced with Server]",
+      "zh": "平原牦牛、灰烬刚鬣等非飞龙坐骑的攻击冷却。已配置的飞龙不使用此项冷却。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "When enabled, players cannot manually trigger attacks while riding configured dragons. Dragon AI attacks are still allowed unless Disable All Dragon Attacks is also enabled. [Synced with Server]": {
+      "src": "When enabled, players cannot manually trigger attacks while riding configured dragons. Dragon AI attacks are still allowed unless Disable All Dragon Attacks is also enabled. [Synced with Server]",
+      "zh": "启用后，骑乘已配置的飞龙时无法手动触发攻击。若「禁用所有飞龙攻击」未同时启用，飞龙 AI 攻击仍然有效。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "When enabled, players cannot manually trigger attacks while riding non-dragon saddle mounts such as Lox and Askvin. [Synced with Server]": {
+      "src": "When enabled, players cannot manually trigger attacks while riding non-dragon saddle mounts such as Lox and Askvin. [Synced with Server]",
+      "zh": "启用后，骑乘平原牦牛、灰烬刚鬣等非飞龙坐骑时无法手动触发攻击。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "MASTER DRAGON ATTACK KILL-SWITCH. When enabled, configured dragons cannot attack at all: AI attacks are blocked and players cannot manually trigger dragon attacks while riding. [Synced with Server]": {
+      "src": "MASTER DRAGON ATTACK KILL-SWITCH. When enabled, configured dragons cannot attack at all: AI attacks are blocked and players cannot manually trigger dragon attacks while riding. [Synced with Server]",
+      "zh": "飞龙攻击总开关。启用后，已配置的飞龙完全无法攻击：AI 攻击被阻止，骑乘时也无法手动触发飞龙攻击。 [与服务器同步]",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Upgrade level {0}:",
+      "replacement": "升级等级 {0}：",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass86_0.<drawRequirementsConfigTable>b__0"
+      ]
+    },
+    {
+      "template": "<color=orange>Growth: {0}%</color>",
+      "replacement": "<color=orange>生长：{0}%</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BetterRiding.Behavior.GrowupProgressPatch.Postfix"
+      ]
+    },
+    {
+      "template": "Controller Button {0}",
+      "replacement": "手柄按钮 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BetterRiding.Behaviour.InputHelper.GetKeyName"
+      ]
+    },
+    {
+      "template": "Skill increased {0}: {1}",
+      "replacement": "{0} 技能提升：{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatRaiseskill"
+      ]
+    },
+    {
+      "template": "Skill {0} = {1}",
+      "replacement": "技能 {0} = {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatRaiseskill"
+      ]
+    },
+    {
+      "template": "Skill {0} reset",
+      "replacement": "技能 {0} 已重置",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatResetSkill"
+      ]
+    },
+    {
+      "template": "{0} damage dealt by {1}.",
+      "replacement": "{0} 由 {1} 造成的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage",
+      "replacement": "{0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} damage dealt increase per level for {1}.",
+      "replacement": "{0} 为 {1} 每级提升的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage Per Level",
+      "replacement": "{0} 每级伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} is not hungry.",
+      "replacement": "{0} 不饿。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterRiding.DragonUI.DragonFeedingHandler.TryFeed"
+      ]
+    },
+    {
+      "template": "Fed {0}",
+      "replacement": "已喂食 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterRiding.DragonUI.DragonFeedingHandler.TryFeed"
+      ]
+    },
+    {
+      "template": "{0}\n<color=orange>Growth: 100% - Waiting for rider to dismount</color>",
+      "replacement": "{0}\n<color=orange>成长：100% - 等待骑手下马</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterRiding.Behavior.GrowupProgressPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0}\n<color=orange>Growth: {1}%</color>",
+      "replacement": "{0}\n<color=orange>成长：{1}%</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterRiding.Behavior.GrowupProgressPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0}\n<color=orange>Bonded Rider: {1}</color>",
+      "replacement": "{0}\n<color=orange>绑定骑手：{1}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterRiding.Patches.Pets.DragonPetOwnershipRestrictions/Tameable_GetHoverText_ShowOwner_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mp_fgrp_knockback": {
+      "src": "Knockback",
+      "zh": "击退"
+    },
+    "mp_choice_slash": {
+      "src": "Slash",
+      "zh": "劈砍"
+    },
+    "mp_choice_pierce": {
+      "src": "Pierce",
+      "zh": "戳刺"
+    },
+    "mp_choice_blunt": {
+      "src": "Blunt",
+      "zh": "锤击"
+    },
+    "mp_choice_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mp_choice_pickaxe": {
+      "src": "Pickaxe",
+      "zh": "镐"
+    },
+    "mp_choice_fire": {
+      "src": "Fire",
+      "zh": "火焰"
+    },
+    "mp_choice_poison": {
+      "src": "Poison",
+      "zh": "蛊毒"
+    },
+    "mp_choice_lightning": {
+      "src": "Lightning",
+      "zh": "闪电"
+    },
+    "mp_choice_light": {
+      "src": "Light",
+      "zh": "光辉"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    },
+    "mp_stor_btn_stack": {
+      "src": "Stack",
+      "zh": "堆叠"
+    },
+    "mp_tamewin_hungry": {
+      "src": "Hungry",
+      "zh": "饥饿"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_craftsort_weight": {
+      "src": "Weight",
+      "zh": "重量"
+    },
+    "fairy_spell_d_resistance_name": {
+      "src": "Resistance",
+      "zh": "抗性"
+    },
+    "vnpc_roster_hp": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "mod_epicloot_me_increaseeitr_prefix1": {
+      "src": "Eitr",
+      "zh": "埃达之能"
+    },
+    "vnpc_order_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mod_epicloot_bounties_prefix_spirit": {
+      "src": "Spirit",
+      "zh": "精神"
+    },
+    "mp_admin_tamed": {
+      "src": "Tamed",
+      "zh": "已驯养"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    }
+  }
+}

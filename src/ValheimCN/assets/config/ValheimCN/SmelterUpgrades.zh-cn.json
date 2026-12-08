@@ -1,0 +1,1248 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "zl.smelterupgrades",
+    "targetName": "SmelterUpgrades",
+    "targetVersion": "1.1.5",
+    "displayName": "Smelter Upgrades - 熔炉升级",
+    "md5": "95672804bc0a87caf61c2c3c4e2d0f1a",
+    "size": 1321472
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "SurtlingCores": "焰灵之核",
+      "FeederChest": "供料箱",
+      "kiln_vents": "窑口通风",
+      "wood_rack": "木架",
+      "bellows": "熔炉风箱",
+      "ore_hopper": "矿石料斗",
+      "tuyeres": "熔炉风口",
+      "charging_ramp": "装料斜坡",
+      "Dump": "导出"
+    },
+    "config": {
+      "General::UpgradeStations": {
+        "name": "可升级工作站",
+        "desc": {
+          "src": "Prefab names of the stations that accept upgrade pieces. Comma separated.",
+          "zh": "可安装升级部件的设施的预制体名，以逗号分隔。"
+        }
+      },
+      "SurtlingCores::Stations": {
+        "name": "工作站",
+        "desc": {
+          "src": "Prefab names of the stations that accept Surtling Cores as fuel. Comma separated. Stations with no fuel at all, such as the charcoal kiln, ignore this.",
+          "zh": "可使用焰灵之核作为燃料的设施的预制体名，以逗号分隔。本身完全不需要燃料的设施（如木炭窑）不受此项影响。"
+        },
+        "value": {
+          "src": "smelter,blastfurnace",
+          "zh": ""
+        }
+      },
+      "SurtlingCores::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Allow Surtling Cores to be burned as a high-grade fuel.",
+          "zh": "允许将焰灵之核作为高级燃料烧掉。"
+        }
+      },
+      "SurtlingCores::ItemPrefab": {
+        "name": "物品Prefab",
+        "desc": {
+          "src": "Prefab name of the item used as super-fuel.",
+          "zh": "用作超级燃料的物品的预制体名。"
+        },
+        "value": {
+          "src": "SurtlingCore",
+          "zh": ""
+        }
+      },
+      "SurtlingCores::FuelValue": {
+        "name": "燃料值",
+        "desc": {
+          "src": "How many units of ordinary fuel one core is worth.",
+          "zh": "一枚焰灵之核相当于多少单位普通燃料。"
+        }
+      },
+      "SurtlingCores::SpeedMultiplier": {
+        "name": "速度倍率",
+        "desc": {
+          "src": "Speed multiplier while core fuel remains in the tank. Stacks on top of upgrade pieces. NOTE: fuel is a single pool, so once cores and coal are mixed the boost runs until the core fuel is spent rather than tracking individual cores.",
+          "zh": "燃料箱内尚余焰灵之核燃料时的速度倍率。叠加在升级部件的加成之上。注意：燃料共用一个储量池，因此焰灵之核与木炭一旦混入，提速会一直持续到焰灵之核燃料耗尽，而不会逐枚追踪焰灵之核。"
+        }
+      },
+      "FeederChest::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Let the Stoker's Chest top up nearby stations on its own.",
+          "zh": "让司炉箱自动为附近的设施补料。"
+        }
+      },
+      "FeederChest::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "How far the chest reaches to find stations to feed.",
+          "zh": "箱子寻找可补料设施的作用距离。"
+        }
+      },
+      "FeederChest::IntervalSeconds": {
+        "name": "间隔(秒)",
+        "desc": {
+          "src": "Seconds between feeding passes. One fuel and one ore per station per pass.",
+          "zh": "每轮补料之间的间隔秒数。每轮为每个设施补充一份燃料和一份矿石。"
+        }
+      },
+      "FeederChest::FeedFuel": {
+        "name": "补充燃料",
+        "desc": {
+          "src": "Top up station fuel from the chest.",
+          "zh": "从箱子为设施补充燃料。"
+        }
+      },
+      "FeederChest::FeedOre": {
+        "name": "补充矿石",
+        "desc": {
+          "src": "Top up the station input queue from the chest. Respects a locked ore type.",
+          "zh": "从箱子为设施的投料队列补充矿石。会遵循已锁定的矿石种类。"
+        }
+      },
+      "General::LockOreKey": {
+        "name": "锁定矿石键",
+        "desc": {
+          "src": "Held on a smelter, steps its ore lock: unlocked -> each ore in turn -> unlocked. Also rebindable from the game's own controls menu.",
+          "zh": "在冶炼炉上按住，可循环切换其矿石锁定：未锁定 -> 依次锁定每种矿石 -> 未锁定。也可在游戏自带的控制菜单里重新绑定。"
+        }
+      },
+      "FeederChest::Stations": {
+        "name": "工作站",
+        "desc": {
+          "src": "Prefab names of the stations this chest will feed, comma separated. Smelter is the class behind more than these three, so the list keeps the chest from quietly topping up anything else in range that happens to smelt. Leave it empty to feed every one of them, modded stations included.",
+          "zh": "该喂料箱要补给的设施的预制体名，以逗号分隔。冶炼炉这一类别下辖的设施不止这三座，因此这份名单可避免箱子悄悄给范围内其他碰巧也能冶炼的东西补料。留空则补给所有此类设施，包括 MOD 添加的设施。"
+        }
+      },
+      "FeederChest::ModelPrefab": {
+        "name": "模型Prefab",
+        "desc": {
+          "src": "Vanilla prefab whose geometry the feeder chest wears.",
+          "zh": "喂料箱沿用其外观几何的原版预制体。"
+        }
+      },
+      "General::ShowLockIcon": {
+        "name": "显示锁定图标",
+        "desc": {
+          "src": "When a station is locked to one ore, float that ore's icon at the spot you feed it, so you can read what a smelter is set to without walking up and hovering it.",
+          "zh": "当设施锁定为某一种矿石时，在你投料的位置悬浮显示该矿石的图标，这样不用走到冶炼炉前悬停查看，就能知道它被设成了什么。"
+        }
+      },
+      "General::LockIconSize": {
+        "name": "锁定图标大小",
+        "desc": {
+          "src": "How big that icon is drawn, in metres. Takes effect on the next world load.",
+          "zh": "图标绘制的大小，单位为米。在下次载入世界时生效。"
+        }
+      },
+      "General::LockIconRange": {
+        "name": "锁定图标距离",
+        "desc": {
+          "src": "How far away the icon stays readable, in metres. 0 turns it off.",
+          "zh": "图标在多远距离内仍清晰可读，单位为米。0 表示关闭。"
+        }
+      },
+      "General::LockIconHeight": {
+        "name": "锁定图标高度",
+        "desc": {
+          "src": "How far above the intake the icon floats, in metres.",
+          "zh": "图标在投料口上方悬浮的高度，单位为米。"
+        }
+      },
+      "General::UseVanillaShader": {
+        "name": "使用原版Shader",
+        "desc": {
+          "src": "Draw the mod's models with Valheim's own shader so they weather, wet and catch snow like the rest of the world. Turn off to use the plain shader shipped in the model bundle.",
+          "zh": "使用英灵神殿自带的着色器绘制本 MOD 的模型，让它们和世界其他部分一样风化、受潮、积雪。关闭后改用模型包内附带的普通着色器。"
+        }
+      },
+      "General::DebugLogBaseStats": {
+        "name": "记录基础数据",
+        "desc": {
+          "src": "Log each station's untouched vanilla stats on spawn. Use this to tune the values below against the real numbers instead of guessing them.",
+          "zh": "在设施生成时记录其未经改动的原版数值。可用它对照真实数字来调整下方各项数值，而不是靠猜。"
+        }
+      },
+      "kiln_vents::SpeedBonus": {
+        "name": "速度加成",
+        "desc": {
+          "src": "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.",
+          "zh": "以基础速度的比例叠加。0.25 = 提速 25%。0 表示禁用。"
+        }
+      },
+      "kiln_vents::OreCapacityBonus": {
+        "name": "矿石容量加成",
+        "desc": {
+          "src": "Extra slots on the input queue.",
+          "zh": "投料队列的额外槽位。"
+        }
+      },
+      "kiln_vents::FuelCapacityBonus": {
+        "name": "燃料容量加成",
+        "desc": {
+          "src": "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.",
+          "zh": "额外燃料容量。对不需要燃料的设施（如木炭窑）无效。"
+        }
+      },
+      "kiln_vents::FuelEfficiencyBonus": {
+        "name": "燃料效率加成",
+        "desc": {
+          "src": "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.",
+          "zh": "每件产物节省的燃料比例。注意：游戏以整数保存「每件产物消耗的燃料」，因此该值会取整——数值太小时可能完全没有效果。每件产物至少消耗 1 点燃料。"
+        }
+      },
+      "kiln_vents::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "How close to the station this piece must be built.",
+          "zh": "该部件必须建在离设施多近的位置。"
+        }
+      },
+      "kiln_vents::ModelPrefab": {
+        "name": "模型Prefab",
+        "desc": {
+          "src": "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.",
+          "zh": "该部件沿用其外观几何的原版预制体。使用真实游戏美术资源才能让它们与世界融为一体。任何可建造的预制体名都可用——可试试 wood_stack、coal_pile、piece_chest_barrel、forge_ext1..6、blackforge_ext1..4。留空则保留该部件自身的模型。"
+        }
+      },
+      "wood_rack::SpeedBonus": {
+        "name": "速度加成",
+        "desc": {
+          "src": "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.",
+          "zh": "以基础速度的比例叠加。0.25 = 提速 25%。0 表示禁用。"
+        }
+      },
+      "wood_rack::OreCapacityBonus": {
+        "name": "矿石容量加成",
+        "desc": {
+          "src": "Extra slots on the input queue.",
+          "zh": "投料队列的额外槽位。"
+        }
+      },
+      "wood_rack::FuelCapacityBonus": {
+        "name": "燃料容量加成",
+        "desc": {
+          "src": "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.",
+          "zh": "额外燃料容量。对不需要燃料的设施（如木炭窑）无效。"
+        }
+      },
+      "wood_rack::FuelEfficiencyBonus": {
+        "name": "燃料效率加成",
+        "desc": {
+          "src": "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.",
+          "zh": "每件产物节省的燃料比例。注意：游戏以整数保存「每件产物消耗的燃料」，因此该值会取整——数值太小时可能完全没有效果。每件产物至少消耗 1 点燃料。"
+        }
+      },
+      "wood_rack::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "How close to the station this piece must be built.",
+          "zh": "该部件必须建在离设施多近的位置。"
+        }
+      },
+      "wood_rack::ModelPrefab": {
+        "name": "模型预制体",
+        "desc": {
+          "src": "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.",
+          "zh": "该部件沿用其外观几何的原版预制体。使用真实游戏美术资源才能让它们与世界融为一体。任何可建造的预制体名都可用——可试试 wood_stack、coal_pile、piece_chest_barrel、forge_ext1..6、blackforge_ext1..4。留空则保留该部件自身的模型。"
+        }
+      },
+      "bellows::SpeedBonus": {
+        "name": "速度加成",
+        "desc": {
+          "src": "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.",
+          "zh": "以基础速度的比例叠加。0.25 = 提速 25%。0 表示禁用。"
+        }
+      },
+      "bellows::OreCapacityBonus": {
+        "name": "矿石容量加成",
+        "desc": {
+          "src": "Extra slots on the input queue.",
+          "zh": "投料队列的额外槽位。"
+        }
+      },
+      "bellows::FuelCapacityBonus": {
+        "name": "燃料容量加成",
+        "desc": {
+          "src": "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.",
+          "zh": "额外燃料容量。对不需要燃料的设施（如木炭窑）无效。"
+        }
+      },
+      "bellows::FuelEfficiencyBonus": {
+        "name": "燃料效率加成",
+        "desc": {
+          "src": "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.",
+          "zh": "每件产物节省的燃料比例。注意：游戏以整数保存「每件产物消耗的燃料」，因此该值会取整——数值太小时可能完全没有效果。每件产物至少消耗 1 点燃料。"
+        }
+      },
+      "bellows::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "How close to the station this piece must be built.",
+          "zh": "该部件必须建在离设施多近的位置。"
+        }
+      },
+      "bellows::ModelPrefab": {
+        "name": "模型预制体",
+        "desc": {
+          "src": "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.",
+          "zh": "该部件沿用其外观几何的原版预制体。使用真实游戏美术资源才能让它们与世界融为一体。任何可建造的预制体名都可用——可试试 wood_stack、coal_pile、piece_chest_barrel、forge_ext1..6、blackforge_ext1..4。留空则保留该部件自身的模型。"
+        }
+      },
+      "ore_hopper::SpeedBonus": {
+        "name": "速度加成",
+        "desc": {
+          "src": "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.",
+          "zh": "以基础速度的比例叠加。0.25 = 提速 25%。0 表示禁用。"
+        }
+      },
+      "ore_hopper::OreCapacityBonus": {
+        "name": "矿石容量加成",
+        "desc": {
+          "src": "Extra slots on the input queue.",
+          "zh": "投料队列的额外槽位。"
+        }
+      },
+      "ore_hopper::FuelCapacityBonus": {
+        "name": "燃料容量加成",
+        "desc": {
+          "src": "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.",
+          "zh": "额外燃料容量。对不需要燃料的设施（如木炭窑）无效。"
+        }
+      },
+      "ore_hopper::FuelEfficiencyBonus": {
+        "name": "燃料效率加成",
+        "desc": {
+          "src": "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.",
+          "zh": "每件产物节省的燃料比例。注意：游戏以整数保存「每件产物消耗的燃料」，因此该值会取整——数值太小时可能完全没有效果。每件产物至少消耗 1 点燃料。"
+        }
+      },
+      "ore_hopper::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "How close to the station this piece must be built.",
+          "zh": "该部件必须建在离设施多近的位置。"
+        }
+      },
+      "ore_hopper::ModelPrefab": {
+        "name": "模型预制体",
+        "desc": {
+          "src": "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.",
+          "zh": "该部件沿用其外观几何的原版预制体。使用真实游戏美术资源才能让它们与世界融为一体。任何可建造的预制体名都可用——可试试 wood_stack、coal_pile、piece_chest_barrel、forge_ext1..6、blackforge_ext1..4。留空则保留该部件自身的模型。"
+        }
+      },
+      "tuyeres::SpeedBonus": {
+        "name": "速度加成",
+        "desc": {
+          "src": "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.",
+          "zh": "以基础速度的比例叠加。0.25 = 提速 25%。0 表示禁用。"
+        }
+      },
+      "tuyeres::OreCapacityBonus": {
+        "name": "矿石容量加成",
+        "desc": {
+          "src": "Extra slots on the input queue.",
+          "zh": "投料队列的额外槽位。"
+        }
+      },
+      "tuyeres::FuelCapacityBonus": {
+        "name": "燃料容量加成",
+        "desc": {
+          "src": "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.",
+          "zh": "额外燃料容量。对不需要燃料的设施（如木炭窑）无效。"
+        }
+      },
+      "tuyeres::FuelEfficiencyBonus": {
+        "name": "燃料效率加成",
+        "desc": {
+          "src": "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.",
+          "zh": "每件产物节省的燃料比例。注意：游戏以整数保存「每件产物消耗的燃料」，因此该值会取整——数值太小时可能完全没有效果。每件产物至少消耗 1 点燃料。"
+        }
+      },
+      "tuyeres::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "How close to the station this piece must be built.",
+          "zh": "该部件必须建在离设施多近的位置。"
+        }
+      },
+      "tuyeres::ModelPrefab": {
+        "name": "模型预制体",
+        "desc": {
+          "src": "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.",
+          "zh": "该部件沿用其外观几何的原版预制体。使用真实游戏美术资源才能让它们与世界融为一体。任何可建造的预制体名都可用——可试试 wood_stack、coal_pile、piece_chest_barrel、forge_ext1..6、blackforge_ext1..4。留空则保留该部件自身的模型。"
+        }
+      },
+      "charging_ramp::SpeedBonus": {
+        "name": "速度加成",
+        "desc": {
+          "src": "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.",
+          "zh": "以基础速度的比例叠加。0.25 = 提速 25%。0 表示禁用。"
+        }
+      },
+      "charging_ramp::OreCapacityBonus": {
+        "name": "矿石容量加成",
+        "desc": {
+          "src": "Extra slots on the input queue.",
+          "zh": "投料队列的额外槽位。"
+        }
+      },
+      "charging_ramp::FuelCapacityBonus": {
+        "name": "燃料容量加成",
+        "desc": {
+          "src": "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.",
+          "zh": "额外燃料容量。对不需要燃料的设施（如木炭窑）无效。"
+        }
+      },
+      "charging_ramp::FuelEfficiencyBonus": {
+        "name": "燃料效率加成",
+        "desc": {
+          "src": "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.",
+          "zh": "每件产物节省的燃料比例。注意：游戏以整数保存「每件产物消耗的燃料」，因此该值会取整——数值太小时可能完全没有效果。每件产物至少消耗 1 点燃料。"
+        }
+      },
+      "charging_ramp::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "How close to the station this piece must be built.",
+          "zh": "该部件必须建在离设施多近的位置。"
+        }
+      },
+      "charging_ramp::ModelPrefab": {
+        "name": "模型预制体",
+        "desc": {
+          "src": "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.",
+          "zh": "该部件沿用其外观几何的原版预制体。使用真实游戏美术资源才能让它们与世界融为一体。任何可建造的预制体名都可用——可试试 wood_stack、coal_pile、piece_chest_barrel、forge_ext1..6、blackforge_ext1..4。留空则保留该部件自身的模型。"
+        }
+      },
+      "General::ConfigVersion": {
+        "name": "配置版本",
+        "desc": {
+          "src": "Internal bookkeeping so balance updates reach existing configs. Do not edit.",
+          "zh": "内部记账用，用于让数值调整同步到已有配置。请勿修改。"
+        }
+      },
+      "Dump::DumpStationModels": {
+        "name": "导出工作站模型",
+        "desc": {
+          "src": "Developer tool. On the next world load, write the prefabs listed below to BepInEx/config/SmelterUpgrades/models: .obj geometry, .png textures and a .txt report of sizes, colliders, snap points and attachment points. Turn it back off afterwards; it costs a moment of the world load.",
+          "zh": "开发者工具。在下次载入世界时，将下方列出的预制体写入 BepInEx/config/SmelterUpgrades/models：.obj 几何体、.png 贴图，以及一份记录尺寸、碰撞体、吸附点和挂接点的 .txt 报告。用完后请把它关掉；它会拖慢一点世界载入。"
+        }
+      },
+      "Dump::Prefabs": {
+        "name": "Prefab列表",
+        "desc": {
+          "src": "Which prefabs to write out, by prefab name, comma separated. The forge and workbench extensions are in the list as a reference for how vanilla sizes and places a piece that stands beside a station.",
+          "zh": "要导出哪些预制体，按预制体名以逗号分隔。列表中包含熔炉和工作台的扩建件，作为参考——看看原版如何设定尺寸、如何摆放一件站在设施旁的部件。"
+        },
+        "value": {
+          "src": "blastfurnace,charcoal_kiln,smelter,forge_ext1,forge_ext2,piece_workbench_ext1",
+          "zh": ""
+        }
+      },
+      "Dump::Textures": {
+        "name": "贴图",
+        "desc": {
+          "src": "Also write each material's main texture as a .png. Turn off for geometry only.",
+          "zh": "同时将每种材质的主贴图导出为 .png。关闭则只导出几何体。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Kiln Vents": {
+      "src": "Kiln Vents",
+      "zh": "窑口通风",
+      "seg": "names"
+    },
+    "Wood Rack": {
+      "src": "Wood Rack",
+      "zh": "木架",
+      "seg": "names"
+    },
+    "Smelter Bellows": {
+      "src": "Smelter Bellows",
+      "zh": "熔炉风箱",
+      "seg": "names"
+    },
+    "Furnace Tuyeres": {
+      "src": "Furnace Tuyeres",
+      "zh": "熔炉风口",
+      "seg": "names"
+    },
+    "Charging Ramp": {
+      "src": "Charging Ramp",
+      "zh": "装料斜坡",
+      "seg": "names"
+    },
+    "Smelter Upgrades": {
+      "src": "Smelter Upgrades",
+      "zh": "冶炼炉升级",
+      "seg": "names"
+    },
+    "Smelter Upgrades:": {
+      "src": "Smelter Upgrades:",
+      "zh": "冶炼炉升级：",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "x": {
+      "src": "x",
+      "zh": "x",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui",
+      "zhsrc": "reuse"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Refresh": {
+      "src": "Refresh",
+      "zh": "刷新",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Prefab names of the stations that accept upgrade pieces. Comma separated.": {
+      "src": "Prefab names of the stations that accept upgrade pieces. Comma separated.",
+      "zh": "可安装升级部件的设施的预制体名，以逗号分隔。",
+      "seg": "tips"
+    },
+    "SurtlingCores": {
+      "src": "SurtlingCores",
+      "zh": "焰灵之核",
+      "seg": "tips"
+    },
+    "Stations": {
+      "src": "Stations",
+      "zh": "制作站",
+      "seg": "tips"
+    },
+    "Prefab names of the stations that accept Surtling Cores as fuel. Comma separated. Stations with no fuel at all, such as the charcoal kiln, ignore this.": {
+      "src": "Prefab names of the stations that accept Surtling Cores as fuel. Comma separated. Stations with no fuel at all, such as the charcoal kiln, ignore this.",
+      "zh": "可使用焰灵之核作为燃料的设施的预制体名，以逗号分隔。本身完全不需要燃料的设施（如木炭窑）不受此项影响。",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Allow Surtling Cores to be burned as a high-grade fuel.": {
+      "src": "Allow Surtling Cores to be burned as a high-grade fuel.",
+      "zh": "允许将焰灵之核作为高级燃料烧掉。",
+      "seg": "tips"
+    },
+    "Prefab name of the item used as super-fuel.": {
+      "src": "Prefab name of the item used as super-fuel.",
+      "zh": "用作超级燃料的物品的预制体名。",
+      "seg": "tips"
+    },
+    "How many units of ordinary fuel one core is worth.": {
+      "src": "How many units of ordinary fuel one core is worth.",
+      "zh": "一枚焰灵之核相当于多少单位普通燃料。",
+      "seg": "tips"
+    },
+    "Speed multiplier while core fuel remains in the tank. Stacks on top of upgrade pieces. NOTE: fuel is a single pool, so once cores and coal are mixed the boost runs until the core fuel is spent rather than tracking individual cores.": {
+      "src": "Speed multiplier while core fuel remains in the tank. Stacks on top of upgrade pieces. NOTE: fuel is a single pool, so once cores and coal are mixed the boost runs until the core fuel is spent rather than tracking individual cores.",
+      "zh": "燃料箱内尚余焰灵之核燃料时的速度倍率。叠加在升级部件的加成之上。注意：燃料共用一个储量池，因此焰灵之核与木炭一旦混入，提速会一直持续到焰灵之核燃料耗尽，而不会逐枚追踪焰灵之核。",
+      "seg": "tips"
+    },
+    "FeederChest": {
+      "src": "FeederChest",
+      "zh": "喂料箱",
+      "seg": "tips"
+    },
+    "Let the Stoker's Chest top up nearby stations on its own.": {
+      "src": "Let the Stoker's Chest top up nearby stations on its own.",
+      "zh": "让司炉箱自动为附近的设施补料。",
+      "seg": "tips"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围",
+      "seg": "tips"
+    },
+    "How far the chest reaches to find stations to feed.": {
+      "src": "How far the chest reaches to find stations to feed.",
+      "zh": "箱子寻找可补料设施的作用距离。",
+      "seg": "tips"
+    },
+    "Seconds between feeding passes. One fuel and one ore per station per pass.": {
+      "src": "Seconds between feeding passes. One fuel and one ore per station per pass.",
+      "zh": "每轮补料之间的间隔秒数。每轮为每个设施补充一份燃料和一份矿石。",
+      "seg": "tips"
+    },
+    "Top up station fuel from the chest.": {
+      "src": "Top up station fuel from the chest.",
+      "zh": "从箱子为设施补充燃料。",
+      "seg": "tips"
+    },
+    "Top up the station input queue from the chest. Respects a locked ore type.": {
+      "src": "Top up the station input queue from the chest. Respects a locked ore type.",
+      "zh": "从箱子为设施的投料队列补充矿石。会遵循已锁定的矿石种类。",
+      "seg": "tips"
+    },
+    "Held on a smelter, steps its ore lock: unlocked -> each ore in turn -> unlocked. Also rebindable from the game's own controls menu.": {
+      "src": "Held on a smelter, steps its ore lock: unlocked -> each ore in turn -> unlocked. Also rebindable from the game's own controls menu.",
+      "zh": "在冶炼炉上按住，可循环切换其矿石锁定：未锁定 -> 依次锁定每种矿石 -> 未锁定。也可在游戏自带的控制菜单里重新绑定。",
+      "seg": "tips"
+    },
+    "Prefab names of the stations this chest will feed, comma separated. Smelter is the class behind more than these three, so the list keeps the chest from quietly topping up anything else in range that happens to smelt. Leave it empty to feed every one of them, modded stations included.": {
+      "src": "Prefab names of the stations this chest will feed, comma separated. Smelter is the class behind more than these three, so the list keeps the chest from quietly topping up anything else in range that happens to smelt. Leave it empty to feed every one of them, modded stations included.",
+      "zh": "该喂料箱要补给的设施的预制体名，以逗号分隔。冶炼炉这一类别下辖的设施不止这三座，因此这份名单可避免箱子悄悄给范围内其他碰巧也能冶炼的东西补料。留空则补给所有此类设施，包括 MOD 添加的设施。",
+      "seg": "tips"
+    },
+    "Vanilla prefab whose geometry the feeder chest wears.": {
+      "src": "Vanilla prefab whose geometry the feeder chest wears.",
+      "zh": "喂料箱沿用其外观几何的原版预制体。",
+      "seg": "tips"
+    },
+    "When a station is locked to one ore, float that ore's icon at the spot you feed it, so you can read what a smelter is set to without walking up and hovering it.": {
+      "src": "When a station is locked to one ore, float that ore's icon at the spot you feed it, so you can read what a smelter is set to without walking up and hovering it.",
+      "zh": "当设施锁定为某一种矿石时，在你投料的位置悬浮显示该矿石的图标，这样不用走到冶炼炉前悬停查看，就能知道它被设成了什么。",
+      "seg": "tips"
+    },
+    "How big that icon is drawn, in metres. Takes effect on the next world load.": {
+      "src": "How big that icon is drawn, in metres. Takes effect on the next world load.",
+      "zh": "图标绘制的大小，单位为米。在下次载入世界时生效。",
+      "seg": "tips"
+    },
+    "How far away the icon stays readable, in metres. 0 turns it off.": {
+      "src": "How far away the icon stays readable, in metres. 0 turns it off.",
+      "zh": "图标在多远距离内仍清晰可读，单位为米。0 表示关闭。",
+      "seg": "tips"
+    },
+    "How far above the intake the icon floats, in metres.": {
+      "src": "How far above the intake the icon floats, in metres.",
+      "zh": "图标在投料口上方悬浮的高度，单位为米。",
+      "seg": "tips"
+    },
+    "Draw the mod's models with Valheim's own shader so they weather, wet and catch snow like the rest of the world. Turn off to use the plain shader shipped in the model bundle.": {
+      "src": "Draw the mod's models with Valheim's own shader so they weather, wet and catch snow like the rest of the world. Turn off to use the plain shader shipped in the model bundle.",
+      "zh": "使用英灵神殿自带的着色器绘制本 MOD 的模型，让它们和世界其他部分一样风化、受潮、积雪。关闭后改用模型包内附带的普通着色器。",
+      "seg": "tips"
+    },
+    "Log each station's untouched vanilla stats on spawn. Use this to tune the values below against the real numbers instead of guessing them.": {
+      "src": "Log each station's untouched vanilla stats on spawn. Use this to tune the values below against the real numbers instead of guessing them.",
+      "zh": "在设施生成时记录其未经改动的原版数值。可用它对照真实数字来调整下方各项数值，而不是靠猜。",
+      "seg": "tips"
+    },
+    "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.": {
+      "src": "Added as a fraction of base speed. 0.25 = 25% faster. 0 disables.",
+      "zh": "以基础速度的比例叠加。0.25 = 提速 25%。0 表示禁用。",
+      "seg": "tips"
+    },
+    "Extra slots on the input queue.": {
+      "src": "Extra slots on the input queue.",
+      "zh": "投料队列的额外槽位。",
+      "seg": "tips"
+    },
+    "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.": {
+      "src": "Extra fuel capacity. Ignored on stations with no fuel, such as the kiln.",
+      "zh": "额外燃料容量。对不需要燃料的设施（如木炭窑）无效。",
+      "seg": "tips"
+    },
+    "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.": {
+      "src": "Fraction of fuel saved per product. NOTE: the game stores fuel-per-product as a whole number, so this rounds -- small values may have no effect at all. It can never drop below 1 fuel per product.",
+      "zh": "每件产物节省的燃料比例。注意：游戏以整数保存「每件产物消耗的燃料」，因此该值会取整——数值太小时可能完全没有效果。每件产物至少消耗 1 点燃料。",
+      "seg": "tips"
+    },
+    "How close to the station this piece must be built.": {
+      "src": "How close to the station this piece must be built.",
+      "zh": "该部件必须建在离设施多近的位置。",
+      "seg": "tips"
+    },
+    "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.": {
+      "src": "Vanilla prefab whose geometry this piece wears. Using real game art is what makes these match the world. Any buildable prefab name works -- try wood_stack, coal_pile, piece_chest_barrel, forge_ext1..6, blackforge_ext1..4. Leave empty to keep the piece's own model.",
+      "zh": "该部件沿用其外观几何的原版预制体。使用真实游戏美术资源才能让它们与世界融为一体。任何可建造的预制体名都可用——可试试 wood_stack、coal_pile、piece_chest_barrel、forge_ext1..6、blackforge_ext1..4。留空则保留该部件自身的模型。",
+      "seg": "tips"
+    },
+    "Internal bookkeeping so balance updates reach existing configs. Do not edit.": {
+      "src": "Internal bookkeeping so balance updates reach existing configs. Do not edit.",
+      "zh": "内部记账用，用于让数值调整同步到已有配置。请勿修改。",
+      "seg": "tips"
+    },
+    "kiln_vents": {
+      "src": "kiln_vents",
+      "zh": "窑口通风",
+      "seg": "tips"
+    },
+    "wood_rack": {
+      "src": "wood_rack",
+      "zh": "木架",
+      "seg": "tips"
+    },
+    "bellows": {
+      "src": "bellows",
+      "zh": "熔炉风箱",
+      "seg": "tips"
+    },
+    "ore_hopper": {
+      "src": "ore_hopper",
+      "zh": "矿石料斗",
+      "seg": "tips"
+    },
+    "Feeds air to a charcoal kiln, burning it down faster.": {
+      "src": "Feeds air to a charcoal kiln, burning it down faster.",
+      "zh": "向木炭窑鼓风，使其燃烧得更快。",
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "seg": "tips"
+    },
+    "Stacked wood within arm's reach of the kiln, so it can hold more.": {
+      "src": "Stacked wood within arm's reach of the kiln, so it can hold more.",
+      "zh": "在木炭窑伸手可及处堆放木材，让它能容纳更多。",
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "tips"
+    },
+    "A hotter, cleaner burn: the smelter works faster on less coal.": {
+      "src": "A hotter, cleaner burn: the smelter works faster on less coal.",
+      "zh": "更旺、更洁净的燃烧：冶炼炉用更少的木炭就能更快出料。",
+      "seg": "tips"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "seg": "tips"
+    },
+    "Ore Hopper": {
+      "src": "Ore Hopper",
+      "zh": "矿石料斗",
+      "seg": "tips"
+    },
+    "Holds a deeper stack of ore and a bigger bed of coal.": {
+      "src": "Holds a deeper stack of ore and a bigger bed of coal.",
+      "zh": "可容纳更深的矿石堆和更大的炭床。",
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "seg": "tips"
+    },
+    "Obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "seg": "tips"
+    },
+    "tuyeres": {
+      "src": "tuyeres",
+      "zh": "熔炉风口",
+      "seg": "tips"
+    },
+    "A stoked firebox blowing three tuyeres into the furnace: it runs hotter, and burns one coal a bar instead of two.": {
+      "src": "A stoked firebox blowing three tuyeres into the furnace: it runs hotter, and burns one coal a bar instead of two.",
+      "zh": "一座添足燃料的火箱，向高炉鼓入三处风口：炉温更高，每根金属锭只烧一块木炭，而非两块。",
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "tips"
+    },
+    "charging_ramp": {
+      "src": "charging_ramp",
+      "zh": "装料斜坡",
+      "seg": "tips"
+    },
+    "A barrow ramp up to a tipping bin, so the furnace can be charged deeper before it needs you again.": {
+      "src": "A barrow ramp up to a tipping bin, so the furnace can be charged deeper before it needs you again.",
+      "zh": "一条通向倾倒料斗的运料坡道，让高炉能一次装更多料，减少你得回来添料的次数。",
+      "seg": "tips"
+    },
+    "Dump": {
+      "src": "Dump",
+      "zh": "导出",
+      "seg": "tips"
+    },
+    "Developer tool. On the next world load, write the prefabs listed below to BepInEx/config/SmelterUpgrades/models: .obj geometry, .png textures and a .txt report of sizes, colliders, snap points and attachment points. Turn it back off afterwards; it costs a moment of the world load.": {
+      "src": "Developer tool. On the next world load, write the prefabs listed below to BepInEx/config/SmelterUpgrades/models: .obj geometry, .png textures and a .txt report of sizes, colliders, snap points and attachment points. Turn it back off afterwards; it costs a moment of the world load.",
+      "zh": "开发者工具。在下次载入世界时，将下方列出的预制体写入 BepInEx/config/SmelterUpgrades/models：.obj 几何体、.png 贴图，以及一份记录尺寸、碰撞体、吸附点和挂接点的 .txt 报告。用完后请把它关掉；它会拖慢一点世界载入。",
+      "seg": "tips"
+    },
+    "Which prefabs to write out, by prefab name, comma separated. The forge and workbench extensions are in the list as a reference for how vanilla sizes and places a piece that stands beside a station.": {
+      "src": "Which prefabs to write out, by prefab name, comma separated. The forge and workbench extensions are in the list as a reference for how vanilla sizes and places a piece that stands beside a station.",
+      "zh": "要导出哪些预制体，按预制体名以逗号分隔。列表中包含熔炉和工作台的扩建件，作为参考——看看原版如何设定尺寸、如何摆放一件站在设施旁的部件。",
+      "seg": "tips"
+    },
+    "Also write each material's main texture as a .png. Turn off for geometry only.": {
+      "src": "Also write each material's main texture as a .png. Turn off for geometry only.",
+      "zh": "同时将每种材质的主贴图导出为 .png。关闭则只导出几何体。",
+      "seg": "tips"
+    },
+    "Write station models to BepInEx/config/SmelterUpgrades/models. Optional: prefab names.": {
+      "src": "Write station models to BepInEx/config/SmelterUpgrades/models. Optional: prefab names.",
+      "zh": "将设施模型写入 BepInEx/config/SmelterUpgrades/models。可选：预制体名。",
+      "seg": "tips"
+    },
+    "[dump]": {
+      "src": "[dump]",
+      "zh": "[dump]",
+      "seg": "tips"
+    },
+    "model(s) to": {
+      "src": "model(s) to",
+      "zh": "个模型到",
+      "seg": "tips"
+    },
+    "empty ore switch": {
+      "src": "empty ore switch",
+      "zh": "清空矿石开关",
+      "seg": "tips"
+    },
+    "roof check point": {
+      "src": "roof check point",
+      "zh": "屋顶检查点",
+      "seg": "tips"
+    },
+    "connection point": {
+      "src": "connection point",
+      "zh": "连接点",
+      "seg": "tips"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "seg": "tips"
+    },
+    "speed": {
+      "src": "speed",
+      "zh": "速度",
+      "seg": "tips"
+    },
+    "fuel per item": {
+      "src": "fuel per item",
+      "zh": "每件产物耗燃料",
+      "seg": "tips"
+    },
+    "Core fire": {
+      "src": "Core fire",
+      "zh": "焰核之火",
+      "seg": "tips"
+    },
+    "Locked to": {
+      "src": "Locked to",
+      "zh": "锁定为",
+      "seg": "tips"
+    },
+    "Unlocked - accepts any ore": {
+      "src": "Unlocked - accepts any ore",
+      "zh": "未锁定 - 可接受任意矿石",
+      "seg": "tips"
+    },
+    "Lock ore type": {
+      "src": "Lock ore type",
+      "zh": "锁定矿石种类",
+      "seg": "tips"
+    },
+    "Stoker's Chest": {
+      "src": "Stoker's Chest",
+      "zh": "司炉箱",
+      "seg": "tips"
+    },
+    "Feeds fuel and ore to nearby smelters and kilns on its own.": {
+      "src": "Feeds fuel and ore to nearby smelters and kilns on its own.",
+      "zh": "自动为附近的冶炼炉和木炭窑补充燃料和矿石。",
+      "seg": "tips"
+    },
+    "Idle": {
+      "src": "Idle",
+      "zh": "待机",
+      "seg": "tips"
+    },
+    "Character": {
+      "src": "Character",
+      "zh": "角色",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "seg": "tips"
+    },
+    "capsule radius": {
+      "src": "capsule radius",
+      "zh": "胶囊半径"
+    },
+    "sec per product": {
+      "src": "sec per product",
+      "zh": "每产物秒数"
+    },
+    "connection offset": {
+      "src": "connection offset",
+      "zh": "连接偏移"
+    },
+    "use distance": {
+      "src": "use distance",
+      "zh": "使用距离"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Smelter Upgrades: wrote {0} model(s) to {1}",
+      "replacement": "冶炼炉升级：已将 {0} 个模型写入 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Path::Combine"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.Run"
+      ]
+    },
+    {
+      "template": "{0}\n{1}\nEvery position and size below is in metres, relative to the prefab's\nown origin - which is where the piece sits on the ground.\n\nMESHES\n\nOVERALL SIZE\n  width x height x depth   {2}\n  lowest / highest point   y {3} / {4}\n  centre                   {5}\n  footprint corners        {6}  to  {7}\n  (no meshes found)\n\nHIERARCHY\n",
+      "replacement": "{0}\n{1}\n以下位置与尺寸均以米为单位，相对于预制件\n自身的原点——即部件落地的位置。\n\n网格\n\n总体尺寸\n  宽 x 高 x 深   {2}\n  最低/最高点   y {3} / {4}\n  中心                   {5}\n  底面四角        {6}  至  {7}\n  (未找到网格)\n\n层级\n",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1",
+        "call:String::.ctor",
+        "call:ModelDump::Fmt",
+        "call:ModelDump::N",
+        "call:ModelDump::N",
+        "call:ModelDump::Fmt",
+        "call:ModelDump::Fmt",
+        "call:ModelDump::Fmt"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.DumpOne"
+      ]
+    },
+    {
+      "template": "  width x height x depth   {0}",
+      "replacement": "  宽 x 高 x 深   {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ModelDump::Fmt"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.DumpOne"
+      ]
+    },
+    {
+      "template": "  lowest / highest point   y {0} / {1}",
+      "replacement": "  最低/最高点   y {0} / {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ModelDump::N",
+        "call:ModelDump::N"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.DumpOne"
+      ]
+    },
+    {
+      "template": "  centre                   {0}",
+      "replacement": "  中心                   {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ModelDump::Fmt"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.DumpOne"
+      ]
+    },
+    {
+      "template": "  footprint corners        {0}  to  {1}",
+      "replacement": "  底面四角        {0}  至  {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ModelDump::Fmt",
+        "call:ModelDump::Fmt"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.DumpOne"
+      ]
+    },
+    {
+      "template": "newmtl {0}\n{1}Kd {0:0.####} {1:0.####} {2:0.####}{2}{3}{4}\n{5}d {0:0.###}{6}\nmap_Kd ../textures/{7}\n\n",
+      "replacement": "newmtl {0}\n{1}Kd {0:0.####} {1:0.####} {2:0.####}{2}{3}{4}\n{5}d {0:0.###}{6}\nmap_Kd ../textures/{7}\n\n",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:KeyValuePair`2::get_Key",
+        "call:CultureInfo::get_InvariantCulture",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "call:CultureInfo::get_InvariantCulture",
+        "op:Box",
+        "call:ModelDump::SaveTexture"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.WriteMaterials"
+      ]
+    },
+    {
+      "template": "newmtl {0}",
+      "replacement": "newmtl {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:KeyValuePair`2::get_Key"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.WriteMaterials"
+      ]
+    },
+    {
+      "template": "{0}Kd {0:0.####} {1:0.####} {2:0.####}{1}{2}{3}",
+      "replacement": "{0}Kd {0:0.####} {1:0.####} {2:0.####}{1}{2}{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CultureInfo::get_InvariantCulture",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.WriteMaterials"
+      ]
+    },
+    {
+      "template": "{0}d {0:0.###}{1}",
+      "replacement": "{0}d {0:0.###}{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CultureInfo::get_InvariantCulture",
+        "op:Box"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.WriteMaterials"
+      ]
+    },
+    {
+      "template": "map_Kd ../textures/{0}",
+      "replacement": "map_Kd ../textures/{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ModelDump::SaveTexture"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.WriteMaterials"
+      ]
+    },
+    {
+      "template": "# {0} - read out of Valheim by Smelter Upgrades\n# Metres, in the prefab's own space: the origin is where the piece meets the ground.\n# X is negated and winding reversed, the usual Unity .obj convention.\nmtllib {1}.mtl\n{2}",
+      "replacement": "# {0} - 由 Smelter Upgrades 从英灵神殿导出\n# 单位为米，位于预制件自身空间：原点即部件落地点。\n# X 取负并反转绕序，为 Unity .obj 惯例。\nmtllib {1}.mtl\n{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1",
+        "op:Ldarg_1",
+        "field:ObjWriter._obj"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump/ObjWriter.Finish"
+      ]
+    },
+    {
+      "template": "# {0} - read out of Valheim by Smelter Upgrades",
+      "replacement": "# {0} - 由 Smelter Upgrades 从英灵神殿导出",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump/ObjWriter.Finish"
+      ]
+    },
+    {
+      "template": "mtllib {0}.mtl",
+      "replacement": "mtllib {0}.mtl",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1"
+      ],
+      "homes": [
+        "method:SmelterUpgrades.ModelDump/ObjWriter.Finish"
+      ]
+    },
+    {
+      "template": "Config migrated from version {0} to {1};",
+      "replacement": "配置已从版本 {0} 迁移到 {1}；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmelterUpgrades.ModConfig.Migrate"
+      ]
+    },
+    {
+      "template": "Kd {0:0.####} {1:0.####} {2:0.####}",
+      "replacement": "Kd {0:0.####} {1:0.####} {2:0.####}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmelterUpgrades.ModelDump.WriteMaterials"
+      ]
+    },
+    {
+      "template": "v {0:0.#####} {1:0.#####} {2:0.#####}",
+      "replacement": "v {0:0.#####} {1:0.#####} {2:0.#####}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmelterUpgrades.ModelDump/ObjWriter.Add"
+      ]
+    },
+    {
+      "template": "vn {0:0.####} {1:0.####} {2:0.####}",
+      "replacement": "vn {0:0.####} {1:0.####} {2:0.####}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmelterUpgrades.ModelDump/ObjWriter.Add"
+      ]
+    },
+    {
+      "template": "<color=#ff8040>$smx_core_boost x{0:0.##}",
+      "replacement": "<color=#ff8040>$smx_core_boost ×{0:0.##}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmelterUpgrades.Smelter_OnHoverAddFuel_Patch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "mp_portalsetup_default_mark": {
+      "src": "default",
+      "zh": "默认"
+    },
+    "smx_speed": {
+      "src": "speed",
+      "zh": "移动速度"
+    },
+    "smx_fuel_per_item": {
+      "src": "fuel per item",
+      "zh": "每件产物耗燃料"
+    },
+    "smx_core_boost": {
+      "src": "Core fire",
+      "zh": "焰核之火"
+    },
+    "smx_locked_to": {
+      "src": "Locked to",
+      "zh": "锁定为"
+    },
+    "smx_unlocked": {
+      "src": "Unlocked - accepts any ore",
+      "zh": "未锁定 - 可接受任意矿石"
+    },
+    "smx_hint_lock": {
+      "src": "Lock ore type",
+      "zh": "锁定矿石种类"
+    },
+    "smx_feeder_name": {
+      "src": "Stoker's Chest",
+      "zh": "司炉箱"
+    },
+    "smx_feeder_desc": {
+      "src": "Feeds fuel and ore to nearby smelters and kilns on its own.",
+      "zh": "自动为附近的冶炼炉和木炭窑补充燃料和矿石。"
+    },
+    "smx_feeder_idle": {
+      "src": "Idle",
+      "zh": "待机"
+    },
+    "smx_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "smx_capacity": {
+      "src": "capacity",
+      "zh": "容量"
+    },
+    "smx_fuel": {
+      "src": "fuel",
+      "zh": "燃料"
+    },
+    "smx_feeder_range": {
+      "src": "Feeding",
+      "zh": "喂料"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "mp_barr_refresh": {
+      "src": "Refresh",
+      "zh": "刷新"
+    },
+    "fairy_fenring_ap_none": {
+      "src": "(none)",
+      "zh": "无"
+    },
+    "vnpc_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "vnpc_book_traits": {
+      "src": "Character",
+      "zh": "角色"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  }
+}

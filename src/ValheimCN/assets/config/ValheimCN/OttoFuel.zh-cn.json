@@ -1,0 +1,635 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "potto007.OttoFuel",
+    "targetName": "OttoFuel",
+    "targetVersion": "1.7.2",
+    "displayName": "OttoFuel - 自动加燃料",
+    "md5": "a815385a758fb6bc68fc4b870939b092",
+    "size": 85504
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "General": "通用",
+      "Fireplace": "壁炉与火源",
+      "Smelters": "冶炼区",
+      "Oven": "烤炉",
+      "Ballista": "弩炮"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "General::DropRange": {
+        "name": "拾取范围",
+        "desc": {
+          "src": "The maximum range to pull dropped fuel [Synced with Server]",
+          "zh": "吸取掉落燃料的最大范围 [Synced with Server]"
+        }
+      },
+      "Fireplace::FireplaceRange": {
+        "name": "火源补充范围",
+        "desc": {
+          "src": "The maximum range to pull fuel from containers for fireplaces [Synced with Server]",
+          "zh": "壁炉从容器中吸取燃料的最大范围 [Synced with Server]"
+        }
+      },
+      "Smelters::SmelterOreRange": {
+        "name": "矿石补充范围",
+        "desc": {
+          "src": "The maximum range to pull ore from containers for smelters [Synced with Server]",
+          "zh": "冶炼炉从容器中吸取矿石的最大范围 [Synced with Server]"
+        }
+      },
+      "Smelters::SmelterFuelRange": {
+        "name": "燃料补充范围",
+        "desc": {
+          "src": "The maximum range to pull fuel from containers for smelters [Synced with Server]",
+          "zh": "冶炼炉从容器中吸取燃料的最大范围 [Synced with Server]"
+        }
+      },
+      "Smelters::RestrictKilnOutputAmount": {
+        "name": "木炭窑限量上限",
+        "desc": {
+          "src": "Amount of coal to shut off kiln fueling max 1000 [Synced with Server]",
+          "zh": "木炭存量达到该值时停止给木炭窑添燃料，上限 1000 [Synced with Server]"
+        }
+      },
+      "Smelters::AllowStackSmelters": {
+        "name": "允许堆叠冶炼炉",
+        "desc": {
+          "src": "Allows smelters, kiln to be stacked.  Takes away the smoke and smoke blocked check [Synced with Server]",
+          "zh": "允许冶炼炉、木炭窑重叠放置。会取消烟雾以及「被烟雾阻挡」的判定 [Synced with Server]"
+        }
+      },
+      "Fireplace::FuelDisallowTypes": {
+        "name": "禁用燃料类型",
+        "desc": {
+          "src": "Types of item to disallow as fuel (i.e. anything that is consumed), comma-separated. [Synced with Server]",
+          "zh": "禁止用作燃料的物品类型（即所有会被消耗的东西），用英文逗号分隔。[Synced with Server]"
+        },
+        "value": {
+          "src": "RoundLog,FineWood",
+          "zh": ""
+        }
+      },
+      "Smelters::OreDisallowTypes": {
+        "name": "禁用矿石类型",
+        "desc": {
+          "src": "Types of item to disallow as ore (i.e. anything that is transformed), comma-separated). [Synced with Server]",
+          "zh": "禁止用作矿石的物品类型（即所有会被转化的东西），用英文逗号分隔）。[Synced with Server]"
+        },
+        "value": {
+          "src": "RoundLog,FineWood",
+          "zh": ""
+        }
+      },
+      "Smelters::BlastFurnaceTakesAll": {
+        "name": "高炉接受全部矿石",
+        "desc": {
+          "src": "Allows the Blast Furnace to take all ore [Synced with Server]",
+          "zh": "允许高炉接受所有矿石 [Synced with Server]"
+        }
+      },
+      "General::ToggleKey": {
+        "name": "切换按键",
+        "desc": {
+          "src": "Key to toggle behaviour. Leave blank to disable the toggle key. Use https://docs.unity3d.com/Manual/ConventionalGameInput.html [Synced with Server]",
+          "zh": "切换该行为的按键。留空则禁用切换键。按键写法参见 https://docs.unity3d.com/Manual/ConventionalGameInput.html [Synced with Server]"
+        }
+      },
+      "Smelters::Turn Off Windmills": {
+        "name": "关闭所有风车",
+        "desc": {
+          "src": "Turn off the Windmills [Synced with Server]",
+          "zh": "关闭所有风车 [Synced with Server]"
+        }
+      },
+      "Smelters::Turn Off SpinningWheel": {
+        "name": "关闭纺车",
+        "desc": {
+          "src": "Turn off the Spinnng Wheel [Synced with Server]",
+          "zh": "关闭纺车 [Synced with Server]"
+        }
+      },
+      "Smelters::Turn Off Kiln": {
+        "name": "关闭木炭窑",
+        "desc": {
+          "src": "Turn off the Kiln [Synced with Server]",
+          "zh": "关闭木炭窑 [Synced with Server]"
+        }
+      },
+      "Smelters::Turn off Smelter": {
+        "name": "关闭冶炼炉",
+        "desc": {
+          "src": "Turn off the Smelter [Synced with Server]",
+          "zh": "关闭冶炼炉 [Synced with Server]"
+        }
+      },
+      "Smelters::Turn off Blast Furnace": {
+        "name": "关闭高炉",
+        "desc": {
+          "src": "Turn off Blast Furnace [Synced with Server]",
+          "zh": "关闭高炉 [Synced with Server]"
+        }
+      },
+      "Fireplace::RefuelStandingTorches": {
+        "name": "给立式火把添燃料",
+        "desc": {
+          "src": "Refuel standing torches [Synced with Server]",
+          "zh": "给立式火把添燃料 [Synced with Server]"
+        }
+      },
+      "Fireplace::RefuelBraziers": {
+        "name": "给火盆添燃料",
+        "desc": {
+          "src": "Refuel Braziers [Synced with Server]",
+          "zh": "给火盆添燃料 [Synced with Server]"
+        }
+      },
+      "Fireplace::RefuelHotTub": {
+        "name": "给浴缸添燃料",
+        "desc": {
+          "src": "Refuel HotTub [Synced with Server]",
+          "zh": "给浴缸添燃料 [Synced with Server]"
+        }
+      },
+      "Fireplace::RefuelWallTorches": {
+        "name": "给壁挂火把添燃料",
+        "desc": {
+          "src": "Refuel wall torches [Synced with Server]",
+          "zh": "给壁挂火把添燃料 [Synced with Server]"
+        }
+      },
+      "Fireplace::RefuelFirePits": {
+        "name": "给火坑添燃料",
+        "desc": {
+          "src": "Refuel fire pits [Synced with Server]",
+          "zh": "给火坑添燃料 [Synced with Server]"
+        }
+      },
+      "Fireplace::RefuelHearth": {
+        "name": "给灶添燃料",
+        "desc": {
+          "src": "Refuel Hearth [Synced with Server]",
+          "zh": "给灶添燃料 [Synced with Server]"
+        }
+      },
+      "Oven::RefuelOvens": {
+        "name": "给烤炉添燃料",
+        "desc": {
+          "src": "Refuel the stone oven and any other cooking station that burns fuel [Synced with Server]",
+          "zh": "给石砌烤炉以及其他任何烧燃料的烹饪台添燃料 [Synced with Server]"
+        }
+      },
+      "Oven::OvenRange": {
+        "name": "烤炉吸取范围",
+        "desc": {
+          "src": "The maximum range to pull fuel from containers for ovens [Synced with Server]",
+          "zh": "烤炉从容器中吸取燃料的最大范围 [Synced with Server]"
+        }
+      },
+      "Ballista::ReloadBallistas": {
+        "name": "弩炮装填",
+        "desc": {
+          "src": "Reload ballistas with missiles from nearby chests and the ground [Synced with Server]",
+          "zh": "用附近箱子和地面上的弹药为弩炮装填 [与服务器同步]"
+        }
+      },
+      "Ballista::BallistaRange": {
+        "name": "弩炮抽取范围",
+        "desc": {
+          "src": "The maximum range to pull missiles from containers for ballistas [Synced with Server]",
+          "zh": "为弩炮从容器抽取弹药的最大范围 [与服务器同步]"
+        }
+      },
+      "Smelters::RestrictKilnOutput": {
+        "name": "限制木炭窑产量",
+        "desc": {
+          "src": "Restrict kiln output [Synced with Server]",
+          "zh": "限制木炭窑产量 [Synced with Server]"
+        }
+      },
+      "General::Use Dropped Items for Fuel": {
+        "name": "使用掉落物作为燃料",
+        "desc": {
+          "src": "Use Dropped Items for Fuel [Synced with Server]",
+          "zh": "使用掉落物作为燃料 [Synced with Server]"
+        }
+      },
+      "Smelters::DistributedFueling": {
+        "name": "分次加料",
+        "desc": {
+          "src": "If true, refilling will occur one piece of fuel or ore at a time, making filling take longer but be better distributed between objects. [Synced with Server]",
+          "zh": "开启后，添补会每次只加一件燃料或矿石，耗时更长，但在各设施之间分配得更均匀。[Synced with Server]"
+        }
+      },
+      "Smelters::LeaveLastItem": {
+        "name": "保留最后一件",
+        "desc": {
+          "src": "Don't use last of item in chest [Synced with Server]",
+          "zh": "不使用宝箱中某物品的最后一个 [Synced with Server]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Turn Off Windmills": {
+      "src": "Turn Off Windmills",
+      "zh": "关闭所有风车",
+      "seg": "names"
+    },
+    "Turn Off SpinningWheel": {
+      "src": "Turn Off SpinningWheel",
+      "zh": "关闭纺车",
+      "seg": "names"
+    },
+    "Turn Off Kiln": {
+      "src": "Turn Off Kiln",
+      "zh": "关闭木炭窑",
+      "seg": "names"
+    },
+    "Refuel Braziers": {
+      "src": "Refuel Braziers",
+      "zh": "给火盆添燃料",
+      "seg": "names"
+    },
+    "Refuel HotTub": {
+      "src": "Refuel HotTub",
+      "zh": "给浴缸添燃料",
+      "seg": "names"
+    },
+    "Refuel Hearth": {
+      "src": "Refuel Hearth",
+      "zh": "给灶添燃料",
+      "seg": "names"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置会被锁定，只有服务器管理员能修改。",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Fireplace": {
+      "src": "Fireplace",
+      "zh": "壁炉与火源",
+      "seg": "tips"
+    },
+    "Smelters": {
+      "src": "Smelters",
+      "zh": "冶炼区",
+      "seg": "tips"
+    },
+    "Allows smelters, kiln to be stacked.  Takes away the smoke and smoke blocked check": {
+      "src": "Allows smelters, kiln to be stacked.  Takes away the smoke and smoke blocked check",
+      "zh": "允许冶炼炉、木炭窑重叠放置。会取消烟雾以及「被烟雾阻挡」的判定",
+      "seg": "tips"
+    },
+    "Types of item to disallow as fuel (i.e. anything that is consumed), comma-separated.": {
+      "src": "Types of item to disallow as fuel (i.e. anything that is consumed), comma-separated.",
+      "zh": "禁止用作燃料的物品类型（即所有会被消耗的东西），用英文逗号分隔。",
+      "seg": "tips"
+    },
+    "Types of item to disallow as ore (i.e. anything that is transformed), comma-separated).": {
+      "src": "Types of item to disallow as ore (i.e. anything that is transformed), comma-separated).",
+      "zh": "禁止用作矿石的物品类型（即所有会被转化的东西），用英文逗号分隔）。",
+      "seg": "tips"
+    },
+    "Allows the Blast Furnace to take all ore": {
+      "src": "Allows the Blast Furnace to take all ore",
+      "zh": "允许高炉接受所有矿石",
+      "seg": "tips"
+    },
+    "Key to toggle behaviour. Leave blank to disable the toggle key. Use https://docs.unity3d.com/Manual/ConventionalGameInput.html": {
+      "src": "Key to toggle behaviour. Leave blank to disable the toggle key. Use https://docs.unity3d.com/Manual/ConventionalGameInput.html",
+      "zh": "切换该行为的按键。留空则禁用切换键。按键写法参见 https://docs.unity3d.com/Manual/ConventionalGameInput.html",
+      "seg": "tips"
+    },
+    "Turn off the Windmills": {
+      "src": "Turn off the Windmills",
+      "zh": "关闭所有风车",
+      "seg": "tips"
+    },
+    "Turn off the Spinnng Wheel": {
+      "src": "Turn off the Spinnng Wheel",
+      "zh": "关闭纺车",
+      "seg": "tips"
+    },
+    "Turn off the Kiln": {
+      "src": "Turn off the Kiln",
+      "zh": "关闭木炭窑",
+      "seg": "tips"
+    },
+    "Turn off Smelter": {
+      "src": "Turn off Smelter",
+      "zh": "关闭冶炼炉",
+      "seg": "tips"
+    },
+    "Turn off the Smelter": {
+      "src": "Turn off the Smelter",
+      "zh": "关闭冶炼炉",
+      "seg": "tips"
+    },
+    "Turn off Blast Furnace": {
+      "src": "Turn off Blast Furnace",
+      "zh": "关闭高炉",
+      "seg": "tips"
+    },
+    "Refuel standing torches": {
+      "src": "Refuel standing torches",
+      "zh": "给立式火把添燃料",
+      "seg": "tips"
+    },
+    "Refuel wall torches": {
+      "src": "Refuel wall torches",
+      "zh": "给壁挂火把添燃料",
+      "seg": "tips"
+    },
+    "Refuel fire pits": {
+      "src": "Refuel fire pits",
+      "zh": "给火坑添燃料",
+      "seg": "tips"
+    },
+    "Oven": {
+      "src": "Oven",
+      "zh": "烤炉",
+      "seg": "tips"
+    },
+    "Refuel the stone oven and any other cooking station that burns fuel": {
+      "src": "Refuel the stone oven and any other cooking station that burns fuel",
+      "zh": "给石砌烤炉以及其他任何烧燃料的烹饪台添燃料",
+      "seg": "tips"
+    },
+    "Ballista": {
+      "src": "Ballista",
+      "zh": "弩炮",
+      "seg": "tips"
+    },
+    "Reload ballistas with missiles from nearby chests and the ground": {
+      "src": "Reload ballistas with missiles from nearby chests and the ground",
+      "zh": " 用附近箱子和地面上的弹药为弩炮装填",
+      "seg": "tips"
+    },
+    "Restrict kiln output": {
+      "src": "Restrict kiln output",
+      "zh": "限制木炭窑产量",
+      "seg": "tips"
+    },
+    "Use Dropped Items for Fuel": {
+      "src": "Use Dropped Items for Fuel",
+      "zh": "使用掉落物作为燃料",
+      "seg": "tips"
+    },
+    "Behaviour is currently on or not": {
+      "src": "Behaviour is currently on or not",
+      "zh": "该行为当前是否开启",
+      "seg": "tips"
+    },
+    "If true, refilling will occur one piece of fuel or ore at a time, making filling take longer but be better distributed between objects.": {
+      "src": "If true, refilling will occur one piece of fuel or ore at a time, making filling take longer but be better distributed between objects.",
+      "zh": "开启后，添补会每次只加一件燃料或矿石，耗时更长，但在各设施之间分配得更均匀。",
+      "seg": "tips"
+    },
+    "Don't use last of item in chest": {
+      "src": "Don't use last of item in chest",
+      "zh": "不使用宝箱中某物品的最后一个",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Enable this mod": {
+      "src": "Enable this mod",
+      "zh": "启用本 MOD",
+      "seg": "tips"
+    },
+    "Container": {
+      "src": "Container",
+      "zh": "容器",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "from ground": {
+      "src": "from ground",
+      "zh": "从地面",
+      "seg": "tips"
+    },
+    "No previous config found. Wrote": {
+      "src": "No previous config found. Wrote",
+      "zh": "未找到先前配置。已写入"
+    },
+    "with OttoFuel defaults.": {
+      "src": "with OttoFuel defaults.",
+      "zh": "使用 OttoFuel 默认值。"
+    },
+    "auto adding fuel": {
+      "src": "auto adding fuel",
+      "zh": "自动加燃料"
+    },
+    "auto adding oven fuel": {
+      "src": "auto adding oven fuel",
+      "zh": "自动添加烤炉燃料"
+    },
+    "auto adding ore": {
+      "src": "auto adding ore",
+      "zh": "自动加矿"
+    },
+    "The maximum range to pull dropped fuel": {
+      "src": "The maximum range to pull dropped fuel",
+      "zh": "拾取掉落燃料的最大距离",
+      "from": "legacy"
+    },
+    "The maximum range to pull fuel from containers for fireplaces": {
+      "src": "The maximum range to pull fuel from containers for fireplaces",
+      "zh": "为火坑从容器拉取燃料的最大距离",
+      "from": "legacy"
+    },
+    "The maximum range to pull ore from containers for smelters": {
+      "src": "The maximum range to pull ore from containers for smelters",
+      "zh": "为冶炼炉从容器拉取矿石的最大距离",
+      "from": "legacy"
+    },
+    "The maximum range to pull fuel from containers for smelters": {
+      "src": "The maximum range to pull fuel from containers for smelters",
+      "zh": "为冶炼炉从容器拉取燃料的最大距离",
+      "from": "legacy"
+    },
+    "Amount of coal to shut off kiln fueling max 1000": {
+      "src": "Amount of coal to shut off kiln fueling max 1000",
+      "zh": "停止给炭窑加燃料的木炭存量，最高 1000",
+      "from": "legacy"
+    },
+    "The maximum range to pull fuel from containers for ovens": {
+      "src": "The maximum range to pull fuel from containers for ovens",
+      "zh": "为烤炉从容器拉取燃料的最大距离",
+      "from": "legacy"
+    },
+    "The maximum range to pull missiles from containers for ballistas": {
+      "src": "The maximum range to pull missiles from containers for ballistas",
+      "zh": "为弩炮从容器拉取弹矢的最大距离",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Auto Fuel: {0}",
+      "replacement": "自动加燃料：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.OttoFuelPlugin..cctor"
+      ]
+    },
+    {
+      "template": "Checking {0} {1} {2} {3}",
+      "replacement": "正在检查 {0} {1} {2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.TastyUtils.AddContainer"
+      ]
+    },
+    {
+      "template": "container at {0} has {1} {2}, taking one",
+      "replacement": "{0} 处的容器有 {1} {2}，取走一个",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.Fireplace_Patches/<RefuelTorch>d__1.MoveNext",
+        "method:OttoFuel.GameClasses.Sgenerator_Patches/<RefuelGen>d__1.MoveNext",
+        "method:OttoFuel.GameClasses.Smelters/<RefuelSmelter>d__4.MoveNext"
+      ]
+    },
+    {
+      "template": "container at {0} has {1} {2}, taking one for the oven",
+      "replacement": "{0} 处的容器有 {1} {2}，为烤炉取走一个",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.Oven_Patches/<RefuelOven>d__1.MoveNext"
+      ]
+    },
+    {
+      "template": "loaded {0} {1} into ballista from ground",
+      "replacement": "已从地面将 {0} {1} 装入弩炮",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.Turret_Patches.Reload"
+      ]
+    },
+    {
+      "template": "loaded {0} {1} into ballista from container at {2}",
+      "replacement": "已从 {2} 处的容器将 {0} {1} 装入弩炮",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.Turret_Patches.Reload"
+      ]
+    },
+    {
+      "template": "No previous config found. Wrote {0} with OttoFuel defaults.",
+      "replacement": "未找到之前的配置。已使用 OttoFuel 默认值写入 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.ConfigMigration.WriteSaneDefaults"
+      ]
+    },
+    {
+      "template": "auto adding fuel {0} from ground",
+      "replacement": "自动从地面添加燃料 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.Fireplace_Patches/<RefuelTorch>d__1.MoveNext"
+      ]
+    },
+    {
+      "template": "auto adding oven fuel {0} from ground",
+      "replacement": "自动从地面添加烤炉燃料 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.Oven_Patches/<RefuelOven>d__1.MoveNext"
+      ]
+    },
+    {
+      "template": "auto adding ore {0} from ground",
+      "replacement": "自动从地面添加矿石 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoFuel.GameClasses.Smelters/<RefuelSmelter>d__4.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "sls_cfg_button_save": {
+      "src": "Save",
+      "zh": "保存"
+    },
+    "vnpc_look_origin": {
+      "src": "from",
+      "zh": "来自"
+    },
+    "smx_fuel": {
+      "src": "fuel",
+      "zh": "燃料"
+    }
+  }
+}

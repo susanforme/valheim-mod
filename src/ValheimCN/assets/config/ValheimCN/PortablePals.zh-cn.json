@@ -1,0 +1,1778 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "meldurson.valheim.PortablePals",
+    "targetName": "PortablePals",
+    "targetVersion": "0.3.3",
+    "displayName": "PortablePals - 便携驯兽石",
+    "md5": "eeb57003ddad4fb750d2746bc297c2d4",
+    "size": 833024
+  },
+  "objects": {
+    "config_section": {
+      "2: Crafting": "2: 制作",
+      "1: General": "1: 通用",
+      "3: Healing Stone": "3: 治疗石",
+      "4: Speed Stone": "4: 迅捷石",
+      "5: Armour Stone": "5: 护甲石",
+      "6: Mod Compatibility": "6: MOD 兼容性"
+    },
+    "config": {
+      "2: Crafting::Crafting Recipe": {
+        "name": "制作配方",
+        "desc": {
+          "src": "What is the recipe for craft, separate amount with : and different items with ,",
+          "zh": "制作配方，数量用「:」分隔，不同物品用「,」分隔"
+        },
+        "value": {
+          "src": "DragonTear:3,Crystal:5,WolfClaw:5,Obsidian:3",
+          "zh": ""
+        }
+      },
+      "2: Crafting::Crafting Station": {
+        "name": "制作站",
+        "desc": {
+          "src": "What is the required Crafting Station and Level, separated by a : such as piece_workbench:3 would be lvl 3 Workbench (vanilla stations are: piece_workbench, forge, piece_cauldron, piece_stonecutter, piece_artisanstation, blackforge, piece_magetable",
+          "zh": "所需的制作站与等级，用英文冒号分隔。例如 piece_workbench:3 表示 3 级工作台（原版工作站有：piece_workbench, forge, piece_cauldron, piece_stonecutter, piece_artisanstation, blackforge, piece_magetable"
+        }
+      },
+      "2: Crafting::Durability": {
+        "name": "耐久度",
+        "desc": {
+          "src": "Durability of Basic PalStone, 0 is indestuctable",
+          "zh": "伙伴石的耐久度，0 为不会损坏"
+        }
+      },
+      "2: Crafting::Repairable": {
+        "name": "可修复",
+        "desc": {
+          "src": "If durability is used, can stone be repaired?",
+          "zh": "若启用耐久度，伙伴石可以修复吗？"
+        }
+      },
+      "2: Crafting::destroyOnBreak": {
+        "name": "破损时销毁",
+        "desc": {
+          "src": "If durability is used, will the stone be destroyed when out of durability (sets repairable to false)",
+          "zh": "若启用耐久度，耐久耗尽时伙伴石会被销毁吗（会将可修复设为否）"
+        }
+      },
+      "2: Crafting::Cooldown": {
+        "name": "冷却",
+        "desc": {
+          "src": "Cooldown between uses in seconds",
+          "zh": "两次使用之间的冷却时间（秒）"
+        }
+      },
+      "1: General::Debug Output": {
+        "name": "调试输出",
+        "desc": {
+          "src": "Determines if debug is output to bepinex log",
+          "zh": "是否将调试信息输出到 BepInEx 日志"
+        }
+      },
+      "1: General::Use Item Overlay": {
+        "name": "使用物品浮层提示",
+        "desc": {
+          "src": "Determines if you want to have an item overlay to show which palstones are empty",
+          "zh": "决定是否显示物品叠加层，用于标示哪些伙伴石是空的"
+        }
+      },
+      "2: Crafting::Tier 2 Durability": {
+        "name": "2 阶耐久度",
+        "desc": {
+          "src": "Durability Multiplier for Special PalStones, 1 is same, 2 would be double",
+          "zh": "特殊伙伴石的耐久倍率，1 为不变，2 为翻倍"
+        }
+      },
+      "3: Healing Stone::Crafting Recipe": {
+        "name": "制作配方",
+        "desc": {
+          "src": "What is the recipe for crafting the Healing Pal Stone, separate amount with : and different items with ,",
+          "zh": "治疗伙伴石的制作配方，数量用「:」分隔，不同物品用「,」分隔"
+        },
+        "value": {
+          "src": "PalStone:1,LinenThread:10,Obsidian:5,MeadHealthMinor:5",
+          "zh": ""
+        }
+      },
+      "3: Healing Stone::Healing Per Minute": {
+        "name": "每分钟治疗量",
+        "desc": {
+          "src": "What percent does a creature trapped in a healing pal stone gain per minute as a decimal (0.05 is 5% per minute)",
+          "zh": "困在治疗伙伴石中的生物每分钟回复的百分比，用小数表示（0.05 即每分钟 5%）"
+        }
+      },
+      "4: Speed Stone::Crafting Recipe": {
+        "name": "制作配方",
+        "desc": {
+          "src": "What is the recipe for crafting the Speed Pal Stone, separate amount with : and different items with ,",
+          "zh": "伙伴石的制作配方，数量用「:」分隔，不同物品用「,」分隔"
+        },
+        "value": {
+          "src": "PalStone:1,LinenThread:10,Obsidian:5,MeadStaminaMinor:5",
+          "zh": ""
+        }
+      },
+      "4: Speed Stone::Percent Speed Increase": {
+        "name": "速度提升百分比",
+        "desc": {
+          "src": "What percent does a creature released from a speed stone gain as a decimal (0.2 is 20% speed increase)",
+          "zh": "从迅捷石放出的生物获得的提速百分比（小数，0.2 即提速 20%）"
+        }
+      },
+      "4: Speed Stone::Buff Length": {
+        "name": "增益时长",
+        "desc": {
+          "src": "How long does the speed buff last in seconds",
+          "zh": "速度增益持续时间（秒）"
+        }
+      },
+      "5: Armour Stone::Crafting Recipe": {
+        "name": "制作配方",
+        "desc": {
+          "src": "What is the recipe for crafting the Speed Pal Stone, separate amount with : and different items with ,",
+          "zh": "伙伴石的制作配方，数量用「:」分隔，不同物品用「,」分隔"
+        },
+        "value": {
+          "src": "PalStone:1,LinenThread:10,Obsidian:5,LoxPelt:15",
+          "zh": ""
+        }
+      },
+      "5: Armour Stone::Buff Length": {
+        "name": "增益时长",
+        "desc": {
+          "src": "How long does the armour buff last in seconds",
+          "zh": "护甲增益持续时间（秒）"
+        }
+      },
+      "6: Mod Compatibility::Mod ZDOs": {
+        "name": "模组 ZDO",
+        "desc": {
+          "src": "Can add zdos that are used by mods and save them to the palstone, separate zdos with , (comma). Some mods may require more complex compatibility.",
+          "zh": "可添加各 MOD 使用的 zdo 并保存到伙伴石中，多个 zdo 用英文逗号分隔。部分 MOD 可能需要更复杂的兼容处理。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Armour PalStone": {
+      "src": "Armour PalStone",
+      "zh": "护甲伙伴石",
+      "seg": "names"
+    },
+    "Heal PalStone": {
+      "src": "Heal PalStone",
+      "zh": "治疗伙伴石",
+      "seg": "names"
+    },
+    "Healing Per Minute": {
+      "src": "Healing Per Minute",
+      "zh": "每分钟治疗量",
+      "seg": "names"
+    },
+    "Buff Length": {
+      "src": "Buff Length",
+      "zh": "增益时长",
+      "seg": "names"
+    },
+    "Mod ZDOs": {
+      "src": "Mod ZDOs",
+      "zh": "模组 ZDO",
+      "seg": "names"
+    },
+    "Cannot capture another players bonded creature.": {
+      "src": "Cannot capture another players bonded creature.",
+      "zh": "无法捕捉其他玩家的羁绊生物。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Companion": {
+      "src": "Companion",
+      "zh": "同伴",
+      "seg": "tips"
+    },
+    "Tameable": {
+      "src": "Tameable",
+      "zh": "可驯服",
+      "seg": "tips"
+    },
+    "Speed": {
+      "src": "Speed",
+      "zh": "速度",
+      "seg": "tips"
+    },
+    "Speed PalStone": {
+      "src": "Speed PalStone",
+      "zh": "迅捷伙伴石",
+      "seg": "tips"
+    },
+    "Armour": {
+      "src": "Armour",
+      "zh": "护甲",
+      "seg": "tips"
+    },
+    "Heal": {
+      "src": "Heal",
+      "zh": "治疗",
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "2: Crafting": {
+      "src": "2: Crafting",
+      "zh": "制作",
+      "seg": "tips"
+    },
+    "Crafting Recipe": {
+      "src": "Crafting Recipe",
+      "zh": "制作配方",
+      "seg": "tips"
+    },
+    "What is the recipe for craft, separate amount with : and different items with ,": {
+      "src": "What is the recipe for craft, separate amount with : and different items with ,",
+      "zh": "制作配方，数量用「:」分隔，不同物品用「,」分隔",
+      "seg": "tips"
+    },
+    "Crafting Station": {
+      "src": "Crafting Station",
+      "zh": "制作台",
+      "seg": "tips"
+    },
+    "What is the required Crafting Station and Level, separated by a : such as piece_workbench:3 would be lvl 3 Workbench (vanilla stations are: piece_workbench, forge, piece_cauldron, piece_stonecutter, piece_artisanstation, blackforge, piece_magetable": {
+      "src": "What is the required Crafting Station and Level, separated by a : such as piece_workbench:3 would be lvl 3 Workbench (vanilla stations are: piece_workbench, forge, piece_cauldron, piece_stonecutter, piece_artisanstation, blackforge, piece_magetable",
+      "zh": "所需的制作站与等级，用英文冒号分隔。例如 piece_workbench:3 表示 3 级工作台（原版工作站有：piece_workbench, forge, piece_cauldron, piece_stonecutter, piece_artisanstation, blackforge, piece_magetable",
+      "seg": "tips"
+    },
+    "Durability": {
+      "src": "Durability",
+      "zh": "耐久力",
+      "seg": "tips"
+    },
+    "Durability of Basic PalStone, 0 is indestuctable": {
+      "src": "Durability of Basic PalStone, 0 is indestuctable",
+      "zh": "伙伴石的耐久度，0 为不会损坏",
+      "seg": "tips"
+    },
+    "If durability is used, can stone be repaired?": {
+      "src": "If durability is used, can stone be repaired?",
+      "zh": "若启用耐久度，伙伴石可以修复吗？",
+      "seg": "tips"
+    },
+    "If durability is used, will the stone be destroyed when out of durability (sets repairable to false)": {
+      "src": "If durability is used, will the stone be destroyed when out of durability (sets repairable to false)",
+      "zh": "若启用耐久度，耐久耗尽时伙伴石会被销毁吗（会将可修复设为否）",
+      "seg": "tips"
+    },
+    "Cooldown": {
+      "src": "Cooldown",
+      "zh": "冷却",
+      "seg": "tips"
+    },
+    "Cooldown between uses in seconds": {
+      "src": "Cooldown between uses in seconds",
+      "zh": "两次使用之间的冷却时间（秒）",
+      "seg": "tips"
+    },
+    "1: General": {
+      "src": "1: General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Debug Output": {
+      "src": "Debug Output",
+      "zh": "调试输出",
+      "seg": "tips"
+    },
+    "Determines if debug is output to bepinex log": {
+      "src": "Determines if debug is output to bepinex log",
+      "zh": "是否将调试信息输出到 BepInEx 日志",
+      "seg": "tips"
+    },
+    "Determines if you want to have an item overlay to show which palstones are empty": {
+      "src": "Determines if you want to have an item overlay to show which palstones are empty",
+      "zh": "决定是否显示物品叠加层，用于标示哪些伙伴石是空的",
+      "seg": "tips"
+    },
+    "Tier 2 Durability": {
+      "src": "Tier 2 Durability",
+      "zh": "2 级耐久",
+      "seg": "tips"
+    },
+    "Durability Multiplier for Special PalStones, 1 is same, 2 would be double": {
+      "src": "Durability Multiplier for Special PalStones, 1 is same, 2 would be double",
+      "zh": "特殊伙伴石的耐久倍率，1 为不变，2 为翻倍",
+      "seg": "tips"
+    },
+    "3: Healing Stone": {
+      "src": "3: Healing Stone",
+      "zh": "治疗石",
+      "seg": "tips"
+    },
+    "What is the recipe for crafting the Healing Pal Stone, separate amount with : and different items with ,": {
+      "src": "What is the recipe for crafting the Healing Pal Stone, separate amount with : and different items with ,",
+      "zh": "治疗伙伴石的制作配方，数量用「:」分隔，不同物品用「,」分隔",
+      "seg": "tips"
+    },
+    "What percent does a creature trapped in a healing pal stone gain per minute as a decimal (0.05 is 5% per minute)": {
+      "src": "What percent does a creature trapped in a healing pal stone gain per minute as a decimal (0.05 is 5% per minute)",
+      "zh": "困在治疗伙伴石中的生物每分钟回复的百分比，用小数表示（0.05 即每分钟 5%）",
+      "seg": "tips"
+    },
+    "4: Speed Stone": {
+      "src": "4: Speed Stone",
+      "zh": "迅捷石",
+      "seg": "tips"
+    },
+    "What is the recipe for crafting the Speed Pal Stone, separate amount with : and different items with ,": {
+      "src": "What is the recipe for crafting the Speed Pal Stone, separate amount with : and different items with ,",
+      "zh": "伙伴石的制作配方，数量用「:」分隔，不同物品用「,」分隔",
+      "seg": "tips"
+    },
+    "Percent Speed Increase": {
+      "src": "Percent Speed Increase",
+      "zh": "速度提升百分比",
+      "seg": "tips"
+    },
+    "What percent does a creature released from a speed stone gain as a decimal (0.2 is 20% speed increase)": {
+      "src": "What percent does a creature released from a speed stone gain as a decimal (0.2 is 20% speed increase)",
+      "zh": "从迅捷石放出的生物获得的提速百分比（小数，0.2 即提速 20%）",
+      "seg": "tips"
+    },
+    "How long does the speed buff last in seconds": {
+      "src": "How long does the speed buff last in seconds",
+      "zh": "速度增益持续时间（秒）",
+      "seg": "tips"
+    },
+    "5: Armour Stone": {
+      "src": "5: Armour Stone",
+      "zh": "护甲石",
+      "seg": "tips"
+    },
+    "How long does the armour buff last in seconds": {
+      "src": "How long does the armour buff last in seconds",
+      "zh": "护甲增益持续时间（秒）",
+      "seg": "tips"
+    },
+    "6: Mod Compatibility": {
+      "src": "6: Mod Compatibility",
+      "zh": "模组兼容",
+      "seg": "tips"
+    },
+    "Can add zdos that are used by mods and save them to the palstone, separate zdos with , (comma). Some mods may require more complex compatibility.": {
+      "src": "Can add zdos that are used by mods and save them to the palstone, separate zdos with , (comma). Some mods may require more complex compatibility.",
+      "zh": "可添加各 MOD 使用的 zdo 并保存到伙伴石中，多个 zdo 用英文逗号分隔。部分 MOD 可能需要更复杂的兼容处理。",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "got modifiers from component:": {
+      "src": "got modifiers from component:",
+      "zh": "从组件获取修正值："
+    },
+    "got modifiers from zdo:": {
+      "src": "got modifiers from zdo:",
+      "zh": "从 ZDO 获取修正值："
+    },
+    "DNA Scale Modified by": {
+      "src": "DNA Scale Modified by",
+      "zh": "DNA 体型修改者："
+    },
+    "found alt Tameable with:": {
+      "src": "found alt Tameable with:",
+      "zh": "找到替代 Tameable，带："
+    },
+    "Failed SetText in": {
+      "src": "Failed SetText in",
+      "zh": "SetText 失败于"
+    },
+    "no method SetText found in": {
+      "src": "no method SetText found in",
+      "zh": "未找到 SetText 方法于"
+    },
+    "Release Set Str:": {
+      "src": "Release Set Str:",
+      "zh": "释放时设定力量："
+    },
+    "Breaking Child": {
+      "src": "Breaking Child",
+      "zh": "断开子物体"
+    },
+    "Destroying tsf component in": {
+      "src": "Destroying tsf component in",
+      "zh": "正在销毁 Transform 组件于"
+    },
+    "Destroying Znet in": {
+      "src": "Destroying Znet in",
+      "zh": "正在销毁 ZNet 于"
+    },
+    "Not Owner, waiting for owner to destroy": {
+      "src": "Not Owner, waiting for owner to destroy",
+      "zh": "非所有者，等待所有者销毁"
+    },
+    "material added:": {
+      "src": "material added:",
+      "zh": "已添加材质："
+    },
+    "to time": {
+      "src": "to time",
+      "zh": "至时间"
+    },
+    "invalid crafting station:": {
+      "src": "invalid crafting station:",
+      "zh": "无效的制作台："
+    },
+    "Pal Stone": {
+      "src": "Pal Stone",
+      "zh": "伙伴石",
+      "from": "legacy"
+    },
+    "Used to safely transport tamed creatures.": {
+      "src": "Used to safely transport tamed creatures.",
+      "zh": "用于安全运送驯服的生物。",
+      "from": "legacy"
+    },
+    "Pal Stone Armour": {
+      "src": "Pal Stone Armour",
+      "zh": "伙伴石·护甲",
+      "from": "legacy"
+    },
+    "Used to safely transport tamed creatures. Creature receives an armour resistance buff when released.": {
+      "src": "Used to safely transport tamed creatures. Creature receives an armour resistance buff when released.",
+      "zh": "用于安全运送驯服的生物。放出时生物获得护甲抗性增益。",
+      "from": "legacy"
+    },
+    "Pal Stone Speed": {
+      "src": "Pal Stone Speed",
+      "zh": "伙伴石·迅捷",
+      "from": "legacy"
+    },
+    "Used to safely transport tamed creatures. Creature received a speed buff when released.": {
+      "src": "Used to safely transport tamed creatures. Creature received a speed buff when released.",
+      "zh": "用于安全运送驯服的生物。放出时生物获得速度增益。",
+      "from": "legacy"
+    },
+    "Pal Stone Heal": {
+      "src": "Pal Stone Heal",
+      "zh": "伙伴石·治疗",
+      "from": "legacy"
+    },
+    "Used to safely transport tamed creatures. Creature heals while within the stone.": {
+      "src": "Used to safely transport tamed creatures. Creature heals while within the stone.",
+      "zh": "用于安全运送驯服的生物。生物在石中会持续治疗。",
+      "from": "legacy"
+    },
+    "Grants an armour buff to creature.": {
+      "src": "Grants an armour buff to creature.",
+      "zh": "为生物提供护甲增益。",
+      "from": "legacy"
+    },
+    "% speed boost granted to creature.": {
+      "src": "% speed boost granted to creature.",
+      "zh": "赋予生物的速度加成（%）。",
+      "from": "legacy"
+    },
+    "Captured creature healed every minute by": {
+      "src": "Captured creature healed every minute by",
+      "zh": "被捕捉的生物每分钟治疗",
+      "from": "legacy"
+    },
+    "Duration: ": {
+      "src": "Duration: ",
+      "zh": "持续时间：",
+      "from": "legacy-frag"
+    },
+    "Empty</color>\n<color=yellow>Use on tamed creature to store within.": {
+      "src": "Empty</color>\n<color=yellow>Use on tamed creature to store within.",
+      "zh": "空</color>\n<color=yellow>Use on tamed creature to store within.",
+      "from": "legacy"
+    },
+    "Stored Creature: ": {
+      "src": "Stored Creature: ",
+      "zh": "已储存生物：",
+      "from": "legacy-frag"
+    },
+    "Name: ": {
+      "src": "Name: ",
+      "zh": "名字：",
+      "from": "legacy-frag"
+    },
+    "Level: ": {
+      "src": "Level: ",
+      "zh": "等级：",
+      "from": "legacy-frag"
+    },
+    "Infusion: ": {
+      "src": "Infusion: ",
+      "zh": "注入：",
+      "from": "legacy-frag"
+    },
+    "Effect: ": {
+      "src": "Effect: ",
+      "zh": "效果：",
+      "from": "legacy-frag"
+    },
+    "Equipped with Saddle": {
+      "src": "Equipped with Saddle",
+      "zh": "已装备鞍具",
+      "from": "legacy"
+    },
+    "ActualCycles =": {
+      "src": "ActualCycles =",
+      "zh": "实际循环数 =",
+      "from": "legacy"
+    },
+    "Added Item": {
+      "src": "Added Item",
+      "zh": "已添加物品",
+      "from": "legacy"
+    },
+    "Adding recipe for Pal Stone": {
+      "src": "Adding recipe for Pal Stone",
+      "zh": "正在为伙伴石添加配方",
+      "from": "legacy"
+    },
+    "Adding recipe for Pal Stone Armour": {
+      "src": "Adding recipe for Pal Stone Armour",
+      "zh": "正在为伙伴石·护甲添加配方",
+      "from": "legacy"
+    },
+    "Adding recipe for Pal Stone Heal": {
+      "src": "Adding recipe for Pal Stone Heal",
+      "zh": "正在为伙伴石·治疗添加配方",
+      "from": "legacy"
+    },
+    "Adding recipe for Pal Stone Speed": {
+      "src": "Adding recipe for Pal Stone Speed",
+      "zh": "正在为伙伴石·加速添加配方",
+      "from": "legacy"
+    },
+    "Already Scaled by CLLC": {
+      "src": "Already Scaled by CLLC",
+      "zh": "已由 CLLC 调整体型",
+      "from": "legacy"
+    },
+    "Already has Catcher": {
+      "src": "Already has Catcher",
+      "zh": "已有捕获者",
+      "from": "legacy"
+    },
+    "Already has Catcher ZDOID": {
+      "src": "Already has Catcher ZDOID",
+      "zh": "已有捕获者 ZDOID",
+      "from": "legacy"
+    },
+    "Attempting GrowTime": {
+      "src": "Attempting GrowTime",
+      "zh": "尝试 GrowTime",
+      "from": "legacy"
+    },
+    "Attempting Health": {
+      "src": "Attempting Health",
+      "zh": "尝试生命值",
+      "from": "legacy"
+    },
+    "Attempting LastFed": {
+      "src": "Attempting LastFed",
+      "zh": "尝试 LastFed",
+      "from": "legacy"
+    },
+    "Attempting Saddle": {
+      "src": "Attempting Saddle",
+      "zh": "尝试鞍具",
+      "from": "legacy"
+    },
+    "Attempting Set Saddle": {
+      "src": "Attempting Set Saddle",
+      "zh": "尝试设置鞍具",
+      "from": "legacy"
+    },
+    "CG No Release Data": {
+      "src": "CG No Release Data",
+      "zh": "CG 无释放数据",
+      "from": "legacy"
+    },
+    "Catch already in Progress": {
+      "src": "Catch already in Progress",
+      "zh": "捕获已在进行中",
+      "from": "legacy"
+    },
+    "Clearing Inventory": {
+      "src": "Clearing Inventory",
+      "zh": "正在清空物品栏",
+      "from": "legacy"
+    },
+    "Created Creature": {
+      "src": "Created Creature",
+      "zh": "已创建生物",
+      "from": "legacy"
+    },
+    "Default Case:": {
+      "src": "Default Case:",
+      "zh": "默认情况：",
+      "from": "legacy"
+    },
+    "Did not get SLS Data": {
+      "src": "Did not get SLS Data",
+      "zh": "未获取 SLS 数据",
+      "from": "legacy"
+    },
+    "Dropping Inventory": {
+      "src": "Dropping Inventory",
+      "zh": "正在掉落物品栏",
+      "from": "legacy"
+    },
+    "End loc =": {
+      "src": "End loc =",
+      "zh": "结束位置 =",
+      "from": "legacy"
+    },
+    "Equipped right Item:": {
+      "src": "Equipped right Item:",
+      "zh": "已装备右手物品：",
+      "from": "legacy"
+    },
+    "Error Occured, Destryoing Creature": {
+      "src": "Error Occured, Destryoing Creature",
+      "zh": "发生错误，正在销毁生物",
+      "from": "legacy"
+    },
+    "Failed Break Child": {
+      "src": "Failed Break Child",
+      "zh": "Break Child 失败",
+      "from": "legacy"
+    },
+    "Failed VisEquip": {
+      "src": "Failed VisEquip",
+      "zh": "VisEquip 失败",
+      "from": "legacy"
+    },
+    "Failed reset releaseZDO": {
+      "src": "Failed reset releaseZDO",
+      "zh": "重置 releaseZDO 失败",
+      "from": "legacy"
+    },
+    "Forcing Movement": {
+      "src": "Forcing Movement",
+      "zh": "强制移动",
+      "from": "legacy"
+    },
+    "Has :": {
+      "src": "Has :",
+      "zh": "有：",
+      "from": "legacy"
+    },
+    "Has AllTameable": {
+      "src": "Has AllTameable",
+      "zh": "有 AllTameable",
+      "from": "legacy"
+    },
+    "Has CLLC": {
+      "src": "Has CLLC",
+      "zh": "有 CLLC",
+      "from": "legacy"
+    },
+    "Has Creature Genetics": {
+      "src": "Has Creature Genetics",
+      "zh": "有 Creature Genetics",
+      "from": "legacy"
+    },
+    "Has MonsterModifiers": {
+      "src": "Has MonsterModifiers",
+      "zh": "有 MonsterModifiers",
+      "from": "legacy"
+    },
+    "Has Release ZDO": {
+      "src": "Has Release ZDO",
+      "zh": "有释放 ZDO",
+      "from": "legacy"
+    },
+    "Has Saddle": {
+      "src": "Has Saddle",
+      "zh": "有鞍具",
+      "from": "legacy"
+    },
+    "Has StarLevelSystem": {
+      "src": "Has StarLevelSystem",
+      "zh": "有 StarLevelSystem",
+      "from": "legacy"
+    },
+    "In Attack": {
+      "src": "In Attack",
+      "zh": "攻击中",
+      "from": "legacy"
+    },
+    "In Cooldown:": {
+      "src": "In Cooldown:",
+      "zh": "冷却中：",
+      "from": "legacy"
+    },
+    "Invalid Item to regain control from": {
+      "src": "Invalid Item to regain control from",
+      "zh": "用于重新取得控制权的物品无效",
+      "from": "legacy"
+    },
+    "Loaded from assets": {
+      "src": "Loaded from assets",
+      "zh": "已从资源加载",
+      "from": "legacy"
+    },
+    "MonMod has been set": {
+      "src": "MonMod has been set",
+      "zh": "MonMod 已设置",
+      "from": "legacy"
+    },
+    "MonMod has started": {
+      "src": "MonMod has started",
+      "zh": "MonMod 已启动",
+      "from": "legacy"
+    },
+    "MonMod is:": {
+      "src": "MonMod is:",
+      "zh": "MonMod 为：",
+      "from": "legacy"
+    },
+    "No DNA": {
+      "src": "No DNA",
+      "zh": "无 DNA",
+      "from": "legacy"
+    },
+    "No Release Data": {
+      "src": "No Release Data",
+      "zh": "无释放数据",
+      "from": "legacy"
+    },
+    "No Specific Name": {
+      "src": "No Specific Name",
+      "zh": "无特定名称",
+      "from": "legacy"
+    },
+    "No custom zdos, skipping": {
+      "src": "No custom zdos, skipping",
+      "zh": "无自定义 zdos，跳过",
+      "from": "legacy"
+    },
+    "Patched ATPatches": {
+      "src": "Patched ATPatches",
+      "zh": "已修补 ATPatches",
+      "from": "legacy"
+    },
+    "Patched CG Patches": {
+      "src": "Patched CG Patches",
+      "zh": "已修补 CG Patches",
+      "from": "legacy"
+    },
+    "Patched CLLCPatches": {
+      "src": "Patched CLLCPatches",
+      "zh": "已修补 CLLCPatches",
+      "from": "legacy"
+    },
+    "Patched SLSPatches": {
+      "src": "Patched SLSPatches",
+      "zh": "已修补 SLSPatches",
+      "from": "legacy"
+    },
+    "Patching RustyMods.VikingNPC": {
+      "src": "Patching RustyMods.VikingNPC",
+      "zh": "正在修补 RustyMods.VikingNPC",
+      "from": "legacy"
+    },
+    "Patching Select": {
+      "src": "Patching Select",
+      "zh": "正在修补 Select",
+      "from": "legacy"
+    },
+    "PortablePals Loaded": {
+      "src": "PortablePals Loaded",
+      "zh": "PortablePals 已加载",
+      "from": "legacy"
+    },
+    "PortablePals Root": {
+      "src": "PortablePals Root",
+      "zh": "PortablePals 根节点",
+      "from": "legacy"
+    },
+    "Post ZNV awake": {
+      "src": "Post ZNV awake",
+      "zh": "ZNV 唤醒后",
+      "from": "legacy"
+    },
+    "Pre Character awake": {
+      "src": "Pre Character awake",
+      "zh": "角色唤醒前",
+      "from": "legacy"
+    },
+    "Regained control": {
+      "src": "Regained control",
+      "zh": "已重新取得控制权",
+      "from": "legacy"
+    },
+    "Release Set lvl:": {
+      "src": "Release Set lvl:",
+      "zh": "释放设置等级：",
+      "from": "legacy"
+    },
+    "Releasing Creature Effect": {
+      "src": "Releasing Creature Effect",
+      "zh": "正在释放生物效果",
+      "from": "legacy"
+    },
+    "Releasing Creature local": {
+      "src": "Releasing Creature local",
+      "zh": "正在本地释放生物",
+      "from": "legacy"
+    },
+    "Removing Release ZDO": {
+      "src": "Removing Release ZDO",
+      "zh": "正在移除释放 ZDO",
+      "from": "legacy"
+    },
+    "Reseting PortablePals": {
+      "src": "Reseting PortablePals",
+      "zh": "正在重置 PortablePals",
+      "from": "legacy"
+    },
+    "SLS_MODS not null": {
+      "src": "SLS_MODS not null",
+      "zh": "SLS_MODS 非空",
+      "from": "legacy"
+    },
+    "SLS_MODS null": {
+      "src": "SLS_MODS null",
+      "zh": "SLS_MODS 为空",
+      "from": "legacy"
+    },
+    "Set Name": {
+      "src": "Set Name",
+      "zh": "设置名称",
+      "from": "legacy"
+    },
+    "Set PP_SLS_HSVE:": {
+      "src": "Set PP_SLS_HSVE:",
+      "zh": "设置 PP_SLS_HSVE：",
+      "from": "legacy"
+    },
+    "Set Seed": {
+      "src": "Set Seed",
+      "zh": "设置种子",
+      "from": "legacy"
+    },
+    "Set ZDOID": {
+      "src": "Set ZDOID",
+      "zh": "设置 ZDOID",
+      "from": "legacy"
+    },
+    "Set lastCatch to:": {
+      "src": "Set lastCatch to:",
+      "zh": "lastCatch 设为：",
+      "from": "legacy"
+    },
+    "Setting CG DNA": {
+      "src": "Setting CG DNA",
+      "zh": "正在设置 CG DNA",
+      "from": "legacy"
+    },
+    "Staging Area": {
+      "src": "Staging Area",
+      "zh": "暂存区",
+      "from": "legacy"
+    },
+    "Start Color time =": {
+      "src": "Start Color time =",
+      "zh": "起始颜色时间 =",
+      "from": "legacy"
+    },
+    "Start Time Scale =": {
+      "src": "Start Time Scale =",
+      "zh": "起始时间倍率 =",
+      "from": "legacy"
+    },
+    "Time has passed, attempting Catch": {
+      "src": "Time has passed, attempting Catch",
+      "zh": "时间已过，尝试捕获",
+      "from": "legacy"
+    },
+    "Updating Pal Stones as Server": {
+      "src": "Updating Pal Stones as Server",
+      "zh": "正在以服务器身份更新伙伴石",
+      "from": "legacy"
+    },
+    "Updating recipes for palstones": {
+      "src": "Updating recipes for palstones",
+      "zh": "正在更新伙伴石配方",
+      "from": "legacy"
+    },
+    "Use Item Overlay": {
+      "src": "Use Item Overlay",
+      "zh": "使用物品覆盖层",
+      "from": "legacy"
+    },
+    "decreasing movement penalty": {
+      "src": "decreasing movement penalty",
+      "zh": "正在降低移动惩罚",
+      "from": "legacy"
+    },
+    "exterior Scale =": {
+      "src": "exterior Scale =",
+      "zh": "外部体型 =",
+      "from": "legacy"
+    },
+    "found ZDOID": {
+      "src": "found ZDOID",
+      "zh": "找到 ZDOID",
+      "from": "legacy"
+    },
+    "has YBR": {
+      "src": "has YBR",
+      "zh": "有 YBR",
+      "from": "legacy"
+    },
+    "has visequ": {
+      "src": "has visequ",
+      "zh": "有 visequ",
+      "from": "legacy"
+    },
+    "is not found": {
+      "src": "is not found",
+      "zh": "未找到",
+      "from": "legacy"
+    },
+    "is null or does not have itemDrop": {
+      "src": "is null or does not have itemDrop",
+      "zh": "为空或没有 itemDrop",
+      "from": "legacy"
+    },
+    "is patched": {
+      "src": "is patched",
+      "zh": "已修补",
+      "from": "legacy"
+    },
+    "no creature to catch": {
+      "src": "no creature to catch",
+      "zh": "没有可捕获的生物",
+      "from": "legacy"
+    },
+    "no visequ": {
+      "src": "no visequ",
+      "zh": "无 visequ",
+      "from": "legacy"
+    },
+    "post SLS =": {
+      "src": "post SLS =",
+      "zh": "SLS 后 =",
+      "from": "legacy"
+    },
+    "scaler Scale too high =": {
+      "src": "scaler Scale too high =",
+      "zh": "scaler 体型过大 =",
+      "from": "legacy"
+    },
+    "to dictionary": {
+      "src": "to dictionary",
+      "zh": "到字典",
+      "from": "legacy"
+    },
+    "to value": {
+      "src": "to value",
+      "zh": "设为值",
+      "from": "legacy"
+    },
+    "zns is null": {
+      "src": "zns is null",
+      "zh": "zns 为空",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "PP dna strand=,{0}",
+      "replacement": "PP 基因链=,{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Convert::FromBase64String"
+      ],
+      "homes": [
+        "method:CompatPatches.CreatureGenetics_API.setDNA"
+      ]
+    },
+    {
+      "template": "CustomData {0} with value {1} ",
+      "replacement": "自定义数据 {0} 值为 {1} ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:KeyValuePair`2::get_Key",
+        "call:KeyValuePair`2::get_Value"
+      ],
+      "homes": [
+        "method:CompatPatches.SaveZDO_API.AddCustomDataToReleaseData"
+      ]
+    },
+    {
+      "template": "Set string {0} to value{1} ",
+      "replacement": "设置字符串 {0} 为值{1} ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "call:KeyValuePair`2::get_Value"
+      ],
+      "homes": [
+        "method:CompatPatches.SaveZDO_API.AddCustomDataToReleaseData"
+      ]
+    },
+    {
+      "template": "Set int {0} to value{1} ",
+      "replacement": "设置整数 {0} 为值{1} ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "call:KeyValuePair`2::get_Value"
+      ],
+      "homes": [
+        "method:CompatPatches.SaveZDO_API.AddCustomDataToReleaseData"
+      ]
+    },
+    {
+      "template": "Set float {0} to value{1} ",
+      "replacement": "设置浮点数 {0} 为值{1} ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "call:KeyValuePair`2::get_Value"
+      ],
+      "homes": [
+        "method:CompatPatches.SaveZDO_API.AddCustomDataToReleaseData"
+      ]
+    },
+    {
+      "template": "Set long {0} to value{1} ",
+      "replacement": "设置长整数 {0} 为值{1} ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "call:KeyValuePair`2::get_Value"
+      ],
+      "homes": [
+        "method:CompatPatches.SaveZDO_API.AddCustomDataToReleaseData"
+      ]
+    },
+    {
+      "template": "Set bool {0} to value{1} ",
+      "replacement": "设置布尔 {0} 为值{1} ",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "op:Box"
+      ],
+      "homes": [
+        "method:CompatPatches.SaveZDO_API.AddCustomDataToReleaseData"
+      ]
+    },
+    {
+      "template": "Default Case:{0}",
+      "replacement": "默认情况：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:CompatPatches.SaveZDO_API.AddCustomDataToReleaseData"
+      ]
+    },
+    {
+      "template": "Set SLS_MODS={0}",
+      "replacement": "设置 SLS_MODS={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "local:4"
+      ],
+      "homes": [
+        "method:CompatPatches.SLS.SetSLSData"
+      ]
+    },
+    {
+      "template": "Set PP_SLS_HSVE:{0}",
+      "replacement": "设置 PP_SLS_HSVE：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "local:5"
+      ],
+      "homes": [
+        "method:CompatPatches.SLS.SetSLSData"
+      ]
+    },
+    {
+      "template": "MonMod is:{0}",
+      "replacement": "MonMod 为：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ZDO::GetString"
+      ],
+      "homes": [
+        "method:CompatPatches.MonsterMod.SetModifiers"
+      ]
+    },
+    {
+      "template": "bonded player={0}",
+      "replacement": "绑定玩家={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int64::ToString"
+      ],
+      "homes": [
+        "method:CompatPatches.BetterRiding.CanCapture"
+      ]
+    },
+    {
+      "template": "In Cooldown:{0}",
+      "replacement": "冷却中：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.attemptCatch"
+      ]
+    },
+    {
+      "template": "Item in cooldown, try again in {0}s",
+      "replacement": "物品冷却中，请在 {0}秒后重试",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.attemptCatch"
+      ]
+    },
+    {
+      "template": "to far away from={0}",
+      "replacement": "距离过远，源自={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.attemptCatch"
+      ]
+    },
+    {
+      "template": "Catcher uid={0}",
+      "replacement": "捕获者 uid={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int64::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.CatchCreature"
+      ]
+    },
+    {
+      "template": "Set lastCatch to: {0}",
+      "replacement": "设置 lastCatch 为： {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.CatchCreature"
+      ]
+    },
+    {
+      "template": "go name={0}",
+      "replacement": "游戏对象名称={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.CatchCreature"
+      ]
+    },
+    {
+      "template": "localScale pre DNA Set={0}",
+      "replacement": "设置 DNA 前的 localScale={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        ""
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.ReleaseCreature"
+      ]
+    },
+    {
+      "template": "Health Read={0}",
+      "replacement": "读取生命值={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.ReleaseCreature"
+      ]
+    },
+    {
+      "template": "Health healed={0}",
+      "replacement": "治疗生命值={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.ReleaseCreature"
+      ]
+    },
+    {
+      "template": "lastFed ={0}, ticks={1}",
+      "replacement": "上次喂食 ={0}，刻={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString",
+        "call:Int64::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.ReleaseCreature"
+      ]
+    },
+    {
+      "template": "grow ={0}, ticks={1}",
+      "replacement": "生长 ={0}，刻={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString",
+        "call:Int64::ToString"
+      ],
+      "homes": [
+        "method:PortablePals.CatchPal.ReleaseCreature"
+      ]
+    },
+    {
+      "template": "Added {0} to dictionary",
+      "replacement": "已将 {0} 添加到字典",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1"
+      ],
+      "homes": [
+        "method:PortablePals.Utils2.addOrUpdateCustomData"
+      ]
+    },
+    {
+      "template": "CG DNA={0}",
+      "replacement": "CG 基因={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CompatPatches.CreatureGenetics_API.GetDNA"
+      ]
+    },
+    {
+      "template": "SLS PreSize={0}, zdo={1}",
+      "replacement": "SLS 预设尺寸={0}, zdo={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CompatPatches.SLS.Prefix_ApplySizeNew"
+      ]
+    },
+    {
+      "template": "SLS PostSize={0}, zdo={1}",
+      "replacement": "SLS 后置尺寸={0}, zdo={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CompatPatches.SLS.Postfix_ApplySizeNew"
+      ]
+    },
+    {
+      "template": "SLS post set size back to={0}",
+      "replacement": "SLS 后置尺寸设回={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CompatPatches.SLS.Postfix_ApplySizeNew"
+      ]
+    },
+    {
+      "template": "In CLLC Patch with scale={0}",
+      "replacement": "进入 CLLC Patch，scale={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CompatPatches.CLLC_Patches.Postfix"
+      ]
+    },
+    {
+      "template": "PP hash={0}:{1}",
+      "replacement": "PP 哈希={0}:{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CompatPatches.AllTame_API.setDNA"
+      ]
+    },
+    {
+      "template": "In setTraits Patch with scale={0}",
+      "replacement": "进入 setTraits Patch，scale={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CompatPatches.AllTame_API/AT_DNA_Patches.Postfix"
+      ]
+    },
+    {
+      "template": "growTime {0}",
+      "replacement": "生长时间 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal.SaveCreatureToItem"
+      ]
+    },
+    {
+      "template": "Seems like duplicate Scale={0}",
+      "replacement": "似乎是重复的缩放={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal.checkScales"
+      ]
+    },
+    {
+      "template": "DNA Scale Modified by {0}",
+      "replacement": "DNA 缩放被以下修正 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal.checkScales"
+      ]
+    },
+    {
+      "template": "found UID={0}",
+      "replacement": "找到 UID={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal.CatchUpdate_Repeat"
+      ]
+    },
+    {
+      "template": "Release Set lvl:{0}",
+      "replacement": "释放设置等级：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal/ReleaseData.SaveToZDO"
+      ]
+    },
+    {
+      "template": "Release Set Str: {0}:{1}",
+      "replacement": "释放设置 Str: {0}:{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal/ReleaseData.SaveToZDO"
+      ]
+    },
+    {
+      "template": "Release Set Float: {0}:{1}",
+      "replacement": "释放设置 Float: {0}:{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal/ReleaseData.SaveToZDO"
+      ]
+    },
+    {
+      "template": "Release Set Int: {0}:{1}",
+      "replacement": "释放设置 Int: {0}:{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal/ReleaseData.SaveToZDO"
+      ]
+    },
+    {
+      "template": "Release Set Long: {0}:{1}",
+      "replacement": "释放设置 Long: {0}:{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal/ReleaseData.SaveToZDO"
+      ]
+    },
+    {
+      "template": "Release Set Bool: {0}:{1}",
+      "replacement": "释放设置 Bool: {0}:{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.CatchPal/ReleaseData.SaveToZDO"
+      ]
+    },
+    {
+      "template": "{0}:{1} is patched",
+      "replacement": "{0}:{1} 已修补",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.Plugin.PerformPatches"
+      ]
+    },
+    {
+      "template": "Start Time Scale ={0}",
+      "replacement": "起始时间缩放 ={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.Start"
+      ]
+    },
+    {
+      "template": "ogScale ={0}",
+      "replacement": "原始缩放 ={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.Start"
+      ]
+    },
+    {
+      "template": "post SLS ={0}",
+      "replacement": "SLS后 ={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.Start"
+      ]
+    },
+    {
+      "template": "scaler Scale too high ={0}, scale={1}",
+      "replacement": "scaler 缩放过高 ={0}, scale={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.Update"
+      ]
+    },
+    {
+      "template": "exterior Scale ={0}, scale={1}",
+      "replacement": "外部缩放 ={0}, scale={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.Update"
+      ]
+    },
+    {
+      "template": "End loc ={0}",
+      "replacement": "结束位置 ={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.SetEndPos"
+      ]
+    },
+    {
+      "template": "inv pre size={0}",
+      "replacement": "物品栏前尺寸={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.removeSelf"
+      ]
+    },
+    {
+      "template": "inv post size={0}",
+      "replacement": "物品栏后尺寸={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.removeSelf"
+      ]
+    },
+    {
+      "template": "Equipped right Item:{0}",
+      "replacement": "已装备右手物品：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.removeSelf"
+      ]
+    },
+    {
+      "template": "Breaking Child {0}",
+      "replacement": "正在销毁子对象 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.removeSelf"
+      ]
+    },
+    {
+      "template": "Destroying tsf component in {0}",
+      "replacement": "正在销毁 {0} 中的 tsf 组件",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.DestroyNow"
+      ]
+    },
+    {
+      "template": "Destroying Znet in {0}",
+      "replacement": "正在销毁 {0} 中的 Znet",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.DestroyNow"
+      ]
+    },
+    {
+      "template": "Not Owner, waiting for owner to destroy {0}",
+      "replacement": "非所有者，等待所有者销毁 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedScaleAndFreeze.DestroyNow"
+      ]
+    },
+    {
+      "template": "Start Color time ={0}",
+      "replacement": "起始颜色时间 ={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedColor.Start"
+      ]
+    },
+    {
+      "template": "Expected num cycles={0}",
+      "replacement": "预期循环数={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedColor.Start"
+      ]
+    },
+    {
+      "template": "material added: {0}",
+      "replacement": "已添加材质： {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedColor.Start"
+      ]
+    },
+    {
+      "template": "ActualCycles ={0}",
+      "replacement": "实际循环数 ={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.TimedColor.Update"
+      ]
+    },
+    {
+      "template": "Setting {0} to time {1}",
+      "replacement": "将 {0} 设置为时间 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.PP_SE.Setup"
+      ]
+    },
+    {
+      "template": "resetting timer for {0} to time {1}",
+      "replacement": "将 {0} 的计时器重置为时间 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.PP_SE.UpdateStatusEffect"
+      ]
+    },
+    {
+      "template": "{0} is null or does not have itemDrop",
+      "replacement": "{0} 为空或没有 itemDrop",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.PrefabManager.ResetPalStoneRecipe"
+      ]
+    },
+    {
+      "template": "invalid crafting station: {0}",
+      "replacement": "无效的制造工作台： {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.PrefabManager.ResetPalStoneRecipe"
+      ]
+    },
+    {
+      "template": "Ingredient: {0} is not found",
+      "replacement": "材料： {0} 未找到",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortablePals.PrefabManager.makeRequirment"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_admin_heal_them": {
+      "src": "Heal",
+      "zh": "治疗"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "palstone_base": {
+      "src": "Pal Stone",
+      "zh": "灵宠石"
+    },
+    "pp_base_desc": {
+      "src": "Used to safely transport tamed creatures.",
+      "zh": "用于安全运送驯化生物。"
+    },
+    "palstone_armour": {
+      "src": "Pal Stone Armour",
+      "zh": "护甲灵宠石"
+    },
+    "pp_armour_desc": {
+      "src": "Used to safely transport tamed creatures. Creature receives an armour resistance buff when released.",
+      "zh": "用于安全运送驯化生物。放出时生物获得护甲抗性增益。"
+    },
+    "palstone_speed": {
+      "src": "Pal Stone Speed",
+      "zh": "迅捷灵宠石"
+    },
+    "pp_speed_desc": {
+      "src": "Used to safely transport tamed creatures. Creature received a speed buff when released.",
+      "zh": "用于安全运送驯化生物。放出时生物获得速度增益。"
+    },
+    "palstone_heal": {
+      "src": "Pal Stone Heal",
+      "zh": "治疗灵宠石"
+    },
+    "pp_heal_desc": {
+      "src": "Used to safely transport tamed creatures. Creature heals while within the stone.",
+      "zh": "用于安全运送驯化生物。生物在石内时会持续治疗。"
+    },
+    "pp_armourEffect_desc": {
+      "src": "Grants an armour buff to creature.",
+      "zh": "为生物提供护甲增益。"
+    },
+    "pp_speedEffect_desc": {
+      "src": "% speed boost granted to creature.",
+      "zh": "为生物提供的速度提升（%）。"
+    },
+    "pp_healEffect_desc": {
+      "src": "Captured creature healed every minute by",
+      "zh": "被收服的生物每分钟治疗："
+    },
+    "pp_duration": {
+      "src": "Duration: ",
+      "zh": "持续时间："
+    },
+    "pp_empty": {
+      "src": "Empty</color>\n<color=yellow>Use on tamed creature to store within.",
+      "zh": "空</color>\n<color=yellow>对驯化生物使用即可收入石中。"
+    },
+    "pp_stored_creature": {
+      "src": "Stored Creature: ",
+      "zh": "已收生物："
+    },
+    "pp_name": {
+      "src": "Name: ",
+      "zh": "名字："
+    },
+    "pp_lvl": {
+      "src": "Level: ",
+      "zh": "等级："
+    },
+    "pp_infusion": {
+      "src": "Infusion: ",
+      "zh": "注入："
+    },
+    "pp_effect": {
+      "src": "Effect: ",
+      "zh": "效果："
+    },
+    "pp_has_saddle": {
+      "src": "Equipped with Saddle",
+      "zh": "已装备鞍具"
+    },
+    "mp_qol_group_armour": {
+      "src": "Armour",
+      "zh": "护甲"
+    },
+    "smx_capacity": {
+      "src": "capacity",
+      "zh": "容量"
+    },
+    "vnpc_role_companion": {
+      "src": "Companion",
+      "zh": "同伴"
+    },
+    "vnpc_stat_block": {
+      "src": "Block",
+      "zh": "格挡"
+    }
+  }
+}

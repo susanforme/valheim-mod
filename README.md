@@ -8,11 +8,22 @@
 
 构建通过安装和卸载验证后，会按版本自动创建 **Releases**，例如 `v1.0.1`，并附上 `Valheim-Modpack-Setup.exe` 和 `manifest.json`。可直接在 Workflow 的 `version` 填新版本，省去为每次发布修改仓库文件的步骤。留空时使用输入 JSON 的版本或仓库的 `version.json`。
 
-## MOD 清单
+## 目录结构和 MOD 清单
+
+```text
+src/          本地 C# MOD 项目，随项目保存 assets/ 打包资源
+mods/         已编译的 MOD 包
+profiles/     整合包构建配置
+scripts/      构建和安装脚本
+dist/         生成的安装包和版本清单
+dist-mod/     独立 MOD ZIP
+```
 
 - `.r2z` 读取 `export.r2x` 中的固定版本、来源、启用状态和包内的 BepInEx 配置。没有来源的条目默认来自 Thunderstore。安装包版本读仓库根目录的 `version.json`。需要附加本地 MOD 时，在同目录放 `local-mods.json`，内容为一个包含 `mods` 数组的 JSON。
 - 项目 JSON 使用 `version` 和 `mods`。每个条目包含 `name`、`version`、`source`，可选 `enabled`。Thunderstore 整合包的 `manifest.json` 也可直接作为输入，使用它的 `version_number` 和 `dependencies`。
-- Thunderstore 和 Hexium 条目的 `name` 使用 `团队-包名`。Local 条目还需 `path`，指向同一分支中的 MOD 包目录或 ZIP。目录里放已编译的 DLL、配置和资源，布局与 Thunderstore 包一致。
+- Thunderstore 和 Hexium 条目的 `name` 使用 `团队-包名`，构建时按 `version` 下载。
+- `Local` 可以用 `path` 读取仓库里的 MOD 包目录或 ZIP，也可以用 `project` 指定单目标的 SDK 风格 `.csproj`。有 `project` 时，Workflow 会构建 Release 版 DLL，额外的翻译、配置等资源由仓库内的 `path` 提供。资源包里若有同名 DLL，构建时用新 DLL 替换打包暂存区里的那份。
+- `Url` 通过 `url` 下载可直接访问的 HTTPS ZIP，目录布局与 Thunderstore 包一致。可以加 `sha256` 锁定 ZIP 内容。输出清单记录来源域名和实际 ZIP 的 SHA-256。
 - 清单需列全希望安装的固定版本，包括依赖和 `denikson-BepInExPack_Valheim`。仓库里的示例只包含加载器。工作流按列出的版本构建，禁用条目只保留在输出清单中。
 
 ```json
@@ -22,13 +33,34 @@
       "name": "MyMod",
       "version": "0.1.0",
       "source": "Local",
-      "path": "mods/local/MyMod"
+      "project": "src/MyMod/MyMod.csproj",
+      "path": "src/MyMod/assets"
+    },
+    {
+      "name": "ExternalMod",
+      "version": "1.2.0",
+      "source": "Url",
+      "url": "https://github.com/example/external-mod/releases/download/v1.2.0/ExternalMod.zip"
     }
   ]
 }
 ```
 
-这是 `local-mods.json` 的示例。使用下载链接或分享码时，从仓库里的 `local-mods.json` 加入 Local MOD。使用仓库里的项目 JSON 时，可以直接把同一条目加到该 JSON 的 `mods` 数组。构建产物的 manifest 用来对比发布版本，包含 MOD 来源、版本、文件 SHA-256 和构建的 Git 提交。对下载链接或分享码，manifest 记录下载文件的 SHA-256，原始链接和分享码留在 Workflow 输入中。
+这是 `local-mods.json` 的示例。使用分享码或远程配置时，将需要附加的 `Local` 和 `Url` 项放在仓库根目录的 `local-mods.json`。仓库内的项目 JSON 也可直接在 `mods` 数组中声明这些项。MOD 可以由独立 Workflow 编译并发布 ZIP，再由整合包 Workflow 通过 `Url` 下载。
+
+构建产物的 manifest 记录 MOD 来源、版本、文件 SHA-256 和构建的 Git 提交。对下载链接或分享码，manifest 记录下载文件的 SHA-256，原始链接和分享码留在 Workflow 输入中。编译源码项目时只加入主 DLL 和显式提供的资源包，项目的游戏引用由其 `.csproj` 管理。
+
+## 发布独立 MOD
+
+在 **Actions → 编译并发布独立 MOD → Run workflow** 的 `project` 填 `ValheimCN`、`src/ValheimCN` 或 `src/ValheimCN/ValheimCN.csproj`。Workflow 编译项目并用 `package/manifest.json` 的版本创建独立 Release，例如 `ValheimCN-v1.3.5`。发布新版本前更新该清单的 `version_number`。
+
+ZIP 根目录包含 `manifest.json`、`README.md`、`icon.png` 和 `plugins/`。包里只有项目自身的 DLL。BepInEx 和 ConfigurationManager 的版本写在 `dependencies` 中，由支持 Thunderstore 的 MOD 管理器处理。用整合包 Workflow 的 `Url` 来源导入这个 ZIP 时，依赖版本仍由整合包清单指定。
+
+ValheimCN 的 `assets/` 会嵌入插件 DLL，插件启动时会把缺失的词库和配置补到 BepInEx 的配置目录。项目需要 .NET 10 SDK，编译引用由 NuGet 恢复。本地构建 ZIP 的命令如下。
+
+```powershell
+pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
+```
 
 ## 安装与卸载
 

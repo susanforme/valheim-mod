@@ -1,0 +1,4460 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "MagicMike.MyDirtyHoe",
+    "targetName": "MyDirtyHoe",
+    "targetVersion": "2.3.3",
+    "displayName": "MyDirtyHoe - 地形锄头",
+    "md5": "85fdf286eed5a585dc32399fcf54bc91",
+    "size": 12755968
+  },
+  "objects": {
+    "config_section": {
+      "1 - General Settings": "1 - 通用设置",
+      "2 - Hoe Radius Settings": "2 - 锄头半径设置",
+      "3 - Terrain Reset Settings": "3 - 地形重置设置",
+      "4 - Ramp Settings": "4 - 坡道设置",
+      "5 - Road Settings": "5 - 道路设置",
+      "6 - Landscaping Scale Settings": "6 - 景观缩放设置",
+      "7 - Farm Grid Settings": "7 - 农田网格设置",
+      "8 - Heightmap Settings": "8 - 高度图设置",
+      "9 - Command Settings": "9 - 命令设置",
+      "10 - Misc Settings": "10 - 杂项设置",
+      "General": "通用",
+      "5 - Landscaping Scale Settings": "5 - 景观缩放设置",
+      "6 - Farm Grid Settings": "6 - 农田网格设置",
+      "7 - Heightmap Settings": "7 - 高度图设置",
+      "8 - Command Settings": "8 - 命令设置",
+      "9 - Misc Settings": "9 - 杂项设置"
+    },
+    "config": {
+      "1 - General Settings::Enable Plugin": {
+        "name": "启用插件",
+        "desc": {
+          "src": "Enable this plugin.\n [Not Synced with Server]",
+          "zh": "启用本插件。\n [未与服务器同步]"
+        }
+      },
+      "1 - General Settings::Enable Status Effect": {
+        "name": "启用状态效果",
+        "desc": {
+          "src": "Enable the status effect while using the hoe.\n(Restart required).\n [Synced with Server]",
+          "zh": "使用锄头时启用状态效果。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "1 - General Settings::Enable Clear Forestry Tool": {
+        "name": "启用清除林木工具",
+        "desc": {
+          "src": "Adds the Clear Forestry piece to the Paint category, after Clear Clutter.\nIt removes trees, stumps, shrubs, rocks and pickables inside the brush circle, like the remove_forestry console command. Nothing is dropped.\nTakes effect the next time a world is loaded.\n [Synced with Server]",
+          "zh": "在「涂刷」分类的「清理杂物」之后添加「清理林业」部件。\n它会移除刷圈内的树木、树桩、灌木、岩石和可采集物，效果类似 remove_forestry 控制台命令。不掉落任何东西。\n下次加载世界时生效。\n [与服务器同步]"
+        }
+      },
+      "1 - General Settings::Enable Planting Category": {
+        "name": "启用种植分类",
+        "desc": {
+          "src": "Adds a Planting category to the Dirty Hoe with the cultivator's seeds and saplings, including ones other mods add to the cultivator.\nPlanting with the hoe raises the Farming skill, like the cultivator.\nTakes effect the next time the hoe is equipped.\n [Synced with Server]",
+          "zh": "给脏锄头添加一个种植分类，包含耕耘器的种子和树苗，也包括其他 MOD 加到耕耘器里的那些。用锄头种植会像耕耘器一样提升耕作技能。下次装备锄头时生效。[与服务器同步]"
+        }
+      },
+      "1 - General Settings::Enable Scaling": {
+        "name": "启用调整",
+        "desc": {
+          "src": "Let the size of Landscaping pieces be changed while placing them with the Dirty Hoe.\nPieces already placed keep their size either way.\n [Synced with Server]",
+          "zh": "允许用脏锄头放置地形整修部件时改变其尺寸。\n已放置的部件无论如何都保持原尺寸。\n [与服务器同步]"
+        }
+      },
+      "1 - General Settings::Show Hotkeys In Tool Descriptions": {
+        "name": "在工具说明中显示快捷键",
+        "desc": {
+          "src": "Show the hotkeys that work with each Dirty Hoe tool, as they are set in this config, in a panel beside the selected piece's info.\n [Not Synced with Server]",
+          "zh": "在所选部件信息旁的面板中显示每个 Dirty Hoe 工具的快捷键（按本配置中的设置）。\n [不与服务器同步]"
+        }
+      },
+      "2 - Hoe Radius Settings::Use Scroll Wheel": {
+        "name": "使用滚轮",
+        "desc": {
+          "src": "Use scroll wheel to modify radius.\n [Not Synced with Server]",
+          "zh": "使用滚轮调整半径。\n [未与服务器同步]"
+        }
+      },
+      "2 - Hoe Radius Settings::Scroll Wheel Scale": {
+        "name": "滚轮每格的调整量",
+        "desc": {
+          "src": "Scroll wheel change scale.\n [Not Synced with Server]",
+          "zh": "滚轮每次调整的调整量。\n [未与服务器同步]"
+        }
+      },
+      "2 - Hoe Radius Settings::Scroll ModKey": {
+        "name": "滚轮修饰键",
+        "desc": {
+          "src": "Modifer key to allow scroll wheel change.\n [Not Synced with Server]",
+          "zh": "允许使用滚轮调整所需的修饰键。\n [未与服务器同步]"
+        }
+      },
+      "2 - Hoe Radius Settings::Increase HotKey": {
+        "name": "增大快捷键",
+        "desc": {
+          "src": "Hotkey to increase radius.\n [Not Synced with Server]",
+          "zh": "增大半径的快捷键。\n [未与服务器同步]"
+        }
+      },
+      "2 - Hoe Radius Settings::Decrease HotKey": {
+        "name": "减小快捷键",
+        "desc": {
+          "src": "Hotkey to decrease radius.\n [Not Synced with Server]",
+          "zh": "减小半径的快捷键。\n [未与服务器同步]"
+        }
+      },
+      "2 - Hoe Radius Settings::Hotkey Scale": {
+        "name": "快捷键每次调整量",
+        "desc": {
+          "src": "Hotkey change scale.\n [Not Synced with Server]",
+          "zh": "快捷键每次调整的调整量。\n [未与服务器同步]"
+        }
+      },
+      "3 - Terrain Reset Settings::Reset Radius": {
+        "name": "重置半径",
+        "desc": {
+          "src": "Reset radius for hotkey command.\n [Synced with Server]",
+          "zh": "快捷键命令的重置半径。\n [与服务器同步]"
+        }
+      },
+      "3 - Terrain Reset Settings::Tool Reset Radius": {
+        "name": "工具重置半径",
+        "desc": {
+          "src": "Reset radius for tool. Set to 0 to use the tool's actual radius.\n [Synced with Server]",
+          "zh": "工具的重置半径。填 0 则使用工具本身的实际半径。\n [与服务器同步]"
+        }
+      },
+      "3 - Terrain Reset Settings::Reset Hotkey": {
+        "name": "重置快捷键",
+        "desc": {
+          "src": "Hotkey to reset terrain.\nUse one key, or join keys with +, for example LeftControl + F6. Set to None to turn it off.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "重置地形的快捷键。\n可设单个按键，或用 + 组合，例如 LeftControl + F6。设为 None 关闭。\n请务必谨慎使用！\n [未与服务器同步]"
+        }
+      },
+      "3 - Terrain Reset Settings::Reset ModKey": {
+        "name": "重置修饰键",
+        "desc": {
+          "src": "Modifier key to reset terrain when using tools.\n [Not Synced with Server]",
+          "zh": "使用工具时按住即可重置地形的修饰键。\n [未与服务器同步]"
+        }
+      },
+      "4 - Ramp Settings::Enable Ramp Tool": {
+        "name": "启用坡道工具",
+        "desc": {
+          "src": "Enable the terrain ramp tool.\n [Synced with Server]",
+          "zh": "启用地形坡道工具。\n [与服务器同步]"
+        }
+      },
+      "4 - Ramp Settings::Max Slope": {
+        "name": "最大坡度",
+        "desc": {
+          "src": "Steepest ramp or road (in degrees) the ramp and road tools will build. For a road it is the steepest stretch between two of its points.\n [Not Synced with Server]",
+          "zh": "坡道工具可搭建的最陡坡度（度）。\n [未与服务器同步]"
+        }
+      },
+      "4 - Ramp Settings::Min Width": {
+        "name": "最小宽度",
+        "desc": {
+          "src": "Narrowest ramp or road (in metres) the ramp and road tools will build.\n [Not Synced with Server]",
+          "zh": "坡道工具可搭建的最窄宽度（米）。\n [未与服务器同步]"
+        }
+      },
+      "4 - Ramp Settings::Max Width": {
+        "name": "最大宽度",
+        "desc": {
+          "src": "Widest ramp or road (in metres) the ramp and road tools will build.\n [Synced with Server]",
+          "zh": "坡道工具能建出的最宽坡道（米）。\n [与服务器同步]"
+        }
+      },
+      "4 - Ramp Settings::Shoulder Width": {
+        "name": "过渡带宽度",
+        "desc": {
+          "src": "Distance (in metres) around a ramp or road over which the terrain is blended back into the surrounding ground.\n [Not Synced with Server]",
+          "zh": "坡道周围地形过渡回原地面的距离（米）。\n [未与服务器同步]"
+        }
+      },
+      "4 - Ramp Settings::Max Vertices": {
+        "name": "最大顶点数",
+        "desc": {
+          "src": "Largest number of terrain points a single ramp or road may change.\n [Synced with Server]",
+          "zh": "单个坡道可改变的地形点数上限。\n [与服务器同步]"
+        }
+      },
+      "4 - Ramp Settings::Ramp Paint": {
+        "name": "坡道涂装",
+        "desc": {
+          "src": "Paint applied to the ramp surface. Takes effect immediately.\nScroll the mouse wheel while the ramp tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "应用到坡道表面的涂刷。立即生效。\n选中坡道工具后滚动滚轮即可更换。\n [未与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Dirt": "泥土",
+        "value:Paved": "已铺路",
+        "value:Grass": "草"
+      },
+      "4 - Ramp Settings::Step Back Key": {
+        "name": "后撤键",
+        "desc": {
+          "src": "Key to step back one point while placing a ramp or road.\nWith a Planting piece selected, it removes the last plant placed with the hoe and gives back its seeds.\n [Not Synced with Server]",
+          "zh": "放置斜坡时按此键可回退一个点。\n选中种植部件时，可移除用锄头放置的最后一株植物并返还其种子。\n [不与服务器同步]"
+        }
+      },
+      "5 - Road Settings::Enable Road Tool": {
+        "name": "启用道路工具",
+        "desc": {
+          "src": "Enable the terrain road tool: click points along the way, then click the last one again to carve a road that curves smoothly through them all.\nIt uses the Max Slope, Min Width, Max Width, Shoulder Width and Max Vertices from the Ramp Settings.\n(Restart required).\n [Synced with Server]",
+          "zh": "启用地形道路工具：沿路依次点击各个点，最后再点一次收尾，就能在它们之间平滑地开出一条路。\n它使用坡度设置中的「最大坡度」「最小宽度」「最大宽度」「路肩宽度」与「最大顶点数」。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "5 - Road Settings::Road Width": {
+        "name": "道路宽度",
+        "desc": {
+          "src": "Width of the road (in metres). Kept between the ramp's Min Width and Max Width.\nScroll the mouse wheel while the road tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "道路的宽度（单位：米），会被限制在坡道的「最小宽度」与「最大宽度」之间。\n选中道路工具时滚动鼠标滚轮即可调整。\n [不与服务器同步]"
+        }
+      },
+      "5 - Road Settings::Road Paint": {
+        "name": "道路铺面",
+        "desc": {
+          "src": "Paint applied to the road surface.\nHold the Road Paint Modifier and scroll the mouse wheel while the road tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "铺在道路表面的材质。\n选中道路工具时，按住「道路铺面」修饰键并滚动鼠标滚轮即可调整。\n [不与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Dirt": "泥土",
+        "value:Paved": "铺装",
+        "value:Grass": "草地"
+      },
+      "5 - Road Settings::Road Paint Modifier": {
+        "name": "道路涂装修正",
+        "desc": {
+          "src": "Hold this key and scroll the mouse wheel to change the road paint instead of the road width.\n [Not Synced with Server]",
+          "zh": "按住此键并滚动鼠标滚轮，可改为调整道路铺面，而不是道路宽度。\n [不与服务器同步]"
+        }
+      },
+      "5 - Road Settings::Dirt Road Bonus": {
+        "name": "土路加成",
+        "desc": {
+          "src": "Percent faster sprinting, and percent less sprint stamina, on dirt: roads, ramps, paths and any other dirt-painted ground. 0 turns it off.\n [Synced with Server]",
+          "zh": "在土质地面（道路、坡道、小径以及其他铺过土的表面）上冲刺的速度提升百分比，以及冲刺耐力消耗的降低百分比。0 表示关闭。\n [与服务器同步]"
+        }
+      },
+      "5 - Road Settings::Paved Road Bonus": {
+        "name": "铺装道路加成",
+        "desc": {
+          "src": "Percent faster sprinting, and percent less sprint stamina, on paved ground. 0 turns it off.\n [Synced with Server]",
+          "zh": "在铺装地面上冲刺的速度提升百分比，以及冲刺耐力消耗的降低百分比。0 表示关闭。\n [与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Scale Up Key": {
+        "name": "放大快捷键",
+        "desc": {
+          "src": "Make the Landscaping piece being placed bigger.\nAlone it scales all axes; hold an axis modifier to scale one axis. Hold the key to keep scaling.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件变大。\n单独按调整全部轴；按住轴修饰键只调整一个轴。长按键可持续调整。\n [未与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Scale Down Key": {
+        "name": "缩小快捷键",
+        "desc": {
+          "src": "Make the Landscaping piece being placed smaller.\nAlone it scales all axes; hold an axis modifier to scale one axis. Hold the key to keep scaling.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件变小。\n单独按调整全部轴；按住轴修饰键只调整一个轴。长按键可持续调整。\n [未与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Scale Reset Key": {
+        "name": "重置尺寸快捷键",
+        "desc": {
+          "src": "Reset the Landscaping piece being placed to its normal size.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件恢复为正常尺寸。\n [未与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::X Axis Modifier": {
+        "name": "X 轴修饰键",
+        "desc": {
+          "src": "Hold with the scale keys to change only X (width).\nHold both axis modifiers to change only Z (depth). Either side of the keyboard works.\n [Not Synced with Server]",
+          "zh": "与大小键同按，只改变 X（宽度）。\n同时按住两个轴修饰键只改变 Z（深度）。键盘两侧均可。\n [未与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Y Axis Modifier": {
+        "name": "Y 轴修饰键",
+        "desc": {
+          "src": "Hold with the scale keys to change only Y (height).\nHold both axis modifiers to change only Z (depth). Either side of the keyboard works.\n [Not Synced with Server]",
+          "zh": "与大小键同按，只改变 Y（高度）。\n同时按住两个轴修饰键只改变 Z（深度）。键盘两侧均可。\n [未与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Scale Step": {
+        "name": "每次大小量",
+        "desc": {
+          "src": "How much each step changes the size, as a fraction of the current size (0.1 = 10%).\n [Not Synced with Server]",
+          "zh": "每步改变的尺寸比例（相对当前尺寸）（0.1 = 10%）。\n [未与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Min Scale": {
+        "name": "最小尺寸",
+        "desc": {
+          "src": "Smallest size allowed on any axis, as a multiple of the normal size.\n [Synced with Server]",
+          "zh": "任意轴允许的最小尺寸（相对正常尺寸的倍率）。\n [与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Max Scale": {
+        "name": "最大尺寸",
+        "desc": {
+          "src": "Largest size allowed on any axis, as a multiple of the normal size.\nVery large pieces can end up beyond the Remove button's reach.\n [Synced with Server]",
+          "zh": "任意轴允许的最大尺寸（相对正常尺寸的倍率）。\n过大的部件可能超出「移除」按钮的作用范围。\n [与服务器同步]"
+        }
+      },
+      "6 - Landscaping Scale Settings::Cost Per Size Step": {
+        "name": "每步尺寸消耗",
+        "desc": {
+          "src": "How many more items a Landscaping piece costs for each step bigger, and how many fewer for each step smaller. 0 keeps the normal cost at every size.\nA step that changes only one axis counts as a third of a step. A piece that costs something never costs less than 1.\nOnly applies when Enable Resource Costs is on.\n [Synced with Server]",
+          "zh": "每放大一步，地形整修部件多消耗的材料数；每缩小一步则少消耗同等数量。0 表示任何尺寸都按正常消耗。\n只改变一个轴的一步按三分之一步计。有消耗的部件永远不会低于 1。\n仅在启用「启用材料消耗」时生效。\n [与服务器同步]"
+        }
+      },
+      "7 - Farm Grid Settings::Enable Farm Grid": {
+        "name": "启用农田网格",
+        "desc": {
+          "src": "Snap the Dirty Hoe's Planting pieces to a grid around nearby plants, spaced so each one has room to grow, and stop a plant being placed where it would crowd another.\nTurned off automatically when FarmGrid, Farm Grid Remake, Farming Grid or Plant Easily is installed, as they do this themselves.\n [Not Synced with Server]",
+          "zh": "把脏锄头的种植部件吸附到附近作物周围的网格上，间距刚好让每株都有生长空间，并阻止把作物种在会挤到另一株的位置。安装 FarmGrid、Farm Grid Remake、Farming Grid 或 Plant Easily 时会自动关闭，因为这些 MOD 自己就会做这件事。[未与服务器同步]"
+        }
+      },
+      "7 - Farm Grid Settings::Snap Angles": {
+        "name": "吸附角度",
+        "desc": {
+          "src": "How many directions a new grid can start in around the first plant. The game uses 16 for build pieces; 0 lets it start at any angle.\n [Not Synced with Server]",
+          "zh": "新网格围绕第一株作物可以起始的方向数。游戏建造部件用 16；0 表示任意角度都可起始。[未与服务器同步]"
+        }
+      },
+      "7 - Farm Grid Settings::Extra Plant Spacing": {
+        "name": "额外种植间距",
+        "desc": {
+          "src": "Extra space (in metres) added between plants, on top of the room each plant needs to grow.\n [Not Synced with Server]",
+          "zh": "在每株作物所需生长空间之外，额外加在作物之间的间距（单位为米）。[未与服务器同步]"
+        }
+      },
+      "7 - Farm Grid Settings::Grid Size": {
+        "name": "网格大小",
+        "desc": {
+          "src": "How many grid squares to draw out from the centre in each direction.\n [Not Synced with Server]",
+          "zh": "网格从中心向每个方向画出多少格。[未与服务器同步]"
+        }
+      },
+      "7 - Farm Grid Settings::Grid Height": {
+        "name": "网格高度",
+        "desc": {
+          "src": "How far above the ground (in metres) the grid lines are drawn.\n [Not Synced with Server]",
+          "zh": "网格线画在地面上方多高（单位为米）。[未与服务器同步]"
+        }
+      },
+      "7 - Farm Grid Settings::Custom Plants": {
+        "name": "自定义植物",
+        "desc": {
+          "src": "Spacing for prefabs that aren't plants, or to override a plant's own spacing, as Prefab:radius pairs separated by commas.\nFor example: RaspberryBush:0.5, BlueberryBush:0.5\n [Not Synced with Server]",
+          "zh": "为非作物的预制体设定间距，或覆盖某种作物自身的间距，写成用逗号分隔的 预制体:半径 对。例如：RaspberryBush:0.5, BlueberryBush:0.5 [未与服务器同步]"
+        }
+      },
+      "8 - Heightmap Settings::Enable Heightmap Settings": {
+        "name": "启用高度图设置",
+        "desc": {
+          "src": "Enable the heightmap settings.\nPlease be very careful with this!\nIf you change the Heightmap and uninstall this plugin all terrain edits will be erased and bases could end up being destroyed!\n [Synced with Server]",
+          "zh": "启用高度图设置。\n请务必谨慎使用！\n如果你修改了高度图后卸载本插件，所有地形修改都会被抹除，基地可能因此被毁！\n [与服务器同步]"
+        }
+      },
+      "8 - Heightmap Settings::Max Height": {
+        "name": "最大高度",
+        "desc": {
+          "src": "How high you can stack up relative to the heightmap's original position.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "相对高度图原位最多可以堆多高。\n请务必小心使用！\n [未与服务器同步]"
+        }
+      },
+      "8 - Heightmap Settings::Min Height": {
+        "name": "最小深度",
+        "desc": {
+          "src": "How far you can dig down relative to the heightmap's original position.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "相对高度图原位最多可以挖多深。\n请务必小心使用！\n [未与服务器同步]"
+        }
+      },
+      "9 - Command Settings::Enable Console Commands": {
+        "name": "启用控制台命令",
+        "desc": {
+          "src": "Enable the console commands.\n(Restart required).\n [Synced with Server]",
+          "zh": "启用控制台命令。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "9 - Command Settings::Forest Remove Radius": {
+        "name": "林木清除半径",
+        "desc": {
+          "src": "Radius to set when using the remove_forestry console command.\nPlease be very careful with this!\n [Synced with Server]",
+          "zh": "使用 remove_forestry 控制台命令时采用的半径。\n请务必小心使用！\n [与服务器同步]"
+        }
+      },
+      "9 - Command Settings::Piece Remove Radius": {
+        "name": "建筑件清除半径",
+        "desc": {
+          "src": "Radius to set when using the remove_pieces console command.\nPlease be very careful with this!\n [Synced with Server]",
+          "zh": "使用 remove_pieces 控制台命令时采用的半径。\n请务必小心使用！\n [与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Enable Durability Drain": {
+        "name": "启用耐久消耗",
+        "desc": {
+          "src": "Enable durability drain for the hoe.\n [Synced with Server]",
+          "zh": "启用锄头的耐久消耗。\n [与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Enable Stamina Usage": {
+        "name": "启用耐力消耗",
+        "desc": {
+          "src": "Enable stamina usage for the hoe.\n [Synced with Server]",
+          "zh": "启用锄头的耐力消耗。\n [与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Enable Resource Costs": {
+        "name": "启用资源消耗",
+        "desc": {
+          "src": "Enable resource costs for the hoe.\nApplies to raising terrain, paving terrain, placed stones and rocks, the ramp and the road.\n(Restart required).\n [Synced with Server]",
+          "zh": "为锄头启用资源消耗。\n作用于抬高地形、铺装地形、放置石头与岩石、坡道以及道路。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Workbench Requirement": {
+        "name": "需要石匠台",
+        "desc": {
+          "src": "Enable requirement of stone-cutter workbench for paving terrain and placing Landscaping stones and rocks.\n [Synced with Server]",
+          "zh": "铺设地面和放置地形整修石材需要石匠台。\n [与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Flatten Tool Shape": {
+        "name": "压平工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape when flattening terrain.\n [Not Synced with Server]",
+          "zh": "压平地形时使用圆形或方形。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "10 - Misc Settings::Raise Tool Shape": {
+        "name": "提升工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape when raising terrain.\nCircle rises highest in the middle and slopes off to the edge; Square raises the whole area.\n [Not Synced with Server]",
+          "zh": "抬升地形时使用圆形或方形。\n圆形中间隆起最高、向边缘渐缓；方形整体抬升。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "10 - Misc Settings::Reset Tool Shape": {
+        "name": "重置工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape for the Reset Terrain piece and the Reset Hotkey.\nSquare shows a grid like the square flatten tool.\n [Not Synced with Server]",
+          "zh": "「重置地形」部件与重置快捷键使用圆形或方形。\n方形会像方形平整工具一样显示网格。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "10 - Misc Settings::Shape Toggle Hotkey": {
+        "name": "形状切换快捷键",
+        "desc": {
+          "src": "Hotkey to switch the Flatten, Raise, and Reset tool shapes between Circle and Square while holding the hoe.\nAll three switch together.\nUse one key, or join keys with +, for example LeftControl + G. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "持有锄头时，切换平整、抬升与重置工具形状（圆形/方形）的快捷键。\n三者一起切换。\n可设单个按键，或用 + 组合，例如 LeftControl + G。设为 None 关闭。\n [未与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Clutter Brush Density": {
+        "name": "植被笔刷密度",
+        "desc": {
+          "src": "How thickly the clutter brushes in the Paint category paint.\n1 is the game's normal clutter density, higher is denser.\nOnly applies to clutter painted after the change.\n [Synced with Server]",
+          "zh": "「涂刷」分类中杂物刷的涂刷密度。\n1 为游戏默认杂物密度，越高越密。\n只对修改后涂刷的杂物生效。\n [与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::HD Textures": {
+        "name": "高清材质",
+        "desc": {
+          "src": "Use the mod's high resolution textures for the clutter brushes in the Paint category and the rocks in the Landscaping category, where it has one.\nOnly what you paint or place changes; the world's own grass and rocks keep the game's textures.\n [Not Synced with Server]",
+          "zh": "「涂刷」分类的杂物刷与「地形整修」分类的岩石在模组有高清材质时使用高清材质。\n只改变你涂刷或放置的部分；世界自带的草与岩石保持游戏原材质。\n [未与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::HD Textures Hotkey": {
+        "name": "高清材质快捷键",
+        "desc": {
+          "src": "Hotkey to turn HD Textures on or off while holding the hoe.\nUse one key, or join keys with +, for example LeftAlt + H. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "持有锄头时开关高清材质的快捷键。\n可设单个按键，或用 + 组合，例如 LeftAlt + H。设为 None 关闭。\n [未与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Undo Hotkey": {
+        "name": "撤销快捷键",
+        "desc": {
+          "src": "Hotkey to undo the last terrain change made with the Dirty Hoe while holding it.\nCovers the terrain tools, the ramp, the Reset Terrain piece and the Reset Hotkey. Resources and durability are not given back.\nUse one key, or join keys with +, for example LeftAlt + C. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "手持脏锄头时，撤销上一次地形改动的快捷键。\n涵盖地形工具、坡道、「重置地形」建筑件与重置快捷键。资源与耐久不会返还。\n用单个按键，或用 + 连接多个键，例如 LeftAlt + C。设为 None 可关闭。\n [不与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Undo Steps": {
+        "name": "撤销步数",
+        "desc": {
+          "src": "How many terrain changes are remembered for the Undo Hotkey, and how many plants for the Step Back Key.\nThe history is cleared when you leave the world.\n [Not Synced with Server]",
+          "zh": "撤销快捷键会记住多少次地形改动，以及回退键会记住多少株作物。离开世界时历史会被清空。[未与服务器同步]"
+        }
+      },
+      "10 - Misc Settings::Frog Volume": {
+        "name": "青蛙音量",
+        "desc": {
+          "src": "How loud the Frog in the Landscaping category croaks.\n1 is its normal volume, 0 is silent.\n [Not Synced with Server]",
+          "zh": "「地形整修」分类里的青蛙叫声有多响。\n1 为正常音量，0 为静音。\n [未与服务器同步]"
+        }
+      },
+      "General::Toggle Key": {
+        "name": "切换按键",
+        "desc": {
+          "src": "The key that opens and closes the Mod Settings panel.",
+          "zh": "打开与关闭模组设置面板的按键。"
+        }
+      },
+      "General::Scroll Speed": {
+        "name": "滚动速度",
+        "desc": {
+          "src": "How many setting rows the list moves for each notch of the mouse wheel.",
+          "zh": "鼠标滚轮每滚一格，列表移动多少行设置。"
+        }
+      },
+      "General::Panel Position X": {
+        "name": "面板横向位置",
+        "desc": {
+          "src": "Where the panel was last dragged to, across from the centre of the screen.",
+          "zh": "面板上次被拖到的位置，相对屏幕中心的水平距离。"
+        }
+      },
+      "General::Panel Position Y": {
+        "name": "面板纵向位置",
+        "desc": {
+          "src": "Where the panel was last dragged to, up from the centre of the screen.",
+          "zh": "面板上次被拖到的位置，相对屏幕中心的垂直距离。"
+        }
+      },
+      "5 - Landscaping Scale Settings::Scale Up Key": {
+        "name": "放大快捷键",
+        "desc": {
+          "src": "Make the Landscaping piece being placed bigger.\nAlone it scales all axes; hold an axis modifier to scale one axis. Hold the key to keep scaling.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件变大。\n单独按调整全部轴；按住轴修饰键只调整一个轴。长按键可持续调整。\n [未与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::Scale Down Key": {
+        "name": "缩小快捷键",
+        "desc": {
+          "src": "Make the Landscaping piece being placed smaller.\nAlone it scales all axes; hold an axis modifier to scale one axis. Hold the key to keep scaling.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件变小。\n单独按调整全部轴；按住轴修饰键只调整一个轴。长按键可持续调整。\n [未与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::Scale Reset Key": {
+        "name": "重置尺寸快捷键",
+        "desc": {
+          "src": "Reset the Landscaping piece being placed to its normal size.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件恢复为正常尺寸。\n [未与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::X Axis Modifier": {
+        "name": "X 轴修饰键",
+        "desc": {
+          "src": "Hold with the scale keys to change only X (width).\nHold both axis modifiers to change only Z (depth). Either side of the keyboard works.\n [Not Synced with Server]",
+          "zh": "与大小键同按，只改变 X（宽度）。\n同时按住两个轴修饰键只改变 Z（深度）。键盘两侧均可。\n [未与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::Y Axis Modifier": {
+        "name": "Y 轴修饰键",
+        "desc": {
+          "src": "Hold with the scale keys to change only Y (height).\nHold both axis modifiers to change only Z (depth). Either side of the keyboard works.\n [Not Synced with Server]",
+          "zh": "与大小键同按，只改变 Y（高度）。\n同时按住两个轴修饰键只改变 Z（深度）。键盘两侧均可。\n [未与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::Scale Step": {
+        "name": "每次大小量",
+        "desc": {
+          "src": "How much each step changes the size, as a fraction of the current size (0.1 = 10%).\n [Not Synced with Server]",
+          "zh": "每步改变的尺寸比例（相对当前尺寸）（0.1 = 10%）。\n [未与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::Min Scale": {
+        "name": "最小尺寸",
+        "desc": {
+          "src": "Smallest size allowed on any axis, as a multiple of the normal size.\n [Synced with Server]",
+          "zh": "任意轴允许的最小尺寸（相对正常尺寸的倍率）。\n [与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::Max Scale": {
+        "name": "最大尺寸",
+        "desc": {
+          "src": "Largest size allowed on any axis, as a multiple of the normal size.\nVery large pieces can end up beyond the Remove button's reach.\n [Synced with Server]",
+          "zh": "任意轴允许的最大尺寸（相对正常尺寸的倍率）。\n过大的部件可能超出「移除」按钮的作用范围。\n [与服务器同步]"
+        }
+      },
+      "5 - Landscaping Scale Settings::Cost Per Size Step": {
+        "name": "每步尺寸消耗",
+        "desc": {
+          "src": "How many more items a Landscaping piece costs for each step bigger, and how many fewer for each step smaller. 0 keeps the normal cost at every size.\nA step that changes only one axis counts as a third of a step. A piece that costs something never costs less than 1.\nOnly applies when Enable Resource Costs is on.\n [Synced with Server]",
+          "zh": "每放大一步，地形整修部件多消耗的材料数；每缩小一步则少消耗同等数量。0 表示任何尺寸都按正常消耗。\n只改变一个轴的一步按三分之一步计。有消耗的部件永远不会低于 1。\n仅在启用「启用材料消耗」时生效。\n [与服务器同步]"
+        }
+      },
+      "6 - Farm Grid Settings::Enable Farm Grid": {
+        "name": "启用农田网格",
+        "desc": {
+          "src": "Snap the Dirty Hoe's Planting pieces to a grid around nearby plants, spaced so each one has room to grow, and stop a plant being placed where it would crowd another.\nTurned off automatically when FarmGrid, Farm Grid Remake, Farming Grid or Plant Easily is installed, as they do this themselves.\n [Not Synced with Server]",
+          "zh": "把脏锄头的种植部件吸附到附近作物周围的网格上，间距刚好让每株都有生长空间，并阻止把作物种在会挤到另一株的位置。安装 FarmGrid、Farm Grid Remake、Farming Grid 或 Plant Easily 时会自动关闭，因为这些 MOD 自己就会做这件事。[未与服务器同步]"
+        }
+      },
+      "6 - Farm Grid Settings::Snap Angles": {
+        "name": "吸附角度",
+        "desc": {
+          "src": "How many directions a new grid can start in around the first plant. The game uses 16 for build pieces; 0 lets it start at any angle.\n [Not Synced with Server]",
+          "zh": "新网格围绕第一株作物可以起始的方向数。游戏建造部件用 16；0 表示任意角度都可起始。[未与服务器同步]"
+        }
+      },
+      "6 - Farm Grid Settings::Extra Plant Spacing": {
+        "name": "额外种植间距",
+        "desc": {
+          "src": "Extra space (in metres) added between plants, on top of the room each plant needs to grow.\n [Not Synced with Server]",
+          "zh": "在每株作物所需生长空间之外，额外加在作物之间的间距（单位为米）。[未与服务器同步]"
+        }
+      },
+      "6 - Farm Grid Settings::Grid Size": {
+        "name": "网格大小",
+        "desc": {
+          "src": "How many grid squares to draw out from the centre in each direction.\n [Not Synced with Server]",
+          "zh": "网格从中心向每个方向画出多少格。[未与服务器同步]"
+        }
+      },
+      "6 - Farm Grid Settings::Grid Height": {
+        "name": "网格高度",
+        "desc": {
+          "src": "How far above the ground (in metres) the grid lines are drawn.\n [Not Synced with Server]",
+          "zh": "网格线画在地面上方多高（单位为米）。[未与服务器同步]"
+        }
+      },
+      "6 - Farm Grid Settings::Custom Plants": {
+        "name": "自定义植物",
+        "desc": {
+          "src": "Spacing for prefabs that aren't plants, or to override a plant's own spacing, as Prefab:radius pairs separated by commas.\nFor example: RaspberryBush:0.5, BlueberryBush:0.5\n [Not Synced with Server]",
+          "zh": "为非作物的预制体设定间距，或覆盖某种作物自身的间距，写成用逗号分隔的 预制体:半径 对。例如：RaspberryBush:0.5, BlueberryBush:0.5 [未与服务器同步]"
+        }
+      },
+      "7 - Heightmap Settings::Enable Heightmap Settings": {
+        "name": "启用高度图设置",
+        "desc": {
+          "src": "Enable the heightmap settings.\nPlease be very careful with this!\nIf you change the Heightmap and uninstall this plugin all terrain edits will be erased and bases could end up being destroyed!\n [Synced with Server]",
+          "zh": "启用高度图设置。\n请务必谨慎使用！\n如果你修改了高度图后卸载本插件，所有地形修改都会被抹除，基地可能因此被毁！\n [与服务器同步]"
+        }
+      },
+      "7 - Heightmap Settings::Max Height": {
+        "name": "最大高度",
+        "desc": {
+          "src": "How high you can stack up relative to the heightmap's original position.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "相对高度图原位最多可以堆多高。\n请务必小心使用！\n [未与服务器同步]"
+        }
+      },
+      "7 - Heightmap Settings::Min Height": {
+        "name": "最小深度",
+        "desc": {
+          "src": "How far you can dig down relative to the heightmap's original position.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "相对高度图原位最多可以挖多深。\n请务必小心使用！\n [未与服务器同步]"
+        }
+      },
+      "8 - Command Settings::Enable Console Commands": {
+        "name": "启用控制台命令",
+        "desc": {
+          "src": "Enable the console commands.\n(Restart required).\n [Synced with Server]",
+          "zh": "启用控制台命令。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "8 - Command Settings::Forest Remove Radius": {
+        "name": "林木清除半径",
+        "desc": {
+          "src": "Radius to set when using the remove_forestry console command.\nPlease be very careful with this!\n [Synced with Server]",
+          "zh": "使用 remove_forestry 控制台命令时采用的半径。\n请务必小心使用！\n [与服务器同步]"
+        }
+      },
+      "8 - Command Settings::Piece Remove Radius": {
+        "name": "建筑件清除半径",
+        "desc": {
+          "src": "Radius to set when using the remove_pieces console command.\nPlease be very careful with this!\n [Synced with Server]",
+          "zh": "使用 remove_pieces 控制台命令时采用的半径。\n请务必小心使用！\n [与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Enable Durability Drain": {
+        "name": "启用耐久消耗",
+        "desc": {
+          "src": "Enable durability drain for the hoe.\n [Synced with Server]",
+          "zh": "启用锄头的耐久消耗。\n [与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Enable Stamina Usage": {
+        "name": "启用耐力消耗",
+        "desc": {
+          "src": "Enable stamina usage for the hoe.\n [Synced with Server]",
+          "zh": "启用锄头的耐力消耗。\n [与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Enable Resource Costs": {
+        "name": "启用资源消耗",
+        "desc": {
+          "src": "Enable resource costs for the hoe.\nApplies to raising terrain, paving terrain, placed stones and rocks, and the ramp.\n(Restart required).\n [Synced with Server]",
+          "zh": "为锄头启用材料消耗。\n适用于抬升地形、铺设地面、放置石材和坡道。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Workbench Requirement": {
+        "name": "需要石匠台",
+        "desc": {
+          "src": "Enable requirement of stone-cutter workbench for paving terrain and placing Landscaping stones and rocks.\n [Synced with Server]",
+          "zh": "铺设地面和放置地形整修石材需要石匠台。\n [与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Flatten Tool Shape": {
+        "name": "压平工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape when flattening terrain.\n [Not Synced with Server]",
+          "zh": "压平地形时使用圆形或方形。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆圈",
+        "value:Square": "方形"
+      },
+      "9 - Misc Settings::Raise Tool Shape": {
+        "name": "提升工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape when raising terrain.\nCircle rises highest in the middle and slopes off to the edge; Square raises the whole area.\n [Not Synced with Server]",
+          "zh": "抬升地形时使用圆形或方形。\n圆形中间隆起最高、向边缘渐缓；方形整体抬升。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "9 - Misc Settings::Reset Tool Shape": {
+        "name": "重置工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape for the Reset Terrain piece and the Reset Hotkey.\nSquare shows a grid like the square flatten tool.\n [Not Synced with Server]",
+          "zh": "「重置地形」部件与重置快捷键使用圆形或方形。\n方形会像方形平整工具一样显示网格。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "9 - Misc Settings::Shape Toggle Hotkey": {
+        "name": "形状切换快捷键",
+        "desc": {
+          "src": "Hotkey to switch the Flatten, Raise, and Reset tool shapes between Circle and Square while holding the hoe.\nAll three switch together.\nUse one key, or join keys with +, for example LeftControl + G. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "持有锄头时，切换平整、抬升与重置工具形状（圆形/方形）的快捷键。\n三者一起切换。\n可设单个按键，或用 + 组合，例如 LeftControl + G。设为 None 关闭。\n [未与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Clutter Brush Density": {
+        "name": "植被笔刷密度",
+        "desc": {
+          "src": "How thickly the clutter brushes in the Paint category paint.\n1 is the game's normal clutter density, higher is denser.\nOnly applies to clutter painted after the change.\n [Synced with Server]",
+          "zh": "「涂刷」分类中杂物刷的涂刷密度。\n1 为游戏默认杂物密度，越高越密。\n只对修改后涂刷的杂物生效。\n [与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::HD Textures": {
+        "name": "高清材质",
+        "desc": {
+          "src": "Use the mod's high resolution textures for the clutter brushes in the Paint category and the rocks in the Landscaping category, where it has one.\nOnly what you paint or place changes; the world's own grass and rocks keep the game's textures.\n [Not Synced with Server]",
+          "zh": "「涂刷」分类的杂物刷与「地形整修」分类的岩石在模组有高清材质时使用高清材质。\n只改变你涂刷或放置的部分；世界自带的草与岩石保持游戏原材质。\n [未与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::HD Textures Hotkey": {
+        "name": "高清材质快捷键",
+        "desc": {
+          "src": "Hotkey to turn HD Textures on or off while holding the hoe.\nUse one key, or join keys with +, for example LeftAlt + H. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "持有锄头时开关高清材质的快捷键。\n可设单个按键，或用 + 组合，例如 LeftAlt + H。设为 None 关闭。\n [未与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Undo Hotkey": {
+        "name": "撤销快捷键",
+        "desc": {
+          "src": "Hotkey to undo the last terrain change made with the Dirty Hoe while holding it.\nCovers the terrain tools, the ramp, the Reset Terrain piece and the Reset Hotkey. Resources and durability are not given back.\nUse one key, or join keys with +, for example LeftAlt + Z. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "持有脏锄头时，撤销上一次地形修改的快捷键。\n覆盖地形工具、坡道、「重置地形」部件与重置快捷键。材料与耐久不予返还。\n可设单个按键，或用 + 组合，例如 LeftAlt + Z。设为 None 关闭。\n [未与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Undo Steps": {
+        "name": "撤销步数",
+        "desc": {
+          "src": "How many terrain changes are remembered for the Undo Hotkey, and how many plants for the Step Back Key.\nThe history is cleared when you leave the world.\n [Not Synced with Server]",
+          "zh": "撤销快捷键会记住多少次地形改动，以及回退键会记住多少株作物。离开世界时历史会被清空。[未与服务器同步]"
+        }
+      },
+      "9 - Misc Settings::Frog Volume": {
+        "name": "青蛙音量",
+        "desc": {
+          "src": "How loud the Frog in the Landscaping category croaks.\n1 is its normal volume, 0 is silent.\n [Not Synced with Server]",
+          "zh": "「地形整修」分类里的青蛙叫声有多响。\n1 为正常音量，0 为静音。\n [未与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Scroll Speed": {
+      "src": "Scroll Speed",
+      "zh": "滚动速度",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "names"
+    },
+    "Fill Area": {
+      "src": "Fill Area",
+      "zh": "填充区域",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Slider"
+      ],
+      "seg": "names"
+    },
+    "Handle Slide Area": {
+      "src": "Handle Slide Area",
+      "zh": "滑块区域",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Slider"
+      ],
+      "seg": "names"
+    },
+    "Scroll View": {
+      "src": "Scroll View",
+      "zh": "滚动视图",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.ScrollView"
+      ],
+      "seg": "names"
+    },
+    "Dirty Hoe": {
+      "src": "Dirty Hoe",
+      "zh": "泥锄",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Smooth Terrain": {
+      "src": "Smooth Terrain",
+      "zh": "平整地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Flatten Terrain": {
+      "src": "Flatten Terrain",
+      "zh": "压平地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Lower Terrain": {
+      "src": "Lower Terrain",
+      "zh": "降低地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Raise Terrain": {
+      "src": "Raise Terrain",
+      "zh": "提升地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Cultivate Smooth": {
+      "src": "Cultivate Smooth",
+      "zh": "开垦·平整",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Cultivate Flatten": {
+      "src": "Cultivate Flatten",
+      "zh": "开垦·压平",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Stone Paving Smooth": {
+      "src": "Stone Paving Smooth",
+      "zh": "石板·平整",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Stone Paving Flatten": {
+      "src": "Stone Paving Flatten",
+      "zh": "石板·压平",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Dirt Path": {
+      "src": "Dirt Path",
+      "zh": "泥土小径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Paint Dirt": {
+      "src": "Paint Dirt",
+      "zh": "绘制泥土",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Paint Cultivate": {
+      "src": "Paint Cultivate",
+      "zh": "绘制开垦",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Paint Paved": {
+      "src": "Paint Paved",
+      "zh": "绘制石板",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Paint Grass": {
+      "src": "Paint Grass",
+      "zh": "绘制草地",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Terrain Ramp": {
+      "src": "Terrain Ramp",
+      "zh": "地形坡道",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Terrain Road": {
+      "src": "Terrain Road",
+      "zh": "",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Hoe Boost": {
+      "src": "Hoe Boost",
+      "zh": "锄头强化",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clear Clutter": {
+      "src": "Clear Clutter",
+      "zh": "清除杂物",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clear Forestry": {
+      "src": "Clear Forestry",
+      "zh": "清除林木",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Forest Groundcover": {
+      "src": "Clutter Forest Groundcover",
+      "zh": "植被·森林地被",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Heath Flowers": {
+      "src": "Clutter Heath Flowers",
+      "zh": "植被·荒原花卉",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Heath Grass": {
+      "src": "Clutter Heath Grass",
+      "zh": "植被·荒原草丛",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Ferns": {
+      "src": "Clutter Ferns",
+      "zh": "植被·蕨类",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Shrub": {
+      "src": "Clutter Shrub",
+      "zh": "植被·灌木",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Swamp Grass": {
+      "src": "Clutter Swamp Grass",
+      "zh": "植被·沼泽草",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Swamp Ferns": {
+      "src": "Clutter Swamp Ferns",
+      "zh": "植被·沼泽蕨",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Reeds": {
+      "src": "Clutter Reeds",
+      "zh": "植被·芦苇",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Clutter Water Lilies": {
+      "src": "Clutter Water Lilies",
+      "zh": "植被·睡莲",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Big Rock": {
+      "src": "Big Rock",
+      "zh": "大岩石",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "High Stone": {
+      "src": "High Stone",
+      "zh": "高石块",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Wide Stone": {
+      "src": "Wide Stone",
+      "zh": "宽石块",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Ashlands Lava Rock": {
+      "src": "Ashlands Lava Rock",
+      "zh": "灰烬之地熔岩岩",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Rock Roots": {
+      "src": "Rock Roots",
+      "zh": "岩石根",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Rock Roots Bush": {
+      "src": "Rock Roots Bush",
+      "zh": "岩石根灌木",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "Large Pond": {
+      "src": "Large Pond",
+      "zh": "大池塘",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "names"
+    },
+    "General Settings": {
+      "src": "General Settings",
+      "zh": "通用设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Scroll ModKey": {
+      "src": "Scroll ModKey",
+      "zh": "滚轮修饰键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Terrain Reset Settings": {
+      "src": "Terrain Reset Settings",
+      "zh": "地形重置设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Ramp Settings": {
+      "src": "Ramp Settings",
+      "zh": "坡道设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Max Slope": {
+      "src": "Max Slope",
+      "zh": "最大坡度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Max Vertices": {
+      "src": "Max Vertices",
+      "zh": "最大顶点数",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Ramp Paint": {
+      "src": "Ramp Paint",
+      "zh": "坡道涂装",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Step Back Key": {
+      "src": "Step Back Key",
+      "zh": "后撤键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Road Settings": {
+      "src": "Road Settings",
+      "zh": "",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Road Paint": {
+      "src": "Road Paint",
+      "zh": "道路铺面",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Dirt Road Bonus": {
+      "src": "Dirt Road Bonus",
+      "zh": "土路加成",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Paved Road Bonus": {
+      "src": "Paved Road Bonus",
+      "zh": "铺装道路加成",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Snap Angles": {
+      "src": "Snap Angles",
+      "zh": "吸附角度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Heightmap Settings": {
+      "src": "Heightmap Settings",
+      "zh": "高度图设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Command Settings": {
+      "src": "Command Settings",
+      "zh": "控制台命令设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Misc Settings": {
+      "src": "Misc Settings",
+      "zh": "杂项设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Workbench Requirement": {
+      "src": "Workbench Requirement",
+      "zh": "需要石匠台",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Flatten Tool Shape": {
+      "src": "Flatten Tool Shape",
+      "zh": "压平工具形状",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Raise Tool Shape": {
+      "src": "Raise Tool Shape",
+      "zh": "提升工具形状",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Clutter Brush Density": {
+      "src": "Clutter Brush Density",
+      "zh": "植被笔刷密度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "HD Textures": {
+      "src": "HD Textures",
+      "zh": "高清材质",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Undo Steps": {
+      "src": "Undo Steps",
+      "zh": "撤销步数",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "Frog Volume": {
+      "src": "Frog Volume",
+      "zh": "青蛙音量",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "names"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:SettingsPanel.FormatDefault"
+      ],
+      "seg": "dialogs"
+    },
+    ">Hover over a setting to see what it does.</color>": {
+      "src": ">Hover over a setting to see what it does.</color>",
+      "zh": ">把鼠标悬停在设置上即可查看它的作用。</color>",
+      "homes": [
+        "method:SettingsPanel.get_DescriptionHint"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel": {
+      "src": "Panel",
+      "zh": "面板",
+      "homes": [
+        "method:SettingsPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Magic Mike's Mod Settings": {
+      "src": "Magic Mike's Mod Settings",
+      "zh": "Magic Mike 的模组设置",
+      "homes": [
+        "method:SettingsPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Search settings...": {
+      "src": "Search settings...",
+      "zh": "搜索设置……",
+      "homes": [
+        "method:SettingsPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "No settings match your search.": {
+      "src": "No settings match your search.",
+      "zh": "没有匹配你搜索的设置。",
+      "homes": [
+        "method:SettingsPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Synced from the server": {
+      "src": "Synced from the server",
+      "zh": "已从服务器同步",
+      "homes": [
+        "method:SettingsPanel.ShowDescription"
+      ],
+      "seg": "dialogs"
+    },
+    "Set by the server (only an admin can change it)": {
+      "src": "Set by the server (only an admin can change it)",
+      "zh": "由服务器设定（只有管理员可以更改）",
+      "homes": [
+        "method:SettingsPanel.ShowDescription"
+      ],
+      "seg": "dialogs"
+    },
+    "</color></b>   <size=85%><color=": {
+      "src": "</color></b>   <size=85%><color=",
+      "zh": "</color></b>   <size=85%><color=",
+      "homes": [
+        "method:SettingsPanel.ShowDescription"
+      ],
+      "seg": "dialogs"
+    },
+    "resetterrain only works in a world.": {
+      "src": "resetterrain only works in a world.",
+      "zh": "resetterrain 只能在世界中使用。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Syntax: resetterrain [radius]": {
+      "src": "Syntax: resetterrain [radius]",
+      "zh": "语法：resetterrain [半径]",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Invalid command, syntax: resetterrain [radius as a float]": {
+      "src": "Invalid command, syntax: resetterrain [radius as a float]",
+      "zh": "无效命令，语法：resetterrain [半径（小数）]",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "<color=": {
+      "src": "<color=",
+      "zh": "<color=",
+      "homes": [
+        "api:TMP_Text.set_text",
+        "method:SettingsPanel.get_DescriptionHint"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    ">Press a key...</color>": {
+      "src": ">Press a key...</color>",
+      "zh": ">请按一个按键……</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "or Esc to close   |   Changes are saved when the panel closes": {
+      "src": "or Esc to close   |   Changes are saved when the panel closes",
+      "zh": "或按 Esc 关闭   |   关闭面板时会保存更改",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "No settings found": {
+      "src": "No settings found",
+      "zh": "未找到设置",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "Toggle Key": {
+      "src": "Toggle Key",
+      "zh": "切换按键",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "The key that opens and closes the Mod Settings panel.": {
+      "src": "The key that opens and closes the Mod Settings panel.",
+      "zh": "打开与关闭模组设置面板的按键。",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "Panel Position X": {
+      "src": "Panel Position X",
+      "zh": "面板横向位置",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "Where the panel was last dragged to, across from the centre of the screen.": {
+      "src": "Where the panel was last dragged to, across from the centre of the screen.",
+      "zh": "面板上次被拖到的位置，相对屏幕中心的水平距离。",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "Panel Position Y": {
+      "src": "Panel Position Y",
+      "zh": "面板纵向位置",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "Where the panel was last dragged to, up from the centre of the screen.": {
+      "src": "Where the panel was last dragged to, up from the centre of the screen.",
+      "zh": "面板上次被拖到的位置，相对屏幕中心的垂直距离。",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:MagicMike.ModSettings.ModSettings.StartHost"
+      ],
+      "seg": "tips"
+    },
+    "server": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:MagicMike.ModSettings.SettingRow.Refresh"
+      ],
+      "seg": "tips"
+    },
+    "server, locked": {
+      "src": "server, locked",
+      "zh": "服务器已锁定",
+      "homes": [
+        "method:MagicMike.ModSettings.SettingRow.Refresh"
+      ],
+      "seg": "tips"
+    },
+    "Mod Settings Panel": {
+      "src": "Mod Settings Panel",
+      "zh": "模组设置面板",
+      "homes": [
+        "method:MagicMike.ModSettings.SettingsDiscovery.FindMods"
+      ],
+      "seg": "tips"
+    },
+    "DispName": {
+      "src": "DispName",
+      "zh": "DispName",
+      "homes": [
+        "method:MagicMike.ModSettings.SettingsDiscovery.Describe"
+      ],
+      "seg": "tips"
+    },
+    "Order": {
+      "src": "Order",
+      "zh": "排序",
+      "homes": [
+        "method:MagicMike.ModSettings.SettingsDiscovery.Describe"
+      ],
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Label"
+      ],
+      "seg": "tips"
+    },
+    "Button": {
+      "src": "Button",
+      "zh": "按钮",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Button"
+      ],
+      "seg": "tips"
+    },
+    "Toggle": {
+      "src": "Toggle",
+      "zh": "切换",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Toggle"
+      ],
+      "seg": "tips"
+    },
+    "Track": {
+      "src": "Track",
+      "zh": "轨迹",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Slider"
+      ],
+      "seg": "tips"
+    },
+    "Input": {
+      "src": "Input",
+      "zh": "输入",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Input"
+      ],
+      "seg": "tips"
+    },
+    "Text Area": {
+      "src": "Text Area",
+      "zh": "文本区域",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Input"
+      ],
+      "seg": "tips"
+    },
+    "Attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:MyDirtyHoe.Clutter_Patches.PlaceButtonDown"
+      ],
+      "seg": "tips"
+    },
+    "Min": {
+      "src": "Min",
+      "zh": "最小",
+      "homes": [
+        "method:MyDirtyHoe.Heightmap_Patches/Heightmap_Patch/<TerrainCompApplyToHeightmapTranspiler>d__2.MoveNext",
+        "method:MyDirtyHoe.Heightmap_Patches/Heightmap_Patch/<TerrainCompLevelTerrainTranspiler>d__0.MoveNext",
+        "method:MyDirtyHoe.Heightmap_Patches/Heightmap_Patch/<TerrainCompRaiseTerrainTranspiler>d__1.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Max": {
+      "src": "Max",
+      "zh": "最大",
+      "homes": [
+        "method:MyDirtyHoe.Heightmap_Patches/Heightmap_Patch/<TerrainCompApplyToHeightmapTranspiler>d__2.MoveNext",
+        "method:MyDirtyHoe.Heightmap_Patches/Heightmap_Patch/<TerrainCompLevelTerrainTranspiler>d__0.MoveNext",
+        "method:MyDirtyHoe.Heightmap_Patches/Heightmap_Patch/<TerrainCompRaiseTerrainTranspiler>d__1.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText.AddLocalisations"
+      ],
+      "seg": "tips"
+    },
+    "A much dirtier Hoe!": {
+      "src": "A much dirtier Hoe!",
+      "zh": "一把脏得多的锄头！",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Smooths out bumps and dips in the ground without changing its overall height. Leaves dirt behind.": {
+      "src": "Smooths out bumps and dips in the ground without changing its overall height. Leaves dirt behind.",
+      "zh": "抹平地面的凸起与凹陷，不改变整体高度。会留下泥土。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Flattens the ground to the height you are standing at, in a circle or a square. Leaves dirt behind.": {
+      "src": "Flattens the ground to the height you are standing at, in a circle or a square. Leaves dirt behind.",
+      "zh": "以你脚下的高度为基准整平地面，范围为圆形或方形。会留下泥土。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Digs the ground down a little with each use.": {
+      "src": "Digs the ground down a little with each use.",
+      "zh": "每次使用都把地面略微挖低。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Builds the ground up a little with each use, in a circle or a square. Leaves dirt behind.": {
+      "src": "Builds the ground up a little with each use, in a circle or a square. Leaves dirt behind.",
+      "zh": "每次使用都把地面略微垫高，范围为圆形或方形。会留下泥土。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Smooths the ground and cultivates it, ready for planting.": {
+      "src": "Smooths the ground and cultivates it, ready for planting.",
+      "zh": "平整地面并开垦，以便种植。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Flattens the ground to the height you are standing at and cultivates it, ready for planting.": {
+      "src": "Flattens the ground to the height you are standing at and cultivates it, ready for planting.",
+      "zh": "以你脚下的高度为基准整平地面并开垦，以便种植。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Smooths the ground and paves it with stone.": {
+      "src": "Smooths the ground and paves it with stone.",
+      "zh": "平整地面并用石头铺平。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Flattens the ground to the height you are standing at and paves it with stone.": {
+      "src": "Flattens the ground to the height you are standing at and paves it with stone.",
+      "zh": "以你脚下的高度为基准整平地面，并用石头铺平。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Lays a round patch of dirt path without changing the ground's height.": {
+      "src": "Lays a round patch of dirt path without changing the ground's height.",
+      "zh": "铺出一块圆形土径，不改变地面高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Paints dirt on the ground without changing its height.": {
+      "src": "Paints dirt on the ground without changing its height.",
+      "zh": "在地面涂上泥土，不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cultivates the ground, ready for planting, without changing its height.": {
+      "src": "Cultivates the ground, ready for planting, without changing its height.",
+      "zh": "开垦地面以便种植，且不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Paves the ground with stone without changing its height.": {
+      "src": "Paves the ground with stone without changing its height.",
+      "zh": "用石头铺平地面，不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Removes dirt, cultivation and paving so the ground goes back to its natural look and grass grows back. Does not change its height.": {
+      "src": "Removes dirt, cultivation and paving so the ground goes back to its natural look and grass grows back. Does not change its height.",
+      "zh": "清除泥土、开垦与铺装，让地面恢复原本的样貌、重新长出草。不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Click a start point, click an end point, then move sideways to set the width and click again. Carves a smooth ramp between the two heights.": {
+      "src": "Click a start point, click an end point, then move sideways to set the width and click again. Carves a smooth ramp between the two heights.",
+      "zh": "先点起点，再点终点，然后横向移动调整宽度并再次点击。会在两个高度之间开辟出平滑的坡道。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Click points along the way, then click the last point again to build. The road curves smoothly through the points, and its height changes evenly from one point to the next.": {
+      "src": "Click points along the way, then click the last point again to build. The road curves smoothly through the points, and its height changes evenly from one point to the next.",
+      "zh": "沿途依次点击各点，再次点击最后一个点即可修建。道路会平滑地穿过这些点，高度逐点均匀过渡。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Reset Terrain": {
+      "src": "Reset Terrain",
+      "zh": "重置地形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Resets the terrain inside the circle or square back to how the world made it. Uses the Tool Reset Radius and Reset Tool Shape from the config; a Tool Reset Radius of 0 uses the hoe's radius.": {
+      "src": "Resets the terrain inside the circle or square back to how the world made it. Uses the Tool Reset Radius and Reset Tool Shape from the config; a Tool Reset Radius of 0 uses the hoe's radius.",
+      "zh": " 把圆形或方形范围内的地形恢复为世界初始状态。使用配置中的「工具重置半径」和「重置工具形状」；工具重置半径为 0 时使用锄头自身半径。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Circle": {
+      "src": "Circle",
+      "zh": "圆圈",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Square": {
+      "src": "Square",
+      "zh": "方形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "HD textures: On": {
+      "src": "HD textures: On",
+      "zh": "高清材质：开",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "HD textures: Off": {
+      "src": "HD textures: Off",
+      "zh": "高清材质：关",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Nothing to undo": {
+      "src": "Nothing to undo",
+      "zh": "没有可撤销的操作",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Move closer to undo this change": {
+      "src": "Move closer to undo this change",
+      "zh": "靠近一点才能撤销此更改",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "No plants to undo": {
+      "src": "No plants to undo",
+      "zh": "没有可撤销的种植",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Move closer to undo this plant": {
+      "src": "Move closer to undo this plant",
+      "zh": "再靠近一点才能撤销这次种植",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Too close to another plant": {
+      "src": "Too close to another plant",
+      "zh": "距其他作物太近",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Click": {
+      "src": "Click",
+      "zh": "点击",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Change the radius": {
+      "src": "Change the radius",
+      "zh": "调整半径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Increase the radius": {
+      "src": "Increase the radius",
+      "zh": "增大半径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Decrease the radius": {
+      "src": "Decrease the radius",
+      "zh": "减小半径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Switch between Circle and Square": {
+      "src": "Switch between Circle and Square",
+      "zh": "在圆形与方形之间切换",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Turn HD textures on or off": {
+      "src": "Turn HD textures on or off",
+      "zh": "开关高清材质",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Undo the last terrain change": {
+      "src": "Undo the last terrain change",
+      "zh": "撤销上一次地形更改",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Reset the terrain instead": {
+      "src": "Reset the terrain instead",
+      "zh": "改为重置地形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Change the ramp paint": {
+      "src": "Change the ramp paint",
+      "zh": "更换坡道涂装",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Step back one point": {
+      "src": "Step back one point",
+      "zh": "后撤一个点",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Remove the last plant": {
+      "src": "Remove the last plant",
+      "zh": "移除最近一次种植",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Click the last point again to build the road": {
+      "src": "Click the last point again to build the road",
+      "zh": "再次点击最后一个点即可修建道路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Change the road width": {
+      "src": "Change the road width",
+      "zh": "更改道路宽度",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Change the road paint": {
+      "src": "Change the road paint",
+      "zh": "更改道路涂装",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Remove the last point": {
+      "src": "Remove the last point",
+      "zh": "移除最后一个点",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pick a second point further away": {
+      "src": "Pick a second point further away",
+      "zh": "请选一个更远的第二点",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Road is too big to build in one go": {
+      "src": "Road is too big to build in one go",
+      "zh": "道路太大，无法一次修完",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Road built": {
+      "src": "Road built",
+      "zh": "",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Click to build": {
+      "src": "Click to build",
+      "zh": "点击建造",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Too short. Pick a point further away.": {
+      "src": "Too short. Pick a point further away.",
+      "zh": "太短了。选一个更远的点。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ramp is too big to build in one go": {
+      "src": "Ramp is too big to build in one go",
+      "zh": "坡道太大，无法一次建成",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "You can't change the terrain here": {
+      "src": "You can't change the terrain here",
+      "zh": "无法在此处修改地形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Aim at the ground to place a point": {
+      "src": "Aim at the ground to place a point",
+      "zh": "瞄准地面以放置点位",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ramp built": {
+      "src": "Ramp built",
+      "zh": "坡道已建成",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dirt": {
+      "src": "Dirt",
+      "zh": "泥土",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Paved": {
+      "src": "Paved",
+      "zh": "已铺路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Grass": {
+      "src": "Grass",
+      "zh": "草",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hoe Boost Started!": {
+      "src": "Hoe Boost Started!",
+      "zh": "锄头强化已开启！",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hoe Boost Stopped!": {
+      "src": "Hoe Boost Stopped!",
+      "zh": "锄头强化已关闭！",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Paints clutter on the ground inside the brush circle. Change the radius like any other Paint piece. The density is set in the config.": {
+      "src": "Paints clutter on the ground inside the brush circle. Change the radius like any other Paint piece. The density is set in the config.",
+      "zh": "在笔刷圆圈内地面绘制植被。半径调整方式与其他绘制件相同。密度在配置中设置。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Erases painted clutter inside the brush circle. Change the radius like any other Paint piece.": {
+      "src": "Erases painted clutter inside the brush circle. Change the radius like any other Paint piece.",
+      "zh": "擦除笔刷圆圈内已绘制的植被。半径调整方式与其他绘制件相同。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Removes trees, stumps, shrubs, rocks and pickables inside the brush circle. Nothing is dropped. Change the radius like any other Paint piece.": {
+      "src": "Removes trees, stumps, shrubs, rocks and pickables inside the brush circle. Nothing is dropped. Change the radius like any other Paint piece.",
+      "zh": "清除笔刷圆圈内的树木、树桩、灌木、岩石和可采集物。不产生掉落物。半径调整方式与其他绘制件相同。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Clutter Forest Groundcover (Brown)": {
+      "src": "Clutter Forest Groundcover (Brown)",
+      "zh": "植被·森林地被（棕色）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Clutter Bush (Meadows)": {
+      "src": "Clutter Bush (Meadows)",
+      "zh": "植被·灌木（青青草原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Clutter Bush (Heath)": {
+      "src": "Clutter Bush (Heath)",
+      "zh": "植被·灌木（荒原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Clutter Tall Bush (Meadows)": {
+      "src": "Clutter Tall Bush (Meadows)",
+      "zh": "植被·高灌木（青青草原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Clutter Tall Bush (Heath)": {
+      "src": "Clutter Tall Bush (Heath)",
+      "zh": "植被·高灌木（荒原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A rock from the world. Rotate it like any other piece.": {
+      "src": "A rock from the world. Rotate it like any other piece.",
+      "zh": "取自世界的岩石。像其他建筑件一样旋转放置。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Rock 3": {
+      "src": "Rock 3",
+      "zh": "岩石 3",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Rock 4": {
+      "src": "Rock 4",
+      "zh": "岩石 4",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Rock 7": {
+      "src": "Rock 7",
+      "zh": "岩石 7",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "High Stone 2": {
+      "src": "High Stone 2",
+      "zh": "高石块 2",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wide Stone 2": {
+      "src": "Wide Stone 2",
+      "zh": "宽石块 2",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dolmen 1": {
+      "src": "Dolmen 1",
+      "zh": "石墓 1",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dolmen 2": {
+      "src": "Dolmen 2",
+      "zh": "石墓 2",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dolmen 3": {
+      "src": "Dolmen 3",
+      "zh": "石墓 3",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.": {
+      "src": "A rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.",
+      "zh": "一座镶着岩石边缘的池塘。它会自行挖出凹陷并蓄水。移除后水会消失，地面恢复原状。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A large, long rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.": {
+      "src": "A large, long rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.",
+      "zh": "一座又大又长的镶岩池塘。它会自行挖出凹陷并蓄水。移除后水会消失，地面恢复原状。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A croaking frog to sit on a pond's rocks.": {
+      "src": "A croaking frog to sit on a pond's rocks.",
+      "zh": "一只会呱呱叫的青蛙，可以坐在池塘的岩石上。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A tree is in the way": {
+      "src": "A tree is in the way",
+      "zh": "有棵树挡路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "A rock is in the way": {
+      "src": "A rock is in the way",
+      "zh": "有块石头挡路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "The ground under a pond can't be changed": {
+      "src": "The ground under a pond can't be changed",
+      "zh": "池塘下方的地面无法更改",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:MyDirtyHoe.Terrain_Comp..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Material": {
+      "src": "Material",
+      "zh": "材料",
+      "homes": [
+        "method:MyDirtyHoe.HdTextures.Overrides"
+      ],
+      "seg": "tips"
+    },
+    "Arial.ttf": {
+      "src": "Arial.ttf",
+      "zh": "Arial.ttf",
+      "homes": [
+        "method:MyDirtyHoe.RampPreview.CreateLabel",
+        "method:MyDirtyHoe.RoadPreview.CreateLabel"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:MyDirtyHoe.FarmGrid..cctor",
+        "method:MyDirtyHoe.PondWater..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:MyDirtyHoe.PlantingCategory.CultivatorTable"
+      ],
+      "seg": "tips"
+    },
+    "stone": {
+      "src": "stone",
+      "zh": "石头",
+      "homes": [
+        "method:MyDirtyHoe.PondWater.Blocker"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:MyDirtyHoe.PondWater/Game_Start_Patch"
+      ],
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:MyDirtyHoe.AddPrefabs.AddHoePavedFlatten",
+        "method:MyDirtyHoe.AddPrefabs.AddHoePavedSmooth",
+        "method:MyDirtyHoe.AddPrefabs.AddPaintPaved",
+        "method:MyDirtyHoe.AddPrefabs.AddPlaceablePond",
+        "method:MyDirtyHoe.AddPrefabs.AddPlaceableRock01",
+        "method:MyDirtyHoe.AddPrefabs.AddPlaceableRock02",
+        "method:MyDirtyHoe.AddPrefabs.AddPlaceableStone",
+        "method:MyDirtyHoe.AddPrefabs.AddRaise",
+        "method:MyDirtyHoe.AddPrefabs.AddRamp",
+        "method:MyDirtyHoe.AddPrefabs.AddRoad",
+        "method:MyDirtyHoe.MyDirtyHoeMod.LoadHoeTool",
+        "method:MyDirtyHoe.RockBootstrap.CostItemFor",
+        "method:MyDirtyHoe.RockBootstrap.Register"
+      ],
+      "seg": "tips"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "homes": [
+        "method:MyDirtyHoe.RockBootstrap..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Frostwood": {
+      "src": "Frostwood",
+      "zh": "霜木",
+      "homes": [
+        "method:MyDirtyHoe.RockBootstrap..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Terrain": {
+      "src": "Terrain",
+      "zh": "地形",
+      "homes": [
+        "method:MyDirtyHoe.AddPrefabs.AddCultivateFlatten",
+        "method:MyDirtyHoe.AddPrefabs.AddCultivateSmooth",
+        "method:MyDirtyHoe.AddPrefabs.AddFlatten",
+        "method:MyDirtyHoe.AddPrefabs.AddHoeDirtPath",
+        "method:MyDirtyHoe.AddPrefabs.AddHoePavedFlatten",
+        "method:MyDirtyHoe.AddPrefabs.AddHoePavedSmooth",
+        "method:MyDirtyHoe.AddPrefabs.AddLower",
+        "method:MyDirtyHoe.AddPrefabs.AddRaise",
+        "method:MyDirtyHoe.AddPrefabs.AddRamp",
+        "method:MyDirtyHoe.AddPrefabs.AddResetTerrain",
+        "method:MyDirtyHoe.AddPrefabs.AddRoad",
+        "method:MyDirtyHoe.AddPrefabs.AddSmooth"
+      ],
+      "seg": "tips"
+    },
+    "Paint": {
+      "src": "Paint",
+      "zh": "上色",
+      "homes": [
+        "method:MyDirtyHoe.AddPrefabs.AddPaintCultivate",
+        "method:MyDirtyHoe.AddPrefabs.AddPaintDirt",
+        "method:MyDirtyHoe.AddPrefabs.AddPaintGrass",
+        "method:MyDirtyHoe.AddPrefabs.AddPaintPaved"
+      ],
+      "seg": "tips"
+    },
+    "icon \"": {
+      "src": "icon \"",
+      "zh": "",
+      "homes": [
+        "method:MyDirtyHoe.AddPrefabs.LoadIcon"
+      ],
+      "seg": "tips"
+    },
+    "Enable Plugin": {
+      "src": "Enable Plugin",
+      "zh": "启用插件",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Status Effect": {
+      "src": "Enable Status Effect",
+      "zh": "启用状态效果",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Clear Forestry Tool": {
+      "src": "Enable Clear Forestry Tool",
+      "zh": "启用清除林木工具",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Planting Category": {
+      "src": "Enable Planting Category",
+      "zh": "启用种植分类",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Scaling": {
+      "src": "Enable Scaling",
+      "zh": " 启用尺寸调整",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Show Hotkeys In Tool Descriptions": {
+      "src": "Show Hotkeys In Tool Descriptions",
+      "zh": "在工具说明中显示快捷键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Hoe Radius Settings": {
+      "src": "Hoe Radius Settings",
+      "zh": "锄头半径设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Use Scroll Wheel": {
+      "src": "Use Scroll Wheel",
+      "zh": "使用滚轮",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Scroll Wheel Scale": {
+      "src": "Scroll Wheel Scale",
+      "zh": "滚轮每格的调整量",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Increase HotKey": {
+      "src": "Increase HotKey",
+      "zh": "增大快捷键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Decrease HotKey": {
+      "src": "Decrease HotKey",
+      "zh": "减小快捷键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey Scale": {
+      "src": "Hotkey Scale",
+      "zh": "快捷键每次调整量",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Reset Radius": {
+      "src": "Reset Radius",
+      "zh": "重置半径",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Tool Reset Radius": {
+      "src": "Tool Reset Radius",
+      "zh": "工具重置半径",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Reset Hotkey": {
+      "src": "Reset Hotkey",
+      "zh": "重置快捷键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Reset ModKey": {
+      "src": "Reset ModKey",
+      "zh": "重置修饰键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Ramp Tool": {
+      "src": "Enable Ramp Tool",
+      "zh": "启用坡道工具",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Min Width": {
+      "src": "Min Width",
+      "zh": "最小宽度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Max Width": {
+      "src": "Max Width",
+      "zh": "最大宽度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Shoulder Width": {
+      "src": "Shoulder Width",
+      "zh": "过渡带宽度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Road Tool": {
+      "src": "Enable Road Tool",
+      "zh": "启用道路工具",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Road Width": {
+      "src": "Road Width",
+      "zh": "道路宽度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Road Paint Modifier": {
+      "src": "Road Paint Modifier",
+      "zh": "道路涂装修正",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Landscaping Scale Settings": {
+      "src": "Landscaping Scale Settings",
+      "zh": " 地形整修范围设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Scale Up Key": {
+      "src": "Scale Up Key",
+      "zh": " 放大键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Scale Down Key": {
+      "src": "Scale Down Key",
+      "zh": " 缩小键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Scale Reset Key": {
+      "src": "Scale Reset Key",
+      "zh": " 重置范围键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "X Axis Modifier": {
+      "src": "X Axis Modifier",
+      "zh": " X 轴修饰键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Y Axis Modifier": {
+      "src": "Y Axis Modifier",
+      "zh": " Y 轴修饰键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Scale Step": {
+      "src": "Scale Step",
+      "zh": " 每次范围调整量",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Min Scale": {
+      "src": "Min Scale",
+      "zh": " 最小尺寸",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Max Scale": {
+      "src": "Max Scale",
+      "zh": " 最大尺寸",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Cost Per Size Step": {
+      "src": "Cost Per Size Step",
+      "zh": " 每步尺寸消耗",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Farm Grid Settings": {
+      "src": "Farm Grid Settings",
+      "zh": "农田网格设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Farm Grid": {
+      "src": "Enable Farm Grid",
+      "zh": "启用农田网格",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Extra Plant Spacing": {
+      "src": "Extra Plant Spacing",
+      "zh": "额外种植间距",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Grid Size": {
+      "src": "Grid Size",
+      "zh": "网格大小",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Grid Height": {
+      "src": "Grid Height",
+      "zh": "网格高度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Custom Plants": {
+      "src": "Custom Plants",
+      "zh": "自定义植物",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Heightmap Settings": {
+      "src": "Enable Heightmap Settings",
+      "zh": "启用高度图设置",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Max Height": {
+      "src": "Max Height",
+      "zh": "最大高度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Min Height": {
+      "src": "Min Height",
+      "zh": "最小深度",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Console Commands": {
+      "src": "Enable Console Commands",
+      "zh": "启用控制台命令",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Forest Remove Radius": {
+      "src": "Forest Remove Radius",
+      "zh": "林木清除半径",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Piece Remove Radius": {
+      "src": "Piece Remove Radius",
+      "zh": "建筑件清除半径",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Durability Drain": {
+      "src": "Enable Durability Drain",
+      "zh": "启用耐久消耗",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Stamina Usage": {
+      "src": "Enable Stamina Usage",
+      "zh": "启用耐力消耗",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Enable Resource Costs": {
+      "src": "Enable Resource Costs",
+      "zh": "启用资源消耗",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Reset Tool Shape": {
+      "src": "Reset Tool Shape",
+      "zh": "重置工具形状",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Shape Toggle Hotkey": {
+      "src": "Shape Toggle Hotkey",
+      "zh": "形状切换快捷键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "HD Textures Hotkey": {
+      "src": "HD Textures Hotkey",
+      "zh": "高清材质快捷键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Undo Hotkey": {
+      "src": "Undo Hotkey",
+      "zh": "撤销快捷键",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.InitConfigs"
+      ],
+      "seg": "tips"
+    },
+    "Could not carry over": {
+      "src": "Could not carry over",
+      "zh": "无法结转",
+      "homes": [
+        "method:MyDirtyHoe.MainConfig.CarryOverOldSections"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "homes": [
+        "method:MyDirtyHoe.MyDirtyHoeMod.LoadHoeTool"
+      ],
+      "seg": "tips"
+    },
+    "(nothing to draw)": {
+      "src": "(nothing to draw)",
+      "zh": "（没有可绘制的内容）"
+    },
+    "Exception caught while loading Hoe Table Prefabs:": {
+      "src": "Exception caught while loading Hoe Table Prefabs:",
+      "zh": "加载锄头台预制体时捕获到异常："
+    },
+    "m radius": {
+      "src": "m radius",
+      "zh": " 米半径",
+      "homes": [
+        "method:MyDirtyHoe.ConsoleCommands.RemoveForestry.get_Help",
+        "method:MyDirtyHoe.ConsoleCommands.RemovePieces.get_Help"
+      ]
+    },
+    "Arrow": {
+      "src": "Arrow",
+      "zh": "箭头",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Dropdown"
+      ],
+      "seg": "tips"
+    },
+    "F0": {
+      "src": "F0",
+      "zh": "F0",
+      "homes": [
+        "method:MyDirtyHoe.RampPreview.SetEndLabel",
+        "method:MyDirtyHoe.RampTerrain.BuildPlan",
+        "method:MyDirtyHoe.RampTool.IsLineAllowed"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}  <size=70%><color=#{1}>server, locked</color></size>",
+      "replacement": "{0}  <size=70%><color=#{1}>服务器，已锁定</color></size>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:SettingInfo.Name",
+        "op:Call"
+      ],
+      "homes": [
+        "method:MagicMike.ModSettings.SettingRow.Refresh"
+      ]
+    },
+    {
+      "template": "<color=#{0}>Press a key...</color>",
+      "replacement": "<color=#{0}>请按键…</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Call"
+      ],
+      "homes": [
+        "method:MagicMike.ModSettings.SettingRow.Refresh"
+      ]
+    },
+    {
+      "template": "<color=#{0}>Hover over a setting to see what it does.</color>",
+      "replacement": "<color=#{0}>把鼠标停在设置项上可查看说明。</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Call"
+      ],
+      "homes": [
+        "method:MagicMike.ModSettings.SettingsPanel.get_DescriptionHint"
+      ]
+    },
+    {
+      "template": "<color={0}>Hover over a setting to see what it does.</color>",
+      "replacement": "<color={0}>把鼠标停在设置项上可查看说明。</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Call"
+      ],
+      "homes": [
+        "method:MagicMike.ModSettings.SettingsPanel.Build"
+      ]
+    },
+    {
+      "template": "Press {0} or Esc to close   |   Changes are saved when the panel closes",
+      "replacement": "按 {0} 或 Esc 关闭   |   关闭面板时自动保存改动",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        ""
+      ],
+      "homes": [
+        "method:MagicMike.ModSettings.SettingsPanel.Open"
+      ]
+    },
+    {
+      "template": "Default: {0}",
+      "replacement": "默认：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:SettingsPanel::FormatDefault"
+      ],
+      "homes": [
+        "method:MagicMike.ModSettings.SettingsPanel.ShowDescription"
+      ]
+    },
+    {
+      "template": "{0} edits reset.",
+      "replacement": "{0} 处编辑已重置。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:MyDirtyHoe.TerrainReset_Patches/Patch_Terminal_InitTerminal/<>c.<Postfix>b__1_0"
+      ]
+    },
+    {
+      "template": "Radius: {0} m",
+      "replacement": "半径：{0} 米",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Raised: {0} / {1} m",
+      "replacement": "已抬高：{0} / {1} 米",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Lowered: {0} / {1} m",
+      "replacement": "已降低：{0} / {1} 米",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Tool shape: {0}",
+      "replacement": "工具形状：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Terrain change undone ({0} left)",
+      "replacement": "地形修改已撤销（剩 {0} 次）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Plant removed ({0} left)",
+      "replacement": "已移除植物（剩余 {0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Reset the terrain around you ({0} m)",
+      "replacement": "重置你周围的地形（{0} 米）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Road point {0} set",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Road point removed ({0} left)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Road width: {0} m",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Road paint: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Too steep: {0}° (max {1}°)",
+      "replacement": "坡度过陡：{0}°（最大 {1}°）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Too far from the original ground level ({0} m limit)",
+      "replacement": "偏离原始地面太远（限 {0} 米）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Ramp paint: {0}",
+      "replacement": "斜坡涂装：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "Size: X {0}  Y {1}  Z {2}",
+      "replacement": "尺寸：X {0}  Y {1}  Z {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    {
+      "template": "{0} (nothing to draw)",
+      "replacement": "{0}（无可绘制内容）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.ClutterCatalog.Load"
+      ]
+    },
+    {
+      "template": "{0} (HD)",
+      "replacement": "{0}（高清）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MyDirtyHoe.HdTextures.Get"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:MagicMike.ModSettings.SettingRow.Refresh"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.Label"
+      ]
+    },
+    "mp_house_mood_content": {
+      "src": "Content",
+      "zh": "内容",
+      "homes": [
+        "method:MagicMike.ModSettings.Widgets.ScrollView"
+      ]
+    },
+    "item_dirty_hoe": {
+      "src": "Dirty Hoe",
+      "zh": "泥锄",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "item_dirty_hoe_desc": {
+      "src": "A much dirtier Hoe!",
+      "zh": "一把脏得多的锄头！",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_smooth": {
+      "src": "Smooth Terrain",
+      "zh": "平整地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_smooth_desc": {
+      "src": "Smooths out bumps and dips in the ground without changing its overall height. Leaves dirt behind.",
+      "zh": "抹平地面的凸起和凹陷，不改变整体高度。会留下泥土。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_flatten": {
+      "src": "Flatten Terrain",
+      "zh": "压平地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_flatten_desc": {
+      "src": "Flattens the ground to the height you are standing at, in a circle or a square. Leaves dirt behind.",
+      "zh": "把你站立高度整平，可作用于圆形或方形区域。会留下泥土。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_lower": {
+      "src": "Lower Terrain",
+      "zh": "降低地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_lower_desc": {
+      "src": "Digs the ground down a little with each use.",
+      "zh": "每次使用都会把地面挖低一点。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_raise": {
+      "src": "Raise Terrain",
+      "zh": "提升地面",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_raise_desc": {
+      "src": "Builds the ground up a little with each use, in a circle or a square. Leaves dirt behind.",
+      "zh": "每次使用都会把地面抬高一点，可作用于圆形或方形区域。会留下泥土。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_cultivate_smooth": {
+      "src": "Cultivate Smooth",
+      "zh": "开垦·平整",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_cultivate_smooth_desc": {
+      "src": "Smooths the ground and cultivates it, ready for planting.",
+      "zh": "抹平地面并开垦，可立即种植。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_cultivate_flatten": {
+      "src": "Cultivate Flatten",
+      "zh": "开垦·压平",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_cultivate_flatten_desc": {
+      "src": "Flattens the ground to the height you are standing at and cultivates it, ready for planting.",
+      "zh": "把地面整平到你站立的高度并开垦，可立即种植。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paved_smooth": {
+      "src": "Stone Paving Smooth",
+      "zh": "石板·平整",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paved_smooth_desc": {
+      "src": "Smooths the ground and paves it with stone.",
+      "zh": "抹平地面并铺上石头。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paved_flatten": {
+      "src": "Stone Paving Flatten",
+      "zh": "石板·压平",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paved_flatten_desc": {
+      "src": "Flattens the ground to the height you are standing at and paves it with stone.",
+      "zh": "把地面整平到你站立的高度，并铺上石头。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_path": {
+      "src": "Dirt Path",
+      "zh": "泥土小径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_path_desc": {
+      "src": "Lays a round patch of dirt path without changing the ground's height.",
+      "zh": "铺一小块圆形土路，不改变地面高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_dirt": {
+      "src": "Paint Dirt",
+      "zh": "绘制泥土",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_dirt_desc": {
+      "src": "Paints dirt on the ground without changing its height.",
+      "zh": "在地面上涂刷泥土，不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_cultivate": {
+      "src": "Paint Cultivate",
+      "zh": "绘制开垦",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_cultivate_desc": {
+      "src": "Cultivates the ground, ready for planting, without changing its height.",
+      "zh": "把地面开垦成可种植状态，不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_paved": {
+      "src": "Paint Paved",
+      "zh": "绘制石板",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_paved_desc": {
+      "src": "Paves the ground with stone without changing its height.",
+      "zh": "在地面上铺石头，不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_grass": {
+      "src": "Paint Grass",
+      "zh": "绘制草地",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_paint_grass_desc": {
+      "src": "Removes dirt, cultivation and paving so the ground goes back to its natural look and grass grows back. Does not change its height.",
+      "zh": "清除泥土、开垦和铺装，让地面恢复自然外观并重新长出草。不改变其高度。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_ramp": {
+      "src": "Terrain Ramp",
+      "zh": "地形坡道",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_ramp_desc": {
+      "src": "Click a start point, click an end point, then move sideways to set the width and click again. Carves a smooth ramp between the two heights.",
+      "zh": "先点起点，再点终点，然后横向移动调整宽度并再次点击。会在两个高度之间开辟出平滑的坡道。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_road": {
+      "src": "Terrain Road",
+      "zh": "",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_road_desc": {
+      "src": "Click points along the way, then click the last point again to build. The road curves smoothly through the points, and its height changes evenly from one point to the next.",
+      "zh": "沿途依次点击各点，再次点击最后一个点即可修建。道路会平滑地穿过这些点，高度逐点均匀过渡。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_reset_terrain": {
+      "src": "Reset Terrain",
+      "zh": "重置地形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_reset_terrain_desc": {
+      "src": "Resets the terrain inside the circle or square back to how the world made it. Uses the Tool Reset Radius and Reset Tool Shape from the config; a Tool Reset Radius of 0 uses the hoe's radius.",
+      "zh": " 把圆形或方形范围内的地形恢复为世界初始状态。使用配置中的「工具重置半径」和「重置工具形状」；工具重置半径为 0 时使用锄头自身半径。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_radius_changed": {
+      "src": "Radius: {0} m",
+      "zh": "半径：{0} 米",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_height_raised": {
+      "src": "Raised: {0} / {1} m",
+      "zh": "已抬高：{0} / {1} 米",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_height_lowered": {
+      "src": "Lowered: {0} / {1} m",
+      "zh": "已降低：{0} / {1} 米",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_shape_changed": {
+      "src": "Tool shape: {0}",
+      "zh": "工具形状：{0}",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_shape_square": {
+      "src": "Square",
+      "zh": "方形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_hd_on": {
+      "src": "HD textures: On",
+      "zh": "高清材质：开",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_hd_off": {
+      "src": "HD textures: Off",
+      "zh": "高清材质：关",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_undo_done": {
+      "src": "Terrain change undone ({0} left)",
+      "zh": "地形修改已撤销（剩 {0} 次）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_undo_empty": {
+      "src": "Nothing to undo",
+      "zh": "没有可撤销的操作",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_undo_too_far": {
+      "src": "Move closer to undo this change",
+      "zh": "靠近一点才能撤销此更改",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_plant_undo_done": {
+      "src": "Plant removed ({0} left)",
+      "zh": "已移除植物（剩余 {0}）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_plant_undo_empty": {
+      "src": "No plants to undo",
+      "zh": "没有可撤销的植物",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_plant_undo_too_far": {
+      "src": "Move closer to undo this plant",
+      "zh": "再靠近一些才能撤销这株植物",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_plant_too_close": {
+      "src": "Too close to another plant",
+      "zh": "距离其他植物太近",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_click": {
+      "src": "Click",
+      "zh": "点击：取出硬币。Shift：拆分堆叠。右键：卸下。Ctrl + 右键：在工作台升级。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_radius": {
+      "src": "Change the radius",
+      "zh": "调整半径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_radius_up": {
+      "src": "Increase the radius",
+      "zh": "增大半径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_radius_down": {
+      "src": "Decrease the radius",
+      "zh": "减小半径",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_shape": {
+      "src": "Switch between Circle and Square",
+      "zh": "在圆形与方形之间切换",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_hd": {
+      "src": "Turn HD textures on or off",
+      "zh": "开关高清材质",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_undo": {
+      "src": "Undo the last terrain change",
+      "zh": "撤销上一次地形更改",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_reset_tool": {
+      "src": "Reset the terrain instead",
+      "zh": "改为重置地形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_reset_hotkey": {
+      "src": "Reset the terrain around you ({0} m)",
+      "zh": "重置你周围的地形（{0} 米）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_ramp_paint": {
+      "src": "Change the ramp paint",
+      "zh": "更换坡道涂装",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_ramp_back": {
+      "src": "Step back one point",
+      "zh": "后撤一个点",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_plant_undo": {
+      "src": "Remove the last plant",
+      "zh": "移除最后一株植物",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_road_build": {
+      "src": "Click the last point again to build the road",
+      "zh": "再次点击最后一个点即可修建道路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_road_width": {
+      "src": "Change the road width",
+      "zh": "更改道路宽度",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_road_paint": {
+      "src": "Change the road paint",
+      "zh": "更改道路涂装",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_road_back": {
+      "src": "Remove the last point",
+      "zh": "移除最后一个点",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_point_set": {
+      "src": "Road point {0} set",
+      "zh": "已设置道路点 {0}",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_point_removed": {
+      "src": "Road point removed ({0} left)",
+      "zh": "已移除道路点（剩 {0} 个）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_err_need_two": {
+      "src": "Pick a second point further away",
+      "zh": "请选一个更远的第二点",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_err_size": {
+      "src": "Road is too big to build in one go",
+      "zh": "道路太大，无法一次修完",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_built": {
+      "src": "Road built",
+      "zh": "",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_width_changed": {
+      "src": "Road width: {0} m",
+      "zh": "道路宽度：{0} 米",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_paint_changed": {
+      "src": "Road paint: {0}",
+      "zh": "道路涂装：{0}",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_label_wide": {
+      "src": "wide",
+      "zh": "宽",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "road_label_build": {
+      "src": "Click to build",
+      "zh": "点击建造",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_err_short": {
+      "src": "Too short. Pick a point further away.",
+      "zh": "太短了。选一个更远的点。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_err_slope": {
+      "src": "Too steep: {0}° (max {1}°)",
+      "zh": "坡度过陡：{0}°（最大 {1}°）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_err_size": {
+      "src": "Ramp is too big to build in one go",
+      "zh": "坡道太大，无法一次建成",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_err_height": {
+      "src": "Too far from the original ground level ({0} m limit)",
+      "zh": "偏离原始地面太远（限 {0} 米）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_err_access": {
+      "src": "You can't change the terrain here",
+      "zh": "无法在此处修改地形",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_err_terrain": {
+      "src": "Aim at the ground to place a point",
+      "zh": "瞄准地面以放置点位",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_built": {
+      "src": "Ramp built",
+      "zh": "坡道已建成",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_paint_changed": {
+      "src": "Ramp paint: {0}",
+      "zh": "斜坡涂装：{0}",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "mm_hoe_boost": {
+      "src": "Hoe Boost",
+      "zh": "锄头强化",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "mm_hoe_boost_started": {
+      "src": "Hoe Boost Started!",
+      "zh": "锄头强化已开启！",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "mm_hoe_boost_stopped": {
+      "src": "Hoe Boost Stopped!",
+      "zh": "锄头强化已关闭！",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_brush_desc": {
+      "src": "Paints clutter on the ground inside the brush circle. Change the radius like any other Paint piece. The density is set in the config.",
+      "zh": "在笔刷圆圈内地面绘制植被。半径调整方式与其他绘制件相同。密度在配置中设置。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_eraser": {
+      "src": "Clear Clutter",
+      "zh": "清除杂物",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_eraser_desc": {
+      "src": "Erases painted clutter inside the brush circle. Change the radius like any other Paint piece.",
+      "zh": "擦除笔刷圆圈内已绘制的植被。半径调整方式与其他绘制件相同。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_clear_forestry": {
+      "src": "Clear Forestry",
+      "zh": "清除林木",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_clear_forestry_desc": {
+      "src": "Removes trees, stumps, shrubs, rocks and pickables inside the brush circle. Nothing is dropped. Change the radius like any other Paint piece.",
+      "zh": "清除笔刷圆圈内的树木、树桩、灌木、岩石和可采集物。不产生掉落物。半径调整方式与其他绘制件相同。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_forest_groundcover": {
+      "src": "Clutter Forest Groundcover",
+      "zh": "植被·森林地被",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_forest_groundcover_brown": {
+      "src": "Clutter Forest Groundcover (Brown)",
+      "zh": "植被·森林地被（棕色）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_heathflowers": {
+      "src": "Clutter Heath Flowers",
+      "zh": "植被·荒原花卉",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_heathgrass": {
+      "src": "Clutter Heath Grass",
+      "zh": "植被·荒原草丛",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_ormbunke": {
+      "src": "Clutter Ferns",
+      "zh": "植被·蕨类",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_shrub": {
+      "src": "Clutter Shrub",
+      "zh": "植被·灌木",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_swamp_grass": {
+      "src": "Clutter Swamp Grass",
+      "zh": "植被·沼泽草",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_swamp_ormbunke": {
+      "src": "Clutter Swamp Ferns",
+      "zh": "植被·沼泽蕨",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_vass": {
+      "src": "Clutter Reeds",
+      "zh": "植被·芦苇",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_instanced_waterlilies": {
+      "src": "Clutter Water Lilies",
+      "zh": "植被·睡莲",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_bush01_meadows": {
+      "src": "Clutter Bush (Meadows)",
+      "zh": "植被·灌木（青青草原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_bush01_heath": {
+      "src": "Clutter Bush (Heath)",
+      "zh": "植被·灌木（荒原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_bush02_meadows": {
+      "src": "Clutter Tall Bush (Meadows)",
+      "zh": "植被·高灌木（青青草原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "clutter_bush02_heath": {
+      "src": "Clutter Tall Bush (Heath)",
+      "zh": "植被·高灌木（荒原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_desc": {
+      "src": "A rock from the world. Rotate it like any other piece.",
+      "zh": "取自世界的岩石。像其他建筑件一样旋转放置。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rock_3": {
+      "src": "Rock 3",
+      "zh": "岩石 3",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rock_4": {
+      "src": "Rock 4",
+      "zh": "岩石 4",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rock_7": {
+      "src": "Rock 7",
+      "zh": "岩石 7",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_bigrock": {
+      "src": "Big Rock",
+      "zh": "大岩石",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_highstone": {
+      "src": "High Stone",
+      "zh": "高石块",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_highstone_2": {
+      "src": "High Stone 2",
+      "zh": "高石块 2",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_widestone": {
+      "src": "Wide Stone",
+      "zh": "宽石块",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_widestone_2": {
+      "src": "Wide Stone 2",
+      "zh": "宽石块 2",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rockdolmen_1": {
+      "src": "Dolmen 1",
+      "zh": "石墓 1",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rockdolmen_2": {
+      "src": "Dolmen 2",
+      "zh": "石墓 2",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rockdolmen_3": {
+      "src": "Dolmen 3",
+      "zh": "石墓 3",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_lavarock_ashlands1": {
+      "src": "Ashlands Lava Rock",
+      "zh": "灰烬之地熔岩岩",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_holerock_root1": {
+      "src": "Rock Roots",
+      "zh": "岩石根",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_holerock_rootbush1": {
+      "src": "Rock Roots Bush",
+      "zh": "岩石根灌木",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_mm_pond_01": {
+      "src": "Pond",
+      "zh": "池塘",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_mm_pond_01_desc": {
+      "src": "A rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.",
+      "zh": "一座镶着岩石边缘的池塘。它会自行挖出凹陷并蓄水。移除后水会消失，地面恢复原状。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_mm_pond_02": {
+      "src": "Large Pond",
+      "zh": "大池塘",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_mm_pond_02_desc": {
+      "src": "A large, long rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.",
+      "zh": "一座又大又长的镶岩池塘。它会自行挖出凹陷并蓄水。移除后水会消失，地面恢复原状。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_mm_pond_frog": {
+      "src": "Frog",
+      "zh": "青蛙",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_mm_pond_frog_desc": {
+      "src": "A croaking frog to sit on a pond's rocks.",
+      "zh": "一只会呱呱叫的青蛙，可以坐在池塘的岩石上。",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "mm_pond_blocked_tree": {
+      "src": "A tree is in the way",
+      "zh": "有棵树挡路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "mm_pond_blocked_rock": {
+      "src": "A rock is in the way",
+      "zh": "有块石头挡路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "mm_pond_protected": {
+      "src": "The ground under a pond can't be changed",
+      "zh": "池塘下方的地面无法更改",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "mp_panel_cmd_cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:MyDirtyHoe.PlantingCategory.CultivatorTable"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:MyDirtyHoe.PondWater/Game_Start_Patch"
+      ]
+    },
+    "jotunn_cat_terrain": {
+      "src": "Terrain",
+      "zh": "地形",
+      "homes": [
+        "method:MyDirtyHoe.AddPrefabs.AddCultivateFlatten",
+        "method:MyDirtyHoe.AddPrefabs.AddCultivateSmooth",
+        "method:MyDirtyHoe.AddPrefabs.AddFlatten",
+        "method:MyDirtyHoe.AddPrefabs.AddHoeDirtPath",
+        "method:MyDirtyHoe.AddPrefabs.AddHoePavedFlatten",
+        "method:MyDirtyHoe.AddPrefabs.AddHoePavedSmooth",
+        "method:MyDirtyHoe.AddPrefabs.AddLower",
+        "method:MyDirtyHoe.AddPrefabs.AddRaise",
+        "method:MyDirtyHoe.AddPrefabs.AddRamp",
+        "method:MyDirtyHoe.AddPrefabs.AddResetTerrain",
+        "method:MyDirtyHoe.AddPrefabs.AddRoad",
+        "method:MyDirtyHoe.AddPrefabs.AddSmooth"
+      ]
+    },
+    "jotunn_cat_paint": {
+      "src": "Paint",
+      "zh": "涂色",
+      "homes": [
+        "method:MyDirtyHoe.AddPrefabs.AddPaintCultivate",
+        "method:MyDirtyHoe.AddPrefabs.AddPaintDirt",
+        "method:MyDirtyHoe.AddPrefabs.AddPaintGrass",
+        "method:MyDirtyHoe.AddPrefabs.AddPaintPaved"
+      ]
+    },
+    "mp_slots_band_carried": {
+      "src": "Carried",
+      "zh": "携带中",
+      "zhsrc": "reuse"
+    },
+    "hoe_shape_circle": {
+      "src": "Circle",
+      "zh": "圆圈",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_scroll": {
+      "src": "Scroll",
+      "zh": "滚轮",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_scale": {
+      "src": "Change the size",
+      "zh": "改变尺寸",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_scale_x": {
+      "src": "Hold to change only the width",
+      "zh": "按住仅改变宽度",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_scale_y": {
+      "src": "Hold to change only the height",
+      "zh": "按住仅改变高度",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_scale_z": {
+      "src": "Hold to change only the depth",
+      "zh": "按住仅改变深度",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_key_scale_reset": {
+      "src": "Reset the size",
+      "zh": "重置尺寸",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_scale_changed": {
+      "src": "Size: X {0}  Y {1}  Z {2}",
+      "zh": "尺寸：X {0}  Y {1}  Z {2}",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "hoe_scale_reset": {
+      "src": "Size reset",
+      "zh": "尺寸已重置",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_paint_none": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:MagicMike.ModSettings.SettingRow.Format",
+        "method:MagicMike.ModSettings.SettingsPanel.FormatDefault",
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_paint_dirt": {
+      "src": "Dirt",
+      "zh": "泥土",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_paint_cultivated": {
+      "src": "Cultivated",
+      "zh": "已开垦",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_paint_paved": {
+      "src": "Paved",
+      "zh": "已铺路",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "ramp_paint_grass": {
+      "src": "Grass",
+      "zh": "草",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rock_7_meadows": {
+      "src": "Rock 7 (Meadows)",
+      "zh": "石头 7（草地）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_rock_rock_4_plains": {
+      "src": "Rock 4 (Plains)",
+      "zh": "石头 4（平原）",
+      "homes": [
+        "method:MyDirtyHoe.LocalisedText..cctor"
+      ]
+    },
+    "piece_hoe_wall": {
+      "src": "Earthen Wall",
+      "zh": "土墙"
+    },
+    "piece_hoe_wall_desc": {
+      "src": "Click points along the way, then click the last point again to raise a wall of earth through them, or the first point to close it into a ring. The wall only adds earth, so it can run along a hillside.",
+      "zh": "沿路线依次点击设置落点，再点击最后一点抬高沿线地面筑成土墙，也可点击起点围成一圈。土墙只会加土抬高地面，可沿山坡修筑。"
+    },
+    "hoe_key_wall_build": {
+      "src": "Click the last point again to build the wall, or the first to close a ring",
+      "zh": "再点击最后一点修筑土墙，或点击起点围成一圈"
+    },
+    "hoe_key_wall_width": {
+      "src": "Change the crest width",
+      "zh": "调整墙顶宽度"
+    },
+    "hoe_key_wall_height": {
+      "src": "Change the wall height",
+      "zh": "调整墙高"
+    },
+    "path_label_close": {
+      "src": "Click to close the loop and build",
+      "zh": "点击闭合路线并建造"
+    },
+    "wall_point_set": {
+      "src": "Wall point {0} set",
+      "zh": "已设置土墙落点 {0}"
+    },
+    "wall_point_removed": {
+      "src": "Wall point removed ({0} left)",
+      "zh": "已撤销土墙落点（剩余 {0} 个）"
+    },
+    "wall_err_size": {
+      "src": "Wall is too big to build in one go",
+      "zh": "土墙太大，无法一次筑完"
+    },
+    "wall_built": {
+      "src": "Wall built",
+      "zh": "已筑成土墙"
+    },
+    "wall_width_changed": {
+      "src": "Crest width: {0} m",
+      "zh": "墙顶宽度：{0} 米"
+    },
+    "wall_height_changed": {
+      "src": "Wall height: {0} m",
+      "zh": "墙高：{0} 米"
+    },
+    "wall_label": {
+      "src": "{0} m long, {1} m high\nCrest {2} m, foot {3} m",
+      "zh": "长 {0} 米，高 {1} 米\n墙顶宽 {2} 米，墙脚宽 {3} 米"
+    },
+    "piece_hoe_terrace": {
+      "src": "Terrace",
+      "zh": "梯田"
+    },
+    "piece_hoe_terrace_desc": {
+      "src": "Click a start point, click an end point, then move sideways to set the width and click again. Cuts the slope between the two heights into flat steps.",
+      "zh": "依次点击起点和终点，再向侧面移动以确定宽度，然后点击确认。将两端高度之间的坡面削成平坦台阶。"
+    },
+    "hoe_key_terrace_step": {
+      "src": "Change the height of each step",
+      "zh": "调整每级台阶的高度"
+    },
+    "terrace_step_changed": {
+      "src": "Step height: {0} m",
+      "zh": "台阶高度：{0} 米"
+    },
+    "terrace_label": {
+      "src": "{0} steps of {1} m",
+      "zh": "{0} 级台阶，每级 {1} 米"
+    },
+    "terrace_err_steep": {
+      "src": "Too steep for steps this high: make them taller, or the terrace longer",
+      "zh": "坡面太陡，无法按此高度修筑台阶。请提高台阶高度或延长梯田。"
+    },
+    "terrace_built": {
+      "src": "Terrace built",
+      "zh": "已修成梯田"
+    },
+    "hoe_key_height_lock": {
+      "src": "Aim and press to level to that spot's height",
+      "zh": "对准目标位置按键，按该处高度平整地面"
+    },
+    "hoe_key_height_unlock": {
+      "src": "Stop levelling to the locked height",
+      "zh": "停止按锁定高度平整地面"
+    },
+    "hoe_height_locked": {
+      "src": "Level height locked: {0} m above the sea",
+      "zh": "已锁定平整高度：海拔 {0} 米"
+    },
+    "hoe_height_unlocked": {
+      "src": "Level height unlocked: levelling to your feet again",
+      "zh": "已解除高度锁定，恢复按脚下高度平整地面"
+    },
+    "piece_hoe_moat": {
+      "src": "Moat",
+      "zh": "壕沟"
+    },
+    "piece_hoe_moat_desc": {
+      "src": "Click points along the way, then click the last point again to dig a moat filled with still water, or the first point to close it into a ring. The water is level all the way, at the lowest point you clicked.",
+      "zh": "沿路线依次点击设置落点，再点击最后一点挖掘蓄有静水的壕沟，也可点击起点围成一圈。整条水面的高度与所选落点中的最低点齐平。"
+    },
+    "hoe_key_moat_build": {
+      "src": "Click the last point again to build the moat, or the first to close a ring",
+      "zh": "再点击最后一点开挖壕沟，或点击起点围成一圈"
+    },
+    "hoe_key_moat_width": {
+      "src": "Change the moat width",
+      "zh": "调整壕沟宽度"
+    },
+    "hoe_key_moat_depth": {
+      "src": "Change the moat depth",
+      "zh": "调整壕沟深度"
+    },
+    "hoe_key_moat_remove": {
+      "src": "Aim at a moat or river's water and press twice to remove it",
+      "zh": "对准壕沟或河流的水面，按两次即可清除水体"
+    },
+    "moat_point_set": {
+      "src": "Moat point {0} set",
+      "zh": "已设置壕沟落点 {0}"
+    },
+    "moat_point_removed": {
+      "src": "Moat point removed ({0} left)",
+      "zh": "已撤销壕沟落点（剩余 {0} 个）"
+    },
+    "moat_err_size": {
+      "src": "Moat is too big to build in one go",
+      "zh": "壕沟太大，无法一次挖完"
+    },
+    "moat_built": {
+      "src": "Moat built",
+      "zh": "已挖成壕沟"
+    },
+    "moat_width_changed": {
+      "src": "Moat width: {0} m",
+      "zh": "壕沟宽度：{0} 米"
+    },
+    "moat_depth_changed": {
+      "src": "Moat depth: {0} m",
+      "zh": "壕沟深度：{0} 米"
+    },
+    "moat_label": {
+      "src": "{0} m long, {1} m wide, {2} m deep\nDug up to {3} m",
+      "zh": "长 {0} 米，宽 {1} 米，深 {2} 米\n最深开挖 {3} 米"
+    }
+  },
+  "tables": {
+    "MyDirtyHoe.LocalisedText": {
+      "item_dirty_hoe": "Dirty Hoe",
+      "item_dirty_hoe_desc": "A much dirtier Hoe!",
+      "piece_hoe_smooth": "Smooth Terrain",
+      "piece_hoe_smooth_desc": "Smooths out bumps and dips in the ground without changing its overall height. Leaves dirt behind.",
+      "piece_hoe_flatten": "Flatten Terrain",
+      "piece_hoe_flatten_desc": "Flattens the ground to the height you are standing at, in a circle or a square. Leaves dirt behind.",
+      "piece_hoe_lower": "Lower Terrain",
+      "piece_hoe_lower_desc": "Digs the ground down a little with each use.",
+      "piece_hoe_raise": "Raise Terrain",
+      "piece_hoe_raise_desc": "Builds the ground up a little with each use, in a circle or a square. Leaves dirt behind.",
+      "piece_hoe_cultivate_smooth": "Cultivate Smooth",
+      "piece_hoe_cultivate_smooth_desc": "Smooths the ground and cultivates it, ready for planting.",
+      "piece_hoe_cultivate_flatten": "Cultivate Flatten",
+      "piece_hoe_cultivate_flatten_desc": "Flattens the ground to the height you are standing at and cultivates it, ready for planting.",
+      "piece_hoe_paved_smooth": "Stone Paving Smooth",
+      "piece_hoe_paved_smooth_desc": "Smooths the ground and paves it with stone.",
+      "piece_hoe_paved_flatten": "Stone Paving Flatten",
+      "piece_hoe_paved_flatten_desc": "Flattens the ground to the height you are standing at and paves it with stone.",
+      "piece_hoe_path": "Dirt Path",
+      "piece_hoe_path_desc": "Lays a round patch of dirt path without changing the ground's height.",
+      "piece_hoe_paint_dirt": "Paint Dirt",
+      "piece_hoe_paint_dirt_desc": "Paints dirt on the ground without changing its height.",
+      "piece_hoe_paint_cultivate": "Paint Cultivate",
+      "piece_hoe_paint_cultivate_desc": "Cultivates the ground, ready for planting, without changing its height.",
+      "piece_hoe_paint_paved": "Paint Paved",
+      "piece_hoe_paint_paved_desc": "Paves the ground with stone without changing its height.",
+      "piece_hoe_paint_grass": "Paint Grass",
+      "piece_hoe_paint_grass_desc": "Removes dirt, cultivation and paving so the ground goes back to its natural look and grass grows back. Does not change its height.",
+      "piece_hoe_ramp": "Terrain Ramp",
+      "piece_hoe_ramp_desc": "Click a start point, click an end point, then move sideways to set the width and click again. Carves a smooth ramp between the two heights.",
+      "piece_hoe_road": "Terrain Road",
+      "piece_hoe_road_desc": "Click points along the way, then click the last point again to build. The road curves smoothly through the points, and its height changes evenly from one point to the next.",
+      "piece_hoe_reset_terrain": "Reset Terrain",
+      "piece_hoe_reset_terrain_desc": "Resets the terrain inside the circle or square back to how the world made it. Uses the Tool Reset Radius and Reset Tool Shape from the config; a Tool Reset Radius of 0 uses the hoe's radius.",
+      "hoe_radius_changed": "Radius: {0} m",
+      "hoe_height_raised": "Raised: {0} / {1} m",
+      "hoe_height_lowered": "Lowered: {0} / {1} m",
+      "hoe_shape_changed": "Tool shape: {0}",
+      "hoe_shape_circle": "Circle",
+      "hoe_shape_square": "Square",
+      "hoe_hd_on": "HD textures: On",
+      "hoe_hd_off": "HD textures: Off",
+      "hoe_undo_done": "Terrain change undone ({0} left)",
+      "hoe_undo_empty": "Nothing to undo",
+      "hoe_undo_too_far": "Move closer to undo this change",
+      "hoe_plant_undo_done": "Plant removed ({0} left)",
+      "hoe_plant_undo_empty": "No plants to undo",
+      "hoe_plant_undo_too_far": "Move closer to undo this plant",
+      "hoe_plant_too_close": "Too close to another plant",
+      "hoe_key_scroll": "Scroll",
+      "hoe_key_click": "Click",
+      "hoe_key_radius": "Change the radius",
+      "hoe_key_radius_up": "Increase the radius",
+      "hoe_key_radius_down": "Decrease the radius",
+      "hoe_key_shape": "Switch between Circle and Square",
+      "hoe_key_hd": "Turn HD textures on or off",
+      "hoe_key_undo": "Undo the last terrain change",
+      "hoe_key_reset_tool": "Reset the terrain instead",
+      "hoe_key_reset_hotkey": "Reset the terrain around you ({0} m)",
+      "hoe_key_scale": "Change the size",
+      "hoe_key_scale_x": "Hold to change only the width",
+      "hoe_key_scale_y": "Hold to change only the height",
+      "hoe_key_scale_z": "Hold to change only the depth",
+      "hoe_key_scale_reset": "Reset the size",
+      "hoe_scale_changed": "Size: X {0}  Y {1}  Z {2}",
+      "hoe_scale_reset": "Size reset",
+      "hoe_key_ramp_paint": "Change the ramp paint",
+      "hoe_key_ramp_back": "Step back one point",
+      "hoe_key_plant_undo": "Remove the last plant",
+      "hoe_key_road_build": "Click the last point again to build the road",
+      "hoe_key_road_width": "Change the road width",
+      "hoe_key_road_paint": "Change the road paint",
+      "hoe_key_road_back": "Remove the last point",
+      "road_point_set": "Road point {0} set",
+      "road_point_removed": "Road point removed ({0} left)",
+      "road_err_need_two": "Pick a second point further away",
+      "road_err_size": "Road is too big to build in one go",
+      "road_built": "Road built",
+      "road_width_changed": "Road width: {0} m",
+      "road_paint_changed": "Road paint: {0}",
+      "road_label_wide": "wide",
+      "road_label_build": "Click to build",
+      "ramp_err_short": "Too short. Pick a point further away.",
+      "ramp_err_slope": "Too steep: {0}° (max {1}°)",
+      "ramp_err_size": "Ramp is too big to build in one go",
+      "ramp_err_height": "Too far from the original ground level ({0} m limit)",
+      "ramp_err_access": "You can't change the terrain here",
+      "ramp_err_terrain": "Aim at the ground to place a point",
+      "ramp_built": "Ramp built",
+      "ramp_paint_changed": "Ramp paint: {0}",
+      "ramp_paint_none": "None",
+      "ramp_paint_dirt": "Dirt",
+      "ramp_paint_cultivated": "Cultivated",
+      "ramp_paint_paved": "Paved",
+      "ramp_paint_grass": "Grass",
+      "mm_hoe_boost": "Hoe Boost",
+      "mm_hoe_boost_started": "Hoe Boost Started!",
+      "mm_hoe_boost_stopped": "Hoe Boost Stopped!",
+      "clutter_brush_desc": "Paints clutter on the ground inside the brush circle. Change the radius like any other Paint piece. The density is set in the config.",
+      "clutter_eraser": "Clear Clutter",
+      "clutter_eraser_desc": "Erases painted clutter inside the brush circle. Change the radius like any other Paint piece.",
+      "piece_hoe_clear_forestry": "Clear Forestry",
+      "piece_hoe_clear_forestry_desc": "Removes trees, stumps, shrubs, rocks and pickables inside the brush circle. Nothing is dropped. Change the radius like any other Paint piece.",
+      "clutter_instanced_forest_groundcover": "Clutter Forest Groundcover",
+      "clutter_instanced_forest_groundcover_brown": "Clutter Forest Groundcover (Brown)",
+      "clutter_instanced_heathflowers": "Clutter Heath Flowers",
+      "clutter_instanced_heathgrass": "Clutter Heath Grass",
+      "clutter_instanced_ormbunke": "Clutter Ferns",
+      "clutter_instanced_shrub": "Clutter Shrub",
+      "clutter_instanced_swamp_grass": "Clutter Swamp Grass",
+      "clutter_instanced_swamp_ormbunke": "Clutter Swamp Ferns",
+      "clutter_instanced_vass": "Clutter Reeds",
+      "clutter_instanced_waterlilies": "Clutter Water Lilies",
+      "clutter_bush01_meadows": "Clutter Bush (Meadows)",
+      "clutter_bush01_heath": "Clutter Bush (Heath)",
+      "clutter_bush02_meadows": "Clutter Tall Bush (Meadows)",
+      "clutter_bush02_heath": "Clutter Tall Bush (Heath)",
+      "piece_hoe_rock_desc": "A rock from the world. Rotate it like any other piece.",
+      "piece_hoe_rock_rock_7_meadows": "Rock 7 (Meadows)",
+      "piece_hoe_rock_rock_3": "Rock 3",
+      "piece_hoe_rock_rock_4": "Rock 4",
+      "piece_hoe_rock_rock_4_plains": "Rock 4 (Plains)",
+      "piece_hoe_rock_rock_7": "Rock 7",
+      "piece_hoe_rock_bigrock": "Big Rock",
+      "piece_hoe_rock_highstone": "High Stone",
+      "piece_hoe_rock_highstone_2": "High Stone 2",
+      "piece_hoe_rock_widestone": "Wide Stone",
+      "piece_hoe_rock_widestone_2": "Wide Stone 2",
+      "piece_hoe_rock_rockdolmen_1": "Dolmen 1",
+      "piece_hoe_rock_rockdolmen_2": "Dolmen 2",
+      "piece_hoe_rock_rockdolmen_3": "Dolmen 3",
+      "piece_hoe_rock_lavarock_ashlands1": "Ashlands Lava Rock",
+      "piece_hoe_rock_holerock_root1": "Rock Roots",
+      "piece_hoe_rock_holerock_rootbush1": "Rock Roots Bush",
+      "piece_mm_pond_01": "Pond",
+      "piece_mm_pond_01_desc": "A rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.",
+      "piece_mm_pond_02": "Large Pond",
+      "piece_mm_pond_02_desc": "A large, long rock-edged pond. Digs its own hollow and fills it with water. Removing it takes the water away and puts the ground back as it was.",
+      "piece_mm_pond_frog": "Frog",
+      "piece_mm_pond_frog_desc": "A croaking frog to sit on a pond's rocks.",
+      "mm_pond_blocked_tree": "A tree is in the way",
+      "mm_pond_blocked_rock": "A rock is in the way",
+      "mm_pond_protected": "The ground under a pond can't be changed"
+    },
+    "MyDirtyHoe.RockBootstrap": {
+      "lavarock_ashlands1": "Grausten",
+      "HoleRock_root1": "Frostwood",
+      "HoleRock_rootBush1": "Frostwood"
+    }
+  }
+}

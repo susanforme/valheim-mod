@@ -1,0 +1,170 @@
+using System;
+using System.Reflection;
+using HarmonyLib;
+using UnityEngine;
+
+namespace ValheimCN;
+
+internal static class TextApiPatches
+{
+	internal static int Apply(Harmony harmony)
+	{
+		int num = 0;
+		num += PatchTextMesh(harmony);
+		num += PatchGameUi(harmony);
+		ValheimCNPlugin.Log("读端 hook 补全（world3d + game_ui）：新增 " + num + " 个拦截点。");
+		return num;
+	}
+
+	private static int PatchTextMesh(Harmony harmony)
+	{
+		try
+		{
+			MethodInfo methodInfo = AccessTools.PropertySetter(typeof(TextMesh), "text");
+			if (methodInfo == null)
+			{
+				ValheimCNPlugin.Warn("未能定位 UnityEngine.TextMesh.text 的赋值方法，3D 世界文字不会被汉化。");
+				return 0;
+			}
+			harmony.Patch(methodInfo, new HarmonyMethod(typeof(TextApiPatches), "World3DPrefix"));
+			ValheimCNPlugin.Log("已拦截 UnityEngine.TextMesh.text 赋值（3D 世界文字出口）。");
+			return 1;
+		}
+		catch (Exception ex)
+		{
+			ValheimCNPlugin.Warn("拦截 UnityEngine.TextMesh.text 失败：" + ex.Message);
+			return 0;
+		}
+	}
+
+	private static void World3DPrefix(object __instance, ref string value, MethodBase __originalMethod)
+	{
+		try
+		{
+			if (__instance != null && !string.IsNullOrEmpty(value))
+			{
+				Component host = __instance as Component;
+				string text = LocEngine.SanitizeOutput(value, LocEngine.TranslateViaFaceTracked(value, host, FaceOf(__originalMethod), out var source));
+				if (source == "miss" || source == "fallback")
+				{
+					StringCapturer.Record(value, host, source);
+				}
+				value = text;
+			}
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	private static int PatchGameUi(Harmony harmony)
+	{
+		return 0 + PatchAllOverloads(harmony, "MessageHud", "ShowMessage") + PatchAllOverloads(harmony, "MessageHud", "MessageAll") + PatchAllOverloads(harmony, "MessageHud", "QueueUnlockMsg") + PatchAllOverloads(harmony, "MessageHud", "ShowBiomeFoundMsg") + PatchAllOverloads(harmony, "UITooltip", "Set");
+	}
+
+	private static int PatchAllOverloads(Harmony harmony, string typeName, string methodName)
+	{
+		int num = 0;
+		try
+		{
+			Type type = FindGameType(typeName);
+			if (type == null)
+			{
+				ValheimCNPlugin.Warn("未能解析游戏类型 " + typeName + "（" + methodName + " 不会被汉化）。");
+				return 0;
+			}
+			MethodInfo[] methods = type.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			foreach (MethodInfo methodInfo in methods)
+			{
+				if (methodInfo.Name != methodName)
+				{
+					continue;
+				}
+				bool flag = false;
+				ParameterInfo[] parameters = methodInfo.GetParameters();
+				for (int j = 0; j < parameters.Length; j++)
+				{
+					if (parameters[j].ParameterType == typeof(string))
+					{
+						flag = true;
+						break;
+					}
+				}
+				if (flag)
+				{
+					try
+					{
+						harmony.Patch(methodInfo, new HarmonyMethod(typeof(TextApiPatches), "ArgsPrefix"));
+						num++;
+					}
+					catch (Exception ex)
+					{
+						ValheimCNPlugin.Warn("挂 " + typeName + "." + methodName + " 失败：" + ex.Message);
+					}
+				}
+			}
+			if (num > 0)
+			{
+				ValheimCNPlugin.Log("已拦截 " + typeName + "." + methodName + "（" + num + " 个重载）。");
+			}
+		}
+		catch (Exception ex2)
+		{
+			ValheimCNPlugin.Warn("处理 " + typeName + "." + methodName + " 失败：" + ex2.Message);
+		}
+		return num;
+	}
+
+	internal static void ArgsPrefix(object __instance, object[] __args, MethodBase __originalMethod)
+	{
+		try
+		{
+			if (__args == null || __args.Length == 0)
+			{
+				return;
+			}
+			Component host = __instance as Component;
+			string face = FaceOf(__originalMethod);
+			LocEngine.ObserveOutlet(host, face);
+			for (int i = 0; i < __args.Length; i++)
+			{
+				string text = __args[i] as string;
+				if (!string.IsNullOrEmpty(text))
+				{
+					string text2 = LocEngine.SanitizeOutput(text, LocEngine.TranslateViaFaceTracked(text, host, face, out var source));
+					if (source == "miss" || source == "fallback")
+					{
+						StringCapturer.Record(text, host, source);
+					}
+					if (text2 != text)
+					{
+						__args[i] = text2;
+					}
+					break;
+				}
+			}
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	internal static string FaceOf(MethodBase m)
+	{
+		if (m == null || m.DeclaringType == null)
+		{
+			return null;
+		}
+		string name = m.DeclaringType.Name;
+		if (string.IsNullOrEmpty(name))
+		{
+			return null;
+		}
+		return "api:" + name + "." + m.Name;
+	}
+
+	private static Type FindGameType(string name)
+	{
+		return GameTypes.Find(name);
+	}
+}

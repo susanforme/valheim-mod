@@ -1,0 +1,150 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "blacks7ar.TorchesAreFires",
+    "targetName": "TorchesAreFires",
+    "targetVersion": "1.1.0",
+    "displayName": "TorchesAreFires - 火把如营火",
+    "md5": "1cf2a677e8e538e855220dc3cba0ba68",
+    "size": 55296
+  },
+  "objects": {
+    "config_section": {
+      "1- ServerSync": "1- 服务器同步",
+      "2- General": "2- 通用"
+    },
+    "config": {
+      "1- ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If On, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "若开启，配置将被锁定，仅服务器管理员可以更改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- General::Environment Affects Torch": {
+        "name": "环境因素影响火把",
+        "desc": {
+          "src": "If On, environment factors like (rains, thunderstorm) makes torches burns faster. [Synced with Server]",
+          "zh": "若开启，降雨、雷暴等环境因素会让火把燃烧得更快。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- General::Cold Biome Affects Torch": {
+        "name": "寒冷群系影响火把",
+        "desc": {
+          "src": "If On, torches burns faster on mountain/deepnorth biome. [Synced with Server]",
+          "zh": "若开启，火把在凛冽雪山／北方深境群系中会燃烧得更快。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- General::Burn Rate": {
+        "name": "燃烧速率",
+        "desc": {
+          "src": "Torch burn rate if Environment Affects Torch or Cold Biome Affects Torch is On.\n(Default: 0.0333) [Synced with Server]",
+          "zh": "「环境因素影响火把」或「寒冷群系影响火把」开启时的火把燃烧速率。\n（默认：0.0333） [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Environment Affects Torch": {
+      "src": "Environment Affects Torch",
+      "zh": "环境因素影响火把",
+      "seg": "names"
+    },
+    "Burn Rate": {
+      "src": "Burn Rate",
+      "zh": "燃烧速率",
+      "seg": "names"
+    },
+    "1- ServerSync": {
+      "src": "1- ServerSync",
+      "zh": "1- 服务器同步",
+      "seg": "tips"
+    },
+    "2- General": {
+      "src": "2- General",
+      "zh": "2- 通用",
+      "seg": "tips"
+    },
+    "Cold Biome Affects Torch": {
+      "src": "Cold Biome Affects Torch",
+      "zh": "寒冷群系影响火把",
+      "seg": "tips"
+    },
+    "Torch": {
+      "src": "Torch",
+      "zh": "火把",
+      "seg": "tips"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "湿",
+      "seg": "tips"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "If On, the configuration is locked and can be changed by server admins only.": {
+      "src": "If On, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后，配置将锁定，仅服务器管理员可以修改。",
+      "from": "legacy"
+    },
+    "If On, environment factors like (rains, thunderstorm) makes torches burns faster.": {
+      "src": "If On, environment factors like (rains, thunderstorm) makes torches burns faster.",
+      "zh": "开启后，环境因素（如下雨、雷暴）会使火把燃烧得更快。",
+      "from": "legacy"
+    },
+    "If On, torches burns faster on mountain/deepnorth biome.": {
+      "src": "If On, torches burns faster on mountain/deepnorth biome.",
+      "zh": "开启后，火把在山脉/极北之地生物群系中燃烧得更快。",
+      "from": "legacy"
+    },
+    "Torch burn rate if Environment Affects Torch or Cold Biome Affects Torch is On.\n(Default: 0.0333)": {
+      "src": "Torch burn rate if Environment Affects Torch or Cold Biome Affects Torch is On.\n(Default: 0.0333)",
+      "zh": "当“环境影响火把”或“寒冷生物群系影响火把”开启时的火把燃烧速率。\n（默认：0.0333）",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

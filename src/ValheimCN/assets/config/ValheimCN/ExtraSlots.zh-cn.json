@@ -1,0 +1,5091 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "shudnal.ExtraSlots",
+    "targetName": "ExtraSlots",
+    "targetVersion": "1.2.21",
+    "displayName": "Extra Slots - 额外槽位",
+    "md5": "0e0ea3dd895abf66d5de89f3a1123e90",
+    "size": 471040
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Extra slots": "额外槽位",
+      "Extra slots - Auto equip on tombstone pickup": "额外槽位 - 拾取墓碑时自动装备",
+      "Extra slots - Death tweaks": "额外槽位 - 死亡调整",
+      "Extra slots - Item weight factor": "额外槽位 - 物品负重倍率",
+      "Extra slots - Lightened slots": "额外槽位 - 轻量化槽位",
+      "Hotkeys": "快捷键",
+      "Panels - Equipment slots": "面板 - 装备槽",
+      "Panels - Item indicators": "面板 - 物品指示器",
+      "Panels - Misc slots": "面板 - 杂项槽",
+      "Panels - Quick slots": "面板 - 快捷槽",
+      "Panels - Ammo slots": "面板 - 弹药槽",
+      "Panels - Food slots": "面板 - 食物槽",
+      "Panels - Equipment slots - Label style": "面板 - 装备槽 - 标签样式",
+      "Panels - Quick slots - Label style": "面板 - 快捷槽 - 标签样式",
+      "Panels - Ammo slots - Label style": "面板 - 弹药槽 - 标签样式",
+      "Progression - Global keys": "进程 - 全局按键",
+      "Progression - Discovery": "进程 - 探索",
+      "Progression - Items": "进程 - 物品",
+      "Progression - Inventory - Player keys": "进程 - 背包 - 玩家按键",
+      "Progression - Inventory - Items": "进程 - 背包 - 物品",
+      "Mods compatibility": "MOD 兼容性",
+      "Mods compatibility - Reduced inventory size": "模组兼容性 - 缩减背包容量",
+      "Panels - Vanilla hotbar": "面板 - 原版快捷栏"
+    },
+    "config": {
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "配置已锁定，仅服务器管理员可更改。[与服务器同步]"
+        }
+      },
+      "General::Logging enabled": {
+        "name": "日志记录已启用",
+        "desc": {
+          "src": "Enable logging.",
+          "zh": "启用日志记录。"
+        }
+      },
+      "General::Logging debug enabled": {
+        "name": "调试日志已启用",
+        "desc": {
+          "src": "Enable debug logging.",
+          "zh": "启用调试日志记录。"
+        }
+      },
+      "General::Fix container position for extra rows": {
+        "name": "修正额外行的容器位置",
+        "desc": {
+          "src": "Moves container lower if there are extra inventory rows.\nDisable this if you have other mods repositioning the container grid element",
+          "zh": "若存在额外背包行，则下移容器。\n若有其他模组重新定位容器网格元素，请禁用此项。"
+        }
+      },
+      "General::Prevent Stack All of hotbar items": {
+        "name": "禁止对快捷栏物品执行全部堆叠",
+        "desc": {
+          "src": "Prevent items from hotbar slots (1-8) to be placed into container when Stack All feature is used.",
+          "zh": "使用“全部堆叠”功能时，禁止将快捷栏槽位（1-8）中的物品放入容器。"
+        }
+      },
+      "General::Prevent items auto pickup in extra slots": {
+        "name": "禁止物品在额外槽中自动拾取",
+        "desc": {
+          "src": "Should extra slots be used for items auto pickup. If enabled - item from ground will not be put into extra slots.\nIt will not prevent autostacking similar items.",
+          "zh": "额外槽是否用于物品自动拾取。若启用——地面上的物品不会被放入额外槽。\n这不会阻止同类物品的自动堆叠。"
+        }
+      },
+      "Extra slots::Amount of quick slots": {
+        "name": "快捷槽数量",
+        "desc": {
+          "src": "How much quick slots should be added. [Synced with Server]",
+          "zh": "应添加的快捷槽数量。[与服务器同步]"
+        }
+      },
+      "Extra slots::Amount of extra utility slots": {
+        "name": "额外实用槽数量",
+        "desc": {
+          "src": "How much extra utility slots should be added [Synced with Server]",
+          "zh": "应添加的额外实用槽数量。[与服务器同步]"
+        }
+      },
+      "Extra slots::Amount of extra inventory rows": {
+        "name": "额外背包行数",
+        "desc": {
+          "src": "How much rows to add or remove from regular inventory [Synced with Server]",
+          "zh": "应从常规背包添加或移除的行数。[与服务器同步]"
+        }
+      },
+      "Extra slots::Enable ammo slots": {
+        "name": "启用弹药槽",
+        "desc": {
+          "src": "Enable 3 slots for ammo [Synced with Server]",
+          "zh": "启用 3 个弹药槽。[与服务器同步]"
+        }
+      },
+      "Extra slots::Enable food slots": {
+        "name": "启用食物槽",
+        "desc": {
+          "src": "Enable 3 slots for food [Synced with Server]",
+          "zh": "启用 3 个食物槽。[与服务器同步]"
+        }
+      },
+      "Extra slots::Enable misc slots": {
+        "name": "启用杂项槽",
+        "desc": {
+          "src": "Enable up to 2 slots for trophies, coins, fish, miscellaneous, keys and quest items. [Synced with Server]\n1 slot comes with Food slots, 1 slot comes with Ammo slots.\nIf both Food and Ammo slots are disabled there will be no Misc slots.\nIf there are no Quick slots there will be no Misc slots.",
+          "zh": "为战利品、钱币、鱼、杂物、钥匙与任务物品启用最多 2 个槽位。[与服务器同步]\n食物槽提供 1 个，弹药槽提供 1 个。\n食物槽与弹药槽都关闭时不会有杂物槽。\n没有快捷槽时也不会有杂物槽。"
+        }
+      },
+      "Extra slots::Slots backup enabled": {
+        "name": "槽位备份已启用",
+        "desc": {
+          "src": "Back up extra-slot items when the character is saved. [Synced with Server]\nOnly the latest snapshot is kept. Each new backup replaces the previous snapshot and any unresolved records.\nMissing extra-slot items can be restored from that snapshot when the character is loaded with ExtraSlots installed.",
+          "zh": "角色存档时备份额外槽位里的物品。[与服务器同步]\n只保留最新的快照。每次新备份都会替换上一份快照和所有没处理完的记录。\n装了 ExtraSlots 再加载该角色时，可以从这份快照找回丢失的额外槽位物品。"
+        }
+      },
+      "Extra slots::Slots progression enabled": {
+        "name": "槽位进程已启用",
+        "desc": {
+          "src": "Enabled slot obtaining progression. If disabled - all enabled slots will be available from the start. [Synced with Server]",
+          "zh": "启用槽位获取进程。若禁用，则所有已启用的槽位从一开始即可使用。[与服务器同步]"
+        }
+      },
+      "Extra slots::Inventory rows progression enabled": {
+        "name": "背包行数进程已启用",
+        "desc": {
+          "src": "Enabled inventory rows obtaining progression. [Synced with Server]",
+          "zh": "启用背包行数获取进程。[与服务器同步]"
+        }
+      },
+      "Extra slots::Unique utility items": {
+        "name": "独立实用物品",
+        "desc": {
+          "src": "Comma-separated list of \":\" separated tuples of items that should not be equipped at the same time [Synced with Server]\nIf you just want one item to be unique-equipped just add its name without \":\"\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).",
+          "zh": "逗号分隔的列表，每项是用 \":\" 分隔的一组物品，组内物品不能同时装备。[与服务器同步]\n若只想让某一件物品独占装备，直接写它的名字、不加 \":\" 即可。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。"
+        },
+        "value": {
+          "src": "BeltStrength:BeltYmir_TW:InfusedBeltStrength",
+          "zh": ""
+        }
+      },
+      "Extra slots::Use single hotbar item": {
+        "name": "使用单一快捷栏物品",
+        "desc": {
+          "src": "Enabled - only item from the first slot will be used with slots priority (Quick -> Ammo -> Food)\nDisabled - all items with similar hotkey will be used at once. [Synced with Server]",
+          "zh": "启用——只使用第一个槽位中的物品，按槽位优先级（快捷 → 弹药 → 食物）。\n禁用——所有同快捷键的物品会一起使用。[与服务器同步]"
+        }
+      },
+      "Extra slots::Show extra utility items": {
+        "name": "显示额外实用物品",
+        "desc": {
+          "src": "Show extra utility items on player model. [Synced with Server]",
+          "zh": "在玩家模型上显示额外实用物品。[与服务器同步]"
+        }
+      },
+      "Extra slots::Custom slot items can use regular equipment slots": {
+        "name": "自定义槽位物品可使用常规装备槽",
+        "desc": {
+          "src": "If enabled, items matching custom slots will try custom slots first and then fall back to regular compatible equipment slots. [Synced with Server]\nIf disabled, such items will only be placed into custom slots, unless they have a valid saved previous slot.",
+          "zh": "启用时，匹配自定义槽的物品会先尝试自定义槽，再退回原版可用的装备槽。[与服务器同步]\n禁用时，这类物品只会放进自定义槽，除非它记录过有效的原槽位。"
+        }
+      },
+      "Extra slots - Auto equip on tombstone pickup::Equip all equipment slots": {
+        "name": "装备所有装备槽",
+        "desc": {
+          "src": "Auto equip items in equipment slots if tombstone was successfully taken as whole. [Synced with Server]",
+          "zh": "若墓碑被整体成功拾取，则自动装备装备槽中的物品。[与服务器同步]"
+        }
+      },
+      "Extra slots - Auto equip on tombstone pickup::Equip items increasing carry weight": {
+        "name": "装备可增加负重的物品",
+        "desc": {
+          "src": "Auto equip items in equipment slots that increase max carry weight (like Megingjord) if tombstone was successfully taken as whole. [Synced with Server]\nThese items are unaffected by black and white lists",
+          "zh": "完整取回墓碑后，自动装备装备槽中提升负重上限的物品（如梅金吉奧德腰带）。[与服务器同步]\n这些物品不受黑白名单影响。"
+        }
+      },
+      "Extra slots - Auto equip on tombstone pickup::Apply after manual Take All": {
+        "name": "手动全部拾取后应用",
+        "desc": {
+          "src": "Apply tombstone auto-equip settings after using the Take All button on an opened tombstone. [Synced with Server]",
+          "zh": "在已开启的墓碑上使用“全部拾取”按钮后，应用墓碑自动装备设置。[与服务器同步]"
+        }
+      },
+      "Extra slots - Auto equip on tombstone pickup::Equip previous weapon and shield": {
+        "name": "装备先前的武器与盾牌",
+        "desc": {
+          "src": "Auto equip weapon and shield that was equipped on death. [Synced with Server]\nThese items are unaffected by black and white lists",
+          "zh": "自动装备死亡时所装备的武器与盾牌。[与服务器同步]\n这些物品不受黑名单与白名单影响。"
+        }
+      },
+      "Extra slots - Auto equip on tombstone pickup::Items white list": {
+        "name": "物品白名单",
+        "desc": {
+          "src": "If this list is filled - only these items will be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "若此列表已填写——仅这些物品会被自动装备。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Extra slots - Auto equip on tombstone pickup::Items black list": {
+        "name": "物品黑名单",
+        "desc": {
+          "src": "Items from this list will not be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "此列表中的物品不会被自动装备。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Extra slots - Auto equip on tombstone pickup::Items list to always equip": {
+        "name": "始终装备的物品列表",
+        "desc": {
+          "src": "Items from this list will always be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "此列表中的物品始终会被自动装备。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items at equipment slots": {
+        "name": "在装备槽保留物品",
+        "desc": {
+          "src": "Keep items in equipment slots after death. [Synced with Server]",
+          "zh": "死亡后在装备槽保留物品。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items at quick slots": {
+        "name": "在快捷槽保留物品",
+        "desc": {
+          "src": "Keep items in quick slots after death. [Synced with Server]",
+          "zh": "死亡后在快捷槽保留物品。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items at food slots": {
+        "name": "在食物槽保留物品",
+        "desc": {
+          "src": "Keep items in food slots after death. [Synced with Server]",
+          "zh": "死亡后在食物槽保留物品。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items at ammo slots": {
+        "name": "在弹药槽保留物品",
+        "desc": {
+          "src": "Keep items in ammo slots after death. [Synced with Server]",
+          "zh": "死亡后在弹药槽保留物品。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items at misc slots": {
+        "name": "在杂项槽保留物品",
+        "desc": {
+          "src": "Keep items in misc slots after death. [Synced with Server]",
+          "zh": "死亡后在杂项槽保留物品。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep equipped state": {
+        "name": "保留装备状态",
+        "desc": {
+          "src": "Items that are kept on death and were equipped will be equipped again after respawn. [Synced with Server]",
+          "zh": "死亡时保留且曾装备的物品，将在复活后再次装备。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items fixed list": {
+        "name": "保留物品固定列表",
+        "desc": {
+          "src": "Items from this list will always be kept on death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "此列表中的物品在死亡时始终保留。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items white list": {
+        "name": "保留物品白名单",
+        "desc": {
+          "src": "If this list is filled - only these items will be kept after death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "若此列表已填写——死亡后仅这些物品会被保留。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Extra slots - Death tweaks::Keep items black list": {
+        "name": "保留物品黑名单",
+        "desc": {
+          "src": "Items from this list will not be kept after death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "此列表中的物品在死亡后不会保留。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Extra slots - Item weight factor::Equipment slots": {
+        "name": "装备槽",
+        "desc": {
+          "src": "Weight factor for items in equipment slots. [Synced with Server]",
+          "zh": "装备槽中物品的负重倍率。[与服务器同步]"
+        }
+      },
+      "Extra slots - Item weight factor::Quick slots": {
+        "name": "快捷槽",
+        "desc": {
+          "src": "Weight factor for items in quick slots. [Synced with Server]",
+          "zh": "快捷槽中物品的负重倍率。[与服务器同步]"
+        }
+      },
+      "Extra slots - Item weight factor::Food slots": {
+        "name": "食物槽",
+        "desc": {
+          "src": "Weight factor for items in food slots. [Synced with Server]",
+          "zh": "食物槽中物品的负重倍率。[与服务器同步]"
+        }
+      },
+      "Extra slots - Item weight factor::Ammo slots": {
+        "name": "弹药槽",
+        "desc": {
+          "src": "Weight factor for items in ammo slots. [Synced with Server]",
+          "zh": "弹药槽中物品的负重倍率。[与服务器同步]"
+        }
+      },
+      "Extra slots - Item weight factor::Misc slots": {
+        "name": "杂项槽",
+        "desc": {
+          "src": "Weight factor for items in misc slots. [Synced with Server]",
+          "zh": "杂项槽中物品的负重倍率。[与服务器同步]"
+        }
+      },
+      "Extra slots - Lightened slots::First row index": {
+        "name": "首行索引",
+        "desc": {
+          "src": "Defines which inventory rows will apply the weight-reduction effect. [Synced with Server]\nValue < 0: number of bottom rows to affect. Default value -2 means - apply to the last 2 rows\nValue = 0: feature disabled\nValue > 0: index of the first affected row (inclusive)",
+          "zh": "决定哪些背包行会应用减重效果。[与服务器同步]\n值 < 0：受影响的底部行数；默认值 -2 表示作用于最后 2 行。\n值 = 0：关闭该功能。\n值 > 0：第一个受影响行的序号（含该行）。"
+        }
+      },
+      "Extra slots - Lightened slots::Weight factor. Item weight will be multiplied by this value.": {
+        "name": "负重倍率，物品负重将乘以此值。",
+        "desc": {
+          "src": "Weight factor for items in lightened slots. [Synced with Server]",
+          "zh": "轻量化槽位中物品的负重倍率。[与服务器同步]"
+        }
+      },
+      "Extra slots - Lightened slots::Only extra rows": {
+        "name": "仅额外行",
+        "desc": {
+          "src": "Set if only rows added by ExtraSlots after the native inventory rows should be affected. [Synced with Server]",
+          "zh": "设置是否仅影响原生背包行之后由 ExtraSlots 添加的行。[与服务器同步]"
+        }
+      },
+      "Extra slots - Lightened slots::Progression - Player key": {
+        "name": "进程 - 玩家按键",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. [Synced with Server]\nLightened slots will be active only if any key is enabled or list is not set",
+          "zh": "以逗号分隔的玩家专属按键列表。[与服务器同步]\n轻量化槽位仅在任意按键启用或列表未设置时激活。"
+        },
+        "value": {
+          "src": "GP_Yagluth",
+          "zh": ""
+        }
+      },
+      "Extra slots - Lightened slots::Progression - Item": {
+        "name": "进程 - 物品",
+        "desc": {
+          "src": "Comma-separated list of items. [Synced with Server]\nLightened slots will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。[与服务器同步]\n轻量化槽位仅在任意物品已被发现或列表未设置时激活。"
+        },
+        "value": {
+          "src": "YagluthDrop",
+          "zh": ""
+        }
+      },
+      "Extra slots - Lightened slots::Show hint image": {
+        "name": "显示提示图像",
+        "desc": {
+          "src": "Show slot background hint image",
+          "zh": "显示槽位背景提示图像。"
+        }
+      },
+      "Extra slots - Lightened slots::Show help tooltip": {
+        "name": "显示帮助提示框",
+        "desc": {
+          "src": "Show tooltip with slot info",
+          "zh": "显示含槽位信息的提示框。"
+        }
+      },
+      "Hotkeys::Quickslot 1": {
+        "name": "快捷槽 1",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Quickslot 2": {
+        "name": "快捷槽 2",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Quickslot 3": {
+        "name": "快捷槽 3",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Quickslot 4": {
+        "name": "快捷槽 4",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Quickslot 5": {
+        "name": "快捷槽 5",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Quickslot 6": {
+        "name": "快捷槽 6",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Quickslot 1 Text": {
+        "name": "快捷槽 1 文本",
+        "desc": {
+          "src": "Hotkey 1 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 1 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Quickslot 2 Text": {
+        "name": "快捷槽 2 文本",
+        "desc": {
+          "src": "Hotkey 2 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 2 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Quickslot 3 Text": {
+        "name": "快捷槽 3 文本",
+        "desc": {
+          "src": "Hotkey 3 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 3 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Quickslot 4 Text": {
+        "name": "快捷槽 4 文本",
+        "desc": {
+          "src": "Hotkey 4 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 4 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Quickslot 5 Text": {
+        "name": "快捷槽 5 文本",
+        "desc": {
+          "src": "Hotkey 5 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 5 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Quickslot 6 Text": {
+        "name": "快捷槽 6 文本",
+        "desc": {
+          "src": "Hotkey 6 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 6 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Ammo 1": {
+        "name": "弹药 1",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Ammo 2": {
+        "name": "弹药 2",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Ammo 3": {
+        "name": "弹药 3",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Ammo 1 Text": {
+        "name": "弹药 1 文本",
+        "desc": {
+          "src": "Hotkey 1 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 1 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Ammo 2 Text": {
+        "name": "弹药 2 文本",
+        "desc": {
+          "src": "Hotkey 2 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 2 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Ammo 3 Text": {
+        "name": "弹药 3 文本",
+        "desc": {
+          "src": "Hotkey 3 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 3 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Food 1": {
+        "name": "食物 1",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Food 2": {
+        "name": "食物 2",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Food 3": {
+        "name": "食物 3",
+        "desc": {
+          "src": "Use configuration manager to set shortcuts.",
+          "zh": "使用配置管理器设置快捷键。"
+        }
+      },
+      "Hotkeys::Food 1 Text": {
+        "name": "食物 1 文本",
+        "desc": {
+          "src": "Hotkey 1 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 1 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Food 2 Text": {
+        "name": "食物 2 文本",
+        "desc": {
+          "src": "Hotkey 2 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 2 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Hotkeys::Food 3 Text": {
+        "name": "食物 3 文本",
+        "desc": {
+          "src": "Hotkey 3 Display Text. Leave blank to use the hotkey itself.",
+          "zh": "快捷键 3 显示文本。留空则使用快捷键本身。"
+        }
+      },
+      "Panels - Equipment slots::Regular equipment slots order": {
+        "name": "常规装备槽顺序",
+        "desc": {
+          "src": "Comma separated list defining order of vanilla equipment slots",
+          "zh": "以逗号分隔的列表，定义原版装备槽的顺序。"
+        },
+        "value": {
+          "src": "Helmet,Chest,Legs,Shoulder,Utility,Trinket",
+          "zh": ""
+        }
+      },
+      "Panels - Equipment slots::Equipment slots alignment": {
+        "name": "装备槽对齐。",
+        "desc": {
+          "src": "Equipment slots alignment",
+          "zh": "装备槽对齐。"
+        },
+        "value:VerticalTopHorizontalLeft": "垂直顶部·水平居左",
+        "value:VerticalTopHorizontalMiddle": "垂直顶部·水平居中",
+        "value:VerticalMiddleHorizontalLeft": "垂直居中·水平居左"
+      },
+      "Panels - Equipment slots::Offset": {
+        "name": "偏差",
+        "desc": {
+          "src": "Offset relative to the upper right corner of the inventory (side elements included)",
+          "zh": "相对于背包右上角的偏差（含侧边元素）。"
+        }
+      },
+      "Panels - Equipment slots::Sticky": {
+        "name": "吸附",
+        "desc": {
+          "src": "Snap the equipment panel to its default attachment or nearby inventory UI panels while dragging",
+          "zh": "拖拽时将装备面板吸附到其默认附着点或附近的背包界面面板。"
+        }
+      },
+      "Panels - Equipment slots::Sticky distance": {
+        "name": "吸附距离",
+        "desc": {
+          "src": "Maximum distance at which the equipment panel snaps to a nearby compatible UI edge",
+          "zh": "装备面板吸附到附近兼容界面边缘的最大距离。"
+        }
+      },
+      "Panels - Equipment slots::Quick slots alignment middle": {
+        "name": "快捷槽居中对齐",
+        "desc": {
+          "src": "Place quickslots in the middle under equipment slots",
+          "zh": "将快捷槽置于装备槽下方居中位置。"
+        }
+      },
+      "Panels - Equipment slots::Show help tooltip": {
+        "name": "显示帮助提示框",
+        "desc": {
+          "src": "Show tooltip with slot info",
+          "zh": "显示含槽位信息的提示框。"
+        }
+      },
+      "Panels - Equipment slots::Gamepad Tooltip Offset": {
+        "name": "手柄提示框偏差",
+        "desc": {
+          "src": "Offset relative to original position of tooltip at upper right corner of the inventory (side elements included)",
+          "zh": "相对于背包右上角提示框原始位置的偏差（含侧边元素）。"
+        }
+      },
+      "Panels - Equipment slots::Prevent Stack All": {
+        "name": "禁止全部堆叠",
+        "desc": {
+          "src": "Prevent items from equipment slots to be placed into container when Stack All feature is used.",
+          "zh": "使用“全部堆叠”功能时，禁止将装备槽中的物品放入容器。"
+        }
+      },
+      "Panels - Equipment slots::Always allow dragging": {
+        "name": "始终允许拖拽",
+        "desc": {
+          "src": "Allow dragging the equipment panel without holding the drag key",
+          "zh": "允许在不按住拖拽按键的情况下拖动装备面板。"
+        }
+      },
+      "Panels - Equipment slots::Drag key": {
+        "name": "拖拽按键",
+        "desc": {
+          "src": "Hold this key while dragging the equipment panel",
+          "zh": "拖动装备面板时按住此按键。"
+        }
+      },
+      "Panels - Item indicators::Fade queued equip indicator": {
+        "name": "淡出排队装备指示器",
+        "desc": {
+          "src": "Fade the yellow queued indicator from opaque to transparent while an item is being equipped",
+          "zh": "物品装备过程中，将黄色排队指示器由不透明渐变为透明。"
+        }
+      },
+      "Panels - Misc slots::Show label": {
+        "name": "显示标签",
+        "desc": {
+          "src": "Show slot label",
+          "zh": "显示槽位标签。"
+        }
+      },
+      "Panels - Misc slots::Show hint image": {
+        "name": "显示提示图像",
+        "desc": {
+          "src": "Show slot background hint image",
+          "zh": "显示槽位背景提示图像。"
+        }
+      },
+      "Panels - Misc slots::Show help tooltip": {
+        "name": "显示帮助提示框",
+        "desc": {
+          "src": "Show tooltip with slot info",
+          "zh": "显示含槽位信息的提示框。"
+        }
+      },
+      "Panels - Misc slots::Stack size color": {
+        "name": "堆叠数量颜色",
+        "desc": {
+          "src": "Color of stack size label.",
+          "zh": "堆叠数量标签的颜色。"
+        }
+      },
+      "Panels - Misc slots::Prevent Stack All": {
+        "name": "禁止全部堆叠",
+        "desc": {
+          "src": "Prevent items from misc slots to be placed into container when Stack All feature is used.",
+          "zh": "使用“全部堆叠”功能时，禁止将杂项槽中的物品放入容器。"
+        }
+      },
+      "Panels - Misc slots::Custom item list": {
+        "name": "自定义物品列表",
+        "desc": {
+          "src": "Comma separated list of items that should be treated as misc items\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "逗号分隔的列表，其中的物品会被当作杂物物品。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]"
+        },
+        "value": {
+          "src": "AncientSeed,WitheredBone,BellFragment,DvergrKeyFragment",
+          "zh": ""
+        }
+      },
+      "Panels - Misc slots::Custom item black list": {
+        "name": "自定义物品黑名单",
+        "desc": {
+          "src": "Comma separated list of items that should NOT be treated as misc items\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "逗号分隔的列表，其中的物品不会被当作杂物物品。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Panels - Quick slots::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable hotbar with quick slots [Synced with Server]",
+          "zh": "启用含快捷槽的快捷栏。[与服务器同步]"
+        }
+      },
+      "Panels - Quick slots::Hide hotbar": {
+        "name": "隐藏快捷栏",
+        "desc": {
+          "src": "Hide the quick slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.",
+          "zh": "隐藏快捷栏位快捷栏但不禁用其热键。保持“启用”开启以使用热键。物品栏位仍可见；隐藏的快捷栏不会计入手柄快捷栏导航。"
+        }
+      },
+      "Panels - Quick slots::Offset": {
+        "name": "偏差",
+        "desc": {
+          "src": "On screen position of quick slots hotbar panel",
+          "zh": "快捷槽快捷栏面板在屏幕上的位置。"
+        }
+      },
+      "Panels - Quick slots::Offset Anchor": {
+        "name": "偏差锚点",
+        "desc": {
+          "src": "Anchor point for quick slots hotbar panel",
+          "zh": "快捷槽快捷栏面板的锚点。"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Panels - Quick slots::Scale": {
+        "name": "大小",
+        "desc": {
+          "src": "Relative size",
+          "zh": "相对大小。"
+        }
+      },
+      "Panels - Quick slots::Always show empty slots": {
+        "name": "始终显示空槽",
+        "desc": {
+          "src": "Keep all currently available quick hotbar slots visible even when they are empty",
+          "zh": "即使为空，也始终显示当前可用的所有快捷栏槽位。"
+        }
+      },
+      "Panels - Quick slots::Show label": {
+        "name": "显示标签",
+        "desc": {
+          "src": "Show slot label",
+          "zh": "显示槽位标签。"
+        }
+      },
+      "Panels - Quick slots::Show hint image": {
+        "name": "显示提示图像",
+        "desc": {
+          "src": "Show slot background hint image",
+          "zh": "显示槽位背景提示图像。"
+        }
+      },
+      "Panels - Quick slots::Show help tooltip": {
+        "name": "显示帮助提示框",
+        "desc": {
+          "src": "Show tooltip with slot info",
+          "zh": "显示含槽位信息的提示框。"
+        }
+      },
+      "Panels - Quick slots::Hide stack size in hotbar": {
+        "name": "隐藏快捷栏中的堆叠数量",
+        "desc": {
+          "src": "Hide stack size and left only current amount for consumable and equipable items in hotbar",
+          "zh": "隐藏堆叠数量，仅保留快捷栏中消耗品与可装备物品的当前数量。"
+        }
+      },
+      "Panels - Quick slots::Hotbar width in elements": {
+        "name": "快捷栏宽度（元素数）",
+        "desc": {
+          "src": "How much quick slots should be displayed in one line",
+          "zh": "一行应显示的快捷槽数量。"
+        }
+      },
+      "Panels - Quick slots::Hotbar fill direction is up": {
+        "name": "快捷栏填充方向向上",
+        "desc": {
+          "src": "Quickslots hotbar will fill from bottom to top",
+          "zh": "快捷槽快捷栏将从下往上填充。"
+        }
+      },
+      "Panels - Quick slots::Hotbar element space": {
+        "name": "快捷栏元素间距",
+        "desc": {
+          "src": "Quickslots hotbar element size. Defines space between elements as well.",
+          "zh": "快捷槽快捷栏元素大小。同时定义元素之间的间距。"
+        }
+      },
+      "Panels - Quick slots::Tooltip name format": {
+        "name": "提示框名称格式",
+        "desc": {
+          "src": "Where {0} is slot name and {1} is slot shortcut.",
+          "zh": "其中 {0} 为槽位名称，{1} 为槽位快捷键。"
+        }
+      },
+      "Panels - Quick slots::Stack size color": {
+        "name": "堆叠数量颜色",
+        "desc": {
+          "src": "Color of stack size label.",
+          "zh": "堆叠数量标签的颜色。"
+        }
+      },
+      "Panels - Quick slots::Prevent Stack All": {
+        "name": "禁止全部堆叠",
+        "desc": {
+          "src": "Prevent items from quick slots to be placed into container when Stack All feature is used.",
+          "zh": "使用“全部堆叠”功能时，禁止将快捷槽中的物品放入容器。"
+        }
+      },
+      "Panels - Ammo slots::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable hotbar with Ammo slots [Synced with Server]",
+          "zh": "启用含弹药槽的快捷栏。[与服务器同步]"
+        }
+      },
+      "Panels - Ammo slots::Hide hotbar": {
+        "name": "隐藏快捷栏",
+        "desc": {
+          "src": "Hide the ammo slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.",
+          "zh": "隐藏弹药栏位快捷栏但不禁用其热键。保持“启用”开启以使用热键。物品栏位仍可见；隐藏的快捷栏不会计入手柄快捷栏导航。"
+        }
+      },
+      "Panels - Ammo slots::Offset": {
+        "name": "偏差",
+        "desc": {
+          "src": "On screen position of ammo slots hotbar panel",
+          "zh": "弹药槽快捷栏面板在屏幕上的位置。"
+        }
+      },
+      "Panels - Ammo slots::Offset Anchor": {
+        "name": "偏差锚点",
+        "desc": {
+          "src": "Anchor point for ammo slots hotbar panel",
+          "zh": "弹药槽快捷栏面板的锚点。"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Panels - Ammo slots::Scale": {
+        "name": "大小",
+        "desc": {
+          "src": "Relative size",
+          "zh": "相对大小。"
+        }
+      },
+      "Panels - Ammo slots::Always show empty slots": {
+        "name": "始终显示空槽",
+        "desc": {
+          "src": "Keep all currently available ammo hotbar slots visible even when they are empty",
+          "zh": "即使为空，也始终显示当前可用的所有弹药快捷栏槽位。"
+        }
+      },
+      "Panels - Ammo slots::Show label": {
+        "name": "显示标签",
+        "desc": {
+          "src": "Show slot label",
+          "zh": "显示槽位标签。"
+        }
+      },
+      "Panels - Ammo slots::Show hint image": {
+        "name": "显示提示图像",
+        "desc": {
+          "src": "Show slot background hint image",
+          "zh": "显示槽位背景提示图像。"
+        }
+      },
+      "Panels - Ammo slots::Show help tooltip": {
+        "name": "显示帮助提示框",
+        "desc": {
+          "src": "Show tooltip with slot info",
+          "zh": "显示含槽位信息的提示框。"
+        }
+      },
+      "Panels - Ammo slots::Hide stack size in hotbar": {
+        "name": "隐藏快捷栏中的堆叠数量",
+        "desc": {
+          "src": "Hide stack size and left only current amount for consumable and equipable items in hotbar",
+          "zh": "隐藏堆叠数量，仅保留快捷栏中消耗品与可装备物品的当前数量。"
+        }
+      },
+      "Panels - Ammo slots::Hotbar width in elements": {
+        "name": "快捷栏宽度（元素数）",
+        "desc": {
+          "src": "How much ammo slots should be displayed in one line",
+          "zh": "一行应显示的弹药槽数量。"
+        }
+      },
+      "Panels - Ammo slots::Hotbar fill direction is up": {
+        "name": "快捷栏填充方向向上",
+        "desc": {
+          "src": "Ammo slots hotbar will fill from bottom to top",
+          "zh": "弹药槽快捷栏将从下往上填充。"
+        }
+      },
+      "Panels - Ammo slots::Hotbar element space": {
+        "name": "快捷栏元素间距",
+        "desc": {
+          "src": "Ammo slots hotbar element size. Defines space between elements as well.",
+          "zh": "弹药槽快捷栏元素大小。同时定义元素之间的间距。"
+        }
+      },
+      "Panels - Ammo slots::Tooltip name format": {
+        "name": "提示框名称格式",
+        "desc": {
+          "src": "Where {0} is slot name and {1} is slot shortcut.",
+          "zh": "其中 {0} 为槽位名称，{1} 为槽位快捷键。"
+        }
+      },
+      "Panels - Ammo slots::Stack size color": {
+        "name": "堆叠数量颜色",
+        "desc": {
+          "src": "Color of stack size label.",
+          "zh": "堆叠数量标签的颜色。"
+        }
+      },
+      "Panels - Ammo slots::Prevent Stack All": {
+        "name": "禁止全部堆叠",
+        "desc": {
+          "src": "Prevent items from ammo slots to be placed into container when Stack All feature is used.",
+          "zh": "使用“全部堆叠”功能时，禁止将弹药槽中的物品放入容器。"
+        }
+      },
+      "Panels - Ammo slots::Allow throwables": {
+        "name": "允许投掷物",
+        "desc": {
+          "src": "Should bombs and other throwables be allowed to be placed into ammo slots",
+          "zh": "是否允许将炸弹与其他投掷物放入弹药槽。"
+        }
+      },
+      "Panels - Ammo slots::Custom item list": {
+        "name": "自定义物品列表",
+        "desc": {
+          "src": "Comma separated list of items that should be treated as ammo items to fit in ammo slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "逗号分隔的列表，其中的物品会被当作弹药物品，以便放进弹药槽。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Panels - Ammo slots::Custom item black list": {
+        "name": "自定义物品黑名单",
+        "desc": {
+          "src": "Comma separated list of items that should NOT be treated as ammo items to fit in ammo slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+          "zh": "逗号分隔的列表，其中的物品不会被当作弹药物品，不会放进弹药槽。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]"
+        }
+      },
+      "Panels - Food slots::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable hotbar with Food slots [Synced with Server]",
+          "zh": "启用含食物槽的快捷栏。[与服务器同步]"
+        }
+      },
+      "Panels - Food slots::Hide hotbar": {
+        "name": "隐藏快捷栏",
+        "desc": {
+          "src": "Hide the food slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.",
+          "zh": "隐藏食物栏位快捷栏但不禁用其热键。保持“启用”开启以使用热键。物品栏位仍可见；隐藏的快捷栏不会计入手柄快捷栏导航。"
+        }
+      },
+      "Panels - Food slots::Offset": {
+        "name": "偏差",
+        "desc": {
+          "src": "On screen position of Food slots hotbar panel",
+          "zh": "食物槽快捷栏面板在屏幕上的位置。"
+        }
+      },
+      "Panels - Food slots::Offset Anchor": {
+        "name": "偏差锚点",
+        "desc": {
+          "src": "Anchor point for Food slots hotbar panel",
+          "zh": "食物槽快捷栏面板的锚点。"
+        },
+        "value:TopLeft": "左上",
+        "value:Top": "顶部",
+        "value:TopRight": "右上",
+        "value:Right": "右",
+        "value:BottomRight": "右下",
+        "value:Bottom": "底部",
+        "value:BottomLeft": "左下",
+        "value:Left": "左",
+        "value:Middle": "中间"
+      },
+      "Panels - Food slots::Scale": {
+        "name": "大小",
+        "desc": {
+          "src": "Relative size",
+          "zh": "相对大小。"
+        }
+      },
+      "Panels - Food slots::Always show empty slots": {
+        "name": "始终显示空槽",
+        "desc": {
+          "src": "Keep all currently available food hotbar slots visible even when they are empty",
+          "zh": "即使为空，也始终显示当前可用的所有食物快捷栏槽位。"
+        }
+      },
+      "Panels - Food slots::Show label": {
+        "name": "显示标签",
+        "desc": {
+          "src": "Show slot label",
+          "zh": "显示槽位标签。"
+        }
+      },
+      "Panels - Food slots::Show hint image": {
+        "name": "显示提示图像",
+        "desc": {
+          "src": "Show slot background hint image",
+          "zh": "显示槽位背景提示图像。"
+        }
+      },
+      "Panels - Food slots::Show help tooltip": {
+        "name": "显示帮助提示框",
+        "desc": {
+          "src": "Show tooltip with slot info",
+          "zh": "显示含槽位信息的提示框。"
+        }
+      },
+      "Panels - Food slots::Hide stack size in hotbar": {
+        "name": "隐藏快捷栏中的堆叠数量",
+        "desc": {
+          "src": "Hide stack size and left only current amount for consumable and equipable items in hotbar",
+          "zh": "隐藏堆叠数量，仅保留快捷栏中消耗品与可装备物品的当前数量。"
+        }
+      },
+      "Panels - Food slots::Hotbar width in elements": {
+        "name": "快捷栏宽度（元素数）",
+        "desc": {
+          "src": "How much Food slots should be displayed in one line",
+          "zh": "一行应显示的食物槽数量。"
+        }
+      },
+      "Panels - Food slots::Hotbar fill direction is up": {
+        "name": "快捷栏填充方向向上",
+        "desc": {
+          "src": "Food slots hotbar will fill from bottom to top",
+          "zh": "食物槽快捷栏将从下往上填充。"
+        }
+      },
+      "Panels - Food slots::Hotbar element space": {
+        "name": "快捷栏元素间距",
+        "desc": {
+          "src": "Food slots hotbar element size. Defines space between elements as well.",
+          "zh": "食物槽快捷栏元素大小。同时定义元素之间的间距。"
+        }
+      },
+      "Panels - Food slots::Tooltip name format": {
+        "name": "提示框名称格式",
+        "desc": {
+          "src": "Where {0} is slot name and {1} is slot shortcut.",
+          "zh": "其中 {0} 为槽位名称，{1} 为槽位快捷键。"
+        }
+      },
+      "Panels - Food slots::Stack size color": {
+        "name": "堆叠数量颜色",
+        "desc": {
+          "src": "Color of stack size label.",
+          "zh": "堆叠数量标签的颜色。"
+        }
+      },
+      "Panels - Food slots::Prevent Stack All": {
+        "name": "禁止全部堆叠",
+        "desc": {
+          "src": "Prevent items from food slots to be placed into container when Stack All feature is used.",
+          "zh": "使用“全部堆叠”功能时，禁止将食物槽中的物品放入容器。"
+        }
+      },
+      "Panels - Food slots::Custom item list": {
+        "name": "自定义物品列表",
+        "desc": {
+          "src": "Comma separated list of items that should be treated as food items to fit in food slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).",
+          "zh": "以逗号分隔的、视为食物以放入食物栏位的物品列表\n支持预制件名（如 BeltStrength）和物品名（如 $item_beltstrength）。"
+        }
+      },
+      "Panels - Food slots::Custom item black list": {
+        "name": "自定义物品黑名单",
+        "desc": {
+          "src": "Comma separated list of items that should NOT be treated as food items to fit in food slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).",
+          "zh": "以逗号分隔的、不应视为食物以放入食物栏位的物品列表\n支持预制件名（如 BeltStrength）和物品名（如 $item_beltstrength）。"
+        }
+      },
+      "Panels - Equipment slots - Label style::Horizontal alignment": {
+        "name": "水平对齐",
+        "desc": {
+          "src": "Horizontal alignment of text component in equipment slot label",
+          "zh": "装备槽标签中文本组件的水平对齐。"
+        },
+        "value:Left": "左",
+        "value:Center": "中心",
+        "value:Right": "右",
+        "value:Justified": "两端对齐",
+        "value:Flush": "贴边",
+        "value:Geometry": "几何"
+      },
+      "Panels - Equipment slots - Label style::Text wrapping mode": {
+        "name": "文本换行模式",
+        "desc": {
+          "src": "Size of text component in slot label",
+          "zh": "槽位标签中文本组件的大小。"
+        },
+        "value:NoWrap": "不换行",
+        "value:Normal": "普通",
+        "value:PreserveWhitespace": "保留空白",
+        "value:PreserveWhitespaceNoWrap": "保留空白不换行"
+      },
+      "Panels - Equipment slots - Label style::Margin": {
+        "name": "边距",
+        "desc": {
+          "src": "Margin: left top right bottom",
+          "zh": "边距：左 上 右 下。"
+        }
+      },
+      "Panels - Equipment slots - Label style::Font size": {
+        "name": "字体大小",
+        "desc": {
+          "src": "Min and Max text size in slot label",
+          "zh": "槽位标签中文本的最小与最大大小。"
+        }
+      },
+      "Panels - Equipment slots - Label style::Font color": {
+        "name": "字体颜色",
+        "desc": {
+          "src": "Text color in slot label",
+          "zh": "槽位标签中的文本颜色。"
+        }
+      },
+      "Panels - Quick slots - Label style::Horizontal alignment": {
+        "name": "水平对齐",
+        "desc": {
+          "src": "Horizontal alignment of text component in slot label",
+          "zh": "槽位标签中文本组件的水平对齐。"
+        },
+        "value:Left": "左",
+        "value:Center": "中心",
+        "value:Right": "右",
+        "value:Justified": "两端对齐",
+        "value:Flush": "贴边",
+        "value:Geometry": "几何"
+      },
+      "Panels - Quick slots - Label style::Text wrapping mode": {
+        "name": "文本换行模式",
+        "desc": {
+          "src": "Size of text component in slot label",
+          "zh": "槽位标签中文本组件的大小。"
+        },
+        "value:NoWrap": "不换行",
+        "value:Normal": "普通",
+        "value:PreserveWhitespace": "保留空白",
+        "value:PreserveWhitespaceNoWrap": "保留空白不换行"
+      },
+      "Panels - Quick slots - Label style::Margin": {
+        "name": "边距",
+        "desc": {
+          "src": "Margin: left top right bottom",
+          "zh": "边距：左 上 右 下。"
+        }
+      },
+      "Panels - Quick slots - Label style::Font size": {
+        "name": "字体大小",
+        "desc": {
+          "src": "Min and Max text size in slot label",
+          "zh": "槽位标签中文本的最小与最大大小。"
+        }
+      },
+      "Panels - Quick slots - Label style::Font color": {
+        "name": "字体颜色",
+        "desc": {
+          "src": "Text color in slot label",
+          "zh": "槽位标签中的文本颜色。"
+        }
+      },
+      "Panels - Ammo slots - Label style::Horizontal alignment": {
+        "name": "水平对齐",
+        "desc": {
+          "src": "Horizontal alignment of text component in slot label",
+          "zh": "槽位标签中文本组件的水平对齐。"
+        },
+        "value:Left": "左",
+        "value:Center": "中心",
+        "value:Right": "右",
+        "value:Justified": "两端对齐",
+        "value:Flush": "贴边",
+        "value:Geometry": "几何"
+      },
+      "Panels - Ammo slots - Label style::Text wrapping mode": {
+        "name": "文本换行模式",
+        "desc": {
+          "src": "Size of text component in slot label",
+          "zh": "槽位标签中文本组件的大小。"
+        },
+        "value:NoWrap": "不换行",
+        "value:Normal": "普通",
+        "value:PreserveWhitespace": "保留空白",
+        "value:PreserveWhitespaceNoWrap": "保留空白不换行"
+      },
+      "Panels - Ammo slots - Label style::Margin": {
+        "name": "边距",
+        "desc": {
+          "src": "Margin: left top right bottom",
+          "zh": "边距：左 上 右 下。"
+        }
+      },
+      "Panels - Ammo slots - Label style::Font size": {
+        "name": "字体大小",
+        "desc": {
+          "src": "Min and Max text size in slot label",
+          "zh": "槽位标签中文本的最小与最大大小。"
+        }
+      },
+      "Panels - Ammo slots - Label style::Font color": {
+        "name": "字体颜色",
+        "desc": {
+          "src": "Text color in slot label",
+          "zh": "槽位标签中的文本颜色。"
+        }
+      },
+      "Progression - Global keys::Quickslot 1": {
+        "name": "快捷槽 1",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Quickslot 2": {
+        "name": "快捷槽 2",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Quickslot 3": {
+        "name": "快捷槽 3",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Quickslot 4": {
+        "name": "快捷槽 4",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Quickslot 5": {
+        "name": "快捷槽 5",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Quickslot 6": {
+        "name": "快捷槽 6",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Ammo slots": {
+        "name": "弹药槽",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slots will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Food slots": {
+        "name": "食物槽",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slots will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Misc slots": {
+        "name": "杂项槽",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slots will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Extra utility slot 1": {
+        "name": "额外实用槽 1",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Extra utility slot 2": {
+        "name": "额外实用槽 2",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Extra utility slot 3": {
+        "name": "额外实用槽 3",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Global keys::Extra utility slot 4": {
+        "name": "额外实用槽 4",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Discovery::Ammo slots": {
+        "name": "弹药槽",
+        "desc": {
+          "src": "Ammo slots will be active after acquiring first ammo item [Synced with Server]",
+          "zh": "获得首个弹药物品后弹药槽将激活。[与服务器同步]"
+        }
+      },
+      "Progression - Discovery::Utility slots": {
+        "name": "实用槽",
+        "desc": {
+          "src": "Utility slots will be active after acquiring first utility item [Synced with Server]",
+          "zh": "获得首个实用物品后实用槽将激活。[与服务器同步]"
+        }
+      },
+      "Progression - Discovery::Food slots": {
+        "name": "食物槽",
+        "desc": {
+          "src": "Food slots will be active after acquiring first food item [Synced with Server]",
+          "zh": "获得首个食物物品后食物槽将激活。[与服务器同步]"
+        }
+      },
+      "Progression - Discovery::Equipment slots": {
+        "name": "装备槽",
+        "desc": {
+          "src": "Corresponding equipment slot will be active after acquiring first item [Synced with Server]",
+          "zh": "获得首个物品后对应的装备槽将激活。[与服务器同步]"
+        }
+      },
+      "Progression - Items::Extra utility slot 1": {
+        "name": "额外实用槽 1",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "Wishbone",
+          "zh": ""
+        }
+      },
+      "Progression - Items::Extra utility slot 2": {
+        "name": "额外实用槽 2",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "Demister,GoldRubyRing,SilverRing",
+          "zh": ""
+        }
+      },
+      "Progression - Items::Extra utility slot 3": {
+        "name": "额外实用槽 3",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Items::Extra utility slot 4": {
+        "name": "额外实用槽 4",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Items::Quickslot 1": {
+        "name": "快捷槽 1",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "CryptKey",
+          "zh": ""
+        }
+      },
+      "Progression - Items::Quickslot 2": {
+        "name": "快捷槽 2",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "CryptKey",
+          "zh": ""
+        }
+      },
+      "Progression - Items::Quickslot 3": {
+        "name": "快捷槽 3",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "Wishbone",
+          "zh": ""
+        }
+      },
+      "Progression - Items::Quickslot 4": {
+        "name": "快捷槽 4",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Items::Quickslot 5": {
+        "name": "快捷槽 5",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Items::Quickslot 6": {
+        "name": "快捷槽 6",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Inventory - Player keys::Extra row 1": {
+        "name": "额外行 1",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "GP_Bonemass",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Player keys::Extra row 2": {
+        "name": "额外行 2",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "GP_Moder",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Player keys::Extra row 3": {
+        "name": "额外行 3",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "GP_Yagluth",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Player keys::Extra row 4": {
+        "name": "额外行 4",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "GP_Queen",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Player keys::Extra row 5": {
+        "name": "额外行 5",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "GP_Fader",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Player keys::Regular row 2": {
+        "name": "常规行 2",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Inventory - Player keys::Regular row 3": {
+        "name": "常规行 3",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "GP_Eikthyr",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Player keys::Regular row 4": {
+        "name": "常规行 4",
+        "desc": {
+          "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "GP_TheElder",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Items::Extra row 1": {
+        "name": "额外行 1",
+        "desc": {
+          "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "Wishbone",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Items::Extra row 2": {
+        "name": "额外行 2",
+        "desc": {
+          "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "DragonTear",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Items::Extra row 3": {
+        "name": "额外行 3",
+        "desc": {
+          "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "YagluthDrop",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Items::Extra row 4": {
+        "name": "额外行 4",
+        "desc": {
+          "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "QueenDrop",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Items::Extra row 5": {
+        "name": "额外行 5",
+        "desc": {
+          "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "FaderDrop",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Items::Regular row 2": {
+        "name": "常规行 2",
+        "desc": {
+          "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]"
+        }
+      },
+      "Progression - Inventory - Items::Regular row 3": {
+        "name": "常规行 3",
+        "desc": {
+          "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "HardAntler",
+          "zh": ""
+        }
+      },
+      "Progression - Inventory - Items::Regular row 4": {
+        "name": "常规行 4",
+        "desc": {
+          "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]"
+        },
+        "value": {
+          "src": "CryptKey",
+          "zh": ""
+        }
+      },
+      "Mods compatibility::EpicLoot unequipped item alpha": {
+        "name": "EpicLoot 未装备物品透明度",
+        "desc": {
+          "src": "Make unequipped enchanted item more visible in equipment panel by making its background image more transparent.",
+          "zh": "通过使未装备的附魔物品背景更透明，让其在装备面板中更显眼。"
+        }
+      },
+      "Mods compatibility::EpicLoot exclude misc items from sacrifice": {
+        "name": "EpicLoot 献祭时排除杂项物品",
+        "desc": {
+          "src": "When Epic Loot hides equipped and hotbar items from sacrifice, also exclude items in misc slots.",
+          "zh": "当 Epic Loot 在献祭时隐藏已装备与快捷栏物品时，同时排除杂项槽中的物品。"
+        }
+      },
+      "Mods compatibility::Fix best fit arrows finding when using BowsBeforeHoes Quiver": {
+        "name": "使用 BowsBeforeHoes 箭袋时修正最佳适配箭矢查找",
+        "desc": {
+          "src": "Make BBH quiver respect item type and ammo type when game tries to find ammo and count it. Game restart is required after change.",
+          "zh": "让 BBH 箭袋在游戏查找并统计弹药时遵循物品类型与弹药类型。更改后需重启游戏。"
+        }
+      },
+      "Mods compatibility::Prevent Recycle_N_Reclaim from recycling items in extra slots": {
+        "name": "禁止 Recycle_N_Reclaim 回收额外槽中的物品",
+        "desc": {
+          "src": "Recycle_N_Reclaim ignores items in hotbar only. Make it ignore items in extra slots",
+          "zh": "Recycle_N_Reclaim 仅忽略快捷栏物品。使其同时忽略额外槽中的物品。"
+        }
+      },
+      "Mods compatibility::Rebind Connect Panel": {
+        "name": "重新绑定连接面板",
+        "desc": {
+          "src": "Change the key which used to open Connect Panel with current data",
+          "zh": "更改用于以当前数据打开连接面板的按键。"
+        }
+      },
+      "Mods compatibility - Reduced inventory size::Side panels group 1": {
+        "name": "侧边面板组 1",
+        "desc": {
+          "src": "Names of transforms, comma-separated, which should be positioned in top group ",
+          "zh": "以逗号分隔的 transform 名称，应置于顶部组。"
+        },
+        "value": {
+          "src": "Armor",
+          "zh": ""
+        }
+      },
+      "Mods compatibility - Reduced inventory size::Side panels group 2": {
+        "name": "侧边面板组 2",
+        "desc": {
+          "src": "Names of transforms, comma-separated, which should be positioned in middle group",
+          "zh": "以逗号分隔的 transform 名称，应置于中间组。"
+        },
+        "value": {
+          "src": "Jewelcrafting Synergy,Trash",
+          "zh": ""
+        }
+      },
+      "Mods compatibility - Reduced inventory size::Side panels group 3": {
+        "name": "侧边面板组 3",
+        "desc": {
+          "src": "Names of transforms, comma-separated, which should be positioned in bottom group",
+          "zh": "以逗号分隔的 transform 名称，应置于底部组。"
+        },
+        "value": {
+          "src": "Weight",
+          "zh": ""
+        }
+      },
+      "Mods compatibility - Reduced inventory size::Panels to show with 1 row": {
+        "name": "1 行时显示的面板",
+        "desc": {
+          "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
+          "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。"
+        },
+        "value": {
+          "src": "Weight",
+          "zh": ""
+        }
+      },
+      "Mods compatibility - Reduced inventory size::Panels to show with 2 rows": {
+        "name": "2 行时显示的面板",
+        "desc": {
+          "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
+          "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。"
+        },
+        "value": {
+          "src": "Armor,Weight",
+          "zh": ""
+        }
+      },
+      "Mods compatibility - Reduced inventory size::Panels to show with 3 rows": {
+        "name": "3 行时显示的面板",
+        "desc": {
+          "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
+          "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。"
+        },
+        "value": {
+          "src": "Armor,Weight,Jewelcrafting Synergy,Trash",
+          "zh": ""
+        }
+      },
+      "Mods compatibility::Inventory Changed batching": {
+        "name": "库存变更批处理",
+        "desc": {
+          "src": "Aggregate ordinary player Inventory.Changed() calls into one final notification during ExtraSlots inventory mutations. Disable this as a compatibility diagnostic if another mod depends on intermediate Inventory.Changed callbacks. Explicit ExtraSlots topology transactions remain atomic.",
+          "zh": "在 ExtraSlots 背包变动期间，将普通的玩家 Inventory.Changed() 调用聚合为单次最终通知。若其他模组依赖中间的 Inventory.Changed 回调，可禁用此项作为兼容性诊断。ExtraSlots 明确的拓扑事务仍保持原子性。"
+        }
+      },
+      "Extra slots::Enable regular equipment slots": {
+        "name": "启用常规装备槽",
+        "desc": {
+          "src": "Enable the six regular armor, utility and trinket equipment slots. When disabled, items in these slots move to regular inventory if space is available. Custom equipment slots are unaffected.",
+          "zh": "启用防具、辅助装备和饰品共六个常规装备槽。关闭后，这些槽内的物品会在空间足够时移入普通物品栏。自定义装备槽不受影响。"
+        }
+      },
+      "Panels - Vanilla hotbar::Switch inventory rows": {
+        "name": "切换物品栏行",
+        "desc": {
+          "src": "Enable keyboard and mouse switching between regular inventory rows. This is a client-side setting.",
+          "zh": "允许用键盘和鼠标在普通物品栏的各行之间切换。此设置只在本地客户端生效。"
+        }
+      },
+      "Panels - Vanilla hotbar::Switch inventory rows with gamepad": {
+        "name": "用手柄切换物品栏行",
+        "desc": {
+          "src": "Hold the controller's alternate-action button and press D-pad Left/Right to cycle regular inventory rows. The selected row remains active after release. This works independently of keyboard switching and replaces the same shortcut used to zoom the minimap.",
+          "zh": "按住手柄的辅助动作键，再按方向键左或右，即可循环切换普通物品栏的各行。松开后保留所选行。此功能独立于键鼠切换，并占用原本用于缩放小地图的快捷键。"
+        }
+      },
+      "Panels - Vanilla hotbar::Switch mode": {
+        "name": "切换模式",
+        "desc": {
+          "src": "Keyboard and mouse mode. Hold: show another row only while the modifier is held. Persistent: use the row selected by shortcuts or modifier + mouse wheel.",
+          "zh": "键鼠切换模式。按住：仅在按住修饰键时显示另一行。保持：显示快捷键或修饰键加鼠标滚轮选中的那一行。"
+        },
+        "value:Hold": "按住",
+        "value:Persistent": "保持"
+      },
+      "Panels - Vanilla hotbar::Modifier shortcut": {
+        "name": "切换修饰键",
+        "desc": {
+          "src": "Hold to show the alternate row in Hold mode, or hold while scrolling in Persistent mode.",
+          "zh": "在按住模式下，按住此键可显示备用行。在保持模式下，按住此键并滚动鼠标滚轮可选行。"
+        }
+      },
+      "Panels - Vanilla hotbar::Hold mode row": {
+        "name": "按住模式显示行",
+        "desc": {
+          "src": "Row shown while the modifier is held. 1 = first row, 2 = second row, -1 = last regular row, -2 = second from last. 0 uses the first row. Values are limited to regular inventory rows.",
+          "zh": "按住修饰键时显示的行。1 为第一行，2 为第二行，-1 为最后一行普通物品栏，-2 为倒数第二行，0 也使用第一行。只可选择普通物品栏的行。"
+        }
+      },
+      "Panels - Vanilla hotbar::Switch rows with mouse wheel": {
+        "name": "用鼠标滚轮切换行",
+        "desc": {
+          "src": "Persistent mode only. Hold the modifier and scroll to select a row. The mouse wheel does not zoom the camera during selection.",
+          "zh": "仅在保持模式下生效。按住修饰键并滚动鼠标滚轮即可选行，选行期间滚轮不会缩放镜头。"
+        }
+      },
+      "Panels - Vanilla hotbar::Previous row shortcut": {
+        "name": "上一行快捷键",
+        "desc": {
+          "src": "Persistent mode only. Show the previous regular inventory row; wraps from the first to the last.",
+          "zh": "仅在保持模式下生效。显示普通物品栏的上一行，从第一行继续切换会回到最后一行。"
+        }
+      },
+      "Panels - Vanilla hotbar::Next row shortcut": {
+        "name": "下一行快捷键",
+        "desc": {
+          "src": "Persistent mode only. Show the next regular inventory row; wraps from the last to the first.",
+          "zh": "仅在保持模式下生效。显示普通物品栏的下一行，从最后一行继续切换会回到第一行。"
+        }
+      },
+      "Mods compatibility::Path of Valheiman - Show Skills button": {
+        "name": "Path of Valheiman - 显示技能按钮",
+        "desc": {
+          "src": "Show the Skills button below the equipment panel when Path of Valheiman is installed.",
+          "zh": "安装 Path of Valheiman 后，在装备面板下方显示技能按钮。"
+        }
+      },
+      "Mods compatibility::Path of Valheiman - Skills button offset": {
+        "name": "Path of Valheiman - 技能按钮偏移",
+        "desc": {
+          "src": "Offset from the default Skills button position. Positive X moves the button right. Positive Y moves it down.",
+          "zh": "相对技能按钮默认位置的偏移。X 为正时向右移动，Y 为正时向下移动。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Wishbone": {
+      "src": "Wishbone",
+      "zh": "愿望骨",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "native"
+    },
+    "Afterdeath Ghost": {
+      "src": "Afterdeath Ghost",
+      "zh": "死后幽灵",
+      "homes": [
+        "method:ExtraSlots.TombStoneInteraction..cctor"
+      ],
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Progression - Item": {
+      "src": "Progression - Item",
+      "zh": "进程 - 物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Prevent Stack All": {
+      "src": "Prevent Stack All",
+      "zh": "禁止全部堆叠",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Progression - Discovery": {
+      "src": "Progression - Discovery",
+      "zh": "进程 - 探索",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Progression - Items": {
+      "src": "Progression - Items",
+      "zh": "进程 - 物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "Progression - Inventory - Items": {
+      "src": "Progression - Inventory - Items",
+      "zh": "进程 - 背包 - 物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "names"
+    },
+    "{0:P0}": {
+      "src": "{0:P0}",
+      "zh": "{0:P0}",
+      "homes": [
+        "method:EquipmentPanel.SetInventorySlotBackgroundImage",
+        "method:EquipmentPanel.GetCombinedTooltip"
+      ],
+      "seg": "dialogs"
+    },
+    "selected (ExtraSlots)": {
+      "src": "selected (ExtraSlots)",
+      "zh": "已选中（额外槽位）",
+      "homes": [
+        "method:EquipmentPanel.UpdateEquipmentBackground"
+      ],
+      "seg": "dialogs"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "homes": [
+        "method:EquipmentPanel.MoveSidePanels"
+      ],
+      "seg": "dialogs"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:EquipmentPanel.MoveSidePanels"
+      ],
+      "seg": "dialogs"
+    },
+    "Enable Inventory Row Feature": {
+      "src": "Enable Inventory Row Feature",
+      "zh": "启用背包行功能",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "exsl_slot_equipment_helmet_label": {
+      "src": "Head",
+      "zh": "头部",
+      "seg": "tips"
+    },
+    "exsl_slot_equipment_shoulders_label": {
+      "src": "Back",
+      "zh": "背部",
+      "seg": "tips"
+    },
+    "exsl_slot_equipment": {
+      "src": "Equipment slot",
+      "zh": "装备栏",
+      "seg": "tips"
+    },
+    "exsl_slot_equipment_desc": {
+      "src": "Equipable items",
+      "zh": "放置可穿戴的装备",
+      "seg": "tips"
+    },
+    "exsl_slot_ammo": {
+      "src": "Ammo slot",
+      "zh": "弹药栏",
+      "seg": "tips"
+    },
+    "exsl_slot_ammo_label": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "seg": "tips"
+    },
+    "exsl_slot_ammo_desc": {
+      "src": "Ammo, bombs and fishing baits",
+      "zh": "弹药、炸弹或鱼饵",
+      "seg": "tips"
+    },
+    "exsl_slot_quick": {
+      "src": "Quick slot",
+      "zh": "快捷栏",
+      "seg": "tips"
+    },
+    "exsl_slot_quick_desc": {
+      "src": "Any items",
+      "zh": "放置任何物品",
+      "seg": "tips"
+    },
+    "exsl_slot_misc": {
+      "src": "Misc slot",
+      "zh": "杂物栏",
+      "seg": "tips"
+    },
+    "exsl_slot_misc_label": {
+      "src": "Misc",
+      "zh": "杂物",
+      "seg": "tips"
+    },
+    "exsl_slot_misc_desc": {
+      "src": "Quest items, keys, coins, trophies and fish",
+      "zh": "放置任务物品、钥匙、金币、战利品或鱼",
+      "seg": "tips"
+    },
+    "exsl_slot_food": {
+      "src": "Food and mead slot",
+      "zh": "食物与蜂蜜酒栏",
+      "seg": "tips"
+    },
+    "exsl_slot_food_label": {
+      "src": "Food",
+      "zh": "食物",
+      "seg": "tips"
+    },
+    "exsl_slot_food_desc": {
+      "src": "Consumable food",
+      "zh": "放置可消耗的食物",
+      "seg": "tips"
+    },
+    "exsl_slot_lightened": {
+      "src": "Lightened slot",
+      "zh": "轻量槽",
+      "seg": "tips"
+    },
+    "exsl_slot_lightened_desc": {
+      "src": "Item weight reduced by $1",
+      "zh": "物品重量减少 $1",
+      "seg": "tips"
+    },
+    "exsl_radial_quick_bars": {
+      "src": "Quick bars",
+      "zh": "快捷栏",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:LocalizationManager.Localizer.ApplyReadyCurrentLocalization",
+        "method:LocalizationManager.Localizer.LoadLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:ExtraSlots.DeferredInventory.DeferExisting",
+        "method:ExtraSlots.DeferredInventory.EnqueueDetached"
+      ],
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ValheimPlusCompat.ApplyCompatibilityPatches",
+        "method:ExtraSlots.DeferredInventory/Player_Load_ReadDeferredInventory",
+        "method:ExtraSlots.HotBars.PreventSimilarHotkeys/ZInput_SimilarHotkeyOnBind/<TargetMethods>d__0.MoveNext",
+        "method:ExtraSlots.SlotsProgression/Player_ClearKnownItemTypes/<TargetMethods>d__0.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:ExtraSlots.DeferredInventory/Player_Save_FlushDeferredInventory"
+      ],
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "homes": [
+        "method:ExtraSlots.EquipmentPanel/InventoryGui_Show_UpdatePanel"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterProgressionCompat.CheckForCompatibility",
+        "method:ExtraSlots.Compatibility.PlantEasilyCompat.CheckForCompatibility",
+        "method:ExtraSlots.EquipmentPanel/InventoryGui_Update_UpdateEquipmentPanel"
+      ],
+      "seg": "tips"
+    },
+    "player inventory is unavailable": {
+      "src": "player inventory is unavailable",
+      "zh": "玩家背包不可用",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "item is not in player inventory": {
+      "src": "item is not in player inventory",
+      "zh": "物品不在玩家背包中",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "player inventory height does not match the current ExtraSlots topology": {
+      "src": "player inventory height does not match the current ExtraSlots topology",
+      "zh": "玩家背包高度与当前 ExtraSlots 拓扑不匹配",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "item has an invalid stack size": {
+      "src": "item has an invalid stack size",
+      "zh": "物品堆叠数量无效",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "the same item instance occurs more than once in player inventory": {
+      "src": "the same item instance occurs more than once in player inventory",
+      "zh": "同一物品实例在玩家背包中出现多次",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "item is outside the current inventory geometry": {
+      "src": "item is outside the current inventory geometry",
+      "zh": "物品位于当前背包几何范围之外",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "item overlaps another item": {
+      "src": "item overlaps another item",
+      "zh": "物品与另一物品重叠",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "item is in an orphaned or hidden slot cell": {
+      "src": "item is in an orphaned or hidden slot cell",
+      "zh": "物品位于孤立或被隐藏的槽格中",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "item is in an inactive slot": {
+      "src": "item is in an inactive slot",
+      "zh": "物品位于未激活的槽位中",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "item does not fit its current slot": {
+      "src": "item does not fit its current slot",
+      "zh": "物品不适配其当前槽位",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "placement is valid": {
+      "src": "placement is valid",
+      "zh": "放置有效",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.DescribePlacementIssue"
+      ],
+      "seg": "tips"
+    },
+    "no valid inventory position remained": {
+      "src": "no valid inventory position remained",
+      "zh": "已无有效背包位置剩余",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.RelocateToBestAvailable"
+      ],
+      "seg": "tips"
+    },
+    "Grave": {
+      "src": "Grave",
+      "zh": "坟墓",
+      "homes": [
+        "method:ExtraSlots.TombStoneInteraction/Container_Awake_TombstoneContainerHeightAdjustment.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Extra Slots": {
+      "src": "Extra Slots",
+      "zh": "额外槽位",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots",
+        "method:ExtraSlots.ExtraSlots..cctor"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Configuration is locked and can be changed by server admins only. [Synced with Server]": {
+      "src": "Configuration is locked and can be changed by server admins only. [Synced with Server]",
+      "zh": "配置已锁定，仅服务器管理员可更改。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Logging enabled": {
+      "src": "Logging enabled",
+      "zh": "日志记录已启用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable logging.": {
+      "src": "Enable logging.",
+      "zh": "启用日志记录。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Logging debug enabled": {
+      "src": "Logging debug enabled",
+      "zh": "调试日志已启用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable debug logging.": {
+      "src": "Enable debug logging.",
+      "zh": "启用调试日志记录。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Fix container position for extra rows": {
+      "src": "Fix container position for extra rows",
+      "zh": "修正额外行的容器位置",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Moves container lower if there are extra inventory rows.\nDisable this if you have other mods repositioning the container grid element": {
+      "src": "Moves container lower if there are extra inventory rows.\nDisable this if you have other mods repositioning the container grid element",
+      "zh": "若存在额外背包行，则下移容器。\n若有其他模组重新定位容器网格元素，请禁用此项。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent Stack All of hotbar items": {
+      "src": "Prevent Stack All of hotbar items",
+      "zh": "禁止对快捷栏物品执行全部堆叠",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent items from hotbar slots (1-8) to be placed into container when Stack All feature is used.": {
+      "src": "Prevent items from hotbar slots (1-8) to be placed into container when Stack All feature is used.",
+      "zh": "使用“全部堆叠”功能时，禁止将快捷栏槽位（1-8）中的物品放入容器。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent items auto pickup in extra slots": {
+      "src": "Prevent items auto pickup in extra slots",
+      "zh": "禁止物品在额外槽中自动拾取",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Should extra slots be used for items auto pickup. If enabled - item from ground will not be put into extra slots.\nIt will not prevent autostacking similar items.": {
+      "src": "Should extra slots be used for items auto pickup. If enabled - item from ground will not be put into extra slots.\nIt will not prevent autostacking similar items.",
+      "zh": "额外槽是否用于物品自动拾取。若启用——地面上的物品不会被放入额外槽。\n这不会阻止同类物品的自动堆叠。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra slots": {
+      "src": "Extra slots",
+      "zh": "额外槽位",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Amount of quick slots": {
+      "src": "Amount of quick slots",
+      "zh": "快捷槽数量",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Amount of extra utility slots": {
+      "src": "Amount of extra utility slots",
+      "zh": "额外实用槽数量",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Amount of extra inventory rows": {
+      "src": "Amount of extra inventory rows",
+      "zh": "额外背包行数",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable ammo slots": {
+      "src": "Enable ammo slots",
+      "zh": "启用弹药槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable 3 slots for ammo [Synced with Server]": {
+      "src": "Enable 3 slots for ammo [Synced with Server]",
+      "zh": "启用 3 个弹药槽。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable food slots": {
+      "src": "Enable food slots",
+      "zh": "启用食物槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable 3 slots for food [Synced with Server]": {
+      "src": "Enable 3 slots for food [Synced with Server]",
+      "zh": "启用 3 个食物槽。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable misc slots": {
+      "src": "Enable misc slots",
+      "zh": "启用杂项槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable up to 2 slots for trophies, coins, fish, miscellaneous, keys and quest items. [Synced with Server]\n1 slot comes with Food slots, 1 slot comes with Ammo slots.\nIf both Food and Ammo slots are disabled there will be no Misc slots.\nIf there are no Quick slots there will be no Misc slots.": {
+      "src": "Enable up to 2 slots for trophies, coins, fish, miscellaneous, keys and quest items. [Synced with Server]\n1 slot comes with Food slots, 1 slot comes with Ammo slots.\nIf both Food and Ammo slots are disabled there will be no Misc slots.\nIf there are no Quick slots there will be no Misc slots.",
+      "zh": "为战利品、钱币、鱼、杂物、钥匙与任务物品启用最多 2 个槽位。[与服务器同步]\n食物槽提供 1 个，弹药槽提供 1 个。\n食物槽与弹药槽都关闭时不会有杂物槽。\n没有快捷槽时也不会有杂物槽。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Slots backup enabled": {
+      "src": "Slots backup enabled",
+      "zh": "槽位备份已启用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Back up extra-slot items when the character is saved. [Synced with Server]\nOnly the latest snapshot is kept. Each new backup replaces the previous snapshot and any unresolved records.\nMissing extra-slot items can be restored from that snapshot when the character is loaded with ExtraSlots installed.": {
+      "src": "Back up extra-slot items when the character is saved. [Synced with Server]\nOnly the latest snapshot is kept. Each new backup replaces the previous snapshot and any unresolved records.\nMissing extra-slot items can be restored from that snapshot when the character is loaded with ExtraSlots installed.",
+      "zh": "角色存档时备份额外槽位里的物品。[与服务器同步]\n只保留最新的快照。每次新备份都会替换上一份快照和所有没处理完的记录。\n装了 ExtraSlots 再加载该角色时，可以从这份快照找回丢失的额外槽位物品。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Slots progression enabled": {
+      "src": "Slots progression enabled",
+      "zh": "槽位进程已启用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enabled slot obtaining progression. If disabled - all enabled slots will be available from the start. [Synced with Server]": {
+      "src": "Enabled slot obtaining progression. If disabled - all enabled slots will be available from the start. [Synced with Server]",
+      "zh": "启用槽位获取进程。若禁用，则所有已启用的槽位从一开始即可使用。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Inventory rows progression enabled": {
+      "src": "Inventory rows progression enabled",
+      "zh": "背包行数进程已启用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enabled inventory rows obtaining progression. [Synced with Server]": {
+      "src": "Enabled inventory rows obtaining progression. [Synced with Server]",
+      "zh": "启用背包行数获取进程。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Unique utility items": {
+      "src": "Unique utility items",
+      "zh": "独立实用物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of \":\" separated tuples of items that should not be equipped at the same time [Synced with Server]\nIf you just want one item to be unique-equipped just add its name without \":\"\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).": {
+      "src": "Comma-separated list of \":\" separated tuples of items that should not be equipped at the same time [Synced with Server]\nIf you just want one item to be unique-equipped just add its name without \":\"\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).",
+      "zh": "逗号分隔的列表，每项是用 \":\" 分隔的一组物品，组内物品不能同时装备。[与服务器同步]\n若只想让某一件物品独占装备，直接写它的名字、不加 \":\" 即可。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Use single hotbar item": {
+      "src": "Use single hotbar item",
+      "zh": "使用单一快捷栏物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enabled - only item from the first slot will be used with slots priority (Quick -> Ammo -> Food)\nDisabled - all items with similar hotkey will be used at once. [Synced with Server]": {
+      "src": "Enabled - only item from the first slot will be used with slots priority (Quick -> Ammo -> Food)\nDisabled - all items with similar hotkey will be used at once. [Synced with Server]",
+      "zh": "启用——只使用第一个槽位中的物品，按槽位优先级（快捷 → 弹药 → 食物）。\n禁用——所有同快捷键的物品会一起使用。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show extra utility items": {
+      "src": "Show extra utility items",
+      "zh": "显示额外实用物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show extra utility items on player model. [Synced with Server]": {
+      "src": "Show extra utility items on player model. [Synced with Server]",
+      "zh": "在玩家模型上显示额外实用物品。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Custom slot items can use regular equipment slots": {
+      "src": "Custom slot items can use regular equipment slots",
+      "zh": "自定义槽位物品可使用常规装备槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "If enabled, items matching custom slots will try custom slots first and then fall back to regular compatible equipment slots. [Synced with Server]\nIf disabled, such items will only be placed into custom slots, unless they have a valid saved previous slot.": {
+      "src": "If enabled, items matching custom slots will try custom slots first and then fall back to regular compatible equipment slots. [Synced with Server]\nIf disabled, such items will only be placed into custom slots, unless they have a valid saved previous slot.",
+      "zh": "启用时，匹配自定义槽的物品会先尝试自定义槽，再退回原版可用的装备槽。[与服务器同步]\n禁用时，这类物品只会放进自定义槽，除非它记录过有效的原槽位。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra slots - Auto equip on tombstone pickup": {
+      "src": "Extra slots - Auto equip on tombstone pickup",
+      "zh": "额外槽位 - 拾取墓碑时自动装备",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Equip all equipment slots": {
+      "src": "Equip all equipment slots",
+      "zh": "装备所有装备槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Auto equip items in equipment slots if tombstone was successfully taken as whole. [Synced with Server]": {
+      "src": "Auto equip items in equipment slots if tombstone was successfully taken as whole. [Synced with Server]",
+      "zh": "若墓碑被整体成功拾取，则自动装备装备槽中的物品。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Equip items increasing carry weight": {
+      "src": "Equip items increasing carry weight",
+      "zh": "装备可增加负重的物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Auto equip items in equipment slots that increase max carry weight (like Megingjord) if tombstone was successfully taken as whole. [Synced with Server]\nThese items are unaffected by black and white lists": {
+      "src": "Auto equip items in equipment slots that increase max carry weight (like Megingjord) if tombstone was successfully taken as whole. [Synced with Server]\nThese items are unaffected by black and white lists",
+      "zh": "完整取回墓碑后，自动装备装备槽中提升负重上限的物品（如梅金吉奧德腰带）。[与服务器同步]\n这些物品不受黑白名单影响。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Apply after manual Take All": {
+      "src": "Apply after manual Take All",
+      "zh": "手动全部拾取后应用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Apply tombstone auto-equip settings after using the Take All button on an opened tombstone. [Synced with Server]": {
+      "src": "Apply tombstone auto-equip settings after using the Take All button on an opened tombstone. [Synced with Server]",
+      "zh": "在已开启的墓碑上使用“全部拾取”按钮后，应用墓碑自动装备设置。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Equip previous weapon and shield": {
+      "src": "Equip previous weapon and shield",
+      "zh": "装备先前的武器与盾牌",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Auto equip weapon and shield that was equipped on death. [Synced with Server]\nThese items are unaffected by black and white lists": {
+      "src": "Auto equip weapon and shield that was equipped on death. [Synced with Server]\nThese items are unaffected by black and white lists",
+      "zh": "自动装备死亡时所装备的武器与盾牌。[与服务器同步]\n这些物品不受黑名单与白名单影响。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items white list": {
+      "src": "Items white list",
+      "zh": "物品白名单",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "If this list is filled - only these items will be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "If this list is filled - only these items will be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "若此列表已填写——仅这些物品会被自动装备。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items black list": {
+      "src": "Items black list",
+      "zh": "物品黑名单",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items from this list will not be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Items from this list will not be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "此列表中的物品不会被自动装备。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items list to always equip": {
+      "src": "Items list to always equip",
+      "zh": "始终装备的物品列表",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items from this list will always be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Items from this list will always be auto equipped. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "此列表中的物品始终会被自动装备。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra slots - Death tweaks": {
+      "src": "Extra slots - Death tweaks",
+      "zh": "额外槽位 - 死亡调整",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items at equipment slots": {
+      "src": "Keep items at equipment slots",
+      "zh": "在装备槽保留物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items in equipment slots after death. [Synced with Server]": {
+      "src": "Keep items in equipment slots after death. [Synced with Server]",
+      "zh": "死亡后在装备槽保留物品。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items at quick slots": {
+      "src": "Keep items at quick slots",
+      "zh": "在快捷槽保留物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items in quick slots after death. [Synced with Server]": {
+      "src": "Keep items in quick slots after death. [Synced with Server]",
+      "zh": "死亡后在快捷槽保留物品。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items at food slots": {
+      "src": "Keep items at food slots",
+      "zh": "在食物槽保留物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items in food slots after death. [Synced with Server]": {
+      "src": "Keep items in food slots after death. [Synced with Server]",
+      "zh": "死亡后在食物槽保留物品。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items at ammo slots": {
+      "src": "Keep items at ammo slots",
+      "zh": "在弹药槽保留物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items in ammo slots after death. [Synced with Server]": {
+      "src": "Keep items in ammo slots after death. [Synced with Server]",
+      "zh": "死亡后在弹药槽保留物品。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items at misc slots": {
+      "src": "Keep items at misc slots",
+      "zh": "在杂项槽保留物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items in misc slots after death. [Synced with Server]": {
+      "src": "Keep items in misc slots after death. [Synced with Server]",
+      "zh": "死亡后在杂项槽保留物品。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep equipped state": {
+      "src": "Keep equipped state",
+      "zh": "保留装备状态",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items that are kept on death and were equipped will be equipped again after respawn. [Synced with Server]": {
+      "src": "Items that are kept on death and were equipped will be equipped again after respawn. [Synced with Server]",
+      "zh": "死亡时保留且曾装备的物品，将在复活后再次装备。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items fixed list": {
+      "src": "Keep items fixed list",
+      "zh": "保留物品固定列表",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items from this list will always be kept on death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Items from this list will always be kept on death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "此列表中的物品在死亡时始终保留。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items white list": {
+      "src": "Keep items white list",
+      "zh": "保留物品白名单",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "If this list is filled - only these items will be kept after death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "If this list is filled - only these items will be kept after death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "若此列表已填写——死亡后仅这些物品会被保留。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep items black list": {
+      "src": "Keep items black list",
+      "zh": "保留物品黑名单",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Items from this list will not be kept after death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Items from this list will not be kept after death. Works with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "此列表中的物品在死亡后不会保留。可使用预制体名称（如 BeltStrength）与物品名称（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra slots - Item weight factor": {
+      "src": "Extra slots - Item weight factor",
+      "zh": "额外槽位 - 物品负重倍数",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Equipment slots": {
+      "src": "Equipment slots",
+      "zh": "装备槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quick slots": {
+      "src": "Quick slots",
+      "zh": "快捷栏位",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food slots": {
+      "src": "Food slots",
+      "zh": "食物槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo slots": {
+      "src": "Ammo slots",
+      "zh": "弹药槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Misc slots": {
+      "src": "Misc slots",
+      "zh": "杂项槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra slots - Lightened slots": {
+      "src": "Extra slots - Lightened slots",
+      "zh": "额外槽位 - 轻量化槽位",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "First row index": {
+      "src": "First row index",
+      "zh": "首行索引",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Weight factor. Item weight will be multiplied by this value.": {
+      "src": "Weight factor. Item weight will be multiplied by this value.",
+      "zh": "负重倍数，物品负重将乘以此值。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Only extra rows": {
+      "src": "Only extra rows",
+      "zh": "仅额外行",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Set if only rows added by ExtraSlots after the native inventory rows should be affected. [Synced with Server]": {
+      "src": "Set if only rows added by ExtraSlots after the native inventory rows should be affected. [Synced with Server]",
+      "zh": "设置是否仅影响原生背包行之后由 ExtraSlots 添加的行。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Progression - Player key": {
+      "src": "Progression - Player key",
+      "zh": "进程 - 玩家按键",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of Player unique keys. [Synced with Server]\nLightened slots will be active only if any key is enabled or list is not set": {
+      "src": "Comma-separated list of Player unique keys. [Synced with Server]\nLightened slots will be active only if any key is enabled or list is not set",
+      "zh": "以逗号分隔的玩家专属按键列表。[与服务器同步]\n轻量化槽位仅在任意按键启用或列表未设置时激活。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of items. [Synced with Server]\nLightened slots will be active only if any item is discovered or list is not set.": {
+      "src": "Comma-separated list of items. [Synced with Server]\nLightened slots will be active only if any item is discovered or list is not set.",
+      "zh": "以逗号分隔的物品列表。[与服务器同步]\n轻量化槽位仅在任意物品已被发现或列表未设置时激活。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show hint image": {
+      "src": "Show hint image",
+      "zh": "显示提示图像",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show slot background hint image": {
+      "src": "Show slot background hint image",
+      "zh": "显示槽位背景提示图像。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show help tooltip": {
+      "src": "Show help tooltip",
+      "zh": "显示帮助提示框",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show tooltip with slot info": {
+      "src": "Show tooltip with slot info",
+      "zh": "显示含槽位信息的提示框。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotkeys": {
+      "src": "Hotkeys",
+      "zh": "快捷键",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 1": {
+      "src": "Quickslot 1",
+      "zh": "快捷槽 1",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Use configuration manager to set shortcuts.": {
+      "src": "Use configuration manager to set shortcuts.",
+      "zh": "使用配置管理器设置快捷键。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 2": {
+      "src": "Quickslot 2",
+      "zh": "快捷槽 2",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 3": {
+      "src": "Quickslot 3",
+      "zh": "快捷槽 3",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 4": {
+      "src": "Quickslot 4",
+      "zh": "快捷槽 4",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 5": {
+      "src": "Quickslot 5",
+      "zh": "快捷槽 5",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 6": {
+      "src": "Quickslot 6",
+      "zh": "快捷槽 6",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 1 Text": {
+      "src": "Quickslot 1 Text",
+      "zh": "快捷槽 1 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey 1 Display Text. Leave blank to use the hotkey itself.": {
+      "src": "Hotkey 1 Display Text. Leave blank to use the hotkey itself.",
+      "zh": "快捷键 1 显示文本。留空则使用快捷键本身。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 2 Text": {
+      "src": "Quickslot 2 Text",
+      "zh": "快捷槽 2 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey 2 Display Text. Leave blank to use the hotkey itself.": {
+      "src": "Hotkey 2 Display Text. Leave blank to use the hotkey itself.",
+      "zh": "快捷键 2 显示文本。留空则使用快捷键本身。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 3 Text": {
+      "src": "Quickslot 3 Text",
+      "zh": "快捷槽 3 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey 3 Display Text. Leave blank to use the hotkey itself.": {
+      "src": "Hotkey 3 Display Text. Leave blank to use the hotkey itself.",
+      "zh": "快捷键 3 显示文本。留空则使用快捷键本身。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 4 Text": {
+      "src": "Quickslot 4 Text",
+      "zh": "快捷槽 4 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey 4 Display Text. Leave blank to use the hotkey itself.": {
+      "src": "Hotkey 4 Display Text. Leave blank to use the hotkey itself.",
+      "zh": "快捷键 4 显示文本。留空则使用快捷键本身。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 5 Text": {
+      "src": "Quickslot 5 Text",
+      "zh": "快捷槽 5 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey 5 Display Text. Leave blank to use the hotkey itself.": {
+      "src": "Hotkey 5 Display Text. Leave blank to use the hotkey itself.",
+      "zh": "快捷键 5 显示文本。留空则使用快捷键本身。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslot 6 Text": {
+      "src": "Quickslot 6 Text",
+      "zh": "快捷槽 6 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotkey 6 Display Text. Leave blank to use the hotkey itself.": {
+      "src": "Hotkey 6 Display Text. Leave blank to use the hotkey itself.",
+      "zh": "快捷键 6 显示文本。留空则使用快捷键本身。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo 1": {
+      "src": "Ammo 1",
+      "zh": "弹药 1",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo 2": {
+      "src": "Ammo 2",
+      "zh": "弹药 2",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo 3": {
+      "src": "Ammo 3",
+      "zh": "弹药 3",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo 1 Text": {
+      "src": "Ammo 1 Text",
+      "zh": "弹药 1 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo 2 Text": {
+      "src": "Ammo 2 Text",
+      "zh": "弹药 2 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo 3 Text": {
+      "src": "Ammo 3 Text",
+      "zh": "弹药 3 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food 1": {
+      "src": "Food 1",
+      "zh": "食物 1",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food 2": {
+      "src": "Food 2",
+      "zh": "食物 2",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food 3": {
+      "src": "Food 3",
+      "zh": "食物 3",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food 1 Text": {
+      "src": "Food 1 Text",
+      "zh": "食物 1 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food 2 Text": {
+      "src": "Food 2 Text",
+      "zh": "食物 2 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food 3 Text": {
+      "src": "Food 3 Text",
+      "zh": "食物 3 文本",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Equipment slots": {
+      "src": "Panels - Equipment slots",
+      "zh": "面板 - 装备槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Regular equipment slots order": {
+      "src": "Regular equipment slots order",
+      "zh": "常规装备槽顺序",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list defining order of vanilla equipment slots": {
+      "src": "Comma separated list defining order of vanilla equipment slots",
+      "zh": "以逗号分隔的列表，定义原版装备槽的顺序。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Equipment slots alignment": {
+      "src": "Equipment slots alignment",
+      "zh": "装备槽对齐。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Offset relative to the upper right corner of the inventory (side elements included)": {
+      "src": "Offset relative to the upper right corner of the inventory (side elements included)",
+      "zh": "相对于背包右上角的偏差（含侧边元素）。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Snap the equipment panel to its default attachment or nearby inventory UI panels while dragging": {
+      "src": "Snap the equipment panel to its default attachment or nearby inventory UI panels while dragging",
+      "zh": "拖拽时将装备面板吸附到其默认附着点或附近的背包界面面板。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Sticky distance": {
+      "src": "Sticky distance",
+      "zh": "吸附距离",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quick slots alignment middle": {
+      "src": "Quick slots alignment middle",
+      "zh": "快捷槽居中对齐",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Place quickslots in the middle under equipment slots": {
+      "src": "Place quickslots in the middle under equipment slots",
+      "zh": "将快捷槽置于装备槽下方居中位置。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Gamepad Tooltip Offset": {
+      "src": "Gamepad Tooltip Offset",
+      "zh": "手柄提示框偏差",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Offset relative to original position of tooltip at upper right corner of the inventory (side elements included)": {
+      "src": "Offset relative to original position of tooltip at upper right corner of the inventory (side elements included)",
+      "zh": "相对于背包右上角提示框原始位置的偏差（含侧边元素）。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent items from equipment slots to be placed into container when Stack All feature is used.": {
+      "src": "Prevent items from equipment slots to be placed into container when Stack All feature is used.",
+      "zh": "使用“全部堆叠”功能时，禁止将装备槽中的物品放入容器。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Always allow dragging": {
+      "src": "Always allow dragging",
+      "zh": "始终允许拖拽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Allow dragging the equipment panel without holding the drag key": {
+      "src": "Allow dragging the equipment panel without holding the drag key",
+      "zh": "允许在不按住拖拽按键的情况下拖动装备面板。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Drag key": {
+      "src": "Drag key",
+      "zh": "拖拽按键",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hold this key while dragging the equipment panel": {
+      "src": "Hold this key while dragging the equipment panel",
+      "zh": "拖动装备面板时按住此按键。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Item indicators": {
+      "src": "Panels - Item indicators",
+      "zh": "面板 - 物品指示器",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Fade queued equip indicator": {
+      "src": "Fade queued equip indicator",
+      "zh": "淡出排队装备指示器",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Fade the yellow queued indicator from opaque to transparent while an item is being equipped": {
+      "src": "Fade the yellow queued indicator from opaque to transparent while an item is being equipped",
+      "zh": "物品装备过程中，将黄色排队指示器由不透明渐变为透明。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Misc slots": {
+      "src": "Panels - Misc slots",
+      "zh": "面板 - 杂项槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show label": {
+      "src": "Show label",
+      "zh": "显示标签",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Show slot label": {
+      "src": "Show slot label",
+      "zh": "显示槽位标签。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Stack size color": {
+      "src": "Stack size color",
+      "zh": "堆叠数量颜色",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Color of stack size label.": {
+      "src": "Color of stack size label.",
+      "zh": "堆叠数量标签的颜色。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent items from misc slots to be placed into container when Stack All feature is used.": {
+      "src": "Prevent items from misc slots to be placed into container when Stack All feature is used.",
+      "zh": "使用“全部堆叠”功能时，禁止将杂项槽中的物品放入容器。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Custom item list": {
+      "src": "Custom item list",
+      "zh": "自定义物品列表",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of items that should be treated as misc items\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Comma separated list of items that should be treated as misc items\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "逗号分隔的列表，其中的物品会被当作杂物物品。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Custom item black list": {
+      "src": "Custom item black list",
+      "zh": "自定义物品黑名单",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of items that should NOT be treated as misc items\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Comma separated list of items that should NOT be treated as misc items\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "逗号分隔的列表，其中的物品不会被当作杂物物品。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Quick slots": {
+      "src": "Panels - Quick slots",
+      "zh": "面板 - 快捷槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable hotbar with quick slots [Synced with Server]": {
+      "src": "Enable hotbar with quick slots [Synced with Server]",
+      "zh": "启用含快捷槽的快捷栏。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide hotbar": {
+      "src": "Hide hotbar",
+      "zh": "隐藏快捷栏",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide the quick slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.": {
+      "src": "Hide the quick slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.",
+      "zh": "隐藏快捷栏位快捷栏但不禁用其热键。保持“启用”开启以使用热键。物品栏位仍可见；隐藏的快捷栏不会计入手柄快捷栏导航。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "On screen position of quick slots hotbar panel": {
+      "src": "On screen position of quick slots hotbar panel",
+      "zh": "快捷槽快捷栏面板在屏幕上的位置。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Offset Anchor": {
+      "src": "Offset Anchor",
+      "zh": "偏差锚点",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchor point for quick slots hotbar panel": {
+      "src": "Anchor point for quick slots hotbar panel",
+      "zh": "快捷槽快捷栏面板的锚点。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Relative size": {
+      "src": "Relative size",
+      "zh": "相对大小。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Always show empty slots": {
+      "src": "Always show empty slots",
+      "zh": "始终显示空槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep all currently available quick hotbar slots visible even when they are empty": {
+      "src": "Keep all currently available quick hotbar slots visible even when they are empty",
+      "zh": "即使为空，也始终显示当前可用的所有快捷栏槽位。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide stack size in hotbar": {
+      "src": "Hide stack size in hotbar",
+      "zh": "隐藏快捷栏中的堆叠数量",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide stack size and left only current amount for consumable and equipable items in hotbar": {
+      "src": "Hide stack size and left only current amount for consumable and equipable items in hotbar",
+      "zh": "隐藏堆叠数量，仅保留快捷栏中消耗品与可装备物品的当前数量。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotbar width in elements": {
+      "src": "Hotbar width in elements",
+      "zh": "快捷栏宽度（元素数）",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotbar fill direction is up": {
+      "src": "Hotbar fill direction is up",
+      "zh": "快捷栏填充方向向上",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslots hotbar will fill from bottom to top": {
+      "src": "Quickslots hotbar will fill from bottom to top",
+      "zh": "快捷槽快捷栏将从下往上填充。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hotbar element space": {
+      "src": "Hotbar element space",
+      "zh": "快捷栏元素间距",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Quickslots hotbar element size. Defines space between elements as well.": {
+      "src": "Quickslots hotbar element size. Defines space between elements as well.",
+      "zh": "快捷槽快捷栏元素大小。同时定义元素之间的间距。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Tooltip name format": {
+      "src": "Tooltip name format",
+      "zh": "提示框名称格式",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent items from quick slots to be placed into container when Stack All feature is used.": {
+      "src": "Prevent items from quick slots to be placed into container when Stack All feature is used.",
+      "zh": "使用“全部堆叠”功能时，禁止将快捷槽中的物品放入容器。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Ammo slots": {
+      "src": "Panels - Ammo slots",
+      "zh": "面板 - 弹药槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable hotbar with Ammo slots [Synced with Server]": {
+      "src": "Enable hotbar with Ammo slots [Synced with Server]",
+      "zh": "启用含弹药槽的快捷栏。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide the ammo slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.": {
+      "src": "Hide the ammo slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.",
+      "zh": "隐藏弹药栏位快捷栏但不禁用其热键。保持“启用”开启以使用热键。物品栏位仍可见；隐藏的快捷栏不会计入手柄快捷栏导航。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "On screen position of ammo slots hotbar panel": {
+      "src": "On screen position of ammo slots hotbar panel",
+      "zh": "弹药槽快捷栏面板在屏幕上的位置。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchor point for ammo slots hotbar panel": {
+      "src": "Anchor point for ammo slots hotbar panel",
+      "zh": "弹药槽快捷栏面板的锚点。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep all currently available ammo hotbar slots visible even when they are empty": {
+      "src": "Keep all currently available ammo hotbar slots visible even when they are empty",
+      "zh": "即使为空，也始终显示当前可用的所有弹药快捷栏槽位。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo slots hotbar will fill from bottom to top": {
+      "src": "Ammo slots hotbar will fill from bottom to top",
+      "zh": "弹药槽快捷栏将从下往上填充。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo slots hotbar element size. Defines space between elements as well.": {
+      "src": "Ammo slots hotbar element size. Defines space between elements as well.",
+      "zh": "弹药槽快捷栏元素大小。同时定义元素之间的间距。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent items from ammo slots to be placed into container when Stack All feature is used.": {
+      "src": "Prevent items from ammo slots to be placed into container when Stack All feature is used.",
+      "zh": "使用“全部堆叠”功能时，禁止将弹药槽中的物品放入容器。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Allow throwables": {
+      "src": "Allow throwables",
+      "zh": "允许投掷物",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Should bombs and other throwables be allowed to be placed into ammo slots": {
+      "src": "Should bombs and other throwables be allowed to be placed into ammo slots",
+      "zh": "是否允许将炸弹与其他投掷物放入弹药槽。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of items that should be treated as ammo items to fit in ammo slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Comma separated list of items that should be treated as ammo items to fit in ammo slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "逗号分隔的列表，其中的物品会被当作弹药物品，以便放进弹药槽。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of items that should NOT be treated as ammo items to fit in ammo slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]": {
+      "src": "Comma separated list of items that should NOT be treated as ammo items to fit in ammo slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength). [Synced with Server]",
+      "zh": "逗号分隔的列表，其中的物品不会被当作弹药物品，不会放进弹药槽。\n支持预制体名（如 BeltStrength）与物品名（如 $item_beltstrength）。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Food slots": {
+      "src": "Panels - Food slots",
+      "zh": "面板 - 食物槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Enable hotbar with Food slots [Synced with Server]": {
+      "src": "Enable hotbar with Food slots [Synced with Server]",
+      "zh": "启用含食物槽的快捷栏。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Hide the food slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.": {
+      "src": "Hide the food slots hotbar without disabling its hotkeys. Keep Enabled on to use hotkeys. Inventory slots remain visible; the hidden bar is excluded from gamepad hotbar navigation.",
+      "zh": "隐藏食物栏位快捷栏但不禁用其热键。保持“启用”开启以使用热键。物品栏位仍可见；隐藏的快捷栏不会计入手柄快捷栏导航。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "On screen position of Food slots hotbar panel": {
+      "src": "On screen position of Food slots hotbar panel",
+      "zh": "食物槽快捷栏面板在屏幕上的位置。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Anchor point for Food slots hotbar panel": {
+      "src": "Anchor point for Food slots hotbar panel",
+      "zh": "食物槽快捷栏面板的锚点。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Keep all currently available food hotbar slots visible even when they are empty": {
+      "src": "Keep all currently available food hotbar slots visible even when they are empty",
+      "zh": "即使为空，也始终显示当前可用的所有食物快捷栏槽位。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food slots hotbar will fill from bottom to top": {
+      "src": "Food slots hotbar will fill from bottom to top",
+      "zh": "食物槽快捷栏将从下往上填充。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food slots hotbar element size. Defines space between elements as well.": {
+      "src": "Food slots hotbar element size. Defines space between elements as well.",
+      "zh": "食物槽快捷栏元素大小。同时定义元素之间的间距。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent items from food slots to be placed into container when Stack All feature is used.": {
+      "src": "Prevent items from food slots to be placed into container when Stack All feature is used.",
+      "zh": "使用“全部堆叠”功能时，禁止将食物槽中的物品放入容器。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of items that should be treated as food items to fit in food slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).": {
+      "src": "Comma separated list of items that should be treated as food items to fit in food slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).",
+      "zh": "以逗号分隔的、视为食物以放入食物栏位的物品列表\n支持预制件名（如 BeltStrength）和物品名（如 $item_beltstrength）。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma separated list of items that should NOT be treated as food items to fit in food slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).": {
+      "src": "Comma separated list of items that should NOT be treated as food items to fit in food slots\nWorks with prefab names (like BeltStrength) and item names (like $item_beltstrength).",
+      "zh": "以逗号分隔的、不应视为食物以放入食物栏位的物品列表\n支持预制件名（如 BeltStrength）和物品名（如 $item_beltstrength）。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Equipment slots - Label style": {
+      "src": "Panels - Equipment slots - Label style",
+      "zh": "面板 - 装备槽 - 标签样式",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Horizontal alignment": {
+      "src": "Horizontal alignment",
+      "zh": "水平对齐",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Horizontal alignment of text component in equipment slot label": {
+      "src": "Horizontal alignment of text component in equipment slot label",
+      "zh": "装备槽标签中文本组件的水平对齐。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text wrapping mode": {
+      "src": "Text wrapping mode",
+      "zh": "文本换行模式",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Size of text component in slot label": {
+      "src": "Size of text component in slot label",
+      "zh": "槽位标签中文本组件的大小。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Margin: left top right bottom": {
+      "src": "Margin: left top right bottom",
+      "zh": "边距：左 上 右 下。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Font size": {
+      "src": "Font size",
+      "zh": "字体大小",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Min and Max text size in slot label": {
+      "src": "Min and Max text size in slot label",
+      "zh": "槽位标签中文本的最小与最大大小。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Font color": {
+      "src": "Font color",
+      "zh": "字体颜色",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Text color in slot label": {
+      "src": "Text color in slot label",
+      "zh": "槽位标签中的文本颜色。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Quick slots - Label style": {
+      "src": "Panels - Quick slots - Label style",
+      "zh": "面板 - 快捷槽 - 标签样式",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Horizontal alignment of text component in slot label": {
+      "src": "Horizontal alignment of text component in slot label",
+      "zh": "槽位标签中文本组件的水平对齐。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels - Ammo slots - Label style": {
+      "src": "Panels - Ammo slots - Label style",
+      "zh": "面板 - 弹药槽 - 标签样式",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Progression - Global keys": {
+      "src": "Progression - Global keys",
+      "zh": "进程 - 全局按键",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]": {
+      "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set. [Synced with Server]",
+      "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of global keys and player unique keys. Slots will be active only if any key is enabled or list is not set. [Synced with Server]": {
+      "src": "Comma-separated list of global keys and player unique keys. Slots will be active only if any key is enabled or list is not set. [Synced with Server]",
+      "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra utility slot 1": {
+      "src": "Extra utility slot 1",
+      "zh": "额外实用槽 1",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra utility slot 2": {
+      "src": "Extra utility slot 2",
+      "zh": "额外实用槽 2",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra utility slot 3": {
+      "src": "Extra utility slot 3",
+      "zh": "额外实用槽 3",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra utility slot 4": {
+      "src": "Extra utility slot 4",
+      "zh": "额外实用槽 4",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Ammo slots will be active after acquiring first ammo item [Synced with Server]": {
+      "src": "Ammo slots will be active after acquiring first ammo item [Synced with Server]",
+      "zh": "获得首个弹药物品后弹药槽将激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Utility slots": {
+      "src": "Utility slots",
+      "zh": "实用槽",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Utility slots will be active after acquiring first utility item [Synced with Server]": {
+      "src": "Utility slots will be active after acquiring first utility item [Synced with Server]",
+      "zh": "获得首个实用物品后实用槽将激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Food slots will be active after acquiring first food item [Synced with Server]": {
+      "src": "Food slots will be active after acquiring first food item [Synced with Server]",
+      "zh": "获得首个食物物品后食物槽将激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Corresponding equipment slot will be active after acquiring first item [Synced with Server]": {
+      "src": "Corresponding equipment slot will be active after acquiring first item [Synced with Server]",
+      "zh": "获得首个物品后对应的装备槽将激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]": {
+      "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set. [Synced with Server]",
+      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Progression - Inventory - Player keys": {
+      "src": "Progression - Inventory - Player keys",
+      "zh": "进程 - 背包 - 玩家按键",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra row 1": {
+      "src": "Extra row 1",
+      "zh": "额外行 1",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]": {
+      "src": "Comma-separated list of Player unique keys. Extra inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+      "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，额外背包行才会激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra row 2": {
+      "src": "Extra row 2",
+      "zh": "额外行 2",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra row 3": {
+      "src": "Extra row 3",
+      "zh": "额外行 3",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra row 4": {
+      "src": "Extra row 4",
+      "zh": "额外行 4",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Extra row 5": {
+      "src": "Extra row 5",
+      "zh": "额外行 5",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Regular row 2": {
+      "src": "Regular row 2",
+      "zh": "常规行 2",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]": {
+      "src": "Comma-separated list of Player unique keys. Regular inventory row will be active only if any key is enabled or list is not set. [Synced with Server]",
+      "zh": "以逗号分隔的玩家专属按键列表。仅当任意按键启用或列表未设置时，常规背包行才会激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Regular row 3": {
+      "src": "Regular row 3",
+      "zh": "常规行 3",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Regular row 4": {
+      "src": "Regular row 4",
+      "zh": "常规行 4",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]": {
+      "src": "Comma-separated list of items. Extra inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，额外背包行才会激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]": {
+      "src": "Comma-separated list of items. Regular inventory row will be active only if any item is discovered or list is not set. [Synced with Server]",
+      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，常规背包行才会激活。[与服务器同步]",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Mods compatibility": {
+      "src": "Mods compatibility",
+      "zh": "模组兼容性",
+      "homes": [
+        "method:ExtraSlots.Compatibility.CompatibilityHelper.CheckForCompatibility",
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "EpicLoot unequipped item alpha": {
+      "src": "EpicLoot unequipped item alpha",
+      "zh": "EpicLoot 未装备物品透明度",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Make unequipped enchanted item more visible in equipment panel by making its background image more transparent.": {
+      "src": "Make unequipped enchanted item more visible in equipment panel by making its background image more transparent.",
+      "zh": "通过使未装备的附魔物品背景更透明，让其在装备面板中更显眼。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "EpicLoot exclude misc items from sacrifice": {
+      "src": "EpicLoot exclude misc items from sacrifice",
+      "zh": "EpicLoot 献祭时排除杂项物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "When Epic Loot hides equipped and hotbar items from sacrifice, also exclude items in misc slots.": {
+      "src": "When Epic Loot hides equipped and hotbar items from sacrifice, also exclude items in misc slots.",
+      "zh": "当 Epic Loot 在献祭时隐藏已装备与快捷栏物品时，同时排除杂项槽中的物品。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Fix best fit arrows finding when using BowsBeforeHoes Quiver": {
+      "src": "Fix best fit arrows finding when using BowsBeforeHoes Quiver",
+      "zh": "使用 BowsBeforeHoes 箭袋时修正最佳适配箭矢查找",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Make BBH quiver respect item type and ammo type when game tries to find ammo and count it. Game restart is required after change.": {
+      "src": "Make BBH quiver respect item type and ammo type when game tries to find ammo and count it. Game restart is required after change.",
+      "zh": "让 BBH 箭袋在游戏查找并统计弹药时遵循物品类型与弹药类型。更改后需重启游戏。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Prevent Recycle_N_Reclaim from recycling items in extra slots": {
+      "src": "Prevent Recycle_N_Reclaim from recycling items in extra slots",
+      "zh": "禁止 Recycle_N_Reclaim 回收额外槽中的物品",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Recycle_N_Reclaim ignores items in hotbar only. Make it ignore items in extra slots": {
+      "src": "Recycle_N_Reclaim ignores items in hotbar only. Make it ignore items in extra slots",
+      "zh": "Recycle_N_Reclaim 仅忽略快捷栏物品。使其同时忽略额外槽中的物品。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Rebind Connect Panel": {
+      "src": "Rebind Connect Panel",
+      "zh": "重新绑定连接面板",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Change the key which used to open Connect Panel with current data": {
+      "src": "Change the key which used to open Connect Panel with current data",
+      "zh": "更改用于以当前数据打开连接面板的按键。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Mods compatibility - Reduced inventory size": {
+      "src": "Mods compatibility - Reduced inventory size",
+      "zh": "模组兼容性 - 缩减背包容量",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Side panels group 1": {
+      "src": "Side panels group 1",
+      "zh": "侧边面板组 1",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Side panels group 2": {
+      "src": "Side panels group 2",
+      "zh": "侧边面板组 2",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Jewelcrafting Synergy,Trash": {
+      "src": "Jewelcrafting Synergy,Trash",
+      "zh": "珠宝工艺协同,废弃",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Names of transforms, comma-separated, which should be positioned in middle group": {
+      "src": "Names of transforms, comma-separated, which should be positioned in middle group",
+      "zh": "以逗号分隔的 transform 名称，应置于中间组。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Side panels group 3": {
+      "src": "Side panels group 3",
+      "zh": "侧边面板组 3",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Names of transforms, comma-separated, which should be positioned in bottom group": {
+      "src": "Names of transforms, comma-separated, which should be positioned in bottom group",
+      "zh": "以逗号分隔的 transform 名称，应置于底部组。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels to show with 1 row": {
+      "src": "Panels to show with 1 row",
+      "zh": "1 行时显示的面板",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Names of transforms, comma-separated, which should be shown with given inventory size": {
+      "src": "Names of transforms, comma-separated, which should be shown with given inventory size",
+      "zh": "以逗号分隔的 transform 名称，应在指定背包容量下显示。",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels to show with 2 rows": {
+      "src": "Panels to show with 2 rows",
+      "zh": "2 行时显示的面板",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Panels to show with 3 rows": {
+      "src": "Panels to show with 3 rows",
+      "zh": "3 行时显示的面板",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Armor,Weight,Jewelcrafting Synergy,Trash": {
+      "src": "Armor,Weight,Jewelcrafting Synergy,Trash",
+      "zh": "护甲,负重,珠宝工艺协同,废弃",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ],
+      "seg": "tips"
+    },
+    "Helmet": {
+      "src": "Helmet",
+      "zh": "头盔",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ComfyQuickSlotsCompat.GetPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.GetLegacyPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.MapCurrentSlotId",
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId",
+        "method:ExtraSlots.Slots.InitializeSlots"
+      ],
+      "seg": "tips"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "上装",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ComfyQuickSlotsCompat.GetPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.GetLegacyPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.MapCurrentSlotId",
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId",
+        "method:ExtraSlots.Slots.InitializeSlots"
+      ],
+      "seg": "tips"
+    },
+    "Legs": {
+      "src": "Legs",
+      "zh": "下装",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ComfyQuickSlotsCompat.GetPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.GetLegacyPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.MapCurrentSlotId",
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId",
+        "method:ExtraSlots.Slots.InitializeSlots"
+      ],
+      "seg": "tips"
+    },
+    "Utility": {
+      "src": "Utility",
+      "zh": "护符",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ComfyQuickSlotsCompat.GetPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.GetLegacyPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.MapCurrentSlotId",
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId",
+        "method:ExtraSlots.Slots.InitializeSlots"
+      ],
+      "seg": "tips"
+    },
+    "Trinket": {
+      "src": "Trinket",
+      "zh": "护符",
+      "homes": [
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.MapCurrentSlotId",
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId",
+        "method:ExtraSlots.Slots.InitializeSlots"
+      ],
+      "seg": "tips"
+    },
+    "Empty": {
+      "src": "Empty",
+      "zh": "空",
+      "homes": [
+        "method:ExtraSlots.Slots.InitializeSlots",
+        "method:ExtraSlots.Slots/CustomSlot.TryRemoveSlot",
+        "method:ExtraSlots.Slots/Slot.get_IsEmptySlot"
+      ],
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "homes": [
+        "method:ExtraSlots.Slots/CustomSlot.GetSlotID"
+      ],
+      "seg": "tips"
+    },
+    "no non-disruptive destination remained for an invalid slot resident": {
+      "src": "no non-disruptive destination remained for an invalid slot resident",
+      "zh": "无效槽位占用者已无无干扰的目标位置可用",
+      "homes": [
+        "method:ExtraSlots.ItemsSlotsValidation.TryRelocateInvalidSlotWithoutDisplacing"
+      ],
+      "seg": "tips"
+    },
+    "imported from ExtraSlots backup": {
+      "src": "imported from ExtraSlots backup",
+      "zh": "已从 ExtraSlots 备份导入",
+      "homes": [
+        "method:ExtraSlots.InventoryBackup.CommitRecoveredRecord"
+      ],
+      "seg": "tips"
+    },
+    "Use AddSlotAfter instead.": {
+      "src": "Use AddSlotAfter instead.",
+      "zh": "请改用 AddSlotAfter。",
+      "homes": [
+        "method:ExtraSlots.API.AddSlotBefore"
+      ],
+      "seg": "tips"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:ExtraSlots.HotBars.PreventSimilarHotkeys/ZInput_SimilarHotkeyOnBind/<TargetMethods>d__0.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "ambiguous item collection": {
+      "src": "ambiguous item collection",
+      "zh": "物品集合存在歧义",
+      "homes": [
+        "method:ExtraSlots.HotBars.QuickBars/HotkeyBar_UpdateIcons_VanillaLayout.Transpiler"
+      ],
+      "seg": "tips"
+    },
+    "ambiguous element allocation check": {
+      "src": "ambiguous element allocation check",
+      "zh": "元素分配检查存在歧义",
+      "homes": [
+        "method:ExtraSlots.HotBars.QuickBars/HotkeyBar_UpdateIcons_VanillaLayout.Transpiler"
+      ],
+      "seg": "tips"
+    },
+    "prevent ammo finding and counting mess": {
+      "src": "prevent ammo finding and counting mess",
+      "zh": "防止弹药查找与计数混乱",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BBHCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "prevent item from going into assigned slot on equip": {
+      "src": "prevent item from going into assigned slot on equip",
+      "zh": "防止装备时物品进入指定槽位",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ZenUICompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "disable check if item in assigned slot": {
+      "src": "disable check if item in assigned slot",
+      "zh": "若物品在指定槽位则禁用检查",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ZenUICompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "prevent inventory mess on tombstone equip": {
+      "src": "prevent inventory mess on tombstone equip",
+      "zh": "防止墓碑装备时背包混乱",
+      "homes": [
+        "method:ExtraSlots.Compatibility.RequipMeCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "Inventory Changed batching": {
+      "src": "Inventory Changed batching",
+      "zh": "背包变更批处理",
+      "homes": [
+        "method:ExtraSlots.Compatibility.CompatibilityHelper.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "Aggregate ordinary player Inventory.Changed() calls into one final notification during ExtraSlots inventory mutations. Disable this as a compatibility diagnostic if another mod depends on intermediate Inventory.Changed callbacks. Explicit ExtraSlots topology transactions remain atomic.": {
+      "src": "Aggregate ordinary player Inventory.Changed() calls into one final notification during ExtraSlots inventory mutations. Disable this as a compatibility diagnostic if another mod depends on intermediate Inventory.Changed callbacks. Explicit ExtraSlots topology transactions remain atomic.",
+      "zh": "在 ExtraSlots 背包变动期间，将普通的玩家 Inventory.Changed() 调用聚合为单次最终通知。若其他模组依赖中间的 Inventory.Changed 回调，可禁用此项作为兼容性诊断。ExtraSlots 明确的拓扑事务仍保持原子性。",
+      "homes": [
+        "method:ExtraSlots.Compatibility.CompatibilityHelper.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "ignore items in extra slots": {
+      "src": "ignore items in extra slots",
+      "zh": " 忽略额外槽位中的物品",
+      "homes": [
+        "method:ExtraSlots.Compatibility.Recycle_N_Reclaim/AdventureBackpacks_PlayerExtensions_CustomSlotItem.GetTargets"
+      ],
+      "seg": "tips"
+    },
+    "4 - Inventory": {
+      "src": "4 - Inventory",
+      "zh": "4 - 背包",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterProgressionCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "Add Inventory Row": {
+      "src": "Add Inventory Row",
+      "zh": "添加背包行",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterProgressionCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "prevent inventory mess": {
+      "src": "prevent inventory mess",
+      "zh": "防止背包混乱",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterArcheryCompat.CheckForCompatibility",
+        "method:ExtraSlots.Compatibility.BetterProgressionCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterProgressionCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterProgressionCompat/FejdStartup_Start_DisableBetterProgressionQuiver"
+      ],
+      "seg": "tips"
+    },
+    "Quiver": {
+      "src": "Quiver",
+      "zh": "箭袋",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterArcheryCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "Enable Quiver": {
+      "src": "Enable Quiver",
+      "zh": "启用箭袋",
+      "homes": [
+        "method:ExtraSlots.Compatibility.BetterArcheryCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "Quick": {
+      "src": "Quick",
+      "zh": "快捷",
+      "homes": [
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.GetLegacyPreferredSlot",
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.MapCurrentSlotId"
+      ],
+      "seg": "tips"
+    },
+    "ComfyQuickSlots snapshot": {
+      "src": "ComfyQuickSlots snapshot",
+      "zh": "ComfyQuickSlots 快照",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ComfyQuickSlotsCompat.ImportSnapshot",
+        "method:ExtraSlots.Compatibility.InventoryMigration/ComfyQuickSlots_RecoveryTransaction.Finalizer",
+        "method:ExtraSlots.Compatibility.InventoryMigration/ComfyQuickSlots_RecoveryTransaction.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "数值",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventoryMigration/RecoverySourceState.CustomData"
+      ],
+      "seg": "tips"
+    },
+    "InventorySlots backup": {
+      "src": "InventorySlots backup",
+      "zh": "InventorySlots 备份",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventoryMigration/InventorySlots_RecoveryTransaction.Finalizer",
+        "method:ExtraSlots.Compatibility.InventoryMigration/InventorySlots_RecoveryTransaction.Postfix",
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.ImportBackup"
+      ],
+      "seg": "tips"
+    },
+    "EaQS 3.x backup": {
+      "src": "EaQS 3.x backup",
+      "zh": "EaQS 3.x 备份",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventoryMigration/EquipmentAndQuickSlotsBackup_RecoveryTransaction.Finalizer",
+        "method:ExtraSlots.Compatibility.InventoryMigration/EquipmentAndQuickSlotsBackup_RecoveryTransaction.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "helmet": {
+      "src": "helmet",
+      "zh": "头盔",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId"
+      ],
+      "seg": "tips"
+    },
+    "chest": {
+      "src": "chest",
+      "zh": "上装",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId"
+      ],
+      "seg": "tips"
+    },
+    "legs": {
+      "src": "legs",
+      "zh": "腿甲",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId"
+      ],
+      "seg": "tips"
+    },
+    "cape": {
+      "src": "cape",
+      "zh": "披风",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventorySlotsCompat.MapSlotId"
+      ],
+      "seg": "tips"
+    },
+    "equipment provider": {
+      "src": "equipment provider",
+      "zh": "装备提供方",
+      "homes": [
+        "method:ExtraSlots.Compatibility.EpicLootCompat.TryEnableApiCompatibility",
+        "method:ExtraSlots.Compatibility.EpicLootCompat.UnregisterCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "sacrifice filter": {
+      "src": "sacrifice filter",
+      "zh": "献祭过滤器",
+      "homes": [
+        "method:ExtraSlots.Compatibility.EpicLootCompat.TryEnableApiCompatibility",
+        "method:ExtraSlots.Compatibility.EpicLootCompat.UnregisterCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ValheimPlusCompat.CheckForCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "let ExtraSlots own player inventory topology": {
+      "src": "let ExtraSlots own player inventory topology",
+      "zh": "让 ExtraSlots 拥有玩家背包拓扑",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ValheimPlusCompat.ApplyCompatibilityPatches"
+      ],
+      "seg": "tips"
+    },
+    "reorder Auto Stack before ExtraSlots protected-item handling": {
+      "src": "reorder Auto Stack before ExtraSlots protected-item handling",
+      "zh": "在 ExtraSlots 受保护物品处理之前重新排序自动堆叠",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ValheimPlusCompat.OrderAutoStackAroundExtraSlots"
+      ],
+      "seg": "tips"
+    },
+    "reorder Auto Stack after ExtraSlots protected-item handling": {
+      "src": "reorder Auto Stack after ExtraSlots protected-item handling",
+      "zh": "在 ExtraSlots 受保护物品处理之后重新排序自动堆叠",
+      "homes": [
+        "method:ExtraSlots.Compatibility.ValheimPlusCompat.OrderAutoStackAroundExtraSlots"
+      ],
+      "seg": "tips"
+    },
+    "was moved to deferred inventory": {
+      "src": "was moved to deferred inventory",
+      "zh": "已移至延迟背包。"
+    },
+    "was added to deferred inventory": {
+      "src": "was added to deferred inventory",
+      "zh": "已加入延迟背包。"
+    },
+    "legacy EaQS": {
+      "src": "legacy EaQS",
+      "zh": "旧版 EaQS"
+    },
+    "imported from": {
+      "src": "imported from",
+      "zh": "导入自"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{{ Item = {0}, Index = {1} }}",
+      "replacement": "{{ Item = {0}, Index = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`2.ToString"
+      ]
+    },
+    {
+      "template": "slot: {0} {1}",
+      "replacement": "栏位: {0} {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.DebugLogging.LogItem"
+      ]
+    },
+    {
+      "template": "{0} {1} stack:{2} {3}",
+      "replacement": "{0} {1} 堆叠:{2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.DebugLogging.LogItem"
+      ]
+    },
+    {
+      "template": "name:{0} temporary:{1} isPlayer:{2} size:{3}x{4} weight:{5} items:{6}",
+      "replacement": "名称:{0} 临时:{1} 玩家:{2} 尺寸:{3}x{4} 重量:{5} 物品:{6}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.DebugLogging.GetInventoryState"
+      ]
+    },
+    {
+      "template": "Deferred item {0} stack changed while materializing ({1} -> {2}). Original package will be preserved.",
+      "replacement": "延迟物品 {0} 的堆叠在实体化期间发生变化（{1} -> {2}）。原始包将被保留。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.DeferredInventory.TryMaterialize"
+      ]
+    },
+    {
+      "template": "{0} Prevented dropping equipped item {1} {2} into regular inventory {3}",
+      "replacement": "{0} 已阻止将已装备物品 {1} {2} 丢入普通背包 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction.PassDropItem"
+      ]
+    },
+    {
+      "template": "{0} Prevented dropping equipped item {1} {2} into slot with other type {3}",
+      "replacement": "{0} 已阻止将已装备物品 {1} {2} 丢入其他类型的栏位 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction.PassDropItem"
+      ]
+    },
+    {
+      "template": "{0} Prevented dropping {1} {2} into unfit slot {3}",
+      "replacement": "{0} 已阻止将 {1} {2} 丢入不合适的栏位 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction.PassDropItem"
+      ]
+    },
+    {
+      "template": "{0} Prevented dropping {1} {2} into occupied equipment slot {3}",
+      "replacement": "{0} 已阻止将 {1} {2} 丢入已占用的装备栏位 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction.PassDropItem"
+      ]
+    },
+    {
+      "template": "{0} Prevented swapping {1} {2} with unfit item {3} {4}",
+      "replacement": "{0} 已阻止将 {1} {2} 与不合适的物品 {3} {4} 交换",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction.PassDropItem"
+      ]
+    },
+    {
+      "template": "Returned upgraded item {0} to {1}",
+      "replacement": "已将升级物品 {0} 放回 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/InventoryGui_DoCrafting_UpgradeInSlot.ReturnReplacementToSourcePosition"
+      ]
+    },
+    {
+      "template": "Left upgraded item {0} at {1}: original position {2} is unavailable.",
+      "replacement": "将升级物品 {0} 留在 {1}：原位置 {2} 不可用。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/InventoryGui_DoCrafting_UpgradeInSlot.ReturnReplacementToSourcePosition"
+      ]
+    },
+    {
+      "template": "Inventory \"{0}\" loading: expanded {1}x{2} -> {3}x{4} for {5} at {6},{7}",
+      "replacement": "背包 \"{0}\" 加载: 已扩展 {1}x{2} -> {3}x{4}，用于位于 {6},{7} 的 {5}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem X Y item {0} adding at {1},{2} position is taken {3}",
+      "replacement": "Inventory.AddItem X Y 物品 {0} 添加到 {1},{2}，位置已被占用 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem X Y item {0} adding at {1},{2} unfits slot {3} {4}",
+      "replacement": "Inventory.AddItem X Y 物品 {0} 添加到 {1},{2}，不适合栏位 {3} {4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem X Y Rerouted {0} from {1},{2} to free slot {3} {4}",
+      "replacement": "Inventory.AddItem X Y 已将 {0} 从 {1},{2} 改道至空闲栏位 {3} {4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem X Y Rerouted {0} from {1},{2} to created free space {3}",
+      "replacement": "Inventory.AddItem X Y 已将 {0} 从 {1},{2} 改道至新建空闲空间 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "Item dissappearing prevention at Inventory.AddItem_OnLoad -> Inventory.AddItem_ItemData_amount_x_y: item {0} at {1},{2} amount {3}",
+      "replacement": "在 Inventory.AddItem_OnLoad -> Inventory.AddItem_ItemData_amount_x_y 处的物品消失防护：物品 {0} 位于 {1},{2} 数量 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Postfix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem_ItemData_amount_x_y found free equipment slot for item {0}. Position rerouted {1},{2} -> {3}",
+      "replacement": "Inventory.AddItem_ItemData_amount_x_y 为物品 {0} 找到空闲装备栏位。位置改道 {1},{2} -> {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Postfix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem_ItemData_amount_x_y found free slot for item {0}. Position rerouted {1},{2} -> {3}",
+      "replacement": "Inventory.AddItem_ItemData_amount_x_y 为物品 {0} 找到空闲栏位。位置改道 {1},{2} -> {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Postfix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem_ItemData_amount_x_y made free space for item {0}. Position rerouted {1},{2} -> {3}",
+      "replacement": "Inventory.AddItem_ItemData_amount_x_y 为物品 {0} 腾出空间。位置改道 {1},{2} -> {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_amount_x_y_TargetPositionRerouting.Postfix"
+      ]
+    },
+    {
+      "template": "Inventory.CanAddItem_ItemData_int item {0} result {1}, free stack space: {2}, free quick slot stack space: {3}, have free stack space",
+      "replacement": "Inventory.CanAddItem_ItemData_int 物品 {0} 结果 {1}，空闲堆叠空间: {2}，空闲快捷栏堆叠空间: {3}，有空闲堆叠空间",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_CanAddItem_ItemData_TryFindAppropriateExtraSlot.Postfix"
+      ]
+    },
+    {
+      "template": "Inventory.CanAddItem_ItemData_int item {0} result {1}, free stack space: {2}, free quick slot stack space: {3}, no free stack space, free single slot found {4} {5}",
+      "replacement": "Inventory.CanAddItem_ItemData_int 物品 {0} 结果 {1}，空闲堆叠空间: {2}，空闲快捷栏堆叠空间: {3}，无空闲堆叠空间，找到空闲单格 {4} {5}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_CanAddItem_ItemData_TryFindAppropriateExtraSlot.Postfix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem_Item item {0} found free slot {1} {2}",
+      "replacement": "Inventory.AddItem_Item 物品 {0} 找到空闲栏位 {1} {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_TryFindAppropriateExtraSlot.Postfix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem_Item_Vector2i item {0}x{1} adding at {2} not enough free stack space {3}",
+      "replacement": "Inventory.AddItem_Item_Vector2i 物品 {0}x{1} 添加到 {2}，空闲堆叠空间不足 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_pos_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem_Item_Vector2i Rerouted {0} from {1} to free slot {2} {3}",
+      "replacement": "Inventory.AddItem_Item_Vector2i 已将 {0} 从 {1} 改道至空闲栏位 {2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_pos_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "Inventory.AddItem_Item_Vector2i Rerouted {0} from {1} to created free space {2}",
+      "replacement": "Inventory.AddItem_Item_Vector2i 已将 {0} 从 {1} 改道至新建空闲空间 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryInteraction/Inventory_AddItem_ItemData_pos_TargetPositionRerouting.Prefix"
+      ]
+    },
+    {
+      "template": "prefab hash {0}",
+      "replacement": "prefab 哈希 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventorySerialization/RecoveryRecord.get_Description"
+      ]
+    },
+    {
+      "template": "Item {0} was relocated to previous slot {1} {2}",
+      "replacement": "物品 {0} 已重新安置到上个栏位 {1} {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.RelocateToBestAvailable"
+      ]
+    },
+    {
+      "template": "Item {0} was relocated to quick slot {1} {2}",
+      "replacement": "物品 {0} 已重新安置到快捷栏 {1} {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.RelocateToBestAvailable"
+      ]
+    },
+    {
+      "template": "Item {0} was relocated to slot {1} {2}",
+      "replacement": "物品 {0} 已重新安置到栏位 {1} {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.RelocateToBestAvailable"
+      ]
+    },
+    {
+      "template": "To create free space {0} was moved from {1} to equipment slot {2} {3}",
+      "replacement": "为腾出空间，{0} 已从 {1} 移至装备栏位 {2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.TryMakeFreeSpaceInPlayerInventory"
+      ]
+    },
+    {
+      "template": "To create free space {0} was moved from {1} to slot {2} {3}",
+      "replacement": "为腾出空间，{0} 已从 {1} 移至栏位 {2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.PlayerInventoryOperations.TryMakeFreeSpaceInPlayerInventory"
+      ]
+    },
+    {
+      "template": "TombStone Container Awake dimensions {0}x{1} saved with {2}",
+      "replacement": "墓碑容器 Awake 尺寸 {0}x{1}，已随 {2} 保存",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.TombStoneInteraction/Container_Awake_TombstoneContainerHeightAdjustment.Postfix"
+      ]
+    },
+    {
+      "template": "Where {0} is slot name and {1} is slot shortcut.",
+      "replacement": "其中 {0} 为槽位名，{1} 为槽位快捷键。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ExtraSlots.ExtraSlots.ConfigInit"
+      ]
+    },
+    {
+      "template": "Last equpped weapon/shield was saved to {0}{1}. Player ID: {2}",
+      "replacement": "最后装备的武器/盾牌已保存至 {0}{1}。玩家 ID: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.Slots.SaveLastEquippedWeaponShieldToItems"
+      ]
+    },
+    {
+      "template": "Equipped item {0} was moved from {1} to equipment slot {2} {3}",
+      "replacement": "已装备物品 {0} 已从 {1} 移至装备栏位 {2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.ItemsSlotsValidation.TryPlaceEquippedItem"
+      ]
+    },
+    {
+      "template": "Equipped item {0} was moved from {1} to unequipped slot {2} {3}",
+      "replacement": "已装备物品 {0} 已从 {1} 移至未装备栏位 {2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.ItemsSlotsValidation.TryPlaceEquippedItem"
+      ]
+    },
+    {
+      "template": "Equipped item {0} {1} was swapped with unequipped {2} {3} into slot {4}",
+      "replacement": "已装备物品 {0} {1} 已与未装备的 {2} {3} 交换至栏位 {4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.ItemsSlotsValidation.TryPlaceEquippedItem"
+      ]
+    },
+    {
+      "template": "ItemsValidation: Item {0} {1} has invalid placement: {2}",
+      "replacement": "ItemsValidation: 物品 {0} {1} 放置无效: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.ItemsSlotsValidation/ItemsValidation.Validate"
+      ]
+    },
+    {
+      "template": "Extra slots backup saved {0}, world {1}, items {2}, size {3:f1} kb, compressed {4:f1} kb",
+      "replacement": "额外栏位备份已保存 {0}，世界 {1}，物品 {2}，大小 {3:f1} kb，压缩后 {4:f1} kb",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryBackup.GetExtraSlotsBackup"
+      ]
+    },
+    {
+      "template": "Backup preview item {0} could not be equipped:\n{1}",
+      "replacement": "备份预览物品 {0} 无法装备：\n{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ExtraSlots.InventoryBackup.ProjectBackupToCharacterPreview"
+      ]
+    },
+    {
+      "template": "Extra slots latest backup recovery committed. Newly deferred {0}, already present {1}, remaining records {2}.",
+      "replacement": "额外槽位最新备份的恢复已提交。新增待处理 {0}，已存在 {1}，剩余记录 {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryBackup.TryRestoreBackup"
+      ]
+    },
+    {
+      "template": "ExtraSlots backup record {0} could not be committed and remains in the latest snapshot: {1}",
+      "replacement": "ExtraSlots 备份记录 {0} 无法提交，仍留在最新快照里：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryBackup.CommitRecoveredRecord"
+      ]
+    },
+    {
+      "template": "Hotbar '{0}' update failed; retrying in {1:0} second.",
+      "replacement": "快捷栏 '{0}' 更新失败；将在 {1:0} 秒后重试。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.HotBars.QuickBars/HotkeyBarRefreshGate.ReportFailure"
+      ]
+    },
+    {
+      "template": "Repeated errors are logged at most once every {0:0} seconds per bar.",
+      "replacement": "重复错误每个快捷栏最多每 {0:0} 秒记录一次。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.HotBars.QuickBars/HotkeyBarRefreshGate.ReportFailure"
+      ]
+    },
+    {
+      "template": "at {0} to a unique inventory column (width={1}).",
+      "replacement": "在 {0} 处，属于唯一的物品栏列（宽度={1}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.HotBars.QuickBars/HotkeyBarLayout..ctor"
+      ]
+    },
+    {
+      "template": "{0} contains an item at {1}.",
+      "replacement": "{0} 在 {1} 处有物品。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.HotBars.QuickBars/HotkeyBarLayout..ctor"
+      ]
+    },
+    {
+      "template": "{0}.Finalizer: {1} moved back to {2} after recycling preventing.",
+      "replacement": "{0}.Finalizer: 阻止回收后，{1} 已移回 {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.Compatibility.Recycle_N_Reclaim/AdventureBackpacks_PlayerExtensions_CustomSlotItem.Finalizer"
+      ]
+    },
+    {
+      "template": "{0}.Prefix: Recycling prevented for {1} from slot {2}. Item temporary moved into hotbar {3}.",
+      "replacement": "{0}.Prefix: 已阻止来自栏位 {2} 的 {1} 被回收。物品已临时移入快捷栏 {3}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.Compatibility.Recycle_N_Reclaim/AdventureBackpacks_PlayerExtensions_CustomSlotItem/<>c__DisplayClass4_0.<Prefix>g__KeepItem|1"
+      ]
+    },
+    {
+      "template": "Extra slots backup recovery committed. Newly deferred {0}, already present {1}, pending records/packages {2}.",
+      "replacement": "额外栏位备份恢复已提交。新增延迟 {0}，已存在 {1}，待处理记录/包 {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryBackup.TryRestoreBackup"
+      ]
+    },
+    {
+      "template": "ExtraSlots backup record {0} could not be committed and remains pending: {1}",
+      "replacement": "ExtraSlots 备份记录 {0} 无法提交，仍处于待处理状态: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.InventoryBackup.CommitRecoveredRecord"
+      ]
+    },
+    {
+      "template": "legacy EaQS {0}",
+      "replacement": "旧版 EaQS {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.Compatibility.EquipmentAndQuickSlotsCompat.MigrateLegacyInventory"
+      ]
+    },
+    {
+      "template": "imported from {0}",
+      "replacement": "导入自 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ExtraSlots.Compatibility.InventoryMigration.ImportMissingItemsToDeferred"
+      ]
+    }
+  ],
+  "tokens": {
+    "exsl_slot_equipment_chest_label": {
+      "src": "Chest",
+      "zh": "上装"
+    },
+    "exsl_slot_equipment_legs_label": {
+      "src": "Legs",
+      "zh": "下装"
+    },
+    "exsl_slot_equipment_utility_label": {
+      "src": "Utility",
+      "zh": "护符"
+    },
+    "exsl_slot_quick_label": {
+      "src": "Quick",
+      "zh": "快捷"
+    },
+    "exsl_slot_equipment_trinket_label": {
+      "src": "Trinket",
+      "zh": "护符"
+    }
+  }
+}

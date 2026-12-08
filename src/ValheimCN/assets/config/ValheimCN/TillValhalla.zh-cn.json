@@ -1,0 +1,2584 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "kwilson.TillValhalla",
+    "targetName": "TillValhalla",
+    "targetVersion": "2.4.21",
+    "displayName": "TillValhalla - 储物与产出扩展",
+    "md5": "3f8be4caf8651ab0a1c9108fa51dbed3",
+    "size": 11460608
+  },
+  "objects": {
+    "config_section": {
+      "1. General": "1. 通用",
+      "Game": "游戏",
+      "Beehive": "蜂房",
+      "ItemDrop": "物品掉落",
+      "Inventory": "物品栏",
+      "General": "通用",
+      "Ship": "船只",
+      "Crafting": "制作",
+      "Gather": "采集",
+      "FoodDrop": "食物掉落",
+      "Fireplace": "壁炉",
+      "Player": "玩家",
+      "Plant": "种植",
+      "Container": "容器",
+      "Kiln": "木炭窑",
+      "Smelter": "冶炼炉",
+      "Furnace": "高炉",
+      "Windmill": "风车",
+      "SpinningWheel": "纺车",
+      "EitrRefinery": "埃达之能提炼器",
+      "Sap": "树汁",
+      "ZSFX": ""
+    },
+    "config": {
+      "1. General::isenabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable this mod",
+          "zh": "设为 true 以启用本 MOD"
+        }
+      },
+      "1. General::Enable Debug Logging": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Set this to true to enable debug logging for smelters and fireplaces.",
+          "zh": "设为 true 可开启熔炉与壁炉的调试日志。"
+        }
+      },
+      "Game::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true if you want game configuration section enabled",
+          "zh": "想要启用游戏配置节就设为 true"
+        }
+      },
+      "Game::firstspawnmessage": {
+        "name": "首次出生消息",
+        "desc": {
+          "src": "This is the message that displays when a player has arrived",
+          "zh": "玩家抵达时显示的消息"
+        },
+        "value": {
+          "src": "I have arrived!",
+          "zh": ""
+        }
+      },
+      "Game::DisableBuildRestrictoins": {
+        "name": "禁用建造限制",
+        "desc": {
+          "src": "Set this to true to disable build restrictions on spawn",
+          "zh": "设为 true 以解除出生点的建造限制"
+        }
+      },
+      "Beehive::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true if you want this section enabled",
+          "zh": "想要启用本节就设为 true"
+        }
+      },
+      "Beehive::beehivemaxhoney": {
+        "name": "蜂房蜂蜜上限",
+        "desc": {
+          "src": "This is the max amount of honey allowed in beehives",
+          "zh": "蜂箱中允许存放的最大蜂蜜量"
+        }
+      },
+      "Beehive::beehiveHoneyProductionSpeed": {
+        "name": "蜂蜜生产速度",
+        "desc": {
+          "src": "Speed of honey production in seconds",
+          "zh": "蜂蜜生产速度（秒）"
+        }
+      },
+      "ItemDrop::noteleportprevention": {
+        "name": "解除传送限制",
+        "desc": {
+          "src": "Set this to true to turn off teleport prevention",
+          "zh": "设为 true 以关闭传送限制"
+        }
+      },
+      "ItemDrop::disableMovementModifier": {
+        "name": "禁用移动修正",
+        "desc": {
+          "src": "Set this to true to completely remove all movement speed penalties from equipped items",
+          "zh": "设为 true 以完全移除装备带来的所有移动速度惩罚"
+        }
+      },
+      "ItemDrop::movementmodifier": {
+        "name": "移动修正值",
+        "desc": {
+          "src": "Modifies the movement speed for equipped items as a percentage. Example: -50 reduces movement penalty by 50%, 100 doubles the penalty. Set to 0 to disable. Ignored if disableMovementModifier is true.",
+          "zh": "以百分比修改装备带来的移动速度。例如：-50 会把移动惩罚降低 50%，100 则让惩罚翻倍。设为 0 即禁用。当 disableMovementModifier 为 true 时此项被忽略。"
+        }
+      },
+      "ItemDrop::HideAlwaysDropOneEnabled": {
+        "name": "隐藏必掉一件",
+        "desc": {
+          "src": "Set this to true to force all hide drops to be minimum one",
+          "zh": "设为 true 强制所有兽皮掉落最少为 1"
+        }
+      },
+      "ItemDrop::DeerHide": {
+        "name": "鹿皮",
+        "desc": {
+          "src": "Determines the drop rate of deer hide in %.",
+          "zh": "决定鹿皮的掉落率（%）。"
+        }
+      },
+      "ItemDrop::ScaleHide": {
+        "name": "鳞皮",
+        "desc": {
+          "src": "Determines the drop rate of scale hide in %.",
+          "zh": "决定鳞片皮的掉落率（%）。"
+        }
+      },
+      "ItemDrop::LoxPelt": {
+        "name": "平原牦牛皮",
+        "desc": {
+          "src": "Determines the drop rate of lox pelt in %.",
+          "zh": "决定洛克毛皮的掉落率（%）。"
+        }
+      },
+      "ItemDrop::LeatherScraps": {
+        "name": "皮碎片",
+        "desc": {
+          "src": "Determines the drop rate of leather scraps in %.",
+          "zh": "决定碎皮革的掉落率（%）。"
+        }
+      },
+      "ItemDrop::WolfPelt": {
+        "name": "狼皮",
+        "desc": {
+          "src": "Determines the drop rate of Wolf Pelt in %.",
+          "zh": "决定狼皮的掉落率（%）。"
+        }
+      },
+      "ItemDrop::Bloodbag": {
+        "name": "血袋",
+        "desc": {
+          "src": "Determines the drop rate of Bloodbags in %.",
+          "zh": "决定血袋的掉落率（%）。"
+        }
+      },
+      "ItemDrop::ValuableItems": {
+        "name": "贵重物品",
+        "desc": {
+          "src": "Determines the drop rate of valuable items (Amber, AmberPearl, AncientCoin/Coins, Ruby) in %.",
+          "zh": "决定贵重物品（琥珀、琥珀珍珠、古币/硬币、红宝石）的掉落率（%）。"
+        }
+      },
+      "Inventory::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the inventory section",
+          "zh": "设为 true 以启用背包节"
+        }
+      },
+      "Inventory::playerinventoryrows": {
+        "name": "玩家物品栏行数",
+        "desc": {
+          "src": "Determines the amount of inventory rows",
+          "zh": "决定背包的行数"
+        }
+      },
+      "Inventory::toptobottomfill": {
+        "name": "自上而下填充",
+        "desc": {
+          "src": "Set this to true to enable the inventory to fill from the top to the bototm",
+          "zh": "设为 true 让背包从上到下填充"
+        }
+      },
+      "Inventory::maxstacksizemultiplier": {
+        "name": "最大堆叠倍率",
+        "desc": {
+          "src": "Determines the stack size of items in a % multiplier",
+          "zh": "以百分比倍率决定物品的叠加上限"
+        }
+      },
+      "General::RowsToSwitch": {
+        "name": "切换行数",
+        "desc": {
+          "src": "Rows of inventory to switch via hotkey",
+          "zh": "通过快捷键切换的背包行数"
+        }
+      },
+      "General::HotKey": {
+        "name": "热键",
+        "desc": {
+          "src": "Hotkey to initiate switch.",
+          "zh": "用于触发切换的快捷键。"
+        },
+        "value": {
+          "src": "`",
+          "zh": ""
+        }
+      },
+      "Ship::sailforcefactor": {
+        "name": "帆力系数",
+        "desc": {
+          "src": "Change this to change the ship speed.",
+          "zh": "修改此项以改变船速。"
+        }
+      },
+      "Ship::rudderspeed": {
+        "name": "船舵速度",
+        "desc": {
+          "src": "Change this to modify how fast the rudder turns",
+          "zh": "修改此项以改变船舵转动的快慢"
+        }
+      },
+      "Ship::stearforce": {
+        "name": "转向力",
+        "desc": {
+          "src": "Change this to modify how much force the stearing exerts",
+          "zh": "修改此项以改变转向的力度"
+        }
+      },
+      "Ship::shipFireRested": {
+        "name": "船上获得休息",
+        "desc": {
+          "src": "Set to true to enable the firepit on the ship to give rested bonus.",
+          "zh": "设为 true 让船上的火盆提供休息加成。"
+        }
+      },
+      "Crafting::Crafting Section Enabled": {
+        "name": "启用制作分区",
+        "desc": {
+          "src": "Set this to false to disable the crafting section.",
+          "zh": "设为 false 以禁用制作节。"
+        }
+      },
+      "Crafting::craftingroofrequired": {
+        "name": "制作需要屋顶",
+        "desc": {
+          "src": "Set this to false to disable crafting stations needing a roof.",
+          "zh": "设为 false 以取消制作台需要屋顶的限制。"
+        }
+      },
+      "Crafting::Craft from Carts": {
+        "name": "从板车制作",
+        "desc": {
+          "src": "Set this to true to enable crafting from carts.",
+          "zh": "设为 true 以启用从手推车制作。"
+        }
+      },
+      "Crafting::Craft from Ships": {
+        "name": "从船只制作",
+        "desc": {
+          "src": "Set this to true to enable crafting from ships.",
+          "zh": "设为 true 以启用从船上制作。"
+        }
+      },
+      "Crafting::Craft from Chests": {
+        "name": "从宝箱制作",
+        "desc": {
+          "src": "Set this to true to enable crafting from Chests.",
+          "zh": "设为 true 以启用从箱子制作。"
+        }
+      },
+      "Crafting::Craft from Workbench": {
+        "name": "从工作台制作",
+        "desc": {
+          "src": "If in a workbench area, use it as a reference point when scanning for chests.",
+          "zh": "若在工作台范围内，则将其作为扫描箱子时的参照点。"
+        }
+      },
+      "Crafting::Ignore Private Area Check": {
+        "name": "忽略私人区域检查",
+        "desc": {
+          "src": "Set this to true to allow crafting from warded areas",
+          "zh": "设为 true 以允许在有守护结界的区域内制作"
+        }
+      },
+      "Crafting::Craft from Chest Range": {
+        "name": "从宝箱制作范围",
+        "desc": {
+          "src": "Range of the detection of chests.",
+          "zh": "箱子的检测范围。"
+        }
+      },
+      "Crafting::Enable Area Repair": {
+        "name": "启用范围修复",
+        "desc": {
+          "src": "Set this to true to enable area repair.",
+          "zh": "设为 true 以启用区域修理。"
+        }
+      },
+      "Crafting::Area Repair Range": {
+        "name": "范围修复半径",
+        "desc": {
+          "src": "Radius of the area repair",
+          "zh": "区域修理的半径"
+        }
+      },
+      "Crafting::Disable Cooking Station": {
+        "name": "禁用烹饪台",
+        "desc": {
+          "src": "Set this to true to disable crafting from cooking station containers.",
+          "zh": "设为 true 以禁止从烹饪台容器制作。"
+        }
+      },
+      "Crafting::Workbench Crafting Range": {
+        "name": "工作台制作范围",
+        "desc": {
+          "src": "Set this to determine the range of crafting from a workbench.",
+          "zh": "设置从工作台制作的范围。"
+        }
+      },
+      "Crafting::Space Requirement": {
+        "name": "空间需求",
+        "desc": {
+          "src": "Set this to false to be able to place crafting station upgrades closer.",
+          "zh": "设为 false 即可把制作台升级件放得更近。"
+        }
+      },
+      "Gather::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the gather section",
+          "zh": "设为 true 以启用采集节"
+        }
+      },
+      "Gather::Dropchance": {
+        "name": "掉落概率",
+        "desc": {
+          "src": "As example by default scrap piles in dungeons have a 20% chance to drop a item, if you set this option to 200, you will then have a 60% chance to drop iron.",
+          "zh": "例如，地牢里的废料堆默认有 20% 的几率掉落一件物品；如果你把此项设为 200，就会有 60% 的几率掉落铁。"
+        }
+      },
+      "Gather::wood": {
+        "name": "木材",
+        "desc": {
+          "src": "Determines the drop rate of wood in %. For example, if the value is set to 50, then 10 pieces of wood would now drop as 15. This can be negative.",
+          "zh": "决定木材的掉落率（%）。例如，如果设为 50，那么原本掉落 10 块木材现在会掉落 15 块。可以为负值。"
+        }
+      },
+      "Gather::fineWood": {
+        "name": "细木",
+        "desc": {
+          "src": "Determines the drop rate of fine wood in %.",
+          "zh": "决定细木的掉落率（%）。"
+        }
+      },
+      "Gather::coreWood": {
+        "name": "圆木",
+        "desc": {
+          "src": "Determines the drop rate of core wood in %.",
+          "zh": "决定芯木的掉落率（%）。"
+        }
+      },
+      "Gather::elderBark": {
+        "name": "古树皮",
+        "desc": {
+          "src": "Determines the drop rate of ancient bark in %.",
+          "zh": "决定上古树皮的掉落率（%）。"
+        }
+      },
+      "Gather::ironScrap": {
+        "name": "铁碎屑",
+        "desc": {
+          "src": "Determines the drop rate of scrap iron in %.",
+          "zh": "决定废铁的掉落率（%）。"
+        }
+      },
+      "Gather::tinOre": {
+        "name": "锡矿",
+        "desc": {
+          "src": "Determines the drop rate of tin ore in %.",
+          "zh": "决定锡矿石的掉落率（%）。"
+        }
+      },
+      "Gather::copperOre": {
+        "name": "铜矿",
+        "desc": {
+          "src": "Determines the drop rate of copper ore in %.",
+          "zh": "决定铜矿的掉落率（%）。"
+        }
+      },
+      "Gather::silverOre": {
+        "name": "银矿",
+        "desc": {
+          "src": "Determines the drop rate of silver ore in %.",
+          "zh": "决定银矿的掉落率（%）。"
+        }
+      },
+      "Gather::chitin": {
+        "name": "甲壳素",
+        "desc": {
+          "src": "Determines the drop rate of chitin in %.",
+          "zh": "决定甲壳素的掉落率（%）。"
+        }
+      },
+      "Gather::stone": {
+        "name": "石头",
+        "desc": {
+          "src": "Determines the drop rate of stone in %.",
+          "zh": "决定石头的掉落率（%）。"
+        }
+      },
+      "Gather::YggdrasilWood": {
+        "name": "世界之树木",
+        "desc": {
+          "src": "Determines the drop rate of yggdrasil wood in %.",
+          "zh": "决定世界树之木的掉落率（%）。"
+        }
+      },
+      "Gather::SoftTissue": {
+        "name": "软组织",
+        "desc": {
+          "src": "Determine the drop rate of soft tissue scrap in %",
+          "zh": "决定软组织碎片的掉落率（%）"
+        }
+      },
+      "Gather::Black Marble": {
+        "name": "黑大理石",
+        "desc": {
+          "src": "Determine the drop rate of black marble in %",
+          "zh": "决定黑色大理石的掉落率（%）"
+        }
+      },
+      "Gather::BlackMetalScrap": {
+        "name": "黑金属碎屑",
+        "desc": {
+          "src": "Determine the drop rate of black metal scrap in %",
+          "zh": "决定黑金属碎片的掉落率（%）"
+        }
+      },
+      "Gather::GreydwarfEye": {
+        "name": "灰矮人之眼",
+        "desc": {
+          "src": "Determine the drop rate of Greydwarf Eyes in %",
+          "zh": "决定灰矮人之眼的掉落率（%）"
+        }
+      },
+      "FoodDrop::FoodDropMinimumEnabled": {
+        "name": "启用食物掉落下限",
+        "desc": {
+          "src": "Set this to true to set the minimum for meat drops to 1",
+          "zh": "设为 true 后肉类掉落最少为 1"
+        }
+      },
+      "FoodDrop::RawMeat": {
+        "name": "生肉",
+        "desc": {
+          "src": "Determine the drop rate of raw meat in %",
+          "zh": "决定生肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::DeerMeat": {
+        "name": "鹿肉",
+        "desc": {
+          "src": "Determine the drop rate of deer meat in %",
+          "zh": "决定鹿肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::HareMeat": {
+        "name": "野兔肉",
+        "desc": {
+          "src": "Determine the drop rate of hare meat in %",
+          "zh": "决定兔肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::LoxMeat": {
+        "name": "平原牦牛肉",
+        "desc": {
+          "src": "Determine the drop rate of lox meat in %",
+          "zh": "决定洛克肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::SerpentMeat": {
+        "name": "蛟龙肉",
+        "desc": {
+          "src": "Determine the drop rate of serpent meat in %",
+          "zh": "决定海蛇肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::WolfMeat": {
+        "name": "狼肉",
+        "desc": {
+          "src": "Determine the drop rate of wolf meat in %",
+          "zh": "决定狼肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::ChickenMeat": {
+        "name": "鸡肉",
+        "desc": {
+          "src": "Determine the drop rate of chicken meat in %",
+          "zh": "决定鸡肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::NeckTail": {
+        "name": "蜥蜴精尾巴",
+        "desc": {
+          "src": "Determine the drop rate of neck meat in %",
+          "zh": "决定尼斯肉的掉落率（%）"
+        }
+      },
+      "FoodDrop::SeekerMeat": {
+        "name": "邪蛛肉",
+        "desc": {
+          "src": "Determine the drop rate of seeker meat in %",
+          "zh": "决定邪蛛探索者肉的掉落率（%）"
+        }
+      },
+      "Fireplace::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the Fireplace section.",
+          "zh": "设为 true 以启用壁炉节。"
+        }
+      },
+      "Fireplace::Fireplace Auto range": {
+        "name": "壁炉自动范围",
+        "desc": {
+          "src": "Range of the Fireplace to pull resources from firewood chests.",
+          "zh": "壁炉从木柴箱取料的范围。"
+        }
+      },
+      "Fireplace::Fireplace Auto fuel": {
+        "name": "壁炉自动加燃料",
+        "desc": {
+          "src": "Auto fills the Fireplace from nearby chests.",
+          "zh": "用附近的箱子自动为壁炉补充燃料。"
+        }
+      },
+      "Fireplace::Fireplace Infinite fuel": {
+        "name": "壁炉无限燃料",
+        "desc": {
+          "src": "Set this to true to make the Fireplace have infinite fuel.",
+          "zh": "设为 true 让壁炉拥有无限燃料。"
+        }
+      },
+      "Fireplace::Torch Auto range": {
+        "name": "火把自动范围",
+        "desc": {
+          "src": "Range of the Torch to pull resources from firewood chests.",
+          "zh": "火把从木柴箱取料的范围。"
+        }
+      },
+      "Fireplace::Torch Auto fuel": {
+        "name": "火把自动加燃料",
+        "desc": {
+          "src": "Auto fills the Torch from nearby chests.",
+          "zh": "用附近的箱子自动为火把补充燃料。"
+        }
+      },
+      "Fireplace::Torch Infinite fuel": {
+        "name": "火把无限燃料",
+        "desc": {
+          "src": "Set this to true to make the Torch have infinite fuel.",
+          "zh": "设为 true 让火把拥有无限燃料。"
+        }
+      },
+      "Fireplace::Brazier Auto range": {
+        "name": "火盆自动范围",
+        "desc": {
+          "src": "Range of the Brazier to pull resources from firewood chests.",
+          "zh": "火盆从木柴箱取料的范围。"
+        }
+      },
+      "Fireplace::Brazier Auto fuel": {
+        "name": "火盆自动加燃料",
+        "desc": {
+          "src": "Auto fills the Brazier from nearby chests.",
+          "zh": "用附近的箱子自动为火盆补充燃料。"
+        }
+      },
+      "Fireplace::Brazier Infinite fuel": {
+        "name": "火盆无限燃料",
+        "desc": {
+          "src": "Set this to true to make the Brazier have infinite fuel.",
+          "zh": "设为 true 让火盆拥有无限燃料。"
+        }
+      },
+      "Player::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true if you want the player configuration section enabled",
+          "zh": "想要启用玩家配置节就设为 true"
+        }
+      },
+      "Player::basemaximumweight": {
+        "name": "基础最大重量",
+        "desc": {
+          "src": "This is the base amount of maxmimum weight",
+          "zh": "这是基础最大负重"
+        }
+      },
+      "Player::basestamina": {
+        "name": "基础耐力",
+        "desc": {
+          "src": "Base amount of stamina",
+          "zh": "基础耐力值"
+        }
+      },
+      "Player::basehp": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Base amount of HP",
+          "zh": "基础生命值"
+        }
+      },
+      "Player::baseMegingjordBuff": {
+        "name": "梅金吉奧德加成",
+        "desc": {
+          "src": "Base Megingjord Buff",
+          "zh": "基础梅金吉奥德加成"
+        }
+      },
+      "Player::auto repair": {
+        "name": "自动修复",
+        "desc": {
+          "src": "Set this to true if you want to auto repair items when interacting with workbench",
+          "zh": "与工作台互动时想自动修理物品就设为 true"
+        }
+      },
+      "Player::Wet From Rain": {
+        "name": "下雨淋湿",
+        "desc": {
+          "src": "Set this to false to disable wet from rain",
+          "zh": "设为 false 以禁用淋雨变湿"
+        }
+      },
+      "Player::Comfort Radius": {
+        "name": "舒适半径",
+        "desc": {
+          "src": "Radius of Comfort Pieces",
+          "zh": "舒适物件的半径"
+        }
+      },
+      "Player::restedOnStart": {
+        "name": "出生即休息",
+        "desc": {
+          "src": "Set this to true to start with rested bonus",
+          "zh": "设为 true 以在开局时带上休息加成"
+        }
+      },
+      "Player::restedDurationOnStart": {
+        "name": "出生休息时长",
+        "desc": {
+          "src": "Duration of rested bonus on start in seconds. Needs rested on start enabled to work.",
+          "zh": "开局时休息加成持续的秒数。需要先开启「开局带休息加成」才会生效。"
+        }
+      },
+      "Plant::needgrowspace": {
+        "name": "需要生长空间",
+        "desc": {
+          "src": "Set this to false to allow planting without grow space",
+          "zh": "设为 false 以允许在没有生长空间时种植"
+        }
+      },
+      "Plant::needcultivatedground": {
+        "name": "需要开垦地面",
+        "desc": {
+          "src": "Set this to false to allow planting without cultivated ground",
+          "zh": "设为 false 以允许在未开垦的地面上种植"
+        }
+      },
+      "Container::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable this section for container",
+          "zh": "设为 true 以对容器启用本节"
+        }
+      },
+      "Container::Wood Chest Rows": {
+        "name": "木宝箱行数",
+        "desc": {
+          "src": "This setting affects the rows in wood chests",
+          "zh": "此项影响木箱的行数"
+        }
+      },
+      "Container::Wood Chest Columns": {
+        "name": "木宝箱列数",
+        "desc": {
+          "src": "This setting affects the columns in wood chests",
+          "zh": "此项影响木箱的列数"
+        }
+      },
+      "Container::Iron Chest Rows": {
+        "name": "铁宝箱行数",
+        "desc": {
+          "src": "This setting affects the rows in iron chests",
+          "zh": "此项影响铁箱的行数"
+        }
+      },
+      "Container::Iron Chest Columns": {
+        "name": "铁宝箱列数",
+        "desc": {
+          "src": "This setting affects the columns in iron chests",
+          "zh": "此项影响铁箱的列数"
+        }
+      },
+      "Container::Black Metal Chest Rows": {
+        "name": "黑金属宝箱行数",
+        "desc": {
+          "src": "This setting affects the rows in black metal chests",
+          "zh": "此项影响黑金属箱的行数"
+        }
+      },
+      "Container::Black Metal Chest Columns": {
+        "name": "黑金属宝箱列数",
+        "desc": {
+          "src": "This setting affects the columns in black metal chests",
+          "zh": "此项影响黑金属箱的列数"
+        }
+      },
+      "Container::Private Chest Rows": {
+        "name": "私人宝箱行数",
+        "desc": {
+          "src": "This setting affects the rows in private chests",
+          "zh": "此项影响私人箱的行数"
+        }
+      },
+      "Container::Private Chest Columns": {
+        "name": "私人宝箱列数",
+        "desc": {
+          "src": "This setting affects the columns in private chests",
+          "zh": "此项影响私人箱的列数"
+        }
+      },
+      "Container::Karve Chest Rows": {
+        "name": "维京船宝箱行数",
+        "desc": {
+          "src": "This setting affects the rows in private chests",
+          "zh": "此项影响私人箱的行数"
+        }
+      },
+      "Container::Karve Chest Columns": {
+        "name": "维京船宝箱列数",
+        "desc": {
+          "src": "This setting affects the columns in private chests",
+          "zh": "此项影响私人箱的列数"
+        }
+      },
+      "Container::Viking Ship Chest Rows": {
+        "name": "维京长船宝箱行数",
+        "desc": {
+          "src": "This setting affects the rows in private chests",
+          "zh": "此项影响私人箱的行数"
+        }
+      },
+      "Container::Viking Ship Columns": {
+        "name": "维京长船宝箱列数",
+        "desc": {
+          "src": "This setting affects the columns in private chests",
+          "zh": "此项影响私人箱的列数"
+        }
+      },
+      "Container::Cart Chest Rows": {
+        "name": "板车宝箱行数",
+        "desc": {
+          "src": "This setting affects the rows in private chests",
+          "zh": "此项影响私人箱的行数"
+        }
+      },
+      "Container::Cart Chest Columns": {
+        "name": "板车宝箱列数",
+        "desc": {
+          "src": "This setting affects the columns in private chests",
+          "zh": "此项影响私人箱的列数"
+        }
+      },
+      "Kiln::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the kiln section.",
+          "zh": "设为 true 以启用木炭窑节。"
+        }
+      },
+      "Kiln::Kiln Max Wood": {
+        "name": "炭窑最大木材",
+        "desc": {
+          "src": "The max amount of wood a kiln can take.",
+          "zh": "木炭窑最多能容纳的木材量。"
+        }
+      },
+      "Kiln::Kiln production speed": {
+        "name": "炭窑生产速度",
+        "desc": {
+          "src": "The production speed of the kiln in seconds to produce a piece of coal.",
+          "zh": "木炭窑生产一块木炭所需的时间（秒）。"
+        }
+      },
+      "Kiln::Dont Process finewood": {
+        "name": "不加工细木",
+        "desc": {
+          "src": "Set this to false allow processing of finewood.",
+          "zh": "设为 false 以允许处理细木。"
+        }
+      },
+      "Kiln::Dont Process core wood": {
+        "name": "不加工圆木",
+        "desc": {
+          "src": "Set this to false allow processing of core wood.",
+          "zh": "设为 false 以允许处理芯木。"
+        }
+      },
+      "Kiln::Kiln Auto range": {
+        "name": "炭窑自动范围",
+        "desc": {
+          "src": "Range of the kiln to pull resources.",
+          "zh": "木炭窑取料的范围。"
+        }
+      },
+      "Kiln::Kiln Auto deposit": {
+        "name": "炭窑自动投料",
+        "desc": {
+          "src": "Deposits items from the kiln into nearby chests.",
+          "zh": "把木炭窑的物品存入附近的箱子。"
+        }
+      },
+      "Kiln::Kiln Auto fuel": {
+        "name": "炭窑自动加燃料",
+        "desc": {
+          "src": "Auto fills the kiln from nearby chests.",
+          "zh": "用附近的箱子自动为木炭窑补充原料。"
+        }
+      },
+      "Kiln::Kiln auto stop threshold": {
+        "name": "炭窑自动停止阈值",
+        "desc": {
+          "src": "Amount of coal in nearby chests to stop auto production.",
+          "zh": "附近箱子里的煤达到多少时停止自动生产。"
+        }
+      },
+      "Smelter::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the smelter section.",
+          "zh": "设为 true 以启用熔炼炉节。"
+        }
+      },
+      "Smelter::Smelter Max Ore": {
+        "name": "冶炼炉最大矿石",
+        "desc": {
+          "src": "The max amount of ore a smelter can take.",
+          "zh": "熔炼炉最多能容纳的矿石量。"
+        }
+      },
+      "Smelter::Smelter Max Coal": {
+        "name": "冶炼炉最大木炭",
+        "desc": {
+          "src": "The max amount of coal a smelter can take.",
+          "zh": "熔炼炉最多能容纳的煤量。"
+        }
+      },
+      "Smelter::Smelter production speed": {
+        "name": "冶炼炉生产速度",
+        "desc": {
+          "src": "Production speed of the smelter in seconds to produce an ingot",
+          "zh": "熔炼炉生产一块金属锭所需的时间（秒）"
+        }
+      },
+      "Smelter::Smelter Coal per ingot": {
+        "name": "冶炼炉每锭木炭",
+        "desc": {
+          "src": "Amount of coal needed to produce an ingot.",
+          "zh": "生产一块金属锭所需的煤量。"
+        }
+      },
+      "Smelter::Smelter Auto range": {
+        "name": "冶炼炉自动范围",
+        "desc": {
+          "src": "Range of the smelter to pull resources.",
+          "zh": "熔炼炉取料的范围。"
+        }
+      },
+      "Smelter::Smelter Auto deposit": {
+        "name": "冶炼炉自动投料",
+        "desc": {
+          "src": "Deposits items from the smelter into nearby chests.",
+          "zh": "把熔炼炉的物品存入附近的箱子。"
+        }
+      },
+      "Smelter::Smelter Auto fuel": {
+        "name": "冶炼炉自动加燃料",
+        "desc": {
+          "src": "Auto fills the smelter from nearby chests.",
+          "zh": "用附近的箱子自动为熔炼炉补充原料。"
+        }
+      },
+      "Furnace::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the furnace section.",
+          "zh": "设为 true 以启用高炉节。"
+        }
+      },
+      "Furnace::Furnace Max Ore": {
+        "name": "高炉最大矿石",
+        "desc": {
+          "src": "The max amount of ore in a furnace.",
+          "zh": "高炉中矿石的最大量。"
+        }
+      },
+      "Furnace::Furnace Max Coal": {
+        "name": "高炉最大木炭",
+        "desc": {
+          "src": "The max amount of coal a furnace can take.",
+          "zh": "高炉最多能容纳的煤量。"
+        }
+      },
+      "Furnace::Furnace production speed": {
+        "name": "高炉生产速度",
+        "desc": {
+          "src": "Production speed of the furnace in seconds to produce an ingot.",
+          "zh": "高炉生产一块金属锭所需的时间（秒）。"
+        }
+      },
+      "Furnace::Furnace Coal per Ingot": {
+        "name": "高炉每锭木炭",
+        "desc": {
+          "src": "Amount of coal needed to produce an ingot.",
+          "zh": "生产一块金属锭所需的煤量。"
+        }
+      },
+      "Furnace::Furnace Auto range": {
+        "name": "高炉自动范围",
+        "desc": {
+          "src": "Range of the furnace to pull resources.",
+          "zh": "高炉取料的范围。"
+        }
+      },
+      "Furnace::Furnace Auto deposit": {
+        "name": "高炉自动投料",
+        "desc": {
+          "src": "Deposits items from the furnace into nearby chests.",
+          "zh": "把高炉的物品存入附近的箱子。"
+        }
+      },
+      "Furnace::Furnace Auto fuel": {
+        "name": "高炉自动加燃料",
+        "desc": {
+          "src": "Auto fills the furnace from nearby chests.",
+          "zh": "用附近的箱子自动为高炉补充原料。"
+        }
+      },
+      "Windmill::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the windmill section.",
+          "zh": "设为 true 以启用风车节。"
+        }
+      },
+      "Windmill::Windmill Max Barley": {
+        "name": "风车大麦上限",
+        "desc": {
+          "src": "Max amount of barley in a windmill.",
+          "zh": "风车中大麦的最大量。"
+        }
+      },
+      "Windmill::Windmill production speed": {
+        "name": "风车生产速度",
+        "desc": {
+          "src": "Production speed of the windmill in seconds to produce flour.",
+          "zh": "风车生产面粉所需的时间（秒）。"
+        }
+      },
+      "Windmill::Windmill Auto range": {
+        "name": "风车自动范围",
+        "desc": {
+          "src": "Range of the Windmill to pull resources.",
+          "zh": "风车取料的范围。"
+        }
+      },
+      "Windmill::Windmill Auto deposit": {
+        "name": "风车自动投料",
+        "desc": {
+          "src": "Deposits items from the Windmill into nearby chests.",
+          "zh": "把风车的物品存入附近的箱子。"
+        }
+      },
+      "Windmill::Windmill Auto fuel": {
+        "name": "风车自动加燃料",
+        "desc": {
+          "src": "Auto fills the windmill from nearby chests.",
+          "zh": "用附近的箱子自动为风车补充原料。"
+        }
+      },
+      "SpinningWheel::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the spinning wheel section.",
+          "zh": "设为 true 以启用纺车节。"
+        }
+      },
+      "SpinningWheel::Spinning Wheel Max Flax": {
+        "name": "纺车亚麻上限",
+        "desc": {
+          "src": "Max amount of flax in a windmill.",
+          "zh": "风车中亚麻的最大量。"
+        }
+      },
+      "SpinningWheel::Spinning Wheel production speed": {
+        "name": "纺车生产速度",
+        "desc": {
+          "src": "Production speed of the spinning wheel in seconds to produce one item",
+          "zh": "纺车生产一件物品所需的时间（秒）"
+        }
+      },
+      "SpinningWheel::Spinning Wheel Auto range": {
+        "name": "纺车自动范围",
+        "desc": {
+          "src": "Range of the Spinning Wheel to pull resources.",
+          "zh": "纺车取料的范围。"
+        }
+      },
+      "SpinningWheel::Spinning Wheel Auto deposit": {
+        "name": "纺车自动投料",
+        "desc": {
+          "src": "Deposits items from the Spinning Wheel into nearby chests.",
+          "zh": "把纺车的物品存入附近的箱子。"
+        }
+      },
+      "SpinningWheel::Spinning Wheel Auto fuel": {
+        "name": "纺车自动加燃料",
+        "desc": {
+          "src": "Autofills the Spinning Wheel from nearby chests.",
+          "zh": "用附近的箱子自动为纺车补充原料。"
+        }
+      },
+      "EitrRefinery::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable the Eitr Refinery section.",
+          "zh": "设为 true 以启用埃达精炼厂节。"
+        }
+      },
+      "EitrRefinery::Eitr Refinery Max tissue": {
+        "name": "提炼器最大组织",
+        "desc": {
+          "src": "The max amount of tissue in a Eitr Refinery.",
+          "zh": "埃达精炼厂中软组织的最大量。"
+        }
+      },
+      "EitrRefinery::Eitr Refinery Max Sap": {
+        "name": "提炼器最大树汁",
+        "desc": {
+          "src": "The max amount of sap an Eitr Refinery can take.",
+          "zh": "埃达精炼厂最多能容纳的树液量。"
+        }
+      },
+      "EitrRefinery::Eitr Refinery production speed": {
+        "name": "提炼器生产速度",
+        "desc": {
+          "src": "Production speed of the Eitr Refinery in seconds to produce eitr.",
+          "zh": "埃达精炼厂生产一份埃达之能所需的时间（秒）。"
+        }
+      },
+      "EitrRefinery::Eitr Refinery sap per eitr": {
+        "name": "每埃达耗树汁",
+        "desc": {
+          "src": "Amount of sap needed to produce a eitr.",
+          "zh": "生产一份埃达之能所需的树液量。"
+        }
+      },
+      "EitrRefinery::Eitr Refinery Auto range": {
+        "name": "提炼器自动范围",
+        "desc": {
+          "src": "Range of the Eitr Refinery to pull resources.",
+          "zh": "埃达精炼厂取料的范围。"
+        }
+      },
+      "EitrRefinery::Eitr Refinery Auto deposit": {
+        "name": "提炼器自动投料",
+        "desc": {
+          "src": "Deposits items from the Eitr Refinery into nearby chests.",
+          "zh": "把埃达精炼厂的物品存入附近的箱子。"
+        }
+      },
+      "EitrRefinery::Eitr Refinery Auto fuel": {
+        "name": "提炼器自动加燃料",
+        "desc": {
+          "src": "Autofills the Eitr Refinery from nearby chests.",
+          "zh": "用附近的箱子自动为埃达精炼厂补充原料。"
+        }
+      },
+      "Sap::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable this section for sap collectors",
+          "zh": "设为 true 以对树液采集器启用本节"
+        }
+      },
+      "Sap::Root Max Capacity": {
+        "name": "树根最大容量",
+        "desc": {
+          "src": "This setting affects the max capacity of roots",
+          "zh": "此项影响树根的最大容量"
+        }
+      },
+      "Sap::Sap Regen per Sec": {
+        "name": "树汁每秒恢复",
+        "desc": {
+          "src": "This setting affects the sap regen rate in roots per second",
+          "zh": "此项影响树根的树液再生速率（每秒）"
+        }
+      },
+      "Sap::Collector Seconds per Unit": {
+        "name": "每单位收集秒数",
+        "desc": {
+          "src": "This setting affects the amount of seconds it takes to get one sap",
+          "zh": "此项影响获得一份树液所需的秒数"
+        }
+      },
+      "Sap::Collector Max Capacity": {
+        "name": "收集器最大容量",
+        "desc": {
+          "src": "This setting affects the max capacity of the sap collector",
+          "zh": "此项影响树液采集器的最大容量"
+        }
+      },
+      "ZSFX::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Set this to true to enable this section for custom sfx",
+          "zh": "设为 true 以对自定义音效启用本节"
+        }
+      },
+      "ZSFX::Debug Mode": {
+        "name": "调试模式",
+        "desc": {
+          "src": "Set this to true to enable debug mode",
+          "zh": "设为 true 可开启调试模式"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Viking Ship Columns": {
+      "src": "Viking Ship Columns",
+      "zh": "维京船列数",
+      "seg": "names"
+    },
+    "Root Max Capacity": {
+      "src": "Root Max Capacity",
+      "zh": "树根最大容量",
+      "seg": "names"
+    },
+    "Collector Max Capacity": {
+      "src": "Collector Max Capacity",
+      "zh": "采集器最大容量",
+      "seg": "names"
+    },
+    "Space Requirement": {
+      "src": "Space Requirement",
+      "zh": "空间需求",
+      "seg": "names"
+    },
+    "Black Marble": {
+      "src": "Black Marble",
+      "zh": "黑大理石",
+      "seg": "names"
+    },
+    "Wet From Rain": {
+      "src": "Wet From Rain",
+      "zh": "淋雨变湿",
+      "seg": "names"
+    },
+    "Kiln Max Wood": {
+      "src": "Kiln Max Wood",
+      "zh": "木炭窑最大木材量",
+      "seg": "names"
+    },
+    "Smelter Max Coal": {
+      "src": "Smelter Max Coal",
+      "zh": "熔炼炉最大煤量",
+      "seg": "names"
+    },
+    "Furnace Max Coal": {
+      "src": "Furnace Max Coal",
+      "zh": "高炉最大煤量",
+      "seg": "names"
+    },
+    "Windmill Max Barley": {
+      "src": "Windmill Max Barley",
+      "zh": "风车最大大麦量",
+      "seg": "names"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:DropTable_GetDropList_Patch.Postfix"
+      ],
+      "seg": "dialogs"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "homes": [
+        "method:DropTable_GetDropList_Patch.Postfix",
+        "method:DropTable_GetDropListItems_Patch..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:DropTable_GetDropList_Patch.Postfix"
+      ],
+      "seg": "dialogs"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:DropTable_GetDropList_Patch.Postfix",
+        "method:DropTable_GetDropListItems_Patch..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "homes": [
+        "method:DropTable_GetDropList_Patch.Postfix",
+        "method:DropTable_GetDropListItems_Patch..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Firewood Chest": {
+      "src": "Firewood Chest",
+      "zh": "木柴箱",
+      "seg": "tips"
+    },
+    "Chest for storing wood for the fires to pull from.": {
+      "src": "Chest for storing wood for the fires to pull from.",
+      "zh": "用于存放木柴、供火源取用的箱子。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "工艺合成",
+      "seg": "tips"
+    },
+    "hotbar switch config reloaded": {
+      "src": "hotbar switch config reloaded",
+      "zh": "快捷栏切换配置已重新加载",
+      "seg": "tips"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船",
+      "seg": "tips"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "物品栏",
+      "seg": "tips"
+    },
+    "Grave": {
+      "src": "Grave",
+      "zh": "坟墓",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Material": {
+      "src": "Material",
+      "zh": "材料",
+      "seg": "tips"
+    },
+    "Ammo": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "seg": "tips"
+    },
+    "Rested": {
+      "src": "Rested",
+      "zh": "休息好了",
+      "seg": "tips"
+    },
+    "1. General": {
+      "src": "1. General",
+      "zh": "1. 通用",
+      "seg": "tips"
+    },
+    "Set this to true to enable this mod": {
+      "src": "Set this to true to enable this mod",
+      "zh": "设为 true 以启用本 MOD",
+      "seg": "tips"
+    },
+    "Enable Debug Logging": {
+      "src": "Enable Debug Logging",
+      "zh": "开启调试日志",
+      "seg": "tips"
+    },
+    "Set this to true to enable debug logging for smelters and fireplaces.": {
+      "src": "Set this to true to enable debug logging for smelters and fireplaces.",
+      "zh": "设为 true 可开启熔炉与壁炉的调试日志。",
+      "seg": "tips"
+    },
+    "Beehive": {
+      "src": "Beehive",
+      "zh": "蜂房",
+      "seg": "tips"
+    },
+    "Set this to true if you want this section enabled": {
+      "src": "Set this to true if you want this section enabled",
+      "zh": "想要启用本节就设为 true",
+      "seg": "tips"
+    },
+    "This is the max amount of honey allowed in beehives": {
+      "src": "This is the max amount of honey allowed in beehives",
+      "zh": "蜂箱中允许存放的最大蜂蜜量",
+      "seg": "tips"
+    },
+    "Speed of honey production in seconds": {
+      "src": "Speed of honey production in seconds",
+      "zh": "蜂蜜生产速度（秒）",
+      "seg": "tips"
+    },
+    "Container": {
+      "src": "Container",
+      "zh": "容器",
+      "seg": "tips"
+    },
+    "Set this to true to enable this section for container": {
+      "src": "Set this to true to enable this section for container",
+      "zh": "设为 true 以对容器启用本节",
+      "seg": "tips"
+    },
+    "Wood Chest Rows": {
+      "src": "Wood Chest Rows",
+      "zh": "木箱行数",
+      "seg": "tips"
+    },
+    "This setting affects the rows in wood chests": {
+      "src": "This setting affects the rows in wood chests",
+      "zh": "此项影响木箱的行数",
+      "seg": "tips"
+    },
+    "Wood Chest Columns": {
+      "src": "Wood Chest Columns",
+      "zh": "木箱列数",
+      "seg": "tips"
+    },
+    "This setting affects the columns in wood chests": {
+      "src": "This setting affects the columns in wood chests",
+      "zh": "此项影响木箱的列数",
+      "seg": "tips"
+    },
+    "Iron Chest Rows": {
+      "src": "Iron Chest Rows",
+      "zh": "铁箱行数",
+      "seg": "tips"
+    },
+    "This setting affects the rows in iron chests": {
+      "src": "This setting affects the rows in iron chests",
+      "zh": "此项影响铁箱的行数",
+      "seg": "tips"
+    },
+    "Iron Chest Columns": {
+      "src": "Iron Chest Columns",
+      "zh": "铁箱列数",
+      "seg": "tips"
+    },
+    "This setting affects the columns in iron chests": {
+      "src": "This setting affects the columns in iron chests",
+      "zh": "此项影响铁箱的列数",
+      "seg": "tips"
+    },
+    "Black Metal Chest Rows": {
+      "src": "Black Metal Chest Rows",
+      "zh": "黑金属箱行数",
+      "seg": "tips"
+    },
+    "This setting affects the rows in black metal chests": {
+      "src": "This setting affects the rows in black metal chests",
+      "zh": "此项影响黑金属箱的行数",
+      "seg": "tips"
+    },
+    "Black Metal Chest Columns": {
+      "src": "Black Metal Chest Columns",
+      "zh": "黑金属箱列数",
+      "seg": "tips"
+    },
+    "This setting affects the columns in black metal chests": {
+      "src": "This setting affects the columns in black metal chests",
+      "zh": "此项影响黑金属箱的列数",
+      "seg": "tips"
+    },
+    "Private Chest Rows": {
+      "src": "Private Chest Rows",
+      "zh": "私人箱行数",
+      "seg": "tips"
+    },
+    "This setting affects the rows in private chests": {
+      "src": "This setting affects the rows in private chests",
+      "zh": "此项影响私人箱的行数",
+      "seg": "tips"
+    },
+    "Private Chest Columns": {
+      "src": "Private Chest Columns",
+      "zh": "私人箱列数",
+      "seg": "tips"
+    },
+    "This setting affects the columns in private chests": {
+      "src": "This setting affects the columns in private chests",
+      "zh": "此项影响私人箱的列数",
+      "seg": "tips"
+    },
+    "Karve Chest Rows": {
+      "src": "Karve Chest Rows",
+      "zh": "克瓦船箱行数",
+      "seg": "tips"
+    },
+    "Karve Chest Columns": {
+      "src": "Karve Chest Columns",
+      "zh": "克瓦船箱列数",
+      "seg": "tips"
+    },
+    "Viking Ship Chest Rows": {
+      "src": "Viking Ship Chest Rows",
+      "zh": "维京船箱行数",
+      "seg": "tips"
+    },
+    "Cart Chest Rows": {
+      "src": "Cart Chest Rows",
+      "zh": "手推车箱行数",
+      "seg": "tips"
+    },
+    "Cart Chest Columns": {
+      "src": "Cart Chest Columns",
+      "zh": "手推车箱列数",
+      "seg": "tips"
+    },
+    "Fireplace": {
+      "src": "Fireplace",
+      "zh": "壁炉",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Set this to true to enable the Fireplace section.": {
+      "src": "Set this to true to enable the Fireplace section.",
+      "zh": "设为 true 以启用壁炉节。",
+      "seg": "tips"
+    },
+    "Fireplace Auto range": {
+      "src": "Fireplace Auto range",
+      "zh": "壁炉自动范围",
+      "seg": "tips"
+    },
+    "Range of the Fireplace to pull resources from firewood chests.": {
+      "src": "Range of the Fireplace to pull resources from firewood chests.",
+      "zh": "壁炉从木柴箱取料的范围。",
+      "seg": "tips"
+    },
+    "Fireplace Auto fuel": {
+      "src": "Fireplace Auto fuel",
+      "zh": "壁炉自动补充燃料",
+      "seg": "tips"
+    },
+    "Auto fills the Fireplace from nearby chests.": {
+      "src": "Auto fills the Fireplace from nearby chests.",
+      "zh": "用附近的箱子自动为壁炉补充燃料。",
+      "seg": "tips"
+    },
+    "Fireplace Infinite fuel": {
+      "src": "Fireplace Infinite fuel",
+      "zh": "壁炉无限燃料",
+      "seg": "tips"
+    },
+    "Set this to true to make the Fireplace have infinite fuel.": {
+      "src": "Set this to true to make the Fireplace have infinite fuel.",
+      "zh": "设为 true 让壁炉拥有无限燃料。",
+      "seg": "tips"
+    },
+    "Torch Auto range": {
+      "src": "Torch Auto range",
+      "zh": "火把自动范围",
+      "seg": "tips"
+    },
+    "Range of the Torch to pull resources from firewood chests.": {
+      "src": "Range of the Torch to pull resources from firewood chests.",
+      "zh": "火把从木柴箱取料的范围。",
+      "seg": "tips"
+    },
+    "Torch Auto fuel": {
+      "src": "Torch Auto fuel",
+      "zh": "火把自动补充燃料",
+      "seg": "tips"
+    },
+    "Auto fills the Torch from nearby chests.": {
+      "src": "Auto fills the Torch from nearby chests.",
+      "zh": "用附近的箱子自动为火把补充燃料。",
+      "seg": "tips"
+    },
+    "Torch Infinite fuel": {
+      "src": "Torch Infinite fuel",
+      "zh": "火把无限燃料",
+      "seg": "tips"
+    },
+    "Set this to true to make the Torch have infinite fuel.": {
+      "src": "Set this to true to make the Torch have infinite fuel.",
+      "zh": "设为 true 让火把拥有无限燃料。",
+      "seg": "tips"
+    },
+    "Brazier Auto range": {
+      "src": "Brazier Auto range",
+      "zh": "火盆自动范围",
+      "seg": "tips"
+    },
+    "Range of the Brazier to pull resources from firewood chests.": {
+      "src": "Range of the Brazier to pull resources from firewood chests.",
+      "zh": "火盆从木柴箱取料的范围。",
+      "seg": "tips"
+    },
+    "Brazier Auto fuel": {
+      "src": "Brazier Auto fuel",
+      "zh": "火盆自动补充燃料",
+      "seg": "tips"
+    },
+    "Auto fills the Brazier from nearby chests.": {
+      "src": "Auto fills the Brazier from nearby chests.",
+      "zh": "用附近的箱子自动为火盆补充燃料。",
+      "seg": "tips"
+    },
+    "Brazier Infinite fuel": {
+      "src": "Brazier Infinite fuel",
+      "zh": "火盆无限燃料",
+      "seg": "tips"
+    },
+    "Set this to true to make the Brazier have infinite fuel.": {
+      "src": "Set this to true to make the Brazier have infinite fuel.",
+      "zh": "设为 true 让火盆拥有无限燃料。",
+      "seg": "tips"
+    },
+    "Set this to true to enable this section for sap collectors": {
+      "src": "Set this to true to enable this section for sap collectors",
+      "zh": "设为 true 以对树液采集器启用本节",
+      "seg": "tips"
+    },
+    "This setting affects the max capacity of roots": {
+      "src": "This setting affects the max capacity of roots",
+      "zh": "此项影响树根的最大容量",
+      "seg": "tips"
+    },
+    "Sap Regen per Sec": {
+      "src": "Sap Regen per Sec",
+      "zh": "树液每秒再生",
+      "seg": "tips"
+    },
+    "This setting affects the sap regen rate in roots per second": {
+      "src": "This setting affects the sap regen rate in roots per second",
+      "zh": "此项影响树根的树液再生速率（每秒）",
+      "seg": "tips"
+    },
+    "Collector Seconds per Unit": {
+      "src": "Collector Seconds per Unit",
+      "zh": "采集器每单位所需秒数",
+      "seg": "tips"
+    },
+    "This setting affects the amount of seconds it takes to get one sap": {
+      "src": "This setting affects the amount of seconds it takes to get one sap",
+      "zh": "此项影响获得一份树液所需的秒数",
+      "seg": "tips"
+    },
+    "This setting affects the max capacity of the sap collector": {
+      "src": "This setting affects the max capacity of the sap collector",
+      "zh": "此项影响树液采集器的最大容量",
+      "seg": "tips"
+    },
+    "Set this to true to enable this section for custom sfx": {
+      "src": "Set this to true to enable this section for custom sfx",
+      "zh": "设为 true 以对自定义音效启用本节",
+      "seg": "tips"
+    },
+    "Debug Mode": {
+      "src": "Debug Mode",
+      "zh": "调试模式",
+      "seg": "tips"
+    },
+    "Set this to true to enable debug mode": {
+      "src": "Set this to true to enable debug mode",
+      "zh": "设为 true 可开启调试模式",
+      "seg": "tips"
+    },
+    "Crafting Section Enabled": {
+      "src": "Crafting Section Enabled",
+      "zh": "启用制作节",
+      "seg": "tips"
+    },
+    "Set this to false to disable the crafting section.": {
+      "src": "Set this to false to disable the crafting section.",
+      "zh": "设为 false 以禁用制作节。",
+      "seg": "tips"
+    },
+    "Set this to false to disable crafting stations needing a roof.": {
+      "src": "Set this to false to disable crafting stations needing a roof.",
+      "zh": "设为 false 以取消制作台需要屋顶的限制。",
+      "seg": "tips"
+    },
+    "Craft from Carts": {
+      "src": "Craft from Carts",
+      "zh": "从手推车制作",
+      "seg": "tips"
+    },
+    "Set this to true to enable crafting from carts.": {
+      "src": "Set this to true to enable crafting from carts.",
+      "zh": "设为 true 以启用从手推车制作。",
+      "seg": "tips"
+    },
+    "Craft from Ships": {
+      "src": "Craft from Ships",
+      "zh": "从船上制作",
+      "seg": "tips"
+    },
+    "Set this to true to enable crafting from ships.": {
+      "src": "Set this to true to enable crafting from ships.",
+      "zh": "设为 true 以启用从船上制作。",
+      "seg": "tips"
+    },
+    "Craft from Chests": {
+      "src": "Craft from Chests",
+      "zh": "从箱子制作",
+      "seg": "tips"
+    },
+    "Set this to true to enable crafting from Chests.": {
+      "src": "Set this to true to enable crafting from Chests.",
+      "zh": "设为 true 以启用从箱子制作。",
+      "seg": "tips"
+    },
+    "Craft from Workbench": {
+      "src": "Craft from Workbench",
+      "zh": "从工作台制作",
+      "seg": "tips"
+    },
+    "If in a workbench area, use it as a reference point when scanning for chests.": {
+      "src": "If in a workbench area, use it as a reference point when scanning for chests.",
+      "zh": "若在工作台范围内，则将其作为扫描箱子时的参照点。",
+      "seg": "tips"
+    },
+    "Ignore Private Area Check": {
+      "src": "Ignore Private Area Check",
+      "zh": "忽略私人区域检查",
+      "seg": "tips"
+    },
+    "Set this to true to allow crafting from warded areas": {
+      "src": "Set this to true to allow crafting from warded areas",
+      "zh": "设为 true 以允许在有守护结界的区域内制作",
+      "seg": "tips"
+    },
+    "Craft from Chest Range": {
+      "src": "Craft from Chest Range",
+      "zh": "从箱子制作的范围",
+      "seg": "tips"
+    },
+    "Range of the detection of chests.": {
+      "src": "Range of the detection of chests.",
+      "zh": "箱子的检测范围。",
+      "seg": "tips"
+    },
+    "Enable Area Repair": {
+      "src": "Enable Area Repair",
+      "zh": "启用区域修理",
+      "seg": "tips"
+    },
+    "Set this to true to enable area repair.": {
+      "src": "Set this to true to enable area repair.",
+      "zh": "设为 true 以启用区域修理。",
+      "seg": "tips"
+    },
+    "Area Repair Range": {
+      "src": "Area Repair Range",
+      "zh": "区域修理范围",
+      "seg": "tips"
+    },
+    "Radius of the area repair": {
+      "src": "Radius of the area repair",
+      "zh": "区域修理的半径",
+      "seg": "tips"
+    },
+    "Disable Cooking Station": {
+      "src": "Disable Cooking Station",
+      "zh": "禁用烹饪台",
+      "seg": "tips"
+    },
+    "Set this to true to disable crafting from cooking station containers.": {
+      "src": "Set this to true to disable crafting from cooking station containers.",
+      "zh": "设为 true 以禁止从烹饪台容器制作。",
+      "seg": "tips"
+    },
+    "Workbench Crafting Range": {
+      "src": "Workbench Crafting Range",
+      "zh": "工作台制作范围",
+      "seg": "tips"
+    },
+    "Set this to determine the range of crafting from a workbench.": {
+      "src": "Set this to determine the range of crafting from a workbench.",
+      "zh": "设置从工作台制作的范围。",
+      "seg": "tips"
+    },
+    "Set this to false to be able to place crafting station upgrades closer.": {
+      "src": "Set this to false to be able to place crafting station upgrades closer.",
+      "zh": "设为 false 即可把制作台升级件放得更近。",
+      "seg": "tips"
+    },
+    "Game": {
+      "src": "Game",
+      "zh": "游戏",
+      "seg": "tips"
+    },
+    "Set this to true if you want game configuration section enabled": {
+      "src": "Set this to true if you want game configuration section enabled",
+      "zh": "想要启用游戏配置节就设为 true",
+      "seg": "tips"
+    },
+    "I have arrived!": {
+      "src": "I have arrived!",
+      "zh": "我抵达了!",
+      "seg": "tips"
+    },
+    "Set this to true to disable build restrictions on spawn": {
+      "src": "Set this to true to disable build restrictions on spawn",
+      "zh": "设为 true 以解除出生点的建造限制",
+      "seg": "tips"
+    },
+    "Set this to true to enable the gather section": {
+      "src": "Set this to true to enable the gather section",
+      "zh": "设为 true 以启用采集节",
+      "seg": "tips"
+    },
+    "As example by default scrap piles in dungeons have a 20% chance to drop a item, if you set this option to 200, you will then have a 60% chance to drop iron.": {
+      "src": "As example by default scrap piles in dungeons have a 20% chance to drop a item, if you set this option to 200, you will then have a 60% chance to drop iron.",
+      "zh": "例如，地牢里的废料堆默认有 20% 的几率掉落一件物品；如果你把此项设为 200，就会有 60% 的几率掉落铁。",
+      "seg": "tips"
+    },
+    "wood": {
+      "src": "wood",
+      "zh": "木材",
+      "seg": "tips"
+    },
+    "Determines the drop rate of wood in %. For example, if the value is set to 50, then 10 pieces of wood would now drop as 15. This can be negative.": {
+      "src": "Determines the drop rate of wood in %. For example, if the value is set to 50, then 10 pieces of wood would now drop as 15. This can be negative.",
+      "zh": "决定木材的掉落率（%）。例如，如果设为 50，那么原本掉落 10 块木材现在会掉落 15 块。可以为负值。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of fine wood in %.": {
+      "src": "Determines the drop rate of fine wood in %.",
+      "zh": "决定细木的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of core wood in %.": {
+      "src": "Determines the drop rate of core wood in %.",
+      "zh": "决定芯木的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of ancient bark in %.": {
+      "src": "Determines the drop rate of ancient bark in %.",
+      "zh": "决定上古树皮的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of scrap iron in %.": {
+      "src": "Determines the drop rate of scrap iron in %.",
+      "zh": "决定废铁的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of tin ore in %.": {
+      "src": "Determines the drop rate of tin ore in %.",
+      "zh": "决定锡矿石的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of copper ore in %.": {
+      "src": "Determines the drop rate of copper ore in %.",
+      "zh": "决定铜矿的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of silver ore in %.": {
+      "src": "Determines the drop rate of silver ore in %.",
+      "zh": "决定银矿的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of chitin in %.": {
+      "src": "Determines the drop rate of chitin in %.",
+      "zh": "决定甲壳素的掉落率（%）。",
+      "seg": "tips"
+    },
+    "stone": {
+      "src": "stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Determines the drop rate of stone in %.": {
+      "src": "Determines the drop rate of stone in %.",
+      "zh": "决定石头的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of yggdrasil wood in %.": {
+      "src": "Determines the drop rate of yggdrasil wood in %.",
+      "zh": "决定世界树之木的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determine the drop rate of soft tissue scrap in %": {
+      "src": "Determine the drop rate of soft tissue scrap in %",
+      "zh": "决定软组织碎片的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of black marble in %": {
+      "src": "Determine the drop rate of black marble in %",
+      "zh": "决定黑色大理石的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of black metal scrap in %": {
+      "src": "Determine the drop rate of black metal scrap in %",
+      "zh": "决定黑金属碎片的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of Greydwarf Eyes in %": {
+      "src": "Determine the drop rate of Greydwarf Eyes in %",
+      "zh": "决定灰矮人之眼的掉落率（%）",
+      "seg": "tips"
+    },
+    "Set this to true to set the minimum for meat drops to 1": {
+      "src": "Set this to true to set the minimum for meat drops to 1",
+      "zh": "设为 true 后肉类掉落最少为 1",
+      "seg": "tips"
+    },
+    "Determine the drop rate of raw meat in %": {
+      "src": "Determine the drop rate of raw meat in %",
+      "zh": "决定生肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of deer meat in %": {
+      "src": "Determine the drop rate of deer meat in %",
+      "zh": "决定鹿肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of hare meat in %": {
+      "src": "Determine the drop rate of hare meat in %",
+      "zh": "决定兔肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of lox meat in %": {
+      "src": "Determine the drop rate of lox meat in %",
+      "zh": "决定洛克肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of serpent meat in %": {
+      "src": "Determine the drop rate of serpent meat in %",
+      "zh": "决定海蛇肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of wolf meat in %": {
+      "src": "Determine the drop rate of wolf meat in %",
+      "zh": "决定狼肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of chicken meat in %": {
+      "src": "Determine the drop rate of chicken meat in %",
+      "zh": "决定鸡肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of neck meat in %": {
+      "src": "Determine the drop rate of neck meat in %",
+      "zh": "决定尼斯肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Determine the drop rate of seeker meat in %": {
+      "src": "Determine the drop rate of seeker meat in %",
+      "zh": "决定邪蛛探索者肉的掉落率（%）",
+      "seg": "tips"
+    },
+    "Set this to true to enable the inventory section": {
+      "src": "Set this to true to enable the inventory section",
+      "zh": "设为 true 以启用背包节",
+      "seg": "tips"
+    },
+    "Determines the amount of inventory rows": {
+      "src": "Determines the amount of inventory rows",
+      "zh": "决定背包的行数",
+      "seg": "tips"
+    },
+    "Set this to true to enable the inventory to fill from the top to the bototm": {
+      "src": "Set this to true to enable the inventory to fill from the top to the bototm",
+      "zh": "设为 true 让背包从上到下填充",
+      "seg": "tips"
+    },
+    "Determines the stack size of items in a % multiplier": {
+      "src": "Determines the stack size of items in a % multiplier",
+      "zh": "以百分比倍率决定物品的叠加上限",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Rows of inventory to switch via hotkey": {
+      "src": "Rows of inventory to switch via hotkey",
+      "zh": "通过快捷键切换的背包行数",
+      "seg": "tips"
+    },
+    "Hotkey to initiate switch.": {
+      "src": "Hotkey to initiate switch.",
+      "zh": "用于触发切换的快捷键。",
+      "seg": "tips"
+    },
+    "Set this to true to turn off teleport prevention": {
+      "src": "Set this to true to turn off teleport prevention",
+      "zh": "设为 true 以关闭传送限制",
+      "seg": "tips"
+    },
+    "Set this to true to completely remove all movement speed penalties from equipped items": {
+      "src": "Set this to true to completely remove all movement speed penalties from equipped items",
+      "zh": "设为 true 以完全移除装备带来的所有移动速度惩罚",
+      "seg": "tips"
+    },
+    "Modifies the movement speed for equipped items as a percentage. Example: -50 reduces movement penalty by 50%, 100 doubles the penalty. Set to 0 to disable. Ignored if disableMovementModifier is true.": {
+      "src": "Modifies the movement speed for equipped items as a percentage. Example: -50 reduces movement penalty by 50%, 100 doubles the penalty. Set to 0 to disable. Ignored if disableMovementModifier is true.",
+      "zh": "以百分比修改装备带来的移动速度。例如：-50 会把移动惩罚降低 50%，100 则让惩罚翻倍。设为 0 即禁用。当 disableMovementModifier 为 true 时此项被忽略。",
+      "seg": "tips"
+    },
+    "Set this to true to force all hide drops to be minimum one": {
+      "src": "Set this to true to force all hide drops to be minimum one",
+      "zh": "设为 true 强制所有兽皮掉落最少为 1",
+      "seg": "tips"
+    },
+    "Determines the drop rate of deer hide in %.": {
+      "src": "Determines the drop rate of deer hide in %.",
+      "zh": "决定鹿皮的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of scale hide in %.": {
+      "src": "Determines the drop rate of scale hide in %.",
+      "zh": "决定鳞片皮的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of lox pelt in %.": {
+      "src": "Determines the drop rate of lox pelt in %.",
+      "zh": "决定洛克毛皮的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of leather scraps in %.": {
+      "src": "Determines the drop rate of leather scraps in %.",
+      "zh": "决定碎皮革的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of Wolf Pelt in %.": {
+      "src": "Determines the drop rate of Wolf Pelt in %.",
+      "zh": "决定狼皮的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of Bloodbags in %.": {
+      "src": "Determines the drop rate of Bloodbags in %.",
+      "zh": "决定血袋的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Determines the drop rate of valuable items (Amber, AmberPearl, AncientCoin/Coins, Ruby) in %.": {
+      "src": "Determines the drop rate of valuable items (Amber, AmberPearl, AncientCoin/Coins, Ruby) in %.",
+      "zh": "决定贵重物品（琥珀、琥珀珍珠、古币/硬币、红宝石）的掉落率（%）。",
+      "seg": "tips"
+    },
+    "Set this to false to allow planting without grow space": {
+      "src": "Set this to false to allow planting without grow space",
+      "zh": "设为 false 以允许在没有生长空间时种植",
+      "seg": "tips"
+    },
+    "Set this to false to allow planting without cultivated ground": {
+      "src": "Set this to false to allow planting without cultivated ground",
+      "zh": "设为 false 以允许在未开垦的地面上种植",
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "seg": "tips"
+    },
+    "Set this to true if you want the player configuration section enabled": {
+      "src": "Set this to true if you want the player configuration section enabled",
+      "zh": "想要启用玩家配置节就设为 true",
+      "seg": "tips"
+    },
+    "This is the base amount of maxmimum weight": {
+      "src": "This is the base amount of maxmimum weight",
+      "zh": "这是基础最大负重",
+      "seg": "tips"
+    },
+    "Base amount of stamina": {
+      "src": "Base amount of stamina",
+      "zh": "基础耐力值",
+      "seg": "tips"
+    },
+    "Base amount of HP": {
+      "src": "Base amount of HP",
+      "zh": "基础生命值",
+      "seg": "tips"
+    },
+    "Base Megingjord Buff": {
+      "src": "Base Megingjord Buff",
+      "zh": "基础梅金吉奥德加成",
+      "seg": "tips"
+    },
+    "auto repair": {
+      "src": "auto repair",
+      "zh": "自动修理",
+      "seg": "tips"
+    },
+    "Set this to true if you want to auto repair items when interacting with workbench": {
+      "src": "Set this to true if you want to auto repair items when interacting with workbench",
+      "zh": "与工作台互动时想自动修理物品就设为 true",
+      "seg": "tips"
+    },
+    "Set this to false to disable wet from rain": {
+      "src": "Set this to false to disable wet from rain",
+      "zh": "设为 false 以禁用淋雨变湿",
+      "seg": "tips"
+    },
+    "Comfort Radius": {
+      "src": "Comfort Radius",
+      "zh": "舒适半径",
+      "seg": "tips"
+    },
+    "Radius of Comfort Pieces": {
+      "src": "Radius of Comfort Pieces",
+      "zh": "舒适物件的半径",
+      "seg": "tips"
+    },
+    "Set this to true to start with rested bonus": {
+      "src": "Set this to true to start with rested bonus",
+      "zh": "设为 true 以在开局时带上休息加成",
+      "seg": "tips"
+    },
+    "Duration of rested bonus on start in seconds. Needs rested on start enabled to work.": {
+      "src": "Duration of rested bonus on start in seconds. Needs rested on start enabled to work.",
+      "zh": "开局时休息加成持续的秒数。需要先开启「开局带休息加成」才会生效。",
+      "seg": "tips"
+    },
+    "Ship": {
+      "src": "Ship",
+      "zh": "船只",
+      "seg": "tips"
+    },
+    "Change this to change the ship speed.": {
+      "src": "Change this to change the ship speed.",
+      "zh": "修改此项以改变船速。",
+      "seg": "tips"
+    },
+    "Change this to modify how fast the rudder turns": {
+      "src": "Change this to modify how fast the rudder turns",
+      "zh": "修改此项以改变船舵转动的快慢",
+      "seg": "tips"
+    },
+    "Change this to modify how much force the stearing exerts": {
+      "src": "Change this to modify how much force the stearing exerts",
+      "zh": "修改此项以改变转向的力度",
+      "seg": "tips"
+    },
+    "Set to true to enable the firepit on the ship to give rested bonus.": {
+      "src": "Set to true to enable the firepit on the ship to give rested bonus.",
+      "zh": "设为 true 让船上的火盆提供休息加成。",
+      "seg": "tips"
+    },
+    "Kiln": {
+      "src": "Kiln",
+      "zh": "木炭窑",
+      "seg": "tips"
+    },
+    "Set this to true to enable the kiln section.": {
+      "src": "Set this to true to enable the kiln section.",
+      "zh": "设为 true 以启用木炭窑节。",
+      "seg": "tips"
+    },
+    "The max amount of wood a kiln can take.": {
+      "src": "The max amount of wood a kiln can take.",
+      "zh": "木炭窑最多能容纳的木材量。",
+      "seg": "tips"
+    },
+    "Kiln production speed": {
+      "src": "Kiln production speed",
+      "zh": "木炭窑生产速度",
+      "seg": "tips"
+    },
+    "The production speed of the kiln in seconds to produce a piece of coal.": {
+      "src": "The production speed of the kiln in seconds to produce a piece of coal.",
+      "zh": "木炭窑生产一块木炭所需的时间（秒）。",
+      "seg": "tips"
+    },
+    "Dont Process finewood": {
+      "src": "Dont Process finewood",
+      "zh": "不处理细木",
+      "seg": "tips"
+    },
+    "Set this to false allow processing of finewood.": {
+      "src": "Set this to false allow processing of finewood.",
+      "zh": "设为 false 以允许处理细木。",
+      "seg": "tips"
+    },
+    "Dont Process core wood": {
+      "src": "Dont Process core wood",
+      "zh": "不处理芯木",
+      "seg": "tips"
+    },
+    "Set this to false allow processing of core wood.": {
+      "src": "Set this to false allow processing of core wood.",
+      "zh": "设为 false 以允许处理芯木。",
+      "seg": "tips"
+    },
+    "Kiln Auto range": {
+      "src": "Kiln Auto range",
+      "zh": "木炭窑自动范围",
+      "seg": "tips"
+    },
+    "Range of the kiln to pull resources.": {
+      "src": "Range of the kiln to pull resources.",
+      "zh": "木炭窑取料的范围。",
+      "seg": "tips"
+    },
+    "Kiln Auto deposit": {
+      "src": "Kiln Auto deposit",
+      "zh": "木炭窑自动存入",
+      "seg": "tips"
+    },
+    "Deposits items from the kiln into nearby chests.": {
+      "src": "Deposits items from the kiln into nearby chests.",
+      "zh": "把木炭窑的物品存入附近的箱子。",
+      "seg": "tips"
+    },
+    "Kiln Auto fuel": {
+      "src": "Kiln Auto fuel",
+      "zh": "木炭窑自动补充燃料",
+      "seg": "tips"
+    },
+    "Auto fills the kiln from nearby chests.": {
+      "src": "Auto fills the kiln from nearby chests.",
+      "zh": "用附近的箱子自动为木炭窑补充原料。",
+      "seg": "tips"
+    },
+    "Kiln auto stop threshold": {
+      "src": "Kiln auto stop threshold",
+      "zh": "木炭窑自动停止阈值",
+      "seg": "tips"
+    },
+    "Amount of coal in nearby chests to stop auto production.": {
+      "src": "Amount of coal in nearby chests to stop auto production.",
+      "zh": "附近箱子里的煤达到多少时停止自动生产。",
+      "seg": "tips"
+    },
+    "Smelter": {
+      "src": "Smelter",
+      "zh": "冶炼炉",
+      "seg": "tips"
+    },
+    "Set this to true to enable the smelter section.": {
+      "src": "Set this to true to enable the smelter section.",
+      "zh": "设为 true 以启用熔炼炉节。",
+      "seg": "tips"
+    },
+    "Smelter Max Ore": {
+      "src": "Smelter Max Ore",
+      "zh": "熔炼炉最大矿石量",
+      "seg": "tips"
+    },
+    "The max amount of ore a smelter can take.": {
+      "src": "The max amount of ore a smelter can take.",
+      "zh": "熔炼炉最多能容纳的矿石量。",
+      "seg": "tips"
+    },
+    "The max amount of coal a smelter can take.": {
+      "src": "The max amount of coal a smelter can take.",
+      "zh": "熔炼炉最多能容纳的煤量。",
+      "seg": "tips"
+    },
+    "Smelter production speed": {
+      "src": "Smelter production speed",
+      "zh": "熔炼炉生产速度",
+      "seg": "tips"
+    },
+    "Production speed of the smelter in seconds to produce an ingot": {
+      "src": "Production speed of the smelter in seconds to produce an ingot",
+      "zh": "熔炼炉生产一块金属锭所需的时间（秒）",
+      "seg": "tips"
+    },
+    "Smelter Coal per ingot": {
+      "src": "Smelter Coal per ingot",
+      "zh": "熔炼炉每锭耗煤",
+      "seg": "tips"
+    },
+    "Amount of coal needed to produce an ingot.": {
+      "src": "Amount of coal needed to produce an ingot.",
+      "zh": "生产一块金属锭所需的煤量。",
+      "seg": "tips"
+    },
+    "Smelter Auto range": {
+      "src": "Smelter Auto range",
+      "zh": "熔炼炉自动范围",
+      "seg": "tips"
+    },
+    "Range of the smelter to pull resources.": {
+      "src": "Range of the smelter to pull resources.",
+      "zh": "熔炼炉取料的范围。",
+      "seg": "tips"
+    },
+    "Smelter Auto deposit": {
+      "src": "Smelter Auto deposit",
+      "zh": "熔炼炉自动存入",
+      "seg": "tips"
+    },
+    "Deposits items from the smelter into nearby chests.": {
+      "src": "Deposits items from the smelter into nearby chests.",
+      "zh": "把熔炼炉的物品存入附近的箱子。",
+      "seg": "tips"
+    },
+    "Smelter Auto fuel": {
+      "src": "Smelter Auto fuel",
+      "zh": "熔炼炉自动补充燃料",
+      "seg": "tips"
+    },
+    "Auto fills the smelter from nearby chests.": {
+      "src": "Auto fills the smelter from nearby chests.",
+      "zh": "用附近的箱子自动为熔炼炉补充原料。",
+      "seg": "tips"
+    },
+    "Furnace": {
+      "src": "Furnace",
+      "zh": "高炉",
+      "seg": "tips"
+    },
+    "Set this to true to enable the furnace section.": {
+      "src": "Set this to true to enable the furnace section.",
+      "zh": "设为 true 以启用高炉节。",
+      "seg": "tips"
+    },
+    "Furnace Max Ore": {
+      "src": "Furnace Max Ore",
+      "zh": "高炉最大矿石量",
+      "seg": "tips"
+    },
+    "The max amount of ore in a furnace.": {
+      "src": "The max amount of ore in a furnace.",
+      "zh": "高炉中矿石的最大量。",
+      "seg": "tips"
+    },
+    "The max amount of coal a furnace can take.": {
+      "src": "The max amount of coal a furnace can take.",
+      "zh": "高炉最多能容纳的煤量。",
+      "seg": "tips"
+    },
+    "Furnace production speed": {
+      "src": "Furnace production speed",
+      "zh": "高炉生产速度",
+      "seg": "tips"
+    },
+    "Production speed of the furnace in seconds to produce an ingot.": {
+      "src": "Production speed of the furnace in seconds to produce an ingot.",
+      "zh": "高炉生产一块金属锭所需的时间（秒）。",
+      "seg": "tips"
+    },
+    "Furnace Coal per Ingot": {
+      "src": "Furnace Coal per Ingot",
+      "zh": "高炉每锭耗煤",
+      "seg": "tips"
+    },
+    "Furnace Auto range": {
+      "src": "Furnace Auto range",
+      "zh": "高炉自动范围",
+      "seg": "tips"
+    },
+    "Range of the furnace to pull resources.": {
+      "src": "Range of the furnace to pull resources.",
+      "zh": "高炉取料的范围。",
+      "seg": "tips"
+    },
+    "Furnace Auto deposit": {
+      "src": "Furnace Auto deposit",
+      "zh": "高炉自动存入",
+      "seg": "tips"
+    },
+    "Deposits items from the furnace into nearby chests.": {
+      "src": "Deposits items from the furnace into nearby chests.",
+      "zh": "把高炉的物品存入附近的箱子。",
+      "seg": "tips"
+    },
+    "Furnace Auto fuel": {
+      "src": "Furnace Auto fuel",
+      "zh": "高炉自动补充燃料",
+      "seg": "tips"
+    },
+    "Auto fills the furnace from nearby chests.": {
+      "src": "Auto fills the furnace from nearby chests.",
+      "zh": "用附近的箱子自动为高炉补充原料。",
+      "seg": "tips"
+    },
+    "Windmill": {
+      "src": "Windmill",
+      "zh": "风车",
+      "seg": "tips"
+    },
+    "Set this to true to enable the windmill section.": {
+      "src": "Set this to true to enable the windmill section.",
+      "zh": "设为 true 以启用风车节。",
+      "seg": "tips"
+    },
+    "Max amount of barley in a windmill.": {
+      "src": "Max amount of barley in a windmill.",
+      "zh": "风车中大麦的最大量。",
+      "seg": "tips"
+    },
+    "Windmill production speed": {
+      "src": "Windmill production speed",
+      "zh": "风车生产速度",
+      "seg": "tips"
+    },
+    "Production speed of the windmill in seconds to produce flour.": {
+      "src": "Production speed of the windmill in seconds to produce flour.",
+      "zh": "风车生产面粉所需的时间（秒）。",
+      "seg": "tips"
+    },
+    "Windmill Auto range": {
+      "src": "Windmill Auto range",
+      "zh": "风车自动范围",
+      "seg": "tips"
+    },
+    "Range of the Windmill to pull resources.": {
+      "src": "Range of the Windmill to pull resources.",
+      "zh": "风车取料的范围。",
+      "seg": "tips"
+    },
+    "Windmill Auto deposit": {
+      "src": "Windmill Auto deposit",
+      "zh": "风车自动存入",
+      "seg": "tips"
+    },
+    "Deposits items from the Windmill into nearby chests.": {
+      "src": "Deposits items from the Windmill into nearby chests.",
+      "zh": "把风车的物品存入附近的箱子。",
+      "seg": "tips"
+    },
+    "Windmill Auto fuel": {
+      "src": "Windmill Auto fuel",
+      "zh": "风车自动补充燃料",
+      "seg": "tips"
+    },
+    "Auto fills the windmill from nearby chests.": {
+      "src": "Auto fills the windmill from nearby chests.",
+      "zh": "用附近的箱子自动为风车补充原料。",
+      "seg": "tips"
+    },
+    "SpinningWheel": {
+      "src": "SpinningWheel",
+      "zh": "纺车",
+      "seg": "tips"
+    },
+    "Set this to true to enable the spinning wheel section.": {
+      "src": "Set this to true to enable the spinning wheel section.",
+      "zh": "设为 true 以启用纺车节。",
+      "seg": "tips"
+    },
+    "Spinning Wheel Max Flax": {
+      "src": "Spinning Wheel Max Flax",
+      "zh": "纺车最大亚麻量",
+      "seg": "tips"
+    },
+    "Max amount of flax in a windmill.": {
+      "src": "Max amount of flax in a windmill.",
+      "zh": "风车中亚麻的最大量。",
+      "seg": "tips"
+    },
+    "Spinning Wheel production speed": {
+      "src": "Spinning Wheel production speed",
+      "zh": "纺车生产速度",
+      "seg": "tips"
+    },
+    "Production speed of the spinning wheel in seconds to produce one item": {
+      "src": "Production speed of the spinning wheel in seconds to produce one item",
+      "zh": "纺车生产一件物品所需的时间（秒）",
+      "seg": "tips"
+    },
+    "Spinning Wheel Auto range": {
+      "src": "Spinning Wheel Auto range",
+      "zh": "纺车自动范围",
+      "seg": "tips"
+    },
+    "Range of the Spinning Wheel to pull resources.": {
+      "src": "Range of the Spinning Wheel to pull resources.",
+      "zh": "纺车取料的范围。",
+      "seg": "tips"
+    },
+    "Spinning Wheel Auto deposit": {
+      "src": "Spinning Wheel Auto deposit",
+      "zh": "纺车自动存入",
+      "seg": "tips"
+    },
+    "Deposits items from the Spinning Wheel into nearby chests.": {
+      "src": "Deposits items from the Spinning Wheel into nearby chests.",
+      "zh": "把纺车的物品存入附近的箱子。",
+      "seg": "tips"
+    },
+    "Spinning Wheel Auto fuel": {
+      "src": "Spinning Wheel Auto fuel",
+      "zh": "纺车自动补充燃料",
+      "seg": "tips"
+    },
+    "Autofills the Spinning Wheel from nearby chests.": {
+      "src": "Autofills the Spinning Wheel from nearby chests.",
+      "zh": "用附近的箱子自动为纺车补充原料。",
+      "seg": "tips"
+    },
+    "EitrRefinery": {
+      "src": "EitrRefinery",
+      "zh": "埃达精炼厂",
+      "seg": "tips"
+    },
+    "Set this to true to enable the Eitr Refinery section.": {
+      "src": "Set this to true to enable the Eitr Refinery section.",
+      "zh": "设为 true 以启用埃达精炼厂节。",
+      "seg": "tips"
+    },
+    "Eitr Refinery Max tissue": {
+      "src": "Eitr Refinery Max tissue",
+      "zh": "埃达精炼厂最大组织量",
+      "seg": "tips"
+    },
+    "The max amount of tissue in a Eitr Refinery.": {
+      "src": "The max amount of tissue in a Eitr Refinery.",
+      "zh": "埃达精炼厂中软组织的最大量。",
+      "seg": "tips"
+    },
+    "Eitr Refinery Max Sap": {
+      "src": "Eitr Refinery Max Sap",
+      "zh": "埃达精炼厂最大树液量",
+      "seg": "tips"
+    },
+    "The max amount of sap an Eitr Refinery can take.": {
+      "src": "The max amount of sap an Eitr Refinery can take.",
+      "zh": "埃达精炼厂最多能容纳的树液量。",
+      "seg": "tips"
+    },
+    "Eitr Refinery production speed": {
+      "src": "Eitr Refinery production speed",
+      "zh": "埃达精炼厂生产速度",
+      "seg": "tips"
+    },
+    "Production speed of the Eitr Refinery in seconds to produce eitr.": {
+      "src": "Production speed of the Eitr Refinery in seconds to produce eitr.",
+      "zh": "埃达精炼厂生产一份埃达之能所需的时间（秒）。",
+      "seg": "tips"
+    },
+    "Eitr Refinery sap per eitr": {
+      "src": "Eitr Refinery sap per eitr",
+      "zh": "埃达精炼厂每份埃达之能所需树液",
+      "seg": "tips"
+    },
+    "Amount of sap needed to produce a eitr.": {
+      "src": "Amount of sap needed to produce a eitr.",
+      "zh": "生产一份埃达之能所需的树液量。",
+      "seg": "tips"
+    },
+    "Eitr Refinery Auto range": {
+      "src": "Eitr Refinery Auto range",
+      "zh": "埃达精炼厂自动范围",
+      "seg": "tips"
+    },
+    "Range of the Eitr Refinery to pull resources.": {
+      "src": "Range of the Eitr Refinery to pull resources.",
+      "zh": "埃达精炼厂取料的范围。",
+      "seg": "tips"
+    },
+    "Eitr Refinery Auto deposit": {
+      "src": "Eitr Refinery Auto deposit",
+      "zh": "埃达精炼厂自动存入",
+      "seg": "tips"
+    },
+    "Deposits items from the Eitr Refinery into nearby chests.": {
+      "src": "Deposits items from the Eitr Refinery into nearby chests.",
+      "zh": "把埃达精炼厂的物品存入附近的箱子。",
+      "seg": "tips"
+    },
+    "Eitr Refinery Auto fuel": {
+      "src": "Eitr Refinery Auto fuel",
+      "zh": "埃达精炼厂自动补充燃料",
+      "seg": "tips"
+    },
+    "Autofills the Eitr Refinery from nearby chests.": {
+      "src": "Autofills the Eitr Refinery from nearby chests.",
+      "zh": "用附近的箱子自动为埃达精炼厂补充原料。",
+      "seg": "tips"
+    },
+    "checking SFX:": {
+      "src": "checking SFX:",
+      "zh": "正在检查 SFX："
+    },
+    "replacing SFX:": {
+      "src": "replacing SFX:",
+      "zh": "正在替换 SFX："
+    },
+    "This is the message that displays when a player has arrived": {
+      "src": "This is the message that displays when a player has arrived",
+      "zh": "玩家抵达时显示的消息",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "fire_wood_chest_name": {
+      "src": "Firewood Chest",
+      "zh": "木柴箱"
+    },
+    "fire_wood_chest_description": {
+      "src": "Chest for storing wood for the fires to pull from.",
+      "zh": "用于存放木柴、供火源取用的箱子。"
+    },
+    "mp_panel_cmd_cart": {
+      "src": "Cart",
+      "zh": "板车"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_panel_type_material": {
+      "src": "Material",
+      "zh": "材料"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    }
+  },
+  "patterns": [],
+  "tables": {
+    "TillValhalla.TillValhalla": {
+      "fire_wood_chest_name": "Firewood Chest",
+      "fire_wood_chest_description": "Chest for storing wood for the fires to pull from."
+    }
+  }
+}

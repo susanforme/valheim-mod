@@ -1,0 +1,2829 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondCoreOptimizer",
+    "targetName": "BalrondCoreOptimizer",
+    "targetVersion": "0.2.8",
+    "displayName": "Balrond CoreOptimizer - 性能优化",
+    "md5": "777b5d3c366068c7f355525c10bbe86b",
+    "size": 211456
+  },
+  "objects": {
+    "config_section": {
+      "0 General": "0 通用",
+      "1 Static Visuals": "1 静态视觉",
+      "2 Character Visuals": "2 角色视觉",
+      "3 Production Visuals": "3 生产视觉",
+      "4 Continuous Presentation": "4 持续呈现",
+      "6 Memory and GC": "6 内存与 GC",
+      "5 Safe Query Micro-Optimizations": "5 安全查询微优化",
+      "7 Safe Advanced Optimizations": "7 安全高级优化",
+      "9 Diagnostics": "9 诊断"
+    },
+    "config": {
+      "0 General::Server Configuration Locked": {
+        "name": "服务器配置已锁定",
+        "desc": {
+          "src": "Server locks all BVO settings while connected. Requires BVO on clients; versions older than the server minimum are rejected.",
+          "zh": "服务器配置已锁定"
+        }
+      },
+      "0 General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for all optimizer patches. Runtime changes are reconciled without requiring a restart.",
+          "zh": "所有优化补丁的主开关。运行时改动会被自动协调，无需重启。"
+        }
+      },
+      "0 General::Conservative Mode": {
+        "name": "保守模式",
+        "desc": {
+          "src": "Correctness-first mode. Disables optimizations that change update cadence, replace complex renderer loops, or remove objects from updater/coroutine scheduling. Cache/no-op gates and equivalent query micro-optimizations remain available.",
+          "zh": "正确性优先模式。禁用会改变更新节奏、替换复杂渲染循环，或从更新器与协程调度中移除对象的优化。缓存与空操作闸门、以及等效的查询微优化仍可用。"
+        }
+      },
+      "0 General::Disable On Foreign Harmony Patches": {
+        "name": "外部 Harmony 补丁冲突时禁用",
+        "desc": {
+          "src": "Recommended. Disable an optimization when another Harmony owner patches the exact same target method.",
+          "zh": "推荐。当另一个 Harmony 拥有者的补丁命中完全相同的目标方法时，禁用该优化。"
+        }
+      },
+      "0 General::Compatibility Recheck Seconds": {
+        "name": "兼容性重检秒数",
+        "desc": {
+          "src": "Background interval for late Harmony-conflict checks. Config changes request an immediate reconciliation.",
+          "zh": "用于延迟 Harmony 冲突检测的后台间隔。配置改动会请求立即协调。"
+        }
+      },
+      "0 General::Visual Safety Refresh Seconds": {
+        "name": "视觉安全刷新秒数",
+        "desc": {
+          "src": "Fallback reconciliation interval for dynamic cached presentation state.",
+          "zh": "动态缓存呈现状态的回退协调间隔。"
+        }
+      },
+      "0 General::Static Visual Safety Refresh Seconds": {
+        "name": "静态视觉安全刷新秒数",
+        "desc": {
+          "src": "Fallback reconciliation interval for static network-backed visuals such as ItemStand and ArmorStand.",
+          "zh": "针对 ItemStand 与 ArmorStand 等由网络驱动的静态视觉的回退协调间隔。"
+        }
+      },
+      "1 Static Visuals::ArmorStand Revision Gate": {
+        "name": "ArmorStand 修订闸门",
+        "desc": {
+          "src": "Skip ArmorStand.UpdateVisual while its network-backed data revision is unchanged.",
+          "zh": "在 ArmorStand 的网络驱动数据修订未改变时，跳过 ArmorStand.UpdateVisual。"
+        }
+      },
+      "1 Static Visuals::ArmorStand Cloth Throttling": {
+        "name": "ArmorStand 布料节流",
+        "desc": {
+          "src": "Reduce how often armor stands check distance to enable or disable Cloth simulation.",
+          "zh": "降低盔甲架检测距离以启用或停用 Cloth 模拟的频率。"
+        }
+      },
+      "1 Static Visuals::ArmorStand Cloth Checks Per Second": {
+        "name": "ArmorStand 布料每秒检测次数",
+        "desc": {
+          "src": "Frequency of the armor-stand cloth distance check.",
+          "zh": "盔甲架布料距离检测的频率。"
+        }
+      },
+      "1 Static Visuals::ItemStand Revision Gate": {
+        "name": "ItemStand 修订闸门",
+        "desc": {
+          "src": "Skip ItemStand.UpdateVisual while its network-backed data revision is unchanged.",
+          "zh": "在 ItemStand 的网络驱动数据修订未改变时，跳过 ItemStand.UpdateVisual。"
+        }
+      },
+      "1 Static Visuals::PrivateArea Status Visual Gate": {
+        "name": "PrivateArea 状态视觉闸门",
+        "desc": {
+          "src": "Avoid repeated Ward SetActive/material emission writes while the enabled state is unchanged.",
+          "zh": "在启用状态未改变时，避免重复写入守护石的 SetActive 与材质发光。"
+        }
+      },
+      "1 Static Visuals::Portal Stable Emission Gate": {
+        "name": "传送门稳定发光闸门",
+        "desc": {
+          "src": "Skip TeleportWorld emission-color writes after the connected/unconnected fade reaches its endpoint.",
+          "zh": "在连接或未连接的淡出抵达终点后，跳过 TeleportWorld 的发光颜色写入。"
+        }
+      },
+      "2 Character Visuals::VisEquipment Whole Player Revision Gate": {
+        "name": "VisEquipment 整体玩家修订闸门",
+        "desc": {
+          "src": "Skip the entire player UpdateVisuals pass while its ZDO revision is unchanged, avoiding UpdateBaseModel plus nested equipment/color patch dispatch.",
+          "zh": "在玩家的 ZDO 修订未改变时，跳过整个 UpdateVisuals 流程，避免 UpdateBaseModel 以及嵌套的装备与颜色补丁派发。"
+        }
+      },
+      "2 Character Visuals::VisEquipment Equipment Signature Gate": {
+        "name": "VisEquipment 装备签名闸门",
+        "desc": {
+          "src": "Skip repeated equipment reconstruction checks while all relevant equipped-item values remain unchanged.",
+          "zh": "在全部相关已装备物品数值保持未变时，跳过重复的装备重建检测。"
+        }
+      },
+      "2 Character Visuals::VisEquipment Color Signature Gate": {
+        "name": "VisEquipment 颜色签名闸门",
+        "desc": {
+          "src": "Skip repeated skin/hair material color writes while colors, model and visual instances remain unchanged.",
+          "zh": "在颜色、模型与视觉实例均保持不变时，跳过重复的皮肤与头发材质颜色写入。"
+        }
+      },
+      "3 Production Visuals::Smelter Visual State Gate": {
+        "name": "Smelter 视觉状态闸门",
+        "desc": {
+          "src": "Cache only Smelter.UpdateState visual/animation state. Fuel, ore, roof, smoke and production simulation remain vanilla.",
+          "zh": "仅缓存 Smelter.UpdateState 的视觉与动画状态。燃料、矿石、屋顶、烟雾与生产关系模拟保持原版。"
+        }
+      },
+      "3 Production Visuals::Fireplace Visual State Gate": {
+        "name": "Fireplace 视觉状态闸门",
+        "desc": {
+          "src": "Cache only Fireplace.UpdateState visual tiers. Fuel consumption, environment checks, smoke blockage and toggle gameplay remain vanilla.",
+          "zh": "仅缓存 Fireplace.UpdateState 的视觉层级。燃料消耗、环境检测、烟雾阻挡与开关玩法保持原版。"
+        }
+      },
+      "3 Production Visuals::CookingStation Visual Signature Gate": {
+        "name": "CookingStation 视觉签名闸门",
+        "desc": {
+          "src": "Skip UpdateVisual while slot item/status, fire state and fuel-visible state are unchanged. Cooking timers remain vanilla.",
+          "zh": "在槽位物品与状态、火焰状态以及燃料可见状态均未改变时，跳过 UpdateVisual。烹饪计时保持原版。"
+        }
+      },
+      "3 Production Visuals::CraftingStation Idle Dormancy": {
+        "name": "CraftingStation 空闲休眠",
+        "desc": {
+          "src": "Remove completely idle crafting stations from Valheim's per-frame CraftingStation updater list and wake them on use/extension refresh.",
+          "zh": "将完全闲置的制作站从 Valheim 的逐帧 CraftingStation 更新列表中移除，并在使用或扩展刷新时唤醒它们。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Distance Throttling": {
+        "name": "灯光闪烁距离节流",
+        "desc": {
+          "src": "Reduce update rate of persistent light flicker by distance. Temporary/fading TTL lights remain vanilla.",
+          "zh": "按距离降低常驻灯光闪烁的更新速率。临时或渐隐的 TTL 灯光保持原版。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Near Distance": {
+        "name": "灯光闪烁近距",
+        "desc": {
+          "src": "Within this distance vanilla flicker frequency is preserved.",
+          "zh": "在此距离内，原版闪烁频率保持不变。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Mid Distance": {
+        "name": "灯光闪烁中距",
+        "desc": {
+          "src": "Mid distance threshold.",
+          "zh": "中距离阈值。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Far Distance": {
+        "name": "灯光闪烁远距",
+        "desc": {
+          "src": "Far distance threshold.",
+          "zh": "远距离阈值。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Mid Updates Per Second": {
+        "name": "灯光闪烁中距每秒更新次数",
+        "desc": {
+          "src": "Persistent-light update rate between near and mid distance.",
+          "zh": "近距与中距之间的常驻灯光更新速率。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Far Updates Per Second": {
+        "name": "灯光闪烁远距每秒更新次数",
+        "desc": {
+          "src": "Persistent-light update rate between mid and far distance.",
+          "zh": "中距与远距之间的常驻灯光更新速率。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Distant Updates Per Second": {
+        "name": "灯光闪烁远景每秒更新次数",
+        "desc": {
+          "src": "Persistent-light update rate beyond the far distance threshold.",
+          "zh": "超出远距阈值之后的常驻灯光更新速率。"
+        }
+      },
+      "4 Continuous Presentation::Light Flicker Distance Checks Per Second": {
+        "name": "灯光闪烁距离每秒检测次数",
+        "desc": {
+          "src": "How often a persistent light recomputes its player-distance tier.",
+          "zh": "常驻灯光重新计算其玩家距离层级的频率。"
+        }
+      },
+      "4 Continuous Presentation::LightLod Central Scheduler": {
+        "name": "LightLod 中央调度器",
+        "desc": {
+          "src": "Replace one coroutine per LightLod with one time-sliced client scheduler while preserving vanilla distance/priority/fade behavior.",
+          "zh": "将每个 LightLod 的协程替换为单个时间分片式客户端调度器，同时保持原版的距离、优先级与淡出行为。"
+        }
+      },
+      "4 Continuous Presentation::LightLod Distance Checks Per Second": {
+        "name": "LightLod 距离每秒检测次数",
+        "desc": {
+          "src": "Target cadence for LightLod distance decisions.",
+          "zh": "LightLod 距离判定的目标节奏。"
+        }
+      },
+      "4 Continuous Presentation::LightLod Checks Per Frame": {
+        "name": "LightLod 每帧检测数",
+        "desc": {
+          "src": "Maximum LightLod objects whose distance target is refreshed in one frame.",
+          "zh": "单帧内刷新距离目标的最大 LightLod 对象数量。"
+        }
+      },
+      "4 Continuous Presentation::LightLod Fractional Check Budget": {
+        "name": "LightLod 分数检查预算",
+        "desc": {
+          "src": "Carry fractional light-distance checks across frames instead of forcing a check every frame. Only affects the optional central visual LightLod scheduler; does not alter light fade/gameplay.",
+          "zh": "LightLod 分数检查预算"
+        }
+      },
+      "4 Continuous Presentation::Smoke Renderer Throttling": {
+        "name": "烟雾渲染器节流",
+        "desc": {
+          "src": "Reduce only SmokeRenderer visual refresh frequency. Smoke spawning/blockage simulation is untouched.",
+          "zh": "仅降低 SmokeRenderer 的视觉刷新频率。烟雾生成与阻挡模拟不受影响。"
+        }
+      },
+      "4 Continuous Presentation::Smoke Renderer Updates Per Second": {
+        "name": "烟雾渲染器每秒更新次数",
+        "desc": {
+          "src": "Visual SmokeRenderer refresh frequency.",
+          "zh": "SmokeRenderer 的视觉刷新频率。"
+        }
+      },
+      "6 Memory and GC::Smoke No-Allocation Chunk Transfers": {
+        "name": "烟雾无分配区块传输",
+        "desc": {
+          "src": "Replace per-move Tuple allocations in SmokeRenderer chunk migration with a reusable struct buffer.",
+          "zh": "用可复用的结构体缓冲区，替换 SmokeRenderer 区块迁移中每次移动产生的 Tuple 分配。"
+        }
+      },
+      "6 Memory and GC::Smoke Adaptive Chunk Particle Buffers": {
+        "name": "烟雾自适应区块粒子缓冲",
+        "desc": {
+          "src": "Start sparse smoke chunks with a small particle scratch array and grow only when required instead of reserving 100 entries per chunk.",
+          "zh": "稀疏烟雾区块以小容量粒子临时数组起步，仅在需要时扩容，而非为每个区块预留 100 个条目。"
+        }
+      },
+      "6 Memory and GC::Smoke Initial Chunk Particle Capacity": {
+        "name": "烟雾初始区块粒子容量",
+        "desc": {
+          "src": "Initial scratch-particle capacity for a new smoke chunk; it grows automatically as needed.",
+          "zh": "新建烟雾区块的初始临时粒子容量；会按需要自动增长。"
+        }
+      },
+      "4 Continuous Presentation::Windmill Audio Throttling": {
+        "name": "Windmill 音频节流",
+        "desc": {
+          "src": "Reduce only Windmill.UpdateAudio frequency. Windmill movement and smelter power remain vanilla.",
+          "zh": "仅降低 Windmill.UpdateAudio 的频率。Windmill 的运转与 Smelter 供能保持原版。"
+        }
+      },
+      "4 Continuous Presentation::Windmill Audio Updates Per Second": {
+        "name": "Windmill 音频每秒更新次数",
+        "desc": {
+          "src": "Frequency of Windmill.UpdateAudio.",
+          "zh": "Windmill.UpdateAudio 的频率。"
+        }
+      },
+      "4 Continuous Presentation::Vagon Audio Throttling": {
+        "name": "Vagon 音频节流",
+        "desc": {
+          "src": "Aggressive: reduce Vagon.UpdateAudio frequency for ordinary carts. Catapult/SiegeMachine instances always bypass this optimization and remain vanilla.",
+          "zh": "激进：降低普通马车的 Vagon.UpdateAudio 刷新频率。投石机/攻城器械始终绕过此项优化，保持原版行为。"
+        }
+      },
+      "4 Continuous Presentation::Vagon Audio Updates Per Second": {
+        "name": "Vagon 音频每秒更新次数",
+        "desc": {
+          "src": "Frequency of Vagon.UpdateAudio.",
+          "zh": "Vagon.UpdateAudio 的频率。"
+        }
+      },
+      "4 Continuous Presentation::Vagon Idle Tether Visual Gate": {
+        "name": "Vagon 空闲牵引视觉闸门",
+        "desc": {
+          "src": "Aggressive: skip Vagon.LateUpdate only for ordinary detached carts with an already hidden tether. Catapult/SiegeMachine instances always remain vanilla.",
+          "zh": "激进：仅对拴绳已隐藏的普通脱开马车跳过 Vagon.LateUpdate 更新。投石机/攻城器械始终保持原版行为。"
+        }
+      },
+      "4 Continuous Presentation::EffectFade Endpoint Dormancy": {
+        "name": "EffectFade 端点休眠",
+        "desc": {
+          "src": "Legacy key name. 0.1.8 keeps the component enabled and only skips stable endpoint Update work with periodic vanilla reconciliation.",
+          "zh": "遗留键名。0.1.8 保留组件启用状态，仅跳过稳定的终点 Update 工作，并周期性地以原版方式重新核对。"
+        }
+      },
+      "4 Continuous Presentation::MaterialFader Endpoint Dormancy": {
+        "name": "MaterialFader 端点休眠",
+        "desc": {
+          "src": "Legacy key name. 0.1.8 keeps the component enabled and skips only terminal no-work Update frames with periodic vanilla reconciliation.",
+          "zh": "遗留键名。0.1.8 保留组件启用状态，仅跳过末端的空 Update 帧，并周期性地以原版方式重新核对。"
+        }
+      },
+      "4 Continuous Presentation::ZSFX Idle Dormancy": {
+        "name": "ZSFX 空闲休眠",
+        "desc": {
+          "src": "Legacy key name. 0.1.8 leaves ZSFX registered and uses a terminal idle fast gate, observing direct audio/fade/delay changes every frame.",
+          "zh": "遗留键名。0.1.8 仍让 ZSFX 保持注册，并使用一个末端空闲快速闸门，逐帧观测直接的音频、淡出与延迟变化。"
+        }
+      },
+      "4 Continuous Presentation::LineConnect Stable No-Connection Gate": {
+        "name": "LineConnect 稳定无连接闸门",
+        "desc": {
+          "src": "Short-cache LineConnect no-connection results using ZDO revision, avoiding repeated ZNetScene lookups while safely reconciling every second.",
+          "zh": "使用 ZDO 修订对 LineConnect 的无连接结果做短时缓存，避免重复的 ZNetScene 查询，同时每秒安全地重新核对一次。"
+        }
+      },
+      "5 Safe Query Micro-Optimizations::Piece Squared Distance Queries": {
+        "name": "Piece 平方距离查询",
+        "desc": {
+          "src": "Replace two Piece radius scans with equivalent squared-distance comparisons.",
+          "zh": "用等效的平方距离比较，替换两次 Piece 半径扫描。"
+        }
+      },
+      "5 Safe Query Micro-Optimizations::CraftingStation Squared Distance Queries": {
+        "name": "CraftingStation 平方距离查询",
+        "desc": {
+          "src": "Use squared-distance comparisons in selected CraftingStation global-list range queries.",
+          "zh": "在选定的 CraftingStation 全局列表范围查询中使用平方距离比较。"
+        }
+      },
+      "5 Safe Query Micro-Optimizations::StationExtension Squared Distance Query": {
+        "name": "StationExtension 平方距离查询",
+        "desc": {
+          "src": "Use squared-distance comparisons in StationExtension.OtherExtensionInRange.",
+          "zh": "在 StationExtension.OtherExtensionInRange 中使用平方距离比较。"
+        }
+      },
+      "7 Safe Advanced Optimizations::SkyAlpha Short Cache": {
+        "name": "SkyAlpha 短缓存",
+        "desc": {
+          "src": "Aggressive-only: cache the presentation roof mask between nearby stationary player samples; does not bypass wetness/roof gameplay checks.",
+          "zh": "SkyAlpha 短缓存"
+        }
+      },
+      "7 Safe Advanced Optimizations::SkyAlpha Maximum Age Seconds": {
+        "name": "SkyAlpha 最长存续秒数",
+        "desc": {
+          "src": "Hard maximum age for a cached SkyAlpha mask. Even if invalidation is missed, vanilla gets another update after this time.",
+          "zh": "SkyAlpha 最长存续秒数"
+        }
+      },
+      "7 Safe Advanced Optimizations::SkyAlpha Movement Tolerance": {
+        "name": "SkyAlpha 移动容差",
+        "desc": {
+          "src": "A change in player position by this much forces full vanilla mask refresh.",
+          "zh": "SkyAlpha 移动容差"
+        }
+      },
+      "7 Safe Advanced Optimizations::SkyAlpha Piece Invalidation Radius": {
+        "name": "SkyAlpha 部件失效半径",
+        "desc": {
+          "src": "Piece creation/destruction inside this horizontal distance invalidates the cached sky mask.",
+          "zh": "SkyAlpha 部件失效半径"
+        }
+      },
+      "5 Safe Query Micro-Optimizations::Chebyshev Distance No-Allocation": {
+        "name": "切比雪夫距离零分配",
+        "desc": {
+          "src": "Use an equivalent scalar max only when the current game's original Utils.ChebyshevDistance IL allocates a float array. Foreign Harmony owners retain control.",
+          "zh": "仅当当前游戏原版 Utils.ChebyshevDistance 的 IL 会分配 float 数组时，改用等价的标量比较。由其他 Harmony 补丁接管的部分保持不动。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Camera Decoration Layer Cull": {
+        "name": "相机装饰层剔除",
+        "desc": {
+          "src": "Client-only opt-in, aggressive mode: limit visibility of one named decorative camera layer. Foreign camera/VFP provider retains ownership.",
+          "zh": "仅客户端可选，激进模式：限制某个指定装饰相机图层的可见性。由其他相机/第一人称提供者管理的部分保持不动。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Camera Decoration Layer Name": {
+        "name": "相机装饰层名称",
+        "desc": {
+          "src": "Exact Unity layer name, not a list. Missing layer = inactive; do not use gameplay or character layers.",
+          "zh": "精确的 Unity 图层名，不是列表。图层不存在时不生效；不要填游戏逻辑或角色图层。"
+        },
+        "value": {
+          "src": "Default_small",
+          "zh": ""
+        }
+      },
+      "7 Safe Advanced Optimizations::Camera Decoration Maximum Metres": {
+        "name": "相机装饰最大距离（米）",
+        "desc": {
+          "src": "Never increase the current layer distance. Changes only local camera rendering, not collisions or ZDO.",
+          "zh": "不会增大当前图层距离。只改变本地相机渲染，不影响碰撞与 ZDO。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Grass Distance Ceiling": {
+        "name": "草地距离上限",
+        "desc": {
+          "src": "Client-only opt-in, aggressive mode: only REDUCE ClutterSystem draw distance. If another provider edits the value, stand down until the next world.",
+          "zh": "仅客户端可选，激进模式：只会降低 ClutterSystem 的绘制距离。若其他提供者修改了该值，则让出控制直到下次进入世界。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Grass Maximum Distance Metres": {
+        "name": "草地最大距离（米）",
+        "desc": {
+          "src": "Upper limit on client grass draw radius; range 16-40 m, never increases the existing radius.",
+          "zh": "客户端草地绘制半径的上限，范围 16–40 米，绝不增大现有半径。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Dedicated Skip Heightmap Render Mesh": {
+        "name": "专用服务器跳过高程图渲染网格",
+        "desc": {
+          "src": "Server-only opt-in: avoid creating invisible terrain RENDER mesh on a headless dedicated server; collider/terrain data unchanged. Delegates to ValheimTune.",
+          "zh": "仅服务端可选：在无头专用服务器上不再创建不可见的地形渲染网格；碰撞体与地形数据不变。交由 ValheimTune 处理。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Terrain Mesh Cache (Experimental)": {
+        "name": "地形网格缓存（实验性）",
+        "desc": {
+          "src": "Client-only experimental cache of completed render meshes on revisited unedited Heightmap zones. No collider, terrain-generation, ZDO or RPC changes. Requires Conservative Mode off.",
+          "zh": "仅客户端的实验性缓存：再次进入未被编辑的高程图区域时复用已渲染完成的网格。不改动碰撞体、地形生成、ZDO 与 RPC。需关闭保守模式。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Terrain Cache Maximum MiB": {
+        "name": "地形缓存上限（MiB）",
+        "desc": {
+          "src": "Approximate geometry-only in-memory budget; excludes GPU-side and material overhead; oldest entries evicted first.",
+          "zh": "仅几何数据的内存预算近似值，不含 GPU 侧与材质开销；超出时先淘汰最旧的条目。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Far Terrain Preview (Visited Zones Only)": {
+        "name": "远景地形预览（仅已到访区域）",
+        "desc": {
+          "src": "EXPERIMENTAL: show cached geometry of previously visited unloaded zones. Does not draw unseen terrain, trees, grass, rocks or objects; requires Terrain Mesh Cache. Additional GPU memory/work.",
+          "zh": "实验性：显示曾经到访、当前已卸载区域的缓存几何体。不会绘制未见过的地形、树木、草地、岩石或物件；需开启地形网格缓存。会额外占用 GPU 内存与运算。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Far Preview Start Metres": {
+        "name": "远景预览起始距离（米）",
+        "desc": {
+          "src": "Start range for visual proxies; never changes multiplayer simulation or physics.",
+          "zh": "视觉代理的起始距离；绝不改变联机模拟或物理。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Far Preview Maximum Metres": {
+        "name": "远景预览最大距离（米）",
+        "desc": {
+          "src": "Maximum display range for cached visited terrain previews. More distance can increase GPU load.",
+          "zh": "缓存到访地形的最大显示距离。距离越远 GPU 负载越高。"
+        }
+      },
+      "7 Safe Advanced Optimizations::Far Preview Maximum Meshes": {
+        "name": "远景预览最大网格数",
+        "desc": {
+          "src": "Maximum concurrently visible terrain preview GameObjects, creation limited to one per 250ms.",
+          "zh": "同时可见的地形预览游戏对象上限，每 250 毫秒最多创建 1 个。"
+        }
+      },
+      "6 Memory and GC::Ground Loot NonAlloc Physics": {
+        "name": "地面掉落物非分配物理",
+        "desc": {
+          "src": "Experimental, opt-in only. Never active alongside BAO or MonsterMayhem: their network-loot/ownership paths stay vanilla. Enabled only in otherwise compatible sessions; disabling this cannot repair an already orphaned ZDO.",
+          "zh": "地面掉落物非分配物理"
+        }
+      },
+      "7 Safe Advanced Optimizations::GPU Instancing Allowlist": {
+        "name": "GPU实例化白名单",
+        "desc": {
+          "src": "Opt-in, aggressive-only: enable GPU instancing only on opaque, instancing-capable shared materials of specifically whitelisted prefabs.",
+          "zh": "GPU实例化白名单"
+        }
+      },
+      "7 Safe Advanced Optimizations::GPU Instancing Prefab IDs": {
+        "name": "GPU实例化预制体ID",
+        "desc": {
+          "src": "Semicolon-separated exact prefab IDs. Empty = no change; no wildcard or prefix scan.",
+          "zh": "GPU实例化预制体ID"
+        }
+      },
+      "7 Safe Advanced Optimizations::GPU Instancing Material Names": {
+        "name": "GPU实例化材质名称",
+        "desc": {
+          "src": "Semicolon-separated exact material names. Both prefab AND material must match; empty = no change.",
+          "zh": "GPU实例化材质名称"
+        }
+      },
+      "7 Safe Advanced Optimizations::GPU Instancing Prefabs Per Tick": {
+        "name": "GPU实例化每帧预制体数",
+        "desc": {
+          "src": "Maximum explicitly whitelisted prefabs examined per service tick.",
+          "zh": "GPU实例化每帧预制体数"
+        }
+      },
+      "9 Diagnostics::Runtime Statistics": {
+        "name": "运行时统计",
+        "desc": {
+          "src": "Collect and periodically log optimizer counters. Keep disabled for normal gameplay.",
+          "zh": "收集并定期记录优化器的计数器。正常游戏时请保持关闭。"
+        }
+      },
+      "9 Diagnostics::Performance Samples": {
+        "name": "性能采样",
+        "desc": {
+          "src": "Optional sampled main-thread frame time and managed heap telemetry. Does not modify gameplay, rendering, garbage collection or scheduling.",
+          "zh": "性能采样"
+        }
+      },
+      "9 Diagnostics::Performance Sample Every N Frames": {
+        "name": "每N帧性能采样",
+        "desc": {
+          "src": "Sample every N frames; prevents per-frame telemetry overhead.",
+          "zh": "每N帧性能采样"
+        }
+      },
+      "9 Diagnostics::Statistics Interval Seconds": {
+        "name": "统计间隔秒数",
+        "desc": {
+          "src": "Statistics log interval while Runtime Statistics is enabled.",
+          "zh": "启用「运行时统计」时的统计记录间隔。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Compatibility Recheck Seconds": {
+      "src": "Compatibility Recheck Seconds",
+      "zh": "兼容性重检秒数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "LightLod Central Scheduler": {
+      "src": "LightLod Central Scheduler",
+      "zh": "LightLod 中央调度器",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Smoke Renderer Throttling": {
+      "src": "Smoke Renderer Throttling",
+      "zh": "烟雾渲染器节流",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Windmill Audio Throttling": {
+      "src": "Windmill Audio Throttling",
+      "zh": "Windmill 音频节流",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Vagon Audio Throttling": {
+      "src": "Vagon Audio Throttling",
+      "zh": "Vagon 音频节流",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "EffectFade Endpoint Dormancy": {
+      "src": "EffectFade Endpoint Dormancy",
+      "zh": "EffectFade 端点休眠",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "MaterialFader Endpoint Dormancy": {
+      "src": "MaterialFader Endpoint Dormancy",
+      "zh": "MaterialFader 端点休眠",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "ZSFX Idle Dormancy": {
+      "src": "ZSFX Idle Dormancy",
+      "zh": "ZSFX 空闲休眠",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "SkyAlpha Short Cache": {
+      "src": "SkyAlpha Short Cache",
+      "zh": "SkyAlpha 短时缓存",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "SkyAlpha Movement Tolerance": {
+      "src": "SkyAlpha Movement Tolerance",
+      "zh": "SkyAlpha 移动容差",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Chebyshev Distance No-Allocation": {
+      "src": "Chebyshev Distance No-Allocation",
+      "zh": "切比雪夫距离无分配",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Grass Distance Ceiling": {
+      "src": "Grass Distance Ceiling",
+      "zh": "草地距离上限",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "GPU Instancing Allowlist": {
+      "src": "GPU Instancing Allowlist",
+      "zh": "GPU 实例化白名单",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Runtime Statistics": {
+      "src": "Runtime Statistics",
+      "zh": "运行时统计",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Performance Samples": {
+      "src": "Performance Samples",
+      "zh": "性能采样",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Immersive Camera Enhanced": {
+      "src": "Immersive Camera Enhanced",
+      "zh": "沉浸式相机增强",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.ExternalVisualModCatalog.IsImmersiveCamera"
+      ],
+      "seg": "names"
+    },
+    "Shadow Person Material": {
+      "src": "Shadow Person Material",
+      "zh": "阴影人物材质",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.ExternalVisualModCatalog.IsShadowFix"
+      ],
+      "seg": "names"
+    },
+    "Patch installer unavailable (batch mode or initialization failure)": {
+      "src": "Patch installer unavailable (batch mode or initialization failure)",
+      "zh": "补丁安装器不可用（批处理模式或初始化失败）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Launch.BuildDiagnosticPatchReport"
+      ],
+      "seg": "tips"
+    },
+    "ItemDrop.AutoStackItems NonAlloc physics query": {
+      "src": "ItemDrop.AutoStackItems NonAlloc physics query",
+      "zh": "ItemDrop.AutoStackItems 的 NonAlloc 物理查询",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.GroundLootPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "Utils.ChebyshevDistance no-allocation": {
+      "src": "Utils.ChebyshevDistance no-allocation",
+      "zh": "Utils.ChebyshevDistance 无分配版",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.ChebyshevNoAllocPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "Dedicated Heightmap render mesh skip": {
+      "src": "Dedicated Heightmap render mesh skip",
+      "zh": "专用高度图渲染网格跳过",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.DedicatedRenderMeshPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "Terrain render mesh cache": {
+      "src": "Terrain render mesh cache",
+      "zh": "地形渲染网格缓存",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.TerrainMeshCachePatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "Terrain cache loaded-zone tracking": {
+      "src": "Terrain cache loaded-zone tracking",
+      "zh": "地形缓存的已加载区域跟踪",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.TerrainMeshCachePatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "Terrain cache unload tracking": {
+      "src": "Terrain cache unload tracking",
+      "zh": "地形缓存卸载跟踪",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.TerrainMeshCachePatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "SkyAlpha bounded presentation cache": {
+      "src": "SkyAlpha bounded presentation cache",
+      "zh": "SkyAlpha 有界表现缓存",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.SkyAlphaPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "SkyAlpha invalidate on Piece.Awake": {
+      "src": "SkyAlpha invalidate on Piece.Awake",
+      "zh": "SkyAlpha 在 Piece.Awake 时失效",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.SkyAlphaPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "SkyAlpha invalidate on Piece.OnDestroy": {
+      "src": "SkyAlpha invalidate on Piece.OnDestroy",
+      "zh": "SkyAlpha 在 Piece.OnDestroy 时失效",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.SkyAlphaPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "SkyAlpha invalidate on Door.Interact": {
+      "src": "SkyAlpha invalidate on Door.Interact",
+      "zh": "SkyAlpha 在 Door.Interact 时失效",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.SkyAlphaPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor",
+        "method:BalrondVisualOptimizer.Patches.ArmorStandOptimizations.ArmorStandPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.EffectFadeOptimizations.EffectFadePatches.Install",
+        "method:BalrondVisualOptimizer.Patches.MaterialFaderOptimizations.MaterialFaderPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.TeleportWorldOptimizations.TeleportWorldPatches.Install"
+      ],
+      "seg": "tips"
+    },
+    "master switch disabled": {
+      "src": "master switch disabled",
+      "zh": "主开关已禁用",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.PatchInstaller.ReconcileGate"
+      ],
+      "seg": "tips"
+    },
+    "disabled by Conservative Mode": {
+      "src": "disabled by Conservative Mode",
+      "zh": "已被保守模式禁用",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.PatchInstaller.ReconcileGate"
+      ],
+      "seg": "tips"
+    },
+    "feature disabled in config": {
+      "src": "feature disabled in config",
+      "zh": "已在配置中禁用",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.PatchInstaller.ReconcileGate"
+      ],
+      "seg": "tips"
+    },
+    "runtime disable": {
+      "src": "runtime disable",
+      "zh": "运行时禁用",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.PatchInstaller.EnsureUninstalled"
+      ],
+      "seg": "tips"
+    },
+    "BCO diagnostics: bco_diag | bco_diag full [10-180 sec] | bco_diag start [sec] | bco_diag stop | bco_diag methods | bco_diag materials | bco_diag help": {
+      "src": "BCO diagnostics: bco_diag | bco_diag full [10-180 sec] | bco_diag start [sec] | bco_diag stop | bco_diag methods | bco_diag materials | bco_diag help",
+      "zh": "",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.TryRegister"
+      ],
+      "seg": "tips"
+    },
+    "full": {
+      "src": "full",
+      "zh": "完整",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand",
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.SaveReport",
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.StartSession"
+      ],
+      "seg": "tips"
+    },
+    "Files: BepInEx/BCO_Diagnostics/*.txt (local client only).": {
+      "src": "Files: BepInEx/BCO_Diagnostics/*.txt (local client only).",
+      "zh": "文件：BepInEx/BCO_Diagnostics/*.txt（仅本地客户端）。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ],
+      "seg": "tips"
+    },
+    "Invalid seconds. Example: bco_diag start 60": {
+      "src": "Invalid seconds. Example: bco_diag start 60",
+      "zh": "秒数无效。示例：bco_diag start 60",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ],
+      "seg": "tips"
+    },
+    "A diagnostic session is already running; use bco_diag stop.": {
+      "src": "A diagnostic session is already running; use bco_diag stop.",
+      "zh": "已有诊断会话在运行；请使用 bco_diag stop。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ],
+      "seg": "tips"
+    },
+    "The final material scan may briefly hitch.": {
+      "src": "The final material scan may briefly hitch.",
+      "zh": "最后的材质扫描可能短暂卡顿。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ],
+      "seg": "tips"
+    },
+    "No diagnostic session is running.": {
+      "src": "No diagnostic session is running.",
+      "zh": "没有正在运行的诊断会话。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ],
+      "seg": "tips"
+    },
+    "Unknown option. Use: bco_diag help": {
+      "src": "Unknown option. Use: bco_diag help",
+      "zh": "未知选项。请使用：bco_diag help",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ],
+      "seg": "tips"
+    },
+    "UI rebuild and Find; invalidate on inventory/UI changes": {
+      "src": "UI rebuild and Find; invalidate on inventory/UI changes",
+      "zh": "界面重建与查找；在背包／界面变化时失效",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Minimap": {
+      "src": "Minimap",
+      "zh": "小地图",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "pin revisions, position and visibility": {
+      "src": "pin revisions, position and visibility",
+      "zh": "图钉的修订、位置与可见性",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "event pins require immediate transitions": {
+      "src": "event pins require immediate transitions",
+      "zh": "事件图钉需要即时状态切换",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hud": {
+      "src": "Hud",
+      "zh": "界面",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "dynamic timers must not be cached": {
+      "src": "dynamic timers must not be cached",
+      "zh": "动态计时器不得缓存",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "effects lifetime, icons and animations": {
+      "src": "effects lifetime, icons and animations",
+      "zh": "效果存活时间、图标与动画",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "dynamic text and hover state": {
+      "src": "dynamic text and hover state",
+      "zh": "动态文本与悬停状态",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "BAO custom pieces and recipe rebuild": {
+      "src": "BAO custom pieces and recipe rebuild",
+      "zh": "BAO 自定义建筑件与配方重建",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "reuse must fully reset per-creature state": {
+      "src": "reuse must fully reset per-creature state",
+      "zh": "复用时必须完全重置每生物状态",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "repeated hierarchy lookup on creation": {
+      "src": "repeated hierarchy lookup on creation",
+      "zh": "创建时重复的层级查找",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "recipe access and station invalidation": {
+      "src": "recipe access and station invalidation",
+      "zh": "配方访问与工位失效",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "active drag reference lookups": {
+      "src": "active drag reference lookups",
+      "zh": "活动的拖拽引用查找",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "inventory revisions and extra slots": {
+      "src": "inventory revisions and extra slots",
+      "zh": "背包修订与额外插槽",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "animation/tween allocation candidate": {
+      "src": "animation/tween allocation candidate",
+      "zh": "动画／补间分配候选",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "ToArray buffers; geometry lengths must match exactly": {
+      "src": "ToArray buffers; geometry lengths must match exactly",
+      "zh": "ToArray 缓冲；几何长度必须完全匹配",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "GPU and camera dependencies unknown": {
+      "src": "GPU and camera dependencies unknown",
+      "zh": "GPU 与相机依赖未知",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "GPU buffer lifecycle": {
+      "src": "GPU buffer lifecycle",
+      "zh": "GPU 缓冲生命周期",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "runtime allocations need measured frequency": {
+      "src": "runtime allocations need measured frequency",
+      "zh": "运行时分配需要实测频率",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "dynamic sound position and fade": {
+      "src": "dynamic sound position and fade",
+      "zh": "动态声音位置与淡出",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "network text and localization ownership": {
+      "src": "network text and localization ownership",
+      "zh": "网络文本与本地化归属",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "ZDO/network object creation and ordering": {
+      "src": "ZDO/network object creation and ordering",
+      "zh": "ZDO／网络对象的创建与排序",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "BetterBuild has full ownership": {
+      "src": "BetterBuild has full ownership",
+      "zh": "BetterBuild 完全拥有",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget",
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "physics and building validity": {
+      "src": "physics and building validity",
+      "zh": "物理与建造有效性",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "projectile hit detection": {
+      "src": "projectile hit detection",
+      "zh": "投射物命中检测",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "spawn/AI game simulation": {
+      "src": "spawn/AI game simulation",
+      "zh": "生成／AI 游戏模拟",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "AI decision simulation": {
+      "src": "AI decision simulation",
+      "zh": "AI 决策模拟",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "world geometry and destruction": {
+      "src": "world geometry and destruction",
+      "zh": "世界几何与破坏",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "water/lava mesh state": {
+      "src": "water/lava mesh state",
+      "zh": "水面／岩浆网格状态",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "BAO clutter/FlowerPainter renderer ownership": {
+      "src": "BAO clutter/FlowerPainter renderer ownership",
+      "zh": "BAO 杂物／FlowerPainter 的渲染器归属",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "0 General": {
+      "src": "0 General",
+      "zh": "0 通用",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Server Configuration Locked": {
+      "src": "Server Configuration Locked",
+      "zh": "服务器配置已锁定",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Server locks all BVO settings while connected. Requires BVO on clients; versions older than the server minimum are rejected.": {
+      "src": "Server locks all BVO settings while connected. Requires BVO on clients; versions older than the server minimum are rejected.",
+      "zh": "连接期间服务器会锁定所有 BVO 设置。要求客户端安装 BVO；低于服务器最低版本的会被拒绝。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Master switch for all optimizer patches. Runtime changes are reconciled without requiring a restart.": {
+      "src": "Master switch for all optimizer patches. Runtime changes are reconciled without requiring a restart.",
+      "zh": "所有优化补丁的主开关。运行时改动会被自动协调，无需重启。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Conservative Mode": {
+      "src": "Conservative Mode",
+      "zh": "保守模式",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Correctness-first mode. Disables optimizations that change update cadence, replace complex renderer loops, or remove objects from updater/coroutine scheduling. Cache/no-op gates and equivalent query micro-optimizations remain available.": {
+      "src": "Correctness-first mode. Disables optimizations that change update cadence, replace complex renderer loops, or remove objects from updater/coroutine scheduling. Cache/no-op gates and equivalent query micro-optimizations remain available.",
+      "zh": "正确性优先模式。禁用会改变更新节奏、替换复杂渲染循环，或从更新器与协程调度中移除对象的优化。缓存与空操作闸门、以及等效的查询微优化仍可用。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Disable On Foreign Harmony Patches": {
+      "src": "Disable On Foreign Harmony Patches",
+      "zh": "外部 Harmony 补丁冲突时禁用",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Recommended. Disable an optimization when another Harmony owner patches the exact same target method.": {
+      "src": "Recommended. Disable an optimization when another Harmony owner patches the exact same target method.",
+      "zh": "推荐。当另一个 Harmony 拥有者的补丁命中完全相同的目标方法时，禁用该优化。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Background interval for late Harmony-conflict checks. Config changes request an immediate reconciliation.": {
+      "src": "Background interval for late Harmony-conflict checks. Config changes request an immediate reconciliation.",
+      "zh": "用于延迟 Harmony 冲突检测的后台间隔。配置改动会请求立即协调。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Visual Safety Refresh Seconds": {
+      "src": "Visual Safety Refresh Seconds",
+      "zh": "视觉安全刷新秒数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fallback reconciliation interval for dynamic cached presentation state.": {
+      "src": "Fallback reconciliation interval for dynamic cached presentation state.",
+      "zh": "动态缓存呈现状态的回退协调间隔。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Static Visual Safety Refresh Seconds": {
+      "src": "Static Visual Safety Refresh Seconds",
+      "zh": "静态视觉安全刷新秒数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fallback reconciliation interval for static network-backed visuals such as ItemStand and ArmorStand.": {
+      "src": "Fallback reconciliation interval for static network-backed visuals such as ItemStand and ArmorStand.",
+      "zh": "针对 ItemStand 与 ArmorStand 等由网络驱动的静态视觉的回退协调间隔。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "1 Static Visuals": {
+      "src": "1 Static Visuals",
+      "zh": "1 静态视觉",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "ArmorStand Revision Gate": {
+      "src": "ArmorStand Revision Gate",
+      "zh": "ArmorStand 修订闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip ArmorStand.UpdateVisual while its network-backed data revision is unchanged.": {
+      "src": "Skip ArmorStand.UpdateVisual while its network-backed data revision is unchanged.",
+      "zh": "在 ArmorStand 的网络驱动数据修订未改变时，跳过 ArmorStand.UpdateVisual。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "ArmorStand Cloth Throttling": {
+      "src": "ArmorStand Cloth Throttling",
+      "zh": "ArmorStand 布料节流",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reduce how often armor stands check distance to enable or disable Cloth simulation.": {
+      "src": "Reduce how often armor stands check distance to enable or disable Cloth simulation.",
+      "zh": "降低盔甲架检测距离以启用或停用 Cloth 模拟的频率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "ArmorStand Cloth Checks Per Second": {
+      "src": "ArmorStand Cloth Checks Per Second",
+      "zh": "ArmorStand 布料每秒检测次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Frequency of the armor-stand cloth distance check.": {
+      "src": "Frequency of the armor-stand cloth distance check.",
+      "zh": "盔甲架布料距离检测的频率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "ItemStand Revision Gate": {
+      "src": "ItemStand Revision Gate",
+      "zh": "ItemStand 修订闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip ItemStand.UpdateVisual while its network-backed data revision is unchanged.": {
+      "src": "Skip ItemStand.UpdateVisual while its network-backed data revision is unchanged.",
+      "zh": "在 ItemStand 的网络驱动数据修订未改变时，跳过 ItemStand.UpdateVisual。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "PrivateArea Status Visual Gate": {
+      "src": "PrivateArea Status Visual Gate",
+      "zh": "PrivateArea 状态视觉闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Avoid repeated Ward SetActive/material emission writes while the enabled state is unchanged.": {
+      "src": "Avoid repeated Ward SetActive/material emission writes while the enabled state is unchanged.",
+      "zh": "在启用状态未改变时，避免重复写入守护石的 SetActive 与材质发光。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Portal Stable Emission Gate": {
+      "src": "Portal Stable Emission Gate",
+      "zh": "传送门稳定发光闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip TeleportWorld emission-color writes after the connected/unconnected fade reaches its endpoint.": {
+      "src": "Skip TeleportWorld emission-color writes after the connected/unconnected fade reaches its endpoint.",
+      "zh": "在连接或未连接的淡出抵达终点后，跳过 TeleportWorld 的发光颜色写入。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "2 Character Visuals": {
+      "src": "2 Character Visuals",
+      "zh": "2 角色视觉",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "VisEquipment Whole Player Revision Gate": {
+      "src": "VisEquipment Whole Player Revision Gate",
+      "zh": "VisEquipment 整体玩家修订闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip the entire player UpdateVisuals pass while its ZDO revision is unchanged, avoiding UpdateBaseModel plus nested equipment/color patch dispatch.": {
+      "src": "Skip the entire player UpdateVisuals pass while its ZDO revision is unchanged, avoiding UpdateBaseModel plus nested equipment/color patch dispatch.",
+      "zh": "在玩家的 ZDO 修订未改变时，跳过整个 UpdateVisuals 流程，避免 UpdateBaseModel 以及嵌套的装备与颜色补丁派发。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "VisEquipment Equipment Signature Gate": {
+      "src": "VisEquipment Equipment Signature Gate",
+      "zh": "VisEquipment 装备签名闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip repeated equipment reconstruction checks while all relevant equipped-item values remain unchanged.": {
+      "src": "Skip repeated equipment reconstruction checks while all relevant equipped-item values remain unchanged.",
+      "zh": "在全部相关已装备物品数值保持未变时，跳过重复的装备重建检测。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "VisEquipment Color Signature Gate": {
+      "src": "VisEquipment Color Signature Gate",
+      "zh": "VisEquipment 颜色签名闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip repeated skin/hair material color writes while colors, model and visual instances remain unchanged.": {
+      "src": "Skip repeated skin/hair material color writes while colors, model and visual instances remain unchanged.",
+      "zh": "在颜色、模型与视觉实例均保持不变时，跳过重复的皮肤与头发材质颜色写入。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "3 Production Visuals": {
+      "src": "3 Production Visuals",
+      "zh": "3 生产视觉",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Smelter Visual State Gate": {
+      "src": "Smelter Visual State Gate",
+      "zh": "Smelter 视觉状态闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cache only Smelter.UpdateState visual/animation state. Fuel, ore, roof, smoke and production simulation remain vanilla.": {
+      "src": "Cache only Smelter.UpdateState visual/animation state. Fuel, ore, roof, smoke and production simulation remain vanilla.",
+      "zh": "仅缓存 Smelter.UpdateState 的视觉与动画状态。燃料、矿石、屋顶、烟雾与生产关系模拟保持原版。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fireplace Visual State Gate": {
+      "src": "Fireplace Visual State Gate",
+      "zh": "Fireplace 视觉状态闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cache only Fireplace.UpdateState visual tiers. Fuel consumption, environment checks, smoke blockage and toggle gameplay remain vanilla.": {
+      "src": "Cache only Fireplace.UpdateState visual tiers. Fuel consumption, environment checks, smoke blockage and toggle gameplay remain vanilla.",
+      "zh": "仅缓存 Fireplace.UpdateState 的视觉层级。燃料消耗、环境检测、烟雾阻挡与开关玩法保持原版。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "CookingStation Visual Signature Gate": {
+      "src": "CookingStation Visual Signature Gate",
+      "zh": "CookingStation 视觉签名闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Skip UpdateVisual while slot item/status, fire state and fuel-visible state are unchanged. Cooking timers remain vanilla.": {
+      "src": "Skip UpdateVisual while slot item/status, fire state and fuel-visible state are unchanged. Cooking timers remain vanilla.",
+      "zh": "在槽位物品与状态、火焰状态以及燃料可见状态均未改变时，跳过 UpdateVisual。烹饪计时保持原版。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "CraftingStation Idle Dormancy": {
+      "src": "CraftingStation Idle Dormancy",
+      "zh": "CraftingStation 空闲休眠",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Remove completely idle crafting stations from Valheim's per-frame CraftingStation updater list and wake them on use/extension refresh.": {
+      "src": "Remove completely idle crafting stations from Valheim's per-frame CraftingStation updater list and wake them on use/extension refresh.",
+      "zh": "将完全闲置的制作站从 Valheim 的逐帧 CraftingStation 更新列表中移除，并在使用或扩展刷新时唤醒它们。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "4 Continuous Presentation": {
+      "src": "4 Continuous Presentation",
+      "zh": "4 持续呈现",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Distance Throttling": {
+      "src": "Light Flicker Distance Throttling",
+      "zh": "灯光闪烁距离节流",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reduce update rate of persistent light flicker by distance. Temporary/fading TTL lights remain vanilla.": {
+      "src": "Reduce update rate of persistent light flicker by distance. Temporary/fading TTL lights remain vanilla.",
+      "zh": "按距离降低常驻灯光闪烁的更新速率。临时或渐隐的 TTL 灯光保持原版。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Near Distance": {
+      "src": "Light Flicker Near Distance",
+      "zh": "灯光闪烁近距",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Within this distance vanilla flicker frequency is preserved.": {
+      "src": "Within this distance vanilla flicker frequency is preserved.",
+      "zh": "在此距离内，原版闪烁频率保持不变。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Mid Distance": {
+      "src": "Light Flicker Mid Distance",
+      "zh": "灯光闪烁中距",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Mid distance threshold.": {
+      "src": "Mid distance threshold.",
+      "zh": "中距离阈值。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Far Distance": {
+      "src": "Light Flicker Far Distance",
+      "zh": "灯光闪烁远距",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Far distance threshold.": {
+      "src": "Far distance threshold.",
+      "zh": "远距离阈值。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Mid Updates Per Second": {
+      "src": "Light Flicker Mid Updates Per Second",
+      "zh": "灯光闪烁中距每秒更新次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Persistent-light update rate between near and mid distance.": {
+      "src": "Persistent-light update rate between near and mid distance.",
+      "zh": "近距与中距之间的常驻灯光更新速率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Far Updates Per Second": {
+      "src": "Light Flicker Far Updates Per Second",
+      "zh": "灯光闪烁远距每秒更新次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Persistent-light update rate between mid and far distance.": {
+      "src": "Persistent-light update rate between mid and far distance.",
+      "zh": "中距与远距之间的常驻灯光更新速率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Distant Updates Per Second": {
+      "src": "Light Flicker Distant Updates Per Second",
+      "zh": "灯光闪烁远景每秒更新次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Persistent-light update rate beyond the far distance threshold.": {
+      "src": "Persistent-light update rate beyond the far distance threshold.",
+      "zh": "超出远距阈值之后的常驻灯光更新速率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Light Flicker Distance Checks Per Second": {
+      "src": "Light Flicker Distance Checks Per Second",
+      "zh": "灯光闪烁距离每秒检测次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "How often a persistent light recomputes its player-distance tier.": {
+      "src": "How often a persistent light recomputes its player-distance tier.",
+      "zh": "常驻灯光重新计算其玩家距离层级的频率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Replace one coroutine per LightLod with one time-sliced client scheduler while preserving vanilla distance/priority/fade behavior.": {
+      "src": "Replace one coroutine per LightLod with one time-sliced client scheduler while preserving vanilla distance/priority/fade behavior.",
+      "zh": "将每个 LightLod 的协程替换为单个时间分片式客户端调度器，同时保持原版的距离、优先级与淡出行为。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "LightLod Distance Checks Per Second": {
+      "src": "LightLod Distance Checks Per Second",
+      "zh": "LightLod 距离每秒检测次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Target cadence for LightLod distance decisions.": {
+      "src": "Target cadence for LightLod distance decisions.",
+      "zh": "LightLod 距离判定的目标节奏。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "LightLod Checks Per Frame": {
+      "src": "LightLod Checks Per Frame",
+      "zh": "LightLod 每帧检测数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum LightLod objects whose distance target is refreshed in one frame.": {
+      "src": "Maximum LightLod objects whose distance target is refreshed in one frame.",
+      "zh": "单帧内刷新距离目标的最大 LightLod 对象数量。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "LightLod Fractional Check Budget": {
+      "src": "LightLod Fractional Check Budget",
+      "zh": "LightLod 分数化检查额度",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Carry fractional light-distance checks across frames instead of forcing a check every frame. Only affects the optional central visual LightLod scheduler; does not alter light fade/gameplay.": {
+      "src": "Carry fractional light-distance checks across frames instead of forcing a check every frame. Only affects the optional central visual LightLod scheduler; does not alter light fade/gameplay.",
+      "zh": "将分数化的光照距离检查跨帧分摊，而不是每帧强制执行。仅影响可选的中央视觉 LightLod 调度器；不会改变光照渐隐或玩法。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reduce only SmokeRenderer visual refresh frequency. Smoke spawning/blockage simulation is untouched.": {
+      "src": "Reduce only SmokeRenderer visual refresh frequency. Smoke spawning/blockage simulation is untouched.",
+      "zh": "仅降低 SmokeRenderer 的视觉刷新频率。烟雾生成与阻挡模拟不受影响。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Smoke Renderer Updates Per Second": {
+      "src": "Smoke Renderer Updates Per Second",
+      "zh": "烟雾渲染器每秒更新次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Visual SmokeRenderer refresh frequency.": {
+      "src": "Visual SmokeRenderer refresh frequency.",
+      "zh": "SmokeRenderer 的视觉刷新频率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "6 Memory and GC": {
+      "src": "6 Memory and GC",
+      "zh": "6 内存与 GC",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Smoke No-Allocation Chunk Transfers": {
+      "src": "Smoke No-Allocation Chunk Transfers",
+      "zh": "烟雾无分配区块传输",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Replace per-move Tuple allocations in SmokeRenderer chunk migration with a reusable struct buffer.": {
+      "src": "Replace per-move Tuple allocations in SmokeRenderer chunk migration with a reusable struct buffer.",
+      "zh": "用可复用的结构体缓冲区，替换 SmokeRenderer 区块迁移中每次移动产生的 Tuple 分配。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Smoke Adaptive Chunk Particle Buffers": {
+      "src": "Smoke Adaptive Chunk Particle Buffers",
+      "zh": "烟雾自适应区块粒子缓冲",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Start sparse smoke chunks with a small particle scratch array and grow only when required instead of reserving 100 entries per chunk.": {
+      "src": "Start sparse smoke chunks with a small particle scratch array and grow only when required instead of reserving 100 entries per chunk.",
+      "zh": "稀疏烟雾区块以小容量粒子临时数组起步，仅在需要时扩容，而非为每个区块预留 100 个条目。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Smoke Initial Chunk Particle Capacity": {
+      "src": "Smoke Initial Chunk Particle Capacity",
+      "zh": "烟雾初始区块粒子容量",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Initial scratch-particle capacity for a new smoke chunk; it grows automatically as needed.": {
+      "src": "Initial scratch-particle capacity for a new smoke chunk; it grows automatically as needed.",
+      "zh": "新建烟雾区块的初始临时粒子容量；会按需要自动增长。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Reduce only Windmill.UpdateAudio frequency. Windmill movement and smelter power remain vanilla.": {
+      "src": "Reduce only Windmill.UpdateAudio frequency. Windmill movement and smelter power remain vanilla.",
+      "zh": "仅降低 Windmill.UpdateAudio 的频率。Windmill 的运转与 Smelter 供能保持原版。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Windmill Audio Updates Per Second": {
+      "src": "Windmill Audio Updates Per Second",
+      "zh": "Windmill 音频每秒更新次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Frequency of Windmill.UpdateAudio.": {
+      "src": "Frequency of Windmill.UpdateAudio.",
+      "zh": "Windmill.UpdateAudio 的频率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Aggressive: reduce Vagon.UpdateAudio frequency for ordinary carts. Catapult/SiegeMachine instances always bypass this optimization and remain vanilla.": {
+      "src": "Aggressive: reduce Vagon.UpdateAudio frequency for ordinary carts. Catapult/SiegeMachine instances always bypass this optimization and remain vanilla.",
+      "zh": "激进：降低普通马车的 Vagon.UpdateAudio 刷新频率。投石机/攻城器械始终绕过此项优化，保持原版行为。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Vagon Audio Updates Per Second": {
+      "src": "Vagon Audio Updates Per Second",
+      "zh": "Vagon 音频每秒更新次数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Frequency of Vagon.UpdateAudio.": {
+      "src": "Frequency of Vagon.UpdateAudio.",
+      "zh": "Vagon.UpdateAudio 的频率。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Vagon Idle Tether Visual Gate": {
+      "src": "Vagon Idle Tether Visual Gate",
+      "zh": "Vagon 空闲牵引视觉闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Aggressive: skip Vagon.LateUpdate only for ordinary detached carts with an already hidden tether. Catapult/SiegeMachine instances always remain vanilla.": {
+      "src": "Aggressive: skip Vagon.LateUpdate only for ordinary detached carts with an already hidden tether. Catapult/SiegeMachine instances always remain vanilla.",
+      "zh": "激进：仅对拴绳已隐藏的普通脱开马车跳过 Vagon.LateUpdate 更新。投石机/攻城器械始终保持原版行为。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Legacy key name. 0.1.8 keeps the component enabled and only skips stable endpoint Update work with periodic vanilla reconciliation.": {
+      "src": "Legacy key name. 0.1.8 keeps the component enabled and only skips stable endpoint Update work with periodic vanilla reconciliation.",
+      "zh": "遗留键名。0.1.8 保留组件启用状态，仅跳过稳定的终点 Update 工作，并周期性地以原版方式重新核对。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Legacy key name. 0.1.8 keeps the component enabled and skips only terminal no-work Update frames with periodic vanilla reconciliation.": {
+      "src": "Legacy key name. 0.1.8 keeps the component enabled and skips only terminal no-work Update frames with periodic vanilla reconciliation.",
+      "zh": "遗留键名。0.1.8 保留组件启用状态，仅跳过末端的空 Update 帧，并周期性地以原版方式重新核对。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Legacy key name. 0.1.8 leaves ZSFX registered and uses a terminal idle fast gate, observing direct audio/fade/delay changes every frame.": {
+      "src": "Legacy key name. 0.1.8 leaves ZSFX registered and uses a terminal idle fast gate, observing direct audio/fade/delay changes every frame.",
+      "zh": "遗留键名。0.1.8 仍让 ZSFX 保持注册，并使用一个末端空闲快速闸门，逐帧观测直接的音频、淡出与延迟变化。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "LineConnect Stable No-Connection Gate": {
+      "src": "LineConnect Stable No-Connection Gate",
+      "zh": "LineConnect 稳定无连接闸门",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "5 Safe Query Micro-Optimizations": {
+      "src": "5 Safe Query Micro-Optimizations",
+      "zh": "5 安全查询微优化",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Piece Squared Distance Queries": {
+      "src": "Piece Squared Distance Queries",
+      "zh": "Piece 平方距离查询",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Replace two Piece radius scans with equivalent squared-distance comparisons.": {
+      "src": "Replace two Piece radius scans with equivalent squared-distance comparisons.",
+      "zh": "用等效的平方距离比较，替换两次 Piece 半径扫描。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "CraftingStation Squared Distance Queries": {
+      "src": "CraftingStation Squared Distance Queries",
+      "zh": "CraftingStation 平方距离查询",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Use squared-distance comparisons in selected CraftingStation global-list range queries.": {
+      "src": "Use squared-distance comparisons in selected CraftingStation global-list range queries.",
+      "zh": "在选定的 CraftingStation 全局列表范围查询中使用平方距离比较。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "StationExtension Squared Distance Query": {
+      "src": "StationExtension Squared Distance Query",
+      "zh": "StationExtension 平方距离查询",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Use squared-distance comparisons in StationExtension.OtherExtensionInRange.": {
+      "src": "Use squared-distance comparisons in StationExtension.OtherExtensionInRange.",
+      "zh": "在 StationExtension.OtherExtensionInRange 中使用平方距离比较。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "7 Safe Advanced Optimizations": {
+      "src": "7 Safe Advanced Optimizations",
+      "zh": "7 项安全的高级优化",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Aggressive-only: cache the presentation roof mask between nearby stationary player samples; does not bypass wetness/roof gameplay checks.": {
+      "src": "Aggressive-only: cache the presentation roof mask between nearby stationary player samples; does not bypass wetness/roof gameplay checks.",
+      "zh": "仅激进模式：在附近静止玩家的采样之间缓存表现用屋顶遮罩；不会绕过潮湿/屋顶的玩法判定。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "SkyAlpha Maximum Age Seconds": {
+      "src": "SkyAlpha Maximum Age Seconds",
+      "zh": "SkyAlpha 最大缓存时长（秒）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Hard maximum age for a cached SkyAlpha mask. Even if invalidation is missed, vanilla gets another update after this time.": {
+      "src": "Hard maximum age for a cached SkyAlpha mask. Even if invalidation is missed, vanilla gets another update after this time.",
+      "zh": "缓存 SkyAlpha 遮罩的硬性最大时长。即使漏掉失效标记，超过此时间后原版逻辑也会再更新一次。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "A change in player position by this much forces full vanilla mask refresh.": {
+      "src": "A change in player position by this much forces full vanilla mask refresh.",
+      "zh": "玩家位置变化达到此距离时，会强制触发一次完整的原版遮罩刷新。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "SkyAlpha Piece Invalidation Radius": {
+      "src": "SkyAlpha Piece Invalidation Radius",
+      "zh": "SkyAlpha 建造件失效半径",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Piece creation/destruction inside this horizontal distance invalidates the cached sky mask.": {
+      "src": "Piece creation/destruction inside this horizontal distance invalidates the cached sky mask.",
+      "zh": "此水平距离内发生建造件的创建或销毁时，缓存的天空遮罩即失效。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Use an equivalent scalar max only when the current game's original Utils.ChebyshevDistance IL allocates a float array. Foreign Harmony owners retain control.": {
+      "src": "Use an equivalent scalar max only when the current game's original Utils.ChebyshevDistance IL allocates a float array. Foreign Harmony owners retain control.",
+      "zh": "仅当当前游戏原版 Utils.ChebyshevDistance 的 IL 会分配 float 数组时，改用等价的标量比较。由其他 Harmony 补丁接管的部分保持不动。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Camera Decoration Layer Cull": {
+      "src": "Camera Decoration Layer Cull",
+      "zh": "相机装饰层剔除",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Client-only opt-in, aggressive mode: limit visibility of one named decorative camera layer. Foreign camera/VFP provider retains ownership.": {
+      "src": "Client-only opt-in, aggressive mode: limit visibility of one named decorative camera layer. Foreign camera/VFP provider retains ownership.",
+      "zh": "仅客户端可选，激进模式：限制某个指定装饰相机图层的可见性。由其他相机/第一人称提供者管理的部分保持不动。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Camera Decoration Layer Name": {
+      "src": "Camera Decoration Layer Name",
+      "zh": "相机装饰层名称",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Exact Unity layer name, not a list. Missing layer = inactive; do not use gameplay or character layers.": {
+      "src": "Exact Unity layer name, not a list. Missing layer = inactive; do not use gameplay or character layers.",
+      "zh": "精确的 Unity 图层名，不是列表。图层不存在时不生效；不要填游戏逻辑或角色图层。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Camera Decoration Maximum Metres": {
+      "src": "Camera Decoration Maximum Metres",
+      "zh": "相机装饰最大距离（米）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Never increase the current layer distance. Changes only local camera rendering, not collisions or ZDO.": {
+      "src": "Never increase the current layer distance. Changes only local camera rendering, not collisions or ZDO.",
+      "zh": "不会增大当前图层距离。只改变本地相机渲染，不影响碰撞与 ZDO。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Client-only opt-in, aggressive mode: only REDUCE ClutterSystem draw distance. If another provider edits the value, stand down until the next world.": {
+      "src": "Client-only opt-in, aggressive mode: only REDUCE ClutterSystem draw distance. If another provider edits the value, stand down until the next world.",
+      "zh": "仅客户端可选，激进模式：只会降低 ClutterSystem 的绘制距离。若其他提供者修改了该值，则让出控制直到下次进入世界。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Grass Maximum Distance Metres": {
+      "src": "Grass Maximum Distance Metres",
+      "zh": "草地最大距离（米）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Upper limit on client grass draw radius; range 16-40 m, never increases the existing radius.": {
+      "src": "Upper limit on client grass draw radius; range 16-40 m, never increases the existing radius.",
+      "zh": "客户端草地绘制半径的上限，范围 16–40 米，绝不增大现有半径。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Dedicated Skip Heightmap Render Mesh": {
+      "src": "Dedicated Skip Heightmap Render Mesh",
+      "zh": "专用跳过高度图渲染网格",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Server-only opt-in: avoid creating invisible terrain RENDER mesh on a headless dedicated server; collider/terrain data unchanged. Delegates to ValheimTune.": {
+      "src": "Server-only opt-in: avoid creating invisible terrain RENDER mesh on a headless dedicated server; collider/terrain data unchanged. Delegates to ValheimTune.",
+      "zh": "仅服务端可选：在无头专用服务器上不再创建不可见的地形渲染网格；碰撞体与地形数据不变。交由 ValheimTune 处理。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Terrain Mesh Cache (Experimental)": {
+      "src": "Terrain Mesh Cache (Experimental)",
+      "zh": "地形网格缓存（实验性）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Client-only experimental cache of completed render meshes on revisited unedited Heightmap zones. No collider, terrain-generation, ZDO or RPC changes. Requires Conservative Mode off.": {
+      "src": "Client-only experimental cache of completed render meshes on revisited unedited Heightmap zones. No collider, terrain-generation, ZDO or RPC changes. Requires Conservative Mode off.",
+      "zh": "仅客户端的实验性缓存：再次进入未被编辑的高程图区域时复用已渲染完成的网格。不改动碰撞体、地形生成、ZDO 与 RPC。需关闭保守模式。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Terrain Cache Maximum MiB": {
+      "src": "Terrain Cache Maximum MiB",
+      "zh": "地形缓存上限（MiB）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Approximate geometry-only in-memory budget; excludes GPU-side and material overhead; oldest entries evicted first.": {
+      "src": "Approximate geometry-only in-memory budget; excludes GPU-side and material overhead; oldest entries evicted first.",
+      "zh": "仅几何数据的内存预算近似值，不含 GPU 侧与材质开销；超出时先淘汰最旧的条目。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Far Terrain Preview (Visited Zones Only)": {
+      "src": "Far Terrain Preview (Visited Zones Only)",
+      "zh": "远景地形预览（仅已访问区域）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "EXPERIMENTAL: show cached geometry of previously visited unloaded zones. Does not draw unseen terrain, trees, grass, rocks or objects; requires Terrain Mesh Cache. Additional GPU memory/work.": {
+      "src": "EXPERIMENTAL: show cached geometry of previously visited unloaded zones. Does not draw unseen terrain, trees, grass, rocks or objects; requires Terrain Mesh Cache. Additional GPU memory/work.",
+      "zh": "实验性：显示曾经到访、当前已卸载区域的缓存几何体。不会绘制未见过的地形、树木、草地、岩石或物件；需开启地形网格缓存。会额外占用 GPU 内存与运算。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Far Preview Start Metres": {
+      "src": "Far Preview Start Metres",
+      "zh": "远景预览起始距离（米）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Start range for visual proxies; never changes multiplayer simulation or physics.": {
+      "src": "Start range for visual proxies; never changes multiplayer simulation or physics.",
+      "zh": "视觉代理的起始距离；绝不改变联机模拟或物理。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Far Preview Maximum Metres": {
+      "src": "Far Preview Maximum Metres",
+      "zh": "远景预览最大距离（米）",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum display range for cached visited terrain previews. More distance can increase GPU load.": {
+      "src": "Maximum display range for cached visited terrain previews. More distance can increase GPU load.",
+      "zh": "缓存到访地形的最大显示距离。距离越远 GPU 负载越高。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Far Preview Maximum Meshes": {
+      "src": "Far Preview Maximum Meshes",
+      "zh": "远景预览最大网格数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum concurrently visible terrain preview GameObjects, creation limited to one per 250ms.": {
+      "src": "Maximum concurrently visible terrain preview GameObjects, creation limited to one per 250ms.",
+      "zh": "同时可见的地形预览游戏对象上限，每 250 毫秒最多创建 1 个。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Ground Loot NonAlloc Physics": {
+      "src": "Ground Loot NonAlloc Physics",
+      "zh": "地面掉落物 NonAlloc 物理检测",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Experimental, opt-in only. Never active alongside BAO or MonsterMayhem: their network-loot/ownership paths stay vanilla. Enabled only in otherwise compatible sessions; disabling this cannot repair an already orphaned ZDO.": {
+      "src": "Experimental, opt-in only. Never active alongside BAO or MonsterMayhem: their network-loot/ownership paths stay vanilla. Enabled only in otherwise compatible sessions; disabling this cannot repair an already orphaned ZDO.",
+      "zh": "地面掉落物非分配物理",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Opt-in, aggressive-only: enable GPU instancing only on opaque, instancing-capable shared materials of specifically whitelisted prefabs.": {
+      "src": "Opt-in, aggressive-only: enable GPU instancing only on opaque, instancing-capable shared materials of specifically whitelisted prefabs.",
+      "zh": "需手动开启，仅激进模式：只对白名单中预制体的不透明且支持实例化的共享材质启用 GPU 实例化。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "GPU Instancing Prefab IDs": {
+      "src": "GPU Instancing Prefab IDs",
+      "zh": "GPU 实例化预制体 ID",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Semicolon-separated exact prefab IDs. Empty = no change; no wildcard or prefix scan.": {
+      "src": "Semicolon-separated exact prefab IDs. Empty = no change; no wildcard or prefix scan.",
+      "zh": "以分号分隔的精确预制体 ID。留空 = 不做改动；不支持通配符或前缀匹配。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "GPU Instancing Material Names": {
+      "src": "GPU Instancing Material Names",
+      "zh": "GPU 实例化材质名称",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Semicolon-separated exact material names. Both prefab AND material must match; empty = no change.": {
+      "src": "Semicolon-separated exact material names. Both prefab AND material must match; empty = no change.",
+      "zh": "以分号分隔的精确材质名称。预制体与材质必须同时匹配；留空 = 不做改动。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "GPU Instancing Prefabs Per Tick": {
+      "src": "GPU Instancing Prefabs Per Tick",
+      "zh": "GPU 实例化每刻处理的预制体数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Maximum explicitly whitelisted prefabs examined per service tick.": {
+      "src": "Maximum explicitly whitelisted prefabs examined per service tick.",
+      "zh": "每次服务调度最多检查的白名单预制体数量。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "9 Diagnostics": {
+      "src": "9 Diagnostics",
+      "zh": "9 诊断",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Collect and periodically log optimizer counters. Keep disabled for normal gameplay.": {
+      "src": "Collect and periodically log optimizer counters. Keep disabled for normal gameplay.",
+      "zh": "收集并定期记录优化器的计数器。正常游戏时请保持关闭。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Optional sampled main-thread frame time and managed heap telemetry. Does not modify gameplay, rendering, garbage collection or scheduling.": {
+      "src": "Optional sampled main-thread frame time and managed heap telemetry. Does not modify gameplay, rendering, garbage collection or scheduling.",
+      "zh": "可选的主线程帧耗时与托管堆遥测采样。不会改动玩法、渲染、垃圾回收或调度。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Performance Sample Every N Frames": {
+      "src": "Performance Sample Every N Frames",
+      "zh": "每 N 帧采样一次性能",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Sample every N frames; prevents per-frame telemetry overhead.": {
+      "src": "Sample every N frames; prevents per-frame telemetry overhead.",
+      "zh": "每 N 帧采样一次，避免逐帧遥测带来的额外开销。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Statistics Interval Seconds": {
+      "src": "Statistics Interval Seconds",
+      "zh": "统计间隔秒数",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Statistics log interval while Runtime Statistics is enabled.": {
+      "src": "Statistics log interval while Runtime Statistics is enabled.",
+      "zh": "启用「运行时统计」时的统计记录间隔。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Config.OptimizerConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "network/dispatcher infrastructure is reserved for vanilla/FiresGhettoNetworking": {
+      "src": "network/dispatcher infrastructure is reserved for vanilla/FiresGhettoNetworking",
+      "zh": "网络与调度基础设施保留给原版及 FiresGhettoNetworking。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "structural integrity is reserved for BalrondBetterBuild": {
+      "src": "structural integrity is reserved for BalrondBetterBuild",
+      "zh": "建筑结构完整性保留给 BalrondBetterBuild。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "Procreation": {
+      "src": "Procreation",
+      "zh": "繁殖",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "AI/spawn gameplay simulation is outside the optimizer safety scope": {
+      "src": "AI/spawn gameplay simulation is outside the optimizer safety scope",
+      "zh": "AI 与生成玩法模拟不在优化器的安全范围内。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "Character": {
+      "src": "Character",
+      "zh": "角色",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "Attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "combat/character simulation is outside the optimizer safety scope": {
+      "src": "combat/character simulation is outside the optimizer safety scope",
+      "zh": "战斗与角色模拟不在优化器的安全范围内。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "Catapult": {
+      "src": "Catapult",
+      "zh": "投石器",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "siege launch/impact physics and network-coupled gameplay are outside the optimizer safety scope": {
+      "src": "siege launch/impact physics and network-coupled gameplay are outside the optimizer safety scope",
+      "zh": "攻城器械的发射/撞击物理与联机耦合玩法不在优化器的安全范围内",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "Fish": {
+      "src": "Fish",
+      "zh": "鱼",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "dropped-item/floating physics is outside the optimizer safety scope": {
+      "src": "dropped-item/floating physics is outside the optimizer safety scope",
+      "zh": "掉落物品与漂浮物理不在优化器的安全范围内。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "world damage/destruction simulation is outside the optimizer safety scope": {
+      "src": "world damage/destruction simulation is outside the optimizer safety scope",
+      "zh": "世界伤害与破坏模拟不在优化器的安全范围内。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ],
+      "seg": "tips"
+    },
+    "delegated dedicated render-mesh skip to optional ValheimTune": {
+      "src": "delegated dedicated render-mesh skip to optional ValheimTune",
+      "zh": "将专用渲染网格跳过委托给可选的 ValheimTune",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.ShouldDelegateProactively"
+      ],
+      "seg": "tips"
+    },
+    "BAO linked crafting-station coverage owns these query semantics": {
+      "src": "BAO linked crafting-station coverage owns these query semantics",
+      "zh": "BAO 关联制作台的覆盖范围拥有这些查询语义",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.ShouldDelegateProactively"
+      ],
+      "seg": "tips"
+    },
+    "BAO/CharacterCustomization character visual refresh dependencies take priority": {
+      "src": "BAO/CharacterCustomization character visual refresh dependencies take priority",
+      "zh": "BAO/CharacterCustomization 的角色外观刷新依赖优先",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.ShouldDelegateProactively"
+      ],
+      "seg": "tips"
+    },
+    "vanilla ownership/loot transaction preserved with BAO or MonsterMayhem": {
+      "src": "vanilla ownership/loot transaction preserved with BAO or MonsterMayhem",
+      "zh": "在装有 BAO 或 MonsterMayhem 时保留原版的归属／掉落事务",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.ShouldDelegateProactively"
+      ],
+      "seg": "tips"
+    },
+    "vanilla item stacking retained with ValheimPerformanceFixes early auto-stack": {
+      "src": "vanilla item stacking retained with ValheimPerformanceFixes early auto-stack",
+      "zh": "在原版物品堆叠与 ValheimPerformanceFixes 的早期自动堆叠并存时保留原版",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.ShouldDelegateProactively"
+      ],
+      "seg": "tips"
+    },
+    "delegated ZSFX.CustomUpdate to optional AudioPatch provider": {
+      "src": "delegated ZSFX.CustomUpdate to optional AudioPatch provider",
+      "zh": "将 ZSFX.CustomUpdate 委托给可选的 AudioPatch 提供者",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.ShouldDelegateProactively"
+      ],
+      "seg": "tips"
+    },
+    "delegated to BalrondCharacterCustomization colour pipeline": {
+      "src": "delegated to BalrondCharacterCustomization colour pipeline",
+      "zh": "已委派给 BalrondCharacterCustomization 的颜色管线。",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.Evaluate"
+      ],
+      "seg": "tips"
+    },
+    "PUP FPS": {
+      "src": "PUP FPS",
+      "zh": "PUP FPS",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.ExternalVisualModCatalog.IsPup"
+      ],
+      "seg": "tips"
+    },
+    "Fatal initialization error. Rolling back BVO and restoring vanilla dispatch:": {
+      "src": "Fatal initialization error. Rolling back BVO and restoring vanilla dispatch:",
+      "zh": "初始化致命错误。正在回滚 BVO 并恢复原版调用："
+    },
+    "foreign Harmony patch:": {
+      "src": "foreign Harmony patch:",
+      "zh": "外部 Harmony 补丁："
+    },
+    "BCO report saved:": {
+      "src": "BCO report saved:",
+      "zh": "BCO 报告已保存："
+    },
+    "BCO report could not be saved:": {
+      "src": "BCO report could not be saved:",
+      "zh": "BCO 报告无法保存："
+    },
+    "delegated to ValheimCommunityPatch on shared target": {
+      "src": "delegated to ValheimCommunityPatch on shared target",
+      "zh": "共享目标上委托给 ValheimCommunityPatch"
+    },
+    "delegated to": {
+      "src": "delegated to",
+      "zh": "委托给"
+    },
+    "on shared target": {
+      "src": "on shared target",
+      "zh": "位于共享目标"
+    },
+    "delegated to Balrond sibling": {
+      "src": "delegated to Balrond sibling",
+      "zh": "委托给 Balrond 同系列"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开"
+    },
+    "unaudited foreign Harmony owner": {
+      "src": "unaudited foreign Harmony owner",
+      "zh": "未经审核的外部 Harmony 所有者"
+    },
+    "Replace exactly one allocating Physics.OverlapSphere in ItemDrop.AutoStackItems with equivalent count-sized cached arrays. Vanilla owner, merging and save logic untouched.": {
+      "src": "Replace exactly one allocating Physics.OverlapSphere in ItemDrop.AutoStackItems with equivalent count-sized cached arrays. Vanilla owner, merging and save logic untouched.",
+      "zh": "将 ItemDrop.AutoStackItems 中唯一一处会分配内存的 Physics.OverlapSphere 替换为等数量的缓存数组。原版的归属、合并与存档逻辑保持不变。",
+      "seg": "tips"
+    },
+    "ZSFX.CustomUpdate idle fast gate": {
+      "src": "ZSFX.CustomUpdate idle fast gate",
+      "zh": "ZSFX.CustomUpdate 空闲快速跳过",
+      "from": "legacy"
+    },
+    "Windmill.UpdateAudio throttle": {
+      "src": "Windmill.UpdateAudio throttle",
+      "zh": "Windmill.UpdateAudio 节流",
+      "from": "legacy"
+    },
+    "VisEquipment.UpdateVisuals whole-player revision gate": {
+      "src": "VisEquipment.UpdateVisuals whole-player revision gate",
+      "zh": "VisEquipment.UpdateVisuals 整玩家修订门控",
+      "from": "legacy"
+    },
+    "VisEquipment.UpdateEquipmentVisuals signature gate": {
+      "src": "VisEquipment.UpdateEquipmentVisuals signature gate",
+      "zh": "VisEquipment.UpdateEquipmentVisuals 签名门控",
+      "from": "legacy"
+    },
+    "VisEquipment.UpdateColors signature gate": {
+      "src": "VisEquipment.UpdateColors signature gate",
+      "zh": "VisEquipment.UpdateColors 签名门控",
+      "from": "legacy"
+    },
+    "Vagon.UpdateAudio throttle": {
+      "src": "Vagon.UpdateAudio throttle",
+      "zh": "Vagon.UpdateAudio 节流",
+      "from": "legacy"
+    },
+    "Vagon.LateUpdate parked tether no-op gate": {
+      "src": "Vagon.LateUpdate parked tether no-op gate",
+      "zh": "Vagon.LateUpdate 静止拖绳跳过门控",
+      "from": "legacy"
+    },
+    "TeleportWorld.Update stable emission gate": {
+      "src": "TeleportWorld.Update stable emission gate",
+      "zh": "TeleportWorld.Update 稳定发射门控",
+      "from": "legacy"
+    },
+    "StationExtension.OtherExtensionInRange squared-distance query": {
+      "src": "StationExtension.OtherExtensionInRange squared-distance query",
+      "zh": "StationExtension.OtherExtensionInRange 平方距离查询",
+      "from": "legacy"
+    },
+    "SmokeRenderer.LateUpdate presentation/memory optimizer": {
+      "src": "SmokeRenderer.LateUpdate presentation/memory optimizer",
+      "zh": "SmokeRenderer.LateUpdate 表现/内存优化",
+      "from": "legacy"
+    },
+    "SmokeRenderer.AddSmokeToChunk adaptive particle buffer": {
+      "src": "SmokeRenderer.AddSmokeToChunk adaptive particle buffer",
+      "zh": "SmokeRenderer.AddSmokeToChunk 自适应粒子缓冲",
+      "from": "legacy"
+    },
+    "SmokeRenderer.TransferSmokeBetweenChunks no-allocation replacement": {
+      "src": "SmokeRenderer.TransferSmokeBetweenChunks no-allocation replacement",
+      "zh": "SmokeRenderer.TransferSmokeBetweenChunks 零分配替换",
+      "from": "legacy"
+    },
+    "Smelter.UpdateState visual signature gate": {
+      "src": "Smelter.UpdateState visual signature gate",
+      "zh": "Smelter.UpdateState 视觉签名门控",
+      "from": "legacy"
+    },
+    "PrivateArea.UpdateStatus stable visual gate": {
+      "src": "PrivateArea.UpdateStatus stable visual gate",
+      "zh": "PrivateArea.UpdateStatus 稳定视觉门控",
+      "from": "legacy"
+    },
+    "Piece.GetAllPiecesInRadius squared-distance query": {
+      "src": "Piece.GetAllPiecesInRadius squared-distance query",
+      "zh": "Piece.GetAllPiecesInRadius 平方距离查询",
+      "from": "legacy"
+    },
+    "Piece.GetAllComfortPiecesInRadius squared-distance query": {
+      "src": "Piece.GetAllComfortPiecesInRadius squared-distance query",
+      "zh": "Piece.GetAllComfortPiecesInRadius 平方距离查询",
+      "from": "legacy"
+    },
+    "MaterialFader.Update stable-endpoint gate": {
+      "src": "MaterialFader.Update stable-endpoint gate",
+      "zh": "MaterialFader.Update 稳定端点门控",
+      "from": "legacy"
+    },
+    "LineConnect.LateUpdate stable no-connection gate": {
+      "src": "LineConnect.LateUpdate stable no-connection gate",
+      "zh": "LineConnect.LateUpdate 无连接稳定门控",
+      "from": "legacy"
+    },
+    "LightLod.OnEnable central scheduler hook": {
+      "src": "LightLod.OnEnable central scheduler hook",
+      "zh": "LightLod.OnEnable 中央调度器挂钩",
+      "from": "legacy"
+    },
+    "LightLod.OnDisable central scheduler hook": {
+      "src": "LightLod.OnDisable central scheduler hook",
+      "zh": "LightLod.OnDisable 中央调度器挂钩",
+      "from": "legacy"
+    },
+    "LightLod.OnDestroy scheduler cleanup hook": {
+      "src": "LightLod.OnDestroy scheduler cleanup hook",
+      "zh": "LightLod.OnDestroy 调度器清理挂钩",
+      "from": "legacy"
+    },
+    "LightFlicker.CustomUpdate persistent distance throttle": {
+      "src": "LightFlicker.CustomUpdate persistent distance throttle",
+      "zh": "LightFlicker.CustomUpdate 持久距离节流",
+      "from": "legacy"
+    },
+    "ItemStand.UpdateVisual revision gate": {
+      "src": "ItemStand.UpdateVisual revision gate",
+      "zh": "ItemStand.UpdateVisual 修订门控",
+      "from": "legacy"
+    },
+    "Fireplace.UpdateState visual signature gate": {
+      "src": "Fireplace.UpdateState visual signature gate",
+      "zh": "Fireplace.UpdateState 视觉签名门控",
+      "from": "legacy"
+    },
+    "EffectFade.Update stable-endpoint gate": {
+      "src": "EffectFade.Update stable-endpoint gate",
+      "zh": "EffectFade.Update 稳定端点门控",
+      "from": "legacy"
+    },
+    "CraftingStation.PokeInUse wake hook": {
+      "src": "CraftingStation.PokeInUse wake hook",
+      "zh": "CraftingStation.PokeInUse 唤醒挂钩",
+      "from": "legacy"
+    },
+    "CraftingStation.GetExtensions wake hook": {
+      "src": "CraftingStation.GetExtensions wake hook",
+      "zh": "CraftingStation.GetExtensions 唤醒挂钩",
+      "from": "legacy"
+    },
+    "CraftingStation.UpdateKnownStationsInRange squared-distance query": {
+      "src": "CraftingStation.UpdateKnownStationsInRange squared-distance query",
+      "zh": "CraftingStation.UpdateKnownStationsInRange 平方距离查询",
+      "from": "legacy"
+    },
+    "CraftingStation.HaveBuildStationInRange squared-distance query": {
+      "src": "CraftingStation.HaveBuildStationInRange squared-distance query",
+      "zh": "CraftingStation.HaveBuildStationInRange 平方距离查询",
+      "from": "legacy"
+    },
+    "CraftingStation.FindStationsInRange squared-distance query": {
+      "src": "CraftingStation.FindStationsInRange squared-distance query",
+      "zh": "CraftingStation.FindStationsInRange 平方距离查询",
+      "from": "legacy"
+    },
+    "CraftingStation.FindClosestStationInRange squared-distance query": {
+      "src": "CraftingStation.FindClosestStationInRange squared-distance query",
+      "zh": "CraftingStation.FindClosestStationInRange 平方距离查询",
+      "from": "legacy"
+    },
+    "CookingStation.UpdateVisual signature gate": {
+      "src": "CookingStation.UpdateVisual signature gate",
+      "zh": "CookingStation.UpdateVisual 签名门控",
+      "from": "legacy"
+    },
+    "ArmorStand.UpdateVisual revision gate": {
+      "src": "ArmorStand.UpdateVisual revision gate",
+      "zh": "ArmorStand.UpdateVisual 修订门控",
+      "from": "legacy"
+    },
+    "ArmorStand.Update publicized cloth replacement": {
+      "src": "ArmorStand.Update publicized cloth replacement",
+      "zh": "ArmorStand.Update 公开化布料替换",
+      "from": "legacy"
+    },
+    "patch install exception": {
+      "src": "patch install exception",
+      "zh": "补丁安装异常",
+      "from": "legacy"
+    },
+    "cleanup after failed install": {
+      "src": "cleanup after failed install",
+      "zh": "安装失败后的清理",
+      "from": "legacy"
+    },
+    "allowed by their individual toggles": {
+      "src": "allowed by their individual toggles",
+      "zh": "由各自的开关允许",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "BCO FULL recording for {0} seconds. Play through the slow area; the report saves automatically. The final material scan may briefly hitch.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ]
+    },
+    {
+      "template": "BCO diagnostic error: {0}: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:MemberInfo::get_Name",
+        "call:Exception::get_Message"
+      ],
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand"
+      ]
+    },
+    {
+      "template": "{0}, first-disabled=[{1}: {2}]",
+      "replacement": "{0}，首个已禁用=[{1}: {2}]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.PatchInstaller.BuildStatusSummary"
+      ]
+    },
+    {
+      "template": "foreign Harmony patch: {0}",
+      "replacement": "外部 Harmony 补丁：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.PatchInstaller.ReconcileGate"
+      ]
+    },
+    {
+      "template": "delegated to ValheimCommunityPatch on shared target {0}",
+      "replacement": "已委托给 ValheimCommunityPatch，共享目标 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.Evaluate"
+      ]
+    },
+    {
+      "template": "unaudited foreign Harmony owner {0} on {1}",
+      "replacement": "未审计的外部 Harmony 所有者 {0}，位于 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.KnownHarmonyCompatibility.Evaluate"
+      ]
+    }
+  ],
+  "tokens": {
+    "ecf_table_pill_prefix": {
+      "src": "Prefix",
+      "zh": "前缀",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.ChebyshevNoAllocPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.CookingStationOptimizations.CookingStationPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.DedicatedRenderMeshPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.FireplaceOptimizations.FireplacePatches.Install",
+        "method:BalrondVisualOptimizer.Patches.ItemStandOptimizations.ItemStandPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.LightFlickerOptimizations.LightFlickerPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.LineConnectOptimizations.LineConnectPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.PrivateAreaOptimizations.PrivateAreaPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.SmelterOptimizations.SmelterPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.StationExtensionOptimizations.StationExtensionPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.TeleportWorldOptimizations.TeleportWorldPatches.Install",
+        "method:BalrondVisualOptimizer.Patches.WindmillOptimizations.WindmillPatches.Install"
+      ],
+      "zhsrc": "reuse"
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:BalrondVisualOptimizer.Patches.SkyAlphaPatches.Install",
+        "method:ServerSync.ConfigSync/RegisterRPCPatch",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_collectors_state_full": {
+      "src": "full",
+      "zh": "完整",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.OnCommand",
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.SaveReport",
+        "method:BalrondVisualOptimizer.Core.DiagnosticConsole.StartSession"
+      ]
+    },
+    "mp_hudlayout_minimap": {
+      "src": "Minimap",
+      "zh": "小地图",
+      "homes": [
+        "method:BalrondVisualOptimizer.Core.DiagnosticMethodInventory..cctor"
+      ]
+    },
+    "ecr_book_col_attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:BalrondVisualOptimizer.Compatibility.CompatibilityPolicy.IsProtectedTarget"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "vnpc_book_traits": {
+      "src": "Character",
+      "zh": "角色"
+    }
+  }
+}

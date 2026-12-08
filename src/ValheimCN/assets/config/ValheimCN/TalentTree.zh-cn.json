@@ -1,0 +1,3167 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "M2Valheim.TalentTree",
+    "targetName": "TalentTree",
+    "targetVersion": "2.3.5",
+    "displayName": "TalentTree - 天赋树",
+    "md5": "7c7a5707773242a01e6c8c75fbc7b47a",
+    "size": 1394176
+  },
+  "objects": {
+    "config_section": {
+      "Keybinds": "按键绑定",
+      "HealthBar": "生命值条",
+      "VisualEffects": "视觉效果",
+      "HUD": "HUD 显示",
+      "Debug": "调试"
+    },
+    "config": {
+      "Keybinds::HunterHawkEyeToggle": {
+        "name": "猎人鹰眼切换",
+        "desc": {
+          "src": "Key that toggles Hunter's Hawk Eye zoom while wielding a bow or crossbow.",
+          "zh": "持弓或弩时切换猎人「鹰眼」缩放的按键。"
+        }
+      },
+      "Keybinds::HunterHawkEyeToggleController": {
+        "name": "猎人鹰眼切换（手柄）",
+        "desc": {
+          "src": "Controller button that toggles Hunter's Hawk Eye zoom while wielding a bow or crossbow. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+          "zh": "持弓或弩时切换猎人「鹰眼」缩放的手柄按键。HideWeapon、SecondaryAttack 和 Run 是英灵神殿自身的操作，会跟随游戏设置里选择的手柄布局；其他都是固定按键，在游戏里可能还有别的功能。None：不使用手柄按键。"
+        },
+        "value:None": "无",
+        "value:HideWeapon": "隐藏武器",
+        "value:SecondaryAttack": "副攻击",
+        "value:Run": "奔跑",
+        "value:A": "",
+        "value:B": "",
+        "value:X": "",
+        "value:Y": "",
+        "value:LeftBumper": "左肩键",
+        "value:RightBumper": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:LeftStickPress": "左摇杆按下",
+        "value:RightStickPress": "右摇杆按下",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:Select": "选择"
+      },
+      "Keybinds::HunterHawkEyeToggleControllerWithBlock": {
+        "name": "猎人鹰眼切换（手柄·举盾）",
+        "desc": {
+          "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+          "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。"
+        }
+      },
+      "Keybinds::HunterExplosiveShotToggle": {
+        "name": "猎人爆裂射击切换",
+        "desc": {
+          "src": "Key that toggles whether Hunter's Explosive Shot consumes a bomb per shot.",
+          "zh": "切换猎人「爆裂射击」每次射击是否消耗一颗炸弹的按键。"
+        }
+      },
+      "Keybinds::HunterExplosiveShotToggleController": {
+        "name": "猎人爆裂射击切换（手柄）",
+        "desc": {
+          "src": "Controller button that toggles whether Hunter's Explosive Shot consumes a bomb per shot. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+          "zh": "切换猎人「爆裂射击」每次射击是否消耗一颗炸弹的手柄按键。HideWeapon、SecondaryAttack 和 Run 是英灵神殿自身的操作，会跟随游戏设置里选择的手柄布局；其他都是固定按键，在游戏里可能还有别的功能。None：不使用手柄按键。"
+        },
+        "value:None": "无",
+        "value:HideWeapon": "隐藏武器",
+        "value:SecondaryAttack": "副攻击",
+        "value:Run": "奔跑",
+        "value:A": "",
+        "value:B": "",
+        "value:X": "",
+        "value:Y": "",
+        "value:LeftBumper": "左肩键",
+        "value:RightBumper": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:LeftStickPress": "左摇杆按下",
+        "value:RightStickPress": "右摇杆按下",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:Select": "选择"
+      },
+      "Keybinds::HunterExplosiveShotToggleControllerWithBlock": {
+        "name": "猎人爆裂射击切换（手柄·举盾）",
+        "desc": {
+          "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+          "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。"
+        }
+      },
+      "Keybinds::BulwarkWardenActivate": {
+        "name": "壁垒守卫激活",
+        "desc": {
+          "src": "Key that activates Bulwark's Warden taunt while blocking with a tower shield.",
+          "zh": "持塔盾格挡时激活壁垒「守护者」嘲讽的按键。"
+        }
+      },
+      "Keybinds::BulwarkWardenActivateController": {
+        "name": "壁垒守卫激活（手柄）",
+        "desc": {
+          "src": "Controller button that activates Bulwark's Warden taunt while blocking with a tower shield. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+          "zh": "持塔盾格挡时激活壁垒「守护者」嘲讽的手柄按键。HideWeapon、SecondaryAttack 和 Run 是英灵神殿自身的操作，会跟随游戏设置里选择的手柄布局；其他都是固定按键，在游戏里可能还有别的功能。None：不使用手柄按键。"
+        },
+        "value:None": "无",
+        "value:HideWeapon": "隐藏武器",
+        "value:SecondaryAttack": "副攻击",
+        "value:Run": "奔跑",
+        "value:A": "",
+        "value:B": "",
+        "value:X": "",
+        "value:Y": "",
+        "value:LeftBumper": "左肩键",
+        "value:RightBumper": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:LeftStickPress": "左摇杆按下",
+        "value:RightStickPress": "右摇杆按下",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:Select": "选择"
+      },
+      "Keybinds::BulwarkWardenActivateControllerWithBlock": {
+        "name": "壁垒守卫激活（手柄·举盾）",
+        "desc": {
+          "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+          "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。"
+        }
+      },
+      "Keybinds::HunterQuickshotRelease": {
+        "name": "猎人快速射击释放",
+        "desc": {
+          "src": "Key that is held so that Hunter's Quickshot releases fully drawn bow shots automatically.",
+          "zh": "按住后让猎人「速射」自动释放满蓄力弓箭的按键。"
+        }
+      },
+      "Keybinds::HunterQuickshotReleaseController": {
+        "name": "猎人快速射击释放（手柄）",
+        "desc": {
+          "src": "Controller button that is held so that Hunter's Quickshot releases fully drawn bow shots automatically. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+          "zh": "按住后让猎人「速射」自动释放满蓄力弓箭的手柄按键。HideWeapon、SecondaryAttack 和 Run 是英灵神殿自身的操作，会跟随游戏设置里选择的手柄布局；其他都是固定按键，在游戏里可能还有别的功能。None：不使用手柄按键。"
+        },
+        "value:None": "无",
+        "value:HideWeapon": "隐藏武器",
+        "value:SecondaryAttack": "副攻击",
+        "value:Run": "奔跑",
+        "value:A": "",
+        "value:B": "",
+        "value:X": "",
+        "value:Y": "",
+        "value:LeftBumper": "左肩键",
+        "value:RightBumper": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:LeftStickPress": "左摇杆按下",
+        "value:RightStickPress": "右摇杆按下",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:Select": "选择"
+      },
+      "Keybinds::HunterQuickshotReleaseControllerWithBlock": {
+        "name": "猎人快速射击释放（手柄·举盾）",
+        "desc": {
+          "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+          "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。"
+        }
+      },
+      "HealthBar::ShowStatusEffectsOnPlayers": {
+        "name": "在玩家身上显示状态",
+        "desc": {
+          "src": "Also show tracked talent status effects above other players' health bars, not just creatures'.",
+          "zh": "也把被追踪的天赋状态效果显示在其他玩家的生命条上方，而不只是生物。"
+        }
+      },
+      "HealthBar::ShowStatusEffectsOnCreatures": {
+        "name": "在生物身上显示状态",
+        "desc": {
+          "src": "Show tracked talent status effects above regular (non-boss) creatures' health bars.",
+          "zh": "在普通（非首领）生物的生命条上方显示被追踪的天赋状态效果。"
+        }
+      },
+      "HealthBar::ShowStatusEffectsOnBosses": {
+        "name": "在Boss身上显示状态",
+        "desc": {
+          "src": "Show tracked talent status effects above the boss health bar. Independent from ShowStatusEffectsOnCreatures.",
+          "zh": "在首领生命条上方显示被追踪的天赋状态效果。与 ShowStatusEffectsOnCreatures 相互独立。"
+        }
+      },
+      "HealthBar::ShowCreatureArmorBar": {
+        "name": "显示生物护甲条",
+        "desc": {
+          "src": "Show a grey bar under a creature's health bar whose length is the share of your hits its armor blocks.\nArmor debuffs and your own armor penetration shrink it live.",
+          "zh": "在生物生命条下方显示一条灰条，长度表示你的攻击被其护甲挡下的比例。\n护甲减益和你自身的护甲穿透会让它实时变化。"
+        }
+      },
+      "HealthBar::CreatureArmorBarHeight": {
+        "name": "生物护甲条高度",
+        "desc": {
+          "src": "Height in pixels of the creature armor bar.",
+          "zh": "生物护甲条的高度（像素）。"
+        }
+      },
+      "HealthBar::CreatureArmorBarOffsetY": {
+        "name": "生物护甲条垂直偏移",
+        "desc": {
+          "src": "Vertical offset in pixels of the creature armor bar from the health bar's bottom edge. Positive moves it up into the bar (closes the gap the bar sprite's padding leaves), negative moves it down.",
+          "zh": "生物护甲条相对生命条下边缘的垂直偏移（像素）。正值向上移入条内（填补条状图内边距留下的空隙），负值向下移。"
+        }
+      },
+      "HealthBar::StatusEffectIconScale": {
+        "name": "状态效果图标缩放",
+        "desc": {
+          "src": "Size of the status effect icons next to a health bar (1 = Valheim's own full status-bar icon size).",
+          "zh": "生命条旁状态效果图标的大小（1 ＝ 英灵神殿自身完整状态栏图标的大小）。"
+        }
+      },
+      "HealthBar::StatusEffectIconSpacing": {
+        "name": "状态效果图标间距",
+        "desc": {
+          "src": "Horizontal distance in pixels between two status effect icons.",
+          "zh": "两个状态效果图标之间的水平距离（像素）。"
+        }
+      },
+      "HealthBar::StatusEffectIconOffsetX": {
+        "name": "状态效果图标水平偏移",
+        "desc": {
+          "src": "Horizontal offset in pixels of the status effect icons from the health bar's right edge.",
+          "zh": "状态效果图标相对生命条右边缘的水平偏移（像素）。"
+        }
+      },
+      "HealthBar::StatusEffectIconOffsetY": {
+        "name": "状态效果图标垂直偏移",
+        "desc": {
+          "src": "Vertical offset in pixels of the status effect icons, relative to the middle of the health bar. Positive moves up.",
+          "zh": "状态效果图标相对生命条中部的垂直偏移（像素）。正值向上移。"
+        }
+      },
+      "HealthBar::PlayerStatusEffectIconScale": {
+        "name": "玩家状态效果图标缩放",
+        "desc": {
+          "src": "Same as StatusEffectIconScale, but only for other players' health bars (different prefab, may need different values).",
+          "zh": "与 StatusEffectIconScale 相同，但仅用于其他玩家的生命条（预制体不同，可能需要不同的数值）。"
+        }
+      },
+      "HealthBar::PlayerStatusEffectIconSpacing": {
+        "name": "玩家状态效果图标间距",
+        "desc": {
+          "src": "Same as StatusEffectIconSpacing, but only for other players' health bars.",
+          "zh": "与 StatusEffectIconSpacing 相同，但仅用于其他玩家的生命条。"
+        }
+      },
+      "HealthBar::PlayerStatusEffectIconOffsetX": {
+        "name": "玩家状态效果图标水平偏移",
+        "desc": {
+          "src": "Same as StatusEffectIconOffsetX, but only for other players' health bars.",
+          "zh": "与 StatusEffectIconOffsetX 相同，但仅用于其他玩家的生命条。"
+        }
+      },
+      "HealthBar::PlayerStatusEffectIconOffsetY": {
+        "name": "玩家状态效果图标垂直偏移",
+        "desc": {
+          "src": "Same as StatusEffectIconOffsetY, but only for other players' health bars.",
+          "zh": "与 StatusEffectIconOffsetY 相同，但仅用于其他玩家的生命条。"
+        }
+      },
+      "HealthBar::BossStatusEffectIconScale": {
+        "name": "Boss状态效果图标缩放",
+        "desc": {
+          "src": "Same as StatusEffectIconScale, but only for the boss health bar (different prefab, may need different values).",
+          "zh": "与 StatusEffectIconScale 相同，但仅用于首领生命条（预制体不同，可能需要不同的数值）。"
+        }
+      },
+      "HealthBar::BossStatusEffectIconSpacing": {
+        "name": "Boss状态效果图标间距",
+        "desc": {
+          "src": "Same as StatusEffectIconSpacing, but only for the boss health bar.",
+          "zh": "与 StatusEffectIconSpacing 相同，但仅用于首领生命条。"
+        }
+      },
+      "HealthBar::BossStatusEffectIconOffsetX": {
+        "name": "Boss状态效果图标水平偏移",
+        "desc": {
+          "src": "Same as StatusEffectIconOffsetX, but only for the boss health bar.",
+          "zh": "与 StatusEffectIconOffsetX 相同，但仅用于首领生命条。"
+        }
+      },
+      "HealthBar::BossStatusEffectIconOffsetY": {
+        "name": "Boss状态效果图标垂直偏移",
+        "desc": {
+          "src": "Same as StatusEffectIconOffsetY, but only for the boss health bar.",
+          "zh": "与 StatusEffectIconOffsetY 相同，但仅用于首领生命条。"
+        }
+      },
+      "HealthBar::PlayerBarPixelsPer25Health": {
+        "name": "生命条每25生命值宽度",
+        "desc": {
+          "src": "Player HUD health bar width per 25 max health, in pixels. Valheim's own value is 32 (Hud.UpdateHealth: size = maxHealth / 25 * 32) and has no upper bound, so talent-boosted max health can widen the bar enough to overlap other left-side HUD elements (e.g. SocialMod's party HUD). Lowering this rescales the whole bar uniformly — set to 32 to restore vanilla behavior.",
+          "zh": "玩家 HUD 生命条每 25 点最大生命值对应的宽度（像素）。英灵神殿自带值是 32（Hud.UpdateHealth: size = maxHealth / 25 * 32），且没有上限，因此天赋提升的最大生命值可能把生命条拉宽到与左侧其他 HUD 元素（例如 SocialMod 的队伍 HUD）重叠。调低此项会等比缩放整条血条 —— 设为 32 可恢复原版行为。"
+        }
+      },
+      "VisualEffects::ShowHandEffects": {
+        "name": "显示手部特效",
+        "desc": {
+          "src": "Show talent effects on hands and weapons (e.g. Feint, Flow, Storm Lord). Only affects what you see.",
+          "zh": "在手部和武器上显示天赋效果（例如虚招、流转、风暴之主）。只影响你看到的画面。"
+        }
+      },
+      "VisualEffects::ShowBuffEffects": {
+        "name": "显示增益特效",
+        "desc": {
+          "src": "Show talent effects on players (e.g. Warden, Last Bastion, Lifeline). Only affects what you see.",
+          "zh": "在玩家身上显示天赋效果（例如守护者、最后堡垒、生命线）。只影响你看到的画面。"
+        }
+      },
+      "VisualEffects::ShowDebuffEffects": {
+        "name": "显示减益特效",
+        "desc": {
+          "src": "Show talent effects on enemies (e.g. Hamstring, Cripple, Chain Lightning). Only affects what you see.",
+          "zh": "在敌人身上显示天赋效果（例如割筋、致残、连锁闪电）。只影响你看到的画面。"
+        }
+      },
+      "HUD::ShowTalentStatusEffects": {
+        "name": "显示天赋状态效果",
+        "desc": {
+          "src": "Show the icons of talent status effects (buffs, debuffs, cooldowns) in your own status bar. Only affects what you see.",
+          "zh": "在你自己的状态栏里显示天赋状态效果（增益、减益、冷却）的图标。只影响你看到的画面。"
+        }
+      },
+      "Debug::LogArmorMitigation": {
+        "name": "记录护甲减免",
+        "desc": {
+          "src": "Writes one line per hit you take to the BepInEx log (LogOutput.log): how much damage the hit does\nwith vanilla's armor, with TalentTree's armor rule on your gear alone, and with your talents on top —\neach with the effective HP and the number of such hits you could survive. Meant for balance testing;\nleave it off otherwise. Only affects your own log.",
+          "zh": "你每受到一次攻击就往 BepInEx 日志（LogOutput.log）写一行：这次攻击在原版护甲下造成多少伤害、\n只按 TalentTree 的护甲规则作用在你装备上时造成多少、再加上你的天赋后又是多少——\n各自附带有效生命值和你能承受的挨打次数。仅用于平衡性测试，平时请保持关闭。\n只影响你自己的日志。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Left Shift": {
+      "src": "Left Shift",
+      "zh": "左 Shift",
+      "seg": "names"
+    },
+    "Right Shift": {
+      "src": "Right Shift",
+      "zh": "右 Shift",
+      "seg": "names"
+    },
+    "Left Ctrl": {
+      "src": "Left Ctrl",
+      "zh": "左 Ctrl",
+      "seg": "names"
+    },
+    "Right Ctrl": {
+      "src": "Right Ctrl",
+      "zh": "右 Ctrl",
+      "seg": "names"
+    },
+    "Left Alt": {
+      "src": "Left Alt",
+      "zh": "左 Alt",
+      "seg": "names"
+    },
+    "Right Alt": {
+      "src": "Right Alt",
+      "zh": "右 Alt",
+      "seg": "names"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:EnemyHudStatusEffectsPatch.Postfix"
+      ],
+      "seg": "hud"
+    },
+    "HUD": {
+      "src": "HUD",
+      "zh": "HUD",
+      "homes": [
+        "method:HudStatusEffectVisibility.Register"
+      ],
+      "seg": "hud",
+      "from": "existing"
+    },
+    "Show the icons of talent status effects (buffs, debuffs, cooldowns) in your own status bar. Only affects what you see.": {
+      "src": "Show the icons of talent status effects (buffs, debuffs, cooldowns) in your own status bar. Only affects what you see.",
+      "zh": "在你自己的状态栏里显示天赋状态效果（增益、减益、冷却）的图标。只影响你看到的画面。",
+      "homes": [
+        "method:HudStatusEffectVisibility.Register"
+      ],
+      "seg": "hud"
+    },
+    "Points": {
+      "src": "Points",
+      "zh": "点数",
+      "homes": [
+        "method:TalentWindowHeaderBuilder.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:TalentWindowSearchBuilder.Build",
+        "method:TalentApplyConfirmDialog.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "homes": [
+        "method:TalentWindowTreeAreaBuilder.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "World": {
+      "src": "World",
+      "zh": "世界",
+      "homes": [
+        "method:TalentWindowTreeAreaBuilder.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Neck": {
+      "src": "Neck",
+      "zh": "蜥蜴精",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Bjorn": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Blob": {
+      "src": "Blob",
+      "zh": "软泥怪",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Ghost": {
+      "src": "Ghost",
+      "zh": "幽灵",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Leech": {
+      "src": "Leech",
+      "zh": "蚂蟥",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Abomination": {
+      "src": "Abomination",
+      "zh": "邪煞之树",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Bat": {
+      "src": "Bat",
+      "zh": "邪蝠",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Hatchling": {
+      "src": "Hatchling",
+      "zh": "幼龙",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "哥布林",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Hare": {
+      "src": "Hare",
+      "zh": "野兔",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Serpent": {
+      "src": "Serpent",
+      "zh": "蛟龙",
+      "homes": [
+        "method:CreatureArmorDatabase..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).": {
+      "src": "Whether the block button has to be held together with the controller button above (the button Valheim uses for its own controller combinations).",
+      "zh": "是否需要同时按住格挡键和上面的控制器按键（英灵神殿自身用于控制器组合的按键）。",
+      "seg": "tips"
+    },
+    "Button": {
+      "src": "Button",
+      "zh": "按钮",
+      "seg": "tips"
+    },
+    "Glyph": {
+      "src": "Glyph",
+      "zh": "符文",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "warcaller_necromancer_despawn_at": {
+      "src": "warcaller_necromancer_despawn_at",
+      "zh": "",
+      "seg": "tips"
+    },
+    "Run": {
+      "src": "Run",
+      "zh": "奔跑",
+      "seg": "tips"
+    },
+    "Forward": {
+      "src": "Forward",
+      "zh": "前进",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Heal": {
+      "src": "Heal",
+      "zh": "治疗",
+      "seg": "tips"
+    },
+    "Add BONUS talent points: talent_points <amount>": {
+      "src": "Add BONUS talent points: talent_points <amount>",
+      "zh": "添加额外天赋点：talent_points <amount>",
+      "seg": "tips"
+    },
+    "Unlock talent: talent_unlock <talentId>": {
+      "src": "Unlock talent: talent_unlock <talentId>",
+      "zh": "解锁天赋：talent_unlock <talentId>",
+      "seg": "tips"
+    },
+    "Dump current talent state/cache: talent_dump": {
+      "src": "Dump current talent state/cache: talent_dump",
+      "zh": "导出当前天赋状态/缓存：talent_dump",
+      "seg": "tips"
+    },
+    "--- Unlocked talents ---": {
+      "src": "--- Unlocked talents ---",
+      "zh": "--- 已解锁天赋 ---",
+      "seg": "tips"
+    },
+    "List all registered talents: talent_list": {
+      "src": "List all registered talents: talent_list",
+      "zh": "列出所有已注册天赋：talent_list",
+      "seg": "tips"
+    },
+    "Unlock all talents at max rank (debug): talent_unlockall": {
+      "src": "Unlock all talents at max rank (debug): talent_unlockall",
+      "zh": "以最高级解锁所有天赋（调试）：talent_unlockall",
+      "seg": "tips"
+    },
+    "Reset all talents (debug): talent_resetall": {
+      "src": "Reset all talents (debug): talent_resetall",
+      "zh": "重置所有天赋（调试）：talent_resetall",
+      "seg": "tips"
+    },
+    "All talents reset.": {
+      "src": "All talents reset.",
+      "zh": "所有天赋已重置。",
+      "seg": "tips"
+    },
+    "Set a talent to a specific rank (debug): talent_setrank <id> <rank>": {
+      "src": "Set a talent to a specific rank (debug): talent_setrank <id> <rank>",
+      "zh": "将天赋设为指定等级（调试）：talent_setrank <id> <rank>",
+      "seg": "tips"
+    },
+    "Invalid rank.": {
+      "src": "Invalid rank.",
+      "zh": "无效等级。",
+      "seg": "tips"
+    },
+    "d": {
+      "src": "d",
+      "zh": "天",
+      "seg": "tips"
+    },
+    "h": {
+      "src": "h",
+      "zh": "小时",
+      "seg": "tips"
+    },
+    "Also show tracked talent status effects above other players' health bars, not just creatures'.": {
+      "src": "Also show tracked talent status effects above other players' health bars, not just creatures'.",
+      "zh": "也把被追踪的天赋状态效果显示在其他玩家的生命条上方，而不只是生物。",
+      "seg": "tips"
+    },
+    "Show tracked talent status effects above regular (non-boss) creatures' health bars.": {
+      "src": "Show tracked talent status effects above regular (non-boss) creatures' health bars.",
+      "zh": "在普通（非首领）生物的生命条上方显示被追踪的天赋状态效果。",
+      "seg": "tips"
+    },
+    "Show tracked talent status effects above the boss health bar. Independent from ShowStatusEffectsOnCreatures.": {
+      "src": "Show tracked talent status effects above the boss health bar. Independent from ShowStatusEffectsOnCreatures.",
+      "zh": "在首领生命条上方显示被追踪的天赋状态效果。与 ShowStatusEffectsOnCreatures 相互独立。",
+      "seg": "tips"
+    },
+    "Show a grey bar under a creature's health bar whose length is the share of your hits its armor blocks.\nArmor debuffs and your own armor penetration shrink it live.": {
+      "src": "Show a grey bar under a creature's health bar whose length is the share of your hits its armor blocks.\nArmor debuffs and your own armor penetration shrink it live.",
+      "zh": "在生物生命条下方显示一条灰条，长度表示你的攻击被其护甲挡下的比例。\n护甲减益和你自身的护甲穿透会让它实时变化。",
+      "seg": "tips"
+    },
+    "Height in pixels of the creature armor bar.": {
+      "src": "Height in pixels of the creature armor bar.",
+      "zh": "生物护甲条的高度（像素）。",
+      "seg": "tips"
+    },
+    "Vertical offset in pixels of the creature armor bar from the health bar's bottom edge. Positive moves it up into the bar (closes the gap the bar sprite's padding leaves), negative moves it down.": {
+      "src": "Vertical offset in pixels of the creature armor bar from the health bar's bottom edge. Positive moves it up into the bar (closes the gap the bar sprite's padding leaves), negative moves it down.",
+      "zh": "生物护甲条相对生命条下边缘的垂直偏移（像素）。正值向上移入条内（填补条状图内边距留下的空隙），负值向下移。",
+      "seg": "tips"
+    },
+    "Size of the status effect icons next to a health bar (1 = Valheim's own full status-bar icon size).": {
+      "src": "Size of the status effect icons next to a health bar (1 = Valheim's own full status-bar icon size).",
+      "zh": "生命条旁状态效果图标的大小（1 ＝ 英灵神殿自身完整状态栏图标的大小）。",
+      "seg": "tips"
+    },
+    "Horizontal distance in pixels between two status effect icons.": {
+      "src": "Horizontal distance in pixels between two status effect icons.",
+      "zh": "两个状态效果图标之间的水平距离（像素）。",
+      "seg": "tips"
+    },
+    "Horizontal offset in pixels of the status effect icons from the health bar's right edge.": {
+      "src": "Horizontal offset in pixels of the status effect icons from the health bar's right edge.",
+      "zh": "状态效果图标相对生命条右边缘的水平偏移（像素）。",
+      "seg": "tips"
+    },
+    "Vertical offset in pixels of the status effect icons, relative to the middle of the health bar. Positive moves up.": {
+      "src": "Vertical offset in pixels of the status effect icons, relative to the middle of the health bar. Positive moves up.",
+      "zh": "状态效果图标相对生命条中部的垂直偏移（像素）。正值向上移。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconScale, but only for other players' health bars (different prefab, may need different values).": {
+      "src": "Same as StatusEffectIconScale, but only for other players' health bars (different prefab, may need different values).",
+      "zh": "与 StatusEffectIconScale 相同，但仅用于其他玩家的生命条（预制体不同，可能需要不同的数值）。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconSpacing, but only for other players' health bars.": {
+      "src": "Same as StatusEffectIconSpacing, but only for other players' health bars.",
+      "zh": "与 StatusEffectIconSpacing 相同，但仅用于其他玩家的生命条。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconOffsetX, but only for other players' health bars.": {
+      "src": "Same as StatusEffectIconOffsetX, but only for other players' health bars.",
+      "zh": "与 StatusEffectIconOffsetX 相同，但仅用于其他玩家的生命条。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconOffsetY, but only for other players' health bars.": {
+      "src": "Same as StatusEffectIconOffsetY, but only for other players' health bars.",
+      "zh": "与 StatusEffectIconOffsetY 相同，但仅用于其他玩家的生命条。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconScale, but only for the boss health bar (different prefab, may need different values).": {
+      "src": "Same as StatusEffectIconScale, but only for the boss health bar (different prefab, may need different values).",
+      "zh": "与 StatusEffectIconScale 相同，但仅用于首领生命条（预制体不同，可能需要不同的数值）。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconSpacing, but only for the boss health bar.": {
+      "src": "Same as StatusEffectIconSpacing, but only for the boss health bar.",
+      "zh": "与 StatusEffectIconSpacing 相同，但仅用于首领生命条。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconOffsetX, but only for the boss health bar.": {
+      "src": "Same as StatusEffectIconOffsetX, but only for the boss health bar.",
+      "zh": "与 StatusEffectIconOffsetX 相同，但仅用于首领生命条。",
+      "seg": "tips"
+    },
+    "Same as StatusEffectIconOffsetY, but only for the boss health bar.": {
+      "src": "Same as StatusEffectIconOffsetY, but only for the boss health bar.",
+      "zh": "与 StatusEffectIconOffsetY 相同，但仅用于首领生命条。",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Skills": {
+      "src": "Skills",
+      "zh": "技能",
+      "seg": "tips"
+    },
+    "Info": {
+      "src": "Info",
+      "zh": "信息",
+      "seg": "tips"
+    },
+    "Trophies": {
+      "src": "Trophies",
+      "zh": "战利品",
+      "seg": "tips"
+    },
+    "Achievements": {
+      "src": "Achievements",
+      "zh": "成就",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "toggles Hunter's Hawk Eye zoom while wielding a bow or crossbow": {
+      "src": "toggles Hunter's Hawk Eye zoom while wielding a bow or crossbow",
+      "zh": "持弓或弩时切换猎人的鹰眼缩放",
+      "seg": "tips"
+    },
+    "toggles whether Hunter's Explosive Shot consumes a bomb per shot": {
+      "src": "toggles whether Hunter's Explosive Shot consumes a bomb per shot",
+      "zh": "切换猎人的爆裂射击每次射击是否消耗一颗炸弹",
+      "seg": "tips"
+    },
+    "activates Bulwark's Warden taunt while blocking with a tower shield": {
+      "src": "activates Bulwark's Warden taunt while blocking with a tower shield",
+      "zh": "持塔盾格挡时激活壁垒的守护者嘲讽",
+      "seg": "tips"
+    },
+    "is held so that Hunter's Quickshot releases fully drawn bow shots automatically": {
+      "src": "is held so that Hunter's Quickshot releases fully drawn bow shots automatically",
+      "zh": "按住后让猎人的速射自动释放满蓄力弓箭",
+      "seg": "tips"
+    },
+    "Keybinds": {
+      "src": "Keybinds",
+      "zh": "按键绑定",
+      "seg": "tips"
+    },
+    "Mouse 1": {
+      "src": "Mouse 1",
+      "zh": "鼠标 1",
+      "seg": "tips"
+    },
+    "Mouse 2": {
+      "src": "Mouse 2",
+      "zh": "鼠标 2",
+      "seg": "tips"
+    },
+    "Mouse 3": {
+      "src": "Mouse 3",
+      "zh": "鼠标 3",
+      "seg": "tips"
+    },
+    "Player HUD health bar width per 25 max health, in pixels. Valheim's own value is 32 (Hud.UpdateHealth: size = maxHealth / 25 * 32) and has no upper bound, so talent-boosted max health can widen the bar enough to overlap other left-side HUD elements (e.g. SocialMod's party HUD). Lowering this rescales the whole bar uniformly — set to 32 to restore vanilla behavior.": {
+      "src": "Player HUD health bar width per 25 max health, in pixels. Valheim's own value is 32 (Hud.UpdateHealth: size = maxHealth / 25 * 32) and has no upper bound, so talent-boosted max health can widen the bar enough to overlap other left-side HUD elements (e.g. SocialMod's party HUD). Lowering this rescales the whole bar uniformly — set to 32 to restore vanilla behavior.",
+      "zh": "玩家 HUD 生命条每 25 点最大生命值对应的宽度（像素）。英灵神殿自带值是 32（Hud.UpdateHealth: size = maxHealth / 25 * 32），且没有上限，因此天赋提升的最大生命值可能把生命条拉宽到与左侧其他 HUD 元素（例如 SocialMod 的队伍 HUD）重叠。调低此项会等比缩放整条血条 —— 设为 32 可恢复原版行为。",
+      "seg": "tips"
+    },
+    "Show talent effects on hands and weapons (e.g. Feint, Flow, Storm Lord). Only affects what you see.": {
+      "src": "Show talent effects on hands and weapons (e.g. Feint, Flow, Storm Lord). Only affects what you see.",
+      "zh": "在手部和武器上显示天赋效果（例如虚招、流转、风暴之主）。只影响你看到的画面。",
+      "seg": "tips"
+    },
+    "Show talent effects on players (e.g. Warden, Last Bastion, Lifeline). Only affects what you see.": {
+      "src": "Show talent effects on players (e.g. Warden, Last Bastion, Lifeline). Only affects what you see.",
+      "zh": "在玩家身上显示天赋效果（例如守护者、最后堡垒、生命线）。只影响你看到的画面。",
+      "seg": "tips"
+    },
+    "Show talent effects on enemies (e.g. Hamstring, Cripple, Chain Lightning). Only affects what you see.": {
+      "src": "Show talent effects on enemies (e.g. Hamstring, Cripple, Chain Lightning). Only affects what you see.",
+      "zh": "在敌人身上显示天赋效果（例如割筋、致残、连锁闪电）。只影响你看到的画面。",
+      "seg": "tips"
+    },
+    "[Filler — no effect]": {
+      "src": "[Filler — no effect]",
+      "zh": "【占位——无效果】",
+      "seg": "tips"
+    },
+    "Talent id must not be empty.": {
+      "src": "Talent id must not be empty.",
+      "zh": "天赋 ID 不能为空。",
+      "seg": "tips"
+    },
+    "Sector \"": {
+      "src": "Sector \"",
+      "zh": "分区 \"",
+      "seg": "tips"
+    },
+    "\": shortId \"": {
+      "src": "\": shortId \"",
+      "zh": "\": 短 ID \"",
+      "seg": "tips"
+    },
+    "\" exists on multiple rings. Use full id \"": {
+      "src": "\" exists on multiple rings. Use full id \"",
+      "zh": "\" 存在于多个环上。请使用完整 ID \"",
+      "seg": "tips"
+    },
+    "\") on \"": {
+      "src": "\") on \"",
+      "zh": "\") 位于 \"",
+      "seg": "tips"
+    },
+    "\". No talent with id \"": {
+      "src": "\". No talent with id \"",
+      "zh": "\"。找不到 ID 为 \"",
+      "seg": "tips"
+    },
+    "\" found in sector \"": {
+      "src": "\" found in sector \"",
+      "zh": "\" 的天赋，分区 \"",
+      "seg": "tips"
+    },
+    "No runtime.": {
+      "src": "No runtime.",
+      "zh": "无运行时。",
+      "seg": "tips"
+    },
+    "No unlocked neighbor talent.": {
+      "src": "No unlocked neighbor talent.",
+      "zh": "没有已解锁的相邻天赋。",
+      "seg": "tips"
+    },
+    "No player.": {
+      "src": "No player.",
+      "zh": "没有玩家。",
+      "seg": "tips"
+    },
+    "Talent not found.": {
+      "src": "Talent not found.",
+      "zh": "未找到天赋。",
+      "seg": "tips"
+    },
+    "No talent runtime.": {
+      "src": "No talent runtime.",
+      "zh": "无天赋运行时。",
+      "seg": "tips"
+    },
+    "No available points.": {
+      "src": "No available points.",
+      "zh": "没有可用的点数。",
+      "seg": "tips"
+    },
+    "Already at max rank.": {
+      "src": "Already at max rank.",
+      "zh": "已达到最高等级。",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Writes one line per hit you take to the BepInEx log (LogOutput.log): how much damage the hit does\nwith vanilla's armor, with TalentTree's armor rule on your gear alone, and with your talents on top —\neach with the effective HP and the number of such hits you could survive. Meant for balance testing;\nleave it off otherwise. Only affects your own log.": {
+      "src": "Writes one line per hit you take to the BepInEx log (LogOutput.log): how much damage the hit does\nwith vanilla's armor, with TalentTree's armor rule on your gear alone, and with your talents on top —\neach with the effective HP and the number of such hits you could survive. Meant for balance testing;\nleave it off otherwise. Only affects your own log.",
+      "zh": "你每受到一次攻击就往 BepInEx 日志（LogOutput.log）写一行：这次攻击在原版护甲下造成多少伤害、\n只按 TalentTree 的护甲规则作用在你装备上时造成多少、再加上你的天赋后又是多少——\n各自附带有效生命值和你能承受的挨打次数。仅用于平衡性测试，平时请保持关闭。\n只影响你自己的日志。",
+      "seg": "tips"
+    },
+    "<sprite=\"xbox\" name=\"button_b\">": {
+      "src": "<sprite=\"xbox\" name=\"button_b\">",
+      "zh": "<sprite=\"xbox\" name=\"button_b\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"lstick\">": {
+      "src": "<sprite=\"xbox\" name=\"lstick\">",
+      "zh": "<sprite=\"xbox\" name=\"lstick\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"button_lb\"><sprite=\"xbox\" name=\"button_rb\">": {
+      "src": "<sprite=\"xbox\" name=\"button_lb\"><sprite=\"xbox\" name=\"button_rb\">",
+      "zh": "<sprite=\"xbox\" name=\"button_lb\"><sprite=\"xbox\" name=\"button_rb\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"rstick\">": {
+      "src": "<sprite=\"xbox\" name=\"rstick\">",
+      "zh": "<sprite=\"xbox\" name=\"rstick\">",
+      "seg": "runtime"
+    },
+    "<sprite=\"xbox\" name=\"button_lt\"><sprite=\"xbox\" name=\"button_rt\">": {
+      "src": "<sprite=\"xbox\" name=\"button_lt\"><sprite=\"xbox\" name=\"button_rt\">",
+      "zh": "<sprite=\"xbox\" name=\"button_lt\"><sprite=\"xbox\" name=\"button_rt\">",
+      "seg": "runtime"
+    },
+    "<color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color>": {
+      "src": "<color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color>",
+      "zh": "<color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color>",
+      "seg": "runtime"
+    },
+    "<color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color>": {
+      "src": "<color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color>",
+      "zh": "<color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color><color=#6F6F6F>☆</color>",
+      "seg": "runtime"
+    },
+    "Controller button that": {
+      "src": "Controller button that",
+      "zh": "手柄按键："
+    },
+    "+100% per Mid]": {
+      "src": "+100% per Mid]",
+      "zh": "每个中段 +100%]"
+    },
+    "Key that": {
+      "src": "Key that",
+      "zh": "按键："
+    },
+    "Weapon Damage": {
+      "src": "Weapon Damage",
+      "zh": "武器伤害",
+      "from": "legacy"
+    },
+    "Sword and axe hits deal more weapon damage. Club attacks increase your stagger multiplier on hit. Atgeir and spear hits apply a damage-over-time that refreshes on each hit.": {
+      "src": "Sword and axe hits deal more weapon damage. Club attacks increase your stagger multiplier on hit. Atgeir and spear hits apply a damage-over-time that refreshes on each hit.",
+      "zh": "剑与斧的攻击造成更高武器伤害。棍棒攻击命中时提高你的踉跄倍率。戟与矛的命中附加持续伤害，每次命中都会刷新。",
+      "from": "legacy"
+    },
+    "Taking damage over time.": {
+      "src": "Taking damage over time.",
+      "zh": "正在受到持续伤害。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Ring {0}: '{1}' and '{2}' resolve to the same",
+      "replacement": "环 {0}：'{1}' 与 '{2}' 指向同一个",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:UI.RadialLayout.ComputePositionsNoOverlap"
+      ]
+    },
+    {
+      "template": "slot {0} of {1}, outside its own sector.",
+      "replacement": "{1} 的槽位 {0}，超出了自身分区。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:UI.RadialLayout.SlotIndexFor"
+      ]
+    },
+    {
+      "template": "[FlatStat {0} {1:+0.##;-0.##} base + {2:+0.##;-0.##}/rank]",
+      "replacement": "[固定属性 {0} {1:+0.##;-0.##} 基础 + {2:+0.##;-0.##}/级]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Talents.Shared.FlatStatEffect.ToString"
+      ]
+    },
+    {
+      "template": "[PercentStat {0} {1:+0.#;-0.#}% base + {2:+0.#;-0.#}%/rank]",
+      "replacement": "[百分比属性 {0} {1:+0.#;-0.#}% 基础 + {2:+0.#;-0.#}%/级]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Talents.Shared.PercentStatEffect.ToString"
+      ]
+    },
+    {
+      "template": "Added {0} bonus points. Available: {1} (spent {2} / total {3}, bonus {4}).",
+      "replacement": "已添加 {0} 点奖励点数。可用：{1}（已用 {2} / 总计 {3}，奖励 {4}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentPointsCommand.Run"
+      ]
+    },
+    {
+      "template": "Unlocked {0}. Available now: {1}",
+      "replacement": "已解锁 {0}。当前可用：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentUnlockCommand.Run"
+      ]
+    },
+    {
+      "template": "Level: {0} | Prestige: {1} | Effective level: {2}",
+      "replacement": "等级：{0} | 转生：{1} | 有效等级：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentDumpCommand.Run"
+      ]
+    },
+    {
+      "template": "Points: {0} available (spent {1} / total {2}, bonus {3}, state v{4})",
+      "replacement": "点数：可用 {0}（已用 {1} / 总计 {2}，奖励 {3}，状态 v{4}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentDumpCommand.Run"
+      ]
+    },
+    {
+      "template": "{0}: rank {1}",
+      "replacement": "{0}：等级 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentDumpCommand.Run"
+      ]
+    },
+    {
+      "template": "Unlocked {0} talents at max rank.",
+      "replacement": "已以最高级解锁 {0} 个天赋。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentUnlockAllCommand.Run"
+      ]
+    },
+    {
+      "template": "Set '{0}' to rank {1} (max {2}).",
+      "replacement": "已将 '{0}' 设为 {1} 级（最高 {2}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentSetRankCommand.Run"
+      ]
+    },
+    {
+      "template": "Placeholder ({0} ring {1})",
+      "replacement": "占位（{0} 环 {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.FillerTalents.Populate"
+      ]
+    },
+    {
+      "template": "{0:0} min",
+      "replacement": "{0:0} 分钟",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentFacts.Seconds"
+      ]
+    },
+    {
+      "template": "Slot collision in '{0}' ring {1}: '{2}' and",
+      "replacement": "'{0}' 环 {1} 中槽位冲突：'{2}' 与",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Core.TalentBucket.RegisterAll"
+      ]
+    },
+    {
+      "template": "Missing skill: {0} level {1}",
+      "replacement": "缺少技能：{0} 等级 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Core.TalentConnectionService.CheckSkillGates"
+      ]
+    },
+    {
+      "template": "{0:0.0} taken ({1:0.0}% blocked), effective HP {2:0}, survives {3:0.0} hits",
+      "replacement": "承受 {0:0.0}（{1:0.0}% 被格挡），有效生命值 {2:0}，可承受 {3:0.0} 次攻击",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balance.ArmorDebug.Describe"
+      ]
+    },
+    {
+      "template": "Controller button that {0}. HideWeapon, SecondaryAttack and Run are Valheim's own actions and follow the controller layout chosen in the game's settings; the others are fixed buttons, which may also do something else in the game. None: no controller button.",
+      "replacement": "用于{0}的手柄按键。HideWeapon、SecondaryAttack 和 Run 是英灵神殿的固有动作，遵循游戏设置中选择的控制器布局；其余为固定按键，在游戏中可能另有功能。None：无手柄按键。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:UI.ControllerBinding.Bind"
+      ]
+    },
+    {
+      "template": "[SectorAmplifier {0} +100% per Mid]",
+      "replacement": "[扇面增幅 {0} 每点中段 +100%]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Talents.Shared.SectorAmplifierEffect.ToString"
+      ]
+    },
+    {
+      "template": "Failed: {0}",
+      "replacement": "失败：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.TalentUnlockCommand.Run"
+      ]
+    },
+    {
+      "template": "Filler {0}",
+      "replacement": "填充 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.FillerTalents.Populate"
+      ]
+    },
+    {
+      "template": "Key that {0}.",
+      "replacement": "用于{0}的按键。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Integration.KeyBindings.Bind"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_tabs_dir_forward": {
+      "src": "Forward",
+      "zh": "前进"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_admin_heal_them": {
+      "src": "Heal",
+      "zh": "治疗"
+    },
+    "mp_book_tab_skills": {
+      "src": "Skills",
+      "zh": "技能"
+    },
+    "mp_goals_title": {
+      "src": "Achievements",
+      "zh": "成就"
+    },
+    "mp_panel_reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "mp_armpaint_apply": {
+      "src": "Apply",
+      "zh": "应用"
+    },
+    "mp_compb_role_Warrior": {
+      "src": "Warrior",
+      "zh": "战士"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mp_fgrp_knockback": {
+      "src": "Knockback",
+      "zh": "击退"
+    },
+    "mp_norse_m_vordr": {
+      "src": "Warden",
+      "zh": "看守"
+    },
+    "mp_norse_m_modr": {
+      "src": "Focus",
+      "zh": "专注"
+    },
+    "mp_rest_skill_packhorse": {
+      "src": "Packhorse",
+      "zh": "驮马"
+    },
+    "mp_guilds_rank_member": {
+      "src": "member",
+      "zh": "成员"
+    },
+    "mp_portalsetup_default_mark": {
+      "src": "default",
+      "zh": "默认"
+    },
+    "mp_panel_hidden_value": {
+      "src": "hidden",
+      "zh": "隐藏"
+    },
+    "mp_armpaint_pattern": {
+      "src": "Pattern",
+      "zh": "图案"
+    },
+    "tt_ui_talents_title": {
+      "src": "Talents",
+      "zh": "天赋"
+    },
+    "tt_ui_reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "tt_ui_reset_confirm": {
+      "src": "Reset?",
+      "zh": "重置？"
+    },
+    "tt_ui_search_placeholder": {
+      "src": "Search…",
+      "zh": "搜索……"
+    },
+    "tt_ui_unlock": {
+      "src": "Unlock",
+      "zh": "解锁"
+    },
+    "tt_ui_tooltip_key_label": {
+      "src": "Key",
+      "zh": "键"
+    },
+    "tt_ui_tooltip_duration_label": {
+      "src": "Duration",
+      "zh": "持续"
+    },
+    "tt_ui_tooltip_cooldown_label": {
+      "src": "Cooldown",
+      "zh": "冷却"
+    },
+    "tt_ui_tooltip_interval_label": {
+      "src": "Interval",
+      "zh": "间隔"
+    },
+    "tt_ui_tooltip_radius_label": {
+      "src": "Radius",
+      "zh": "半径"
+    },
+    "tt_ui_tooltip_hp_threshold_label": {
+      "src": "HP threshold",
+      "zh": "生命阈值"
+    },
+    "tt_ui_tooltip_max_stacks_label": {
+      "src": "Max stacks",
+      "zh": "最大层数"
+    },
+    "tt_ui_tooltip_stack_duration_label": {
+      "src": "Stack duration",
+      "zh": "层数持续时间"
+    },
+    "tt_ui_tooltip_blocks_required_label": {
+      "src": "Blocks required",
+      "zh": "所需格挡数"
+    },
+    "tt_ui_tooltip_hits_required_label": {
+      "src": "Hits required",
+      "zh": "所需命中数"
+    },
+    "tt_ui_tooltip_full_bonus_skill_label": {
+      "src": "Full bonus at skill level",
+      "zh": "达到该技能等级时获得完整加成"
+    },
+    "tt_ui_tooltip_hp_per_step_label": {
+      "src": "HP per bonus step",
+      "zh": "每级加成所需生命值"
+    },
+    "tt_ui_tooltip_wet_immunity_rank_label": {
+      "src": "Wet immunity from rank",
+      "zh": "免疫潮湿所需阶"
+    },
+    "tt_ui_tooltip_amplified_label": {
+      "src": "Amplified stats",
+      "zh": "被增幅的属性"
+    },
+    "tt_ui_tooltip_amplified_bonus_prefix": {
+      "src": "Bonus",
+      "zh": "加成"
+    },
+    "tt_ui_apply": {
+      "src": "Apply",
+      "zh": "应用"
+    },
+    "tt_ui_reset_draft": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "tt_ui_stage": {
+      "src": "Select",
+      "zh": "选择"
+    },
+    "tt_ui_deselect": {
+      "src": "Deselect",
+      "zh": "取消选择"
+    },
+    "tt_ui_yes": {
+      "src": "Yes",
+      "zh": "确认"
+    },
+    "tt_ui_no": {
+      "src": "No",
+      "zh": "取消"
+    },
+    "tt_ui_apply_confirm_text": {
+      "src": "Apply {0} point(s) to your talents?\nYou currently have {1} available.",
+      "zh": "要在天赋上投入 {0} 点吗？\n你当前有 {1} 点可用。"
+    },
+    "tt_ui_keyhint_show_talent": {
+      "src": "Show talent",
+      "zh": "查看天赋"
+    },
+    "tt_ui_keyhint_all_ranks": {
+      "src": "All ranks",
+      "zh": "全部阶"
+    },
+    "tt_ui_keyhint_deselect_all": {
+      "src": "Deselect all",
+      "zh": "全部取消"
+    },
+    "tt_ui_keyhint_zoom": {
+      "src": "Zoom",
+      "zh": "缩放"
+    },
+    "tt_ui_keyhint_wheel_key": {
+      "src": "Wheel",
+      "zh": "滚轮"
+    },
+    "tt_ui_keyhint_select_talent": {
+      "src": "Select talent",
+      "zh": "选择天赋"
+    },
+    "tt_ui_keyhint_sector": {
+      "src": "Sector",
+      "zh": "扇区"
+    },
+    "tt_ui_keyhint_pan": {
+      "src": "Move view",
+      "zh": "移动视角"
+    },
+    "tt_sector_bulwark": {
+      "src": "Bulwark",
+      "zh": "壁垒"
+    },
+    "tt_sector_warrior": {
+      "src": "Warrior",
+      "zh": "战士"
+    },
+    "tt_sector_berserker": {
+      "src": "Berserker",
+      "zh": "狂战士"
+    },
+    "tt_sector_valkyrie": {
+      "src": "Valkyrie",
+      "zh": "女武神"
+    },
+    "tt_sector_hunter": {
+      "src": "Hunter",
+      "zh": "猎人"
+    },
+    "tt_sector_warcaller": {
+      "src": "Warcaller",
+      "zh": "战歌者"
+    },
+    "tt_ui_minor_bonuses": {
+      "src": "Minor Bonuses",
+      "zh": "小型加成"
+    },
+    "tt_ui_stats": {
+      "src": "Stats",
+      "zh": "属性"
+    },
+    "tt_stat_hp": {
+      "src": "Health Points",
+      "zh": "生命值"
+    },
+    "tt_stat_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "tt_stat_carry_weight": {
+      "src": "Carry Weight",
+      "zh": "负重上限"
+    },
+    "tt_stat_adrenaline": {
+      "src": "Adrenaline",
+      "zh": "血怒"
+    },
+    "tt_stat_armor": {
+      "src": "Armor",
+      "zh": "护甲"
+    },
+    "tt_stat_armor_full_stacks": {
+      "src": "Armor at Full Stacks",
+      "zh": "满层护甲"
+    },
+    "tt_stat_phys_damage": {
+      "src": "Physical Damage",
+      "zh": "物理伤害"
+    },
+    "tt_stat_armor_pen": {
+      "src": "Armor Penetration",
+      "zh": "护甲穿透"
+    },
+    "tt_stat_move_speed": {
+      "src": "Movement Speed",
+      "zh": "移动速度"
+    },
+    "tt_stat_run_stamina": {
+      "src": "Run Stamina Drain",
+      "zh": "奔跑耐力消耗"
+    },
+    "tt_stat_jump_stamina": {
+      "src": "Jump Stamina Cost",
+      "zh": "跳跃耐力消耗"
+    },
+    "tt_stat_dodge_stamina": {
+      "src": "Dodge Stamina Cost",
+      "zh": "翻滚耐力消耗"
+    },
+    "tt_stat_health_regen": {
+      "src": "Health Regen",
+      "zh": "生命值恢复"
+    },
+    "tt_stat_stagger_buildup": {
+      "src": "Stagger Buildup",
+      "zh": "踉跄积累"
+    },
+    "tt_stat_attack_speed": {
+      "src": "Attack Speed",
+      "zh": "攻击速度"
+    },
+    "tt_stat_execution_damage": {
+      "src": "Execution Damage",
+      "zh": "处决伤害"
+    },
+    "tt_stat_savage_damage": {
+      "src": "Savage Damage",
+      "zh": "野蛮伤害"
+    },
+    "tt_stat_savage_chance": {
+      "src": "Savage Chance",
+      "zh": "野蛮几率"
+    },
+    "tt_stat_equip_penalty": {
+      "src": "Equipment Penalty",
+      "zh": "装备惩罚"
+    },
+    "tt_stat_heal_on_lethal": {
+      "src": "Heal on Lethal Hit",
+      "zh": "致命命中治疗"
+    },
+    "tt_stat_lifeline_heal_pct": {
+      "src": "Max HP Healed",
+      "zh": "治疗最大生命值"
+    },
+    "tt_stat_block_charges": {
+      "src": "Block Charges",
+      "zh": "格挡次数"
+    },
+    "tt_stat_proj_velocity": {
+      "src": "Projectile Velocity",
+      "zh": "弹丸速度"
+    },
+    "tt_stat_warden_radius": {
+      "src": "Warden Radius",
+      "zh": "守护者半径"
+    },
+    "tt_stat_warden_heal": {
+      "src": "Warden Heal",
+      "zh": "守护者治疗"
+    },
+    "tt_stat_shield_charge_cost": {
+      "src": "Shield Charge Cost",
+      "zh": "盾牌冲锋消耗"
+    },
+    "tt_stat_shield_charge_dmg": {
+      "src": "Shield Charge Damage",
+      "zh": "盾牌冲锋伤害"
+    },
+    "tt_stat_ranged_defense": {
+      "src": "Ranged Defense",
+      "zh": "远程防御"
+    },
+    "tt_stat_thorns_reflect": {
+      "src": "Thorns Reflect",
+      "zh": "荆棘反弹"
+    },
+    "tt_stat_dmg_per_hp": {
+      "src": "Damage per Health Point",
+      "zh": "每点生命值伤害"
+    },
+    "tt_stat_immolation_dmg": {
+      "src": "Immolation Damage",
+      "zh": "焚身伤害"
+    },
+    "tt_stat_armor_to_hp": {
+      "src": "Armor to Health Points",
+      "zh": "护甲转生命值"
+    },
+    "tt_stat_battle_hardened_cap": {
+      "src": "Enemy Cap",
+      "zh": "敌人上限"
+    },
+    "tt_stat_discipline_stamina": {
+      "src": "Discipline Stamina",
+      "zh": "纪律耐力"
+    },
+    "tt_stat_revenge_dmg": {
+      "src": "Revenge Damage",
+      "zh": "复仇伤害"
+    },
+    "tt_stat_slash_dmg": {
+      "src": "Weapon Damage",
+      "zh": "武器伤害"
+    },
+    "tt_stat_stagger_mult": {
+      "src": "Stagger Multiplier",
+      "zh": "踉跄倍率"
+    },
+    "tt_stat_impale_dmg": {
+      "src": "Impale Damage",
+      "zh": "贯穿伤害"
+    },
+    "tt_stat_damage_reflect": {
+      "src": "Damage Reflect",
+      "zh": "伤害反弹"
+    },
+    "tt_stat_invuln_duration": {
+      "src": "Invulnerability",
+      "zh": "无敌"
+    },
+    "tt_stat_hamstring_slow": {
+      "src": "Hamstring Slow",
+      "zh": "断筋减速"
+    },
+    "tt_stat_hamstring_dmg": {
+      "src": "Hamstring Armor Debuff",
+      "zh": "割筋护甲减益"
+    },
+    "tt_stat_cripple_attack_slow": {
+      "src": "Attack Slow",
+      "zh": "攻击减速"
+    },
+    "tt_stat_focus": {
+      "src": "Focus Bonus",
+      "zh": "专注加成"
+    },
+    "tt_stat_triumph_heal": {
+      "src": "Triumph Heal",
+      "zh": "凯旋治疗"
+    },
+    "tt_stat_even_ground_resist_steps": {
+      "src": "Resistance Levels Ignored",
+      "zh": "忽略的抵抗等级"
+    },
+    "tt_stat_knockback_reduction": {
+      "src": "Knockback Reduction",
+      "zh": "击退降低"
+    },
+    "tt_stat_knockback_resist": {
+      "src": "Knockback Resistance",
+      "zh": "击退抗性"
+    },
+    "tt_stat_adrenaline_return": {
+      "src": "Adrenaline Return",
+      "zh": "肾上腺素返还"
+    },
+    "tt_stat_deferred_pain": {
+      "src": "Deferred Pain",
+      "zh": "延迟痛觉"
+    },
+    "tt_stat_axe_stamina": {
+      "src": "Two-Handed Stamina Cost",
+      "zh": "双手武器耐力消耗"
+    },
+    "tt_stat_hp_cap": {
+      "src": "Health Points Cap",
+      "zh": "生命值上限"
+    },
+    "tt_stat_glass_cannon_dmg": {
+      "src": "Glass Cannon Damage",
+      "zh": "玻璃大炮伤害"
+    },
+    "tt_stat_damage_reduction": {
+      "src": "Damage Reduction",
+      "zh": "伤害减免"
+    },
+    "tt_stat_overwhelm_stagger": {
+      "src": "Overwhelm Stagger",
+      "zh": "压制踉跄"
+    },
+    "tt_stat_missing_hp_heal": {
+      "src": "Missing Health Points Heal",
+      "zh": "已损失生命值治疗"
+    },
+    "tt_stat_heal_to_stamina": {
+      "src": "Heal to Stamina",
+      "zh": "治疗转耐力"
+    },
+    "tt_stat_ammo_save": {
+      "src": "Ammo Save Chance",
+      "zh": "省弹几率"
+    },
+    "tt_stat_double_shot_chance": {
+      "src": "Double Shot Chance",
+      "zh": "双重射击几率"
+    },
+    "tt_stat_double_shot_dmg": {
+      "src": "Double Shot Damage",
+      "zh": "双重射击伤害"
+    },
+    "tt_stat_post_shot_speed": {
+      "src": "Post-Shot Speed",
+      "zh": "射击后速度"
+    },
+    "tt_stat_triple_shot_chance": {
+      "src": "Triple Shot Chance",
+      "zh": "三连射几率"
+    },
+    "tt_stat_triple_shot_dmg": {
+      "src": "Triple Shot Damage",
+      "zh": "三重射击伤害"
+    },
+    "tt_stat_knockback": {
+      "src": "Knockback",
+      "zh": "击退"
+    },
+    "tt_stat_draw_time": {
+      "src": "Draw / Reload Duration",
+      "zh": "蓄力 / 装填时长"
+    },
+    "tt_stat_draw_dmg": {
+      "src": "Draw Damage",
+      "zh": "蓄力伤害"
+    },
+    "tt_stat_draw_stamina_drain": {
+      "src": "Draw Stamina Drain",
+      "zh": "蓄力耐力消耗"
+    },
+    "tt_stat_deadeye_armor_pen": {
+      "src": "Armor Penetration",
+      "zh": "护甲穿透"
+    },
+    "tt_stat_explosive_shot_dmg": {
+      "src": "Bomb Damage",
+      "zh": "炸弹伤害"
+    },
+    "tt_stat_hawk_eye_distance_dmg": {
+      "src": "Long Shot Damage",
+      "zh": "远射伤害"
+    },
+    "tt_stat_hawk_eye_fov": {
+      "src": "Field of View",
+      "zh": "视野"
+    },
+    "tt_stat_sneak_speed": {
+      "src": "Sneak Speed",
+      "zh": "潜行速度"
+    },
+    "tt_stat_lethal_patience_cap": {
+      "src": "Charge Time",
+      "zh": "蓄力时间"
+    },
+    "tt_stat_lethal_patience_damage": {
+      "src": "Charged Damage",
+      "zh": "蓄力伤害"
+    },
+    "tt_stat_stamina_return": {
+      "src": "Stamina Return",
+      "zh": "耐力返还"
+    },
+    "tt_stat_evasion_dodge_refund": {
+      "src": "Dodge Refund",
+      "zh": "翻滚返还"
+    },
+    "tt_stat_dodge_speed": {
+      "src": "Dodge Speed",
+      "zh": "翻滚速度"
+    },
+    "tt_stat_max_stack_dmg": {
+      "src": "Damage at Full Stacks",
+      "zh": "满层伤害"
+    },
+    "tt_stat_riposte_dmg": {
+      "src": "Riposte Damage",
+      "zh": "反击伤害"
+    },
+    "tt_stat_feint_dmg": {
+      "src": "Feint Damage",
+      "zh": "虚招伤害"
+    },
+    "tt_stat_swap_stamina": {
+      "src": "Weapon Swap Stamina",
+      "zh": "武器切换耐力"
+    },
+    "tt_stat_ride_skill": {
+      "src": "Ride Skill Effect",
+      "zh": "骑术技能效果"
+    },
+    "tt_stat_march_speed": {
+      "src": "March Speed",
+      "zh": "行军速度"
+    },
+    "tt_stat_ship_speed": {
+      "src": "Ship Speed",
+      "zh": "船速"
+    },
+    "tt_stat_lightning_armor": {
+      "src": "Lightning Armor Debuff",
+      "zh": "闪电护甲减益"
+    },
+    "tt_stat_guardian_cd": {
+      "src": "Guardian Cooldown",
+      "zh": "守护者冷却"
+    },
+    "tt_stat_storm_lord_dmg": {
+      "src": "Storm Lord Damage",
+      "zh": "风暴之主伤害"
+    },
+    "tt_stat_raise_chance": {
+      "src": "Raise Chance",
+      "zh": "复活几率"
+    },
+    "tt_stat_frost_slow": {
+      "src": "Frost Slow",
+      "zh": "冰霜减速"
+    },
+    "tt_stat_aura_amplify": {
+      "src": "Aura Amplify",
+      "zh": "光环增幅"
+    },
+    "tt_stat_demoralize_damage": {
+      "src": "Target Damage Reduction",
+      "zh": "目标伤害降低"
+    },
+    "tt_minor_hp_name": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "tt_minor_hp_desc": {
+      "src": "Increases your health points.",
+      "zh": "提高你的生命值。"
+    },
+    "tt_minor_stamina_name": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "tt_minor_stamina_desc": {
+      "src": "Increases your maximum stamina.",
+      "zh": "提高你的最大耐力。"
+    },
+    "tt_minor_carry_name": {
+      "src": "Carry Weight",
+      "zh": "负重上限"
+    },
+    "tt_minor_carry_desc": {
+      "src": "Increases your carry capacity.",
+      "zh": "提高你的负重上限。"
+    },
+    "tt_minor_adrenaline_name": {
+      "src": "Adrenaline",
+      "zh": "血怒"
+    },
+    "tt_minor_adrenaline_desc": {
+      "src": "Reduces your maximum adrenaline.",
+      "zh": "降低你的肾上腺素上限。"
+    },
+    "tt_minor_armor_name": {
+      "src": "Armor",
+      "zh": "护甲"
+    },
+    "tt_minor_armor_desc": {
+      "src": "Increases your base armor.",
+      "zh": "提高你的基础护甲。"
+    },
+    "tt_minor_physdmg_name": {
+      "src": "Physical Damage",
+      "zh": "物理伤害"
+    },
+    "tt_minor_physdmg_desc": {
+      "src": "Increases your physical damage.",
+      "zh": "提高你的物理伤害。"
+    },
+    "tt_bulwark_immovable_name": {
+      "src": "Immovable",
+      "zh": "不动"
+    },
+    "tt_bulwark_immovable_desc": {
+      "src": "Reduces incoming stagger buildup.",
+      "zh": "降低受到的踉跄积累。"
+    },
+    "tt_bulwark_thorns_name": {
+      "src": "Thorns",
+      "zh": "荆棘"
+    },
+    "tt_bulwark_thorns_desc": {
+      "src": "Reflects a portion of incoming damage back to the attacker before armor reduction.",
+      "zh": "在计算护甲减免之前，把受到伤害的一部分反弹给攻击者。"
+    },
+    "tt_bulwark_bulwarks_edge_name": {
+      "src": "Bulwark's Edge",
+      "zh": "壁垒之锋"
+    },
+    "tt_bulwark_bulwarks_edge_desc": {
+      "src": "Your HP investment becomes your weapon. Your current HP grants bonus damage.",
+      "zh": "你的生命值投入化作了武器。当前生命值会为你提供额外伤害。"
+    },
+    "tt_bulwark_warden_name": {
+      "src": "Warden",
+      "zh": "守护者"
+    },
+    "tt_bulwark_warden_desc": {
+      "src": "While blocking with a tower shield or wielding a sledgehammer, taunt all nearby enemies. While active, every hit you block heals you.",
+      "zh": "持塔盾格挡或挥舞巨锤时，嘲讽附近所有敌人。生效期间，你每格挡一次攻击都会治疗自己。"
+    },
+    "tt_bulwark_warden_shout": {
+      "src": "Warden!",
+      "zh": "守护者！"
+    },
+    "tt_bulwark_shield_slam_name": {
+      "src": "Shield Slam",
+      "zh": "盾击"
+    },
+    "tt_bulwark_shield_slam_desc": {
+      "src": "Block several attacks in a row to automatically unleash a powerful counter-strike.",
+      "zh": "连续格挡数次攻击后，自动打出一记强力反击。"
+    },
+    "tt_bulwark_shield_charge_name": {
+      "src": "Shield Charge",
+      "zh": "盾牌冲锋"
+    },
+    "tt_bulwark_shield_charge_desc": {
+      "src": "While blocking with a tower shield, press Sprint while moving forward to charge into enemies, dealing blunt damage based on your max HP.",
+      "zh": "持塔盾格挡时，向前移动中按疾跑即可冲向敌人，造成基于你最大生命值的锤击伤害。"
+    },
+    "tt_bulwark_shield_charge_shout": {
+      "src": "Charge!",
+      "zh": "冲锋！"
+    },
+    "tt_bulwark_iron_skin_name": {
+      "src": "Iron Skin",
+      "zh": "铁皮"
+    },
+    "tt_bulwark_iron_skin_desc": {
+      "src": "Increases your total armor.",
+      "zh": "提高你的总护甲。"
+    },
+    "tt_bulwark_ironclad_name": {
+      "src": "Ironclad",
+      "zh": "铁壁"
+    },
+    "tt_bulwark_ironclad_desc": {
+      "src": "Your equipped armor increases your maximum HP.",
+      "zh": "你装备的护甲会提高你的最大生命值。"
+    },
+    "tt_bulwark_battle_hardened_name": {
+      "src": "Battle Hardened",
+      "zh": "久经战阵"
+    },
+    "tt_bulwark_battle_hardened_desc": {
+      "src": "Each enemy near you makes you harder to stagger, up to a cap.",
+      "zh": "你身边的每个敌人都会让你更难被踉跄，最多叠加到上限。"
+    },
+    "tt_bulwark_battle_hardened_se_name": {
+      "src": "Battle Hardened",
+      "zh": "久经战阵"
+    },
+    "tt_bulwark_battle_hardened_se_desc": {
+      "src": "Surrounded. Harder to stagger.",
+      "zh": "被包围。更难被踉跄。"
+    },
+    "tt_bulwark_immolation_name": {
+      "src": "Immolation",
+      "zh": "献祭"
+    },
+    "tt_bulwark_immolation_desc": {
+      "src": "While your weapon or shield is drawn, nearby enemies are regularly set ablaze for a portion of your armor as fire damage. Does nothing while sneaking.",
+      "zh": "拔出武器或举起盾牌时，附近的敌人会被定期点燃，受到相当于你一部分护甲的火焰伤害。潜行时无效。"
+    },
+    "tt_bulwark_pavise_name": {
+      "src": "Pavise",
+      "zh": "大盾"
+    },
+    "tt_bulwark_pavise_desc": {
+      "src": "Reduces incoming ranged damage.",
+      "zh": "降低受到的远程伤害。"
+    },
+    "tt_bulwark_bulwark_mid_left_name": {
+      "src": "Stoneheart",
+      "zh": "石之心"
+    },
+    "tt_bulwark_bulwark_mid_left_desc": {
+      "src": "Grants extra HP you've gained from Bulwark's stat talents.",
+      "zh": "额外给予你从壁垒属性天赋获得的生命值。"
+    },
+    "tt_bulwark_bulwark_spine_mid_name": {
+      "src": "Stoneheart",
+      "zh": "石之心"
+    },
+    "tt_bulwark_bulwark_spine_mid_desc": {
+      "src": "Grants extra HP you've gained from Bulwark's stat talents.",
+      "zh": "额外给予你从壁垒属性天赋获得的生命值。"
+    },
+    "tt_bulwark_bulwark_mid_right_name": {
+      "src": "Ironwall",
+      "zh": "铁壁"
+    },
+    "tt_bulwark_bulwark_mid_right_desc": {
+      "src": "Grants extra Armor you've gained from Bulwark's stat talents.",
+      "zh": "额外给予你从壁垒属性天赋获得的护甲。"
+    },
+    "tt_bulwark_bulwark_mid_left_r9_name": {
+      "src": "Stoneheart",
+      "zh": "石之心"
+    },
+    "tt_bulwark_bulwark_mid_left_r9_desc": {
+      "src": "Grants extra HP you've gained from Bulwark's stat talents.",
+      "zh": "额外给予你从壁垒属性天赋获得的生命值。"
+    },
+    "tt_bulwark_bulwark_mid_right_r9_name": {
+      "src": "Ironwall",
+      "zh": "铁壁"
+    },
+    "tt_bulwark_bulwark_mid_right_r9_desc": {
+      "src": "Grants extra Armor you've gained from Bulwark's stat talents.",
+      "zh": "额外给予你从壁垒属性天赋获得的护甲。"
+    },
+    "tt_warrior_discipline_name": {
+      "src": "Discipline",
+      "zh": "自律"
+    },
+    "tt_warrior_discipline_desc": {
+      "src": "After a perfect parry, mark your attacker. The first hit on the marked target restores stamina.",
+      "zh": "完美招架后，标记你的攻击者。对被标记目标的第一次命中会恢复耐力。"
+    },
+    "tt_warrior_riposte_name": {
+      "src": "Riposte",
+      "zh": "还击"
+    },
+    "tt_warrior_riposte_desc": {
+      "src": "After a perfect shield parry, your next melee attack gains bonus attack speed.",
+      "zh": "盾牌完美招架后，你的下一次近战攻击获得攻速加成。"
+    },
+    "tt_warrior_iron_stride_name": {
+      "src": "Iron Stride",
+      "zh": "铁步"
+    },
+    "tt_warrior_iron_stride_desc": {
+      "src": "Combat training lets you move freely in heavy armor. Reduces equipment movement penalty.",
+      "zh": "战斗训练让你能穿着重甲行动自如。降低装备带来的移动惩罚。"
+    },
+    "tt_warrior_hamstring_name": {
+      "src": "Hamstring",
+      "zh": "割筋"
+    },
+    "tt_warrior_hamstring_desc": {
+      "src": "Melee hits on a staggered target hamstring it, reducing its movement speed and armor.",
+      "zh": "对处于踉跄状态的目标进行近战命中会割伤其筋腱，降低它的移动速度和护甲。"
+    },
+    "tt_warrior_hamstrung_name": {
+      "src": "Hamstrung",
+      "zh": "割筋"
+    },
+    "tt_warrior_hamstrung_desc": {
+      "src": "Movement speed and armor reduced.",
+      "zh": "移动速度和护甲降低。"
+    },
+    "tt_warrior_last_bastion_name": {
+      "src": "Last Bastion",
+      "zh": "最后堡垒"
+    },
+    "tt_warrior_last_bastion_desc": {
+      "src": "A lethal hit instead leaves you barely alive, heals you for a portion of your armor, removes all Burning and Poison effects, and grants brief invulnerability.",
+      "zh": "致命一击改为让你残留一口气，并治疗相当于你一部分护甲的生命值，清除所有燃烧和中毒效果，并给予短暂的无敌。"
+    },
+    "tt_warrior_last_bastion_shout": {
+      "src": "Last Bastion!",
+      "zh": "最后堡垒！"
+    },
+    "tt_warrior_triumph_name": {
+      "src": "Triumph",
+      "zh": "凯旋"
+    },
+    "tt_warrior_triumph_desc": {
+      "src": "Killing an enemy heals you and all nearby allies over a short time for a portion of your armor.",
+      "zh": "击杀一名敌人会在短时间内为你和附近所有盟友恢复相当于你一部分护甲的生命值。"
+    },
+    "tt_warrior_revenge_name": {
+      "src": "Revenge",
+      "zh": "复仇"
+    },
+    "tt_warrior_revenge_desc": {
+      "src": "Taking damage stores the hit. Your next attack deals bonus blunt damage proportional to the stored damage.",
+      "zh": "受到伤害时会储存这次打击。你的下一次攻击造成与所储存伤害成正比的额外锤击伤害。"
+    },
+    "tt_warrior_master_at_arms_name": {
+      "src": "Master at Arms",
+      "zh": "武器大师"
+    },
+    "tt_warrior_master_at_arms_desc": {
+      "src": "Sword and axe hits deal more weapon damage. Club attacks increase your stagger multiplier on hit. Atgeir and spear hits apply a damage-over-time that refreshes on each hit.",
+      "zh": "剑与斧的攻击造成更高武器伤害。棍棒攻击命中时提高你的踉跄倍率。戟与矛的命中附加持续伤害，每次命中都会刷新。"
+    },
+    "tt_warrior_reflect_name": {
+      "src": "Reflect",
+      "zh": "反弹"
+    },
+    "tt_warrior_reflect_desc": {
+      "src": "A perfect parry partially reflects the blocked damage back at the attacker.",
+      "zh": "完美招架会把格挡伤害的一部分反弹给攻击者。"
+    },
+    "tt_warrior_focus_name": {
+      "src": "Focus",
+      "zh": "专注"
+    },
+    "tt_warrior_focus_desc": {
+      "src": "Your last melee hit marks an enemy as your focus target. Damage from all other enemies is reduced, but the focus target itself hits you harder.",
+      "zh": "你最近一次近战命中会把某个敌人标记为专注目标。来自其他所有敌人的伤害降低，但专注目标本身打你更疼。"
+    },
+    "tt_warrior_impale_name": {
+      "src": "Impale",
+      "zh": "贯穿"
+    },
+    "tt_warrior_impale_desc": {
+      "src": "Taking damage over time.",
+      "zh": "正在受到持续伤害。"
+    },
+    "tt_warrior_even_ground_name": {
+      "src": "Even Ground",
+      "zh": "势均力敌"
+    },
+    "tt_warrior_even_ground_desc": {
+      "src": "Each perfect parry grants a stack. Stacks give you armor and are all lost if you don't land another perfect parry in time. At full stacks, your hits ignore part of an enemy's resistance to physical damage.",
+      "zh": "每次完美招架都会获得一层。层数会为你提供护甲，若未及时再次完美招架则会全部消失。满层时，你的命中会忽略敌人一部分物理伤害抗性。"
+    },
+    "tt_warrior_warfury_bridge_mid_name": {
+      "src": "Ironhide",
+      "zh": "铁皮"
+    },
+    "tt_warrior_warfury_bridge_mid_desc": {
+      "src": "Grants extra Armor you've gained from Warrior's stat talents.",
+      "zh": "额外给予你从战士属性天赋获得的护甲。"
+    },
+    "tt_warrior_triangle_base_mid_name": {
+      "src": "Ironhide",
+      "zh": "铁皮"
+    },
+    "tt_warrior_triangle_base_mid_desc": {
+      "src": "Grants extra Armor you've gained from Warrior's stat talents.",
+      "zh": "额外给予你从战士属性天赋获得的护甲。"
+    },
+    "tt_warrior_triangle_leg_left_mid_name": {
+      "src": "Ironhide",
+      "zh": "铁皮"
+    },
+    "tt_warrior_triangle_leg_left_mid_desc": {
+      "src": "Grants extra Armor you've gained from Warrior's stat talents.",
+      "zh": "额外给予你从战士属性天赋获得的护甲。"
+    },
+    "tt_warrior_triangle_leg_right_mid_name": {
+      "src": "Packhorse",
+      "zh": "驮马"
+    },
+    "tt_warrior_triangle_leg_right_mid_desc": {
+      "src": "Grants extra Carry Weight you've gained from Warrior's stat talents.",
+      "zh": "额外给予你从战士属性天赋获得的负重。"
+    },
+    "tt_warrior_triangle_entry_mid_name": {
+      "src": "Packhorse",
+      "zh": "驮马"
+    },
+    "tt_warrior_triangle_entry_mid_desc": {
+      "src": "Grants extra Carry Weight you've gained from Warrior's stat talents.",
+      "zh": "额外给予你从战士属性天赋获得的负重。"
+    },
+    "tt_berserker_tether_name": {
+      "src": "Tether",
+      "zh": "束缚"
+    },
+    "tt_berserker_tether_desc": {
+      "src": "Your attacks deal reduced knockback to enemies, keeping them within striking range.",
+      "zh": "你的攻击对敌人造成的击退降低，让他们留在你的攻击范围内。"
+    },
+    "tt_berserker_blood_rush_name": {
+      "src": "Blood Rush",
+      "zh": "血之疾驰"
+    },
+    "tt_berserker_blood_rush_desc": {
+      "src": "The lower your health, the faster you fight, up to a maximum attack speed bonus at the HP threshold or below. Halved with a one-handed weapon; no effect with an empty off-hand.",
+      "zh": "生命值越低，攻击越快，在达到或低于生命阈值时获得最大攻速加成。使用单手武器时效果减半；副手为空时无效。"
+    },
+    "tt_berserker_relentless_name": {
+      "src": "Relentless",
+      "zh": "无情"
+    },
+    "tt_berserker_relentless_desc": {
+      "src": "After triggering your trinket effect, immediately recover a portion of your adrenaline.",
+      "zh": "触发护符效果后，立即恢复一部分肾上腺素。"
+    },
+    "tt_berserker_deferred_pain_name": {
+      "src": "Deferred Pain",
+      "zh": "延迟痛觉"
+    },
+    "tt_berserker_deferred_pain_desc": {
+      "src": "A portion of all incoming damage is delayed and dealt over time instead of instantly.",
+      "zh": "受到的所有伤害都有一部分会被延迟，改为在一段时间内持续结算，而不是立刻生效。"
+    },
+    "tt_berserker_axe_mastery_name": {
+      "src": "Axe Mastery",
+      "zh": "斧专精"
+    },
+    "tt_berserker_axe_mastery_desc": {
+      "src": "Axes no longer reset to the first attack after a full chain. Instead, the chain bounces back to the penultimate attack, keeping the momentum going. Also reduces the stamina cost of two-handed weapons.",
+      "zh": "斧头在完整连击后不再重置回第一击。连击会回弹到倒数第二击，保持攻势不断。同时降低双手武器的耐力消耗。"
+    },
+    "tt_berserker_glass_cannon_name": {
+      "src": "Glass Cannon",
+      "zh": "玻璃大炮"
+    },
+    "tt_berserker_glass_cannon_desc": {
+      "src": "You cannot heal above a threshold of your maximum health. Deal bonus damage, but your armor is reduced.",
+      "zh": "你无法治疗到最大生命值的一定阈值以上。造成额外伤害，但护甲降低。"
+    },
+    "tt_berserker_execution_name": {
+      "src": "Execution",
+      "zh": "刽子手"
+    },
+    "tt_berserker_execution_desc": {
+      "src": "Deal bonus damage to enemies below the HP threshold.",
+      "zh": "对生命值低于阈值的敌人造成额外伤害。"
+    },
+    "tt_berserker_forged_in_pain_name": {
+      "src": "Forged in Pain",
+      "zh": "苦痛中锻造"
+    },
+    "tt_berserker_forged_in_pain_desc": {
+      "src": "While below the HP threshold, take reduced damage and cannot be staggered.",
+      "zh": "生命值低于阈值时，受到的伤害降低，且不会被踉跄。"
+    },
+    "tt_berserker_forged_in_pain_buff_name": {
+      "src": "Forged in Pain",
+      "zh": "苦痛中锻造"
+    },
+    "tt_berserker_overwhelm_name": {
+      "src": "Overwhelm",
+      "zh": "压制"
+    },
+    "tt_berserker_overwhelm_desc": {
+      "src": "The final strike of a melee chain adds to the hit's stagger multiplier. When you stagger an enemy, recover missing HP.",
+      "zh": "近战连击的最后一击会提高该次命中造成的踉跄倍率。当你使敌人踉跄时，恢复已损失的生命值。"
+    },
+    "tt_berserker_savage_name": {
+      "src": "Savage",
+      "zh": "野蛮"
+    },
+    "tt_berserker_savage_desc": {
+      "src": "Your melee attacks have a chance to instantly strike again for a portion of the hit's damage.",
+      "zh": "你的近战攻击有几率立刻再次出击，造成该次命中伤害的一部分。"
+    },
+    "tt_berserker_blood_blessing_name": {
+      "src": "Blood Blessing",
+      "zh": "血之祝福"
+    },
+    "tt_berserker_blood_blessing_desc": {
+      "src": "Active healing events (potions, lifesteal, abilities) restore a portion of the healed amount as stamina.",
+      "zh": "正在生效的治疗（药水、吸血、技能）会把你所恢复生命值的一部分转化为耐力。"
+    },
+    "tt_berserker_bridge_mid_left_name": {
+      "src": "Bloodrage",
+      "zh": "血之狂怒"
+    },
+    "tt_berserker_bridge_mid_left_desc": {
+      "src": "Grants extra Adrenaline reduction you've gained from Berserker's stat talents.",
+      "zh": "额外给予你从狂战士属性天赋获得的肾上腺素降低效果。"
+    },
+    "tt_berserker_bridge_mid_right_name": {
+      "src": "Razoredge",
+      "zh": "锐刃"
+    },
+    "tt_berserker_bridge_mid_right_desc": {
+      "src": "Grants extra Physical Damage bonus you've gained from Berserker's stat talents.",
+      "zh": "额外给予你从狂战士属性天赋获得的物理伤害加成。"
+    },
+    "tt_berserker_spine_mid_name": {
+      "src": "Razoredge",
+      "zh": "锐刃"
+    },
+    "tt_berserker_spine_mid_desc": {
+      "src": "Grants extra Physical Damage bonus you've gained from Berserker's stat talents.",
+      "zh": "额外给予你从狂战士属性天赋获得的物理伤害加成。"
+    },
+    "tt_berserker_fan_mid_left_name": {
+      "src": "Bloodrage",
+      "zh": "血之狂怒"
+    },
+    "tt_berserker_fan_mid_left_desc": {
+      "src": "Grants extra Adrenaline reduction you've gained from Berserker's stat talents.",
+      "zh": "额外给予你从狂战士属性天赋获得的肾上腺素降低效果。"
+    },
+    "tt_berserker_fan_mid_right_name": {
+      "src": "Razoredge",
+      "zh": "锐刃"
+    },
+    "tt_berserker_fan_mid_right_desc": {
+      "src": "Grants extra Physical Damage bonus you've gained from Berserker's stat talents.",
+      "zh": "额外给予你从狂战士属性天赋获得的物理伤害加成。"
+    },
+    "tt_hunter_hawk_eye_name": {
+      "src": "Hawk Eye",
+      "zh": "鹰眼"
+    },
+    "tt_hunter_hawk_eye_desc": {
+      "src": "While wielding a bow or crossbow, toggles zoom, reducing your field of view. Arrows and bolts also deal more damage the farther they travel before impact.",
+      "zh": "持弓或弩时切换缩放，缩小你的视野。箭矢与弩矢飞行距离越远，命中时造成的伤害也越高。"
+    },
+    "tt_hunter_trailrunner_name": {
+      "src": "Trailrunner",
+      "zh": "疾行"
+    },
+    "tt_hunter_trailrunner_desc": {
+      "src": "Reduces running stamina consumption.",
+      "zh": "降低奔跑的耐力消耗。"
+    },
+    "tt_hunter_quiver_economy_name": {
+      "src": "Quiver Economy",
+      "zh": "箭袋节约"
+    },
+    "tt_hunter_quiver_economy_desc": {
+      "src": "Projectile attacks have a chance not to consume ammo.",
+      "zh": "投射攻击有几率不消耗弹药。"
+    },
+    "tt_hunter_double_shot_name": {
+      "src": "Double Shot",
+      "zh": "双重射击"
+    },
+    "tt_hunter_double_shot_desc": {
+      "src": "Projectile attacks have a chance to fire a second projectile at reduced damage.",
+      "zh": "投射攻击有几率再射出第二个弹丸，伤害降低。"
+    },
+    "tt_hunter_steady_aim_name": {
+      "src": "Steady Aim",
+      "zh": "稳定瞄准"
+    },
+    "tt_hunter_steady_aim_desc": {
+      "src": "Increases projectile velocity.",
+      "zh": "提高弹丸飞行速度。"
+    },
+    "tt_hunter_hit_and_run_name": {
+      "src": "Hit and Run",
+      "zh": "游击"
+    },
+    "tt_hunter_hit_and_run_desc": {
+      "src": "After firing a projectile attack, gain movement speed.",
+      "zh": "射出投射攻击后，获得移动速度加成。"
+    },
+    "tt_hunter_quickshot_name": {
+      "src": "Quickshot",
+      "zh": "速射"
+    },
+    "tt_hunter_quickshot_desc": {
+      "src": "While holding the release key, fully drawn bow shots are released automatically. Reduces bow draw stamina drain.",
+      "zh": "按住释放键时，满蓄力的弓箭会自动射出。降低弓的蓄力耐力消耗。"
+    },
+    "tt_hunter_triple_shot_name": {
+      "src": "Triple Shot",
+      "zh": "三重射击"
+    },
+    "tt_hunter_triple_shot_desc": {
+      "src": "When Double Shot triggers, there is a chance to fire a third projectile at reduced damage.",
+      "zh": "双重射击触发时，有几率再射出第三个弹丸，伤害降低。"
+    },
+    "tt_hunter_heavy_draw_name": {
+      "src": "Heavy Draw",
+      "zh": "重弓"
+    },
+    "tt_hunter_heavy_draw_desc": {
+      "src": "Ranged attacks gain knockback.",
+      "zh": "远程攻击获得击退效果。"
+    },
+    "tt_hunter_deadeye_name": {
+      "src": "Deadeye",
+      "zh": "神射手"
+    },
+    "tt_hunter_deadeye_desc": {
+      "src": "Increases bow draw time and crossbow reload time, but their shots deal bonus damage and penetrate a portion of enemy armor.",
+      "zh": "延长弓的蓄力时间和弩的装填时间，但它们的射击会造成额外伤害，并穿透敌人一部分护甲。"
+    },
+    "tt_hunter_explosive_shot_name": {
+      "src": "Explosive Shot",
+      "zh": "爆裂射击"
+    },
+    "tt_hunter_explosive_shot_desc": {
+      "src": "While active, firing a bow or crossbow also consumes a bomb from your inventory, detonating on impact exactly like a thrown bomb.",
+      "zh": "生效期间，用弓或弩射击时还会从背包消耗一颗炸弹，命中时像投掷炸弹一样引爆。"
+    },
+    "tt_hunter_explosive_shot_on": {
+      "src": "Explosive Shot: bombs armed",
+      "zh": "爆裂射击：炸弹已装填"
+    },
+    "tt_hunter_explosive_shot_off": {
+      "src": "Explosive Shot: bombs disarmed",
+      "zh": "爆裂射击：炸弹已解除"
+    },
+    "tt_hunter_hunter_mid_r7_bridge_name": {
+      "src": "Razortip",
+      "zh": "锐镞"
+    },
+    "tt_hunter_hunter_mid_r7_bridge_desc": {
+      "src": "Grants extra Physical Damage bonus you've gained from Hunter's stat talents.",
+      "zh": "额外给予你从猎人属性天赋获得的物理伤害加成。"
+    },
+    "tt_hunter_hunter_mid_left_name": {
+      "src": "Calmwind",
+      "zh": "静风"
+    },
+    "tt_hunter_hunter_mid_left_desc": {
+      "src": "Grants extra Stamina you've gained from Hunter's stat talents.",
+      "zh": "额外给予你从猎人属性天赋获得的耐力。"
+    },
+    "tt_hunter_hunter_mid_hit_and_run_name": {
+      "src": "Calmwind",
+      "zh": "静风"
+    },
+    "tt_hunter_hunter_mid_hit_and_run_desc": {
+      "src": "Grants extra Stamina you've gained from Hunter's stat talents.",
+      "zh": "额外给予你从猎人属性天赋获得的耐力。"
+    },
+    "tt_hunter_hunter_mid_right_name": {
+      "src": "Razortip",
+      "zh": "锐镞"
+    },
+    "tt_hunter_hunter_mid_right_desc": {
+      "src": "Grants extra Physical Damage bonus you've gained from Hunter's stat talents.",
+      "zh": "额外给予你从猎人属性天赋获得的物理伤害加成。"
+    },
+    "tt_hunter_hunter_converge_mid_name": {
+      "src": "Calmwind",
+      "zh": "静风"
+    },
+    "tt_hunter_hunter_converge_mid_desc": {
+      "src": "Grants extra Stamina you've gained from Hunter's stat talents.",
+      "zh": "额外给予你从猎人属性天赋获得的耐力。"
+    },
+    "tt_valkyrie_silent_stride_name": {
+      "src": "Silent Stride",
+      "zh": "无声步伐"
+    },
+    "tt_valkyrie_silent_stride_desc": {
+      "src": "Increases movement speed while sneaking. The bonus scales with your Sneak skill.",
+      "zh": "提高潜行时的移动速度。加成随你的潜行技能提升。"
+    },
+    "tt_valkyrie_lethal_patience_name": {
+      "src": "Lethal Patience",
+      "zh": "致命耐心"
+    },
+    "tt_valkyrie_lethal_patience_desc": {
+      "src": "Starting an attack while sneaking empowers the next hit with bonus damage. The bonus builds up while you sneak and reaches its maximum after the charge time. Higher ranks charge faster and hit harder.",
+      "zh": "潜行时开始攻击，会为下一次命中附加额外伤害。加成在你潜行期间逐渐积累，并在蓄力时间结束后达到最大。阶数越高，蓄力越快、伤害越高。"
+    },
+    "tt_valkyrie_battle_rhythm_name": {
+      "src": "Battle Rhythm",
+      "zh": "战斗节奏"
+    },
+    "tt_valkyrie_battle_rhythm_desc": {
+      "src": "Landing a hit with the final strike of a melee attack chain restores stamina.",
+      "zh": "用近战攻击连击的最后一击命中时，恢复耐力。"
+    },
+    "tt_valkyrie_evasion_name": {
+      "src": "Evasion",
+      "zh": "回避"
+    },
+    "tt_valkyrie_evasion_desc": {
+      "src": "Perfect dodges refund a portion of their stamina cost, scaling with rank.",
+      "zh": "完美翻滚会返还一部分耐力消耗，返还量随阶提升。"
+    },
+    "tt_valkyrie_shadow_dash_name": {
+      "src": "Shadow Dash",
+      "zh": "影驰"
+    },
+    "tt_valkyrie_shadow_dash_desc": {
+      "src": "Successfully dodging an attack grants movement speed.",
+      "zh": "成功翻滚躲开一次攻击后，获得移动速度加成。"
+    },
+    "tt_valkyrie_battle_waltz_name": {
+      "src": "Battle Waltz",
+      "zh": "战舞"
+    },
+    "tt_valkyrie_battle_waltz_desc": {
+      "src": "While attacking with your off-hand empty and no two-handed weapon equipped, gain attack speed.",
+      "zh": "副手为空且未装备双手武器时，攻击时获得攻速加成。"
+    },
+    "tt_valkyrie_duel_series_name": {
+      "src": "Duel Series",
+      "zh": "决斗连击"
+    },
+    "tt_valkyrie_duel_series_desc": {
+      "src": "Each melee hit on the same target grants a stack that increases your melee damage. All stacks are lost if you stop hitting it or switch targets.",
+      "zh": "对同一目标的每次近战命中都会获得一层，提高你的近战伤害。一旦停手或切换目标，所有层数都会消失。"
+    },
+    "tt_valkyrie_feint_name": {
+      "src": "Feint",
+      "zh": "虚招"
+    },
+    "tt_valkyrie_feint_desc": {
+      "src": "Successfully dodging an attack empowers your next melee hit to deal bonus damage.",
+      "zh": "成功翻滚躲开一次攻击后，你的下一次近战命中会造成额外伤害。"
+    },
+    "tt_valkyrie_cripple_name": {
+      "src": "Cripple",
+      "zh": "致残"
+    },
+    "tt_valkyrie_cripple_desc": {
+      "src": "Every hit applies a debuff to the target, slowing their attack speed.",
+      "zh": "每次命中都会给目标施加一个减益，降低其攻击速度。"
+    },
+    "tt_valkyrie_weapon_flow_name": {
+      "src": "Weapon Flow",
+      "zh": "武器流转"
+    },
+    "tt_valkyrie_weapon_flow_desc": {
+      "src": "Swapping between a melee weapon and a bow/crossbow empowers your hits with the newly equipped weapon. Switch to ranged: your shots get a heavy knockback. Switch to melee: your strikes get bonus stagger and ignore part of the target's armor.",
+      "zh": "在近战武器与弓/弩之间切换，会让你用新装备的武器打出的命中获得强化。切换到远程：你的射击获得强力击退。切换到近战：你的打击获得额外踉跄，并忽略目标一部分护甲。"
+    },
+    "tt_valkyrie_weapon_flow_buff_name": {
+      "src": "Weapon Flow",
+      "zh": "武器流转"
+    },
+    "tt_valkyrie_crippled_name": {
+      "src": "Crippled",
+      "zh": "致残"
+    },
+    "tt_valkyrie_crippled_desc": {
+      "src": "Attack speed reduced.",
+      "zh": "攻击速度降低。"
+    },
+    "tt_valkyrie_weapon_swap_name": {
+      "src": "Weapon Swap",
+      "zh": "武器切换"
+    },
+    "tt_valkyrie_weapon_swap_desc": {
+      "src": "Swapping between melee and ranged weapons restores stamina and grants bonus movement speed.",
+      "zh": "在近战与远程武器之间切换会恢复耐力，并获得移动速度加成。"
+    },
+    "tt_valkyrie_ambush_mid_left_name": {
+      "src": "Bloodscent",
+      "zh": "血嗅"
+    },
+    "tt_valkyrie_ambush_mid_left_desc": {
+      "src": "Grants extra Adrenaline reduction you've gained from Valkyrie's stat talents.",
+      "zh": "额外给予你从女武神属性天赋获得的肾上腺素降低效果。"
+    },
+    "tt_valkyrie_fan_mid_right_name": {
+      "src": "Bloodscent",
+      "zh": "血嗅"
+    },
+    "tt_valkyrie_fan_mid_right_desc": {
+      "src": "Grants extra Adrenaline reduction you've gained from Valkyrie's stat talents.",
+      "zh": "额外给予你从女武神属性天赋获得的肾上腺素降低效果。"
+    },
+    "tt_valkyrie_ambush_mid_right_name": {
+      "src": "Swiftwind",
+      "zh": "疾风"
+    },
+    "tt_valkyrie_ambush_mid_right_desc": {
+      "src": "Grants extra Stamina you've gained from Valkyrie's stat talents.",
+      "zh": "额外给予你从女武神属性天赋获得的耐力。"
+    },
+    "tt_valkyrie_spine_mid_name": {
+      "src": "Swiftwind",
+      "zh": "疾风"
+    },
+    "tt_valkyrie_spine_mid_desc": {
+      "src": "Grants extra Stamina you've gained from Valkyrie's stat talents.",
+      "zh": "额外给予你从女武神属性天赋获得的耐力。"
+    },
+    "tt_valkyrie_outer_mid_left_name": {
+      "src": "Bloodscent",
+      "zh": "血嗅"
+    },
+    "tt_valkyrie_outer_mid_left_desc": {
+      "src": "Grants extra Adrenaline reduction you've gained from Valkyrie's stat talents.",
+      "zh": "额外给予你从女武神属性天赋获得的肾上腺素降低效果。"
+    },
+    "tt_warcaller_traveler_name": {
+      "src": "Traveler",
+      "zh": "旅者"
+    },
+    "tt_warcaller_traveler_desc": {
+      "src": "Increases carry weight and ride skill effectiveness. The bonus scales with your Ride skill.",
+      "zh": "提高负重和骑术技能的效果。加成随你的骑术技能提升。"
+    },
+    "tt_warcaller_battle_march_name": {
+      "src": "Battle March",
+      "zh": "行军"
+    },
+    "tt_warcaller_battle_march_desc": {
+      "src": "You and nearby allies move faster and drain less stamina while running.",
+      "zh": "你和附近的盟友移动更快，奔跑时的耐力消耗更低。"
+    },
+    "tt_warcaller_battle_march_buff_name": {
+      "src": "Battle March",
+      "zh": "行军"
+    },
+    "tt_warcaller_battle_march_buff_desc": {
+      "src": "Moving faster, run stamina reduced.",
+      "zh": "移动更快，奔跑耐力消耗降低。"
+    },
+    "tt_warcaller_seafarer_name": {
+      "src": "Seafarer",
+      "zh": "航海者"
+    },
+    "tt_warcaller_seafarer_desc": {
+      "src": "Increases ship sail speed and grants bonus move speed while wet. At a higher rank, Wet no longer affects you.",
+      "zh": "提高船帆速度，并在潮湿时提供额外移动速度。达到更高阶后，潮湿不再影响你。"
+    },
+    "tt_warcaller_seafarer_currents_se_name": {
+      "src": "Seafarer",
+      "zh": "航海者"
+    },
+    "tt_warcaller_seafarer_currents_se_desc": {
+      "src": "Moving faster while wet.",
+      "zh": "潮湿时移动更快。"
+    },
+    "tt_warcaller_seafarer_seaborn_se_name": {
+      "src": "Seafarer",
+      "zh": "航海者"
+    },
+    "tt_warcaller_seafarer_seaborn_se_desc": {
+      "src": "Soaked, yet unhindered. Burning dies down faster and you move faster.",
+      "zh": "浑身湿透却行动无阻。燃烧消退得更快，你移动得也更快。"
+    },
+    "tt_warcaller_chain_lightning_name": {
+      "src": "Chain Lightning",
+      "zh": "连锁闪电"
+    },
+    "tt_warcaller_chain_lightning_desc": {
+      "src": "Chains lightning between every enemy your weapon hits, reducing their armor. Only weapons without a multi-hit combo trigger it.",
+      "zh": "在你武器命中的每个敌人之间连锁闪电，降低他们的护甲。只有没有多段连击的武器才能触发。"
+    },
+    "tt_warcaller_chain_lightning_se_name": {
+      "src": "Chain Lightning",
+      "zh": "连锁闪电"
+    },
+    "tt_warcaller_chain_lightning_se_desc": {
+      "src": "Armor reduced.",
+      "zh": "护甲降低。"
+    },
+    "tt_warcaller_divine_favor_name": {
+      "src": "Divine Favor",
+      "zh": "神圣恩泽"
+    },
+    "tt_warcaller_divine_favor_desc": {
+      "src": "Reduces your Guardian Power cooldown. At max rank, hold the Guardian Power key to cycle between all unlocked Guardian Powers.",
+      "zh": "降低你的守护之力冷却。达到最高阶时，按住守护之力键即可在所有已解锁的守护之力间循环切换。"
+    },
+    "tt_warcaller_lifeline_name": {
+      "src": "Lifeline",
+      "zh": "生命线"
+    },
+    "tt_warcaller_lifeline_desc": {
+      "src": "Every few seconds, the nearby ally with the lowest HP (below the HP threshold, you included) recovers health over time.",
+      "zh": "每隔几秒，附近生命值最低（低于生命阈值）的盟友（包括你自己）会在持续时间内恢复生命值。"
+    },
+    "tt_warcaller_storm_lord_name": {
+      "src": "Storm Lord",
+      "zh": "风暴之主"
+    },
+    "tt_warcaller_storm_lord_desc": {
+      "src": "Hit enough enemies with Chain Lightning to become Overcharged. The next Chain Lightning proc detonates all nearby marked targets for a portion of your max HP as lightning damage.",
+      "zh": "用连锁闪电命中足够多的敌人即可进入「超载」状态。下一次连锁闪电触发时，会引爆附近所有被标记的目标，造成相当于你最大生命值一部分的闪电伤害。"
+    },
+    "tt_warcaller_storm_lord_se_name": {
+      "src": "Overcharged",
+      "zh": "超载"
+    },
+    "tt_warcaller_necromancer_name": {
+      "src": "Necromancer",
+      "zh": "亡灵法师"
+    },
+    "tt_warcaller_necromancer_desc": {
+      "src": "Any enemy that dies near you has a chance to rise again as your ally.",
+      "zh": "在你附近死亡的敌人有几率重新站起，成为你的盟友。"
+    },
+    "tt_warcaller_demoralize_name": {
+      "src": "Demoralize",
+      "zh": "挫志"
+    },
+    "tt_warcaller_demoralize_desc": {
+      "src": "Your hit marks the target, weakening it — its own attacks deal less damage to anyone.",
+      "zh": "你的命中会给目标打上标记使其虚弱 —— 它自己的攻击对任何人造成的伤害都会降低。"
+    },
+    "tt_warcaller_demoralize_se_name": {
+      "src": "Demoralized",
+      "zh": "挫志"
+    },
+    "tt_warcaller_demoralize_se_desc": {
+      "src": "Marked. Deals less damage.",
+      "zh": "已被标记。造成的伤害降低。"
+    },
+    "tt_warcaller_frost_emperor_name": {
+      "src": "Frost Emperor",
+      "zh": "霜之皇帝"
+    },
+    "tt_warcaller_frost_emperor_desc": {
+      "src": "Enemies within range are slowed.",
+      "zh": "范围内的敌人会被减速。"
+    },
+    "tt_warcaller_frost_emperor_buff_name": {
+      "src": "Frost Emperor",
+      "zh": "霜之皇帝"
+    },
+    "tt_warcaller_lifeline_buff_name": {
+      "src": "Lifeline",
+      "zh": "生命线"
+    },
+    "tt_warcaller_lifeline_buff_desc": {
+      "src": "Recovering health.",
+      "zh": "正在恢复生命值。"
+    },
+    "tt_warcaller_banner_bearer_name": {
+      "src": "Banner Bearer",
+      "zh": "掌旗手"
+    },
+    "tt_warcaller_banner_bearer_desc": {
+      "src": "With only a shield equipped (torch or bomb allowed): bonus armor. Battle March, Lifeline, and Frost Emperor auras are amplified.",
+      "zh": "仅装备盾牌时（允许火把或炸弹）：获得额外护甲。行军、生命线和霜之皇帝的灵光会被增幅。"
+    },
+    "tt_warcaller_spine_mid_name": {
+      "src": "Packmaster",
+      "zh": "驮运大师"
+    },
+    "tt_warcaller_spine_mid_desc": {
+      "src": "Grants extra Carry Weight you've gained from Warcaller's stat talents.",
+      "zh": "额外给予你从战歌者属性天赋获得的负重。"
+    },
+    "tt_warcaller_inner_mid_left_name": {
+      "src": "Wildheart",
+      "zh": "野性之心"
+    },
+    "tt_warcaller_inner_mid_left_desc": {
+      "src": "Grants extra HP you've gained from Warcaller's stat talents.",
+      "zh": "额外给予你从战歌者属性天赋获得的生命值。"
+    },
+    "tt_warcaller_inner_mid_right_name": {
+      "src": "Packmaster",
+      "zh": "驮运大师"
+    },
+    "tt_warcaller_inner_mid_right_desc": {
+      "src": "Grants extra Carry Weight you've gained from Warcaller's stat talents.",
+      "zh": "额外给予你从战歌者属性天赋获得的负重。"
+    },
+    "tt_warcaller_spine_mid_r7_name": {
+      "src": "Packmaster",
+      "zh": "驮运大师"
+    },
+    "tt_warcaller_spine_mid_r7_desc": {
+      "src": "Grants extra Carry Weight you've gained from Warcaller's stat talents.",
+      "zh": "额外给予你从战歌者属性天赋获得的负重。"
+    },
+    "tt_warcaller_outer_mid_name": {
+      "src": "Wildheart",
+      "zh": "野性之心"
+    },
+    "tt_warcaller_outer_mid_desc": {
+      "src": "Grants extra HP you've gained from Warcaller's stat talents.",
+      "zh": "额外给予你从战歌者属性天赋获得的生命值。"
+    },
+    "valball_health": {
+      "src": "Health",
+      "zh": "健康"
+    }
+  },
+  "tables": {
+    "Integration.JotunnLocalization": {
+      "tt_ui_talents_title": "Talents",
+      "tt_ui_reset": "Reset",
+      "tt_ui_reset_confirm": "Reset?",
+      "tt_ui_search_placeholder": "Search…",
+      "tt_ui_unlock": "Unlock",
+      "tt_ui_tooltip_key_label": "Key",
+      "tt_ui_tooltip_duration_label": "Duration",
+      "tt_ui_tooltip_cooldown_label": "Cooldown",
+      "tt_ui_tooltip_amplified_label": "Amplified stats",
+      "tt_ui_tooltip_amplified_bonus_prefix": "Bonus",
+      "tt_ui_apply": "Apply",
+      "tt_ui_reset_draft": "Reset",
+      "tt_ui_stage": "Select",
+      "tt_ui_deselect": "Deselect",
+      "tt_ui_yes": "Yes",
+      "tt_ui_no": "No",
+      "tt_ui_apply_confirm_text": "Apply {0} point(s) to your talents?\nYou currently have {1} available.",
+      "tt_ui_keyhint_show_talent": "Show talent",
+      "tt_ui_keyhint_all_ranks": "All ranks",
+      "tt_ui_keyhint_deselect_all": "Deselect all",
+      "tt_ui_keyhint_zoom": "Zoom",
+      "tt_ui_keyhint_wheel_key": "Wheel"
+    },
+    "Integration.JotunnLocalizationData": {
+      "tt_ui_talents_title": "Talents",
+      "tt_ui_reset": "Reset",
+      "tt_ui_reset_confirm": "Reset?",
+      "tt_ui_search_placeholder": "Search…",
+      "tt_ui_unlock": "Unlock",
+      "tt_ui_tooltip_key_label": "Key",
+      "tt_ui_tooltip_duration_label": "Duration",
+      "tt_ui_tooltip_cooldown_label": "Cooldown",
+      "tt_ui_tooltip_interval_label": "Interval",
+      "tt_ui_tooltip_radius_label": "Radius",
+      "tt_ui_tooltip_hp_threshold_label": "HP threshold",
+      "tt_ui_tooltip_max_stacks_label": "Max stacks",
+      "tt_ui_tooltip_stack_duration_label": "Stack duration",
+      "tt_ui_tooltip_blocks_required_label": "Blocks required",
+      "tt_ui_tooltip_hits_required_label": "Hits required",
+      "tt_ui_tooltip_full_bonus_skill_label": "Full bonus at skill level",
+      "tt_ui_tooltip_hp_per_step_label": "HP per bonus step",
+      "tt_ui_tooltip_wet_immunity_rank_label": "Wet immunity from rank",
+      "tt_ui_tooltip_amplified_label": "Amplified stats",
+      "tt_ui_tooltip_amplified_bonus_prefix": "Bonus",
+      "tt_ui_apply": "Apply",
+      "tt_ui_reset_draft": "Reset",
+      "tt_ui_stage": "Select",
+      "tt_ui_deselect": "Deselect",
+      "tt_ui_yes": "Yes",
+      "tt_ui_no": "No",
+      "tt_ui_apply_confirm_text": "Apply {0} point(s) to your talents?\nYou currently have {1} available.",
+      "tt_ui_keyhint_show_talent": "Show talent",
+      "tt_ui_keyhint_all_ranks": "All ranks",
+      "tt_ui_keyhint_deselect_all": "Deselect all",
+      "tt_ui_keyhint_zoom": "Zoom",
+      "tt_ui_keyhint_wheel_key": "Wheel",
+      "tt_ui_keyhint_select_talent": "Select talent",
+      "tt_ui_keyhint_sector": "Sector",
+      "tt_ui_keyhint_pan": "Move view",
+      "tt_sector_bulwark": "Bulwark",
+      "tt_sector_warrior": "Warrior",
+      "tt_sector_berserker": "Berserker",
+      "tt_sector_valkyrie": "Valkyrie",
+      "tt_sector_hunter": "Hunter",
+      "tt_sector_warcaller": "Warcaller",
+      "tt_ui_minor_bonuses": "Minor Bonuses",
+      "tt_ui_stats": "Stats",
+      "tt_stat_hp": "Health Points",
+      "tt_stat_stamina": "Stamina",
+      "tt_stat_carry_weight": "Carry Weight",
+      "tt_stat_adrenaline": "Adrenaline",
+      "tt_stat_armor": "Armor",
+      "tt_stat_armor_full_stacks": "Armor at Full Stacks",
+      "tt_stat_phys_damage": "Physical Damage",
+      "tt_stat_armor_pen": "Armor Penetration",
+      "tt_stat_move_speed": "Movement Speed",
+      "tt_stat_run_stamina": "Run Stamina Drain",
+      "tt_stat_jump_stamina": "Jump Stamina Cost",
+      "tt_stat_dodge_stamina": "Dodge Stamina Cost",
+      "tt_stat_health_regen": "Health Regen",
+      "tt_stat_stagger_buildup": "Stagger Buildup",
+      "tt_stat_attack_speed": "Attack Speed",
+      "tt_stat_execution_damage": "Execution Damage",
+      "tt_stat_savage_damage": "Savage Damage",
+      "tt_stat_savage_chance": "Savage Chance",
+      "tt_stat_equip_penalty": "Equipment Penalty",
+      "tt_stat_heal_on_lethal": "Heal on Lethal Hit",
+      "tt_stat_lifeline_heal_pct": "Max HP Healed",
+      "tt_stat_block_charges": "Block Charges",
+      "tt_stat_proj_velocity": "Projectile Velocity",
+      "tt_stat_warden_radius": "Warden Radius",
+      "tt_stat_warden_heal": "Warden Heal",
+      "tt_stat_shield_charge_cost": "Shield Charge Cost",
+      "tt_stat_shield_charge_dmg": "Shield Charge Damage",
+      "tt_stat_ranged_defense": "Ranged Defense",
+      "tt_stat_thorns_reflect": "Thorns Reflect",
+      "tt_stat_dmg_per_hp": "Damage per Health Point",
+      "tt_stat_immolation_dmg": "Immolation Damage",
+      "tt_stat_armor_to_hp": "Armor to Health Points",
+      "tt_stat_battle_hardened_cap": "Enemy Cap",
+      "tt_stat_discipline_stamina": "Discipline Stamina",
+      "tt_stat_revenge_dmg": "Revenge Damage",
+      "tt_stat_slash_dmg": "Weapon Damage",
+      "tt_stat_stagger_mult": "Stagger Multiplier",
+      "tt_stat_impale_dmg": "Impale Damage",
+      "tt_stat_damage_reflect": "Damage Reflect",
+      "tt_stat_invuln_duration": "Invulnerability",
+      "tt_stat_hamstring_slow": "Hamstring Slow",
+      "tt_stat_hamstring_dmg": "Hamstring Armor Debuff",
+      "tt_stat_cripple_attack_slow": "Attack Slow",
+      "tt_stat_focus": "Focus Bonus",
+      "tt_stat_triumph_heal": "Triumph Heal",
+      "tt_stat_even_ground_resist_steps": "Resistance Levels Ignored",
+      "tt_stat_knockback_reduction": "Knockback Reduction",
+      "tt_stat_knockback_resist": "Knockback Resistance",
+      "tt_stat_adrenaline_return": "Adrenaline Return",
+      "tt_stat_deferred_pain": "Deferred Pain",
+      "tt_stat_axe_stamina": "Two-Handed Stamina Cost",
+      "tt_stat_hp_cap": "Health Points Cap",
+      "tt_stat_glass_cannon_dmg": "Glass Cannon Damage",
+      "tt_stat_damage_reduction": "Damage Reduction",
+      "tt_stat_overwhelm_stagger": "Overwhelm Stagger",
+      "tt_stat_missing_hp_heal": "Missing Health Points Heal",
+      "tt_stat_heal_to_stamina": "Heal to Stamina",
+      "tt_stat_ammo_save": "Ammo Save Chance",
+      "tt_stat_double_shot_chance": "Double Shot Chance",
+      "tt_stat_double_shot_dmg": "Double Shot Damage",
+      "tt_stat_post_shot_speed": "Post-Shot Speed",
+      "tt_stat_triple_shot_chance": "Triple Shot Chance",
+      "tt_stat_triple_shot_dmg": "Triple Shot Damage",
+      "tt_stat_knockback": "Knockback",
+      "tt_stat_draw_time": "Draw / Reload Duration",
+      "tt_stat_draw_dmg": "Draw Damage",
+      "tt_stat_draw_stamina_drain": "Draw Stamina Drain",
+      "tt_stat_deadeye_armor_pen": "Armor Penetration",
+      "tt_stat_explosive_shot_dmg": "Bomb Damage",
+      "tt_stat_hawk_eye_distance_dmg": "Long Shot Damage",
+      "tt_stat_hawk_eye_fov": "Field of View",
+      "tt_stat_sneak_speed": "Sneak Speed",
+      "tt_stat_lethal_patience_cap": "Charge Time",
+      "tt_stat_lethal_patience_damage": "Charged Damage",
+      "tt_stat_stamina_return": "Stamina Return",
+      "tt_stat_evasion_dodge_refund": "Dodge Refund",
+      "tt_stat_dodge_speed": "Dodge Speed",
+      "tt_stat_max_stack_dmg": "Damage at Full Stacks",
+      "tt_stat_riposte_dmg": "Riposte Damage",
+      "tt_stat_feint_dmg": "Feint Damage",
+      "tt_stat_swap_stamina": "Weapon Swap Stamina",
+      "tt_stat_ride_skill": "Ride Skill Effect",
+      "tt_stat_march_speed": "March Speed",
+      "tt_stat_ship_speed": "Ship Speed",
+      "tt_stat_lightning_armor": "Lightning Armor Debuff",
+      "tt_stat_guardian_cd": "Guardian Cooldown",
+      "tt_stat_storm_lord_dmg": "Storm Lord Damage",
+      "tt_stat_raise_chance": "Raise Chance",
+      "tt_stat_frost_slow": "Frost Slow",
+      "tt_stat_aura_amplify": "Aura Amplify",
+      "tt_stat_demoralize_damage": "Target Damage Reduction",
+      "tt_minor_hp_name": "Health",
+      "tt_minor_hp_desc": "Increases your health points.",
+      "tt_minor_stamina_name": "Stamina",
+      "tt_minor_stamina_desc": "Increases your maximum stamina.",
+      "tt_minor_carry_name": "Carry Weight",
+      "tt_minor_carry_desc": "Increases your carry capacity.",
+      "tt_minor_adrenaline_name": "Adrenaline",
+      "tt_minor_adrenaline_desc": "Reduces your maximum adrenaline.",
+      "tt_minor_armor_name": "Armor",
+      "tt_minor_armor_desc": "Increases your base armor.",
+      "tt_minor_physdmg_name": "Physical Damage",
+      "tt_minor_physdmg_desc": "Increases your physical damage.",
+      "tt_bulwark_immovable_name": "Immovable",
+      "tt_bulwark_immovable_desc": "Reduces incoming stagger buildup.",
+      "tt_bulwark_thorns_name": "Thorns",
+      "tt_bulwark_thorns_desc": "Reflects a portion of incoming damage back to the attacker before armor reduction.",
+      "tt_bulwark_bulwarks_edge_name": "Bulwark's Edge",
+      "tt_bulwark_bulwarks_edge_desc": "Your HP investment becomes your weapon. Your current HP grants bonus damage.",
+      "tt_bulwark_warden_name": "Warden",
+      "tt_bulwark_warden_desc": "While blocking with a tower shield or wielding a sledgehammer, taunt all nearby enemies. While active, every hit you block heals you.",
+      "tt_bulwark_warden_shout": "Warden!",
+      "tt_bulwark_shield_slam_name": "Shield Slam",
+      "tt_bulwark_shield_slam_desc": "Block several attacks in a row to automatically unleash a powerful counter-strike.",
+      "tt_bulwark_shield_charge_name": "Shield Charge",
+      "tt_bulwark_shield_charge_desc": "While blocking with a tower shield, press Sprint while moving forward to charge into enemies, dealing blunt damage based on your max HP.",
+      "tt_bulwark_shield_charge_shout": "Charge!",
+      "tt_bulwark_iron_skin_name": "Iron Skin",
+      "tt_bulwark_iron_skin_desc": "Increases your total armor.",
+      "tt_bulwark_ironclad_name": "Ironclad",
+      "tt_bulwark_ironclad_desc": "Your equipped armor increases your maximum HP.",
+      "tt_bulwark_battle_hardened_name": "Battle Hardened",
+      "tt_bulwark_battle_hardened_desc": "Each enemy near you makes you harder to stagger, up to a cap.",
+      "tt_bulwark_battle_hardened_se_name": "Battle Hardened",
+      "tt_bulwark_battle_hardened_se_desc": "Surrounded. Harder to stagger.",
+      "tt_bulwark_immolation_name": "Immolation",
+      "tt_bulwark_immolation_desc": "While your weapon or shield is drawn, nearby enemies are regularly set ablaze for a portion of your armor as fire damage. Does nothing while sneaking.",
+      "tt_bulwark_pavise_name": "Pavise",
+      "tt_bulwark_pavise_desc": "Reduces incoming ranged damage.",
+      "tt_bulwark_bulwark_mid_left_name": "Stoneheart",
+      "tt_bulwark_bulwark_mid_left_desc": "Grants extra HP you've gained from Bulwark's stat talents.",
+      "tt_bulwark_bulwark_spine_mid_name": "Stoneheart",
+      "tt_bulwark_bulwark_spine_mid_desc": "Grants extra HP you've gained from Bulwark's stat talents.",
+      "tt_bulwark_bulwark_mid_right_name": "Ironwall",
+      "tt_bulwark_bulwark_mid_right_desc": "Grants extra Armor you've gained from Bulwark's stat talents.",
+      "tt_bulwark_bulwark_mid_left_r9_name": "Stoneheart",
+      "tt_bulwark_bulwark_mid_left_r9_desc": "Grants extra HP you've gained from Bulwark's stat talents.",
+      "tt_bulwark_bulwark_mid_right_r9_name": "Ironwall",
+      "tt_bulwark_bulwark_mid_right_r9_desc": "Grants extra Armor you've gained from Bulwark's stat talents.",
+      "tt_warrior_discipline_name": "Discipline",
+      "tt_warrior_discipline_desc": "After a perfect parry, mark your attacker. The first hit on the marked target restores stamina.",
+      "tt_warrior_riposte_name": "Riposte",
+      "tt_warrior_riposte_desc": "After a perfect shield parry, your next melee attack gains bonus attack speed.",
+      "tt_warrior_iron_stride_name": "Iron Stride",
+      "tt_warrior_iron_stride_desc": "Combat training lets you move freely in heavy armor. Reduces equipment movement penalty.",
+      "tt_warrior_hamstring_name": "Hamstring",
+      "tt_warrior_hamstring_desc": "Melee hits on a staggered target hamstring it, reducing its movement speed and armor.",
+      "tt_warrior_hamstrung_name": "Hamstrung",
+      "tt_warrior_hamstrung_desc": "Movement speed and armor reduced.",
+      "tt_warrior_last_bastion_name": "Last Bastion",
+      "tt_warrior_last_bastion_desc": "A lethal hit instead leaves you barely alive, heals you for a portion of your armor, removes all Burning and Poison effects, and grants brief invulnerability.",
+      "tt_warrior_last_bastion_shout": "Last Bastion!",
+      "tt_warrior_triumph_name": "Triumph",
+      "tt_warrior_triumph_desc": "Killing an enemy heals you and all nearby allies over a short time for a portion of your armor.",
+      "tt_warrior_revenge_name": "Revenge",
+      "tt_warrior_revenge_desc": "Taking damage stores the hit. Your next attack deals bonus blunt damage proportional to the stored damage.",
+      "tt_warrior_master_at_arms_name": "Master at Arms",
+      "tt_warrior_master_at_arms_desc": "Sword and axe hits deal more weapon damage. Club attacks increase your stagger multiplier on hit. Atgeir and spear hits apply a damage-over-time that refreshes on each hit.",
+      "tt_warrior_reflect_name": "Reflect",
+      "tt_warrior_reflect_desc": "A perfect parry partially reflects the blocked damage back at the attacker.",
+      "tt_warrior_focus_name": "Focus",
+      "tt_warrior_focus_desc": "Your last melee hit marks an enemy as your focus target. Damage from all other enemies is reduced, but the focus target itself hits you harder.",
+      "tt_warrior_impale_name": "Impale",
+      "tt_warrior_impale_desc": "Taking damage over time.",
+      "tt_warrior_even_ground_name": "Even Ground",
+      "tt_warrior_even_ground_desc": "Each perfect parry grants a stack. Stacks give you armor and are all lost if you don't land another perfect parry in time. At full stacks, your hits ignore part of an enemy's resistance to physical damage.",
+      "tt_warrior_warfury_bridge_mid_name": "Ironhide",
+      "tt_warrior_warfury_bridge_mid_desc": "Grants extra Armor you've gained from Warrior's stat talents.",
+      "tt_warrior_triangle_base_mid_name": "Ironhide",
+      "tt_warrior_triangle_base_mid_desc": "Grants extra Armor you've gained from Warrior's stat talents.",
+      "tt_warrior_triangle_leg_left_mid_name": "Ironhide",
+      "tt_warrior_triangle_leg_left_mid_desc": "Grants extra Armor you've gained from Warrior's stat talents.",
+      "tt_warrior_triangle_leg_right_mid_name": "Packhorse",
+      "tt_warrior_triangle_leg_right_mid_desc": "Grants extra Carry Weight you've gained from Warrior's stat talents.",
+      "tt_warrior_triangle_entry_mid_name": "Packhorse",
+      "tt_warrior_triangle_entry_mid_desc": "Grants extra Carry Weight you've gained from Warrior's stat talents.",
+      "tt_berserker_tether_name": "Tether",
+      "tt_berserker_tether_desc": "Your attacks deal reduced knockback to enemies, keeping them within striking range.",
+      "tt_berserker_blood_rush_name": "Blood Rush",
+      "tt_berserker_blood_rush_desc": "The lower your health, the faster you fight, up to a maximum attack speed bonus at the HP threshold or below. Halved with a one-handed weapon; no effect with an empty off-hand.",
+      "tt_berserker_relentless_name": "Relentless",
+      "tt_berserker_relentless_desc": "After triggering your trinket effect, immediately recover a portion of your adrenaline.",
+      "tt_berserker_deferred_pain_name": "Deferred Pain",
+      "tt_berserker_deferred_pain_desc": "A portion of all incoming damage is delayed and dealt over time instead of instantly.",
+      "tt_berserker_axe_mastery_name": "Axe Mastery",
+      "tt_berserker_axe_mastery_desc": "Axes no longer reset to the first attack after a full chain. Instead, the chain bounces back to the penultimate attack, keeping the momentum going. Also reduces the stamina cost of two-handed weapons.",
+      "tt_berserker_glass_cannon_name": "Glass Cannon",
+      "tt_berserker_glass_cannon_desc": "You cannot heal above a threshold of your maximum health. Deal bonus damage, but your armor is reduced.",
+      "tt_berserker_execution_name": "Execution",
+      "tt_berserker_execution_desc": "Deal bonus damage to enemies below the HP threshold.",
+      "tt_berserker_forged_in_pain_name": "Forged in Pain",
+      "tt_berserker_forged_in_pain_desc": "While below the HP threshold, take reduced damage and cannot be staggered.",
+      "tt_berserker_forged_in_pain_buff_name": "Forged in Pain",
+      "tt_berserker_overwhelm_name": "Overwhelm",
+      "tt_berserker_overwhelm_desc": "The final strike of a melee chain adds to the hit's stagger multiplier. When you stagger an enemy, recover missing HP.",
+      "tt_berserker_savage_name": "Savage",
+      "tt_berserker_savage_desc": "Your melee attacks have a chance to instantly strike again for a portion of the hit's damage.",
+      "tt_berserker_blood_blessing_name": "Blood Blessing",
+      "tt_berserker_blood_blessing_desc": "Active healing events (potions, lifesteal, abilities) restore a portion of the healed amount as stamina.",
+      "tt_berserker_bridge_mid_left_name": "Bloodrage",
+      "tt_berserker_bridge_mid_left_desc": "Grants extra Adrenaline reduction you've gained from Berserker's stat talents.",
+      "tt_berserker_bridge_mid_right_name": "Razoredge",
+      "tt_berserker_bridge_mid_right_desc": "Grants extra Physical Damage bonus you've gained from Berserker's stat talents.",
+      "tt_berserker_spine_mid_name": "Razoredge",
+      "tt_berserker_spine_mid_desc": "Grants extra Physical Damage bonus you've gained from Berserker's stat talents.",
+      "tt_berserker_fan_mid_left_name": "Bloodrage",
+      "tt_berserker_fan_mid_left_desc": "Grants extra Adrenaline reduction you've gained from Berserker's stat talents.",
+      "tt_berserker_fan_mid_right_name": "Razoredge",
+      "tt_berserker_fan_mid_right_desc": "Grants extra Physical Damage bonus you've gained from Berserker's stat talents.",
+      "tt_hunter_hawk_eye_name": "Hawk Eye",
+      "tt_hunter_hawk_eye_desc": "While wielding a bow or crossbow, toggles zoom, reducing your field of view. Arrows and bolts also deal more damage the farther they travel before impact.",
+      "tt_hunter_trailrunner_name": "Trailrunner",
+      "tt_hunter_trailrunner_desc": "Reduces running stamina consumption.",
+      "tt_hunter_quiver_economy_name": "Quiver Economy",
+      "tt_hunter_quiver_economy_desc": "Projectile attacks have a chance not to consume ammo.",
+      "tt_hunter_double_shot_name": "Double Shot",
+      "tt_hunter_double_shot_desc": "Projectile attacks have a chance to fire a second projectile at reduced damage.",
+      "tt_hunter_steady_aim_name": "Steady Aim",
+      "tt_hunter_steady_aim_desc": "Increases projectile velocity.",
+      "tt_hunter_hit_and_run_name": "Hit and Run",
+      "tt_hunter_hit_and_run_desc": "After firing a projectile attack, gain movement speed.",
+      "tt_hunter_quickshot_name": "Quickshot",
+      "tt_hunter_quickshot_desc": "While holding the release key, fully drawn bow shots are released automatically. Reduces bow draw stamina drain.",
+      "tt_hunter_triple_shot_name": "Triple Shot",
+      "tt_hunter_triple_shot_desc": "When Double Shot triggers, there is a chance to fire a third projectile at reduced damage.",
+      "tt_hunter_heavy_draw_name": "Heavy Draw",
+      "tt_hunter_heavy_draw_desc": "Ranged attacks gain knockback.",
+      "tt_hunter_deadeye_name": "Deadeye",
+      "tt_hunter_deadeye_desc": "Increases bow draw time and crossbow reload time, but their shots deal bonus damage and penetrate a portion of enemy armor.",
+      "tt_hunter_explosive_shot_name": "Explosive Shot",
+      "tt_hunter_explosive_shot_desc": "While active, firing a bow or crossbow also consumes a bomb from your inventory, detonating on impact exactly like a thrown bomb.",
+      "tt_hunter_explosive_shot_on": "Explosive Shot: bombs armed",
+      "tt_hunter_explosive_shot_off": "Explosive Shot: bombs disarmed",
+      "tt_hunter_hunter_mid_r7_bridge_name": "Razortip",
+      "tt_hunter_hunter_mid_r7_bridge_desc": "Grants extra Physical Damage bonus you've gained from Hunter's stat talents.",
+      "tt_hunter_hunter_mid_left_name": "Calmwind",
+      "tt_hunter_hunter_mid_left_desc": "Grants extra Stamina you've gained from Hunter's stat talents.",
+      "tt_hunter_hunter_mid_hit_and_run_name": "Calmwind",
+      "tt_hunter_hunter_mid_hit_and_run_desc": "Grants extra Stamina you've gained from Hunter's stat talents.",
+      "tt_hunter_hunter_mid_right_name": "Razortip",
+      "tt_hunter_hunter_mid_right_desc": "Grants extra Physical Damage bonus you've gained from Hunter's stat talents.",
+      "tt_hunter_hunter_converge_mid_name": "Calmwind",
+      "tt_hunter_hunter_converge_mid_desc": "Grants extra Stamina you've gained from Hunter's stat talents.",
+      "tt_valkyrie_silent_stride_name": "Silent Stride",
+      "tt_valkyrie_silent_stride_desc": "Increases movement speed while sneaking. The bonus scales with your Sneak skill.",
+      "tt_valkyrie_lethal_patience_name": "Lethal Patience",
+      "tt_valkyrie_lethal_patience_desc": "Starting an attack while sneaking empowers the next hit with bonus damage. The bonus builds up while you sneak and reaches its maximum after the charge time. Higher ranks charge faster and hit harder.",
+      "tt_valkyrie_battle_rhythm_name": "Battle Rhythm",
+      "tt_valkyrie_battle_rhythm_desc": "Landing a hit with the final strike of a melee attack chain restores stamina.",
+      "tt_valkyrie_evasion_name": "Evasion",
+      "tt_valkyrie_evasion_desc": "Perfect dodges refund a portion of their stamina cost, scaling with rank.",
+      "tt_valkyrie_shadow_dash_name": "Shadow Dash",
+      "tt_valkyrie_shadow_dash_desc": "Successfully dodging an attack grants movement speed.",
+      "tt_valkyrie_battle_waltz_name": "Battle Waltz",
+      "tt_valkyrie_battle_waltz_desc": "While attacking with your off-hand empty and no two-handed weapon equipped, gain attack speed.",
+      "tt_valkyrie_duel_series_name": "Duel Series",
+      "tt_valkyrie_duel_series_desc": "Each melee hit on the same target grants a stack that increases your melee damage. All stacks are lost if you stop hitting it or switch targets.",
+      "tt_valkyrie_feint_name": "Feint",
+      "tt_valkyrie_feint_desc": "Successfully dodging an attack empowers your next melee hit to deal bonus damage.",
+      "tt_valkyrie_cripple_name": "Cripple",
+      "tt_valkyrie_cripple_desc": "Every hit applies a debuff to the target, slowing their attack speed.",
+      "tt_valkyrie_weapon_flow_name": "Weapon Flow",
+      "tt_valkyrie_weapon_flow_desc": "Swapping between a melee weapon and a bow/crossbow empowers your hits with the newly equipped weapon. Switch to ranged: your shots get a heavy knockback. Switch to melee: your strikes get bonus stagger and ignore part of the target's armor.",
+      "tt_valkyrie_weapon_flow_buff_name": "Weapon Flow",
+      "tt_valkyrie_crippled_name": "Crippled",
+      "tt_valkyrie_crippled_desc": "Attack speed reduced.",
+      "tt_valkyrie_weapon_swap_name": "Weapon Swap",
+      "tt_valkyrie_weapon_swap_desc": "Swapping between melee and ranged weapons restores stamina and grants bonus movement speed.",
+      "tt_valkyrie_ambush_mid_left_name": "Bloodscent",
+      "tt_valkyrie_ambush_mid_left_desc": "Grants extra Adrenaline reduction you've gained from Valkyrie's stat talents.",
+      "tt_valkyrie_fan_mid_right_name": "Bloodscent",
+      "tt_valkyrie_fan_mid_right_desc": "Grants extra Adrenaline reduction you've gained from Valkyrie's stat talents.",
+      "tt_valkyrie_ambush_mid_right_name": "Swiftwind",
+      "tt_valkyrie_ambush_mid_right_desc": "Grants extra Stamina you've gained from Valkyrie's stat talents.",
+      "tt_valkyrie_spine_mid_name": "Swiftwind",
+      "tt_valkyrie_spine_mid_desc": "Grants extra Stamina you've gained from Valkyrie's stat talents.",
+      "tt_valkyrie_outer_mid_left_name": "Bloodscent",
+      "tt_valkyrie_outer_mid_left_desc": "Grants extra Adrenaline reduction you've gained from Valkyrie's stat talents.",
+      "tt_warcaller_traveler_name": "Traveler",
+      "tt_warcaller_traveler_desc": "Increases carry weight and ride skill effectiveness. The bonus scales with your Ride skill.",
+      "tt_warcaller_battle_march_name": "Battle March",
+      "tt_warcaller_battle_march_desc": "You and nearby allies move faster and drain less stamina while running.",
+      "tt_warcaller_battle_march_buff_name": "Battle March",
+      "tt_warcaller_battle_march_buff_desc": "Moving faster, run stamina reduced.",
+      "tt_warcaller_seafarer_name": "Seafarer",
+      "tt_warcaller_seafarer_desc": "Increases ship sail speed and grants bonus move speed while wet. At a higher rank, Wet no longer affects you.",
+      "tt_warcaller_seafarer_currents_se_name": "Seafarer",
+      "tt_warcaller_seafarer_currents_se_desc": "Moving faster while wet.",
+      "tt_warcaller_seafarer_seaborn_se_name": "Seafarer",
+      "tt_warcaller_seafarer_seaborn_se_desc": "Soaked, yet unhindered. Burning dies down faster and you move faster.",
+      "tt_warcaller_chain_lightning_name": "Chain Lightning",
+      "tt_warcaller_chain_lightning_desc": "Chains lightning between every enemy your weapon hits, reducing their armor. Only weapons without a multi-hit combo trigger it.",
+      "tt_warcaller_chain_lightning_se_name": "Chain Lightning",
+      "tt_warcaller_chain_lightning_se_desc": "Armor reduced.",
+      "tt_warcaller_divine_favor_name": "Divine Favor",
+      "tt_warcaller_divine_favor_desc": "Reduces your Guardian Power cooldown. At max rank, hold the Guardian Power key to cycle between all unlocked Guardian Powers.",
+      "tt_warcaller_lifeline_name": "Lifeline",
+      "tt_warcaller_lifeline_desc": "Every few seconds, the nearby ally with the lowest HP (below the HP threshold, you included) recovers health over time.",
+      "tt_warcaller_storm_lord_name": "Storm Lord",
+      "tt_warcaller_storm_lord_desc": "Hit enough enemies with Chain Lightning to become Overcharged. The next Chain Lightning proc detonates all nearby marked targets for a portion of your max HP as lightning damage.",
+      "tt_warcaller_storm_lord_se_name": "Overcharged",
+      "tt_warcaller_necromancer_name": "Necromancer",
+      "tt_warcaller_necromancer_desc": "Any enemy that dies near you has a chance to rise again as your ally.",
+      "tt_warcaller_demoralize_name": "Demoralize",
+      "tt_warcaller_demoralize_desc": "Your hit marks the target, weakening it — its own attacks deal less damage to anyone.",
+      "tt_warcaller_demoralize_se_name": "Demoralized",
+      "tt_warcaller_demoralize_se_desc": "Marked. Deals less damage.",
+      "tt_warcaller_frost_emperor_name": "Frost Emperor",
+      "tt_warcaller_frost_emperor_desc": "Enemies within range are slowed.",
+      "tt_warcaller_frost_emperor_buff_name": "Frost Emperor",
+      "tt_warcaller_lifeline_buff_name": "Lifeline",
+      "tt_warcaller_lifeline_buff_desc": "Recovering health.",
+      "tt_warcaller_banner_bearer_name": "Banner Bearer",
+      "tt_warcaller_banner_bearer_desc": "With only a shield equipped (torch or bomb allowed): bonus armor. Battle March, Lifeline, and Frost Emperor auras are amplified.",
+      "tt_warcaller_spine_mid_name": "Packmaster",
+      "tt_warcaller_spine_mid_desc": "Grants extra Carry Weight you've gained from Warcaller's stat talents.",
+      "tt_warcaller_inner_mid_left_name": "Wildheart",
+      "tt_warcaller_inner_mid_left_desc": "Grants extra HP you've gained from Warcaller's stat talents.",
+      "tt_warcaller_inner_mid_right_name": "Packmaster",
+      "tt_warcaller_inner_mid_right_desc": "Grants extra Carry Weight you've gained from Warcaller's stat talents.",
+      "tt_warcaller_spine_mid_r7_name": "Packmaster",
+      "tt_warcaller_spine_mid_r7_desc": "Grants extra Carry Weight you've gained from Warcaller's stat talents.",
+      "tt_warcaller_outer_mid_name": "Wildheart",
+      "tt_warcaller_outer_mid_desc": "Grants extra HP you've gained from Warcaller's stat talents."
+    },
+    "Core.TalentMigrationCatalog": {
+      "valkyrie.duelseries": "valkyrie.duel_series",
+      "valkyrie.vigor_shield": "valkyrie.duel_series",
+      "bulwark.life_fortress": "bulwark.ironclad",
+      "bulwark.fortress": "bulwark.shield_charge"
+    }
+  }
+}

@@ -1,0 +1,1498 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "zenox.betterui",
+    "targetName": "BetterUI",
+    "targetVersion": "1.0.23",
+    "displayName": "BetterUI - 界面增强",
+    "md5": "6ebcee4606aab7fcee5f1aaf060192be",
+    "size": 93184
+  },
+  "objects": {
+    "config_section": {
+      "HudEditor": "界面编辑器",
+      "EnemyLevelDisplay": "敌人等级显示",
+      "HoverText": "悬停文本",
+      "ItemLevelStars": "物品等级与星数",
+      "DurabilityColor": "耐久力颜色",
+      "CharacterLevel": "角色等级",
+      "CharacterSelectStats": "选人界面属性",
+      "CombinedStatsTooltip": "合并属性提示",
+      "UpgradePreviewTooltip": "升级预览提示",
+      "Party": "队伍",
+      "HealthBar": "生命条"
+    },
+    "config": {
+      "HudEditor::EditModeKey": {
+        "name": "编辑模式按键",
+        "desc": {
+          "src": "Toggle HUD edit mode: while active, drag a bar's proxy box with the left mouse button to move it, scroll while hovering it to resize it.",
+          "zh": "切换 HUD 编辑模式：开启后，用鼠标左键拖动状态条的代理框即可移动它，悬停在上面滚动滚轮可调整大小。"
+        }
+      },
+      "HudEditor::DumpHudHierarchyOnEdit": {
+        "name": "编辑时导出界面层级",
+        "desc": {
+          "src": "If true, logs the full HUD canvas hierarchy (every active UI element's name and path) once each time edit mode is turned on - use this to find the exact name of an element (vanilla, ours, or from another mod) to enter in CustomTargetNames.",
+          "zh": "开启后，每次打开编辑模式都会记录一次完整的界面画布层级（每个活动界面元素的名称和路径）——用它找出某个元素（原版的、我们的，或来自其他 MOD 的）的准确名称，填进「自定义目标名称」。"
+        }
+      },
+      "HudEditor::CustomTargetNames": {
+        "name": "自定义目标名称",
+        "desc": {
+          "src": "Comma-separated GameObject names to make movable/scalable in edit mode alongside the built-in bars, e.g. 'karma_icon,SomeOtherModPanel'. Only needed for elements AutoDetectHudElements can't reach (nested deeper than a direct hudroot child) - use DumpHudHierarchyOnEdit to find the exact name of the element you want.\nTwo elements with the SAME name (e.g. the minimap's small-view and large-map player markers both being named 'player_marker') can't be told apart by name alone - use a hierarchy PATH SUFFIX instead (copy it from the DumpHudHierarchyOnEdit log), e.g. 'large/map/player_marker' matches only the one whose full path ends that way.\nEach entry can optionally set its own starting offset/scale with 'name:offsetX:offsetY:scale' (e.g. 'karma_icon:10:-5:1.2') - only takes effect the FIRST time that entry is created (same as every other default here), not on an entry that's already been saved to this config file.\nA leading '*' (e.g. '*BoatTrackingName') applies the SAME offset/scale to EVERY currently-existing instance of that name at once, instead of only the first one found - for elements that exist once per dynamic object (one per boat, one per ship, etc.) rather than once total. Edit-mode drag/scroll isn't available for wildcard entries, only the config's OffsetX/OffsetY/Scale values directly.",
+          "zh": "用逗号分隔的物件名，让它们在编辑模式下和内置条一样可移动/缩放，例如 'karma_icon,SomeOtherModPanel'。仅在 AutoDetectHudElements 够不到的元素上才需要（层级比 hudroot 直接子级更深）——用 DumpHudHierarchyOnEdit 找到你想要元素的准确名称。"
+        }
+      },
+      "HudEditor::AutoDetectHudElements": {
+        "name": "自动识别界面元素",
+        "desc": {
+          "src": "If true, automatically finds and makes movable any top-level HUD panel that isn't already covered by a built-in bar or CustomTargetNames - including ones added by other mods - with no need to enter names manually. Re-checked continuously while edit mode is on, so panels that only appear later (e.g. after first use) get picked up live.",
+          "zh": "开启后，会自动找出并让任何还没有被内置条或「自定义目标名称」覆盖的顶层界面面板可移动——包括其他 MOD 添加的——完全不用手动输入名称。编辑模式开启期间会持续重新检查，所以那些稍后才出现的面板（例如第一次使用之后）也能实时被纳入。"
+        }
+      },
+      "HudEditor::AutoDetectExcludedNames": {
+        "name": "自动识别排除名称",
+        "desc": {
+          "src": "Comma-separated GameObject names that AutoDetectHudElements must never register as movable (a blacklist, e.g. 'SomeOverlay,AnotherPanel'). The full-screen damage flash and any element stretched over the whole screen are already excluded automatically.",
+          "zh": "用逗号分隔的物件名，AutoDetectHudElements 绝不会把它们登记为可移动（黑名单，例如 'SomeOverlay,AnotherPanel'）。全屏受伤闪红和任何铺满屏幕的元素已自动排除。"
+        }
+      },
+      "HudEditor::HealthBar.Enabled": {
+        "name": "生命条 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the HealthBar's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰生命条的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::HealthBar.OffsetX": {
+        "name": "生命条横向偏移",
+        "desc": {
+          "src": "Horizontal offset for the HealthBar, in UI pixels.",
+          "zh": "生命条的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::HealthBar.OffsetY": {
+        "name": "生命条纵向偏移",
+        "desc": {
+          "src": "Vertical offset for the HealthBar, in UI pixels.",
+          "zh": "生命条的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::HealthBar.Scale": {
+        "name": "生命条大小",
+        "desc": {
+          "src": "Scale multiplier for the HealthBar. 1 = vanilla size.",
+          "zh": "生命条的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::StaminaBar.Enabled": {
+        "name": "耐力条 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the StaminaBar's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰耐力条的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::StaminaBar.OffsetX": {
+        "name": "耐力条水平偏移",
+        "desc": {
+          "src": "Horizontal offset for the StaminaBar, in UI pixels.",
+          "zh": "耐力条的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::StaminaBar.OffsetY": {
+        "name": "耐力条垂直偏移",
+        "desc": {
+          "src": "Vertical offset for the StaminaBar, in UI pixels.",
+          "zh": "耐力条的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::StaminaBar.Scale": {
+        "name": "耐力条大小",
+        "desc": {
+          "src": "Scale multiplier for the StaminaBar. 1 = vanilla size.",
+          "zh": "耐力条的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::FoodBar.Enabled": {
+        "name": "食物条 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the FoodBar's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰食物条的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::FoodBar.OffsetX": {
+        "name": "食物条横向位置",
+        "desc": {
+          "src": "Horizontal offset for the FoodBar, in UI pixels.",
+          "zh": "食物条的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::FoodBar.OffsetY": {
+        "name": "食物条纵向位置",
+        "desc": {
+          "src": "Vertical offset for the FoodBar, in UI pixels.",
+          "zh": "食物条的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::FoodBar.Scale": {
+        "name": "食物条大小",
+        "desc": {
+          "src": "Scale multiplier for the FoodBar. 1 = vanilla size.",
+          "zh": "食物条的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::EitrBar.Enabled": {
+        "name": "埃达之能条 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the EitrBar's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰埃达之能条的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::EitrBar.OffsetX": {
+        "name": "埃达之能条横向偏移",
+        "desc": {
+          "src": "Horizontal offset for the EitrBar, in UI pixels.",
+          "zh": "埃达之能条的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::EitrBar.OffsetY": {
+        "name": "埃达之能条纵向偏移",
+        "desc": {
+          "src": "Vertical offset for the EitrBar, in UI pixels.",
+          "zh": "埃达之能条的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::EitrBar.Scale": {
+        "name": "埃达之能条大小",
+        "desc": {
+          "src": "Scale multiplier for the EitrBar. 1 = vanilla size.",
+          "zh": "埃达之能条的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::AdrenalineBar.Enabled": {
+        "name": "肾上腺素条 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the AdrenalineBar's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰肾上腺素条的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::AdrenalineBar.OffsetX": {
+        "name": "肾上腺素条横向位置",
+        "desc": {
+          "src": "Horizontal offset for the AdrenalineBar, in UI pixels.",
+          "zh": "肾上腺素条的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::AdrenalineBar.OffsetY": {
+        "name": "肾上腺素条纵向位置",
+        "desc": {
+          "src": "Vertical offset for the AdrenalineBar, in UI pixels.",
+          "zh": "血怒条的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::AdrenalineBar.Scale": {
+        "name": "肾上腺素条大小",
+        "desc": {
+          "src": "Scale multiplier for the AdrenalineBar. 1 = vanilla size.",
+          "zh": "血怒条的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::GuardianPower.Enabled": {
+        "name": "守护者之力 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the GuardianPower's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰守护者之力的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::GuardianPower.OffsetX": {
+        "name": "放逐之力横向偏移",
+        "desc": {
+          "src": "Horizontal offset for the GuardianPower, in UI pixels.",
+          "zh": "放逐之力的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::GuardianPower.OffsetY": {
+        "name": "放逐之力纵向偏移",
+        "desc": {
+          "src": "Vertical offset for the GuardianPower, in UI pixels.",
+          "zh": "守护者之力的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::GuardianPower.Scale": {
+        "name": "放逐之力大小",
+        "desc": {
+          "src": "Scale multiplier for the GuardianPower. 1 = vanilla size.",
+          "zh": "放逐之力的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::StatusEffects.Enabled": {
+        "name": "状态效果 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the StatusEffects's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰状态效果的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::StatusEffects.OffsetX": {
+        "name": "状态效果水平偏移",
+        "desc": {
+          "src": "Horizontal offset for the StatusEffects, in UI pixels.",
+          "zh": "状态效果的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::StatusEffects.OffsetY": {
+        "name": "状态效果垂直偏移",
+        "desc": {
+          "src": "Vertical offset for the StatusEffects, in UI pixels.",
+          "zh": "状态效果的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::StatusEffects.Scale": {
+        "name": "状态效果大小",
+        "desc": {
+          "src": "Scale multiplier for the StatusEffects. 1 = vanilla size.",
+          "zh": "状态效果的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::Hotbar.Enabled": {
+        "name": "快捷栏 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the Hotbar's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰快捷栏的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::Hotbar.OffsetX": {
+        "name": "快捷栏横向偏移",
+        "desc": {
+          "src": "Horizontal offset for the Hotbar, in UI pixels.",
+          "zh": "快捷栏的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::Hotbar.OffsetY": {
+        "name": "快捷栏纵向偏移",
+        "desc": {
+          "src": "Vertical offset for the Hotbar, in UI pixels.",
+          "zh": "快捷栏的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::Hotbar.Scale": {
+        "name": "快捷栏大小",
+        "desc": {
+          "src": "Scale multiplier for the Hotbar. 1 = vanilla size.",
+          "zh": "快捷栏的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::Minimap.Enabled": {
+        "name": "小地图 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the Minimap's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰小地图的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::Minimap.OffsetX": {
+        "name": "小地图.水平偏移",
+        "desc": {
+          "src": "Horizontal offset for the Minimap, in UI pixels.",
+          "zh": "小地图的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::Minimap.OffsetY": {
+        "name": "小地图.垂直偏移",
+        "desc": {
+          "src": "Vertical offset for the Minimap, in UI pixels.",
+          "zh": "小地图的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::Minimap.Scale": {
+        "name": "小地图.大小",
+        "desc": {
+          "src": "Scale multiplier for the Minimap. 1 = vanilla size.",
+          "zh": "小地图的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HudEditor::XPBar.Enabled": {
+        "name": "经验条 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the XPBar's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰经验条的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::XPBar.OffsetX": {
+        "name": "经验条.水平偏移",
+        "desc": {
+          "src": "Horizontal offset for the XPBar, in UI pixels.",
+          "zh": "经验条的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::XPBar.OffsetY": {
+        "name": "经验条.垂直偏移",
+        "desc": {
+          "src": "Vertical offset for the XPBar, in UI pixels.",
+          "zh": "经验条的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::XPBar.Scale": {
+        "name": "经验条.大小",
+        "desc": {
+          "src": "Scale multiplier for the XPBar. 1 = vanilla size.",
+          "zh": "经验条的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "EnemyLevelDisplay::Style": {
+        "name": "样式",
+        "desc": {
+          "src": "How enemy level is shown. 0 = vanilla's own star icons only, 1 = text star prefix (same style as item quality stars) instead of vanilla's icons, 2 = both.",
+          "zh": "敌人等级如何显示。0 = 只用原版自己的星级图标，1 = 用文字星级前缀（和物品品质星级同一种样式）取代原版图标，2 = 两者都显示。"
+        }
+      },
+      "EnemyLevelDisplay::ShowHpText": {
+        "name": "显示生命数值",
+        "desc": {
+          "src": "If true, shows a 'current/max' HP number under enemy nameplates.",
+          "zh": "开启后，会在敌人名牌下方显示「当前/上限」的生命值数字。"
+        }
+      },
+      "EnemyLevelDisplay::HpTextFontSize": {
+        "name": "血量数字字号",
+        "desc": {
+          "src": "Font size of the HP number on regular enemy health bars.",
+          "zh": "普通敌人血条上生命值数字的字号。"
+        }
+      },
+      "EnemyLevelDisplay::BossHpTextFontSize": {
+        "name": "首领血量字号",
+        "desc": {
+          "src": "Font size of the HP number on the (larger) boss health bar.",
+          "zh": "（更大的）首领血条上生命值数字的字号。"
+        }
+      },
+      "EnemyLevelDisplay::DistanceMultiplier": {
+        "name": "距离倍数",
+        "desc": {
+          "src": "Multiplies how far away enemy HUDs (health bar/nameplate) become visible. 1 = vanilla default.",
+          "zh": "敌人界面（血条／名牌）能显示出来的距离倍数。1＝原版默认值。"
+        }
+      },
+      "EnemyLevelDisplay::ColorNameByAlertState": {
+        "name": "名称按警戒变色",
+        "desc": {
+          "src": "If true, tints the enemy name white/yellow/red depending on whether it's aware of or alerted to the player.",
+          "zh": "开启后，会按敌人是否察觉或警觉了玩家，把敌人名字染成白/黄/红。"
+        }
+      },
+      "EnemyLevelDisplay::HealthBarScale": {
+        "name": "生命条大小倍数",
+        "desc": {
+          "src": "Scale multiplier for the enemy health bar (width and height). 1 = vanilla size.",
+          "zh": "敌人生命条的缩放倍数（宽度与高度）。1 = 原版大小。"
+        }
+      },
+      "EnemyLevelDisplay::HealthBarHeightScale": {
+        "name": "生命条高度倍数",
+        "desc": {
+          "src": "Extra scale multiplier applied to the bar's HEIGHT only, on top of HealthBarScale - makes the bar taller/thicker without also widening it further.",
+          "zh": "只作用于血条高度的额外倍数，叠加在 HealthBarScale 之上——让血条更高更粗，而不会继续变宽。"
+        }
+      },
+      "EnemyLevelDisplay::NameYOffset": {
+        "name": "名称垂直偏移",
+        "desc": {
+          "src": "Moves the enemy name up by this many UI pixels, to make room for the bigger bar/HP text below it.",
+          "zh": "把敌人名字向上移动这么多界面像素，为下方更大的血条／生命值文字腾出空间。"
+        }
+      },
+      "EnemyLevelDisplay::HpTextGap": {
+        "name": "血量数字间距",
+        "desc": {
+          "src": "Vertical gap between the enemy name and the HP text below it.",
+          "zh": "敌人名称与其下方生命值文字之间的垂直间距。"
+        }
+      },
+      "EnemyLevelDisplay::HideBarBackground": {
+        "name": "隐藏血条底框",
+        "desc": {
+          "src": "If true, hides the dark background panel behind the enemy health bar.",
+          "zh": "开启后，会隐藏敌人血条背后的深色底框。"
+        }
+      },
+      "EnemyLevelDisplay::AlwaysShowDistance": {
+        "name": "始终显示距离",
+        "desc": {
+          "src": "Enemy HUD (bar/nameplate) is always shown for any enemy within this distance, instead of only appearing while the crosshair is aimed at it. 0 = disabled (vanilla hover-only behavior).",
+          "zh": "在此距离内的任何敌人都会始终显示敌人界面（血条/名牌），而不再只在准星瞄准它时才出现。0 = 关闭（原版仅在悬停时显示）。"
+        }
+      },
+      "HoverText::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If true, adds extra info lines to container/fermenter/cooking station hover text.",
+          "zh": "开启后，会在容器/发酵桶/烹饪台的悬停说明里加上额外的信息行。"
+        }
+      },
+      "HoverText::ContainerStyle": {
+        "name": "容器外观",
+        "desc": {
+          "src": "How chest fullness is shown. 0 = off, 1 = % used, 2 = items/max, 3 = free slots.",
+          "zh": "箱子满度如何显示。0 = 关闭，1 = 已用百分比，2 = 物品/上限，3 = 剩余格数。"
+        }
+      },
+      "HoverText::FermenterStyle": {
+        "name": "发酵桶样式",
+        "desc": {
+          "src": "How fermenter progress is shown while brewing. 0 = off, 1 = % done, 2 = mm:ss remaining.",
+          "zh": "酿造期间发酵桶进度如何显示。0 = 关闭，1 = 完成百分比，2 = 剩余 mm:ss。"
+        }
+      },
+      "HoverText::PlantGrowTime": {
+        "name": "作物生长时间",
+        "desc": {
+          "src": "If true, planted crops/saplings show the time left until fully grown.",
+          "zh": "开启后，已种下的作物与树苗会显示还需多久长成。"
+        }
+      },
+      "HoverText::CookingStationStyle": {
+        "name": "烹饪架外观",
+        "desc": {
+          "src": "How cooking progress is shown per slot. 0 = off, 1 = % done, 2 = mm:ss remaining.",
+          "zh": "每个烹饪格如何显示进度。0 = 关闭，1 = 完成百分比，2 = 剩余 mm:ss。"
+        }
+      },
+      "ItemLevelStars::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If true, shows item quality as yellow star icons directly on the item icon in the inventory grid, instead of vanilla's plain number.",
+          "zh": "开启后，会在背包格子里直接把物品品质显示为物品图标上的黄色星级，取代原版的朴素数字。"
+        }
+      },
+      "ItemLevelStars::HotbarEnabled": {
+        "name": "启用快捷栏",
+        "desc": {
+          "src": "If true, also shows item quality as star icons on the hotbar (slots 1-8). If false, the hotbar stays vanilla (no quality indicator there at all - vanilla never had one), while the inventory grid above is still controlled by Enabled.",
+          "zh": "开启后，还会在快捷栏（1-8 槽位）上用星级图标显示物品品质。关闭时，快捷栏保持原版（那里根本没有任何品质标识——原版从来没有），而上方的背包格子仍由「启用」控制。"
+        }
+      },
+      "ItemLevelStars::InventoryFontSize": {
+        "name": "背包字号",
+        "desc": {
+          "src": "Font size of the quality stars in the inventory grid.",
+          "zh": "背包格子中品质星级的字号。"
+        }
+      },
+      "ItemLevelStars::HotbarFontSize": {
+        "name": "快捷栏字号",
+        "desc": {
+          "src": "Font size of the quality stars on the hotbar (slots 1-8) - matches the inventory size by default.",
+          "zh": "快捷栏（1-8 槽位）上品质星级的字号——默认与背包中的一致。"
+        }
+      },
+      "DurabilityColor::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If true, colors the item durability bar green/yellow/orange/red by remaining percentage instead of vanilla's single color.",
+          "zh": "开启后，物品耐久条会按剩余百分比显示绿/黄/橙/红，而不是原版那种单一颜色。"
+        }
+      },
+      "CharacterLevel::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If true, shows a combined character level (sum of all skill XP) as an XP bar at the bottom of the HUD, with a level-up message.",
+          "zh": "开启后，会在界面底部以经验条的形式显示合并的角色等级（所有技能经验之和），并附上升级提示。"
+        }
+      },
+      "CharacterSelectStats::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If true, shows kills/deaths/crafts/builds under the character name on the character-select screen.",
+          "zh": "开启后，会在选人界面的角色名下方显示击杀/死亡/制作/建造次数。"
+        }
+      },
+      "CharacterSelectStats::FontSize": {
+        "name": "字号",
+        "desc": {
+          "src": "Font size of the kills/deaths/crafts/builds line.",
+          "zh": "击杀/死亡/制作/建造那一行的字号。"
+        }
+      },
+      "CharacterSelectStats::YOffset": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Moves the character name (and the stats line under it) up by this many UI pixels, to avoid the stats line hanging into the cloud-save indicator below it.",
+          "zh": "把角色名字（以及它下面那行属性）向上移动这么多界面像素，免得属性行垂到下方的云存档提示上。"
+        }
+      },
+      "CombinedStatsTooltip::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If true, hovering the armor value in the character panel shows a combined weapon/block/armor/movement stat summary instead of nothing.",
+          "zh": "开启后，把准星停在角色面板的护甲值上时，会显示武器/格挡/护甲/移动的合并属性汇总，而不是什么都不显示。"
+        }
+      },
+      "UpgradePreviewTooltip::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If true, hovering an upgradeable item at a workbench/forge with a higher quality selected shows an 'old -> new' comparison for every stat that would actually increase.",
+          "zh": "开启后，在工作台/熔炉上把准星停在一件可升级物品上、并选中更高的品质时，会为每一项确实会提高的属性显示「旧 -> 新」的对比。"
+        }
+      },
+      "Party::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables the party system (/invite <name> and /partyleave chat commands) and the party HP display in the HUD.",
+          "zh": "启用队伍系统（/invite <name> 和 /partyleave 聊天命令）以及界面上的队伍生命显示。"
+        }
+      },
+      "Party::ShowHpBar": {
+        "name": "显示生命条",
+        "desc": {
+          "src": "If true, shows the HP bar for each party member in the party HUD panel.",
+          "zh": "开启后，会在队伍界面面板里显示每名成员的血条。"
+        }
+      },
+      "Party::ShowStaminaBar": {
+        "name": "显示耐力条",
+        "desc": {
+          "src": "If true, shows the stamina bar for each party member in the party HUD panel.",
+          "zh": "开启后，会在队伍界面面板里显示每名成员的耐力条。"
+        }
+      },
+      "Party::ShowGuardianPower": {
+        "name": "显示守护之力",
+        "desc": {
+          "src": "If true, shows a small icon of each party member's currently selected Forsaken (guardian) power next to their name in the party HUD panel. Only shown for members who run a version of this mod that has the feature.",
+          "zh": "开启后，会在队伍界面面板里每名成员的名字旁显示一小枚图标，表示他当前选定的被遗忘者（守护者）之力。只有运行了带此功能版本的人才会显示。"
+        }
+      },
+      "Party::ShowOfflineMembers": {
+        "name": "显示离线成员",
+        "desc": {
+          "src": "If true, party members who are offline (disconnected) stay listed in the panel, greyed out with an '(offline)' tag, instead of being removed after 30 seconds. They stay until you or they leave the party with /partyleave (or you restart the game).",
+          "zh": "开启后，已离线（断开连接）的队伍成员会以灰显并标注「（离线）」的方式留在面板里，而不是 30 秒后被移除。要等你或对方用 /partyleave 退出队伍（或你重启游戏），他们才会消失。"
+        }
+      },
+      "Party::TogglePanelKey": {
+        "name": "切换面板按键",
+        "desc": {
+          "src": "Optional key that shows/hides the party HUD panel (None = not bound). The panel stays movable via the F7 edit mode.",
+          "zh": "可选按键，用来显示/隐藏队伍状态面板（None = 不绑定）。面板仍可通过 F7 编辑模式移动。"
+        }
+      },
+      "Party::InviteKey": {
+        "name": "邀请按键",
+        "desc": {
+          "src": "Key to invite the player you are looking at to your party, or to leave the party if you're already grouped with them. Deliberately NOT the Use key (E), so it can't clash with opening doors. Set to None to disable the look-and-press interaction entirely (the /invite <name> and /partyleave chat commands always work).",
+          "zh": "把你看准的玩家邀请进队伍、若已与其同队则退出队伍的按键。特意不用「使用」键（E），以免和开门冲突。设为 None 可完全关闭这种「看准即按」的交互（/invite <name> 和 /partyleave 聊天指令始终可用）。"
+        }
+      },
+      "HudEditor::PartyFrame.Enabled": {
+        "name": "队伍面板 启用",
+        "desc": {
+          "src": "If false, BetterUI never touches the PartyFrame's position/scale at all (not even to apply a saved offset) - use this to let another mod control this element instead.",
+          "zh": "关闭后，BetterUI 完全不碰队伍面板的位置与缩放（连已保存的偏移也不会应用）——想让其他 MOD 接管这个元素时就用它。"
+        }
+      },
+      "HudEditor::PartyFrame.OffsetX": {
+        "name": "队伍面板横向位置",
+        "desc": {
+          "src": "Horizontal offset for the PartyFrame, in UI pixels.",
+          "zh": "队伍面板的横向偏移（界面像素）。"
+        }
+      },
+      "HudEditor::PartyFrame.OffsetY": {
+        "name": "队伍面板纵向位置",
+        "desc": {
+          "src": "Vertical offset for the PartyFrame, in UI pixels.",
+          "zh": "队伍框的垂直偏移，单位为界面像素。"
+        }
+      },
+      "HudEditor::PartyFrame.Scale": {
+        "name": "队伍面板大小",
+        "desc": {
+          "src": "Scale multiplier for the PartyFrame. 1 = vanilla size.",
+          "zh": "队伍框架的缩放倍数。1 = 原版大小。"
+        }
+      },
+      "HealthBar::RotateHealthBar": {
+        "name": "旋转生命条",
+        "desc": {
+          "src": "EXPERIMENTAL test feature: rotates the HP bar 90 degrees so it fills bottom-to-top instead of left-to-right, using the exact same vanilla bar graphic. True = vanilla horizontal bar, false = rotated vertical bar.",
+          "zh": "实验性测试功能：把生命条旋转 90 度，改为从下往上填充而不是从左往右，使用的仍是原版那套条状贴图。True 为原版横向，False 为旋转后的纵向。"
+        }
+      },
+      "HealthBar::RotateHealthBarIconOffsetXVertical": {
+        "name": "旋转生命条图标 X 偏移（纵向）",
+        "desc": {
+          "src": "Extra X offset (UI pixels) for the icon next to the HP bar (healthicon), applied only in the vertical bar state, on top of the F7-positioned spot.",
+          "zh": "生命条旁图标（healthicon）的额外 X 偏移（界面像素），只在纵向条状态下生效，叠加在 F7 定位的位置之上。"
+        }
+      },
+      "HealthBar::RotateHealthBarIconOffsetYVertical": {
+        "name": "旋转生命条图标 Y 偏移（纵向）",
+        "desc": {
+          "src": "Same as RotateHealthBarIconOffsetXVertical but for the Y axis.",
+          "zh": "同「旋转生命条图标 X 偏移（纵向）」，只是换成 Y 轴。"
+        }
+      },
+      "HealthBar::RotateHealthBarIconOffsetXHorizontal": {
+        "name": "旋转生命条图标 X 偏移（横向）",
+        "desc": {
+          "src": "Extra X offset (UI pixels) for the icon next to the HP bar (healthicon), applied only in the horizontal bar state, on top of the F7-positioned spot.",
+          "zh": "生命条旁图标（healthicon）的额外 X 偏移（界面像素），只在横向条状态下生效，叠加在 F7 定位的位置之上。"
+        }
+      },
+      "HealthBar::RotateHealthBarIconOffsetYHorizontal": {
+        "name": "旋转生命条图标 Y 偏移（横向）",
+        "desc": {
+          "src": "Same as RotateHealthBarIconOffsetXHorizontal but for the Y axis.",
+          "zh": "同「旋转生命条图标 X 偏移（横向）」，只是换成 Y 轴。"
+        }
+      },
+      "HealthBar::RotateHealthBarTextRotationVertical": {
+        "name": "旋转生命条文字角度（纵向）",
+        "desc": {
+          "src": "Rotation (degrees) applied to the HP number label when the bar is in its vertical state.",
+          "zh": "生命条处于纵向状态时，对生命值数字标签施加的旋转角度（度）。"
+        }
+      },
+      "HealthBar::RotateHealthBarTextRotationHorizontal": {
+        "name": "旋转生命条文字角度（横向）",
+        "desc": {
+          "src": "Rotation (degrees) applied to the HP number label when the bar is in its horizontal state.",
+          "zh": "生命条处于横向状态时，对生命值数字标签施加的旋转角度（度）。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "New Game Object": {
+      "src": "New Game Object",
+      "zh": "新游戏对象",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Leave Party": {
+      "src": "Leave Party",
+      "zh": "退出队伍",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/Player_GetHoverText_PartyInvite_Patch.Postfix"
+      ],
+      "seg": "names"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:BetterUIPlugin.BindCombinedStatsTooltipConfig",
+        "method:BetterUIPlugin.BindHoverTextExtensionsConfig",
+        "method:BetterUIPlugin.BindUpgradePreviewTooltipConfig"
+      ],
+      "seg": "hover"
+    },
+    "If true, hovering the armor value in the character panel shows a combined weapon/block/armor/movement stat summary instead of nothing.": {
+      "src": "If true, hovering the armor value in the character panel shows a combined weapon/block/armor/movement stat summary instead of nothing.",
+      "zh": "开启后，把准星停在角色面板的护甲值上时，会显示武器/格挡/护甲/移动的合并属性汇总，而不是什么都不显示。",
+      "homes": [
+        "method:BetterUIPlugin.BindCombinedStatsTooltipConfig"
+      ],
+      "seg": "hover"
+    },
+    "If true, adds extra info lines to container/fermenter/cooking station hover text.": {
+      "src": "If true, adds extra info lines to container/fermenter/cooking station hover text.",
+      "zh": "开启后，会在容器/发酵桶/烹饪台的悬停说明里加上额外的信息行。",
+      "homes": [
+        "method:BetterUIPlugin.BindHoverTextExtensionsConfig"
+      ],
+      "seg": "hover"
+    },
+    "How chest fullness is shown. 0 = off, 1 = % used, 2 = items/max, 3 = free slots.": {
+      "src": "How chest fullness is shown. 0 = off, 1 = % used, 2 = items/max, 3 = free slots.",
+      "zh": "箱子满度如何显示。0 = 关闭，1 = 已用百分比，2 = 物品/上限，3 = 剩余格数。",
+      "homes": [
+        "method:BetterUIPlugin.BindHoverTextExtensionsConfig"
+      ],
+      "seg": "hover"
+    },
+    "How fermenter progress is shown while brewing. 0 = off, 1 = % done, 2 = mm:ss remaining.": {
+      "src": "How fermenter progress is shown while brewing. 0 = off, 1 = % done, 2 = mm:ss remaining.",
+      "zh": "酿造期间发酵桶进度如何显示。0 = 关闭，1 = 完成百分比，2 = 剩余 mm:ss。",
+      "homes": [
+        "method:BetterUIPlugin.BindHoverTextExtensionsConfig"
+      ],
+      "seg": "hover"
+    },
+    "If true, planted crops/saplings show the time left until fully grown.": {
+      "src": "If true, planted crops/saplings show the time left until fully grown.",
+      "zh": "开启后，已种下的作物与树苗会显示还需多久长成。",
+      "homes": [
+        "method:BetterUIPlugin.BindHoverTextExtensionsConfig"
+      ],
+      "seg": "hover",
+      "zhsrc": "corpus"
+    },
+    "How cooking progress is shown per slot. 0 = off, 1 = % done, 2 = mm:ss remaining.": {
+      "src": "How cooking progress is shown per slot. 0 = off, 1 = % done, 2 = mm:ss remaining.",
+      "zh": "每个烹饪格如何显示进度。0 = 关闭，1 = 完成百分比，2 = 剩余 mm:ss。",
+      "homes": [
+        "method:BetterUIPlugin.BindHoverTextExtensionsConfig"
+      ],
+      "seg": "hover"
+    },
+    "If true, hovering an upgradeable item at a workbench/forge with a higher quality selected shows an 'old -> new' comparison for every stat that would actually increase.": {
+      "src": "If true, hovering an upgradeable item at a workbench/forge with a higher quality selected shows an 'old -> new' comparison for every stat that would actually increase.",
+      "zh": "开启后，在工作台/熔炉上把准星停在一件可升级物品上、并选中更高的品质时，会为每一项确实会提高的属性显示「旧 -> 新」的对比。",
+      "homes": [
+        "method:BetterUIPlugin.BindUpgradePreviewTooltipConfig"
+      ],
+      "seg": "hover"
+    },
+    "to your party.": {
+      "src": "to your party.",
+      "zh": "加入你的队伍。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Left the party.": {
+      "src": "Left the party.",
+      "zh": "已退出队伍。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Reset HUD": {
+      "src": "Reset HUD",
+      "zh": "重置界面",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "(offline)": {
+      "src": "(offline)",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "power": {
+      "src": "power",
+      "zh": "力量",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.receivedPartyPowers"
+      ],
+      "seg": "tips"
+    },
+    "If true, shows a combined character level (sum of all skill XP) as an XP bar at the bottom of the HUD, with a level-up message.": {
+      "src": "If true, shows a combined character level (sum of all skill XP) as an XP bar at the bottom of the HUD, with a level-up message.",
+      "zh": "开启后，会在界面底部以经验条的形式显示合并的角色等级（所有技能经验之和），并附上升级提示。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindCharacterLevelConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, shows kills/deaths/crafts/builds under the character name on the character-select screen.": {
+      "src": "If true, shows kills/deaths/crafts/builds under the character name on the character-select screen.",
+      "zh": "开启后，会在选人界面的角色名下方显示击杀/死亡/制作/建造次数。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindCharacterSelectStatsConfig"
+      ],
+      "seg": "tips"
+    },
+    "Font size of the kills/deaths/crafts/builds line.": {
+      "src": "Font size of the kills/deaths/crafts/builds line.",
+      "zh": "击杀/死亡/制作/建造那一行的字号。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindCharacterSelectStatsConfig"
+      ],
+      "seg": "tips"
+    },
+    "Moves the character name (and the stats line under it) up by this many UI pixels, to avoid the stats line hanging into the cloud-save indicator below it.": {
+      "src": "Moves the character name (and the stats line under it) up by this many UI pixels, to avoid the stats line hanging into the cloud-save indicator below it.",
+      "zh": "把角色名字（以及它下面那行属性）向上移动这么多界面像素，免得属性行垂到下方的云存档提示上。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindCharacterSelectStatsConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, colors the item durability bar green/yellow/orange/red by remaining percentage instead of vanilla's single color.": {
+      "src": "If true, colors the item durability bar green/yellow/orange/red by remaining percentage instead of vanilla's single color.",
+      "zh": "开启后，物品耐久条会按剩余百分比显示绿/黄/橙/红，而不是原版那种单一颜色。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindDurabilityColorConfig"
+      ],
+      "seg": "tips"
+    },
+    "Style": {
+      "src": "Style",
+      "zh": "样式",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "How enemy level is shown. 0 = vanilla's own star icons only, 1 = text star prefix (same style as item quality stars) instead of vanilla's icons, 2 = both.": {
+      "src": "How enemy level is shown. 0 = vanilla's own star icons only, 1 = text star prefix (same style as item quality stars) instead of vanilla's icons, 2 = both.",
+      "zh": "敌人等级如何显示。0 = 只用原版自己的星级图标，1 = 用文字星级前缀（和物品品质星级同一种样式）取代原版图标，2 = 两者都显示。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, shows a 'current/max' HP number under enemy nameplates.": {
+      "src": "If true, shows a 'current/max' HP number under enemy nameplates.",
+      "zh": "开启后，会在敌人名牌下方显示「当前/上限」的生命值数字。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Font size of the HP number on regular enemy health bars.": {
+      "src": "Font size of the HP number on regular enemy health bars.",
+      "zh": "普通敌人血条上生命值数字的字号。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Font size of the HP number on the (larger) boss health bar.": {
+      "src": "Font size of the HP number on the (larger) boss health bar.",
+      "zh": "（更大的）首领血条上生命值数字的字号。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Multiplies how far away enemy HUDs (health bar/nameplate) become visible. 1 = vanilla default.": {
+      "src": "Multiplies how far away enemy HUDs (health bar/nameplate) become visible. 1 = vanilla default.",
+      "zh": "敌人界面（血条／名牌）能显示出来的距离倍数。1＝原版默认值。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, tints the enemy name white/yellow/red depending on whether it's aware of or alerted to the player.": {
+      "src": "If true, tints the enemy name white/yellow/red depending on whether it's aware of or alerted to the player.",
+      "zh": "开启后，会按敌人是否察觉或警觉了玩家，把敌人名字染成白/黄/红。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Scale multiplier for the enemy health bar (width and height). 1 = vanilla size.": {
+      "src": "Scale multiplier for the enemy health bar (width and height). 1 = vanilla size.",
+      "zh": "敌人生命条的缩放倍数（宽度与高度）。1 = 原版大小。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Extra scale multiplier applied to the bar's HEIGHT only, on top of HealthBarScale - makes the bar taller/thicker without also widening it further.": {
+      "src": "Extra scale multiplier applied to the bar's HEIGHT only, on top of HealthBarScale - makes the bar taller/thicker without also widening it further.",
+      "zh": "只作用于血条高度的额外倍数，叠加在 HealthBarScale 之上——让血条更高更粗，而不会继续变宽。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Moves the enemy name up by this many UI pixels, to make room for the bigger bar/HP text below it.": {
+      "src": "Moves the enemy name up by this many UI pixels, to make room for the bigger bar/HP text below it.",
+      "zh": "把敌人名字向上移动这么多界面像素，为下方更大的血条／生命值文字腾出空间。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Vertical gap between the enemy name and the HP text below it.": {
+      "src": "Vertical gap between the enemy name and the HP text below it.",
+      "zh": "敌人名称与其下方生命值文字之间的垂直间距。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, hides the dark background panel behind the enemy health bar.": {
+      "src": "If true, hides the dark background panel behind the enemy health bar.",
+      "zh": "开启后，会隐藏敌人血条背后的深色底框。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enemy HUD (bar/nameplate) is always shown for any enemy within this distance, instead of only appearing while the crosshair is aimed at it. 0 = disabled (vanilla hover-only behavior).": {
+      "src": "Enemy HUD (bar/nameplate) is always shown for any enemy within this distance, instead of only appearing while the crosshair is aimed at it. 0 = disabled (vanilla hover-only behavior).",
+      "zh": "在此距离内的任何敌人都会始终显示敌人界面（血条/名牌），而不再只在准星瞄准它时才出现。0 = 关闭（原版仅在悬停时显示）。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindEnemyLevelDisplayConfig"
+      ],
+      "seg": "tips"
+    },
+    "{0}s": {
+      "src": "{0}s",
+      "zh": "{0}s",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.FormatDuration"
+      ],
+      "seg": "tips"
+    },
+    "Toggle HUD edit mode: while active, drag a bar's proxy box with the left mouse button to move it, scroll while hovering it to resize it.": {
+      "src": "Toggle HUD edit mode: while active, drag a bar's proxy box with the left mouse button to move it, scroll while hovering it to resize it.",
+      "zh": "切换 HUD 编辑模式：开启后，用鼠标左键拖动状态条的代理框即可移动它，悬停在上面滚动滚轮可调整大小。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, logs the full HUD canvas hierarchy (every active UI element's name and path) once each time edit mode is turned on - use this to find the exact name of an element (vanilla, ours, or from another mod) to enter in CustomTargetNames.": {
+      "src": "If true, logs the full HUD canvas hierarchy (every active UI element's name and path) once each time edit mode is turned on - use this to find the exact name of an element (vanilla, ours, or from another mod) to enter in CustomTargetNames.",
+      "zh": "开启后，每次打开编辑模式都会记录一次完整的界面画布层级（每个活动界面元素的名称和路径）——用它找出某个元素（原版的、我们的，或来自其他 MOD 的）的准确名称，填进「自定义目标名称」。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated GameObject names to make movable/scalable in edit mode alongside the built-in bars, e.g. 'karma_icon,SomeOtherModPanel'. Only needed for elements AutoDetectHudElements can't reach (nested deeper than a direct hudroot child) - use DumpHudHierarchyOnEdit to find the exact name of the element you want.\nTwo elements with the SAME name (e.g. the minimap's small-view and large-map player markers both being named 'player_marker') can't be told apart by name alone - use a hierarchy PATH SUFFIX instead (copy it from the DumpHudHierarchyOnEdit log), e.g. 'large/map/player_marker' matches only the one whose full path ends that way.\nEach entry can optionally set its own starting offset/scale with 'name:offsetX:offsetY:scale' (e.g. 'karma_icon:10:-5:1.2') - only takes effect the FIRST time that entry is created (same as every other default here), not on an entry that's already been saved to this config file.\nA leading '*' (e.g. '*BoatTrackingName') applies the SAME offset/scale to EVERY currently-existing instance of that name at once, instead of only the first one found - for elements that exist once per dynamic object (one per boat, one per ship, etc.) rather than once total. Edit-mode drag/scroll isn't available for wildcard entries, only the config's OffsetX/OffsetY/Scale values directly.": {
+      "src": "Comma-separated GameObject names to make movable/scalable in edit mode alongside the built-in bars, e.g. 'karma_icon,SomeOtherModPanel'. Only needed for elements AutoDetectHudElements can't reach (nested deeper than a direct hudroot child) - use DumpHudHierarchyOnEdit to find the exact name of the element you want.\nTwo elements with the SAME name (e.g. the minimap's small-view and large-map player markers both being named 'player_marker') can't be told apart by name alone - use a hierarchy PATH SUFFIX instead (copy it from the DumpHudHierarchyOnEdit log), e.g. 'large/map/player_marker' matches only the one whose full path ends that way.\nEach entry can optionally set its own starting offset/scale with 'name:offsetX:offsetY:scale' (e.g. 'karma_icon:10:-5:1.2') - only takes effect the FIRST time that entry is created (same as every other default here), not on an entry that's already been saved to this config file.\nA leading '*' (e.g. '*BoatTrackingName') applies the SAME offset/scale to EVERY currently-existing instance of that name at once, instead of only the first one found - for elements that exist once per dynamic object (one per boat, one per ship, etc.) rather than once total. Edit-mode drag/scroll isn't available for wildcard entries, only the config's OffsetX/OffsetY/Scale values directly.",
+      "zh": "用逗号分隔的物件名，让它们在编辑模式下和内置条一样可移动/缩放，例如 'karma_icon,SomeOtherModPanel'。仅在 AutoDetectHudElements 够不到的元素上才需要（层级比 hudroot 直接子级更深）——用 DumpHudHierarchyOnEdit 找到你想要元素的准确名称。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "If true, automatically finds and makes movable any top-level HUD panel that isn't already covered by a built-in bar or CustomTargetNames - including ones added by other mods - with no need to enter names manually. Re-checked continuously while edit mode is on, so panels that only appear later (e.g. after first use) get picked up live.": {
+      "src": "If true, automatically finds and makes movable any top-level HUD panel that isn't already covered by a built-in bar or CustomTargetNames - including ones added by other mods - with no need to enter names manually. Re-checked continuously while edit mode is on, so panels that only appear later (e.g. after first use) get picked up live.",
+      "zh": "开启后，会自动找出并让任何还没有被内置条或「自定义目标名称」覆盖的顶层界面面板可移动——包括其他 MOD 添加的——完全不用手动输入名称。编辑模式开启期间会持续重新检查，所以那些稍后才出现的面板（例如第一次使用之后）也能实时被纳入。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated GameObject names that AutoDetectHudElements must never register as movable (a blacklist, e.g. 'SomeOverlay,AnotherPanel'). The full-screen damage flash and any element stretched over the whole screen are already excluded automatically.": {
+      "src": "Comma-separated GameObject names that AutoDetectHudElements must never register as movable (a blacklist, e.g. 'SomeOverlay,AnotherPanel'). The full-screen damage flash and any element stretched over the whole screen are already excluded automatically.",
+      "zh": "用逗号分隔的物件名，AutoDetectHudElements 绝不会把它们登记为可移动（黑名单，例如 'SomeOverlay,AnotherPanel'）。全屏受伤闪红和任何铺满屏幕的元素已自动排除。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig"
+      ],
+      "seg": "tips"
+    },
+    "Hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig",
+        "method:BetterUI.BetterUIPlugin.GetBarRoot"
+      ],
+      "seg": "tips"
+    },
+    "Minimap": {
+      "src": "Minimap",
+      "zh": "小地图",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig",
+        "method:BetterUI.BetterUIPlugin.GetBarRoot"
+      ],
+      "seg": "tips"
+    },
+    "If true, shows item quality as yellow star icons directly on the item icon in the inventory grid, instead of vanilla's plain number.": {
+      "src": "If true, shows item quality as yellow star icons directly on the item icon in the inventory grid, instead of vanilla's plain number.",
+      "zh": "开启后，会在背包格子里直接把物品品质显示为物品图标上的黄色星级，取代原版的朴素数字。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindItemLevelStarsConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, also shows item quality as star icons on the hotbar (slots 1-8). If false, the hotbar stays vanilla (no quality indicator there at all - vanilla never had one), while the inventory grid above is still controlled by Enabled.": {
+      "src": "If true, also shows item quality as star icons on the hotbar (slots 1-8). If false, the hotbar stays vanilla (no quality indicator there at all - vanilla never had one), while the inventory grid above is still controlled by Enabled.",
+      "zh": "开启后，还会在快捷栏（1-8 槽位）上用星级图标显示物品品质。关闭时，快捷栏保持原版（那里根本没有任何品质标识——原版从来没有），而上方的背包格子仍由「启用」控制。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindItemLevelStarsConfig"
+      ],
+      "seg": "tips"
+    },
+    "Font size of the quality stars in the inventory grid.": {
+      "src": "Font size of the quality stars in the inventory grid.",
+      "zh": "背包格子中品质星级的字号。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindItemLevelStarsConfig"
+      ],
+      "seg": "tips"
+    },
+    "Font size of the quality stars on the hotbar (slots 1-8) - matches the inventory size by default.": {
+      "src": "Font size of the quality stars on the hotbar (slots 1-8) - matches the inventory size by default.",
+      "zh": "快捷栏（1-8 槽位）上品质星级的字号——默认与背包中的一致。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindItemLevelStarsConfig"
+      ],
+      "seg": "tips"
+    },
+    "Party": {
+      "src": "Party",
+      "zh": "队伍",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enables the party system (/invite <name> and /partyleave chat commands) and the party HP display in the HUD.": {
+      "src": "Enables the party system (/invite <name> and /partyleave chat commands) and the party HP display in the HUD.",
+      "zh": "启用队伍系统（/invite <name> 和 /partyleave 聊天命令）以及界面上的队伍生命显示。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, shows the HP bar for each party member in the party HUD panel.": {
+      "src": "If true, shows the HP bar for each party member in the party HUD panel.",
+      "zh": "开启后，会在队伍界面面板里显示每名成员的血条。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, shows the stamina bar for each party member in the party HUD panel.": {
+      "src": "If true, shows the stamina bar for each party member in the party HUD panel.",
+      "zh": "开启后，会在队伍界面面板里显示每名成员的耐力条。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, shows a small icon of each party member's currently selected Forsaken (guardian) power next to their name in the party HUD panel. Only shown for members who run a version of this mod that has the feature.": {
+      "src": "If true, shows a small icon of each party member's currently selected Forsaken (guardian) power next to their name in the party HUD panel. Only shown for members who run a version of this mod that has the feature.",
+      "zh": "开启后，会在队伍界面面板里每名成员的名字旁显示一小枚图标，表示他当前选定的被遗忘者（守护者）之力。只有运行了带此功能版本的人才会显示。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "If true, party members who are offline (disconnected) stay listed in the panel, greyed out with an '(offline)' tag, instead of being removed after 30 seconds. They stay until you or they leave the party with /partyleave (or you restart the game).": {
+      "src": "If true, party members who are offline (disconnected) stay listed in the panel, greyed out with an '(offline)' tag, instead of being removed after 30 seconds. They stay until you or they leave the party with /partyleave (or you restart the game).",
+      "zh": "开启后，已离线（断开连接）的队伍成员会以灰显并标注「（离线）」的方式留在面板里，而不是 30 秒后被移除。要等你或对方用 /partyleave 退出队伍（或你重启游戏），他们才会消失。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Optional key that shows/hides the party HUD panel (None = not bound). The panel stays movable via the F7 edit mode.": {
+      "src": "Optional key that shows/hides the party HUD panel (None = not bound). The panel stays movable via the F7 edit mode.",
+      "zh": "可选按键，用来显示/隐藏队伍状态面板（None = 不绑定）。面板仍可通过 F7 编辑模式移动。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "Key to invite the player you are looking at to your party, or to leave the party if you're already grouped with them. Deliberately NOT the Use key (E), so it can't clash with opening doors. Set to None to disable the look-and-press interaction entirely (the /invite <name> and /partyleave chat commands always work).": {
+      "src": "Key to invite the player you are looking at to your party, or to leave the party if you're already grouped with them. Deliberately NOT the Use key (E), so it can't clash with opening doors. Set to None to disable the look-and-press interaction entirely (the /invite <name> and /partyleave chat commands always work).",
+      "zh": "把你看准的玩家邀请进队伍、若已与其同队则退出队伍的按键。特意不用「使用」键（E），以免和开门冲突。设为 None 可完全关闭这种「看准即按」的交互（/invite <name> 和 /partyleave 聊天指令始终可用）。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "<player name> - invite a nearby player to your party": {
+      "src": "<player name> - invite a nearby player to your party",
+      "zh": "<player name> - 邀请附近的玩家加入你的队伍",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "leave your current party": {
+      "src": "leave your current party",
+      "zh": "离开当前队伍",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindPartyConfig"
+      ],
+      "seg": "tips"
+    },
+    "Party panel shown": {
+      "src": "Party panel shown",
+      "zh": "队伍面板已显示",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.UpdatePartyToggleKey"
+      ],
+      "seg": "tips"
+    },
+    "Party panel hidden": {
+      "src": "Party panel hidden",
+      "zh": "队伍面板已隐藏",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.UpdatePartyToggleKey"
+      ],
+      "seg": "tips"
+    },
+    "EXPERIMENTAL test feature: rotates the HP bar 90 degrees so it fills bottom-to-top instead of left-to-right, using the exact same vanilla bar graphic. True = vanilla horizontal bar, false = rotated vertical bar.": {
+      "src": "EXPERIMENTAL test feature: rotates the HP bar 90 degrees so it fills bottom-to-top instead of left-to-right, using the exact same vanilla bar graphic. True = vanilla horizontal bar, false = rotated vertical bar.",
+      "zh": "实验性测试功能：把生命条旋转 90 度，改为从下往上填充而不是从左往右，使用的仍是原版那套条状贴图。True 为原版横向，False 为旋转后的纵向。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindRotateHealthBarConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Extra X offset (UI pixels) for the icon next to the HP bar (healthicon), applied only in the vertical bar state, on top of the F7-positioned spot.": {
+      "src": "Extra X offset (UI pixels) for the icon next to the HP bar (healthicon), applied only in the vertical bar state, on top of the F7-positioned spot.",
+      "zh": "生命条旁图标（healthicon）的额外 X 偏移（界面像素），只在纵向条状态下生效，叠加在 F7 定位的位置之上。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindRotateHealthBarConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Same as RotateHealthBarIconOffsetXVertical but for the Y axis.": {
+      "src": "Same as RotateHealthBarIconOffsetXVertical but for the Y axis.",
+      "zh": "同「旋转生命条图标 X 偏移（纵向）」，只是换成 Y 轴。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindRotateHealthBarConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Extra X offset (UI pixels) for the icon next to the HP bar (healthicon), applied only in the horizontal bar state, on top of the F7-positioned spot.": {
+      "src": "Extra X offset (UI pixels) for the icon next to the HP bar (healthicon), applied only in the horizontal bar state, on top of the F7-positioned spot.",
+      "zh": "生命条旁图标（healthicon）的额外 X 偏移（界面像素），只在横向条状态下生效，叠加在 F7 定位的位置之上。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindRotateHealthBarConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Same as RotateHealthBarIconOffsetXHorizontal but for the Y axis.": {
+      "src": "Same as RotateHealthBarIconOffsetXHorizontal but for the Y axis.",
+      "zh": "同「旋转生命条图标 X 偏移（横向）」，只是换成 Y 轴。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindRotateHealthBarConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Rotation (degrees) applied to the HP number label when the bar is in its vertical state.": {
+      "src": "Rotation (degrees) applied to the HP number label when the bar is in its vertical state.",
+      "zh": "生命条处于纵向状态时，对生命值数字标签施加的旋转角度（度）。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindRotateHealthBarConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Rotation (degrees) applied to the HP number label when the bar is in its horizontal state.": {
+      "src": "Rotation (degrees) applied to the HP number label when the bar is in its horizontal state.",
+      "zh": "生命条处于横向状态时，对生命值数字标签施加的旋转角度（度）。",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindRotateHealthBarConfig"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/Hud_Update_XPBar_Patch"
+      ],
+      "seg": "tips"
+    },
+    "green": {
+      "src": "green",
+      "zh": "绿色",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/InventoryGui_UpdateCharacterStats_CombinedStats_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Invite to Party": {
+      "src": "Invite to Party",
+      "zh": "邀请入队",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/Player_GetHoverText_PartyInvite_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "If false, BetterUI never touches the": {
+      "src": "If false, BetterUI never touches the",
+      "zh": "若为否，BetterUI 绝不触碰"
+    },
+    "Horizontal offset for the": {
+      "src": "Horizontal offset for the",
+      "zh": "以下界面的横向偏移："
+    },
+    "Vertical offset for the": {
+      "src": "Vertical offset for the",
+      "zh": "垂直偏移量，用于"
+    },
+    "Scale multiplier for the": {
+      "src": "Scale multiplier for the",
+      "zh": "缩放倍数："
+    },
+    "Party Invite": {
+      "src": "Party Invite",
+      "zh": "队伍邀请",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.RPC_PartyInvite"
+      ]
+    },
+    "invited you to their party.\nAccept?": {
+      "src": "invited you to their party.\nAccept?",
+      "zh": "邀请你加入了他们的队伍。\n接受吗？"
+    },
+    "until grown": {
+      "src": "until grown",
+      "zh": ""
+    },
+    "Comma-separated GameObject names to make movable/scalable in edit mode alongside the built-in bars, e.g. 'karma_icon,SomeOtherModPanel'. Only needed for elements AutoDetectHudElements can't reach (nested deeper than a direct hudroot child) - use DumpHudHierarchyOnEdit to find the exact name of the element you want.": {
+      "src": "Comma-separated GameObject names to make movable/scalable in edit mode alongside the built-in bars, e.g. 'karma_icon,SomeOtherModPanel'. Only needed for elements AutoDetectHudElements can't reach (nested deeper than a direct hudroot child) - use DumpHudHierarchyOnEdit to find the exact name of the element you want.",
+      "zh": "用逗号分隔的物件名，让它们在编辑模式下和内置条一样可移动/缩放，例如 'karma_icon,SomeOtherModPanel'。仅在 AutoDetectHudElements 够不到的元素上才需要（层级比 hudroot 直接子级更深）——用 DumpHudHierarchyOnEdit 找到你想要元素的准确名称。",
+      "seg": "tips"
+    },
+    "ZenoxItemStars": {
+      "src": "ZenoxItemStars",
+      "zh": "ZenoxItemStars",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Player ' {0}' not found nearby.",
+      "replacement": "附近找不到玩家「{0}」。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Enumerable::Skip"
+      ],
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.HandleInviteCommand"
+      ]
+    },
+    {
+      "template": "Invited {0} to your party.",
+      "replacement": "已邀请 {0} 加入队伍。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Player::GetPlayerName"
+      ],
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.HandleInviteCommand"
+      ]
+    },
+    {
+      "template": "Party Member {0}",
+      "replacement": "队员 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.UpdatePartyHud"
+      ]
+    },
+    {
+      "template": "{0} (offline)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:PartyDisplayEntry.Name"
+      ],
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.UpdatePartyHud"
+      ]
+    },
+    {
+      "template": "{0}\n<size={1}>Kills: {2}   Deaths: {3}   Crafts: {4}   Builds: {5}</size>",
+      "replacement": "{0}\n<size={1}>击杀：{2}   死亡：{3}   制作：{4}   建造：{5}</size>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:TMP_Text::get_text",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/FejdStartup_UpdateCharacterList_Stats_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "<size={0}>Kills: {1}   Deaths: {2}   Crafts: {3}   Builds: {4}</size>",
+      "replacement": "<size={0}>击杀：{1}   死亡：{2}   制作：{3}   建造：{4}</size>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/FejdStartup_UpdateCharacterList_Stats_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "<size=60><color=white>LEVEL UP</color></size>\n<size=30>You are now Lv. {0}</size>",
+      "replacement": "<size=60><color=white>升级！</color></size>\n<size=30>你现在是 {0} 级</size>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.XP_RaiseXP"
+      ]
+    },
+    {
+      "template": "{0}h {1}m",
+      "replacement": "{0} 小时 {1} 分",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.FormatDuration"
+      ]
+    },
+    {
+      "template": "{0}m {1}s",
+      "replacement": "{0} 分 {1} 秒",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.FormatDuration"
+      ]
+    },
+    {
+      "template": "[BetterUI HudEditor] GetBarRoot('{0}') = '{1}', worldCorners=[{2},{3}], active={4}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.LogBarRootDiagnosticsOnce"
+      ]
+    },
+    {
+      "template": "[BetterUI HudEditor] hud.m_foodIcon = {0}, active={1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.LogBarRootDiagnosticsOnce"
+      ]
+    },
+    {
+      "template": "RPC, {0:0.0}s old",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.UpdatePartyHud"
+      ]
+    },
+    {
+      "template": "Lv.{0} {1}",
+      "replacement": "{1} Lv.{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/InventoryGui_UpdateCharacterStats_CombinedStats_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} free",
+      "replacement": "{0} 空位",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/Container_GetHoverText_Style_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "{0:P0} done",
+      "replacement": "{0} 完成",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/Fermenter_GetHoverText_TimeLeft_Patch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_featb_power_generic": {
+      "src": "power",
+      "zh": "力量",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.receivedPartyPowers"
+      ]
+    },
+    "mp_rest_time_ms": {
+      "src": "{0}m {1}s",
+      "zh": "{0}分{1}秒",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.FormatDuration"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_rest_time_s": {
+      "src": "{0}s",
+      "zh": "{0}s",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.FormatDuration"
+      ]
+    },
+    "mp_hudlayout_hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig",
+        "method:BetterUI.BetterUIPlugin.GetBarRoot"
+      ]
+    },
+    "mp_hudlayout_minimap": {
+      "src": "Minimap",
+      "zh": "小地图",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin.BindHudEditorConfig",
+        "method:BetterUI.BetterUIPlugin.GetBarRoot"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/Hud_Awake_XPBar_Patch"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_shipkit_tint_3": {
+      "src": "green",
+      "zh": "绿色",
+      "homes": [
+        "method:BetterUI.BetterUIPlugin/InventoryGui_UpdateCharacterStats_CombinedStats_Patch.Postfix"
+      ]
+    },
+    "DA_filter_hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏"
+    }
+  }
+}

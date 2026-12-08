@@ -1,0 +1,147 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "net.mtnewton.itemstacks",
+    "targetName": "ItemStacks",
+    "targetVersion": "1.2.0",
+    "displayName": "ItemStacks - 物品堆叠",
+    "md5": "01cb6f72156ae127f0b53a4d27c4291c",
+    "size": 10240
+  },
+  "objects": {
+    "config_section": {
+      "ItemStacks.ItemStackSize": "物品堆叠：堆叠数量",
+      "ItemStacks.ItemWeight": "物品堆叠：重量",
+      "ItemStacks.ItemMultipliers": "物品堆叠：倍率"
+    },
+    "config": {
+      "ItemStacks.ItemStackSize::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Should item stack size be modified?",
+          "zh": "是否修改物品的堆叠数量？"
+        }
+      },
+      "ItemStacks.ItemWeight::enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Should item weight be modified?",
+          "zh": "是否修改物品的重量？"
+        }
+      },
+      "ItemStacks.ItemMultipliers::stack_size_multiplier": {
+        "name": "堆叠数量倍数",
+        "desc": {
+          "src": "Multiply the original item stack size by this value\nMinimum resulting stack size is 1\nOverwritten by individual item _stack_size values.",
+          "zh": "按此倍数乘上物品原本的堆叠数量\n堆叠数量最小为 1\n会被各物品自己的 _stack_size 覆盖。"
+        }
+      },
+      "ItemStacks.ItemMultipliers::weight_multiplier": {
+        "name": "重量倍数",
+        "desc": {
+          "src": "Multiply the original item weight by this value\nOverwritten by individual item _weight values.",
+          "zh": "按此倍数乘上物品原本的重量\n会被各物品自己的 _weight 覆盖。"
+        }
+      },
+      "ItemStacks.ItemWeight::battleaxe_crystal_weight": {
+        "name": "水晶战斧重量",
+        "desc": {
+          "src": "Set above 0 to use this value instead of the weight multiplier\nGame default: 2.5",
+          "zh": "大于 0 时改用此值，不再使用重量倍数\n游戏默认：2.5"
+        }
+      },
+      "ItemStacks.ItemWeight::stagbreaker_weight": {
+        "name": "雄鹿毁灭者重量",
+        "desc": {
+          "src": "Set above 0 to use this value instead of the weight multiplier\nGame default: 4",
+          "zh": "大于 0 时改用此值，不再使用重量倍数\n游戏默认：4"
+        }
+      },
+      "ItemStacks.ItemWeight::sledge_iron_weight": {
+        "name": "铁大锤重量",
+        "desc": {
+          "src": "Set above 0 to use this value instead of the weight multiplier\nGame default: 4",
+          "zh": "大于 0 时改用此值，不再使用重量倍数\n游戏默认：4"
+        }
+      },
+      "ItemStacks.ItemWeight::sledge_demolisher_weight": {
+        "name": "拆除者重量",
+        "desc": {
+          "src": "Set above 0 to use this value instead of the weight multiplier\nGame default: 4",
+          "zh": "大于 0 时改用此值，不再使用重量倍数\n游戏默认：4"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Should item stack size be modified?": {
+      "src": "Should item stack size be modified?",
+      "zh": "是否修改物品的堆叠数量？",
+      "homes": [
+        "method:ItemStacks.ItemStacksPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Should item weight be modified?": {
+      "src": "Should item weight be modified?",
+      "zh": "是否修改物品的重量？",
+      "homes": [
+        "method:ItemStacks.ItemStacksPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the original item stack size by this value\nMinimum resulting stack size is 1\nOverwritten by individual item _stack_size values.": {
+      "src": "Multiply the original item stack size by this value\nMinimum resulting stack size is 1\nOverwritten by individual item _stack_size values.",
+      "zh": "按此倍数乘上物品原本的堆叠数量\n堆叠数量最小为 1\n会被各物品自己的 _stack_size 覆盖。",
+      "homes": [
+        "method:ItemStacks.ItemStacksPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Multiply the original item weight by this value\nOverwritten by individual item _weight values.": {
+      "src": "Multiply the original item weight by this value\nOverwritten by individual item _weight values.",
+      "zh": "按此倍数乘上物品原本的重量\n会被各物品自己的 _weight 覆盖。",
+      "homes": [
+        "method:ItemStacks.ItemStacksPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Set above 0 to use this value instead of the stack size multiplier": {
+      "src": "Set above 0 to use this value instead of the stack size multiplier",
+      "zh": "大于 0 时改用此值，不再使用堆叠数量倍数"
+    },
+    "Set above 0 to use this value instead of the weight multiplier": {
+      "src": "Set above 0 to use this value instead of the weight multiplier",
+      "zh": "大于 0 时改用此值，不再使用重量倍数"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Game default: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemStacks.ItemTracker..ctor"
+      ]
+    },
+    {
+      "template": "{0} OriginalStackSize:{1} SetTo:{2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemStacks.ItemTracker.SetStackSize"
+      ]
+    },
+    {
+      "template": "{0} OriginalWeight:{1} SetTo:{2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemStacks.ItemTracker.SetWeight"
+      ]
+    }
+  ]
+}

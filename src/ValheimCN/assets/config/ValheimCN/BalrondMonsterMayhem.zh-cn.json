@@ -1,0 +1,4367 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondMonsterMayhem",
+    "targetName": "BalrondMonsterMayhem",
+    "targetVersion": "1.1.36",
+    "displayName": "Balrond MonsterMayhem - 怪物骚乱",
+    "md5": "c0766aeeb65f168ce597ee0385e85024",
+    "size": 190353920
+  },
+  "objects": {
+    "config_section": {
+      "00 - Server": "00 - 服务器",
+      "10 - Creature Systems": "10 - 生物系统",
+      "20 - Boss Combat": "20 - Boss 战斗",
+      "30 - Creature Taming": "30 - 生物驯服",
+      "35 - Creature Performance": "35 - 生物性能",
+      "31 - Deer": "31 - 鹿",
+      "32 - Hare": "32 - 野兔",
+      "33 - Seal": "33 - 海豹",
+      "34 - Kvastur": "34 - 巫师扫帚",
+      "40 - Minor Mutations": "40 - 轻度变异",
+      "90 - Diagnostics": "90 - 诊断"
+    },
+    "config": {
+      "00 - Server::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "When enabled, Monster Mayhem gameplay configuration is authoritative on the server.",
+          "zh": "启用后，怪物大乱斗的玩法配置以服务器端为准。"
+        }
+      },
+      "10 - Creature Systems::Enable Monster Stat and Drop Rules": {
+        "name": "启用怪物属性与掉落规则",
+        "desc": {
+          "src": "Apply Monster Mayhem and migrated BAO creature health/stat/drop rules. Requires a full game/server restart after changing.",
+          "zh": "应用怪物大乱斗及迁移自 BAO 的生物生命/属性/掉落规则。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Enable Resistance Overhaul": {
+        "name": "启用抗性改革",
+        "desc": {
+          "src": "Apply Monster Mayhem as the final creature DamageModifiers/Spirit authority. Requires a full game/server restart after changing.",
+          "zh": "以怪物大乱斗作为生物伤害修正/精神抗性的最终权威设定。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Enable Spawn Overhaul": {
+        "name": "启用生成改革",
+        "desc": {
+          "src": "Apply the Monster Mayhem Golden Master to global SpawnSystem lists. Existing vanilla rows are edited in place and new rows are append-only. Requires a full game/server restart after changing.",
+          "zh": "将怪物大乱斗的最终基准数据应用到全局 SpawnSystem 生成列表。原版现有条目原地修改，新条目仅作追加。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Enable Random Event Overhaul": {
+        "name": "启用随机事件改革",
+        "desc": {
+          "src": "Apply Monster Mayhem RandomEvent edits/additions. PersistentEvent and AltBiome data remain native/audited. Requires a full game/server restart after changing.",
+          "zh": "应用怪物大乱斗对随机事件（RandomEvent）的修改与新增。PersistentEvent 与 AltBiome 数据保持原生并经审计。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Enable Boss Attack Rules": {
+        "name": "启用 Boss 攻击规则",
+        "desc": {
+          "src": "Apply BossAttackDefinitions ADD/EDIT/REMOVE rules and native HP phase gates. Requires a full game/server restart after changing.",
+          "zh": "应用 BossAttackDefinitions 的增/改/删规则及原版生命值阶段门槛。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Enable Generated CreatureSpawner Prefabs": {
+        "name": "启用生成的生物刷怪点预制体",
+        "desc": {
+          "src": "Register Monster Mayhem generated CreatureSpawner prefabs. Requires a full game/server restart after changing.",
+          "zh": "注册怪物大乱斗生成的 CreatureSpawner（刷怪点）预制体。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Enable Egg Hatching": {
+        "name": "启用蛋孵化",
+        "desc": {
+          "src": "Apply Monster Mayhem egg hatch mappings. Requires a full game/server restart after changing.",
+          "zh": "应用怪物大乱斗的蛋孵化映射。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Enable Young Creature Growth": {
+        "name": "启用幼年生物成长",
+        "desc": {
+          "src": "Apply Monster Mayhem Growup mappings for young creatures. Requires a full game/server restart after changing.",
+          "zh": "应用怪物大乱斗针对幼年生物的成长（Growup）映射。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "10 - Creature Systems::Minimum Players For Random Events": {
+        "name": "随机事件最少玩家数",
+        "desc": {
+          "src": "Minimum connected players required before a multiplayer RandomEvent may start. Single-player is never blocked.",
+          "zh": "多人模式下随机事件开始所需的最低在线玩家数。单人游戏不受限制。"
+        }
+      },
+      "20 - Boss Combat::Enable Boss Combat Profiles": {
+        "name": "启用 Boss 战斗配置",
+        "desc": {
+          "src": "Enable MM's owner-authoritative boss runtime layer: modest group scaling, disengaged regeneration and reactive damage. Does not replace resistance/drop/spawn systems.",
+          "zh": "启用怪物大乱斗由所有者权威驱动的 Boss 运行时层：适度的群体倍率、脱战回复与反弹伤害。不会取代抗性/掉落/生成系统。"
+        }
+      },
+      "20 - Boss Combat::Enable Nearby Player Scaling": {
+        "name": "启用附近玩家倍率",
+        "desc": {
+          "src": "Scale each boss once from the number of living players near it. The scale is snapshotted in the boss ZDO and does not rebuild prefab stats.",
+          "zh": "根据 Boss 附近的存活玩家数量为其做一次倍率调整。该倍率快照保存在 Boss 的 ZDO 中，不会重建预制体属性。"
+        }
+      },
+      "20 - Boss Combat::Health Per Extra Player Percent": {
+        "name": "每额外玩家生命百分比",
+        "desc": {
+          "src": "Additional boss max health per nearby player after the first. Intentionally modest.",
+          "zh": "第一名玩家之外，每多一名附近玩家为 Boss 增加的最大生命百分比。数值刻意保持克制。"
+        }
+      },
+      "20 - Boss Combat::Damage Per Extra Player Percent": {
+        "name": "每额外玩家伤害百分比",
+        "desc": {
+          "src": "Additional boss outgoing damage per nearby player after the first.",
+          "zh": "第一名玩家之外，每多一名附近玩家为 Boss 增加的输出伤害百分比。"
+        }
+      },
+      "20 - Boss Combat::Maximum Group Scaling Bonus Percent": {
+        "name": "群体倍率加成上限百分比",
+        "desc": {
+          "src": "Maximum total health and damage bonus produced by MM group scaling.",
+          "zh": "怪物大乱斗群体倍率可产生的生命与伤害加成总和上限。"
+        }
+      },
+      "20 - Boss Combat::Player Count Radius": {
+        "name": "玩家计数半径",
+        "desc": {
+          "src": "Radius around a boss used to snapshot living players for MM group scaling.",
+          "zh": "以 Boss 为中心的半径范围，用于统计存活玩家以进行群体倍率快照。"
+        }
+      },
+      "20 - Boss Combat::Enable Disengaged Regeneration": {
+        "name": "启用脱战回复",
+        "desc": {
+          "src": "Allow damaged bosses to regenerate only after combat engagement has ended. Any target, nearby living player or new damage stops the regeneration timer.",
+          "zh": "受伤的 Boss 只有在脱离战斗后才允许回复。存在任何目标、附近有存活玩家或受到新伤害都会中止回复计时。"
+        }
+      },
+      "20 - Boss Combat::Regeneration Percent Per Second": {
+        "name": "每秒回复百分比",
+        "desc": {
+          "src": "Percent of current boss max health restored per second while fully disengaged.",
+          "zh": "完全脱战期间，Boss 每秒回复其最大生命值的百分比。"
+        }
+      },
+      "20 - Boss Combat::Regeneration Delay Seconds": {
+        "name": "回复延迟秒数",
+        "desc": {
+          "src": "Seconds after the last combat engagement before boss regeneration may start.",
+          "zh": "最后一次交战之后，Boss 开始回复前需等待的秒数。"
+        }
+      },
+      "20 - Boss Combat::Regeneration Engagement Radius": {
+        "name": "回复交战半径",
+        "desc": {
+          "src": "A living player inside this radius keeps regeneration stopped even when vanilla AI temporarily has no target.",
+          "zh": "此半径内存在存活玩家时，即使原版 AI 暂时没有目标，回复也会保持停止。"
+        }
+      },
+      "20 - Boss Combat::Enable Reactive Damage": {
+        "name": "启用反弹伤害",
+        "desc": {
+          "src": "Reflect a small portion of actual player damage received by a boss back to the attacking player. Uses the original hit damage types and never changes boss resistances.",
+          "zh": "将 Boss 实际受到的玩家伤害按一小部分反弹给攻击者。使用原命中的伤害类型，且绝不改变 Boss 的抗性。"
+        }
+      },
+      "20 - Boss Combat::Reactive Damage Percent": {
+        "name": "反弹伤害百分比",
+        "desc": {
+          "src": "Percent of actual boss health lost that is returned to the attacking player.",
+          "zh": "Boss 实际损失生命值中反弹给攻击者的百分比。"
+        }
+      },
+      "20 - Boss Combat::Reactive Damage Max Per Hit": {
+        "name": "每次命中反弹伤害上限",
+        "desc": {
+          "src": "Safety cap for reactive damage from one hit. 0 means no cap.",
+          "zh": "单次命中反弹伤害的安全上限。0 表示不设上限。"
+        }
+      },
+      "20 - Boss Combat::Enable Boss Health Phases": {
+        "name": "启用 Boss 生命阶段",
+        "desc": {
+          "src": "Persist highest reached phase at 75/50/25% HP. New attacks unlock at 75/50%; Enrage for 6 seconds at 75/50%, permanent at 25%. Phases do not regress.",
+          "zh": "在 75/50/25% 生命值时记录已达到的最高阶段。新攻击在 75/50% 时解锁；75/50% 时狂暴 6 秒，25% 时永久狂暴。阶段不会回退。"
+        }
+      },
+      "20 - Boss Combat::Enable Enrage On Phase Change": {
+        "name": "启用阶段转换狂暴",
+        "desc": {
+          "src": "Apply a timed Enrage on reaching 75% and 50% HP, then permanent Enrage from 25% HP until death. FrozenKing uses its authored final phase.",
+          "zh": "生命值到达 75% 与 50% 时施加限时狂暴，从 25% 起永久狂暴直至死亡。冰霜之王使用其自带的最终阶段。"
+        }
+      },
+      "20 - Boss Combat::Enrage Damage Percent": {
+        "name": "狂暴伤害百分比",
+        "desc": {
+          "src": "Extra outgoing damage while a six-second or permanent Enrage is active.",
+          "zh": "6 秒限时或永久狂暴激活期间的额外输出伤害。"
+        }
+      },
+      "20 - Boss Combat::Enrage Burst Duration Seconds": {
+        "name": "狂暴爆发持续秒数",
+        "desc": {
+          "src": "Duration of Enrage at 75% and 50% HP. At 25% the effect is permanent.",
+          "zh": "生命值 75% 与 50% 时的狂暴持续时间。25% 时效果为永久。"
+        }
+      },
+      "20 - Boss Combat::Enrage VFX Prefab ID": {
+        "name": "狂暴特效预制体 ID",
+        "desc": {
+          "src": "Optional exact ZNetScene VFX prefab ID. Shared by the timed and permanent Enrage StatusEffects. Use a looping attached effect whose lifetime is controlled by the status (not fixed TimedDestruction). Missing VFX is diagnostic-only.",
+          "zh": "可选的 ZNetScene 特效预制体精确 ID。由限时与永久狂暴状态效果共用。应使用循环播放的挂载特效，其生命周期由状态控制（而非固定的 TimedDestruction）。缺少特效仅影响诊断显示。"
+        }
+      },
+      "20 - Boss Combat::DEV Boss Attack Test Overrides": {
+        "name": "开发用 Boss 攻击测试覆盖",
+        "desc": {
+          "src": "DEV ONLY. Temporary HP-gate overrides formatted BossPrefab:AttackPrefab;... . Used by host mm_boss_test before spawning a boss; synchronized to clients (including AI owners). Clear after testing. Changes do not force AI cooldown/range/target behavior.",
+          "zh": "仅限开发使用。临时生命值阶段门槛覆盖，格式为 BossPrefab:AttackPrefab;... 。由主机在生成 Boss 前通过 mm_boss_test 使用；同步到客户端（包括 AI 所有者）。测试后请清空。更改不会强制改变 AI 的冷却/距离/目标行为。"
+        }
+      },
+      "30 - Creature Taming::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable vanilla Tameable mechanics configured by Monster Mayhem: feeding, capability-based stances, breeding and growth integration. This is not a player skill. Runtime stance/feeding gates stop immediately when disabled; structural tame/breeding changes require a full game/server restart.",
+          "zh": "启用由怪物大乱斗配置的原版驯服机制：喂食、基于能力的行为姿态、繁殖与成长整合。这不是玩家技能。禁用后运行时的姿态/喂食限制会立即停止；结构性的驯服/繁殖变更需要完全重启游戏/服务器。"
+        }
+      },
+      "30 - Creature Taming::Enable Animal Container Feeding": {
+        "name": "启用容器喂食",
+        "desc": {
+          "src": "Allow tameable creatures to consume valid food from explicitly enabled normal containers.",
+          "zh": "允许可驯服生物从明确启用的普通容器中取食有效食物。"
+        }
+      },
+      "30 - Creature Taming::Container Feeding Search Range": {
+        "name": "容器喂食搜索范围",
+        "desc": {
+          "src": "Maximum search distance for feeding containers.",
+          "zh": "搜索喂食容器的最大距离。"
+        }
+      },
+      "30 - Creature Taming::Container Feeding Interaction Range": {
+        "name": "容器喂食交互范围",
+        "desc": {
+          "src": "Direct access distance required before food is removed.",
+          "zh": "移除食物前所需的直接接触距离。"
+        }
+      },
+      "30 - Creature Taming::Container Feeding Search Interval": {
+        "name": "容器喂食搜索间隔",
+        "desc": {
+          "src": "Seconds between container searches per animal.",
+          "zh": "每只动物两次容器搜索之间的间隔秒数。"
+        }
+      },
+      "30 - Creature Taming::Successful Feeding Progress Bonus": {
+        "name": "喂食成功驯服进度加成",
+        "desc": {
+          "src": "Additional vanilla taming progress in seconds per successful container feeding. 0 disables.",
+          "zh": "每次成功从容器喂食额外获得的驯服进度（秒）。0 表示禁用。"
+        }
+      },
+      "30 - Creature Taming::Defensive Retaliation Time": {
+        "name": "防御反击时间",
+        "desc": {
+          "src": "Seconds a Roam/Stay/Follow tame may retaliate against its direct attacker.",
+          "zh": "游荡/停留/跟随状态的驯服生物对其直接攻击者进行反击的持续秒数。"
+        }
+      },
+      "30 - Creature Taming::Defensive Retaliation Radius": {
+        "name": "防御反击半径",
+        "desc": {
+          "src": "Maximum local pursuit distance for defensive retaliation in Roam/Stay.",
+          "zh": "游荡/停留状态下防御反击的最大局部追击距离。"
+        }
+      },
+      "30 - Creature Taming::Follow Distance": {
+        "name": "跟随距离",
+        "desc": {
+          "src": "Preferred distance from the player while using Follow or Protect.",
+          "zh": "跟随或保护状态下与玩家保持的偏好距离。"
+        }
+      },
+      "30 - Creature Taming::Follow Retaliation Radius": {
+        "name": "跟随反击半径",
+        "desc": {
+          "src": "Maximum distance from the followed player for defensive retaliation in Follow.",
+          "zh": "跟随状态下进行防御反击时距被跟随玩家的最大距离。"
+        }
+      },
+      "30 - Creature Taming::Guard Detection Radius": {
+        "name": "守卫侦测半径",
+        "desc": {
+          "src": "Radius around the Guard anchor in which combat-capable tames may proactively acquire enemies.",
+          "zh": "守卫锚点周围的范围，具备战斗能力的驯服生物可在此范围内主动索敌。"
+        }
+      },
+      "30 - Creature Taming::Guard Pursuit Radius": {
+        "name": "守卫追击半径",
+        "desc": {
+          "src": "Maximum distance from the Guard anchor a tame may pursue an enemy before returning.",
+          "zh": "驯服生物追击敌人时距守卫锚点的最大距离，超过后返回。"
+        }
+      },
+      "30 - Creature Taming::Protect Combat Radius": {
+        "name": "保护战斗半径",
+        "desc": {
+          "src": "Maximum distance from the protected player for Protect combat targets.",
+          "zh": "保护状态下选择战斗目标时距被保护玩家的最大距离。"
+        }
+      },
+      "35 - Creature Performance::Enable Tamed Creature Optimization": {
+        "name": "启用驯服生物优化",
+        "desc": {
+          "src": "Throttle owner-side BaseAI.UpdateAI for safe idle/far MM tame states. If anwo.IdleBeasts is installed, Monster Mayhem yields this feature completely and does not patch BaseAI.UpdateAI.",
+          "zh": "对处于安全闲置/远离状态的怪物大乱斗驯服生物，降低所有者端 BaseAI.UpdateAI 的执行频率。若已安装 anwo.IdleBeasts，怪物大乱斗会完全让出此功能且不再修补 BaseAI.UpdateAI。"
+        }
+      },
+      "35 - Creature Performance::Rest Idle Tamed Creatures": {
+        "name": "闲置驯服生物休息",
+        "desc": {
+          "src": "Allow managed land tames in Roam/Stay to enter a low-frequency AI rest state when idle and no player is nearby. Follow/Protect never rest; Guard never rests.",
+          "zh": "允许处于游荡/停留状态的受管陆地驯服生物在闲置且附近无玩家时进入低频 AI 休息状态。跟随/保护永不休息；守卫永不休息。"
+        }
+      },
+      "35 - Creature Performance::Rest Player Distance": {
+        "name": "休息玩家距离",
+        "desc": {
+          "src": "A Roam/Stay tame may rest only when every living player is farther than this distance.",
+          "zh": "只有当所有存活玩家都远于此距离时，游荡/停留状态的驯服生物才可休息。"
+        }
+      },
+      "35 - Creature Performance::Idle Seconds Before Rest": {
+        "name": "休息前闲置秒数",
+        "desc": {
+          "src": "Seconds without combat/feeding/follow activity before a safe Roam/Stay tame may rest.",
+          "zh": "处于安全的游荡/停留状态的驯服生物，在没有战斗/喂食/跟随活动达到该秒数后才可休息。"
+        }
+      },
+      "35 - Creature Performance::Rest AI Interval": {
+        "name": "休息 AI 间隔",
+        "desc": {
+          "src": "Seconds between BaseAI.UpdateAI turns while a tame is resting. Periodic turns preserve danger/food checks.",
+          "zh": "驯服生物休息期间 BaseAI.UpdateAI 的执行间隔秒数。周期性执行以保留危险/食物检测。"
+        }
+      },
+      "35 - Creature Performance::Throttle Far Tamed Creatures": {
+        "name": "远距驯服生物降频",
+        "desc": {
+          "src": "Reduce owner-side BaseAI.UpdateAI frequency for safe managed land tames far from every player. Follow/Protect remain full-speed.",
+          "zh": "对远离所有玩家的安全受管陆地驯服生物，降低所有者端 BaseAI.UpdateAI 的执行频率。跟随/保护保持全速。"
+        }
+      },
+      "35 - Creature Performance::Far Distance": {
+        "name": "远距阈值",
+        "desc": {
+          "src": "Distance from every living player before safe tames may use Far AI throttling.",
+          "zh": "安全的驯服生物距所有存活玩家超过该距离后才可启用远距 AI 降频。"
+        }
+      },
+      "35 - Creature Performance::Far AI Interval": {
+        "name": "远距 AI 间隔",
+        "desc": {
+          "src": "Seconds between BaseAI.UpdateAI turns for far safe tames.",
+          "zh": "远距安全驯服生物 BaseAI.UpdateAI 的执行间隔秒数。"
+        }
+      },
+      "31 - Deer::Enable Deer Taming": {
+        "name": "启用鹿驯服",
+        "desc": {
+          "src": "Make vanilla Deer tameable and breedable. Deer + Stag_bal produce DeerFawn_bal; DeerFawn growth resolves to Deer/Stag through Monster Mayhem growth rules.",
+          "zh": "使原版鹿可驯服、可繁殖。鹿与 Stag_bal 交配产出 DeerFawn_bal；鹿幼崽的成长按怪物大乱斗成长规则长为鹿/Stag。"
+        }
+      },
+      "31 - Deer::Deer Food Prefabs": {
+        "name": "鹿食物预制体",
+        "desc": {
+          "src": "Comma-separated item prefab IDs accepted by Deer.",
+          "zh": "鹿可接受的物品预制体 ID，以逗号分隔。"
+        },
+        "value": {
+          "src": "Raspberry,Blueberries,Carrot,Turnip,Mushroom,Cloudberry,Onion",
+          "zh": ""
+        }
+      },
+      "31 - Deer::Deer Taming Time": {
+        "name": "鹿驯服时间",
+        "desc": {
+          "src": "Vanilla tame progress time in seconds.",
+          "zh": "原版驯服进度所需时间（秒）。"
+        }
+      },
+      "31 - Deer::Deer Fed Duration": {
+        "name": "鹿喂饱持续时间",
+        "desc": {
+          "src": "Fed duration in seconds.",
+          "zh": "喂饱状态的持续时间（秒）。"
+        }
+      },
+      "31 - Deer::Deer Breeding Population Limit": {
+        "name": "鹿繁殖数量上限",
+        "desc": {
+          "src": "Maximum nearby deer-family creatures for breeding checks.",
+          "zh": "繁殖判定时附近鹿科生物的最大数量。"
+        }
+      },
+      "31 - Deer::Deer Pregnancy Chance": {
+        "name": "鹿怀孕几率",
+        "desc": {
+          "src": "Pregnancy chance per vanilla breeding check.",
+          "zh": "每次原版繁殖判定的怀孕几率。"
+        }
+      },
+      "31 - Deer::Deer Pregnancy Duration": {
+        "name": "鹿怀孕持续时间",
+        "desc": {
+          "src": "Pregnancy duration in seconds.",
+          "zh": "怀孕持续时间（秒）。"
+        }
+      },
+      "32 - Hare::Enable Hare Taming": {
+        "name": "启用野兔驯服",
+        "desc": {
+          "src": "Make vanilla Hare tameable and breedable. Hare produces Bunny_bal; Bunny_bal grows into Hare.",
+          "zh": "使原版野兔可驯服、可繁殖。野兔产出 Bunny_bal；Bunny_bal 成长为野兔。"
+        }
+      },
+      "32 - Hare::Hare Food Prefabs": {
+        "name": "野兔食物预制体",
+        "desc": {
+          "src": "Comma-separated item prefab IDs accepted by Hare.",
+          "zh": "野兔可接受的物品预制体 ID，以逗号分隔。"
+        },
+        "value": {
+          "src": "Carrot,Turnip,Mushroom,MushroomYellow,Cloudberry,Onion",
+          "zh": ""
+        }
+      },
+      "32 - Hare::Hare Taming Time": {
+        "name": "野兔驯服时间",
+        "desc": {
+          "src": "Vanilla tame progress time in seconds.",
+          "zh": "原版驯服进度所需时间（秒）。"
+        }
+      },
+      "32 - Hare::Hare Fed Duration": {
+        "name": "野兔喂饱持续时间",
+        "desc": {
+          "src": "Fed duration in seconds.",
+          "zh": "喂饱状态的持续时间（秒）。"
+        }
+      },
+      "32 - Hare::Hare Breeding Population Limit": {
+        "name": "野兔繁殖数量上限",
+        "desc": {
+          "src": "Maximum nearby Hare/Bunny family creatures for breeding checks.",
+          "zh": "繁殖判定时附近野兔/兔子家族生物的最大数量。"
+        }
+      },
+      "32 - Hare::Hare Pregnancy Chance": {
+        "name": "野兔怀孕几率",
+        "desc": {
+          "src": "Pregnancy chance per vanilla breeding check.",
+          "zh": "每次原版繁殖判定的怀孕几率。"
+        }
+      },
+      "32 - Hare::Hare Pregnancy Duration": {
+        "name": "野兔怀孕持续时间",
+        "desc": {
+          "src": "Pregnancy duration in seconds.",
+          "zh": "怀孕持续时间（秒）。"
+        }
+      },
+      "32 - Hare::Bunny Grow Time": {
+        "name": "幼兔成长时间",
+        "desc": {
+          "src": "Seconds for Bunny_bal to grow into Hare.",
+          "zh": "Bunny_bal 成长为野兔所需的秒数。"
+        }
+      },
+      "33 - Seal::Enable Seal Taming": {
+        "name": "启用海豹驯服",
+        "desc": {
+          "src": "Enable vanilla Tameable/breeding mechanics for Seal / Seal_Pup when those prefabs are available from Absolute Overhaul/Valheim content.",
+          "zh": "当 Seal / Seal_Pup 预制体可从 Absolute Overhaul 或 Valheim 内容中获取时，为其启用原版驯服/繁殖机制。"
+        }
+      },
+      "33 - Seal::Seal Food Prefabs": {
+        "name": "海豹食物预制体",
+        "desc": {
+          "src": "Comma-separated item prefab IDs accepted by Seal.",
+          "zh": "海豹可接受的物品预制体 ID，以逗号分隔。"
+        },
+        "value": {
+          "src": "Fish1,Fish2,Fish3,Fish4,Fish5,Fish6,Fish7,Fish8,Fish9,Fish10,Fish11,Fish12,FishRaw",
+          "zh": ""
+        }
+      },
+      "33 - Seal::Seal Taming Time": {
+        "name": "海豹驯服时间",
+        "desc": {
+          "src": "Vanilla tame progress time in seconds.",
+          "zh": "原版驯服进度所需时间（秒）。"
+        }
+      },
+      "33 - Seal::Seal Fed Duration": {
+        "name": "海豹喂饱持续时间",
+        "desc": {
+          "src": "Fed duration in seconds.",
+          "zh": "喂饱状态的持续时间（秒）。"
+        }
+      },
+      "33 - Seal::Seal Breeding Population Limit": {
+        "name": "海豹繁殖数量上限",
+        "desc": {
+          "src": "Maximum nearby seals for breeding checks.",
+          "zh": "繁殖判定时附近海豹的最大数量。"
+        }
+      },
+      "33 - Seal::Seal Pregnancy Chance": {
+        "name": "海豹怀孕几率",
+        "desc": {
+          "src": "Pregnancy chance per breeding check.",
+          "zh": "每次繁殖判定的怀孕几率。"
+        }
+      },
+      "33 - Seal::Seal Pregnancy Duration": {
+        "name": "海豹怀孕持续时间",
+        "desc": {
+          "src": "Pregnancy duration in seconds.",
+          "zh": "怀孕持续时间（秒）。"
+        }
+      },
+      "33 - Seal::Seal Pup Grow Time": {
+        "name": "海豹幼崽成长时间",
+        "desc": {
+          "src": "Seconds for Seal_Pup to grow into Seal.",
+          "zh": "Seal_Pup 成长为海豹所需的秒数。"
+        }
+      },
+      "34 - Kvastur::Enable Buildable Kvastur": {
+        "name": "启用可建造的 Kvastur",
+        "desc": {
+          "src": "Expose MM-owned Kvastur_bal in the Hammer. The build cost prefers BAO KvasturCharm_bal x1 when available and otherwise falls back to Wood x1; no crafting station is required. The network prefab is always registered for existing-world/save compatibility. Requires a full game/server restart after changing.",
+          "zh": "在锤子建造菜单中提供怪物大乱斗的 Kvastur_bal。建造消耗优先使用 BAO 的 KvasturCharm_bal x1（如可用），否则回退为木头 x1；无需任何制作站。网络预制体始终注册，以保证旧世界/存档兼容。更改后需要完全重启游戏/服务器。"
+        }
+      },
+      "34 - Kvastur::Kvastur Health": {
+        "name": "Kvastur 生命",
+        "desc": {
+          "src": "Base health of the decorative Kvastur_bal.",
+          "zh": "装饰用 Kvastur_bal 的基础生命值。"
+        }
+      },
+      "34 - Kvastur::Kvastur Damage Multiplier": {
+        "name": "Kvastur 伤害倍率",
+        "desc": {
+          "src": "Multiplier applied to all outgoing Kvastur_bal damage. The vanilla source attack prefab is never modified.",
+          "zh": "应用于 Kvastur_bal 全部输出伤害的倍率。原版来源攻击预制体不会被修改。"
+        }
+      },
+      "34 - Kvastur::Kvastur Roam Range": {
+        "name": "Kvastur 游荡范围",
+        "desc": {
+          "src": "Local random-wander range around its placement/spawn point.",
+          "zh": "围绕其放置/生成点的局部随机游荡范围。"
+        }
+      },
+      "34 - Kvastur::Kvastur Retaliation Time": {
+        "name": "Kvastur 反击时间",
+        "desc": {
+          "src": "Seconds after being damaged during which Kvastur_bal may fight only its attacker. 0 disables retaliation.",
+          "zh": "Kvastur_bal 受伤后仅与其攻击者战斗的持续秒数。0 表示禁用反击。"
+        }
+      },
+      "40 - Minor Mutations::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable lightweight per-instance creature mutations. Mutation rolls are owner-authoritative, persisted in ZDO and never create or rename prefabs. Existing rolled state is not rerolled. Restart recommended after changing mutation settings.",
+          "zh": "启用轻量级的生物个体变异。变异判定由所有者权威执行，持久化在 ZDO 中，绝不会创建或重命名预制体。已生效的变异不会重新判定。更改变异设置后建议重启。"
+        }
+      },
+      "40 - Minor Mutations::Base Mutation Chance Percent": {
+        "name": "基础变异几率百分比",
+        "desc": {
+          "src": "Base chance that a newly resolved creature instance receives one mutation.",
+          "zh": "新生成的生物个体获得一条变异的基础几率。"
+        }
+      },
+      "40 - Minor Mutations::Mutation Chance Per Star Percent": {
+        "name": "每星变异几率百分比",
+        "desc": {
+          "src": "Additional percentage points per displayed star (Character level above 1). Example: 5 stars with defaults = 5% + 25% = 30%.",
+          "zh": "每显示一颗星（角色等级高于 1 级）额外增加的百分点。示例：默认设置下 5 星 = 5% + 25% = 30%。"
+        }
+      },
+      "40 - Minor Mutations::Allow Boss Mutations After First Defeat": {
+        "name": "首次击败后允许 Boss 变异",
+        "desc": {
+          "src": "Bosses can roll mutations only after this boss encounter was defeated at least once in the current world. First progression kill remains mutation-free.",
+          "zh": "Boss 只有在当前世界中被击败过至少一次后才会判定变异。首次剧情击杀不会出现变异。"
+        }
+      },
+      "40 - Minor Mutations::Enable Robust": {
+        "name": "启用强健",
+        "desc": {
+          "src": "Allow Robust mutation.",
+          "zh": "允许出现强健变异。"
+        }
+      },
+      "40 - Minor Mutations::Robust Max Health Percent": {
+        "name": "强健最大生命百分比",
+        "desc": {
+          "src": "Maximum-health bonus for Robust creatures.",
+          "zh": "强健生物的最大生命值加成。"
+        }
+      },
+      "40 - Minor Mutations::Enable Ferocious": {
+        "name": "启用凶猛",
+        "desc": {
+          "src": "Allow Ferocious mutation.",
+          "zh": "允许出现凶猛变异。"
+        }
+      },
+      "40 - Minor Mutations::Ferocious Damage Percent": {
+        "name": "凶猛伤害百分比",
+        "desc": {
+          "src": "Outgoing-damage bonus for Ferocious creatures.",
+          "zh": "凶猛生物的输出伤害加成。"
+        }
+      },
+      "40 - Minor Mutations::Enable Swift": {
+        "name": "启用迅捷",
+        "desc": {
+          "src": "Allow Swift mutation.",
+          "zh": "允许出现迅捷变异。"
+        }
+      },
+      "40 - Minor Mutations::Swift Movement Speed Percent": {
+        "name": "迅捷移动速度百分比",
+        "desc": {
+          "src": "Movement-speed bonus for Swift creatures. Applies to ground, swim and flight speed fields on the spawned instance only.",
+          "zh": "迅捷生物的移动速度加成。仅应用于生成实例的地面、游泳与飞行速度字段。"
+        }
+      },
+      "40 - Minor Mutations::Enable Resistant": {
+        "name": "启用抗性",
+        "desc": {
+          "src": "Allow Resistant mutation. It selects exactly one currently Normal damage modifier and raises only that modifier to SlightlyResistant. If none are Normal, a different mutation is selected.",
+          "zh": "允许出现抗性变异。它会恰好选择一项当前为普通的伤害修正，并仅将该项提升为轻度抗性（SlightlyResistant）。若没有普通的项，则改为选择其他变异。"
+        }
+      },
+      "40 - Minor Mutations::Mutated Visual Scale Percent": {
+        "name": "变异视觉缩放百分比",
+        "desc": {
+          "src": "Subtle scale increase applied only to the child hierarchy object named Visual. Root transform, colliders, navmesh and physics are never scaled.",
+          "zh": "仅应用于名为 Visual 的子层级对象的轻微尺寸放大。根变换、碰撞体、导航网格与物理永远不会被缩放。"
+        }
+      },
+      "40 - Minor Mutations::Excluded Prefab IDs": {
+        "name": "排除的预制体 ID",
+        "desc": {
+          "src": "Optional comma-separated exact prefab IDs that must never receive MM mutations. Intended for compatibility with external affix/mutation systems. No external mod is guessed automatically.",
+          "zh": "可选的、以逗号分隔的精确预制体 ID，这些预制体绝不会获得怪物大乱斗变异。用于与外部词缀/变异系统兼容。不会自动猜测任何外部模组。"
+        }
+      },
+      "90 - Diagnostics::Debug Mode": {
+        "name": "调试模式",
+        "desc": {
+          "src": "Enable read-only Monster Mayhem runtime diagnostics and terminal dump commands. Does not change gameplay data.",
+          "zh": "启用只读的怪物大乱斗运行时诊断与终端导出命令。不会更改游戏数据。"
+        }
+      },
+      "90 - Diagnostics::Write Reports On World Load": {
+        "name": "世界加载时写入报告",
+        "desc": {
+          "src": "When Debug Mode is enabled, automatically write creature/drop/event reports after the final MM lifecycle and spawn reports after SpawnSystem processing.",
+          "zh": "启用调试模式时，在怪物大乱斗最终生命周期结束后自动写入生物/掉落/事件报告，并在 SpawnSystem 处理完成后写入生成报告。"
+        }
+      },
+      "90 - Diagnostics::Strict Prefab Identity Audit": {
+        "name": "严格预制体一致性审计",
+        "desc": {
+          "src": "Verify that every pre-existing ZNetScene prefab keeps the same object reference, list index, GameObject.name, stable prefab hash and named-prefab mapping after MM edits.",
+          "zh": "验证每个原有 ZNetScene 预制体在怪物大乱斗修改后仍保持相同的对象引用、列表索引、GameObject.name、稳定预制体哈希与命名预制体映射。"
+        }
+      },
+      "90 - Diagnostics::Include Unmanaged Creatures": {
+        "name": "包含未管理生物",
+        "desc": {
+          "src": "Include vanilla/other-mod Character prefabs that have no explicit MM resistance profile in creature reports.",
+          "zh": "在生物报告中包含没有明确怪物大乱斗抗性配置的原版/其他模组 Character 预制体。"
+        }
+      },
+      "90 - Diagnostics::Verbose Diagnostic Logging": {
+        "name": "详细诊断日志",
+        "desc": {
+          "src": "Mirror additional diagnostic summaries to the BepInEx log. Full data is always written to reports when requested.",
+          "zh": "将额外的诊断摘要同步输出到 BepInEx 日志。完整数据在请求时始终会写入报告。"
+        }
+      },
+      "90 - Diagnostics::Prefab Filter": {
+        "name": "预制体过滤器",
+        "desc": {
+          "src": "Optional case-insensitive substring used by manual diagnostic commands/reports. Empty means all prefabs.",
+          "zh": "手动诊断命令/报告使用的可选过滤子串（不区分大小写）。留空表示所有预制体。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Not Growing": {
+      "src": "Not Growing",
+      "zh": "不生长",
+      "seg": "names"
+    },
+    "DeepForest Mist": {
+      "src": "DeepForest Mist",
+      "zh": "深林迷雾",
+      "seg": "names"
+    },
+    "Neck IN RAIN": {
+      "src": "Neck IN RAIN",
+      "zh": "颈鱼（雨天）",
+      "seg": "names"
+    },
+    "Bjorn DAY": {
+      "src": "Bjorn DAY",
+      "zh": "巨熊（白天）",
+      "seg": "names"
+    },
+    "Bjorn NIGHT": {
+      "src": "Bjorn NIGHT",
+      "zh": "巨熊（夜晚）",
+      "seg": "names"
+    },
+    "Greydwarf Elite": {
+      "src": "Greydwarf Elite",
+      "zh": "灰矮人精英",
+      "seg": "names"
+    },
+    "Greydwarf Shaman": {
+      "src": "Greydwarf Shaman",
+      "zh": "灰矮人萨满",
+      "seg": "names"
+    },
+    "Draugr Elite": {
+      "src": "Draugr Elite",
+      "zh": "尸鬼精英",
+      "seg": "names"
+    },
+    "Seeker Brute": {
+      "src": "Seeker Brute",
+      "zh": "噬魂者巨兽",
+      "seg": "names"
+    },
+    "CinderSky CinderRain": {
+      "src": "CinderSky CinderRain",
+      "zh": "余烬天空·余烬雨",
+      "seg": "names"
+    },
+    "CinderSky Ashrain": {
+      "src": "CinderSky Ashrain",
+      "zh": "余烬天空·灰雨",
+      "seg": "names"
+    },
+    "CinderSky Storm": {
+      "src": "CinderSky Storm",
+      "zh": "余烬天空·风暴",
+      "seg": "names"
+    },
+    "Bonemaw Serpent": {
+      "src": "Bonemaw Serpent",
+      "zh": "骨颚海蛇",
+      "seg": "names"
+    },
+    "Fallen Valkyrie": {
+      "src": "Fallen Valkyrie",
+      "zh": "坠落女武神",
+      "seg": "names"
+    },
+    "Charred Archer": {
+      "src": "Charred Archer",
+      "zh": "焦炎弓手",
+      "seg": "names"
+    },
+    "Charred Melee": {
+      "src": "Charred Melee",
+      "zh": "焦炎近战",
+      "seg": "names"
+    },
+    "Lava Blob": {
+      "src": "Lava Blob",
+      "zh": "熔岩史莱姆",
+      "seg": "names"
+    },
+    "Lava Rock": {
+      "src": "Lava Rock",
+      "zh": "熔岩石",
+      "seg": "names"
+    },
+    "MM BlackForest - MossRootStatic": {
+      "src": "MM BlackForest - MossRootStatic",
+      "zh": "MM 黑暗林山 - 苔根静态",
+      "seg": "names"
+    },
+    "MM Mistlands - Dverger": {
+      "src": "MM Mistlands - Dverger",
+      "zh": "MM 迷雾之境 - 矮人",
+      "seg": "names"
+    },
+    "Dverger Ashlands": {
+      "src": "Dverger Ashlands",
+      "zh": "灰烬之地矮人",
+      "seg": "names"
+    },
+    "MM Meadows - Piggy": {
+      "src": "MM Meadows - Piggy",
+      "zh": "MM 青青草原 - 小猪",
+      "seg": "names"
+    },
+    "Shadow People": {
+      "src": "Shadow People",
+      "zh": "暗影族",
+      "seg": "names"
+    },
+    "Frozen GD": {
+      "src": "Frozen GD",
+      "zh": "冰冻灰矮人",
+      "seg": "names"
+    },
+    "Frozen Skeleton": {
+      "src": "Frozen Skeleton",
+      "zh": "冰冻骷髅",
+      "seg": "names"
+    },
+    "Elakingar NIGHT": {
+      "src": "Elakingar NIGHT",
+      "zh": "埃拉金加（夜晚）",
+      "seg": "names"
+    },
+    "Elakingar Lantern NIGHT": {
+      "src": "Elakingar Lantern NIGHT",
+      "zh": "埃拉金加提灯（夜晚）",
+      "seg": "names"
+    },
+    "Jotun Melee Patrol": {
+      "src": "Jotun Melee Patrol",
+      "zh": "约顿近战巡逻队",
+      "seg": "names"
+    },
+    "Jotun Witch Patrol": {
+      "src": "Jotun Witch Patrol",
+      "zh": "约顿女巫巡逻队",
+      "seg": "names"
+    },
+    "Giant Troll": {
+      "src": "Giant Troll",
+      "zh": "巨型巨魔",
+      "seg": "names"
+    },
+    "Fimbulvinter - Jotun Warriors": {
+      "src": "Fimbulvinter - Jotun Warriors",
+      "zh": "芬布尔之冬 - 约顿战士",
+      "seg": "names"
+    },
+    "Fimbulvinter - Jotun Witches": {
+      "src": "Fimbulvinter - Jotun Witches",
+      "zh": "芬布尔之冬 - 约顿女巫",
+      "seg": "names"
+    },
+    "Fimbulvinter - Elakingar": {
+      "src": "Fimbulvinter - Elakingar",
+      "zh": "芬布尔之冬 - 埃拉金加",
+      "seg": "names"
+    },
+    "Fimbulvinter - Meteors": {
+      "src": "Fimbulvinter - Meteors",
+      "zh": "芬布尔之冬 - 陨石",
+      "seg": "names"
+    },
+    "Particles/Standard Surface": {
+      "src": "Particles/Standard Surface",
+      "zh": "Particles/Standard Surface",
+      "seg": "names",
+      "zhsrc": "reuse"
+    },
+    "Particles/Standard Unlit": {
+      "src": "Particles/Standard Unlit",
+      "zh": "Particles/Standard Unlit",
+      "seg": "names",
+      "zhsrc": "reuse"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Regeneration Delay Seconds": {
+      "src": "Regeneration Delay Seconds",
+      "zh": "再生延迟（秒）",
+      "seg": "names"
+    },
+    "Defensive Retaliation Time": {
+      "src": "Defensive Retaliation Time",
+      "zh": "防御反击时间",
+      "seg": "names"
+    },
+    "Follow Distance": {
+      "src": "Follow Distance",
+      "zh": "跟随距离",
+      "seg": "names"
+    },
+    "Rest Player Distance": {
+      "src": "Rest Player Distance",
+      "zh": "休息时与玩家的距离",
+      "seg": "names"
+    },
+    "Far Distance": {
+      "src": "Far Distance",
+      "zh": "远距离阈值",
+      "seg": "names"
+    },
+    "Deer Food Prefabs": {
+      "src": "Deer Food Prefabs",
+      "zh": "鹿的食物预制体",
+      "seg": "names"
+    },
+    "Deer Taming Time": {
+      "src": "Deer Taming Time",
+      "zh": "鹿的驯服时间",
+      "seg": "names"
+    },
+    "Hare Food Prefabs": {
+      "src": "Hare Food Prefabs",
+      "zh": "野兔的食物预制体",
+      "seg": "names"
+    },
+    "Hare Taming Time": {
+      "src": "Hare Taming Time",
+      "zh": "野兔的驯服时间",
+      "seg": "names"
+    },
+    "Bunny Grow Time": {
+      "src": "Bunny Grow Time",
+      "zh": "幼兔成长时间",
+      "seg": "names"
+    },
+    "Seal Food Prefabs": {
+      "src": "Seal Food Prefabs",
+      "zh": "海豹的食物预制体",
+      "seg": "names"
+    },
+    "Seal Taming Time": {
+      "src": "Seal Taming Time",
+      "zh": "海豹的驯服时间",
+      "seg": "names"
+    },
+    "Kvastur Health": {
+      "src": "Kvastur Health",
+      "zh": "卡斯图尔生命值",
+      "seg": "names"
+    },
+    "Kvastur Retaliation Time": {
+      "src": "Kvastur Retaliation Time",
+      "zh": "卡斯图尔反击时间",
+      "seg": "names"
+    },
+    "Off": {
+      "src": "Off",
+      "zh": "关",
+      "homes": [
+        "method:TamingInteractionService.AppendContainerHover"
+      ],
+      "seg": "hover"
+    },
+    "Boss is now angry": {
+      "src": "Boss is now angry",
+      "zh": "Boss 已进入愤怒状态",
+      "homes": [
+        "method:BossPhaseStatusService.ShowLocalEnrageMessage"
+      ],
+      "seg": "hints"
+    },
+    "stable-hash collision": {
+      "src": "stable-hash collision",
+      "zh": "稳定哈希冲突",
+      "homes": [
+        "method:DatabaseAddMethods.AddItem"
+      ],
+      "seg": "dialogs"
+    },
+    "duplicate exact prefab name": {
+      "src": "duplicate exact prefab name",
+      "zh": "预制体名称完全重复",
+      "homes": [
+        "method:DatabaseAddMethods.AddItem"
+      ],
+      "seg": "dialogs"
+    },
+    "Undead": {
+      "src": "Undead",
+      "zh": "亡灵",
+      "seg": "tips"
+    },
+    "Demon": {
+      "src": "Demon",
+      "zh": "恶魔",
+      "seg": "tips"
+    },
+    "Tameable": {
+      "src": "Tameable",
+      "zh": "可驯服",
+      "seg": "tips"
+    },
+    "Balrond rules": {
+      "src": "Balrond rules",
+      "zh": "Balrond 规则",
+      "seg": "tips"
+    },
+    "Consume items": {
+      "src": "Consume items",
+      "zh": "消耗物品",
+      "seg": "tips"
+    },
+    "Procreation": {
+      "src": "Procreation",
+      "zh": "繁殖",
+      "seg": "tips"
+    },
+    "AnimalAI bridge": {
+      "src": "AnimalAI bridge",
+      "zh": "AnimalAI 桥接",
+      "seg": "tips"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "tips"
+    },
+    "Abomination": {
+      "src": "Abomination",
+      "zh": "邪煞之树",
+      "seg": "tips"
+    },
+    "Hare": {
+      "src": "Hare",
+      "zh": "野兔",
+      "seg": "tips"
+    },
+    "Leech": {
+      "src": "Leech",
+      "zh": "水蛭",
+      "seg": "tips"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "seg": "tips"
+    },
+    "Dragon": {
+      "src": "Dragon",
+      "zh": "龙",
+      "seg": "tips"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "哥布林",
+      "seg": "tips"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "seg": "tips"
+    },
+    "Deer": {
+      "src": "Deer",
+      "zh": "鹿",
+      "seg": "tips"
+    },
+    "Hatchling": {
+      "src": "Hatchling",
+      "zh": "幼龙",
+      "seg": "tips"
+    },
+    "Blob": {
+      "src": "Blob",
+      "zh": "软泥怪",
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "seg": "tips"
+    },
+    "Eikthyr": {
+      "src": "Eikthyr",
+      "zh": "赤血灵鹿",
+      "seg": "tips"
+    },
+    "Neck": {
+      "src": "Neck",
+      "zh": "水蜥蜴",
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "seg": "tips"
+    },
+    "Ghost": {
+      "src": "Ghost",
+      "zh": "幽灵",
+      "seg": "tips"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "seg": "tips"
+    },
+    "Bat": {
+      "src": "Bat",
+      "zh": "邪蝠",
+      "seg": "tips"
+    },
+    "Serpent": {
+      "src": "Serpent",
+      "zh": "海蛇",
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "seg": "tips"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "seg": "tips"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "根",
+      "seg": "tips"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "seg": "tips"
+    },
+    "Ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "灵质",
+      "seg": "tips"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "seg": "tips"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "seg": "tips"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "seg": "tips"
+    },
+    "Obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "tips"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "seg": "tips"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "Chitin": {
+      "src": "Chitin",
+      "zh": "甲壳素",
+      "seg": "tips"
+    },
+    "Carapace": {
+      "src": "Carapace",
+      "zh": "甲壳",
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Needle": {
+      "src": "Needle",
+      "zh": "毒针",
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Boss attack rules are not ready. Load the world first.": {
+      "src": "Boss attack rules are not ready. Load the world first.",
+      "zh": "Boss 攻击规则尚未就绪。请先加载世界。",
+      "seg": "tips"
+    },
+    "Unknown boss + custom attack pair. Use IDs registered by BossAttackDefinitions.": {
+      "src": "Unknown boss + custom attack pair. Use IDs registered by BossAttackDefinitions.",
+      "zh": "未知的 Boss 与自定义攻击组合。请使用 BossAttackDefinitions 已注册的 ID。",
+      "seg": "tips"
+    },
+    "OFF": {
+      "src": "OFF",
+      "zh": "关",
+      "seg": "tips"
+    },
+    "ON": {
+      "src": "ON",
+      "zh": "开",
+      "seg": "tips"
+    },
+    "Fader": {
+      "src": "Fader",
+      "zh": "青焰龙王",
+      "seg": "tips"
+    },
+    "Boss remains enraged until death, dealing increased damage.": {
+      "src": "Boss remains enraged until death, dealing increased damage.",
+      "zh": "Boss 将持续狂暴直到死亡，并造成更高伤害。",
+      "seg": "tips"
+    },
+    "Boss deals increased damage briefly after changing phase.": {
+      "src": "Boss deals increased damage briefly after changing phase.",
+      "zh": "Boss 在切换阶段后的短时间内造成更高伤害。",
+      "seg": "tips"
+    },
+    "Moose": {
+      "src": "Moose",
+      "zh": "驼鹿",
+      "seg": "tips"
+    },
+    "Seal": {
+      "src": "Seal",
+      "zh": "海豹",
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "seg": "tips"
+    },
+    "Trophy": {
+      "src": "Trophy",
+      "zh": "战利品",
+      "seg": "tips"
+    },
+    "Upgrader": {
+      "src": "Upgrader",
+      "zh": "升级装置",
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "seg": "tips"
+    },
+    "Weapon": {
+      "src": "Weapon",
+      "zh": "武器",
+      "seg": "tips"
+    },
+    "Bjorn": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "seg": "tips"
+    },
+    "Gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "seg": "tips"
+    },
+    "A magically animated household broom.": {
+      "src": "A magically animated household broom.",
+      "zh": "一把被魔法赋予生命的家用扫帚。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "seg": "tips"
+    },
+    "OK": {
+      "src": "OK",
+      "zh": "确定",
+      "seg": "tips"
+    },
+    "Growth": {
+      "src": "Growth",
+      "zh": "藤蔓怪",
+      "seg": "tips"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "seg": "tips"
+    },
+    "Visual": {
+      "src": "Visual",
+      "zh": "视觉",
+      "seg": "tips"
+    },
+    "SpawnSystem final MM pass": {
+      "src": "SpawnSystem final MM pass",
+      "zh": "SpawnSystem 最终 MM 处理阶段",
+      "seg": "tips"
+    },
+    "Spawn definitions skipped once": {
+      "src": "Spawn definitions skipped once",
+      "zh": "生成定义已跳过一次",
+      "seg": "tips"
+    },
+    "Spawn definitions processed once": {
+      "src": "Spawn definitions processed once",
+      "zh": "生成定义已处理一次",
+      "seg": "tips"
+    },
+    "Misty": {
+      "src": "Misty",
+      "zh": "迷雾",
+      "seg": "tips"
+    },
+    "The Darkest Night starts": {
+      "src": "The Darkest Night starts",
+      "zh": "最黑暗之夜降临",
+      "seg": "tips"
+    },
+    "The Dark night passes": {
+      "src": "The Dark night passes",
+      "zh": "黑夜褪去",
+      "seg": "tips"
+    },
+    "The Spirits awaken": {
+      "src": "The Spirits awaken",
+      "zh": "魂灵苏醒",
+      "seg": "tips"
+    },
+    "The Spirits rest again": {
+      "src": "The Spirits rest again",
+      "zh": "魂灵再度安息",
+      "seg": "tips"
+    },
+    "Crypt": {
+      "src": "Crypt",
+      "zh": "地穴",
+      "seg": "tips"
+    },
+    "The Serpent Feeding Season started": {
+      "src": "The Serpent Feeding Season started",
+      "zh": "蛟龙觅食季开始",
+      "seg": "tips"
+    },
+    "The feeding season ended": {
+      "src": "The feeding season ended",
+      "zh": "觅食季结束",
+      "seg": "tips"
+    },
+    "The Blood Moon rises": {
+      "src": "The Blood Moon rises",
+      "zh": "血月升起",
+      "seg": "tips"
+    },
+    "The Blood Moon fades away": {
+      "src": "The Blood Moon fades away",
+      "zh": "血月消散",
+      "seg": "tips"
+    },
+    "Black Mass starts": {
+      "src": "Black Mass starts",
+      "zh": "黑弥撒开始",
+      "seg": "tips"
+    },
+    "Black Mass ends": {
+      "src": "Black Mass ends",
+      "zh": "黑弥撒结束",
+      "seg": "tips"
+    },
+    "Rush of Forest Trolls starts": {
+      "src": "Rush of Forest Trolls starts",
+      "zh": "森林巨魔潮开始",
+      "seg": "tips"
+    },
+    "Rush of Forest Trolls ends": {
+      "src": "Rush of Forest Trolls ends",
+      "zh": "森林巨魔潮结束",
+      "seg": "tips"
+    },
+    "It's payback time": {
+      "src": "It's payback time",
+      "zh": "复仇时刻到了",
+      "seg": "tips"
+    },
+    "Hope you learned the lesson": {
+      "src": "Hope you learned the lesson",
+      "zh": "希望你已吸取教训",
+      "seg": "tips"
+    },
+    "The Hive hungers": {
+      "src": "The Hive hungers",
+      "zh": "蜂巢饥渴",
+      "seg": "tips"
+    },
+    "THe Hive have feasted": {
+      "src": "THe Hive have feasted",
+      "zh": "蜂巢已经饱餐",
+      "seg": "tips"
+    },
+    "Breeding Season starts": {
+      "src": "Breeding Season starts",
+      "zh": "繁衍季开始",
+      "seg": "tips"
+    },
+    "Breeding Season ends": {
+      "src": "Breeding Season ends",
+      "zh": "繁衍季结束",
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "seg": "tips"
+    },
+    "AltBiome SpawnData[": {
+      "src": "AltBiome SpawnData[",
+      "zh": "",
+      "seg": "tips"
+    },
+    "MM Mountain - Troll Day": {
+      "src": "MM Mountain - Troll Day",
+      "zh": "MM 雪山 - 巨魔（白天）",
+      "seg": "tips"
+    },
+    "Neck lakes": {
+      "src": "Neck lakes",
+      "zh": "颈鱼（湖泊）",
+      "seg": "tips"
+    },
+    "greydwarf DAY": {
+      "src": "greydwarf DAY",
+      "zh": "灰矮人（白天）",
+      "seg": "tips"
+    },
+    "greydwarf After boss": {
+      "src": "greydwarf After boss",
+      "zh": "灰矮人（击败首领后）",
+      "seg": "tips"
+    },
+    "greydwarf Night": {
+      "src": "greydwarf Night",
+      "zh": "灰矮人（夜晚）",
+      "seg": "tips"
+    },
+    "greydwarf ELITE": {
+      "src": "greydwarf ELITE",
+      "zh": "灰矮人（精英）",
+      "seg": "tips"
+    },
+    "Marsh draugr": {
+      "src": "Marsh draugr",
+      "zh": "沼泽尸鬼",
+      "seg": "tips"
+    },
+    "Marsh surtling": {
+      "src": "Marsh surtling",
+      "zh": "沼泽焰灵",
+      "seg": "tips"
+    },
+    "Seeker defeated queen other biomes": {
+      "src": "Seeker defeated queen other biomes",
+      "zh": "噬魂者（击败女王后·其它生态）",
+      "seg": "tips"
+    },
+    "Meteor": {
+      "src": "Meteor",
+      "zh": "陨石",
+      "seg": "tips"
+    },
+    "Morgen [Non-sleeper]": {
+      "src": "Morgen [Non-sleeper]",
+      "zh": "摩根[不眠者]",
+      "seg": "tips"
+    },
+    "Asksvin [DAY]": {
+      "src": "Asksvin [DAY]",
+      "zh": "阿什文[白天]",
+      "seg": "tips"
+    },
+    "Asksvin [NIGHT]": {
+      "src": "Asksvin [NIGHT]",
+      "zh": "阿什文[夜晚]",
+      "seg": "tips"
+    },
+    "Charred Twitcher [DAY]": {
+      "src": "Charred Twitcher [DAY]",
+      "zh": "焦炎抽搐者[白天]",
+      "seg": "tips"
+    },
+    "Charred Twitcher [NIGHT]": {
+      "src": "Charred Twitcher [NIGHT]",
+      "zh": "焦炎抽搐者[夜晚]",
+      "seg": "tips"
+    },
+    "Charred Melee [Other biomes when Fader is defeated]": {
+      "src": "Charred Melee [Other biomes when Fader is defeated]",
+      "zh": "焦骸近战兵 [击败菲德后出现于其他群系]",
+      "seg": "tips"
+    },
+    "Charred Archer [Other biomes when Fader is defeated]": {
+      "src": "Charred Archer [Other biomes when Fader is defeated]",
+      "zh": "焦骸弓箭手 [击败菲德后出现于其他群系]",
+      "seg": "tips"
+    },
+    "SeekerBrood  defeated queen other biomes": {
+      "src": "SeekerBrood  defeated queen other biomes",
+      "zh": "SeekerBrood（击败女王后·其它生态）",
+      "seg": "tips"
+    },
+    "Tick defeated queen other biomes": {
+      "src": "Tick defeated queen other biomes",
+      "zh": "蜱虫（击败女王后出现于其他群系）",
+      "seg": "tips"
+    },
+    "MM Meadows - Boar Base": {
+      "src": "MM Meadows - Boar Base",
+      "zh": "MM 青青草原 - 鬓猪（基础）",
+      "seg": "tips"
+    },
+    "MM Meadows - Deer Base": {
+      "src": "MM Meadows - Deer Base",
+      "zh": "MM 青青草原 - 鹿（基础）",
+      "seg": "tips"
+    },
+    "MM Meadows - Neck Base": {
+      "src": "MM Meadows - Neck Base",
+      "zh": "MM 青青草原 - 水蜥蜴（基础）",
+      "seg": "tips"
+    },
+    "MM Meadows - Neck Brute": {
+      "src": "MM Meadows - Neck Brute",
+      "zh": "MM 青青草原 - 水蜥蜴蛮兵",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling Base": {
+      "src": "MM Meadows - Greyling Base",
+      "zh": "MM 青青草原 - 灰精灵（基础）",
+      "seg": "tips"
+    },
+    "MM Meadows - Hog Base": {
+      "src": "MM Meadows - Hog Base",
+      "zh": "MM 青青草原 - 家猪（基础）",
+      "seg": "tips"
+    },
+    "MM Meadows - Stag Base": {
+      "src": "MM Meadows - Stag Base",
+      "zh": "MM 青青草原 - 雄鹿（基础）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling BeeKeeper": {
+      "src": "MM Meadows - Greyling BeeKeeper",
+      "zh": "MM 青青草原 - 灰精灵养蜂人",
+      "seg": "tips"
+    },
+    "MM Meadows - Bjorn Base": {
+      "src": "MM Meadows - Bjorn Base",
+      "zh": "MM 青青草原 - 比约恩（基础）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling Elite Night after Eikthyr": {
+      "src": "MM Meadows - Greyling Elite Night after Eikthyr",
+      "zh": "MM 青青草原 - 灰精灵精英（夜晚 艾克提尔后）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greydwarf Night after Elder": {
+      "src": "MM Meadows - Greydwarf Night after Elder",
+      "zh": "MM 青青草原 - 灰矮人（夜晚 长老后）",
+      "seg": "tips"
+    },
+    "MM Meadows - Stag Ghost Mist after Eikthyr": {
+      "src": "MM Meadows - Stag Ghost Mist after Eikthyr",
+      "zh": "MM 青青草原 - 雄鹿幽灵（迷雾 艾克提尔后）",
+      "seg": "tips"
+    },
+    "MM Swamp - Wraith Night": {
+      "src": "MM Swamp - Wraith Night",
+      "zh": "MM 沼泽 - 怨灵（夜晚）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Giant Crow Day after Eikthyr": {
+      "src": "MM BlackForest - Giant Crow Day after Eikthyr",
+      "zh": "MM 黑暗林山 - 巨型乌鸦（白天 艾克提尔后）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Moss": {
+      "src": "MM BlackForest - Greydwarf Moss",
+      "zh": "MM 黑暗林山 - 苔藓灰矮人",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Crusher Night": {
+      "src": "MM BlackForest - Greydwarf Crusher Night",
+      "zh": "MM 黑暗林山 - 灰矮人碎击者（夜晚）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Ghost Night after Elder": {
+      "src": "MM BlackForest - Ghost Night after Elder",
+      "zh": "MM 黑暗林山 - 幽灵（夜晚 长老后）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greydwarf Nest after Elder Weather": {
+      "src": "MM Meadows - Greydwarf Nest after Elder Weather",
+      "zh": "MM 青青草原 - 灰矮人巢穴（长老后 天气）",
+      "seg": "tips"
+    },
+    "MM Swamp - Leech Day": {
+      "src": "MM Swamp - Leech Day",
+      "zh": "MM 沼泽 - 水蛭（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Skeleton Base": {
+      "src": "MM Swamp - Skeleton Base",
+      "zh": "MM 沼泽 - 骷髅（基础）",
+      "seg": "tips"
+    },
+    "MM Swamp - Blob Night": {
+      "src": "MM Swamp - Blob Night",
+      "zh": "MM 沼泽 - 史莱姆（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Oozer Night": {
+      "src": "MM Swamp - Oozer Night",
+      "zh": "MM 沼泽 - 淤泥怪（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Deathsquito Day": {
+      "src": "MM Plains - Deathsquito Day",
+      "zh": "MM 北欧平原 - 死亡蚊子（白天）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Ghost bal after Bonemass": {
+      "src": "MM BlackForest - Ghost bal after Bonemass",
+      "zh": "MM 黑暗林山 - 幽灵 bal（邦玛斯后）",
+      "seg": "tips"
+    },
+    "MM Swamp - Blob Day": {
+      "src": "MM Swamp - Blob Day",
+      "zh": "MM 沼泽 - 史莱姆（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Surtling Day": {
+      "src": "MM Ashlands - Surtling Day",
+      "zh": "MM 灰烬之地 - 火灵（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Draugr Elite Night": {
+      "src": "MM Swamp - Draugr Elite Night",
+      "zh": "MM 沼泽 - 精英尸鬼（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Draugr Day": {
+      "src": "MM Swamp - Draugr Day",
+      "zh": "MM 沼泽 - 尸鬼（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Oozer Day": {
+      "src": "MM Swamp - Oozer Day",
+      "zh": "MM 沼泽 - 淤泥怪（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Blob Acid Night": {
+      "src": "MM Swamp - Blob Acid Night",
+      "zh": "MM 沼泽 - 酸液史莱姆（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Leech Primal Day": {
+      "src": "MM Swamp - Leech Primal Day",
+      "zh": "MM 沼泽 - 原初水蛭（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Abomination Day": {
+      "src": "MM Swamp - Abomination Day",
+      "zh": "MM 沼泽 - 憎恶（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Asksvin Day": {
+      "src": "MM Ashlands - Asksvin Day",
+      "zh": "MM 灰烬之地 - 阿斯克温（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Lost Soul Night": {
+      "src": "MM Swamp - Lost Soul Night",
+      "zh": "MM 沼泽 - 迷失之魂（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Dark Bat Night": {
+      "src": "MM Swamp - Dark Bat Night",
+      "zh": "MM 沼泽 - 暗黑蝙蝠（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Wolf Day": {
+      "src": "MM Mountain - Wolf Day",
+      "zh": "MM 雪山 - 狼（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Hatchling Day": {
+      "src": "MM Mountain - Hatchling Day",
+      "zh": "MM 雪山 - 幼龙（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Frost Drake Day": {
+      "src": "MM Mountain - Frost Drake Day",
+      "zh": "MM 雪山 - 冰霜龙（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Fenring Night": {
+      "src": "MM Mountain - Fenring Night",
+      "zh": "MM 雪山 - 芬狼（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Skeleton Elite after Bonemass": {
+      "src": "MM Swamp - Skeleton Elite after Bonemass",
+      "zh": "MM 沼泽 - 精英骷髅（邦玛斯后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Ulv Night": {
+      "src": "MM Mountain - Ulv Night",
+      "zh": "MM 雪山 - 乌尔夫（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Fenring Cultist Night": {
+      "src": "MM Mountain - Fenring Cultist Night",
+      "zh": "MM 雪山 - 芬狼邪教徒（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Fenring Brute Night": {
+      "src": "MM Mountain - Fenring Brute Night",
+      "zh": "MM 雪山 - 芬狼蛮兵（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Undead Wolf Night": {
+      "src": "MM Mountain - Undead Wolf Night",
+      "zh": "MM 雪山 - 亡灵狼（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Fuling Day": {
+      "src": "MM Plains - Fuling Day",
+      "zh": "MM 北欧平原 - 哥布林（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Lox Day": {
+      "src": "MM Plains - Lox Day",
+      "zh": "MM 北欧平原 - 平原牦牛（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Undead Hatchling after Moder": {
+      "src": "MM Swamp - Undead Hatchling after Moder",
+      "zh": "MM 沼泽 - 亡灵幼龙（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Swamp - Goblin Skeleton after Yagluth": {
+      "src": "MM Swamp - Goblin Skeleton after Yagluth",
+      "zh": "MM 沼泽 - 哥布林骷髅（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Swamp - Yagluth Ghost after Yagluth": {
+      "src": "MM Swamp - Yagluth Ghost after Yagluth",
+      "zh": "MM 沼泽 - 亚格鲁斯幽灵（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Fuling Shaman Day": {
+      "src": "MM Plains - Fuling Shaman Day",
+      "zh": "MM 北欧平原 - 哥布林萨满（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Fuling Berserker Day": {
+      "src": "MM Plains - Fuling Berserker Day",
+      "zh": "MM 北欧平原 - 哥布林狂战士（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Growth Night": {
+      "src": "MM Plains - Growth Night",
+      "zh": "MM 北欧平原 - 藤蔓怪（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Giant Snake Night": {
+      "src": "MM Plains - Giant Snake Night",
+      "zh": "MM 北欧平原 - 巨蛇（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Primal Deathsquito Night": {
+      "src": "MM Plains - Primal Deathsquito Night",
+      "zh": "MM 北欧平原 - 原初死亡蚊子（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Undead Boar Night": {
+      "src": "MM Plains - Undead Boar Night",
+      "zh": "MM 北欧平原 - 亡灵鬓猪（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ocean - Serpent Base": {
+      "src": "MM Ocean - Serpent Base",
+      "zh": "MM 海洋 - 海蛇（基础）",
+      "seg": "tips"
+    },
+    "MM Plains - Sea Crab Offshore Day": {
+      "src": "MM Plains - Sea Crab Offshore Day",
+      "zh": "MM 北欧平原 - 海蟹（近海 白天）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Hare Day": {
+      "src": "MM Mistlands - Hare Day",
+      "zh": "MM 迷雾之境 - 野兔（白天）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Day": {
+      "src": "MM Mistlands - Seeker Day",
+      "zh": "MM 迷雾之境 - 搜寻者（白天）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Soldier Night": {
+      "src": "MM Mistlands - Seeker Soldier Night",
+      "zh": "MM 迷雾之境 - 搜寻者战士（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Stone Golem": {
+      "src": "MM Mountain - Stone Golem",
+      "zh": "MM 雪山 - 石巨人",
+      "seg": "tips"
+    },
+    "MM Mistlands - Ell Day": {
+      "src": "MM Mistlands - Ell Day",
+      "zh": "MM 迷雾之境 - 埃尔（白天）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Dverger Mage": {
+      "src": "MM Mistlands - Dverger Mage",
+      "zh": "MM 迷雾之境 - 矮人法师",
+      "seg": "tips"
+    },
+    "MM Ocean - Stormdrake Weather": {
+      "src": "MM Ocean - Stormdrake Weather",
+      "zh": "MM 海洋 - 风暴龙（天气）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Soldier Day": {
+      "src": "MM Mistlands - Seeker Soldier Day",
+      "zh": "MM 迷雾之境 - 搜寻者战士（白天）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Gjall Day": {
+      "src": "MM Mistlands - Gjall Day",
+      "zh": "MM 迷雾之境 - 壁虱后（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Charred Melee Day": {
+      "src": "MM Ashlands - Charred Melee Day",
+      "zh": "MM 灰烬之地 - 焦骸近战兵（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Volture Day": {
+      "src": "MM Ashlands - Volture Day",
+      "zh": "MM 灰烬之地 - 秃鹫（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Morgen Day": {
+      "src": "MM Ashlands - Morgen Day",
+      "zh": "MM 灰烬之地 - 摩尔根（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Fallen Valkyrie Day": {
+      "src": "MM Ashlands - Fallen Valkyrie Day",
+      "zh": "MM 灰烬之地 - 堕落女武神（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Goat Day": {
+      "src": "MM Mountain - Goat Day",
+      "zh": "MM 雪山 - 山羊（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Elk Day": {
+      "src": "MM Mountain - Elk Day",
+      "zh": "MM 雪山 - 麋鹿（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Polar Bear Day": {
+      "src": "MM Deep North - Polar Bear Day",
+      "zh": "MM 极北 - 北极熊（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Frostbjorn Day": {
+      "src": "MM Deep North - Frostbjorn Day",
+      "zh": "MM 极北 - 霜熊（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Yotun Day": {
+      "src": "MM Deep North - Yotun Day",
+      "zh": "MM 极北 - 约顿（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Frost Blob Day": {
+      "src": "MM Mountain - Frost Blob Day",
+      "zh": "MM 雪山 - 冰霜史莱姆（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Bonemaw Serpent": {
+      "src": "MM Ashlands - Bonemaw Serpent",
+      "zh": "MM 灰烬之地 - 骨颚海蛇",
+      "seg": "tips"
+    },
+    "MM Plains - Unbjorn Night": {
+      "src": "MM Plains - Unbjorn Night",
+      "zh": "MM 北欧平原 - 翁比约恩（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Corpse Collector after Bonemass": {
+      "src": "MM Swamp - Corpse Collector after Bonemass",
+      "zh": "MM 沼泽 - 拾尸者（邦玛斯后）",
+      "seg": "tips"
+    },
+    "Crow": {
+      "src": "Crow",
+      "zh": "乌鸦",
+      "seg": "tips"
+    },
+    "MM Mountain - Troll Mother": {
+      "src": "MM Mountain - Troll Mother",
+      "zh": "MM 雪山 - 巨魔之母",
+      "seg": "tips"
+    },
+    "MM Meadows - Neck Rain": {
+      "src": "MM Meadows - Neck Rain",
+      "zh": "MM 青青草原 - 水蜥蜴（雨天）",
+      "seg": "tips"
+    },
+    "Rain": {
+      "src": "Rain",
+      "zh": "雨",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Day": {
+      "src": "MM BlackForest - Greydwarf Day",
+      "zh": "MM 黑暗林山 - 灰矮人（白天）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Bjorn Base": {
+      "src": "MM BlackForest - Bjorn Base",
+      "zh": "MM 黑暗林山 - 比约恩（基础）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Night": {
+      "src": "MM BlackForest - Greydwarf Night",
+      "zh": "MM 黑暗林山 - 灰矮人（夜晚）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Elite": {
+      "src": "MM BlackForest - Greydwarf Elite",
+      "zh": "MM 黑暗林山 - 灰矮人精英",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Elite Elder 2-5": {
+      "src": "MM BlackForest - Greydwarf Elite Elder 2-5",
+      "zh": "MM 黑暗林山 - 灰矮人精英（长老后 2-5）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Shaman Elder 2-5": {
+      "src": "MM BlackForest - Greydwarf Shaman Elder 2-5",
+      "zh": "MM 黑暗林山 - 灰矮人萨满（长老后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Skeleton Bonemass 2-5": {
+      "src": "MM Swamp - Skeleton Bonemass 2-5",
+      "zh": "MM 沼泽 - 骷髅（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Draugr Night": {
+      "src": "MM Swamp - Draugr Night",
+      "zh": "MM 沼泽 - 尸鬼（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Fuling Yagluth": {
+      "src": "MM Plains - Fuling Yagluth",
+      "zh": "MM 北欧平原 - 哥布林（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Shaman": {
+      "src": "MM BlackForest - Greydwarf Shaman",
+      "zh": "MM 黑暗林山 - 灰矮人萨满",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Base": {
+      "src": "MM BlackForest - Greydwarf Base",
+      "zh": "MM 黑暗林山 - 灰矮人（基础）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Surtling Night": {
+      "src": "MM Ashlands - Surtling Night",
+      "zh": "MM 灰烬之地 - 火灵（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Rare Fuling Night": {
+      "src": "MM Plains - Rare Fuling Night",
+      "zh": "MM 北欧平原 - 稀有哥布林（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Wolf Night": {
+      "src": "MM Mountain - Wolf Night",
+      "zh": "MM 雪山 - 狼（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Night": {
+      "src": "MM Mistlands - Seeker Night",
+      "zh": "MM 迷雾之境 - 搜寻者（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Gjall Night": {
+      "src": "MM Mistlands - Gjall Night",
+      "zh": "MM 迷雾之境 - 壁虱后（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Queen Progression": {
+      "src": "MM Mistlands - Seeker Queen Progression",
+      "zh": "MM 迷雾之境 - 搜寻者女王（进程阶段）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Asksvin Night": {
+      "src": "MM Ashlands - Asksvin Night",
+      "zh": "MM 灰烬之地 - 阿斯克温（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Charred Twitcher Day": {
+      "src": "MM Ashlands - Charred Twitcher Day",
+      "zh": "MM 灰烬之地 - 焦骸抽搐者（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Charred Twitcher Night": {
+      "src": "MM Ashlands - Charred Twitcher Night",
+      "zh": "MM 灰烬之地 - 焦骸抽搐者（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Charred Archer Day": {
+      "src": "MM Ashlands - Charred Archer Day",
+      "zh": "MM 灰烬之地 - 焦骸弓箭手（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Blob Lava Day": {
+      "src": "MM Ashlands - Blob Lava Day",
+      "zh": "MM 灰烬之地 - 熔岩史莱姆（白天）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Charred Melee Night": {
+      "src": "MM Ashlands - Charred Melee Night",
+      "zh": "MM 灰烬之地 - 焦骸近战兵（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Charred Archer Night": {
+      "src": "MM Ashlands - Charred Archer Night",
+      "zh": "MM 灰烬之地 - 焦骸弓箭手（夜晚）",
+      "seg": "tips"
+    },
+    "MM Meadows - Deer Fawn": {
+      "src": "MM Meadows - Deer Fawn",
+      "zh": "MM 青青草原 - 幼鹿",
+      "seg": "tips"
+    },
+    "MM Meadows - Neck Tadpole": {
+      "src": "MM Meadows - Neck Tadpole",
+      "zh": "MM 青青草原 - 水蜥蜴幼体",
+      "seg": "tips"
+    },
+    "MM Meadows - Neck Brute Rain": {
+      "src": "MM Meadows - Neck Brute Rain",
+      "zh": "MM 青青草原 - 水蜥蜴蛮兵（雨天）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling Night": {
+      "src": "MM Meadows - Greyling Night",
+      "zh": "MM 青青草原 - 灰精灵（夜晚）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling Weather": {
+      "src": "MM Meadows - Greyling Weather",
+      "zh": "MM 青青草原 - 灰精灵（天气）",
+      "seg": "tips"
+    },
+    "Mist": {
+      "src": "Mist",
+      "zh": "迷雾",
+      "seg": "tips"
+    },
+    "MM Meadows - Boar Eikthyr 2-5": {
+      "src": "MM Meadows - Boar Eikthyr 2-5",
+      "zh": "MM 青青草原 - 鬓猪（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Hog Eikthyr 2-5": {
+      "src": "MM Meadows - Hog Eikthyr 2-5",
+      "zh": "MM 青青草原 - 家猪（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Deer Eikthyr 2-5": {
+      "src": "MM Meadows - Deer Eikthyr 2-5",
+      "zh": "MM 青青草原 - 鹿（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Stag Eikthyr 2-5": {
+      "src": "MM Meadows - Stag Eikthyr 2-5",
+      "zh": "MM 青青草原 - 雄鹿（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Neck Eikthyr 2-5": {
+      "src": "MM Meadows - Neck Eikthyr 2-5",
+      "zh": "MM 青青草原 - 水蜥蜴（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Neck Brute Eikthyr 2-5": {
+      "src": "MM Meadows - Neck Brute Eikthyr 2-5",
+      "zh": "MM 青青草原 - 水蜥蜴蛮兵（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling Eikthyr 2-5": {
+      "src": "MM Meadows - Greyling Eikthyr 2-5",
+      "zh": "MM 青青草原 - 灰精灵（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling BeeKeeper Eikthyr 2-5": {
+      "src": "MM Meadows - Greyling BeeKeeper Eikthyr 2-5",
+      "zh": "MM 青青草原 - 灰精灵养蜂人（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Bjorn Eikthyr 2-5": {
+      "src": "MM Meadows - Bjorn Eikthyr 2-5",
+      "zh": "MM 青青草原 - 比约恩（艾克提尔后 2-5）",
+      "seg": "tips"
+    },
+    "MM Meadows - Bjorn Cub after Eikthyr": {
+      "src": "MM Meadows - Bjorn Cub after Eikthyr",
+      "zh": "MM 青青草原 - 比约恩幼崽（艾克提尔后）",
+      "seg": "tips"
+    },
+    "MM Meadows - Greyling Elite Storm after Eikthyr": {
+      "src": "MM Meadows - Greyling Elite Storm after Eikthyr",
+      "zh": "MM 青青草原 - 灰精灵精英（风暴 艾克提尔后）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Stag Base": {
+      "src": "MM BlackForest - Stag Base",
+      "zh": "MM 黑暗林山 - 雄鹿（基础）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greyling Elite Night": {
+      "src": "MM BlackForest - Greyling Elite Night",
+      "zh": "MM 黑暗林山 - 灰精灵精英（夜晚）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Troll Outcast": {
+      "src": "MM BlackForest - Troll Outcast",
+      "zh": "MM 黑暗林山 - 流浪巨魔",
+      "seg": "tips"
+    },
+    "MM BlackForest - Stag Ghost Mist after Eikthyr": {
+      "src": "MM BlackForest - Stag Ghost Mist after Eikthyr",
+      "zh": "MM 黑暗林山 - 雄鹿幽灵（迷雾 艾克提尔后）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Giant Crow Weather after Eikthyr": {
+      "src": "MM BlackForest - Giant Crow Weather after Eikthyr",
+      "zh": "MM 黑暗林山 - 巨型乌鸦（天气 艾克提尔后）",
+      "seg": "tips"
+    },
+    "MM BlackForest - MossRootStatic ThunderStorm": {
+      "src": "MM BlackForest - MossRootStatic ThunderStorm",
+      "zh": "MM 黑暗林山 - 苔根静态（雷暴）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Elder 2-5": {
+      "src": "MM BlackForest - Greydwarf Elder 2-5",
+      "zh": "MM 黑暗林山 - 灰矮人（长老后 2-5）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Moss Elder 2-5": {
+      "src": "MM BlackForest - Greydwarf Moss Elder 2-5",
+      "zh": "MM 黑暗林山 - 苔藓灰矮人（长老后 2-5）",
+      "seg": "tips"
+    },
+    "MM BlackForest - MossRootStatic Elder 2-5": {
+      "src": "MM BlackForest - MossRootStatic Elder 2-5",
+      "zh": "MM 黑暗林山 - 苔根静态（长老后 2-5）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Crusher Elder 2-5": {
+      "src": "MM BlackForest - Greydwarf Crusher Elder 2-5",
+      "zh": "MM 黑暗林山 - 灰矮人碎击者（长老后 2-5）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Ghost Weather after Elder": {
+      "src": "MM BlackForest - Ghost Weather after Elder",
+      "zh": "MM 黑暗林山 - 幽灵（天气 长老后）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Greydwarf Nest Elder Weather": {
+      "src": "MM BlackForest - Greydwarf Nest Elder Weather",
+      "zh": "MM 黑暗林山 - 灰矮人巢穴（长老后 天气）",
+      "seg": "tips"
+    },
+    "MM BlackForest - Troll Brute after Elder": {
+      "src": "MM BlackForest - Troll Brute after Elder",
+      "zh": "MM 黑暗林山 - 巨魔蛮兵（长老后）",
+      "seg": "tips"
+    },
+    "MM Swamp - BullFrog Day": {
+      "src": "MM Swamp - BullFrog Day",
+      "zh": "MM 沼泽 - 牛蛙（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Leech Larva Day": {
+      "src": "MM Swamp - Leech Larva Day",
+      "zh": "MM 沼泽 - 水蛭幼虫（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Skeleton Day Bonus": {
+      "src": "MM Swamp - Skeleton Day Bonus",
+      "zh": "MM 沼泽 - 骷髅（白天加成）",
+      "seg": "tips"
+    },
+    "MM Swamp - Ghost Day": {
+      "src": "MM Swamp - Ghost Day",
+      "zh": "MM 沼泽 - 幽灵（白天）",
+      "seg": "tips"
+    },
+    "MM Swamp - Leech Night": {
+      "src": "MM Swamp - Leech Night",
+      "zh": "MM 沼泽 - 水蛭（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Ghost Night": {
+      "src": "MM Swamp - Ghost Night",
+      "zh": "MM 沼泽 - 幽灵（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Ghost bal Night": {
+      "src": "MM Swamp - Ghost bal Night",
+      "zh": "MM 沼泽 - 幽灵 bal（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Troll Undead Night": {
+      "src": "MM Swamp - Troll Undead Night",
+      "zh": "MM 沼泽 - 亡灵巨魔（夜晚）",
+      "seg": "tips"
+    },
+    "MM Swamp - Skeleton Poison after Bonemass": {
+      "src": "MM Swamp - Skeleton Poison after Bonemass",
+      "zh": "MM 沼泽 - 蛊毒骷髅（邦玛斯后）",
+      "seg": "tips"
+    },
+    "MM Swamp - Draugr Bonemass 2-5": {
+      "src": "MM Swamp - Draugr Bonemass 2-5",
+      "zh": "MM 沼泽 - 尸鬼（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Draugr Elite Bonemass 2-5": {
+      "src": "MM Swamp - Draugr Elite Bonemass 2-5",
+      "zh": "MM 沼泽 - 精英尸鬼（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Ghost Bonemass 2-5": {
+      "src": "MM Swamp - Ghost Bonemass 2-5",
+      "zh": "MM 沼泽 - 幽灵（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Ghost bal Bonemass 2-5": {
+      "src": "MM Swamp - Ghost bal Bonemass 2-5",
+      "zh": "MM 沼泽 - 幽灵 bal（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Blob Bonemass 2-5": {
+      "src": "MM Swamp - Blob Bonemass 2-5",
+      "zh": "MM 沼泽 - 史莱姆（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Oozer Bonemass 2-5": {
+      "src": "MM Swamp - Oozer Bonemass 2-5",
+      "zh": "MM 沼泽 - 淤泥怪（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Blob Acid Bonemass 2-5": {
+      "src": "MM Swamp - Blob Acid Bonemass 2-5",
+      "zh": "MM 沼泽 - 酸液史莱姆（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Leech Bonemass 2-5": {
+      "src": "MM Swamp - Leech Bonemass 2-5",
+      "zh": "MM 沼泽 - 水蛭（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Leech Primal Bonemass 2-5": {
+      "src": "MM Swamp - Leech Primal Bonemass 2-5",
+      "zh": "MM 沼泽 - 原初水蛭（邦玛斯后 2-5）",
+      "seg": "tips"
+    },
+    "MM Swamp - Ghost Mist Event": {
+      "src": "MM Swamp - Ghost Mist Event",
+      "zh": "MM 沼泽 - 幽灵（迷雾事件）",
+      "seg": "tips"
+    },
+    "MM Swamp - Ghost bal Mist Event": {
+      "src": "MM Swamp - Ghost bal Mist Event",
+      "zh": "MM 沼泽 - 幽灵 bal（迷雾事件）",
+      "seg": "tips"
+    },
+    "MM Swamp - Wraith Mist Event": {
+      "src": "MM Swamp - Wraith Mist Event",
+      "zh": "MM 沼泽 - 怨灵（迷雾事件）",
+      "seg": "tips"
+    },
+    "MM Swamp - Lost Soul Mist Event": {
+      "src": "MM Swamp - Lost Soul Mist Event",
+      "zh": "MM 沼泽 - 迷失之魂（迷雾事件）",
+      "seg": "tips"
+    },
+    "MM Swamp - Blob ThunderStorm Event": {
+      "src": "MM Swamp - Blob ThunderStorm Event",
+      "zh": "MM 沼泽 - 史莱姆（雷暴事件）",
+      "seg": "tips"
+    },
+    "MM Swamp - Oozer ThunderStorm Event": {
+      "src": "MM Swamp - Oozer ThunderStorm Event",
+      "zh": "MM 沼泽 - 淤泥怪（雷暴事件）",
+      "seg": "tips"
+    },
+    "MM Swamp - Blob Acid ThunderStorm Event": {
+      "src": "MM Swamp - Blob Acid ThunderStorm Event",
+      "zh": "MM 沼泽 - 酸液史莱姆（雷暴事件）",
+      "seg": "tips"
+    },
+    "MM Swamp - Dark Bat ThunderStorm Event": {
+      "src": "MM Swamp - Dark Bat ThunderStorm Event",
+      "zh": "MM 沼泽 - 暗黑蝙蝠（雷暴事件）",
+      "seg": "tips"
+    },
+    "MM Mountain - Wolf Cub Day": {
+      "src": "MM Mountain - Wolf Cub Day",
+      "zh": "MM 雪山 - 幼狼（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Stone Crab Day": {
+      "src": "MM Mountain - Stone Crab Day",
+      "zh": "MM 雪山 - 石蟹（白天）",
+      "seg": "tips"
+    },
+    "MM Mountain - Wolf Night Pressure": {
+      "src": "MM Mountain - Wolf Night Pressure",
+      "zh": "MM 雪山 - 狼（夜晚 高压）",
+      "seg": "tips"
+    },
+    "MM Mountain - Hatchling Night": {
+      "src": "MM Mountain - Hatchling Night",
+      "zh": "MM 雪山 - 幼龙（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Frost Drake Night": {
+      "src": "MM Mountain - Frost Drake Night",
+      "zh": "MM 雪山 - 冰霜龙（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Skeleton Elite Patrol Night": {
+      "src": "MM Mountain - Skeleton Elite Patrol Night",
+      "zh": "MM 雪山 - 精英骷髅巡逻队（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Frost Drake SnowStorm": {
+      "src": "MM Mountain - Frost Drake SnowStorm",
+      "zh": "MM 雪山 - 冰霜龙（暴风雪）",
+      "seg": "tips"
+    },
+    "MM Mountain - Wolf SnowStorm": {
+      "src": "MM Mountain - Wolf SnowStorm",
+      "zh": "MM 雪山 - 狼（暴风雪）",
+      "seg": "tips"
+    },
+    "MM Mountain - Ulv SnowStorm Night": {
+      "src": "MM Mountain - Ulv SnowStorm Night",
+      "zh": "MM 雪山 - 乌尔夫（暴风雪 夜晚）",
+      "seg": "tips"
+    },
+    "MM Mountain - Wolf Moder": {
+      "src": "MM Mountain - Wolf Moder",
+      "zh": "MM 雪山 - 狼（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Ulv Moder": {
+      "src": "MM Mountain - Ulv Moder",
+      "zh": "MM 雪山 - 乌尔夫（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Hatchling Moder": {
+      "src": "MM Mountain - Hatchling Moder",
+      "zh": "MM 雪山 - 幼龙（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Frost Drake Moder": {
+      "src": "MM Mountain - Frost Drake Moder",
+      "zh": "MM 雪山 - 冰霜龙（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Fenring Moder": {
+      "src": "MM Mountain - Fenring Moder",
+      "zh": "MM 雪山 - 芬狼（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Fenring Cultist Moder": {
+      "src": "MM Mountain - Fenring Cultist Moder",
+      "zh": "MM 雪山 - 芬狼邪教徒（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Fenring Brute Moder": {
+      "src": "MM Mountain - Fenring Brute Moder",
+      "zh": "MM 雪山 - 芬狼蛮兵（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Undead Wolf Moder": {
+      "src": "MM Mountain - Undead Wolf Moder",
+      "zh": "MM 雪山 - 亡灵狼（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Mountain - Skeleton Elite Moder": {
+      "src": "MM Mountain - Skeleton Elite Moder",
+      "zh": "MM 雪山 - 精英骷髅（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Plains - Lox Calf Day": {
+      "src": "MM Plains - Lox Calf Day",
+      "zh": "MM 北欧平原 - 幼年平原牦牛（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Fox Day": {
+      "src": "MM Plains - Fox Day",
+      "zh": "MM 北欧平原 - 狐狸（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Fox Cub Day": {
+      "src": "MM Plains - Fox Cub Day",
+      "zh": "MM 北欧平原 - 幼狐（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Habrok Day": {
+      "src": "MM Plains - Habrok Day",
+      "zh": "MM 北欧平原 - 哈布罗克（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Habrok Birb Day": {
+      "src": "MM Plains - Habrok Birb Day",
+      "zh": "MM 北欧平原 - 哈布罗克小鸟（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Hen Day": {
+      "src": "MM Plains - Hen Day",
+      "zh": "MM 北欧平原 - 母鸡（白天）",
+      "seg": "tips"
+    },
+    "MM Plains - Deathsquito Night": {
+      "src": "MM Plains - Deathsquito Night",
+      "zh": "MM 北欧平原 - 死亡蚊子（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Undead Wolf Night": {
+      "src": "MM Plains - Undead Wolf Night",
+      "zh": "MM 北欧平原 - 亡灵狼（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Acid Blob Night": {
+      "src": "MM Plains - Acid Blob Night",
+      "zh": "MM 北欧平原 - 酸液史莱姆（夜晚）",
+      "seg": "tips"
+    },
+    "MM Plains - Undead Hatchling after Moder": {
+      "src": "MM Plains - Undead Hatchling after Moder",
+      "zh": "MM 北欧平原 - 亡灵幼龙（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Plains - Goblin Skeleton after Yagluth": {
+      "src": "MM Plains - Goblin Skeleton after Yagluth",
+      "zh": "MM 北欧平原 - 哥布林骷髅（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Yagluth Ghost after Yagluth": {
+      "src": "MM Plains - Yagluth Ghost after Yagluth",
+      "zh": "MM 北欧平原 - 亚格鲁斯幽灵（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Fuling Shaman Yagluth": {
+      "src": "MM Plains - Fuling Shaman Yagluth",
+      "zh": "MM 北欧平原 - 哥布林萨满（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Fuling Berserker Yagluth": {
+      "src": "MM Plains - Fuling Berserker Yagluth",
+      "zh": "MM 北欧平原 - 哥布林狂战士（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Deathsquito Yagluth": {
+      "src": "MM Plains - Deathsquito Yagluth",
+      "zh": "MM 北欧平原 - 死亡蚊子（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Lox Yagluth": {
+      "src": "MM Plains - Lox Yagluth",
+      "zh": "MM 北欧平原 - 平原牦牛（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Growth Yagluth": {
+      "src": "MM Plains - Growth Yagluth",
+      "zh": "MM 北欧平原 - 藤蔓怪（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Giant Snake Yagluth": {
+      "src": "MM Plains - Giant Snake Yagluth",
+      "zh": "MM 北欧平原 - 巨蛇（亚格鲁斯后）",
+      "seg": "tips"
+    },
+    "MM Plains - Primal Deathsquito Queen": {
+      "src": "MM Plains - Primal Deathsquito Queen",
+      "zh": "MM 北欧平原 - 原初死亡蚊子（女王后）",
+      "seg": "tips"
+    },
+    "MM Plains - Undead Boar Mist Event": {
+      "src": "MM Plains - Undead Boar Mist Event",
+      "zh": "MM 北欧平原 - 亡灵鬓猪（迷雾事件）",
+      "seg": "tips"
+    },
+    "MM Plains - Goblin Skeleton Mist Event": {
+      "src": "MM Plains - Goblin Skeleton Mist Event",
+      "zh": "MM 北欧平原 - 哥布林骷髅（迷雾事件）",
+      "seg": "tips"
+    },
+    "MM Plains - Yagluth Ghost Mist Event": {
+      "src": "MM Plains - Yagluth Ghost Mist Event",
+      "zh": "MM 北欧平原 - 亚格鲁斯幽灵（迷雾事件）",
+      "seg": "tips"
+    },
+    "MM Plains - Giant Snake ThunderStorm": {
+      "src": "MM Plains - Giant Snake ThunderStorm",
+      "zh": "MM 北欧平原 - 巨蛇（雷暴）",
+      "seg": "tips"
+    },
+    "MM Ocean - Shark Day": {
+      "src": "MM Ocean - Shark Day",
+      "zh": "MM 海洋 - 鲨鱼（白天）",
+      "seg": "tips"
+    },
+    "MM Ocean - Sea Crab Day": {
+      "src": "MM Ocean - Sea Crab Day",
+      "zh": "MM 海洋 - 海蟹（白天）",
+      "seg": "tips"
+    },
+    "MM Ocean - Ghost Night": {
+      "src": "MM Ocean - Ghost Night",
+      "zh": "MM 海洋 - 幽灵（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ocean - Wraith Mist Night": {
+      "src": "MM Ocean - Wraith Mist Night",
+      "zh": "MM 海洋 - 怨灵（迷雾 夜晚）",
+      "seg": "tips"
+    },
+    "MM Ocean - Serpentling after Moder": {
+      "src": "MM Ocean - Serpentling after Moder",
+      "zh": "MM 海洋 - 小海蛇（冰霜龙母后）",
+      "seg": "tips"
+    },
+    "MM Ocean - Blood Serpent Yagluth Night": {
+      "src": "MM Ocean - Blood Serpent Yagluth Night",
+      "zh": "MM 海洋 - 血海蛇（亚格鲁斯后 夜晚）",
+      "seg": "tips"
+    },
+    "MM Ocean - Blood Serpentling Yagluth Night": {
+      "src": "MM Ocean - Blood Serpentling Yagluth Night",
+      "zh": "MM 海洋 - 血色小海蛇（亚格鲁斯后 夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Hare Night": {
+      "src": "MM Mistlands - Hare Night",
+      "zh": "MM 迷雾之境 - 野兔（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Bunny Day": {
+      "src": "MM Mistlands - Bunny Day",
+      "zh": "MM 迷雾之境 - 幼兔（白天）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Moth Night": {
+      "src": "MM Mistlands - Moth Night",
+      "zh": "MM 迷雾之境 - 飞蛾（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Night Bonus": {
+      "src": "MM Mistlands - Seeker Night Bonus",
+      "zh": "MM 迷雾之境 - 搜寻者（夜晚加成）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Goleming Day": {
+      "src": "MM Mistlands - Goleming Day",
+      "zh": "MM 迷雾之境 - 小石巨人（白天）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Wild Wisp Night": {
+      "src": "MM Mistlands - Wild Wisp Night",
+      "zh": "MM 迷雾之境 - 野生鬼火（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Ell Night": {
+      "src": "MM Mistlands - Ell Night",
+      "zh": "MM 迷雾之境 - 埃尔（夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Dverger Mage Fire": {
+      "src": "MM Mistlands - Dverger Mage Fire",
+      "zh": "MM 迷雾之境 - 矮人法师（火焰）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Dverger Mage Ice": {
+      "src": "MM Mistlands - Dverger Mage Ice",
+      "zh": "MM 迷雾之境 - 矮人法师（冰霜）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Dverger Mage Support": {
+      "src": "MM Mistlands - Dverger Mage Support",
+      "zh": "MM 迷雾之境 - 矮人法师（辅助）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Stormdrake Thunder": {
+      "src": "MM Mistlands - Stormdrake Thunder",
+      "zh": "MM 迷雾之境 - 风暴龙（雷暴）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Egg Queen Night": {
+      "src": "MM Mistlands - Seeker Egg Queen Night",
+      "zh": "MM 迷雾之境 - 搜寻者卵（女王后 夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Spawner Queen Night": {
+      "src": "MM Mistlands - Seeker Spawner Queen Night",
+      "zh": "MM 迷雾之境 - 搜寻者巢（女王后 夜晚）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Seeker Soldier Queen Progression": {
+      "src": "MM Mistlands - Seeker Soldier Queen Progression",
+      "zh": "MM 迷雾之境 - 搜寻者战士（女王进程阶段）",
+      "seg": "tips"
+    },
+    "MM Mistlands - Gjall Queen Progression": {
+      "src": "MM Mistlands - Gjall Queen Progression",
+      "zh": "MM 迷雾之境 - 壁虱后（女王进程阶段）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Charred Mage Night": {
+      "src": "MM Ashlands - Charred Mage Night",
+      "zh": "MM 灰烬之地 - 焦骸法师（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Asksvin Hatchling Night": {
+      "src": "MM Ashlands - Asksvin Hatchling Night",
+      "zh": "MM 灰烬之地 - 阿斯克温幼崽（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Volture Night": {
+      "src": "MM Ashlands - Volture Night",
+      "zh": "MM 灰烬之地 - 秃鹫（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Surtling Spawner Night": {
+      "src": "MM Ashlands - Surtling Spawner Night",
+      "zh": "MM 灰烬之地 - 火灵巢（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Blob Tar Night": {
+      "src": "MM Ashlands - Blob Tar Night",
+      "zh": "MM 灰烬之地 - 焦油史莱姆（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Blob Acid Night": {
+      "src": "MM Ashlands - Blob Acid Night",
+      "zh": "MM 灰烬之地 - 酸液史莱姆（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Scorched Greydwarf Forest Night": {
+      "src": "MM Ashlands - Scorched Greydwarf Forest Night",
+      "zh": "MM 灰烬之地 - 焦黑灰矮人（森林 夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Corrupted Wisp Forest Night": {
+      "src": "MM Ashlands - Corrupted Wisp Forest Night",
+      "zh": "MM 灰烬之地 - 腐化鬼火（森林 夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Undead Hatchling Night": {
+      "src": "MM Ashlands - Undead Hatchling Night",
+      "zh": "MM 灰烬之地 - 亡灵幼龙（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Ashlands Golem": {
+      "src": "MM Ashlands - Ashlands Golem",
+      "zh": "MM 灰烬之地 - 灰烬石巨人",
+      "seg": "tips"
+    },
+    "MM Ashlands - Troll Ashlands": {
+      "src": "MM Ashlands - Troll Ashlands",
+      "zh": "MM 灰烬之地 - 灰烬巨魔",
+      "seg": "tips"
+    },
+    "MM Ashlands - Morgen Night": {
+      "src": "MM Ashlands - Morgen Night",
+      "zh": "MM 灰烬之地 - 摩尔根（夜晚）",
+      "seg": "tips"
+    },
+    "MM Ashlands - Fallen Valkyrie Night": {
+      "src": "MM Ashlands - Fallen Valkyrie Night",
+      "zh": "MM 灰烬之地 - 堕落女武神（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Penguin Day": {
+      "src": "MM Deep North - Penguin Day",
+      "zh": "MM 极北 - 企鹅（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Goat Day": {
+      "src": "MM Deep North - Goat Day",
+      "zh": "MM 极北 - 山羊（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Elk Day": {
+      "src": "MM Deep North - Elk Day",
+      "zh": "MM 极北 - 麋鹿（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Polar Bear Night": {
+      "src": "MM Deep North - Polar Bear Night",
+      "zh": "MM 极北 - 北极熊（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Frostbjorn Night": {
+      "src": "MM Deep North - Frostbjorn Night",
+      "zh": "MM 极北 - 霜熊（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Yotun Night": {
+      "src": "MM Deep North - Yotun Night",
+      "zh": "MM 极北 - 约顿（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Frozen Greydwarf Forest Day": {
+      "src": "MM Deep North - Frozen Greydwarf Forest Day",
+      "zh": "MM 极北 - 冰冻灰矮人（森林 白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Frost Drake Day": {
+      "src": "MM Deep North - Frost Drake Day",
+      "zh": "MM 极北 - 冰霜龙（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Frost Drake Night": {
+      "src": "MM Deep North - Frost Drake Night",
+      "zh": "MM 极北 - 冰霜龙（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Stormdrake Snowstorm": {
+      "src": "MM Deep North - Stormdrake Snowstorm",
+      "zh": "MM 极北 - 风暴龙（暴风雪）",
+      "seg": "tips"
+    },
+    "MM Deep North - Frost Blob Day": {
+      "src": "MM Deep North - Frost Blob Day",
+      "zh": "MM 极北 - 冰霜史莱姆（白天）",
+      "seg": "tips"
+    },
+    "MM Deep North - Frost Blob Night": {
+      "src": "MM Deep North - Frost Blob Night",
+      "zh": "MM 极北 - 冰霜史莱姆（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Stone Golem": {
+      "src": "MM Deep North - Stone Golem",
+      "zh": "MM 极北 - 石巨人",
+      "seg": "tips"
+    },
+    "MM Deep North - Deep Sea Serpent": {
+      "src": "MM Deep North - Deep Sea Serpent",
+      "zh": "MM 极北 - 深海蛇",
+      "seg": "tips"
+    },
+    "MM Deep North - Skeleton Elite Night": {
+      "src": "MM Deep North - Skeleton Elite Night",
+      "zh": "MM 极北 - 精英骷髅（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Wraith Night": {
+      "src": "MM Deep North - Wraith Night",
+      "zh": "MM 极北 - 怨灵（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Lost Soul Night": {
+      "src": "MM Deep North - Lost Soul Night",
+      "zh": "MM 极北 - 迷失之魂（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Undead Wolf Night": {
+      "src": "MM Deep North - Undead Wolf Night",
+      "zh": "MM 极北 - 亡灵狼（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - Unbjorn Night": {
+      "src": "MM Deep North - Unbjorn Night",
+      "zh": "MM 极北 - 翁比约恩（夜晚）",
+      "seg": "tips"
+    },
+    "MM Deep North - TrollFrost Ultra Rare": {
+      "src": "MM Deep North - TrollFrost Ultra Rare",
+      "zh": "MM 极北 - 冰霜巨魔（超稀有）",
+      "seg": "tips"
+    },
+    "MM Deep North - Corpse Collector Night": {
+      "src": "MM Deep North - Corpse Collector Night",
+      "zh": "MM 极北 - 拾尸者（夜晚）",
+      "seg": "tips"
+    },
+    "Frozen GD shaman": {
+      "src": "Frozen GD shaman",
+      "zh": "冰冻灰矮人萨满",
+      "seg": "tips"
+    },
+    "Seal pup": {
+      "src": "Seal pup",
+      "zh": "幼海豹",
+      "seg": "tips"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "seg": "tips"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "seg": "tips"
+    },
+    "Blackwood": {
+      "src": "Blackwood",
+      "zh": "黑木",
+      "seg": "tips"
+    },
+    "Frostwood": {
+      "src": "Frostwood",
+      "zh": "巨木",
+      "seg": "tips"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "seg": "tips"
+    },
+    "Forsaken": {
+      "src": "Forsaken",
+      "zh": "被遗忘者",
+      "seg": "tips"
+    },
+    "Particles/Standard Surface2": {
+      "src": "Particles/Standard Surface2",
+      "zh": "Particles/Standard Surface2",
+      "seg": "tips"
+    },
+    "Particles/Standard Unlit2": {
+      "src": "Particles/Standard Unlit2",
+      "zh": "Particles/Standard Unlit2",
+      "seg": "tips"
+    },
+    "Tame": {
+      "src": "Tame",
+      "zh": "驯服",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Animal feeding disabled.": {
+      "src": "Animal feeding disabled.",
+      "zh": "动物喂养已禁用。",
+      "seg": "tips"
+    },
+    "Animal feeding enabled.": {
+      "src": "Animal feeding enabled.",
+      "zh": "动物喂养已启用。",
+      "seg": "tips"
+    },
+    "Follow": {
+      "src": "Follow",
+      "zh": "跟随",
+      "seg": "tips"
+    },
+    "Guard": {
+      "src": "Guard",
+      "zh": "守卫",
+      "seg": "tips"
+    },
+    "Mount Storage": {
+      "src": "Mount Storage",
+      "zh": "坐骑储物",
+      "seg": "tips"
+    },
+    "A saddle is required to use mount storage.": {
+      "src": "A saddle is required to use mount storage.",
+      "zh": "需要鞍具才能使用坐骑储物。",
+      "seg": "tips"
+    },
+    "Mount storage is unavailable.": {
+      "src": "Mount storage is unavailable.",
+      "zh": "坐骑储物不可用。",
+      "seg": "tips"
+    },
+    "Empty mount storage before removing the saddle.": {
+      "src": "Empty mount storage before removing the saddle.",
+      "zh": "移除鞍具前请先清空坐骑储物。",
+      "seg": "tips"
+    },
+    "BalrondMonsterMayhem runtime creature diagnostic": {
+      "src": "BalrondMonsterMayhem runtime creature diagnostic",
+      "zh": "BalrondMonsterMayhem 运行时生物诊断",
+      "seg": "tips"
+    },
+    "BalrondMonsterMayhem SpawnSystem diagnostic": {
+      "src": "BalrondMonsterMayhem SpawnSystem diagnostic",
+      "zh": "BalrondMonsterMayhem SpawnSystem 诊断",
+      "seg": "tips"
+    },
+    "BalrondMonsterMayhem release-readiness diagnostic": {
+      "src": "BalrondMonsterMayhem release-readiness diagnostic",
+      "zh": "BalrondMonsterMayhem 发布就绪诊断",
+      "seg": "tips"
+    },
+    "BalrondMonsterMayhem lifecycle diagnostic": {
+      "src": "BalrondMonsterMayhem lifecycle diagnostic",
+      "zh": "BalrondMonsterMayhem 生命周期诊断",
+      "seg": "tips"
+    },
+    "Shows BalrondMonsterMayhem debug/admin commands.": {
+      "src": "Shows BalrondMonsterMayhem debug/admin commands.",
+      "zh": "显示 BalrondMonsterMayhem 的调试/管理命令。",
+      "seg": "tips"
+    },
+    "Shows MM runtime ownership/configuration status.": {
+      "src": "Shows MM runtime ownership/configuration status.",
+      "zh": "显示 MM 的运行时归属/配置状态。",
+      "seg": "tips"
+    },
+    "Writes full read-only MM creature/drop/spawn/event reports.": {
+      "src": "Writes full read-only MM creature/drop/spawn/event reports.",
+      "zh": "写入完整的只读 MM 生物/掉落/生成/事件报告。",
+      "seg": "tips"
+    },
+    "Shows one creature. Usage: mm_monster <prefabId>.": {
+      "src": "Shows one creature. Usage: mm_monster <prefabId>.",
+      "zh": "显示单个生物。用法：mm_monster <prefabId>。",
+      "seg": "tips"
+    },
+    "Shows SpawnSystem rows. Usage: mm_spawn <prefabId or spawnName>.": {
+      "src": "Shows SpawnSystem rows. Usage: mm_spawn <prefabId or spawnName>.",
+      "zh": "显示 SpawnSystem 行。用法：mm_spawn <prefabId 或 spawnName>。",
+      "seg": "tips"
+    },
+    "Shows one RandomEvent. Usage: mm_event <eventId>.": {
+      "src": "Shows one RandomEvent. Usage: mm_event <eventId>.",
+      "zh": "显示单个随机事件。用法：mm_event <eventId>。",
+      "seg": "tips"
+    },
+    "Shows default attack/HP phase data. Usage: mm_boss <bossPrefabId>.": {
+      "src": "Shows default attack/HP phase data. Usage: mm_boss <bossPrefabId>.",
+      "zh": "显示默认攻击/生命值阶段数据。用法：mm_boss <bossPrefabId>。",
+      "seg": "tips"
+    },
+    "Shows active Minor Mutation runtime counts.": {
+      "src": "Shows active Minor Mutation runtime counts.",
+      "zh": "显示当前生效的轻微变异运行时计数。",
+      "seg": "tips"
+    },
+    "Host-only dev test. mm_boss_test <bossId> <attackId> on|off, status, clear.": {
+      "src": "Host-only dev test. mm_boss_test <bossId> <attackId> on|off, status, clear.",
+      "zh": "仅主机可用的开发测试。mm_boss_test <bossId> <attackId> on|off、status、clear。",
+      "seg": "tips"
+    },
+    "not ready": {
+      "src": "not ready",
+      "zh": "未就绪",
+      "seg": "tips"
+    },
+    "on": {
+      "src": "on",
+      "zh": "",
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "",
+      "seg": "tips"
+    },
+    "00 - Server": {
+      "src": "00 - Server",
+      "zh": "00 - 服务器",
+      "seg": "tips"
+    },
+    "When enabled, Monster Mayhem gameplay configuration is authoritative on the server.": {
+      "src": "When enabled, Monster Mayhem gameplay configuration is authoritative on the server.",
+      "zh": "启用后，怪物大乱斗的玩法配置以服务器为准。",
+      "seg": "tips"
+    },
+    "10 - Creature Systems": {
+      "src": "10 - Creature Systems",
+      "zh": "10 - 生物系统",
+      "seg": "tips"
+    },
+    "Enable Monster Stat and Drop Rules": {
+      "src": "Enable Monster Stat and Drop Rules",
+      "zh": "启用怪物属性与掉落规则",
+      "seg": "tips"
+    },
+    "Apply Monster Mayhem and migrated BAO creature health/stat/drop rules. Requires a full game/server restart after changing.": {
+      "src": "Apply Monster Mayhem and migrated BAO creature health/stat/drop rules. Requires a full game/server restart after changing.",
+      "zh": "应用怪物大乱斗及迁移自 BAO 的生物生命值/属性/掉落规则。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Resistance Overhaul": {
+      "src": "Enable Resistance Overhaul",
+      "zh": "启用抗性重构",
+      "seg": "tips"
+    },
+    "Apply Monster Mayhem as the final creature DamageModifiers/Spirit authority. Requires a full game/server restart after changing.": {
+      "src": "Apply Monster Mayhem as the final creature DamageModifiers/Spirit authority. Requires a full game/server restart after changing.",
+      "zh": "以怪物大乱斗作为生物最终伤害修正/精神伤害的权威来源。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Spawn Overhaul": {
+      "src": "Enable Spawn Overhaul",
+      "zh": "启用生成重构",
+      "seg": "tips"
+    },
+    "Apply the Monster Mayhem Golden Master to global SpawnSystem lists. Existing vanilla rows are edited in place and new rows are append-only. Requires a full game/server restart after changing.": {
+      "src": "Apply the Monster Mayhem Golden Master to global SpawnSystem lists. Existing vanilla rows are edited in place and new rows are append-only. Requires a full game/server restart after changing.",
+      "zh": "将怪物大乱斗黄金基准（Golden Master）应用到全局 SpawnSystem 列表。原版现有行原位编辑，新行仅追加。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Random Event Overhaul": {
+      "src": "Enable Random Event Overhaul",
+      "zh": "启用随机事件重构",
+      "seg": "tips"
+    },
+    "Apply Monster Mayhem RandomEvent edits/additions. PersistentEvent and AltBiome data remain native/audited. Requires a full game/server restart after changing.": {
+      "src": "Apply Monster Mayhem RandomEvent edits/additions. PersistentEvent and AltBiome data remain native/audited. Requires a full game/server restart after changing.",
+      "zh": "应用怪物大乱斗的随机事件修改/新增。PersistentEvent 与 AltBiome 数据保持原生并经审计。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Boss Attack Rules": {
+      "src": "Enable Boss Attack Rules",
+      "zh": "启用 Boss 攻击规则",
+      "seg": "tips"
+    },
+    "Apply BossAttackDefinitions ADD/EDIT/REMOVE rules and native HP phase gates. Requires a full game/server restart after changing.": {
+      "src": "Apply BossAttackDefinitions ADD/EDIT/REMOVE rules and native HP phase gates. Requires a full game/server restart after changing.",
+      "zh": "应用 BossAttackDefinitions 的添加/编辑/移除规则及原生生命值阶段门槛。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Generated CreatureSpawner Prefabs": {
+      "src": "Enable Generated CreatureSpawner Prefabs",
+      "zh": "启用生成的 CreatureSpawner 预制体",
+      "seg": "tips"
+    },
+    "Register Monster Mayhem generated CreatureSpawner prefabs. Requires a full game/server restart after changing.": {
+      "src": "Register Monster Mayhem generated CreatureSpawner prefabs. Requires a full game/server restart after changing.",
+      "zh": "注册怪物大乱斗生成的 CreatureSpawner 预制体。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Egg Hatching": {
+      "src": "Enable Egg Hatching",
+      "zh": "启用蛋孵化",
+      "seg": "tips"
+    },
+    "Apply Monster Mayhem egg hatch mappings. Requires a full game/server restart after changing.": {
+      "src": "Apply Monster Mayhem egg hatch mappings. Requires a full game/server restart after changing.",
+      "zh": "应用怪物大乱斗的孵蛋映射。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Young Creature Growth": {
+      "src": "Enable Young Creature Growth",
+      "zh": "启用幼年生物成长",
+      "seg": "tips"
+    },
+    "Apply Monster Mayhem Growup mappings for young creatures. Requires a full game/server restart after changing.": {
+      "src": "Apply Monster Mayhem Growup mappings for young creatures. Requires a full game/server restart after changing.",
+      "zh": "应用怪物大乱斗的幼年生物成长映射。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Minimum Players For Random Events": {
+      "src": "Minimum Players For Random Events",
+      "zh": "触发随机事件的最少玩家数",
+      "seg": "tips"
+    },
+    "20 - Boss Combat": {
+      "src": "20 - Boss Combat",
+      "zh": "20 - Boss 战斗",
+      "seg": "tips"
+    },
+    "Enable Boss Combat Profiles": {
+      "src": "Enable Boss Combat Profiles",
+      "zh": "启用 Boss 战斗配置",
+      "seg": "tips"
+    },
+    "Enable MM's owner-authoritative boss runtime layer: modest group scaling, disengaged regeneration and reactive damage. Does not replace resistance/drop/spawn systems.": {
+      "src": "Enable MM's owner-authoritative boss runtime layer: modest group scaling, disengaged regeneration and reactive damage. Does not replace resistance/drop/spawn systems.",
+      "zh": "启用 MM 由所有者权威驱动的 Boss 运行时层：适度的团队规模缩放、脱战再生与反噬伤害。不会取代抗性/掉落/生成系统。",
+      "seg": "tips"
+    },
+    "Enable Nearby Player Scaling": {
+      "src": "Enable Nearby Player Scaling",
+      "zh": "启用附近玩家缩放",
+      "seg": "tips"
+    },
+    "Scale each boss once from the number of living players near it. The scale is snapshotted in the boss ZDO and does not rebuild prefab stats.": {
+      "src": "Scale each boss once from the number of living players near it. The scale is snapshotted in the boss ZDO and does not rebuild prefab stats.",
+      "zh": "根据 Boss 附近存活玩家数量对其做一次性缩放。缩放结果快照保存在 Boss 的 ZDO 中，不会重建预制体属性。",
+      "seg": "tips"
+    },
+    "Health Per Extra Player Percent": {
+      "src": "Health Per Extra Player Percent",
+      "zh": "每额外一名玩家的生命值加成（%）",
+      "seg": "tips"
+    },
+    "Damage Per Extra Player Percent": {
+      "src": "Damage Per Extra Player Percent",
+      "zh": "每额外一名玩家的伤害加成（%）",
+      "seg": "tips"
+    },
+    "Maximum Group Scaling Bonus Percent": {
+      "src": "Maximum Group Scaling Bonus Percent",
+      "zh": "团队缩放最大加成（%）",
+      "seg": "tips"
+    },
+    "Player Count Radius": {
+      "src": "Player Count Radius",
+      "zh": "玩家计数半径",
+      "seg": "tips"
+    },
+    "Enable Disengaged Regeneration": {
+      "src": "Enable Disengaged Regeneration",
+      "zh": "启用脱战再生",
+      "seg": "tips"
+    },
+    "Allow damaged bosses to regenerate only after combat engagement has ended. Any target, nearby living player or new damage stops the regeneration timer.": {
+      "src": "Allow damaged bosses to regenerate only after combat engagement has ended. Any target, nearby living player or new damage stops the regeneration timer.",
+      "zh": "允许受伤的 Boss 仅在战斗结束后再生。任何目标、附近的存活玩家或新的伤害都会停止再生计时器。",
+      "seg": "tips"
+    },
+    "Regeneration Percent Per Second": {
+      "src": "Regeneration Percent Per Second",
+      "zh": "每秒再生百分比",
+      "seg": "tips"
+    },
+    "Regeneration Engagement Radius": {
+      "src": "Regeneration Engagement Radius",
+      "zh": "再生交战半径",
+      "seg": "tips"
+    },
+    "Enable Reactive Damage": {
+      "src": "Enable Reactive Damage",
+      "zh": "启用反噬伤害",
+      "seg": "tips"
+    },
+    "Reflect a small portion of actual player damage received by a boss back to the attacking player. Uses the original hit damage types and never changes boss resistances.": {
+      "src": "Reflect a small portion of actual player damage received by a boss back to the attacking player. Uses the original hit damage types and never changes boss resistances.",
+      "zh": "将 Boss 实际受到的玩家伤害的一小部分反弹给攻击者。使用原命中的伤害类型，且绝不改变 Boss 的抗性。",
+      "seg": "tips"
+    },
+    "Reactive Damage Percent": {
+      "src": "Reactive Damage Percent",
+      "zh": "反噬伤害百分比",
+      "seg": "tips"
+    },
+    "Reactive Damage Max Per Hit": {
+      "src": "Reactive Damage Max Per Hit",
+      "zh": "每次受击反噬伤害上限",
+      "seg": "tips"
+    },
+    "Enable Boss Health Phases": {
+      "src": "Enable Boss Health Phases",
+      "zh": "启用 Boss 生命值阶段",
+      "seg": "tips"
+    },
+    "Persist highest reached phase at 75/50/25% HP. New attacks unlock at 75/50%; Enrage for 6 seconds at 75/50%, permanent at 25%. Phases do not regress.": {
+      "src": "Persist highest reached phase at 75/50/25% HP. New attacks unlock at 75/50%; Enrage for 6 seconds at 75/50%, permanent at 25%. Phases do not regress.",
+      "zh": "在生命值 75/50/25% 时记录已达到的最高阶段。新攻击在 75/50% 解锁；75/50% 时狂暴 6 秒，25% 起永久狂暴。阶段不会回退。",
+      "seg": "tips"
+    },
+    "Enable Enrage On Phase Change": {
+      "src": "Enable Enrage On Phase Change",
+      "zh": "启用阶段转换狂暴",
+      "seg": "tips"
+    },
+    "Apply a timed Enrage on reaching 75% and 50% HP, then permanent Enrage from 25% HP until death. FrozenKing uses its authored final phase.": {
+      "src": "Apply a timed Enrage on reaching 75% and 50% HP, then permanent Enrage from 25% HP until death. FrozenKing uses its authored final phase.",
+      "zh": "在生命值达到 75% 和 50% 时施加限时狂暴，生命值降至 25% 起永久狂暴直至死亡。冰霜之王使用其自带的最终阶段。",
+      "seg": "tips"
+    },
+    "Enrage Damage Percent": {
+      "src": "Enrage Damage Percent",
+      "zh": "狂暴伤害百分比",
+      "seg": "tips"
+    },
+    "Enrage Burst Duration Seconds": {
+      "src": "Enrage Burst Duration Seconds",
+      "zh": "狂暴爆发持续时间（秒）",
+      "seg": "tips"
+    },
+    "Enrage VFX Prefab ID": {
+      "src": "Enrage VFX Prefab ID",
+      "zh": "狂暴特效预制体 ID",
+      "seg": "tips"
+    },
+    "DEV Boss Attack Test Overrides": {
+      "src": "DEV Boss Attack Test Overrides",
+      "zh": "开发用 Boss 攻击测试覆盖",
+      "seg": "tips"
+    },
+    "DEV ONLY. Temporary HP-gate overrides formatted BossPrefab:AttackPrefab;... . Used by host mm_boss_test before spawning a boss; synchronized to clients (including AI owners). Clear after testing. Changes do not force AI cooldown/range/target behavior.": {
+      "src": "DEV ONLY. Temporary HP-gate overrides formatted BossPrefab:AttackPrefab;... . Used by host mm_boss_test before spawning a boss; synchronized to clients (including AI owners). Clear after testing. Changes do not force AI cooldown/range/target behavior.",
+      "zh": "仅限开发。临时的生命值门槛覆盖，格式为 BossPrefab:AttackPrefab;... 。由主机在生成 Boss 前通过 mm_boss_test 使用；同步到客户端（包括 AI 所有者）。测试后请清除。更改不会强制改变 AI 的冷却/射程/目标行为。",
+      "seg": "tips"
+    },
+    "30 - Creature Taming": {
+      "src": "30 - Creature Taming",
+      "zh": "30 - 生物驯服",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "seg": "tips"
+    },
+    "Enable vanilla Tameable mechanics configured by Monster Mayhem: feeding, capability-based stances, breeding and growth integration. This is not a player skill. Runtime stance/feeding gates stop immediately when disabled; structural tame/breeding changes require a full game/server restart.": {
+      "src": "Enable vanilla Tameable mechanics configured by Monster Mayhem: feeding, capability-based stances, breeding and growth integration. This is not a player skill. Runtime stance/feeding gates stop immediately when disabled; structural tame/breeding changes require a full game/server restart.",
+      "zh": "启用由怪物大乱斗配置的原版驯服机制：喂养、基于能力的姿态、繁殖与成长联动。这不是玩家技能。禁用后运行时姿态/喂养门槛立即停止；结构性的驯服/繁殖更改需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Enable Animal Container Feeding": {
+      "src": "Enable Animal Container Feeding",
+      "zh": "启用动物容器取食",
+      "seg": "tips"
+    },
+    "Allow tameable creatures to consume valid food from explicitly enabled normal containers.": {
+      "src": "Allow tameable creatures to consume valid food from explicitly enabled normal containers.",
+      "zh": "允许可驯服生物从明确启用的普通容器中取食有效食物。",
+      "seg": "tips"
+    },
+    "Container Feeding Search Range": {
+      "src": "Container Feeding Search Range",
+      "zh": "容器取食搜索范围",
+      "seg": "tips"
+    },
+    "Container Feeding Interaction Range": {
+      "src": "Container Feeding Interaction Range",
+      "zh": "容器取食交互范围",
+      "seg": "tips"
+    },
+    "Container Feeding Search Interval": {
+      "src": "Container Feeding Search Interval",
+      "zh": "容器取食搜索间隔",
+      "seg": "tips"
+    },
+    "Successful Feeding Progress Bonus": {
+      "src": "Successful Feeding Progress Bonus",
+      "zh": "成功喂养进度加成",
+      "seg": "tips"
+    },
+    "Defensive Retaliation Radius": {
+      "src": "Defensive Retaliation Radius",
+      "zh": "防御反击半径",
+      "seg": "tips"
+    },
+    "Follow Retaliation Radius": {
+      "src": "Follow Retaliation Radius",
+      "zh": "跟随反击半径",
+      "seg": "tips"
+    },
+    "Guard Detection Radius": {
+      "src": "Guard Detection Radius",
+      "zh": "守卫侦测半径",
+      "seg": "tips"
+    },
+    "Guard Pursuit Radius": {
+      "src": "Guard Pursuit Radius",
+      "zh": "守卫追击半径",
+      "seg": "tips"
+    },
+    "Protect Combat Radius": {
+      "src": "Protect Combat Radius",
+      "zh": "保护战斗半径",
+      "seg": "tips"
+    },
+    "35 - Creature Performance": {
+      "src": "35 - Creature Performance",
+      "zh": "35 - 生物性能",
+      "seg": "tips"
+    },
+    "Enable Tamed Creature Optimization": {
+      "src": "Enable Tamed Creature Optimization",
+      "zh": "启用驯服生物优化",
+      "seg": "tips"
+    },
+    "Throttle owner-side BaseAI.UpdateAI for safe idle/far MM tame states. If anwo.IdleBeasts is installed, Monster Mayhem yields this feature completely and does not patch BaseAI.UpdateAI.": {
+      "src": "Throttle owner-side BaseAI.UpdateAI for safe idle/far MM tame states. If anwo.IdleBeasts is installed, Monster Mayhem yields this feature completely and does not patch BaseAI.UpdateAI.",
+      "zh": "对安全的 MM 驯服生物空闲/远离状态，降低所有者端 BaseAI.UpdateAI 的调用频率。若安装了 anwo.IdleBeasts，怪物大乱斗会完全让出此功能，且不修补 BaseAI.UpdateAI。",
+      "seg": "tips"
+    },
+    "Rest Idle Tamed Creatures": {
+      "src": "Rest Idle Tamed Creatures",
+      "zh": "空闲驯服生物休眠",
+      "seg": "tips"
+    },
+    "Allow managed land tames in Roam/Stay to enter a low-frequency AI rest state when idle and no player is nearby. Follow/Protect never rest; Guard never rests.": {
+      "src": "Allow managed land tames in Roam/Stay to enter a low-frequency AI rest state when idle and no player is nearby. Follow/Protect never rest; Guard never rests.",
+      "zh": "允许处于漫游/驻留状态的受管陆地驯兽在空闲且附近无玩家时进入低频 AI 休眠状态。跟随/保护永不休眠；守卫永不休眠。",
+      "seg": "tips"
+    },
+    "Idle Seconds Before Rest": {
+      "src": "Idle Seconds Before Rest",
+      "zh": "休眠前空闲秒数",
+      "seg": "tips"
+    },
+    "Rest AI Interval": {
+      "src": "Rest AI Interval",
+      "zh": "休眠 AI 间隔",
+      "seg": "tips"
+    },
+    "Throttle Far Tamed Creatures": {
+      "src": "Throttle Far Tamed Creatures",
+      "zh": "远处驯服生物降频",
+      "seg": "tips"
+    },
+    "Reduce owner-side BaseAI.UpdateAI frequency for safe managed land tames far from every player. Follow/Protect remain full-speed.": {
+      "src": "Reduce owner-side BaseAI.UpdateAI frequency for safe managed land tames far from every player. Follow/Protect remain full-speed.",
+      "zh": "对距离所有玩家都很远的受管陆地驯兽，降低所有者端 BaseAI.UpdateAI 的频率。跟随/保护保持全速。",
+      "seg": "tips"
+    },
+    "Far AI Interval": {
+      "src": "Far AI Interval",
+      "zh": "远距 AI 间隔",
+      "seg": "tips"
+    },
+    "31 - Deer": {
+      "src": "31 - Deer",
+      "zh": "31 - 鹿",
+      "seg": "tips"
+    },
+    "Enable Deer Taming": {
+      "src": "Enable Deer Taming",
+      "zh": "启用鹿驯服",
+      "seg": "tips"
+    },
+    "Make vanilla Deer tameable and breedable. Deer + Stag_bal produce DeerFawn_bal; DeerFawn growth resolves to Deer/Stag through Monster Mayhem growth rules.": {
+      "src": "Make vanilla Deer tameable and breedable. Deer + Stag_bal produce DeerFawn_bal; DeerFawn growth resolves to Deer/Stag through Monster Mayhem growth rules.",
+      "zh": "使原版鹿可驯服、可繁殖。鹿 + Stag_bal 会产出 DeerFawn_bal；DeerFawn 通过怪物大乱斗的成长规则成长为鹿/雄鹿。",
+      "seg": "tips"
+    },
+    "Comma-separated item prefab IDs accepted by Deer.": {
+      "src": "Comma-separated item prefab IDs accepted by Deer.",
+      "zh": "鹿可接受的食物物品预制体 ID，以逗号分隔。",
+      "seg": "tips"
+    },
+    "Deer Fed Duration": {
+      "src": "Deer Fed Duration",
+      "zh": "鹿的饱食持续时间",
+      "seg": "tips"
+    },
+    "Deer Breeding Population Limit": {
+      "src": "Deer Breeding Population Limit",
+      "zh": "鹿繁殖数量上限",
+      "seg": "tips"
+    },
+    "Deer Pregnancy Chance": {
+      "src": "Deer Pregnancy Chance",
+      "zh": "鹿的怀孕几率",
+      "seg": "tips"
+    },
+    "Deer Pregnancy Duration": {
+      "src": "Deer Pregnancy Duration",
+      "zh": "鹿的怀孕时长",
+      "seg": "tips"
+    },
+    "32 - Hare": {
+      "src": "32 - Hare",
+      "zh": "32 - 野兔",
+      "seg": "tips"
+    },
+    "Enable Hare Taming": {
+      "src": "Enable Hare Taming",
+      "zh": "启用野兔驯服",
+      "seg": "tips"
+    },
+    "Make vanilla Hare tameable and breedable. Hare produces Bunny_bal; Bunny_bal grows into Hare.": {
+      "src": "Make vanilla Hare tameable and breedable. Hare produces Bunny_bal; Bunny_bal grows into Hare.",
+      "zh": "使原版野兔可驯服、可繁殖。野兔会产出 Bunny_bal；Bunny_bal 会成长为野兔。",
+      "seg": "tips"
+    },
+    "Comma-separated item prefab IDs accepted by Hare.": {
+      "src": "Comma-separated item prefab IDs accepted by Hare.",
+      "zh": "野兔可接受的食物物品预制体 ID，以逗号分隔。",
+      "seg": "tips"
+    },
+    "Hare Fed Duration": {
+      "src": "Hare Fed Duration",
+      "zh": "野兔的饱食持续时间",
+      "seg": "tips"
+    },
+    "Hare Breeding Population Limit": {
+      "src": "Hare Breeding Population Limit",
+      "zh": "野兔繁殖数量上限",
+      "seg": "tips"
+    },
+    "Hare Pregnancy Chance": {
+      "src": "Hare Pregnancy Chance",
+      "zh": "野兔的怀孕几率",
+      "seg": "tips"
+    },
+    "Hare Pregnancy Duration": {
+      "src": "Hare Pregnancy Duration",
+      "zh": "野兔的怀孕时长",
+      "seg": "tips"
+    },
+    "33 - Seal": {
+      "src": "33 - Seal",
+      "zh": "33 - 海豹",
+      "seg": "tips"
+    },
+    "Enable Seal Taming": {
+      "src": "Enable Seal Taming",
+      "zh": "启用海豹驯服",
+      "seg": "tips"
+    },
+    "Enable vanilla Tameable/breeding mechanics for Seal / Seal_Pup when those prefabs are available from Absolute Overhaul/Valheim content.": {
+      "src": "Enable vanilla Tameable/breeding mechanics for Seal / Seal_Pup when those prefabs are available from Absolute Overhaul/Valheim content.",
+      "zh": "当海豹 / Seal_Pup 预制体可从 Absolute Overhaul/英灵神殿内容中获取时，为其启用原版驯服/繁殖机制。",
+      "seg": "tips"
+    },
+    "Comma-separated item prefab IDs accepted by Seal.": {
+      "src": "Comma-separated item prefab IDs accepted by Seal.",
+      "zh": "海豹可接受的食物物品预制体 ID，以逗号分隔。",
+      "seg": "tips"
+    },
+    "Seal Fed Duration": {
+      "src": "Seal Fed Duration",
+      "zh": "海豹的饱食持续时间",
+      "seg": "tips"
+    },
+    "Seal Breeding Population Limit": {
+      "src": "Seal Breeding Population Limit",
+      "zh": "海豹繁殖数量上限",
+      "seg": "tips"
+    },
+    "Seal Pregnancy Chance": {
+      "src": "Seal Pregnancy Chance",
+      "zh": "海豹的怀孕几率",
+      "seg": "tips"
+    },
+    "Seal Pregnancy Duration": {
+      "src": "Seal Pregnancy Duration",
+      "zh": "海豹的怀孕时长",
+      "seg": "tips"
+    },
+    "Seal Pup Grow Time": {
+      "src": "Seal Pup Grow Time",
+      "zh": "幼海豹成长时间",
+      "seg": "tips"
+    },
+    "34 - Kvastur": {
+      "src": "34 - Kvastur",
+      "zh": "34 - 卡斯图尔",
+      "seg": "tips"
+    },
+    "Enable Buildable Kvastur": {
+      "src": "Enable Buildable Kvastur",
+      "zh": "启用可建造的卡斯图尔",
+      "seg": "tips"
+    },
+    "Expose MM-owned Kvastur_bal in the Hammer. The build cost prefers BAO KvasturCharm_bal x1 when available and otherwise falls back to Wood x1; no crafting station is required. The network prefab is always registered for existing-world/save compatibility. Requires a full game/server restart after changing.": {
+      "src": "Expose MM-owned Kvastur_bal in the Hammer. The build cost prefers BAO KvasturCharm_bal x1 when available and otherwise falls back to Wood x1; no crafting station is required. The network prefab is always registered for existing-world/save compatibility. Requires a full game/server restart after changing.",
+      "zh": "在锤子建造菜单中提供 MM 的 Kvastur_bal。建造费用优先使用 BAO 的 KvasturCharm_bal x1（如可用），否则回退为木材 x1；无需制作台。无论何种情况都会注册网络预制体，以兼容已有世界/存档。更改后需完全重启游戏/服务器。",
+      "seg": "tips"
+    },
+    "Kvastur Damage Multiplier": {
+      "src": "Kvastur Damage Multiplier",
+      "zh": "卡斯图尔伤害倍率",
+      "seg": "tips"
+    },
+    "Kvastur Roam Range": {
+      "src": "Kvastur Roam Range",
+      "zh": "卡斯图尔漫游范围",
+      "seg": "tips"
+    },
+    "40 - Minor Mutations": {
+      "src": "40 - Minor Mutations",
+      "zh": "40 - 轻微变异",
+      "seg": "tips"
+    },
+    "Enable lightweight per-instance creature mutations. Mutation rolls are owner-authoritative, persisted in ZDO and never create or rename prefabs. Existing rolled state is not rerolled. Restart recommended after changing mutation settings.": {
+      "src": "Enable lightweight per-instance creature mutations. Mutation rolls are owner-authoritative, persisted in ZDO and never create or rename prefabs. Existing rolled state is not rerolled. Restart recommended after changing mutation settings.",
+      "zh": "启用轻量的逐个体生物变异。变异判定由所有者权威执行，保存在 ZDO 中，且绝不创建或重命名预制体。已掷出的变异状态不会重掷。更改变异设置后建议重启。",
+      "seg": "tips"
+    },
+    "Base Mutation Chance Percent": {
+      "src": "Base Mutation Chance Percent",
+      "zh": "基础变异几率（%）",
+      "seg": "tips"
+    },
+    "Mutation Chance Per Star Percent": {
+      "src": "Mutation Chance Per Star Percent",
+      "zh": "每星变异几率（%）",
+      "seg": "tips"
+    },
+    "Allow Boss Mutations After First Defeat": {
+      "src": "Allow Boss Mutations After First Defeat",
+      "zh": "允许 Boss 在首次被击败后变异",
+      "seg": "tips"
+    },
+    "Bosses can roll mutations only after this boss encounter was defeated at least once in the current world. First progression kill remains mutation-free.": {
+      "src": "Bosses can roll mutations only after this boss encounter was defeated at least once in the current world. First progression kill remains mutation-free.",
+      "zh": "Boss 只有在其遭遇战于当前世界中被击败至少一次后，才会掷出变异。首次剧情击杀不会出现变异。",
+      "seg": "tips"
+    },
+    "Enable Robust": {
+      "src": "Enable Robust",
+      "zh": "启用强健",
+      "seg": "tips"
+    },
+    "Allow Robust mutation.": {
+      "src": "Allow Robust mutation.",
+      "zh": "允许强健变异。",
+      "seg": "tips"
+    },
+    "Robust Max Health Percent": {
+      "src": "Robust Max Health Percent",
+      "zh": "强健最大生命值百分比",
+      "seg": "tips"
+    },
+    "Enable Ferocious": {
+      "src": "Enable Ferocious",
+      "zh": "启用凶猛",
+      "seg": "tips"
+    },
+    "Allow Ferocious mutation.": {
+      "src": "Allow Ferocious mutation.",
+      "zh": "允许凶猛变异。",
+      "seg": "tips"
+    },
+    "Ferocious Damage Percent": {
+      "src": "Ferocious Damage Percent",
+      "zh": "凶猛伤害百分比",
+      "seg": "tips"
+    },
+    "Enable Swift": {
+      "src": "Enable Swift",
+      "zh": "启用迅捷",
+      "seg": "tips"
+    },
+    "Allow Swift mutation.": {
+      "src": "Allow Swift mutation.",
+      "zh": "允许迅捷变异。",
+      "seg": "tips"
+    },
+    "Swift Movement Speed Percent": {
+      "src": "Swift Movement Speed Percent",
+      "zh": "迅捷移动速度百分比",
+      "seg": "tips"
+    },
+    "Enable Resistant": {
+      "src": "Enable Resistant",
+      "zh": "启用抗性",
+      "seg": "tips"
+    },
+    "Allow Resistant mutation. It selects exactly one currently Normal damage modifier and raises only that modifier to SlightlyResistant. If none are Normal, a different mutation is selected.": {
+      "src": "Allow Resistant mutation. It selects exactly one currently Normal damage modifier and raises only that modifier to SlightlyResistant. If none are Normal, a different mutation is selected.",
+      "zh": "允许抗性变异。它会恰好选择一个当前为普通的伤害修正项，并仅把该修正提升为轻微抗性。如果没有普通项，则选择其他变异。",
+      "seg": "tips"
+    },
+    "Mutated Visual Scale Percent": {
+      "src": "Mutated Visual Scale Percent",
+      "zh": "变异体型缩放百分比",
+      "seg": "tips"
+    },
+    "Excluded Prefab IDs": {
+      "src": "Excluded Prefab IDs",
+      "zh": "排除的预制体 ID",
+      "seg": "tips"
+    },
+    "Optional comma-separated exact prefab IDs that must never receive MM mutations. Intended for compatibility with external affix/mutation systems. No external mod is guessed automatically.": {
+      "src": "Optional comma-separated exact prefab IDs that must never receive MM mutations. Intended for compatibility with external affix/mutation systems. No external mod is guessed automatically.",
+      "zh": "可选的、以逗号分隔的精确预制体 ID 列表，这些生物绝不会获得 MM 变异。用于兼容外部的词缀/变异系统。不会自动猜测任何外部模组。",
+      "seg": "tips"
+    },
+    "90 - Diagnostics": {
+      "src": "90 - Diagnostics",
+      "zh": "90 - 诊断",
+      "seg": "tips"
+    },
+    "Debug Mode": {
+      "src": "Debug Mode",
+      "zh": "调试模式",
+      "seg": "tips"
+    },
+    "Enable read-only Monster Mayhem runtime diagnostics and terminal dump commands. Does not change gameplay data.": {
+      "src": "Enable read-only Monster Mayhem runtime diagnostics and terminal dump commands. Does not change gameplay data.",
+      "zh": "启用只读的怪物大乱斗运行时诊断与终端导出命令。不会更改游戏数据。",
+      "seg": "tips"
+    },
+    "Write Reports On World Load": {
+      "src": "Write Reports On World Load",
+      "zh": "加载世界时写入报告",
+      "seg": "tips"
+    },
+    "When Debug Mode is enabled, automatically write creature/drop/event reports after the final MM lifecycle and spawn reports after SpawnSystem processing.": {
+      "src": "When Debug Mode is enabled, automatically write creature/drop/event reports after the final MM lifecycle and spawn reports after SpawnSystem processing.",
+      "zh": "启用调试模式后，在 MM 生命周期最终阶段后自动写入生物/掉落/事件报告，并在 SpawnSystem 处理完成后写入生成报告。",
+      "seg": "tips"
+    },
+    "Strict Prefab Identity Audit": {
+      "src": "Strict Prefab Identity Audit",
+      "zh": "严格预制体一致性审计",
+      "seg": "tips"
+    },
+    "Include Unmanaged Creatures": {
+      "src": "Include Unmanaged Creatures",
+      "zh": "包含未托管生物",
+      "seg": "tips"
+    },
+    "Include vanilla/other-mod Character prefabs that have no explicit MM resistance profile in creature reports.": {
+      "src": "Include vanilla/other-mod Character prefabs that have no explicit MM resistance profile in creature reports.",
+      "zh": "在生物报告中包含没有明确 MM 抗性档案的原版/其他模组 Character 预制体。",
+      "seg": "tips"
+    },
+    "Verbose Diagnostic Logging": {
+      "src": "Verbose Diagnostic Logging",
+      "zh": "详细诊断日志",
+      "seg": "tips"
+    },
+    "Mirror additional diagnostic summaries to the BepInEx log. Full data is always written to reports when requested.": {
+      "src": "Mirror additional diagnostic summaries to the BepInEx log. Full data is always written to reports when requested.",
+      "zh": "将额外的诊断摘要同步输出到 BepInEx 日志。完整数据始终按需写入报告。",
+      "seg": "tips"
+    },
+    "Prefab Filter": {
+      "src": "Prefab Filter",
+      "zh": "预制体过滤器",
+      "seg": "tips"
+    },
+    "Optional case-insensitive substring used by manual diagnostic commands/reports. Empty means all prefabs.": {
+      "src": "Optional case-insensitive substring used by manual diagnostic commands/reports. Empty means all prefabs.",
+      "zh": "可选的、不区分大小写的子串，供手动诊断命令/报告使用。留空表示所有预制体。",
+      "seg": "tips"
+    },
+    "BepInEx plugin registry unavailable; Monster Mayhem creature update optimization disabled to avoid an ownership conflict.": {
+      "src": "BepInEx plugin registry unavailable; Monster Mayhem creature update optimization disabled to avoid an ownership conflict.",
+      "zh": "BepInEx 插件注册表不可用；为避免所有权冲突，怪物大乱斗的生物更新优化已停用。",
+      "seg": "tips"
+    },
+    "Monster Mayhem owns tame creature AI throttling.": {
+      "src": "Monster Mayhem owns tame creature AI throttling.",
+      "zh": "怪物大乱斗负责驯服生物的 AI 调频。",
+      "seg": "tips"
+    },
+    "IdleBeasts detected; creature update optimization delegated to anwo.IdleBeasts.": {
+      "src": "IdleBeasts detected; creature update optimization delegated to anwo.IdleBeasts.",
+      "zh": "检测到 IdleBeasts；生物更新优化已交由 anwo.IdleBeasts 处理。",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Fatal initialization error:": {
+      "src": "Fatal initialization error:",
+      "zh": "初始化致命错误："
+    },
+    "exists in the live drop table.": {
+      "src": "exists in the live drop table.",
+      "zh": "存在于当前生效的掉落表中。"
+    },
+    "BAO creature spawner prefab not found; rule skipped:": {
+      "src": "BAO creature spawner prefab not found; rule skipped:",
+      "zh": "未找到 BAO 生物刷怪预制体；规则已跳过："
+    },
+    "SpawnArea component missing on managed spawner:": {
+      "src": "SpawnArea component missing on managed spawner:",
+      "zh": "受管刷怪器缺少 SpawnArea 组件："
+    },
+    "null item prefab": {
+      "src": "null item prefab",
+      "zh": "空物品预制体"
+    },
+    "AltBiome audit failed without mutating game data:": {
+      "src": "AltBiome audit failed without mutating game data:",
+      "zh": "AltBiome 审计失败，未改动游戏数据："
+    },
+    "Persistent event audit failed without mutating game state:": {
+      "src": "Persistent event audit failed without mutating game state:",
+      "zh": "持久事件审计失败，未改动游戏状态："
+    },
+    "Spawn topology audit passed:": {
+      "src": "Spawn topology audit passed:",
+      "zh": "生成拓扑审计通过："
+    },
+    "Error creating translation folder:": {
+      "src": "Error creating translation folder:",
+      "zh": "创建翻译文件夹时出错："
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "zhsrc": "reuse"
+    },
+    "h": {
+      "src": "h",
+      "zh": "小时"
+    },
+    "m": {
+      "src": "m",
+      "zh": "米"
+    },
+    "Monster diagnostics scene report failed without mutating gameplay:": {
+      "src": "Monster diagnostics scene report failed without mutating gameplay:",
+      "zh": "怪物诊断场景报告失败，未改动游戏数据："
+    },
+    "Monster diagnostics spawn report failed without mutating gameplay:": {
+      "src": "Monster diagnostics spawn report failed without mutating gameplay:",
+      "zh": "怪物诊断生成报告失败，未改动游戏数据："
+    },
+    "Duplicate GameObject.name points to a different prefab object": {
+      "src": "Duplicate GameObject.name points to a different prefab object",
+      "zh": "重复的 GameObject.name 指向了不同的预制体对象"
+    },
+    "Stable prefab hash collision between different names": {
+      "src": "Stable prefab hash collision between different names",
+      "zh": "不同名称之间存在稳定预制体哈希冲突"
+    },
+    "<null>\tNull CharacterDrop row": {
+      "src": "<null>\tNull CharacterDrop row",
+      "zh": "<null>\t空的 CharacterDrop 行"
+    },
+    "<null>\tDrop row has no item prefab": {
+      "src": "<null>\tDrop row has no item prefab",
+      "zh": "<null>\t掉落行没有物品预制体"
+    },
+    "<null>\tNull default item/attack reference": {
+      "src": "<null>\tNull default item/attack reference",
+      "zh": "<null>\t默认物品/攻击引用为空"
+    },
+    "-1\t<null>\tProcreation component has no offspring prefab": {
+      "src": "-1\t<null>\tProcreation component has no offspring prefab",
+      "zh": "-1\t<null>\t繁殖组件没有后代预制体"
+    },
+    "-1\t<null>\tGrowup component has neither a primary nor an alternative grown prefab": {
+      "src": "-1\t<null>\tGrowup component has neither a primary nor an alternative grown prefab",
+      "zh": "-1\t<null>\t成长组件既没有主成长预制体，也没有备选成长预制体"
+    },
+    "<null>\t-1\t\t\tNull SpawnSystemList": {
+      "src": "<null>\t-1\t\t\tNull SpawnSystemList",
+      "zh": "<null>\t-1\t\t\tSpawnSystemList 为空"
+    },
+    "-1\t\t\tSpawnSystemList has null m_spawners": {
+      "src": "-1\t\t\tSpawnSystemList has null m_spawners",
+      "zh": "-1\t\t\tSpawnSystemList 的 m_spawners 为空"
+    },
+    "Null SpawnData row": {
+      "src": "Null SpawnData row",
+      "zh": "SpawnData 行为空"
+    },
+    "<null>\tSpawnData has no prefab": {
+      "src": "<null>\tSpawnData has no prefab",
+      "zh": "<null>\tSpawnData 没有预制体"
+    },
+    "SpawnData has empty m_name": {
+      "src": "SpawnData has empty m_name",
+      "zh": "SpawnData 的 m_name 为空"
+    },
+    "TrollFrost\tUltra-rare TrollFrost row exists but its 1%/7200s/max1/DeepNorth/day+night/level1-4 contract is broken": {
+      "src": "TrollFrost\tUltra-rare TrollFrost row exists but its 1%/7200s/max1/DeepNorth/day+night/level1-4 contract is broken",
+      "zh": "TrollFrost\t存在超稀有的冰霜巨魔行，但其 1%/7200秒/上限1/极北/昼夜/1-4级 的约定已失效"
+    },
+    "Charred Mage": {
+      "src": "Charred Mage",
+      "zh": "焦炎法师",
+      "from": "legacy"
+    },
+    "Undead Hatchling Drake": {
+      "src": "Undead Hatchling Drake",
+      "zh": "不死幼龙幼崽",
+      "from": "legacy"
+    },
+    "Askvin Hatchling": {
+      "src": "Askvin Hatchling",
+      "zh": "阿什文幼崽",
+      "from": "legacy"
+    },
+    "Bjorn Meadows": {
+      "src": "Bjorn Meadows",
+      "zh": "巨熊（青青草原）",
+      "from": "legacy"
+    },
+    "Greyling Weather": {
+      "src": "Greyling Weather",
+      "zh": "灰宝宝（天气）",
+      "from": "legacy"
+    },
+    "Greyling Night": {
+      "src": "Greyling Night",
+      "zh": "灰宝宝（夜晚）",
+      "from": "legacy"
+    },
+    "Greydwarf Elite Weather": {
+      "src": "Greydwarf Elite Weather",
+      "zh": "灰矮人精英（天气）",
+      "from": "legacy"
+    },
+    "Greydwarf Shaman Weather": {
+      "src": "Greydwarf Shaman Weather",
+      "zh": "灰矮人萨满（天气）",
+      "from": "legacy"
+    },
+    "Ulv Night": {
+      "src": "Ulv Night",
+      "zh": "乌尔夫（夜晚）",
+      "from": "legacy"
+    },
+    "Wolf Undead Night": {
+      "src": "Wolf Undead Night",
+      "zh": "不死狼（夜晚）",
+      "from": "legacy"
+    },
+    "Boar Undead Night": {
+      "src": "Boar Undead Night",
+      "zh": "不死鬓猪（夜晚）",
+      "from": "legacy"
+    },
+    "Leech Weather": {
+      "src": "Leech Weather",
+      "zh": "水蛭（天气）",
+      "from": "legacy"
+    },
+    "Leech Night": {
+      "src": "Leech Night",
+      "zh": "水蛭（夜晚）",
+      "from": "legacy"
+    },
+    "Golem Deep North": {
+      "src": "Golem Deep North",
+      "zh": "魔像（北方深境）",
+      "from": "legacy"
+    },
+    "Fenring Cultist": {
+      "src": "Fenring Cultist",
+      "zh": "芬里尔狂信徒",
+      "from": "legacy"
+    },
+    "Dverger Mage": {
+      "src": "Dverger Mage",
+      "zh": "矮人法师",
+      "from": "legacy"
+    },
+    "Fenring Brute": {
+      "src": "Fenring Brute",
+      "zh": "芬里尔巨兽",
+      "from": "legacy"
+    },
+    "Troll Outcast": {
+      "src": "Troll Outcast",
+      "zh": "巨魔弃儿",
+      "from": "legacy"
+    },
+    "Troll Brute": {
+      "src": "Troll Brute",
+      "zh": "巨魔巨兽",
+      "from": "legacy"
+    },
+    "Troll Skeleton": {
+      "src": "Troll Skeleton",
+      "zh": "巨魔骷髅",
+      "from": "legacy"
+    },
+    "Primal Squito": {
+      "src": "Primal Squito",
+      "zh": "原始蚊",
+      "from": "legacy"
+    },
+    "Leech Primal": {
+      "src": "Leech Primal",
+      "zh": "水蛭（原始）",
+      "from": "legacy"
+    },
+    "Leech Larva": {
+      "src": "Leech Larva",
+      "zh": "水蛭幼虫",
+      "from": "legacy"
+    },
+    "covers spots left by removing caves": {
+      "src": "covers spots left by removing caves",
+      "zh": "覆盖移除洞穴后留下的空位",
+      "from": "legacy"
+    },
+    "Human": {
+      "src": "Human",
+      "zh": "人类",
+      "from": "legacy"
+    },
+    "Blob frost": {
+      "src": "Blob frost",
+      "zh": "冰霜软泥怪",
+      "from": "legacy"
+    },
+    "Blob tar": {
+      "src": "Blob tar",
+      "zh": "焦油软泥怪",
+      "from": "legacy"
+    },
+    "Greydwarf Spawner after Elder/Weather": {
+      "src": "Greydwarf Spawner after Elder/Weather",
+      "zh": "灰矮人刷怪点（击败长老后/天气）",
+      "from": "legacy"
+    },
+    "greydwarf  Elder": {
+      "src": "greydwarf  Elder",
+      "zh": "灰矮人（长老）",
+      "from": "legacy"
+    },
+    "greydwarf Night Elder": {
+      "src": "greydwarf Night Elder",
+      "zh": "灰矮人（夜晚·长老）",
+      "from": "legacy"
+    },
+    "Skeleton_Poison swamps": {
+      "src": "Skeleton_Poison swamps",
+      "zh": "Skeleton_Poison（沼泽）",
+      "from": "legacy"
+    },
+    "GHost_bal swamps": {
+      "src": "GHost_bal swamps",
+      "zh": "GHost_bal（沼泽）",
+      "from": "legacy"
+    },
+    "GHost_bal other": {
+      "src": "GHost_bal other",
+      "zh": "GHost_bal（其它）",
+      "from": "legacy"
+    },
+    "SkeletonElite_bal swamps": {
+      "src": "SkeletonElite_bal swamps",
+      "zh": "SkeletonElite_bal（沼泽）",
+      "from": "legacy"
+    },
+    "wolf cub": {
+      "src": "wolf cub",
+      "zh": "狼宝宝",
+      "from": "legacy"
+    },
+    "Ghost swamps": {
+      "src": "Ghost swamps",
+      "zh": "幽灵（沼泽）",
+      "from": "legacy"
+    },
+    "Surtling Spawner": {
+      "src": "Surtling Spawner",
+      "zh": "焰灵刷怪点",
+      "from": "legacy"
+    },
+    "Serpent after Elder": {
+      "src": "Serpent after Elder",
+      "zh": "蛟龙（击败长老后）",
+      "from": "legacy"
+    },
+    "Serpent after Bonemass": {
+      "src": "Serpent after Bonemass",
+      "zh": "蛟龙（击败邪骨恶灵后）",
+      "from": "legacy"
+    },
+    "Serpent after Moder": {
+      "src": "Serpent after Moder",
+      "zh": "蛟龙（击败冰霜龙母后）",
+      "from": "legacy"
+    },
+    "Serpent after Yagluth": {
+      "src": "Serpent after Yagluth",
+      "zh": "蛟龙（击败亚格鲁斯后）",
+      "from": "legacy"
+    },
+    "Deep sea serpent": {
+      "src": "Deep sea serpent",
+      "zh": "深海蛟龙",
+      "from": "legacy"
+    },
+    "SeekerEgg after queen": {
+      "src": "SeekerEgg after queen",
+      "zh": "SeekerEgg（击败女王后）",
+      "from": "legacy"
+    },
+    "Dverger after Queen": {
+      "src": "Dverger after Queen",
+      "zh": "矮人（击败女王后）",
+      "from": "legacy"
+    },
+    "Corpse collector": {
+      "src": "Corpse collector",
+      "zh": "收尸者",
+      "from": "legacy"
+    },
+    "acid blob": {
+      "src": "acid blob",
+      "zh": "酸液软泥怪",
+      "from": "legacy"
+    },
+    "goblin skeletons": {
+      "src": "goblin skeletons",
+      "zh": "哥布林骷髅",
+      "from": "legacy"
+    },
+    "giant snake": {
+      "src": "giant snake",
+      "zh": "巨蛇",
+      "from": "legacy"
+    },
+    "fox cub": {
+      "src": "fox cub",
+      "zh": "狐幼崽",
+      "from": "legacy"
+    },
+    "neck tadpole": {
+      "src": "neck tadpole",
+      "zh": "颈鱼蝌蚪",
+      "from": "legacy"
+    },
+    "neck brute": {
+      "src": "neck brute",
+      "zh": "颈鱼巨兽",
+      "from": "legacy"
+    },
+    "neck brute in rain": {
+      "src": "neck brute in rain",
+      "zh": "颈鱼巨兽（雨天）",
+      "from": "legacy"
+    },
+    "Giant crow feast": {
+      "src": "Giant crow feast",
+      "zh": "巨型乌鸦（盛宴）",
+      "from": "legacy"
+    },
+    "Giant crow night": {
+      "src": "Giant crow night",
+      "zh": "巨型乌鸦（夜晚）",
+      "from": "legacy"
+    },
+    "dark bat feast": {
+      "src": "dark bat feast",
+      "zh": "暗影邪蝠（盛宴）",
+      "from": "legacy"
+    },
+    "giant bat": {
+      "src": "giant bat",
+      "zh": "巨型邪蝠",
+      "from": "legacy"
+    },
+    "dark bat normal": {
+      "src": "dark bat normal",
+      "zh": "暗影邪蝠（常态）",
+      "from": "legacy"
+    },
+    "wild wisps": {
+      "src": "wild wisps",
+      "zh": "野生冥火",
+      "from": "legacy"
+    },
+    "elder drakes": {
+      "src": "elder drakes",
+      "zh": "长老幼龙",
+      "from": "legacy"
+    },
+    "Thunderstorm": {
+      "src": "Thunderstorm",
+      "zh": "雷暴",
+      "from": "legacy"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "雪",
+      "from": "legacy"
+    },
+    "serpentlings after moder": {
+      "src": "serpentlings after moder",
+      "zh": "幼蛟（击败冰霜龙母后）",
+      "from": "legacy"
+    },
+    "the elks": {
+      "src": "the elks",
+      "zh": "麋鹿",
+      "from": "legacy"
+    },
+    "the goats": {
+      "src": "the goats",
+      "zh": "山羊",
+      "from": "legacy"
+    },
+    "crab sea": {
+      "src": "crab sea",
+      "zh": "海蟹",
+      "from": "legacy"
+    },
+    "stone crabs": {
+      "src": "stone crabs",
+      "zh": "石蟹",
+      "from": "legacy"
+    },
+    "base spawn Bloblava": {
+      "src": "base spawn Bloblava",
+      "zh": "基础生成·岩浆软泥怪",
+      "from": "legacy"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "from": "legacy"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "未初始化的 JsonData",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "({0}), material='{1}',",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondMonsterMayhem.ShaderReplacment.AnalyseShaderDifferences"
+      ]
+    },
+    {
+      "template": "Toggle Stance (Current: {0})",
+      "replacement": "切换姿态（当前：{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:TamingInteractionService.AppendPetHover"
+      ]
+    },
+    {
+      "template": "Summon remaining: {0}",
+      "replacement": "召唤剩余：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondMonsterMayhem.Features.Taming.TamingInteractionService.FormatSummonLifetime"
+      ]
+    },
+    {
+      "template": "[Shift+E] Animal Feeding: {0}",
+      "replacement": "[Shift+E] 喂食动物：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:TamingInteractionService.AppendContainerHover"
+      ]
+    },
+    {
+      "template": "{0} {1} start",
+      "replacement": "{0} {1} 开始",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondExtendedAnimals.Launch.RegisterUpgrade"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_troop_trol_troll": {
+      "src": "Troll",
+      "zh": "巨魔"
+    },
+    "rov_troop_sverm_seeker": {
+      "src": "Seeker",
+      "zh": "邪蛛探索者"
+    },
+    "DA_cat_armor": {
+      "src": "Armor",
+      "zh": "护甲"
+    },
+    "cdev_aas_cell_weapon": {
+      "src": "Weapon",
+      "zh": "武器"
+    },
+    "rov_troop_sverm_gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后"
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "rov_msg_fenrir_formname_wolf": {
+      "src": "Wolf",
+      "zh": "狼"
+    },
+    "mp_admin_faction_undead": {
+      "src": "Undead",
+      "zh": "亡灵"
+    },
+    "mp_qol_weather_mist": {
+      "src": "Mist",
+      "zh": "迷雾"
+    },
+    "mp_qol_weather_storm": {
+      "src": "Thunderstorm",
+      "zh": "雷暴"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_choice_blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓"
+    },
+    "piece_mm_pond_frog": {
+      "src": "Frog",
+      "zh": "青蛙"
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭"
+    },
+    "mp_choice_guck": {
+      "src": "Guck",
+      "zh": "树脓"
+    },
+    "mp_norse_m_fjadrir": {
+      "src": "Feathers",
+      "zh": "羽毛"
+    },
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义"
+    },
+    "mp_admin_mode_ghost": {
+      "src": "Ghost",
+      "zh": "幽灵"
+    },
+    "rov_race_human_name": {
+      "src": "Human",
+      "zh": "人类"
+    },
+    "mp_admin_clear": {
+      "src": "Clear",
+      "zh": "清除"
+    },
+    "mp_qol_weather_rain": {
+      "src": "Rain",
+      "zh": "降雨"
+    },
+    "mp_qol_weather_snow": {
+      "src": "Snow",
+      "zh": "雪"
+    },
+    "fef_srd_ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "冥雾"
+    },
+    "mod_epicloot_me_increaseeitr_prefix1": {
+      "src": "Eitr",
+      "zh": "埃达之能"
+    }
+  },
+  "tables": {
+    "BalrondMonsterMayhem.SpawnDefinitions": {
+      "Morgen": "Morgen_NonSleeping"
+    },
+    "BalrondMonsterMayhem.FxReplacment": {
+      "sfx_neckBruteSpit": "sfx_neckBruteSpit_bal"
+    }
+  }
+}

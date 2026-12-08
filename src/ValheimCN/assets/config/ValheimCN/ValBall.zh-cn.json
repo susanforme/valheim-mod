@@ -1,0 +1,1402 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "gokbe.valball",
+    "targetName": "ValBall",
+    "targetVersion": "1.6.0",
+    "displayName": "ValBall - 驯兽球",
+    "md5": "3532364997a14db4ac2a6d47bf470519",
+    "size": 114688
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Capture": "捕获",
+      "Release": "释放",
+      "Map": "地图",
+      "Fodder Trough": "饲料槽",
+      "Debug": "调试",
+      "Val Master": "瓦尔大师",
+      "Tier 1 - Meadows": "1 阶 - 草原",
+      "Tier 2 - Black Forest": "2 阶 - 黑暗林山",
+      "Tier 3 - Swamp": "3 阶 - 泥泞沼泽",
+      "Tier 4 - Mountain": "4 阶 - 高山",
+      "Tier 5 - Plains": "5 阶 - 北境平原",
+      "Tier 6 - Mistlands": "6 阶 - 迷雾之地",
+      "Tier 7 - Ashlands": "7 阶 - 灰烬之地",
+      "Tier 8 - Deep North": "8 阶 - 极北之地",
+      "Tier 9 - Ocean": "9 阶 - 海洋",
+      "Balls": "球",
+      "Companion Growth": "伙伴成长",
+      "Breeding": "繁殖"
+    },
+    "config": {
+      "General::ReturnToInventory": {
+        "name": "落入背包",
+        "desc": {
+          "src": "The ball flies back into your inventory after it lands (captured, released or missed). If disabled, or if your inventory is full, it drops at the impact point instead.",
+          "zh": "球落地后（捕获、释放或未命中）会飞回你的物品栏。关闭后，或物品栏已满时，球会掉落在落点处。"
+        }
+      },
+      "General::ShowChanceLabel": {
+        "name": "显示捕获概率",
+        "desc": {
+          "src": "Show the capture chance under the crosshair while aiming an empty ball at a creature.",
+          "zh": "用空球瞄准生物时，在准星下显示捕获几率。"
+        }
+      },
+      "Capture::AllowBosses": {
+        "name": "允许捕获 Boss",
+        "desc": {
+          "src": "Bosses can be captured (with BossChanceFactor).",
+          "zh": "可以捕获首领（使用首领几率系数）。"
+        }
+      },
+      "Capture::AllowTamed": {
+        "name": "允许捕获已驯服生物",
+        "desc": {
+          "src": "Already tamed creatures can be captured (handy for moving animals).",
+          "zh": "已驯服的生物也可被捕获（便于搬运动物）。"
+        }
+      },
+      "Release::TameOnRelease": {
+        "name": "释放时驯服",
+        "desc": {
+          "src": "A released creature is yours: it comes out tamed, even if it was wild when captured. If disabled, wild creatures come out wild.",
+          "zh": "释放的生物归你所有：即便捕获时是野生，放出时也是驯服的。关闭后，野生生物放出时仍为野生。"
+        }
+      },
+      "Release::FollowOnRelease": {
+        "name": "释放后跟随",
+        "desc": {
+          "src": "Released tamed monsters follow you. Commandable pets (wolves) can be told to stay as usual, farm animals never follow, and other monsters follow until you call them back into a ball.",
+          "zh": "释放的驯服怪物会跟随你。可指挥的宠物（狼）照常可令其停留，农场动物从不跟随，其他怪物会一直跟随，直到你将它们召回球中。"
+        }
+      },
+      "Release::HealInBall": {
+        "name": "球内回满生命",
+        "desc": {
+          "src": "Creatures come out at full health instead of the health they were captured with.",
+          "zh": "生物会以满血放出，而不是被捕获时的血量。"
+        }
+      },
+      "Release::RestHealPerMinute": {
+        "name": "球内每分钟回血",
+        "desc": {
+          "src": "A creature rests inside the ball: it recovers this many percent of its maximum health per minute of world time (0 = it comes out exactly as it went in).",
+          "zh": "生物在球内休息：每分钟世界时间恢复该百分比的最大生命值（0 = 出来时与进去时完全一样）。"
+        }
+      },
+      "Release::CompanionCommands": {
+        "name": "伙伴指令",
+        "desc": {
+          "src": "Tamed monsters that the game itself cannot tame (greydwarf, troll...) take orders like a wolf: Use toggles follow / stay, Shift+Use renames.",
+          "zh": "游戏本身无法驯服的怪物（灰矮人、巨魔……）也能像狼一样听从指令：「使用」切换跟随/停留，Shift+使用为改名。"
+        }
+      },
+      "Release::CommandFarmAnimals": {
+        "name": "指挥农场动物",
+        "desc": {
+          "src": "Animals that came out of a ball but normally take no orders (boar, lox, asksvin...) can also be told to follow / stay with Use.",
+          "zh": "从球中出来、平时不听指令的动物（鬓猪、平原牦牛、阿斯克温……）也可以用「使用」键令其跟随/停留。"
+        }
+      },
+      "Map::ShowCompanionPins": {
+        "name": "显示伙伴标记",
+        "desc": {
+          "src": "Show your tamed companions on the map and minimap as green orbs. Pins follow loaded creatures live and stay at the last known position when they are far away.",
+          "zh": "在地图和小地图上以绿色光球显示你的驯服伙伴。标记会实时跟随已加载的生物，生物远离时则停留在最后已知位置。"
+        }
+      },
+      "Map::ToggleCompanionPinsKey": {
+        "name": "切换伙伴标记按键",
+        "desc": {
+          "src": "Key that switches the companion pins on and off in game.",
+          "zh": "在游戏中开关伙伴标记的按键。"
+        }
+      },
+      "Map::PinnedCreatures": {
+        "name": "标记的生物",
+        "desc": {
+          "src": "FromBall: creatures that came out of one of your balls. AllTamed: every tamed creature, including animals tamed the normal way.",
+          "zh": "FromBall：从你的球中出来的生物。AllTamed：所有已驯服的生物，包括以常规方式驯服的动物。"
+        },
+        "value:FromBall": "从球体开始",
+        "value:AllTamed": "所有已驯服"
+      },
+      "Map::ShowMapToggle": {
+        "name": "显示地图开关",
+        "desc": {
+          "src": "Adds a Companions toggle to the large map, next to the game's own toggles.",
+          "zh": "在大地图上、紧挨游戏自带开关的位置添加一个「伙伴」开关。"
+        }
+      },
+      "Map::PinSize": {
+        "name": "标记大小",
+        "desc": {
+          "src": "Size of the green orbs in percent.",
+          "zh": "绿色光球的大小（%）。"
+        }
+      },
+      "Fodder Trough::FeedRadius": {
+        "name": "喂食半径",
+        "desc": {
+          "src": "Hungry tamed animals within this many metres of a Fodder Trough eat from it.",
+          "zh": "饥饿的驯化动物在饲料槽该距离（米）内会进食。"
+        }
+      },
+      "Fodder Trough::FeedInterval": {
+        "name": "喂食间隔",
+        "desc": {
+          "src": "Seconds between two feeding rounds of a trough.",
+          "zh": "饲料槽两轮喂食的间隔（秒）。"
+        }
+      },
+      "Fodder Trough::FeedWildAnimals": {
+        "name": "喂食野生动物",
+        "desc": {
+          "src": "Wild animals of a tameable species also eat from the trough (they get tamed by it, as with food on the ground).",
+          "zh": "可驯化物种的野生动物也会来进食（会像吃地上的食物一样被驯服）。"
+        }
+      },
+      "Capture::BreakOnFail": {
+        "name": "失败时破裂",
+        "desc": {
+          "src": "The ball shatters when a creature breaks free. If disabled the ball is returned like after a miss.",
+          "zh": "生物挣脱时球会碎裂。关闭后，球会像未命中一样被收回。"
+        }
+      },
+      "Capture::StarChanceFactor": {
+        "name": "星级概率系数",
+        "desc": {
+          "src": "Each star of a wild creature multiplies the capture chance by this percentage (60 = a 2 star creature has 36% of the normal chance).",
+          "zh": "野生生物每有一星，捕捉几率乘以该百分比（60 = 两星生物几率为正常的 36%）。"
+        }
+      },
+      "Capture::SkillBonus": {
+        "name": "技能加成",
+        "desc": {
+          "src": "Val Master multiplies the chance by 1 + SkillBonus x level / 100 (5 = x6 at level 100).",
+          "zh": "驯球大师的等级使几率乘以 1 + SkillBonus × 等级 / 100（5 = 100 级时 6 倍）。"
+        }
+      },
+      "Capture::LowHealthMultiplier": {
+        "name": "低生命值倍率",
+        "desc": {
+          "src": "Wounded creatures are easier to catch: the chance is multiplied by up to this value near death (1 = health does not matter).",
+          "zh": "受伤的生物更容易捕捉：濒死时几率最高乘以该值（1 = 生命值无关）。"
+        }
+      },
+      "Capture::MinimumChance": {
+        "name": "最低概率",
+        "desc": {
+          "src": "The capture chance in percent never drops below this.",
+          "zh": "捕捉几率（%）的下限。"
+        }
+      },
+      "Capture::BossChanceFactor": {
+        "name": "Boss 概率系数",
+        "desc": {
+          "src": "Bosses (only when AllowBosses is on) keep this percentage of the normal chance.",
+          "zh": "Boss（仅在 AllowBosses 开启时）保留正常几率的该百分比。"
+        }
+      },
+      "Capture::CreatureTierOverrides": {
+        "name": "生物等级覆盖",
+        "desc": {
+          "src": "Force creatures into a tier: comma separated Prefab:Tier pairs, e.g. Troll:Swamp,Serpent:Ocean. Tiers: Meadows, BlackForest, Swamp, Mountain, Plains, Mistlands, AshLands, DeepNorth, Ocean.",
+          "zh": "强制把生物归入某个阶层：以英文逗号分隔的「预制体:阶层」对，例如 Troll:Swamp、Serpent:Ocean。阶层：Meadows（青青草原）、BlackForest（黑暗林山）、Swamp（泥泞沼泽）、Mountain（凛冽雪山）、Plains（北境平原）、Mistlands（迷雾之地）、AshLands（灰烬之地）、DeepNorth（北方深境）、Ocean（无尽之海）。"
+        }
+      },
+      "Debug::DumpSpawnTables": {
+        "name": "导出生成表",
+        "desc": {
+          "src": "Writes every world spawn entry to the log when the creature tiers are read (once per world). For checking how creatures were sorted into tiers.",
+          "zh": "读取生物阶位时，把每个世界生成条目写入日志（每个世界一次）。用于检查生物是如何被分入各阶的。"
+        }
+      },
+      "Val Master::XpMultiplier": {
+        "name": "经验倍率",
+        "desc": {
+          "src": "Multiplies all Val Master experience.",
+          "zh": "所有驯球大师经验的倍率。"
+        }
+      },
+      "Val Master::FailXpFactor": {
+        "name": "失败经验系数",
+        "desc": {
+          "src": "Percentage of the capture experience you still get when the creature breaks free.",
+          "zh": "生物挣脱时仍能获得的捕捉经验百分比。"
+        }
+      },
+      "Val Master::TameableXpFactor": {
+        "name": "可驯服生物经验系数",
+        "desc": {
+          "src": "Wild creatures of a tameable species (boar, wolf, lox...) are always caught, so they only give this percentage of the experience.",
+          "zh": "可驯化物种（鬓猪、狼、平原牦牛……）的野生生物必被捕捉，因此只给予该百分比的经验。"
+        }
+      },
+      "Tier 1 - Meadows::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 1 - Meadows::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 1 - Meadows::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 2 - Black Forest::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 2 - Black Forest::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 2 - Black Forest::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 3 - Swamp::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 3 - Swamp::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 3 - Swamp::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 4 - Mountain::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 4 - Mountain::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 4 - Mountain::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 5 - Plains::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 5 - Plains::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 5 - Plains::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 6 - Mistlands::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 6 - Mistlands::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 6 - Mistlands::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 7 - Ashlands::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 7 - Ashlands::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 7 - Ashlands::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 8 - Deep North::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 8 - Deep North::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 8 - Deep North::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Tier 9 - Ocean::MinLevel": {
+        "name": "最低等级",
+        "desc": {
+          "src": "Val Master level needed to capture wild creatures of this biome.",
+          "zh": "捕获该群系野生生物所需的 瓦尔大师 等级。"
+        }
+      },
+      "Tier 9 - Ocean::BaseChance": {
+        "name": "基础概率",
+        "desc": {
+          "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+          "zh": "满血 0 星生物在瓦尔大师 0 级时的捕获几率（百分比）。"
+        }
+      },
+      "Tier 9 - Ocean::Xp": {
+        "name": "经验",
+        "desc": {
+          "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+          "zh": "捕获 0 星生物获得的 瓦尔大师 经验（每多一星再叠加同等数值）。"
+        }
+      },
+      "Balls::BronzeMultiplier": {
+        "name": "青铜倍率",
+        "desc": {
+          "src": "Capture chance multiplier of the Bronze ValBall.",
+          "zh": "青铜瓦尔球的捕获几率倍率。"
+        }
+      },
+      "Balls::IronMultiplier": {
+        "name": "铁倍率",
+        "desc": {
+          "src": "Capture chance multiplier of the Iron ValBall.",
+          "zh": "铁瓦尔球的捕获几率倍率。"
+        }
+      },
+      "Balls::SilverMultiplier": {
+        "name": "银倍率",
+        "desc": {
+          "src": "Capture chance multiplier of the Silver ValBall.",
+          "zh": "银瓦尔球的捕获几率倍率。"
+        }
+      },
+      "Balls::BlackmetalMultiplier": {
+        "name": "黑金属倍率",
+        "desc": {
+          "src": "Capture chance multiplier of the Blackmetal ValBall.",
+          "zh": "黑金属瓦尔球的捕获几率倍率。"
+        }
+      },
+      "Companion Growth::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Companions released from a ball get stronger with every kill.",
+          "zh": "从球中释放的伙伴会随着每次击杀变得更强。"
+        }
+      },
+      "Companion Growth::VitalityPerPoint": {
+        "name": "每点活力",
+        "desc": {
+          "src": "Maximum health bonus in percent per growth point. A kill is worth 1 point in the Meadows and more in harder biomes and for starred victims.",
+          "zh": "每个成长点提供的最大生命值加成百分比。青青草原中一次击杀计 1 点，更难群系和带星猎物给更多。"
+        }
+      },
+      "Companion Growth::StrengthPerPoint": {
+        "name": "每点力量",
+        "desc": {
+          "src": "Damage bonus in percent per growth point.",
+          "zh": "每个成长点的伤害加成百分比。"
+        }
+      },
+      "Companion Growth::MaxVitality": {
+        "name": "活力上限",
+        "desc": {
+          "src": "Highest possible maximum health bonus in percent.",
+          "zh": "最大生命值加成的上限百分比。"
+        }
+      },
+      "Companion Growth::MaxStrength": {
+        "name": "力量上限",
+        "desc": {
+          "src": "Highest possible damage bonus in percent.",
+          "zh": "伤害加成的上限百分比。"
+        }
+      },
+      "Breeding::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Tamed animals gain breeding levels by giving birth (or laying eggs); every level shortens their breeding time.",
+          "zh": "驯服动物通过生育（或产卵）获得繁殖等级；每提升一级都会缩短其繁殖时间。"
+        }
+      },
+      "Breeding::MaxLevel": {
+        "name": "最大等级",
+        "desc": {
+          "src": "Highest breeding level.",
+          "zh": "繁殖等级上限。"
+        }
+      },
+      "Breeding::TimeReductionPerLevel": {
+        "name": "每级时间缩短",
+        "desc": {
+          "src": "Breeding time reduction in percent per level (5 with MaxLevel 10 = half the vanilla time at the top). The total never exceeds 90%.",
+          "zh": "每级繁殖耗时缩短的百分比（MaxLevel 10 时每级 5 = 顶级减半）。总缩短不超过 90%。"
+        }
+      },
+      "Breeding::BirthsPerLevel": {
+        "name": "每级繁育次数",
+        "desc": {
+          "src": "Births needed for one breeding level.",
+          "zh": "升一级繁殖等级所需的生产次数。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Legacy Shaders/Diffuse": {
+      "src": "Legacy Shaders/Diffuse",
+      "zh": "Legacy Shaders/Diffuse",
+      "seg": "names"
+    },
+    "Val Master": {
+      "src": "Val Master",
+      "zh": "瓦尔大师",
+      "seg": "names"
+    },
+    "Companion Growth": {
+      "src": "Companion Growth",
+      "zh": "伙伴成长",
+      "seg": "names"
+    },
+    "Fodder Trough": {
+      "src": "Fodder Trough",
+      "zh": "饲料槽",
+      "seg": "names"
+    },
+    "Iron ValBall": {
+      "src": "Iron ValBall",
+      "zh": "铁制 Valk 球",
+      "seg": "names"
+    },
+    "Silver ValBall": {
+      "src": "Silver ValBall",
+      "zh": "银制 Valk 球",
+      "seg": "names"
+    },
+    "Blackmetal ValBall": {
+      "src": "Blackmetal ValBall",
+      "zh": "黑金属 Valk 球",
+      "seg": "names"
+    },
+    "Demir ValBall": {
+      "src": "Demir ValBall",
+      "zh": "铁驯灵球",
+      "seg": "names"
+    },
+    "Kara Metal ValBall": {
+      "src": "Kara Metal ValBall",
+      "zh": "黑金属驯灵球",
+      "seg": "names"
+    },
+    "ValBall.": {
+      "src": "ValBall.",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Club": {
+      "src": "Club",
+      "zh": "棍子",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Torch": {
+      "src": "Torch",
+      "zh": "火把",
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "tips"
+    },
+    "Full": {
+      "src": "Full",
+      "zh": "已满",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Tamed animals gain breeding levels by giving birth (or laying eggs); every level shortens their breeding time.": {
+      "src": "Tamed animals gain breeding levels by giving birth (or laying eggs); every level shortens their breeding time.",
+      "zh": "驯服动物通过生育（或产卵）获得繁殖等级；每提升一级都会缩短其繁殖时间。",
+      "seg": "tips"
+    },
+    "The ball shatters when a creature breaks free. If disabled the ball is returned like after a miss.": {
+      "src": "The ball shatters when a creature breaks free. If disabled the ball is returned like after a miss.",
+      "zh": "生物挣脱时球会碎裂。关闭后，球会像未命中一样被收回。",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Writes every world spawn entry to the log when the creature tiers are read (once per world). For checking how creatures were sorted into tiers.": {
+      "src": "Writes every world spawn entry to the log when the creature tiers are read (once per world). For checking how creatures were sorted into tiers.",
+      "zh": "读取生物阶位时，把每个世界生成条目写入日志（每个世界一次）。用于检查生物是如何被分入各阶的。",
+      "seg": "tips"
+    },
+    "Tier 1 - Meadows": {
+      "src": "Tier 1 - Meadows",
+      "zh": "1 阶 - 草原",
+      "seg": "tips"
+    },
+    "Tier 2 - Black Forest": {
+      "src": "Tier 2 - Black Forest",
+      "zh": "2 阶 - 黑暗林山",
+      "seg": "tips"
+    },
+    "Tier 3 - Swamp": {
+      "src": "Tier 3 - Swamp",
+      "zh": "3 阶 - 沼泽",
+      "seg": "tips"
+    },
+    "Tier 4 - Mountain": {
+      "src": "Tier 4 - Mountain",
+      "zh": "4 阶 - 高山",
+      "seg": "tips"
+    },
+    "Tier 5 - Plains": {
+      "src": "Tier 5 - Plains",
+      "zh": "5 阶 - 平原",
+      "seg": "tips"
+    },
+    "Tier 6 - Mistlands": {
+      "src": "Tier 6 - Mistlands",
+      "zh": "6 阶 - 迷雾之地",
+      "seg": "tips"
+    },
+    "Tier 7 - Ashlands": {
+      "src": "Tier 7 - Ashlands",
+      "zh": "7 阶 - 灰烬之地",
+      "seg": "tips"
+    },
+    "Tier 8 - Deep North": {
+      "src": "Tier 8 - Deep North",
+      "zh": "8 阶 - 极北之地",
+      "seg": "tips"
+    },
+    "Tier 9 - Ocean": {
+      "src": "Tier 9 - Ocean",
+      "zh": "9 阶 - 海洋",
+      "seg": "tips"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "seg": "tips"
+    },
+    "Misc": {
+      "src": "Misc",
+      "zh": "其他",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "seg": "tips"
+    },
+    "Companions released from a ball get stronger with every kill.": {
+      "src": "Companions released from a ball get stronger with every kill.",
+      "zh": "从球中释放的伙伴会随着每次击杀变得更强。",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "The ball flies back into your inventory after it lands (captured, released or missed). If disabled, or if your inventory is full, it drops at the impact point instead.": {
+      "src": "The ball flies back into your inventory after it lands (captured, released or missed). If disabled, or if your inventory is full, it drops at the impact point instead.",
+      "zh": "球落地后（捕获、释放或未命中）会飞回你的物品栏。关闭后，或物品栏已满时，球会掉落在落点处。",
+      "seg": "tips"
+    },
+    "Show the capture chance under the crosshair while aiming an empty ball at a creature.": {
+      "src": "Show the capture chance under the crosshair while aiming an empty ball at a creature.",
+      "zh": "用空球瞄准生物时，在准星下显示捕获几率。",
+      "seg": "tips"
+    },
+    "Bosses can be captured (with BossChanceFactor).": {
+      "src": "Bosses can be captured (with BossChanceFactor).",
+      "zh": "可以捕获首领（使用首领几率系数）。",
+      "seg": "tips"
+    },
+    "Already tamed creatures can be captured (handy for moving animals).": {
+      "src": "Already tamed creatures can be captured (handy for moving animals).",
+      "zh": "已驯服的生物也可被捕获（便于搬运动物）。",
+      "seg": "tips"
+    },
+    "Release": {
+      "src": "Release",
+      "zh": "释放",
+      "seg": "tips"
+    },
+    "A released creature is yours: it comes out tamed, even if it was wild when captured. If disabled, wild creatures come out wild.": {
+      "src": "A released creature is yours: it comes out tamed, even if it was wild when captured. If disabled, wild creatures come out wild.",
+      "zh": "释放的生物归你所有：即便捕获时是野生，放出时也是驯服的。关闭后，野生生物放出时仍为野生。",
+      "seg": "tips"
+    },
+    "Released tamed monsters follow you. Commandable pets (wolves) can be told to stay as usual, farm animals never follow, and other monsters follow until you call them back into a ball.": {
+      "src": "Released tamed monsters follow you. Commandable pets (wolves) can be told to stay as usual, farm animals never follow, and other monsters follow until you call them back into a ball.",
+      "zh": "释放的驯服怪物会跟随你。可指挥的宠物（狼）照常可令其停留，农场动物从不跟随，其他怪物会一直跟随，直到你将它们召回球中。",
+      "seg": "tips"
+    },
+    "Creatures come out at full health instead of the health they were captured with.": {
+      "src": "Creatures come out at full health instead of the health they were captured with.",
+      "zh": "生物会以满血放出，而不是被捕获时的血量。",
+      "seg": "tips"
+    },
+    "Tamed monsters that the game itself cannot tame (greydwarf, troll...) take orders like a wolf: Use toggles follow / stay, Shift+Use renames.": {
+      "src": "Tamed monsters that the game itself cannot tame (greydwarf, troll...) take orders like a wolf: Use toggles follow / stay, Shift+Use renames.",
+      "zh": "游戏本身无法驯服的怪物（灰矮人、巨魔……）也能像狼一样听从指令：「使用」切换跟随/停留，Shift+使用为改名。",
+      "seg": "tips"
+    },
+    "Animals that came out of a ball but normally take no orders (boar, lox, asksvin...) can also be told to follow / stay with Use.": {
+      "src": "Animals that came out of a ball but normally take no orders (boar, lox, asksvin...) can also be told to follow / stay with Use.",
+      "zh": "从球中出来、平时不听指令的动物（鬓猪、平原牦牛、阿斯克温……）也可以用「使用」键令其跟随/停留。",
+      "seg": "tips"
+    },
+    "Map": {
+      "src": "Map",
+      "zh": "地图",
+      "seg": "tips"
+    },
+    "Show your tamed companions on the map and minimap as green orbs. Pins follow loaded creatures live and stay at the last known position when they are far away.": {
+      "src": "Show your tamed companions on the map and minimap as green orbs. Pins follow loaded creatures live and stay at the last known position when they are far away.",
+      "zh": "在地图和小地图上以绿色光球显示你的驯服伙伴。标记会实时跟随已加载的生物，生物远离时则停留在最后已知位置。",
+      "seg": "tips"
+    },
+    "Key that switches the companion pins on and off in game.": {
+      "src": "Key that switches the companion pins on and off in game.",
+      "zh": "在游戏中开关伙伴标记的按键。",
+      "seg": "tips"
+    },
+    "FromBall: creatures that came out of one of your balls. AllTamed: every tamed creature, including animals tamed the normal way.": {
+      "src": "FromBall: creatures that came out of one of your balls. AllTamed: every tamed creature, including animals tamed the normal way.",
+      "zh": "FromBall：从你的球中出来的生物。AllTamed：所有已驯服的生物，包括以常规方式驯服的动物。",
+      "seg": "tips"
+    },
+    "Adds a Companions toggle to the large map, next to the game's own toggles.": {
+      "src": "Adds a Companions toggle to the large map, next to the game's own toggles.",
+      "zh": "在大地图上、紧挨游戏自带开关的位置添加一个「伙伴」开关。",
+      "seg": "tips"
+    },
+    "Wild animals of a tameable species also eat from the trough (they get tamed by it, as with food on the ground).": {
+      "src": "Wild animals of a tameable species also eat from the trough (they get tamed by it, as with food on the ground).",
+      "zh": "可驯化物种的野生动物也会来进食（会像吃地上的食物一样被驯服）。",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "A rune-bound orb. Throw it at a creature to capture it.": {
+      "src": "A rune-bound orb. Throw it at a creature to capture it.",
+      "zh": "一颗缚有符文的宝球。朝生物投掷即可将其捕获。",
+      "seg": "tips"
+    },
+    "ValBall (full)": {
+      "src": "ValBall (full)",
+      "zh": "Valk 球（满）",
+      "seg": "tips"
+    },
+    "The runes glow and something stirs inside. Throw it to let the creature out.": {
+      "src": "The runes glow and something stirs inside. Throw it to let the creature out.",
+      "zh": "符文发亮，里面有东西在动。投掷出去即可放出生物。",
+      "seg": "tips"
+    },
+    "Iron ValBall (full)": {
+      "src": "Iron ValBall (full)",
+      "zh": "铁瓦尔球（已装满）",
+      "seg": "tips"
+    },
+    "Silver ValBall (full)": {
+      "src": "Silver ValBall (full)",
+      "zh": "银瓦尔球（已装满）",
+      "seg": "tips"
+    },
+    "Blackmetal ValBall (full)": {
+      "src": "Blackmetal ValBall (full)",
+      "zh": "黑金属瓦尔球（已装满）",
+      "seg": "tips"
+    },
+    "Kills": {
+      "src": "Kills",
+      "zh": "击杀",
+      "seg": "tips"
+    },
+    "Vitality": {
+      "src": "Vitality",
+      "zh": "体魄",
+      "seg": "tips"
+    },
+    "Strength": {
+      "src": "Strength",
+      "zh": "力量",
+      "seg": "tips"
+    },
+    "Breeding level": {
+      "src": "Breeding level",
+      "zh": "繁殖等级",
+      "seg": "tips"
+    },
+    "breeding time": {
+      "src": "breeding time",
+      "zh": "繁殖时间",
+      "seg": "tips"
+    },
+    "It broke free!": {
+      "src": "It broke free!",
+      "zh": "它挣脱了！",
+      "seg": "tips"
+    },
+    "It broke free! The ball shattered.": {
+      "src": "It broke free! The ball shattered.",
+      "zh": "它挣脱了！球碎了。",
+      "seg": "tips"
+    },
+    "Too powerful to capture": {
+      "src": "Too powerful to capture",
+      "zh": "太过强大，无法捕获",
+      "seg": "tips"
+    },
+    "Tamed creatures cannot be captured": {
+      "src": "Tamed creatures cannot be captured",
+      "zh": "无法捕获已驯服的生物",
+      "seg": "tips"
+    },
+    "Cannot capture a creature that is being ridden": {
+      "src": "Cannot capture a creature that is being ridden",
+      "zh": "无法捕获正在被骑乘的生物",
+      "seg": "tips"
+    },
+    "Your mastery of the rune orbs. Raises the chance to capture wild creatures and lets you capture the creatures of harsher lands.": {
+      "src": "Your mastery of the rune orbs. Raises the chance to capture wild creatures and lets you capture the creatures of harsher lands.",
+      "zh": "你对符文宝球的精通程度。提升捕获野生生物的几率，并让你能捕获更凶险地带的生物。",
+      "seg": "tips"
+    },
+    "Follow me": {
+      "src": "Follow me",
+      "zh": "跟我来",
+      "seg": "tips"
+    },
+    "Stay here": {
+      "src": "Stay here",
+      "zh": "留在这里",
+      "seg": "tips"
+    },
+    "Fill it with fodder. Hungry tamed animals nearby eat what they like straight from it.": {
+      "src": "Fill it with fodder. Hungry tamed animals nearby eat what they like straight from it.",
+      "zh": "放入饲料。附近饥饿的驯服动物会直接从中取食它们爱吃的东西。",
+      "seg": "tips"
+    },
+    "Companions": {
+      "src": "Companions",
+      "zh": "伙伴",
+      "seg": "tips"
+    },
+    "Companion pins: on": {
+      "src": "Companion pins: on",
+      "zh": "伙伴标记：开",
+      "seg": "tips"
+    },
+    "Companion pins: off": {
+      "src": "Companion pins: off",
+      "zh": "伙伴标记：关",
+      "seg": "tips"
+    },
+    "Capture chance": {
+      "src": "Capture chance",
+      "zh": "捕获几率",
+      "seg": "tips"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "健康",
+      "seg": "tips"
+    },
+    "Tamed": {
+      "src": "Tamed",
+      "zh": "已驯养",
+      "seg": "tips"
+    },
+    "ValBall (dolu)": {
+      "src": "ValBall (dolu)",
+      "zh": "驯灵球（装有生物）",
+      "seg": "tips"
+    },
+    "Demir ValBall (dolu)": {
+      "src": "Demir ValBall (dolu)",
+      "zh": "铁驯灵球（装有生物）",
+      "seg": "tips"
+    },
+    "Kara Metal ValBall (dolu)": {
+      "src": "Kara Metal ValBall (dolu)",
+      "zh": "黑金属驯灵球（装有生物）",
+      "seg": "tips"
+    },
+    "Beni takip et": {
+      "src": "Beni takip et",
+      "zh": "跟着我",
+      "seg": "tips"
+    },
+    "Burada bekle": {
+      "src": "Burada bekle",
+      "zh": "在这等着",
+      "seg": "tips"
+    },
+    "Force creatures into a tier: comma separated Prefab:Tier pairs, e.g. Troll:Swamp,Serpent:Ocean. Tiers:": {
+      "src": "Force creatures into a tier: comma separated Prefab:Tier pairs, e.g. Troll:Swamp,Serpent:Ocean. Tiers:",
+      "zh": "强制将生物归入某一阶：逗号分隔的「预制体:阶」对，例如 Troll:Swamp,Serpent:Ocean。阶："
+    },
+    "Map toggle is copied from:": {
+      "src": "Map toggle is copied from:",
+      "zh": "地图开关复制自："
+    },
+    "Cartography toggle:": {
+      "src": "Cartography toggle:",
+      "zh": "制图开关："
+    },
+    "nothing found, Standard shader": {
+      "src": "nothing found, Standard shader",
+      "zh": "未找到，Standard 着色器"
+    },
+    "Harmony patching failed (tooltip, crosshair label, companion orders, growth or breeding levels may be missing):": {
+      "src": "Harmony patching failed (tooltip, crosshair label, companion orders, growth or breeding levels may be missing):",
+      "zh": "Harmony 补丁失败（提示信息、准星标签、同伴指令、成长或繁殖等级可能缺失）："
+    },
+    "Companion pins disabled after an error:": {
+      "src": "Companion pins disabled after an error:",
+      "zh": "出错后已禁用同伴地图标记："
+    },
+    "Ball hit failed:": {
+      "src": "Ball hit failed:",
+      "zh": "球体命中失败："
+    },
+    "Highest breeding level.": {
+      "src": "Highest breeding level.",
+      "zh": "繁殖等级上限。",
+      "from": "legacy"
+    },
+    "Breeding time reduction in percent per level (5 with MaxLevel 10 = half the vanilla time at the top). The total never exceeds 90%.": {
+      "src": "Breeding time reduction in percent per level (5 with MaxLevel 10 = half the vanilla time at the top). The total never exceeds 90%.",
+      "zh": "每级繁殖耗时缩短的百分比（MaxLevel 10 时每级 5 = 顶级减半）。总缩短不超过 90%。",
+      "from": "legacy"
+    },
+    "Births needed for one breeding level.": {
+      "src": "Births needed for one breeding level.",
+      "zh": "升一级繁殖等级所需的生产次数。",
+      "from": "legacy"
+    },
+    "Each star of a wild creature multiplies the capture chance by this percentage (60 = a 2 star creature has 36% of the normal chance).": {
+      "src": "Each star of a wild creature multiplies the capture chance by this percentage (60 = a 2 star creature has 36% of the normal chance).",
+      "zh": "野生生物每有一星，捕捉几率乘以该百分比（60 = 两星生物几率为正常的 36%）。",
+      "from": "legacy"
+    },
+    "Val Master multiplies the chance by 1 + SkillBonus x level / 100 (5 = x6 at level 100).": {
+      "src": "Val Master multiplies the chance by 1 + SkillBonus x level / 100 (5 = x6 at level 100).",
+      "zh": "驯球大师的等级使几率乘以 1 + SkillBonus × 等级 / 100（5 = 100 级时 6 倍）。",
+      "from": "legacy"
+    },
+    "Wounded creatures are easier to catch: the chance is multiplied by up to this value near death (1 = health does not matter).": {
+      "src": "Wounded creatures are easier to catch: the chance is multiplied by up to this value near death (1 = health does not matter).",
+      "zh": "受伤的生物更容易捕捉：濒死时几率最高乘以该值（1 = 生命值无关）。",
+      "from": "legacy"
+    },
+    "The capture chance in percent never drops below this.": {
+      "src": "The capture chance in percent never drops below this.",
+      "zh": "捕捉几率（%）的下限。",
+      "from": "legacy"
+    },
+    "Bosses (only when AllowBosses is on) keep this percentage of the normal chance.": {
+      "src": "Bosses (only when AllowBosses is on) keep this percentage of the normal chance.",
+      "zh": "Boss（仅在 AllowBosses 开启时）保留正常几率的该百分比。",
+      "from": "legacy"
+    },
+    "Multiplies all Val Master experience.": {
+      "src": "Multiplies all Val Master experience.",
+      "zh": "所有驯球大师经验的倍率。",
+      "from": "legacy"
+    },
+    "Percentage of the capture experience you still get when the creature breaks free.": {
+      "src": "Percentage of the capture experience you still get when the creature breaks free.",
+      "zh": "生物挣脱时仍能获得的捕捉经验百分比。",
+      "from": "legacy"
+    },
+    "Wild creatures of a tameable species (boar, wolf, lox...) are always caught, so they only give this percentage of the experience.": {
+      "src": "Wild creatures of a tameable species (boar, wolf, lox...) are always caught, so they only give this percentage of the experience.",
+      "zh": "可驯化物种（鬓猪、狼、平原牦牛……）的野生生物必被捕捉，因此只给予该百分比的经验。",
+      "from": "legacy"
+    },
+    "Val Master level needed to capture wild creatures of this biome.": {
+      "src": "Val Master level needed to capture wild creatures of this biome.",
+      "zh": "捕捉该群系野生生物所需的驯球大师等级。",
+      "from": "legacy"
+    },
+    "Capture chance in percent for a 0 star creature at full health with Val Master 0.": {
+      "src": "Capture chance in percent for a 0 star creature at full health with Val Master 0.",
+      "zh": "满生命值、驯球大师 0 级时捕捉 0 星生物的几率（%）。",
+      "from": "legacy"
+    },
+    "Val Master experience for capturing a 0 star creature (each star adds the same amount again).": {
+      "src": "Val Master experience for capturing a 0 star creature (each star adds the same amount again).",
+      "zh": "捕捉 0 星生物获得的驯球大师经验（每多一星再加同样多）。",
+      "from": "legacy"
+    },
+    "Maximum health bonus in percent per growth point. A kill is worth 1 point in the Meadows and more in harder biomes and for starred victims.": {
+      "src": "Maximum health bonus in percent per growth point. A kill is worth 1 point in the Meadows and more in harder biomes and for starred victims.",
+      "zh": "每个成长点提供的最大生命值加成百分比。青青草原中一次击杀计 1 点，更难群系和带星猎物给更多。",
+      "from": "legacy"
+    },
+    "Damage bonus in percent per growth point.": {
+      "src": "Damage bonus in percent per growth point.",
+      "zh": "每个成长点的伤害加成百分比。",
+      "from": "legacy"
+    },
+    "Highest possible maximum health bonus in percent.": {
+      "src": "Highest possible maximum health bonus in percent.",
+      "zh": "最大生命值加成的上限百分比。",
+      "from": "legacy"
+    },
+    "Highest possible damage bonus in percent.": {
+      "src": "Highest possible damage bonus in percent.",
+      "zh": "伤害加成的上限百分比。",
+      "from": "legacy"
+    },
+    "A creature rests inside the ball: it recovers this many percent of its maximum health per minute of world time (0 = it comes out exactly as it went in).": {
+      "src": "A creature rests inside the ball: it recovers this many percent of its maximum health per minute of world time (0 = it comes out exactly as it went in).",
+      "zh": "生物在球内休息：每分钟世界时间恢复该百分比的最大生命值（0 = 出来时与进去时完全一样）。",
+      "from": "legacy"
+    },
+    "Size of the green orbs in percent.": {
+      "src": "Size of the green orbs in percent.",
+      "zh": "绿色光球的大小（%）。",
+      "from": "legacy"
+    },
+    "Hungry tamed animals within this many metres of a Fodder Trough eat from it.": {
+      "src": "Hungry tamed animals within this many metres of a Fodder Trough eat from it.",
+      "zh": "饥饿的驯化动物在饲料槽该距离（米）内会进食。",
+      "from": "legacy"
+    },
+    "Seconds between two feeding rounds of a trough.": {
+      "src": "Seconds between two feeding rounds of a trough.",
+      "zh": "饲料槽两轮喂食的间隔（秒）。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} was caught!",
+      "replacement": "{0} 被收服了！",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.ValBallPlugin.AddLocalizations"
+      ]
+    },
+    {
+      "template": "Go, {0}!",
+      "replacement": "去吧，{0}！",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.ValBallPlugin.AddLocalizations"
+      ]
+    },
+    {
+      "template": "Unknown creature: {0}",
+      "replacement": "未知生物：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.ValBallPlugin.AddLocalizations"
+      ]
+    },
+    {
+      "template": "Requires Val Master {0}",
+      "replacement": "需要驯球大师 {0} 级",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.ValBallPlugin.AddLocalizations"
+      ]
+    },
+    {
+      "template": "Hadi, {0}!",
+      "replacement": "去吧，{0}！",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.ValBallPlugin.AddLocalizations"
+      ]
+    },
+    {
+      "template": "Val Master {0} gerekli",
+      "replacement": "需要驯球大师 {0} 级",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.ValBallPlugin.AddLocalizations"
+      ]
+    },
+    {
+      "template": "Capture chance multiplier of the {0} ValBall.",
+      "replacement": "{0} ValBall 的捕捉几率倍率。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.BallTiers.Add"
+      ]
+    },
+    {
+      "template": "Force creatures into a tier: comma separated Prefab:Tier pairs, e.g. Troll:Swamp,Serpent:Ocean. Tiers: {0}.",
+      "replacement": "强制生物所属阶层：逗号分隔的 预制件:阶层 对，例如 Troll:Swamp,Serpent:Ocean。阶层：{0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValBall.CaptureRules.Bind"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "item_valball": {
+      "src": "ValBall",
+      "zh": "瓦尔球"
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "mp_choice_full": {
+      "src": "Full",
+      "zh": "已满"
+    },
+    "skill_valmaster": {
+      "src": "Val Master",
+      "zh": "瓦尔大师"
+    },
+    "mp_panel_type_misc": {
+      "src": "Misc",
+      "zh": "杂项"
+    },
+    "piece_valball_trough": {
+      "src": "Fodder Trough",
+      "zh": "饲料槽"
+    },
+    "item_valball_desc": {
+      "src": "A rune-bound orb. Throw it at a creature to capture it.",
+      "zh": "一颗缚有符文的宝球。朝生物投掷即可将其捕获。"
+    },
+    "item_valball_full": {
+      "src": "ValBall (full)",
+      "zh": "Valk 球（满）"
+    },
+    "item_valball_full_desc": {
+      "src": "The runes glow and something stirs inside. Throw it to let the creature out.",
+      "zh": "符文发亮，里面有东西在动。投掷出去即可放出生物。"
+    },
+    "item_valball_iron": {
+      "src": "Iron ValBall",
+      "zh": "铁制 Valk 球"
+    },
+    "item_valball_iron_full": {
+      "src": "Iron ValBall (full)",
+      "zh": "铁瓦尔球（已装满）"
+    },
+    "item_valball_silver": {
+      "src": "Silver ValBall",
+      "zh": "银制 Valk 球"
+    },
+    "item_valball_silver_full": {
+      "src": "Silver ValBall (full)",
+      "zh": "银瓦尔球（已装满）"
+    },
+    "item_valball_blackmetal": {
+      "src": "Blackmetal ValBall",
+      "zh": "黑金属 Valk 球"
+    },
+    "item_valball_blackmetal_full": {
+      "src": "Blackmetal ValBall (full)",
+      "zh": "黑金属瓦尔球（已装满）"
+    },
+    "valball_breeding": {
+      "src": "Breeding level",
+      "zh": "繁殖等级"
+    },
+    "valball_breeding_time": {
+      "src": "breeding time",
+      "zh": "繁殖时间"
+    },
+    "msg_valball_captured": {
+      "src": "{0} was caught!",
+      "zh": "{0} 被捕获了！"
+    },
+    "msg_valball_released": {
+      "src": "Go, {0}!",
+      "zh": "去吧，{0}！"
+    },
+    "msg_valball_brokefree": {
+      "src": "It broke free!",
+      "zh": "它挣脱了！"
+    },
+    "msg_valball_shattered": {
+      "src": "It broke free! The ball shattered.",
+      "zh": "它挣脱了！球碎了。"
+    },
+    "msg_valball_boss": {
+      "src": "Too powerful to capture",
+      "zh": "太过强大，无法捕获"
+    },
+    "msg_valball_tamed": {
+      "src": "Tamed creatures cannot be captured",
+      "zh": "无法捕获已驯服的生物"
+    },
+    "msg_valball_rider": {
+      "src": "Cannot capture a creature that is being ridden",
+      "zh": "无法捕获正在被骑乘的生物"
+    },
+    "msg_valball_unknown": {
+      "src": "Unknown creature: {0}",
+      "zh": "未知生物：{0}"
+    },
+    "skill_valmaster_desc": {
+      "src": "Your mastery of the rune orbs. Raises the chance to capture wild creatures and lets you capture the creatures of harsher lands.",
+      "zh": "你对符文宝球的精通程度。提升捕获野生生物的几率，并让你能捕获更凶险地带的生物。"
+    },
+    "piece_valball_trough_desc": {
+      "src": "Fill it with fodder. Hungry tamed animals nearby eat what they like straight from it.",
+      "zh": "放入饲料。附近饥饿的驯服动物会直接从中取食它们爱吃的东西。"
+    },
+    "valball_pins_on": {
+      "src": "Companion pins: on",
+      "zh": "伙伴标记：开"
+    },
+    "valball_pins_off": {
+      "src": "Companion pins: off",
+      "zh": "伙伴标记：关"
+    },
+    "valball_chance": {
+      "src": "Capture chance",
+      "zh": "捕获几率"
+    },
+    "valball_requires": {
+      "src": "Requires Val Master {0}",
+      "zh": "需要瓦尔大师 {0}"
+    },
+    "valball_contains": {
+      "src": "Contains",
+      "zh": "装有"
+    },
+    "valball_kills": {
+      "src": "Kills",
+      "zh": "击杀"
+    },
+    "valball_vitality": {
+      "src": "Vitality",
+      "zh": "体魄"
+    },
+    "valball_strength": {
+      "src": "Strength",
+      "zh": "力量"
+    },
+    "valball_resting": {
+      "src": "resting",
+      "zh": "休息中"
+    },
+    "valball_order_follow": {
+      "src": "Follow me",
+      "zh": "跟我来"
+    },
+    "valball_order_stay": {
+      "src": "Stay here",
+      "zh": "留在这里"
+    },
+    "valball_map_toggle": {
+      "src": "Companions",
+      "zh": "伙伴"
+    },
+    "valball_stars": {
+      "src": "Stars",
+      "zh": "星级"
+    },
+    "valball_health": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "valball_tamed": {
+      "src": "Tamed",
+      "zh": "已驯养"
+    }
+  },
+  "tables": {
+    "ValBall.ValBallPlugin": {
+      "item_valball": "ValBall",
+      "item_valball_desc": "A rune-bound orb. Throw it at a creature to capture it.",
+      "item_valball_full": "ValBall (full)",
+      "item_valball_full_desc": "The runes glow and something stirs inside. Throw it to let the creature out.",
+      "item_valball_iron": "Iron ValBall",
+      "item_valball_iron_full": "Iron ValBall (full)",
+      "item_valball_silver": "Silver ValBall",
+      "item_valball_silver_full": "Silver ValBall (full)",
+      "item_valball_blackmetal": "Blackmetal ValBall",
+      "item_valball_blackmetal_full": "Blackmetal ValBall (full)",
+      "valball_kills": "Kills",
+      "valball_vitality": "Vitality",
+      "valball_strength": "Strength",
+      "valball_resting": "resting",
+      "valball_breeding": "Breeding level",
+      "valball_breeding_time": "breeding time",
+      "msg_valball_captured": "{0} was caught!",
+      "msg_valball_released": "Go, {0}!",
+      "msg_valball_brokefree": "It broke free!",
+      "msg_valball_shattered": "It broke free! The ball shattered.",
+      "msg_valball_boss": "Too powerful to capture",
+      "msg_valball_tamed": "Tamed creatures cannot be captured",
+      "msg_valball_rider": "Cannot capture a creature that is being ridden",
+      "msg_valball_unknown": "Unknown creature: {0}",
+      "skill_valmaster": "Val Master",
+      "skill_valmaster_desc": "Your mastery of the rune orbs. Raises the chance to capture wild creatures and lets you capture the creatures of harsher lands.",
+      "valball_order_follow": "Follow me",
+      "valball_order_stay": "Stay here",
+      "piece_valball_trough": "Fodder Trough",
+      "piece_valball_trough_desc": "Fill it with fodder. Hungry tamed animals nearby eat what they like straight from it.",
+      "valball_map_toggle": "Companions",
+      "valball_pins_on": "Companion pins: on",
+      "valball_pins_off": "Companion pins: off",
+      "valball_chance": "Capture chance",
+      "valball_requires": "Requires Val Master {0}",
+      "valball_contains": "Contains",
+      "valball_stars": "Stars",
+      "valball_health": "Health",
+      "valball_tamed": "Tamed"
+    }
+  }
+}

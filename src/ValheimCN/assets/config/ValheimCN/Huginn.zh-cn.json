@@ -1,0 +1,681 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "nightofgames.huginn",
+    "targetName": "Huginn",
+    "targetVersion": "1.0.6",
+    "displayName": "Huginn - 休金",
+    "md5": "229c7590a5c7a3e6b42eea49bb559c7b",
+    "size": 247296
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Scanner": "扫描",
+      "Boats": "船只",
+      "Structures": "建筑",
+      "Portals": "传送门",
+      "Map": "地图",
+      "MapFilter": "地图筛选",
+      "Debug": "调试"
+    },
+    "config": {
+      "General::ShareMap": {
+        "name": "共享地图",
+        "desc": {
+          "src": "Synchronize explored map (fog of war) between all players on the server.",
+          "zh": "在服务器上的所有玩家之间同步已探索的地图（战争迷雾）。"
+        }
+      },
+      "General::AutoPinResources": {
+        "name": "自动标记资源",
+        "desc": {
+          "src": "Automatically place shared pins on detected ore deposits and dungeons.",
+          "zh": "在探测到的矿藏和地牢上自动放置共享标记。"
+        }
+      },
+      "General::AutoPinPortals": {
+        "name": "自动标记传送门",
+        "desc": {
+          "src": "Automatically place a shared pin for every portal, named after its tag.",
+          "zh": "为每个传送门自动放置一个共享标记，名称取自它的标签。"
+        }
+      },
+      "General::AutoPinBoats": {
+        "name": "自动标记船只",
+        "desc": {
+          "src": "Automatically pin a boat when it stops, and remove the pin when it moves again.",
+          "zh": "船停下时自动标记，重新开动时移除标记。"
+        }
+      },
+      "General::AutoPinPickables": {
+        "name": "自动标记可拾取物",
+        "desc": {
+          "src": "Automatically pin nearby harvestable pickables (berries, mushrooms, thistle, dandelion, ...) as you explore. Uses the ore scan radius and cluster merge. Pins persist after harvesting (pickables regrow, so the spot stays marked for a return trip). Toggle individual kinds on/off from the map's filter column.",
+          "zh": "探索时自动标记附近可采集的采集物（浆果、蘑菇、蓟、蒲公英……）。使用矿石扫描半径和聚类合并。标记在采集后依然保留（采集物会重新长出，位置会一直留着方便你再来一趟）。可在 地图的筛选栏 里单独开关每一类。"
+        }
+      },
+      "Scanner::ScanIntervalSec": {
+        "name": "扫描间隔(秒)",
+        "desc": {
+          "src": "How often (seconds) to scan nearby objects for auto-pinning.",
+          "zh": "每隔多少秒扫描一次附近对象以进行自动标记。"
+        }
+      },
+      "Scanner::ScanRadius": {
+        "name": "扫描半径",
+        "desc": {
+          "src": "Detection radius (meters) for ore-deposit auto-pins — how close you must get to a deposit.",
+          "zh": "自动标记矿藏的检测半径（米）——也就是你要靠得多近才会触发。"
+        }
+      },
+      "Scanner::PoiScanRadius": {
+        "name": "兴趣点扫描半径",
+        "desc": {
+          "src": "Detection radius (meters) for dungeon/POI Location auto-pins (separate from ore radius).",
+          "zh": "自动标记地牢 / 兴趣点 Location 的检测半径（米）（与矿石半径分开）。"
+        }
+      },
+      "Scanner::OrePrefabs": {
+        "name": "矿石Prefab列表",
+        "desc": {
+          "src": "Comma list of surface ore deposits to pin by proximity. Format: PrefabName=IconItemPrefab=Label. Use the 'LogNearbyPrefabs' debug option to discover exact prefab names in your game version. Note: buried deposits like silver are handled by HitPinPrefabs instead, so they are not revealed before the player digs them up. Swamp iron is intentionally omitted — the Sunken Crypts that hold it are already pinned as POIs.",
+          "zh": "以英文逗号分隔的地表矿脉列表，按靠近程度标记。格式：Prefab名=图标物品Prefab名=标签。可用「LogNearbyPrefabs」调试选项查出你这版游戏里准确的 Prefab 名。注意：像银矿这种埋在地下的矿脉改由「命中标记Prefab列表」处理，所以玩家挖出来之前不会显示。沼泽铁矿被刻意省略——藏它的沉没墓穴已经作为兴趣点标记了。"
+        }
+      },
+      "Scanner::PoiLocations": {
+        "name": "兴趣点位置列表",
+        "desc": {
+          "src": "Comma list of dungeon Locations to pin. Format: LocationPrefix=Label[=IconItem]. The prefix matches any Location whose name starts with it, so numbered variants (MountainCave01/02/...) are all covered. Icon (optional) is an item or build-piece prefab whose sprite to use, or $name for a built-in custom sprite. Enable 'LogNearbyPrefabs' and stand near a dungeon to see real Location names as '[NearbyLocations]'.",
+          "zh": "以英文逗号分隔、要标记的地牢 Location 列表。格式：Location前缀=标签[=图标物品]。前缀会匹配所有以它开头的 Location，因此带编号的变体（MountainCave01/02/…）都能覆盖。图标（可选）是要借用其图标的物品或建造部件预制体，也可以填 $name 使用内置的自定义图标。开启「LogNearbyPrefabs」并站到地牢附近，就能在「[NearbyLocations]」里看到真实的 Location 名。"
+        },
+        "value": {
+          "src": "Crypt=Tomb=$tomb,SunkenCrypt=Crypt=$crypt,MountainCave=Cave=$cave,Hildir_cave=Cave=$cave,TrollCave=Troll=$trollcave,GoblinCamp=Camp=TrophyGoblinBrute,TarPit=Tar=Tar,Mistlands_DvergrTownEntrance=Mine=TrophySeeker,Mistlands_GuardTower=Dvergr=$dvergr,Mistlands_Excavation=Dvergr=$dvergr,DrakeNest=Nest=DragonEgg,CharredFortress=Fortress=CharredBone,MorgenHole=Morgen=$morgen",
+          "zh": ""
+        }
+      },
+      "Scanner::PoiPrefabs": {
+        "name": "兴趣点Prefab列表",
+        "desc": {
+          "src": "Comma list of world objects (not Locations) to pin as POIs by proximity, using the POI scan radius. For landmarks that aren't placed as worldgen Locations — e.g. Mistlands Yggdrasil roots. Format: PrefabName=Label[=IconItem], same as PoiLocations but matched against the object's real prefab name (what 'huginn.lookingat' / the '[NearbyPrefabs]' debug line reports), not a Location name. Icon (optional) is an item or build-piece prefab whose sprite to use, or $name for a built-in custom sprite.",
+          "zh": "以英文逗号分隔、要按靠近程度作为兴趣点标记的世界物体（不是 Location）列表，使用兴趣点扫描半径。适用于并非作为世界生成 Location 放置的地标——例如迷雾之地的世界之树根系。格式：Prefab名=标签[=图标物品]，与「兴趣点位置列表」相同，但匹配的是物体的真实 Prefab 名（也就是 huginn.lookingat 或「[NearbyPrefabs]」调试行报告的名字），而不是 Location 名。图标（可选）是要借用其图标的物品或建造部件预制体，也可以填 $name 使用内置的自定义图标。"
+        },
+        "value": {
+          "src": "YggdrasilRoot=Root=$root",
+          "zh": ""
+        }
+      },
+      "Scanner::HitPinPrefabs": {
+        "name": "命中标记Prefab列表",
+        "desc": {
+          "src": "Comma list of buried/hidden deposits that are pinned only when the player actually strikes them (not by proximity), so the Wishbone hunt isn't trivialized. Format: PrefabName=IconItemPrefab=Label. Default: silver veins.",
+          "zh": "以英文逗号分隔的埋藏／隐藏矿脉列表，只在玩家真正击打它们时才标记（不按靠近程度），以免愿望骨寻宝变得毫无乐趣。格式：Prefab名=图标物品Prefab名=标签。默认：银矿脉。"
+        },
+        "value": {
+          "src": "silvervein=SilverOre=Ag,silvervein_frac=SilverOre=Ag",
+          "zh": ""
+        }
+      },
+      "Scanner::PickablePrefabs": {
+        "name": "可拾取物Prefab列表",
+        "desc": {
+          "src": "Comma list of harvestable pickables to pin by proximity (needs AutoPinPickables). Format: PrefabName=IconItemPrefab=Label. The icon/name are auto-detected from the item the plant actually drops; IconItemPrefab is only a fallback if that can't be read. Uses the ore scan radius and cluster merge. Enable the 'LogNearbyPrefabs' debug option and stand near a plant to find exact prefab names in your game version.",
+          "zh": "以英文逗号分隔、要按靠近程度标记的可采集物列表（需要开启「AutoPinPickables」）。格式：Prefab名=图标物品Prefab名=标签。图标与名称会从植物实际掉落的物品自动识别；只有识别不出来时才用「图标物品Prefab名」兜底。使用矿石扫描半径并合并成簇。开启「LogNearbyPrefabs」调试选项并站到植物附近，就能查出你这版游戏里准确的 Prefab 名。"
+        },
+        "value": {
+          "src": "Pickable_Thistle=Thistle=Thistle,Pickable_Dandelion=Dandelion=Dandelion,Pickable_Mushroom=Mushroom=Mushroom,Pickable_Mushroom_blue=MushroomBlue=BlueMushroom,Pickable_Flint=Flint=Flint,RaspberryBush=Raspberry=Raspberry,BlueberryBush=Blueberries=Blueberry,CloudberryBush=Cloudberry=Cloudberry,Pickable_Mushroom_JotunPuffs=MushroomJotunPuffs=JotunPuffs,Pickable_Mushroom_Magecap=MushroomMagecap=Magecap,VineAsh=Vineberry=Vineberry,Pickable_Fiddlehead=Fiddlehead=Fiddlehead,Pickable_SmokePuff=SmokePuff=SmokePuff,Pickable_SulfurRock=Sulfur=Sulfur,Pickable_VoltureEgg=VoltureEgg=VoltureEgg",
+          "zh": ""
+        }
+      },
+      "Scanner::ClusterMerge": {
+        "name": "集群合并",
+        "desc": {
+          "src": "Resource pins within this distance (meters) collapse into a single pin.",
+          "zh": "距离在此范围内的资源标记会合并成一个标记。"
+        }
+      },
+      "Boats::BoatStopSpeed": {
+        "name": "船只停止速度",
+        "desc": {
+          "src": "A boat counts as stopped when its average speed (m/s) between sweeps is below this. Tolerates a parked boat drifting on waves while still catching one under sail.",
+          "zh": "当船只在两次扫描之间的平均速度（米/秒）低于此值时，就算作停稳。这样既能容忍停泊的船随波浪漂动，也能照样识别出仍在航行的船。"
+        }
+      },
+      "Boats::BoatStopSeconds": {
+        "name": "船只停止时间(秒)",
+        "desc": {
+          "src": "A boat must stay stopped this long (seconds) before it gets pinned.",
+          "zh": "船只需停稳这么久（秒）才会被标记。"
+        }
+      },
+      "Boats::BoatSweepSec": {
+        "name": "船只扫描间隔(秒)",
+        "desc": {
+          "src": "How often (seconds) the server reconciles boat pins against every boat in the world. Parked boats stay pinned even after you sail away and their area unloads; the pin moves with the boat when it's relocated and clears when the boat is destroyed.",
+          "zh": "服务器每隔多少秒把船只标记与世界中的所有船只核对一次。停泊的船即使你驶离、所在区域卸载后仍会保留标记；船被挪动时标记会跟着走，船被摧毁时标记会清除。"
+        }
+      },
+      "Structures::SweepPrefabs": {
+        "name": "扫描Prefab列表",
+        "desc": {
+          "src": "Comma list of player-built objects pinned world-wide by a server sweep (like portals): found everywhere, the pin follows when relocated and clears when removed. Format: PrefabName=IconItem (icon = an item/build-piece prefab, or $name for a built-in sprite). Default: sap collectors. Uses the portal sweep interval.",
+          "zh": "以英文逗号分隔、由服务器全局扫描（像传送门那样）标记的玩家建造物体列表：无论在哪都能找到，标记会跟着它搬迁，也会在它被拆除时消失。格式：Prefab名=图标物品（图标是某个物品／建造部件预制体，或填 $name 使用内置图标）。默认：树汁收集器。使用传送门的扫描间隔。"
+        }
+      },
+      "Portals::PortalSweepSec": {
+        "name": "传送门扫描间隔(秒)",
+        "desc": {
+          "src": "How often (seconds) the server reconciles shared pins against every portal in the world. Backfills portals that pre-date the mod or were built by players without it, and removes pins for portals destroyed while no mod user was present. Covers wood, stone, and modded portals alike (detected by component, not prefab name).",
+          "zh": "服务器每隔多少秒把共享标记与世界中的所有传送门核对一次。会为早于本 MOD 存在、或由未装本 MOD 的玩家建造的传送门补上标记，并移除在没有任何装了 MOD 的玩家在场时被摧毁的传送门标记。木制、石制和 MOD 添加的传送门都适用（按组件识别，而不是按预制体名称）。"
+        }
+      },
+      "Map::MapFlushIntervalSec": {
+        "name": "地图刷新间隔(秒)",
+        "desc": {
+          "src": "Minimum interval (seconds) between map-exploration syncs to the server.",
+          "zh": "地图探索同步到服务器的最短间隔（秒）。"
+        }
+      },
+      "Map::ShareVanillaPins": {
+        "name": "共享原版标记",
+        "desc": {
+          "src": "Allow Valheim's cartography table / shared-map feature to copy player pins between players. Off by default: Huginn manages shared pins itself, and vanilla pin-copying just creates overlapping duplicate pins. When off, the table still shares explored fog, only pins are skipped.",
+          "zh": "允许英灵神殿的制图台 / 共享地图功能在玩家之间复制标记。默认关闭：Huginn 会自己管理共享标记，而原版的标记复制只会产生重叠的重复标记。关闭时，制图台仍会共享已探索的迷雾，只是跳过标记。"
+        }
+      },
+      "Map::RemoveImportedPinsOnLoad": {
+        "name": "加载时移除导入标记",
+        "desc": {
+          "src": "On each world load, remove pins that were copied onto your map from other players via the cartography table (pins owned by a different player). Your own pins and Huginn's managed pins are never touched. On by default because Huginn shares pins itself, so the imported vanilla copies are just stale duplicates. This is a local, per-player setting; you can also run the console command 'huginn.purgeforeignpins' at any time.",
+          "zh": "每次加载世界时，移除通过制图台从其他玩家复制到你地图上的标记（属于别的玩家的标记）。你自己的标记和 Huginn 管理的标记永远不会被碰。默认开启，因为 Huginn 本身就会共享标记，那些导入的原版副本只是过时的重复品。这是本地、每个玩家各自的设置；你也可以随时运行控制台命令 huginn.purgeforeignpins。"
+        }
+      },
+      "MapFilter::Visibility": {
+        "name": "可见性",
+        "desc": {
+          "src": "Internal: per-resource-type visibility for the on-map filter column. Managed automatically when you toggle types on the map; you normally won't edit this by hand.",
+          "zh": "内部用：地图筛选列中各资源类型的可见性。在地图上切换类型时自动管理；通常无需手动编辑。"
+        },
+        "value": {
+          "src": "pick:Mushroom=1",
+          "zh": ""
+        }
+      },
+      "MapFilter::NewTypesVisible": {
+        "name": "新类型可见",
+        "desc": {
+          "src": "When you discover a brand-new resource type, start it visible on the map (true) or hidden until you turn it on in the map's filter column (false). Only affects types you haven't seen before — types you've already set a preference for keep your choice. Config-only; there is no in-game toggle for this.",
+          "zh": "发现全新资源类型时，初始即在地图上显示（true），或隐藏直到你在地图筛选列中开启（false）。只影响你未曾见过的类型——已设过偏好的类型保留你的选择。仅配置项；游戏内无开关。"
+        }
+      },
+      "Debug::LogNearbyPrefabs": {
+        "name": "记录附近Prefab",
+        "desc": {
+          "src": "Log distinct nearby prefab names (helps you fill in OrePrefabs/PoiPrefabs).",
+          "zh": "记录附近不重复的预制件名（帮助填写 OrePrefabs/PoiPrefabs）。"
+        }
+      },
+      "Debug::VerboseLogging": {
+        "name": "详细日志",
+        "desc": {
+          "src": "Enable verbose debug logging.",
+          "zh": "启用详细调试日志。"
+        }
+      },
+      "Debug::LogSlowTicks": {
+        "name": "记录慢帧",
+        "desc": {
+          "src": "Log a warning whenever one of Huginn's per-frame ticks (scanner, map share, pin reconcile, server sweeps, ...) takes longer than a few milliseconds. Local-only; use it to find what's causing a frame hitch.",
+          "zh": "每当 Huginn 的某项每帧任务（扫描器、地图共享、标记核对、服务器巡查等）耗时超过几毫秒时记录警告。仅本地；用于排查卡帧原因。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Meadows": {
+      "src": "Meadows",
+      "zh": "青青草原",
+      "seg": "native"
+    },
+    "Black Forest": {
+      "src": "Black Forest",
+      "zh": "黑暗林山",
+      "seg": "native"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽",
+      "seg": "native"
+    },
+    "Mountain": {
+      "src": "Mountain",
+      "zh": "凛冽雪山",
+      "seg": "native"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "seg": "native"
+    },
+    "Ashlands": {
+      "src": "Ashlands",
+      "zh": "灰烬之地",
+      "seg": "native"
+    },
+    "Deep North": {
+      "src": "Deep North",
+      "zh": "北方深境",
+      "seg": "native"
+    },
+    "Ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海",
+      "seg": "native"
+    },
+    "Huginn Map": {
+      "src": "Huginn Map",
+      "zh": "福金地图",
+      "seg": "names"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Synchronize explored map (fog of war) between all players on the server.": {
+      "src": "Synchronize explored map (fog of war) between all players on the server.",
+      "zh": "在服务器上的所有玩家之间同步已探索的地图（战争迷雾）。",
+      "seg": "tips"
+    },
+    "Automatically place shared pins on detected ore deposits and dungeons.": {
+      "src": "Automatically place shared pins on detected ore deposits and dungeons.",
+      "zh": "在探测到的矿藏和地牢上自动放置共享标记。",
+      "seg": "tips"
+    },
+    "Automatically place a shared pin for every portal, named after its tag.": {
+      "src": "Automatically place a shared pin for every portal, named after its tag.",
+      "zh": "为每个传送门自动放置一个共享标记，名称取自它的标签。",
+      "seg": "tips"
+    },
+    "Automatically pin a boat when it stops, and remove the pin when it moves again.": {
+      "src": "Automatically pin a boat when it stops, and remove the pin when it moves again.",
+      "zh": "船停下时自动标记，重新开动时移除标记。",
+      "seg": "tips"
+    },
+    "Automatically pin nearby harvestable pickables (berries, mushrooms, thistle, dandelion, ...) as you explore. Uses the ore scan radius and cluster merge. Pins persist after harvesting (pickables regrow, so the spot stays marked for a return trip). Toggle individual kinds on/off from the map's filter column.": {
+      "src": "Automatically pin nearby harvestable pickables (berries, mushrooms, thistle, dandelion, ...) as you explore. Uses the ore scan radius and cluster merge. Pins persist after harvesting (pickables regrow, so the spot stays marked for a return trip). Toggle individual kinds on/off from the map's filter column.",
+      "zh": "探索时自动标记附近可采集的采集物（浆果、蘑菇、蓟、蒲公英……）。使用矿石扫描半径和聚类合并。标记在采集后依然保留（采集物会重新长出，位置会一直留着方便你再来一趟）。可在 地图的筛选栏 里单独开关每一类。",
+      "seg": "tips"
+    },
+    "How often (seconds) to scan nearby objects for auto-pinning.": {
+      "src": "How often (seconds) to scan nearby objects for auto-pinning.",
+      "zh": "每隔多少秒扫描一次附近对象以进行自动标记。",
+      "seg": "tips"
+    },
+    "Detection radius (meters) for ore-deposit auto-pins — how close you must get to a deposit.": {
+      "src": "Detection radius (meters) for ore-deposit auto-pins — how close you must get to a deposit.",
+      "zh": "自动标记矿藏的检测半径（米）——也就是你要靠得多近才会触发。",
+      "seg": "tips"
+    },
+    "Detection radius (meters) for dungeon/POI Location auto-pins (separate from ore radius).": {
+      "src": "Detection radius (meters) for dungeon/POI Location auto-pins (separate from ore radius).",
+      "zh": "自动标记地牢 / 兴趣点 Location 的检测半径（米）（与矿石半径分开）。",
+      "seg": "tips"
+    },
+    "Resource pins within this distance (meters) collapse into a single pin.": {
+      "src": "Resource pins within this distance (meters) collapse into a single pin.",
+      "zh": "距离在此范围内的资源标记会合并成一个标记。",
+      "seg": "tips"
+    },
+    "A boat counts as stopped when its average speed (m/s) between sweeps is below this. Tolerates a parked boat drifting on waves while still catching one under sail.": {
+      "src": "A boat counts as stopped when its average speed (m/s) between sweeps is below this. Tolerates a parked boat drifting on waves while still catching one under sail.",
+      "zh": "当船只在两次扫描之间的平均速度（米/秒）低于此值时，就算作停稳。这样既能容忍停泊的船随波浪漂动，也能照样识别出仍在航行的船。",
+      "seg": "tips"
+    },
+    "A boat must stay stopped this long (seconds) before it gets pinned.": {
+      "src": "A boat must stay stopped this long (seconds) before it gets pinned.",
+      "zh": "船只需停稳这么久（秒）才会被标记。",
+      "seg": "tips"
+    },
+    "How often (seconds) the server reconciles boat pins against every boat in the world. Parked boats stay pinned even after you sail away and their area unloads; the pin moves with the boat when it's relocated and clears when the boat is destroyed.": {
+      "src": "How often (seconds) the server reconciles boat pins against every boat in the world. Parked boats stay pinned even after you sail away and their area unloads; the pin moves with the boat when it's relocated and clears when the boat is destroyed.",
+      "zh": "服务器每隔多少秒把船只标记与世界中的所有船只核对一次。停泊的船即使你驶离、所在区域卸载后仍会保留标记；船被挪动时标记会跟着走，船被摧毁时标记会清除。",
+      "seg": "tips"
+    },
+    "Portals": {
+      "src": "Portals",
+      "zh": "传送门",
+      "seg": "tips"
+    },
+    "How often (seconds) the server reconciles shared pins against every portal in the world. Backfills portals that pre-date the mod or were built by players without it, and removes pins for portals destroyed while no mod user was present. Covers wood, stone, and modded portals alike (detected by component, not prefab name).": {
+      "src": "How often (seconds) the server reconciles shared pins against every portal in the world. Backfills portals that pre-date the mod or were built by players without it, and removes pins for portals destroyed while no mod user was present. Covers wood, stone, and modded portals alike (detected by component, not prefab name).",
+      "zh": "服务器每隔多少秒把共享标记与世界中的所有传送门核对一次。会为早于本 MOD 存在、或由未装本 MOD 的玩家建造的传送门补上标记，并移除在没有任何装了 MOD 的玩家在场时被摧毁的传送门标记。木制、石制和 MOD 添加的传送门都适用（按组件识别，而不是按预制体名称）。",
+      "seg": "tips"
+    },
+    "Map": {
+      "src": "Map",
+      "zh": "地图",
+      "seg": "tips"
+    },
+    "Minimum interval (seconds) between map-exploration syncs to the server.": {
+      "src": "Minimum interval (seconds) between map-exploration syncs to the server.",
+      "zh": "地图探索同步到服务器的最短间隔（秒）。",
+      "seg": "tips"
+    },
+    "Allow Valheim's cartography table / shared-map feature to copy player pins between players. Off by default: Huginn manages shared pins itself, and vanilla pin-copying just creates overlapping duplicate pins. When off, the table still shares explored fog, only pins are skipped.": {
+      "src": "Allow Valheim's cartography table / shared-map feature to copy player pins between players. Off by default: Huginn manages shared pins itself, and vanilla pin-copying just creates overlapping duplicate pins. When off, the table still shares explored fog, only pins are skipped.",
+      "zh": "允许英灵神殿的制图台 / 共享地图功能在玩家之间复制标记。默认关闭：Huginn 会自己管理共享标记，而原版的标记复制只会产生重叠的重复标记。关闭时，制图台仍会共享已探索的迷雾，只是跳过标记。",
+      "seg": "tips"
+    },
+    "Visibility": {
+      "src": "Visibility",
+      "zh": "可见性",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船",
+      "seg": "tips"
+    },
+    "Raft": {
+      "src": "Raft",
+      "zh": "木筏",
+      "seg": "tips"
+    },
+    "Other": {
+      "src": "Other",
+      "zh": "其他",
+      "seg": "tips"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "seg": "tips"
+    },
+    "Portal": {
+      "src": "Portal",
+      "zh": "传送门",
+      "seg": "tips"
+    },
+    "Boat": {
+      "src": "Boat",
+      "zh": "船",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Remove pins copied onto your map from other players (cartography table). Your own pins and Huginn's pins are kept.": {
+      "src": "Remove pins copied onto your map from other players (cartography table). Your own pins and Huginn's pins are kept.",
+      "zh": "移除从其他玩家（制图台）复制到你地图上的标记。你自己的标记和 Huginn 的标记都会保留。",
+      "seg": "tips"
+    },
+    "Huginn: can't purge pins — no map loaded.": {
+      "src": "Huginn: can't purge pins — no map loaded.",
+      "zh": "Huginn: 无法清除标记——未加载地图。",
+      "seg": "tips"
+    },
+    "huginn.clearpins <radius> — remove map pins within <radius> meters of you. Affects your own and other mods' pins; Huginn's managed pins are kept.": {
+      "src": "huginn.clearpins <radius> — remove map pins within <radius> meters of you. Affects your own and other mods' pins; Huginn's managed pins are kept.",
+      "zh": "huginn.clearpins <radius> — 移除你周围 <radius> 米内的地图标记。会影响你自己的标记和其他 MOD 的标记；Huginn 管理的标记会保留。",
+      "seg": "tips"
+    },
+    "Huginn: no map loaded.": {
+      "src": "Huginn: no map loaded.",
+      "zh": "Huginn: 未加载地图。",
+      "seg": "tips"
+    },
+    "Log all world Location names grouped by biome (optionally filtered): huginn.locations [filter]": {
+      "src": "Log all world Location names grouped by biome (optionally filtered): huginn.locations [filter]",
+      "zh": "按生物群系对世界中的所有地点名称分组记录（可加过滤词）：huginn.locations [filter]",
+      "seg": "tips"
+    },
+    "Huginn: ZoneSystem not ready.": {
+      "src": "Huginn: ZoneSystem not ready.",
+      "zh": "Huginn: ZoneSystem 未就绪。",
+      "seg": "tips"
+    },
+    "Print the prefab name of the object you're looking at.": {
+      "src": "Print the prefab name of the object you're looking at.",
+      "zh": "打印你正瞄准的对象的预制体名称。",
+      "seg": "tips"
+    },
+    "Huginn: not looking at anything (aim at it and try again).": {
+      "src": "Huginn: not looking at anything (aim at it and try again).",
+      "zh": "Huginn：没有瞄准任何东西（对准它再试一次）。",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Log a summary of all map pins (type, owner, names) for diagnostics.": {
+      "src": "Log a summary of all map pins (type, owner, names) for diagnostics.",
+      "zh": "记录所有地图标记的摘要（类型、所有者、名称），用于诊断。",
+      "seg": "tips"
+    },
+    "(unnamed)": {
+      "src": "(unnamed)",
+      "zh": "（未命名）",
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "大师",
+      "seg": "tips"
+    },
+    "Show all": {
+      "src": "Show all",
+      "zh": "全部显示",
+      "seg": "tips"
+    },
+    "Hide all": {
+      "src": "Hide all",
+      "zh": "全部隐藏",
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "seg": "tips"
+    },
+    "Plate": {
+      "src": "Plate",
+      "zh": "板件",
+      "seg": "tips"
+    },
+    "Internal: per-resource-type visibility for the on-map filter column. Managed automatically when you toggle types on the map; you normally won't edit this by hand.": {
+      "src": "Internal: per-resource-type visibility for the on-map filter column. Managed automatically when you toggle types on the map; you normally won't edit this by hand.",
+      "zh": "内部用：地图筛选列中各资源类型的可见性。在地图上切换类型时自动管理；通常无需手动编辑。",
+      "from": "legacy"
+    },
+    "When you discover a brand-new resource type, start it visible on the map (true) or hidden until you turn it on in the map's filter column (false). Only affects types you haven't seen before — types you've already set a preference for keep your choice. Config-only; there is no in-game toggle for this.": {
+      "src": "When you discover a brand-new resource type, start it visible on the map (true) or hidden until you turn it on in the map's filter column (false). Only affects types you haven't seen before — types you've already set a preference for keep your choice. Config-only; there is no in-game toggle for this.",
+      "zh": "发现全新资源类型时，初始即在地图上显示（true），或隐藏直到你在地图筛选列中开启（false）。只影响你未曾见过的类型——已设过偏好的类型保留你的选择。仅配置项；游戏内无开关。",
+      "from": "legacy"
+    },
+    "Log distinct nearby prefab names (helps you fill in OrePrefabs/PoiPrefabs).": {
+      "src": "Log distinct nearby prefab names (helps you fill in OrePrefabs/PoiPrefabs).",
+      "zh": "记录附近不重复的预制件名（帮助填写 OrePrefabs/PoiPrefabs）。",
+      "from": "legacy"
+    },
+    "Enable verbose debug logging.": {
+      "src": "Enable verbose debug logging.",
+      "zh": "启用详细调试日志。",
+      "from": "legacy"
+    },
+    "Log a warning whenever one of Huginn's per-frame ticks (scanner, map share, pin reconcile, server sweeps, ...) takes longer than a few milliseconds. Local-only; use it to find what's causing a frame hitch.": {
+      "src": "Log a warning whenever one of Huginn's per-frame ticks (scanner, map share, pin reconcile, server sweeps, ...) takes longer than a few milliseconds. Local-only; use it to find what's causing a frame hitch.",
+      "zh": "每当 Huginn 的某项每帧任务（扫描器、地图共享、标记核对、服务器巡查等）耗时超过几毫秒时记录警告。仅本地；用于排查卡帧原因。",
+      "from": "legacy"
+    },
+    "Toggle all": {
+      "src": "Toggle all",
+      "zh": "全部切换",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Toggle all {0}",
+      "replacement": "切换全部{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Names::GroupLabel"
+      ],
+      "homes": [
+        "method:Huginn.PinFilterUI.BuildGroup"
+      ]
+    },
+    {
+      "template": "Boat sweep tracking {0} boat prefab(s):",
+      "replacement": "船只巡查追踪 {0} 种船预制件：",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.Boats.BoatPrefabs"
+      ]
+    },
+    {
+      "template": "Loaded {0} pins, {1} map blobs for '{2}'.",
+      "replacement": "已为 '{2}' 加载 {0} 个标记、{1} 个地图数据块。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.Net.EnsureLoaded"
+      ]
+    },
+    {
+      "template": "Huginn: removed {0} imported foreign pin(s).",
+      "replacement": "Huginn: 已移除 {0} 个导入的外来标记。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/PurgeCommand.Run"
+      ]
+    },
+    {
+      "template": "Huginn: no removable pins within {0:0}m.",
+      "replacement": "Huginn: {0:0} 米内没有可移除的标记。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/ClearRadiusCommand.Run"
+      ]
+    },
+    {
+      "template": "Huginn: removed {0} pin(s) within {1:0}m.",
+      "replacement": "Huginn: 已移除 {1:0} 米内的 {0} 个标记。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/ClearRadiusCommand.Run"
+      ]
+    },
+    {
+      "template": "{0,-26} {1} (q{2})",
+      "replacement": "{0,-26} {1} (q{2})",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/LocationsCommand.Run"
+      ]
+    },
+    {
+      "template": "=== huginn.locations: {0} placed locations",
+      "replacement": "=== huginn.locations：{0} 个已放置地点",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/LocationsCommand.Run"
+      ]
+    },
+    {
+      "template": "Huginn: logged {0} locations to LogOutput.log.",
+      "replacement": "Huginn: 已将 {0} 个地点记录到 LogOutput.log。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/LocationsCommand.Run"
+      ]
+    },
+    {
+      "template": "[MineRock, removeWhenDestroyed={0}, allDestroyed={1}]",
+      "replacement": "[MineRock, removeWhenDestroyed={0}, allDestroyed={1}]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/LookingAtCommand.Run"
+      ]
+    },
+    {
+      "template": "[MineRock5, allDestroyed={0}]",
+      "replacement": "[MineRock5, allDestroyed={0}]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/LookingAtCommand.Run"
+      ]
+    },
+    {
+      "template": "Huginn: {0} pins across {1} type(s):",
+      "replacement": "Huginn: {1} 种类型共 {0} 个标记：",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/DumpCommand.Run"
+      ]
+    },
+    {
+      "template": "PinType {0}: {1} pins (foreign={2}, saved={3}) e.g. [{4}]",
+      "replacement": "标记类型 {0}：{1} 个（外来={2}，已存={3}）例如 [{4}]",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinCleanup/DumpCommand.Run"
+      ]
+    },
+    {
+      "template": "(rect {0}).",
+      "replacement": "（矩形 {0}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.PinFilterUI.BuildSkeleton"
+      ]
+    },
+    {
+      "template": "Portal sweep tracking {0} portal prefab(s):",
+      "replacement": "传送门巡查追踪 {0} 种传送门预制件：",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Huginn.Portals.PortalPrefabs"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_autopins_portal": {
+      "src": "Portal",
+      "zh": "传送门"
+    },
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师"
+    }
+  }
+}

@@ -1,0 +1,1723 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.jay.greydwarfworkers",
+    "targetName": "GreydwarfWorkers",
+    "targetVersion": "3.11.0",
+    "displayName": "Greydwarf Workers - 灰矮人工人",
+    "md5": "620434769e32c823b68b6736b40dd540",
+    "size": 141312
+  },
+  "objects": {
+    "config_section": {
+      "Taming": "驯养",
+      "Worker": "工人",
+      "Inventory": "物品栏",
+      "Farming": "耕作"
+    },
+    "config": {
+      "Taming::TamingSpeedMultiplier": {
+        "name": "驯养速度倍率",
+        "desc": {
+          "src": "Taming speed multiplier. 1.0 = normal speed, 2.0 = twice as fast, 0.5 = half speed.",
+          "zh": "驯养速度倍率。1.0 = 正常速度，2.0 = 两倍速，0.5 = 一半速度。"
+        }
+      },
+      "Taming::FedDuration": {
+        "name": "饱食持续时间",
+        "desc": {
+          "src": "Duration in seconds that a fed worker remains fed.",
+          "zh": "工人进食后保持饱食状态的时长（秒）。"
+        }
+      },
+      "Taming::EnableFulingTaming": {
+        "name": "启用丑地精驯养",
+        "desc": {
+          "src": "Whether Fulings can be tamed and used as workers.",
+          "zh": "丑地精能否被驯服并当作工人使用。"
+        }
+      },
+      "Worker::ChestSearchRange": {
+        "name": "宝箱搜索范围",
+        "desc": {
+          "src": "Maximum distance in meters at which workers search for chests and world workstations.",
+          "zh": "工人搜索箱子和世界工作台的最大距离（米）。"
+        }
+      },
+      "Worker::ChestSearchInterval": {
+        "name": "宝箱搜索间隔",
+        "desc": {
+          "src": "Interval in seconds between searches for chests and world workstations.",
+          "zh": "两次搜索箱子和世界工作台之间的间隔（秒）。"
+        }
+      },
+      "Worker::ResourceSearchRange": {
+        "name": "资源搜索范围",
+        "desc": {
+          "src": "Maximum distance in meters at which workers search for dropped resources.",
+          "zh": "工人搜索掉落资源的最大距离（米）。"
+        }
+      },
+      "Worker::ResourceSearchInterval": {
+        "name": "资源搜索间隔",
+        "desc": {
+          "src": "Interval in seconds between searches for dropped resources.",
+          "zh": "两次搜索掉落资源之间的间隔（秒）。"
+        }
+      },
+      "Worker::ResourceCollectRange": {
+        "name": "资源拾取范围",
+        "desc": {
+          "src": "Distance in meters at which a worker can collect or interact with a target.",
+          "zh": "工人能够采集或与目标交互的距离（米）。"
+        }
+      },
+      "Worker::SmelterWaitInterval": {
+        "name": "冶炼炉等待间隔",
+        "desc": {
+          "src": "How long a worker waits before retrying a full or unavailable smelter.",
+          "zh": "冶炼炉已满或不可用时，工人重试前的等待时长。"
+        }
+      },
+      "Worker::OreSmelterWaitInterval": {
+        "name": "矿石冶炼炉等待间隔",
+        "desc": {
+          "src": "How long a worker waits before retrying an unavailable ore smelter.",
+          "zh": "矿石冶炼炉不可用时，工人重试前的等待时长。"
+        }
+      },
+      "Worker::FireplaceWaitInterval": {
+        "name": "壁炉等待间隔",
+        "desc": {
+          "src": "How long a worker waits before searching for a lightsource that needs fuel again.",
+          "zh": "工人重新搜索需要补充燃料的光源前的等待时长。"
+        }
+      },
+      "Worker::KilnWaitInterval": {
+        "name": "木炭窑等待间隔",
+        "desc": {
+          "src": "How long a worker waits before retrying a full charcoal kiln.",
+          "zh": "木炭窑已满时，工人重试前的等待时长。"
+        }
+      },
+      "Worker::RepairWaitInterval": {
+        "name": "修复等待间隔",
+        "desc": {
+          "src": "How long a worker waits before searching for damaged structures again.",
+          "zh": "工人重新搜索受损建筑前的等待时长。"
+        }
+      },
+      "Inventory::DefaultResourceCapacity": {
+        "name": "默认资源携带量",
+        "desc": {
+          "src": "Maximum amount of a resource a worker can carry when no special capacity is configured.",
+          "zh": "未配置特殊容量时，工人可携带某种资源的最大数量。"
+        }
+      },
+      "Inventory::WoodCapacity": {
+        "name": "木材携带量",
+        "desc": {
+          "src": "Maximum amount of wood a worker can carry.",
+          "zh": "工人可携带木材的最大数量。"
+        }
+      },
+      "Inventory::StoneCapacity": {
+        "name": "石头携带量",
+        "desc": {
+          "src": "Maximum amount of stone a worker can carry.",
+          "zh": "工人可携带石头的最大数量。"
+        }
+      },
+      "Inventory::CoalCapacity": {
+        "name": "木炭携带量",
+        "desc": {
+          "src": "Maximum amount of coal a worker can carry.",
+          "zh": "工人可携带木炭的最大数量。"
+        }
+      },
+      "Inventory::IngotCapacity": {
+        "name": "金属锭携带量",
+        "desc": {
+          "src": "Maximum amount of ingots a worker can carry.",
+          "zh": "工人可携带矿锭的最大数量。"
+        }
+      },
+      "Farming::FarmHarvestDropSearchRange": {
+        "name": "收割掉落搜索范围",
+        "desc": {
+          "src": "Maximum distance in meters at which a worker searches for items dropped by harvesting.",
+          "zh": "工人搜索收割掉落物的最大距离（米）。"
+        }
+      },
+      "Farming::FarmSeedChestSearchRange": {
+        "name": "种子宝箱搜索范围",
+        "desc": {
+          "src": "Maximum distance in meters at which a planting worker searches for a chest containing the required seeds.",
+          "zh": "种植工人搜索装有所需种子的箱子的最大距离（米）。"
+        }
+      },
+      "Farming::FarmSeedChestSearchInterval": {
+        "name": "种子宝箱搜索间隔",
+        "desc": {
+          "src": "How often in seconds a planting worker retries searching for a chest containing the required seeds.",
+          "zh": "种植工人重新搜索装有所需种子的箱子的重试间隔（秒）。"
+        }
+      },
+      "Farming::FarmPlantSearchSpacing": {
+        "name": "种植搜索间距",
+        "desc": {
+          "src": "Distance in meters between candidate positions when scanning a field for planting locations. Lower values find positions more precisely but increase scan cost.",
+          "zh": "扫描田地寻找种植位置时，候选位置之间的间距（米）。数值越小定位越精确，但扫描开销越大。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Refuel Smelter": {
+      "src": "Refuel Smelter",
+      "zh": "为冶炼炉添加燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "names"
+    },
+    "Refuel Lightsources": {
+      "src": "Refuel Lightsources",
+      "zh": "为光源添加燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "names"
+    },
+    "Refuel Charcoal Kiln": {
+      "src": "Refuel Charcoal Kiln",
+      "zh": "为木炭窑添加燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "names"
+    },
+    "Repair Structures": {
+      "src": "Repair Structures",
+      "zh": "修理建筑",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "names"
+    },
+    "Harvest Field": {
+      "src": "Harvest Field",
+      "zh": "收割田地",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "names"
+    },
+    "Stop Working": {
+      "src": "Stop Working",
+      "zh": "停止工作",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "names"
+    },
+    "No Crop": {
+      "src": "No Crop",
+      "zh": "无作物",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentFarmCropDisplayName"
+      ],
+      "seg": "names"
+    },
+    "Greydwarf Workers": {
+      "src": "Greydwarf Workers",
+      "zh": "灰矮人工人",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin"
+      ],
+      "seg": "names"
+    },
+    "No cultivated field found here.": {
+      "src": "No cultivated field found here.",
+      "zh": "这里没有找到耕地。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf must be idle before starting gathering.": {
+      "src": "Greydwarf must be idle before starting gathering.",
+      "zh": "灰矮人必须先空闲下来，才能开始采集。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Could not start gathering.": {
+      "src": "Could not start gathering.",
+      "zh": "无法开始采集。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf must be idle before using the smelter.": {
+      "src": "Greydwarf must be idle before using the smelter.",
+      "zh": "灰矮人必须先空闲下来，才能使用冶炼炉。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf has no worker inventory.": {
+      "src": "Greydwarf has no worker inventory.",
+      "zh": "灰矮人没有工人物品栏。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Could not start the Smelter job.": {
+      "src": "Could not start the Smelter job.",
+      "zh": "无法开始冶炼炉任务。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "is looking for coal.": {
+      "src": "is looking for coal.",
+      "zh": "正在寻找木炭。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Could not send Greydwarf to the smelter.": {
+      "src": "Could not send Greydwarf to the smelter.",
+      "zh": "无法把灰矮人派往冶炼炉。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "is going to the smelter.": {
+      "src": "is going to the smelter.",
+      "zh": "正前往冶炼炉。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf must be idle before feeding a Smelter.": {
+      "src": "Greydwarf must be idle before feeding a Smelter.",
+      "zh": "灰矮人必须先空闲下来，才能给冶炼炉添加燃料。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Could not start the Smelter ore job.": {
+      "src": "Could not start the Smelter ore job.",
+      "zh": "无法开始冶炼炉投矿任务。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "is going to feed a Smelter.": {
+      "src": "is going to feed a Smelter.",
+      "zh": "正前往为冶炼炉添加燃料。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "No tamed Greydwarf nearby.": {
+      "src": "No tamed Greydwarf nearby.",
+      "zh": "附近没有已驯服的灰矮人。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf could not start working.": {
+      "src": "Greydwarf could not start working.",
+      "zh": "灰矮人无法开始工作。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "stopped working.": {
+      "src": "stopped working.",
+      "zh": "已停止工作。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "inventory is empty.": {
+      "src": "inventory is empty.",
+      "zh": "的物品栏是空的。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf must be idle before retrieving coal.": {
+      "src": "Greydwarf must be idle before retrieving coal.",
+      "zh": "灰矮人必须先空闲下来，才能取回木炭。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "already has enough coal.": {
+      "src": "already has enough coal.",
+      "zh": "已经有足够的木炭了。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Could not start coal retrieval.": {
+      "src": "Could not start coal retrieval.",
+      "zh": "无法开始取回木炭。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "is retrieving coal.": {
+      "src": "is retrieving coal.",
+      "zh": "正在取回木炭。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf must be idle before refueling fireplaces.": {
+      "src": "Greydwarf must be idle before refueling fireplaces.",
+      "zh": "灰矮人必须先空闲下来，才能为火源添加燃料。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Could not start fireplace job.": {
+      "src": "Could not start fireplace job.",
+      "zh": "无法开始火源任务。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "is going to refuel fireplaces.": {
+      "src": "is going to refuel fireplaces.",
+      "zh": "正前往为火源添加燃料。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Greydwarf must be idle before using the charcoal kiln.": {
+      "src": "Greydwarf must be idle before using the charcoal kiln.",
+      "zh": "灰矮人必须先空闲下来，才能使用木炭窑。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Could not start charcoal kiln job.": {
+      "src": "Could not start charcoal kiln job.",
+      "zh": "无法开始木炭窑任务。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "is going to feed a charcoal kiln.": {
+      "src": "is going to feed a charcoal kiln.",
+      "zh": "正前往为木炭窑添加燃料。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "X": {
+      "src": "X",
+      "zh": "X",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui",
+      "zhsrc": "reuse"
+    },
+    "Worker Map Pins: ON": {
+      "src": "Worker Map Pins: ON",
+      "zh": "工人地图标记：开",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Worker Map Pins: OFF": {
+      "src": "Worker Map Pins: OFF",
+      "zh": "工人地图标记：关",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Following": {
+      "src": "Following",
+      "zh": "跟随中",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Inactive": {
+      "src": "Inactive",
+      "zh": "未激活",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:GreydwarfWorkers.FarmCropCatalog.EnsureInitialized"
+      ],
+      "seg": "tips"
+    },
+    "Taming": {
+      "src": "Taming",
+      "zh": "驯养",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Taming speed multiplier. 1.0 = normal speed, 2.0 = twice as fast, 0.5 = half speed.": {
+      "src": "Taming speed multiplier. 1.0 = normal speed, 2.0 = twice as fast, 0.5 = half speed.",
+      "zh": "驯养速度倍率。1.0 = 正常速度，2.0 = 两倍速，0.5 = 一半速度。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Duration in seconds that a fed worker remains fed.": {
+      "src": "Duration in seconds that a fed worker remains fed.",
+      "zh": "工人进食后保持饱食状态的时长（秒）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Whether Fulings can be tamed and used as workers.": {
+      "src": "Whether Fulings can be tamed and used as workers.",
+      "zh": "丑地精能否被驯服并当作工人使用。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Worker": {
+      "src": "Worker",
+      "zh": "工人",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum distance in meters at which workers search for chests and world workstations.": {
+      "src": "Maximum distance in meters at which workers search for chests and world workstations.",
+      "zh": "工人搜索箱子和世界工作台的最大距离（米）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Interval in seconds between searches for chests and world workstations.": {
+      "src": "Interval in seconds between searches for chests and world workstations.",
+      "zh": "两次搜索箱子和世界工作台之间的间隔（秒）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum distance in meters at which workers search for dropped resources.": {
+      "src": "Maximum distance in meters at which workers search for dropped resources.",
+      "zh": "工人搜索掉落资源的最大距离（米）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Interval in seconds between searches for dropped resources.": {
+      "src": "Interval in seconds between searches for dropped resources.",
+      "zh": "两次搜索掉落资源之间的间隔（秒）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Distance in meters at which a worker can collect or interact with a target.": {
+      "src": "Distance in meters at which a worker can collect or interact with a target.",
+      "zh": "工人能够采集或与目标交互的距离（米）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "How long a worker waits before retrying a full or unavailable smelter.": {
+      "src": "How long a worker waits before retrying a full or unavailable smelter.",
+      "zh": "冶炼炉已满或不可用时，工人重试前的等待时长。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "How long a worker waits before retrying an unavailable ore smelter.": {
+      "src": "How long a worker waits before retrying an unavailable ore smelter.",
+      "zh": "矿石冶炼炉不可用时，工人重试前的等待时长。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "How long a worker waits before searching for a lightsource that needs fuel again.": {
+      "src": "How long a worker waits before searching for a lightsource that needs fuel again.",
+      "zh": "工人重新搜索需要补充燃料的光源前的等待时长。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "How long a worker waits before retrying a full charcoal kiln.": {
+      "src": "How long a worker waits before retrying a full charcoal kiln.",
+      "zh": "木炭窑已满时，工人重试前的等待时长。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "How long a worker waits before searching for damaged structures again.": {
+      "src": "How long a worker waits before searching for damaged structures again.",
+      "zh": "工人重新搜索受损建筑前的等待时长。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "物品栏",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateWorkerRow",
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of a resource a worker can carry when no special capacity is configured.": {
+      "src": "Maximum amount of a resource a worker can carry when no special capacity is configured.",
+      "zh": "未配置特殊容量时，工人可携带某种资源的最大数量。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of wood a worker can carry.": {
+      "src": "Maximum amount of wood a worker can carry.",
+      "zh": "工人可携带木材的最大数量。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of stone a worker can carry.": {
+      "src": "Maximum amount of stone a worker can carry.",
+      "zh": "工人可携带石头的最大数量。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of coal a worker can carry.": {
+      "src": "Maximum amount of coal a worker can carry.",
+      "zh": "工人可携带木炭的最大数量。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum amount of ingots a worker can carry.": {
+      "src": "Maximum amount of ingots a worker can carry.",
+      "zh": "工人可携带矿锭的最大数量。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Farming": {
+      "src": "Farming",
+      "zh": "耕作",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum distance in meters at which a worker searches for items dropped by harvesting.": {
+      "src": "Maximum distance in meters at which a worker searches for items dropped by harvesting.",
+      "zh": "工人搜索收割掉落物的最大距离（米）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum distance in meters at which a planting worker searches for a chest containing the required seeds.": {
+      "src": "Maximum distance in meters at which a planting worker searches for a chest containing the required seeds.",
+      "zh": "种植工人搜索装有所需种子的箱子的最大距离（米）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "How often in seconds a planting worker retries searching for a chest containing the required seeds.": {
+      "src": "How often in seconds a planting worker retries searching for a chest containing the required seeds.",
+      "zh": "种植工人重新搜索装有所需种子的箱子的重试间隔（秒）。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Distance in meters between candidate positions when scanning a field for planting locations. Lower values find positions more precisely but increase scan cost.": {
+      "src": "Distance in meters between candidate positions when scanning a field for planting locations. Lower values find positions more precisely but increase scan cost.",
+      "zh": "扫描田地寻找种植位置时，候选位置之间的间距（米）。数值越小定位越精确，但扫描开销越大。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "GREYDWARF WORKERS": {
+      "src": "GREYDWARF WORKERS",
+      "zh": "灰矮人工人",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateTitle"
+      ],
+      "seg": "tips"
+    },
+    "No tamed Workers found.": {
+      "src": "No tamed Workers found.",
+      "zh": "未找到已驯服的工人。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.RefreshWorkerList"
+      ],
+      "seg": "tips"
+    },
+    "Greydwarf": {
+      "src": "Greydwarf",
+      "zh": "灰矮人",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateWorkerRow",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.OpenJobMenu",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.RefreshInventory",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI/<>c.<RefreshWorkerList>b__51_0",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.CycleNearestGreydwarfResource",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.DropInventory",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.MakeGreydwarvesTameable",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.PutOreInSmelter",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelCharcoalKiln",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelLightsources",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelSmelter",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RetrieveCoalWithNearestGreydwarf",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.SetNearestGreydwarfToWork",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.StartGathering"
+      ],
+      "seg": "tips"
+    },
+    "Job": {
+      "src": "Job",
+      "zh": "工作",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateWorkerRow"
+      ],
+      "seg": "tips"
+    },
+    "INVENTORY": {
+      "src": "INVENTORY",
+      "zh": "物品栏",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateInventoryPanel"
+      ],
+      "seg": "tips"
+    },
+    "Inventory is empty.": {
+      "src": "Inventory is empty.",
+      "zh": "物品栏是空的。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.RefreshInventory"
+      ],
+      "seg": "tips"
+    },
+    "JOBS": {
+      "src": "JOBS",
+      "zh": "工作",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "tips"
+    },
+    "Drop Inventory": {
+      "src": "Drop Inventory",
+      "zh": "丢弃物品",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Inactive": {
+      "src": "Current Job: Inactive",
+      "zh": "当前工作：空闲",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Put Ore in Smelter": {
+      "src": "Put Ore in Smelter",
+      "zh": "把矿石放进冶炼炉",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateJobPanel"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Refuel Smelter": {
+      "src": "Current Job: Refuel Smelter",
+      "zh": "当前工作：为冶炼炉添加燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Put Ore in Smelter": {
+      "src": "Current Job: Put Ore in Smelter",
+      "zh": "当前工作：把矿石放进冶炼炉",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Refuel Lightsources": {
+      "src": "Current Job: Refuel Lightsources",
+      "zh": "当前工作：为光源添加燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Refuel Charcoal Kiln": {
+      "src": "Current Job: Refuel Charcoal Kiln",
+      "zh": "当前工作：为木炭窑添加燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Repair Structures": {
+      "src": "Current Job: Repair Structures",
+      "zh": "当前工作：修理建筑",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Harvest Field": {
+      "src": "Current Job: Harvest Field",
+      "zh": "当前工作：收割田地",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Plant Field": {
+      "src": "Current Job: Plant Field",
+      "zh": "当前工作：种植田地",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.GetCurrentJobText"
+      ],
+      "seg": "tips"
+    },
+    "Gathering": {
+      "src": "Gathering",
+      "zh": "采集",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateGatheringRow",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateGatheringRow",
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Blackwood": {
+      "src": "Blackwood",
+      "zh": "黑木",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Frostwood": {
+      "src": "Frostwood",
+      "zh": "霜木",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Gold": {
+      "src": "Gold",
+      "zh": "金币",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ],
+      "seg": "tips"
+    },
+    "tamed={0},": {
+      "src": "tamed={0},",
+      "zh": "已驯服={0}，",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.Update"
+      ],
+      "seg": "tips"
+    },
+    "isTamed={0}.": {
+      "src": "isTamed={0}.",
+      "zh": "是否驯服={0}。",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.StartHarvesting"
+      ],
+      "seg": "tips"
+    },
+    "wood": {
+      "src": "wood",
+      "zh": "木材",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "stone": {
+      "src": "stone",
+      "zh": "石头",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "coal": {
+      "src": "coal",
+      "zh": "木炭",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "iron": {
+      "src": "iron",
+      "zh": "铁",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "fine wood": {
+      "src": "fine wood",
+      "zh": "细木",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "core wood": {
+      "src": "core wood",
+      "zh": "圆木",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "copper": {
+      "src": "copper",
+      "zh": "铜",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "tin": {
+      "src": "tin",
+      "zh": "锡",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "silver": {
+      "src": "silver",
+      "zh": "银",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "black metal": {
+      "src": "black metal",
+      "zh": "黑金属",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "yggdrasil wood": {
+      "src": "yggdrasil wood",
+      "zh": "世界之树木",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ],
+      "seg": "tips"
+    },
+    "Idle": {
+      "src": "Idle",
+      "zh": "闲置",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Fueling smelter": {
+      "src": "Fueling smelter",
+      "zh": "给冶炼炉添燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Supplying smelter": {
+      "src": "Supplying smelter",
+      "zh": "给冶炼炉供料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Refueling fires": {
+      "src": "Refueling fires",
+      "zh": "给火添燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Fueling kiln": {
+      "src": "Fueling kiln",
+      "zh": "给窑添燃料",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Harvesting crops": {
+      "src": "Harvesting crops",
+      "zh": "收割作物",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Handling harvest": {
+      "src": "Handling harvest",
+      "zh": "处理收获",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Fetching seeds": {
+      "src": "Fetching seeds",
+      "zh": "取种子",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Planting crops": {
+      "src": "Planting crops",
+      "zh": "种植作物",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerMapPinLabel"
+      ],
+      "seg": "tips"
+    },
+    "Trophy": {
+      "src": "Trophy",
+      "zh": "奖杯",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerTrophyIcon"
+      ],
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.ApplyFulingTamingSettingFromServer",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.MakeGreydwarvesTameable"
+      ],
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.ApplyFulingTamingSettingFromServer",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.MakeGreydwarvesTameable"
+      ],
+      "seg": "tips"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "哥布林",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.ApplyFulingTamingSetting",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.DisableFulingTaming"
+      ],
+      "seg": "tips"
+    },
+    "Attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/BlockAttackButtonDownWhileUIOpen.Prefix",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/BlockAttackButtonUpWhileUIOpen.Prefix",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/BlockAttackButtonWhileUIOpen.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/BlockGameMenuWhileWorkerUIOpen"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/GameStartPatch"
+      ],
+      "seg": "tips"
+    },
+    "Current Job: Gathering": {
+      "src": "Current Job: Gathering",
+      "zh": "当前工作：采集"
+    },
+    "[Greydwarf Workers] Server rejected planting candidate at": {
+      "src": "[Greydwarf Workers] Server rejected planting candidate at",
+      "zh": "[灰矮人工人] 服务器拒绝了以下位置的种植候选点："
+    },
+    "[Greydwarf Workers] Harvestable crops in field:": {
+      "src": "[Greydwarf Workers] Harvestable crops in field:",
+      "zh": "[灰矮人工人] 田中可收获的作物："
+    },
+    "[Greydwarf Workers] Server config applied:": {
+      "src": "[Greydwarf Workers] Server config applied:",
+      "zh": "[灰矮人工人] 服务器配置已应用："
+    },
+    "[Greydwarf Workers] Server planting request threw an exception:": {
+      "src": "[Greydwarf Workers] Server planting request threw an exception:",
+      "zh": "[灰矮人工人] 服务器处理种植请求时抛出异常："
+    }
+  },
+  "patterns": [
+    {
+      "template": "HP: {0:0} / {1:0}",
+      "replacement": "生命值：{0:0} / {1:0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateWorkerRow"
+      ]
+    },
+    {
+      "template": "{0}'s JOBS",
+      "replacement": "{0} 的工作",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.OpenJobMenu"
+      ]
+    },
+    {
+      "template": "{0}'s INVENTORY",
+      "replacement": "{0} 的背包",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.RefreshInventory"
+      ]
+    },
+    {
+      "template": "Farm field found: {0} cultivated cells.",
+      "replacement": "发现农田：{0} 个已耕作格子。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.TestFarmField"
+      ]
+    },
+    {
+      "template": "{0} started gathering {1}.",
+      "replacement": "{0} 开始采集 {1}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Character::GetHoverName",
+        "call:GatherResourceDefinition::get_DisplayName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.StartGathering"
+      ]
+    },
+    {
+      "template": "{0} is looking for coal.",
+      "replacement": "{0} 正在寻找木炭。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelSmelter"
+      ]
+    },
+    {
+      "template": "{0} is going to the smelter.",
+      "replacement": "{0} 正前往冶炼炉。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelSmelter"
+      ]
+    },
+    {
+      "template": "{0} is going to feed a Smelter.",
+      "replacement": "{0} 正前往为冶炼炉添加燃料。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.PutOreInSmelter"
+      ]
+    },
+    {
+      "template": "{0} stopped working.",
+      "replacement": "{0} 已停止工作。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.SetNearestGreydwarfToWork"
+      ]
+    },
+    {
+      "template": "Greydwarf will gather {0}.",
+      "replacement": "灰矮人将采集 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:GatherResourceDefinition::get_DisplayName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.CycleNearestGreydwarfResource"
+      ]
+    },
+    {
+      "template": "{0} inventory is empty.",
+      "replacement": "{0} 的物品栏是空的。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.DropInventory"
+      ]
+    },
+    {
+      "template": "{0} dropped {1} resources.",
+      "replacement": "{0} 产出了 {1} 份资源。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Character::GetHoverName",
+        "op:Box"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.DropInventory"
+      ]
+    },
+    {
+      "template": "{0} already has enough coal.",
+      "replacement": "{0} 已经有足够的木炭了。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RetrieveCoalWithNearestGreydwarf"
+      ]
+    },
+    {
+      "template": "{0} is retrieving coal.",
+      "replacement": "{0} 正在取回木炭。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RetrieveCoalWithNearestGreydwarf"
+      ]
+    },
+    {
+      "template": "{0} is going to refuel fireplaces.",
+      "replacement": "{0} 正前往为火源添加燃料。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelLightsources"
+      ]
+    },
+    {
+      "template": "{0} is going to feed a charcoal kiln.",
+      "replacement": "{0} 正前往为木炭窑添加燃料。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Character::GetHoverName"
+      ],
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelCharcoalKiln"
+      ]
+    },
+    {
+      "template": "Planted '{0}' at {1} using {2}x {3}.",
+      "replacement": "使用 {2}x {3} 在 {1} 种下了 '{0}'。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GreydwarfWorkers.FarmPlanter.TryPlantOne"
+      ]
+    },
+    {
+      "template": "FarmField.TryCreate failed at {0}.",
+      "replacement": "{0} 处创建农田失败。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.StartHarvesting"
+      ]
+    },
+    {
+      "template": "HP: {0}",
+      "replacement": "生命: {0}"
+    }
+  ],
+  "tokens": {
+    "mp_panel_cmd_cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:GreydwarfWorkers.FarmCropCatalog.EnsureInitialized"
+      ]
+    },
+    "gs_page_husbandry_heading_taming": {
+      "src": "Taming",
+      "zh": "驯养",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersConfig.Initialize"
+      ]
+    },
+    "carturpins_greydwarf": {
+      "src": "Greydwarf",
+      "zh": "灰矮人",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateWorkerRow",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.OpenJobMenu",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.RefreshInventory",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI/<>c.<RefreshWorkerList>b__51_0",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.CycleNearestGreydwarfResource",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.DropInventory",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.MakeGreydwarvesTameable",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.PutOreInSmelter",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelCharcoalKiln",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelLightsources",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RefuelSmelter",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.RetrieveCoalWithNearestGreydwarf",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.SetNearestGreydwarfToWork",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.StartGathering"
+      ]
+    },
+    "mp_compb_following": {
+      "src": "Following",
+      "zh": "跟随中",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreateWorkerRow",
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.UpdateWorkerListStatuses"
+      ]
+    },
+    "carturpins_turnip": {
+      "src": "Turnip",
+      "zh": "萝卜",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkerUI.CreatePlantingRow"
+      ]
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ]
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ]
+    },
+    "mp_choice_guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ]
+    },
+    "carturpins_copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ]
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ]
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:GreydwarfWorkers.WorkerInventory..cctor"
+      ]
+    },
+    "mp_i56_carto_tier_iron": {
+      "src": "iron",
+      "zh": "铁",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ]
+    },
+    "mp_i56_carto_tier_silver": {
+      "src": "silver",
+      "zh": "银",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ]
+    },
+    "mp_i56_carto_tier_bronze": {
+      "src": "bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorker.GetCurrentResourceDefinition"
+      ]
+    },
+    "mp_panel_type_trophy": {
+      "src": "Trophy",
+      "zh": "奖杯",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.GetWorkerTrophyIcon"
+      ]
+    },
+    "carturpins_boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.ApplyFulingTamingSettingFromServer",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin.MakeGreydwarvesTameable"
+      ]
+    },
+    "ecr_book_col_attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/BlockAttackButtonDownWhileUIOpen.Prefix",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/BlockAttackButtonUpWhileUIOpen.Prefix",
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/BlockAttackButtonWhileUIOpen.Prefix"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:GreydwarfWorkers.GreydwarfWorkersPlugin/GameStartPatch"
+      ]
+    }
+  },
+  "tables": {
+    "GreydwarfWorkers.WorkerInventory": {
+      "$item_wood": "Wood",
+      "$item_stone": "Stone",
+      "$item_coal": "Coal",
+      "$item_iron": "Iron",
+      "$item_copperore": "CopperOre",
+      "$item_tinore": "TinOre",
+      "$item_ironscrap": "IronScrap",
+      "$item_silverore": "SilverOre",
+      "$item_resin": "Resin",
+      "$item_greydwarf_eye": "GreydwarfEye",
+      "$item_guck": "Guck",
+      "$item_finewood": "FineWood",
+      "$item_roundlog": "RoundLog",
+      "$item_yggdrasilwood": "YggdrasilWood",
+      "$item_blackwood": "Blackwood",
+      "$item_frostwood": "Frostwood",
+      "$item_copper": "Copper",
+      "$item_tin": "Tin",
+      "$item_bronze": "Bronze",
+      "$item_silver": "Silver",
+      "$item_blackmetal": "BlackMetal",
+      "$item_flametal": "FlametalNew",
+      "$item_gold": "Gold",
+      "$item_blackmetalscrap": "BlackMetalScrap",
+      "$item_flametalore": "FlametalOre",
+      "$item_goldore": "GoldOre"
+    }
+  }
+}

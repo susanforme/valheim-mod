@@ -1,0 +1,3615 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "valheim.storagecore",
+    "targetName": "StorageCore",
+    "targetVersion": "1.2.0",
+    "displayName": "Storage Core - 储物核心",
+    "md5": "d376d7d763664023fef791f5b3b63300",
+    "size": 340992
+  },
+  "objects": {
+    "config_section": {
+      "1 - Network": "1 - 网络",
+      "2 - Deposit": "2 - 存入",
+      "3 - Crafting": "3 - 制作",
+      "4 - Piece": "4 - 建筑部件",
+      "6 - UI": "6 - 界面",
+      "5 - Keys": "5 - 按键",
+      "7 - Debug": "7 - 调试"
+    },
+    "config": {
+      "1 - Network::CoreRadius": {
+        "name": "核心半径",
+        "desc": {
+          "src": "Radius in meters around a Storage Core in which chests are connected automatically. Synced from the server if the server has the mod.",
+          "zh": "以储物核心为中心，多少米范围内的箱子会自动连接。如果服务器装了本 MOD，该数值由服务器下发。"
+        }
+      },
+      "1 - Network::OnlyPlayerBuiltChests": {
+        "name": "仅连接玩家自建箱子",
+        "desc": {
+          "src": "Only connect chests that were built by a player (ignores dungeon loot chests, graves, etc.).",
+          "zh": "只连接玩家自己建造的箱子（忽略地牢里的宝箱、坟墓等）。"
+        }
+      },
+      "1 - Network::IncludeCartsAndShips": {
+        "name": "包含板车与船只",
+        "desc": {
+          "src": "Also connect the storage of carts and ships in range.",
+          "zh": "范围内手推车和船只的储物也一并接入。"
+        }
+      },
+      "1 - Network::UIAutoCloseDistance": {
+        "name": "界面自动关闭距离",
+        "desc": {
+          "src": "The Storage Core window closes when you walk further than this away from the core.",
+          "zh": "当你离开储物核心超过这个距离时，储物核心窗口会关闭。"
+        }
+      },
+      "1 - Network::OwnershipRequestTimeout": {
+        "name": "归属请求超时",
+        "desc": {
+          "src": "Multiplayer: seconds to wait for another player's client to hand over a chest before it is treated as locked.",
+          "zh": "多人游戏：等待另一名玩家的客户端交出某个箱子多少秒后，就视为该箱已锁定。"
+        }
+      },
+      "2 - Deposit::AlwaysKeepHotbar": {
+        "name": "始终保留快捷栏",
+        "desc": {
+          "src": "Never deposit items in your hotbar (top inventory row).",
+          "zh": "绝不存入快捷栏（背包最上排）里的物品。"
+        }
+      },
+      "2 - Deposit::AlwaysKeepEquipped": {
+        "name": "始终保留装备",
+        "desc": {
+          "src": "Never deposit equipped items.",
+          "zh": "绝不存入已装备的物品。"
+        }
+      },
+      "2 - Deposit::AlwaysKeepFood": {
+        "name": "始终保留食物",
+        "desc": {
+          "src": "Never deposit consumable food/meads.",
+          "zh": "绝不存入可食用的食物／蜜酒。"
+        }
+      },
+      "2 - Deposit::AlwaysKeepAmmo": {
+        "name": "始终保留弹药",
+        "desc": {
+          "src": "Never deposit arrows, bolts and other ammo.",
+          "zh": "绝不存入箭矢、弩矢及其他弹药。"
+        }
+      },
+      "2 - Deposit::DepositIntoAnyChest": {
+        "name": "存入任意箱子",
+        "desc": {
+          "src": "Smart stacking always fills chests that already hold the same item first. If this is on, leftovers go into any chest with free space; if off, leftovers stay in your inventory.",
+          "zh": "智能堆叠总是先填满已经装有相同物品的箱子。开启后，剩下的会放进任何有空位的箱子；关闭则留在你的背包里。"
+        }
+      },
+      "2 - Deposit::VaultsFirst": {
+        "name": "优先使用宝库",
+        "desc": {
+          "src": "Storing prefers Rune Vaults: after chests filtered for the item, items go to vaults that hold it, then to vaults with room, and only then to normal chests.",
+          "zh": "存放时优先使用符文宝库：先放入针对该物品筛选出的箱子，接着放入存有该物品的符文宝库，再放入还有空位的符文宝库，最后才放普通箱子。"
+        }
+      },
+      "3 - Crafting::VanillaStationsUseNetwork": {
+        "name": "原版工作站使用网络",
+        "desc": {
+          "src": "Normal crafting stations can use materials from the chests of a Storage Core when you stand inside its radius.",
+          "zh": "当你站在储物核心的范围内时，普通工作台也能取用其箱中的材料。"
+        }
+      },
+      "3 - Crafting::BuildingUsesNetwork": {
+        "name": "建造取用仓储网络",
+        "desc": {
+          "src": "Building with the hammer/hoe/cultivator can use materials from Storage Core chests when you stand inside its radius.",
+          "zh": "当你站在储物核心的范围内时，用工具锤/锄头/耕地钯建造可以直接取用核心宝箱里的材料。"
+        }
+      },
+      "3 - Crafting::UseInventoryFirst": {
+        "name": "优先使用背包",
+        "desc": {
+          "src": "When crafting, take materials from your inventory before taking from chests.",
+          "zh": "制作时，先从背包里取材料，再动箱子里的。"
+        }
+      },
+      "3 - Crafting::ShowUncraftableRecipes": {
+        "name": "显示不可制作配方",
+        "desc": {
+          "src": "Show recipes you are missing materials for (greyed out) in the Storage Core crafting tab.",
+          "zh": "在储物核心的制作页签中，显示你缺少材料（置灰）的配方。"
+        }
+      },
+      "3 - Crafting::RepairNeedsStation": {
+        "name": "修理需工作台",
+        "desc": {
+          "src": "Repair all only repairs items that a crafting station in range of the core could repair (same rules as vanilla). Set to false to repair everything. Synced from the server.",
+          "zh": "「修理全部」只修理核心范围内工作台能够修理的物品（规则与原版相同）。设为 false 则修理一切。由服务器同步。"
+        }
+      },
+      "4 - Piece::BuildCost": {
+        "name": "建造消耗",
+        "desc": {
+          "src": "Build cost of the Storage Core, as PrefabName:Amount pairs separated by commas. Needs a workbench. Synced from the server: on a server with the mod, the server's cost applies to everyone.",
+          "zh": "储物核心的建造消耗，写成「物件名:数量」，用逗号分隔。需要工作台。由服务器同步：在装了该 MOD 的服务器上，服务器设定的消耗对所有人生效。"
+        },
+        "value": {
+          "src": "FineWood:10,Bronze:5,SurtlingCore:2",
+          "zh": ""
+        }
+      },
+      "4 - Piece::CoreBasePrefab": {
+        "name": "核心基础物件",
+        "desc": {
+          "src": "Vanilla prefab whose model is used for the Classic Storage Core. Restart required.",
+          "zh": "用于经典储物核心外观的原版预制体。需要重启。"
+        }
+      },
+      "4 - Piece::CoreTint": {
+        "name": "核心色调",
+        "desc": {
+          "src": "Tint of the Classic Storage Core model. Restart required.",
+          "zh": "经典储物核心模型的色调。需要重启。"
+        }
+      },
+      "4 - Piece::BuildMenuObelisk": {
+        "name": "方尖碑建造菜单",
+        "desc": {
+          "src": "Show the Storage Obelisk (new look, about 2.6 m tall) in the hammer menu. Restart required.",
+          "zh": "在锤子菜单中显示储物方尖碑（全新外观，约 2.6 米高）。需要重启游戏。"
+        }
+      },
+      "4 - Piece::BuildMenuObelisk4m": {
+        "name": "4米方尖碑建造菜单",
+        "desc": {
+          "src": "Show the Storage Core (4 m), a bigger obelisk (about 4 m tall, 1.8 m footprint), in the hammer menu. Restart required.",
+          "zh": "在锤子菜单中显示储物核心（4 米）——一座更大的方尖碑（约 4 米高，占地 1.8 米）。需要重启游戏。"
+        }
+      },
+      "4 - Piece::BuildMenuClassic": {
+        "name": "经典建造菜单",
+        "desc": {
+          "src": "Show the Storage Core (Classic), the tinted vanilla model, in the hammer menu. Restart required.",
+          "zh": "在锤子菜单中显示储物核心（经典款），即染过色的原版模型。需要重启游戏。"
+        }
+      },
+      "4 - Piece::ObeliskGlowColor": {
+        "name": "方尖碑光晕颜色",
+        "desc": {
+          "src": "Default glow colour of obelisks that have no colour picked in game (the colour swatches in the core window). Restart required.",
+          "zh": "游戏中未指定颜色的方尖碑（核心窗口中的色板）所使用的默认光辉颜色。需重启。"
+        }
+      },
+      "4 - Piece::ObeliskLight": {
+        "name": "方尖碑灯光",
+        "desc": {
+          "src": "The obelisk casts a soft light. Turn off for a bit more performance with many cores. Restart required.",
+          "zh": "方尖碑会投出柔和的光。关闭它可在多核心机器上略微提升性能。需要重启。"
+        }
+      },
+      "4 - Piece::ObeliskStoneBrightness": {
+        "name": "方尖碑石材亮度",
+        "desc": {
+          "src": "Brightness of the obelisk's stone compared to Valheim's stone walls (1 = same, lower = darker). Restart required.",
+          "zh": "方尖碑石材相对于英灵神殿石墙的亮度（1 = 相同，越小越暗）。需要重启游戏。"
+        }
+      },
+      "4 - Piece::ObeliskAura": {
+        "name": "方尖碑光环",
+        "desc": {
+          "src": "The obelisk's crystal has the ward stone's glow and sparks, in the crystal colour. Restart required.",
+          "zh": "方尖碑的水晶会带有守护石的辉光与火花，颜色取水晶自身的颜色。需要重启。"
+        }
+      },
+      "4 - Piece::BuildMenuVault": {
+        "name": "金库建造菜单",
+        "desc": {
+          "src": "Show the Rune Vault (stone storage block for the Storage Core) in the hammer menu. Restart required.",
+          "zh": "在锤子菜单中显示符文宝库（储物核心的石制储物块）。需要重启游戏。"
+        }
+      },
+      "4 - Piece::VaultBuildCost": {
+        "name": "宝库建造成本",
+        "desc": {
+          "src": "Build cost of the Rune Vault, as PrefabName:Amount pairs separated by commas. Needs a workbench. Synced from the server.",
+          "zh": "符文宝库的建造消耗，写成「物件名:数量」，用逗号分隔。需要工作台。由服务器同步。"
+        },
+        "value": {
+          "src": "Wood:10,Stone:10",
+          "zh": ""
+        }
+      },
+      "4 - Piece::VaultTiers": {
+        "name": "宝库层级",
+        "desc": {
+          "src": "Rune Vault upgrades, one entry per tier from tier 2 on, separated by ';': Slots=Item:Amount,Item:Amount@StationPrefab. Slots are rounded up to full rows of 8 and never go down from tier to tier. Synced from the server.",
+          "zh": "符文宝库升级项，从第 2 级起每级一条，用「;」分隔：槽位=物品:数量,物品:数量@工作台预制体。槽位会向上取整为 8 的整行，且不会从一级到下一级减少。由服务器同步。"
+        },
+        "value": {
+          "src": "24=Bronze:4,FineWood:10@forge; 32=Iron:6,Stone:10@forge; 40=Silver:6,Obsidian:6@forge; 48=BlackMetal:8,LinenThread:6@forge; 56=BlackMarble:10,Eitr:4@blackforge; 64=FlametalNew:6,Grausten:10@blackforge",
+          "zh": ""
+        }
+      },
+      "6 - UI::UIScale": {
+        "name": "界面缩放",
+        "desc": {
+          "src": "Size of the Storage Core window (also adjustable with the - / + buttons in the window). Only affects you.",
+          "zh": "储物核心窗口的大小（也可用窗口内的 - / + 按钮调整）。只影响你自己。"
+        }
+      },
+      "6 - UI::Theme": {
+        "name": "主题",
+        "desc": {
+          "src": "Colours of the Storage Core window (also changeable with the Theme button in the window). Only affects you.",
+          "zh": "储物核心窗口的颜色（也可用窗口里的主题按钮更改）。只影响你自己。"
+        },
+        "value": {
+          "src": "Valheim",
+          "zh": ""
+        }
+      },
+      "6 - UI::ScrollSpeed": {
+        "name": "滚动速度",
+        "desc": {
+          "src": "Mouse wheel speed in the Storage Core lists (1 = like Valheim's own lists).",
+          "zh": "储物核心列表中的滚轮速度（1＝与英灵神殿自带列表相同）。"
+        }
+      },
+      "5 - Keys::FilterChestKey": {
+        "name": "筛选箱按键",
+        "desc": {
+          "src": "Look at a chest and press this to make it only accept the item types currently inside it. Press again to cycle through the category tags (Food, Armor, Smelter ...), then off. Shift + this key removes the filter.",
+          "zh": "对着箱子按此键，可让它只接受当前装在里面的物品类型。再按可在各类别标签（食物、护甲、冶炼……）之间循环，最后关闭。Shift + 此键可清除筛选。"
+        }
+      },
+      "7 - Debug::LogEveryTransfer": {
+        "name": "记录每次转移",
+        "desc": {
+          "src": "Write every take/store/craft with before/after item counts to the BepInEx log, plus the results of window actions, where building and crafting materials came from, chest claims in multiplayer, slow actions and which other mods hook the same game code. Useful for testing and bug reports; off = almost nothing is logged.",
+          "zh": "把每一次取出/存入/制作以及前后的物品数量写进 BepInEx 日志，另外还有窗口操作的结果、建造与制作的材料来自哪里、联机时的箱子归属、耗时过长的操作，以及还有哪些模组挂了同一段游戏代码。测试和报 bug 时很有用；关闭 = 几乎什么都不记录。"
+        }
+      },
+      "7 - Debug::AllowMpTestOnServer": {
+        "name": "允许服务器联机测试",
+        "desc": {
+          "src": "Dedicated server only: lets a player run 'storagecore_mptest run' with this server as the second player, to test the mod's multiplayer behaviour alone. Only works in worlds whose name contains 'test'. Leave off on real servers.",
+          "zh": "仅限专用服务器：让玩家以本服务器作为第二玩家运行 'storagecore_mptest run'，独自测试该模组的多人表现。仅在名称含 'test' 的世界中生效。正式服务器请勿开启。"
+        }
+      },
+      "5 - Keys::ExcludeChestKey": {
+        "name": "排除箱子按键",
+        "desc": {
+          "src": "Look at a chest and press this to exclude it from (or re-include it in) nearby Storage Cores.",
+          "zh": "对着箱子按此键，可把它排除在附近的储物核心之外（或重新纳入）。"
+        }
+      },
+      "5 - Keys::VaultUpgradeKey": {
+        "name": "宝库升级按键",
+        "desc": {
+          "src": "Look at a Rune Vault and press this to upgrade it to the next tier (materials from your inventory and the connected chests).",
+          "zh": "对着符文宝库按此键，可把它升级到下一个层级（材料来自你的背包和已连接的箱子）。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "native"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "native"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "seg": "native"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "native"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "seg": "native"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "native"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "seg": "native"
+    },
+    "Black metal": {
+      "src": "Black metal",
+      "zh": "黑金属",
+      "seg": "native"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "seg": "native"
+    },
+    "Flametal": {
+      "src": "Flametal",
+      "zh": "焰金属",
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "seg": "native"
+    },
+    "Legacy Shaders/Diffuse": {
+      "src": "Legacy Shaders/Diffuse",
+      "zh": "Legacy Shaders/Diffuse",
+      "seg": "names"
+    },
+    "Hold Shift": {
+      "src": "Hold Shift",
+      "zh": "按住 Shift",
+      "seg": "names"
+    },
+    "Storage Core\n$piece_noaccess": {
+      "src": "Storage Core\n$piece_noaccess",
+      "zh": "储物核心\n$piece_noaccess",
+      "homes": [
+        "method:CoreBlock.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Storage Core": {
+      "src": "Storage Core",
+      "zh": "储物核心",
+      "homes": [
+        "method:CoreBlock.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "</b></color>] Category tags  [<color=yellow><b>Shift+": {
+      "src": "</b></color>] Category tags  [<color=yellow><b>Shift+",
+      "zh": "</b></color>] 分类标签  [<color=yellow><b>Shift+",
+      "homes": [
+        "method:Registry.Container_GetHoverText_Postfix"
+      ],
+      "seg": "hover"
+    },
+    "Rune Vault": {
+      "src": "Rune Vault",
+      "zh": "符文宝库",
+      "homes": [
+        "method:StorageUI.OnVaultHover",
+        "method:Vault.HoverText",
+        "api:Text.set_text",
+        "method:VaultPanel.Build"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "hover"
+    },
+    "Rune Vault\n$piece_noaccess": {
+      "src": "Rune Vault\n$piece_noaccess",
+      "zh": "符文宝库\n$piece_noaccess",
+      "homes": [
+        "method:Vault.HoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Vault info": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Vault info",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 查看宝库信息",
+      "homes": [
+        "method:Vault.HoverText"
+      ],
+      "seg": "hover"
+    },
+    "Panel": {
+      "src": "Panel",
+      "zh": "面板",
+      "homes": [
+        "method:VaultPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Info": {
+      "src": "Info",
+      "zh": "信息",
+      "homes": [
+        "method:VaultPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:VaultPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "The vault is already empty": {
+      "src": "The vault is already empty",
+      "zh": "宝库已经是空的",
+      "homes": [
+        "method:VaultPanel.OnDrop"
+      ],
+      "seg": "dialogs"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "homes": [
+        "method:VaultPanel.UseKeyDown"
+      ],
+      "seg": "dialogs"
+    },
+    "none (accepts anything)": {
+      "src": "none (accepts anything)",
+      "zh": "无（什么都接受）",
+      "homes": [
+        "method:VaultPanel.Refresh"
+      ],
+      "seg": "dialogs"
+    },
+    "Status": {
+      "src": "Status",
+      "zh": "状态",
+      "homes": [
+        "method:VaultPanel.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Storage Core: load a world first.": {
+      "src": "Storage Core: load a world first.",
+      "zh": "储物核心：请先载入一个世界。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "CoreRecipe": {
+      "src": "CoreRecipe",
+      "zh": "核心配方",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "DumpMaterials": {
+      "src": "DumpMaterials",
+      "zh": "导出材料清单",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Upgrade": {
+      "src": "Upgrade",
+      "zh": "升级",
+      "homes": [
+        "api:Text.set_text",
+        "method:VaultPanel.Build"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Craft": {
+      "src": "Craft",
+      "zh": "制作",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "api:Text.set_text",
+        "method:StorageUI.OnStorageHover"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Sort:": {
+      "src": "Sort:",
+      "zh": "排序：",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "No crafting stations in range — only recipes that need no station are shown.": {
+      "src": "No crafting stations in range — only recipes that need no station are shown.",
+      "zh": "范围内没有工作台——只显示不需要设施的配方。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "—   nothing in your inventory can be upgraded here": {
+      "src": "—   nothing in your inventory can be upgraded here",
+      "zh": "—   你背包里没有能在这里升级的东西",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "No Rune Vaults in range - build some (Hammer → Crafting tab).": {
+      "src": "No Rune Vaults in range - build some (Hammer → Crafting tab).",
+      "zh": "范围内没有符文宝库——先建几个（锤子 → 制作选项卡）。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Max": {
+      "src": "Max",
+      "zh": "最大",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "E": {
+      "src": "E",
+      "zh": "E",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "K": {
+      "src": "K",
+      "zh": "K",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "P": {
+      "src": "P",
+      "zh": "P",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Craft (": {
+      "src": "Craft (",
+      "zh": "制作（",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Drop all items": {
+      "src": "Drop all items",
+      "zh": "丢下所有物品",
+      "homes": [
+        "api:Text.set_text",
+        "method:VaultPanel.Build"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    ">Only removable when empty; gives back everything paid.</color>": {
+      "src": ">Only removable when empty; gives back everything paid.</color>",
+      "zh": ">仅在空置时可拆除；会返还已投入的全部材料。</color>",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "food, meads and fish": {
+      "src": "food, meads and fish",
+      "zh": "食物、蜜酒与鱼",
+      "seg": "tips"
+    },
+    "armor, capes and trinkets": {
+      "src": "armor, capes and trinkets",
+      "zh": "护甲、披风和护符",
+      "seg": "tips"
+    },
+    "weapons, shields and ammo": {
+      "src": "weapons, shields and ammo",
+      "zh": "武器、盾牌与弹药",
+      "seg": "tips"
+    },
+    "ores, scrap and coal for smelters and furnaces": {
+      "src": "ores, scrap and coal for smelters and furnaces",
+      "zh": "供给冶炼炉和熔炉的矿石、废料与木炭",
+      "seg": "tips"
+    },
+    "everything else": {
+      "src": "everything else",
+      "zh": "其他全部",
+      "seg": "tips"
+    },
+    "1.1.1 or older": {
+      "src": "1.1.1 or older",
+      "zh": "1.1.1 或更早版本",
+      "seg": "tips"
+    },
+    "No chests connected to this Storage Core": {
+      "src": "No chests connected to this Storage Core",
+      "zh": "没有箱子连接到此储物核心",
+      "seg": "tips"
+    },
+    "Deposit all (Shift + E)": {
+      "src": "Deposit all (Shift + E)",
+      "zh": "全部存入（Shift + E）",
+      "seg": "tips"
+    },
+    "Storage Core (4 m)": {
+      "src": "Storage Core (4 m)",
+      "zh": "储物核心（4 米）",
+      "seg": "tips"
+    },
+    "Storage Core (Classic)": {
+      "src": "Storage Core (Classic)",
+      "zh": "储物核心（经典款）",
+      "seg": "tips"
+    },
+    "can't be repaired": {
+      "src": "can't be repaired",
+      "zh": "无法修理",
+      "seg": "tips"
+    },
+    "no station can repair": {
+      "src": "no station can repair",
+      "zh": "没有能修理的工作台",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "with graphics": {
+      "src": "with graphics",
+      "zh": "有外观",
+      "seg": "tips"
+    },
+    "no graphics: pieces built without models": {
+      "src": "no graphics: pieces built without models",
+      "zh": "无外观：这些建筑部件没有模型",
+      "seg": "tips"
+    },
+    "all registered": {
+      "src": "all registered",
+      "zh": "已全部注册",
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关",
+      "seg": "tips"
+    },
+    "allowed in worlds named *test*": {
+      "src": "allowed in worlds named *test*",
+      "zh": "仅在名称含 *test* 的世界中允许",
+      "seg": "tips"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开",
+      "seg": "tips"
+    },
+    "server": {
+      "src": "server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "Storage Core: write the state of the cores and chests around you to the log (for bug reports)": {
+      "src": "Storage Core: write the state of the cores and chests around you to the log (for bug reports)",
+      "zh": "储物核心：把你周围的核心与箱子状态写入日志（用于提交错误报告）",
+      "seg": "tips"
+    },
+    "ON": {
+      "src": "ON",
+      "zh": "开",
+      "seg": "tips"
+    },
+    "single player (or hosting alone)": {
+      "src": "single player (or hosting alone)",
+      "zh": "单人游戏（或仅自己开房）",
+      "seg": "tips"
+    },
+    "a player-hosted game": {
+      "src": "a player-hosted game",
+      "zh": "玩家自建的游戏",
+      "seg": "tips"
+    },
+    "a dedicated server": {
+      "src": "a dedicated server",
+      "zh": "独立服务器",
+      "seg": "tips"
+    },
+    "nobody (not loaded)": {
+      "src": "nobody (not loaded)",
+      "zh": "没有人（未载入）",
+      "seg": "tips"
+    },
+    "nobody": {
+      "src": "nobody",
+      "zh": "没有人",
+      "seg": "tips"
+    },
+    "this client": {
+      "src": "this client",
+      "zh": "本客户端",
+      "seg": "tips"
+    },
+    "the server": {
+      "src": "the server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "another player": {
+      "src": "another player",
+      "zh": "另一名玩家",
+      "seg": "tips"
+    },
+    "not loaded": {
+      "src": "not loaded",
+      "zh": "未载入",
+      "seg": "tips"
+    },
+    "disconnected with K": {
+      "src": "disconnected with K",
+      "zh": "已用 K 断开连接",
+      "seg": "tips"
+    },
+    "a grave": {
+      "src": "a grave",
+      "zh": "一座坟墓",
+      "seg": "tips"
+    },
+    "cart or ship (IncludeCartsAndShips is off)": {
+      "src": "cart or ship (IncludeCartsAndShips is off)",
+      "zh": "推车或船（IncludeCartsAndShips 已关闭）",
+      "seg": "tips"
+    },
+    "not built by a player (OnlyPlayerBuiltChests)": {
+      "src": "not built by a player (OnlyPlayerBuiltChests)",
+      "zh": "不是玩家建造的（OnlyPlayerBuiltChests）",
+      "seg": "tips"
+    },
+    "private chest of another player": {
+      "src": "private chest of another player",
+      "zh": "其他玩家的私人箱子",
+      "seg": "tips"
+    },
+    "protected by a ward you are not on": {
+      "src": "protected by a ward you are not on",
+      "zh": "被你所不在其上的守护石保护着",
+      "seg": "tips"
+    },
+    "unknown (please report)": {
+      "src": "unknown (please report)",
+      "zh": "未知（请反馈）",
+      "seg": "tips"
+    },
+    "That chest is in use by someone else": {
+      "src": "That chest is in use by someone else",
+      "zh": "那个箱子正被其他人使用",
+      "seg": "tips"
+    },
+    "Chest connected to Storage Core": {
+      "src": "Chest connected to Storage Core",
+      "zh": "箱子已连接到储物核心",
+      "seg": "tips"
+    },
+    "Chest disconnected from Storage Core": {
+      "src": "Chest disconnected from Storage Core",
+      "zh": "箱子已断开与储物核心的连接",
+      "seg": "tips"
+    },
+    "This chest has no filter": {
+      "src": "This chest has no filter",
+      "zh": "这个箱子没有过滤器",
+      "seg": "tips"
+    },
+    "Chest filter removed - it accepts anything again": {
+      "src": "Chest filter removed - it accepts anything again",
+      "zh": "已移除箱子筛选 — 它又能接收任何物品了",
+      "seg": "tips"
+    },
+    "Items listed here are never deposited by the Storage Core": {
+      "src": "Items listed here are never deposited by the Storage Core",
+      "zh": "这里列出的物品永远不会被储物核心存入",
+      "seg": "tips"
+    },
+    "Items pinned to the top of the Storage Core window": {
+      "src": "Items pinned to the top of the Storage Core window",
+      "zh": "固定显示在储物核心窗口顶部的物品",
+      "seg": "tips"
+    },
+    "CraftFromChest": {
+      "src": "CraftFromChest",
+      "zh": "从箱子制作",
+      "seg": "tips"
+    },
+    "the player left or the test timed out": {
+      "src": "the player left or the test timed out",
+      "zh": "玩家离开了，或者测试超时",
+      "seg": "tips"
+    },
+    "Storage Core: two-player test ('join' on the friend's PC, then 'run' on the host's)": {
+      "src": "Storage Core: two-player test ('join' on the friend's PC, then 'run' on the host's)",
+      "zh": "储物核心：双人测试（先在朋友的电脑上输入 'join'，再在主机的电脑上输入 'run'）",
+      "seg": "tips"
+    },
+    "MP test stopped: no more test requests are answered, no more log lines are copied to the host.": {
+      "src": "MP test stopped: no more test requests are answered, no more log lines are copied to the host.",
+      "zh": "多人测试已停止：不再回应测试请求，也不再把日志行复制给主机。",
+      "seg": "tips"
+    },
+    "run": {
+      "src": "run",
+      "zh": "运行",
+      "seg": "tips"
+    },
+    "The MP test is already running.": {
+      "src": "The MP test is already running.",
+      "zh": "多人测试已在运行。",
+      "seg": "tips"
+    },
+    "MP test started - about one minute, stay close together.": {
+      "src": "MP test started - about one minute, stay close together.",
+      "zh": "多人测试已开始——大约需要一分钟，请互相靠紧。",
+      "seg": "tips"
+    },
+    "Two-player test of Storage Core (world whose name contains 'test'):": {
+      "src": "Two-player test of Storage Core (world whose name contains 'test'):",
+      "zh": "储物核心的双人测试（世界名称包含 'test'）：",
+      "seg": "tips"
+    },
+    "Dedicated server (solo): 'storagecore_mptest run' - checks the server (needs AllowMpTestOnServer on the server)": {
+      "src": "Dedicated server (solo): 'storagecore_mptest run' - checks the server (needs AllowMpTestOnServer on the server)",
+      "zh": "专用服务器（单人）：'storagecore_mptest run' —— 检测服务器（需在服务器上开启 AllowMpTestOnServer）",
+      "seg": "tips"
+    },
+    "Everything is built in front of you and removed again; results go into your log.": {
+      "src": "Everything is built in front of you and removed again; results go into your log.",
+      "zh": "所有东西都会在你眼前搭好又被拆掉；结果会写进你的日志。",
+      "seg": "tips"
+    },
+    "this is not a dedicated server (in a hosted game the friend types 'join')": {
+      "src": "this is not a dedicated server (in a hosted game the friend types 'join')",
+      "zh": "这不是专用服务器（在开房游戏里由好友输入 'join'）",
+      "seg": "tips"
+    },
+    "AllowMpTestOnServer is off in the server's StorageCore.cfg": {
+      "src": "AllowMpTestOnServer is off in the server's StorageCore.cfg",
+      "zh": "服务器 StorageCore.cfg 里的 AllowMpTestOnServer 处于关闭状态",
+      "seg": "tips"
+    },
+    "Join a world first.": {
+      "src": "Join a world first.",
+      "zh": "请先加入一个世界。",
+      "seg": "tips"
+    },
+    "You are the host: your friend types 'join', you type 'run'.": {
+      "src": "You are the host: your friend types 'join', you type 'run'.",
+      "zh": "你是主机：你的朋友输入 'join'，你输入 'run'。",
+      "seg": "tips"
+    },
+    "On a dedicated server type 'storagecore_mptest run' yourself: it checks the server.": {
+      "src": "On a dedicated server type 'storagecore_mptest run' yourself: it checks the server.",
+      "zh": "在专用服务器上，请自己输入「storagecore_mptest run」：它会检查服务器。",
+      "seg": "tips"
+    },
+    "Not connected to a host.": {
+      "src": "Not connected to a host.",
+      "zh": "未连接到主机。",
+      "seg": "tips"
+    },
+    "Ready for the MP test (30 minutes). Stay next to the host; the host now types 'storagecore_mptest run'.": {
+      "src": "Ready for the MP test (30 minutes). Stay next to the host; the host now types 'storagecore_mptest run'.",
+      "zh": "已准备好进行联机测试（30 分钟）。请待在主机旁边；现在由主机输入 storagecore_mptest run。",
+      "seg": "tips"
+    },
+    "Your Storage Core log lines are copied into the host's log meanwhile (only this mod's lines, no names). 'storagecore_mptest stop' ends it.": {
+      "src": "Your Storage Core log lines are copied into the host's log meanwhile (only this mod's lines, no names). 'storagecore_mptest stop' ends it.",
+      "zh": "与此同时，你的储物核心日志会被复制进主机的日志里（只复制本模组的日志，不含名字）。输入 'storagecore_mptest stop' 即可结束。",
+      "seg": "tips"
+    },
+    "load a world first.": {
+      "src": "load a world first.",
+      "zh": "请先载入一个世界。",
+      "seg": "tips"
+    },
+    "only the host (who started the world) can run it - your friend types 'join'.": {
+      "src": "only the host (who started the world) can run it - your friend types 'join'.",
+      "zh": "只有主机（开启世界的人）能运行 —— 让好友输入 'join'。",
+      "seg": "tips"
+    },
+    "type 'devcommands' first.": {
+      "src": "type 'devcommands' first.",
+      "zh": "请先输入 'devcommands'。",
+      "seg": "tips"
+    },
+    "no friend has typed 'storagecore_mptest join' yet.": {
+      "src": "no friend has typed 'storagecore_mptest join' yet.",
+      "zh": "还没有好友输入 'storagecore_mptest join'。",
+      "seg": "tips"
+    },
+    "the MP test is already running.": {
+      "src": "the MP test is already running.",
+      "zh": "多人测试已经在运行了。",
+      "seg": "tips"
+    },
+    "Storage Core MP test finished - the results are in the host's log": {
+      "src": "Storage Core MP test finished - the results are in the host's log",
+      "zh": "储物核心多人测试已完成——结果在主机日志里",
+      "seg": "tips"
+    },
+    "no version warning": {
+      "src": "no version warning",
+      "zh": "无版本警告",
+      "seg": "tips"
+    },
+    "the version warning was shown": {
+      "src": "the version warning was shown",
+      "zh": "已显示版本警告",
+      "seg": "tips"
+    },
+    "chest not found": {
+      "src": "chest not found",
+      "zh": "没找到箱子",
+      "seg": "tips"
+    },
+    "vault not found": {
+      "src": "vault not found",
+      "zh": "未找到宝库",
+      "seg": "tips"
+    },
+    "core not found": {
+      "src": "core not found",
+      "zh": "没找到核心",
+      "seg": "tips"
+    },
+    "version mismatch": {
+      "src": "version mismatch",
+      "zh": "版本不一致",
+      "seg": "tips"
+    },
+    "Storage Core MP test running ...": {
+      "src": "Storage Core MP test running ...",
+      "zh": "储物核心多人测试运行中……",
+      "seg": "tips"
+    },
+    "all test objects removed, your inventory is unchanged": {
+      "src": "all test objects removed, your inventory is unchanged",
+      "zh": "所有测试物件已移除，你的背包没有变化",
+      "seg": "tips"
+    },
+    "(dedicated server check)": {
+      "src": "(dedicated server check)",
+      "zh": "（专用服务器检测）",
+      "seg": "tips"
+    },
+    "Join the server first.": {
+      "src": "Join the server first.",
+      "zh": "请先加入服务器。",
+      "seg": "tips"
+    },
+    "Asking the server to take part ...": {
+      "src": "Asking the server to take part ...",
+      "zh": "正在请求服务器加入……",
+      "seg": "tips"
+    },
+    "MP test refused: the server did not answer. It needs Storage Core 1.2.0 or newer with AllowMpTestOnServer = true in its StorageCore.cfg (see docs/mp-testplan.md).": {
+      "src": "MP test refused: the server did not answer. It needs Storage Core 1.2.0 or newer with AllowMpTestOnServer = true in its StorageCore.cfg (see docs/mp-testplan.md).",
+      "zh": "多人测试被拒绝：服务器没有回应。服务器需要安装储物核心 1.2.0 或更新版本，并在它的 StorageCore.cfg 里把 AllowMpTestOnServer 设为 true（见 docs/mp-testplan.md）。",
+      "seg": "tips"
+    },
+    "MP server check started - a few seconds, stay where you are.": {
+      "src": "MP server check started - a few seconds, stay where you are.",
+      "zh": "多人服务器检查已开始——需要几秒钟，请待在原地。",
+      "seg": "tips"
+    },
+    "a prefab is missing here (chest, vault or core)": {
+      "src": "a prefab is missing here (chest, vault or core)",
+      "zh": "这里缺少一个预制体（箱子、宝库或核心）",
+      "seg": "tips"
+    },
+    "no answer from the other side": {
+      "src": "no answer from the other side",
+      "zh": "对方没有回应",
+      "seg": "tips"
+    },
+    "the friend": {
+      "src": "the friend",
+      "zh": "好友",
+      "seg": "tips"
+    },
+    "a prefab is missing (chest, vault, forge or core)": {
+      "src": "a prefab is missing (chest, vault, forge or core)",
+      "zh": "缺少一个预制体（箱子、宝库、熔炉或核心）",
+      "seg": "tips"
+    },
+    "NOT found": {
+      "src": "NOT found",
+      "zh": "未找到",
+      "seg": "tips"
+    },
+    "Shaft": {
+      "src": "Shaft",
+      "zh": "箭杆",
+      "seg": "tips"
+    },
+    "Cap": {
+      "src": "Cap",
+      "zh": "上限",
+      "seg": "tips"
+    },
+    "Runes": {
+      "src": "Runes",
+      "zh": "符文",
+      "seg": "tips"
+    },
+    "Crown": {
+      "src": "Crown",
+      "zh": "王冠",
+      "seg": "tips"
+    },
+    "Pebble": {
+      "src": "Pebble",
+      "zh": "小石子",
+      "seg": "tips"
+    },
+    "Roots": {
+      "src": "Roots",
+      "zh": "树根",
+      "seg": "tips"
+    },
+    "Glow": {
+      "src": "Glow",
+      "zh": "发光",
+      "seg": "tips"
+    },
+    "Rune": {
+      "src": "Rune",
+      "zh": "符文",
+      "seg": "tips"
+    },
+    "Body": {
+      "src": "Body",
+      "zh": "主体",
+      "seg": "tips"
+    },
+    "Tier": {
+      "src": "Tier",
+      "zh": "层级",
+      "seg": "tips"
+    },
+    "Band": {
+      "src": "Band",
+      "zh": "指环",
+      "seg": "tips"
+    },
+    "open in the inventory window here": {
+      "src": "open in the inventory window here",
+      "zh": "在此处以背包窗口打开",
+      "seg": "tips"
+    },
+    "this client is moving items in it right now": {
+      "src": "this client is moving items in it right now",
+      "zh": "本客户端正在里面搬运物品",
+      "seg": "tips"
+    },
+    "open in a chest window here": {
+      "src": "open in a chest window here",
+      "zh": "在此处以箱子窗口打开",
+      "seg": "tips"
+    },
+    "private chest": {
+      "src": "private chest",
+      "zh": "私人箱子",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "seg": "tips"
+    },
+    "1 - Network": {
+      "src": "1 - Network",
+      "zh": "1 - 网络",
+      "seg": "tips"
+    },
+    "Only connect chests that were built by a player (ignores dungeon loot chests, graves, etc.).": {
+      "src": "Only connect chests that were built by a player (ignores dungeon loot chests, graves, etc.).",
+      "zh": "只连接玩家自己建造的箱子（忽略地牢里的宝箱、坟墓等）。",
+      "seg": "tips"
+    },
+    "Also connect the storage of carts and ships in range.": {
+      "src": "Also connect the storage of carts and ships in range.",
+      "zh": "范围内手推车和船只的储物也一并接入。",
+      "seg": "tips"
+    },
+    "The Storage Core window closes when you walk further than this away from the core.": {
+      "src": "The Storage Core window closes when you walk further than this away from the core.",
+      "zh": "当你离开储物核心超过这个距离时，储物核心窗口会关闭。",
+      "seg": "tips"
+    },
+    "Multiplayer: seconds to wait for another player's client to hand over a chest before it is treated as locked.": {
+      "src": "Multiplayer: seconds to wait for another player's client to hand over a chest before it is treated as locked.",
+      "zh": "多人游戏：等待另一名玩家的客户端交出某个箱子多少秒后，就视为该箱已锁定。",
+      "seg": "tips"
+    },
+    "2 - Deposit": {
+      "src": "2 - Deposit",
+      "zh": "2 - 存入",
+      "seg": "tips"
+    },
+    "Never deposit items in your hotbar (top inventory row).": {
+      "src": "Never deposit items in your hotbar (top inventory row).",
+      "zh": "绝不存入快捷栏（背包最上排）里的物品。",
+      "seg": "tips"
+    },
+    "Never deposit equipped items.": {
+      "src": "Never deposit equipped items.",
+      "zh": "绝不存入已装备的物品。",
+      "seg": "tips"
+    },
+    "Never deposit consumable food/meads.": {
+      "src": "Never deposit consumable food/meads.",
+      "zh": "绝不存入可食用的食物／蜜酒。",
+      "seg": "tips"
+    },
+    "Never deposit arrows, bolts and other ammo.": {
+      "src": "Never deposit arrows, bolts and other ammo.",
+      "zh": "绝不存入箭矢、弩矢及其他弹药。",
+      "seg": "tips"
+    },
+    "Smart stacking always fills chests that already hold the same item first. If this is on, leftovers go into any chest with free space; if off, leftovers stay in your inventory.": {
+      "src": "Smart stacking always fills chests that already hold the same item first. If this is on, leftovers go into any chest with free space; if off, leftovers stay in your inventory.",
+      "zh": "智能堆叠总是先填满已经装有相同物品的箱子。开启后，剩下的会放进任何有空位的箱子；关闭则留在你的背包里。",
+      "seg": "tips"
+    },
+    "Storing prefers Rune Vaults: after chests filtered for the item, items go to vaults that hold it, then to vaults with room, and only then to normal chests.": {
+      "src": "Storing prefers Rune Vaults: after chests filtered for the item, items go to vaults that hold it, then to vaults with room, and only then to normal chests.",
+      "zh": "存放时优先使用符文宝库：先放入针对该物品筛选出的箱子，接着放入存有该物品的符文宝库，再放入还有空位的符文宝库，最后才放普通箱子。",
+      "seg": "tips"
+    },
+    "3 - Crafting": {
+      "src": "3 - Crafting",
+      "zh": "3 - 制作",
+      "seg": "tips"
+    },
+    "Normal crafting stations can use materials from the chests of a Storage Core when you stand inside its radius.": {
+      "src": "Normal crafting stations can use materials from the chests of a Storage Core when you stand inside its radius.",
+      "zh": "当你站在储物核心的范围内时，普通工作台也能取用其箱中的材料。",
+      "seg": "tips"
+    },
+    "Building with the hammer/hoe/cultivator can use materials from Storage Core chests when you stand inside its radius.": {
+      "src": "Building with the hammer/hoe/cultivator can use materials from Storage Core chests when you stand inside its radius.",
+      "zh": "当你站在储物核心的范围内时，用工具锤/锄头/耕地钯建造可以直接取用核心宝箱里的材料。",
+      "seg": "tips"
+    },
+    "When crafting, take materials from your inventory before taking from chests.": {
+      "src": "When crafting, take materials from your inventory before taking from chests.",
+      "zh": "制作时，先从背包里取材料，再动箱子里的。",
+      "seg": "tips"
+    },
+    "Show recipes you are missing materials for (greyed out) in the Storage Core crafting tab.": {
+      "src": "Show recipes you are missing materials for (greyed out) in the Storage Core crafting tab.",
+      "zh": "在储物核心的制作页签中，显示你缺少材料（置灰）的配方。",
+      "seg": "tips"
+    },
+    "Repair all only repairs items that a crafting station in range of the core could repair (same rules as vanilla). Set to false to repair everything. Synced from the server.": {
+      "src": "Repair all only repairs items that a crafting station in range of the core could repair (same rules as vanilla). Set to false to repair everything. Synced from the server.",
+      "zh": "「修理全部」只修理核心范围内工作台能够修理的物品（规则与原版相同）。设为 false 则修理一切。由服务器同步。",
+      "seg": "tips"
+    },
+    "4 - Piece": {
+      "src": "4 - Piece",
+      "zh": "4 - 建筑部件",
+      "seg": "tips"
+    },
+    "Build cost of the Storage Core, as PrefabName:Amount pairs separated by commas. Needs a workbench. Synced from the server: on a server with the mod, the server's cost applies to everyone.": {
+      "src": "Build cost of the Storage Core, as PrefabName:Amount pairs separated by commas. Needs a workbench. Synced from the server: on a server with the mod, the server's cost applies to everyone.",
+      "zh": "储物核心的建造消耗，写成「物件名:数量」，用逗号分隔。需要工作台。由服务器同步：在装了该 MOD 的服务器上，服务器设定的消耗对所有人生效。",
+      "seg": "tips"
+    },
+    "Vanilla prefab whose model is used for the Classic Storage Core. Restart required.": {
+      "src": "Vanilla prefab whose model is used for the Classic Storage Core. Restart required.",
+      "zh": "用于经典储物核心外观的原版预制体。需要重启。",
+      "seg": "tips"
+    },
+    "Tint of the Classic Storage Core model. Restart required.": {
+      "src": "Tint of the Classic Storage Core model. Restart required.",
+      "zh": "经典储物核心模型的色调。需要重启。",
+      "seg": "tips"
+    },
+    "Show the Storage Obelisk (new look, about 2.6 m tall) in the hammer menu. Restart required.": {
+      "src": "Show the Storage Obelisk (new look, about 2.6 m tall) in the hammer menu. Restart required.",
+      "zh": "在锤子菜单中显示储物方尖碑（全新外观，约 2.6 米高）。需要重启游戏。",
+      "seg": "tips"
+    },
+    "Show the Storage Core (4 m), a bigger obelisk (about 4 m tall, 1.8 m footprint), in the hammer menu. Restart required.": {
+      "src": "Show the Storage Core (4 m), a bigger obelisk (about 4 m tall, 1.8 m footprint), in the hammer menu. Restart required.",
+      "zh": "在锤子菜单中显示储物核心（4 米）——一座更大的方尖碑（约 4 米高，占地 1.8 米）。需要重启游戏。",
+      "seg": "tips"
+    },
+    "Show the Storage Core (Classic), the tinted vanilla model, in the hammer menu. Restart required.": {
+      "src": "Show the Storage Core (Classic), the tinted vanilla model, in the hammer menu. Restart required.",
+      "zh": "在锤子菜单中显示储物核心（经典款），即染过色的原版模型。需要重启游戏。",
+      "seg": "tips"
+    },
+    "Default glow colour of obelisks that have no colour picked in game (the colour swatches in the core window). Restart required.": {
+      "src": "Default glow colour of obelisks that have no colour picked in game (the colour swatches in the core window). Restart required.",
+      "zh": "游戏中未指定颜色的方尖碑（核心窗口中的色板）所使用的默认光辉颜色。需重启。",
+      "seg": "tips"
+    },
+    "The obelisk casts a soft light. Turn off for a bit more performance with many cores. Restart required.": {
+      "src": "The obelisk casts a soft light. Turn off for a bit more performance with many cores. Restart required.",
+      "zh": "方尖碑会投出柔和的光。关闭它可在多核心机器上略微提升性能。需要重启。",
+      "seg": "tips"
+    },
+    "The obelisk's crystal has the ward stone's glow and sparks, in the crystal colour. Restart required.": {
+      "src": "The obelisk's crystal has the ward stone's glow and sparks, in the crystal colour. Restart required.",
+      "zh": "方尖碑的水晶会带有守护石的辉光与火花，颜色取水晶自身的颜色。需要重启。",
+      "seg": "tips"
+    },
+    "Show the Rune Vault (stone storage block for the Storage Core) in the hammer menu. Restart required.": {
+      "src": "Show the Rune Vault (stone storage block for the Storage Core) in the hammer menu. Restart required.",
+      "zh": "在锤子菜单中显示符文宝库（储物核心的石制储物块）。需要重启游戏。",
+      "seg": "tips"
+    },
+    "Build cost of the Rune Vault, as PrefabName:Amount pairs separated by commas. Needs a workbench. Synced from the server.": {
+      "src": "Build cost of the Rune Vault, as PrefabName:Amount pairs separated by commas. Needs a workbench. Synced from the server.",
+      "zh": "符文宝库的建造消耗，写成「物件名:数量」，用逗号分隔。需要工作台。由服务器同步。",
+      "seg": "tips"
+    },
+    "6 - UI": {
+      "src": "6 - UI",
+      "zh": "6 - 界面",
+      "seg": "tips"
+    },
+    "Valheim": {
+      "src": "Valheim",
+      "zh": "英灵神殿",
+      "seg": "tips"
+    },
+    "5 - Keys": {
+      "src": "5 - Keys",
+      "zh": "5 - 按键",
+      "seg": "tips"
+    },
+    "Look at a chest and press this to make it only accept the item types currently inside it. Press again to cycle through the category tags (Food, Armor, Smelter ...), then off. Shift + this key removes the filter.": {
+      "src": "Look at a chest and press this to make it only accept the item types currently inside it. Press again to cycle through the category tags (Food, Armor, Smelter ...), then off. Shift + this key removes the filter.",
+      "zh": "对着箱子按此键，可让它只接受当前装在里面的物品类型。再按可在各类别标签（食物、护甲、冶炼……）之间循环，最后关闭。Shift + 此键可清除筛选。",
+      "seg": "tips"
+    },
+    "7 - Debug": {
+      "src": "7 - Debug",
+      "zh": "7 - 调试",
+      "seg": "tips"
+    },
+    "Write every take/store/craft with before/after item counts to the BepInEx log, plus the results of window actions, where building and crafting materials came from, chest claims in multiplayer, slow actions and which other mods hook the same game code. Useful for testing and bug reports; off = almost nothing is logged.": {
+      "src": "Write every take/store/craft with before/after item counts to the BepInEx log, plus the results of window actions, where building and crafting materials came from, chest claims in multiplayer, slow actions and which other mods hook the same game code. Useful for testing and bug reports; off = almost nothing is logged.",
+      "zh": "把每一次取出/存入/制作以及前后的物品数量写进 BepInEx 日志，另外还有窗口操作的结果、建造与制作的材料来自哪里、联机时的箱子归属、耗时过长的操作，以及还有哪些模组挂了同一段游戏代码。测试和报 bug 时很有用；关闭 = 几乎什么都不记录。",
+      "seg": "tips"
+    },
+    "Dedicated server only: lets a player run 'storagecore_mptest run' with this server as the second player, to test the mod's multiplayer behaviour alone. Only works in worlds whose name contains 'test'. Leave off on real servers.": {
+      "src": "Dedicated server only: lets a player run 'storagecore_mptest run' with this server as the second player, to test the mod's multiplayer behaviour alone. Only works in worlds whose name contains 'test'. Leave off on real servers.",
+      "zh": "仅限专用服务器：让玩家以本服务器作为第二玩家运行 'storagecore_mptest run'，独自测试该模组的多人表现。仅在名称含 'test' 的世界中生效。正式服务器请勿开启。",
+      "seg": "tips"
+    },
+    "Look at a chest and press this to exclude it from (or re-include it in) nearby Storage Cores.": {
+      "src": "Look at a chest and press this to exclude it from (or re-include it in) nearby Storage Cores.",
+      "zh": "对着箱子按此键，可把它排除在附近的储物核心之外（或重新纳入）。",
+      "seg": "tips"
+    },
+    "Look at a Rune Vault and press this to upgrade it to the next tier (materials from your inventory and the connected chests).": {
+      "src": "Look at a Rune Vault and press this to upgrade it to the next tier (materials from your inventory and the connected chests).",
+      "zh": "对着符文宝库按此键，可把它升级到下一个层级（材料来自你的背包和已连接的箱子）。",
+      "seg": "tips"
+    },
+    "Storage Core: test the Rune Vaults in a test world (type it for details)": {
+      "src": "Storage Core: test the Rune Vaults in a test world (type it for details)",
+      "zh": "储物核心：在测试世界中测试符文宝库（输入以查看详情）",
+      "seg": "tips"
+    },
+    "The self-test is already running.": {
+      "src": "The self-test is already running.",
+      "zh": "自检已在运行。",
+      "seg": "tips"
+    },
+    "Builds a Rune Vault and a forge 4 m in front of you, tests filling, upgrades, a smaller tier table,": {
+      "src": "Builds a Rune Vault and a forge 4 m in front of you, tests filling, upgrades, a smaller tier table,",
+      "zh": "在你前方 4 米处建一个符文宝库和一座熔炉，测试装填、升级和一个更小的层级表，",
+      "seg": "tips"
+    },
+    "Drop all, refunds, a no-cost upgrade and building from another player's chest (simulated) with its": {
+      "src": "Drop all, refunds, a no-cost upgrade and building from another player's chest (simulated) with its",
+      "zh": "全部丢下、返还、免费升级，以及（模拟）从其他玩家的箱子里取料建造，连同其",
+      "seg": "tips"
+    },
+    "own items, then removes everything again.": {
+      "src": "own items, then removes everything again.",
+      "zh": "自己的物品，然后又把所有东西都移走。",
+      "seg": "tips"
+    },
+    "Your inventory needs 4 free slots and is checked to be unchanged at the end.": {
+      "src": "Your inventory needs 4 free slots and is checked to be unchanged at the end.",
+      "zh": "你的背包需要 4 个空槽位，并且结束时会被检查确认没有变化。",
+      "seg": "tips"
+    },
+    "only in single player.": {
+      "src": "only in single player.",
+      "zh": "仅限单人游戏。",
+      "seg": "tips"
+    },
+    "the world has 'No build cost' on (upgrades are free there, the test checks real costs).": {
+      "src": "the world has 'No build cost' on (upgrades are free there, the test checks real costs).",
+      "zh": "这个世界开启了「无建造消耗」（那里升级是免费的，而测试要检查真实消耗）。",
+      "seg": "tips"
+    },
+    "make 4 free slots in your inventory.": {
+      "src": "make 4 free slots in your inventory.",
+      "zh": "在背包里腾出 4 个空位。",
+      "seg": "tips"
+    },
+    "stand somewhere without a Storage Core in range (its chests would take part).": {
+      "src": "stand somewhere without a Storage Core in range (its chests would take part).",
+      "zh": "站到范围之外、没有储物核心的地方（否则它的箱子会参与进来）。",
+      "seg": "tips"
+    },
+    "BuildingUsesNetwork or VanillaStationsUseNetwork is off": {
+      "src": "BuildingUsesNetwork or VanillaStationsUseNetwork is off",
+      "zh": "「建造取用仓储网络」或「原版工作台取用仓储网络」处于关闭状态",
+      "seg": "tips"
+    },
+    "Valheim Plus 'Craft From Chest' is on": {
+      "src": "Valheim Plus 'Craft From Chest' is on",
+      "zh": "Valheim Plus 的“从箱子制作”已开启",
+      "seg": "tips"
+    },
+    "core or chest prefab missing": {
+      "src": "core or chest prefab missing",
+      "zh": "缺少核心或箱子预制体",
+      "seg": "tips"
+    },
+    "the test chest is not connected to the test core": {
+      "src": "the test chest is not connected to the test core",
+      "zh": "测试箱子没有连接到测试核心",
+      "seg": "tips"
+    },
+    "no free test item (all candidates are in your inventory or a chest in range)": {
+      "src": "no free test item (all candidates are in your inventory or a chest in range)",
+      "zh": "没有空闲的测试物品（所有候选项都在你背包里，或范围内的箱子里）",
+      "seg": "tips"
+    },
+    "Self-test piece": {
+      "src": "Self-test piece",
+      "zh": "自检部件",
+      "seg": "tips"
+    },
+    "Storage Core self-test running ...": {
+      "src": "Storage Core self-test running ...",
+      "zh": "储物核心自检运行中……",
+      "seg": "tips"
+    },
+    "vault has no inventory": {
+      "src": "vault has no inventory",
+      "zh": "宝库没有背包",
+      "seg": "tips"
+    },
+    "Move into vaults": {
+      "src": "Move into vaults",
+      "zh": "移入地窖",
+      "seg": "tips"
+    },
+    "No chests in range. Build some chests near the core.": {
+      "src": "No chests in range. Build some chests near the core.",
+      "zh": "范围内没有箱子。请在核心附近建几个箱子。",
+      "seg": "tips"
+    },
+    "Finding the chests of the core": {
+      "src": "Finding the chests of the core",
+      "zh": "寻找核心的箱子",
+      "seg": "tips"
+    },
+    "One moment...": {
+      "src": "One moment...",
+      "zh": "请稍等……",
+      "seg": "tips"
+    },
+    "no network": {
+      "src": "no network",
+      "zh": "没有网络",
+      "seg": "tips"
+    },
+    "Storage": {
+      "src": "Storage",
+      "zh": "储物",
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "seg": "tips"
+    },
+    "Search": {
+      "src": "Search",
+      "zh": "搜索",
+      "seg": "tips"
+    },
+    "Click to search...  (right-click clears)": {
+      "src": "Click to search...  (right-click clears)",
+      "zh": "点击搜索…（右键清除）",
+      "seg": "tips"
+    },
+    "Sort": {
+      "src": "Sort",
+      "zh": "排序",
+      "seg": "tips"
+    },
+    "Sort: Name": {
+      "src": "Sort: Name",
+      "zh": "排序：名称",
+      "seg": "tips"
+    },
+    "Amount: stack": {
+      "src": "Amount: stack",
+      "zh": "数量：堆叠",
+      "seg": "tips"
+    },
+    "Tidy chests": {
+      "src": "Tidy chests",
+      "zh": "整理箱子",
+      "seg": "tips"
+    },
+    "Stations": {
+      "src": "Stations",
+      "zh": "制作台",
+      "seg": "tips"
+    },
+    "Your inventory": {
+      "src": "Your inventory",
+      "zh": "你的背包",
+      "seg": "tips"
+    },
+    "Grid": {
+      "src": "Grid",
+      "zh": "网格",
+      "seg": "tips"
+    },
+    "Actions": {
+      "src": "Actions",
+      "zh": "操作",
+      "seg": "tips"
+    },
+    "Deposit all": {
+      "src": "Deposit all",
+      "zh": "全部存入",
+      "seg": "tips"
+    },
+    "RepairAll": {
+      "src": "RepairAll",
+      "zh": "修理全部",
+      "seg": "tips"
+    },
+    "Repair all": {
+      "src": "Repair all",
+      "zh": "修理全部",
+      "seg": "tips"
+    },
+    "Press <color=#f2d173>?</color> at the top for all controls": {
+      "src": "Press <color=#f2d173>?</color> at the top for all controls",
+      "zh": "按顶部的 <color=#f2d173>?</color> 查看所有操作",
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "seg": "tips"
+    },
+    "Obelisk colour changed (everyone sees it)": {
+      "src": "Obelisk colour changed (everyone sees it)",
+      "zh": "方尖碑颜色已更改（所有人都能看到）",
+      "seg": "tips"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "操作",
+      "seg": "tips"
+    },
+    "Click <color=#f2d173>?</color> again to close": {
+      "src": "Click <color=#f2d173>?</color> again to close",
+      "zh": "再次点击 <color=#f2d173>?</color> 关闭",
+      "seg": "tips"
+    },
+    "Keys": {
+      "src": "Keys",
+      "zh": "按键",
+      "seg": "tips"
+    },
+    "<color=#8a7f6e>Highest tier</color>": {
+      "src": "<color=#8a7f6e>Highest tier</color>",
+      "zh": "<color=#8a7f6e>最高层级</color>",
+      "seg": "tips"
+    },
+    "in range</color>": {
+      "src": "in range</color>",
+      "zh": "在范围内</color>",
+      "seg": "tips"
+    },
+    "The vault glows for 20 s": {
+      "src": "The vault glows for 20 s",
+      "zh": "宝库发光 20 秒",
+      "seg": "tips"
+    },
+    "will be kept": {
+      "src": "will be kept",
+      "zh": "将会保留",
+      "seg": "tips"
+    },
+    "<color=#ff9a6a>Unequip the item first</color>": {
+      "src": "<color=#ff9a6a>Unequip the item first</color>",
+      "zh": "<color=#ff9a6a>请先卸下该物品</color>",
+      "seg": "tips"
+    },
+    "Nothing repaired": {
+      "src": "Nothing repaired",
+      "zh": "没有修理任何东西",
+      "seg": "tips"
+    },
+    "Nothing needs repairing": {
+      "src": "Nothing needs repairing",
+      "zh": "没有需要修理的东西",
+      "seg": "tips"
+    },
+    "<color=#ff9a6a>Missing materials</color>": {
+      "src": "<color=#ff9a6a>Missing materials</color>",
+      "zh": "<color=#ff9a6a>材料不足</color>",
+      "seg": "tips"
+    },
+    "Click item": {
+      "src": "Click item",
+      "zh": "点击物品",
+      "seg": "tips"
+    },
+    "take a stack (or the Amount)": {
+      "src": "take a stack (or the Amount)",
+      "zh": "取一组（或按数量）",
+      "seg": "tips"
+    },
+    "Shift + click item": {
+      "src": "Shift + click item",
+      "zh": "Shift + 点击物品",
+      "seg": "tips"
+    },
+    "take all": {
+      "src": "take all",
+      "zh": "全部取出",
+      "seg": "tips"
+    },
+    "Right-click item": {
+      "src": "Right-click item",
+      "zh": "右键点击物品",
+      "seg": "tips"
+    },
+    "take one": {
+      "src": "take one",
+      "zh": "取一个",
+      "seg": "tips"
+    },
+    "Ctrl + click item": {
+      "src": "Ctrl + click item",
+      "zh": "Ctrl + 点击物品",
+      "seg": "tips"
+    },
+    "Alt / middle-click item": {
+      "src": "Alt / middle-click item",
+      "zh": "Alt / 中键点击物品",
+      "seg": "tips"
+    },
+    "pin it to the top": {
+      "src": "pin it to the top",
+      "zh": "固定到顶部",
+      "seg": "tips"
+    },
+    "merge stacks, fill filtered chests": {
+      "src": "merge stacks, fill filtered chests",
+      "zh": "合堆、填满已筛选的箱子",
+      "seg": "tips"
+    },
+    "Click your item": {
+      "src": "Click your item",
+      "zh": "点击你的物品",
+      "seg": "tips"
+    },
+    "store it (or the Amount)": {
+      "src": "store it (or the Amount)",
+      "zh": "存入（或按数量）",
+      "seg": "tips"
+    },
+    "Right-click your item": {
+      "src": "Right-click your item",
+      "zh": "右键点击你的物品",
+      "seg": "tips"
+    },
+    "toggle <color=#5ad966>KEEP</color>": {
+      "src": "toggle <color=#5ad966>KEEP</color>",
+      "zh": "切换 <color=#5ad966>KEEP</color>",
+      "seg": "tips"
+    },
+    "store all but kept / hotbar / equipped": {
+      "src": "store all but kept / hotbar / equipped",
+      "zh": "存放除保留/快捷栏/已装备之外的全部",
+      "seg": "tips"
+    },
+    "top up food, meads and ammo": {
+      "src": "top up food, meads and ammo",
+      "zh": "补满食物、蜜酒和弹药",
+      "seg": "tips"
+    },
+    "repair with the stations in range": {
+      "src": "repair with the stations in range",
+      "zh": "用范围内的修理台修理",
+      "seg": "tips"
+    },
+    "craft once": {
+      "src": "craft once",
+      "zh": "制作一次",
+      "seg": "tips"
+    },
+    "Shift + Craft": {
+      "src": "Shift + Craft",
+      "zh": "Shift + 制作",
+      "seg": "tips"
+    },
+    "craft 10": {
+      "src": "craft 10",
+      "zh": "制作 10 个",
+      "seg": "tips"
+    },
+    "Ctrl + Craft": {
+      "src": "Ctrl + Craft",
+      "zh": "Ctrl + 制作",
+      "seg": "tips"
+    },
+    "craft as many as possible": {
+      "src": "craft as many as possible",
+      "zh": "尽可能多做",
+      "seg": "tips"
+    },
+    "change the Amount": {
+      "src": "change the Amount",
+      "zh": "修改数量",
+      "seg": "tips"
+    },
+    "buttons step by 10 / 50": {
+      "src": "buttons step by 10 / 50",
+      "zh": "按钮每次增减 10 / 50",
+      "seg": "tips"
+    },
+    "Right-click the box": {
+      "src": "Right-click the box",
+      "zh": "右键点击箱子",
+      "seg": "tips"
+    },
+    "Shift + E on the core": {
+      "src": "Shift + E on the core",
+      "zh": "对核心按 Shift + E",
+      "seg": "tips"
+    },
+    "store everything, no window": {
+      "src": "store everything, no window",
+      "zh": "存放所有东西，不打开窗口",
+      "seg": "tips"
+    },
+    "K on a chest": {
+      "src": "K on a chest",
+      "zh": "箱子上的 K 键",
+      "seg": "tips"
+    },
+    "connect / disconnect it": {
+      "src": "connect / disconnect it",
+      "zh": "连接 / 断开它",
+      "seg": "tips"
+    },
+    "L on a chest": {
+      "src": "L on a chest",
+      "zh": "箱子上的 L 键",
+      "seg": "tips"
+    },
+    "item filter, then category tags": {
+      "src": "item filter, then category tags",
+      "zh": "先物品筛选，再分类标签",
+      "seg": "tips"
+    },
+    "Shift + L on a chest": {
+      "src": "Shift + L on a chest",
+      "zh": "对箱子按 Shift + L",
+      "seg": "tips"
+    },
+    "Category buttons": {
+      "src": "Category buttons",
+      "zh": "分类按钮",
+      "seg": "tips"
+    },
+    "filter storage and crafting": {
+      "src": "filter storage and crafting",
+      "zh": "存取与制作共用筛选",
+      "seg": "tips"
+    },
+    "Colour dots (top)": {
+      "src": "Colour dots (top)",
+      "zh": "颜色圆点（顶部）",
+      "seg": "tips"
+    },
+    "obelisk glow colour, for everyone": {
+      "src": "obelisk glow colour, for everyone",
+      "zh": "方尖碑光晕颜色（对所有人可见）",
+      "seg": "tips"
+    },
+    "change the window colours": {
+      "src": "change the window colours",
+      "zh": "修改窗口颜色",
+      "seg": "tips"
+    },
+    "<color=#ff9a6a>Your inventory is full</color>": {
+      "src": "<color=#ff9a6a>Your inventory is full</color>",
+      "zh": "<color=#ff9a6a>你的背包已满</color>",
+      "seg": "tips"
+    },
+    "<color=#ff9a6a>Those chests are in use by someone else right now - try again in a moment</color>": {
+      "src": "<color=#ff9a6a>Those chests are in use by someone else right now - try again in a moment</color>",
+      "zh": "<color=#ff9a6a>那些箱子正被他人占用——请稍后再试</color>",
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "seg": "tips"
+    },
+    "Quality": {
+      "src": "Quality",
+      "zh": "品质",
+      "seg": "tips"
+    },
+    "Badge": {
+      "src": "Badge",
+      "zh": "标记",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "nothing": {
+      "src": "nothing",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Dark stone": {
+      "src": "Dark stone",
+      "zh": "深色石头",
+      "seg": "tips"
+    },
+    "Frost": {
+      "src": "Frost",
+      "zh": "冰霜",
+      "seg": "tips"
+    },
+    "Ember": {
+      "src": "Ember",
+      "zh": "余烬",
+      "seg": "tips"
+    },
+    "Search...": {
+      "src": "Search...",
+      "zh": "搜索……",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "NOT patched": {
+      "src": "NOT patched",
+      "zh": "未打补丁",
+      "seg": "tips"
+    },
+    "Finding the chests for building/crafting": {
+      "src": "Finding the chests for building/crafting",
+      "zh": "寻找建造/制作所需的箱子",
+      "seg": "tips"
+    },
+    "Taking the materials from the Storage Core chests - place again": {
+      "src": "Taking the materials from the Storage Core chests - place again",
+      "zh": "正在从储物核心的箱子中取出材料——请重新放置",
+      "seg": "tips"
+    },
+    "setting VanillaStationsUseNetwork is off": {
+      "src": "setting VanillaStationsUseNetwork is off",
+      "zh": "设置 VanillaStationsUseNetwork 已关闭",
+      "seg": "tips"
+    },
+    "setting BuildingUsesNetwork is off": {
+      "src": "setting BuildingUsesNetwork is off",
+      "zh": "设置 BuildingUsesNetwork 已关闭",
+      "seg": "tips"
+    },
+    "Station craft": {
+      "src": "Station craft",
+      "zh": "制作台制作",
+      "seg": "tips"
+    },
+    "Build": {
+      "src": "Build",
+      "zh": "建造",
+      "seg": "tips"
+    },
+    "Core craft": {
+      "src": "Core craft",
+      "zh": "核心制作",
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "no core in range": {
+      "src": "no core in range",
+      "zh": "范围内没有核心",
+      "seg": "tips"
+    },
+    "<color=#ff9a6a>The vault is in use by someone else right now - try again in a moment</color>": {
+      "src": "<color=#ff9a6a>The vault is in use by someone else right now - try again in a moment</color>",
+      "zh": "<color=#ff9a6a>宝库正被他人占用——请稍后再试</color>",
+      "seg": "tips"
+    },
+    "Stone storage block for the Storage Core: 16 slots, filled and emptied through the core. Can only be removed when empty.": {
+      "src": "Stone storage block for the Storage Core: 16 slots, filled and emptied through the core. Can only be removed when empty.",
+      "zh": "储物核心的石制储物块：16 个格子，通过核心装填和取出。只有清空后才能拆除。",
+      "seg": "tips"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船",
+      "seg": "tips"
+    },
+    "Longship": {
+      "src": "Longship",
+      "zh": "维京长船",
+      "seg": "tips"
+    },
+    "Storage Core: the VaultTiers setting has an error - the default vault tiers are used (see log)": {
+      "src": "Storage Core: the VaultTiers setting has an error - the default vault tiers are used (see log)",
+      "zh": "储物核心：VaultTiers 设置有误——将使用默认的符文宝库层级（见日志）",
+      "seg": "tips"
+    },
+    "Highest tier": {
+      "src": "Highest tier",
+      "zh": "最高层级",
+      "seg": "tips"
+    },
+    "This vault already has the highest tier": {
+      "src": "This vault already has the highest tier",
+      "zh": "这个宝库已是最高层级",
+      "seg": "tips"
+    },
+    "<color=#ff9a6a>The upgrade cost could not be read (check VaultTiers)</color>": {
+      "src": "<color=#ff9a6a>The upgrade cost could not be read (check VaultTiers)</color>",
+      "zh": "<color=#ff9a6a>无法读取升级花费（请检查 VaultTiers）</color>",
+      "seg": "tips"
+    },
+    "The vault was upgraded in the meantime": {
+      "src": "The vault was upgraded in the meantime",
+      "zh": "宝库在此期间已被升级",
+      "seg": "tips"
+    },
+    "Vault upgrade": {
+      "src": "Vault upgrade",
+      "zh": "宝库升级",
+      "seg": "tips"
+    },
+    "an older version": {
+      "src": "an older version",
+      "zh": "一个旧版本",
+      "seg": "tips"
+    },
+    "Storage Core\n[<color=yellow><b>$KEY_Use</b></color>] Open\n[<color=yellow><b>Shift + $KEY_Use</b></color>] Deposit carried items": {
+      "src": "Storage Core\n[<color=yellow><b>$KEY_Use</b></color>] Open\n[<color=yellow><b>Shift + $KEY_Use</b></color>] Deposit carried items",
+      "zh": "储物核心\n[<color=yellow><b>$KEY_Use</b></color>] 打开\n[<color=yellow><b>Shift + $KEY_Use</b></color>] 存入随身物品"
+    },
+    "Nothing to store": {
+      "src": "Nothing to store",
+      "zh": "没有可存放的东西"
+    },
+    "needs a roof / fire": {
+      "src": "needs a roof / fire",
+      "zh": "需要屋顶／火源"
+    },
+    "Connects every chest you can access within": {
+      "src": "Connects every chest you can access within",
+      "zh": "连接此范围内你能打开的每个箱子"
+    },
+    "m. Search, take, deposit and craft from one place.": {
+      "src": "m. Search, take, deposit and craft from one place.",
+      "zh": "m。在一处就能搜索、取出、存放和制作。"
+    },
+    "Classic vanilla look.": {
+      "src": "Classic vanilla look.",
+      "zh": "经典原版外观。"
+    },
+    "A rune-carved storage obelisk.": {
+      "src": "A rune-carved storage obelisk.",
+      "zh": "一座刻有符文的储物方尖碑。"
+    },
+    "A towering 4 m rune-carved storage obelisk.": {
+      "src": "A towering 4 m rune-carved storage obelisk.",
+      "zh": "一座高 4 米的符文储物方尖碑。"
+    },
+    "local, server settings may follow": {
+      "src": "local, server settings may follow",
+      "zh": "本地，服务器设置可能随后生效"
+    },
+    "---- Storage Core 1.2.0 ----": {
+      "src": "---- Storage Core 1.2.0 ----",
+      "zh": "---- 储物核心 1.2.0 ----"
+    },
+    "yes (server has the mod)": {
+      "src": "yes (server has the mod)",
+      "zh": "是（服务器装有该 MOD）"
+    },
+    "This chest now only accepts:": {
+      "src": "This chest now only accepts:",
+      "zh": "这个箱子现在只接受："
+    },
+    "<size=18>Press L again for category tags (Food, Armor, Smelter ...)</size>": {
+      "src": "<size=18>Press L again for category tags (Food, Armor, Smelter ...)</size>",
+      "zh": "<size=18>再按一次 L 显示分类标签（食物、护甲、冶炼炉……）</size>"
+    },
+    "(one item token per line).": {
+      "src": "(one item token per line).",
+      "zh": "（每行一个物品 token）。"
+    },
+    "no graphics": {
+      "src": "no graphics",
+      "zh": "无外观"
+    },
+    "not the answering side": {
+      "src": "not the answering side",
+      "zh": "不是应答方"
+    },
+    "the answering side": {
+      "src": "the answering side",
+      "zh": "应答方"
+    },
+    "unknown request": {
+      "src": "unknown request",
+      "zh": "未知请求"
+    },
+    "the test stopped with an error:": {
+      "src": "the test stopped with an error:",
+      "zh": "测试因错误停止："
+    },
+    "Storage Core MP test:": {
+      "src": "Storage Core MP test:",
+      "zh": "储物核心多人测试："
+    },
+    "MP test refused by the server:": {
+      "src": "MP test refused by the server:",
+      "zh": "多人测试被服务器拒绝："
+    },
+    "the server:": {
+      "src": "the server:",
+      "zh": "服务器："
+    },
+    "test objects (chest, Rune Vault, core) and knows the pieces of": {
+      "src": "test objects (chest, Rune Vault, core) and knows the pieces of",
+      "zh": "测试对象（箱子、符文宝库、核心），并认识其后所列对象的建筑部件"
+    },
+    "/ here:": {
+      "src": "/ here:",
+      "zh": "/ 在此处:"
+    },
+    "the same": {
+      "src": "the same",
+      "zh": "相同"
+    },
+    "this side 1.2.0,": {
+      "src": "this side 1.2.0,",
+      "zh": "本端 1.2.0，"
+    },
+    "logged a mismatch warning - expected)": {
+      "src": "logged a mismatch warning - expected)",
+      "zh": "记录了不匹配警告 —— 符合预期）"
+    },
+    "built-in texture (stone copy failed)": {
+      "src": "built-in texture (stone copy failed)",
+      "zh": "内置材质（石头副本失败）"
+    },
+    "Valheim stone from": {
+      "src": "Valheim stone from",
+      "zh": "英灵神殿的石头来自"
+    },
+    "<color=#ff8080>Not connected to Storage Core</color>  [<color=yellow><b>": {
+      "src": "<color=#ff8080>Not connected to Storage Core</color>  [<color=yellow><b>",
+      "zh": "<color=#ff8080>未连接到储物核心</color>  [<color=yellow><b>"
+    },
+    "</b></color>] Connect": {
+      "src": "</b></color>] Connect",
+      "zh": "</b></color>] 连接"
+    },
+    "<color=#80d0ff>Connected to Storage Core</color>  [<color=yellow><b>": {
+      "src": "<color=#80d0ff>Connected to Storage Core</color>  [<color=yellow><b>",
+      "zh": "<color=#80d0ff>已连接到储物核心</color>  [<color=yellow><b>"
+    },
+    "</b></color>] Disconnect": {
+      "src": "</b></color>] Disconnect",
+      "zh": "</b></color>] 断开连接"
+    },
+    "</b></color>] Remove": {
+      "src": "</b></color>] Remove",
+      "zh": "</b></color>] 移除"
+    },
+    "</b></color>] Only accept what's inside / category tag": {
+      "src": "</b></color>] Only accept what's inside / category tag",
+      "zh": "</b></color>] 只接收箱内物品 / 分类标签"
+    },
+    "Storage Core fixed an item count mismatch (see log)": {
+      "src": "Storage Core fixed an item count mismatch (see log)",
+      "zh": "储物核心修复了一处物品数量不一致（见日志）"
+    },
+    "inventory changes:": {
+      "src": "inventory changes:",
+      "zh": "背包变动："
+    },
+    "(world without build costs: nothing is refunded)": {
+      "src": "(world without build costs: nothing is refunded)",
+      "zh": "（无建造消耗的世界：不返还任何材料）"
+    },
+    "Storage Core self-test:": {
+      "src": "Storage Core self-test:",
+      "zh": "储物核心自检："
+    },
+    "s are": {
+      "src": "s are",
+      "zh": "s 为"
+    },
+    "<color=#ff8a6a>needs a": {
+      "src": "<color=#ff8a6a>needs a",
+      "zh": "<color=#ff8a6a>需要"
+    },
+    "near it</color>": {
+      "src": "near it</color>",
+      "zh": "它附近</color>"
+    },
+    "Left: take stack": {
+      "src": "Left: take stack",
+      "zh": "左键：取整叠"
+    },
+    "Left: store": {
+      "src": "Left: store",
+      "zh": "左键：存入"
+    },
+    "is no longer kept": {
+      "src": "is no longer kept",
+      "zh": "不再保留"
+    },
+    "Chests are already tidy": {
+      "src": "Chests are already tidy",
+      "zh": "箱子已经整理好了"
+    },
+    "Nothing to move: the vaults are full, or the chests' filters keep their items": {
+      "src": "Nothing to move: the vaults are full, or the chests' filters keep their items",
+      "zh": "没有可移动的东西：地窖已满，或箱子的筛选规则留住了它们的物品"
+    },
+    "Nothing to refill (food, meads and ammo are already full or not in storage)": {
+      "src": "Nothing to refill (food, meads and ammo are already full or not in storage)",
+      "zh": "没有需要补充的东西（食物、蜜酒和弹药要么已满，要么不在储物中）"
+    },
+    "<color=#ff9a6a>No room in the connected chests</color>": {
+      "src": "<color=#ff9a6a>No room in the connected chests</color>",
+      "zh": "<color=#ff9a6a>已连接的箱子里没有空位</color>"
+    },
+    "on (it handles stations and building)": {
+      "src": "on (it handles stations and building)",
+      "zh": "开启（它会接管工作台与建造）"
+    },
+    "the Storage Core in range has no chests connected": {
+      "src": "the Storage Core in range has no chests connected",
+      "zh": "范围内的储物核心没有连接任何箱子"
+    },
+    "<color=#ff9a6a>No Storage Core in range</color>": {
+      "src": "<color=#ff9a6a>No Storage Core in range</color>",
+      "zh": "<color=#ff9a6a>范围内没有储物核心</color>"
+    },
+    "- needs": {
+      "src": "- needs",
+      "zh": "- 需要"
+    },
+    "<color=#ff9a6a>Needs a": {
+      "src": "<color=#ff9a6a>Needs a",
+      "zh": "<color=#ff9a6a>需要一个"
+    },
+    "near the vault</color>": {
+      "src": "near the vault</color>",
+      "zh": "宝库附近</color>"
+    },
+    "Label": {
+      "src": "Label",
+      "zh": "标签",
+      "homes": [
+        "method:StorageCore.UIFactory.Button"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "error {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_0"
+      ],
+      "homes": [
+        "method:StorageCore.Diagnostics.Error"
+      ]
+    },
+    {
+      "template": "Storage Core 1.2.0 settings: radius {0:0} m (server), stations use chests {1}, building uses chests {2}, inventory first {3}, only player-built chests {4}, carts and ships {5}, keep equipped {6}, keep hotbar {7}, keep ammo {8}, keep food {9}, deposit into any chest {10}, repair needs station {11}, vault tiers {12} (default table), vaults first {13}, Valheim Plus craft from chest on, transfer log on",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "call:Diagnostics::YesNo",
+        "op:Box",
+        "call:Diagnostics::YesNo"
+      ],
+      "homes": [
+        "method:StorageCore.Diagnostics.SettingsSummary"
+      ]
+    },
+    {
+      "template": "Session: hosting with {0} other player(s)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Building/crafting: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:VanillaCrafting::StateText"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Chest claims: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Ownership::StateText"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Other mods on the same game methods: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Diagnostics::OtherModsText"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Loaded: {0} chests, {1} cores; you are near ({2:0}, {3:0}), in build mode: yes, no-cost mode: ON",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Cores within {0:0} m: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Chests of the nearest core ({0}, nearest first):",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "  ... and {0} more",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Chests in range but not connected: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "hosting with {0} other player(s)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Session"
+      ]
+    },
+    {
+      "template": "{0} at {1:F0}, {2:0} m from the core: held by {3}, OPEN in a chest window, claim waiting, held for an action, refused a moment ago, {4}/{5} slots, {6} items, filter: {7}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "",
+        "op:Box",
+        "op:Box",
+        "call:Dump::Holder",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "call:ChestFilter::Describe"
+      ],
+      "homes": [
+        "method:StorageCore.Dump.Describe"
+      ]
+    },
+    {
+      "template": "Storage Core: {0} lines written to BepInEx\\LogOutput.log ([Dump] lines).",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Dump/<>c.<RegisterCommand>b__4_0"
+      ]
+    },
+    {
+      "template": "MP test refused: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:MpTest::WhyNot"
+      ],
+      "homes": [
+        "method:StorageCore.MpTest.OnCommand"
+      ]
+    },
+    {
+      "template": "{0} chest request(s) waiting for an answer, {1} chest(s) held for an action of this client, {2} refused in the last 3 s, request timeout {3:0.0} s",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.Ownership.StateText"
+      ]
+    },
+    {
+      "template": "Self-test refused: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:SelfTest::WhyNot"
+      ],
+      "homes": [
+        "method:StorageCore.SelfTest.OnCommand"
+      ]
+    },
+    {
+      "template": "Window refresh ({0} tab)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.Tick"
+      ]
+    },
+    {
+      "template": "Theme: {0}",
+      "replacement": "主题：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.CycleTheme"
+      ]
+    },
+    {
+      "template": "Sort: {0}",
+      "replacement": "排序：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        ""
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.CycleSort"
+      ]
+    },
+    {
+      "template": "{0}   —   nothing in your inventory can be upgraded here",
+      "replacement": "{0}   —   你背包里没有可在此升级的物品",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Text::get_text"
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.RefreshCrafting"
+      ]
+    },
+    {
+      "template": "Rune Vault · Tier {0} ({1})   {2}/{3} slots  <color=#8a7f6e>{4} m</color>",
+      "replacement": "符文宝库 · 层级 {0}（{1}）   {2}/{3} 格  <color=#8a7f6e>{4} 米</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Ldelem_Ref",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.RefreshVaults"
+      ]
+    },
+    {
+      "template": "<color=#bfe6a0>{0} in range</color>",
+      "replacement": "<color=#bfe6a0>范围内 {0}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Util::Localize"
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.RefreshVaults"
+      ]
+    },
+    {
+      "template": "<color=#a89c88>{0} stored in {1} chest</color>",
+      "replacement": "<color=#a89c88>{1} 个箱子中存放着 {0}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.OnStorageHover"
+      ]
+    },
+    {
+      "template": "{0} will be kept",
+      "replacement": "{0} 将被保留",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Util::ItemName"
+      ],
+      "homes": [
+        "method:StorageCore.StorageUI.OnPlayerClick"
+      ]
+    },
+    {
+      "template": "{0}  <color=#ffd966>quality {1} → {2}</color>  <color=#8a7f6e>({3})</color>",
+      "replacement": "{0}  <color=#ffd966>品质 {1} → {2}</color>  <color=#8a7f6e>（{3}）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:CraftOption.Name",
+        "op:Box",
+        "op:Box",
+        "call:Util::Localize"
+      ],
+      "homes": [
+        "method:StorageCore.CraftRowView.Set"
+      ]
+    },
+    {
+      "template": "Craft ({0}M)",
+      "replacement": "制作（{0}M）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Call"
+      ],
+      "homes": [
+        "method:StorageCore.CraftRowView.Set"
+      ]
+    },
+    {
+      "template": "Rune Vault  <size=20><color=#{0}>Tier {1}</color></size>",
+      "replacement": "符文宝库  <size=20><color=#{0}>层级 {1}</color></size>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ColorUtility::ToHtmlStringRGB",
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.VaultPanel.Refresh"
+      ]
+    },
+    {
+      "template": "Slots: <b>{0} / {1}</b>   ({2} items)\nFilter: none (accepts anything)\n<color=#ff8080>Disconnected from the Storage Core (K on the vault)</color>\nNext: {3}\n<color=#{4}>Only removable when empty; gives back everything paid.</color>",
+      "replacement": "格子：<b>{0} / {1}</b>   （{2} 件物品）\n过滤：无（接受任何物品）\n<color=#ff8080>已与储物核心断开（对着宝库按 K）</color>\n下一步：{3}\n<color=#{4}>只有清空后才能拆除；拆除时退还全部花费。</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "call:VaultTiers::NextText",
+        "call:ColorUtility::ToHtmlStringRGB"
+      ],
+      "homes": [
+        "method:StorageCore.VaultPanel.Refresh"
+      ]
+    },
+    {
+      "template": "Slots: <b>{0} / {1}</b>   ({2} items)",
+      "replacement": "格子：<b>{0} / {1}</b>   （{2} 件物品）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.VaultPanel.Refresh"
+      ]
+    },
+    {
+      "template": "Next: {0}",
+      "replacement": "下一步：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:VaultTiers::NextText"
+      ],
+      "homes": [
+        "method:StorageCore.VaultPanel.Refresh"
+      ]
+    },
+    {
+      "template": "<color=#{0}>Only removable when empty; gives back everything paid.</color>",
+      "replacement": "<color=#{0}>只有清空后才能拆除；拆除时退还全部花费。</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ColorUtility::ToHtmlStringRGB"
+      ],
+      "homes": [
+        "method:StorageCore.VaultPanel.Refresh"
+      ]
+    },
+    {
+      "template": "Click again to drop {0} items",
+      "replacement": "再次点击即可丢出 {0} 件物品",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:StorageCore.VaultPanel.OnDrop"
+      ]
+    },
+    {
+      "template": "Tier {0} ({1} slots): free{2}",
+      "replacement": "层级 {0}（{1} 格）：免费{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        ""
+      ],
+      "homes": [
+        "method:StorageCore.VaultTiers.NextText"
+      ]
+    },
+    {
+      "template": "{{ c = {0}, n = {1}, v = {2} }}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`3.ToString"
+      ]
+    },
+    {
+      "template": "{{ c = {0}, similar = {1}, dist = {2} }}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType1`3.ToString"
+      ]
+    },
+    {
+      "template": "+{0} more",
+      "replacement": "另有 {0} 项",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.ChestFilter.Describe",
+        "method:StorageCore.Diagnostics/<>c.<OtherModsText>b__11_1"
+      ]
+    },
+    {
+      "template": "<color=#b0b0b0>{0} chests connected (radius {1:0} m)</color>",
+      "replacement": "<color=#b0b0b0>已连接 {0} 个箱子（半径 {1:0} 米）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CoreBlock.GetHoverText"
+      ]
+    },
+    {
+      "template": "Stored {0} items ({1} stacks)",
+      "replacement": "已存入 {0} 件物品（{1} 组）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.CoreBlock/<>c__DisplayClass16_0.<QuickDeposit>b__0",
+        "method:StorageCore.StorageUI/<>c.<DepositAll>b__138_0"
+      ]
+    },
+    {
+      "template": "— {0} did not fit",
+      "replacement": "— {0} 件放不下",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.CoreBlock/<>c__DisplayClass16_0.<QuickDeposit>b__0"
+      ]
+    },
+    {
+      "template": "Needs {0} level {1}",
+      "replacement": "需要 {0} 达到 {1} 级",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.CoreCrafting.Options",
+        "method:StorageCore.CoreCrafting.Upgrades"
+      ]
+    },
+    {
+      "template": "level {0}",
+      "replacement": "{0} 级",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.CoreRepair.RepairAll"
+      ]
+    },
+    {
+      "template": "vault cost {0}, vault tiers {1}, stations use chests {2},",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Diagnostics.SyncedSettings"
+      ]
+    },
+    {
+      "template": "colour {0:X6}, held by {1}, {2} chests connected",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Dump.Write"
+      ]
+    },
+    {
+      "template": "Rune Vault tier {0} (grid {1}x{2})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Dump.Describe"
+      ]
+    },
+    {
+      "template": "{0} at {1:F0}, {2:0} m from the core: held by {3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Dump.Describe"
+      ]
+    },
+    {
+      "template": "{0}, {1}/{2} slots, {3} items",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Dump.Describe"
+      ]
+    },
+    {
+      "template": "{0} chest: {1} go here first",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Hotkeys/<>c__DisplayClass0_0.<Update>b__0"
+      ]
+    },
+    {
+      "template": "{0}/{1} pieces|{2}|{3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest.Handle"
+      ]
+    },
+    {
+      "template": "added {0}: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest.Handle"
+      ]
+    },
+    {
+      "template": "in use: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest.Handle"
+      ]
+    },
+    {
+      "template": "{0} object(s) not removed; inventory differences: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Run>d__65.MoveNext",
+        "method:StorageCore.SelfTest/<Run>d__13.MoveNext"
+      ]
+    },
+    {
+      "template": "{0}/{1} passed",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Run>d__65.MoveNext",
+        "method:StorageCore.SelfTest/<Run>d__13.MoveNext"
+      ]
+    },
+    {
+      "template": ", {0} FAILED - see [MPTest] lines in the log",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Run>d__65.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} took chest B and put 10 Stone in: {1}; you see {2} as its holder: {3}, Stone {4}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "you took {0} of 10 from the chest {1} held; {2} sees {3} Stone left (expected 0)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "chest open on {0}'s side: {1}; you took {2} (expected 0 - 'in use')",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "chest closed: {0}; you took {1} (expected 5)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "round {0}: you {1} Stone, {2} {3} Wood",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "(expected +20 each, nothing lost or doubled: {0})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "you set {0:X6}; {1} sees {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "{0}: {1}; you see {2} crate(s) with {3} items (vault had {4})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "vault removed here: {0}, at {1}: {2}; dropped {3}, expected {4}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.MpTest/<Steps>d__67.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} chest request(s) waiting for an answer, {1} chest(s) held for an action of this client,",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Ownership.StateText"
+      ]
+    },
+    {
+      "template": "{0} refused in the last 3 s, request timeout {1:0.0} s",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Ownership.StateText"
+      ]
+    },
+    {
+      "template": "<color=#ffd966>{0} chest</color>  [<color=yellow><b>{1}</b></color>] Next tag  [<color=yellow><b>Shift+{2}</b></color>] Remove",
+      "replacement": "<color=#ffd966>{0} 号箱子</color>  [<color=yellow><b>{1}</b></color>] 下一个标签  [<color=yellow><b>Shift+{2}</b></color>] 移除",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Registry.Container_GetHoverText_Postfix"
+      ]
+    },
+    {
+      "template": "{0}: {1} {2} -> {3} (expected {4:+#;-#;0}) OK",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Safety.Enforce"
+      ]
+    },
+    {
+      "template": "style {0} x{1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<>c.<Steps>b__14_6"
+      ]
+    },
+    {
+      "template": "still in the chest: {0} (expected 10), inventory changes: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<BuildFromOthersChest>d__15.MoveNext"
+      ]
+    },
+    {
+      "template": "chest open at another player: seen as open: {0}, counted for building: {1} (expected no), taken: {2},",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<BuildFromOthersChest>d__15.MoveNext"
+      ]
+    },
+    {
+      "template": "stored: {0} (expected 0, 0), asked for: {1} (expected no), still in the chest: {2} (expected 4)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<BuildFromOthersChest>d__15.MoveNext"
+      ]
+    },
+    {
+      "template": "chest held by another player: taken without asking: {0} (expected 0), asked and waited: {1},",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<BuildFromOthersChest>d__15.MoveNext"
+      ]
+    },
+    {
+      "template": "after the handover the action ran: {0} and took {1} (expected 2), left in the chest: {2} (expected 2)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<BuildFromOthersChest>d__15.MoveNext"
+      ]
+    },
+    {
+      "template": ", {0} FAILED - see [SelfTest] lines in the log",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Run>d__13.MoveNext"
+      ]
+    },
+    {
+      "template": "prefabs vault {0}, forge {1}, tier 2 cost '{2}', tier 3 cost '{3}', build cost {4}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "tier {0}, grid {1}x{2}, stored rows {3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} stacks, {1} empty slots",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} stacks, saved {1} bytes",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "smaller table: rows {0} (expected 4), grid {1}x{2}, {3}/{4} stacks in the same slots",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "table rows only: grid {0}x{1}, {2}/{3} stacks in the same slots",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "vault had {0} items, now {1}; {2} crate(s) hold {3} ({4})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "tier {0} (expected 2), paid '{1}' (expected none), inventory changes: {2} ({3})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} stack(s): {1} (expected style 0 x10, style 1 x10)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "stored {0}: vault {1} Stone (expected 30), chest {2} (expected 10)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} stacks moved (expected 2), chest now {1} stacks, reported empty: {2}, vault {3} Stone / {4} Wood (expected 40 / 5)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Steps>d__14.MoveNext"
+      ]
+    },
+    {
+      "template": "cost taken exactly: {0}, paid '{1}', old items in place: {2} ({3})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.SelfTest/<Upgrade>d__17.MoveNext"
+      ]
+    },
+    {
+      "template": "Stone bake from {0}: only {1}% covered, skipped",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StoneBake.Bake"
+      ]
+    },
+    {
+      "template": "Copied Valheim stone from {0} ({1}, '{2}'): {3}x{4} px for {5:0.##} x {6:0.##} m, side {7}, {8}% covered, normal map {9}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StoneBake.Bake"
+      ]
+    },
+    {
+      "template": "RemoveByName {0} x{1}: removed {2} from {3} chest{4}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageNetwork.RemoveByName"
+      ]
+    },
+    {
+      "template": "Tidy: {0} moves, {1} slots freed",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageNetwork.Tidy"
+      ]
+    },
+    {
+      "template": "Window size {0}%",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.ChangeScale"
+      ]
+    },
+    {
+      "template": "{0} chests, {1} stacks",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.NetSize"
+      ]
+    },
+    {
+      "template": "<color=#ff9a6a>({0} chest{1} in use by someone else right now)</color>",
+      "replacement": "<color=#ff9a6a>（{0} 个箱子正被他人使用）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.BusyNote"
+      ]
+    },
+    {
+      "template": "<color=#ffd966>quality {0}</color>",
+      "replacement": "<color=#ffd966>品质 {0}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.ShowTooltip"
+      ]
+    },
+    {
+      "template": "{0} chests • {1}/{2} slots",
+      "replacement": "{0} 个箱子 • {1}/{2} 格",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.Refresh"
+      ]
+    },
+    {
+      "template": "• <color=#ff9a6a>{0} open by someone else</color>",
+      "replacement": "• <color=#ff9a6a>{0} 个正被他人打开</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ]
+    },
+    {
+      "template": "{0} vault{1} • {2}/{3} slots • {4} other chest{5}",
+      "replacement": "{0} 个宝库 • {2}/{3} 格 • 其他 {4} 个箱子",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.RefreshVaults"
+      ]
+    },
+    {
+      "template": "{0} · Tier {1} ({2})   {3}/{4} slots",
+      "replacement": "{0} · 层级 {1}（{2}）   {3}/{4} 格",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.RefreshVaults"
+      ]
+    },
+    {
+      "template": "<color=#8a7f6e>{0} m</color>",
+      "replacement": "<color=#8a7f6e>{0} 米</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ]
+    },
+    {
+      "template": "Next: Tier {0} –",
+      "replacement": "下一层级：{0} –",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.RefreshVaults"
+      ]
+    },
+    {
+      "template": "<b>{0}</b> tier {1}   <color=#a89c88>•   Click: show it (glows 20 s)   •   Upgrade: materials from your inventory and the chests</color>",
+      "replacement": "<b>{0}</b> 层级 {1}   <color=#a89c88>•   点击：显示它（发光 20 秒）   •   升级：材料取自你的背包和已连接的箱子</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.OnVaultHover"
+      ]
+    },
+    {
+      "template": "(quality {0})",
+      "replacement": "（品质 {0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.OnStorageHover"
+      ]
+    },
+    {
+      "template": "Left: take {0}",
+      "replacement": "左键：取出 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.OnStorageHover"
+      ]
+    },
+    {
+      "template": "<b>{0}</b>{1}  ×{2}  <color=#a89c88>in {3} chest{4}   •   {5}   Shift: all   Right: one   Ctrl: show chests   Alt: pin</color>",
+      "replacement": "<b>{0}</b>{1}  ×{2}  <color=#a89c88>在 {3} 个箱子中   •   {5}   Shift：全部   右键：一个   Ctrl：显示箱子   Alt：固定</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.OnStorageHover"
+      ]
+    },
+    {
+      "template": "<color=#a89c88>{0} stored in {1} chest{2}</color>",
+      "replacement": "<color=#a89c88>{1} 个箱子中共存放着 {0}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.OnStorageHover"
+      ]
+    },
+    {
+      "template": "{0}: {1} chest{2} glowing for 20 s",
+      "replacement": "{0}：{1} 个箱子会发光 20 秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.OnStorageClick"
+      ]
+    },
+    {
+      "template": "<b>{0}</b> ×{1}{2}{3}   <color=#a89c88>•   {4}   Right: toggle keep</color>",
+      "replacement": "<b>{0}</b> ×{1}{2}{3}   <color=#a89c88>•   {4}   右键：切换保留</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.OnPlayerHover"
+      ]
+    },
+    {
+      "template": "Left: store {0}",
+      "replacement": "左键：存入 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageUI.OnPlayerHover"
+      ]
+    },
+    {
+      "template": "Repaired {0} item{1}",
+      "replacement": "已修复 {0} 件物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI.RepairAll"
+      ]
+    },
+    {
+      "template": "{0} (canvas {1}, order {2})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c.<DebugClick>b__84_0"
+      ]
+    },
+    {
+      "template": "{0} chests, {1} chests loaded",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c.<RebuildNetwork>b__85_0"
+      ]
+    },
+    {
+      "template": "Tidied chests: moved {0} stacks, {1} slots freed",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c.<TidyChests>b__112_0"
+      ]
+    },
+    {
+      "template": "Moved {0} stack{1} into vaults – {2} chest{3} empty now and glow for 20 s",
+      "replacement": "已把 {0} 组物品移入符文宝库 — {2} 个箱子现已清空并会发光 20 秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c.<MoveIntoVaults>b__132_0"
+      ]
+    },
+    {
+      "template": "— <color=#ff9a6a>{0} did not fit</color>",
+      "replacement": "— <color=#ff9a6a>{0} 件放不下</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c.<DepositAll>b__138_0"
+      ]
+    },
+    {
+      "template": "Refilled {0} stack{1} (+{2} items)",
+      "replacement": "已补充 {0} 组（+{2} 件物品）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c.<Refill>b__139_1"
+      ]
+    },
+    {
+      "template": "Took {0}× {1}",
+      "replacement": "已取出 {0}× {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c__DisplayClass134_0.<OnStorageClick>b__0"
+      ]
+    },
+    {
+      "template": "Stored {0}× {1} ({2} did not fit)",
+      "replacement": "已存入 {0}× {1}（{2} 件放不下）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c__DisplayClass137_0.<OnPlayerClick>b__0"
+      ]
+    },
+    {
+      "template": "Stored {0}× {1}",
+      "replacement": "已存入 {0}× {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c__DisplayClass137_0.<OnPlayerClick>b__0"
+      ]
+    },
+    {
+      "template": "Upgraded {0} to quality {1}",
+      "replacement": "已将 {0} 升级到品质 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c__DisplayClass142_0.<OnCraftClick>b__1"
+      ]
+    },
+    {
+      "template": "Crafted {0}× {1}",
+      "replacement": "已制作 {0}× {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.StorageUI/<>c__DisplayClass142_0.<OnCraftClick>b__2"
+      ]
+    },
+    {
+      "template": "<color=#ffd966>quality {0} → {1}</color>",
+      "replacement": "<color=#ffd966>品质 {0} → {1}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.CraftRowView.Set"
+      ]
+    },
+    {
+      "template": "Crafting {0} through Valheim failed: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VanillaBridge.Craft"
+      ]
+    },
+    {
+      "template": "no Storage Core within {0:0} m of you",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VanillaCrafting.LogWhyNoNetwork"
+      ]
+    },
+    {
+      "template": "{0} chests",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VanillaCrafting/<>c.<CurrentNet>b__18_0"
+      ]
+    },
+    {
+      "template": "{0}  <color=#b0b0b0>Tier {1} · {2}/{3} slots</color>",
+      "replacement": "{0}  <color=#b0b0b0>层级 {1} · {2}/{3} 格</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Vault.HoverText"
+      ]
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Upgrade to {1}",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 升级到 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Vault.HoverText"
+      ]
+    },
+    {
+      "template": "Drop all: {0} items -> {1} crate(s) ({2}), ground {3}",
+      "replacement": "全部丢出：{0} 件物品 → {1} 个木箱（{2}），地面 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Vault/<>c__DisplayClass29_0.<DropAll>b__0"
+      ]
+    },
+    {
+      "template": "Dropped {0} items into {1} crate{2} next to the vault",
+      "replacement": "已把 {0} 件物品丢进宝库旁的 {1} 个木箱",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Vault/<>c__DisplayClass29_0.<DropAll>b__0"
+      ]
+    },
+    {
+      "template": "Dropped {0} items on the ground next to the vault",
+      "replacement": "已把 {0} 件物品丢在宝库旁的地上",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.Vault/<>c__DisplayClass29_0.<DropAll>b__0"
+      ]
+    },
+    {
+      "template": "{0}  <size=20><color=#{1}>Tier {2}</color></size>",
+      "replacement": "{0}  <size=20><color=#{1}>层级 {2}</color></size>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ]
+    },
+    {
+      "template": "category {0}, materials not discovered yet: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VaultPiece.Tick"
+      ]
+    },
+    {
+      "template": "Rune Vault at {0:F0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VaultTiers.CheckState"
+      ]
+    },
+    {
+      "template": "last used row {0}, owner {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VaultTiers.CheckState"
+      ]
+    },
+    {
+      "template": "Tier {0} ({1} slots): {2}{3}",
+      "replacement": "层级 {0}（{1} 格）：{2}{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VaultTiers.NextText"
+      ]
+    },
+    {
+      "template": "Rune Vault upgraded to tier {0} ({1} slots)",
+      "replacement": "符文宝库已升级到层级 {0}（{1} 格）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:StorageCore.VaultTiers/<>c__DisplayClass27_0.<TryUpgrade>b__1"
+      ]
+    }
+  ],
+  "tokens": {
+    "mod_epicloot_shardupgrade": {
+      "src": "Upgrade",
+      "zh": "升级"
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "DA_seek_search": {
+      "src": "Search",
+      "zh": "搜索"
+    }
+  }
+}

@@ -1,0 +1,563 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.korcaptain.potalmap",
+    "targetName": "potalmap",
+    "targetVersion": "1.0.4",
+    "displayName": "PotalMap - 传送门地图",
+    "md5": "377bb4d70301005432750de49acc36fe",
+    "size": 942080
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "5 - Portal Browser": "5 - 传送门列表",
+      "3 - Portal Fuel": "3 - 传送门燃料",
+      "6 - Portal Proximity VFX": "6 - 传送门靠近特效"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only.",
+          "zh": "开启后配置会被锁定，只有服务器管理员能修改。"
+        }
+      },
+      "1 - General::Allow non public portals": {
+        "name": "允许非公开传送门",
+        "desc": {
+          "src": "If off, the mode-cycle hotkey does nothing and portals stay Public.",
+          "zh": "关闭后，切换模式的快捷键不起作用，所有传送门都保持公开。"
+        }
+      },
+      "1 - General::Limit to vanilla portals": {
+        "name": "仅限原版传送门",
+        "desc": {
+          "src": "If on, PortalMap ignores non-vanilla portal pieces entirely (mode/pins do not apply to them).",
+          "zh": "开启后，PortalMap 会完全忽略非原版的传送门建筑（模式和地图标记对它们无效）。"
+        }
+      },
+      "1 - General::Default portal mode": {
+        "name": "默认传送门模式",
+        "desc": {
+          "src": "Access mode newly placed portals start in.",
+          "zh": "新放置的传送门初始的访问模式。"
+        },
+        "value:Public": "公开",
+        "value:Private": "私有",
+        "value:Guild": "公会"
+      },
+      "1 - General::Declutter portal pins": {
+        "name": "整理重叠的传送门标记",
+        "desc": {
+          "src": "If on, portal pins that are close together on the map are spread into a small circle so their icons/names don't overlap.",
+          "zh": "开启后，地图上位置挨得很近的传送门标记会自动散开成一个小圈，图标和名称不再互相遮挡。"
+        }
+      },
+      "1 - General::Pin cluster radius": {
+        "name": "标记聚合半径",
+        "desc": {
+          "src": "Portals within this many meters of each other are treated as one cluster for pin decluttering.",
+          "zh": "相距在这个米数以内的传送门会被当作同一簇来散开标记。"
+        }
+      },
+      "1 - General::Pin spread radius": {
+        "name": "标记散开半径",
+        "desc": {
+          "src": "How far apart (in meters) clustered portal pins are spread on the map.",
+          "zh": "同一簇的传送门标记在地图上散开后的间距（米）。"
+        }
+      },
+      "1 - General::Stone Portal ore transport": {
+        "name": "石传送门运矿",
+        "desc": {
+          "src": "Blocked: ore/metal is always blocked like a normal wood portal. StoneToStone: allowed only when BOTH the entered portal and the chosen destination are Stone Portals (portal_stone). FromStoneToWood: entering a Stone Portal allows ore to any destination (Stone or Wood). All: ore is allowed everywhere, even when entering a Wood Portal (disables the vanilla ore restriction for this mod's teleports).",
+          "zh": "禁止：矿石／金属一律不让过，和普通木传送门一样。石到石：只有进入的传送门和选定的目的地都是石传送门（portal_stone）时才允许。石到木：从石传送门进入时，矿石可以送往任何目的地（石或木）。全部：任何情况下矿石都能过，即使从木传送门进入（本 MOD 的传送不再受原版矿石限制）。"
+        },
+        "value:Blocked": "已封锁",
+        "value:StoneToStone": "石接石",
+        "value:FromStoneToWood": "石接木",
+        "value:All": "全部"
+      },
+      "1 - General::Modifier key for mode toggle": {
+        "name": "切换模式的修饰键",
+        "desc": {
+          "src": "Modifier key held while interacting with your own portal (E) to cycle its access mode.",
+          "zh": "与自己的传送门交互（E）时按住这个修饰键，即可循环切换它的访问模式。"
+        }
+      },
+      "5 - Portal Browser::Enable portal browser panel": {
+        "name": "启用传送门列表面板",
+        "desc": {
+          "src": "If off, the portal name list on the left side of the large map is not shown.",
+          "zh": "关闭后，就不显示大地图左侧的传送门名称列表了。"
+        }
+      },
+      "3 - Portal Fuel::Enable portal fuel cost": {
+        "name": "启用传送门燃料消耗",
+        "desc": {
+          "src": "If on, teleporting through a portal consumes an item from your inventory. Off by default.",
+          "zh": "开启后，每次穿过传送门都会消耗物品栏里的物品。默认关闭。"
+        }
+      },
+      "3 - Portal Fuel::Fuel item prefab name": {
+        "name": "燃料物品预制体名称",
+        "desc": {
+          "src": "Prefab name (not display name) of the item consumed per teleport. Default is Greydwarf eye.",
+          "zh": "每次传送所消耗物品的预制体名称（不是游戏里显示的名字）。默认为灰矮人之眼。"
+        },
+        "value": {
+          "src": "GreydwarfEye",
+          "zh": ""
+        }
+      },
+      "3 - Portal Fuel::Fuel cost per use": {
+        "name": "每次传送的消耗数量",
+        "desc": {
+          "src": "Number of the fuel item consumed per teleport.",
+          "zh": "每次传送消耗多少个燃料物品。"
+        }
+      },
+      "6 - Portal Proximity VFX::Enable VFX on proximity without paired target": {
+        "name": "没有配对目标时靠近也显示特效",
+        "desc": {
+          "src": "If on, a portal's glow VFX turns on when a teleportable player is nearby, even if the portal has no paired/connected target portal.",
+          "zh": "开启后，只要附近有可以传送的玩家，即使这道传送门还没有配对，也会亮起光效。"
+        }
+      },
+      "1 - General::Favorite portals (internal)": {
+        "name": "收藏的传送门（内部）",
+        "desc": {
+          "src": "즐겨찾기한 포탈 좌표 목록 - 자동 관리됨, 직접 수정하지 마세요.",
+          "zh": "收藏的传送门坐标列表，由 MOD 自动维护，请不要手动修改。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:PortalMap.PortalMapPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "PotalMap OwnerCharId": {
+      "src": "PotalMap OwnerCharId",
+      "zh": "PotalMap 所有者角色 ID",
+      "homes": [
+        "method:PortalMap.PortalZdoFields.GetOwnerCharId",
+        "method:PortalMap.PortalZdoFields.IsInitialized",
+        "method:PortalMap.PortalZdoFields.SetOwner"
+      ],
+      "seg": "names"
+    },
+    "PotalMap PortalMode": {
+      "src": "PotalMap PortalMode",
+      "zh": "PotalMap 传送门模式",
+      "homes": [
+        "method:PortalMap.PortalZdoFields.GetMode",
+        "method:PortalMap.PortalZdoFields.SetMode"
+      ],
+      "seg": "names"
+    },
+    "PotalMap OwnerName": {
+      "src": "PotalMap OwnerName",
+      "zh": "PotalMap 所有者名称",
+      "homes": [
+        "method:PortalMap.PortalZdoFields.GetOwnerName",
+        "method:PortalMap.PortalZdoFields.SetOwner"
+      ],
+      "seg": "names"
+    },
+    "PotalMap OwnerIdNormalized": {
+      "src": "PotalMap OwnerIdNormalized",
+      "zh": "PotalMap 所有者规范化 ID",
+      "homes": [
+        "method:PortalMap.PortalZdoFields.GetOwnerIdNormalized",
+        "method:PortalMap.PortalZdoFields.SetOwner"
+      ],
+      "seg": "names"
+    },
+    "PotalMap Tags": {
+      "src": "PotalMap Tags",
+      "zh": "PotalMap 标签",
+      "homes": [
+        "method:PortalMap.PortalZdoFields.GetTags",
+        "method:PortalMap.PortalZdoFields.SetTags"
+      ],
+      "seg": "names"
+    },
+    "PortalMap ChangePortalMode": {
+      "src": "PortalMap ChangePortalMode",
+      "zh": "PortalMap 切换传送门模式",
+      "homes": [
+        "method:PortalMap.PortalModeRpc.OnReceive",
+        "method:PortalMap.PortalModeRpc.RegisterHandler",
+        "method:PortalMap.PortalModeRpc.Send"
+      ],
+      "seg": "names"
+    },
+    "PortalMap SetTags": {
+      "src": "PortalMap SetTags",
+      "zh": "PortalMap 设置标签",
+      "homes": [
+        "method:PortalMap.PortalTagsRpc.OnReceive",
+        "method:PortalMap.PortalTagsRpc.RegisterHandler",
+        "method:PortalMap.PortalTagsRpc.Send"
+      ],
+      "seg": "names"
+    },
+    "5 - Portal Browser": {
+      "src": "5 - Portal Browser",
+      "zh": "5 - 传送门列表",
+      "homes": [
+        "method:PortalBrowserPanel.Init"
+      ],
+      "seg": "dialogs"
+    },
+    "Enable portal browser panel": {
+      "src": "Enable portal browser panel",
+      "zh": "启用传送门列表面板",
+      "homes": [
+        "method:PortalBrowserPanel.Init"
+      ],
+      "seg": "dialogs"
+    },
+    "If off, the portal name list on the left side of the large map is not shown.": {
+      "src": "If off, the portal name list on the left side of the large map is not shown.",
+      "zh": "关闭后，就不显示大地图左侧的传送门名称列表了。",
+      "homes": [
+        "method:PortalBrowserPanel.Init"
+      ],
+      "seg": "dialogs"
+    },
+    "---Stone Portal---": {
+      "src": "---Stone Portal---",
+      "zh": "---石制传送门---",
+      "homes": [
+        "method:PortalBrowserPanel.RefreshPortalList"
+      ],
+      "seg": "dialogs"
+    },
+    "Label": {
+      "src": "Label",
+      "zh": "标签",
+      "homes": [
+        "method:PortalBrowserPanel.CreatePortalRow"
+      ],
+      "seg": "dialogs"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:PortalMap.PortalFavorites.Init",
+        "method:PortalMap.PortalMapGeneralConfig.Init",
+        "method:PortalMap.PortalMapPlugin.Awake",
+        "method:PortalMap.PortalModeHotkey.Init"
+      ],
+      "seg": "tips"
+    },
+    "Favorite portals (internal)": {
+      "src": "Favorite portals (internal)",
+      "zh": "收藏的传送门（内部）",
+      "homes": [
+        "method:PortalMap.PortalFavorites.Init"
+      ],
+      "seg": "tips"
+    },
+    "3 - Portal Fuel": {
+      "src": "3 - Portal Fuel",
+      "zh": "3 - 传送门燃料",
+      "homes": [
+        "method:PortalMap.PortalFuel.Init"
+      ],
+      "seg": "tips"
+    },
+    "Enable portal fuel cost": {
+      "src": "Enable portal fuel cost",
+      "zh": "启用传送门燃料消耗",
+      "homes": [
+        "method:PortalMap.PortalFuel.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, teleporting through a portal consumes an item from your inventory. Off by default.": {
+      "src": "If on, teleporting through a portal consumes an item from your inventory. Off by default.",
+      "zh": "开启后，每次穿过传送门都会消耗物品栏里的物品。默认关闭。",
+      "homes": [
+        "method:PortalMap.PortalFuel.Init"
+      ],
+      "seg": "tips"
+    },
+    "Fuel item prefab name": {
+      "src": "Fuel item prefab name",
+      "zh": "燃料物品预制体名称",
+      "homes": [
+        "method:PortalMap.PortalFuel.Init"
+      ],
+      "seg": "tips"
+    },
+    "Prefab name (not display name) of the item consumed per teleport. Default is Greydwarf eye.": {
+      "src": "Prefab name (not display name) of the item consumed per teleport. Default is Greydwarf eye.",
+      "zh": "每次传送所消耗物品的预制体名称（不是游戏里显示的名字）。默认为灰矮人之眼。",
+      "homes": [
+        "method:PortalMap.PortalFuel.Init"
+      ],
+      "seg": "tips"
+    },
+    "Fuel cost per use": {
+      "src": "Fuel cost per use",
+      "zh": "每次传送的消耗数量",
+      "homes": [
+        "method:PortalMap.PortalFuel.Init"
+      ],
+      "seg": "tips"
+    },
+    "Number of the fuel item consumed per teleport.": {
+      "src": "Number of the fuel item consumed per teleport.",
+      "zh": "每次传送消耗多少个燃料物品。",
+      "homes": [
+        "method:PortalMap.PortalFuel.Init"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:PortalMap.PortalFullSync.StartPeriodicResync"
+      ],
+      "seg": "tips"
+    },
+    "Allow non public portals": {
+      "src": "Allow non public portals",
+      "zh": "允许非公开传送门",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "If off, the mode-cycle hotkey does nothing and portals stay Public.": {
+      "src": "If off, the mode-cycle hotkey does nothing and portals stay Public.",
+      "zh": "关闭后，切换模式的快捷键不起作用，所有传送门都保持公开。",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Limit to vanilla portals": {
+      "src": "Limit to vanilla portals",
+      "zh": "仅限原版传送门",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, PortalMap ignores non-vanilla portal pieces entirely (mode/pins do not apply to them).": {
+      "src": "If on, PortalMap ignores non-vanilla portal pieces entirely (mode/pins do not apply to them).",
+      "zh": "开启后，PortalMap 会完全忽略非原版的传送门建筑（模式和地图标记对它们无效）。",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Default portal mode": {
+      "src": "Default portal mode",
+      "zh": "默认传送门模式",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Access mode newly placed portals start in.": {
+      "src": "Access mode newly placed portals start in.",
+      "zh": "新放置的传送门初始的访问模式。",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Declutter portal pins": {
+      "src": "Declutter portal pins",
+      "zh": "整理重叠的传送门标记",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, portal pins that are close together on the map are spread into a small circle so their icons/names don't overlap.": {
+      "src": "If on, portal pins that are close together on the map are spread into a small circle so their icons/names don't overlap.",
+      "zh": "开启后，地图上位置挨得很近的传送门标记会自动散开成一个小圈，图标和名称不再互相遮挡。",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Pin cluster radius": {
+      "src": "Pin cluster radius",
+      "zh": "标记聚合半径",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Portals within this many meters of each other are treated as one cluster for pin decluttering.": {
+      "src": "Portals within this many meters of each other are treated as one cluster for pin decluttering.",
+      "zh": "相距在这个米数以内的传送门会被当作同一簇来散开标记。",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Pin spread radius": {
+      "src": "Pin spread radius",
+      "zh": "标记散开半径",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "How far apart (in meters) clustered portal pins are spread on the map.": {
+      "src": "How far apart (in meters) clustered portal pins are spread on the map.",
+      "zh": "同一簇的传送门标记在地图上散开后的间距（米）。",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Stone Portal ore transport": {
+      "src": "Stone Portal ore transport",
+      "zh": "石传送门运矿",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "Blocked: ore/metal is always blocked like a normal wood portal. StoneToStone: allowed only when BOTH the entered portal and the chosen destination are Stone Portals (portal_stone). FromStoneToWood: entering a Stone Portal allows ore to any destination (Stone or Wood). All: ore is allowed everywhere, even when entering a Wood Portal (disables the vanilla ore restriction for this mod's teleports).": {
+      "src": "Blocked: ore/metal is always blocked like a normal wood portal. StoneToStone: allowed only when BOTH the entered portal and the chosen destination are Stone Portals (portal_stone). FromStoneToWood: entering a Stone Portal allows ore to any destination (Stone or Wood). All: ore is allowed everywhere, even when entering a Wood Portal (disables the vanilla ore restriction for this mod's teleports).",
+      "zh": "禁止：矿石／金属一律不让过，和普通木传送门一样。石到石：只有进入的传送门和选定的目的地都是石传送门（portal_stone）时才允许。石到木：从石传送门进入时，矿石可以送往任何目的地（石或木）。全部：任何情况下矿石都能过，即使从木传送门进入（本 MOD 的传送不再受原版矿石限制）。",
+      "homes": [
+        "method:PortalMap.PortalMapGeneralConfig.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置会被锁定，只有服务器管理员能修改。",
+      "homes": [
+        "method:PortalMap.PortalMapPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:PortalMap.PortalModeHotkey.OnInventoryGuiUpdate"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key for mode toggle": {
+      "src": "Modifier key for mode toggle",
+      "zh": "切换模式的修饰键",
+      "homes": [
+        "method:PortalMap.PortalModeHotkey.Init"
+      ],
+      "seg": "tips"
+    },
+    "Modifier key held while interacting with your own portal (E) to cycle its access mode.": {
+      "src": "Modifier key held while interacting with your own portal (E) to cycle its access mode.",
+      "zh": "与自己的传送门交互（E）时按住这个修饰键，即可循环切换它的访问模式。",
+      "homes": [
+        "method:PortalMap.PortalModeHotkey.Init"
+      ],
+      "seg": "tips"
+    },
+    "6 - Portal Proximity VFX": {
+      "src": "6 - Portal Proximity VFX",
+      "zh": "6 - 传送门靠近特效",
+      "homes": [
+        "method:PortalMap.PortalProximityVfx.Init"
+      ],
+      "seg": "tips"
+    },
+    "Enable VFX on proximity without paired target": {
+      "src": "Enable VFX on proximity without paired target",
+      "zh": "没有配对目标时靠近也显示特效",
+      "homes": [
+        "method:PortalMap.PortalProximityVfx.Init"
+      ],
+      "seg": "tips"
+    },
+    "If on, a portal's glow VFX turns on when a teleportable player is nearby, even if the portal has no paired/connected target portal.": {
+      "src": "If on, a portal's glow VFX turns on when a teleportable player is nearby, even if the portal has no paired/connected target portal.",
+      "zh": "开启后，只要附近有可以传送的玩家，即使这道传送门还没有配对，也会亮起光效。",
+      "homes": [
+        "method:PortalMap.PortalProximityVfx.Init"
+      ],
+      "seg": "tips"
+    },
+    "Portal": {
+      "src": "Portal",
+      "zh": "传送门",
+      "homes": [
+        "method:PortalMap.PortalZdoFields.GetDisplayName"
+      ],
+      "seg": "tips"
+    },
+    "Cycle mode": {
+      "src": "Cycle mode",
+      "zh": "循环切换模式",
+      "homes": [
+        "method:PortalMap.PortalHoverHints.Postfix"
+      ]
+    },
+    "Portal name already in use: \"": {
+      "src": "Portal name already in use: \"",
+      "zh": "传送门名称已被占用：\"",
+      "homes": [
+        "method:PortalMap.PortalTagValidation.OnSetText"
+      ]
+    },
+    "\" — please choose a different name.": {
+      "src": "\" — please choose a different name.",
+      "zh": "\" ——请另换一个名称。",
+      "homes": [
+        "method:PortalMap.PortalTagValidation.OnSetText"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "Not enough {0} ({1} required).",
+      "replacement": "{0} 不足（需要 {1}）。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PortalMap.PortalFuel.TryConsume"
+      ]
+    },
+    {
+      "template": "PortalMap ChangePortalMode{0}",
+      "replacement": "PortalMap 切换传送门模式{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalMap.PortalModeRpc.OnReceive"
+      ]
+    },
+    {
+      "template": "PortalMap SetTags{0}",
+      "replacement": "PortalMap 设置标签{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PortalMap.PortalTagsRpc.OnReceive"
+      ]
+    }
+  ],
+  "tokens": {}
+}

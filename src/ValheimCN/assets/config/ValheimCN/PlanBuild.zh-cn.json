@@ -1,0 +1,2370 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "marcopogo.PlanBuild",
+    "targetName": "PlanBuild",
+    "targetVersion": "0.20.0",
+    "displayName": "PlanBuild - 蓝图建造",
+    "md5": "c7023dcc0fcfd77b3cd7784c519fd71f",
+    "size": 439808
+  },
+  "objects": {
+    "config_section": {
+      "Server Settings": "服务器设置",
+      "Blueprints": "蓝图",
+      "Directories": "目录",
+      "Keybindings": "按键绑定",
+      "Plans": "规划",
+      "Visual": "视觉"
+    },
+    "config": {
+      "Server Settings::Allow blueprint rune": {
+        "name": "允许蓝图符文",
+        "desc": {
+          "src": "Allow usage of blueprint rune for clients connecting to the server.\r\nAdmins are always allowed to use it.",
+          "zh": "允许蓝图符文"
+        }
+      },
+      "Server Settings::Allow direct build": {
+        "name": "允许直接建造",
+        "desc": {
+          "src": "Allow placement of blueprints without materials on this server.\r\nAdmins are always allowed to use it.",
+          "zh": "允许直接建造"
+        }
+      },
+      "Server Settings::Allow terrain tools": {
+        "name": "允许地形工具",
+        "desc": {
+          "src": "Allow usage of the terrain modification tools on this server.\r\nAdmins are always allowed to use them.",
+          "zh": "允许地形工具"
+        }
+      },
+      "Server Settings::Allow serverside blueprints": {
+        "name": "允许服务端蓝图",
+        "desc": {
+          "src": "Allow sharing of blueprints on this server.",
+          "zh": "允许在本服务器共享蓝图。"
+        }
+      },
+      "Server Settings::Allow clients to use the GUI toggle key": {
+        "name": "允许客户端用界面开关键",
+        "desc": {
+          "src": "Allow clients to use the Hotkey to access server blueprints.\r\nAdmins are always allowed to use it.",
+          "zh": "允许客户端使用GUI切换键"
+        }
+      },
+      "Server Settings::Excluded plan prefabs": {
+        "name": "排除的规划对象",
+        "desc": {
+          "src": "Comma separated list of prefab names to exclude from the planned piece table on this server\r\nAdmins are always allowed to build them.",
+          "zh": "排除的规划预制体"
+        },
+        "value": {
+          "src": "AltarPrefab,FloatingIslandMO",
+          "zh": ""
+        }
+      },
+      "Blueprints::Default build mode": {
+        "name": "默认建造模式",
+        "desc": {
+          "src": "Default build mode when placing blueprints.",
+          "zh": "放置蓝图时默认使用的建造模式。"
+        },
+        "value:Planned": "规划",
+        "value:Direct": "直接"
+      },
+      "Blueprints::Unlimited health": {
+        "name": "无限生命",
+        "desc": {
+          "src": "Set Piece health to its maximum value when directly building blueprints.",
+          "zh": "直接建成蓝图时，把建筑部件的耐久直接设为最大值。"
+        }
+      },
+      "Blueprints::Place distance": {
+        "name": "放置距离",
+        "desc": {
+          "src": "Place distance while using the Blueprint Rune.",
+          "zh": "使用蓝图符文时的放置距离。"
+        }
+      },
+      "Blueprints::Terrain smoothing": {
+        "name": "地形平滑",
+        "desc": {
+          "src": "Smoothing value of the terrain tool when flattening with smoothing modifier key pressed.",
+          "zh": "按住平滑修饰键平整地面时，地形工具的平滑强度。"
+        }
+      },
+      "Blueprints::Camera offset increment": {
+        "name": "镜头偏移步进",
+        "desc": {
+          "src": "Camera height change when holding the camera modifier key and scrolling.",
+          "zh": "按住镜头修饰键滚动滚轮时，镜头高度的改变量。"
+        }
+      },
+      "Blueprints::Invert camera offset scroll": {
+        "name": "反转镜头偏移滚动",
+        "desc": {
+          "src": "Invert the direction of camera offset scrolling.",
+          "zh": "反转镜头偏差的滚轮方向。"
+        }
+      },
+      "Blueprints::Placement offset increment": {
+        "name": "放置偏移步进",
+        "desc": {
+          "src": "Placement height change when holding the modifier key and scrolling.",
+          "zh": "按住修饰键滚动滚轮时，放置高度的改变量。"
+        }
+      },
+      "Blueprints::Invert placement height change scroll": {
+        "name": "反转高度调整滚动",
+        "desc": {
+          "src": "Invert the direction of placement offset scrolling.",
+          "zh": "反转放置偏差的滚轮方向。"
+        }
+      },
+      "Blueprints::Selection increment": {
+        "name": "选择步进",
+        "desc": {
+          "src": "Selection radius increment when scrolling.",
+          "zh": "滚动滚轮时选择半径的增量。"
+        }
+      },
+      "Blueprints::Invert selection scroll": {
+        "name": "反转选择滚动",
+        "desc": {
+          "src": "Invert the direction of selection scrolling.",
+          "zh": "反转选择范围的滚轮方向。"
+        }
+      },
+      "Blueprints::Rotation increment": {
+        "name": "旋转步进",
+        "desc": {
+          "src": "Selection rotation increment when scrolling.",
+          "zh": "滚动滚轮时所选内容的旋转角度增量。"
+        }
+      },
+      "Blueprints::Invert rotation scroll": {
+        "name": "反转旋转滚动",
+        "desc": {
+          "src": "Invert the direction of rotation scrolling.",
+          "zh": "反转旋转角度的滚轮方向。"
+        }
+      },
+      "Blueprints::Selection connected check margin": {
+        "name": "连通判定边距",
+        "desc": {
+          "src": "Distance of the shell used to check for connectedness.",
+          "zh": "判定部件之间是否相连时，向外延伸检测的距离。"
+        }
+      },
+      "Blueprints::Show the transform bound grid": {
+        "name": "显示边界网格",
+        "desc": {
+          "src": "Shows a grid around the blueprints' bounds to visualize the blueprints' edges.",
+          "zh": "在蓝图外围显示一圈网格，方便看清蓝图的边界。"
+        }
+      },
+      "Blueprints::Tooltip enabled": {
+        "name": "启用悬浮提示",
+        "desc": {
+          "src": "Show a tooltip with a bigger thumbnail for blueprint pieces.",
+          "zh": "显示蓝图部件的悬浮提示，里面带有更大的缩略图。"
+        }
+      },
+      "Blueprints::Tooltip Color": {
+        "name": "提示框颜色",
+        "desc": {
+          "src": "Set the background color for the tooltip on blueprint pieces.",
+          "zh": "设置蓝图部件悬浮提示的背景颜色。"
+        }
+      },
+      "Blueprints::Show material cost": {
+        "name": "显示材料消耗",
+        "desc": {
+          "src": "Show the materials needed to build a blueprint in its piece description. Long lists may not fit into the build HUD.",
+          "zh": "在图纸的部件说明里显示建造所需的材料。清单较长时可能塞不进建造界面。"
+        }
+      },
+      "Blueprints::Undo queue name": {
+        "name": "撤销队列名",
+        "desc": {
+          "src": "Global name of the blueprint undo queue used for bp.undo and bp.redo commands. Can be set to the same value as other mods' config (if supported) to combine their undo queues.",
+          "zh": "bp.undo 和 bp.redo 命令所用蓝图撤销队列的全局名称。如果其他 MOD 也支持，可以填成相同的值来合并撤销队列。"
+        },
+        "value": {
+          "src": "blueprintqueue",
+          "zh": ""
+        }
+      },
+      "Blueprints::Add player prefix to file name": {
+        "name": "文件名加玩家前缀",
+        "desc": {
+          "src": "Add your current player profile name to any blueprint file created with that player.",
+          "zh": "用该角色创建的蓝图文件，文件名前面会加上当前角色名。"
+        }
+      },
+      "Blueprints::Mirror rotation overrides": {
+        "name": "镜像旋转覆盖",
+        "desc": {
+          "src": "Mirroring turns pieces around their own Y axis where their snap points show that this matches their mirror image, e.g. angled beams by 180 and roof corners by 90 degrees. Comma separated list of prefab:degrees (0, 90, 180 or 270) to override that for single pieces, e.g. woodwall:180.",
+          "zh": "镜像会把部件绕自身 Y 轴旋转，旋转角度由吸附点决定——凡吸附点表明这样做与其镜像形态吻合的部件都适用，例如斜梁转 180 度、屋顶转角转 90 度。若要为个别部件单独指定，可用逗号分隔的「预制体:角度」列表覆盖该规则，角度取 0、90、180 或 270，例如 woodwall:180。"
+        }
+      },
+      "Directories::Search directory": {
+        "name": "搜索目录",
+        "desc": {
+          "src": "Base directory to scan (recursively) for blueprints and vbuild files, relative paths are relative to the valheim.exe location",
+          "zh": "扫描蓝图和 vbuild 文件时的根目录（含子目录）；填相对路径时以 valheim.exe 所在位置为基准。"
+        },
+        "value": {
+          "src": ".",
+          "zh": ""
+        }
+      },
+      "Directories::Save directory": {
+        "name": "保存目录",
+        "desc": {
+          "src": "Directory to save blueprint files, relative paths are relative to the valheim.exe location",
+          "zh": "保存蓝图文件的目录；填相对路径时以 valheim.exe 所在位置为基准。"
+        },
+        "value": {
+          "src": "BepInEx/config/PlanBuild/blueprints",
+          "zh": ""
+        }
+      },
+      "Keybindings::Blueprint Marketplace GUI toggle key": {
+        "name": "蓝图市场界面开关键",
+        "desc": {
+          "src": "Hotkey to show the blueprint marketplace GUI",
+          "zh": "打开蓝图市场界面的快捷键。"
+        }
+      },
+      "Keybindings::ShiftModifier": {
+        "name": "Shift 修饰键",
+        "desc": {
+          "src": "First modifier key to change behaviours on various tools (defaults to LeftShift)",
+          "zh": "第一个修饰键，用来改变各种工具的行为（默认为左 Shift）。"
+        }
+      },
+      "Keybindings::CtrlModifier": {
+        "name": "Ctrl 修饰键",
+        "desc": {
+          "src": "Second modifier key to change behaviours on various tools (defaults to LeftCtrl)",
+          "zh": "第二个修饰键，用来改变各种工具的行为（默认为左 Ctrl）。"
+        }
+      },
+      "Keybindings::AltModifier": {
+        "name": "切换修饰键",
+        "desc": {
+          "src": "Third modifier key to change behaviours on various tools (defaults to LeftAlt)",
+          "zh": "第三个修饰键，用来改变各种工具的行为（默认为左 Alt）。"
+        }
+      },
+      "Keybindings::Toggle": {
+        "name": "切换",
+        "desc": {
+          "src": "Key to switch between modes on various tools",
+          "zh": "在各种工具上切换模式的按键。"
+        }
+      },
+      "Keybindings::Mirror": {
+        "name": "镜像",
+        "desc": {
+          "src": "Key to mirror the blueprint while placing it, only the view is mirrored and saving keeps the original. Together with the CtrlModifier it creates a mirrored copy instead, a file for local blueprints, a clipboard blueprint otherwise.",
+          "zh": "放置蓝图时按下即可镜像的按键。单独按下只镜像预览，保存时仍保留原样；与 CtrlModifier 组合按下则改为生成一份镜像副本——本地蓝图会落成文件，其余情况则生成剪贴板蓝图。"
+        }
+      },
+      "Plans::Plan unknown pieces": {
+        "name": "规划未知部件",
+        "desc": {
+          "src": "Show all plans, even for pieces you don't know yet",
+          "zh": "显示全部图纸，包括你还没解锁的部件。"
+        }
+      },
+      "Plans::Plan totem build radius": {
+        "name": "规划图腾建造半径",
+        "desc": {
+          "src": "Build radius of the plan totem",
+          "zh": "图纸图腾的建造作用范围。"
+        }
+      },
+      "Plans::Plan totem particle effects": {
+        "name": "规划图腾粒子特效",
+        "desc": {
+          "src": "Show particle effects when building pieces with the plan totem",
+          "zh": "用图纸图腾建造部件时显示粒子特效。"
+        }
+      },
+      "Visual::Transparent Ghost Placement": {
+        "name": "幻影半透明放置",
+        "desc": {
+          "src": "Apply plan shader to ghost placement (currently placing piece)",
+          "zh": "给正在放置的半透明预览件套用图纸效果。"
+        }
+      },
+      "Visual::Unsupported color": {
+        "name": "不支持的颜色",
+        "desc": {
+          "src": "Color of unsupported plan pieces",
+          "zh": "支撑不足的图纸部件显示的颜色。"
+        }
+      },
+      "Visual::Supported color": {
+        "name": "支持的颜色",
+        "desc": {
+          "src": "Color of supported plan pieces",
+          "zh": "支撑充足的图纸部件显示的颜色。"
+        }
+      },
+      "Visual::Transparency": {
+        "name": "透明度",
+        "desc": {
+          "src": "Additional transparency for finer control.",
+          "zh": "额外叠加的透明度，方便微调。"
+        }
+      },
+      "Visual::Plan totem glow color": {
+        "name": "规划图腾发光颜色",
+        "desc": {
+          "src": "Color of the glowing lines on the Plan totem",
+          "zh": "图纸图腾上发光线条的颜色。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Transparent Ghost Placement": {
+      "src": "Transparent Ghost Placement",
+      "zh": "半透明预览件",
+      "seg": "names"
+    },
+    "Recreated Snappoint": {
+      "src": "Recreated Snappoint",
+      "zh": "重建的吸附点",
+      "seg": "names"
+    },
+    "Mouse ScrollWheel": {
+      "src": "Mouse ScrollWheel",
+      "zh": "鼠标滚轮",
+      "seg": "names"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "homes": [
+        "method:OdinLevel.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Toggle grid": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Toggle grid",
+      "zh": " [<color=yellow><b>$KEY_Use</b></color>] 切换网格",
+      "homes": [
+        "method:OdinLevel.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "homes": [
+        "method:BlueprintAssets.<Load>g__InitTooltipGUI|28_0"
+      ],
+      "seg": "hover"
+    },
+    "BPText": {
+      "src": "BPText",
+      "zh": "",
+      "homes": [
+        "method:BlueprintAssets.<Load>g__InitTooltipGUI|28_0"
+      ],
+      "seg": "hover"
+    },
+    "Terrain modification marker": {
+      "src": "Terrain modification marker",
+      "zh": "地形修改标记",
+      "homes": [
+        "method:TerrainModMarker.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "ID": {
+      "src": "ID",
+      "zh": "",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Server Settings": {
+      "src": "Server Settings",
+      "zh": "服务器设置",
+      "seg": "tips"
+    },
+    "Allow serverside blueprints": {
+      "src": "Allow serverside blueprints",
+      "zh": "允许服务器端蓝图",
+      "seg": "tips"
+    },
+    "Allow sharing of blueprints on this server.": {
+      "src": "Allow sharing of blueprints on this server.",
+      "zh": "允许在本服务器共享蓝图。",
+      "seg": "tips"
+    },
+    "Blueprints": {
+      "src": "Blueprints",
+      "zh": "蓝图",
+      "seg": "tips"
+    },
+    "Default build mode": {
+      "src": "Default build mode",
+      "zh": "默认建造模式",
+      "seg": "tips"
+    },
+    "Default build mode when placing blueprints.": {
+      "src": "Default build mode when placing blueprints.",
+      "zh": "放置蓝图时默认使用的建造模式。",
+      "seg": "tips"
+    },
+    "Unlimited health": {
+      "src": "Unlimited health",
+      "zh": "无限耐久",
+      "seg": "tips"
+    },
+    "Set Piece health to its maximum value when directly building blueprints.": {
+      "src": "Set Piece health to its maximum value when directly building blueprints.",
+      "zh": "直接建成蓝图时，把建筑部件的耐久直接设为最大值。",
+      "seg": "tips"
+    },
+    "Place distance": {
+      "src": "Place distance",
+      "zh": "放置距离",
+      "seg": "tips"
+    },
+    "Place distance while using the Blueprint Rune.": {
+      "src": "Place distance while using the Blueprint Rune.",
+      "zh": "使用蓝图符文时的放置距离。",
+      "seg": "tips"
+    },
+    "Terrain smoothing": {
+      "src": "Terrain smoothing",
+      "zh": "地形平滑度",
+      "seg": "tips"
+    },
+    "Smoothing value of the terrain tool when flattening with smoothing modifier key pressed.": {
+      "src": "Smoothing value of the terrain tool when flattening with smoothing modifier key pressed.",
+      "zh": "按住平滑修饰键平整地面时，地形工具的平滑强度。",
+      "seg": "tips"
+    },
+    "Camera offset increment": {
+      "src": "Camera offset increment",
+      "zh": "镜头偏差增量",
+      "seg": "tips"
+    },
+    "Camera height change when holding the camera modifier key and scrolling.": {
+      "src": "Camera height change when holding the camera modifier key and scrolling.",
+      "zh": "按住镜头修饰键滚动滚轮时，镜头高度的改变量。",
+      "seg": "tips"
+    },
+    "Invert camera offset scroll": {
+      "src": "Invert camera offset scroll",
+      "zh": "反转镜头偏差滚轮方向",
+      "seg": "tips"
+    },
+    "Invert the direction of camera offset scrolling.": {
+      "src": "Invert the direction of camera offset scrolling.",
+      "zh": "反转镜头偏差的滚轮方向。",
+      "seg": "tips"
+    },
+    "Placement offset increment": {
+      "src": "Placement offset increment",
+      "zh": "放置偏差增量",
+      "seg": "tips"
+    },
+    "Placement height change when holding the modifier key and scrolling.": {
+      "src": "Placement height change when holding the modifier key and scrolling.",
+      "zh": "按住修饰键滚动滚轮时，放置高度的改变量。",
+      "seg": "tips"
+    },
+    "Invert placement height change scroll": {
+      "src": "Invert placement height change scroll",
+      "zh": "反转放置高度滚轮方向",
+      "seg": "tips"
+    },
+    "Invert the direction of placement offset scrolling.": {
+      "src": "Invert the direction of placement offset scrolling.",
+      "zh": "反转放置偏差的滚轮方向。",
+      "seg": "tips"
+    },
+    "Selection increment": {
+      "src": "Selection increment",
+      "zh": "选择范围增量",
+      "seg": "tips"
+    },
+    "Selection radius increment when scrolling.": {
+      "src": "Selection radius increment when scrolling.",
+      "zh": "滚动滚轮时选择半径的增量。",
+      "seg": "tips"
+    },
+    "Invert selection scroll": {
+      "src": "Invert selection scroll",
+      "zh": "反转选择滚轮方向",
+      "seg": "tips"
+    },
+    "Invert the direction of selection scrolling.": {
+      "src": "Invert the direction of selection scrolling.",
+      "zh": "反转选择范围的滚轮方向。",
+      "seg": "tips"
+    },
+    "Rotation increment": {
+      "src": "Rotation increment",
+      "zh": "旋转增量",
+      "seg": "tips"
+    },
+    "Selection rotation increment when scrolling.": {
+      "src": "Selection rotation increment when scrolling.",
+      "zh": "滚动滚轮时所选内容的旋转角度增量。",
+      "seg": "tips"
+    },
+    "Invert rotation scroll": {
+      "src": "Invert rotation scroll",
+      "zh": "反转旋转滚轮方向",
+      "seg": "tips"
+    },
+    "Invert the direction of rotation scrolling.": {
+      "src": "Invert the direction of rotation scrolling.",
+      "zh": "反转旋转角度的滚轮方向。",
+      "seg": "tips"
+    },
+    "Selection connected check margin": {
+      "src": "Selection connected check margin",
+      "zh": "相连判定余量",
+      "seg": "tips"
+    },
+    "Distance of the shell used to check for connectedness.": {
+      "src": "Distance of the shell used to check for connectedness.",
+      "zh": "判定部件之间是否相连时，向外延伸检测的距离。",
+      "seg": "tips"
+    },
+    "Show the transform bound grid": {
+      "src": "Show the transform bound grid",
+      "zh": "显示边界范围网格",
+      "seg": "tips"
+    },
+    "Shows a grid around the blueprints' bounds to visualize the blueprints' edges.": {
+      "src": "Shows a grid around the blueprints' bounds to visualize the blueprints' edges.",
+      "zh": "在蓝图外围显示一圈网格，方便看清蓝图的边界。",
+      "seg": "tips"
+    },
+    "Tooltip enabled": {
+      "src": "Tooltip enabled",
+      "zh": "启用悬浮提示",
+      "seg": "tips"
+    },
+    "Show a tooltip with a bigger thumbnail for blueprint pieces.": {
+      "src": "Show a tooltip with a bigger thumbnail for blueprint pieces.",
+      "zh": "显示蓝图部件的悬浮提示，里面带有更大的缩略图。",
+      "seg": "tips"
+    },
+    "Tooltip Color": {
+      "src": "Tooltip Color",
+      "zh": "悬浮提示颜色",
+      "seg": "tips"
+    },
+    "Set the background color for the tooltip on blueprint pieces.": {
+      "src": "Set the background color for the tooltip on blueprint pieces.",
+      "zh": "设置蓝图部件悬浮提示的背景颜色。",
+      "seg": "tips"
+    },
+    "Show material cost": {
+      "src": "Show material cost",
+      "zh": "显示材料消耗",
+      "seg": "tips"
+    },
+    "Show the materials needed to build a blueprint in its piece description. Long lists may not fit into the build HUD.": {
+      "src": "Show the materials needed to build a blueprint in its piece description. Long lists may not fit into the build HUD.",
+      "zh": "在图纸的部件说明里显示建造所需的材料。清单较长时可能塞不进建造界面。",
+      "seg": "tips"
+    },
+    "Undo queue name": {
+      "src": "Undo queue name",
+      "zh": "撤销队列名称",
+      "seg": "tips"
+    },
+    "Global name of the blueprint undo queue used for bp.undo and bp.redo commands. Can be set to the same value as other mods' config (if supported) to combine their undo queues.": {
+      "src": "Global name of the blueprint undo queue used for bp.undo and bp.redo commands. Can be set to the same value as other mods' config (if supported) to combine their undo queues.",
+      "zh": "bp.undo 和 bp.redo 命令所用蓝图撤销队列的全局名称。如果其他 MOD 也支持，可以填成相同的值来合并撤销队列。",
+      "seg": "tips"
+    },
+    "Add player prefix to file name": {
+      "src": "Add player prefix to file name",
+      "zh": "文件名加玩家前缀",
+      "seg": "tips"
+    },
+    "Add your current player profile name to any blueprint file created with that player.": {
+      "src": "Add your current player profile name to any blueprint file created with that player.",
+      "zh": "用该角色创建的蓝图文件，文件名前面会加上当前角色名。",
+      "seg": "tips"
+    },
+    "Mirror rotation overrides": {
+      "src": "Mirror rotation overrides",
+      "zh": "镜像旋转覆盖",
+      "seg": "tips"
+    },
+    "Mirroring turns pieces around their own Y axis where their snap points show that this matches their mirror image, e.g. angled beams by 180 and roof corners by 90 degrees. Comma separated list of prefab:degrees (0, 90, 180 or 270) to override that for single pieces, e.g. woodwall:180.": {
+      "src": "Mirroring turns pieces around their own Y axis where their snap points show that this matches their mirror image, e.g. angled beams by 180 and roof corners by 90 degrees. Comma separated list of prefab:degrees (0, 90, 180 or 270) to override that for single pieces, e.g. woodwall:180.",
+      "zh": "镜像会把部件绕自身 Y 轴旋转，旋转角度由吸附点决定——凡吸附点表明这样做与其镜像形态吻合的部件都适用，例如斜梁转 180 度、屋顶转角转 90 度。若要为个别部件单独指定，可用逗号分隔的「预制体:角度」列表覆盖该规则，角度取 0、90、180 或 270，例如 woodwall:180。",
+      "seg": "tips"
+    },
+    "Directories": {
+      "src": "Directories",
+      "zh": "目录",
+      "seg": "tips"
+    },
+    "Search directory": {
+      "src": "Search directory",
+      "zh": "搜索目录",
+      "seg": "tips"
+    },
+    "Base directory to scan (recursively) for blueprints and vbuild files, relative paths are relative to the valheim.exe location": {
+      "src": "Base directory to scan (recursively) for blueprints and vbuild files, relative paths are relative to the valheim.exe location",
+      "zh": "扫描蓝图和 vbuild 文件时的根目录（含子目录）；填相对路径时以 valheim.exe 所在位置为基准。",
+      "seg": "tips"
+    },
+    "Save directory": {
+      "src": "Save directory",
+      "zh": "保存目录",
+      "seg": "tips"
+    },
+    "Directory to save blueprint files, relative paths are relative to the valheim.exe location": {
+      "src": "Directory to save blueprint files, relative paths are relative to the valheim.exe location",
+      "zh": "保存蓝图文件的目录；填相对路径时以 valheim.exe 所在位置为基准。",
+      "seg": "tips"
+    },
+    "Keybindings": {
+      "src": "Keybindings",
+      "zh": "按键绑定",
+      "seg": "tips"
+    },
+    "Blueprint Marketplace GUI toggle key": {
+      "src": "Blueprint Marketplace GUI toggle key",
+      "zh": "蓝图市场界面开关按键",
+      "seg": "tips"
+    },
+    "Hotkey to show the blueprint marketplace GUI": {
+      "src": "Hotkey to show the blueprint marketplace GUI",
+      "zh": "打开蓝图市场界面的快捷键。",
+      "seg": "tips"
+    },
+    "First modifier key to change behaviours on various tools (defaults to LeftShift)": {
+      "src": "First modifier key to change behaviours on various tools (defaults to LeftShift)",
+      "zh": "第一个修饰键，用来改变各种工具的行为（默认为左 Shift）。",
+      "seg": "tips"
+    },
+    "Second modifier key to change behaviours on various tools (defaults to LeftCtrl)": {
+      "src": "Second modifier key to change behaviours on various tools (defaults to LeftCtrl)",
+      "zh": "第二个修饰键，用来改变各种工具的行为（默认为左 Ctrl）。",
+      "seg": "tips"
+    },
+    "Third modifier key to change behaviours on various tools (defaults to LeftAlt)": {
+      "src": "Third modifier key to change behaviours on various tools (defaults to LeftAlt)",
+      "zh": "第三个修饰键，用来改变各种工具的行为（默认为左 Alt）。",
+      "seg": "tips"
+    },
+    "Toggle": {
+      "src": "Toggle",
+      "zh": "模式切换键",
+      "seg": "tips"
+    },
+    "Key to switch between modes on various tools": {
+      "src": "Key to switch between modes on various tools",
+      "zh": "在各种工具上切换模式的按键。",
+      "seg": "tips"
+    },
+    "Key to mirror the blueprint while placing it, only the view is mirrored and saving keeps the original. Together with the CtrlModifier it creates a mirrored copy instead, a file for local blueprints, a clipboard blueprint otherwise.": {
+      "src": "Key to mirror the blueprint while placing it, only the view is mirrored and saving keeps the original. Together with the CtrlModifier it creates a mirrored copy instead, a file for local blueprints, a clipboard blueprint otherwise.",
+      "zh": "放置蓝图时按下即可镜像的按键。单独按下只镜像预览，保存时仍保留原样；与 CtrlModifier 组合按下则改为生成一份镜像副本——本地蓝图会落成文件，其余情况则生成剪贴板蓝图。",
+      "seg": "tips"
+    },
+    "Plans": {
+      "src": "Plans",
+      "zh": "图纸",
+      "seg": "tips"
+    },
+    "Plan unknown pieces": {
+      "src": "Plan unknown pieces",
+      "zh": "可规划未知部件",
+      "seg": "tips"
+    },
+    "Show all plans, even for pieces you don't know yet": {
+      "src": "Show all plans, even for pieces you don't know yet",
+      "zh": "显示全部图纸，包括你还没解锁的部件。",
+      "seg": "tips"
+    },
+    "Plan totem build radius": {
+      "src": "Plan totem build radius",
+      "zh": "图纸图腾建造半径",
+      "seg": "tips"
+    },
+    "Build radius of the plan totem": {
+      "src": "Build radius of the plan totem",
+      "zh": "图纸图腾的建造作用范围。",
+      "seg": "tips"
+    },
+    "Plan totem particle effects": {
+      "src": "Plan totem particle effects",
+      "zh": "图纸图腾粒子特效",
+      "seg": "tips"
+    },
+    "Show particle effects when building pieces with the plan totem": {
+      "src": "Show particle effects when building pieces with the plan totem",
+      "zh": "用图纸图腾建造部件时显示粒子特效。",
+      "seg": "tips"
+    },
+    "Visual": {
+      "src": "Visual",
+      "zh": "外观",
+      "seg": "tips"
+    },
+    "Apply plan shader to ghost placement (currently placing piece)": {
+      "src": "Apply plan shader to ghost placement (currently placing piece)",
+      "zh": "给正在放置的半透明预览件套用图纸效果。",
+      "seg": "tips"
+    },
+    "Unsupported color": {
+      "src": "Unsupported color",
+      "zh": "支撑不足时的颜色",
+      "seg": "tips"
+    },
+    "Color of unsupported plan pieces": {
+      "src": "Color of unsupported plan pieces",
+      "zh": "支撑不足的图纸部件显示的颜色。",
+      "seg": "tips"
+    },
+    "Supported color": {
+      "src": "Supported color",
+      "zh": "支撑充足时的颜色",
+      "seg": "tips"
+    },
+    "Color of supported plan pieces": {
+      "src": "Color of supported plan pieces",
+      "zh": "支撑充足的图纸部件显示的颜色。",
+      "seg": "tips"
+    },
+    "Additional transparency for finer control.": {
+      "src": "Additional transparency for finer control.",
+      "zh": "额外叠加的透明度，方便微调。",
+      "seg": "tips"
+    },
+    "Plan totem glow color": {
+      "src": "Plan totem glow color",
+      "zh": "图纸图腾辉光颜色",
+      "seg": "tips"
+    },
+    "Color of the glowing lines on the Plan totem": {
+      "src": "Color of the glowing lines on the Plan totem",
+      "zh": "图纸图腾上发光线条的颜色。",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Print out the server's plan blacklist": {
+      "src": "Print out the server's plan blacklist",
+      "zh": "输出服务器的图纸黑名单",
+      "seg": "tips"
+    },
+    "You need to be admin for this": {
+      "src": "You need to be admin for this",
+      "zh": "此操作需要管理员权限",
+      "seg": "tips"
+    },
+    "Prefab": {
+      "src": "Prefab",
+      "zh": "预制体",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "chest": {
+      "src": "chest",
+      "zh": "箱子",
+      "seg": "tips"
+    },
+    "type": {
+      "src": "type",
+      "zh": "类型",
+      "seg": "tips"
+    },
+    "= X": {
+      "src": "= X",
+      "zh": "= X",
+      "seg": "tips"
+    },
+    "Radius/InputField": {
+      "src": "Radius/InputField",
+      "zh": "Radius/InputField",
+      "seg": "tips"
+    },
+    "Rotation/InputField": {
+      "src": "Rotation/InputField",
+      "zh": "Rotation/InputField",
+      "seg": "tips"
+    },
+    "Smooth/InputField": {
+      "src": "Smooth/InputField",
+      "zh": "Smooth/InputField",
+      "seg": "tips"
+    },
+    "Name/InputField": {
+      "src": "Name/InputField",
+      "zh": "Name/InputField",
+      "seg": "tips"
+    },
+    "Category/InputField": {
+      "src": "Category/InputField",
+      "zh": "Category/InputField",
+      "seg": "tips"
+    },
+    "Show the selection GUI": {
+      "src": "Show the selection GUI",
+      "zh": "显示选择界面",
+      "seg": "tips"
+    },
+    "Clear the current selection": {
+      "src": "Clear the current selection",
+      "zh": "清除当前选择",
+      "seg": "tips"
+    },
+    "Copy the current selection as a temporary blueprint": {
+      "src": "Copy the current selection as a temporary blueprint",
+      "zh": "把当前选择复制为临时蓝图",
+      "seg": "tips"
+    },
+    "Cut out the current selection as a temporary blueprint": {
+      "src": "Cut out the current selection as a temporary blueprint",
+      "zh": "把当前选择剪切为临时蓝图",
+      "seg": "tips"
+    },
+    "Save the current selection as a blueprint": {
+      "src": "Save the current selection as a blueprint",
+      "zh": "把当前选择保存为蓝图",
+      "seg": "tips"
+    },
+    "Delete all prefabs in the current selection": {
+      "src": "Delete all prefabs in the current selection",
+      "zh": "删除当前选择中的所有预制体",
+      "seg": "tips"
+    },
+    "Get the list of your local blueprints": {
+      "src": "Get the list of your local blueprints",
+      "zh": "查看本地蓝图列表",
+      "seg": "tips"
+    },
+    "Blueprint": {
+      "src": "Blueprint",
+      "zh": "蓝图",
+      "seg": "tips"
+    },
+    "Get the list of the current connected servers blueprints": {
+      "src": "Get the list of the current connected servers blueprints",
+      "zh": "查看当前所连服务器的蓝图列表",
+      "seg": "tips"
+    },
+    "from server": {
+      "src": "from server",
+      "zh": "来自服务器",
+      "seg": "tips"
+    },
+    "not found": {
+      "src": "not found",
+      "zh": "未找到",
+      "seg": "tips"
+    },
+    "Create a new thumbnail for all local blueprints": {
+      "src": "Create a new thumbnail for all local blueprints",
+      "zh": "为所有本地蓝图重新生成缩略图",
+      "seg": "tips"
+    },
+    "Thumbnails regenerated": {
+      "src": "Thumbnails regenerated",
+      "zh": "缩略图已重新生成",
+      "seg": "tips"
+    },
+    "Undo your last rune action (build, delete or terrain)": {
+      "src": "Undo your last rune action (build, delete or terrain)",
+      "zh": "撤销上一次符文操作（建造、删除或地形修改）",
+      "seg": "tips"
+    },
+    "Redo your last undone rune action (build, delete or terrain)": {
+      "src": "Redo your last undone rune action (build, delete or terrain)",
+      "zh": "重做上一次被撤销的符文操作（建造、删除或地形修改）",
+      "seg": "tips"
+    },
+    "Clear the clipboard category of all saved blueprints": {
+      "src": "Clear the clipboard category of all saved blueprints",
+      "zh": "清除所有已保存蓝图的剪贴板分类",
+      "seg": "tips"
+    },
+    "Clipboard is empty": {
+      "src": "Clipboard is empty",
+      "zh": "剪贴板为空",
+      "seg": "tips"
+    },
+    "Clipboard cleared": {
+      "src": "Clipboard cleared",
+      "zh": "剪贴板已清除",
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Remove": {
+      "src": "Remove",
+      "zh": "移除",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Building": {
+      "src": "Building",
+      "zh": "建筑",
+      "seg": "tips"
+    },
+    "CreateThumbnail": {
+      "src": "CreateThumbnail",
+      "zh": "",
+      "seg": "tips"
+    },
+    "Server": {
+      "src": "Server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "Category": {
+      "src": "Category",
+      "zh": "分类",
+      "seg": "tips"
+    },
+    "Circle": {
+      "src": "Circle",
+      "zh": "圆环",
+      "seg": "tips"
+    },
+    "Square": {
+      "src": "Square",
+      "zh": "方形",
+      "seg": "tips"
+    },
+    "Alt": {
+      "src": "Alt",
+      "zh": "Alt",
+      "seg": "runtime"
+    },
+    "Allow blueprint rune": {
+      "src": "Allow blueprint rune",
+      "zh": "允许使用蓝图符文"
+    },
+    "Allow usage of blueprint rune for clients connecting to the server.": {
+      "src": "Allow usage of blueprint rune for clients connecting to the server.",
+      "zh": "允许连入本服务器的玩家使用蓝图符文。"
+    },
+    "Admins are always allowed to use it.": {
+      "src": "Admins are always allowed to use it.",
+      "zh": "管理员始终可以使用。"
+    },
+    "Allow direct build": {
+      "src": "Allow direct build",
+      "zh": "允许直接建造"
+    },
+    "Allow placement of blueprints without materials on this server.": {
+      "src": "Allow placement of blueprints without materials on this server.",
+      "zh": "允许在本服务器不放材料就按蓝图直接建成。"
+    },
+    "Allow terrain tools": {
+      "src": "Allow terrain tools",
+      "zh": "允许地形工具"
+    },
+    "Allow usage of the terrain modification tools on this server.": {
+      "src": "Allow usage of the terrain modification tools on this server.",
+      "zh": "允许在本服务器使用地形修改工具。"
+    },
+    "Admins are always allowed to use them.": {
+      "src": "Admins are always allowed to use them.",
+      "zh": "管理员始终可以使用。"
+    },
+    "Allow clients to use the GUI toggle key": {
+      "src": "Allow clients to use the GUI toggle key",
+      "zh": "允许玩家使用界面开关键"
+    },
+    "Allow clients to use the Hotkey to access server blueprints.": {
+      "src": "Allow clients to use the Hotkey to access server blueprints.",
+      "zh": "允许玩家用快捷键打开服务器蓝图界面。"
+    },
+    "Excluded plan prefabs": {
+      "src": "Excluded plan prefabs",
+      "zh": "排除的图纸预制体"
+    },
+    "Comma separated list of prefab names to exclude from the planned piece table on this server": {
+      "src": "Comma separated list of prefab names to exclude from the planned piece table on this server",
+      "zh": "用逗号分隔的预制体名称列表，名单里的预制体在本服务器不会出现图纸。"
+    },
+    "Admins are always allowed to build them.": {
+      "src": "Admins are always allowed to build them.",
+      "zh": "管理员始终可以建造它们。"
+    },
+    "has no piece component": {
+      "src": "has no piece component",
+      "zh": "没有建筑部件组件"
+    },
+    "Invalid PieceEntry:": {
+      "src": "Invalid PieceEntry:",
+      "zh": "无效的 PieceEntry："
+    },
+    "does not exist": {
+      "src": "does not exist",
+      "zh": "不存在",
+      "from": "legacy"
+    },
+    "Removed blueprint": {
+      "src": "Removed blueprint",
+      "zh": "已移除蓝图",
+      "from": "legacy"
+    },
+    "Loaded blueprint": {
+      "src": "Loaded blueprint",
+      "zh": "已加载蓝图",
+      "from": "legacy"
+    },
+    "Created thumbnail for": {
+      "src": "Created thumbnail for",
+      "zh": "已创建缩略图：",
+      "from": "legacy"
+    },
+    "Slope": {
+      "src": "Slope",
+      "zh": "坡度",
+      "from": "legacy"
+    },
+    "Shape": {
+      "src": "Shape",
+      "zh": "形状",
+      "from": "legacy"
+    },
+    "Radius": {
+      "src": "Radius",
+      "zh": "半径",
+      "from": "legacy"
+    },
+    "Rotation": {
+      "src": "Rotation",
+      "zh": "旋转角度",
+      "from": "legacy"
+    },
+    "Smooth": {
+      "src": "Smooth",
+      "zh": "平滑度",
+      "from": "legacy"
+    },
+    "Paint": {
+      "src": "Paint",
+      "zh": "地表",
+      "from": "legacy"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "from": "legacy"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "from": "legacy"
+    },
+    "Copy": {
+      "src": "Copy",
+      "zh": "复制",
+      "from": "legacy"
+    },
+    "Cut": {
+      "src": "Cut",
+      "zh": "剪切",
+      "from": "legacy"
+    },
+    "Delete": {
+      "src": "Delete",
+      "zh": "删除",
+      "from": "legacy"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "from": "legacy"
+    },
+    "OK": {
+      "src": "OK",
+      "zh": "确认",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} {1} + {2} = Y\n{3} = Z, {4} = X",
+      "replacement": "{0} {1} + {2} = Y\n{3} = Z, {4} = X",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:LocalizationManager::TryTranslate",
+        "call:LocalizationManager::TryTranslate",
+        "call:LocalizationManager::TryTranslate",
+        "call:LocalizationManager::TryTranslate",
+        "call:LocalizationManager::TryTranslate"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.Blueprint.CreateKeyHint"
+      ]
+    },
+    {
+      "template": "{0} {1} + {2} = Y",
+      "replacement": "{0} {1} + {2} = Y",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:LocalizationManager::TryTranslate",
+        "call:LocalizationManager::TryTranslate",
+        "call:LocalizationManager::TryTranslate"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.Blueprint.CreateKeyHint"
+      ]
+    },
+    {
+      "template": "{0} = Z, {1} = X",
+      "replacement": "{0} = Z, {1} = X",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:LocalizationManager::TryTranslate",
+        "call:LocalizationManager::TryTranslate"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.Blueprint.CreateKeyHint"
+      ]
+    },
+    {
+      "template": "Usage: {0} [blueprint_id]\r\nblueprint_id: ID of the blueprint according to bp.local",
+      "replacement": "用法：{0} [blueprint_id]\r\nblueprint_id：对应 bp.local 中的蓝图 ID",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleCommand::get_Name"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/DeleteBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Usage: {0} [blueprint_id]\r",
+      "replacement": "用法：{0} [blueprint_id]\r",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleCommand::get_Name"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/DeleteBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Removed blueprint {0}",
+      "replacement": "已移除蓝图 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/DeleteBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Loaded blueprint {0} from server",
+      "replacement": "已从服务器加载蓝图 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:<>c__DisplayClass4_0.id"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/PullBlueprintCommand/<>c__DisplayClass4_0.<Run>b__0"
+      ]
+    },
+    {
+      "template": "Usage: {0} [blueprint_id] ([rotation])\r\nblueprint_id: ID of the blueprint according to bp.local, or of a clipboard blueprint (__001)\r\nrotation: Rotation on the Y-Axis in degrees (default: 0)",
+      "replacement": "用法：{0} [blueprint_id] ([rotation])\r\nblueprint_id：对应 bp.local 中的蓝图 ID，或剪贴板蓝图 (__001)\r\nrotation：绕Y轴的旋转角度（默认：0）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleCommand::get_Name"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/ThumbnailBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Usage: {0} [blueprint_id] ([rotation])\r",
+      "replacement": "用法：{0} [blueprint_id] ([rotation])\r",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleCommand::get_Name"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/ThumbnailBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Blueprint {0} not found",
+      "replacement": "未找到蓝图 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/ThumbnailBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Created thumbnail for {0}",
+      "replacement": "已为 {0} 创建缩略图",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/ThumbnailBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Usage: {0} [blueprint_id]\r\nblueprint_id: ID of the blueprint according to bp.local, or of a clipboard blueprint (__001)\r\nA local blueprint is copied to a file, a clipboard blueprint to a clipboard blueprint.",
+      "replacement": "用法：{0} [blueprint_id]\r\nblueprint_id：对应 bp.local 中的蓝图 ID，或剪贴板蓝图 (__001)\r\n本地蓝图会复制为文件，剪贴板蓝图会复制为剪贴板蓝图。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleCommand::get_Name"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/MirrorBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "Created mirrored copy {0} ({1})",
+      "replacement": "已创建镜像副本 {0}（{1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Blueprint.ID",
+        "field:Blueprint.Name"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintCommands/MirrorBlueprintCommand.Run"
+      ]
+    },
+    {
+      "template": "{0} (mirrored)",
+      "replacement": "{0}（镜像）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_0"
+      ],
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintMirror.MirroredName"
+      ]
+    },
+    {
+      "template": "{{ Material = {0}, OriginalColor = {1}, OriginalEmissionColor = {2} }}",
+      "replacement": "{{ Material = {0}, OriginalColor = {1}, OriginalEmissionColor = {2} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`3.ToString"
+      ]
+    },
+    {
+      "template": "Wrote {0} pieces to {1}",
+      "replacement": "已将 {0} 个部件写入 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Blueprint.ToFile"
+      ]
+    },
+    {
+      "template": "{0} blueprint{1}",
+      "replacement": "{0} 蓝图{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintDictionary.ToString"
+      ]
+    },
+    {
+      "template": "Failed in BlueprintTabElements: {0}",
+      "replacement": "BlueprintTabElements 中失败：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BlueprintTabElements.Register"
+      ]
+    },
+    {
+      "template": "Blueprint {0} already exists in {1}.",
+      "replacement": "蓝图 {0} 已存在于 {1}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintListDisplay.AddBlueprint"
+      ]
+    },
+    {
+      "template": "Failed in BlueprintDetailDisplay: {0}",
+      "replacement": "BlueprintDetailDisplay 中失败：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.BlueprintDetailDisplay.Register"
+      ]
+    },
+    {
+      "template": "Error while placing terrain mod line: {0}\n{1}",
+      "replacement": "放置地形修改线时出错：{0}\n{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "{0} is blacklisted, not placing @{1}",
+      "replacement": "{0} 已列入黑名单，不在 @{1} 放置",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "{0} not found, you are probably missing a dependency, not placing @{1}",
+      "replacement": "未找到 {0}，你可能缺少前置依赖，不在 @{1} 放置",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "No ZNetView for {0}!!??",
+      "replacement": "{0} 没有 ZNetView！！？？",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "ItemStand items not found, not adding items @{0}",
+      "replacement": "未找到武器架物品，不在 @{0} 添加物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "ArmorStand items not found, not adding items @{0}",
+      "replacement": "未找到护甲架物品，不在 @{0} 添加物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "Invalid container contents for {0} @{1}, placing it empty",
+      "replacement": "{0} @{1} 的容器内容无效，将空置放置",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "Error while placing piece line: {0}\n{1}",
+      "replacement": "放置建筑件行时出错：{0}\n{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Blueprints.Components.PlacementComponent.PlaceBlueprint"
+      ]
+    },
+    {
+      "template": "Allow usage of blueprint rune for clients connecting to the server.{0}Admins are always allowed to use it.",
+      "replacement": "允许连接到服务器的客户端使用蓝图符文。{0}管理员始终可以使用。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Config.Init"
+      ]
+    },
+    {
+      "template": "Allow placement of blueprints without materials on this server.{0}Admins are always allowed to use it.",
+      "replacement": "允许在本服务器上无材料放置蓝图。{0}管理员始终可以使用。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Config.Init"
+      ]
+    },
+    {
+      "template": "Allow usage of the terrain modification tools on this server.{0}Admins are always allowed to use them.",
+      "replacement": "允许在本服务器上使用地形修改工具。{0}管理员始终可以使用。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Config.Init"
+      ]
+    },
+    {
+      "template": "Allow clients to use the Hotkey to access server blueprints.{0}Admins are always allowed to use it.",
+      "replacement": "允许客户端使用热键访问服务器蓝图。{0}管理员始终可以使用。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Config.Init"
+      ]
+    },
+    {
+      "template": "Comma separated list of prefab names to exclude from the planned piece table on this server{0}Admins are always allowed to build them.",
+      "replacement": "以此服务器上规划部件表中要排除的 prefab 名称组成的逗号分隔列表{0}管理员始终可以建造它们。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Config.Init"
+      ]
+    },
+    {
+      "template": "Prefab {0} does not exist",
+      "replacement": "Prefab {0} 不存在",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Plans.PlanCommands/AddBlacklistCommand.Run"
+      ]
+    },
+    {
+      "template": "Prefab {0} has no piece component",
+      "replacement": "Prefab {0} 没有部件组件",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Plans.PlanCommands/AddBlacklistCommand.Run"
+      ]
+    },
+    {
+      "template": "Planned {0}",
+      "replacement": "已规划 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlanBuild.Plans.PlanPiece.GetHoverName"
+      ]
+    }
+  ],
+  "tokens": {
+    "hud_snappoint": {
+      "src": "Recreated Snappoint",
+      "zh": "重建的吸附点"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_panel_stat_prefab": {
+      "src": "Prefab",
+      "zh": "预制体"
+    },
+    "piece_blueprint_terrainmod": {
+      "src": "Terrain modification marker",
+      "zh": "地形修改标记"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "hoe_shape_square": {
+      "src": "Square",
+      "zh": "方形"
+    },
+    "item_plan_crystal": {
+      "src": "Skuld Crystal",
+      "zh": "斯库尔德水晶"
+    },
+    "item_plan_crystal_description": {
+      "src": "A crystal imbued with the power of Skuld. Allows the wearer to see into the future.",
+      "zh": "一枚注入了斯库尔德之力的水晶。使佩戴者得以窥见未来。"
+    },
+    "message_plan_crystal_start": {
+      "src": "You see things as they will be",
+      "zh": "你看见了事物未来的模样"
+    },
+    "message_plan_crystal_stop": {
+      "src": "Your vision of the future fades",
+      "zh": "你对未来的预见正在消退"
+    },
+    "item_plan_hammer": {
+      "src": "Plan Hammer",
+      "zh": "规划锤"
+    },
+    "item_plan_hammer_description": {
+      "src": "Plan the construction of pieces.",
+      "zh": "规划建造件的施工。"
+    },
+    "plan_piece_hover_hold": {
+      "src": "Hold",
+      "zh": "按住"
+    },
+    "plan_piece_hover_add_material": {
+      "src": "Add material",
+      "zh": "添加材料"
+    },
+    "plan_piece_hover_add_all_materials": {
+      "src": "Add all materials",
+      "zh": "添加全部材料"
+    },
+    "plan_piece_hover_build": {
+      "src": "Build",
+      "zh": "建造"
+    },
+    "message_plan_piece_need_hammer": {
+      "src": "You need a plan hammer to build",
+      "zh": "你需要一把规划锤才能建造"
+    },
+    "message_plan_piece_not_enough_support": {
+      "src": "Not enough support",
+      "zh": "支撑不足"
+    },
+    "item_plan_piece_name": {
+      "src": "$1 (Plan)",
+      "zh": "$1（规划）"
+    },
+    "item_plan_piece_description": {
+      "src": "Plan the construction of a $1",
+      "zh": "规划 $1 的施工"
+    },
+    "piece_plan_totem": {
+      "src": "Plan Totem",
+      "zh": "规划图腾"
+    },
+    "piece_plan_totem_desc": {
+      "src": "Builds planned pieces in an area around it",
+      "zh": "在其周围区域内建造已规划的建造件"
+    },
+    "piece_plan_totem_container": {
+      "src": "Container",
+      "zh": "货箱"
+    },
+    "piece_plan_totem_missing": {
+      "src": "Missing crafting stations:",
+      "zh": "缺少制作站："
+    },
+    "piece_plan_totem_connected": {
+      "src": "$1 connected plans ($2 supported)",
+      "zh": "$1 个已连接的规划（$2 个已支撑）"
+    },
+    "piece_plan_totem_required": {
+      "src": "Required materials:",
+      "zh": "所需材料："
+    },
+    "piece_plan_totem_enable": {
+      "src": "Enable",
+      "zh": "启用"
+    },
+    "piece_plan_totem_disable": {
+      "src": "Disable",
+      "zh": "禁用"
+    },
+    "piece_plan_totem_disabled": {
+      "src": "Disabled",
+      "zh": "禁用"
+    },
+    "piece_plan_delete": {
+      "src": "Delete",
+      "zh": "删除"
+    },
+    "piece_plan_delete_desc": {
+      "src": "Delete a planned piece",
+      "zh": "删除一个已规划的建造件"
+    },
+    "hud_plandelete": {
+      "src": "Delete plan",
+      "zh": "删除规划"
+    },
+    "piece_world_standing_blueprint_rune": {
+      "src": "Standing Blueprint Rune",
+      "zh": "立式蓝图符文"
+    },
+    "piece_world_standing_blueprint_rune_desc": {
+      "src": "A large blueprint rune to share blueprints with others",
+      "zh": "一枚大型蓝图符文，用于与他人分享蓝图"
+    },
+    "piece_world_blueprint_rune_stack": {
+      "src": "Blueprint Rune Library",
+      "zh": "蓝图符文库"
+    },
+    "piece_world_blueprint_rune_stack_desc": {
+      "src": "A collection of blueprint runes to share blueprints with others",
+      "zh": "一组蓝图符文的集合，用于与他人分享蓝图"
+    },
+    "piece_world_blueprint_rune_open": {
+      "src": "Open Blueprint Marketplace",
+      "zh": "打开蓝图市场"
+    },
+    "item_blueprintrune": {
+      "src": "Blueprint Rune",
+      "zh": "蓝图符文"
+    },
+    "item_blueprintrune_desc": {
+      "src": "Save structures and rebuild exact copies of them somewhere else.",
+      "zh": "保存建筑，并在别处精确重建其复制品。"
+    },
+    "msg_blueprintrune_disabled": {
+      "src": "Blueprint Rune disabled",
+      "zh": "蓝图符文已禁用"
+    },
+    "piece_blueprint": {
+      "src": "Blueprint",
+      "zh": "蓝图"
+    },
+    "piece_blueprint_desc": {
+      "src": "Creates the structure attached to this blueprint.",
+      "zh": "创建附着于此蓝图上的建筑。"
+    },
+    "piece_blueprint_capture": {
+      "src": "Create new blueprint",
+      "zh": "创建新蓝图"
+    },
+    "piece_blueprint_capture_desc": {
+      "src": "Directly create a new blueprint of a structure (quick select)",
+      "zh": "直接为某建筑创建新蓝图（快速选择）"
+    },
+    "piece_blueprint_select_bp": {
+      "src": "Blueprint: $1",
+      "zh": "蓝图：$1"
+    },
+    "piece_blueprint_select_desc": {
+      "src": "$1 pieces",
+      "zh": "$1 个部件"
+    },
+    "piece_blueprint_select_snappoints_desc": {
+      "src": "$1 snap point markers",
+      "zh": "$1 个吸附点标记"
+    },
+    "piece_blueprint_select_center_desc": {
+      "src": "$1 center markers",
+      "zh": "$1 个中心标记"
+    },
+    "piece_blueprint_select_terrainmod_desc": {
+      "src": "$1 terrain mods",
+      "zh": "$1 处地形修改"
+    },
+    "piece_blueprint_select_add": {
+      "src": "Add to blueprint selection",
+      "zh": "添加到蓝图选择"
+    },
+    "piece_blueprint_select_add_desc": {
+      "src": "Select the pieces you want to save as a blueprint with this tool. When you are happy with your selection, use the Save tool to create the blueprint.",
+      "zh": "用此工具选择你想要保存为蓝图的建造件。当选择满意后，使用保存工具创建蓝图。"
+    },
+    "piece_blueprint_select_remove": {
+      "src": "Remove from blueprint selection",
+      "zh": "从蓝图选择中移除"
+    },
+    "piece_blueprint_select_remove_desc": {
+      "src": "Remove pieces from your current selection again if you don't want to include them in the blueprint.",
+      "zh": "若不想将某些建造件纳入蓝图，可再次从当前选择中移除它们。"
+    },
+    "piece_blueprint_select_edit": {
+      "src": "Edit selection",
+      "zh": "编辑选择"
+    },
+    "piece_blueprint_select_edit_desc": {
+      "src": "Copy, save or delete your current selection",
+      "zh": "复制、保存或删除你当前的选项"
+    },
+    "msg_select_delete_disabled": {
+      "src": "Deletion not allowed",
+      "zh": "不允许删除"
+    },
+    "msg_select_cut_disabled": {
+      "src": "Cutout not allowed",
+      "zh": "不允许挖空"
+    },
+    "piece_blueprint_snappoint": {
+      "src": "Snap point marker",
+      "zh": "吸附点标记"
+    },
+    "piece_blueprint_snappoint_desc": {
+      "src": "These markers are consumed when creating a blueprint, and are saved in the blueprint as Snap Points instead of normal pieces.",
+      "zh": "这些标记在创建蓝图时会被消耗，并以吸附点而非普通建造件的形式保存在蓝图中。"
+    },
+    "piece_blueprint_centerpoint": {
+      "src": "Center point marker",
+      "zh": "中心点标记"
+    },
+    "piece_blueprint_centerpoint_desc": {
+      "src": "This marker is consumed when creating a blueprint, and will be used to determine the center of your blueprint.",
+      "zh": "此标记在创建蓝图时会被消耗，将用于确定蓝图的中心。"
+    },
+    "piece_blueprint_terrainmod_desc": {
+      "src": "These markers are consumed when creating a blueprint, and will be used to create terrain modifications when placing this blueprint.",
+      "zh": "这些标记在创建蓝图时会被消耗，将用于在放置该蓝图时创建地形修改。"
+    },
+    "piece_blueprint_edit": {
+      "src": "Edit blueprint",
+      "zh": "编辑蓝图"
+    },
+    "piece_blueprint_edit_desc": {
+      "src": "Edit or delete placed blueprints",
+      "zh": "编辑或删除已放置的蓝图"
+    },
+    "piece_blueprint_delete": {
+      "src": "Remove planned pieces",
+      "zh": "移除已规划的建造件"
+    },
+    "piece_blueprint_delete_desc": {
+      "src": "Remove planned pieces or remove all planned pieces in a radius",
+      "zh": "移除已规划的建造件，或移除一定半径内的所有已规划建造件"
+    },
+    "piece_blueprint_objects": {
+      "src": "Deletion tools",
+      "zh": "删除工具"
+    },
+    "piece_blueprint_objects_desc": {
+      "src": "Remove vegetation and objects",
+      "zh": "移除植被与物体"
+    },
+    "piece_blueprint_terrain": {
+      "src": "Terrain tools",
+      "zh": "地形工具"
+    },
+    "piece_blueprint_terrain_desc": {
+      "src": "Flatten the ground or reset the terrain",
+      "zh": "平整地面或重置地形"
+    },
+    "piece_blueprint_paint": {
+      "src": "Paint tools",
+      "zh": "涂装工具"
+    },
+    "piece_blueprint_paint_desc": {
+      "src": "Reset terrain paint or apply new paint",
+      "zh": "重置地形涂装或施加新涂装"
+    },
+    "hud_bpedit": {
+      "src": "Edit blueprint",
+      "zh": "编辑蓝图"
+    },
+    "hud_bpcamera": {
+      "src": "and scroll for camera distance",
+      "zh": "并滚轮以调整镜头距离"
+    },
+    "msg_bpcapture_save": {
+      "src": "Save Blueprint ($1 pieces captured)",
+      "zh": "保存蓝图（已捕获 $1 个建造件）"
+    },
+    "hud_bpradius": {
+      "src": "Change radius",
+      "zh": "修改半径"
+    },
+    "hud_bpplace": {
+      "src": "Place",
+      "zh": "放置"
+    },
+    "hud_bpdirect": {
+      "src": "Direct build",
+      "zh": "直接建造"
+    },
+    "hud_bpplanned": {
+      "src": "Planned build",
+      "zh": "规划建造"
+    },
+    "hud_bpresetoffset": {
+      "src": "Reset the offset on all axes",
+      "zh": "重置所有轴向上的偏移"
+    },
+    "hud_bpmirror": {
+      "src": "Mirror view",
+      "zh": "镜像视图"
+    },
+    "hud_bpunmirror": {
+      "src": "Unmirror view (mirrored)",
+      "zh": "取消镜像视图（已镜像）"
+    },
+    "hud_bpmirrorcopy": {
+      "src": "Create a mirrored copy",
+      "zh": "创建镜像副本"
+    },
+    "msg_bpmirrored": {
+      "src": "Mirrored view",
+      "zh": "镜像视图"
+    },
+    "msg_bpunmirrored": {
+      "src": "Original view",
+      "zh": "原始视图"
+    },
+    "msg_bpmirrorcopy": {
+      "src": "Created mirrored copy $1",
+      "zh": "已创建镜像副本 $1"
+    },
+    "bp_mirrored_view": {
+      "src": "$1 (mirrored)",
+      "zh": "$1（已镜像）"
+    },
+    "hud_bprotatepiece": {
+      "src": "Rotate",
+      "zh": "旋转"
+    },
+    "hud_bpoffsetpiece": {
+      "src": "Offset: ",
+      "zh": "偏移："
+    },
+    "msg_direct_build_disabled": {
+      "src": "Direct build disabled",
+      "zh": "直接建造已禁用"
+    },
+    "msg_blueprint_select_inactive": {
+      "src": "Selection tool inactive",
+      "zh": "选择工具未激活"
+    },
+    "msg_blueprint_select_empty": {
+      "src": "Selection is empty",
+      "zh": "选择为空"
+    },
+    "hud_bpcapture": {
+      "src": "Create blueprint",
+      "zh": "创建蓝图"
+    },
+    "hud_bpcapture_vanilla": {
+      "src": "Capture vanilla snap points",
+      "zh": "捕获原版吸附点"
+    },
+    "hud_bpcapture_highlight": {
+      "src": "Highlight selected pieces",
+      "zh": "高亮显示已选建造件"
+    },
+    "hud_blueprint_select_add": {
+      "src": "Add hovered",
+      "zh": "添加悬停项"
+    },
+    "hud_blueprint_select_add_switch": {
+      "src": "Switch to remove tool",
+      "zh": "切换到移除工具"
+    },
+    "hud_blueprint_select_add_radius": {
+      "src": "Add in radius, Scroll: Change radius",
+      "zh": "按半径添加，滚轮：更改半径"
+    },
+    "hud_blueprint_select_add_connected": {
+      "src": "Add connected",
+      "zh": "添加相连项"
+    },
+    "hud_blueprint_select_add_between": {
+      "src": "Select start and end piece",
+      "zh": "选择起点与终点建造件"
+    },
+    "hud_blueprint_select_remove": {
+      "src": "Remove hovered",
+      "zh": "移除悬停项"
+    },
+    "hud_blueprint_select_remove_switch": {
+      "src": "Switch to add tool",
+      "zh": "切换到添加工具"
+    },
+    "hud_blueprint_select_remove_radius": {
+      "src": "Remove in radius, Scroll: Change radius",
+      "zh": "按半径移除，滚轮：更改半径"
+    },
+    "hud_blueprint_select_remove_connected": {
+      "src": "Remove connected",
+      "zh": "移除相连项"
+    },
+    "hud_blueprint_select_clear": {
+      "src": "Clear selection",
+      "zh": "清空选择"
+    },
+    "hud_blueprint_select_edit": {
+      "src": "Open selection menu",
+      "zh": "打开选择菜单"
+    },
+    "hud_bpsnappoint": {
+      "src": "Place snap point",
+      "zh": "放置吸附点"
+    },
+    "hud_bpcenterpoint": {
+      "src": "Place center point",
+      "zh": "放置中心点"
+    },
+    "hud_bpterrainmod": {
+      "src": "Place terrain modificator",
+      "zh": "放置地形修改器"
+    },
+    "hud_bpremovemarker": {
+      "src": "Remove marker",
+      "zh": "移除标记"
+    },
+    "hud_bprotate": {
+      "src": "Rotate point",
+      "zh": "旋转点"
+    },
+    "hud_bpdelete": {
+      "src": "Remove planned piece",
+      "zh": "移除已规划的建造件"
+    },
+    "hud_bpdelete_all": {
+      "src": "Hold to remove the whole blueprint",
+      "zh": "长按以移除整个蓝图"
+    },
+    "hud_bpdelete_radius": {
+      "src": "Hold to remove pieces in a radius",
+      "zh": "长按以移除一定半径内的建造件"
+    },
+    "msg_removed_plans": {
+      "src": "Removed $1 plan(s)",
+      "zh": "已移除 $1 个规划"
+    },
+    "hud_bpobjects_deleteveg": {
+      "src": "Delete vegetation",
+      "zh": "删除植被"
+    },
+    "hud_bpobjects_deletepieces": {
+      "src": "Delete pieces",
+      "zh": "删除建筑"
+    },
+    "hud_bpobjects_deleteall": {
+      "src": "Delete everything",
+      "zh": "删除一切"
+    },
+    "msg_removed_objects": {
+      "src": "Removed $1 object(s)",
+      "zh": "已移除 $1 个物体"
+    },
+    "hud_bpterrain_flatten": {
+      "src": "Flatten terrain",
+      "zh": "平整地形"
+    },
+    "hud_bpterrain_alt": {
+      "src": "Reset terrain, Scroll to move Y-Axis",
+      "zh": "重置地形，滚轮以移动 Y 轴"
+    },
+    "hud_bpterrain_ctrl": {
+      "src": "Smooth edges, Scroll to rotate marker",
+      "zh": "平滑边缘，滚轮以旋转标记"
+    },
+    "hud_bpterrain_marker": {
+      "src": "Switch circle and rectangle marker",
+      "zh": "切换圆形与矩形标记"
+    },
+    "hud_bppaint_reset": {
+      "src": "Reset paint",
+      "zh": "重置涂装"
+    },
+    "hud_bppaint_alt": {
+      "src": "Paint paved",
+      "zh": "绘制铺石"
+    },
+    "hud_bppaint_ctrl": {
+      "src": "Paint dirt, Scroll to rotate marker",
+      "zh": "涂抹泥土，滚轮以旋转标记"
+    },
+    "hud_bppaint_marker": {
+      "src": "Switch circle and rectangle marker",
+      "zh": "切换圆形与矩形标记"
+    },
+    "hud_bpsquare_width": {
+      "src": "+ $1 and scroll for rectangle width",
+      "zh": "+ $1 并滚轮以调整矩形宽度"
+    },
+    "hud_bpsquare_depth": {
+      "src": "+ $1 and scroll for rectangle depth",
+      "zh": "+ $1 并滚轮以调整矩形深度"
+    },
+    "hud_bpterrain_tilt": {
+      "src": "+ $1 and scroll to tilt the marker for a slope",
+      "zh": "+ $1 并滚轮以倾斜标记形成斜坡"
+    },
+    "hud_bpterrain_slope": {
+      "src": "Slope",
+      "zh": "坡度"
+    },
+    "msg_terrain_disabled": {
+      "src": "Terrain tools disabled",
+      "zh": "地形工具已禁用"
+    },
+    "gui_bpsave_pieces": {
+      "src": "Pieces: $1",
+      "zh": "建造件：$1"
+    },
+    "gui_bpsave_centermarkers": {
+      "src": "Center Markers: $1",
+      "zh": "中心标记：$1"
+    },
+    "gui_bpsave_snappoints": {
+      "src": "Snap Point Markers: $1",
+      "zh": "吸附点标记：$1"
+    },
+    "gui_bpsave_terrainmods": {
+      "src": "Terrain Mods: $1",
+      "zh": "地形修改：$1"
+    },
+    "gui_bpmarket_saveblueprint": {
+      "src": "Save Blueprint",
+      "zh": "保存蓝图"
+    },
+    "gui_bpmarket_localblueprints": {
+      "src": "Local",
+      "zh": "本地"
+    },
+    "gui_bpmarket_clipboardblueprints": {
+      "src": "Clipboard",
+      "zh": "剪贴板"
+    },
+    "gui_bpmarket_serverblueprints": {
+      "src": "Server",
+      "zh": "服务器"
+    },
+    "gui_bpmarket_creator": {
+      "src": "Creator:",
+      "zh": "创建者："
+    },
+    "gui_bpmarket_count": {
+      "src": "Pieces:",
+      "zh": "部件："
+    },
+    "gui_bpmarket_snappoints": {
+      "src": "Snap Points:",
+      "zh": "吸附点："
+    },
+    "gui_bpmarket_terrainmods": {
+      "src": "Terrain Mods:",
+      "zh": "地形修改："
+    },
+    "gui_bpmarket_thumbnail": {
+      "src": "Create Thumbnail",
+      "zh": "创建缩略图"
+    },
+    "gui_bpmarket_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "gui_bpmarket_name_placeholder": {
+      "src": "Enter Name...",
+      "zh": "输入名称……"
+    },
+    "gui_bpmarket_category": {
+      "src": "Category",
+      "zh": "分类"
+    },
+    "gui_bpmarket_category_placeholder": {
+      "src": "Enter Category...",
+      "zh": "输入分类……"
+    },
+    "gui_bpmarket_description": {
+      "src": "Description",
+      "zh": "描述"
+    },
+    "gui_bpmarket_description_placeholder": {
+      "src": "Enter Description...",
+      "zh": "输入描述……"
+    },
+    "gui_bpmarket_save": {
+      "src": "Save",
+      "zh": "保存"
+    },
+    "gui_bpmarket_upload": {
+      "src": "Upload",
+      "zh": "上传"
+    },
+    "gui_bpmarket_download": {
+      "src": "Download",
+      "zh": "下载"
+    },
+    "gui_bpmarket_delete": {
+      "src": "Delete",
+      "zh": "删除"
+    },
+    "gui_bpmarket_confirm": {
+      "src": "Confirm",
+      "zh": "确认"
+    },
+    "gui_bpmarket_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "gui_bpmarket_ok": {
+      "src": "OK",
+      "zh": "确认"
+    },
+    "gui_bpmarket_overlay_applied": {
+      "src": "Action Is Being Applied",
+      "zh": "正在应用操作"
+    },
+    "gui_bpmarket_working": {
+      "src": "Working",
+      "zh": "运作中"
+    },
+    "gui_bpmarket_savebp": {
+      "src": "Save $1 Blueprint $2",
+      "zh": "保存 $1 蓝图 $2"
+    },
+    "gui_bpmarket_transferbp": {
+      "src": "Transfer $1 Blueprint $2",
+      "zh": "传输 $1 蓝图 $2"
+    },
+    "gui_bpmarket_deletebp": {
+      "src": "Delete $1 Blueprint $2",
+      "zh": "删除 $1 蓝图 $2"
+    },
+    "gui_bpmarket_pieces": {
+      "src": "$1 pieces",
+      "zh": "$1 个部件"
+    },
+    "msg_bpmarket_server_disabled": {
+      "src": "Server blueprints disabled",
+      "zh": "服务器蓝图已禁用"
+    },
+    "msg_bpmarket_notconnected": {
+      "src": "Not connected",
+      "zh": "未连接"
+    },
+    "msg_bpmarket_hosting": {
+      "src": "You are hosting this world, your local blueprints are the server blueprints",
+      "zh": "你正在主持此世界，你的本地蓝图即为服务器蓝图"
+    },
+    "msg_bpmarket_admin_restricted": {
+      "src": "Only admins can edit server blueprints",
+      "zh": "只有管理员才能编辑服务器蓝图"
+    },
+    "msg_bpmarket_save_failed": {
+      "src": "Could not save blueprint",
+      "zh": "无法保存蓝图"
+    },
+    "msg_bpmarket_notfound": {
+      "src": "Blueprint $1 not found",
+      "zh": "未找到蓝图 $1"
+    },
+    "gui_desc_id": {
+      "src": "ID:",
+      "zh": "ID："
+    },
+    "gui_desc_pieces": {
+      "src": "Pieces:",
+      "zh": "部件："
+    },
+    "gui_desc_description": {
+      "src": "Description:",
+      "zh": "描述："
+    },
+    "gui_desc_materials": {
+      "src": "Materials:",
+      "zh": "材料："
+    },
+    "gui_desc_materials_incomplete": {
+      "src": "(incomplete, pieces missing)",
+      "zh": "（不完整，缺少建造件）"
+    },
+    "hud_terrainmod_interact": {
+      "src": "Change values",
+      "zh": "更改数值"
+    },
+    "gui_terrainmod_shape": {
+      "src": "Shape",
+      "zh": "形状"
+    },
+    "gui_terrainmod_radius": {
+      "src": "Radius",
+      "zh": "半径"
+    },
+    "gui_terrainmod_radius_placeholder": {
+      "src": "Enter radius...",
+      "zh": "输入半径……"
+    },
+    "gui_terrainmod_rotation": {
+      "src": "Rotation",
+      "zh": "旋转"
+    },
+    "gui_terrainmod_rotation_placeholder": {
+      "src": "Enter rotation...",
+      "zh": "输入旋转角度……"
+    },
+    "gui_terrainmod_smooth": {
+      "src": "Smooth",
+      "zh": "平滑度"
+    },
+    "gui_terrainmod_smooth_placeholder": {
+      "src": "Enter smooth...",
+      "zh": "输入平滑度……"
+    },
+    "gui_terrainmod_paint": {
+      "src": "Paint",
+      "zh": "地表"
+    },
+    "gui_terrainmod_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "gui_terrainmod_save": {
+      "src": "Save",
+      "zh": "保存"
+    },
+    "gui_selection_copy": {
+      "src": "Copy",
+      "zh": "复制"
+    },
+    "gui_selection_cut": {
+      "src": "Cut",
+      "zh": "剪切"
+    },
+    "gui_selection_save": {
+      "src": "Save",
+      "zh": "保存"
+    },
+    "gui_selection_snappoints": {
+      "src": "Save current snap points",
+      "zh": "保存当前吸附点"
+    },
+    "gui_selection_markers": {
+      "src": "Keep markers",
+      "zh": "保留标记"
+    },
+    "gui_selection_delete": {
+      "src": "Delete",
+      "zh": "删除"
+    },
+    "gui_selection_clear": {
+      "src": "Clear",
+      "zh": "清除"
+    },
+    "gui_selection_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "mp_blueprints_guide_title": {
+      "src": "Blueprints",
+      "zh": "蓝图"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "vnpc_level": {
+      "src": "Level",
+      "zh": "等级"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "mp_legend_where_chest": {
+      "src": "chest",
+      "zh": "上装"
+    },
+    "hoe_key_scroll": {
+      "src": "Scroll",
+      "zh": "滚动"
+    },
+    "piece_plateautem_tools": {
+      "src": "Tools",
+      "zh": "工具"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    },
+    "mp_hb_p_build_title": {
+      "src": "Building",
+      "zh": "建材"
+    },
+    "mp_choice_server": {
+      "src": "Server",
+      "zh": "服务器"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "hoe_shape_circle": {
+      "src": "Circle",
+      "zh": "圆点"
+    }
+  }
+}

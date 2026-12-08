@@ -1,0 +1,169 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "easyvitals.client.only",
+    "targetName": "EasyVitals",
+    "targetVersion": "1.0.0",
+    "displayName": "Easy Vitals - 轻松生存",
+    "md5": "99e443bfdf22ddf6bcf07dad3b2f4009",
+    "size": 22528
+  },
+  "objects": {
+    "config_section": {
+      "1 - Item Weight": "1 - 物品重量",
+      "2 - Food Duration": "2 - 食物持续时间",
+      "3 - Potion Duration": "3 - 药水持续时间",
+      "4 - Map Discovery": "4 - 地图探索",
+      "5 - Boss Power Duration": "5 - 首领能力持续时间",
+      "6 - Rested Duration": "6 - 休息加成持续时间",
+      "7 - Resting Time": "7 - 获得休息所需时间",
+      "8 - Equipment Speed": "8 - 装备速度惩罚",
+      "9 - Food Full Effect": "9 - 食物满血效果"
+    },
+    "config": {
+      "1 - Item Weight::Enabled": {
+        "name": "启用"
+      },
+      "1 - Item Weight::Multiplier": {
+        "name": "倍率"
+      },
+      "2 - Food Duration::Enabled": {
+        "name": "启用"
+      },
+      "2 - Food Duration::Multiplier": {
+        "name": "倍率"
+      },
+      "3 - Potion Duration::Enabled": {
+        "name": "启用"
+      },
+      "3 - Potion Duration::Multiplier": {
+        "name": "倍率"
+      },
+      "3 - Potion Duration::MinDuration": {
+        "name": "最短持续时间"
+      },
+      "3 - Potion Duration::SkipNameContains": {
+        "name": "跳过名称含以下内容的条目"
+      },
+      "4 - Map Discovery::Enabled": {
+        "name": "启用"
+      },
+      "4 - Map Discovery::Multiplier": {
+        "name": "倍率"
+      },
+      "5 - Boss Power Duration::Enabled": {
+        "name": "启用"
+      },
+      "5 - Boss Power Duration::Multiplier": {
+        "name": "倍率"
+      },
+      "6 - Rested Duration::Enabled": {
+        "name": "启用"
+      },
+      "6 - Rested Duration::Multiplier": {
+        "name": "倍率"
+      },
+      "7 - Resting Time::Enabled": {
+        "name": "启用"
+      },
+      "7 - Resting Time::Seconds": {
+        "name": "秒"
+      },
+      "8 - Equipment Speed::Enabled": {
+        "name": "启用"
+      },
+      "8 - Equipment Speed::Value": {
+        "name": "数值"
+      },
+      "8 - Equipment Speed::OnlyExistingPenalty": {
+        "name": "仅对原有减速生效"
+      },
+      "9 - Food Full Effect::Enabled": {
+        "name": "启用"
+      }
+    }
+  },
+  "strings": {
+    "1 - Item Weight": {
+      "src": "1 - Item Weight",
+      "zh": "1 - 物品重量",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "2 - Food Duration": {
+      "src": "2 - Food Duration",
+      "zh": "2 - 食物持续时间",
+      "seg": "tips"
+    },
+    "3 - Potion Duration": {
+      "src": "3 - Potion Duration",
+      "zh": "3 - 药水持续时间",
+      "seg": "tips"
+    },
+    "4 - Map Discovery": {
+      "src": "4 - Map Discovery",
+      "zh": "4 - 地图探索",
+      "seg": "tips"
+    },
+    "5 - Boss Power Duration": {
+      "src": "5 - Boss Power Duration",
+      "zh": "5 - 遗忘之力持续时间",
+      "seg": "tips"
+    },
+    "6 - Rested Duration": {
+      "src": "6 - Rested Duration",
+      "zh": "6 - 休息好了持续时间",
+      "seg": "tips"
+    },
+    "7 - Resting Time": {
+      "src": "7 - Resting Time",
+      "zh": "7 - 休息时间",
+      "seg": "tips"
+    },
+    "8 - Equipment Speed": {
+      "src": "8 - Equipment Speed",
+      "zh": "8 - 装备速度",
+      "seg": "tips"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "数值",
+      "seg": "tips"
+    },
+    "9 - Food Full Effect": {
+      "src": "9 - Food Full Effect",
+      "zh": "9 - 食物满值加成",
+      "seg": "tips"
+    },
+    "Explore": {
+      "src": "Explore",
+      "zh": "探索",
+      "seg": "tips"
+    },
+    "OK": {
+      "src": "OK",
+      "zh": "确定",
+      "seg": "tips"
+    },
+    "Food": {
+      "src": "Food",
+      "zh": "食物",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}: {1:P0} -> {2:P0}{3}",
+      "replacement": "{0}: {1:P0} -> {2:P0}{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:EasyVitals.ObjectDbApplier.Apply"
+      ]
+    }
+  ]
+}

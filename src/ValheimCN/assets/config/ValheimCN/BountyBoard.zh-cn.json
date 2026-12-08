@@ -1,0 +1,887 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.quad.bountyboard",
+    "targetName": "BountyBoard",
+    "targetVersion": "1.4.4",
+    "displayName": "BountyBoard - 悬赏告示板",
+    "md5": "dd03181153082e72720b50e46a1f6468",
+    "size": 247808
+  },
+  "objects": {
+    "config_section": {
+      "Notices": "告示",
+      "Contracts": "契约",
+      "Building": "建造",
+      "Tracker": "追踪器"
+    },
+    "config": {
+      "Notices::DaysBetweenNewNotices": {
+        "name": "新告示间隔天数",
+        "desc": {
+          "src": "How many in-game days before the board posts new notices. In multiplayer the server's value applies.",
+          "zh": "告示板隔多少个游戏日张贴新告示。多人游戏时以服务器的设置为准。"
+        }
+      },
+      "Notices::NoticesPerBoard": {
+        "name": "每块告示板的告示数",
+        "desc": {
+          "src": "How many notices are posted. In multiplayer the server's value applies.",
+          "zh": "张贴多少条告示。多人游戏时以服务器的设置为准。"
+        }
+      },
+      "Contracts::MostAtOnce": {
+        "name": "同时数量上限",
+        "desc": {
+          "src": "How many contracts the group can have going at once. A new one can only be taken when one is finished. In multiplayer the server's value applies.",
+          "zh": "这个队伍同时能接多少份契约。必须完成一份才能再接新的。多人游戏时以服务器的设置为准。"
+        }
+      },
+      "Contracts::RewardPercent": {
+        "name": "奖励百分比",
+        "desc": {
+          "src": "Pay as a percentage of the standard rate (50 = half, 200 = double). In multiplayer the server's value applies.",
+          "zh": "奖励按标准数额的百分比发放（50 = 一半，200 = 双倍）。联机时以服务器的数值为准。"
+        }
+      },
+      "Building::Cost": {
+        "name": "花费",
+        "desc": {
+          "src": "What a bounty board costs to build with the hammer (at a workbench). Item prefab names and amounts, separated by commas, like FineWood:12, BronzeNails:30 (Claude Tools' `prefabs <text>` shows exact names). A cost with a mistake in it keeps the last good one. [Synced with Server]",
+          "zh": "用锤子建造一块悬赏告示板的花费（要在工作台上）。写物品的预制体名和数量，用逗号分隔，例如 FineWood:12, BronzeNails:30（Claude Tools 的 `prefabs <text>` 可以查到确切名称）。某项花费写错了，会沿用上一次正确的设置。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Wood:20, LeatherScraps:6, Flint:4",
+          "zh": ""
+        }
+      },
+      "Tracker::ShowOnScreen": {
+        "name": "在屏幕上显示",
+        "desc": {
+          "src": "Show the group's contracts and their progress on your screen (also a switch in the board's menu).",
+          "zh": "在屏幕上显示队伍的悬赏合约及其进度（告示板菜单里也有开关）。"
+        }
+      },
+      "Tracker::X": {
+        "name": "X 位置",
+        "desc": {
+          "src": "Distance from the left edge of the screen (UI pixels).",
+          "zh": "距屏幕左边缘的距离（界面像素）。"
+        }
+      },
+      "Tracker::Y": {
+        "name": "Y 位置",
+        "desc": {
+          "src": "Distance from the top of the screen (UI pixels).",
+          "zh": "距屏幕顶部的距离（界面像素）。"
+        }
+      },
+      "Tracker::Scale": {
+        "name": "尺寸大小",
+        "desc": {
+          "src": "Size of the tracker.",
+          "zh": "追踪器的大小。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "native"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "native"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "native"
+    },
+    "Obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "seg": "native"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "seg": "native"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "seg": "native"
+    },
+    "Needle": {
+      "src": "Needle",
+      "zh": "毒针",
+      "seg": "native"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "seg": "native"
+    },
+    "Barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "seg": "native"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "seg": "native"
+    },
+    "Carapace": {
+      "src": "Carapace",
+      "zh": "甲壳",
+      "seg": "native"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "seg": "native"
+    },
+    "Flametal": {
+      "src": "Flametal",
+      "zh": "焰金属",
+      "seg": "native"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "native"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "seg": "native"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "seg": "native"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "native"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "seg": "native"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "native"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "seg": "native"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "native"
+    },
+    "Gold": {
+      "src": "Gold",
+      "zh": "血金",
+      "seg": "native"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "native"
+    },
+    "bountyboard_piece": {
+      "src": "Bounty Board",
+      "zh": "悬赏告示板",
+      "seg": "pieces"
+    },
+    "bountyboard_piece_desc": {
+      "src": "Posts a few jobs every day: hunt creatures, slay starred ones or bring in loot, and get paid in coins. Finish more to rank up and earn more.",
+      "zh": "每天贴出几份委托：狩猎生物、击杀星级生物或上交战利品，以货币结算报酬。完成得越多，等级越高，报酬越丰厚。",
+      "seg": "pieces"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "homes": [
+        "method:Window.Card"
+      ],
+      "seg": "dialogs"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "homes": [
+        "method:Window.Tick"
+      ],
+      "seg": "dialogs"
+    },
+    "List": {
+      "src": "List",
+      "zh": "列表",
+      "homes": [
+        "method:Window.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Trophy": {
+      "src": "Trophy",
+      "zh": "战利品",
+      "homes": [
+        "method:Window.IconOf"
+      ],
+      "seg": "dialogs"
+    },
+    "bountyboard_hover_read": {
+      "src": "Read the notices",
+      "zh": "查看告示",
+      "seg": "tips"
+    },
+    "bountyboard_hover_reward": {
+      "src": "{0} reward waiting for you",
+      "zh": "有 {0} 份奖励等你领取",
+      "seg": "tips"
+    },
+    "bountyboard_hover_rewards": {
+      "src": "{0} rewards waiting for you",
+      "zh": "有 {0} 份奖励等你领取",
+      "seg": "tips"
+    },
+    "bountyboard_hover_running": {
+      "src": "The group has {0} contract running",
+      "zh": "队伍有 {0} 份委托进行中",
+      "seg": "tips"
+    },
+    "bountyboard_hover_running_many": {
+      "src": "The group has {0} contracts running",
+      "zh": "队伍有 {0} 份委托进行中",
+      "seg": "tips"
+    },
+    "bountyboard_hover_daily": {
+      "src": "New notices are posted every day",
+      "zh": "每天都会贴出新的告示",
+      "seg": "tips"
+    },
+    "bountyboard_star_standard": {
+      "src": "Standard",
+      "zh": "普通",
+      "seg": "tips"
+    },
+    "bountyboard_star_hard": {
+      "src": "Hard",
+      "zh": "困难",
+      "seg": "tips"
+    },
+    "bountyboard_star_brutal": {
+      "src": "Brutal",
+      "zh": "残酷",
+      "seg": "tips"
+    },
+    "bountyboard_rank_newcomers": {
+      "src": "Newcomers",
+      "zh": "新手",
+      "seg": "tips"
+    },
+    "bountyboard_rank_hunters": {
+      "src": "Hunters",
+      "zh": "猎人",
+      "seg": "tips"
+    },
+    "bountyboard_rank_trackers": {
+      "src": "Trackers",
+      "zh": "追踪者",
+      "seg": "tips"
+    },
+    "bountyboard_rank_slayers": {
+      "src": "Slayers",
+      "zh": "屠戮者",
+      "seg": "tips"
+    },
+    "bountyboard_rank_wardens": {
+      "src": "Wardens",
+      "zh": "守望者",
+      "seg": "tips"
+    },
+    "bountyboard_rank_legends": {
+      "src": "Legends",
+      "zh": "传奇",
+      "seg": "tips"
+    },
+    "bountyboard_hunt": {
+      "src": "Hunt  {0} × {1}",
+      "zh": "狩猎  {0} × {1}",
+      "seg": "tips"
+    },
+    "bountyboard_elite": {
+      "src": "Slay starred  {0} × {1}",
+      "zh": "击杀星级  {0} × {1}",
+      "seg": "tips"
+    },
+    "bountyboard_sweep": {
+      "src": "Clear out  {0} × creatures of the {1}",
+      "zh": "清剿  {0} × {1}的生物",
+      "seg": "tips"
+    },
+    "bountyboard_gather": {
+      "src": "Bring  {0} × {1}",
+      "zh": "上交  {0} × {1}",
+      "seg": "tips"
+    },
+    "bountyboard_sweep_target": {
+      "src": "creatures of the {0}",
+      "zh": "{0}的生物",
+      "seg": "tips"
+    },
+    "bountyboard_msg_unavailable": {
+      "src": "That contract is not available.",
+      "zh": "该委托不可接取。",
+      "seg": "tips"
+    },
+    "bountyboard_msg_taken": {
+      "src": "Contract taken: {0}",
+      "zh": "已接取委托：{0}",
+      "seg": "tips"
+    },
+    "bountyboard_msg_progress": {
+      "src": "Contract: {0} {1}/{2}",
+      "zh": "委托：{0} {1}/{2}",
+      "seg": "tips"
+    },
+    "bountyboard_msg_handed": {
+      "src": "Handed in {0}. {1}/{2}",
+      "zh": "已上交 {0}。{1}/{2}",
+      "seg": "tips"
+    },
+    "bountyboard_msg_complete": {
+      "src": "Contract complete: {0}. Collect your reward at a Bounty Board.",
+      "zh": "委托完成：{0}。请到悬赏告示板领取奖励。",
+      "seg": "tips"
+    },
+    "bountyboard_msg_not_earned": {
+      "src": "Only those who worked on that contract share its reward.",
+      "zh": "只有参与过该委托的人才能分享奖励。",
+      "seg": "tips"
+    },
+    "bountyboard_reward": {
+      "src": "Reward: {0}",
+      "zh": "奖励：{0}",
+      "seg": "tips"
+    },
+    "bountyboard_no_answer": {
+      "src": "The host's game is not answering.",
+      "zh": "主机的游戏没有响应。",
+      "seg": "tips"
+    },
+    "bountyboard_no_answer_hint": {
+      "src": "BountyBoard has to be installed on the host too: it keeps the group's contracts.",
+      "zh": "主机也必须安装 BountyBoard：队伍的委托由它保存。",
+      "seg": "tips"
+    },
+    "bountyboard_reading": {
+      "src": "Reading the board...",
+      "zh": "正在读取告示板...",
+      "seg": "tips"
+    },
+    "bountyboard_your_group": {
+      "src": "Your group: {0}",
+      "zh": "你的队伍：{0}",
+      "seg": "tips"
+    },
+    "bountyboard_done_count": {
+      "src": "{0} done",
+      "zh": "已完成 {0}",
+      "seg": "tips"
+    },
+    "bountyboard_rank_bonus": {
+      "src": "+{0}% on rewards",
+      "zh": "奖励 +{0}%",
+      "seg": "tips"
+    },
+    "bountyboard_next_rank": {
+      "src": "next rank at {0}",
+      "zh": "下一等级：{0}",
+      "seg": "tips"
+    },
+    "bountyboard_tab_notices": {
+      "src": "Notices ({0})",
+      "zh": "告示 ({0})",
+      "seg": "tips"
+    },
+    "bountyboard_tab_running": {
+      "src": "Running ({0}/{1})",
+      "zh": "进行中 ({0}/{1})",
+      "seg": "tips"
+    },
+    "bountyboard_tab_rewards": {
+      "src": "Rewards ({0})",
+      "zh": "奖励 ({0})",
+      "seg": "tips"
+    },
+    "bountyboard_none_posted": {
+      "src": "Nothing is posted yet. Check back tomorrow.",
+      "zh": "还没有贴出任何告示。明天再来看看吧。",
+      "seg": "tips"
+    },
+    "bountyboard_full": {
+      "src": "The group is already on {0} contracts. Finish one before taking another.",
+      "zh": "队伍已有 {0} 份委托进行中。完成一份后才能接取新的。",
+      "seg": "tips"
+    },
+    "bountyboard_button_done": {
+      "src": "Done",
+      "zh": "已完成",
+      "seg": "tips"
+    },
+    "bountyboard_button_taken": {
+      "src": "Taken",
+      "zh": "已接取",
+      "seg": "tips"
+    },
+    "bountyboard_button_take": {
+      "src": "Take it",
+      "zh": "接取",
+      "seg": "tips"
+    },
+    "bountyboard_toast_taken": {
+      "src": "Taken for the whole group.",
+      "zh": "已为整个队伍接取。",
+      "seg": "tips"
+    },
+    "bountyboard_none_running": {
+      "src": "No contracts are running. Take one from the notices.",
+      "zh": "没有进行中的委托。从告示中接取一份吧。",
+      "seg": "tips"
+    },
+    "bountyboard_button_hand_in_n": {
+      "src": "Hand in {0}",
+      "zh": "上交 {0}",
+      "seg": "tips"
+    },
+    "bountyboard_button_hand_in": {
+      "src": "Hand in",
+      "zh": "上交",
+      "seg": "tips"
+    },
+    "bountyboard_button_hunting": {
+      "src": "Hunting",
+      "zh": "狩猎中",
+      "seg": "tips"
+    },
+    "bountyboard_toast_handed": {
+      "src": "Handed in {0}.",
+      "zh": "已上交 {0}。",
+      "seg": "tips"
+    },
+    "bountyboard_button_give_back": {
+      "src": "Give back",
+      "zh": "放弃",
+      "seg": "tips"
+    },
+    "bountyboard_none_to_collect": {
+      "src": "Nothing to collect. Finished contracts show up here until you take your reward.",
+      "zh": "没有可领取的奖励。完成的委托会显示在这里，直到你领取奖励。",
+      "seg": "tips"
+    },
+    "bountyboard_button_collect": {
+      "src": "Collect",
+      "zh": "领取",
+      "seg": "tips"
+    },
+    "bountyboard_tip": {
+      "src": "Kills count when you land the last blow, whoever you are with.",
+      "zh": "无论与谁同行，补上最后一击即算击杀。",
+      "seg": "tips"
+    },
+    "bountyboard_tracker_toggle": {
+      "src": "Contracts on screen: {0}",
+      "zh": "屏幕显示委托：{0}",
+      "seg": "tips"
+    },
+    "bountyboard_tracker_title": {
+      "src": "Group contracts",
+      "zh": "队伍委托",
+      "seg": "tips"
+    },
+    "bountyboard_you_have": {
+      "src": "(you have {0})",
+      "zh": "（你有 {0}）",
+      "seg": "tips"
+    },
+    "bountyboard_to_collect": {
+      "src": "{0} reward to collect at a board",
+      "zh": "有 {0} 份奖励可到告示板领取",
+      "seg": "tips"
+    },
+    "bountyboard_to_collect_many": {
+      "src": "{0} rewards to collect at a board",
+      "zh": "有 {0} 份奖励可到告示板领取",
+      "seg": "tips"
+    },
+    "bountyboard_server_missing": {
+      "src": "Bounty Board isn't installed on this server, so bounty boards can't be built here.",
+      "zh": "此服务器未安装 Bounty Board，因此无法在这里建造悬赏告示板。",
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "seg": "tips"
+    },
+    "Neck": {
+      "src": "Neck",
+      "zh": "蜥蜴精",
+      "seg": "tips"
+    },
+    "Deer": {
+      "src": "Deer",
+      "zh": "鹿",
+      "seg": "tips"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "seg": "tips"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "seg": "tips"
+    },
+    "Blob": {
+      "src": "Blob",
+      "zh": "软泥怪",
+      "seg": "tips"
+    },
+    "Leech": {
+      "src": "Leech",
+      "zh": "水蛭",
+      "seg": "tips"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "seg": "tips"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "seg": "tips"
+    },
+    "Hatchling": {
+      "src": "Hatchling",
+      "zh": "幼龙",
+      "seg": "tips"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "seg": "tips"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "丑地精",
+      "seg": "tips"
+    },
+    "Gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "seg": "tips"
+    },
+    "Button": {
+      "src": "Button",
+      "zh": "按钮",
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "seg": "tips"
+    },
+    "BountyBoardCanvas: the game's text box was not found (a game update moved it?): building one": {
+      "src": "BountyBoardCanvas: the game's text box was not found (a game update moved it?): building one",
+      "zh": "BountyBoardCanvas：没找到游戏的文本框（游戏更新把它挪走了？）：正在新建一个",
+      "seg": "tips"
+    },
+    "Text Area": {
+      "src": "Text Area",
+      "zh": "文本区域",
+      "seg": "tips"
+    },
+    "Placeholder": {
+      "src": "Placeholder",
+      "zh": "占位符",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "背包",
+      "seg": "tips"
+    },
+    "Dark": {
+      "src": "Dark",
+      "zh": "深色",
+      "seg": "tips"
+    },
+    "Bone": {
+      "src": "Bone",
+      "zh": "骨头",
+      "seg": "tips"
+    },
+    "Red": {
+      "src": "Red",
+      "zh": "红色",
+      "seg": "tips"
+    },
+    "Leather": {
+      "src": "Leather",
+      "zh": "皮革",
+      "seg": "tips"
+    },
+    "Glow": {
+      "src": "Glow",
+      "zh": "发光",
+      "seg": "tips"
+    },
+    "Black": {
+      "src": "Black",
+      "zh": "黑色",
+      "seg": "tips"
+    },
+    "Green": {
+      "src": "Green",
+      "zh": "绿色",
+      "seg": "tips"
+    },
+    "Blue": {
+      "src": "Blue",
+      "zh": "蓝色",
+      "seg": "tips"
+    },
+    "Group": {
+      "src": "Group",
+      "zh": "分组",
+      "seg": "tips"
+    },
+    "Sphere": {
+      "src": "Sphere",
+      "zh": "球体",
+      "seg": "tips"
+    },
+    "Notices": {
+      "src": "Notices",
+      "zh": "告示",
+      "seg": "tips"
+    },
+    "Building": {
+      "src": "Building",
+      "zh": "建造",
+      "seg": "tips"
+    },
+    "Cost": {
+      "src": "Cost",
+      "zh": "花费",
+      "seg": "tips"
+    },
+    "Wood:20, LeatherScraps:6, Flint:4": {
+      "src": "Wood:20, LeatherScraps:6, Flint:4",
+      "zh": "Wood:20, LeatherScraps:6, Flint:4",
+      "seg": "tips"
+    },
+    "What a bounty board costs to build with the hammer (at a workbench). Item prefab names and amounts, separated by commas, like FineWood:12, BronzeNails:30 (Claude Tools' `prefabs <text>` shows exact names). A cost with a mistake in it keeps the last good one.": {
+      "src": "What a bounty board costs to build with the hammer (at a workbench). Item prefab names and amounts, separated by commas, like FineWood:12, BronzeNails:30 (Claude Tools' `prefabs <text>` shows exact names). A cost with a mistake in it keeps the last good one.",
+      "zh": "用锤子建造一块悬赏告示板的花费（要在工作台上）。写物品的预制体名和数量，用逗号分隔，例如 FineWood:12, BronzeNails:30（Claude Tools 的 `prefabs <text>` 可以查到确切名称）。某项花费写错了，会沿用上一次正确的设置。",
+      "seg": "tips"
+    },
+    "Show the group's contracts and their progress on your screen (also a switch in the board's menu).": {
+      "src": "Show the group's contracts and their progress on your screen (also a switch in the board's menu).",
+      "zh": "在屏幕上显示队伍的悬赏合约及其进度（告示板菜单里也有开关）。",
+      "seg": "tips"
+    },
+    "Distance from the left edge of the screen (UI pixels).": {
+      "src": "Distance from the left edge of the screen (UI pixels).",
+      "zh": "距屏幕左边缘的距离（界面像素）。",
+      "seg": "tips"
+    },
+    "Distance from the top of the screen (UI pixels).": {
+      "src": "Distance from the top of the screen (UI pixels).",
+      "zh": "距屏幕顶部的距离（界面像素）。",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Asked the server to set": {
+      "src": "Asked the server to set",
+      "zh": "已请求服务器设置",
+      "seg": "tips"
+    },
+    "Admin": {
+      "src": "Admin",
+      "zh": "管理员",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "it's empty (nothing would be free: write at least one item)": {
+      "src": "it's empty (nothing would be free: write at least one item)",
+      "zh": "它是空的（没有任何免单的东西：至少写一个物品）",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "an item": {
+      "src": "an item",
+      "zh": "一件物品",
+      "seg": "tips"
+    },
+    "bottom": {
+      "src": "bottom",
+      "zh": "底部",
+      "seg": "tips"
+    },
+    "d": {
+      "src": "d",
+      "zh": "天"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒"
+    },
+    "an older copy": {
+      "src": "an older copy",
+      "zh": "一份旧版本"
+    },
+    "\" isn't Name:amount": {
+      "src": "\" isn't Name:amount",
+      "zh": "\" 的格式不是 名称:数量"
+    },
+    "\": the last part isn't true or false": {
+      "src": "\": the last part isn't true or false",
+      "zh": "\"：最后一段不是 true 或 false"
+    },
+    "\": the upgrade amount isn't a number": {
+      "src": "\": the upgrade amount isn't a number",
+      "zh": "\"：升级数量不是数字"
+    },
+    "no item called \"": {
+      "src": "no item called \"",
+      "zh": "没有名为“"
+    },
+    "is listed twice": {
+      "src": "is listed twice",
+      "zh": "重复列出"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Settings from the server apply while you play here ({0})",
+      "replacement": "在你于此游玩期间，服务器设置生效（{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DHack.Shared.ServerSettings.TakeValues"
+      ]
+    },
+    {
+      "template": "{0} KB",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DHack.Shared.ServerSettings.Packed"
+      ]
+    },
+    {
+      "template": "gzipped ({0} KB of text)",
+      "replacement": "已压缩（{0} KB 文本）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DHack.Shared.ServerSettings.Packed"
+      ]
+    },
+    {
+      "template": "{0} is big to send to every player who joins ({1}): it takes about {2:0} s of their connection, and their world loads slower meanwhile.",
+      "replacement": "{0} 体积较大，发给每个加入的玩家（{1}）约要占用 {2:0} 秒的连接时间，其间他们的世界加载会更慢。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DHack.Shared.ServerSettings.Packed"
+      ]
+    },
+    {
+      "template": "The server's {0} applies while you play here ({1} KB)",
+      "replacement": "在你于此游玩期间，服务器的 {0} 生效（{1} KB）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DHack.Shared.ServerSettings.OnText"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_troop_trol_troll": {
+      "src": "Troll",
+      "zh": "巨魔"
+    },
+    "rov_msg_fenrir_formname_wolf": {
+      "src": "Wolf",
+      "zh": "狼"
+    },
+    "rov_troop_sverm_seeker": {
+      "src": "Seeker",
+      "zh": "邪蛛探索者"
+    },
+    "rov_troop_sverm_gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后"
+    },
+    "label_cost": {
+      "src": "Cost",
+      "zh": "花费"
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  }
+}

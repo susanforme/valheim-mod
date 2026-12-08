@@ -1,0 +1,3559 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "zolantris.ValheimRAFT",
+    "targetName": "ValheimRAFT",
+    "targetVersion": "5.1.1",
+    "displayName": "ValheimRAFT - 海上木筏",
+    "md5": "7563b69b9b6a848588b590a50044a37b",
+    "size": 16896
+  },
+  "objects": {
+    "config_section": {
+      "Patches": "补丁",
+      "PrefabConfig": "预制体设置",
+      "Server config": "服务器设置",
+      "Graphics": "画质",
+      "PrefabConfig: VehicleCannons": "预制体设置：载具火炮",
+      "PrefabConfig: CannonControlCenter": "预制体设置：炮台控制中心",
+      "PrefabConfig: CannonHandheld": "预制体设置：手持火炮",
+      "PrefabConfig: Cannonballs": "预制体设置：炮弹",
+      "PrefabConfig: PowderBarrel": "预制体设置：火药桶",
+      "Ram: Prefabs": "撞角：预制体",
+      "Ram: Vehicles": "撞角：载具",
+      "RecipeConfig: HullMaterial": "配方设置：船体材料",
+      "RecipeConfig": "配方设置",
+      "Vehicle Debugging": "载具调试",
+      "Config": "配置面板",
+      "Vehicle Pieces": "载具建筑件",
+      "Debug": "调试",
+      "Propulsion": "推进",
+      "ModSupport:Assets": "模组支持：资源",
+      "ModSupport:DynamicLocations": "模组支持：动态地点",
+      "ModSupport:DebugOptimizations": "模组支持：调试优化",
+      "CustomMesh": "自定义模型",
+      "Underwater: Debug": "水下：调试",
+      "Underwater": "水下",
+      "Vehicle Physics": "载具物理",
+      "Vehicle Physics: Floatation": "载具物理：浮力",
+      "Vehicle Physics: Velocity Mode": "载具物理：速度模式",
+      "MinimapConfig": "小地图设置",
+      "Hud": "界面显示",
+      "Camera Optimizations": "相机优化",
+      "Camera Zoom": "相机缩放",
+      "Rendering": "渲染",
+      "VehicleGlobal:Sound": "载具全局：音效",
+      "VehicleGlobal:Updates": "载具全局：更新",
+      "Shield": "盾牌",
+      "Gui": "图形界面",
+      "PowerSystem": "电力系统",
+      "Mod: PieceOverlap": "模组：建筑重叠",
+      "PrefabRegistry": "预制体登记",
+      "Pieces": "建筑件"
+    },
+    "config": {
+      "Patches::DynamicLocations": {
+        "name": "补丁·动态坐标",
+        "desc": {
+          "src": "Enables DynamicLocations mod to access ValheimRAFT/Vehicles identifiers.",
+          "zh": "允许 DynamicLocations 模组访问 ValheimRAFT／ValheimVehicles 的标识符。"
+        }
+      },
+      "Patches::ComfyGizmo - Enable Patch": {
+        "name": "补丁·启用舒适瞄准",
+        "desc": {
+          "src": "Patches relative rotation allowing for copying rotation and building while the raft is at movement, this toggle is only provided in case patches regress anything in Gizmos and players need a work around.",
+          "zh": "修补相对旋转，使木筏在移动中也能复制旋转并建造。保留这个开关只是以防补丁让 Gizmo 出了别的问题，玩家有个绕开的办法。"
+        }
+      },
+      "Patches::ComfyGizmo - Vehicle Creative zero Y rotation": {
+        "name": "补丁·载具创造模式零 Y 轴旋转",
+        "desc": {
+          "src": "Vehicle/Raft Creative mode will set all axises to 0 for rotation instead keeping the turn axis. Gizmo has issues with rotated vehicles, so zeroing things out is much safer. Works regardless of patch if mod exists",
+          "zh": "载具／木筏的创造模式会把旋转的所有轴都归零，而不保留转向轴。Gizmo 处理旋转过的载具会出问题，归零安全得多。只要装了该模组就生效，与补丁无关。"
+        }
+      },
+      "Patches::Vehicles Prevent Pausing": {
+        "name": "补丁·载具阻止暂停",
+        "desc": {
+          "src": "Prevents pausing on a boat, pausing causes a TON of desync problems and can make your boat crash or other players crash",
+          "zh": "禁止在船上暂停。暂停会造成大量不同步问题，可能让你的船或别的玩家崩掉。"
+        }
+      },
+      "Patches::Vehicles Prevent Pausing SinglePlayer": {
+        "name": "补丁·单机载具阻止暂停",
+        "desc": {
+          "src": "Prevents pausing on a boat during singleplayer. Must have the Vehicle Prevent Pausing patch as well",
+          "zh": "单人游戏中也禁止在船上暂停。必须同时启用「载具禁止暂停」补丁。"
+        }
+      },
+      "Patches::Disable Planbuild auto-patches": {
+        "name": "补丁·禁用 PlanBuild 自动补丁",
+        "desc": {
+          "src": "Disable planbuild patches. This will prevent planbuild from working well. Only use this if valheim raft is causing planbuild to crash.",
+          "zh": "停用 PlanBuild 自动补丁。这会让 PlanBuild 无法正常工作，只在 ValheimRAFT 导致 PlanBuild 崩溃时才用。"
+        }
+      },
+      "Patches::Ram MineRock patches": {
+        "name": "补丁·撞角采矿补丁",
+        "desc": {
+          "src": "Enable MineRock5 patches to so vehicle and rams prefabs do not trigger errors when hitting areas over the default radius size",
+          "zh": "启用 MineRock5 补丁，让载具和撞角在撞到超出默认半径的区域时不再报错。"
+        }
+      },
+      "PrefabConfig::SortModePieceMenuItemsByMaterial": {
+        "name": "预制件·按材料排序建造菜单",
+        "desc": {
+          "src": "Sorts by material instead of type. This means all wood pieces come before iron pieces. The other approach is each prefab type is cluster together alongside other material variants in same type.",
+          "zh": "按材质而不是按类型排序，也就是所有木料件排在铁件之前。另一种做法是把每种预制体类型聚在一起，与同类型的其他材质变体并列。"
+        }
+      },
+      "PrefabConfig::VehicleHammerCategoryOrder": {
+        "name": "预制件·载具锤子分类顺序",
+        "desc": {
+          "src": "Custom order for the Valheim Vehicles hammer categories. Comma/semicolon/pipe separated. Unknown values are ignored; missing categories are appended.",
+          "zh": "自定义 Valheim Vehicles 锤子分类的顺序。用逗号、分号或竖线分隔。无法识别的值会被忽略；缺失的分类会追加到末尾。"
+        },
+        "value": {
+          "src": "Tools,Hull,Structure,Power,Propulsion,Vehicles,Deprecated",
+          "zh": ""
+        }
+      },
+      "PrefabConfig::AllowTieredMastToRotateInWind": {
+        "name": "预制件·允许分级桅杆随风旋转",
+        "desc": {
+          "src": "allows the tiered mast to rotate in wind",
+          "zh": "允许分层桅杆随风转动。"
+        }
+      },
+      "PrefabConfig::RopeLadderEjectionPoint": {
+        "name": "预制件·绳梯下船位置",
+        "desc": {
+          "src": "The place the player is placed after they leave the ladder. Defaults to Y +0.25 and Z +0.5 meaning you are placed forwards of the ladder.",
+          "zh": "玩家离开绳梯后被放置的位置。默认 Y +0.25、Z +0.5，即放在绳梯前方。"
+        }
+      },
+      "PrefabConfig::Vehicle Hull Starting Piece": {
+        "name": "预制件·载具初始船体部件",
+        "desc": {
+          "src": "Allows you to customize what piece the raft initializes with. Admins only as this can be overpowered.",
+          "zh": "允许自定义木筏初始使用哪种建筑部件。仅限管理员，因为这会破坏平衡。"
+        },
+        "value:Hull4X8": "",
+        "value:HullFloor2X2": "",
+        "value:HullFloor4X4": "",
+        "value:WoodFloor2X2": "",
+        "value:Nautilus": "鹦鹉螺"
+      },
+      "PrefabConfig::ropeLadderRunClimbSpeedMult": {
+        "name": "预制件·绳梯攀爬速度倍率",
+        "desc": {
+          "src": "Allows you to customize how fast you can climb a ladder when in run mode",
+          "zh": "自定义奔跑模式下爬梯子的速度。"
+        }
+      },
+      "PrefabConfig::ropeLadderHints": {
+        "name": "预制件·绳梯提示",
+        "desc": {
+          "src": "Shows the controls required to auto ascend/descend and run to speedup ladder",
+          "zh": "显示自动上下攀爬与奔跑加速所需的操作提示。"
+        }
+      },
+      "PrefabConfig::Protect Vehicle pieces from breaking on Error": {
+        "name": "预制件·船体部件出错时保护不破坏",
+        "desc": {
+          "src": "Protects against crashes breaking raft/vehicle initialization causing raft/vehicles to slowly break pieces attached to it. This will make pieces attached to valid raft ZDOs unbreakable from damage, but still breakable with hammer",
+          "zh": "防止出错崩溃打断木筏／载具的初始化，导致挂在上面的部件逐渐碎掉。启用后挂在有效木筏 ZDO 上的部件不会因伤害而破坏，但仍可用锤子拆掉。"
+        }
+      },
+      "PrefabConfig::GlassDefaultColor": {
+        "name": "预制件·玻璃默认颜色",
+        "desc": {
+          "src": "Set the experimental glass color for your vehicle. This will be used for most glass meshes. This is the default color. Eventually players can customize the color of the glass.",
+          "zh": "设置载具的实验性玻璃颜色。多数玻璃网格都会用它。这是默认颜色。以后玩家可以自行定制玻璃颜色。"
+        }
+      },
+      "PrefabConfig::enableLandVehicles": {
+        "name": "预制件·启用陆行载具",
+        "desc": {
+          "src": "Vehicles land vehicle prefab will be enabled. LandVehicles will be available for all version above V3.0.0",
+          "zh": "启用陆地载具预制体。V3.0.0 以上版本均可使用陆地载具。"
+        }
+      },
+      "PrefabConfig::VehicleStaminaHaulingCost": {
+        "name": "预制件·载具拖拽耐力消耗",
+        "desc": {
+          "src": "The cost per 1 meter of hauling a vehicle. This cost is on incurred if the vehicle is being pulled towards the player. When stamina runs out, the player is damaged by this amount until they release the vehicle.",
+          "zh": "牵引载具每 1 米的体力消耗。只有把载具往玩家方向拉时才会产生这项消耗。体力耗尽后，玩家会持续受到这个数值的伤害，直到松手。"
+        }
+      },
+      "PrefabConfig::VehicleHaulingSnapsOnStaminaZero": {
+        "name": "预制件·耐力耗尽时断开拖拽",
+        "desc": {
+          "src": "Instead of allowing the viking to use health. The vehicle hauling line will snap when you have zero stamina doing a single one-time damage.",
+          "zh": "不让维京人改用心血来拉。体力归零时牵引绳会直接绷断，造成一次性的伤害。"
+        }
+      },
+      "PrefabConfig::Experimental_TreadScaleX": {
+        "name": "预制件·实验·履带 X 轴缩放",
+        "desc": {
+          "src": "Set the tank per tread piece X scale (width). This will make the treads larger or smaller allowing more/less grip.",
+          "zh": "设置坦克每节履带的 X 缩放（宽度）。履带变大或变小，抓地力随之增减。"
+        }
+      },
+      "Server config::AdminsCanOnlyBuildRaft": {
+        "name": "服务器·仅管理员可造木筏",
+        "desc": {
+          "src": "ValheimRAFT hammer menu pieces are registered as disabled unless the user is an Admin, allowing only admins to create rafts. This will update automatically make sure to un-equip the hammer to see it apply (if your remove yourself as admin). Server / client does not need to restart",
+          "zh": "ValheimRAFT 锤子菜单里的部件默认注册为停用，除非使用者是管理员，也就是只有管理员能造木筏。改动会自动生效；如果你取消了自己的管理员身份，记得先卸下锤子再拿起才会看到变化。服务器和客户端都不用重启。"
+        }
+      },
+      "PrefabConfig::AllowExperimentalPrefabs": {
+        "name": "预制件·允许实验性预制件",
+        "desc": {
+          "src": "Allows >=v2.0.0 experimental prefabs such as Iron variants of slabs, hulls, and ribs. They do not look great so they are disabled by default",
+          "zh": "允许使用 ≥v2.0.0 的实验性预制体，例如铁质的板、船体与肋骨。它们外观一般，所以默认停用。"
+        }
+      },
+      "Graphics::Sails Fade In Fog": {
+        "name": "画面·雾中帆渐隐",
+        "desc": {
+          "src": "Allow sails to fade in fog. Unchecking this will be slightly better FPS but less realistic. Should be fine to keep enabled",
+          "zh": "允许船帆在雾中淡入。取消勾选会略提帧率但不够真实。保持启用一般没问题。"
+        }
+      },
+      "Server config::MakeAllPiecesWaterProof": {
+        "name": "服务器·所有部件防水",
+        "desc": {
+          "src": "Makes it so all building pieces (walls, floors, etc) on the ship don't take rain damage.",
+          "zh": "让船上所有建造件（墙、地板等）都不受雨水损伤。"
+        }
+      },
+      "PrefabConfig::LandVehicle Max Tread Width": {
+        "name": "预制件·陆行载具最大履带宽度",
+        "desc": {
+          "src": "Max width the treads can expand to. Lower values will let you make motor bikes. This affects all vehicles. This is just a default. Any vehicle can be configured directly via config menu.",
+          "zh": "履带能展开的最大宽度。数值小可以做出摩托。影响所有载具。这里只是默认值，任何载具都能在配置菜单里单独设置。"
+        }
+      },
+      "PrefabConfig::LandVehicle Max Tread Length": {
+        "name": "预制件·陆行载具最大履带长度",
+        "desc": {
+          "src": "Max length the treads can expand to. This is just a default. Any vehicle can be configured directly via config menu.",
+          "zh": "履带能展开的最大长度。这里只是默认值，任何载具都能在配置菜单里单独设置。"
+        }
+      },
+      "PrefabConfig::VehicleDockPositionChangeSpeed": {
+        "name": "预制件·靠岸位置变化速度",
+        "desc": {
+          "src": "Dock position change speed. Higher values will make the vehicle move faster but could cause physics problems.",
+          "zh": "停靠点位置变化速度。数值越高载具动得越快，但可能引起物理问题。"
+        }
+      },
+      "PrefabConfig::VehicleDockVerticalHeight": {
+        "name": "预制件·靠岸垂直高度",
+        "desc": {
+          "src": "MaxTowing height where a landvehicle can be grabbed/towed by a ship or flying ship. This is cast from the vehicle's upper most bounds and continues directly upwards without any rotation.",
+          "zh": "陆地载具能被船或飞船抓住／拖走的最大高度。从载具最高包围盒向上垂直投射，不随旋转改变。"
+        }
+      },
+      "PrefabConfig::VehicleDockSphericalRadius": {
+        "name": "预制件·靠岸球形半径",
+        "desc": {
+          "src": "MaxTowing radius where a landvehicle can be grabbed/towed by a ship or flying ship. Spheres are significantly less accurate so a higher value could result in accidental matches with wrong vehicle",
+          "zh": "陆地载具能被船或飞船抓住／拖走的最大半径。球形判定精度差得多，数值偏大会误抓到不相干的载具。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::Cannon_HasFireAudio": {
+        "name": "炮·开火音效",
+        "desc": {
+          "src": "Allows toggling the cannon fire audio",
+          "zh": "允许开关火炮开火的音效。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::UNSTABLE_Cannon_HasReloadAudio": {
+        "name": "炮·装填音效（不稳定）",
+        "desc": {
+          "src": "Allows toggling the reload audio. Unstable b/c it does not sound great when many of these are fired together.",
+          "zh": "允许开关装填音效。不稳定，因为多门齐射时听着不好。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::Cannon_FireVelocity": {
+        "name": "炮·炮弹初速",
+        "desc": {
+          "src": "Allows setting cannon firing velocity",
+          "zh": "设置火炮的发射初速。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::Cannon_FiringDelayPerCannon": {
+        "name": "炮·每门炮的射击间隔",
+        "desc": {
+          "src": "Allows customizing cannon firing delays. The value is in seconds. Decimals are allowed. This makes cannons fire in a order and can allow easier strafing shots.",
+          "zh": "自定义各门火炮的开火延迟，单位为秒，允许小数。这能让火炮依次开火，也便于做侧舷齐射。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::Cannon_ReloadTime": {
+        "name": "炮·装填时间",
+        "desc": {
+          "src": "Allows setting cannon reload delays. This makes cannons reload longer or shorter. Shortest value is 100ms highest is 60seconds",
+          "zh": "设置火炮的装填延迟，让火炮装填更快或更慢。最短 100 毫秒，最长 60 秒。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::CannonAutoAimYOffset": {
+        "name": "炮·自动瞄准 Y 轴偏移",
+        "desc": {
+          "src": "Set the Y offset where the cannonball attempt to hit. 0 will aim deadcenter, but it could miss due to gravity. Using above 0 will aim from center to top (1).",
+          "zh": "设置炮弹瞄准的 Y 偏移。0 是正中心瞄准，但受重力影响可能打偏。大于 0 时从中心瞄到顶部（1）。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::CannonAutoAimSpeed": {
+        "name": "炮·自动瞄准速度",
+        "desc": {
+          "src": "Set how fast a cannon can adjust aim and fire. This speeds up both firing and animations. Lower values might not be able to fire cannons at all for smaller targets. Keep in mind sea swell will impact the aiming of cannons.",
+          "zh": "设置火炮调整瞄准并开火的速度。开火和动画都会加快。数值太低可能完全打不出小目标。注意海浪会影响火炮瞄准。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::CannonAimMaxYRotation": {
+        "name": "炮·瞄准最大水平转角",
+        "desc": {
+          "src": "Maximum Y rotational a cannon can turn. Left to right. Front to bow etc.",
+          "zh": "火炮左右能转动的最大 Y 角。从左到右，从正前到船首等。"
+        }
+      },
+      "PrefabConfig: CannonControlCenter::DiscoveryRadius": {
+        "name": "发现半径",
+        "desc": {
+          "src": "The radius in which a single cannon control center controls all cannons and detect and prevents other control radiuses from being placed. Requires a reload of the area when updating.",
+          "zh": "单个火炮控制中心能统辖所有火炮、并阻止其他控制半径落地的半径。更新后需要重新载入该区域。"
+        }
+      },
+      "PrefabConfig: CannonControlCenter::CannonTiltAdjustSpeed": {
+        "name": "炮火控制中心·炮管俯仰调整速度",
+        "desc": {
+          "src": "Tilt adjust speed for the manual cannons while using the control center. This is a percentage 0% is 10x slower than 100%",
+          "zh": "使用控制中心时手动火炮的俯仰调整速度，按百分比计：0% 比 100% 慢十倍。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::CannonBarrelAimMaxTiltRotation": {
+        "name": "炮·炮管最大上仰角度",
+        "desc": {
+          "src": "Maximum X rotation the barrel of the cannon can turn. Left to right",
+          "zh": "炮管能转动的最大 X 角，即左右方向。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::CannonBarrelAimMinTiltRotation": {
+        "name": "炮·炮管最大下压角度",
+        "desc": {
+          "src": "Min X rotation the barrel of the cannon can turn. This is the downwards rotation.",
+          "zh": "炮管能转动的最小 X 角，即向下那侧。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::CannonPlayerProtectionRange": {
+        "name": "炮·保护玩家半径",
+        "desc": {
+          "src": "Player protection range of vehicle. This will be applied the moment they enter the vehicle and leave the vehicle. Players nearby the vehicle will not be included (for now).",
+          "zh": "载具的玩家保护范围。玩家进入和离开载具的那一刻生效。载具附近的玩家暂不包含在内。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::CannonVehicleProtectionRange": {
+        "name": "炮·保护载具半径",
+        "desc": {
+          "src": "Vehicle Protection Range of Cannons. This is added on top of the current vehicle Box bounds in X, Y, Z. NOT YET CONNECTED. ZONE SYSTEMS NEED TO BE SUPPORTED FOR THIS TO WORK.",
+          "zh": "火炮的载具保护范围，叠加在载具现有包围盒的 X、Y、Z 之上。尚未接通，需要先支持分区系统才能用。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::Cannon_ReloadAudioVolume": {
+        "name": "炮·装填音效音量",
+        "desc": {
+          "src": "Allows customizing cannon firing audio volume",
+          "zh": "自定义火炮开火音量。"
+        }
+      },
+      "PrefabConfig: VehicleCannons::Cannon_FireAudioVolume": {
+        "name": "炮·开火音效音量",
+        "desc": {
+          "src": "Allows customizing cannon reload audio volume",
+          "zh": "自定义火炮装填音量。"
+        }
+      },
+      "PrefabConfig: CannonHandheld::ReloadTime": {
+        "name": "装填时间",
+        "desc": {
+          "src": "Allows setting cannon-handheld reload delays. This makes cannons reload longer or shorter. Shortest value is 100ms highest is 60seconds",
+          "zh": "设置手持火炮的装填延迟，让它装填更快或更慢。最短 100 毫秒，最长 60 秒。"
+        }
+      },
+      "PrefabConfig: CannonHandheld::CannonHandheld_AimYRotationMax": {
+        "name": "手持炮·最大水平瞄准角",
+        "desc": {
+          "src": "Maximum Y, the  rotational a cannon can turn toward right. Too much will overlap player and look weird. But it would allow aiming left significantly more without needing to rotate body.",
+          "zh": "火炮向右能转的最大 Y 角。过大会穿模到玩家身上、看着怪，但能让你不必转身就把左边瞄得更远。"
+        }
+      },
+      "PrefabConfig: CannonHandheld::CannonHandheld_AimYRotationMin": {
+        "name": "手持炮·最小水平瞄准角",
+        "desc": {
+          "src": "Minimum Y rotational a cannon can turn, left. Too much will overlap player. But it would allow aiming left significantly more without needing to rotate body.",
+          "zh": "火炮向左能转的最小 Y 角。过大会穿模到玩家身上，但能让你不必转身就把左边瞄得更远。"
+        }
+      },
+      "PrefabConfig: CannonHandheld::AttackStamina": {
+        "name": "手持炮·攻击耐力消耗",
+        "desc": {
+          "src": "Allows setting cannon-handheld reload delays. This makes cannons reload longer or shorter. Shortest value is 100ms highest is 60seconds",
+          "zh": "设置手持火炮的装填延迟，让它装填更快或更慢。最短 100 毫秒，最长 60 秒。"
+        }
+      },
+      "PrefabConfig: CannonHandheld::ReloadStaminaDrain": {
+        "name": "手持炮·装填耐力消耗",
+        "desc": {
+          "src": "Allows setting cannon-handheld reload delays. This makes cannons reload longer or shorter. Shortest value is 100ms highest is 60seconds",
+          "zh": "设置手持火炮的装填延迟，让它装填更快或更慢。最短 100 毫秒，最长 60 秒。"
+        }
+      },
+      "PrefabConfig: CannonHandheld::AudioStartPosition": {
+        "name": "炮·音效起始位置",
+        "desc": {
+          "src": "Set set the audio start position. This will sound like a heavy flintlock if to close to 0f. Warning: the audio will be desynced it plays the click when the cannonball is already firing (0 - 0.15f)",
+          "zh": "设置音效的起始位置。太接近 0f 会听起来像一杆沉重的燧发枪。警告：音效会脱节，炮弹都已经出膛了才响那一下（0 - 0.15f）。"
+        }
+      },
+      "PrefabConfig: Cannonballs::ShieldGeneratorDamageMultiplier": {
+        "name": "炮弹·护盾发生器伤害倍率",
+        "desc": {
+          "src": "Set the damage cannons do to shield generators. Shield generators should soak more damage to be balanced. So consider using a low number for cannonballs otherwise only ~3 hits can collapse a generator",
+          "zh": "设置火炮对护盾发生器造成的伤害。护盾发生器本应吸更多伤害才平衡，所以炮弹伤害请设低一些，否则大约三发就能打塌一台。"
+        }
+      },
+      "PrefabConfig: Cannonballs::InventoryWeight": {
+        "name": "炮弹·物品重量",
+        "desc": {
+          "src": "Set the weight of cannonballs. For realism 12-48lbs for these cannons.",
+          "zh": "设置炮弹的重量。这类火炮按真实情况取 12-48 磅。"
+        }
+      },
+      "PrefabConfig: Cannonballs::ExplosionRadius": {
+        "name": "炮弹·爆炸半径",
+        "desc": {
+          "src": "Allows customizing cannonball explosion radius/aoe. Large sizes will lag out objects like rocks",
+          "zh": "自定义炮弹爆炸半径／范围。范围太大会让石头之类的对象卡顿。"
+        }
+      },
+      "PrefabConfig: Cannonballs::SolidShell_BaseDamage": {
+        "name": "炮弹·实心弹基础伤害",
+        "desc": {
+          "src": "Set the amount of damage a solid cannon ball does. This value is multiplied by the velocity of the cannonball around 90 at max speed decreasing to 20 m/s at lowest hit damage level.",
+          "zh": "设置实心炮弹造成的伤害。该值会乘以炮弹速度——满速约 90，最低伤害速度 20 米／秒。"
+        }
+      },
+      "PrefabConfig: Cannonballs::ExplosiveShell_BaseDamage": {
+        "name": "炮弹·爆裂弹基础伤害",
+        "desc": {
+          "src": "Allows customizing cannonball explosion hit AOE damage. The damage is uniform across the entire radius.",
+          "zh": "自定义炮弹爆炸的范围伤害。整个半径内伤害一致。"
+        }
+      },
+      "PrefabConfig: Cannonballs::DEBUG_UnlimitedAmmo": {
+        "name": "炮弹·调试·无限弹药",
+        "desc": {
+          "src": "Allows unlimited ammo for cannons. This is meant for testing cannons but not realistic.",
+          "zh": "让火炮无限弹药。只为测试火炮用，不真实。"
+        }
+      },
+      "PrefabConfig: Cannonballs::ExplosionAudioVolume": {
+        "name": "炮弹·爆炸音效音量",
+        "desc": {
+          "src": "Allows customizing cannon reload audio volume",
+          "zh": "自定义火炮装填音量。"
+        }
+      },
+      "PrefabConfig: Cannonballs::WindAudio_Enabled": {
+        "name": "炮弹·风声开关",
+        "desc": {
+          "src": "Allows enable cannonball wind audio - which can be heard if a cannonball passes nearby.",
+          "zh": "允许启用炮弹呼啸音效——炮弹从附近掠过时能听到。"
+        }
+      },
+      "PrefabConfig: Cannonballs::WindAudioVolume": {
+        "name": "炮弹·风声音量",
+        "desc": {
+          "src": "Allows customizing cannonball wind audio - which can be heard if a cannonball passes nearby. Recommended below 0.2f",
+          "zh": "自定义炮弹呼啸音效——炮弹从附近掠过时能听到。建议低于 0.2f。"
+        }
+      },
+      "PrefabConfig: Cannonballs::ExplosionAudio_Enabled": {
+        "name": "炮弹·爆炸音效开关",
+        "desc": {
+          "src": "Allows toggling the cannonball explosion/impact audio. Unstable b/c it does not sound great when many of these are fired together.",
+          "zh": "允许开关炮弹爆炸／命中的音效。不稳定，因为多门齐射时听着不好。"
+        }
+      },
+      "PrefabConfig: PowderBarrel::PowderBarrelExplosiveChainDelay": {
+        "name": "火药桶·连锁爆炸延迟",
+        "desc": {
+          "src": "Set the powder barrel explosive chain delay. It will blow up nearby barrels but at a delayed fuse to make things a bit more realistic or at least cinematic.",
+          "zh": "设置火药桶的连锁爆炸延迟。它会炸响附近的桶，但引信有延迟，看起来更真实、至少更有电影感。"
+        }
+      },
+      "PrefabConfig::CannonPrefabs_Enabled": {
+        "name": "预制件·启用火炮",
+        "desc": {
+          "src": "Allows servers to enable/disable cannons feature and skip registering these items. Toggling this feature mid run might be unstable but it should register when going false -> true.",
+          "zh": "允许服务器启用／停用火炮功能并跳过注册这些物品。运行中切换可能不稳定，但从 false 改成 true 时应该会注册。"
+        }
+      },
+      "Ram: Prefabs::ramDamageEnabled": {
+        "name": "撞角·预制件·启用冲撞伤害",
+        "desc": {
+          "src": "Will keep the prefab available for aethetics only, will not do any damage nor will it initialize anything related to damage. Alternatives are using the damage tweaks.",
+          "zh": "只保留预制体作外观用，不造成任何伤害，也不初始化任何与伤害相关的东西。替代方案是用伤害微调。"
+        }
+      },
+      "Ram: Vehicles::CanHitSwivels": {
+        "name": "撞角·载具·可撞旋转部件",
+        "desc": {
+          "src": "Allows the vehicle to smash into swivels and destroy their contents.",
+          "zh": "允许载具撞毁旋转炮台并摧毁其中的物品。"
+        }
+      },
+      "Ram: Vehicles::CanHitWhileHauling": {
+        "name": "撞角·载具·拖拽时仍可冲撞",
+        "desc": {
+          "src": "Allows the vehicle to continue hitting objects while it's being hauled/moved.",
+          "zh": "允许载具在被牵引／移动时继续撞击对象。"
+        }
+      },
+      "Ram: Prefabs::maximumDamage": {
+        "name": "撞角·预制件·最大伤害",
+        "desc": {
+          "src": "Maximum damage for all damages combined. This will throttle any calcs based on each damage value. The throttling is balanced and will fit the ratio of every damage value set. This allows for velocity to increase ram damage but still prevent total damage over specific values",
+          "zh": "所有伤害相加的上限。它会按各伤害值的比例对任何计算做限流。限流是平衡过的，会符合每一档伤害值的比例。这样速度仍能提升撞击伤害，总伤害又不会超过特定值。"
+        }
+      },
+      "Ram: Vehicles::maximumDamage": {
+        "name": "撞角·载具·最大伤害",
+        "desc": {
+          "src": "Maximum damage for all damages combined. This will throttle any calcs based on each damage value. The throttling is balanced and will fit the ratio of every damage value set. This allows for velocity to increase ram damage but still prevent total damage over specific values",
+          "zh": "所有伤害相加的上限。它会按各伤害值的比例对任何计算做限流。限流是平衡过的，会符合每一档伤害值的比例。这样速度仍能提升撞击伤害，总伤害又不会超过特定值。"
+        }
+      },
+      "Ram: Prefabs::maxDamageCap": {
+        "name": "撞角·预制件·伤害上限",
+        "desc": {
+          "src": "enable damage caps",
+          "zh": "启用伤害上限。"
+        }
+      },
+      "Ram: Prefabs::slashDamage": {
+        "name": "撞角·预制件·劈砍伤害",
+        "desc": {
+          "src": "slashDamage for Ram Blades. the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass.",
+          "zh": "撞角刀片的劈砍伤害。每次命中范围内所有物品的基础值。该伤害受速度与船体质量影响。"
+        }
+      },
+      "Ram: Prefabs::bluntDamage": {
+        "name": "撞角·预制件·锤击伤害",
+        "desc": {
+          "src": "bluntDamage the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass.",
+          "zh": "每次命中范围内所有物品的基础锤击伤害。该伤害受速度与船体质量影响。"
+        }
+      },
+      "Ram: Prefabs::chopDamage": {
+        "name": "撞角·预制件·切剁伤害",
+        "desc": {
+          "src": "chopDamage for Ram Blades excludes Ram Stakes. the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass.. Will damage trees dependending on tool tier settings",
+          "zh": "撞角刀片的切剁伤害，不含撞角尖桩。每次命中范围内所有物品的基础值。该伤害受速度与船体质量影响。会依工具等级设置对树木造成伤害。"
+        }
+      },
+      "Ram: Prefabs::pickaxeDamage": {
+        "name": "撞角·预制件·镐击伤害",
+        "desc": {
+          "src": "pickDamage the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass. Will damage rocks as well as other entities",
+          "zh": "每次命中范围内所有物品的基础镐击伤害。该伤害受速度与船体质量影响。既能伤石头也能伤其他实体。"
+        }
+      },
+      "Ram: Prefabs::pierceDamage": {
+        "name": "撞角·预制件·戳刺伤害",
+        "desc": {
+          "src": "Pierce damage for Ram Stakes. the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass. Will damage rocks as well as other entities",
+          "zh": "撞角尖桩的戳刺伤害。每次命中范围内所有物品的基础值。该伤害受速度与船体质量影响。既能伤石头也能伤其他实体。"
+        }
+      },
+      "Ram: Vehicles::slashDamage": {
+        "name": "撞角·载具·劈砍伤害",
+        "desc": {
+          "src": "slashDamage for Ram Blades. the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass.",
+          "zh": "撞角刀片的劈砍伤害。每次命中范围内所有物品的基础值。该伤害受速度与船体质量影响。"
+        }
+      },
+      "Ram: Vehicles::bluntDamage": {
+        "name": "撞角·载具·锤击伤害",
+        "desc": {
+          "src": "bluntDamage the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass.",
+          "zh": "每次命中范围内所有物品的基础锤击伤害。该伤害受速度与船体质量影响。"
+        }
+      },
+      "Ram: Vehicles::chopDamage": {
+        "name": "撞角·载具·切剁伤害",
+        "desc": {
+          "src": "chopDamage for Ram Blades excludes Ram Stakes. the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass.. Will damage trees depending on tool tier settings",
+          "zh": "撞角刀片的切剁伤害，不含撞角尖桩。每次命中范围内所有物品的基础值。该伤害受速度与船体质量影响。会依工具等级设置对树木造成伤害。"
+        }
+      },
+      "Ram: Vehicles::pickaxeDamage": {
+        "name": "撞角·载具·镐击伤害",
+        "desc": {
+          "src": "pickDamage the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass. Will damage rocks as well as other entities",
+          "zh": "每次命中范围内所有物品的基础镐击伤害。该伤害受速度与船体质量影响。既能伤石头也能伤其他实体。"
+        }
+      },
+      "Ram: Vehicles::pierceDamage": {
+        "name": "撞角·载具·戳刺伤害",
+        "desc": {
+          "src": "Pierce damage for Ram Stakes. the base applied per hit on all items within the hit area. This damage is affected by velocity and ship mass. Will damage rocks as well as other entities",
+          "zh": "撞角尖桩的戳刺伤害。每次命中范围内所有物品的基础值。该伤害受速度与船体质量影响。既能伤石头也能伤其他实体。"
+        }
+      },
+      "Ram: Prefabs::percentageDamageToSelf": {
+        "name": "撞角·预制件·自身反伤百分比",
+        "desc": {
+          "src": "Percentage Damage applied to the Ram piece per hit. Number between 0-1. This will damage the vehicle in the area hit.",
+          "zh": "撞角部件每次命中承受的伤害百分比，0-1 之间。会伤到被撞位置的载具。"
+        }
+      },
+      "Ram: Vehicles::percentageDamageToSelf": {
+        "name": "撞角·载具·自身反伤百分比",
+        "desc": {
+          "src": "Percentage Damage applied to the Vehicle pieces per hit. Number between 0-1. This will damage the vehicle in the area hit.",
+          "zh": "载具部件每次命中承受的伤害百分比，0-1 之间。会伤到被撞位置的载具。"
+        }
+      },
+      "Ram: Prefabs::AllowContinuousDamage": {
+        "name": "撞角·预制件·持续伤害",
+        "desc": {
+          "src": "Rams will continue to apply damage based on their velocity even after the initial impact",
+          "zh": "撞角在首次撞击之后仍会依速度持续造成伤害。"
+        }
+      },
+      "Ram: Prefabs::RamDamageToolTier": {
+        "name": "撞角·预制件·破坏所需工具等级",
+        "desc": {
+          "src": "allows rams to damage both rocks, ores, and higher tier trees and/or prefabs. Tier 1 is bronze. Setting to 100 will allow damage to all types of materials",
+          "zh": "允许撞角伤到石头、矿石以及更高等级的树木／预制体。1 级是青铜。设为 100 可伤所有材质。"
+        }
+      },
+      "Ram: Prefabs::CanHitCharacters": {
+        "name": "撞角·预制件·可撞角色",
+        "desc": {
+          "src": "allows rams to hit characters/entities",
+          "zh": "允许撞角击中角色／实体。"
+        }
+      },
+      "Ram: Prefabs::CanHitEnemies": {
+        "name": "撞角·预制件·可撞敌人",
+        "desc": {
+          "src": "allows rams to hit enemies",
+          "zh": "允许撞角击中敌人。"
+        }
+      },
+      "Ram: Prefabs::CanHitFriendly": {
+        "name": "撞角·预制件·可撞友方",
+        "desc": {
+          "src": "allows rams to hit friendlies",
+          "zh": "允许撞角击中友方。"
+        }
+      },
+      "Ram: Prefabs::CanDamageSelf": {
+        "name": "撞角·预制件·可伤自身",
+        "desc": {
+          "src": "allows rams to be damaged. The values set for the damage will be calculated",
+          "zh": "允许撞角被损坏。设定好的伤害值会参与计算。"
+        }
+      },
+      "Ram: Prefabs::CanHitEnvironmentOrTerrain": {
+        "name": "撞角·预制件·可撞地形环境",
+        "desc": {
+          "src": "allows rams to hit environment/terrain",
+          "zh": "允许撞角击中环境／地形。"
+        }
+      },
+      "Ram: Prefabs::HitRadius": {
+        "name": "撞角·预制件·命中半径",
+        "desc": {
+          "src": "The base ram hit radius area. Stakes are always half the size, this will hit all pieces within this radius, capped between 5 and 10, but 50 is max. Stakes are half this value. Blades are equivalent to this value.",
+          "zh": "撞角的基础命中半径。尖桩恒为该值的一半。范围内的所有部件都会被命中，限制在 5 到 10 之间，最大 50。尖桩取该值的一半，刀片与该值相同。"
+        }
+      },
+      "Ram: Vehicles::CanHitCharacters": {
+        "name": "撞角·载具·可撞角色",
+        "desc": {
+          "src": "allows vehicle rams to hit characters/entities",
+          "zh": "允许载具撞角击中角色／实体。"
+        }
+      },
+      "Ram: Vehicles::CanHitEnemies": {
+        "name": "撞角·载具·可撞敌人",
+        "desc": {
+          "src": "allows vehicle rams to hit enemies",
+          "zh": "允许载具撞角击中敌人。"
+        }
+      },
+      "Ram: Vehicles::CanHitFriendly": {
+        "name": "撞角·载具·可撞友方",
+        "desc": {
+          "src": "allows vehicle rams to hit friendlies",
+          "zh": "允许载具撞角击中友方。"
+        }
+      },
+      "Ram: Vehicles::CanDamageSelf": {
+        "name": "撞角·载具·可伤自身",
+        "desc": {
+          "src": "allows vehicle rams to be damaged. The values set for the damage will be calculated at same time hits are calculated. This config does not work yet so it's set to false currently on all releases",
+          "zh": "允许载具撞角被损坏。设定好的伤害值会在计算命中的同时结算。这项配置尚未生效，所以所有发布版里都设为 false。"
+        }
+      },
+      "Ram: Vehicles::CanHitEnvironmentOrTerrain": {
+        "name": "撞角·载具·可撞地形环境",
+        "desc": {
+          "src": "allows vehicle rams to hit friendlies",
+          "zh": "允许载具撞角击中友方。"
+        }
+      },
+      "Ram: Vehicles::HitRadius": {
+        "name": "撞角·载具·命中半径",
+        "desc": {
+          "src": "The base hit radius of vehicle bodies. This will also effect self-damage to vehicle based on the radius.",
+          "zh": "载具本体的基础命中半径。它也会影响载具按半径承受的自伤。"
+        }
+      },
+      "Ram: Prefabs::RamHitInterval": {
+        "name": "撞角·预制件·命中间隔",
+        "desc": {
+          "src": "Every X seconds, the ram will apply this damage",
+          "zh": "每隔 X 秒，撞角造成一次这样的伤害。"
+        }
+      },
+      "Ram: Prefabs::RamsCanBeRepaired": {
+        "name": "撞角·预制件·撞角可修理",
+        "desc": {
+          "src": "Allows rams to be repaired",
+          "zh": "允许修复撞角。"
+        }
+      },
+      "Ram: Prefabs::minimumVelocityToTriggerHit": {
+        "name": "撞角·预制件·触发命中的最低速度",
+        "desc": {
+          "src": "Minimum velocity required to activate the ram's damage",
+          "zh": "撞角造成伤害所需的最低速度。"
+        }
+      },
+      "Ram: Prefabs::MaxVelocityMultiplier": {
+        "name": "撞角·预制件·最大速度倍率",
+        "desc": {
+          "src": "Damage of the ram is increased by an additional % based on the additional weight of the ship. 1500 mass at 1% would be 5 extra damage. IE 1500-1000 = 500 * 0.01 = 5.",
+          "zh": "撞角的伤害会按船体额外重量再增加一个百分比。1500 质量下 1% 就是多 5 点伤害，即 1500-1000 = 500 × 0.01 = 5。"
+        }
+      },
+      "Ram: Vehicles::VehicleMinimumVelocityToTriggerHit": {
+        "name": "撞角·载具·触发命中的最低速度",
+        "desc": {
+          "src": "Minimum velocity required to activate the vehicle hull's damage",
+          "zh": "载具船壳造成伤害所需的最低速度。"
+        }
+      },
+      "Ram: Vehicles::MaxVelocityMultiplier": {
+        "name": "撞角·载具·最大速度倍率",
+        "desc": {
+          "src": "Damage of the vehicle hull is increased by an additional % based on the additional weight of the ship. 1500 mass at 1% would be 5 extra damage. IE 1500-1000 = 500 * 0.01 = 5.",
+          "zh": "载具船壳的伤害会按船体额外重量再增加一个百分比。1500 质量下 1% 就是多 5 点伤害，即 1500-1000 = 500 × 0.01 = 5。"
+        }
+      },
+      "Ram: Vehicles::VehicleHullMassMultiplierDamage": {
+        "name": "撞角·载具·船体质量伤害倍率",
+        "desc": {
+          "src": "Multiplier per each single point of mass the vehicle which adds additional damage. This value is multiplied by the velocity.",
+          "zh": "载具每一点质量额外增加的伤害倍率。该值会乘以速度。"
+        }
+      },
+      "Ram: Vehicles::WaterVehicleRamToolTier": {
+        "name": "撞角·载具·水上载具所需工具等级",
+        "desc": {
+          "src": "The tier damage a water vehicle can do to a rock or other object it hits. To be balanced this should be a lower value IE (1) bronze. But ashlands will require a higher tier to smash spires FYI.",
+          "zh": "水上载具对撞到的石头或其他对象可用的工具等级。为平衡起见应取低值，例如（1）青铜。但灰烬之地要撞碎石柱需要更高等级。"
+        }
+      },
+      "Ram: Vehicles::LandVehicleRamToolTier": {
+        "name": "撞角·载具·陆行载具所需工具等级",
+        "desc": {
+          "src": "The tier damage a Land vehicle can do to a rock or other object it hits. This should be set to maximum as land vehicles are black metal tier.",
+          "zh": "陆地载具对撞到的石头或其他对象可用的工具等级。陆地载具属黑金属级，应设为最高。"
+        }
+      },
+      "Ram: Vehicles::WaterVehiclesAreRams": {
+        "name": "撞角·载具·水上载具视为撞角",
+        "desc": {
+          "src": "Adds ram damage to a water vehicle's combined hull mesh. This affects all water vehicles vehicles. This will turn off all rams for water vehicles if set to false.",
+          "zh": "给水上载具的合并船壳网格加上撞角伤害。影响所有水上载具。设为 false 会关掉水上载具的全部撞角。"
+        }
+      },
+      "Ram: Vehicles::LandVehiclesAreRams": {
+        "name": "撞角·载具·陆行载具视为撞角",
+        "desc": {
+          "src": "Adds ram damage to a land vehicle's combined hull mesh. This affects all land vehicles vehicles. This will turn off all rams for land vehicles if set to false.",
+          "zh": "给陆地载具的合并船壳网格加上撞角伤害。影响所有陆地载具。设为 false 会关掉陆地载具的全部撞角。"
+        }
+      },
+      "Ram: Vehicles::AllowVehicleCollisionBelowFullSpeed": {
+        "name": "撞角·载具·未满速时允许碰撞",
+        "desc": {
+          "src": "Guards vehicles so they cannot collide with anything below their full speed. This is especially useful when going through areas you do not want to destroy.",
+          "zh": "保护载具：未达到最高速度前不会撞上任何东西。穿过不想破坏的区域时特别有用。"
+        }
+      },
+      "Ram: Prefabs::DamageIncreasePercentagePerTier": {
+        "name": "撞角·预制件·每级伤害提升百分比",
+        "desc": {
+          "src": "Damage Multiplier per tier. So far only HardWood (Tier1) Iron (Tier3) available. With base value 1 a Tier 3 mult at 25% additive additional damage would be 1.5. IE (1 * 0.25 * 2 + 1) = 1.5",
+          "zh": "按等级计算的伤害倍率。目前只有硬木（1 级）与铁（3 级）可用。基础值为 1 时，3 级倍率加 25% 额外伤害就是 1.5，即 (1 × 0.25 × 2 + 1) = 1.5。"
+        }
+      },
+      "RecipeConfig: HullMaterial::IronRatio": {
+        "name": "配方·船体材料·铁比例",
+        "desc": {
+          "src": "For configuring hull size ratio. EG materialValue 2x2=4 but ratio 1/4 would get 1 of <itemName>. (rounds to lowets 0 or nearest int). This is meant for the default recipe. Customize the base recipe if you want to override things.",
+          "zh": "配置船体尺寸比例。例如 materialValue 2x2=4，比例 1/4 就得到 1 个 <物品名>（向下取整到 0 或最接近的整数）。这是给默认配方用的。要覆盖的话请改基础配方。"
+        }
+      },
+      "RecipeConfig: HullMaterial::BronzeRatio": {
+        "name": "配方·船体材料·青铜比例",
+        "desc": {
+          "src": "For configuring hull size ratio",
+          "zh": "配置船体尺寸比例。"
+        }
+      },
+      "RecipeConfig: HullMaterial::WoodRatio": {
+        "name": "配方·船体材料·木料比例",
+        "desc": {
+          "src": "For configuring hull size ratio",
+          "zh": "配置船体尺寸比例。"
+        }
+      },
+      "RecipeConfig: HullMaterial::YggdrasilWoodRatio": {
+        "name": "配方·船体材料·世界树之木比例",
+        "desc": {
+          "src": "For configuring hull size ratio",
+          "zh": "配置船体尺寸比例。"
+        }
+      },
+      "RecipeConfig: HullMaterial::NailsRatio": {
+        "name": "配方·船体材料·钉子比例",
+        "desc": {
+          "src": "For configuring hull size ratio",
+          "zh": "配置船体尺寸比例。"
+        }
+      },
+      "RecipeConfig::ValheimVehicles_Cannonball_Explosive": {
+        "name": "配方·爆裂炮弹",
+        "desc": {
+          "src": "Recipe requirements for ValheimVehicles_Cannonball_Explosive.\nFormat: ItemName,Amount[,Recover][,AmountPerLevel]|... (e.g., BlackPowder,2,true|Bronze,1,true)\nRecover is optional (defaults true). AmountPerLevel is optional (defaults 0). Amount is clamped between 0 and 100. No decimals are allowed.",
+          "zh": "ValheimVehicles_Cannonball_Explosive 的配方需求。\n格式：物品名,数量[,返还][,每级数量]|...（例如 BlackPowder,2,true|Bronze,1,true）\n「返还」可省略（默认 true），「每级数量」可省略（默认 0）。数量限制在 0 到 100 之间，不允许小数。"
+        },
+        "value": {
+          "src": "BlackMetal,1,true|Coal,1,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::ValheimVehicles_Cannonball_Solid": {
+        "name": "配方·实心炮弹",
+        "desc": {
+          "src": "Recipe requirements for ValheimVehicles_Cannonball_Solid.",
+          "zh": "「ValheimVehicles_Cannonball_Solid」的配方需求。"
+        },
+        "value": {
+          "src": "Bronze,1,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::ValheimVehicles_Cannon_Fixed_Tier1": {
+        "name": "配方·固定炮·1 级",
+        "desc": {
+          "src": "Recipe requirements for ValheimVehicles_Cannon_Fixed_Tier1.",
+          "zh": "「ValheimVehicles_Cannon_Fixed_Tier1」的配方需求。"
+        },
+        "value": {
+          "src": "Bronze,4,true|Wood,6,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::ValheimVehicles_Cannon_Turret_Tier1": {
+        "name": "配方·炮塔·1 级",
+        "desc": {
+          "src": "Recipe requirements for ValheimVehicles_Cannon_Turret_Tier1.",
+          "zh": "「ValheimVehicles_Cannon_Turret_Tier1」的配方需求。"
+        },
+        "value": {
+          "src": "Bronze,4,true|Chain,1,true|Iron,2,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::ValheimVehicles_Cannon_Control_Center": {
+        "name": "配方·炮火控制中心",
+        "desc": {
+          "src": "Recipe requirements for ValheimVehicles_Cannon_Control_Center.",
+          "zh": "「ValheimVehicles_Cannon_Control_Center」的配方需求。"
+        },
+        "value": {
+          "src": "Bronze,2,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::ValheimVehicles_Cannon_Handheld_Item": {
+        "name": "配方·手持炮",
+        "desc": {
+          "src": "Recipe requirements for ValheimVehicles_Cannon_Handheld_Item.",
+          "zh": "「ValheimVehicles_Cannon_Handheld_Item」的配方需求。"
+        },
+        "value": {
+          "src": "Bronze,4,true,1|Chain,1,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::ValheimVehicles_Powder_Barrel": {
+        "name": "配方·火药桶",
+        "desc": {
+          "src": "Recipe requirements for ValheimVehicles_Powder_Barrel.",
+          "zh": "「ValheimVehicles_Powder_Barrel」的配方需求。"
+        },
+        "value": {
+          "src": "Wood,4,true|Coal,20,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::hull_base_recipe_iron": {
+        "name": "配方·船体基础配方·铁",
+        "desc": {
+          "src": "Recipe requirements for hull_base_recipe_iron.",
+          "zh": "「hull_base_recipe_iron」的配方需求。"
+        },
+        "value": {
+          "src": "Iron,1,true|Bronze,1,true|BronzeNails,2,true|YggdrasilWood,1,true",
+          "zh": ""
+        }
+      },
+      "RecipeConfig::hull_base_recipe_wood": {
+        "name": "配方·船体基础配方·木",
+        "desc": {
+          "src": "Recipe requirements for hull_base_recipe_wood.",
+          "zh": "「hull_base_recipe_wood」的配方需求。"
+        },
+        "value": {
+          "src": "Wood,2,true",
+          "zh": ""
+        }
+      },
+      "Vehicle Debugging::AllowDebugCommandsForNonAdmins": {
+        "name": "载具调试·允许非管理员使用调试命令",
+        "desc": {
+          "src": "Will allow all debug commands for non-admins. Turning this to false will only allow debug (cheat) commands if the user is an admin.",
+          "zh": "允许非管理员使用所有调试命令。设为 false 则只有管理员能用调试（作弊）命令。"
+        }
+      },
+      "Vehicle Debugging::HasDebugCannonTargets": {
+        "name": "载具调试·显示炮击调试靶标",
+        "desc": {
+          "src": "Will allow debugging cannon targets.",
+          "zh": "允许调试火炮的瞄准目标。"
+        }
+      },
+      "Vehicle Debugging::AllowEditCommandsForNonAdmins": {
+        "name": "载具调试·允许非管理员使用编辑命令",
+        "desc": {
+          "src": "This will allow non-admins the ability to use vehicle creative to edit their vehicle. Non-admins can still use vehicle sway and config commands to edit their ship. This config is provided to improve realism at the cost of convenience.",
+          "zh": "允许非管理员使用载具创造模式编辑自己的载具。非管理员仍可用载具摇摆与配置命令来改船。这项配置是为了在不便的代价下提升真实感。"
+        }
+      },
+      "Config::VehicleCreativeHeight": {
+        "name": "配置·创造模式载具高度",
+        "desc": {
+          "src": "Sets the vehicle creative command height, this value is relative to the current height of the ship, negative numbers will sink your ship temporarily",
+          "zh": "设置载具创造命令的高度，相对于船当前高度；负数会让船暂时下沉。"
+        }
+      },
+      "Vehicle Debugging::DebugMetricsEnabled": {
+        "name": "载具调试·启用性能指标",
+        "desc": {
+          "src": "Will locally log metrics for ValheimVehicles mods. Meant for debugging functional delays, convexHull logic, and other long running processes. This can be log heavy but important to enable if the mod is having problems in order to report issues.",
+          "zh": "在本地记录 ValheimVehicles 的各项指标。用于调试功能延迟、凸包逻辑等长耗时流程。日志量可能很大，但模组出问题时值得打开以便反馈。"
+        }
+      },
+      "Vehicle Debugging::DebugMetricsTimer": {
+        "name": "载具调试·性能指标刷新间隔",
+        "desc": {
+          "src": "The interval in seconds that the logs output. Lower is performance heavy. Do not have this set to a low value. Requires EnableDebugMetrics to be enabled to update.",
+          "zh": "日志输出的间隔秒数。数值越低越吃性能，不要设得太低。需要同时启用 EnableDebugMetrics 才能更新。"
+        }
+      },
+      "Vehicle Debugging::HasAutoAnchorDelay": {
+        "name": "载具调试·启用自动下锚延迟",
+        "desc": {
+          "src": "For realism, the ship continues even when nobody is onboard. This is meant for debugging logout points but also could be useful for realism",
+          "zh": "为真实感起见，船上没人时船也会继续航行。本意是调试下线点，但也可用于真实感。"
+        }
+      },
+      "Vehicle Debugging::AutoAnchorDelayTimeInSeconds": {
+        "name": "载具调试·自动下锚延迟（秒）",
+        "desc": {
+          "src": "For realism, the ship continues for X amount of time until it either unrenders or a player stops it.",
+          "zh": "为真实感起见，船会继续航行 X 时间，直到卸载或被玩家停下。"
+        }
+      },
+      "Vehicle Debugging::Always Show Vehicle Colliders": {
+        "name": "载具调试·始终显示载具碰撞体",
+        "desc": {
+          "src": "Automatically shows the vehicle colliders useful for debugging the vehicle",
+          "zh": "自动显示载具碰撞体，便于调试载具。"
+        }
+      },
+      "Vehicle Debugging::Vehicle Debug Menu": {
+        "name": "载具调试·打开调试菜单",
+        "desc": {
+          "src": "Enable the VehicleDebugMenu. This shows a GUI menu which has a few shortcuts to debugging/controlling vehicles.",
+          "zh": "启用载具调试菜单。会显示一个 GUI 菜单，提供几个调试／控制载具的快捷操作。"
+        }
+      },
+      "Vehicle Debugging::SyncShipPhysicsOnAllClients": {
+        "name": "载具调试·向所有客户端同步船只物理",
+        "desc": {
+          "src": "Makes all clients sync physics. This will likely cause a desync in physics but could fix some problems with physics not updating in time for some clients as all clients would control physics.",
+          "zh": "让所有客户端同步物理。很可能造成物理不同步，但因为所有客户端都会控制物理，某些客户端物理更新不及时的问题也许能修好。"
+        }
+      },
+      "Vehicle Pieces::VehicleBoundsRebuildDelayPerPiece": {
+        "name": "载具部件·每个部件的边界重建延迟",
+        "desc": {
+          "src": "The delay time that is added per piece the vehicle has on it for recalculating vehicle bounds. Example 2000 * 0.02 = 40seconds delay.  Values are clamped at 0.1 and max value: 60 so even smaller vehicles rebuild at the min value and large >2k piece vehicles build at the max value.",
+          "zh": "载具每多一个部件，重算包围盒时就多加这段延迟。例如 2000 × 0.02 = 40 秒延迟。数值限制在 0.1 到最大 60，所以更小的载具按最小值重建，超过两千件的大载具按最大值。"
+        }
+      },
+      "Debug::HasDebugSails": {
+        "name": "调试·显示帆调试",
+        "desc": {
+          "src": "Outputs all custom sail information when saving and updating ZDOs for the sails. Debug only.",
+          "zh": "保存和更新船帆 ZDO 时输出全部自定义船帆信息。仅供调试。"
+        }
+      },
+      "Debug::HasDebugPieces": {
+        "name": "调试·显示部件调试",
+        "desc": {
+          "src": "Outputs more debug information for the vehicle pieces controller which manages all pieces placement. Meant for debugging mod issues. Will cause performance issues and lots of logging when enabled.",
+          "zh": "为管理所有部件放置的载具部件控制器输出更多调试信息。用于排查模组问题。启用后会产生性能问题并写大量日志。"
+        }
+      },
+      "Vehicle Debugging::CommandsWindowPosX": {
+        "name": "载具调试·命令窗口 X 位置",
+        "desc": {
+          "src": "For vehicle commands window position",
+          "zh": "载具命令窗口的位置。"
+        }
+      },
+      "Vehicle Debugging::CommandsWindowPosY": {
+        "name": "载具调试·命令窗口 Y 位置",
+        "desc": {
+          "src": "For vehicle commands window position",
+          "zh": "载具命令窗口的位置。"
+        }
+      },
+      "Vehicle Debugging::ConfigWindowPosX": {
+        "name": "载具调试·配置窗口 X 位置",
+        "desc": {
+          "src": "For vehicle commands window position",
+          "zh": "载具命令窗口的位置。"
+        }
+      },
+      "Vehicle Debugging::ConfigWindowPosY": {
+        "name": "载具调试·配置窗口 Y 位置",
+        "desc": {
+          "src": "For vehicle commands window position",
+          "zh": "载具命令窗口的位置。"
+        }
+      },
+      "Vehicle Debugging::Debug_ButtonFontSize": {
+        "name": "载具调试·按钮字号",
+        "desc": {
+          "src": "For vehicle commands window button font",
+          "zh": "载具命令窗口按钮的字体。"
+        }
+      },
+      "Vehicle Debugging::Debug_LabelFontSize": {
+        "name": "载具调试·标签字号",
+        "desc": {
+          "src": "For vehicle commands window font",
+          "zh": "载具命令窗口的字体。"
+        }
+      },
+      "Propulsion::Rudder Back Speed": {
+        "name": "推进·舵·后退速度",
+        "desc": {
+          "src": "Set the Back speed of rudder, this will not apply sail speed.",
+          "zh": "设置舵的后退速度。不影响帆的速度。"
+        }
+      },
+      "Propulsion::Rudder Slow Speed": {
+        "name": "推进·舵·慢速",
+        "desc": {
+          "src": "Set the Slow speed of rudder, this will not apply sail speed.",
+          "zh": "设置舵的慢速。不影响帆的速度。"
+        }
+      },
+      "Propulsion::Rudder Half Speed": {
+        "name": "推进·舵·半速",
+        "desc": {
+          "src": "Set the Half speed of rudder, this will apply additively with sails",
+          "zh": "设置舵的半速。会与帆叠加。"
+        }
+      },
+      "Propulsion::Rudder Full Speed": {
+        "name": "推进·舵·全速",
+        "desc": {
+          "src": "Set the Full speed of rudder, this will apply additively with sails",
+          "zh": "设置舵的全速。会与帆叠加。"
+        }
+      },
+      "Propulsion::LandVehicle Back Speed": {
+        "name": "推进·陆行载具·后退速度",
+        "desc": {
+          "src": "Set the Back speed of land vehicle.",
+          "zh": "设置陆地载具的后退速度。"
+        }
+      },
+      "Propulsion::LandVehicle Slow Speed": {
+        "name": "推进·陆行载具·慢速",
+        "desc": {
+          "src": "Set the Slow speed of land vehicle.",
+          "zh": "设置陆地载具的慢速。"
+        }
+      },
+      "Propulsion::LandVehicle Half Speed": {
+        "name": "推进·陆行载具·半速",
+        "desc": {
+          "src": "Set the Half speed of land vehicle.",
+          "zh": "设置陆地载具的半速。"
+        }
+      },
+      "Propulsion::LandVehicle Full Speed": {
+        "name": "推进·陆行载具·全速",
+        "desc": {
+          "src": "Set the Full speed of land vehicle.",
+          "zh": "设置陆地载具的全速。"
+        }
+      },
+      "Propulsion::LandVehicle Turn Speed": {
+        "name": "推进·陆行载具·转向速度",
+        "desc": {
+          "src": "Turn speed for landvehicles. Zero is half the normal speed, 50% is normal speed, and 100% is double normal speed.",
+          "zh": "陆地载具的转向速度。零是常速的一半，50% 是常速，100% 是常速的两倍。"
+        }
+      },
+      "Propulsion::AllowFlight": {
+        "name": "推进·允许飞行",
+        "desc": {
+          "src": "Allow the raft to fly (jump\\crouch to go up and down)",
+          "zh": "允许木筏飞行（跳跃／蹲下升降）。"
+        }
+      },
+      "Propulsion::AllowSailCollisions": {
+        "name": "推进·允许帆碰撞",
+        "desc": {
+          "src": "Allow sails to have colliders which a player or other objects cannot passthrough.",
+          "zh": "让船帆带碰撞体，玩家或其他物体无法穿过。"
+        }
+      },
+      "Propulsion::MassPercentage": {
+        "name": "推进·质量百分比",
+        "desc": {
+          "src": "Sets the mass percentage of the ship that will slow down the sails",
+          "zh": "设置船体质量中会拖慢船帆的百分比。"
+        }
+      },
+      "Propulsion::VehiclePhysicsMode": {
+        "name": "推进·载具物理模式",
+        "desc": {
+          "src": "ForceSyncedRigidbody ignores all allowances that toggle SyncRigidbody related to flight. This will require a flight ascend value of 1 otherwise flight will be broken. Use this is there is problems with SyncRigidbody\nOther methods removed after 2.5.0",
+          "zh": "ForceSyncedRigidbody 会忽略所有与飞行相关的 SyncRigidbody 开关。这要求飞行上升值设为 1，否则飞行会坏掉。SyncRigidbody 出问题时才用它。\n2.5.0 之后移除了其他方法。"
+        },
+        "value:ForceSyncedRigidbody": ""
+      },
+      "Propulsion::EXPERIMENTAL_LeanTowardsWindSailDirection": {
+        "name": "推进·实验·帆随风向倾斜",
+        "desc": {
+          "src": "Toggles a lean while sailing with wind power. Cosmetic only and does not work in multiplayer yet. Warning for those with motion sickness, this will increase your symptoms. Prepare your dramamine!",
+          "zh": "开启后借风力航行时船体会倾斜。纯外观，联机尚未生效。有晕动症的人注意：这会加重症状，请备好晕船药！"
+        }
+      },
+      "Propulsion::EXPERIMENTAL_LeanTowardsWindSailDirectionMaxAngle": {
+        "name": "推进·实验·帆随风倾斜最大角度",
+        "desc": {
+          "src": "Set the max lean angle when wind is hitting sides directly",
+          "zh": "设置风正吹侧舷时的最大倾斜角度。"
+        }
+      },
+      "Propulsion::turningPowerNoRudder": {
+        "name": "推进·无舵转向力",
+        "desc": {
+          "src": "Set the base turning power of the steering wheel without a rudder",
+          "zh": "设置没有舵时舵轮的基准转向力。"
+        }
+      },
+      "Propulsion::turningPowerWithRudder": {
+        "name": "推进·有舵转向力",
+        "desc": {
+          "src": "Set the turning power with a rudder prefab attached to the boat. This value overrides the turningPowerNoRudder config.",
+          "zh": "设置船上装了舵预制体时的转向力。该值会覆盖 turningPowerNoRudder 配置。"
+        }
+      },
+      "Propulsion::slowAndReverseWithoutControls": {
+        "name": "推进·无操作时减速并倒车",
+        "desc": {
+          "src": "Vehicles do not require controls while in slow and reverse with a person on them",
+          "zh": "载具上有人时，慢速与后退不需要额外操作。"
+        }
+      },
+      "Propulsion::enableBaseGameSailRotation": {
+        "name": "推进·启用原版帆旋转",
+        "desc": {
+          "src": "Lets the baseGame sails Tiers1-4 to rotate based on wind direction",
+          "zh": "让原版的 1-4 级船帆按风向转动。"
+        }
+      },
+      "Propulsion::shouldLiftAnchorOnSpeedChange": {
+        "name": "推进·变速时自动起锚",
+        "desc": {
+          "src": "Lifts the anchor when using a speed change key, this is a QOL to prevent anchor from being required to be pressed when attempting to change the ship speed",
+          "zh": "用变速键时自动起锚。这是个小便利，免得每次想改船速还得先按一次起锚。"
+        }
+      },
+      "Propulsion::FlightClimbingOffset": {
+        "name": "推进·飞行爬升偏移",
+        "desc": {
+          "src": "Ascent and Descent speed for the vehicle in the air. This value is interpolated to prevent jitters.",
+          "zh": "载具在空中的升降速度。该值会做插值以避免抖动。"
+        }
+      },
+      "Propulsion::BallastClimbingOffset": {
+        "name": "推进·压舱爬升偏移",
+        "desc": {
+          "src": "Ascent and Descent speed for the vehicle in the water. This value is interpolated to prevent jitters.",
+          "zh": "载具在水中的升降速度。该值会做插值以避免抖动。"
+        }
+      },
+      "Propulsion::VerticalSmoothingSpeed": {
+        "name": "推进·垂直平滑速度",
+        "desc": {
+          "src": "This applies to both Ballast and Flight modes. The vehicle will use this value to interpolate the climbing offset. Meaning low value will be slower climbing/ballast and high values will be instant and match the offset. High values will result in jitters and potentially could throw people off the vehicle. Expect values of 0.01 and 1. IE 1% and 100%",
+          "zh": "同时对压载与飞行模式生效。载具用它插值爬升偏移：数值低则爬升／压载更慢，数值高则瞬时对齐偏移。数值过高会抖动，甚至把人甩下船。可取值 0.01 与 1，即 1% 与 100%。"
+        }
+      },
+      "Debug::ShowShipStats": {
+        "name": "调试·显示船只状态",
+        "desc": {
+          "src": "Shows the vehicle stats.",
+          "zh": "显示载具状态数据。"
+        }
+      },
+      "Propulsion::MaxSailSpeed": {
+        "name": "推进·最大帆速",
+        "desc": {
+          "src": "Sets the absolute max speed a ship can ever hit with sails. Prevents or enables space launches, cannot exceed MaxPropulsionSpeed.",
+          "zh": "设置船只借帆能达到的绝对最高速。决定能否／是否上演「上天」，但不会超过 MaxPropulsionSpeed。"
+        }
+      },
+      "Propulsion::SpeedCapMultiplier": {
+        "name": "推进·速度上限倍率",
+        "desc": {
+          "src": "Sets the speed at which it becomes significantly harder to gain speed per sail area",
+          "zh": "设置从哪个速度开始，每单位帆面积带来的加速明显变得困难。"
+        }
+      },
+      "Propulsion::SailForceRealismCap": {
+        "name": "推进·帆力真实度上限",
+        "desc": {
+          "src": "EXPERIMENTAL. Practical top sailing speed the diminishing-returns sail force curve approaches. MaxSailSpeed remains an untouched hard failsafe above this.",
+          "zh": "实验性。帆力递减曲线趋近的实用最高航速。MaxSailSpeed 仍是其上方不受影响的硬保险。"
+        }
+      },
+      "Propulsion::SailForceSaturationConstant": {
+        "name": "推进·帆力饱和常数",
+        "desc": {
+          "src": "EXPERIMENTAL. Saturation constant K in t = effectiveArea / (effectiveArea + K) for the sail force diminishing-returns curve. Lower reaches SailForceRealismCap with less sail area; higher requires much more.",
+          "zh": "实验性。帆力递减曲线 t = 有效面积 / (有效面积 + K) 里的饱和常数 K。K 越小，用更少的帆面积就能接近 SailForceRealismCap；K 越大则需要多得多的帆。"
+        }
+      },
+      "Propulsion::SailCustomAreaTier1Multiplier": {
+        "name": "推进·自定帆面积·1 级倍率",
+        "desc": {
+          "src": "Manual sets the sail wind area multiplier the custom tier1 sail. Currently there is only 1 tier",
+          "zh": "手动设置自定义 1 级船帆的受风面积倍率。目前只有 1 级。"
+        }
+      },
+      "Propulsion::SailTier1Area": {
+        "name": "推进·帆·1 级面积",
+        "desc": {
+          "src": "Manual sets the sail wind area of the tier 1 sail.",
+          "zh": "手动设置 1 级船帆的受风面积。"
+        }
+      },
+      "Propulsion::SailTier2Area": {
+        "name": "推进·帆·2 级面积",
+        "desc": {
+          "src": "Manual sets the sail wind area of the tier 2 sail.",
+          "zh": "手动设置 2 级船帆的受风面积。"
+        }
+      },
+      "Propulsion::SailTier3Area": {
+        "name": "推进·帆·3 级面积",
+        "desc": {
+          "src": "Manual sets the sail wind area of the tier 3 sail.",
+          "zh": "手动设置 3 级船帆的受风面积。"
+        }
+      },
+      "Propulsion::SailTier4Area": {
+        "name": "推进·帆·4 级面积",
+        "desc": {
+          "src": "Manual sets the sail wind area of the tier 4 sail.",
+          "zh": "手动设置 4 级船帆的受风面积。"
+        }
+      },
+      "Propulsion::FlightVerticalToggle": {
+        "name": "推进·飞行垂直开关",
+        "desc": {
+          "src": "Flight Vertical Continues UntilToggled: Saves the user's fingers by allowing the ship to continue to climb or descend without needing to hold the button",
+          "zh": "Flight Vertical Continues UntilToggled：让船在松手后继续升降，省一双手。"
+        }
+      },
+      "Propulsion::FlightHasRudderOnly": {
+        "name": "推进·仅在持舵时可飞",
+        "desc": {
+          "src": "Flight allows for different rudder speeds. Use rudder speed only. Do not use sail speed.",
+          "zh": "飞行时允许使用不同的舵速。只用舵速，不要用帆速。"
+        }
+      },
+      "Propulsion::WheelDeadZone": {
+        "name": "推进·舵轮死区",
+        "desc": {
+          "src": "Plus or minus deadzone of the wheel when turning. Setting this to 0 will disable this feature. This will zero out the rudder if the user attempts to navigate with a value lower than this threshold range",
+          "zh": "转向时舵轮的正负死区。设为 0 关闭该功能。输入低于此阈值时，舵会被归零。"
+        }
+      },
+      "ModSupport:Assets::pluginFolderName": {
+        "name": "模组支持·资产·插件目录名",
+        "desc": {
+          "src": "Users can leave this empty. If they do not, the mod will attempt to match the folder string. Allows users to set the folder search name if their manager renames the folder, r2modman has a fallback case added to search for the mod folder.Default search values are an ordered list first one is always matching non-empty strings from this pluginFolderName.Folder Matches are: zolantris-ValheimRAFT, Zolantris-ValheimRAFT, and ValheimRAFT",
+          "zh": "可以留空。若填写，模组会尝试匹配这个文件夹字符串。允许用户设置文件夹搜索名，以防管理器重命名了文件夹；r2modman 有回退逻辑去找模组目录。默认按顺序尝试一组值，第一个总是用于匹配本插件 folderName 的非空字符串。匹配的文件夹有：zolantris-ValheimRAFT、Zolantris-ValheimRAFT 与 ValheimRAFT。"
+        }
+      },
+      "ModSupport:DynamicLocations::DynamicLocationLoginMovesPlayerToBed": {
+        "name": "模组支持·动态坐标·登录时把玩家送回床上",
+        "desc": {
+          "src": "login/logoff point moves player to last interacted bed or first bed on ship",
+          "zh": "登录／登出点会把玩家移到最近交互过的床，或船上第一张床。"
+        }
+      },
+      "ModSupport:DebugOptimizations::RemoveStartMenuBackground": {
+        "name": "模组支持·性能优化·移除开始菜单背景",
+        "desc": {
+          "src": "Removes the start scene background, only use this if you want to speedup start time and lower GPU power cost significantly if you are idle on the start menu.",
+          "zh": "移除开始场景的背景。只在你想要更快启动、并且常挂开始菜单想显著降低显卡功耗时使用。"
+        }
+      },
+      "CustomMesh::Water Mask Prefabs Enabled": {
+        "name": "自定网格·启用水面遮罩预制件",
+        "desc": {
+          "src": "Allows placing a dynamically sized cube that removes all water meshes intersecting with it. This also removes all water meshes when looking through it. So use it wisely, it's not perfect",
+          "zh": "允许放置一个可动态缩放、会移除所有与之相交的水面网格的立方体。透过它看时那些水面网格也会消失。请谨慎使用，它并不完美。"
+        }
+      },
+      "CustomMesh::Enable Testing 4x4 Water Mask Prefabs, these are meant for demoing water obstruction.": {
+        "name": "自定网格·启用 4x4 水面遮罩测试件（仅供演示水体阻挡）",
+        "desc": {
+          "src": "login/logoff point moves player to last interacted bed or first bed on ship",
+          "zh": "登录／登出点会把玩家移到最近交互过的床，或船上第一张床。"
+        }
+      },
+      "Underwater: Debug::DEBUG_WaterDisplacementMeshPrimitive": {
+        "name": "水下·调试·水面位移网格原型",
+        "desc": {
+          "src": "Lets you choose from the water displacement mesh primitives. These will be stored as ZDOs. Not super user friendly yet...",
+          "zh": "让你从几种排水网格基元中选一种。它们会存成 ZDO。目前还算不上好用……"
+        },
+        "value:Sphere": "球体",
+        "value:Capsule": "胶囊",
+        "value:Cylinder": "圆柱",
+        "value:Cube": "立方体",
+        "value:Plane": "平面",
+        "value:Quad": "四边形"
+      },
+      "Underwater: Debug::DEBUG_HasDepthOverrides": {
+        "name": "水下·调试·启用深度覆盖",
+        "desc": {
+          "src": "Enables depth overrides",
+          "zh": "启用深度覆盖。"
+        }
+      },
+      "Underwater: Debug::DEBUG_WaterDepthOverride": {
+        "name": "水下·调试·水面深度覆盖值",
+        "desc": {
+          "src": "Force Overrides the WATER depth for character on boats. Useful for testing how a player can swim to the lowest depth (liquid depth).",
+          "zh": "强制覆盖船上角色的 WATER 深度。便于测试玩家能游到最浅的液体深度。"
+        }
+      },
+      "Underwater: Debug::DEBUG_LiquidCacheDepthOverride": {
+        "name": "水下·调试·液体缓存深度覆盖值",
+        "desc": {
+          "src": "Force Overrides the liquid CACHED depth for character on boats.",
+          "zh": "强制覆盖船上角色的已缓存液体深度。"
+        }
+      },
+      "Underwater: Debug::DEBUG_LiquidDepthOverride": {
+        "name": "水下·调试·液体深度覆盖值",
+        "desc": {
+          "src": "Force Overrides the LIQUID depth for character on boats.",
+          "zh": "强制覆盖船上角色的 LIQUID 深度。"
+        }
+      },
+      "Underwater: Debug::DEBUG_SwimDepthOverride": {
+        "name": "水下·调试·游泳深度覆盖值",
+        "desc": {
+          "src": "Force Overrides the Swim depth for character on boats. Values above the swim depth force the player into a swim animation.",
+          "zh": "强制覆盖船上角色的游泳深度。高于游泳深度的值会强制玩家进入游泳动作。"
+        }
+      },
+      "Underwater::DEBUG_WaveSizeMultiplier": {
+        "name": "水下·调试·波高倍率",
+        "desc": {
+          "src": "Make the big waves applies to DEBUG builds only. This is a direct multiplier to height might not work as expected. Debug value for fun",
+          "zh": "制造大浪，仅 DEBUG 版本可用。直接作用于高度倍率，可能不按预期工作。调着玩的调试值。"
+        }
+      },
+      "Underwater::WaterBallastEnabled": {
+        "name": "水下·启用压舱水",
+        "desc": {
+          "src": "Similar to flight mechanics but at sea. Defaults with Space/Jump to increase height and Sneak/Shift to decrease height uses the same flight comamnds.",
+          "zh": "类似飞行机制，只不过在海上。默认用空格／跳跃升高、潜行／Shift 降低，用的是同一套飞行命令。"
+        }
+      },
+      "Underwater::AboveSurfaceBallastMaxShipSizeAboveWater": {
+        "name": "水下·水上压舱·最大出水船体尺寸",
+        "desc": {
+          "src": "A fixed value to set for all vehicles. Will not be applied if config <EXPERIMENTAL_AboveSurfaceBallastUsesShipMass> is enabled and the ship weight is more than this value. Set it to 100% to always allow the full height of the ship above the surface.",
+          "zh": "为所有载具设一个固定值。若启用了 <EXPERIMENTAL_AboveSurfaceBallastUsesShipMass> 且船重超过该值，则不生效。设为 100% 可让船体总能完全露出水面。"
+        }
+      },
+      "Underwater::EXPERIMENTAL_AboveSurfaceBallastUsesShipMass": {
+        "name": "水下·实验·水上压舱按船体质量计算",
+        "desc": {
+          "src": "Ships with high mass to volume will not be able to ballast well above the surface. This adds a ship mass to onboard volume calculation. The calculation is experimental so it might be inaccurate. For now mass to volume includes the length width heigth in a box around the ship. It's unrealistic as of 2.4.0 as this includes emptyspace above water. Eventually this will be calculated via displacement (empty volume with wall all around it) calculation.",
+          "zh": "质量／体积比高的船无法压载得很好、露出水面。这一项在计算里加入船体质量对船上体积的影响。算法是实验性的，可能不准。目前的质量体积是按船体包围盒的长宽高算的，2.4.0 起这仍不真实，因为把水面上方的空腔也算进去了。以后会改用排水量（四周有壁的空腔体积）来计算。"
+        }
+      },
+      "Underwater::AllowMonsterCharactersUnderwater": {
+        "name": "水下·允许怪物潜水",
+        "desc": {
+          "src": "Allows Monster characters (untamed, and enemies too) onto the ship and underwater. This means they can go underwater similar to player.",
+          "zh": "允许怪物角色（未驯服的以及敌人）上船、下水。也就是说它们可以像玩家一样到水下。"
+        }
+      },
+      "Underwater::AllowedCharacterList": {
+        "name": "水下·允许入水的角色清单",
+        "desc": {
+          "src": "List separated by comma for entities that are allowed on the ship. For simplicity consider enabling monsters and tame creatures.",
+          "zh": "以逗号分隔、允许上船的实体清单。图省事的话可以同时开启怪物与驯服生物。"
+        }
+      },
+      "Underwater::AllowTamedCharactersUnderwater": {
+        "name": "水下·允许驯服动物入水",
+        "desc": {
+          "src": "Lets tamed animals underwater too. Could break or kill them depending on config.",
+          "zh": "也让驯服的动物下水。视配置可能弄坏或弄死它们。"
+        }
+      },
+      "Underwater::FlipWatermeshMode": {
+        "name": "水下·水面网格翻转模式",
+        "desc": {
+          "src": "Flips the water mesh underwater. This can cause some jitters. Turn it on at your own risk. It's improve immersion. Recommended to keep off if you dislike seeing a bit of tearing in the water meshes. Flipping camera above to below surface should fix things.",
+          "zh": "把水下水面网格翻转过来。可能引起一些抖动，风险自负。它能提升沉浸感；如果你不喜欢水面网格出现一点撕裂感，建议保持关闭。把镜头从水面上方转到下方应该就能恢复正常。"
+        },
+        "value:Disabled": "禁用",
+        "value:Everywhere": "到处",
+        "value:ExcludeOnboard": "排除船上"
+      },
+      "Underwater::UnderwaterFogEnabled": {
+        "name": "水下·启用水下雾",
+        "desc": {
+          "src": "Adds fog to make underwater appear more realistic. This should be disabled if using Vikings do swim as this mod section is not compatible yet.",
+          "zh": "给水下加雾，看起来更真实。如果用了 Vikings do swim，应关闭此项，因为这个模组分区与之尚不兼容。"
+        }
+      },
+      "Underwater::UnderwaterFogColor": {
+        "name": "水下·水下雾颜色",
+        "desc": {
+          "src": "Adds fog to make underwater appear more realistic. This should be disabled if using Vikings do swim as this mod section is not compatible yet.",
+          "zh": "给水下加雾，看起来更真实。如果用了 Vikings do swim，应关闭此项，因为这个模组分区与之尚不兼容。"
+        }
+      },
+      "Underwater::UnderwaterFogIntensity": {
+        "name": "水下·水下雾浓度",
+        "desc": {
+          "src": "Adds fog to make underwater appear more realistic. This should be disabled if using Vikings do swim as this mod section is not compatible yet.",
+          "zh": "给水下加雾，看起来更真实。如果用了 Vikings do swim，应关闭此项，因为这个模组分区与之尚不兼容。"
+        }
+      },
+      "Underwater::UnderwaterAccessMode": {
+        "name": "水下·入水方式",
+        "desc": {
+          "src": "Allows for walking underwater, anywhere, or onship, or eventually within the water displaced area only. Disabled with remove all water logic. DEBUG_WaterZoneOnly is not supported yet",
+          "zh": "允许在水下行走——任何地方、船上，或最终只在排水区域内。启用「移除全部水面」逻辑时会失效。DEBUG_WaterZoneOnly 尚不支持。"
+        },
+        "value:Disabled": "禁用",
+        "value:Everywhere": "到处",
+        "value:OnboardOnly": "仅船上",
+        "value:DEBUG_WaterZoneOnly": ""
+      },
+      "Underwater::HasUnderwaterHullBubbleEffect": {
+        "name": "水下·船体水下气泡效果",
+        "desc": {
+          "src": "Adds an underwater bubble conforming around the vehicle hull. Allowing for a underwater like distortion effect without needing to use fog.",
+          "zh": "沿载具船壳生成一圈水下气泡，能做出类似水下的扭曲效果，而不必用雾。"
+        }
+      },
+      "Underwater::UnderwaterBubbleEffectColor": {
+        "name": "水下·水下气泡颜色",
+        "desc": {
+          "src": "Set the underwater bubble color",
+          "zh": "设置水下气泡的颜色。"
+        }
+      },
+      "Vehicle Physics::Vehicle CenterOfMassOffset": {
+        "name": "载具物理·载具重心偏移",
+        "desc": {
+          "src": "Offset the center of mass by a percentage of vehicle total height. Should always be a positive number. Higher values will make the vehicle more sturdy as it will pivot lower. Too high a value will make the ship behave weirdly possibly flipping. 0 will be the center of all colliders within the physics of the vehicle. \n100% will be 50% lower than the vehicle's collider. \n50% will be the very bottom of the vehicle's collider. This is just a default. Any vehicle can be configured directly via config menu.",
+          "zh": "按载具总高度的百分比偏移质心。应始终为正数。数值越高，重心越低，载具越稳；过高会让船行为怪异甚至翻覆。0 表示载具物理范围内所有碰撞体的中心。\n100% 会比载具碰撞体低 50%，\n50% 则是载具碰撞体的最底部。这里只是默认值，任何载具都能在配置菜单里单独设置。"
+        }
+      },
+      "Vehicle Physics::flightDamping_5.1.1": {
+        "name": "载具物理·飞行阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat upwards directly. This value may affect angular damping too. Recommended to keep the original value. But tweaking can remove or add additional jitter. Higher values likely will add more jitter.",
+          "zh": "控制水把船往上顶的力度。它也可能影响角阻尼。建议保持原值，但微调可以去掉或增加抖动。数值偏高多半会带来更多抖动。"
+        }
+      },
+      "Vehicle Physics::flightSidewaysDamping_5.1.1": {
+        "name": "载具物理·飞行侧向阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat sideways based on wind direction and velocity.",
+          "zh": "控制水依风向与流速把船往侧向推的力度。"
+        }
+      },
+      "Vehicle Physics::flightAngularDamping_5.1.1": {
+        "name": "载具物理·飞行角阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat from a vertical angle based on water and velocity. Lower values will cause more rocking and allow better turn rates. Higher values will make the vehicle more stable, but less turning angle and possibly less realistic. If you get motion-sickness this can allow tweaking sway without disabling it all and also prevent rapid turning.",
+          "zh": "控制水依水面与流速从垂直方向推船的力度。数值低会让摇摆更多、转向更灵活；数值高载具更稳，但转向角度变小、真实感下降。若你会晕船，可以用它减弱摇摆而不必整个关掉，也能抑制快速转向。"
+        }
+      },
+      "Vehicle Physics::flightSteerForce": {
+        "name": "载具物理·飞行操舵力",
+        "desc": {
+          "src": "DEBUG, tweak sailing math. Not supported or tested. Do not mess with defaults. Do not use this unless you know what your doing.",
+          "zh": "调试用，微调航行数学。不保证支持或测试过。不要动默认值，不懂就别用。"
+        }
+      },
+      "Vehicle Physics::UNSTABLE_flightSailForceFactor": {
+        "name": "载具物理·飞行帆力系数（不稳定）",
+        "desc": {
+          "src": "DEBUG, tweak sailing math. Not supported or tested. Do not mess with defaults. Do not use this unless you know what your doing.",
+          "zh": "调试用，微调航行数学。不保证支持或测试过。不要动默认值，不懂就别用。"
+        }
+      },
+      "Vehicle Physics::flightDrag": {
+        "name": "载具物理·飞行阻力",
+        "desc": {
+          "src": "Flight Drag value controls how much the vehicle will slow down when moving. Higher values will make the vehicle slower. Lower values will make the vehicle faster.",
+          "zh": "飞行阻力控制载具移动时减速多少。数值越高越慢，越低越快。"
+        }
+      },
+      "Vehicle Physics::flightAngularDrag": {
+        "name": "载具物理·飞行角阻力",
+        "desc": {
+          "src": "Flight angular drag controls how much the vehicle slows down when turning.",
+          "zh": "飞行角阻力控制载具转向时减速多少。"
+        }
+      },
+      "Vehicle Physics::waterRockForce_submarine_5.1.1": {
+        "name": "载具物理·摇晃力·潜航",
+        "desc": {
+          "src": "Configure the rocking force while submerged/in submarine underwater mode. This required water ballasting to be enabled and the vehicle to be underwater.",
+          "zh": "配置潜水／水下潜艇模式下的摇摆力。需要启用压载且载具处于水下。"
+        }
+      },
+      "Vehicle Physics::waterRockForce_anchored_5.1.1": {
+        "name": "载具物理·摇晃力·锚定",
+        "desc": {
+          "src": "Configure the rocking force while anchored at sea. Requires the vehicle anchor to be deployed. At 0, the vehicle will still attempt to right itself, and will no longer sway. This should be a lower number than waterRockForceUnanchored.",
+          "zh": "配置在海上抛锚时的摇摆力。需要载具已下锚。设为 0 时载具仍会自行扶正，但不再摇摆。该值应低于 waterRockForceUnanchored。"
+        }
+      },
+      "Vehicle Physics::waterRockForce_unanchored_5.1.1": {
+        "name": "载具物理·摇晃力·未锚定",
+        "desc": {
+          "src": "Configure the rocking/sway force while at sea. At 0, the vehicle will still attempt to right itself, and will no longer sway. Higher values will make the vehicle much less stable and cause sea sickness. Recommended to stay within 0.075f and 0.10f but allows up to 0.15f.",
+          "zh": "配置在海上时的摇晃／摇摆力。设为 0 时载具仍会自行扶正，但不再摇摆。数值越高越不稳，会让人晕船。建议保持在 0.075f 到 0.10f 之间，最多可到 0.15f。"
+        }
+      },
+      "Vehicle Physics::force_5.1.1": {
+        "name": "载具物理·推进力",
+        "desc": {
+          "src": "EXPERIMENTAL_FORCE. Lower values will not allow the vehicle to balance fast when tilted. Lower values than 0.5f will make vehicle sink. Lower values can reduce bobbing, but must be below the forceDistance value.",
+          "zh": "实验性受力。数值低则载具倾斜时不能很快恢复平衡；低于 0.5f 会让载具下沉。数值低可以减少上下浮动，但必须低于 forceDistance 的值。"
+        }
+      },
+      "Vehicle Physics::forceDistance_5.1.1": {
+        "name": "载具物理·推进距离",
+        "desc": {
+          "src": "EXPERIMENTAL_FORCE_DISTANCE should always be above the value of force. Otherwise bobbing will occur. Lower values will not allow the vehicle to balance fast when tilted",
+          "zh": "EXPERIMENTAL_FORCE_DISTANCE 应始终高于 force 的值，否则会出现上下浮动。数值低则载具倾斜时不能很快恢复平衡。"
+        }
+      },
+      "Vehicle Physics::backwardForce_5.1.1": {
+        "name": "载具物理·后退力",
+        "desc": {
+          "src": "EXPERIMENTAL_BackwardFORCE",
+          "zh": "实验性反向力。"
+        }
+      },
+      "Vehicle Physics::waterSteerForce": {
+        "name": "载具物理·水上操舵力",
+        "desc": {
+          "src": "Steer force controls how much the vehicle will resist steering when turning due to water pushing against it",
+          "zh": "转向力控制转向时水推载具、使载具抵抗转向的程度。"
+        }
+      },
+      "Vehicle Physics::waterDamping_5.1.1": {
+        "name": "载具物理·水上阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat upwards directly. This value may affect angular damping too. Recommended to keep the original value. But tweaking can remove or add additional jitter. Higher values likely will add more jitter.",
+          "zh": "控制水把船往上顶的力度。它也可能影响角阻尼。建议保持原值，但微调可以去掉或增加抖动。数值偏高多半会带来更多抖动。"
+        }
+      },
+      "Vehicle Physics::waterSidewaysDamping_5.1.1": {
+        "name": "载具物理·水上侧向阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat sideways based on wind direction and velocity.",
+          "zh": "控制水依风向与流速把船往侧向推的力度。"
+        }
+      },
+      "Vehicle Physics::waterAngularDamping_5.1.1": {
+        "name": "载具物理·水上角阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat from a vertical angle based on water and velocity. Lower values will cause more rocking and allow better turn rates. Higher values will make the vehicle more stable, but less turning angle and possibly less realistic. If you get motion-sickness this can allow tweaking sway without disabling it all and also prevent rapid turning.",
+          "zh": "控制水依水面与流速从垂直方向推船的力度。数值低会让摇摆更多、转向更灵活；数值高载具更稳，但转向角度变小、真实感下降。若你会晕船，可以用它减弱摇摆而不必整个关掉，也能抑制快速转向。"
+        }
+      },
+      "Vehicle Physics::UNSTABLE_waterSailForceFactor": {
+        "name": "载具物理·水上帆力系数（不稳定）",
+        "desc": {
+          "src": "DEBUG, tweak sailing math. Not supported or tested. Do not mess with defaults. Do not use this unless you know what your doing.",
+          "zh": "调试用，微调航行数学。不保证支持或测试过。不要动默认值，不懂就别用。"
+        }
+      },
+      "Vehicle Physics::waterDrag": {
+        "name": "载具物理·水上阻力",
+        "desc": {
+          "src": "directional drag controls how much the vehicle slows down when moving.",
+          "zh": "方向阻力控制载具移动时减速多少。"
+        }
+      },
+      "Vehicle Physics::waterAngularDrag": {
+        "name": "载具物理·水上角阻力",
+        "desc": {
+          "src": "rotation drag controls how much the vehicle slows down when turning.",
+          "zh": "旋转阻力控制载具转向时减速多少。"
+        }
+      },
+      "Vehicle Physics::submersibleDamping_5.1.1": {
+        "name": "载具物理·潜航阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat upwards directly. This value may affect angular damping too. Recommended to keep the original value. But tweaking can remove or add additional jitter. Higher values likely will add more jitter.",
+          "zh": "控制水把船往上顶的力度。它也可能影响角阻尼。建议保持原值，但微调可以去掉或增加抖动。数值偏高多半会带来更多抖动。"
+        }
+      },
+      "Vehicle Physics::submersibleSidewaysDamping_5.1.1": {
+        "name": "载具物理·潜航侧向阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat sideways based on wind direction and velocity.",
+          "zh": "控制水依风向与流速把船往侧向推的力度。"
+        }
+      },
+      "Vehicle Physics::submersibleAngularDamping_5.1.1": {
+        "name": "载具物理·潜航角阻尼",
+        "desc": {
+          "src": "Controls how much the water pushes the boat from a vertical angle based on water and velocity. Lower values will cause more rocking and allow better turn rates. Higher values will make the vehicle more stable, but less turning angle and possibly less realistic. If you get motion-sickness this can allow tweaking sway without disabling it all and also prevent rapid turning.",
+          "zh": "控制水依水面与流速从垂直方向推船的力度。数值低会让摇摆更多、转向更灵活；数值高载具更稳，但转向角度变小、真实感下降。若你会晕船，可以用它减弱摇摆而不必整个关掉，也能抑制快速转向。"
+        }
+      },
+      "Vehicle Physics::submersibleSteerForce": {
+        "name": "载具物理·潜航操舵力",
+        "desc": {
+          "src": "Controls the push back of water. Higher values will make the vehicle push back more. Lower values will make the vehicle push back less.",
+          "zh": "控制水的反推力。数值越高反推越大，越低反推越小。"
+        }
+      },
+      "Vehicle Physics::UNSTABLE_submersibleSailForceFactor": {
+        "name": "载具物理·潜航帆力系数（不稳定）",
+        "desc": {
+          "src": "DEBUG, tweak sailing math. Not supported or tested. Do not mess with defaults. Do not use this unless you know what your doing.",
+          "zh": "调试用，微调航行数学。不保证支持或测试过。不要动默认值，不懂就别用。"
+        }
+      },
+      "Vehicle Physics::submersibleDrag": {
+        "name": "载具物理·潜航阻力",
+        "desc": {
+          "src": "Drag value controls how much the vehicle will slow down when moving. Higher values will make the vehicle slower. Lower values will make the vehicle faster.",
+          "zh": "阻力控制载具移动时减速多少。数值越高越慢，越低越快。"
+        }
+      },
+      "Vehicle Physics::submersibleAngularDrag": {
+        "name": "载具物理·潜航角阻力",
+        "desc": {
+          "src": "angular drag controls rotation drag. Higher values will make turning slower. Lower values will make turning faster and could lead to out of control spinning.",
+          "zh": "角阻力控制旋转阻力。数值越高转向越慢；越低转向越快，可能失控打转。"
+        }
+      },
+      "Vehicle Physics::landDrag": {
+        "name": "载具物理·陆地阻力",
+        "desc": {
+          "src": "Drag value controls how much the vehicle will slow down when moving. Higher values will make the vehicle slower. Lower values will make the vehicle faster.",
+          "zh": "阻力控制载具移动时减速多少。数值越高越慢，越低越快。"
+        }
+      },
+      "Vehicle Physics::landAngularDrag": {
+        "name": "载具物理·陆地角阻力",
+        "desc": {
+          "src": "Land angular drag controls rotation drag. Higher values will make turning slower. Lower values will make turning faster and could lead to out of control spinning.",
+          "zh": "陆地载具角阻力控制旋转阻力。数值越高转向越慢；越低转向越快，可能失控打转。"
+        }
+      },
+      "Vehicle Physics::LandVehicle Tread Vertical Offset": {
+        "name": "载具物理·陆行载具履带垂直偏移",
+        "desc": {
+          "src": "Wheel offset for Y position. Allowing for raising the treads higher. May require increasing suspension distance so the treads spawn then push the vehicle upwards. Negative lowers the wheels. Positive raises the treads. This value will not override custom config vehicles.",
+          "zh": "履带 Y 位置的偏移，可以把履带抬得更高。可能需要加大悬挂距离，好让履带生成后把载具顶起来。负值降低履带，正值抬高。该值不会覆盖单独配置过的载具。"
+        }
+      },
+      "Vehicle Physics::MaxVehicleLinearVelocity_5.1.x": {
+        "name": "载具物理·最大线速度",
+        "desc": {
+          "src": "Sets the absolute max speed a vehicle can ever move in. This is X Y Z directions. This will prevent the ship from rapidly flying away. Try staying between 5 and 100. Higher values will increase potential of vehicle flying off to space or rapidly accelerating through objects before physics can apply to an unloaded zone.",
+          "zh": "设置载具能达到的绝对最高速度，按 X Y Z 三向计。它能防止船迅速飞走。建议保持在 5 到 100 之间。数值过高会让载具更容易飞上太空，或在物理作用到未加载分区之前就高速穿模。"
+        }
+      },
+      "Vehicle Physics::MaxVehicleLinearYVelocity_5.1.x": {
+        "name": "载具物理·最大垂直速度",
+        "desc": {
+          "src": "Sets the absolute max speed a vehicle can ever move in vertical direction. This can significantly reduce vertical sway when lowered. This will limit the ship capability to launch into space. Lower values are safer. Too low and the vehicle will not recover fast from being underwater if falling into the water. Flight vehicles will not be affected by this value.",
+          "zh": "设置载具在垂直方向能达到的绝对最高速度。调低可显著减少上下摇摆，也能限制船「上天」的能力，数值越低越安全。太低的话载具掉进水里后无法迅速恢复。飞行载具不受该值影响。"
+        }
+      },
+      "Vehicle Physics::MaxVehicleAngularVelocity_5.1.x": {
+        "name": "载具物理·最大角速度",
+        "desc": {
+          "src": "Sets the absolute max speed a vehicle can ROTATE in. Having a high value means the vehicle can spin out of control.",
+          "zh": "设置载具能旋转的绝对最高速度。数值过高会让载具失控打转。"
+        }
+      },
+      "Vehicle Physics: Floatation::HullFloatationColliderLocation": {
+        "name": "载具物理·浮力·船体浮力碰撞体位置",
+        "desc": {
+          "src": "Hull Floatation Collider will determine the location the ship floats and hovers above the sea. Average is the average height of all Vehicle Hull Pieces attached to the vehicle. The point calculate is the center of the prefab. Center is the center point of all the float boats. This center point is determined by the max and min height points included for ship hulls. Lowest is the lowest most hull piece will determine the float height, allowing users to easily raise the ship if needed by adding a piece at the lowest point of the ship. Custom allows for setting floatation between -20 and 20",
+          "zh": "船体浮力碰撞体会决定船浮在哪、悬在海面多高。「平均」是挂在载具上所有船体部件的平均高度，计算点取预制体中心。「中心」是所有浮体船壳的中心点，由船壳的最高与最低点决定。「最低」由最低的那块船体部件决定浮高，想抬船只要在船的最低处加一块即可。「自定义」可在 -20 到 20 之间设定浮力。"
+        },
+        "value:Average": "平均",
+        "value:AverageOfHullPieces": "船体部件平均",
+        "value:Center": "居中",
+        "value:Custom": "自定义",
+        "value:Fixed": "固定"
+      },
+      "Vehicle Physics: Floatation::vehiclePiecesShipCollisionDetectionMode": {
+        "name": "载具物理·浮力·载具部件-船只碰撞检测模式",
+        "desc": {
+          "src": "Set the collision mode of the vehicle ship pieces container. This the container that people walk on and use the boat. Collision Continuous will prevent people from passing through the boat. Other modes might improve performance like Discrete but cost in more jitter or lag.",
+          "zh": "设置载具船体部件容器的碰撞模式，也就是人走在上面、使用船只的那个容器。「连续」碰撞能防止人穿过船体。其他模式如「离散」可能提升性能，代价是更多抖动或延迟。"
+        },
+        "value:Discrete": "离散",
+        "value:Continuous": "连续",
+        "value:ContinuousDynamic": "连续动态",
+        "value:ContinuousSpeculative": "连续推测"
+      },
+      "Vehicle Physics: Floatation::convexHullJoinDistanceThreshold": {
+        "name": "载具物理·浮力·凸包合并距离阈值",
+        "desc": {
+          "src": "The threshold at which a vehicle's colliders are joined with another pieces colliders to make a singular hull. Higher numbers will join multiple pieces together into a singular hull. Lower numbers allow for splitting hulls out at the cost of performance.",
+          "zh": "载具碰撞体与另一部件碰撞体合并成单一船壳的阈值。数值高会把多个部件合成一个船壳，数值低则允许拆开船壳，代价是性能。"
+        }
+      },
+      "Vehicle Physics: Floatation::convexHullDebuggerColor": {
+        "name": "载具物理·浮力·凸包调试图颜色",
+        "desc": {
+          "src": "Allows the user to set the debugger hull color.",
+          "zh": "允许用户设置调试船壳的颜色。"
+        }
+      },
+      "Vehicle Physics: Floatation::convexHullDebuggerForceEnabled": {
+        "name": "载具物理·浮力·强制启用凸包调试",
+        "desc": {
+          "src": "Force enables the convex hull. This will be turned off if other commands are run or re-enabled if toggled.",
+          "zh": "强制启用凸包。执行其他命令时会被关掉，切换开关则会重新启用。"
+        }
+      },
+      "Vehicle Physics: Floatation::convexHullPreviewOffset": {
+        "name": "载具物理·浮力·凸包预览偏移",
+        "desc": {
+          "src": "Sets the hull preview offset, this will allow previewing the hull side by side with your vehicle. This can only be seen if the Vehicle Physics: Floatation.convexHullDebuggerForceEnabled is true.",
+          "zh": "设置船壳预览的偏移，好把船壳与载具并排预览。只有在 Vehicle Physics: Floatation.convexHullDebuggerForceEnabled 为 true 时才看得见。"
+        }
+      },
+      "Vehicle Physics: Velocity Mode::floatationVelocityMode": {
+        "name": "载具物理·速度模式·浮力速度模式",
+        "desc": {
+          "src": "EXPERIMENTAL VelocityMode changeable in debug only. Override so mass and vehicle size are accounted for",
+          "zh": "实验性。速度模式仅在调试中可改。覆盖它以便把质量与载具尺寸算进去。"
+        },
+        "value:Force": "力",
+        "value:Impulse": "冲量",
+        "value:VelocityChange": "速度变化",
+        "value:Acceleration": "加速度"
+      },
+      "Vehicle Physics: Velocity Mode::flyingVelocityMode": {
+        "name": "载具物理·速度模式·飞行速度模式",
+        "desc": {
+          "src": "EXPERIMENTAL VelocityMode changeable in debug only. Override so mass and vehicle size are accounted for",
+          "zh": "实验性。速度模式仅在调试中可改。覆盖它以便把质量与载具尺寸算进去。"
+        },
+        "value:Force": "力",
+        "value:Impulse": "冲量",
+        "value:VelocityChange": "速度变化",
+        "value:Acceleration": "加速度"
+      },
+      "Vehicle Physics: Velocity Mode::turningVelocityMode": {
+        "name": "载具物理·速度模式·转向速度模式",
+        "desc": {
+          "src": "EXPERIMENTAL VelocityMode changeable in debug only. Override so mass and vehicle size are accounted for",
+          "zh": "实验性。速度模式仅在调试中可改。覆盖它以便把质量与载具尺寸算进去。"
+        },
+        "value:Force": "力",
+        "value:Impulse": "冲量",
+        "value:VelocityChange": "速度变化",
+        "value:Acceleration": "加速度"
+      },
+      "Vehicle Physics: Velocity Mode::sailingVelocityMode": {
+        "name": "载具物理·速度模式·航行速度模式",
+        "desc": {
+          "src": "EXPERIMENTAL VelocityMode changeable in debug only. Override so mass and vehicle size are accounted for",
+          "zh": "实验性。速度模式仅在调试中可改。覆盖它以便把质量与载具尺寸算进去。"
+        },
+        "value:Force": "力",
+        "value:Impulse": "冲量",
+        "value:VelocityChange": "速度变化",
+        "value:Acceleration": "加速度"
+      },
+      "Vehicle Physics: Velocity Mode::rudderVelocityMode": {
+        "name": "载具物理·速度模式·舵速度模式",
+        "desc": {
+          "src": "EXPERIMENTAL VelocityMode changeable in debug only. Override so mass and vehicle size are accounted for",
+          "zh": "实验性。速度模式仅在调试中可改。覆盖它以便把质量与载具尺寸算进去。"
+        },
+        "value:Force": "力",
+        "value:Impulse": "冲量",
+        "value:VelocityChange": "速度变化",
+        "value:Acceleration": "加速度"
+      },
+      "Vehicle Physics::EXPERIMENTAL removeCameraCollisionWithObjectsOnBoat": {
+        "name": "载具物理·实验·移除船上镜头与物件碰撞",
+        "desc": {
+          "src": "EXPERIMENTAL removes all collision of camera for objects on boat. Should significantly lower jitter when camera smashes into objects on boat it will force camera through it instead of pushing rapidly forward with vehicle force too. This will cause objects to pop in and out of view.",
+          "zh": "实验性。移除船上物体的全部相机碰撞。相机撞到船上物体时的抖动应会显著减少，它会强制相机穿过去，而不是被载具的力猛推向前。这会让物体在视野里闪现。"
+        }
+      },
+      "Vehicle Physics::waterDeltaForceMultiplier": {
+        "name": "载具物理·水压差力倍率",
+        "desc": {
+          "src": "Water delta force multiplier",
+          "zh": "水体位移力倍率。"
+        }
+      },
+      "MinimapConfig::BedPinSyncInterval": {
+        "name": "小地图·床标记同步间隔",
+        "desc": {
+          "src": "The interval in seconds at which DynamicSpawn Player pins are synced to the client.",
+          "zh": "DynamicSpawn 玩家图钉同步到客户端的间隔秒数。"
+        }
+      },
+      "MinimapConfig::VehiclePinSyncInterval": {
+        "name": "小地图·载具标记同步间隔",
+        "desc": {
+          "src": "The interval in seconds at which vehicle pins are synced to the client.",
+          "zh": "载具图钉同步到客户端的间隔秒数。"
+        }
+      },
+      "MinimapConfig::VehicleNameTag": {
+        "name": "载具名牌",
+        "desc": {
+          "src": "Set the name of the vehicle icon.",
+          "zh": "设置载具图标的名称。"
+        },
+        "value": {
+          "src": "Vehicle",
+          "zh": ""
+        }
+      },
+      "MinimapConfig::ShowAllVehiclesOnMap": {
+        "name": "地图显示所有载具",
+        "desc": {
+          "src": "Shows all vehicles on global map. All vehicles will update their position.",
+          "zh": "在全局地图上显示所有载具。所有载具都会更新位置。"
+        }
+      },
+      "MinimapConfig::VisibleVehicleRadius": {
+        "name": "载具可见半径",
+        "desc": {
+          "src": "A radius in which all vehicles are revealed. This is more balanced than ShowAllVehicles.",
+          "zh": "在这个半径内的载具都会显示。比「显示所有载具」更平衡。"
+        }
+      },
+      "MinimapConfig::ShowBedsOnVehicles": {
+        "name": "显示载具上的床",
+        "desc": {
+          "src": "Will show your bed on you vehicle. This requires DynamicLocations to be enabled. This config may be migrated to dynamic locations.",
+          "zh": "在你的载具上显示你的床。需要启用 DynamicLocations。这项配置以后可能并入动态地点。"
+        }
+      },
+      "Hud::HudAnchorTextAboveAnchors": {
+        "name": "锚点上方显示锚状态",
+        "desc": {
+          "src": "Shows the anchored status above vehicle anchors prefab. This text will update based on state change",
+          "zh": "在载具锚的预制体上方显示抛锚状态。文字会随状态变化更新。"
+        }
+      },
+      "Hud::HideAnchorStateMessageTimer": {
+        "name": "锚状态提示隐藏延时",
+        "desc": {
+          "src": "Hides the BepInEx.Configuration.ConfigDescription after X seconds a specific amount of time has passed. Setting this to 0 will mean it never hides",
+          "zh": "经过 X 秒后隐藏 BepInEx.Configuration.ConfigDescription。设为 0 表示永不隐藏。"
+        }
+      },
+      "Hud::HudAnchorTextSize": {
+        "name": "锚状态文字字号",
+        "desc": {
+          "src": "Sets the anchor text size. Potentially Useful for those with different monitor sizes",
+          "zh": "设置锚点文字的大小。显示器尺寸不同的人可能会用得上。"
+        }
+      },
+      "Camera Optimizations::CameraOcclusionInterval": {
+        "name": "镜头遮挡检测间隔",
+        "desc": {
+          "src": "Interval in seconds at which the camera will hide meshes in attempt to consolidate FPS / GPU memory.",
+          "zh": "相机隐藏网格以节省帧率／显存的时间间隔，单位为秒。"
+        }
+      },
+      "Camera Optimizations::UNSTABLE_CameraOcclusionEnabled": {
+        "name": "镜头遮挡（不稳定）",
+        "desc": {
+          "src": "Unstable config, this will possible get you more performance but parts of the vehicle will be hidden when rapidly panning. This Enables hiding active raft pieces at specific intervals. This will hide only the rendered texture.",
+          "zh": "不稳定的配置。可能换来更好的性能，但快速平移视角时载具的部分会消失。它会按固定间隔隐藏正在使用的木筏部件，只隐藏渲染贴图。"
+        }
+      },
+      "Camera Optimizations::UNSTABLE_DistanceToKeepObjects": {
+        "name": "保留物件距离（不稳定）",
+        "desc": {
+          "src": "Threshold at which to retain a object even if it's through a wall.",
+          "zh": "即使对象隔着墙也保留它的阈值。"
+        }
+      },
+      "Camera Zoom::VehicleCameraZoom_Enabled": {
+        "name": "启用载具镜头缩放",
+        "desc": {
+          "src": "Overrides the camera zoom while on the vehicle. Values are configured through other keys.",
+          "zh": "覆盖在载具上时的相机缩放。具体数值由其他键配置。"
+        }
+      },
+      "Camera Zoom::VehicleCameraZoomMaxDistance": {
+        "name": "载具镜头最大缩放距离",
+        "desc": {
+          "src": "Allows the camera to zoom out between 8 and 64 meters. Percentage based zoom.",
+          "zh": "允许相机在 8 到 64 米之间拉远。按百分比缩放。"
+        }
+      },
+      "Rendering::Experimental_CustomMaxCreatedObjectsPerFrame": {
+        "name": "实验·每帧最大创建物件数",
+        "desc": {
+          "src": "Allows valheim's base engine for spawning objects to be customize. Original value was 10. Now it's 100. Makes it render 10x faster instead of 600 prefabs per second its 6000 prefabs per second.",
+          "zh": "允许自定义 Valheim 引擎生成对象的基数。原值是 10，现在是 100。渲染速度快十倍：从每秒 600 个预制体变成每秒 6000 个。"
+        }
+      },
+      "Rendering::Experimental_CustomMaxCreatedObjectsPerFrame_Enabled": {
+        "name": "实验·启用自定义每帧创建上限",
+        "desc": {
+          "src": "Allows valheim's base engine for spawning objects to be customize. This will significantly boost speed of objects being rendered. It will build ships in near moments. Base game has this value set way too low for most PCs. Turning this off will disable the patch and require a restart of the game.",
+          "zh": "允许自定义 Valheim 引擎生成对象的基数。这会显著提升对象渲染速度，船几乎一瞬间就搭好。原版这个值对多数电脑来说设得太低。关掉会停用该补丁，需要重启游戏。"
+        }
+      },
+      "Rendering::UNSTABLE_AllowVehiclePiecesToUseWorldPosition": {
+        "name": "允许载具部件使用世界坐标（不稳定）",
+        "desc": {
+          "src": "WARNING UNSTABLE CONFIG do NOT set this to true unless you need to. All vehicles will no longer sync pieces in one position then offset them. It will sync pieces by their actual position. This means the vehicle could de-sync and lose pieces. Only use this for mods like <Planbuild> and want to copy the vehicle with position/rotation properly set.",
+          "zh": "警告：不稳定的配置，除非必要不要设成 true。所有载具将不再先同步部件到一个位置再偏移，而是按实际位置同步，这意味着载具可能失步并丢失部件。只在配合 <PlanBuild> 这类模组、想连位置和旋转一起正确复制载具时才用。"
+        }
+      },
+      "Rendering::VehiclePositionSync_AllowBedsToSyncToWorldPosition": {
+        "name": "载具位置同步·床同步到世界坐标",
+        "desc": {
+          "src": "Allows beds to sync to their relative position in the world. Makes it useful when respawning as the player will be place on their bed which will not move when the raft is still activating. This can cause beds to disappear if the bed position relative to vehicle is outside of render distance. Disable this if your bed disappears a lot.",
+          "zh": "允许床同步到它在世界中的相对位置。重生时很有用，因为玩家会被放在床上，而木筏仍在启动时床不会移动。如果床相对载具的位置超出渲染距离，床可能会消失。如果你的床经常消失，就关掉它。"
+        }
+      },
+      "Rendering::EnableVehicleClusterRendering": {
+        "name": "启用载具合批渲染",
+        "desc": {
+          "src": "Cluster rendering efficiently improves how the raft renders. It will offer 50% boost in FPS for larger ships. You can reach upwards of 90 FPS on a 3000 piece ship vs 40-45fps. It does this by combining meshes so editing and damaging these components is a bit more abrupt. WearNTear animations go away, but the items can still be broken. Updates require re-building the meshes affected so this can be a bit heavy, but not as heavy as bounds collider rebuild.",
+          "zh": "集群渲染能有效改善木筏的渲染方式，大船可提升约 50% 帧率：三千件的船能从 40-45 帧到 90 帧以上。原理是合并网格，所以编辑和破坏这些部件会显得突兀一些。WearNTear 的动画会消失，但物品仍可被打碎。改动后需要重建受影响的网格，这有点重，但不如重建包围盒碰撞体重。"
+        }
+      },
+      "Rendering::ClusterRenderingPieceThreshold": {
+        "name": "合批渲染部件数阈值",
+        "desc": {
+          "src": "Set the number of pieces to render threshold for using cluster rendering. smaller ships will not have cluster rendering apply. Lowest number of items possible is 10 as it's less efficient to run this on smaller vehicles. Recommended range is above 100 and max is 1000 which will significant improve the ship. If you do not want it enable turn off the feature via the key: <EnableVehicleClusterRendering>.",
+          "zh": "设置使用集群渲染的部件数阈值。小船不会应用集群渲染。最低可设 10，因为对小型载具跑这套反而效率更低。建议 100 以上，最大 1000，能显著改善大船。不想用就通过 <EnableVehicleClusterRendering> 关掉该功能。"
+        }
+      },
+      "VehicleGlobal:Sound::Ship Sailing Sounds": {
+        "name": "船只航行音效",
+        "desc": {
+          "src": "Toggles the ship sail sounds.",
+          "zh": "开关船帆音效。"
+        }
+      },
+      "VehicleGlobal:Sound::Ship Wake Sounds": {
+        "name": "船只尾流音效",
+        "desc": {
+          "src": "Toggles Ship Wake sounds. Can be pretty loud",
+          "zh": "开关船行尾迹音效。可能挺吵。"
+        }
+      },
+      "VehicleGlobal:Sound::Ship In-Water Sounds": {
+        "name": "船只入水音效",
+        "desc": {
+          "src": "Toggles ShipInWater Sounds, the sound of the hull hitting water",
+          "zh": "开关船在水中（ShipInWater）音效，即船体拍水的声音。"
+        }
+      },
+      "Rendering::Force Ship Owner Piece Update Per Frame": {
+        "name": "强制每帧更新船只归属部件",
+        "desc": {
+          "src": "Forces an update during the Update sync of unity meaning it fires every frame for the Ship owner who also owns Physics. This will possibly make updates better for non-boat owners. Noting that the boat owner is determined by the first person on the boat, otherwise the game owns it.",
+          "zh": "在 Unity 的 Update 同步中强制更新，也就是对同时拥有物理的船主每帧触发。这或许能让非船主的更新更顺畅。注意船主由第一个上船的人决定，否则归游戏所有。"
+        }
+      },
+      "VehicleGlobal:Updates::ServerRaftUpdateZoneInterval": {
+        "name": "木筏区域更新间隔",
+        "desc": {
+          "src": "Allows Server Admin control over the update tick for the RAFT location. Larger Rafts will take much longer and lag out players, but making this ticket longer will make the raft turn into a box from a long distance away.",
+          "zh": "允许服务器管理员控制木筏位置更新的频率。大木筏耗时长得多，会让玩家卡顿；但把间隔拉长，木筏在远处就会变成一个盒子。"
+        }
+      },
+      "VehicleGlobal:Updates::ForceVehicleOwnerShipTakeoverTime": {
+        "name": "强制接管载具归属的等待时间",
+        "desc": {
+          "src": "If the previous owner does not respond in this time in seconds, the vehicle will be transferred over to the new physics and controls owner immediately after this timer. Lower time has the risk of duplicate clients attempting to run physics, but the server will only reconcile the owner it detects on the server side.",
+          "zh": "如果原主在这段时间（秒）内没有响应，载具会在此计时结束后立刻转交给新的物理与控制所有者。时间太短有多个客户端同时跑物理的风险，但服务器只会认自己那侧检测到的所有者。"
+        }
+      },
+      "Shield::Shield MaxRadius": {
+        "name": "护盾最大半径",
+        "desc": {
+          "src": "The maximum radius a ShieldGenerator placed on a vehicle can expand to",
+          "zh": "放在载具上的护盾发生器能展开的最大半径。"
+        }
+      },
+      "Shield::Shield MinRadius": {
+        "name": "护盾最小半径",
+        "desc": {
+          "src": "The minimum radius a ShieldGenerator placed on a vehicle can expand to",
+          "zh": "放在载具上的护盾发生器能展开的最小半径。"
+        }
+      },
+      "Gui::SwivelPanelLocation": {
+        "name": "旋转炮架面板位置",
+        "desc": {
+          "src": "SwivelPanel screen location. This is a protected value and will not allow panels off screen.",
+          "zh": "旋转炮台面板的屏幕位置。这是受保护的值，不允许面板移出屏幕。"
+        }
+      },
+      "Gui::VehicleCommandsPanelLocation": {
+        "name": "载具命令面板位置",
+        "desc": {
+          "src": "VehicleCommands panel screen location. This is a protected value and will not allow panels off screen.",
+          "zh": "载具命令面板的屏幕位置。这是受保护的值，不允许面板移出屏幕。"
+        }
+      },
+      "PowerSystem::PowerPylonRange": {
+        "name": "电力塔范围",
+        "desc": {
+          "src": "The power range per power pylon prefab. Large values will make huge networks. Max range is 50. But this could span entire continents as ZDOs are not limited to render distance.",
+          "zh": "每个能量塔预制体的供电范围。数值大会形成巨大网络。最大范围 50，但 ZDO 不受渲染距离限制，所以可以横跨整块大陆。"
+        }
+      },
+      "PowerSystem::PowerSimulationDistanceThreshold": {
+        "name": "电力模拟距离阈值",
+        "desc": {
+          "src": "The maximum threshold in which to simulate networks. This means if a player or client/peer is nearby the power system will continue to simulate. Keeping this value lower will make running powersystems much faster at the cost of power not running while away from an area.",
+          "zh": "模拟网络的最大阈值。也就是只要玩家或客户端在附近，电力系统就会继续模拟。把该值调低能让电力系统跑得快得多，代价是离开该区域时不再供电。"
+        }
+      },
+      "PowerSystem::PowerMechanismRange": {
+        "name": "机械装置范围",
+        "desc": {
+          "src": "The power range per mechanism power item. This excludes pylons and is capped at a lower number. These items are meant to be connected to pylons but at higher values could connect together.",
+          "zh": "每个机械供电件的供电范围。不含能量塔，且上限更低。这些物品本意是接在能量塔上，但数值高时也能彼此相连。"
+        }
+      },
+      "PowerSystem::PowerDrainPlate_ShowStatus": {
+        "name": "耗电板显示状态",
+        "desc": {
+          "src": "Shows the power drain activity and tells you what type of plate is being used when hovering over it. This flag will be ignored if the PowerNetwork inspector is enabled which allows viewing all power values.",
+          "zh": "显示耗电活动，并在光标悬停时告诉你用的是哪种板。若启用了可查看全部电力数值的电力网络检视器，则该标记会被忽略。"
+        }
+      },
+      "PowerSystem::PowerSource_AllowNearbyFuelingWithEitr": {
+        "name": "电源允许就近用埃达之能补充",
+        "desc": {
+          "src": "This will allow for the player to fuel from chests when interacting with Vehicle sources. This may not be needed with chest mods.",
+          "zh": "允许玩家在与载具能源交互时直接从箱子里取燃料。装了箱子类模组的话可能用不着。"
+        }
+      },
+      "PowerSystem::PowerNetwork_ShowAdditionalPowerInformationByDefault": {
+        "name": "电网默认显示额外电力信息",
+        "desc": {
+          "src": "This will show the power network information by default per prefab. This acts as a tutorial. Most power items will have a visual indicator but it may not be clear to players immediately.",
+          "zh": "默认按预制体显示电力网络信息，起教学作用。多数电力物品有视觉指示，但玩家未必一眼看懂。"
+        }
+      },
+      "PowerSystem::PowerPlate_TransferRate": {
+        "name": "电力板传输速率",
+        "desc": {
+          "src": "How much eitr energy is charged/drained per time to convert to power system energy units. Eitr energy is renewable but should be considered less refined. To maintain balance keep this at a higher number.",
+          "zh": "每单位时间充入／消耗多少埃达能量可以折算成电力系统的能量单位。埃达能量可再生的，但应视为较粗炼的能源。为保持平衡，请把该值设高一些。"
+        }
+      },
+      "PowerSystem::PowerPlate_EitrDrainCostPerSecond": {
+        "name": "电力板每秒埃达之能消耗",
+        "desc": {
+          "src": "The amount of player eitr that is required per second to power a system.",
+          "zh": "每秒需要消耗多少玩家埃达能量来给系统供电。"
+        }
+      },
+      "PowerSystem::PowerPlate_EnergyGainPerSecond": {
+        "name": "电力板每秒能量增益",
+        "desc": {
+          "src": "The amount of energy gained when draining player eitr per second.",
+          "zh": "每秒消耗玩家埃达能量时获得的能量。"
+        }
+      },
+      "PowerSystem::PowerSourceFuelCapacity": {
+        "name": "电源燃料容量",
+        "desc": {
+          "src": "The maximum amount of fuel a power source can hold.",
+          "zh": "一个电源能装的最大燃料量。"
+        }
+      },
+      "PowerSystem::PowerSource_BaseEfficiency": {
+        "name": "电源基础效率",
+        "desc": {
+          "src": "The base efficiency of all fuel. This can be used to tweak all fuels and keep them scaling.",
+          "zh": "所有燃料的基础效率。可以用它统一调整所有燃料并保持它们的比例。"
+        }
+      },
+      "PowerSystem::PowerSource_EitrEfficiency": {
+        "name": "电源埃达之能效率",
+        "desc": {
+          "src": "The efficiency of Eitr as fuel. IE 1 eitr turns into X fuel. This will be used for balancing with other fuel types if more fuel types are added.",
+          "zh": "埃达能量作燃料的效率，即 1 点埃达能量折成 X 燃料。以后加入更多燃料类型时，用它来做平衡。"
+        }
+      },
+      "PowerSystem::PowerSource_FuelConsumptionRate": {
+        "name": "电源燃料消耗速率",
+        "desc": {
+          "src": "The amount of fuel consumed per physics update tick at full power output by a power source.",
+          "zh": "电源满功率输出时，每个物理更新刻消耗的燃料量。"
+        }
+      },
+      "PowerSystem::PowerStorageCapacity": {
+        "name": "储电容量",
+        "desc": {
+          "src": "The maximum amount of energy a power storage unit can hold.",
+          "zh": "一个储能单元能装的最大能量。"
+        }
+      },
+      "PowerSystem::LandVehicle_DoNotRequirePower": {
+        "name": "陆行载具免供电",
+        "desc": {
+          "src": "Allows for free usage of land-vehicles without power system. Very unbalanced.",
+          "zh": "允许不接电力系统就免费使用陆地载具。很不平衡。"
+        }
+      },
+      "PowerSystem::Swivels_DoNotRequirePower": {
+        "name": "旋转炮架免供电",
+        "desc": {
+          "src": "Allows you to use swivels without the vehicle power system.",
+          "zh": "允许不接载具电力系统就使用旋转炮台。"
+        }
+      },
+      "PowerSystem::LandVehicle_PowerDrain": {
+        "name": "陆行载具耗电",
+        "desc": {
+          "src": "How much power (watts) is consumed by a LandVehicle per second. This is a base value. Each additional mode will ramp up power. Applies only if LandVehicle_DoNotRequirePower is false.",
+          "zh": "陆地载具每秒消耗多少功率（瓦）。这是基础值，每增加一个模式都会拉高功率。仅在 LandVehicle_DoNotRequirePower 为 false 时生效。"
+        }
+      },
+      "PowerSystem::SwivelPowerDrain": {
+        "name": "旋转炮架耗电",
+        "desc": {
+          "src": "How much power (watts) is consumed by a Swivel per second. Swivels have 1 power mode but swivel lerp speed will affect power cost. Applies only if Swivels_DoNotRequirePower is false.",
+          "zh": "旋转炮台每秒消耗多少功率（瓦）。炮台只有 1 个功率模式，但炮台的插值速度会影响耗电。仅在 Swivels_DoNotRequirePower 为 false 时生效。"
+        }
+      },
+      "PowerSystem::Mechanism_Switch_DefaultAction": {
+        "name": "机械装置·开关默认动作",
+        "desc": {
+          "src": "Default action of the mechanism switch. This will be overridden by UpdateIntendedAction if a closer matching action is detected nearby.",
+          "zh": "机械开关的默认动作。附近检测到更匹配的动作时，会被 UpdateIntendedAction 覆盖。"
+        },
+        "value:CommandsHud": "命令 HUD",
+        "value:CreativeMode": "创造模式",
+        "value:ColliderEditMode": "碰撞体编辑模式",
+        "value:SwivelEditMode": "旋转炮台编辑模式",
+        "value:SwivelActivateMode": "旋转炮台激活模式",
+        "value:None": "无",
+        "value:VehicleDock": "载具停靠",
+        "value:FireCannonGroup": "火炮齐射"
+      },
+      "Mod: PieceOverlap::PieceOverlap_Enabled_5.1.x": {
+        "name": "允许部件重叠（5.1.x）",
+        "desc": {
+          "src": "Prevents piece overlapping which causes flickering in valheim. This is applied on placing a piece, checks for overlapping piece visuals (meshes) and modify the current piece so that it's position is not overlapping with any other pieces. This position update is extremely small and synced in multiplayer. This does not fix complex shaders which can transform or act similarly to meshes. Disabled by default but it can improve building visually when enabled however it can also misalign pieces continuously as reported by some testers.",
+          "zh": "防止部件重叠——那在 Valheim 里会导致闪烁。放置部件时检查重叠部件的网格，并微调当前部件的位置，使它不与任何其他部件重叠。这个位置改动极小，且会联机同步。它修不了复杂的着色器，那些能像网格一样变形或表现。默认关闭；开启能改善观感，但据部分测试者反馈，也可能让部件持续错位。"
+        }
+      },
+      "PrefabRegistry::ExcludedPrefabs": {
+        "name": "排除的预制件",
+        "desc": {
+          "src": "Comma/semicolon/whitespace separated list of prefab/piece names that should NOT be configurable (always enabled).",
+          "zh": "以逗号／分号／空白分隔的预制体或部件名清单，这些不应可配置（始终启用）。"
+        }
+      },
+      "PrefabRegistry::ExcludedPrefabRegex": {
+        "name": "排除预制件的正则",
+        "desc": {
+          "src": "Comma/semicolon/whitespace separated regex patterns. Any matching prefab/piece will NOT be configurable (always enabled).",
+          "zh": "以逗号／分号／空白分隔的正则式。任何匹配的预制体／部件都不再可配置（始终启用）。"
+        }
+      },
+      "Pieces::ValheimVehicles_WaterVehicleShip": {
+        "name": "水上载具船体",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_WaterVehicleShip'.",
+          "zh": "启用／停用建造件「ValheimVehicles_WaterVehicleShip」。"
+        }
+      },
+      "Pieces::ValheimVehicles_VehicleLand": {
+        "name": "陆行载具",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_VehicleLand'.",
+          "zh": "启用／停用建造件「ValheimVehicles_VehicleLand」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipSteeringWheel": {
+        "name": "船舵轮",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipSteeringWheel'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipSteeringWheel」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ToggleSwitch": {
+        "name": "拨动开关",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ToggleSwitch'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ToggleSwitch」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Power_Source_Eitr": {
+        "name": "埃达之能电源",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Power_Source_Eitr'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Power_Source_Eitr」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Power_Storage_Eitr": {
+        "name": "埃达之能储电",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Power_Storage_Eitr'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Power_Storage_Eitr」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Power_Conduit_Drain_Plate": {
+        "name": "电力导管·耗电板",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Power_Conduit_Drain_Plate'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Power_Conduit_Drain_Plate」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Power_Conduit_Charge_Plate": {
+        "name": "电力导管·充电板",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Power_Conduit_Charge_Plate'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Power_Conduit_Charge_Plate」。"
+        }
+      },
+      "Pieces::ValheimVehicles_CustomWaterMaskCreator": {
+        "name": "自定水面遮罩生成器",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_CustomWaterMaskCreator'.",
+          "zh": "启用／停用建造件「ValheimVehicles_CustomWaterMaskCreator」。"
+        }
+      },
+      "Pieces::ValheimVehicles_CustomWaterFloatation": {
+        "name": "自定水上浮力件",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_CustomWaterFloatation'.",
+          "zh": "启用／停用建造件「ValheimVehicles_CustomWaterFloatation」。"
+        }
+      },
+      "Pieces::ValheimVehicles_BuildModeToggle": {
+        "name": "建造模式切换",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_BuildModeToggle'.",
+          "zh": "启用／停用建造件「ValheimVehicles_BuildModeToggle」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipChunkBoundaryName_2x2x2": {
+        "name": "船体分块边界 2×2×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipChunkBoundaryName_2x2x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipChunkBoundaryName_2x2x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipChunkBoundaryName_4x4x4": {
+        "name": "船体分块边界 4×4×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipChunkBoundaryName_4x4x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipChunkBoundaryName_4x4x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipChunkBoundaryName_8x8x8": {
+        "name": "船体分块边界 8×8×8",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipChunkBoundaryName_8x8x8'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipChunkBoundaryName_8x8x8」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipChunkBoundaryName_16x16x16": {
+        "name": "船体分块边界 16×16×16",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipChunkBoundaryName_16x16x16'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipChunkBoundaryName_16x16x16」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipChunkBoundaryEraser": {
+        "name": "船体分块边界橡皮",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipChunkBoundaryEraser'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipChunkBoundaryEraser」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Swivel": {
+        "name": "旋转炮架",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Swivel'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Swivel」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipRudderBasic": {
+        "name": "基础船舵",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipRudderBasic'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipRudderBasic」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipRudderAdvanced_Wood": {
+        "name": "高级船舵·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipRudderAdvanced_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipRudderAdvanced_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipRudderAdvanced_Iron": {
+        "name": "高级船舵·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipRudderAdvanced_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipRudderAdvanced_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipRudderAdvanced_Tail_Wood": {
+        "name": "高级尾舵·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipRudderAdvanced_Tail_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipRudderAdvanced_Tail_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipRudderAdvanced_Tail_Iron": {
+        "name": "高级尾舵·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipRudderAdvanced_Tail_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipRudderAdvanced_Tail_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Cannon_Fixed_Tier1": {
+        "name": "固定炮·1 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Cannon_Fixed_Tier1'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Cannon_Fixed_Tier1」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Powder_Barrel": {
+        "name": "火药桶",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Powder_Barrel'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Powder_Barrel」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Cannon_Control_Center": {
+        "name": "炮火控制中心",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Cannon_Control_Center'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Cannon_Control_Center」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_floor_4x4_wood": {
+        "name": "船体·地板·4×4·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_floor_4x4_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_floor_4x4_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_floor_keel_4x2_left_wood": {
+        "name": "船体·地板·龙骨·4×2·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_floor_keel_4x2_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_floor_keel_4x2_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_floor_keel_4x2_right_wood": {
+        "name": "船体·地板·龙骨·4×2·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_floor_keel_4x2_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_floor_keel_4x2_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_wood": {
+        "name": "船体·肋骨·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_wood_inverse": {
+        "name": "船体·肋骨·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_center_wood": {
+        "name": "船体·船首·中·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_center_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_center_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_center_wood_inverse": {
+        "name": "船体·船首·中·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_center_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_center_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_left_wood": {
+        "name": "船体·船首·弧形·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_left_wood_inverse": {
+        "name": "船体·船首·弧形·左·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_left_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_left_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_right_wood": {
+        "name": "船体·船首·弧形·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_right_wood_inverse": {
+        "name": "船体·船首·弧形·右·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_right_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_right_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_left_wood": {
+        "name": "船体·船首·三角·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_left_wood_inverse": {
+        "name": "船体·船首·三角·左·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_left_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_left_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_right_wood": {
+        "name": "船体·船首·三角·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_right_wood_inverse": {
+        "name": "船体·船首·三角·右·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_right_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_right_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_center_wood": {
+        "name": "船体·肋骨·尾部·中·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_center_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_center_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_left_wood": {
+        "name": "船体·肋骨·尾部·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_left_wood_inverse": {
+        "name": "船体·肋骨·尾部·左·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_left_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_left_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_right_wood": {
+        "name": "船体·肋骨·尾部·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_right_wood_inverse": {
+        "name": "船体·肋骨·尾部·右·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_right_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_right_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_left_wood": {
+        "name": "船体·肋骨·加宽·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_left_wood_inverse": {
+        "name": "船体·肋骨·加宽·左·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_left_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_left_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_right_wood": {
+        "name": "船体·肋骨·加宽·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_right_wood_inverse": {
+        "name": "船体·肋骨·加宽·右·木·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_right_wood_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_right_wood_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_bow_left_wood": {
+        "name": "船体·封板·船首·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_bow_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_bow_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_bow_right_wood": {
+        "name": "船体·封板·船首·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_bow_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_bow_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_corner_left_wood": {
+        "name": "船体·封板·转角·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_corner_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_corner_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_corner_right_wood": {
+        "name": "船体·封板·转角·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_corner_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_corner_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_expander_left_wood": {
+        "name": "船体·封板·加宽·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_expander_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_expander_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_expander_right_wood": {
+        "name": "船体·封板·加宽·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_expander_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_expander_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_tri_bow_left_wood": {
+        "name": "船体·封板·三角·船首·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_tri_bow_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_tri_bow_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_tri_bow_right_wood": {
+        "name": "船体·封板·三角·船首·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_tri_bow_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_tri_bow_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_straight_wood": {
+        "name": "船体·扶手·直·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_straight_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_straight_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_connector_wood": {
+        "name": "船体·扶手·连接件·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_connector_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_connector_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_25deg_wood": {
+        "name": "船体·扶手·25deg·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_25deg_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_25deg_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_45deg_wood": {
+        "name": "船体·扶手·45deg·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_45deg_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_45deg_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_corner_wood": {
+        "name": "船体·扶手·转角·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_corner_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_corner_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_prow_corner_left_wood": {
+        "name": "船体·扶手·船首·转角·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_prow_corner_left_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_prow_corner_left_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_prow_corner_right_wood": {
+        "name": "船体·扶手·船首·转角·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_prow_corner_right_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_prow_corner_right_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_floor_4x4_iron": {
+        "name": "船体·地板·4×4·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_floor_4x4_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_floor_4x4_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_floor_keel_4x2_left_iron": {
+        "name": "船体·地板·龙骨·4×2·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_floor_keel_4x2_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_floor_keel_4x2_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_floor_keel_4x2_right_iron": {
+        "name": "船体·地板·龙骨·4×2·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_floor_keel_4x2_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_floor_keel_4x2_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_iron": {
+        "name": "船体·肋骨·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_iron_inverse": {
+        "name": "船体·肋骨·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_center_iron": {
+        "name": "船体·船首·中·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_center_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_center_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_center_iron_inverse": {
+        "name": "船体·船首·中·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_center_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_center_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_left_iron": {
+        "name": "船体·船首·弧形·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_left_iron_inverse": {
+        "name": "船体·船首·弧形·左·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_left_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_left_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_right_iron": {
+        "name": "船体·船首·弧形·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_curved_right_iron_inverse": {
+        "name": "船体·船首·弧形·右·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_curved_right_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_curved_right_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_left_iron": {
+        "name": "船体·船首·三角·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_left_iron_inverse": {
+        "name": "船体·船首·三角·左·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_left_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_left_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_right_iron": {
+        "name": "船体·船首·三角·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_bow_tri_right_iron_inverse": {
+        "name": "船体·船首·三角·右·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_bow_tri_right_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_bow_tri_right_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_center_iron": {
+        "name": "船体·肋骨·尾部·中·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_center_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_center_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_left_iron": {
+        "name": "船体·肋骨·尾部·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_left_iron_inverse": {
+        "name": "船体·肋骨·尾部·左·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_left_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_left_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_right_iron": {
+        "name": "船体·肋骨·尾部·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_aft_right_iron_inverse": {
+        "name": "船体·肋骨·尾部·右·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_aft_right_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_aft_right_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_left_iron": {
+        "name": "船体·肋骨·加宽·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_left_iron_inverse": {
+        "name": "船体·肋骨·加宽·左·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_left_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_left_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_right_iron": {
+        "name": "船体·肋骨·加宽·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rib_expander_right_iron_inverse": {
+        "name": "船体·肋骨·加宽·右·铁·翻面",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rib_expander_right_iron_inverse'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rib_expander_right_iron_inverse」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_bow_left_iron": {
+        "name": "船体·封板·船首·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_bow_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_bow_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_bow_right_iron": {
+        "name": "船体·封板·船首·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_bow_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_bow_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_corner_left_iron": {
+        "name": "船体·封板·转角·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_corner_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_corner_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_corner_right_iron": {
+        "name": "船体·封板·转角·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_corner_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_corner_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_expander_left_iron": {
+        "name": "船体·封板·加宽·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_expander_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_expander_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_expander_right_iron": {
+        "name": "船体·封板·加宽·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_expander_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_expander_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_tri_bow_left_iron": {
+        "name": "船体·封板·三角·船首·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_tri_bow_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_tri_bow_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_seal_tri_bow_right_iron": {
+        "name": "船体·封板·三角·船首·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_seal_tri_bow_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_seal_tri_bow_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_straight_iron": {
+        "name": "船体·扶手·直·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_straight_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_straight_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_connector_iron": {
+        "name": "船体·扶手·连接件·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_connector_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_connector_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_25deg_iron": {
+        "name": "船体·扶手·25deg·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_25deg_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_25deg_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_45deg_iron": {
+        "name": "船体·扶手·45deg·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_45deg_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_45deg_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_corner_iron": {
+        "name": "船体·扶手·转角·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_corner_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_corner_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_prow_corner_left_iron": {
+        "name": "船体·扶手·船首·转角·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_prow_corner_left_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_prow_corner_left_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_hull_rail_prow_corner_right_iron": {
+        "name": "船体·扶手·船首·转角·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_hull_rail_prow_corner_right_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_hull_rail_prow_corner_right_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipWindow_Wall_Porthole_2x2": {
+        "name": "船窗·墙·舷窗 2×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipWindow_Wall_Porthole_2x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipWindow_Wall_Porthole_2x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipWindow_Wall_Porthole_4x4": {
+        "name": "船窗·墙·舷窗 4×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipWindow_Wall_Porthole_4x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipWindow_Wall_Porthole_4x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipWindow_Wall_Porthole_6x4": {
+        "name": "船窗·墙·舷窗 6×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipWindow_Wall_Porthole_6x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipWindow_Wall_Porthole_6x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipWindow_Wall_Porthole_8x4": {
+        "name": "船窗·墙·舷窗 8×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipWindow_Wall_Porthole_8x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipWindow_Wall_Porthole_8x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipWindow_Floor_Porthole_4x4": {
+        "name": "船窗·地板·舷窗 4×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipWindow_Floor_Porthole_4x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipWindow_Floor_Porthole_4x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Slab_Wood_2x2": {
+        "name": "船体·平板·木·2×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Slab_Wood_2x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Slab_Wood_2x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Slab_Wood_4x4": {
+        "name": "船体·平板·木·4×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Slab_Wood_4x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Slab_Wood_4x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Slab_Iron_2x2": {
+        "name": "船体·平板·铁·2×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Slab_Iron_2x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Slab_Iron_2x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Slab_Iron_4x4": {
+        "name": "船体·平板·铁·4×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Slab_Iron_4x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Slab_Iron_4x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Wall_Wood_2x2": {
+        "name": "船体·墙板·木·2×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Wall_Wood_2x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Wall_Wood_2x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Wall_Wood_4x4": {
+        "name": "船体·墙板·木·4×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Wall_Wood_4x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Wall_Wood_4x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Wall_Iron_2x2": {
+        "name": "船体·墙板·铁·2×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Wall_Iron_2x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Wall_Iron_2x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Wall_Iron_4x4": {
+        "name": "船体·墙板·铁·4×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Wall_Iron_4x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Wall_Iron_4x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Wood": {
+        "name": "船体·肋骨·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Iron": {
+        "name": "船体·肋骨·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_2x1x2_Wood": {
+        "name": "船体·肋骨·2×1×2·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_2x1x2_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_2x1x2_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_2x1x2_Iron": {
+        "name": "船体·肋骨·2×1×2·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_2x1x2_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_2x1x2_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_2x1x8_Iron": {
+        "name": "船体·肋骨·2×1×8·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_2x1x8_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_2x1x8_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Wood": {
+        "name": "船体·肋骨·转角·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Iron": {
+        "name": "船体·肋骨·转角·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Left_Wood": {
+        "name": "船体·肋骨·转角·2×2×4·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Left_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Left_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Right_Wood": {
+        "name": "船体·肋骨·转角·2×2×4·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Right_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Right_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Left_Iron": {
+        "name": "船体·肋骨·转角·2×2×4·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Left_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Left_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Right_Iron": {
+        "name": "船体·肋骨·转角·2×2×4·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Right_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_2x2x4_Right_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_2x1x8_Left_Iron": {
+        "name": "船体·肋骨·转角·2×1×8·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_2x1x8_Left_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_2x1x8_Left_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_2x1x8_Right_Iron": {
+        "name": "船体·肋骨·转角·2×1×8·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_2x1x8_Right_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_2x1x8_Right_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_left_Wood": {
+        "name": "船体·肋骨·转角·地板·2×2·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_left_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_left_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_right_Wood": {
+        "name": "船体·肋骨·转角·地板·2×2·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_right_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_right_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_left_Iron": {
+        "name": "船体·肋骨·转角·地板·2×2·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_left_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_left_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_right_Iron": {
+        "name": "船体·肋骨·转角·地板·2×2·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_right_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x2_right_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_left_Wood": {
+        "name": "船体·肋骨·转角·地板·2×4·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_left_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_left_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_right_Wood": {
+        "name": "船体·肋骨·转角·地板·2×4·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_right_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_right_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_left_Iron": {
+        "name": "船体·肋骨·转角·地板·2×4·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_left_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_left_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_right_Iron": {
+        "name": "船体·肋骨·转角·地板·2×4·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_right_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x4_right_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_left_Wood": {
+        "name": "船体·肋骨·转角·地板·2×8·左·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_left_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_left_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_right_Wood": {
+        "name": "船体·肋骨·转角·地板·2×8·右·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_right_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_right_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_left_Iron": {
+        "name": "船体·肋骨·转角·地板·2×8·左·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_left_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_left_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_right_Iron": {
+        "name": "船体·肋骨·转角·地板·2×8·右·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_right_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Rib_Corner_Floor_2x8_right_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Wood_2x2x4": {
+        "name": "船体·船首·木·2×2×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Wood_2x2x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Wood_2x2x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Iron_2x2x4": {
+        "name": "船体·船首·铁·2×2×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Iron_2x2x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Iron_2x2x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Hull_Rib_Prow_Seal_iron": {
+        "name": "船体·船首肋骨·封板·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Hull_Rib_Prow_Seal_iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Hull_Rib_Prow_Seal_iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Wood_left": {
+        "name": "船体·船首·肋骨·流畅·2×2×8·木·左",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Wood_left'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Wood_left」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Wood_right": {
+        "name": "船体·船首·肋骨·流畅·2×2×8·木·右",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Wood_right'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Wood_right」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Rib_cutter_2x2x8_Iron_left": {
+        "name": "船体·船首肋骨·破浪 2×2×8·铁·左",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Rib_cutter_2x2x8_Iron_left'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Rib_cutter_2x2x8_Iron_left」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Rib_cutter_2x2x8_Iron_right": {
+        "name": "船体·船首肋骨·破浪 2×2×8·铁·右",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Rib_cutter_2x2x8_Iron_right'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Rib_cutter_2x2x8_Iron_right」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Iron_left": {
+        "name": "船体·船首·肋骨·流畅·2×2×8·铁·左",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Iron_left'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Iron_left」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Iron_right": {
+        "name": "船体·船首·肋骨·流畅·2×2×8·铁·右",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Iron_right'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Prow_Rib_sleek_2x2x8_Iron_right」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Wood": {
+        "name": "船体·船体·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_Ship_Hull_Iron": {
+        "name": "船体·船体·铁",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_Ship_Hull_Iron'.",
+          "zh": "启用／停用建造件「ValheimVehicles_Ship_Hull_Iron」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_stake_tier1_1x2": {
+        "name": "撞角尖桩·1 级 1×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_stake_tier1_1x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_stake_tier1_1x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_stake_tier1_2x4": {
+        "name": "撞角尖桩·1 级 2×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_stake_tier1_2x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_stake_tier1_2x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_stake_tier3_1x2": {
+        "name": "撞角尖桩·3 级 1×2",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_stake_tier3_1x2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_stake_tier3_1x2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_stake_tier3_2x4": {
+        "name": "撞角尖桩·3 级 2×4",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_stake_tier3_2x4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_stake_tier3_2x4」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_blade_top_tier3": {
+        "name": "撞角刃·上·3 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_blade_top_tier3'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_blade_top_tier3」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_blade_bottom_tier3": {
+        "name": "撞角刃·下·3 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_blade_bottom_tier3'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_blade_bottom_tier3」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_blade_left_tier3": {
+        "name": "撞角刃·左·3 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_blade_left_tier3'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_blade_left_tier3」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ram_blade_right_tier3": {
+        "name": "撞角刃·右·3 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ram_blade_right_tier3'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ram_blade_right_tier3」。"
+        }
+      },
+      "Pieces::ValheimVehicles_custom_mast_level_1": {
+        "name": "自定桅杆·1 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_custom_mast_level_1'.",
+          "zh": "启用／停用建造件「ValheimVehicles_custom_mast_level_1」。"
+        }
+      },
+      "Pieces::ValheimVehicles_custom_mast_level_2": {
+        "name": "自定桅杆·2 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_custom_mast_level_2'.",
+          "zh": "启用／停用建造件「ValheimVehicles_custom_mast_level_2」。"
+        }
+      },
+      "Pieces::ValheimVehicles_custom_mast_level_3": {
+        "name": "自定桅杆·3 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_custom_mast_level_3'.",
+          "zh": "启用／停用建造件「ValheimVehicles_custom_mast_level_3」。"
+        }
+      },
+      "Pieces::MBRaftMast": {
+        "name": "木筏桅杆",
+        "desc": {
+          "src": "Enable/disable piece 'MBRaftMast'.",
+          "zh": "启用／停用建造件「MBRaftMast」。"
+        }
+      },
+      "Pieces::MBKarveMast": {
+        "name": "维京船桅杆",
+        "desc": {
+          "src": "Enable/disable piece 'MBKarveMast'.",
+          "zh": "启用／停用建造件「MBKarveMast」。"
+        }
+      },
+      "Pieces::MBVikingShipMast": {
+        "name": "维京长船桅杆",
+        "desc": {
+          "src": "Enable/disable piece 'MBVikingShipMast'.",
+          "zh": "启用／停用建造件「MBVikingShipMast」。"
+        }
+      },
+      "Pieces::ValheimVehicles_DrakkalMast": {
+        "name": "灰烬长船桅杆",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_DrakkalMast'.",
+          "zh": "启用／停用建造件「ValheimVehicles_DrakkalMast」。"
+        }
+      },
+      "Pieces::ValheimVehicles_SailCreator_3": {
+        "name": "帆面积设定·3 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_SailCreator_3'.",
+          "zh": "启用／停用建造件「ValheimVehicles_SailCreator_3」。"
+        }
+      },
+      "Pieces::ValheimVehicles_SailCreator_4": {
+        "name": "帆面积设定·4 级",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_SailCreator_4'.",
+          "zh": "启用／停用建造件「ValheimVehicles_SailCreator_4」。"
+        }
+      },
+      "Pieces::MBRopeAnchor": {
+        "name": "缆绳锚",
+        "desc": {
+          "src": "Enable/disable piece 'MBRopeAnchor'.",
+          "zh": "启用／停用建造件「MBRopeAnchor」。"
+        }
+      },
+      "Pieces::MBRopeLadder": {
+        "name": "绳梯",
+        "desc": {
+          "src": "Enable/disable piece 'MBRopeLadder'.",
+          "zh": "启用／停用建造件「MBRopeLadder」。"
+        }
+      },
+      "Pieces::ValheimVehicles_ShipAnchor_wood": {
+        "name": "船锚·木",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_ShipAnchor_wood'.",
+          "zh": "启用／停用建造件「ValheimVehicles_ShipAnchor_wood」。"
+        }
+      },
+      "Pieces::ValheimVehicles_DockAttachpoint": {
+        "name": "码头连接点",
+        "desc": {
+          "src": "Enable/disable piece 'ValheimVehicles_DockAttachpoint'.",
+          "zh": "启用／停用建造件「ValheimVehicles_DockAttachpoint」。"
+        }
+      },
+      "Pieces::MBPier_Stone": {
+        "name": "石制栈桥",
+        "desc": {
+          "src": "Enable/disable piece 'MBPier_Stone'.",
+          "zh": "启用／停用建造件「MBPier_Stone」。"
+        }
+      },
+      "Pieces::MBPier_Pole": {
+        "name": "木桩栈桥",
+        "desc": {
+          "src": "Enable/disable piece 'MBPier_Pole'.",
+          "zh": "启用／停用建造件「MBPier_Pole」。"
+        }
+      },
+      "Pieces::MBBoardingRamp": {
+        "name": "登船坡道",
+        "desc": {
+          "src": "Enable/disable piece 'MBBoardingRamp'.",
+          "zh": "启用／停用建造件「MBBoardingRamp」。"
+        }
+      },
+      "Pieces::MBBoardingRamp_Wide": {
+        "name": "登船坡道·宽",
+        "desc": {
+          "src": "Enable/disable piece 'MBBoardingRamp_Wide'.",
+          "zh": "启用／停用建造件「MBBoardingRamp_Wide」。"
+        }
+      },
+      "Pieces::MBDirtFloor_1x1": {
+        "name": "泥地 1×1",
+        "desc": {
+          "src": "Enable/disable piece 'MBDirtFloor_1x1'.",
+          "zh": "启用／停用建造件「MBDirtFloor_1x1」。"
+        }
+      },
+      "Pieces::MBDirtFloor_2x2": {
+        "name": "泥地 2×2",
+        "desc": {
+          "src": "Enable/disable piece 'MBDirtFloor_2x2'.",
+          "zh": "启用／停用建造件「MBDirtFloor_2x2」。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "GetSailingForce is deprecated, please use VehicleMovementController.GetSailingForce instead.": {
+      "src": "GetSailingForce is deprecated, please use VehicleMovementController.GetSailingForce instead.",
+      "zh": "",
+      "homes": [
+        "method:ValheimRAFT.MoveableBaseRootComponent.GetSailingForce"
+      ],
+      "seg": "tips"
+    },
+    "V1 vehicles are removed. You should never see this message unless another mod is force rendering ValheimRAFT. Deprecation started at v2.0.0 of ValheimRAFT and v3 does not support v1 rafts anymore.\n This class is retained to not break older mods. It may be removed in future versions.": {
+      "src": "V1 vehicles are removed. You should never see this message unless another mod is force rendering ValheimRAFT. Deprecation started at v2.0.0 of ValheimRAFT and v3 does not support v1 rafts anymore.\n This class is retained to not break older mods. It may be removed in future versions.",
+      "zh": "",
+      "homes": [
+        "method:ValheimRAFT.MoveableBaseRootComponent.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:ValheimRAFT.ValheimRaftPlugin.AddPhysicsSettings"
+      ],
+      "seg": "tips"
+    }
+  },
+  "tokens": {
+    "ecr_recap_type_smoke": {
+      "src": "smoke",
+      "zh": "烟雾",
+      "homes": [
+        "method:ValheimRAFT.ValheimRaftPlugin.AddPhysicsSettings"
+      ]
+    }
+  }
+}

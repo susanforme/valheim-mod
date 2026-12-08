@@ -1,0 +1,250 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "cartur.feedingtrough",
+    "targetName": "CarturFeedingTrough",
+    "targetVersion": "1.0.3",
+    "displayName": "Cartur's Feeding Trough - 动物喂食槽",
+    "md5": "5f4db767c4a5d1cfc9ca44f5fce9080e",
+    "size": 25088
+  },
+  "objects": {},
+  "strings": {
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ],
+      "seg": "native"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ],
+      "seg": "native"
+    },
+    "Cartur's Feeding Trough": {
+      "src": "Cartur's Feeding Trough",
+      "zh": "Cartur 的喂食槽",
+      "homes": [
+        "method:CarturFeedingTrough.Plugin"
+      ],
+      "seg": "names"
+    },
+    "Feeding Trough": {
+      "src": "Feeding Trough",
+      "zh": "喂食槽",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ],
+      "seg": "names"
+    },
+    "left": {
+      "src": "left",
+      "zh": "左",
+      "homes": [
+        "method:CarturFeedingTrough.TameTimer.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "{0}s": {
+      "src": "{0}s",
+      "zh": "{0}秒",
+      "homes": [
+        "method:CarturFeedingTrough.TameTimer.Format"
+      ],
+      "seg": "tips"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBar.Build"
+      ],
+      "seg": "tips"
+    },
+    "hud has no 'Health' child - EnemyHud layout changed, no taming bar": {
+      "src": "hud has no 'Health' child - EnemyHud layout changed, no taming bar",
+      "zh": "HUD 中没有 'Health' 子物体 - EnemyHud 布局已变动，无法添加驯服条",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBar.Build"
+      ],
+      "seg": "tips"
+    },
+    "cloned hud has no usable GuiBar - no taming bar": {
+      "src": "cloned hud has no usable GuiBar - no taming bar",
+      "zh": "克隆的 HUD 没有可用的 GuiBar - 无法添加驯服条",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBar.Build"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ],
+      "seg": "tips"
+    },
+    "Fill it with food and your animals will come and eat from it.": {
+      "src": "Fill it with food and your animals will come and eat from it.",
+      "zh": "在里面放满食物，你的动物就会过来进食。",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ],
+      "seg": "tips"
+    },
+    "Furniture": {
+      "src": "Furniture",
+      "zh": "家具",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ],
+      "seg": "tips"
+    },
+    "no hud object for": {
+      "src": "no hud object for",
+      "zh": "没有对应的 HUD 对象："
+    },
+    "- taming bar not added": {
+      "src": "- taming bar not added",
+      "zh": "- 未添加驯服条"
+    },
+    "taming bar attached to": {
+      "src": "taming bar attached to",
+      "zh": "驯服进度条已附加到"
+    },
+    "registered piece_cartur_trough (clone of piece_chest_wood,": {
+      "src": "registered piece_cartur_trough (clone of piece_chest_wood,",
+      "zh": "已注册 piece_cartur_trough（piece_chest_wood 的克隆，"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}m {1}s",
+      "replacement": "{0}米 {1}秒",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:CarturFeedingTrough.TameTimer.Format"
+      ]
+    },
+    {
+      "template": "cannot reach EnemyHud internals (m_huds={0},",
+      "replacement": "无法访问 EnemyHud 内部（m_huds={0}，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBarPatch.Postfix"
+      ]
+    },
+    {
+      "template": "HudData.m_gui={0}) - no taming bar this session",
+      "replacement": "HudData.m_gui={0}）- 本次会话无驯服进度条",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBarPatch.Postfix"
+      ]
+    },
+    {
+      "template": "taming bar for {0}: timeLeft={1}",
+      "replacement": "{0} 的驯服进度条：timeLeft={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBar.Progress"
+      ]
+    },
+    {
+      "template": "of {0} -> {1:P0}",
+      "replacement": "共 {0} -> {1:P0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBar.Progress"
+      ]
+    },
+    {
+      "template": "no trough within {0} of {1}",
+      "replacement": "{1} 的 {0} 范围内没有饲料槽",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TroughFeeding.FindBait"
+      ]
+    },
+    {
+      "template": "trough pathing for {0}: d={1:0.00}",
+      "replacement": "{0} 的饲料槽寻路：d={1:0.00}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TroughFeeding.Reachable"
+      ]
+    },
+    {
+      "template": "{0}\n{1} left",
+      "replacement": "{0}\n剩余 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TameTimer.Postfix"
+      ]
+    },
+    {
+      "template": "cannot reach EnemyHud internals (m_huds={0}, HudData.m_gui={1}) - no taming bar this session",
+      "replacement": "无法访问 EnemyHud 内部（m_huds={0}, HudData.m_gui={1}）- 本次会话无驯服进度条",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBarPatch.Postfix"
+      ]
+    },
+    {
+      "template": "no hud object for {0} - taming bar not added",
+      "replacement": "{0} 没有 hud 对象 - 未添加驯服进度条",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBarPatch.Postfix"
+      ]
+    },
+    {
+      "template": "taming bar attached to {0}'s hud",
+      "replacement": "驯服进度条已附加到 {0} 的 hud",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CarturFeedingTrough.TamingBarPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ]
+    },
+    "piece_cartur_trough": {
+      "src": "Feeding Trough",
+      "zh": "喂食槽",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ]
+    },
+    "piece_cartur_trough_description": {
+      "src": "Fill it with food and your animals will come and eat from it.",
+      "zh": "在里面放满食物，你的动物就会过来进食。",
+      "homes": [
+        "method:CarturFeedingTrough.TroughPiece.Build"
+      ]
+    }
+  }
+}

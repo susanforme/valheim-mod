@@ -1,0 +1,316 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "zolantris.DynamicLocations",
+    "targetName": "DynamicLocations",
+    "targetVersion": "1.2.0",
+    "displayName": "DynamicLocations - 动态坐标",
+    "md5": "0827d5f5dfc8e2128b185933998f7da0",
+    "size": 61952
+  },
+  "objects": {
+    "config_section": {
+      "Main": "主要",
+      "Debug": "调试"
+    },
+    "config": {
+      "Main::DEBUG_ShouldNotRemoveTargetKey": {
+        "name": "调试：不移除目标键",
+        "desc": {
+          "src": "Debug only command: will prevent removing of data on the player. This is meant to debug issues with the player spawn points. Should not be enabled in production builds.",
+          "zh": "仅供调试的命令：会阻止在玩家身上移除数据。用于排查玩家出生点的问题，正式环境中不应启用。"
+        }
+      },
+      "Main::LocationControls Timeout In Ms": {
+        "name": "位置控制超时（毫秒）",
+        "desc": {
+          "src": "Allows for setting the delay in which the spawn will exit logic to prevent degraded performance.",
+          "zh": "设定生成逻辑退出前的延迟，避免性能下降。"
+        }
+      },
+      "Main::HasCustomSpawnDelay": {
+        "name": "启用自定义生成延迟",
+        "desc": {
+          "src": "Enables custom spawn delay. This is meant to speed-up the game.",
+          "zh": "启用自定义生成延迟。这样做可以加快游戏节奏。"
+        }
+      },
+      "Main::CustomSpawnDelay": {
+        "name": "自定义生成延迟",
+        "desc": {
+          "src": "Will significantly speed-up respawn and login process. This mod will NOT support respawn delays above default(10) seconds, this is too punishing for players. Try to make other consequences instead of preventing people from playing.",
+          "zh": "会显著加快重生与登录流程。本模组不支持超过默认值（10 秒）的重生延迟——那对玩家过于苛刻，与其阻止玩家继续玩，不如换个方式设置代价。"
+        }
+      },
+      "Main::DisabledLoginApiIntegrations": {
+        "name": "禁用的登录接口集成",
+        "desc": {
+          "src": "A list of disabled plugins by GUID or name. Each item must be separated by a comma. This list will force disable any plugins matching either the guid or name. e.g. if you don't want ValheimRAFT to be enabling dynamic locations login integrations add \"zolantris.ValheimRAFT\" or \"ValheimRAFT.2.3.0\".",
+          "zh": "按 GUID 或名称禁用插件的清单，每项用逗号分隔。命中 GUID 或名称的插件都会被强制禁用。例如你不想让 ValheimRAFT 启用动态位置的登录集成，就填 \"zolantris.ValheimRAFT\" 或 \"ValheimRAFT.2.3.0\"。"
+        }
+      },
+      "Debug::DEBUG_DisableFreezePlayerMechanics": {
+        "name": "调试：禁用冻结玩家机制",
+        "desc": {
+          "src": "This will disable freezing of players from integrations. Do not disable this unless you know what you are doing. Freezing is used to prevent physics happening during teleport.",
+          "zh": "关闭集成对玩家的冻结。除你明确知道后果，否则不要关：冻结用于避免传送过程中出现物理演算。"
+        }
+      },
+      "Debug::DebugDistancePortal": {
+        "name": "调试：远距离传送门",
+        "desc": {
+          "src": "distance portal enabled, disabling this could break portals",
+          "zh": "启用远距离传送门。关掉可能使传送门失效。"
+        }
+      },
+      "Debug::DebugForceUpdatePositionDelay": {
+        "name": "调试：强制更新位置延迟",
+        "desc": {
+          "src": "distance portal enabled, disabling this could break portals",
+          "zh": "启用远距离传送门。关掉可能使传送门失效。"
+        }
+      },
+      "Debug::DebugForceUpdatePositionAfterTeleport": {
+        "name": "调试：传送后强制更新位置",
+        "desc": {
+          "src": "distance portal enabled, disabling this could break portals",
+          "zh": "启用远距离传送门。关掉可能使传送门失效。"
+        }
+      },
+      "Main::enableDynamicSpawnPoints": {
+        "name": "启用动态出生点",
+        "desc": {
+          "src": "Enable dynamic spawn points. This will allow the user to re-spawn in a new area of the map if a vehicle has moved.",
+          "zh": "启用动态出生点。载具移动后，玩家可以在新的区域重生。"
+        }
+      },
+      "Main::enableDynamicLogoutPoints": {
+        "name": "启用动态登出点",
+        "desc": {
+          "src": "Enable dynamic logout points. This will allow the user to login to a new area of the map if a vehicle has moved",
+          "zh": "启用动态登出点。载具移动后，玩家可以在新的区域登录。"
+        }
+      },
+      "Main::respawnHeightOffset": {
+        "name": "重生高度偏移",
+        "desc": {
+          "src": "Sets the respawn height for beds. Useful if the player is spawning within the bed instead of above it",
+          "zh": "设置床的重生高度。玩家重生时落在床里而不是床上方时，可用来修正。"
+        }
+      },
+      "Main::debug": {
+        "name": "调试",
+        "desc": {
+          "src": "Enable additional logging and debug drawing around spawn and logout points. Useful for debugging this mod",
+          "zh": "在出生点与登出点周围开启额外日志与调试绘制，便于排查本模组的问题。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "No spawn controller. This means dynamic locations is not working.": {
+      "src": "No spawn controller. This means dynamic locations is not working.",
+      "zh": "",
+      "homes": [
+        "method:DynamicLocations.Patches.DynamicLocationsPatches.OnSpawned"
+      ],
+      "seg": "tips"
+    },
+    "The targetKey <": {
+      "src": "The targetKey <",
+      "zh": "",
+      "homes": [
+        "method:DynamicLocations.Controllers.LocationController.GetZdoFromStore"
+      ],
+      "seg": "tips"
+    },
+    "OnMovePlayerToZdo exited but failed": {
+      "src": "OnMovePlayerToZdo exited but failed",
+      "zh": "",
+      "homes": [
+        "method:DynamicLocations.Controllers.PlayerSpawnController/<MovePlayerToZdo>d__36.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Error attempting to find NetView instance of the ZDO": {
+      "src": "Error attempting to find NetView instance of the ZDO",
+      "zh": "",
+      "homes": [
+        "method:DynamicLocations.Controllers.PlayerSpawnController/<MovePlayerToZdo>d__36.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Debug only command: will prevent removing of data on the player. This is meant to debug issues with the player spawn points. Should not be enabled in production builds.": {
+      "src": "Debug only command: will prevent removing of data on the player. This is meant to debug issues with the player spawn points. Should not be enabled in production builds.",
+      "zh": "仅供调试的命令：会阻止在玩家身上移除数据。用于排查玩家出生点的问题，正式环境中不应启用。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "LocationControls Timeout In Ms": {
+      "src": "LocationControls Timeout In Ms",
+      "zh": "位置控制超时（毫秒）",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Allows for setting the delay in which the spawn will exit logic to prevent degraded performance.": {
+      "src": "Allows for setting the delay in which the spawn will exit logic to prevent degraded performance.",
+      "zh": "设定生成逻辑退出前的延迟，避免性能下降。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enables custom spawn delay. This is meant to speed-up the game.": {
+      "src": "Enables custom spawn delay. This is meant to speed-up the game.",
+      "zh": "启用自定义生成延迟。这样做可以加快游戏节奏。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "A list of disabled plugins by GUID or name. Each item must be separated by a comma. This list will force disable any plugins matching either the guid or name. e.g. if you don't want ValheimRAFT to be enabling dynamic locations login integrations add \"zolantris.ValheimRAFT\" or \"ValheimRAFT.2.3.0\".": {
+      "src": "A list of disabled plugins by GUID or name. Each item must be separated by a comma. This list will force disable any plugins matching either the guid or name. e.g. if you don't want ValheimRAFT to be enabling dynamic locations login integrations add \"zolantris.ValheimRAFT\" or \"ValheimRAFT.2.3.0\".",
+      "zh": "按 GUID 或名称禁用插件的清单，每项用逗号分隔。命中 GUID 或名称的插件都会被强制禁用。例如你不想让 ValheimRAFT 启用动态位置的登录集成，就填 \"zolantris.ValheimRAFT\" 或 \"ValheimRAFT.2.3.0\"。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "This will disable freezing of players from integrations. Do not disable this unless you know what you are doing. Freezing is used to prevent physics happening during teleport.": {
+      "src": "This will disable freezing of players from integrations. Do not disable this unless you know what you are doing. Freezing is used to prevent physics happening during teleport.",
+      "zh": "关闭集成对玩家的冻结。除你明确知道后果，否则不要关：冻结用于避免传送过程中出现物理演算。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "distance portal enabled, disabling this could break portals": {
+      "src": "distance portal enabled, disabling this could break portals",
+      "zh": "启用远距离传送门。关掉可能使传送门失效。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable dynamic spawn points. This will allow the user to re-spawn in a new area of the map if a vehicle has moved.": {
+      "src": "Enable dynamic spawn points. This will allow the user to re-spawn in a new area of the map if a vehicle has moved.",
+      "zh": "启用动态出生点。载具移动后，玩家可以在新的区域重生。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable dynamic logout points. This will allow the user to login to a new area of the map if a vehicle has moved": {
+      "src": "Enable dynamic logout points. This will allow the user to login to a new area of the map if a vehicle has moved",
+      "zh": "启用动态登出点。载具移动后，玩家可以在新的区域登录。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Sets the respawn height for beds. Useful if the player is spawning within the bed instead of above it": {
+      "src": "Sets the respawn height for beds. Useful if the player is spawning within the bed instead of above it",
+      "zh": "设置床的重生高度。玩家重生时落在床里而不是床上方时，可用来修正。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable additional logging and debug drawing around spawn and logout points. Useful for debugging this mod": {
+      "src": "Enable additional logging and debug drawing around spawn and logout points. Useful for debugging this mod",
+      "zh": "在出生点与登出点周围开启额外日志与调试绘制，便于排查本模组的问题。",
+      "homes": [
+        "method:DynamicLocations.Config.DynamicLocationsConfig.BindConfig"
+      ],
+      "seg": "tips"
+    },
+    "Lists all mods using this plugin, e.g. ValheimRaft/Vehicles. \n-  Name + version will be output only.\n-  To see everything add -v will output the whole object per integration.": {
+      "src": "Lists all mods using this plugin, e.g. ValheimRaft/Vehicles. \n-  Name + version will be output only.\n-  To see everything add -v will output the whole object per integration.",
+      "zh": "列出使用本插件的所有模组，例如 ValheimRaft/Vehicles。\n- 默认只输出名称与版本。\n- 加上 -v 会输出每个集成的完整对象。",
+      "homes": [
+        "method:DynamicLocations.Commands.ModIntegrationsCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Moves to logout point. Requires Admin privileges": {
+      "src": "Moves to logout point. Requires Admin privileges",
+      "zh": "移动到登出点。需要管理员权限",
+      "homes": [
+        "method:DynamicLocations.Commands.MoveToCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "DynamicLocationsCLI Mod CLI:": {
+      "src": "DynamicLocationsCLI Mod CLI:",
+      "zh": "DynamicLocationsCLI 模组命令行："
+    }
+  },
+  "patterns": [
+    {
+      "template": "PluginVersion: {0} stringVersion {1}, Name: {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DynamicLocations.Structs.IntegrationConfig..ctor"
+      ]
+    },
+    {
+      "template": "Retreiving targetKey <{0}> zdoKey: <{1}> for name: {2} id: {3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DynamicLocations.Controllers.LocationController.GetZdoFromStore"
+      ]
+    },
+    {
+      "template": "Setting key: {0}, uid: {1} for name: {2} id: {3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DynamicLocations.Controllers.LocationController.SetZdo"
+      ]
+    },
+    {
+      "template": "Target ZDO {0} no longer exists, exiting dynamic spawn MovePlayerToZdo.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DynamicLocations.Controllers.PlayerSpawnController/<MovePlayerToZdo>d__36.MoveNext"
+      ]
+    },
+    {
+      "template": "Timed out waiting for zone of target ZDO {0} to load, exiting dynamic spawn MovePlayerToZdo.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DynamicLocations.Controllers.PlayerSpawnController/<MovePlayerToZdo>d__36.MoveNext"
+      ]
+    },
+    {
+      "template": "[LoginIntegration]: [index: {0}] -> ModName: {1} ModVersion {2}, priority {3}, guid: {4}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DynamicLocations.Commands.ModIntegrationsCommand.ModIntegrationsCommands"
+      ]
+    }
+  ]
+}

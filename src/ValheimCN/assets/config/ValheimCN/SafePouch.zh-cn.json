@@ -1,0 +1,312 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "local.valheim.safepouch",
+    "targetName": "SafePouch",
+    "targetVersion": "0.7.2",
+    "displayName": "Safe Pouch - 安全背包",
+    "md5": "3b8096452beec09fff499857d2278627",
+    "size": 53760
+  },
+  "objects": {
+    "config_section": {
+      "Pouch": "口袋",
+      "Interface": "界面"
+    },
+    "config": {
+      "Pouch::SlotCount": {
+        "name": "格子数量",
+        "desc": {
+          "src": "Number of pouch slots (1-28), wrapping after seven per row. Servers with this mod override this setting while connected. Occupied slots beyond a reduced count remain withdrawal-only until emptied.",
+          "zh": "袋囊槽位数量（1-28），每行七个自动换行。装有此模组的服务器在连接时会覆盖此设置。减少数量后，超出部分已被占用的槽位将保持只取不放，直至清空。"
+        }
+      },
+      "Pouch::WeightPercent": {
+        "name": "重量百分比",
+        "desc": {
+          "src": "Percentage of normal item weight counted while inside the pouch: 0 = weightless, 50 = half weight, 100 = normal weight. Servers with this mod override this setting while connected. Withdrawn items always use normal weight.",
+          "zh": "袋囊内物品按正常重量的百分比计算：0 = 无重量，50 = 一半重量，100 = 正常重量。装有此模组的服务器在连接时会覆盖此设置。取出的物品始终按正常重量计算。"
+        }
+      },
+      "Pouch::RegularStackLimit": {
+        "name": "常规堆叠上限",
+        "desc": {
+          "src": "Maximum items per pouch slot for teleportable items that normally stack (1-99999). Non-stackable gear stays one per slot. Servers override this setting while connected. Existing larger stacks are preserved for withdrawal.",
+          "zh": "可传送物品（通常可堆叠）在袋囊中每个槽位的最大数量（1-99999）。不可堆叠的装备每槽仍为一件。服务器连接时会覆盖此设置。已有的更大堆叠会保留以供取出。"
+        }
+      },
+      "Pouch::PortalRestrictedStackLimit": {
+        "name": "传送限制物品堆叠上限",
+        "desc": {
+          "src": "Maximum items per pouch slot for portal-restricted items that normally stack (1-99999). Non-stackable gear stays one per slot. Servers override this setting while connected. Existing larger stacks are preserved for withdrawal.",
+          "zh": "受传送门限制的物品（通常可堆叠）在袋囊中每个槽位的最大数量（1-99999）。不可堆叠的装备每槽仍为一件。服务器连接时会覆盖此设置。已有的更大堆叠会保留以供取出。"
+        }
+      },
+      "Pouch::BlockPortalWithRestrictedItems": {
+        "name": "袋中含限制物品时禁止传送",
+        "desc": {
+          "src": "Apply normal portal restrictions to pouch contents. False lets pouch items pass through portals; true blocks ordinary portals when restricted items are in the pouch. Portals and world settings that allow all items still work. Servers override this setting while connected.",
+          "zh": "按常规传送门规则限制安全袋内的物品。关闭时，安全袋里的物品可以穿过传送门；开启后，只要安全袋内装有受限制的物品，普通传送门就无法使用。允许携带一切物品的传送门与世界设置依然有效。联机时会以服务器的设置为准。"
+        }
+      },
+      "Interface::Gap": {
+        "name": "间距",
+        "desc": {
+          "src": "Space below the visible inventory panel in UI units.",
+          "zh": "物品栏面板下方留出的空间（UI 单位）。"
+        }
+      },
+      "Interface::VerticalOffset": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Additional pouch offset in UI units. Positive moves down; negative moves up.",
+          "zh": "袋囊的额外偏移量（UI 单位）。正值向下移动，负值向上移动。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Safe Pouch": {
+      "src": "Safe Pouch",
+      "zh": "安全袋",
+      "seg": "names"
+    },
+    "Withdraw this item to finish reducing the pouch size.": {
+      "src": "Withdraw this item to finish reducing the pouch size.",
+      "zh": "取出这件物品，就能完成安全袋尺寸的缩减。",
+      "homes": [
+        "api:UITooltip.Set"
+      ],
+      "faces": [
+        "api:UITooltip.Set"
+      ],
+      "seg": "hover"
+    },
+    "Kept on death": {
+      "src": "Kept on death",
+      "zh": "死亡后不会掉落",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Extra slots: withdraw only": {
+      "src": "Extra slots: withdraw only",
+      "zh": "多余槽位：只能取出",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Pouch locked — check log": {
+      "src": "Pouch locked — check log",
+      "zh": "安全袋已锁定——请查看日志",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Pouch": {
+      "src": "Pouch",
+      "zh": "安全袋",
+      "seg": "tips"
+    },
+    "Apply normal portal restrictions to pouch contents. False lets pouch items pass through portals; true blocks ordinary portals when restricted items are in the pouch. Portals and world settings that allow all items still work. Servers override this setting while connected.": {
+      "src": "Apply normal portal restrictions to pouch contents. False lets pouch items pass through portals; true blocks ordinary portals when restricted items are in the pouch. Portals and world settings that allow all items still work. Servers override this setting while connected.",
+      "zh": "按常规传送门规则限制安全袋内的物品。关闭时，安全袋里的物品可以穿过传送门；开启后，只要安全袋内装有受限制的物品，普通传送门就无法使用。允许携带一切物品的传送门与世界设置依然有效。联机时会以服务器的设置为准。",
+      "seg": "tips"
+    },
+    "Interface": {
+      "src": "Interface",
+      "zh": "界面",
+      "seg": "tips"
+    },
+    "Gap": {
+      "src": "Gap",
+      "zh": "间距",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Move pouch items into your inventory first.": {
+      "src": "Move pouch items into your inventory first.",
+      "zh": "请先把安全袋里的物品挪进下方物品栏。",
+      "seg": "tips"
+    },
+    "Client acknowledged server pouch settings.": {
+      "src": "Client acknowledged server pouch settings.",
+      "zh": "客户端已确认服务器的安全袋设置。",
+      "seg": "tips"
+    },
+    "Received server pouch settings; waiting for login to complete.": {
+      "src": "Received server pouch settings; waiting for login to complete.",
+      "zh": "已收到服务器的安全袋设置，等待登录完成。",
+      "seg": "tips"
+    },
+    "Server pouch settings released; local settings restored.": {
+      "src": "Server pouch settings released; local settings restored.",
+      "zh": "服务器安全袋设置已解除，本地设置已恢复。",
+      "seg": "tips"
+    },
+    "Safe Pouch save": {
+      "src": "Safe Pouch save",
+      "zh": "安全袋存档",
+      "seg": "tips"
+    },
+    "<color=orange>Kept on death</color>": {
+      "src": "<color=orange>Kept on death</color>",
+      "zh": "<color=orange>死亡后保留</color>",
+      "seg": "tips"
+    },
+    "Shift + right-click: equip / unequip": {
+      "src": "Shift + right-click: equip / unequip",
+      "zh": "Shift + 右键：装备 / 卸下",
+      "seg": "tips"
+    },
+    "Shift + right-click: use": {
+      "src": "Shift + right-click: use",
+      "zh": "Shift + 右键：使用",
+      "seg": "tips"
+    },
+    "Above the current limit: withdraw to reduce this stack.": {
+      "src": "Above the current limit: withdraw to reduce this stack.",
+      "zh": "已超过当前堆叠上限：取出一些，把这堆降下来。",
+      "seg": "tips"
+    },
+    "Items here survive death.": {
+      "src": "Items here survive death.",
+      "zh": "放在这里的物品死亡后不会掉落。",
+      "seg": "tips"
+    },
+    "Move the item into your inventory first.": {
+      "src": "Move the item into your inventory first.",
+      "zh": "请先把这件物品挪进下方物品栏。",
+      "seg": "tips"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "seg": "tips"
+    },
+    "Offering server pouch settings:": {
+      "src": "Offering server pouch settings:",
+      "zh": "提供服务器袋囊设置："
+    },
+    "Ignored invalid server pouch settings:": {
+      "src": "Ignored invalid server pouch settings:",
+      "zh": "已忽略无效的服务器袋囊设置："
+    },
+    "Server pouch settings applied:": {
+      "src": "Server pouch settings applied:",
+      "zh": "已应用服务器袋囊设置："
+    },
+    "Can travel through portals here.": {
+      "src": "Can travel through portals here.",
+      "zh": "放在这里的物品可以带过传送门。"
+    },
+    "Additional pouch offset in UI units. Positive moves down; negative moves up.": {
+      "src": "Additional pouch offset in UI units. Positive moves down; negative moves up.",
+      "zh": "袋囊的额外偏移量（UI 单位）。正值向下移动，负值向上移动。",
+      "from": "legacy"
+    },
+    "Maximum items per pouch slot for portal-restricted items that normally stack (1-99999). Non-stackable gear stays one per slot. Servers override this setting while connected. Existing larger stacks are preserved for withdrawal.": {
+      "src": "Maximum items per pouch slot for portal-restricted items that normally stack (1-99999). Non-stackable gear stays one per slot. Servers override this setting while connected. Existing larger stacks are preserved for withdrawal.",
+      "zh": "受传送门限制的物品（通常可堆叠）在袋囊中每个槽位的最大数量（1-99999）。不可堆叠的装备每槽仍为一件。服务器连接时会覆盖此设置。已有的更大堆叠会保留以供取出。",
+      "from": "legacy"
+    },
+    "Maximum items per pouch slot for teleportable items that normally stack (1-99999). Non-stackable gear stays one per slot. Servers override this setting while connected. Existing larger stacks are preserved for withdrawal.": {
+      "src": "Maximum items per pouch slot for teleportable items that normally stack (1-99999). Non-stackable gear stays one per slot. Servers override this setting while connected. Existing larger stacks are preserved for withdrawal.",
+      "zh": "可传送物品（通常可堆叠）在袋囊中每个槽位的最大数量（1-99999）。不可堆叠的装备每槽仍为一件。服务器连接时会覆盖此设置。已有的更大堆叠会保留以供取出。",
+      "from": "legacy"
+    },
+    "Number of pouch slots (1-28), wrapping after seven per row. Servers with this mod override this setting while connected. Occupied slots beyond a reduced count remain withdrawal-only until emptied.": {
+      "src": "Number of pouch slots (1-28), wrapping after seven per row. Servers with this mod override this setting while connected. Occupied slots beyond a reduced count remain withdrawal-only until emptied.",
+      "zh": "袋囊槽位数量（1-28），每行七个自动换行。装有此模组的服务器在连接时会覆盖此设置。减少数量后，超出部分已被占用的槽位将保持只取不放，直至清空。",
+      "from": "legacy"
+    },
+    "Percentage of normal item weight counted while inside the pouch: 0 = weightless, 50 = half weight, 100 = normal weight. Servers with this mod override this setting while connected. Withdrawn items always use normal weight.": {
+      "src": "Percentage of normal item weight counted while inside the pouch: 0 = weightless, 50 = half weight, 100 = normal weight. Servers with this mod override this setting while connected. Withdrawn items always use normal weight.",
+      "zh": "袋囊内物品按正常重量的百分比计算：0 = 无重量，50 = 一半重量，100 = 正常重量。装有此模组的服务器在连接时会覆盖此设置。取出的物品始终按正常重量计算。",
+      "from": "legacy"
+    },
+    "Space below the visible inventory panel in UI units.": {
+      "src": "Space below the visible inventory panel in UI units.",
+      "zh": "物品栏面板下方留出的空间（UI 单位）。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Pouch config: {0} ({1} slots, {2}% weight, regular stack limit {3}, portal-restricted stack limit {4}, block portals with restricted items {5}).",
+      "replacement": "袋囊配置：{0}（{1} 格，重量 {2}%，普通堆叠上限 {3}，禁传物品堆叠上限 {4}，携带禁传物品时禁止传送 {5}）。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SafePouch.Plugin.Awake"
+      ]
+    },
+    {
+      "template": "{0} slots, {1}% weight, regular stack limit {2}, portal-restricted stack limit {3}, block portals with restricted items {4}",
+      "replacement": "{0} 格，重量 {1}%，普通堆叠上限 {2}，禁传物品堆叠上限 {3}，携带禁传物品时禁止传送 {4}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SafePouch.PouchConfigSync.Describe"
+      ]
+    },
+    {
+      "template": "Offering server pouch settings: {0}.",
+      "replacement": "正在提供服务器口袋设置：{0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SafePouch.PouchConfigSync.PeerReady"
+      ]
+    },
+    {
+      "template": "Ignored invalid server pouch settings: {0}",
+      "replacement": "已忽略无效的服务器口袋设置：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SafePouch.PouchConfigSync.ReceiveConfig"
+      ]
+    },
+    {
+      "template": "Server pouch settings applied: {0}. Local config file preserved.",
+      "replacement": "已应用服务器口袋设置：{0}。本地配置文件已保留。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SafePouch.PouchConfigSync.ApplyPolicy"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_hb_p_ui_title": {
+      "src": "Interface",
+      "zh": "界面"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    }
+  }
+}

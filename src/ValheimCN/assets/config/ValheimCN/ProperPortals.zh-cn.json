@@ -1,0 +1,85 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "dev.crystal.properportals",
+    "targetName": "ProperPortals",
+    "targetVersion": "1.4.3.0",
+    "displayName": "Proper Portals - 传送门带货",
+    "md5": "22536d6a43bb0f0492c372fc1c0a0e1d",
+    "size": 14336
+  },
+  "objects": {
+    "config_section": {
+      "Portal": "传送门"
+    },
+    "config": {
+      "Portal::CarryAnything": {
+        "name": "允许携带限制物品传送",
+        "desc": {
+          "src": "Whether to allow using portals while carrying portal restricted items such as metals. Set false to use world setting. Set true to force allow. [The value will be enforced on a server.]",
+          "zh": "是否允许在携带金属等传送门禁用物品时使用传送门。设为 false 则沿用世界设置，设为 true 则强制放行。[该值将由服务器强制生效。]"
+        }
+      },
+      "Portal::FadeTime": {
+        "name": "画面淡出时间",
+        "desc": {
+          "src": "The time it takes to fade the screen before teleporting. Teleporting does not start until after the screen fade completes. Game default is 1. [The value may be enforced on a server via sync policy.]",
+          "zh": "传送前画面淡出的时长。要等画面完全淡出后，才会真正开始传送。游戏默认为 1。[该值可能通过同步策略由服务器强制生效。]"
+        }
+      },
+      "Portal::MinPortalTime": {
+        "name": "最短传送等待时间",
+        "desc": {
+          "src": "The minimum time to wait for a teleport to complete, in seconds. It can take longer if the target location needs to be loaded. Increase this if you have the issue of dropping in before loading completes. Game default is 8. [The value may be enforced on a server via sync policy.]",
+          "zh": "等待一次传送完成所需的最短时间（秒）。如果目标地点还没加载完，等待时间会更长。如果你遇到人还没加载完就被传送过去的情况，请调高此值。游戏默认为 8。[该值可能通过同步策略由服务器强制生效。]"
+        }
+      },
+      "Portal::ActivationRange": {
+        "name": "激活距离",
+        "desc": {
+          "src": "The distance at which a portal will start glowing and making noise when a player approaches it. Maximum accepted value is 10. Setting to 0 prevents portals from glowing or making noise at all. Game default is 3. [The value will be enforced on a server.]",
+          "zh": "玩家靠近到多近时，传送门开始发光并发出声响。最大可填 10。设为 0 则传送门完全不会发光、也不会发声。游戏默认为 3。[该值将由服务器强制生效。]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Proper Portals": {
+      "src": "Proper Portals",
+      "zh": "传送门改良",
+      "seg": "names"
+    },
+    "Portal": {
+      "src": "Portal",
+      "zh": "传送门",
+      "seg": "tips"
+    },
+    "Whether to allow using portals while carrying portal restricted items such as metals. Set false to use world setting. Set true to force allow. [The value will be enforced on a server.]": {
+      "src": "Whether to allow using portals while carrying portal restricted items such as metals. Set false to use world setting. Set true to force allow. [The value will be enforced on a server.]",
+      "zh": "是否允许在携带金属等传送门禁用物品时使用传送门。设为 false 则沿用世界设置，设为 true 则强制放行。[该值将由服务器强制生效。]",
+      "seg": "tips"
+    },
+    "The time it takes to fade the screen before teleporting. Teleporting does not start until after the screen fade completes. Game default is 1. [The value may be enforced on a server via sync policy.]": {
+      "src": "The time it takes to fade the screen before teleporting. Teleporting does not start until after the screen fade completes. Game default is 1. [The value may be enforced on a server via sync policy.]",
+      "zh": "传送前画面淡出的时长。要等画面完全淡出后，才会真正开始传送。游戏默认为 1。[该值可能通过同步策略由服务器强制生效。]",
+      "seg": "tips"
+    },
+    "The minimum time to wait for a teleport to complete, in seconds. It can take longer if the target location needs to be loaded. Increase this if you have the issue of dropping in before loading completes. Game default is 8. [The value may be enforced on a server via sync policy.]": {
+      "src": "The minimum time to wait for a teleport to complete, in seconds. It can take longer if the target location needs to be loaded. Increase this if you have the issue of dropping in before loading completes. Game default is 8. [The value may be enforced on a server via sync policy.]",
+      "zh": "等待一次传送完成所需的最短时间（秒）。如果目标地点还没加载完，等待时间会更长。如果你遇到人还没加载完就被传送过去的情况，请调高此值。游戏默认为 8。[该值可能通过同步策略由服务器强制生效。]",
+      "seg": "tips"
+    },
+    "The distance at which a portal will start glowing and making noise when a player approaches it. Maximum accepted value is 10. Setting to 0 prevents portals from glowing or making noise at all. Game default is 3. [The value will be enforced on a server.]": {
+      "src": "The distance at which a portal will start glowing and making noise when a player approaches it. Maximum accepted value is 10. Setting to 0 prevents portals from glowing or making noise at all. Game default is 3. [The value will be enforced on a server.]",
+      "zh": "玩家靠近到多近时，传送门开始发光并发出声响。最大可填 10。设为 0 则传送门完全不会发光、也不会发声。游戏默认为 3。[该值将由服务器强制生效。]",
+      "seg": "tips"
+    }
+  },
+  "tokens": {
+    "mp_autopins_portal": {
+      "src": "Portal",
+      "zh": "传送门"
+    }
+  },
+  "patterns": []
+}

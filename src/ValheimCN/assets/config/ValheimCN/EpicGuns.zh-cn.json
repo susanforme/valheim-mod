@@ -1,0 +1,1106 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.triston.epicguns",
+    "targetName": "EpicGuns",
+    "targetVersion": "0.5.0",
+    "displayName": "EpicGuns - 史诗枪械",
+    "md5": "5dcc20332a5656313fdd815ec4ff4cc6",
+    "size": 61952
+  },
+  "objects": {
+    "config_section": {
+      "1911 - Balance": "1911 - 平衡性",
+      "Firearms - Recoil": "火器 - 后坐力",
+      "Audio": "音效",
+      "Bullet Tracers": "子弹曳光",
+      "One-handed Aim Pose": "单手瞄准姿势",
+      "Shotgun": "霰弹枪",
+      "Assault Rifle": "突击步枪",
+      "Shotgun Recipe": "霰弹枪配方",
+      "Assault Rifle Recipe": "突击步枪配方",
+      "12 Gauge Ammo": "12 号霰弹弹药",
+      "Rifle Ammo": "步枪弹药",
+      "Dragon Breath Visuals": "龙息特效",
+      ".45 ACP AP - Ammo": ".45 ACP AP - 弹药",
+      ".45 ACP Hollow Point - Ammo": ".45 ACP 空尖弹 - 弹药",
+      "556 AP - Ammo": "556 穿甲弹 - 弹药",
+      "556 Hollow Point - Ammo": "556 空尖弹 - 弹药"
+    },
+    "config": {
+      "1911 - Balance::FireRate": {
+        "name": "射速",
+        "desc": {
+          "src": "Base shots per second. The Bows skill can make the reload slightly faster. [Synced with server]",
+          "zh": "基础射速（每秒射击次数）。弓技能可以让装填稍微快一点。 [与服务器同步]"
+        }
+      },
+      "1911 - Balance::WeaponPierce": {
+        "name": "武器戳刺",
+        "desc": {
+          "src": "Pierce damage supplied by the 1911 before ammunition damage. [Synced with server]",
+          "zh": "1911 手枪在计入弹药伤害之前提供的戳刺伤害。[与服务器同步]"
+        }
+      },
+      "1911 - Balance::AmmoPierce": {
+        "name": "弹药戳刺伤害",
+        "desc": {
+          "src": "Pierce damage supplied by each .45 ACP round. [Synced with server]",
+          "zh": "每发 .45 ACP 子弹提供的戳刺伤害。[与服务器同步]"
+        }
+      },
+      "1911 - Balance::ProjectileSpeed": {
+        "name": "弹丸速度",
+        "desc": {
+          "src": "Projectile launch speed in metres per second. [Synced with server]",
+          "zh": "弹丸的发射速度，单位为米/秒。 [与服务器同步]"
+        }
+      },
+      "1911 - Balance::StaminaPerShot": {
+        "name": "每次射击耐力",
+        "desc": {
+          "src": "Stamina spent for each shot. [Synced with server]",
+          "zh": "每次射击消耗的耐力。[与服务器同步]"
+        }
+      },
+      "Firearms - Recoil::DisableFiringPushback": {
+        "name": "关闭射击后坐",
+        "desc": {
+          "src": "Stops EpicGuns firearms from physically pushing the player backward when fired. [Synced with server]",
+          "zh": "让 EpicGuns 的枪械开火时不再把玩家向后推。[与服务器同步]"
+        }
+      },
+      "Firearms - Recoil::FiringPushback": {
+        "name": "射击后推力",
+        "desc": {
+          "src": "Backward shove strength used only when DisableFiringPushback is false. [Synced with server]",
+          "zh": "开火后向后顶的力度，仅在 DisableFiringPushback 为 false 时生效。[与服务器同步]"
+        }
+      },
+      "Audio::ShotVolume": {
+        "name": "射击音量",
+        "desc": {
+          "src": "Local volume of the 1911 gunshot.",
+          "zh": "本地 1911 手枪枪声的音量。"
+        }
+      },
+      "Bullet Tracers::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Adds a short glowing orange tracer behind EpicGuns projectiles.",
+          "zh": "在 EpicGuns 的弹丸后方加上一道短促的橙色发光曳光。"
+        }
+      },
+      "Bullet Tracers::Lifetime": {
+        "name": "存在时长",
+        "desc": {
+          "src": "How many seconds the tracer remains visible. At the default bullet speed, 0.075 is roughly a six-metre streak.",
+          "zh": "曳光保持可见多少秒。按默认弹速，0.075 大约是六米长的一条。"
+        }
+      },
+      "Bullet Tracers::Width": {
+        "name": "宽度",
+        "desc": {
+          "src": "Width of the tracer streak in metres.",
+          "zh": "曳光弹痕的宽度，单位为米。"
+        }
+      },
+      "One-handed Aim Pose::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Aligns the pistol in the right hand and relaxes the empty left arm. Equipped off-hand items retain their normal pose.",
+          "zh": "让手枪对齐右手，并让空着的左臂自然放松。左手装备了物品时仍保持原有姿势。"
+        }
+      },
+      "One-handed Aim Pose::ArmExtension": {
+        "name": "手臂伸展",
+        "desc": {
+          "src": "How straight the aiming arm is. Lower values bend the elbow more.",
+          "zh": "持枪手臂伸得有多直。数值越低，手肘弯得越厉害。"
+        }
+      },
+      "One-handed Aim Pose::ElbowOut": {
+        "name": "手肘外展",
+        "desc": {
+          "src": "Moves the aiming elbow outward from the body.",
+          "zh": "将瞄准时的手臂肘部向外（远离身体）移动。"
+        }
+      },
+      "One-handed Aim Pose::ElbowDown": {
+        "name": "手肘下压",
+        "desc": {
+          "src": "Moves the aiming elbow downward.",
+          "zh": "将瞄准时的手臂肘部向下移动。"
+        }
+      },
+      "One-handed Aim Pose::AimYawOffset": {
+        "name": "瞄准左右角度",
+        "desc": {
+          "src": "Fine adjustment in degrees if the pistol points left or right of the crosshair.",
+          "zh": "手枪瞄点偏左或偏右时的微调角度（度）。"
+        }
+      },
+      "One-handed Aim Pose::AimPitchOffset": {
+        "name": "瞄准上下角度",
+        "desc": {
+          "src": "Fine adjustment in degrees if the pistol points above or below the crosshair.",
+          "zh": "手枪瞄点高于或低于准星时的微调角度（度）。"
+        }
+      },
+      "One-handed Aim Pose::AimRollOffset": {
+        "name": "瞄准侧倾角度",
+        "desc": {
+          "src": "Fine adjustment in degrees for wrist roll.",
+          "zh": "手腕翻滚的微调角度（度）。"
+        }
+      },
+      "Shotgun::WeaponPierce": {
+        "name": "武器戳刺",
+        "desc": {
+          "src": "Weapon pierce. Shotgun value is the whole shot, not each pellet. [Synced with server]",
+          "zh": "武器的戳刺。霰弹枪填的是整发弹丸的合计值，不是单颗弹丸的数值。 [与服务器同步]"
+        }
+      },
+      "Shotgun::PiercePerQuality": {
+        "name": "每品质戳刺伤害",
+        "desc": {
+          "src": "Extra weapon pierce per quality level. [Synced with server]",
+          "zh": "每提升一级品质额外增加的武器戳刺伤害。[与服务器同步]"
+        }
+      },
+      "Shotgun::ProjectileSpeed": {
+        "name": "弹丸速度",
+        "desc": {
+          "src": "Projectile speed in metres per second. [Synced with server]",
+          "zh": "弹丸的飞行速度，单位为米/秒。 [与服务器同步]"
+        }
+      },
+      "Shotgun::SpreadDegrees": {
+        "name": "散布角度",
+        "desc": {
+          "src": "Maximum random spread per axis in degrees. [Synced with server]",
+          "zh": "每个轴向的最大随机散布角度。[与服务器同步]"
+        }
+      },
+      "Shotgun::ReloadSeconds": {
+        "name": "装填秒数",
+        "desc": {
+          "src": "Base reload between shots/bursts. Bows skill also affects reload. [Synced with server]",
+          "zh": "每次射击/连发之间的基础装填时间。弓技能也会影响装填。 [与服务器同步]"
+        }
+      },
+      "Shotgun::StaminaPerTrigger": {
+        "name": "每次扳机耐力",
+        "desc": {
+          "src": "Stamina consumed per shot/burst. [Synced with server]",
+          "zh": "每次射击/连发消耗的耐力。[与服务器同步]"
+        }
+      },
+      "Shotgun::Durability": {
+        "name": "耐久力",
+        "desc": {
+          "src": "Base weapon durability. [Synced with server]",
+          "zh": "武器基础耐久力。 [与服务器同步]"
+        }
+      },
+      "Shotgun::PelletCount": {
+        "name": "弹丸数量",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Audio::ShotgunVolume": {
+        "name": "霰弹枪音量",
+        "desc": {
+          "src": "Local gunshot volume.",
+          "zh": "本地枪声音量。"
+        }
+      },
+      "Assault Rifle::WeaponPierce": {
+        "name": "武器戳刺",
+        "desc": {
+          "src": "Weapon pierce. Shotgun value is the whole shot, not each pellet. [Synced with server]",
+          "zh": "武器的戳刺。霰弹枪填的是整发弹丸的合计值，不是单颗弹丸的数值。 [与服务器同步]"
+        }
+      },
+      "Assault Rifle::PiercePerQuality": {
+        "name": "每品质戳刺伤害",
+        "desc": {
+          "src": "Extra weapon pierce per quality level. [Synced with server]",
+          "zh": "每提升一级品质额外增加的武器戳刺伤害。[与服务器同步]"
+        }
+      },
+      "Assault Rifle::ProjectileSpeed": {
+        "name": "弹丸速度",
+        "desc": {
+          "src": "Projectile speed in metres per second. [Synced with server]",
+          "zh": "弹丸的飞行速度，单位为米/秒。 [与服务器同步]"
+        }
+      },
+      "Assault Rifle::SpreadDegrees": {
+        "name": "散布角度",
+        "desc": {
+          "src": "Maximum random spread per axis in degrees. [Synced with server]",
+          "zh": "每个轴向的最大随机散布角度。[与服务器同步]"
+        }
+      },
+      "Assault Rifle::ReloadSeconds": {
+        "name": "装填秒数",
+        "desc": {
+          "src": "Base reload between shots/bursts. Bows skill also affects reload. [Synced with server]",
+          "zh": "每次射击/连发之间的基础装填时间。弓技能也会影响装填。 [与服务器同步]"
+        }
+      },
+      "Assault Rifle::StaminaPerTrigger": {
+        "name": "每次扳机耐力",
+        "desc": {
+          "src": "Stamina consumed per shot/burst. [Synced with server]",
+          "zh": "每次射击/连发消耗的耐力。[与服务器同步]"
+        }
+      },
+      "Assault Rifle::Durability": {
+        "name": "耐久力",
+        "desc": {
+          "src": "Base weapon durability. [Synced with server]",
+          "zh": "武器基础耐久力。 [与服务器同步]"
+        }
+      },
+      "Assault Rifle::BurstRounds": {
+        "name": "连发次数",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Audio::AssaultRifleVolume": {
+        "name": "突击步枪音量",
+        "desc": {
+          "src": "Local gunshot volume.",
+          "zh": "本地枪声音量。"
+        }
+      },
+      "Assault Rifle::BurstInterval": {
+        "name": "连发间隔",
+        "desc": {
+          "src": "Seconds between rounds in a burst. [Synced with server]",
+          "zh": "一次连射中各发之间的秒数。[与服务器同步]"
+        }
+      },
+      "Shotgun Recipe::Bronze": {
+        "name": "青铜",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Shotgun Recipe::Tin": {
+        "name": "锡",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Shotgun Recipe::BronzePerUpgradeLevel": {
+        "name": "每级升级所需青铜",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Assault Rifle Recipe::Iron": {
+        "name": "铁",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Assault Rifle Recipe::FineWood": {
+        "name": "细木",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Assault Rifle Recipe::LeatherScraps": {
+        "name": "皮碎片",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Assault Rifle Recipe::IronPerUpgradeLevel": {
+        "name": "每级升级所需铁",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "12 Gauge Ammo::PiercePerShell": {
+        "name": "每发霰弹戳刺伤害",
+        "desc": {
+          "src": "Total shell pierce divided across all pellets; added to weapon damage. [Synced with server]",
+          "zh": "全部弹丸的戳刺伤害总和平均分摊；附加到武器伤害上。[与服务器同步]"
+        }
+      },
+      "12 Gauge Ammo::DragonFireBonus": {
+        "name": "龙焰加成",
+        "desc": {
+          "src": "Extra fire as a fraction of the shot's pierce damage, including quality and damage modifiers. [Synced with server]",
+          "zh": "额外火焰伤害占该发戳刺伤害的比例，已计入品质与伤害加成。[与服务器同步]"
+        }
+      },
+      "12 Gauge Ammo::CraftAmount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "12 Gauge Ammo::BuckshotCopper": {
+        "name": "铜霰弹",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "12 Gauge Ammo::BuckshotCoal": {
+        "name": "木炭霰弹",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "12 Gauge Ammo::DragonBreathCopper": {
+        "name": "龙息耗铜量",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "12 Gauge Ammo::DragonBreathCoal": {
+        "name": "龙息耗煤量",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Rifle Ammo::PiercePerRound": {
+        "name": "每发子弹戳刺伤害",
+        "desc": {
+          "src": "Pierce added to each rifle bullet. [Synced with server]",
+          "zh": "每发步枪子弹附带的戳刺伤害。[与服务器同步]"
+        }
+      },
+      "Rifle Ammo::CraftAmount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Rifle Ammo::Copper": {
+        "name": "铜",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Rifle Ammo::Coal": {
+        "name": "木炭",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Rifle Ammo::Iron": {
+        "name": "铁",
+        "desc": {
+          "src": "Crafting count or projectile count, as named. [Synced with server]",
+          "zh": "按名称所示，是制作数量或弹丸数量。[与服务器同步]"
+        }
+      },
+      "Dragon Breath Visuals::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Local flame trail effects; does not change fire damage.",
+          "zh": "本地火焰拖尾效果；不会改变火焰伤害。"
+        }
+      },
+      "Dragon Breath Visuals::Width": {
+        "name": "宽度",
+        "desc": {
+          "src": "Flame width in metres.",
+          "zh": "火焰宽度（米）。"
+        }
+      },
+      "Dragon Breath Visuals::Lifetime": {
+        "name": "存在时长",
+        "desc": {
+          "src": "Flame trail duration in seconds.",
+          "zh": "火焰轨迹的持续时间（秒）。"
+        }
+      },
+      ".45 ACP AP - Ammo::BonusPierce": {
+        "name": "额外戳刺伤害",
+        "desc": {
+          "src": "Added to the normal cartridge damage. AP is bonus pierce, not an armor-bypass mechanic. [Synced with server]",
+          "zh": "在普通子弹伤害上附加。穿甲是额外的戳刺伤害，不是什么无视护甲的机制。[与服务器同步]"
+        }
+      },
+      ".45 ACP AP - Ammo::CraftAmount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Rounds crafted per recipe. [Synced with server]",
+          "zh": "每次制作产出的弹药数量。[与服务器同步]"
+        }
+      },
+      ".45 ACP AP - Ammo::Copper": {
+        "name": "铜",
+        "desc": {
+          "src": "Copper per recipe. [Synced with server]",
+          "zh": "每次制作消耗的铜。[与服务器同步]"
+        }
+      },
+      ".45 ACP AP - Ammo::Coal": {
+        "name": "木炭",
+        "desc": {
+          "src": "Coal per recipe. [Synced with server]",
+          "zh": "每次制作消耗的木炭。[与服务器同步]"
+        }
+      },
+      ".45 ACP AP - Ammo::Resin": {
+        "name": "树脂",
+        "desc": {
+          "src": "Additional material per recipe. [Synced with server]",
+          "zh": "每个配方需要额外增加的材料。[与服务器同步]"
+        }
+      },
+      ".45 ACP Hollow Point - Ammo::BonusBlunt": {
+        "name": "额外钝击伤害",
+        "desc": {
+          "src": "Added to the normal cartridge damage. AP is bonus pierce, not an armor-bypass mechanic. [Synced with server]",
+          "zh": "在普通子弹伤害上附加。穿甲是额外的戳刺伤害，不是什么无视护甲的机制。[与服务器同步]"
+        }
+      },
+      ".45 ACP Hollow Point - Ammo::CraftAmount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Rounds crafted per recipe. [Synced with server]",
+          "zh": "每次制作产出的弹药数量。[与服务器同步]"
+        }
+      },
+      ".45 ACP Hollow Point - Ammo::Copper": {
+        "name": "铜",
+        "desc": {
+          "src": "Copper per recipe. [Synced with server]",
+          "zh": "每次制作消耗的铜。[与服务器同步]"
+        }
+      },
+      ".45 ACP Hollow Point - Ammo::Coal": {
+        "name": "木炭",
+        "desc": {
+          "src": "Coal per recipe. [Synced with server]",
+          "zh": "每次制作消耗的木炭。[与服务器同步]"
+        }
+      },
+      ".45 ACP Hollow Point - Ammo::Resin": {
+        "name": "树脂",
+        "desc": {
+          "src": "Additional material per recipe. [Synced with server]",
+          "zh": "每个配方需要额外增加的材料。[与服务器同步]"
+        }
+      },
+      "556 AP - Ammo::BonusPierce": {
+        "name": "额外戳刺伤害",
+        "desc": {
+          "src": "Added to the normal cartridge damage. AP is bonus pierce, not an armor-bypass mechanic. [Synced with server]",
+          "zh": "在普通子弹伤害上附加。穿甲是额外的戳刺伤害，不是什么无视护甲的机制。[与服务器同步]"
+        }
+      },
+      "556 AP - Ammo::CraftAmount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Rounds crafted per recipe. [Synced with server]",
+          "zh": "每次制作产出的弹药数量。[与服务器同步]"
+        }
+      },
+      "556 AP - Ammo::Copper": {
+        "name": "铜",
+        "desc": {
+          "src": "Copper per recipe. [Synced with server]",
+          "zh": "每次制作消耗的铜。[与服务器同步]"
+        }
+      },
+      "556 AP - Ammo::Coal": {
+        "name": "木炭",
+        "desc": {
+          "src": "Coal per recipe. [Synced with server]",
+          "zh": "每次制作消耗的木炭。[与服务器同步]"
+        }
+      },
+      "556 AP - Ammo::Iron": {
+        "name": "铁",
+        "desc": {
+          "src": "Additional material per recipe. [Synced with server]",
+          "zh": "每个配方需要额外增加的材料。[与服务器同步]"
+        }
+      },
+      "556 Hollow Point - Ammo::BonusBlunt": {
+        "name": "额外钝击伤害",
+        "desc": {
+          "src": "Added to the normal cartridge damage. AP is bonus pierce, not an armor-bypass mechanic. [Synced with server]",
+          "zh": "在普通子弹伤害上附加。穿甲是额外的戳刺伤害，不是什么无视护甲的机制。[与服务器同步]"
+        }
+      },
+      "556 Hollow Point - Ammo::CraftAmount": {
+        "name": "制作数量",
+        "desc": {
+          "src": "Rounds crafted per recipe. [Synced with server]",
+          "zh": "每次制作产出的弹药数量。[与服务器同步]"
+        }
+      },
+      "556 Hollow Point - Ammo::Copper": {
+        "name": "铜",
+        "desc": {
+          "src": "Copper per recipe. [Synced with server]",
+          "zh": "每次制作消耗的铜。[与服务器同步]"
+        }
+      },
+      "556 Hollow Point - Ammo::Coal": {
+        "name": "木炭",
+        "desc": {
+          "src": "Coal per recipe. [Synced with server]",
+          "zh": "每次制作消耗的木炭。[与服务器同步]"
+        }
+      },
+      "556 Hollow Point - Ammo::Iron": {
+        "name": "铁",
+        "desc": {
+          "src": "Additional material per recipe. [Synced with server]",
+          "zh": "每个配方需要额外增加的材料。[与服务器同步]"
+        }
+      },
+      "Audio::PumpVolume": {
+        "name": "泵动音量",
+        "desc": {
+          "src": "Local volume of the Pump Action's two-part reload sound.",
+          "zh": "本地泵动式霰弹枪两段式装填音效的音量。"
+        }
+      },
+      "Audio::PumpSoundEnabled": {
+        "name": "启用泵动音效",
+        "desc": {
+          "src": "Local pump cycling sounds at reload start and completion.",
+          "zh": "本地枪泵在装填开始和结束时的循环音效。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "seg": "native"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "native"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "native"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "native"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "native"
+    },
+    "Firearms - Recoil": {
+      "src": "Firearms - Recoil",
+      "zh": "火器 - 后坐力",
+      "seg": "names"
+    },
+    "Bullet Tracers": {
+      "src": "Bullet Tracers",
+      "zh": "子弹曳光",
+      "seg": "names"
+    },
+    "One-handed Aim Pose": {
+      "src": "One-handed Aim Pose",
+      "zh": "单手瞄准姿势",
+      "seg": "names"
+    },
+    "Assault Rifle": {
+      "src": "Assault Rifle",
+      "zh": "突击步枪",
+      "seg": "names"
+    },
+    "Shotgun Recipe": {
+      "src": "Shotgun Recipe",
+      "zh": "霰弹枪配方",
+      "seg": "names"
+    },
+    "Assault Rifle Recipe": {
+      "src": "Assault Rifle Recipe",
+      "zh": "突击步枪配方",
+      "seg": "names"
+    },
+    "Rifle Ammo": {
+      "src": "Rifle Ammo",
+      "zh": "步枪弹药",
+      "seg": "names"
+    },
+    "Dragon Breath Visuals": {
+      "src": "Dragon Breath Visuals",
+      "zh": "龙息特效",
+      "seg": "names"
+    },
+    "Pump Action": {
+      "src": "Pump Action",
+      "zh": "泵动式",
+      "seg": "names"
+    },
+    "Volume": {
+      "src": "Volume",
+      "zh": "音量",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "1911 - Balance": {
+      "src": "1911 - Balance",
+      "zh": "1911 - 平衡性",
+      "seg": "tips"
+    },
+    "Base shots per second. The Bows skill can make the reload slightly faster.": {
+      "src": "Base shots per second. The Bows skill can make the reload slightly faster.",
+      "zh": "基础射速（每秒射击次数）。弓技能可以让装填稍微快一点。",
+      "seg": "tips"
+    },
+    "Pierce damage supplied by the 1911 before ammunition damage.": {
+      "src": "Pierce damage supplied by the 1911 before ammunition damage.",
+      "zh": "1911 手枪在计入弹药伤害之前提供的戳刺伤害。",
+      "seg": "tips"
+    },
+    "Pierce damage supplied by each .45 ACP round.": {
+      "src": "Pierce damage supplied by each .45 ACP round.",
+      "zh": "每发 .45 ACP 子弹提供的戳刺伤害。",
+      "seg": "tips"
+    },
+    "Projectile launch speed in metres per second.": {
+      "src": "Projectile launch speed in metres per second.",
+      "zh": "弹丸的发射速度，单位为米/秒。",
+      "seg": "tips"
+    },
+    "Stamina spent for each shot.": {
+      "src": "Stamina spent for each shot.",
+      "zh": "每次射击消耗的耐力。",
+      "seg": "tips"
+    },
+    "Stops EpicGuns firearms from physically pushing the player backward when fired.": {
+      "src": "Stops EpicGuns firearms from physically pushing the player backward when fired.",
+      "zh": "让 EpicGuns 的枪械开火时不再把玩家向后推。",
+      "seg": "tips"
+    },
+    "Backward shove strength used only when DisableFiringPushback is false.": {
+      "src": "Backward shove strength used only when DisableFiringPushback is false.",
+      "zh": "开火后向后顶的力度，仅在 DisableFiringPushback 为 false 时生效。",
+      "seg": "tips"
+    },
+    "Audio": {
+      "src": "Audio",
+      "zh": "音效",
+      "seg": "tips"
+    },
+    "Local volume of the 1911 gunshot.": {
+      "src": "Local volume of the 1911 gunshot.",
+      "zh": "本地 1911 手枪枪声的音量。",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "seg": "tips"
+    },
+    "Adds a short glowing orange tracer behind EpicGuns projectiles.": {
+      "src": "Adds a short glowing orange tracer behind EpicGuns projectiles.",
+      "zh": "在 EpicGuns 的弹丸后方加上一道短促的橙色发光曳光。",
+      "seg": "tips"
+    },
+    "How many seconds the tracer remains visible. At the default bullet speed, 0.075 is roughly a six-metre streak.": {
+      "src": "How many seconds the tracer remains visible. At the default bullet speed, 0.075 is roughly a six-metre streak.",
+      "zh": "曳光保持可见多少秒。按默认弹速，0.075 大约是六米长的一条。",
+      "seg": "tips"
+    },
+    "Width of the tracer streak in metres.": {
+      "src": "Width of the tracer streak in metres.",
+      "zh": "曳光弹痕的宽度，单位为米。",
+      "seg": "tips"
+    },
+    "Aligns the pistol in the right hand and relaxes the empty left arm. Equipped off-hand items retain their normal pose.": {
+      "src": "Aligns the pistol in the right hand and relaxes the empty left arm. Equipped off-hand items retain their normal pose.",
+      "zh": "让手枪对齐右手，并让空着的左臂自然放松。左手装备了物品时仍保持原有姿势。",
+      "seg": "tips"
+    },
+    "How straight the aiming arm is. Lower values bend the elbow more.": {
+      "src": "How straight the aiming arm is. Lower values bend the elbow more.",
+      "zh": "持枪手臂伸得有多直。数值越低，手肘弯得越厉害。",
+      "seg": "tips"
+    },
+    "Moves the aiming elbow outward from the body.": {
+      "src": "Moves the aiming elbow outward from the body.",
+      "zh": "将瞄准时的手臂肘部向外（远离身体）移动。",
+      "seg": "tips"
+    },
+    "Moves the aiming elbow downward.": {
+      "src": "Moves the aiming elbow downward.",
+      "zh": "将瞄准时的手臂肘部向下移动。",
+      "seg": "tips"
+    },
+    "Fine adjustment in degrees if the pistol points left or right of the crosshair.": {
+      "src": "Fine adjustment in degrees if the pistol points left or right of the crosshair.",
+      "zh": "手枪瞄点偏左或偏右时的微调角度（度）。",
+      "seg": "tips"
+    },
+    "Fine adjustment in degrees if the pistol points above or below the crosshair.": {
+      "src": "Fine adjustment in degrees if the pistol points above or below the crosshair.",
+      "zh": "手枪瞄点高于或低于准星时的微调角度（度）。",
+      "seg": "tips"
+    },
+    "Fine adjustment in degrees for wrist roll.": {
+      "src": "Fine adjustment in degrees for wrist roll.",
+      "zh": "手腕翻滚的微调角度（度）。",
+      "seg": "tips"
+    },
+    "A hard-hitting sidearm chambered in .45 ACP. Uses Bow skill and Bow-category magic effects.": {
+      "src": "A hard-hitting sidearm chambered in .45 ACP. Uses Bow skill and Bow-category magic effects.",
+      "zh": "一把威力强劲的副武器，使用 .45 ACP 口径。使用弓术技能及弓类魔法效果。",
+      "seg": "tips"
+    },
+    "Heavy pistol cartridges for the 1911.": {
+      "src": "Heavy pistol cartridges for the 1911.",
+      "zh": "1911 手枪用的重型弹药。",
+      "seg": "tips"
+    },
+    "Local pump cycling sounds at reload start and completion.": {
+      "src": "Local pump cycling sounds at reload start and completion.",
+      "zh": "本地枪泵在装填开始和结束时的循环音效。",
+      "seg": "tips"
+    },
+    "Seconds between rounds in a burst.": {
+      "src": "Seconds between rounds in a burst.",
+      "zh": "一次连射中各发之间的秒数。",
+      "seg": "tips"
+    },
+    "12 Gauge Ammo": {
+      "src": "12 Gauge Ammo",
+      "zh": "12 号霰弹弹药",
+      "seg": "tips"
+    },
+    "Total shell pierce divided across all pellets; added to weapon damage.": {
+      "src": "Total shell pierce divided across all pellets; added to weapon damage.",
+      "zh": "全部弹丸的戳刺伤害总和平均分摊；附加到武器伤害上。",
+      "seg": "tips"
+    },
+    "Extra fire as a fraction of the shot's pierce damage, including quality and damage modifiers.": {
+      "src": "Extra fire as a fraction of the shot's pierce damage, including quality and damage modifiers.",
+      "zh": "额外火焰伤害占该发戳刺伤害的比例，已计入品质与伤害加成。",
+      "seg": "tips"
+    },
+    "Pierce added to each rifle bullet.": {
+      "src": "Pierce added to each rifle bullet.",
+      "zh": "每发步枪子弹附带的戳刺伤害。",
+      "seg": "tips"
+    },
+    "Local flame trail effects; does not change fire damage.": {
+      "src": "Local flame trail effects; does not change fire damage.",
+      "zh": "本地火焰拖尾效果；不会改变火焰伤害。",
+      "seg": "tips"
+    },
+    "Weapon pierce. Shotgun value is the whole shot, not each pellet.": {
+      "src": "Weapon pierce. Shotgun value is the whole shot, not each pellet.",
+      "zh": "武器的戳刺。霰弹枪填的是整发弹丸的合计值，不是单颗弹丸的数值。",
+      "seg": "tips"
+    },
+    "Extra weapon pierce per quality level.": {
+      "src": "Extra weapon pierce per quality level.",
+      "zh": "每提升一级品质额外增加的武器戳刺伤害。",
+      "seg": "tips"
+    },
+    "Projectile speed in metres per second.": {
+      "src": "Projectile speed in metres per second.",
+      "zh": "弹丸的飞行速度，单位为米/秒。",
+      "seg": "tips"
+    },
+    "Maximum random spread per axis in degrees.": {
+      "src": "Maximum random spread per axis in degrees.",
+      "zh": "每个轴向的最大随机散布角度。",
+      "seg": "tips"
+    },
+    "Base reload between shots/bursts. Bows skill also affects reload.": {
+      "src": "Base reload between shots/bursts. Bows skill also affects reload.",
+      "zh": "每次射击/连发之间的基础装填时间。弓技能也会影响装填。",
+      "seg": "tips"
+    },
+    "Stamina consumed per shot/burst.": {
+      "src": "Stamina consumed per shot/burst.",
+      "zh": "每次射击/连发消耗的耐力。",
+      "seg": "tips"
+    },
+    "Durability": {
+      "src": "Durability",
+      "zh": "耐久力",
+      "seg": "tips"
+    },
+    "Base weapon durability.": {
+      "src": "Base weapon durability.",
+      "zh": "武器基础耐久力。",
+      "seg": "tips"
+    },
+    "Crafting count or projectile count, as named.": {
+      "src": "Crafting count or projectile count, as named.",
+      "zh": "按名称所示，是制作数量或弹丸数量。",
+      "seg": "tips"
+    },
+    "Bolt": {
+      "src": "Bolt",
+      "zh": "弩箭",
+      "seg": "tips"
+    },
+    "Grip": {
+      "src": "Grip",
+      "zh": "握把",
+      "seg": "tips"
+    },
+    "Stock": {
+      "src": "Stock",
+      "zh": "枪托",
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/Additive": {
+      "src": "Legacy Shaders/Particles/Additive",
+      "zh": "Legacy Shaders/Particles/Additive",
+      "seg": "tips"
+    },
+    "A bronze-fitted pump shotgun. Uses Bows skill. Damage shown is for the entire shot, divided across all pellets.": {
+      "src": "A bronze-fitted pump shotgun. Uses Bows skill. Damage shown is for the entire shot, divided across all pellets.",
+      "zh": "一把配青铜部件的泵动霰弹枪。使用弓术技能。显示的伤害为整发子弹的总伤害，平均分摊到每颗弹丸。",
+      "seg": "tips"
+    },
+    "A Swamp-tier M16 chambered in 556. Fires a configurable automatic burst with one cartridge consumed per bullet. Uses Bows skill.": {
+      "src": "A Swamp-tier M16 chambered in 556. Fires a configurable automatic burst with one cartridge consumed per bullet. Uses Bows skill.",
+      "zh": "一把泥泞沼泽层级的 M16，使用 556 口径。可打出可配置的自动点射，每颗子弹消耗一发弹药。使用弓术技能。",
+      "seg": "tips"
+    },
+    "12 Gauge": {
+      "src": "12 Gauge",
+      "zh": "12 号霰弹",
+      "seg": "tips"
+    },
+    "12 Gauge Buckshot": {
+      "src": "12 Gauge Buckshot",
+      "zh": "12 号鹿弹",
+      "seg": "tips"
+    },
+    "A spread of lead pellets. Shell damage is divided across the whole shot.": {
+      "src": "A spread of lead pellets. Shell damage is divided across the whole shot.",
+      "zh": "一把散布的铅弹。整发弹药的伤害会平均分摊到所有弹丸。",
+      "seg": "tips"
+    },
+    "12 Gauge Dragon's Breath": {
+      "src": "12 Gauge Dragon's Breath",
+      "zh": "12 号龙息弹",
+      "seg": "tips"
+    },
+    "Flaming pellets. Adds configurable bonus fire damage to the shot's pierce damage (25% by default).": {
+      "src": "Flaming pellets. Adds configurable bonus fire damage to the shot's pierce damage (25% by default).",
+      "zh": "燃烧弹丸。在弹丸的戳刺伤害上附加可设置的额外火焰伤害（默认 25%）。",
+      "seg": "tips"
+    },
+    "Standard 556 cartridges for the M16.": {
+      "src": "Standard 556 cartridges for the M16.",
+      "zh": "M16 用的标准 5.56 弹药。",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Guard": {
+      "src": "Guard",
+      "zh": "护盾",
+      "seg": "tips"
+    },
+    "556 AP": {
+      "src": "556 AP",
+      "zh": "556 穿甲弹",
+      "seg": "tips"
+    },
+    "556 Hollow Point": {
+      "src": "556 Hollow Point",
+      "zh": "556 空尖弹",
+      "seg": "tips"
+    },
+    "Added to the normal cartridge damage. AP is bonus pierce, not an armor-bypass mechanic.": {
+      "src": "Added to the normal cartridge damage. AP is bonus pierce, not an armor-bypass mechanic.",
+      "zh": "在普通子弹伤害上附加。穿甲是额外的戳刺伤害，不是什么无视护甲的机制。",
+      "seg": "tips"
+    },
+    "Rounds crafted per recipe.": {
+      "src": "Rounds crafted per recipe.",
+      "zh": "每次制作产出的弹药数量。",
+      "seg": "tips"
+    },
+    "Copper per recipe.": {
+      "src": "Copper per recipe.",
+      "zh": "每次制作消耗的铜。",
+      "seg": "tips"
+    },
+    "Coal per recipe.": {
+      "src": "Coal per recipe.",
+      "zh": "每次制作消耗的木炭。",
+      "seg": "tips"
+    },
+    "Additional material per recipe.": {
+      "src": "Additional material per recipe.",
+      "zh": "每个配方需要额外增加的材料。",
+      "seg": "tips"
+    },
+    "[Synced with server]": {
+      "src": "[Synced with server]",
+      "zh": "[与服务器同步]"
+    },
+    "EpicGuns item registration failed:": {
+      "src": "EpicGuns item registration failed:",
+      "zh": "EpicGuns 物品注册失败："
+    },
+    "556 ammunition for the M16.": {
+      "src": "556 ammunition for the M16.",
+      "zh": "M16 步枪使用的 556 弹药。"
+    },
+    "Armor-piercing rounds add configurable pierce damage.": {
+      "src": "Armor-piercing rounds add configurable pierce damage.",
+      "zh": "穿甲弹会附加可设定的戳刺伤害。"
+    },
+    "Hollow points retain standard pierce and add configurable blunt damage.": {
+      "src": "Hollow points retain standard pierce and add configurable blunt damage.",
+      "zh": "空尖弹保留标准戳刺伤害，并附加可配置的锤击伤害。"
+    }
+  },
+  "tokens": {
+    "epicguns_1911_desc": {
+      "src": "A hard-hitting sidearm chambered in .45 ACP. Uses Bow skill and Bow-category magic effects.",
+      "zh": "一把威力强劲的副武器，使用 .45 ACP 口径。使用弓术技能及弓类魔法效果。"
+    },
+    "epicguns_45acp_desc": {
+      "src": "Heavy pistol cartridges for the 1911.",
+      "zh": "1911 手枪用的重型弹药。"
+    },
+    "epicguns_shotgun": {
+      "src": "Pump Action",
+      "zh": "泵动式"
+    },
+    "epicguns_shotgun_desc": {
+      "src": "A bronze-fitted pump shotgun. Uses Bows skill. Damage shown is for the entire shot, divided across all pellets.",
+      "zh": "一把配青铜部件的泵动霰弹枪。使用弓术技能。显示的伤害为整发子弹的总伤害，平均分摊到每颗弹丸。"
+    },
+    "epicguns_assaultrifle_desc": {
+      "src": "A Swamp-tier M16 chambered in 556. Fires a configurable automatic burst with one cartridge consumed per bullet. Uses Bows skill.",
+      "zh": "一把泥泞沼泽层级的 M16，使用 556 口径。可打出可配置的自动点射，每颗子弹消耗一发弹药。使用弓术技能。"
+    },
+    "epicguns_12g": {
+      "src": "12 Gauge",
+      "zh": "12 号霰弹"
+    },
+    "epicguns_buckshot": {
+      "src": "12 Gauge Buckshot",
+      "zh": "12 号鹿弹"
+    },
+    "epicguns_buckshot_desc": {
+      "src": "A spread of lead pellets. Shell damage is divided across the whole shot.",
+      "zh": "一把散布的铅弹。整发弹药的伤害会平均分摊到所有弹丸。"
+    },
+    "epicguns_dragonbreath": {
+      "src": "12 Gauge Dragon's Breath",
+      "zh": "12 号龙息弹"
+    },
+    "epicguns_dragonbreath_desc": {
+      "src": "Flaming pellets. Adds configurable bonus fire damage to the shot's pierce damage (25% by default).",
+      "zh": "燃烧弹丸。在弹丸的戳刺伤害上附加可设置的额外火焰伤害（默认 25%）。"
+    },
+    "epicguns_rifleammo_desc": {
+      "src": "Standard 556 cartridges for the M16.",
+      "zh": "M16 用的标准 5.56 弹药。"
+    },
+    "epicguns_45acp_hp": {
+      "src": ".45 ACP Hollow Point",
+      "zh": ".45 ACP 空尖弹"
+    },
+    "epicguns_556_hp": {
+      "src": "556 Hollow Point",
+      "zh": "556 空尖弹"
+    },
+    "epicguns_assaultrifle": {
+      "src": "M16",
+      "zh": "M16"
+    },
+    "epicguns_rifleammo": {
+      "src": "556",
+      "zh": ""
+    },
+    "epicguns_45acp_ap": {
+      "src": ".45 ACP AP",
+      "zh": ".45 ACP AP"
+    },
+    "epicguns_45acp_ap_desc": {
+      "src": ".45 ACP ammunition for the 1911. Armor-piercing rounds add configurable pierce damage.",
+      "zh": "1911 手枪使用的 .45 ACP 弹药。穿甲弹可附加可配置的戳刺伤害。"
+    },
+    "epicguns_45acp_hp_desc": {
+      "src": ".45 ACP ammunition for the 1911. Hollow points retain standard pierce and add configurable blunt damage.",
+      "zh": "1911 手枪使用的 .45 ACP 弹药。空尖弹保留标准戳刺伤害，并附加可配置的锤击伤害。"
+    },
+    "epicguns_556_ap": {
+      "src": "556 AP",
+      "zh": "556 穿甲弹"
+    },
+    "epicguns_556_ap_desc": {
+      "src": "556 ammunition for the M16. Armor-piercing rounds add configurable pierce damage.",
+      "zh": "M16 步枪使用的 556 弹药。穿甲弹可附加可配置的戳刺伤害。"
+    },
+    "epicguns_556_hp_desc": {
+      "src": "556 ammunition for the M16. Hollow points retain standard pierce and add configurable blunt damage.",
+      "zh": "M16 步枪使用的 556 弹药。空尖弹保留标准戳刺伤害，并附加可配置的锤击伤害。"
+    },
+    "epicguns_1911": {
+      "src": "1911",
+      "zh": ""
+    },
+    "epicguns_45acp": {
+      "src": ".45 ACP",
+      "zh": ".45 ACP"
+    },
+    "epicguns_ammo_45acp": {
+      "src": ".45 ACP",
+      "zh": ".45 ACP"
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Searica.Valheim.ExtraSnapPointsMadeEasy",
+    "targetName": "ExtraSnapsMadeEasy",
+    "targetVersion": "2.3.0",
+    "displayName": "ExtraSnapPointsMadeEasy - 额外吸附点",
+    "md5": "46bed8b3da5e74eadd94f6e28da03fe9",
+    "size": 89600
+  },
+  "objects": {
+    "config_section": {
+      "Global": "全局",
+      "Manual Snapping": "手动吸附",
+      "Extra Snap Points": "额外吸附点",
+      "Individual Snap Point Settings": "各部件的吸附点设置"
+    },
+    "config": {
+      "Global::Verbosity": {
+        "name": "日志详细程度",
+        "desc": {
+          "src": "Low will log basic information about the mod. Medium will log information that is useful for troubleshooting. High will log a lot of information, do not set it to this without good reason as it will slow down your game. [Synced with Server]",
+          "zh": "低：记录基本信息。中：记录有助于排查问题的信息。高：记录大量信息，可能降低游戏性能。 [与服务器同步]"
+        },
+        "value:Low": "低",
+        "value:Medium": "中",
+        "value:High": "高"
+      },
+      "Global::Vanilla Manual Snapping": {
+        "name": "原版手动吸附",
+        "desc": {
+          "src": "Whether vanilla manual snapping is enabled. If disabled then the vanilla keybinds for manual snapping will have no effect. [Synced with Server]",
+          "zh": "是否启用原版手动吸附。禁用时，原版手动吸附快捷键将不起作用。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Toggle Manual+ Snap Mode": {
+        "name": "切换手动增强吸附模式",
+        "desc": {
+          "src": "This key will enable or disable manual snapping mode. [Synced with Server]",
+          "zh": "切换手动增强吸附模式。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Toggle Manual Snap Mode": {
+        "name": "切换手动吸附模式",
+        "desc": {
+          "src": "This key will enable or disable manual closest snapping mode. [Synced with Server]",
+          "zh": "切换手动吸附模式，目标吸附点取距离最近的一处。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Toggle Grid Snap Mode": {
+        "name": "切换网格吸附模式",
+        "desc": {
+          "src": "This key will enable or disable snap to grid mode. [Synced with Server]",
+          "zh": "切换网格吸附模式。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Cycle Grid Snap Precision": {
+        "name": "循环切换网格精度",
+        "desc": {
+          "src": "This key will change the precision of the grid in when in grid mode. [Synced with Server]",
+          "zh": "在网格吸附模式下循环切换网格精度。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Custom Grid Snap Precision List": {
+        "name": "自定义网格精度列表",
+        "desc": {
+          "src": "Comma or semi-colon separated list of grid precisions to cycle through in grid snap mode, for example \"1.0,0.5,0.25,0.125\". Leave empty to use the standard 1.0 and 0.5 grid precisions. [Synced with Server]",
+          "zh": "在网格模式下循环使用的精度列表。可用逗号或分号分隔，例如「1.0,0.5,0.25,0.125」。留空时使用默认的 1.0 和 0.5。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Iterate Placing Piece Snap Points": {
+        "name": "切换待放置部件的吸附点",
+        "desc": {
+          "src": "This key will cycle through the snap points on the piece you are placing. [Synced with Server]",
+          "zh": "循环选择待放置部件上的吸附点。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Iterate Targeted Piece Points": {
+        "name": "切换目标部件的吸附点",
+        "desc": {
+          "src": "This key will cycle through the snap points on the piece you are attaching to. [Synced with Server]",
+          "zh": "循环选择要连接的目标部件上的吸附点。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Reverse Cycling Direction": {
+        "name": "反向循环",
+        "desc": {
+          "src": "Holding this key while cycling thourhg snap points or grid precision levels will reverse the order that you loop through the snap points or precision levels. So if you click past the thing you want you can hold this key to switch cycling direction and go back to it. [Synced with Server]",
+          "zh": "按住此键时，反向循环吸附点或网格精度。若刚刚错过所需选项，可按住此键切回。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Reset Snaps On New Piece": {
+        "name": "每次放置时重置吸附点",
+        "desc": {
+          "src": "Controls if the selected snap point is reset for each placement, defaults to not reset.This means your selections carry over between placements. [Synced with Server]",
+          "zh": "每次放置部件时重置所选吸附点。默认关闭，所选吸附点会保留至下一次放置。 [与服务器同步]"
+        }
+      },
+      "Manual Snapping::Notification Type": {
+        "name": "提示位置",
+        "desc": {
+          "src": "Set the type of notification for when manual snapping mode is changed or selected snap points are changed. \"Center\" will display in the center of the screen in large yellow text. \"TopLeft\" will display under the hotkey bar in small white text. [Synced with Server]",
+          "zh": "切换手动吸附模式或吸附点时的提示位置。「屏幕中央」以黄色大字显示；「左上角」以白色小字显示在快捷栏下方。 [与服务器同步]"
+        },
+        "value:Center": "屏幕中央",
+        "value:TopLeft": "左上角",
+        "value:None": "不显示"
+      },
+      "Extra Snap Points::Extra Snap Points": {
+        "name": "启用额外吸附点",
+        "desc": {
+          "src": "Globally enable/disable all extra snap points. [Synced with Server]",
+          "zh": "全局启用或禁用所有额外吸附点。 [与服务器同步]"
+        }
+      },
+      "Extra Snap Points::Extra Snap Points: Line": {
+        "name": "直线部件的额外吸附点",
+        "desc": {
+          "src": "Enabled adds extra snap points for all \"Line\" pieces. Disabled will prevent extra snap points being added to any \"Line\" pieces. [Synced with Server]",
+          "zh": "为所有直线部件添加额外吸附点。 [与服务器同步]"
+        }
+      },
+      "Extra Snap Points::Extra Snap Points: Triangle": {
+        "name": "三角形部件的额外吸附点",
+        "desc": {
+          "src": "Enabled adds extra snap points for all \"Triangle\" pieces. Disabled will prevent extra snap points being added to any \"Triangle\" pieces. [Synced with Server]",
+          "zh": "为所有三角形部件添加额外吸附点。 [与服务器同步]"
+        }
+      },
+      "Extra Snap Points::Extra Snap Points: 2D-Rectangle": {
+        "name": "平面矩形部件的额外吸附点",
+        "desc": {
+          "src": "Enabled adds extra snap points for all \"Rect2D\" pieces. Disabled will prevent extra snap points being added to any \"Rect2D\" pieces. [Synced with Server]",
+          "zh": "为所有平面矩形部件添加额外吸附点。 [与服务器同步]"
+        }
+      },
+      "Extra Snap Points::Extra Snap Points: Roof Top": {
+        "name": "屋脊部件的额外吸附点",
+        "desc": {
+          "src": "Enabled adds extra snap points for all \"RoofTop\" pieces. Disabled will prevent extra snap points being added to any \"RoofTop\" pieces. [Synced with Server]",
+          "zh": "为所有屋脊部件添加额外吸附点。 [与服务器同步]"
+        }
+      },
+      "Extra Snap Points::Extra Snap Points: Terrain": {
+        "name": "地形工具的额外吸附点",
+        "desc": {
+          "src": "Enabled adds extra snap points for all \"TerrainOp\" pieces like the level ground tool in the Hoe. Disabled will prevent extra snap points being added to any \"TerrainOp\" pieces. [Synced with Server]",
+          "zh": "为地形操作工具添加额外吸附点，例如锄头的平整地面功能。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Set to true/enabled to enable snap points for this prefab and false/disabled to disable them. [Synced with Server]": {
+      "src": "Set to true/enabled to enable snap points for this prefab and false/disabled to disable them. [Synced with Server]",
+      "zh": "启用或禁用此预制体的吸附点。 [与服务器同步]"
+    },
+    "Cycle snap point<br>Placing / Target": {
+      "src": "Cycle snap point<br>Placing / Target",
+      "zh": "切换吸附点<br>待放置部件／目标"
+    },
+    "Disable<br>snapping": {
+      "src": "Disable<br>snapping",
+      "zh": "禁用<br>吸附"
+    },
+    "Reverse<br>Cycling": {
+      "src": "Reverse<br>Cycling",
+      "zh": "反向<br>循环"
+    },
+    "Cycle<br>Precision": {
+      "src": "Cycle<br>Precision",
+      "zh": "循环<br>切换精度"
+    },
+    "Toggle snap mode<br>Manual/Manual+/Grid": {
+      "src": "Toggle snap mode<br>Manual/Manual+/Grid",
+      "zh": "切换吸附模式<br>手动／手动增强／网格"
+    },
+    "Snap<br>Mode": {
+      "src": "Snap<br>Mode",
+      "zh": "吸附<br>模式"
+    },
+    "Grid<br>Precision": {
+      "src": "Grid<br>Precision",
+      "zh": "网格<br>精度"
+    },
+    "Auto": {
+      "src": "Auto",
+      "zh": "自动"
+    },
+    "Manual": {
+      "src": "Manual",
+      "zh": "手动"
+    },
+    "Manual+": {
+      "src": "Manual+",
+      "zh": "手动增强"
+    },
+    "Grid": {
+      "src": "Grid",
+      "zh": "网格"
+    },
+    "Snap Mode: Auto": {
+      "src": "Snap Mode: Auto",
+      "zh": "吸附模式：自动"
+    },
+    "Snap Mode: Manual": {
+      "src": "Snap Mode: Manual",
+      "zh": "吸附模式：手动"
+    },
+    "Snap Mode: Manual+": {
+      "src": "Snap Mode: Manual+",
+      "zh": "吸附模式：手动增强"
+    },
+    "Snap Mode: Grid": {
+      "src": "Snap Mode: Grid",
+      "zh": "吸附模式：网格"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^Grid Precision: ([0-9]+(?:[.,][0-9]+)?)$",
+      "replacement": "网格精度：$1",
+      "scope": "local"
+    },
+    {
+      "pattern": "^Placing Snap Point: Point (\\d+)$",
+      "replacement": "待放置部件的吸附点：第 $1 点",
+      "scope": "local"
+    },
+    {
+      "pattern": "^Target Snap Point: Point (\\d+)$",
+      "replacement": "目标部件的吸附点：第 $1 点",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Origin",
+      "replacement": "待放置部件的吸附点：原点",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Extra",
+      "replacement": "待放置部件的吸附点：额外点",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Extra {0}",
+      "replacement": "待放置部件的吸附点：额外点 {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Back",
+      "replacement": "待放置部件的吸附点：后方",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Back {0}",
+      "replacement": "待放置部件的吸附点：后方 {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Back $hud_snappoint_center",
+      "replacement": "待放置部件的吸附点：后方 $hud_snappoint_center",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Back $hud_snappoint_center {0}",
+      "replacement": "待放置部件的吸附点：后方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Back $hud_snappoint_edge {0}",
+      "replacement": "待放置部件的吸附点：后方 $hud_snappoint_edge {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Front $hud_snappoint_center {0}",
+      "replacement": "待放置部件的吸附点：前方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: $hud_snappoint_top Back $hud_snappoint_center {0}",
+      "replacement": "待放置部件的吸附点：$hud_snappoint_top 后方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: $hud_snappoint_top Front $hud_snappoint_center {0}",
+      "replacement": "待放置部件的吸附点：$hud_snappoint_top 前方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: $hud_snappoint_top of Chain",
+      "replacement": "待放置部件的吸附点：锁链 $hud_snappoint_top",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Base $hud_snappoint_center",
+      "replacement": "待放置部件的吸附点：底座 $hud_snappoint_center",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: Floor Height $hud_snappoint_center",
+      "replacement": "待放置部件的吸附点：地板高度 $hud_snappoint_center",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: $hud_snappoint_center Line {0}/{1}",
+      "replacement": "待放置部件的吸附点：$hud_snappoint_center 直线 {0}/{1}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Origin",
+      "replacement": "目标部件的吸附点：原点",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Extra",
+      "replacement": "目标部件的吸附点：额外点",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Extra {0}",
+      "replacement": "目标部件的吸附点：额外点 {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Back",
+      "replacement": "目标部件的吸附点：后方",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Back {0}",
+      "replacement": "目标部件的吸附点：后方 {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Back $hud_snappoint_center",
+      "replacement": "目标部件的吸附点：后方 $hud_snappoint_center",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Back $hud_snappoint_center {0}",
+      "replacement": "目标部件的吸附点：后方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Back $hud_snappoint_edge {0}",
+      "replacement": "目标部件的吸附点：后方 $hud_snappoint_edge {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Front $hud_snappoint_center {0}",
+      "replacement": "目标部件的吸附点：前方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: $hud_snappoint_top Back $hud_snappoint_center {0}",
+      "replacement": "目标部件的吸附点：$hud_snappoint_top 后方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: $hud_snappoint_top Front $hud_snappoint_center {0}",
+      "replacement": "目标部件的吸附点：$hud_snappoint_top 前方 $hud_snappoint_center {0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: $hud_snappoint_top of Chain",
+      "replacement": "目标部件的吸附点：锁链 $hud_snappoint_top",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Base $hud_snappoint_center",
+      "replacement": "目标部件的吸附点：底座 $hud_snappoint_center",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: Floor Height $hud_snappoint_center",
+      "replacement": "目标部件的吸附点：地板高度 $hud_snappoint_center",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: $hud_snappoint_center Line {0}/{1}",
+      "replacement": "目标部件的吸附点：$hud_snappoint_center 直线 {0}/{1}",
+      "scope": "local"
+    },
+    {
+      "template": "Placing Snap Point: {0}",
+      "replacement": "待放置部件的吸附点：{0}",
+      "scope": "local"
+    },
+    {
+      "template": "Target Snap Point: {0}",
+      "replacement": "目标部件的吸附点：{0}",
+      "scope": "local"
+    }
+  ]
+}

@@ -1,0 +1,2370 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.codepeople.smartbuild",
+    "targetName": "SmartBuild",
+    "targetVersion": "1.21.0",
+    "displayName": "SmartBuild - 智能建造",
+    "md5": "339fc525990031c295cf66d2a0180fc2",
+    "size": 185856
+  },
+  "objects": {
+    "config_section": {
+      "Modifiers": "修正",
+      "Size": "尺寸",
+      "Gap": "间距",
+      "Stagger": "踉跄",
+      "Rotation": "旋转",
+      "Nudge": "微移",
+      "Hold": "按住",
+      "Follow terrain": "随地形",
+      "Undo": "撤销",
+      "Control panel": "控制面板",
+      "Blueprints": "蓝图",
+      "Display": "显示",
+      "Performance": "性能"
+    },
+    "config": {
+      "Modifiers::GridModifier": {
+        "name": "网格修饰键",
+        "desc": {
+          "src": "Hold with the undo key to undo the last grid, or with the blueprint save key to save a blueprint. Tap it on its own to switch the rotation key (R) between turning each piece and tilting the whole grid.",
+          "zh": "与「撤销键」同时按住，撤销上一次网格；与「保存蓝图键」同时按住，保存蓝图。单独轻按，则切换旋转键（R）的作用：逐个旋转各件，或整体倾斜网格。"
+        }
+      },
+      "Modifiers::BigStepModifier": {
+        "name": "大幅调整键",
+        "desc": {
+          "src": "Hold for bigger steps: size by BigStep instead of 1, and the gap, rotation and nudge by their own big step.",
+          "zh": "按住后以大幅调整调整：尺寸按「大幅调整量」变化而不是每次 1，间距、旋转与微移也按各自的大幅调整变化。"
+        }
+      },
+      "Size::AxisX": {
+        "name": "长轴键（X）",
+        "desc": {
+          "src": "Hold, then press Up/Down or scroll, to change the width (X). Hold together with the depth key to change the height (Y) instead. Sitting is blocked while this is held with a piece showing.",
+          "zh": "按住后按上/下或滚轮，调整长（X）。与宽键一起按住则改为调整高（Y）。手持建筑时按住该键会禁用坐下。"
+        }
+      },
+      "Size::AxisZ": {
+        "name": "宽轴键（Z）",
+        "desc": {
+          "src": "Hold, then press Up/Down or scroll, to change the depth (Z). Hold together with the width key to change the height (Y) instead.",
+          "zh": "按住后按上/下或滚轮，调整宽（Z）。与长键一起按住则改为调整高（Y）。"
+        }
+      },
+      "Size::KeyUp": {
+        "name": "增大键",
+        "desc": {
+          "src": "Grow the held axis (or its gap, stagger or rotation). Scrolling up does the same.",
+          "zh": "增大当前按住的轴（或它的间距、错位、旋转）。滚轮向上等效。"
+        }
+      },
+      "Size::KeyDown": {
+        "name": "减小键",
+        "desc": {
+          "src": "Shrink the held axis (or its gap, stagger or rotation). Scrolling down does the same.",
+          "zh": "减小当前按住的轴（或它的间距、错位、旋转）。滚轮向下等效。"
+        }
+      },
+      "Size::BigStep": {
+        "name": "大幅调整量",
+        "desc": {
+          "src": "Size change per key press while the big step modifier is held.",
+          "zh": "按住「大幅调整键」时，每按一次键尺寸的变化量。"
+        }
+      },
+      "Size::MaxGridSize": {
+        "name": "最大网格尺寸",
+        "desc": {
+          "src": "Largest size along any one axis (width, height or depth). Can be raised to 1000.",
+          "zh": "单个轴（长、高、宽）允许的最大尺寸。最高可设为 1000。"
+        }
+      },
+      "Size::MaxCells": {
+        "name": "最大建筑数",
+        "desc": {
+          "src": "Largest total number of pieces in one placement. Can be raised to 1,000,000, but that many pieces takes minutes to place, cannot be cancelled and makes a world heavy.",
+          "zh": "一次放置允许的最大建筑总数。最高可设为 1,000,000，但数量这么大要花几分钟才能放完，中途无法取消，也会让存档变得很重。"
+        }
+      },
+      "Gap::GapModifier": {
+        "name": "间距修饰键",
+        "desc": {
+          "src": "Hold together with the width key (X), the depth key (Z), or both (height), and press Up/Down or scroll, to change the gap on that axis instead of the size.",
+          "zh": "与长键（X）、宽键（Z）或两者（高）一起按住，再按上/下或滚轮，改为调整该轴的间距，而不是尺寸。"
+        }
+      },
+      "Gap::GapIncrement": {
+        "name": "间距增量",
+        "desc": {
+          "src": "Gap change per key press, in meters.",
+          "zh": "每按一次键间距的变化量，单位米。"
+        }
+      },
+      "Gap::GapBigStep": {
+        "name": "间距的大幅调整量",
+        "desc": {
+          "src": "Gap change per key press while the big step modifier (Shift) is held, in meters.",
+          "zh": "按住「大幅调整键」（Shift）时，每按一次键间距的变化量，单位米。"
+        }
+      },
+      "Gap::MaxGap": {
+        "name": "最大间距",
+        "desc": {
+          "src": "Largest gap between pieces, in meters, either direction (negative overlaps them).",
+          "zh": "建筑之间的最大间距，单位米，正负两个方向都算（负值会让它们相互重叠）。"
+        }
+      },
+      "Stagger::KeyStagger": {
+        "name": "错位键",
+        "desc": {
+          "src": "Hold together with the width key (X) to stagger along X, the depth key (Z) along Z, or both to stagger up (Y), and press Up/Down or scroll: each piece shifts a little further than the one before, along whichever way the grid runs.",
+          "zh": "与宽度键（X）同按=沿 X 错位，与深度键（Z）同按=沿 Z 错位，两个都按=向上（Y）错位，再按 上/下 或滚轮：每件比前一件再多偏一点，方向沿网格走向。"
+        }
+      },
+      "Stagger::StaggerStep": {
+        "name": "错位量",
+        "desc": {
+          "src": "Stagger change per key press, in meters.",
+          "zh": "每按一次键错位的变化量，单位米。"
+        }
+      },
+      "Stagger::MaxStagger": {
+        "name": "最大错位",
+        "desc": {
+          "src": "Largest stagger per row, column or layer, in meters (either direction).",
+          "zh": "每行、每列或每层允许的最大错位，单位米（正负两个方向都算）。"
+        }
+      },
+      "Rotation::KeyRotation": {
+        "name": "旋转键",
+        "desc": {
+          "src": "Hold, then press Up/Down or scroll, to turn each piece a bit more than the one before it (pieces stay flush): alone about the vertical (yaw), with the width key (X) about X (pitch), with the depth key (Z) about Z (roll), along whichever way the grid runs. Vanilla's holster is blocked while this is held with a piece showing.",
+          "zh": "按住后再按 上/下 或滚轮，让每件比前一件再多转一点（件与件保持贴合）：单按=绕竖直轴（偏航），配合宽度键（X）=绕 X 轴（俯仰），配合深度键（Z）=绕 Z 轴（滚转），方向随网格走向。按住期间若正放着件，原版收起手持物的操作会被屏蔽。"
+        }
+      },
+      "Rotation::KeyRotationAxis": {
+        "name": "旋转轴键",
+        "desc": {
+          "src": "Choose which axis the rotation key turns (D77): auto (columns if the grid is more than one wide, else rows, else layers), then columns (X), rows (Z), layers (Y). Each press says the new choice on screen; the readout shows it.",
+          "zh": "选择旋转键作用于哪个轴（D77）：自动（网格宽度不止一格时按列，否则按行，再否则按层），接下来依次是列（X）、行（Z）、层（Y）。每按一次会在屏幕上读出新的选项，读数区也会显示。"
+        }
+      },
+      "Rotation::RotationIncrement": {
+        "name": "旋转增量",
+        "desc": {
+          "src": "Degrees added per piece for each key press of the rotation control.",
+          "zh": "每按一次旋转键，每个建筑增加的角度。"
+        }
+      },
+      "Rotation::RotationBigStep": {
+        "name": "旋转的大幅角度",
+        "desc": {
+          "src": "Degrees added per piece for each key press of the rotation control while the big step modifier (Shift) is held.",
+          "zh": "按住「大幅调整键」（Shift）时，每按一次旋转键，每个建筑增加的角度。"
+        }
+      },
+      "Nudge::KeyNudgeForward": {
+        "name": "前移键",
+        "desc": {
+          "src": "Nudge the held grid away from the camera (D59). Only while no axis or rotation key is held. Nudging a grid that is not held yet holds it first.",
+          "zh": "把锁定的网格向远离相机的方向微移（D59）。仅在未按住任何轴键或旋转键时生效。微移未锁定的网格会先将其锁定。"
+        }
+      },
+      "Nudge::KeyNudgeBack": {
+        "name": "后移键",
+        "desc": {
+          "src": "Nudge the held grid towards the camera.",
+          "zh": "把锁定的网格朝相机方向微移。"
+        }
+      },
+      "Nudge::KeyNudgeLeft": {
+        "name": "左移键",
+        "desc": {
+          "src": "Nudge the held grid left.",
+          "zh": "把锁定的网格向左微移。"
+        }
+      },
+      "Nudge::KeyNudgeRight": {
+        "name": "右移键",
+        "desc": {
+          "src": "Nudge the held grid right.",
+          "zh": "把锁定的网格向右微移。"
+        }
+      },
+      "Nudge::KeyNudgeRaise": {
+        "name": "上移键",
+        "desc": {
+          "src": "Nudge the held grid straight up.",
+          "zh": "把锁定的网格竖直向上微移。"
+        }
+      },
+      "Nudge::KeyNudgeLower": {
+        "name": "下移键",
+        "desc": {
+          "src": "Nudge the held grid straight down.",
+          "zh": "把锁定的网格竖直向下微移。"
+        }
+      },
+      "Nudge::NudgeStep": {
+        "name": "每次微移的距离",
+        "desc": {
+          "src": "How far one nudge moves a held grid, in meters.",
+          "zh": "每微移一次，锁定网格移动的距离，单位米。"
+        }
+      },
+      "Nudge::NudgeBigStep": {
+        "name": "微移的大幅距离",
+        "desc": {
+          "src": "How far one nudge moves a held grid while the big step modifier (Shift) is held, in meters.",
+          "zh": "按住「大幅调整键」（Shift）时，每微移一次锁定网格移动的距离，单位米。"
+        }
+      },
+      "Hold::KeyHold": {
+        "name": "锁定键",
+        "desc": {
+          "src": "Hold: press to freeze the grid or blueprint where it is (so you can walk around and look), press again to release.",
+          "zh": "锁定键：按一下把网格或蓝图固定在原地（方便你走开观察），再按一下解锁。"
+        }
+      },
+      "Hold::HoldReach": {
+        "name": "锁定距离",
+        "desc": {
+          "src": "How far away (in meters) you can still place a held grid or blueprint. It also has to be inside the area the game has loaded around you, whatever this is set to.",
+          "zh": "锁定的网格或蓝图还能放置的最远距离（单位米）。无论此值设多大，目标位置都必须在游戏已加载的范围内。"
+        }
+      },
+      "Follow terrain::KeyTerrain": {
+        "name": "地形键",
+        "desc": {
+          "src": "Press to turn follow terrain on or off: each piece in the grid then rises and falls with the ground under it instead of staying level with the first piece.",
+          "zh": "按下开关「随地形」：开启后网格里每个建筑都跟随自己脚下的地面起伏，而不是与第一个建筑保持同一水平面。"
+        }
+      },
+      "Undo::UndoKey": {
+        "name": "撤销键",
+        "desc": {
+          "src": "Press together with the grid modifier (Ctrl) to undo the last grid.",
+          "zh": "与「网格修饰键」（Ctrl）同时按下，撤销上一次网格。"
+        }
+      },
+      "Control panel::KeyPanel": {
+        "name": "面板键",
+        "desc": {
+          "src": "Press to open or close the control panel, where the size, gap, rotation and stagger can be typed in. The mouse is freed while it is open.",
+          "zh": "按下打开/关闭控制面板，可在里面直接输入尺寸、间距、旋转与错位。面板打开时鼠标会解锁。"
+        }
+      },
+      "Blueprints::KeyBlueprintSelect": {
+        "name": "蓝图选择键",
+        "desc": {
+          "src": "While building, aim at a built piece and press this to add it to (or remove it from) the blueprint you are putting together. Hold Shift to do the whole group it was placed with, or Alt for it and every piece connected to it. This is vanilla's Guardian Power key, so Guardian Power is blocked while you are building.",
+          "zh": "建造时对准已放置的建筑按一下，把它加入（或移出）正在编辑的蓝图。按住 Shift 则连同它所在的整组一起处理，按住 Alt 则连同与它相连的所有建筑。该键是原版的「守护之力」键，所以建造期间守护之力会被屏蔽。"
+        }
+      },
+      "Blueprints::KeyBlueprintSave": {
+        "name": "保存蓝图键",
+        "desc": {
+          "src": "Press together with the grid modifier (Ctrl) to name and save the current blueprint selection - the same as the K panel's Save... button.",
+          "zh": "与「网格修饰键」（Ctrl）同时按下，为当前选中的蓝图命名并保存，等同于 K 面板上的「保存…」按钮。"
+        }
+      },
+      "Blueprints::KeyDeleteBlueprint": {
+        "name": "删除蓝图键",
+        "desc": {
+          "src": "With a saved blueprint selected in the build menu (its ghost showing), press this to delete it.",
+          "zh": "在建造菜单里选中一个已保存的蓝图（能看到它的虚影）时，按此键删除。"
+        }
+      },
+      "Blueprints::KeyDesigner": {
+        "name": "设计框键",
+        "desc": {
+          "src": "Designer box (D74): tap to start a box that follows the piece you are aiming (its corner at the piece's lowest corner), tap again (or place a piece) to set it down (everything inside it joins the blueprint selection; F still works). A tap on a set-down box asks: Save, Discard or Turn off. Hold it to turn the box off (the selection is kept). While it follows, the width / depth / height keys resize it.",
+          "zh": "设计框（D74）：轻按开始一个跟随你准星的框（其角对准目标建筑的最低角），再轻按（或放置一个建筑）把它放下（框内所有建筑都会加入蓝图选择；F 键照常可用）。对已放下的框轻按会弹出询问：保存、丢弃或关闭。按住则关闭框（选择会保留）。跟随期间，长 / 宽 / 高键可调整它的大小。"
+        }
+      },
+      "Blueprints::DesignerMaxSize": {
+        "name": "设计框最大边长",
+        "desc": {
+          "src": "The largest the designer box can be on each side, in meters.",
+          "zh": "设计框每条边允许的最大长度，单位米。"
+        }
+      },
+      "Blueprints::DesignerSelectsRepair": {
+        "name": "设计框切换为修理",
+        "desc": {
+          "src": "Starting the designer box (D76) switches the hammer to Repair, so no piece ghost shows or gets placed while you aim the box; the piece you had comes back when the box is set down. Off: the box follows whatever piece is selected.",
+          "zh": "开始设计框（D76）时会把锤子切到修理，这样瞄准框时不会显示建筑虚影也不会放置；框放下后，原来手里的建筑会回来。关闭：框跟随当前选中的建筑。"
+        }
+      },
+      "Blueprints::SelectReach": {
+        "name": "选择距离",
+        "desc": {
+          "src": "How far away (in meters) F, Shift+F and Alt+F can select a built piece, and middle-click can delete a selection.",
+          "zh": "按 F、Shift+F、Alt+F 选中已放置建筑，以及用鼠标中键删除所选的最远距离（单位米）。"
+        }
+      },
+      "Display::ShowHud": {
+        "name": "显示 HUD",
+        "desc": {
+          "src": "Show SmartBuild's on-screen readout (size, gap, piece count, blocked) and controls legend while a piece is showing. The K panel, the ghost preview and the outline are not affected. Turn it on or off in the K panel.",
+          "zh": "手持建筑时显示 SmartBuild 的屏幕读数（尺寸、间距、数量、被阻挡）与操作图例。K 面板、虚影预览与轮廓不受影响。可在 K 面板里开关。"
+        }
+      },
+      "Display::ShowControlsHint": {
+        "name": "显示操作提示",
+        "desc": {
+          "src": "Show the controls legend on the left of the screen while the hammer shows a piece (only when ShowHud is also on).",
+          "zh": "手持锤子选中建筑时，在屏幕左侧显示操作图例（需同时开启「显示 HUD」）。"
+        }
+      },
+      "Display::PanelShowControls": {
+        "name": "面板显示操作列表",
+        "desc": {
+          "src": "Show the list of every shortcut in the right-hand column of the K panel. Turn it off for a narrower panel; the K panel has a checkbox for it.",
+          "zh": "在 K 面板右列显示全部快捷键列表。关掉后面板会更窄；K 面板上也有一个对应的勾选项。"
+        }
+      },
+      "Performance::PlacePerFrame": {
+        "name": "每帧放置数",
+        "desc": {
+          "src": "Pieces spawned per frame when placing a grid.",
+          "zh": "放置网格时每帧生成的建筑数量。"
+        }
+      },
+      "Performance::PreviewMaxCells": {
+        "name": "预览最大建筑数",
+        "desc": {
+          "src": "Largest grid drawn as real ghost pieces. Bigger grids show an outline.",
+          "zh": "用真实虚影绘制的最大网格规模。超过则只显示轮廓。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Smart Hammer": {
+      "src": "Smart Hammer",
+      "zh": "智能建造锤",
+      "seg": "names"
+    },
+    "Size (negative grows the other way, 1 = one piece)": {
+      "src": "Size (negative grows the other way, 1 = one piece)",
+      "zh": "尺寸（负值向反方向延伸，1 = 一个建筑）",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Width (X)": {
+      "src": "Width (X)",
+      "zh": "长 (X)",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Height (Y)": {
+      "src": "Height (Y)",
+      "zh": "高 (Y)",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Depth (Z)": {
+      "src": "Depth (Z)",
+      "zh": "宽 (Z)",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Gap (m)": {
+      "src": "Gap (m)",
+      "zh": "间距 (米)",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Stagger (m, accumulates, per piece along ...)": {
+      "src": "Stagger (m, accumulates, per piece along ...)",
+      "zh": "错位 (米，逐件累加 ...)",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Each row": {
+      "src": "Each row",
+      "zh": "每行",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Up": {
+      "src": "Up",
+      "zh": "上移",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Each column": {
+      "src": "Each column",
+      "zh": "每列",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Each layer": {
+      "src": "Each layer",
+      "zh": "每层",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Rotation (degrees added per piece)": {
+      "src": "Rotation (degrees added per piece)",
+      "zh": "旋转（每个建筑递增的角度）",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Whole grid (tilt)": {
+      "src": "Whole grid (tilt)",
+      "zh": "整体网格（倾斜）",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Follow terrain (pieces rise and fall with the ground)": {
+      "src": "Follow terrain (pieces rise and fall with the ground)",
+      "zh": "随地形（建筑随地面起伏）",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Show HUD (readout and controls legend)": {
+      "src": "Show HUD (readout and controls legend)",
+      "zh": "显示 HUD（读数与操作图例）",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Show the controls list in this panel": {
+      "src": "Show the controls list in this panel",
+      "zh": "在本面板中显示操作列表",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Blueprint": {
+      "src": "Blueprint",
+      "zh": "蓝图",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Turn box off": {
+      "src": "Turn box off",
+      "zh": "关闭框",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Undo last": {
+      "src": "Undo last",
+      "zh": "撤销上一步",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Nudge (holds the grid)": {
+      "src": "Nudge (holds the grid)",
+      "zh": "微移（会先锁定网格）",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Forward": {
+      "src": "Forward",
+      "zh": "前移",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "后移",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Down": {
+      "src": "Down",
+      "zh": "下移",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "m": {
+      "src": "m",
+      "zh": "米",
+      "homes": [
+        "method:ControlPanel.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "操作说明",
+      "homes": [
+        "method:ControlPanel.BuildLegendColumn"
+      ],
+      "seg": "dialogs"
+    },
+    "Arrows:  <color=#F24040>red = X (width)</color>   <color=#59E659>green = Y (height)</color>   <color=#598CFF>blue = Z (depth)</color>": {
+      "src": "Arrows:  <color=#F24040>red = X (width)</color>   <color=#59E659>green = Y (height)</color>   <color=#598CFF>blue = Z (depth)</color>",
+      "zh": "箭头：  <color=#F24040>红 = X（长）</color>   <color=#59E659>绿 = Y（高）</color>   <color=#598CFF>蓝 = Z（宽）</color>",
+      "homes": [
+        "method:ControlPanel.BuildLegendColumn"
+      ],
+      "seg": "dialogs"
+    },
+    "piece": {
+      "src": "piece",
+      "zh": "建筑",
+      "homes": [
+        "api:Text.set_text",
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text",
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "pieces selected. The gold one is the origin.": {
+      "src": "pieces selected. The gold one is the origin.",
+      "zh": "个建筑已选中。金色的是原点。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "piece selected. The gold one is the origin.": {
+      "src": "piece selected. The gold one is the origin.",
+      "zh": "个建筑已选中。金色的是原点。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    ": the whole group).": {
+      "src": ": the whole group).",
+      "zh": "：整组）。",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Hold": {
+      "src": "Hold",
+      "zh": "按住",
+      "homes": [
+        "api:Text.set_text",
+        "method:ControlPanel.BuildWindow"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Release hold": {
+      "src": "Release hold",
+      "zh": "解锁",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    ", repeats with the grid controls (X / Z / X+Z)": {
+      "src": ", repeats with the grid controls (X / Z / X+Z)",
+      "zh": "，随网格控制重复（X / Z / X+Z）",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Confirm": {
+      "src": "Confirm",
+      "zh": "确认",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "A blueprint needs a name.": {
+      "src": "A blueprint needs a name.",
+      "zh": "蓝图需要一个名字。",
+      "seg": "tips"
+    },
+    "A blueprint name is one line.": {
+      "src": "A blueprint name is one line.",
+      "zh": "蓝图名只能占一行。",
+      "seg": "tips"
+    },
+    "A blueprint needs at least one item.": {
+      "src": "A blueprint needs at least one item.",
+      "zh": "蓝图至少要有一个物品。",
+      "seg": "tips"
+    },
+    "A piece name is one word with no spaces.": {
+      "src": "A piece name is one word with no spaces.",
+      "zh": "建筑名只能是一个词，不能带空格。",
+      "seg": "tips"
+    },
+    "A blueprint needs at least one piece.": {
+      "src": "A blueprint needs at least one piece.",
+      "zh": "蓝图至少要有一个建筑。",
+      "seg": "tips"
+    },
+    "bottom": {
+      "src": "bottom",
+      "zh": "底部",
+      "seg": "tips"
+    },
+    "front": {
+      "src": "front",
+      "zh": "前方",
+      "seg": "tips"
+    },
+    "back": {
+      "src": "back",
+      "zh": "后方",
+      "seg": "tips"
+    },
+    "left": {
+      "src": "left",
+      "zh": "左",
+      "seg": "tips"
+    },
+    "right": {
+      "src": "right",
+      "zh": "右",
+      "seg": "tips"
+    },
+    "door": {
+      "src": "door",
+      "zh": "门",
+      "seg": "tips"
+    },
+    "The file is empty.": {
+      "src": "The file is empty.",
+      "zh": "文件是空的。",
+      "seg": "tips"
+    },
+    "The file has no header.": {
+      "src": "The file has no header.",
+      "zh": "文件缺少文件头。",
+      "seg": "tips"
+    },
+    "The file has no name.": {
+      "src": "The file has no name.",
+      "zh": "文件缺少名字。",
+      "seg": "tips"
+    },
+    "The file has no pieces.": {
+      "src": "The file has no pieces.",
+      "zh": "文件里没有任何建筑。",
+      "seg": "tips"
+    },
+    "Blueprints": {
+      "src": "Blueprints",
+      "zh": "蓝图",
+      "seg": "tips"
+    },
+    "Still placing the previous blueprint": {
+      "src": "Still placing the previous blueprint",
+      "zh": "上一个蓝图还没放完",
+      "seg": "tips"
+    },
+    "Blueprint placement failed, see the BepInEx log": {
+      "src": "Blueprint placement failed, see the BepInEx log",
+      "zh": "蓝图放置失败，详见 BepInEx 日志",
+      "seg": "tips"
+    },
+    "Name this blueprint": {
+      "src": "Name this blueprint",
+      "zh": "为蓝图命名",
+      "seg": "tips"
+    },
+    "Aim at a built piece first": {
+      "src": "Aim at a built piece first",
+      "zh": "先对准一个已放置的建筑",
+      "seg": "tips"
+    },
+    "Still growing the selection": {
+      "src": "Still growing the selection",
+      "zh": "选择范围还在扩大中",
+      "seg": "tips"
+    },
+    "Wards can't go in a blueprint": {
+      "src": "Wards can't go in a blueprint",
+      "zh": "守护石不能放进蓝图",
+      "seg": "tips"
+    },
+    "Portals can't go in a blueprint": {
+      "src": "Portals can't go in a blueprint",
+      "zh": "传送门不能放进蓝图",
+      "seg": "tips"
+    },
+    "That piece can't be copied": {
+      "src": "That piece can't be copied",
+      "zh": "这个建筑无法复制进蓝图",
+      "seg": "tips"
+    },
+    "You haven't unlocked that piece yet": {
+      "src": "You haven't unlocked that piece yet",
+      "zh": "你还没有解锁这个建筑",
+      "seg": "tips"
+    },
+    "Select at least one piece first (aim at it and press F)": {
+      "src": "Select at least one piece first (aim at it and press F)",
+      "zh": "请先至少选中一个建筑（对准它按 F）",
+      "seg": "tips"
+    },
+    "Give the blueprint a name first": {
+      "src": "Give the blueprint a name first",
+      "zh": "请先给蓝图起个名字",
+      "seg": "tips"
+    },
+    "Select a saved blueprint in the build menu first": {
+      "src": "Select a saved blueprint in the build menu first",
+      "zh": "请先在建造菜单里选中一个已保存的蓝图",
+      "seg": "tips"
+    },
+    "Designer box": {
+      "src": "Designer box",
+      "zh": " 设计盒",
+      "seg": "tips"
+    },
+    "Save what is selected as a blueprint, discard it, turn the box off and keep the selection, or resize the box where it stands?": {
+      "src": "Save what is selected as a blueprint, discard it, turn the box off and keep the selection, or resize the box where it stands?",
+      "zh": "把所选内容存为蓝图、丢弃它、关闭框并保留选择，还是在原地调整框的大小？",
+      "seg": "tips"
+    },
+    "Discard": {
+      "src": "Discard",
+      "zh": "丢弃",
+      "seg": "tips"
+    },
+    "Turn off": {
+      "src": "Turn off",
+      "zh": "关闭",
+      "seg": "tips"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "seg": "tips"
+    },
+    "Designer box discarded": {
+      "src": "Designer box discarded",
+      "zh": "设计框已丢弃",
+      "seg": "tips"
+    },
+    "designer box": {
+      "src": "designer box",
+      "zh": " 设计盒",
+      "seg": "tips"
+    },
+    "Not enough materials for this blueprint": {
+      "src": "Not enough materials for this blueprint",
+      "zh": "材料不够，无法建造这份蓝图",
+      "seg": "tips"
+    },
+    "Blueprint released": {
+      "src": "Blueprint released",
+      "zh": "蓝图已解锁",
+      "seg": "tips"
+    },
+    "Still placing the previous grid": {
+      "src": "Still placing the previous grid",
+      "zh": "上一个网格还没放完",
+      "seg": "tips"
+    },
+    "Grid placement failed, see the BepInEx log": {
+      "src": "Grid placement failed, see the BepInEx log",
+      "zh": "网格放置失败，详见 BepInEx 日志",
+      "seg": "tips"
+    },
+    "rows along X": {
+      "src": "rows along X",
+      "zh": "行沿 X",
+      "seg": "tips"
+    },
+    "rows up": {
+      "src": "rows up",
+      "zh": "行向上",
+      "seg": "tips"
+    },
+    "columns along Z": {
+      "src": "columns along Z",
+      "zh": "列沿 Z",
+      "seg": "tips"
+    },
+    "columns up": {
+      "src": "columns up",
+      "zh": "列向上",
+      "seg": "tips"
+    },
+    "layers along X": {
+      "src": "layers along X",
+      "zh": "层沿 X",
+      "seg": "tips"
+    },
+    "blocked cells checked on placement": {
+      "src": "blocked cells checked on placement",
+      "zh": "放置时检查被阻挡的格子",
+      "seg": "tips"
+    },
+    "|  follows terrain": {
+      "src": "|  follows terrain",
+      "zh": "  |  随地形",
+      "seg": "tips"
+    },
+    "SmartBuildReadout": {
+      "src": "SmartBuildReadout",
+      "zh": "",
+      "seg": "tips"
+    },
+    "to manage": {
+      "src": "to manage",
+      "zh": "管理",
+      "seg": "tips"
+    },
+    "Arrow keys": {
+      "src": "Arrow keys",
+      "zh": "方向键",
+      "seg": "tips"
+    },
+    "Up / Down = the Up and Down arrow keys, or the mouse wheel": {
+      "src": "Up / Down = the Up and Down arrow keys, or the mouse wheel",
+      "zh": "上 / 下 = 上、下方向键，或鼠标滚轮",
+      "seg": "tips"
+    },
+    "pieces inside": {
+      "src": "pieces inside",
+      "zh": " 个部件在内",
+      "seg": "tips"
+    },
+    "piece inside": {
+      "src": "piece inside",
+      "zh": " 个部件在内",
+      "seg": "tips"
+    },
+    "layers (Y)": {
+      "src": "layers (Y)",
+      "zh": "层 (Y)",
+      "seg": "tips"
+    },
+    "rows (Z)": {
+      "src": "rows (Z)",
+      "zh": "行 (Z)",
+      "seg": "tips"
+    },
+    "columns (X)": {
+      "src": "columns (X)",
+      "zh": "列 (X)",
+      "seg": "tips"
+    },
+    "width key (AxisX)": {
+      "src": "width key (AxisX)",
+      "zh": " 宽度键 (AxisX)",
+      "seg": "tips"
+    },
+    "depth key (AxisZ)": {
+      "src": "depth key (AxisZ)",
+      "zh": " 深度键 (AxisZ)",
+      "seg": "tips"
+    },
+    "rotation key": {
+      "src": "rotation key",
+      "zh": "旋转键",
+      "seg": "tips"
+    },
+    "rotation axis key": {
+      "src": "rotation axis key",
+      "zh": " 旋转轴键",
+      "seg": "tips"
+    },
+    "stagger key": {
+      "src": "stagger key",
+      "zh": "错位键",
+      "seg": "tips"
+    },
+    "Hold key": {
+      "src": "Hold key",
+      "zh": "锁定键",
+      "seg": "tips"
+    },
+    "control panel key": {
+      "src": "control panel key",
+      "zh": "面板键",
+      "seg": "tips"
+    },
+    "follow terrain key": {
+      "src": "follow terrain key",
+      "zh": "随地形键",
+      "seg": "tips"
+    },
+    "blueprint select key": {
+      "src": "blueprint select key",
+      "zh": "蓝图选择键",
+      "seg": "tips"
+    },
+    "blueprint delete key": {
+      "src": "blueprint delete key",
+      "zh": "蓝图删除键",
+      "seg": "tips"
+    },
+    "designer box key": {
+      "src": "designer box key",
+      "zh": "设计框键",
+      "seg": "tips"
+    },
+    "blueprint save key (with the grid modifier)": {
+      "src": "blueprint save key (with the grid modifier)",
+      "zh": " 蓝图保存键（需配合网格修饰键）",
+      "seg": "tips"
+    },
+    "gap key": {
+      "src": "gap key",
+      "zh": "间距键",
+      "seg": "tips"
+    },
+    "Up key": {
+      "src": "Up key",
+      "zh": "增大键",
+      "seg": "tips"
+    },
+    "Down key": {
+      "src": "Down key",
+      "zh": "减小键",
+      "seg": "tips"
+    },
+    "nudge forward key": {
+      "src": "nudge forward key",
+      "zh": "前移键",
+      "seg": "tips"
+    },
+    "nudge back key": {
+      "src": "nudge back key",
+      "zh": "后移键",
+      "seg": "tips"
+    },
+    "nudge left key": {
+      "src": "nudge left key",
+      "zh": "左移键",
+      "seg": "tips"
+    },
+    "nudge right key": {
+      "src": "nudge right key",
+      "zh": "右移键",
+      "seg": "tips"
+    },
+    "nudge up key": {
+      "src": "nudge up key",
+      "zh": "上移键",
+      "seg": "tips"
+    },
+    "nudge down key": {
+      "src": "nudge down key",
+      "zh": "下移键",
+      "seg": "tips"
+    },
+    "binds '": {
+      "src": "binds '",
+      "zh": " 把「",
+      "seg": "tips"
+    },
+    "(with modifiers)": {
+      "src": "(with modifiers)",
+      "zh": " （配合修饰键）",
+      "seg": "tips"
+    },
+    "Modifiers": {
+      "src": "Modifiers",
+      "zh": "修正",
+      "seg": "tips"
+    },
+    "Hold with the undo key to undo the last grid, or with the blueprint save key to save a blueprint. Tap it on its own to switch the rotation key (R) between turning each piece and tilting the whole grid.": {
+      "src": "Hold with the undo key to undo the last grid, or with the blueprint save key to save a blueprint. Tap it on its own to switch the rotation key (R) between turning each piece and tilting the whole grid.",
+      "zh": "与「撤销键」同时按住，撤销上一次网格；与「保存蓝图键」同时按住，保存蓝图。单独轻按，则切换旋转键（R）的作用：逐个旋转各件，或整体倾斜网格。",
+      "seg": "tips"
+    },
+    "Hold for bigger steps: size by BigStep instead of 1, and the gap, rotation and nudge by their own big step.": {
+      "src": "Hold for bigger steps: size by BigStep instead of 1, and the gap, rotation and nudge by their own big step.",
+      "zh": "按住后以大幅调整调整：尺寸按「大幅调整量」变化而不是每次 1，间距、旋转与微移也按各自的大幅调整变化。",
+      "seg": "tips"
+    },
+    "Size": {
+      "src": "Size",
+      "zh": "尺寸",
+      "seg": "tips"
+    },
+    "Hold, then press Up/Down or scroll, to change the width (X). Hold together with the depth key to change the height (Y) instead. Sitting is blocked while this is held with a piece showing.": {
+      "src": "Hold, then press Up/Down or scroll, to change the width (X). Hold together with the depth key to change the height (Y) instead. Sitting is blocked while this is held with a piece showing.",
+      "zh": "按住后按上/下或滚轮，调整长（X）。与宽键一起按住则改为调整高（Y）。手持建筑时按住该键会禁用坐下。",
+      "seg": "tips"
+    },
+    "Hold, then press Up/Down or scroll, to change the depth (Z). Hold together with the width key to change the height (Y) instead.": {
+      "src": "Hold, then press Up/Down or scroll, to change the depth (Z). Hold together with the width key to change the height (Y) instead.",
+      "zh": "按住后按上/下或滚轮，调整宽（Z）。与长键一起按住则改为调整高（Y）。",
+      "seg": "tips"
+    },
+    "Grow the held axis (or its gap, stagger or rotation). Scrolling up does the same.": {
+      "src": "Grow the held axis (or its gap, stagger or rotation). Scrolling up does the same.",
+      "zh": "增大当前按住的轴（或它的间距、错位、旋转）。滚轮向上等效。",
+      "seg": "tips"
+    },
+    "Shrink the held axis (or its gap, stagger or rotation). Scrolling down does the same.": {
+      "src": "Shrink the held axis (or its gap, stagger or rotation). Scrolling down does the same.",
+      "zh": "减小当前按住的轴（或它的间距、错位、旋转）。滚轮向下等效。",
+      "seg": "tips"
+    },
+    "Grid": {
+      "src": "Grid",
+      "zh": "网格",
+      "seg": "tips"
+    },
+    "Gap": {
+      "src": "Gap",
+      "zh": "间距",
+      "seg": "tips"
+    },
+    "Hold together with the width key (X), the depth key (Z), or both (height), and press Up/Down or scroll, to change the gap on that axis instead of the size.": {
+      "src": "Hold together with the width key (X), the depth key (Z), or both (height), and press Up/Down or scroll, to change the gap on that axis instead of the size.",
+      "zh": "与长键（X）、宽键（Z）或两者（高）一起按住，再按上/下或滚轮，改为调整该轴的间距，而不是尺寸。",
+      "seg": "tips"
+    },
+    "Stagger": {
+      "src": "Stagger",
+      "zh": "踉跄",
+      "seg": "tips"
+    },
+    "Hold together with the width key (X) to stagger along X, the depth key (Z) along Z, or both to stagger up (Y), and press Up/Down or scroll: each piece shifts a little further than the one before, along whichever way the grid runs.": {
+      "src": "Hold together with the width key (X) to stagger along X, the depth key (Z) along Z, or both to stagger up (Y), and press Up/Down or scroll: each piece shifts a little further than the one before, along whichever way the grid runs.",
+      "zh": "与宽度键（X）同按=沿 X 错位，与深度键（Z）同按=沿 Z 错位，两个都按=向上（Y）错位，再按 上/下 或滚轮：每件比前一件再多偏一点，方向沿网格走向。",
+      "seg": "tips"
+    },
+    "Rotation": {
+      "src": "Rotation",
+      "zh": "旋转",
+      "seg": "tips"
+    },
+    "Hold, then press Up/Down or scroll, to turn each piece a bit more than the one before it (pieces stay flush): alone about the vertical (yaw), with the width key (X) about X (pitch), with the depth key (Z) about Z (roll), along whichever way the grid runs. Vanilla's holster is blocked while this is held with a piece showing.": {
+      "src": "Hold, then press Up/Down or scroll, to turn each piece a bit more than the one before it (pieces stay flush): alone about the vertical (yaw), with the width key (X) about X (pitch), with the depth key (Z) about Z (roll), along whichever way the grid runs. Vanilla's holster is blocked while this is held with a piece showing.",
+      "zh": "按住后再按 上/下 或滚轮，让每件比前一件再多转一点（件与件保持贴合）：单按=绕竖直轴（偏航），配合宽度键（X）=绕 X 轴（俯仰），配合深度键（Z）=绕 Z 轴（滚转），方向随网格走向。按住期间若正放着件，原版收起手持物的操作会被屏蔽。",
+      "seg": "tips"
+    },
+    "Choose which axis the rotation key turns (D77): auto (columns if the grid is more than one wide, else rows, else layers), then columns (X), rows (Z), layers (Y). Each press says the new choice on screen; the readout shows it.": {
+      "src": "Choose which axis the rotation key turns (D77): auto (columns if the grid is more than one wide, else rows, else layers), then columns (X), rows (Z), layers (Y). Each press says the new choice on screen; the readout shows it.",
+      "zh": "选择旋转键作用于哪个轴（D77）：自动（网格宽度不止一格时按列，否则按行，再否则按层），接下来依次是列（X）、行（Z）、层（Y）。每按一次会在屏幕上读出新的选项，读数区也会显示。",
+      "seg": "tips"
+    },
+    "Nudge": {
+      "src": "Nudge",
+      "zh": "微移",
+      "seg": "tips"
+    },
+    "Nudge the held grid away from the camera (D59). Only while no axis or rotation key is held. Nudging a grid that is not held yet holds it first.": {
+      "src": "Nudge the held grid away from the camera (D59). Only while no axis or rotation key is held. Nudging a grid that is not held yet holds it first.",
+      "zh": "把锁定的网格向远离相机的方向微移（D59）。仅在未按住任何轴键或旋转键时生效。微移未锁定的网格会先将其锁定。",
+      "seg": "tips"
+    },
+    "Nudge the held grid towards the camera.": {
+      "src": "Nudge the held grid towards the camera.",
+      "zh": "把锁定的网格朝相机方向微移。",
+      "seg": "tips"
+    },
+    "Nudge the held grid left.": {
+      "src": "Nudge the held grid left.",
+      "zh": "把锁定的网格向左微移。",
+      "seg": "tips"
+    },
+    "Nudge the held grid right.": {
+      "src": "Nudge the held grid right.",
+      "zh": "把锁定的网格向右微移。",
+      "seg": "tips"
+    },
+    "Nudge the held grid straight up.": {
+      "src": "Nudge the held grid straight up.",
+      "zh": "把锁定的网格竖直向上微移。",
+      "seg": "tips"
+    },
+    "Nudge the held grid straight down.": {
+      "src": "Nudge the held grid straight down.",
+      "zh": "把锁定的网格竖直向下微移。",
+      "seg": "tips"
+    },
+    "Hold: press to freeze the grid or blueprint where it is (so you can walk around and look), press again to release.": {
+      "src": "Hold: press to freeze the grid or blueprint where it is (so you can walk around and look), press again to release.",
+      "zh": "锁定键：按一下把网格或蓝图固定在原地（方便你走开观察），再按一下解锁。",
+      "seg": "tips"
+    },
+    "Follow terrain": {
+      "src": "Follow terrain",
+      "zh": "随地形",
+      "seg": "tips"
+    },
+    "Press to turn follow terrain on or off: each piece in the grid then rises and falls with the ground under it instead of staying level with the first piece.": {
+      "src": "Press to turn follow terrain on or off: each piece in the grid then rises and falls with the ground under it instead of staying level with the first piece.",
+      "zh": "按下开关「随地形」：开启后网格里每个建筑都跟随自己脚下的地面起伏，而不是与第一个建筑保持同一水平面。",
+      "seg": "tips"
+    },
+    "Undo": {
+      "src": "Undo",
+      "zh": "撤销",
+      "seg": "tips"
+    },
+    "Press together with the grid modifier (Ctrl) to undo the last grid.": {
+      "src": "Press together with the grid modifier (Ctrl) to undo the last grid.",
+      "zh": "与「网格修饰键」（Ctrl）同时按下，撤销上一次网格。",
+      "seg": "tips"
+    },
+    "Control panel": {
+      "src": "Control panel",
+      "zh": "控制面板",
+      "seg": "tips"
+    },
+    "Press to open or close the control panel, where the size, gap, rotation and stagger can be typed in. The mouse is freed while it is open.": {
+      "src": "Press to open or close the control panel, where the size, gap, rotation and stagger can be typed in. The mouse is freed while it is open.",
+      "zh": "按下打开/关闭控制面板，可在里面直接输入尺寸、间距、旋转与错位。面板打开时鼠标会解锁。",
+      "seg": "tips"
+    },
+    "While building, aim at a built piece and press this to add it to (or remove it from) the blueprint you are putting together. Hold Shift to do the whole group it was placed with, or Alt for it and every piece connected to it. This is vanilla's Guardian Power key, so Guardian Power is blocked while you are building.": {
+      "src": "While building, aim at a built piece and press this to add it to (or remove it from) the blueprint you are putting together. Hold Shift to do the whole group it was placed with, or Alt for it and every piece connected to it. This is vanilla's Guardian Power key, so Guardian Power is blocked while you are building.",
+      "zh": "建造时对准已放置的建筑按一下，把它加入（或移出）正在编辑的蓝图。按住 Shift 则连同它所在的整组一起处理，按住 Alt 则连同与它相连的所有建筑。该键是原版的「守护之力」键，所以建造期间守护之力会被屏蔽。",
+      "seg": "tips"
+    },
+    "Press together with the grid modifier (Ctrl) to name and save the current blueprint selection - the same as the K panel's Save... button.": {
+      "src": "Press together with the grid modifier (Ctrl) to name and save the current blueprint selection - the same as the K panel's Save... button.",
+      "zh": "与「网格修饰键」（Ctrl）同时按下，为当前选中的蓝图命名并保存，等同于 K 面板上的「保存…」按钮。",
+      "seg": "tips"
+    },
+    "With a saved blueprint selected in the build menu (its ghost showing), press this to delete it.": {
+      "src": "With a saved blueprint selected in the build menu (its ghost showing), press this to delete it.",
+      "zh": "在建造菜单里选中一个已保存的蓝图（能看到它的虚影）时，按此键删除。",
+      "seg": "tips"
+    },
+    "Designer box (D74): tap to start a box that follows the piece you are aiming (its corner at the piece's lowest corner), tap again (or place a piece) to set it down (everything inside it joins the blueprint selection; F still works). A tap on a set-down box asks: Save, Discard or Turn off. Hold it to turn the box off (the selection is kept). While it follows, the width / depth / height keys resize it.": {
+      "src": "Designer box (D74): tap to start a box that follows the piece you are aiming (its corner at the piece's lowest corner), tap again (or place a piece) to set it down (everything inside it joins the blueprint selection; F still works). A tap on a set-down box asks: Save, Discard or Turn off. Hold it to turn the box off (the selection is kept). While it follows, the width / depth / height keys resize it.",
+      "zh": "设计框（D74）：轻按开始一个跟随你准星的框（其角对准目标建筑的最低角），再轻按（或放置一个建筑）把它放下（框内所有建筑都会加入蓝图选择；F 键照常可用）。对已放下的框轻按会弹出询问：保存、丢弃或关闭。按住则关闭框（选择会保留）。跟随期间，长 / 宽 / 高键可调整它的大小。",
+      "seg": "tips"
+    },
+    "Starting the designer box (D76) switches the hammer to Repair, so no piece ghost shows or gets placed while you aim the box; the piece you had comes back when the box is set down. Off: the box follows whatever piece is selected.": {
+      "src": "Starting the designer box (D76) switches the hammer to Repair, so no piece ghost shows or gets placed while you aim the box; the piece you had comes back when the box is set down. Off: the box follows whatever piece is selected.",
+      "zh": "开始设计框（D76）时会把锤子切到修理，这样瞄准框时不会显示建筑虚影也不会放置；框放下后，原来手里的建筑会回来。关闭：框跟随当前选中的建筑。",
+      "seg": "tips"
+    },
+    "Display": {
+      "src": "Display",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Show SmartBuild's on-screen readout (size, gap, piece count, blocked) and controls legend while a piece is showing. The K panel, the ghost preview and the outline are not affected. Turn it on or off in the K panel.": {
+      "src": "Show SmartBuild's on-screen readout (size, gap, piece count, blocked) and controls legend while a piece is showing. The K panel, the ghost preview and the outline are not affected. Turn it on or off in the K panel.",
+      "zh": "手持建筑时显示 SmartBuild 的屏幕读数（尺寸、间距、数量、被阻挡）与操作图例。K 面板、虚影预览与轮廓不受影响。可在 K 面板里开关。",
+      "seg": "tips"
+    },
+    "Show the controls legend on the left of the screen while the hammer shows a piece (only when ShowHud is also on).": {
+      "src": "Show the controls legend on the left of the screen while the hammer shows a piece (only when ShowHud is also on).",
+      "zh": "手持锤子选中建筑时，在屏幕左侧显示操作图例（需同时开启「显示 HUD」）。",
+      "seg": "tips"
+    },
+    "Show the list of every shortcut in the right-hand column of the K panel. Turn it off for a narrower panel; the K panel has a checkbox for it.": {
+      "src": "Show the list of every shortcut in the right-hand column of the K panel. Turn it off for a narrower panel; the K panel has a checkbox for it.",
+      "zh": "在 K 面板右列显示全部快捷键列表。关掉后面板会更窄；K 面板上也有一个对应的勾选项。",
+      "seg": "tips"
+    },
+    "Performance": {
+      "src": "Performance",
+      "zh": "性能",
+      "seg": "tips"
+    },
+    "Repair": {
+      "src": "Repair",
+      "zh": "修理",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Still placing": {
+      "src": "Still placing",
+      "zh": "还在放置中",
+      "seg": "tips"
+    },
+    "Nothing to undo": {
+      "src": "Nothing to undo",
+      "zh": "没有可撤销的操作",
+      "seg": "tips"
+    },
+    "a PlanBuild piece line needs a name, a category, a position (3 numbers) and a rotation (4 numbers).": {
+      "src": "a PlanBuild piece line needs a name, a category, a position (3 numbers) and a rotation (4 numbers).",
+      "zh": " 一行 PlanBuild 部件记录需要名称、分类、位置（3 个数字）和旋转（4 个数字）。",
+      "seg": "tips"
+    },
+    "a piece name is one word with no spaces.": {
+      "src": "a piece name is one word with no spaces.",
+      "zh": " 部件名称为一个单词，不含空格。",
+      "seg": "tips"
+    },
+    "the rotation is zero.": {
+      "src": "the rotation is zero.",
+      "zh": "旋转角度不能为零。",
+      "seg": "tips"
+    },
+    "Height": {
+      "src": "Height",
+      "zh": "高度",
+      "seg": "tips"
+    },
+    "Delete pieces": {
+      "src": "Delete pieces",
+      "zh": "删除建筑",
+      "seg": "tips"
+    },
+    "UnifiedPopup button labels": {
+      "src": "UnifiedPopup button labels",
+      "zh": "UnifiedPopup 按钮标签",
+      "seg": "tips"
+    },
+    "Nothing selected any more": {
+      "src": "Nothing selected any more",
+      "zh": "当前没有选中的建筑了",
+      "seg": "tips"
+    },
+    "Carries SmartBuild's grid, blueprints and Hold. The plain hammer stays pure vanilla.": {
+      "src": "Carries SmartBuild's grid, blueprints and Hold. The plain hammer stays pure vanilla.",
+      "zh": "自带智能建造网格、蓝图与锁定功能；原来的锤子保持原版。",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Toggle": {
+      "src": "Toggle",
+      "zh": "切换",
+      "seg": "tips"
+    },
+    "Relative to the camera. 0.1 m per click, Shift: 1 m": {
+      "src": "Relative to the camera. 0.1 m per click, Shift: 1 m",
+      "zh": "相对相机。每格 0.1 米，按 Shift：1 米",
+      "seg": "tips"
+    },
+    "X + Up / Down": {
+      "src": "X + Up / Down",
+      "zh": "X + 上 / 下",
+      "seg": "tips"
+    },
+    "X + Z + Up / Down": {
+      "src": "X + Z + Up / Down",
+      "zh": "X + Z + 上 / 下",
+      "seg": "tips"
+    },
+    "Z + Up / Down": {
+      "src": "Z + Up / Down",
+      "zh": "Z + 上 / 下",
+      "seg": "tips"
+    },
+    "G + width/depth/height keys": {
+      "src": "G + width/depth/height keys",
+      "zh": "G + 宽/深/高键",
+      "seg": "tips"
+    },
+    "Stagger along X / Z / up (Y), whichever way the grid runs": {
+      "src": "Stagger along X / Z / up (Y), whichever way the grid runs",
+      "zh": "沿 X / Z / 竖直（Y）方向错缝排布，随网格走向",
+      "seg": "tips"
+    },
+    "B + X / Z / both": {
+      "src": "B + X / Z / both",
+      "zh": "B + X / Z / 两者",
+      "seg": "tips"
+    },
+    "Rotate each piece a bit more than the last: yaw (about green Y), pieces still meet flush": {
+      "src": "Rotate each piece a bit more than the last: yaw (about green Y), pieces still meet flush",
+      "zh": "每个部件比上一个多转一点：偏航角（绕绿色 Y 轴），部件仍能齐平相接",
+      "seg": "tips"
+    },
+    "R + Up / Down": {
+      "src": "R + Up / Down",
+      "zh": "R + 上 / 下",
+      "seg": "tips"
+    },
+    "Pitch (about red X) / roll (about blue Z), along whichever way the grid runs": {
+      "src": "Pitch (about red X) / roll (about blue Z), along whichever way the grid runs",
+      "zh": "俯仰（绕红色 X 轴）/ 翻滚（绕蓝色 Z 轴），随网格走向",
+      "seg": "tips"
+    },
+    "R + X / Z + Up / Down": {
+      "src": "R + X / Z + Up / Down",
+      "zh": "R + X / Z + 上 / 下",
+      "seg": "tips"
+    },
+    "Switch R between turning each piece and tilting the whole grid (first piece included)": {
+      "src": "Switch R between turning each piece and tilting the whole grid (first piece included)",
+      "zh": "切换 R 的作用：转动单个部件或倾斜整个网格（含第一个部件）",
+      "seg": "tips"
+    },
+    "Ctrl (tap)": {
+      "src": "Ctrl (tap)",
+      "zh": "Ctrl（点按）",
+      "seg": "tips"
+    },
+    "Follow terrain on / off": {
+      "src": "Follow terrain on / off",
+      "zh": "贴合地形 开 / 关",
+      "seg": "tips"
+    },
+    "Select a piece for a blueprint (hold and sweep: many; Shift: its whole group)": {
+      "src": "Select a piece for a blueprint (hold and sweep: many; Shift: its whole group)",
+      "zh": "选取部件加入蓝图（按住扫选：多个；Shift：整组）",
+      "seg": "tips"
+    },
+    "Delete the whole selection (asks first)": {
+      "src": "Delete the whole selection (asks first)",
+      "zh": "删除全部选中部件（先询问）",
+      "seg": "tips"
+    },
+    "middle mouse on a selected piece (2+ selected)": {
+      "src": "middle mouse on a selected piece (2+ selected)",
+      "zh": "在选中部件上按鼠标中键（已选 2 个以上）",
+      "seg": "tips"
+    },
+    "Delete the blueprint selected in the build menu": {
+      "src": "Delete the blueprint selected in the build menu",
+      "zh": "删除建造菜单中选中的蓝图",
+      "seg": "tips"
+    },
+    "Save the current blueprint selection": {
+      "src": "Save the current blueprint selection",
+      "zh": "保存当前蓝图选区",
+      "seg": "tips"
+    },
+    "Shift = bigger steps (size 10, gap 0.5 m, rotation 5°, nudge 1 m)": {
+      "src": "Shift = bigger steps (size 10, gap 0.5 m, rotation 5°, nudge 1 m)",
+      "zh": "Shift＝更大步长（尺寸 10、间距 0.5 米、旋转 5°、微移 1 米）",
+      "seg": "tips"
+    },
+    "Undo last grid": {
+      "src": "Undo last grid",
+      "zh": "撤销上一个网格",
+      "seg": "tips"
+    },
+    "H": {
+      "src": "H",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "L": {
+      "src": "L",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "J": {
+      "src": "J",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "K": {
+      "src": "K",
+      "zh": "K",
+      "seg": "runtime",
+      "zhsrc": "reuse"
+    },
+    "Ctrl + S": {
+      "src": "Ctrl + S",
+      "zh": "Ctrl + S",
+      "seg": "runtime"
+    },
+    "Ctrl + Z": {
+      "src": "Ctrl + Z",
+      "zh": "Ctrl + Z",
+      "seg": "runtime"
+    },
+    "Unexpected problem reading the file:": {
+      "src": "Unexpected problem reading the file:",
+      "zh": "读取文件时出现意外问题："
+    },
+    "Blueprint placement failed:": {
+      "src": "Blueprint placement failed:",
+      "zh": "蓝图放置失败："
+    },
+    "Missing piece:": {
+      "src": "Missing piece:",
+      "zh": "缺失部件："
+    },
+    "(this blueprint needs a mod that isn't loaded)": {
+      "src": "(this blueprint needs a mod that isn't loaded)",
+      "zh": " （此蓝图需要的模组未加载）"
+    },
+    "pieces can't be placed here": {
+      "src": "pieces can't be placed here",
+      "zh": "个建筑无法放在这里"
+    },
+    "pieces) - still armed, click to place another": {
+      "src": "pieces) - still armed, click to place another",
+      "zh": "个建筑）——仍在待命，点击继续放"
+    },
+    "Selecting a piece failed:": {
+      "src": "Selecting a piece failed:",
+      "zh": "选择部件失败："
+    },
+    "Sweep-selecting failed:": {
+      "src": "Sweep-selecting failed:",
+      "zh": "框选失败："
+    },
+    "Growing the selection failed:": {
+      "src": "Growing the selection failed:",
+      "zh": "扩大选区失败："
+    },
+    "Highlighting the selection failed:": {
+      "src": "Highlighting the selection failed:",
+      "zh": "高亮选区失败："
+    },
+    "Saving the blueprint failed:": {
+      "src": "Saving the blueprint failed:",
+      "zh": "保存蓝图失败："
+    },
+    "Deleting the blueprint failed:": {
+      "src": "Deleting the blueprint failed:",
+      "zh": "删除蓝图失败："
+    },
+    "Updating the control panel failed:": {
+      "src": "Updating the control panel failed:",
+      "zh": "更新控制面板失败："
+    },
+    "The designer box failed:": {
+      "src": "The designer box failed:",
+      "zh": "设计框出错："
+    },
+    "Designer box: aim it like a piece, resize it with the width / depth / height keys, tap": {
+      "src": "Designer box: aim it like a piece, resize it with the width / depth / height keys, tap",
+      "zh": "设计框：像部件一样瞄准，用宽 / 深 / 高键调整大小，点按"
+    },
+    "(or place a piece) to set it down, hold it to turn the box off": {
+      "src": "(or place a piece) to set it down, hold it to turn the box off",
+      "zh": " （或放置一个部件）放下它，长按可关闭设计盒"
+    },
+    "to turn it off": {
+      "src": "to turn it off",
+      "zh": " 关闭它"
+    },
+    "to save": {
+      "src": "to save",
+      "zh": " 保存"
+    },
+    "when done": {
+      "src": "when done",
+      "zh": " 完成后"
+    },
+    "Setting the designer box down failed:": {
+      "src": "Setting the designer box down failed:",
+      "zh": "放置设计框失败："
+    },
+    "Designer box off": {
+      "src": "Designer box off",
+      "zh": "设计框已关闭"
+    },
+    "Updating the designer box failed:": {
+      "src": "Updating the designer box failed:",
+      "zh": "更新设计框失败："
+    },
+    "Not enough materials for": {
+      "src": "Not enough materials for",
+      "zh": "材料不足，无法制作"
+    },
+    "again to release)": {
+      "src": "again to release)",
+      "zh": "再次按解锁）"
+    },
+    "m away); move closer to place it": {
+      "src": "m away); move closer to place it",
+      "zh": "米）；请走近一些再放置"
+    },
+    "Grid placement failed:": {
+      "src": "Grid placement failed:",
+      "zh": "网格放置失败："
+    },
+    "cells can't be placed": {
+      "src": "cells can't be placed",
+      "zh": "个格子无法放置"
+    },
+    "whole grid": {
+      "src": "whole grid",
+      "zh": "整体"
+    },
+    "|  rotation:": {
+      "src": "|  rotation:",
+      "zh": "|  旋转："
+    },
+    "layers along Z": {
+      "src": "layers along Z",
+      "zh": "层沿 Z"
+    },
+    "|  stagger:": {
+      "src": "|  stagger:",
+      "zh": "|  错位："
+    },
+    "(or the mouse wheel) change the held setting": {
+      "src": "(or the mouse wheel) change the held setting",
+      "zh": " （或滚轮）更改当前设置"
+    },
+    "width (X)": {
+      "src": "width (X)",
+      "zh": " 宽度 (X)"
+    },
+    "height (Y)": {
+      "src": "height (Y)",
+      "zh": " 高度 (Y)"
+    },
+    "depth (Z)": {
+      "src": "depth (Z)",
+      "zh": " 深度 (Z)"
+    },
+    "+ width/depth/height keys    gap": {
+      "src": "+ width/depth/height keys    gap",
+      "zh": "+ 长/宽/高键    间距"
+    },
+    "/ both    stagger along X / Z / up (Y), whichever way the grid runs": {
+      "src": "/ both    stagger along X / Z / up (Y), whichever way the grid runs",
+      "zh": " / 全部    沿 X / Z / 上 (Y) 交错排列，跟随网格方向"
+    },
+    "rotate each piece a bit more than the last: yaw (about green Y), pieces still meet flush": {
+      "src": "rotate each piece a bit more than the last: yaw (about green Y), pieces still meet flush",
+      "zh": " 每个部件比前一个多转一点：偏航（绕绿色 Y 轴），部件之间仍然齐平相接"
+    },
+    "pitch (about red X) / roll (about blue Z), along whichever way the grid runs": {
+      "src": "pitch (about red X) / roll (about blue Z), along whichever way the grid runs",
+      "zh": " 俯仰（绕红色 X 轴）/ 翻滚（绕蓝色 Z 轴），跟随网格方向"
+    },
+    "choose which axis": {
+      "src": "choose which axis",
+      "zh": "选择轴向"
+    },
+    "turns: auto (whichever way the grid runs), columns (X), rows (Z), layers (Y)": {
+      "src": "turns: auto (whichever way the grid runs), columns (X), rows (Z), layers (Y)",
+      "zh": " 转向：自动（跟随网格方向）、列 (X)、行 (Z)、层 (Y)"
+    },
+    "(tap)    switch R between turning each piece and tilting the whole grid (first piece included)": {
+      "src": "(tap)    switch R between turning each piece and tilting the whole grid (first piece included)",
+      "zh": " （点按）    切换 R 在「逐个旋转部件」与「倾斜整个网格（含首个部件）」之间"
+    },
+    "Hold (freeze / release)": {
+      "src": "Hold (freeze / release)",
+      "zh": " 长按（冻结 / 释放）"
+    },
+    "follow terrain on / off": {
+      "src": "follow terrain on / off",
+      "zh": "随地形 开 / 关"
+    },
+    "select a piece for a blueprint (hold and sweep: many;": {
+      "src": "select a piece for a blueprint (hold and sweep: many;",
+      "zh": "选择部件加入蓝图（按住拖动：多选；"
+    },
+    "middle mouse on a selected piece (2+ selected)    delete the whole selection (asks first)": {
+      "src": "middle mouse on a selected piece (2+ selected)    delete the whole selection (asks first)",
+      "zh": " 在已选部件上按鼠标中键（已选 2 个以上）    删除整个选区（会先确认）"
+    },
+    "delete the blueprint selected in the build menu": {
+      "src": "delete the blueprint selected in the build menu",
+      "zh": "删除建造菜单中选中的蓝图"
+    },
+    "designer box: tap to start it, set it down (placing a piece does too); tap again for Save / Discard / Turn off; hold to turn it off. What is inside joins the selection (F still works); the size keys resize it while it follows": {
+      "src": "designer box: tap to start it, set it down (placing a piece does too); tap again for Save / Discard / Turn off; hold to turn it off. What is inside joins the selection (F still works); the size keys resize it while it follows",
+      "zh": "设计框：轻按开始，放下它（放置一个建筑也会放下）；再轻按可「保存 / 丢弃 / 关闭」；按住则关闭。框内的建筑会加入选择（F 键照常可用）；跟随期间用长 / 宽 / 高键调整大小"
+    },
+    "control panel (type exact values)": {
+      "src": "control panel (type exact values)",
+      "zh": " 控制面板（输入精确数值）"
+    },
+    "save the current blueprint selection": {
+      "src": "save the current blueprint selection",
+      "zh": "保存当前蓝图选择"
+    },
+    "undo last grid": {
+      "src": "undo last grid",
+      "zh": "撤销上一步网格"
+    },
+    "to view build panel + controls": {
+      "src": "to view build panel + controls",
+      "zh": "打开建造面板与操作说明"
+    },
+    "Preview failed:": {
+      "src": "Preview failed:",
+      "zh": "预览失败："
+    },
+    "Grid placement failed, falling back to vanilla:": {
+      "src": "Grid placement failed, falling back to vanilla:",
+      "zh": "网格放置失败，回退到原版方式："
+    },
+    "Adding the designer box's snap points failed:": {
+      "src": "Adding the designer box's snap points failed:",
+      "zh": "添加设计框吸附点失败："
+    },
+    "Requirement display failed:": {
+      "src": "Requirement display failed:",
+      "zh": "需求显示失败："
+    },
+    "Selection delete check failed:": {
+      "src": "Selection delete check failed:",
+      "zh": "选区删除检查失败："
+    },
+    "Mouse wheel handling failed:": {
+      "src": "Mouse wheel handling failed:",
+      "zh": "鼠标滚轮处理失败："
+    },
+    "already gone)": {
+      "src": "already gone)",
+      "zh": "已不存在）"
+    },
+    "Key handling failed:": {
+      "src": "Key handling failed:",
+      "zh": "按键处理失败："
+    },
+    "for whole-grid tilt": {
+      "src": "for whole-grid tilt",
+      "zh": " 切换为整体倾斜"
+    },
+    "for per-piece rotation": {
+      "src": "for per-piece rotation",
+      "zh": " 切换为逐件旋转"
+    },
+    "picks the axis": {
+      "src": "picks the axis",
+      "zh": " 选择轴"
+    },
+    "Follow terrain:": {
+      "src": "Follow terrain:",
+      "zh": "贴合地形："
+    },
+    "off": {
+      "src": "off",
+      "zh": "关"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开"
+    },
+    "is 1 piece, so there is no gap to set. Add pieces on that axis first": {
+      "src": "is 1 piece, so there is no gap to set. Add pieces on that axis first",
+      "zh": "只有 1 个建筑，没有间距可调。先沿该方向增加建筑"
+    },
+    "Readout failed:": {
+      "src": "Readout failed:",
+      "zh": "读数显示失败："
+    },
+    "Removing a selected piece failed:": {
+      "src": "Removing a selected piece failed:",
+      "zh": "移除所选部件失败："
+    },
+    "couldn't be removed)": {
+      "src": "couldn't be removed)",
+      "zh": "未能移除）"
+    },
+    "Size change per key press while the big step modifier is held.": {
+      "src": "Size change per key press while the big step modifier is held.",
+      "zh": "按住大步进修饰键时，每次按键的尺寸变化量。",
+      "from": "legacy"
+    },
+    "Largest size along any one axis (width, height or depth). Can be raised to 1000.": {
+      "src": "Largest size along any one axis (width, height or depth). Can be raised to 1000.",
+      "zh": "任一轴向（宽、高或深）的最大尺寸。可调高至 1000。",
+      "from": "legacy"
+    },
+    "Largest total number of pieces in one placement. Can be raised to 1,000,000, but that many pieces takes minutes to place, cannot be cancelled and makes a world heavy.": {
+      "src": "Largest total number of pieces in one placement. Can be raised to 1,000,000, but that many pieces takes minutes to place, cannot be cancelled and makes a world heavy.",
+      "zh": "单次放置的最大部件总数。可调高至 1,000,000，但这么多数量的部件要放置数分钟，无法取消，且会加重世界负担。",
+      "from": "legacy"
+    },
+    "Gap change per key press, in meters.": {
+      "src": "Gap change per key press, in meters.",
+      "zh": "每次按键的间距变化量（米）。",
+      "from": "legacy"
+    },
+    "Gap change per key press while the big step modifier (Shift) is held, in meters.": {
+      "src": "Gap change per key press while the big step modifier (Shift) is held, in meters.",
+      "zh": "按住大步进修饰键（Shift）时每次按键的间距变化量（米）。",
+      "from": "legacy"
+    },
+    "Largest gap between pieces, in meters, either direction (negative overlaps them).": {
+      "src": "Largest gap between pieces, in meters, either direction (negative overlaps them).",
+      "zh": "部件间最大间距（米），双向皆可（负值则重叠）。",
+      "from": "legacy"
+    },
+    "Stagger change per key press, in meters.": {
+      "src": "Stagger change per key press, in meters.",
+      "zh": "每次按键的错位变化量（米）。",
+      "from": "legacy"
+    },
+    "Largest stagger per row, column or layer, in meters (either direction).": {
+      "src": "Largest stagger per row, column or layer, in meters (either direction).",
+      "zh": "每行、每列或每层的最大错位（米），双向皆可。",
+      "from": "legacy"
+    },
+    "Degrees added per piece for each key press of the rotation control.": {
+      "src": "Degrees added per piece for each key press of the rotation control.",
+      "zh": "每按一次旋转键，每个部件增加的旋转角度。",
+      "from": "legacy"
+    },
+    "Degrees added per piece for each key press of the rotation control while the big step modifier (Shift) is held.": {
+      "src": "Degrees added per piece for each key press of the rotation control while the big step modifier (Shift) is held.",
+      "zh": "按住大步进修饰键（Shift）时，每按一次旋转键每个部件增加的角度。",
+      "from": "legacy"
+    },
+    "How far one nudge moves a held grid, in meters.": {
+      "src": "How far one nudge moves a held grid, in meters.",
+      "zh": "单次微移可移动手持网格的距离（米）。",
+      "from": "legacy"
+    },
+    "How far one nudge moves a held grid while the big step modifier (Shift) is held, in meters.": {
+      "src": "How far one nudge moves a held grid while the big step modifier (Shift) is held, in meters.",
+      "zh": "按住大步进修饰键（Shift）时单次微移移动手持网格的距离（米）。",
+      "from": "legacy"
+    },
+    "How far away (in meters) you can still place a held grid or blueprint. It also has to be inside the area the game has loaded around you, whatever this is set to.": {
+      "src": "How far away (in meters) you can still place a held grid or blueprint. It also has to be inside the area the game has loaded around you, whatever this is set to.",
+      "zh": "手持网格或蓝图仍可放置的最远距离（米）。同时必须在游戏已加载的范围内，无论此项设为多少。",
+      "from": "legacy"
+    },
+    "The largest the designer box can be on each side, in meters.": {
+      "src": "The largest the designer box can be on each side, in meters.",
+      "zh": "设计框每边的最大尺寸（米）。",
+      "from": "legacy"
+    },
+    "How far away (in meters) F, Shift+F and Alt+F can select a built piece, and middle-click can delete a selection.": {
+      "src": "How far away (in meters) F, Shift+F and Alt+F can select a built piece, and middle-click can delete a selection.",
+      "zh": "F、Shift+F 和 Alt+F 选择已建部件、以及中键删除选区的最大距离（米）。",
+      "from": "legacy"
+    },
+    "Pieces spawned per frame when placing a grid.": {
+      "src": "Pieces spawned per frame when placing a grid.",
+      "zh": "放置网格时每帧生成的部件数。",
+      "from": "legacy"
+    },
+    "Largest grid drawn as real ghost pieces. Bigger grids show an outline.": {
+      "src": "Largest grid drawn as real ghost pieces. Bigger grids show an outline.",
+      "zh": "以真实虚影部件绘制的最大网格。更大的网格只显示轮廓。",
+      "from": "legacy"
+    },
+    "R tilts the whole grid (tap": {
+      "src": "R tilts the whole grid (tap",
+      "zh": "R 键倾斜整个网格（点按",
+      "from": "legacy"
+    },
+    "pieces  |": {
+      "src": "pieces  |",
+      "zh": "个部件  |",
+      "from": "legacy"
+    },
+    "(preview shows the first": {
+      "src": "(preview shows the first",
+      "zh": "（预览显示前",
+      "from": "legacy"
+    },
+    "turns: auto (whichever way the grid runs, now": {
+      "src": "turns: auto (whichever way the grid runs, now",
+      "zh": "朝向：自动（随网格走向，当前",
+      "from": "legacy"
+    },
+    "Pitch": {
+      "src": "Pitch",
+      "zh": "俯仰",
+      "from": "legacy"
+    },
+    "Roll": {
+      "src": "Roll",
+      "zh": "侧倾",
+      "from": "legacy"
+    },
+    "Save...": {
+      "src": "Save...",
+      "zh": "保存…",
+      "from": "legacy"
+    },
+    "Left": {
+      "src": "Left",
+      "zh": "左",
+      "from": "legacy"
+    },
+    "Right": {
+      "src": "Right",
+      "zh": "右",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Aim at built pieces and press {0} to select them ({1} + {2}: the whole group).",
+      "replacement": "对准已建造的部件并按 {0} 选中（{1} + {2}：选中整组）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:GridPreview::KeyName",
+        "call:GridPreview::KeyName",
+        "call:GridPreview::KeyName"
+      ],
+      "homes": [
+        "method:SmartBuild.ControlPanel.RefreshLive"
+      ]
+    },
+    {
+      "template": "{0} piece",
+      "replacement": "{0}个部件",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:SmartBuild.ControlPanel.RefreshLive"
+      ]
+    },
+    {
+      "template": "R tilts the whole grid (tap {0})",
+      "replacement": "R 键倾斜整个网格（点按 {0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:GridPreview::KeyName"
+      ],
+      "homes": [
+        "method:SmartBuild.ControlPanel.BuildWindow"
+      ]
+    },
+    {
+      "template": "Designer box ({0})",
+      "replacement": "设计器框（{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:GridPreview::KeyName"
+      ],
+      "homes": [
+        "method:SmartBuild.ControlPanel.BuildWindow"
+      ]
+    },
+    {
+      "template": "Relative to the camera. {0} m per click, {1}: {2} m",
+      "replacement": "相对摄像机。每次点击 {0} 米，{1}：{2} 米",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString",
+        "call:GridPreview::KeyName",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:SmartBuild.ControlPanel.BuildWindow"
+      ]
+    },
+    {
+      "template": "HELD  |  TILT MODE  |  X {0}  Y {1}  Z {2}  |  gap {3} / {4} / {5} m{6}{7}  |  follows terrain{8}  |  {9} pieces  |  blocked cells checked on placement",
+      "replacement": "握持  |  倾斜模式  |  X {0}  Y {1}  Z {2}  |  间距 {3} / {4} / {5} 米{6}{7}  |  贴合地形{8}  |  {9}个部件  |  放置时检查受阻格",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Single::ToString",
+        "call:Single::ToString",
+        "call:Single::ToString",
+        "call:GridPreview::RotationAxisText",
+        "call:GridPreview::TurnText",
+        "call:GridPreview::StaggerText",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:SmartBuild.GridPreview.Draw"
+      ]
+    },
+    {
+      "template": "TILT MODE  |  Blueprint '{0}'  |  X {1}  Y {2}  Z {3}  |  gap {4} / {5} / {6} m{7}{8}  |  follows terrain{9}  |  {10} copy, {11} pieces (preview shows the first {12})  |  click to place, {13} to manage",
+      "replacement": "倾斜模式  |  蓝图“{0}”  |  X {1}  Y {2}  Z {3}  |  间距 {4} / {5} / {6} 米{7}{8}  |  贴合地形{9}  |  {10}复制，{11}个部件（预览显示前 {12} 个）  |  点击放置，{13} 管理",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Blueprint::get_Name",
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Single::ToString",
+        "call:Single::ToString",
+        "call:Single::ToString",
+        "call:GridPreview::RotationAxisText",
+        "call:GridPreview::TurnText",
+        "call:GridPreview::StaggerText",
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        ""
+      ],
+      "homes": [
+        "method:SmartBuild.GridPreview.DrawBlueprint"
+      ]
+    },
+    {
+      "template": "{0} piece, repeats with the grid controls (X / Z / X+Z)",
+      "replacement": "{0}个部件，使用网格控制键（X / Z / X+Z）重复排布",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:SmartBuild.HudRequirementsPatch.ShowBlueprint"
+      ]
+    },
+    {
+      "template": "{0} turns: auto (whichever way the grid runs, now {1})",
+      "replacement": "{0} 转向：自动（跟随网格方向，当前 {1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:GridPreview::KeyName",
+        "call:GridState::AxisLabel"
+      ],
+      "homes": [
+        "method:SmartBuild.Plugin.HandleKeys"
+      ]
+    },
+    {
+      "template": "Unexpected problem reading the file: {0}",
+      "replacement": "读取文件时发生意外错误：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.TryParse"
+      ]
+    },
+    {
+      "template": "Line {0}: this is not a SmartBuild blueprint file.",
+      "replacement": "第 {0} 行：这不是 SmartBuild 蓝图文件。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: the file version is missing.",
+      "replacement": "第 {0} 行：缺少文件版本。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: the name is given twice.",
+      "replacement": "第 {0} 行：名称重复。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: a piece line needs a name and 7 finite numbers.",
+      "replacement": "第 {0} 行：构件行需要名称和 7 个有效数字。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: sign text needs a piece line above it.",
+      "replacement": "第 {0} 行：招牌文字上方需要有构件行。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: this piece already has sign text.",
+      "replacement": "第 {0} 行：该构件已有招牌文字。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: a door state needs a piece line above it.",
+      "replacement": "第 {0} 行：门状态上方需要有构件行。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: this piece already has a door state.",
+      "replacement": "第 {0} 行：该构件已有门状态。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: a door state is a whole number.",
+      "replacement": "第 {0} 行：门状态应为整数。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Line {0}: not understood.",
+      "replacement": "第 {0} 行：无法识别。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintFile.Parse"
+      ]
+    },
+    {
+      "template": "Missing piece: {0} (this blueprint needs a mod that isn't loaded)",
+      "replacement": "缺少构件：{0}（该蓝图需要尚未加载的 MOD）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintPlacer/<Run>d__12.MoveNext"
+      ]
+    },
+    {
+      "template": "Stopped after {0} pieces: {1}",
+      "replacement": "在 {0} 个构件后停止：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintPlacer/<Run>d__12.MoveNext"
+      ]
+    },
+    {
+      "template": "{0}: could not be read ({1})",
+      "replacement": "{0}：无法读取（{1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.BlueprintStore.LoadAll"
+      ]
+    },
+    {
+      "template": "Need {0} {1}",
+      "replacement": "需要 {0} {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridCost.Shortage"
+      ]
+    },
+    {
+      "template": "Not enough materials for {0} pieces",
+      "replacement": "材料不足以建造 {0} 个构件",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridCost.Shortage"
+      ]
+    },
+    {
+      "template": "Blueprint held ({0} again to release)",
+      "replacement": "已握持蓝图（再次按 {0} 放下）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridHold.Toggle"
+      ]
+    },
+    {
+      "template": "The held grid is outside the loaded area ({0} m away); move closer to place it",
+      "replacement": "握持的网格在已加载区域之外（{0}米外）；请靠近后再放置",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridHold.OutOfReach"
+      ]
+    },
+    {
+      "template": "Placed {0} pieces",
+      "replacement": "已放置 {0} 个构件",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridPlacer/<Run>d__3.MoveNext"
+      ]
+    },
+    {
+      "template": "Press {0} to view build panel + controls",
+      "replacement": "按 {0} 查看建造面板与操作说明",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridPreview.DrawControls"
+      ]
+    },
+    {
+      "template": "{0} yaw {1}°",
+      "replacement": "{0} 偏航 {1}°",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridPreview.<TurnText>g__Add|34_0"
+      ]
+    },
+    {
+      "template": "{0} pitch {1}°",
+      "replacement": "{0} 俯仰 {1}°",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridPreview.<TurnText>g__Add|34_0"
+      ]
+    },
+    {
+      "template": "{0} roll {1}°",
+      "replacement": "{0} 翻滚 {1}°",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridPreview.<TurnText>g__Add|34_0"
+      ]
+    },
+    {
+      "template": "{0} {1} m",
+      "replacement": "{0} {1}米",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.GridPreview.<StaggerText>g__Add|35_0"
+      ]
+    },
+    {
+      "template": " ({0} already gone)",
+      "replacement": "（{0} 已消失）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.PlacementHistory/<RunUndo>d__19.MoveNext"
+      ]
+    },
+    {
+      "template": "Line {0}: {1}",
+      "replacement": "第 {0} 行：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.PlanBuildFile.ParseBlueprint"
+      ]
+    },
+    {
+      "template": "Line {0}: a VBuild piece line needs a name, a rotation (4 numbers) and a position (3 numbers).",
+      "replacement": "第 {0} 行：VBuild 构件行需要名称、旋转（4 个数字）和位置（3 个数字）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.PlanBuildFile.ParseVBuild"
+      ]
+    },
+    {
+      "template": "Line {0}: the rotation is zero.",
+      "replacement": "第 {0} 行：旋转为零。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.PlanBuildFile.ParseVBuild"
+      ]
+    },
+    {
+      "template": " ({0} couldn't be removed)",
+      "replacement": " ({0} 无法移除)",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartBuild.SelectionDelete/<Run>d__9.MoveNext"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_newest_snap_front": {
+      "src": "front",
+      "zh": "前方"
+    },
+    "mp_newest_snap_back": {
+      "src": "back",
+      "zh": "后方"
+    },
+    "mp_newest_snap_left": {
+      "src": "left",
+      "zh": "左"
+    },
+    "mp_newest_snap_right": {
+      "src": "right",
+      "zh": "右"
+    },
+    "mp_panel_reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "mp_tabs_dir_forward": {
+      "src": "Forward",
+      "zh": "前进"
+    },
+    "gui_terrainmod_rotation": {
+      "src": "Rotation",
+      "zh": "旋转"
+    },
+    "mp_admin_preset_undo_button": {
+      "src": "Undo",
+      "zh": "撤销"
+    },
+    "mp_hb_a_perf_title": {
+      "src": "Performance",
+      "zh": "性能"
+    },
+    "mp_stab_repair_tab": {
+      "src": "Repair",
+      "zh": "修理"
+    },
+    "hoe_undo_empty": {
+      "src": "Nothing to undo",
+      "zh": "没有可撤销的操作"
+    },
+    "sls_cfg_button_discard": {
+      "src": "Discard",
+      "zh": "丢弃"
+    },
+    "piece_plateautem_hold": {
+      "src": "Hold",
+      "zh": "锁定"
+    },
+    "vnpc_items": {
+      "src": "items",
+      "zh": "件物品"
+    },
+    "mp_compass_bottom": {
+      "src": "bottom",
+      "zh": "底部"
+    },
+    "mp_blueprints_guide_title": {
+      "src": "Blueprints",
+      "zh": "蓝图"
+    },
+    "mp_admin_clear": {
+      "src": "Clear",
+      "zh": "清空"
+    },
+    "vnpc_trade_close": {
+      "src": "Close",
+      "zh": "关闭"
+    },
+    "vnpc_opt_back": {
+      "src": "Back",
+      "zh": "返回"
+    },
+    "mp_squeue_down": {
+      "src": "Down",
+      "zh": "下"
+    },
+    "mp_tabs_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "vnpc_look_height": {
+      "src": "Height",
+      "zh": "高度"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  }
+}

@@ -1,0 +1,706 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.zellds.smartcraftstorage",
+    "targetName": "SmartCraftStorage",
+    "targetVersion": "0.12.1",
+    "displayName": "Smart Craft Storage - 智能制作与仓储",
+    "md5": "c0c6199020e9f47c7d61d4eb6198ef58",
+    "size": 75264
+  },
+  "objects": {
+    "config_section": {
+      "Debug": "调试",
+      "Crafting": "制作",
+      "Radii": "半径",
+      "Output": "产出",
+      "Stations": "工作站",
+      "Charcoal Kiln": "炭窑",
+      "Fermenter": "发酵桶",
+      "Animals": "动物",
+      "Hotkeys": "快捷键",
+      "Plant Harvest (In Test)": "植物采收（测试中）"
+    },
+    "config": {
+      "Debug::DebugLogging": {
+        "name": "调试日志",
+        "desc": {
+          "src": "Log extra detail about automated decisions (which chest was picked, why one was skipped, etc.) to help diagnose a report. Off by default since it's verbose.",
+          "zh": "记录自动决策的额外细节（选择了哪个宝箱、为何跳过某个等），以便排查问题。因输出较多，默认关闭。"
+        }
+      },
+      "Crafting::ShowAvailableAmounts": {
+        "name": "显示可用数量",
+        "desc": {
+          "src": "Show how much of each ingredient you can actually spend, in brackets after the required amount (e.g. \"10(34)\"). Includes nearby chests wherever crafting from them is allowed.",
+          "zh": "在所需数量后用方括号显示每种材料实际可用的数量（例如 \"10(34)\"）。在允许从附近宝箱取材的地方，也会把宝箱算进去。"
+        }
+      },
+      "Crafting::AvailableAmountFormat": {
+        "name": "可用数量格式",
+        "desc": {
+          "src": "How that amount is written. Compact is the narrowest and abbreviates past a thousand: \"10(1.1k)\". Exact spells the number out in the same small brackets: \"10(1087)\". Spaced writes it at the game's own text size with a space in front: \"10 (1087)\" — the widest, and the one most likely to be shrunk to fit the slot. Ignored while ShowAvailableAmounts is off.",
+          "zh": "该数量的书写方式。「紧凑」最窄，超过一千时改用缩写：\"10(1.1k)\"。「精确」在同样的小括号里写出完整数字：\"10(1087)\"。「加空格」用游戏原本的字号并在前面加一个空格：\"10 (1087)\" —— 最宽，也最容易被缩小以塞进格子。ShowAvailableAmounts 关闭时本项无效。"
+        },
+        "value:Compact": "紧凑",
+        "value:Exact": "精确",
+        "value:Spaced": "带空格"
+      },
+      "Radii::QuickStackRadius": {
+        "name": "快速堆叠半径",
+        "desc": {
+          "src": "Radius (in meters) in which quick-stack and restock search for nearby chests.",
+          "zh": "快速堆叠与补货搜索附近宝箱的半径（米）。"
+        }
+      },
+      "Radii::CraftingChestRadius": {
+        "name": "制作箱半径",
+        "desc": {
+          "src": "Radius (in meters) in which crafting/building considers items from nearby chests.",
+          "zh": "制作／建造时纳入附近宝箱物品的半径（米）。"
+        }
+      },
+      "Output::ChestOutputStrategy": {
+        "name": "箱子产出策略",
+        "desc": {
+          "src": "Which nearby chest a station's finished product goes into. PreferSorted keeps your sorting: a chest that already holds that item beats a closer one, and the nearest chest is only used when no chest nearby holds it yet (or they're all full). Nearest always takes the closest chest with room, which is how this worked before.",
+          "zh": "工作站成品存入哪个附近宝箱。「优先已分类」会保留你的分类习惯：已经装着该物品的宝箱优先于更近的宝箱，只有附近还没有任何宝箱装着它（或它们都满了）时才用最近的宝箱。「就近」始终选最近且还有空位的宝箱，也就是原先的做法。"
+        },
+        "value:PreferSorted": "优先已排序",
+        "value:Nearest": "最近的"
+      },
+      "Stations::FireplaceRadius": {
+        "name": "火盆半径",
+        "desc": {
+          "src": "Radius (in meters) in which fireplaces/torches/hearths search nearby chests for fuel.",
+          "zh": "壁炉／火把／灶在多大半径（米）内会向附近宝箱找燃料。"
+        }
+      },
+      "Stations::SmelterKilnRadius": {
+        "name": "冶炼炉与窑半径",
+        "desc": {
+          "src": "Radius (in meters) shared between smelters and charcoal kilns to search nearby chests.",
+          "zh": "冶炼炉与木炭窑共用多大半径（米）搜索附近宝箱。"
+        }
+      },
+      "Stations::CookingStationRadius": {
+        "name": "烹饪台半径",
+        "desc": {
+          "src": "Radius (in meters) in which cooking stations search nearby chests for raw food.",
+          "zh": "烹饪台在多大半径（米）内会从附近宝箱取生食材。"
+        }
+      },
+      "Stations::BeehiveRadius": {
+        "name": "蜂巢半径",
+        "desc": {
+          "src": "Radius (in meters) in which beehives search nearby chests to store harvested honey.",
+          "zh": "蜂房在多大半径（米）内会把采到的蜂蜜存进附近宝箱。"
+        }
+      },
+      "Stations::FermenterRadius": {
+        "name": "发酵桶半径",
+        "desc": {
+          "src": "Radius (in meters) in which fermenters search nearby chests for mead/potion bases and to store the finished product.",
+          "zh": "发酵器在多大半径（米）内会从附近宝箱取蜜酒／药水主成分，并把成品存进去。"
+        }
+      },
+      "Stations::FireplaceAutoRefuel": {
+        "name": "火盆自动添柴",
+        "desc": {
+          "src": "Fireplaces/torches automatically pull fuel from nearby chests.",
+          "zh": "壁炉／火把会自动从附近宝箱取燃料。"
+        }
+      },
+      "Stations::SmelterAutoRefuel": {
+        "name": "冶炼炉自动添燃料",
+        "desc": {
+          "src": "Smelters automatically pull ore/fuel from nearby chests.",
+          "zh": "冶炼炉会自动从附近宝箱取矿石和燃料。"
+        }
+      },
+      "Stations::SmelterAutoRefuelBlacklist": {
+        "name": "冶炼炉添燃料黑名单",
+        "desc": {
+          "src": "Comma-separated items that smelter-type stations (smelter, blast furnace, windmill, spinning wheel, eitr refinery) must never pull from nearby chests on their own. Use the prefab name (Oat), the item token ($item_oat) or the name shown in game (Oats); case does not matter. You can still feed a blocked item by hand. Oat is listed by default because it is also a cooking ingredient, and the windmill would otherwise grind your whole stock. Charcoal kiln wood has its own setting, KilnRegularWoodOnly.",
+          "zh": "以英文逗号分隔的物品列表，冶炼类设施（冶炼炉、高炉、风车、纺车、埃达之能精炼厂）绝不会自行从附近的箱子里取这些物品。可以填预制体名（Oat）、物品标记（$item_oat）或游戏里显示的名称（Oats）；大小写不敏感。被拦下的物品你仍然可以手动喂进去。默认列入燕麦，因为它同时也是烹饪食材，否则风车会把你整批库存都磨掉。木炭窑的木材有单独设置「KilnRegularWoodOnly」。"
+        },
+        "value": {
+          "src": "Oat",
+          "zh": ""
+        }
+      },
+      "Stations::WindmillAutomation": {
+        "name": "风车自动化",
+        "desc": {
+          "src": "Turn off to make the mod ignore windmills completely: they stop pulling ingredients from nearby chests, and what they produce is no longer stored in a chest, it drops as in the base game.",
+          "zh": "关掉后本 MOD 完全不管风车：风车不再从附近的箱子里拿材料，产出的东西也不再存进箱子，而是像原版一样掉在地上。"
+        }
+      },
+      "Stations::SpinningWheelAutomation": {
+        "name": "纺车自动化",
+        "desc": {
+          "src": "Turn off to make the mod ignore spinning wheels completely: they stop pulling ingredients from nearby chests, and what they produce is no longer stored in a chest, it drops as in the base game.",
+          "zh": "关掉后本 MOD 完全不管纺车：纺车不再从附近的箱子里拿材料，产出的东西也不再存进箱子，而是像原版一样掉在地上。"
+        }
+      },
+      "Stations::BlastFurnaceAutomation": {
+        "name": "高炉自动化",
+        "desc": {
+          "src": "Turn off to make the mod ignore blast furnaces completely: they stop pulling ingredients from nearby chests, and what they produce is no longer stored in a chest, it drops as in the base game.",
+          "zh": "关掉后本 MOD 完全不管高炉：高炉不再从附近的箱子里拿材料，产出的东西也不再存进箱子，而是像原版一样掉在地上。"
+        }
+      },
+      "Stations::EitrRefineryAutomation": {
+        "name": "埃达之能提炼器自动化",
+        "desc": {
+          "src": "Turn off to make the mod ignore eitr refineries completely: they stop pulling ingredients from nearby chests, and what they produce is no longer stored in a chest, it drops as in the base game.",
+          "zh": "关掉后本 MOD 完全不管埃达之能提炼器：它不再从附近的箱子里拿材料，产出的东西也不再存进箱子，而是像原版一样掉在地上。"
+        }
+      },
+      "Stations::SmelterAutoCollect": {
+        "name": "冶炼炉自动收集",
+        "desc": {
+          "src": "Smelters store the produced bar in a nearby chest instead of dropping it on the ground. Which chest is picked is set by ChestOutputStrategy.",
+          "zh": "冶炼炉会把产出的金属锭存入附近宝箱，而不是丢在地上。存入哪个宝箱由 ChestOutputStrategy 决定。"
+        }
+      },
+      "Stations::KilnAutoRefuel": {
+        "name": "窑自动添燃料",
+        "desc": {
+          "src": "Charcoal kilns automatically pull wood from nearby chests.",
+          "zh": "木炭窑会自动从附近宝箱取木材。"
+        }
+      },
+      "Stations::KilnAutoCollect": {
+        "name": "窑自动收集",
+        "desc": {
+          "src": "Charcoal kilns store the coal they produce (or feed nearby smelters first) instead of dropping it on the ground.",
+          "zh": "木炭窑会把产出的木炭（优先先供给附近的冶炼炉）存起来，而不是丢在地上。"
+        }
+      },
+      "Stations::CookingStationAutoRefuel": {
+        "name": "烹饪台自动添燃料",
+        "desc": {
+          "src": "Cooking stations (including stone ovens) automatically pull raw food and fuel from nearby chests.",
+          "zh": "烹饪台（包括石炉）会自动从附近的箱子拉取生食和燃料。"
+        }
+      },
+      "Stations::CookingStationAutoCollect": {
+        "name": "烹饪台自动收集",
+        "desc": {
+          "src": "Cooking stations collect finished food on their own and store it in a nearby chest, without needing to interact. Which chest is picked is set by ChestOutputStrategy.",
+          "zh": "烹饪台会自行收取做好的食物并存入附近宝箱，无需手动交互。存入哪个宝箱由 ChestOutputStrategy 决定。"
+        }
+      },
+      "Stations::BeehiveAutoCollect": {
+        "name": "蜂巢自动收集",
+        "desc": {
+          "src": "Beehives harvest honey on their own as soon as it's ready and store it in a nearby chest, without needing to interact. Which chest is picked is set by ChestOutputStrategy.",
+          "zh": "蜂蜜一成熟，蜂房就会自行收取并存入附近宝箱，无需手动交互。存入哪个宝箱由 ChestOutputStrategy 决定。"
+        }
+      },
+      "Stations::FermenterAutoProcess": {
+        "name": "发酵桶自动加工",
+        "desc": {
+          "src": "Fermenters automatically pull any mead/potion base from nearby chests (mead, resistances, etc.) and store the finished product in a nearby chest once ready. Which chest is picked is set by ChestOutputStrategy.",
+          "zh": "发酵器会自动从附近宝箱取任何蜜酒／药水主成分（蜜酒、抗性等），酿好后把成品存入附近宝箱。存入哪个宝箱由 ChestOutputStrategy 决定。"
+        }
+      },
+      "Charcoal Kiln::KilnWoodBuffer": {
+        "name": "窑木材储备量",
+        "desc": {
+          "src": "Wood level the kiln tries to keep in its internal queue (not its max capacity).",
+          "zh": "木炭窑内部队列中要维持的木材数量（不含其最大容量）。"
+        }
+      },
+      "Charcoal Kiln::KilnMaxCoalInChest": {
+        "name": "箱中木炭上限",
+        "desc": {
+          "src": "The kiln stops pulling new wood once nearby chest(s) already hold this much coal combined.",
+          "zh": "附近宝箱中已有的木炭合计达到这个数量后，木炭窑就不再取新木材。"
+        }
+      },
+      "Charcoal Kiln::KilnFeedStrategy": {
+        "name": "窑供料策略",
+        "desc": {
+          "src": "How the kiln picks which nearby smelter to feed first with the coal it produces.",
+          "zh": "木炭窑把自己产出的木炭优先供给哪一座附近冶炼炉的选择方式。"
+        },
+        "value:LeastFuelFirst": "燃料少者优先",
+        "value:Nearest": "最近的"
+      },
+      "Charcoal Kiln::KilnRegularWoodOnly": {
+        "name": "窑仅使用普通木材",
+        "desc": {
+          "src": "The kiln only pulls regular Wood from nearby chests, skipping Fine Wood and Core Wood (all three convert to coal at the same rate in vanilla, so burning the better ones is pure waste). Disable to let it pull any wood type it accepts.",
+          "zh": "木炭窑只从附近宝箱取普通木材，跳过细木和圆木（原版中三者的出炭率相同，烧掉更好的纯属浪费）。关闭后可取它接受的任意木材类型。"
+        }
+      },
+      "Fermenter::FermenterDurationOverride": {
+        "name": "发酵时长覆盖",
+        "desc": {
+          "src": "Overrides how long (in seconds) a fermenter takes to finish, for every base it processes. 0 means don't override: the fermenter keeps its own vanilla duration.",
+          "zh": "覆盖发酵器加工各类主成分所需的完成时间（秒）。0 表示不覆盖：发酵器保持原版时长。"
+        }
+      },
+      "Animals::AnimalFeederRadius": {
+        "name": "喂食器半径",
+        "desc": {
+          "src": "Radius (in meters) in which hungry tameable animals search nearby chests for food.",
+          "zh": "饥饿的可驯服动物在多大半径（米）内会向附近宝箱找食物。"
+        }
+      },
+      "Animals::AnimalAutoFeed": {
+        "name": "动物自动喂食",
+        "desc": {
+          "src": "Tameable animals (wild being tamed, or already tamed) automatically pull compatible food from nearby chests.",
+          "zh": "可驯服动物（正在驯化的野生个体，或已经驯服的）会自动从附近宝箱取合适的食物。"
+        }
+      },
+      "Hotkeys::QuickStackShortcut": {
+        "name": "快速堆叠快捷键",
+        "desc": {
+          "src": "Shortcut to stash inventory items into nearby chests (quick-stack). Click the value in Configuration Manager and press the key combo you want.",
+          "zh": "把背包物品存入附近宝箱的快捷键（快速堆叠）。在配置管理器中点击该项数值，再按下想要的组合键。"
+        }
+      },
+      "Hotkeys::RestockShortcut": {
+        "name": "补货快捷键",
+        "desc": {
+          "src": "Shortcut to refill items marked for restock from nearby chests. Click the value in Configuration Manager and press the key combo you want.",
+          "zh": "从附近宝箱补货已标记物品的快捷键。在配置管理器中点击该项数值，再按下想要的组合键。"
+        }
+      },
+      "Hotkeys::LockClickShortcut": {
+        "name": "锁定点击快捷键",
+        "desc": {
+          "src": "Key(s) held while left-clicking an inventory item to toggle its lock. Independent of RestockMarkClickShortcut.",
+          "zh": "左键点击背包物品时按住即可切换其锁定状态的按键。与 RestockMarkClickShortcut 相互独立。"
+        }
+      },
+      "Hotkeys::RestockMarkClickShortcut": {
+        "name": "补货标记快捷键",
+        "desc": {
+          "src": "Key(s) held while left-clicking an item to mark it for restock instead of toggling lock. Independent of LockClickShortcut — does not require it to also be held.",
+          "zh": "左键点击物品时按住即可将其标记为补货（而非切换锁定）的按键。与 LockClickShortcut 相互独立 —— 无需同时按住它。"
+        }
+      },
+      "Plant Harvest (In Test)::PlantHarvestRadius": {
+        "name": "植物采收半径",
+        "desc": {
+          "src": "Radius (in meters), around the player, in which ripe crops are harvested automatically and stored in a nearby chest.",
+          "zh": "以玩家为中心多大半径（米）内会自动收割成熟作物并存入附近宝箱。"
+        }
+      },
+      "Plant Harvest (In Test)::PlantAutoHarvest": {
+        "name": "植物自动采收",
+        "desc": {
+          "src": "Experimental: automatically harvests ripe cultivated crops near the player and stores them in a nearby chest (see ChestOutputStrategy). Off by default, test it before relying on it.",
+          "zh": "实验性功能：自动收割玩家附近成熟的种植作物并存入附近宝箱（见 ChestOutputStrategy）。默认关闭，依赖它之前请先测试。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Charcoal Kiln": {
+      "src": "Charcoal Kiln",
+      "zh": "木炭窑",
+      "seg": "names"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "No chest nearby.": {
+      "src": "No chest nearby.",
+      "zh": "附近没有宝箱。",
+      "seg": "tips"
+    },
+    "Stashed $1 item(s) into nearby chests.": {
+      "src": "Stashed $1 item(s) into nearby chests.",
+      "zh": "已将 $1 件物品存入附近的宝箱。",
+      "seg": "tips"
+    },
+    "Nothing to stash into nearby chests.": {
+      "src": "Nothing to stash into nearby chests.",
+      "zh": "没有可存入附近宝箱的物品。",
+      "seg": "tips"
+    },
+    "No items marked for restock.": {
+      "src": "No items marked for restock.",
+      "zh": "没有标记为补货的物品。",
+      "seg": "tips"
+    },
+    "Restocked $1 item(s).": {
+      "src": "Restocked $1 item(s).",
+      "zh": "已补货 $1 件物品。",
+      "seg": "tips"
+    },
+    "Nothing to restock from nearby chests.": {
+      "src": "Nothing to restock from nearby chests.",
+      "zh": "附近宝箱里没有可补的货物。",
+      "seg": "tips"
+    },
+    "Nenhum item marcado pra restock.": {
+      "src": "Nenhum item marcado pra restock.",
+      "zh": "没有标记为补货的物品。",
+      "seg": "tips"
+    },
+    "Se guardaron $1 objeto(s) en cofres cercanos.": {
+      "src": "Se guardaron $1 objeto(s) en cofres cercanos.",
+      "zh": "已将 $1 件物品存入附近的宝箱。",
+      "seg": "tips"
+    },
+    "No hay nada que guardar en cofres cercanos.": {
+      "src": "No hay nada que guardar en cofres cercanos.",
+      "zh": "没有可存入附近宝箱的物品。",
+      "seg": "tips"
+    },
+    "No hay objetos marcados para reabastecer.": {
+      "src": "No hay objetos marcados para reabastecer.",
+      "zh": "没有标记为补货的物品。",
+      "seg": "tips"
+    },
+    "Reabastecido(s) $1 objeto(s).": {
+      "src": "Reabastecido(s) $1 objeto(s).",
+      "zh": "已补货 $1 件物品。",
+      "seg": "tips"
+    },
+    "No hay nada que reabastecer desde cofres cercanos.": {
+      "src": "No hay nada que reabastecer desde cofres cercanos.",
+      "zh": "附近宝箱里没有可补的货物。",
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "seg": "tips"
+    },
+    "Stations": {
+      "src": "Stations",
+      "zh": "工作站",
+      "seg": "tips"
+    },
+    "Radius (in meters) in which fireplaces/torches/hearths search nearby chests for fuel.": {
+      "src": "Radius (in meters) in which fireplaces/torches/hearths search nearby chests for fuel.",
+      "zh": "壁炉／火把／灶在多大半径（米）内会向附近宝箱找燃料。",
+      "seg": "tips"
+    },
+    "Radius (in meters) shared between smelters and charcoal kilns to search nearby chests.": {
+      "src": "Radius (in meters) shared between smelters and charcoal kilns to search nearby chests.",
+      "zh": "冶炼炉与木炭窑共用多大半径（米）搜索附近宝箱。",
+      "seg": "tips"
+    },
+    "Radius (in meters) in which cooking stations search nearby chests for raw food.": {
+      "src": "Radius (in meters) in which cooking stations search nearby chests for raw food.",
+      "zh": "烹饪台在多大半径（米）内会从附近宝箱取生食材。",
+      "seg": "tips"
+    },
+    "Radius (in meters) in which beehives search nearby chests to store harvested honey.": {
+      "src": "Radius (in meters) in which beehives search nearby chests to store harvested honey.",
+      "zh": "蜂房在多大半径（米）内会把采到的蜂蜜存进附近宝箱。",
+      "seg": "tips"
+    },
+    "Radius (in meters) in which fermenters search nearby chests for mead/potion bases and to store the finished product.": {
+      "src": "Radius (in meters) in which fermenters search nearby chests for mead/potion bases and to store the finished product.",
+      "zh": "发酵器在多大半径（米）内会从附近宝箱取蜜酒／药水主成分，并把成品存进去。",
+      "seg": "tips"
+    },
+    "Fireplaces/torches automatically pull fuel from nearby chests.": {
+      "src": "Fireplaces/torches automatically pull fuel from nearby chests.",
+      "zh": "壁炉／火把会自动从附近宝箱取燃料。",
+      "seg": "tips"
+    },
+    "Smelters automatically pull ore/fuel from nearby chests.": {
+      "src": "Smelters automatically pull ore/fuel from nearby chests.",
+      "zh": "冶炼炉会自动从附近宝箱取矿石和燃料。",
+      "seg": "tips"
+    },
+    "spinning wheels": {
+      "src": "spinning wheels",
+      "zh": "纺车",
+      "seg": "tips"
+    },
+    "blast furnaces": {
+      "src": "blast furnaces",
+      "zh": "高炉",
+      "seg": "tips"
+    },
+    "eitr refineries": {
+      "src": "eitr refineries",
+      "zh": "埃达精炼器",
+      "seg": "tips"
+    },
+    "Smelters store the produced bar in a nearby chest instead of dropping it on the ground. Which chest is picked is set by ChestOutputStrategy.": {
+      "src": "Smelters store the produced bar in a nearby chest instead of dropping it on the ground. Which chest is picked is set by ChestOutputStrategy.",
+      "zh": "冶炼炉会把产出的金属锭存入附近宝箱，而不是丢在地上。存入哪个宝箱由 ChestOutputStrategy 决定。",
+      "seg": "tips"
+    },
+    "Charcoal kilns automatically pull wood from nearby chests.": {
+      "src": "Charcoal kilns automatically pull wood from nearby chests.",
+      "zh": "木炭窑会自动从附近宝箱取木材。",
+      "seg": "tips"
+    },
+    "Charcoal kilns store the coal they produce (or feed nearby smelters first) instead of dropping it on the ground.": {
+      "src": "Charcoal kilns store the coal they produce (or feed nearby smelters first) instead of dropping it on the ground.",
+      "zh": "木炭窑会把产出的木炭（优先先供给附近的冶炼炉）存起来，而不是丢在地上。",
+      "seg": "tips"
+    },
+    "Cooking stations (including stone ovens) automatically pull raw food and fuel from nearby chests.": {
+      "src": "Cooking stations (including stone ovens) automatically pull raw food and fuel from nearby chests.",
+      "zh": "烹饪台（包括石炉）会自动从附近的箱子拉取生食和燃料。",
+      "seg": "tips"
+    },
+    "Cooking stations collect finished food on their own and store it in a nearby chest, without needing to interact. Which chest is picked is set by ChestOutputStrategy.": {
+      "src": "Cooking stations collect finished food on their own and store it in a nearby chest, without needing to interact. Which chest is picked is set by ChestOutputStrategy.",
+      "zh": "烹饪台会自行收取做好的食物并存入附近宝箱，无需手动交互。存入哪个宝箱由 ChestOutputStrategy 决定。",
+      "seg": "tips"
+    },
+    "Beehives harvest honey on their own as soon as it's ready and store it in a nearby chest, without needing to interact. Which chest is picked is set by ChestOutputStrategy.": {
+      "src": "Beehives harvest honey on their own as soon as it's ready and store it in a nearby chest, without needing to interact. Which chest is picked is set by ChestOutputStrategy.",
+      "zh": "蜂蜜一成熟，蜂房就会自行收取并存入附近宝箱，无需手动交互。存入哪个宝箱由 ChestOutputStrategy 决定。",
+      "seg": "tips"
+    },
+    "Fermenters automatically pull any mead/potion base from nearby chests (mead, resistances, etc.) and store the finished product in a nearby chest once ready. Which chest is picked is set by ChestOutputStrategy.": {
+      "src": "Fermenters automatically pull any mead/potion base from nearby chests (mead, resistances, etc.) and store the finished product in a nearby chest once ready. Which chest is picked is set by ChestOutputStrategy.",
+      "zh": "发酵器会自动从附近宝箱取任何蜜酒／药水主成分（蜜酒、抗性等），酿好后把成品存入附近宝箱。存入哪个宝箱由 ChestOutputStrategy 决定。",
+      "seg": "tips"
+    },
+    "Wood level the kiln tries to keep in its internal queue (not its max capacity).": {
+      "src": "Wood level the kiln tries to keep in its internal queue (not its max capacity).",
+      "zh": "木炭窑内部队列中要维持的木材数量（不含其最大容量）。",
+      "seg": "tips"
+    },
+    "The kiln stops pulling new wood once nearby chest(s) already hold this much coal combined.": {
+      "src": "The kiln stops pulling new wood once nearby chest(s) already hold this much coal combined.",
+      "zh": "附近宝箱中已有的木炭合计达到这个数量后，木炭窑就不再取新木材。",
+      "seg": "tips"
+    },
+    "How the kiln picks which nearby smelter to feed first with the coal it produces.": {
+      "src": "How the kiln picks which nearby smelter to feed first with the coal it produces.",
+      "zh": "木炭窑把自己产出的木炭优先供给哪一座附近冶炼炉的选择方式。",
+      "seg": "tips"
+    },
+    "The kiln only pulls regular Wood from nearby chests, skipping Fine Wood and Core Wood (all three convert to coal at the same rate in vanilla, so burning the better ones is pure waste). Disable to let it pull any wood type it accepts.": {
+      "src": "The kiln only pulls regular Wood from nearby chests, skipping Fine Wood and Core Wood (all three convert to coal at the same rate in vanilla, so burning the better ones is pure waste). Disable to let it pull any wood type it accepts.",
+      "zh": "木炭窑只从附近宝箱取普通木材，跳过细木和圆木（原版中三者的出炭率相同，烧掉更好的纯属浪费）。关闭后可取它接受的任意木材类型。",
+      "seg": "tips"
+    },
+    "Fermenter": {
+      "src": "Fermenter",
+      "zh": "发酵桶",
+      "seg": "tips"
+    },
+    "Overrides how long (in seconds) a fermenter takes to finish, for every base it processes. 0 means don't override: the fermenter keeps its own vanilla duration.": {
+      "src": "Overrides how long (in seconds) a fermenter takes to finish, for every base it processes. 0 means don't override: the fermenter keeps its own vanilla duration.",
+      "zh": "覆盖发酵器加工各类主成分所需的完成时间（秒）。0 表示不覆盖：发酵器保持原版时长。",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Plant Harvest (In Test)": {
+      "src": "Plant Harvest (In Test)",
+      "zh": "作物收割（测试中）",
+      "seg": "tips"
+    },
+    "Radius (in meters), around the player, in which ripe crops are harvested automatically and stored in a nearby chest.": {
+      "src": "Radius (in meters), around the player, in which ripe crops are harvested automatically and stored in a nearby chest.",
+      "zh": "以玩家为中心多大半径（米）内会自动收割成熟作物并存入附近宝箱。",
+      "seg": "tips"
+    },
+    "Experimental: automatically harvests ripe cultivated crops near the player and stores them in a nearby chest (see ChestOutputStrategy). Off by default, test it before relying on it.": {
+      "src": "Experimental: automatically harvests ripe cultivated crops near the player and stores them in a nearby chest (see ChestOutputStrategy). Off by default, test it before relying on it.",
+      "zh": "实验性功能：自动收割玩家附近成熟的种植作物并存入附近宝箱（见 ChestOutputStrategy）。默认关闭，依赖它之前请先测试。",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Drop": {
+      "src": "Drop",
+      "zh": "掉落",
+      "seg": "tips"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "seg": "tips"
+    },
+    "Hotkeys": {
+      "src": "Hotkeys",
+      "zh": "快捷键",
+      "seg": "tips"
+    },
+    "Shortcut to stash inventory items into nearby chests (quick-stack). Click the value in Configuration Manager and press the key combo you want.": {
+      "src": "Shortcut to stash inventory items into nearby chests (quick-stack). Click the value in Configuration Manager and press the key combo you want.",
+      "zh": "把背包物品存入附近宝箱的快捷键（快速堆叠）。在配置管理器中点击该项数值，再按下想要的组合键。",
+      "seg": "tips"
+    },
+    "Shortcut to refill items marked for restock from nearby chests. Click the value in Configuration Manager and press the key combo you want.": {
+      "src": "Shortcut to refill items marked for restock from nearby chests. Click the value in Configuration Manager and press the key combo you want.",
+      "zh": "从附近宝箱补货已标记物品的快捷键。在配置管理器中点击该项数值，再按下想要的组合键。",
+      "seg": "tips"
+    },
+    "Key(s) held while left-clicking an inventory item to toggle its lock. Independent of RestockMarkClickShortcut.": {
+      "src": "Key(s) held while left-clicking an inventory item to toggle its lock. Independent of RestockMarkClickShortcut.",
+      "zh": "左键点击背包物品时按住即可切换其锁定状态的按键。与 RestockMarkClickShortcut 相互独立。",
+      "seg": "tips"
+    },
+    "Key(s) held while left-clicking an item to mark it for restock instead of toggling lock. Independent of LockClickShortcut — does not require it to also be held.": {
+      "src": "Key(s) held while left-clicking an item to mark it for restock instead of toggling lock. Independent of LockClickShortcut — does not require it to also be held.",
+      "zh": "左键点击物品时按住即可将其标记为补货（而非切换锁定）的按键。与 LockClickShortcut 相互独立 —— 无需同时按住它。",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Log extra detail about automated decisions (which chest was picked, why one was skipped, etc.) to help diagnose a report. Off by default since it's verbose.": {
+      "src": "Log extra detail about automated decisions (which chest was picked, why one was skipped, etc.) to help diagnose a report. Off by default since it's verbose.",
+      "zh": "记录自动化决策的额外细节（选用了哪个箱子、为何跳过某个箱子等），以便诊断问题报告。默认关闭，因为日志较为冗长。",
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "seg": "tips"
+    },
+    "Show how much of each ingredient you can actually spend, in brackets after the required amount (e.g. \"10(34)\"). Includes nearby chests wherever crafting from them is allowed.": {
+      "src": "Show how much of each ingredient you can actually spend, in brackets after the required amount (e.g. \"10(34)\"). Includes nearby chests wherever crafting from them is allowed.",
+      "zh": "在所需数量后用方括号显示每种材料实际可用的数量（例如 \"10(34)\"）。在允许从附近宝箱取材的地方，也会把宝箱算进去。",
+      "seg": "tips"
+    },
+    "How that amount is written. Compact is the narrowest and abbreviates past a thousand: \"10(1.1k)\". Exact spells the number out in the same small brackets: \"10(1087)\". Spaced writes it at the game's own text size with a space in front: \"10 (1087)\" — the widest, and the one most likely to be shrunk to fit the slot. Ignored while ShowAvailableAmounts is off.": {
+      "src": "How that amount is written. Compact is the narrowest and abbreviates past a thousand: \"10(1.1k)\". Exact spells the number out in the same small brackets: \"10(1087)\". Spaced writes it at the game's own text size with a space in front: \"10 (1087)\" — the widest, and the one most likely to be shrunk to fit the slot. Ignored while ShowAvailableAmounts is off.",
+      "zh": "该数量的书写方式。「紧凑」最窄，超过一千时改用缩写：\"10(1.1k)\"。「精确」在同样的小括号里写出完整数字：\"10(1087)\"。「加空格」用游戏原本的字号并在前面加一个空格：\"10 (1087)\" —— 最宽，也最容易被缩小以塞进格子。ShowAvailableAmounts 关闭时本项无效。",
+      "seg": "tips"
+    },
+    "Radii": {
+      "src": "Radii",
+      "zh": "半径",
+      "seg": "tips"
+    },
+    "Radius (in meters) in which quick-stack and restock search for nearby chests.": {
+      "src": "Radius (in meters) in which quick-stack and restock search for nearby chests.",
+      "zh": "快速堆叠与补货搜索附近宝箱的半径（米）。",
+      "seg": "tips"
+    },
+    "Radius (in meters) in which crafting/building considers items from nearby chests.": {
+      "src": "Radius (in meters) in which crafting/building considers items from nearby chests.",
+      "zh": "制作／建造时纳入附近宝箱物品的半径（米）。",
+      "seg": "tips"
+    },
+    "Output": {
+      "src": "Output",
+      "zh": "输出",
+      "seg": "tips"
+    },
+    "Which nearby chest a station's finished product goes into. PreferSorted keeps your sorting: a chest that already holds that item beats a closer one, and the nearest chest is only used when no chest nearby holds it yet (or they're all full). Nearest always takes the closest chest with room, which is how this worked before.": {
+      "src": "Which nearby chest a station's finished product goes into. PreferSorted keeps your sorting: a chest that already holds that item beats a closer one, and the nearest chest is only used when no chest nearby holds it yet (or they're all full). Nearest always takes the closest chest with room, which is how this worked before.",
+      "zh": "工作站成品存入哪个附近宝箱。「优先已分类」会保留你的分类习惯：已经装着该物品的宝箱优先于更近的宝箱，只有附近还没有任何宝箱装着它（或它们都满了）时才用最近的宝箱。「就近」始终选最近且还有空位的宝箱，也就是原先的做法。",
+      "seg": "tips"
+    },
+    "Animals": {
+      "src": "Animals",
+      "zh": "动物",
+      "seg": "tips"
+    },
+    "Radius (in meters) in which hungry tameable animals search nearby chests for food.": {
+      "src": "Radius (in meters) in which hungry tameable animals search nearby chests for food.",
+      "zh": "饥饿的可驯服动物在多大半径（米）内会向附近宝箱找食物。",
+      "seg": "tips"
+    },
+    "Tameable animals (wild being tamed, or already tamed) automatically pull compatible food from nearby chests.": {
+      "src": "Tameable animals (wild being tamed, or already tamed) automatically pull compatible food from nearby chests.",
+      "zh": "可驯服动物（正在驯化的野生个体，或已经驯服的）会自动从附近宝箱取合适的食物。",
+      "seg": "tips"
+    },
+    "6<size=60%>(14)</size>": {
+      "src": "6<size=60%>(14)</size>",
+      "zh": "6<size=60%>(14)</size>",
+      "seg": "runtime"
+    },
+    "Turn off to make the mod ignore": {
+      "src": "Turn off to make the mod ignore",
+      "zh": "关闭后将使模组忽略"
+    },
+    "completely: they stop pulling ingredients from nearby chests, and what they produce is no longer stored in a chest, it drops as in the base game.": {
+      "src": "completely: they stop pulling ingredients from nearby chests, and what they produce is no longer stored in a chest, it drops as in the base game.",
+      "zh": "这些设备：它们不再从附近箱子拉取原料，产出也不再存入箱子，而是像原版一样直接掉落。"
+    }
+  },
+  "tokens": {
+    "smartcraft_no_chest_nearby": {
+      "src": "No chest nearby.",
+      "zh": "附近没有宝箱。"
+    },
+    "smartcraft_quickstack_success": {
+      "src": "Stashed $1 item(s) into nearby chests.",
+      "zh": "已将 $1 件物品存入附近的宝箱。"
+    },
+    "smartcraft_quickstack_nothing": {
+      "src": "Nothing to stash into nearby chests.",
+      "zh": "没有可存入附近宝箱的物品。"
+    },
+    "smartcraft_restock_no_items_marked": {
+      "src": "No items marked for restock.",
+      "zh": "没有标记为补货的物品。"
+    },
+    "smartcraft_restock_success": {
+      "src": "Restocked $1 item(s).",
+      "zh": "已补货 $1 件物品。"
+    },
+    "smartcraft_restock_nothing": {
+      "src": "Nothing to restock from nearby chests.",
+      "zh": "附近宝箱里没有可补的货物。"
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    },
+    "mp_admin_faction_animalsveg": {
+      "src": "Animals",
+      "zh": "动物"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "mp_tabs_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Turn off to make the mod ignore {0} completely: they stop pulling ingredients from nearby chests, and what they produce is no longer stored in a chest, it drops as in the base game.",
+      "replacement": "关闭后，MOD 会完全忽略{0}：它们不再从附近的箱子中拉取材料，产出物也不再存入箱子，而是像原版一样掉落。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartCraftStorage.Stations.StationConfig.BindStationAutomation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1327 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "digi.valheim.epiclootaddons",
+    "targetName": "DigiEpicLoot",
+    "targetVersion": "1.0.9",
+    "displayName": "Digi's Epic Loot Add-ons - 史诗战利品扩展",
+    "md5": "cc96e381bb47bd7f7f17af1d3163d297",
+    "size": 95232
+  },
+  "objects": {
+    "config_section": {
+      "0 - Sub-mods": "0 - 子模组",
+      "Epic Loot Storage Materials - General": "史诗战利品存储材料 - 通用",
+      "Epic Loot Storage Materials - Sacrifice": "史诗战利品存储材料 - 献祭",
+      "Epic Loot Storage Materials - Convert": "Epic Loot 储物材料 - 转换",
+      "Epic Loot Fixes - Lucky Loot": "史诗战利品修复 - 幸运战利品",
+      "Epic Loot Fixes - Damage stacking": "Epic Loot 修复 - 伤害叠加",
+      "Epic Loot Fixes - Double and Triple Shot": "Epic Loot 修复 - 双重与三连射",
+      "Epic Loot Fixes - Augment": "Epic Loot 修复 - 强化",
+      "Epic Loot Fixes - Reduce Eitr Cost": "Epic Loot 修复 - 降低埃达之能消耗",
+      "Enchant Glow Toggle - Appearance tab": "附魔光辉开关 - 外观标签页",
+      "Enchant Glow Toggle - Always": "附魔光辉开关 - 始终",
+      "Enchant Glow Toggle - Effects": "附魔光辉开关 - 效果",
+      "Shard Exclusivity - General": "碎片互斥放宽 - 通用",
+      "Set Pieces On Capes - General": "披风上的套装件 - 通用",
+      "Epic Loot Fixes - Tooltips": "史诗战利品修复 - 提示"
+    },
+    "config": {
+      "0 - Sub-mods::Epic Loot Storage Materials": {
+        "name": "史诗战利品存储材料",
+        "desc": {
+          "src": "The enchanting table uses materials, trophies and shardstones from nearby chests, and Store Nearby fills its Storage. Needs Epic Loot.",
+          "zh": "附魔台会使用附近箱子里的材料、战利品和碎片石。需要 Epic Loot。"
+        }
+      },
+      "0 - Sub-mods::Epic Loot Fixes": {
+        "name": "史诗战利品修复",
+        "desc": {
+          "src": "Damage enchantments that stack (switchable), Double and Triple Shot at a normal shot's cost, a Lucky Loot message, Lucky Loot on birds. Needs Epic Loot.",
+          "zh": "附魔法杖的埃达之能消耗、幸运战利品提示，以及鸟类身上的幸运战利品。需要 Epic Loot。"
+        }
+      },
+      "0 - Sub-mods::Enchant Glow Toggle": {
+        "name": "附魔光辉开关",
+        "desc": {
+          "src": "Hide or show enchantment glow and legendary looks, synced with friends. Needs Epic Loot.",
+          "zh": "显示或隐藏附魔光辉和传说外观，会与好友同步。需要 Epic Loot。"
+        }
+      },
+      "0 - Sub-mods::Shard Exclusivity": {
+        "name": "碎片互斥放宽",
+        "desc": {
+          "src": "Shardstones can be socketed even when their effect normally clashes. Needs Epic Loot.",
+          "zh": "即使碎片的效果通常会冲突，碎片仍可镶嵌。需要 Epic Loot。"
+        }
+      },
+      "0 - Sub-mods::Set Pieces On Capes": {
+        "name": "披风上的套装件",
+        "desc": {
+          "src": "A set's weapon or shield piece can also be a cape or backpack, in drops, enchanting and set runes. Needs Epic Loot.",
+          "zh": "套装的武器件或盾牌件也可以是一件披风或背包，在掉落、附魔与套装符文里同样生效。需要安装 Epic Loot。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "The enchanting table also uses materials from nearby chests (for enchanting, upgrading, sacrificing, ...).",
+          "zh": "附魔台也会使用附近箱子里的材料（用于附魔、升级、献祭……）。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Range (m)": {
+        "name": "范围（米）",
+        "desc": {
+          "src": "Chests up to this many meters from you are used.",
+          "zh": "使用你周围这么多米以内的箱子。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Chest trophies in Sacrifice": {
+        "name": "献祭用战利品",
+        "desc": {
+          "src": "The Sacrifice tab also lists trophies from nearby chests. Same as the \"Include trophies\" checkbox in that tab.",
+          "zh": "献祭标签页也会列出附近箱子里的战利品。与该标签页里的 \"Include trophies\" 复选框作用相同。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Chest shardstones in Sacrifice": {
+        "name": "献祭用碎片石",
+        "desc": {
+          "src": "The Sacrifice tab also lists shardstones from nearby chests and from the enchanting table's own Storage (they turn into shards). Off by default, so \"Select All\" cannot sacrifice your stored shardstones by accident; shardstones in your inventory are always listed. Same as the \"Include shardstones\" checkbox in that tab.",
+          "zh": "献祭标签页也会列出附近箱子里的碎片石（它们会变成碎片）。默认关闭，这样 \"Select All\" 就不会误献祭你存放的碎片石。与该标签页里的 \"Include shardstones\" 复选框作用相同。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Chest gear in Sacrifice": {
+        "name": "献祭含箱内装备",
+        "desc": {
+          "src": "The Sacrifice tab also lists weapons, armour, shields and tools from nearby chests that can be sacrificed (Epic Loot decides which: its magic items), for bulk sacrificing. Off by default: with it on, \"Select All\" also selects every such item in the chests in range. Same as the \"Include gear\" checkbox in that tab.",
+          "zh": "「献祭」页还会列出附近箱子里可献祭的武器、护甲、盾牌与工具（哪些算数由 Epic Loot 决定，即它的魔法物品），方便批量献祭。默认关闭：开启后「全选」也会把范围内箱子里这类物品一起选中。与那一页的「包含装备」勾选框相同。"
+        }
+      },
+      "Epic Loot Storage Materials - Sacrifice::Roll double output per item": {
+        "name": "每件产出翻倍",
+        "desc": {
+          "src": "The table's chance of double output is rolled for each sacrificed item, instead of once for the whole batch (all doubled or nothing). Same average, no all-or-nothing gamble.",
+          "zh": "附魔台的翻倍产出几率会对每一件被献祭的物品分别判定，而不是整批只判定一次（要么全翻倍，要么全没有）。平均收益相同，但不用赌「全有或全无」。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Store Nearby fills the enchanting table": {
+        "name": "就近入库填充附魔台",
+        "desc": {
+          "src": "The Store Nearby button (Local Craft From Storage) also puts enchanting materials into the Storage of nearby enchanting tables that already hold them, up to the room its Storage level allows. From your inventory and your open backpack. The rest goes to chests.",
+          "zh": "「就近入库」按钮（本地从仓库制作）也会把附魔材料放进附近已存有同类材料的附魔台的储物格，直到其储物等级允许的容量上限。来源是你的背包和你打开的背包容器，放不下的仍进箱子。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Store Nearby puts every enchanting material in the table": {
+        "name": "就近入库把附魔材料全部放进台内",
+        "desc": {
+          "src": "Enchanting materials and shardstones go into the nearest enchanting table's Storage even when it holds none of that kind yet, up to the room its Storage level allows. Off: only kinds it already holds (as Store Nearby does with chests).",
+          "zh": "附魔材料与碎片石会放进最近的附魔台储物格，即使它还没有存过这一类，直到其储物等级允许的容量上限。关闭则只放它已经存过的那几类（与「就近入库」对箱子的处理一致）。"
+        }
+      },
+      "Epic Loot Storage Materials - General::Deposit from nearby chests button": {
+        "name": "从附近箱子存入按钮",
+        "desc": {
+          "src": "A \"Deposit from nearby chests\" button under the Storage tab's Deposit All: moves enchanting materials and shardstones from nearby chests (Range) into the table's Storage, up to the room its Storage level allows. The rest stays in the chests.",
+          "zh": "「储物」页「全部存入」下方新增一个「从附近箱子存入」按钮：把附近箱子（范围内）里的附魔材料与碎片石移入附魔台的储物格，直到其储物等级允许的容量上限。放不下的仍留在箱子里。"
+        }
+      },
+      "Epic Loot Storage Materials - Sacrifice::Select by rarity buttons": {
+        "name": "按稀有度选择按钮",
+        "desc": {
+          "src": "Buttons under the warning in the Sacrifice tab: \"Select all Magic\", \"Select all Rare\", ... select every magic item of that rarity in the list (a second click deselects them).",
+          "zh": "「献祭」页警告提示下方的那排按钮：「全选魔法」「全选稀有」……会选中列表里该稀有度的全部魔法物品（再点一次取消）。"
+        }
+      },
+      "Epic Loot Storage Materials - Convert::Downgrade shards": {
+        "name": "碎片降级",
+        "desc": {
+          "src": "The Convert tab's Convert list also turns a shard into shards one rarity lower (Rare into Magic, ...): as many as upgrading them costs at this table (5 at Convert level 0, down to 1 at level 7). Coins paid for upgrades are not returned.",
+          "zh": "「转换」页的转换列表也能把碎片转成低一个稀有度的碎片（稀有的转成魔法的……）：一次转多少，取决于在这个台上升级它们要花多少（转换等级 0 时为 5 个，到 7 级降为 1 个）。升级时已付的金币不退还。"
+        }
+      },
+      "Epic Loot Fixes - Lucky Loot::Show Lucky Loot message": {
+        "name": "显示幸运战利品提示",
+        "desc": {
+          "src": "Show a message when the Lucky Loot shard multiplies a creature's drops (e.g. \"Lucky Loot! Boar: 6x drops, +2 magic item rolls\").",
+          "zh": "当幸运战利品碎片使生物掉落翻倍时显示一条提示（例如「幸运战利品！鬓猪：6 倍掉落，+2 次魔法物品抽取」）。"
+        }
+      },
+      "Epic Loot Fixes - Lucky Loot::Message position": {
+        "name": "消息位置",
+        "desc": {
+          "src": "Center: big message in the middle of the screen. TopLeft: small line in the top left corner.",
+          "zh": "居中：屏幕正中的大号提示。左上：屏幕左上角的小字提示。"
+        },
+        "value:TopLeft": "左上",
+        "value:Center": "居中"
+      },
+      "Epic Loot Fixes - Lucky Loot::Lucky Loot on birds": {
+        "name": "鸟类幸运掉落",
+        "desc": {
+          "src": "Birds (crows, seagulls) can get Lucky Loot too, with the same chance and drop multiplier as creatures. (Epic Loot itself only does creatures.)",
+          "zh": "乌鸦、海鸥等鸟类也能拿到幸运掉落，几率和掉落倍数跟生物一样。（Epic Loot 本身只对生物生效。）"
+        }
+      },
+      "Epic Loot Fixes - Damage stacking::Damage effects stack": {
+        "name": "伤害附魔可叠加",
+        "desc": {
+          "src": "On: a weapon can roll several damage enchantments together (fire and frost and +% damage, even the same one twice); Epic Loot normally allows only one. Double Magic Shot and Triple Shot then get twice their chance, so their odds stay as before. Off: Epic Loot's own rules. Only changes new rolls (drops, enchanting, augmenting). Set by the host, the same for everyone.",
+          "zh": "开启后，一件武器可以同时随机到多条伤害附魔（火焰、冰霜、+% 伤害，甚至同一条出现两次）；Epic Loot 原本只允许一条。「双重魔法射击」与「三连射」的触发几率随之翻倍，因此它们的实际概率与从前一致。关闭则用 Epic Loot 自己的规则。只影响新的随机结果（掉落、附魔、强化）。由主机设定，所有人一致。"
+        }
+      },
+      "Epic Loot Fixes - Double and Triple Shot::Normal cost": {
+        "name": "按普通消耗",
+        "desc": {
+          "src": "When Double Magic Shot (staffs) or Triple Shot (bows, crossbows) fires its extra projectiles, Epic Loot charges 2x the eitr or stamina. On: just the normal cost, so these rare enchantments are an upgrade, not a trade. Triple Shot still uses 3 arrows. Set by the host, the same for everyone.",
+          "zh": "「双重魔法射击」（法杖）或「三连射」（弓、弩）打出额外弹体时，Epic Loot 会按 2 倍的埃达之能或耐力收费。开启后只收普通消耗，让这两条稀有附魔变成纯增益而不是交换条件。三连射仍然消耗 3 支箭。由主机设定，所有人一致。"
+        }
+      },
+      "Epic Loot Fixes - Double and Triple Shot::Double Magic Shot doubles the summon limit": {
+        "name": "双重魔法射击翻倍召唤上限",
+        "desc": {
+          "src": "A summoning staff (the Staff of the Wild's roots) allows 10 summons around at once. Double Magic Shot fires two per cast, so it hits that limit twice as fast. On: with Double Magic Shot on the staff the limit is 20. Set by the host, the same for everyone.",
+          "zh": "召唤法杖（荒野之杖的根须）同时最多允许 10 个召唤物。双重魔法射击一次施放会射出两个，于是会以两倍速度撞到该上限。开启后，法杖带双重魔法射击时上限为 20。由主机设定，所有人一致。"
+        }
+      },
+      "Epic Loot Fixes - Augment::No identical augment choice": {
+        "name": "不重复提供同样的强化选项",
+        "desc": {
+          "src": "Augmenting an effect without a value (Glowing, Auto Mead, ...) or with one fixed value no longer offers that same effect again as a new choice (it would change nothing); another effect is offered instead. Effects with a range of values can still be rerolled.",
+          "zh": "强化一个没有数值的效果（发光、自动蜜酒……）或只有唯一固定数值的效果后，不会再把这个效果列为新的可选对象（选了也不会有变化），而是改提供别的效果。有数值区间的效果仍可重掷。"
+        }
+      },
+      "Epic Loot Fixes - Reduce Eitr Cost::Show cost with your gear": {
+        "name": "按你的装备显示消耗",
+        "desc": {
+          "src": "A staff's eitr cost also shows what a cast costs with the Reduce Eitr Cost shards you wear, e.g. \"Use eitr: 35.2 (Total:16.7)\". Epic Loot takes it off when you pay, but the line only counted the staff's own enchantments.",
+          "zh": "法杖的埃达之能消耗会同时显示你身上「降低埃达之能消耗」碎片作用后的实际消耗，例如「消耗埃达之能：35.2（合计：16.7）」。Epic Loot 实际扣费时已按减免计算，但那行数字原先只统计法杖自身的附魔。"
+        }
+      },
+      "Epic Loot Fixes - Reduce Eitr Cost::Check the reduced cost": {
+        "name": "按减免后的消耗校验",
+        "desc": {
+          "src": "Casting needs only as much eitr as it really takes. Epic Loot checked the full cost first, so with -50% you needed 30 eitr for a cast that took 15.",
+          "zh": "施法只要求真正需要的埃达之能。Epic Loot 原先按完整消耗校验，导致减免 50% 时，一次实际只需 15 点的施法却要求你有 30 点。"
+        }
+      },
+      "Enchant Glow Toggle - Appearance tab::When to hide": {
+        "name": "隐藏时机",
+        "desc": {
+          "src": "When a choice in the Appearance tab hides an item's enchanted look. SameItem = only when you pick the same item as its appearance. AnyAppearance = whenever the slot has an appearance. Off = never. Other players with this mod see it the same way.",
+          "zh": "「外观」选项卡里的某个选择何时隐藏物品的附魔外观。SameItem = 只有当你把物品本身选作它的外观时才隐藏。AnyAppearance = 只要这个槽位设了外观就隐藏。Off = 从不隐藏。装了本模组的其他玩家看到的也一样。"
+        },
+        "value:SameItem": "同一物品",
+        "value:AnyAppearance": "任意外观",
+        "value:Off": "关闭"
+      },
+      "Enchant Glow Toggle - Appearance tab::Hide glow and effects": {
+        "name": "隐藏光辉与效果",
+        "desc": {
+          "src": "Hide the item's enchantment effects (like the Glowing aura) when the rule above applies.",
+          "zh": "当上面的规则生效时，隐藏该物品的附魔效果（如发光光环）。"
+        }
+      },
+      "Enchant Glow Toggle - Appearance tab::Hide legendary texture": {
+        "name": "隐藏传说外观",
+        "desc": {
+          "src": "Hide the item's legendary look (like the blue Heimdall armor) when the rule above applies.",
+          "zh": "当上面的规则生效时，隐藏该物品的传说外观（如蓝色的海姆达尔护甲）。"
+        }
+      },
+      "Enchant Glow Toggle - Always::Hide Glowing aura": {
+        "name": "隐藏发光光环",
+        "desc": {
+          "src": "Never show the light and sparkles of the Glowing enchantment, on anyone. Only on your screen.",
+          "zh": "对任何人都不显示「发光」附魔的光芒与闪光。只影响你自己的画面。"
+        }
+      },
+      "Enchant Glow Toggle - Always::Hide all enchantment effects": {
+        "name": "隐藏所有附魔效果",
+        "desc": {
+          "src": "Never show any effect of Epic Loot enchantments or legendary items, on anyone. Only on your screen.",
+          "zh": "对任何人都不显示史诗战利品附魔或传世物品的任何特效。只影响你自己的画面。"
+        }
+      },
+      "Enchant Glow Toggle - Always::Hide legendary textures": {
+        "name": "隐藏传说外观",
+        "desc": {
+          "src": "Never show the special look of Epic Loot legendary items, on anyone. Only on your screen.",
+          "zh": "对任何人都不显示史诗战利品传世物品的特殊外观。只影响你自己的画面。"
+        }
+      },
+      "Enchant Glow Toggle - Effects::Show enchant effects on legendaries": {
+        "name": "在传说物品上显示附魔效果",
+        "desc": {
+          "src": "Legendary items that have no effect of their own show the effect of their enchantments (like Glowing). Epic Loot normally shows nothing for them.",
+          "zh": "本身没有效果的传奇物品，会显示其附魔的效果（比如「发光」）。Epic Loot 原本对这类物品什么都不显示。"
+        }
+      },
+      "Enchant Glow Toggle - Effects::Show auras on other players": {
+        "name": "在其他玩家身上显示光环",
+        "desc": {
+          "src": "See the enchantment auras (like Glowing) of other players who have this mod. Epic Loot alone only shows your own.",
+          "zh": "看到同样装有本模组的其他玩家的附魔光环（如发光）。仅装 Epic Loot 时只能看到自己的。"
+        }
+      },
+      "Shard Exclusivity - General::Ignore effect exclusions for shards": {
+        "name": "忽略碎片的排斥效果",
+        "desc": {
+          "src": "Shardstones can be put into an item even when their effect normally clashes with an effect the item already has. Enchanting and loot keep the normal rules.",
+          "zh": "即使碎片的效果通常与物品已有的一种效果冲突，碎片仍可镶入物品。附魔与战利品仍遵循正常规则。"
+        }
+      },
+      "Set Pieces On Capes - General::Weapon and shield pieces on capes": {
+        "name": "披风上的武器与盾牌件",
+        "desc": {
+          "src": "A set's weapon or shield piece (Thor's maul, Heimdall's tower shield, Egil's bow, ...) can also be a cape or backpack: in drops, when enchanting to legendary or better, and when etching a set rune. It keeps its own effects, which work from the cape slot too.",
+          "zh": "套装的武器件或盾牌件（托尔的战锤、海姆达尔的塔盾、埃吉尔的弓……）也可以是一件披风或背包：在掉落、附魔到传奇及以上、以及铭刻套装符文时都算数。它保留自身效果，从披风位同样生效。"
+        }
+      },
+      "Epic Loot Fixes - Tooltips::Show eitr cost on enchanted items": {
+        "name": "在附魔物品上显示埃达之能耗费",
+        "desc": {
+          "src": "Show the eitr cost of enchanted staffs and Spellsword weapons (Epic Loot hides it).",
+          "zh": "显示附魔法杖和咒剑武器的埃达之能消耗（Epic Loot 会把它藏起来）。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Epic Loot": {
+      "src": "Epic Loot",
+      "zh": "史诗战利品",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Valheim Legends": {
+      "src": "Valheim Legends",
+      "zh": "Valheim Legends",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Adventure Backpacks": {
+      "src": "Adventure Backpacks",
+      "zh": "冒险背包",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Star Level System": {
+      "src": "Star Level System",
+      "zh": "星级系统",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Nordic Rugs": {
+      "src": "Nordic Rugs",
+      "zh": "北欧地毯",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Epic Loot Fixes": {
+      "src": "Epic Loot Fixes",
+      "zh": "史诗战利品修复",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Shard Exclusivity": {
+      "src": "Shard Exclusivity",
+      "zh": "碎片互斥放宽",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Lucky Loot": {
+      "src": "Lucky Loot",
+      "zh": "幸运掉落",
+      "homes": [
+        "method:EpicLootFixes.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Settings": {
+      "src": "Settings",
+      "zh": "设置",
+      "homes": [
+        "method:StoreNearbyTable.Patch"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "reuse"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "homes": [
+        "method:StoreNearbyTable.Bind"
+      ],
+      "seg": "dialogs"
+    },
+    "Send": {
+      "src": "Send",
+      "zh": "发送",
+      "homes": [
+        "method:StoreNearbyTable.Patch"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "reuse"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:StoreNearbyTable.Patch"
+      ],
+      "seg": "dialogs"
+    },
+    "Store Nearby fills the enchanting table": {
+      "src": "Store Nearby fills the enchanting table",
+      "zh": "「就近取料」会填满附魔台",
+      "homes": [
+        "method:StoreNearbyTable.Bind"
+      ],
+      "seg": "dialogs"
+    },
+    "The Store Nearby button (Local Craft From Storage) also puts enchanting materials into the Storage of nearby enchanting tables that already hold them, up to the room its Storage level allows. From your inventory and your open backpack. The rest goes to chests.": {
+      "src": "The Store Nearby button (Local Craft From Storage) also puts enchanting materials into the Storage of nearby enchanting tables that already hold them, up to the room its Storage level allows. From your inventory and your open backpack. The rest goes to chests.",
+      "zh": "「就近入库」按钮（本地从仓库制作）也会把附魔材料放进附近已存有同类材料的附魔台的储物格，直到其储物等级允许的容量上限。来源是你的背包和你打开的背包容器，放不下的仍进箱子。",
+      "homes": [
+        "method:StoreNearbyTable.Bind"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "corpus"
+    },
+    "Store Nearby puts every enchanting material in the table": {
+      "src": "Store Nearby puts every enchanting material in the table",
+      "zh": "「就近取料」会把所有附魔材料放进附魔台",
+      "homes": [
+        "method:StoreNearbyTable.Bind"
+      ],
+      "seg": "dialogs"
+    },
+    "Enchanting materials and shardstones go into the nearest enchanting table's Storage even when it holds none of that kind yet, up to the room its Storage level allows. Off: only kinds it already holds (as Store Nearby does with chests).": {
+      "src": "Enchanting materials and shardstones go into the nearest enchanting table's Storage even when it holds none of that kind yet, up to the room its Storage level allows. Off: only kinds it already holds (as Store Nearby does with chests).",
+      "zh": "附魔材料与碎片石会放进最近的附魔台储物格，即使它还没有存过这一类，直到其储物等级允许的容量上限。关闭则只放它已经存过的那几类（与「就近入库」对箱子的处理一致）。",
+      "homes": [
+        "method:StoreNearbyTable.Bind"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "corpus"
+    },
+    "Run": {
+      "src": "Run",
+      "zh": "跑",
+      "homes": [
+        "method:StoreNearbyTable.Patch"
+      ],
+      "seg": "dialogs"
+    },
+    "Deposit from nearby chests": {
+      "src": "Deposit from nearby chests",
+      "zh": "从附近箱子存入",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Select all": {
+      "src": "Select all",
+      "zh": "全选",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui",
+      "zhsrc": "reuse"
+    },
+    "Order": {
+      "src": "Order",
+      "zh": "顺序",
+      "homes": [
+        "method:SettingOrder.Apply"
+      ],
+      "seg": "tips"
+    },
+    "Needs": {
+      "src": "Needs",
+      "zh": "需要",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Local Craft From Storage Prime": {
+      "src": "Local Craft From Storage Prime",
+      "zh": "本地储物制作（优先）",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Digi's Epic Loot Add-ons": {
+      "src": "Digi's Epic Loot Add-ons",
+      "zh": "Digi 的史诗战利品扩展",
+      "homes": [
+        "method:DigiEpicLoot.Plugin"
+      ],
+      "seg": "tips"
+    },
+    "Epic Loot Storage Materials": {
+      "src": "Epic Loot Storage Materials",
+      "zh": "史诗战利品存储材料",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "The enchanting table uses materials, trophies and shardstones from nearby chests, and Store Nearby fills its Storage.": {
+      "src": "The enchanting table uses materials, trophies and shardstones from nearby chests, and Store Nearby fills its Storage.",
+      "zh": "附魔台会使用附近箱子中的材料、战利品与碎片石，「就近取料」会填充其储物。",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Damage enchantments that stack (switchable), Double and Triple Shot at a normal shot's cost, a Lucky Loot message, Lucky Loot on birds.": {
+      "src": "Damage enchantments that stack (switchable), Double and Triple Shot at a normal shot's cost, a Lucky Loot message, Lucky Loot on birds.",
+      "zh": "可叠加的伤害附魔（可切换）、以普通射击消耗触发双重与三重射击、幸运掉落提示、鸟类身上的幸运掉落。",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enchant Glow Toggle": {
+      "src": "Enchant Glow Toggle",
+      "zh": "附魔光辉开关",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Hide or show enchantment glow and legendary looks, synced with friends.": {
+      "src": "Hide or show enchantment glow and legendary looks, synced with friends.",
+      "zh": "显示或隐藏附魔光辉和传说外观，会与好友同步。",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Shardstones can be socketed even when their effect normally clashes.": {
+      "src": "Shardstones can be socketed even when their effect normally clashes.",
+      "zh": "即使碎片的效果通常会冲突，碎片仍可镶嵌。",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Set Pieces On Capes": {
+      "src": "Set Pieces On Capes",
+      "zh": "披风上的套装",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "A set's weapon or shield piece can also be a cape or backpack, in drops, enchanting and set runes.": {
+      "src": "A set's weapon or shield piece can also be a cape or backpack, in drops, enchanting and set runes.",
+      "zh": "套装中的武器或盾牌部件也可以是披风或背包，适用于掉落、附魔与套装符文。",
+      "homes": [
+        "method:DigiEpicLoot.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ignore effect exclusions for shards": {
+      "src": "Ignore effect exclusions for shards",
+      "zh": "忽略碎片的排斥效果",
+      "homes": [
+        "method:ShardExclusivity.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Shardstones can be put into an item even when their effect normally clashes with an effect the item already has. Enchanting and loot keep the normal rules.": {
+      "src": "Shardstones can be put into an item even when their effect normally clashes with an effect the item already has. Enchanting and loot keep the normal rules.",
+      "zh": "即使碎片的效果通常与物品已有的一种效果冲突，碎片仍可镶入物品。附魔与战利品仍遵循正常规则。",
+      "homes": [
+        "method:ShardExclusivity.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:ShardExclusivity.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Weapon and shield pieces on capes": {
+      "src": "Weapon and shield pieces on capes",
+      "zh": "披风上的武器与盾牌部件",
+      "homes": [
+        "method:SetPiecesOnCapes.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "A set's weapon or shield piece (Thor's maul, Heimdall's tower shield, Egil's bow, ...) can also be a cape or backpack: in drops, when enchanting to legendary or better, and when etching a set rune. It keeps its own effects, which work from the cape slot too.": {
+      "src": "A set's weapon or shield piece (Thor's maul, Heimdall's tower shield, Egil's bow, ...) can also be a cape or backpack: in drops, when enchanting to legendary or better, and when etching a set rune. It keeps its own effects, which work from the cape slot too.",
+      "zh": "套装的武器件或盾牌件（托尔的战锤、海姆达尔的塔盾、埃吉尔的弓……）也可以是一件披风或背包：在掉落、附魔到传奇及以上、以及铭刻套装符文时都算数。它保留自身效果，从披风位同样生效。",
+      "homes": [
+        "method:SetPiecesOnCapes.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Helmet": {
+      "src": "Helmet",
+      "zh": "头盔",
+      "homes": [
+        "method:SetPiecesOnCapes.Plugin..cctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "homes": [
+        "method:SetPiecesOnCapes.Plugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Legs": {
+      "src": "Legs",
+      "zh": "腿甲",
+      "homes": [
+        "method:SetPiecesOnCapes.Plugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Deposit from nearby chests button": {
+      "src": "Deposit from nearby chests button",
+      "zh": "「从附近箱子存入」按钮",
+      "homes": [
+        "method:EpicLootStorageMaterials.DepositFromChests.Bind"
+      ],
+      "seg": "tips"
+    },
+    "A \"Deposit from nearby chests\" button under the Storage tab's Deposit All: moves enchanting materials and shardstones from nearby chests (Range) into the table's Storage, up to the room its Storage level allows. The rest stays in the chests.": {
+      "src": "A \"Deposit from nearby chests\" button under the Storage tab's Deposit All: moves enchanting materials and shardstones from nearby chests (Range) into the table's Storage, up to the room its Storage level allows. The rest stays in the chests.",
+      "zh": "「储物」页「全部存入」下方新增一个「从附近箱子存入」按钮：把附近箱子（范围内）里的附魔材料与碎片石移入附魔台的储物格，直到其储物等级允许的容量上限。放不下的仍留在箱子里。",
+      "homes": [
+        "method:EpicLootStorageMaterials.DepositFromChests.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Refresh": {
+      "src": "Refresh",
+      "zh": "刷新",
+      "homes": [
+        "method:EpicLootStorageMaterials.DepositFromChests.Patch"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Hint": {
+      "src": "Hint",
+      "zh": "提示",
+      "homes": [
+        "method:EpicLootStorageMaterials.DepositFromChests.AddButton",
+        "method:EpicLootStorageMaterials.SacrificeRarityButtons.AddButtons"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "The enchanting table also uses materials from nearby chests (for enchanting, upgrading, sacrificing, ...).": {
+      "src": "The enchanting table also uses materials from nearby chests (for enchanting, upgrading, sacrificing, ...).",
+      "zh": "附魔台也会使用附近箱子里的材料（用于附魔、升级、献祭……）。",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Range (m)": {
+      "src": "Range (m)",
+      "zh": "范围（米）",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Chest trophies in Sacrifice": {
+      "src": "Chest trophies in Sacrifice",
+      "zh": "献祭用战利品",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The Sacrifice tab also lists trophies from nearby chests. Same as the \"Include trophies\" checkbox in that tab.": {
+      "src": "The Sacrifice tab also lists trophies from nearby chests. Same as the \"Include trophies\" checkbox in that tab.",
+      "zh": "献祭标签页也会列出附近箱子里的战利品。与该标签页里的 \"Include trophies\" 复选框作用相同。",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Chest shardstones in Sacrifice": {
+      "src": "Chest shardstones in Sacrifice",
+      "zh": "献祭用碎片石",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The Sacrifice tab also lists shardstones from nearby chests and from the enchanting table's own Storage (they turn into shards). Off by default, so \"Select All\" cannot sacrifice your stored shardstones by accident; shardstones in your inventory are always listed. Same as the \"Include shardstones\" checkbox in that tab.": {
+      "src": "The Sacrifice tab also lists shardstones from nearby chests and from the enchanting table's own Storage (they turn into shards). Off by default, so \"Select All\" cannot sacrifice your stored shardstones by accident; shardstones in your inventory are always listed. Same as the \"Include shardstones\" checkbox in that tab.",
+      "zh": "献祭标签页也会列出附近箱子里的碎片石（它们会变成碎片）。默认关闭，这样 \"Select All\" 就不会误献祭你存放的碎片石。与该标签页里的 \"Include shardstones\" 复选框作用相同。",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Chest gear in Sacrifice": {
+      "src": "Chest gear in Sacrifice",
+      "zh": "献祭时放入箱内装备",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The Sacrifice tab also lists weapons, armour, shields and tools from nearby chests that can be sacrificed (Epic Loot decides which: its magic items), for bulk sacrificing. Off by default: with it on, \"Select All\" also selects every such item in the chests in range. Same as the \"Include gear\" checkbox in that tab.": {
+      "src": "The Sacrifice tab also lists weapons, armour, shields and tools from nearby chests that can be sacrificed (Epic Loot decides which: its magic items), for bulk sacrificing. Off by default: with it on, \"Select All\" also selects every such item in the chests in range. Same as the \"Include gear\" checkbox in that tab.",
+      "zh": "「献祭」页还会列出附近箱子里可献祭的武器、护甲、盾牌与工具（哪些算数由 Epic Loot 决定，即它的魔法物品），方便批量献祭。默认关闭：开启后「全选」也会把范围内箱子里这类物品一起选中。与那一页的「包含装备」勾选框相同。",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Sacrifice": {
+      "src": "Sacrifice",
+      "zh": "献祭",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake",
+        "method:EpicLootStorageMaterials.SacrificeRarityButtons.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Roll double output per item": {
+      "src": "Roll double output per item",
+      "zh": "每件产出翻倍",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The table's chance of double output is rolled for each sacrificed item, instead of once for the whole batch (all doubled or nothing). Same average, no all-or-nothing gamble.": {
+      "src": "The table's chance of double output is rolled for each sacrificed item, instead of once for the whole batch (all doubled or nothing). Same average, no all-or-nothing gamble.",
+      "zh": "附魔台的翻倍产出几率会对每一件被献祭的物品分别判定，而不是整批只判定一次（要么全翻倍，要么全没有）。平均收益相同，但不用赌「全有或全无」。",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Include trophies": {
+      "src": "Include trophies",
+      "zh": "包含战利品",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin/ChestToggleUi.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Include shardstones": {
+      "src": "Include shardstones",
+      "zh": "包含碎片石",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin/ChestToggleUi.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Include gear": {
+      "src": "Include gear",
+      "zh": "",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin/ChestToggleUi.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Select by rarity buttons": {
+      "src": "Select by rarity buttons",
+      "zh": "按稀有度选择按钮",
+      "homes": [
+        "method:EpicLootStorageMaterials.SacrificeRarityButtons.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Buttons under the warning in the Sacrifice tab: \"Select all Magic\", \"Select all Rare\", ... select every magic item of that rarity in the list (a second click deselects them).": {
+      "src": "Buttons under the warning in the Sacrifice tab: \"Select all Magic\", \"Select all Rare\", ... select every magic item of that rarity in the list (a second click deselects them).",
+      "zh": "「献祭」页警告提示下方的那排按钮：「全选魔法」「全选稀有」……会选中列表里该稀有度的全部魔法物品（再点一次取消）。",
+      "homes": [
+        "method:EpicLootStorageMaterials.SacrificeRarityButtons.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Convert": {
+      "src": "Convert",
+      "zh": "转换",
+      "homes": [
+        "method:EpicLootStorageMaterials.ShardDowngrade.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Downgrade shards": {
+      "src": "Downgrade shards",
+      "zh": "碎片降级",
+      "homes": [
+        "method:EpicLootStorageMaterials.ShardDowngrade.Bind"
+      ],
+      "seg": "tips"
+    },
+    "The Convert tab's Convert list also turns a shard into shards one rarity lower (Rare into Magic, ...): as many as upgrading them costs at this table (5 at Convert level 0, down to 1 at level 7). Coins paid for upgrades are not returned.": {
+      "src": "The Convert tab's Convert list also turns a shard into shards one rarity lower (Rare into Magic, ...): as many as upgrading them costs at this table (5 at Convert level 0, down to 1 at level 7). Coins paid for upgrades are not returned.",
+      "zh": "「转换」页的转换列表也能把碎片转成低一个稀有度的碎片（稀有的转成魔法的……）：一次转多少，取决于在这个台上升级它们要花多少（转换等级 0 时为 5 个，到 7 级降为 1 个）。升级时已付的金币不退还。",
+      "homes": [
+        "method:EpicLootStorageMaterials.ShardDowngrade.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Shard": {
+      "src": "Shard",
+      "zh": "碎片",
+      "homes": [
+        "method:EpicLootStorageMaterials.ShardDowngrade.AddDowngrades"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Augment": {
+      "src": "Augment",
+      "zh": "强化",
+      "homes": [
+        "method:EpicLootFixes.AugmentChoices.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "No identical augment choice": {
+      "src": "No identical augment choice",
+      "zh": "没有相同的强化选项",
+      "homes": [
+        "method:EpicLootFixes.AugmentChoices.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Augmenting an effect without a value (Glowing, Auto Mead, ...) or with one fixed value no longer offers that same effect again as a new choice (it would change nothing); another effect is offered instead. Effects with a range of values can still be rerolled.": {
+      "src": "Augmenting an effect without a value (Glowing, Auto Mead, ...) or with one fixed value no longer offers that same effect again as a new choice (it would change nothing); another effect is offered instead. Effects with a range of values can still be rerolled.",
+      "zh": "强化一个没有数值的效果（发光、自动蜜酒……）或只有唯一固定数值的效果后，不会再把这个效果列为新的可选对象（选了也不会有变化），而是改提供别的效果。有数值区间的效果仍可重掷。",
+      "homes": [
+        "method:EpicLootFixes.AugmentChoices.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Damage stacking": {
+      "src": "Damage stacking",
+      "zh": "",
+      "homes": [
+        "method:EpicLootFixes.DamageStacking.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Damage effects stack": {
+      "src": "Damage effects stack",
+      "zh": "伤害效果可叠加",
+      "homes": [
+        "method:EpicLootFixes.DamageStacking.Bind"
+      ],
+      "seg": "tips"
+    },
+    "On: a weapon can roll several damage enchantments together (fire and frost and +% damage, even the same one twice); Epic Loot normally allows only one. Double Magic Shot and Triple Shot then get twice their chance, so their odds stay as before. Off: Epic Loot's own rules. Only changes new rolls (drops, enchanting, augmenting). Set by the host, the same for everyone.": {
+      "src": "On: a weapon can roll several damage enchantments together (fire and frost and +% damage, even the same one twice); Epic Loot normally allows only one. Double Magic Shot and Triple Shot then get twice their chance, so their odds stay as before. Off: Epic Loot's own rules. Only changes new rolls (drops, enchanting, augmenting). Set by the host, the same for everyone.",
+      "zh": "开启后，一件武器可以同时随机到多条伤害附魔（火焰、冰霜、+% 伤害，甚至同一条出现两次）；Epic Loot 原本只允许一条。「双重魔法射击」与「三连射」的触发几率随之翻倍，因此它们的实际概率与从前一致。关闭则用 Epic Loot 自己的规则。只影响新的随机结果（掉落、附魔、强化）。由主机设定，所有人一致。",
+      "homes": [
+        "method:EpicLootFixes.DamageStacking.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Double and Triple Shot": {
+      "src": "Double and Triple Shot",
+      "zh": "双重与三重射击",
+      "homes": [
+        "method:EpicLootFixes.DamageStacking.Bind",
+        "method:EpicLootFixes.SummonLimit.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Normal cost": {
+      "src": "Normal cost",
+      "zh": "按普通消耗",
+      "homes": [
+        "method:EpicLootFixes.DamageStacking.Bind"
+      ],
+      "seg": "tips"
+    },
+    "When Double Magic Shot (staffs) or Triple Shot (bows, crossbows) fires its extra projectiles, Epic Loot charges 2x the eitr or stamina. On: just the normal cost, so these rare enchantments are an upgrade, not a trade. Triple Shot still uses 3 arrows. Set by the host, the same for everyone.": {
+      "src": "When Double Magic Shot (staffs) or Triple Shot (bows, crossbows) fires its extra projectiles, Epic Loot charges 2x the eitr or stamina. On: just the normal cost, so these rare enchantments are an upgrade, not a trade. Triple Shot still uses 3 arrows. Set by the host, the same for everyone.",
+      "zh": "「双重魔法射击」（法杖）或「三连射」（弓、弩）打出额外弹体时，Epic Loot 会按 2 倍的埃达之能或耐力收费。开启后只收普通消耗，让这两条稀有附魔变成纯增益而不是交换条件。三连射仍然消耗 3 支箭。由主机设定，所有人一致。",
+      "homes": [
+        "method:EpicLootFixes.DamageStacking.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Reduce Eitr Cost": {
+      "src": "Reduce Eitr Cost",
+      "zh": "降低埃达之能消耗",
+      "homes": [
+        "method:EpicLootFixes.EitrCost.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Show cost with your gear": {
+      "src": "Show cost with your gear",
+      "zh": "按你的装备显示消耗",
+      "homes": [
+        "method:EpicLootFixes.EitrCost.Bind"
+      ],
+      "seg": "tips"
+    },
+    "A staff's eitr cost also shows what a cast costs with the Reduce Eitr Cost shards you wear, e.g. \"Use eitr: 35.2 (Total:16.7)\". Epic Loot takes it off when you pay, but the line only counted the staff's own enchantments.": {
+      "src": "A staff's eitr cost also shows what a cast costs with the Reduce Eitr Cost shards you wear, e.g. \"Use eitr: 35.2 (Total:16.7)\". Epic Loot takes it off when you pay, but the line only counted the staff's own enchantments.",
+      "zh": "法杖的埃达之能消耗会同时显示你身上「降低埃达之能消耗」碎片作用后的实际消耗，例如「消耗埃达之能：35.2（合计：16.7）」。Epic Loot 实际扣费时已按减免计算，但那行数字原先只统计法杖自身的附魔。",
+      "homes": [
+        "method:EpicLootFixes.EitrCost.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Check the reduced cost": {
+      "src": "Check the reduced cost",
+      "zh": "查看减免后的消耗",
+      "homes": [
+        "method:EpicLootFixes.EitrCost.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Casting needs only as much eitr as it really takes. Epic Loot checked the full cost first, so with -50% you needed 30 eitr for a cast that took 15.": {
+      "src": "Casting needs only as much eitr as it really takes. Epic Loot checked the full cost first, so with -50% you needed 30 eitr for a cast that took 15.",
+      "zh": "施法只要求真正需要的埃达之能。Epic Loot 原先按完整消耗校验，导致减免 50% 时，一次实际只需 15 点的施法却要求你有 30 点。",
+      "homes": [
+        "method:EpicLootFixes.EitrCost.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:EpicLootFixes.Plugin.RegisterRpc"
+      ],
+      "seg": "tips"
+    },
+    "Show Lucky Loot message": {
+      "src": "Show Lucky Loot message",
+      "zh": "显示幸运战利品提示",
+      "homes": [
+        "method:EpicLootFixes.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show a message when the Lucky Loot shard multiplies a creature's drops (e.g. \"Lucky Loot! Boar: 6x drops, +2 magic item rolls\").": {
+      "src": "Show a message when the Lucky Loot shard multiplies a creature's drops (e.g. \"Lucky Loot! Boar: 6x drops, +2 magic item rolls\").",
+      "zh": "当幸运战利品碎片使生物掉落翻倍时显示一条提示（例如「幸运战利品！鬓猪：6 倍掉落，+2 次魔法物品抽取」）。",
+      "homes": [
+        "method:EpicLootFixes.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Message position": {
+      "src": "Message position",
+      "zh": "消息位置",
+      "homes": [
+        "method:EpicLootFixes.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Center: big message in the middle of the screen. TopLeft: small line in the top left corner.": {
+      "src": "Center: big message in the middle of the screen. TopLeft: small line in the top left corner.",
+      "zh": "居中：屏幕正中的大号提示。左上：屏幕左上角的小字提示。",
+      "homes": [
+        "method:EpicLootFixes.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Lucky Loot on birds": {
+      "src": "Lucky Loot on birds",
+      "zh": "鸟类幸运掉落",
+      "homes": [
+        "method:EpicLootFixes.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Birds (crows, seagulls) can get Lucky Loot too, with the same chance and drop multiplier as creatures. (Epic Loot itself only does creatures.)": {
+      "src": "Birds (crows, seagulls) can get Lucky Loot too, with the same chance and drop multiplier as creatures. (Epic Loot itself only does creatures.)",
+      "zh": "乌鸦、海鸥等鸟类也能拿到幸运掉落，几率和掉落倍数跟生物一样。（Epic Loot 本身只对生物生效。）",
+      "homes": [
+        "method:EpicLootFixes.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Double Magic Shot doubles the summon limit": {
+      "src": "Double Magic Shot doubles the summon limit",
+      "zh": "双重魔法射击使召唤上限翻倍",
+      "homes": [
+        "method:EpicLootFixes.SummonLimit.Bind"
+      ],
+      "seg": "tips"
+    },
+    "A summoning staff (the Staff of the Wild's roots) allows 10 summons around at once. Double Magic Shot fires two per cast, so it hits that limit twice as fast. On: with Double Magic Shot on the staff the limit is 20. Set by the host, the same for everyone.": {
+      "src": "A summoning staff (the Staff of the Wild's roots) allows 10 summons around at once. Double Magic Shot fires two per cast, so it hits that limit twice as fast. On: with Double Magic Shot on the staff the limit is 20. Set by the host, the same for everyone.",
+      "zh": "召唤法杖（荒野之杖的根须）同时最多允许 10 个召唤物。双重魔法射击一次施放会射出两个，于是会以两倍速度撞到该上限。开启后，法杖带双重魔法射击时上限为 20。由主机设定，所有人一致。",
+      "homes": [
+        "method:EpicLootFixes.SummonLimit.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Appearance tab": {
+      "src": "Appearance tab",
+      "zh": "外观页",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "When to hide": {
+      "src": "When to hide",
+      "zh": "隐藏时机",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "When a choice in the Appearance tab hides an item's enchanted look. SameItem = only when you pick the same item as its appearance. AnyAppearance = whenever the slot has an appearance. Off = never. Other players with this mod see it the same way.": {
+      "src": "When a choice in the Appearance tab hides an item's enchanted look. SameItem = only when you pick the same item as its appearance. AnyAppearance = whenever the slot has an appearance. Off = never. Other players with this mod see it the same way.",
+      "zh": "「外观」选项卡里的某个选择何时隐藏物品的附魔外观。SameItem = 只有当你把物品本身选作它的外观时才隐藏。AnyAppearance = 只要这个槽位设了外观就隐藏。Off = 从不隐藏。装了本模组的其他玩家看到的也一样。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hide glow and effects": {
+      "src": "Hide glow and effects",
+      "zh": "隐藏光辉与效果",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hide the item's enchantment effects (like the Glowing aura) when the rule above applies.": {
+      "src": "Hide the item's enchantment effects (like the Glowing aura) when the rule above applies.",
+      "zh": "当上面的规则生效时，隐藏该物品的附魔效果（如发光光环）。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hide legendary texture": {
+      "src": "Hide legendary texture",
+      "zh": "隐藏传说外观",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hide the item's legendary look (like the blue Heimdall armor) when the rule above applies.": {
+      "src": "Hide the item's legendary look (like the blue Heimdall armor) when the rule above applies.",
+      "zh": "当上面的规则生效时，隐藏该物品的传说外观（如蓝色的海姆达尔护甲）。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hide Glowing aura": {
+      "src": "Hide Glowing aura",
+      "zh": "隐藏发光光环",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Never show the light and sparkles of the Glowing enchantment, on anyone. Only on your screen.": {
+      "src": "Never show the light and sparkles of the Glowing enchantment, on anyone. Only on your screen.",
+      "zh": "对任何人都不显示「发光」附魔的光芒与闪光。只影响你自己的画面。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hide all enchantment effects": {
+      "src": "Hide all enchantment effects",
+      "zh": "隐藏所有附魔效果",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Never show any effect of Epic Loot enchantments or legendary items, on anyone. Only on your screen.": {
+      "src": "Never show any effect of Epic Loot enchantments or legendary items, on anyone. Only on your screen.",
+      "zh": "对任何人都不显示史诗战利品附魔或传世物品的任何特效。只影响你自己的画面。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hide legendary textures": {
+      "src": "Hide legendary textures",
+      "zh": "隐藏传说外观",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Never show the special look of Epic Loot legendary items, on anyone. Only on your screen.": {
+      "src": "Never show the special look of Epic Loot legendary items, on anyone. Only on your screen.",
+      "zh": "对任何人都不显示史诗战利品传世物品的特殊外观。只影响你自己的画面。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show enchant effects on legendaries": {
+      "src": "Show enchant effects on legendaries",
+      "zh": "在传说物品上显示附魔效果",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Legendary items that have no effect of their own show the effect of their enchantments (like Glowing). Epic Loot normally shows nothing for them.": {
+      "src": "Legendary items that have no effect of their own show the effect of their enchantments (like Glowing). Epic Loot normally shows nothing for them.",
+      "zh": "本身没有效果的传奇物品，会显示其附魔的效果（比如「发光」）。Epic Loot 原本对这类物品什么都不显示。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show auras on other players": {
+      "src": "Show auras on other players",
+      "zh": "在其他玩家身上显示光环",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "See the enchantment auras (like Glowing) of other players who have this mod. Epic Loot alone only shows your own.": {
+      "src": "See the enchantment auras (like Glowing) of other players who have this mod. Epic Loot alone only shows your own.",
+      "zh": "看到同样装有本模组的其他玩家的附魔光环（如发光）。仅装 Epic Loot 时只能看到自己的。",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "0 - Sub-mods": {
+      "src": "0 - Sub-mods",
+      "zh": "0 - 子模组",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ]
+    },
+    "Mods installed twice": {
+      "src": "Mods installed twice",
+      "zh": "MOD 重复安装",
+      "homes": [
+        "method:DigiCore.DigiPlugin/<ShowDuplicates>d__19.MoveNext"
+      ],
+      "zhsrc": "reuse"
+    },
+    "These mods are installed twice: on their own and inside one of our combined mods.": {
+      "src": "These mods are installed twice: on their own and inside one of our combined mods.",
+      "zh": "这些 MOD 被安装了两遍：既单独安装，又包含在我们的某个合并 MOD 里。"
+    },
+    "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.": {
+      "src": "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.",
+      "zh": "合并 MOD 中的副本会保持关闭，直到你在 MOD 管理器里移除单独的那些（或用 Digi Modpack 新建一个配置档）。你的设置会被复制过来。"
+    },
+    "more drops": {
+      "src": "more drops",
+      "zh": "更多掉落"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "method:EpicLootFixes.Plugin.OnLucky"
+      ]
+    },
+    "The enchanting table uses materials, trophies and shardstones from nearby chests.": {
+      "src": "The enchanting table uses materials, trophies and shardstones from nearby chests.",
+      "zh": "附魔台会使用附近箱子里的材料、战利品和碎片石。",
+      "seg": "tips"
+    },
+    "Eitr cost on enchanted staffs, a Lucky Loot message, and Lucky Loot on birds.": {
+      "src": "Eitr cost on enchanted staffs, a Lucky Loot message, and Lucky Loot on birds.",
+      "zh": "附魔法杖的埃达之能消耗、幸运战利品提示，以及鸟类身上的幸运战利品。",
+      "seg": "tips"
+    },
+    "The Sacrifice tab also lists shardstones from nearby chests (they turn into shards). Off by default, so \"Select All\" cannot sacrifice your stored shardstones by accident. Same as the \"Include shardstones\" checkbox in that tab.": {
+      "src": "The Sacrifice tab also lists shardstones from nearby chests (they turn into shards). Off by default, so \"Select All\" cannot sacrifice your stored shardstones by accident. Same as the \"Include shardstones\" checkbox in that tab.",
+      "zh": "献祭标签页也会列出附近箱子里的碎片石（它们会变成碎片）。默认关闭，这样 \"Select All\" 就不会误献祭你存放的碎片石。与该标签页里的 \"Include shardstones\" 复选框作用相同。",
+      "seg": "tips"
+    },
+    "Show eitr cost on enchanted items": {
+      "src": "Show eitr cost on enchanted items",
+      "zh": "在附魔物品上显示埃达之能耗费",
+      "seg": "tips"
+    },
+    "Show the eitr cost of enchanted staffs and Spellsword weapons (Epic Loot hides it).": {
+      "src": "Show the eitr cost of enchanted staffs and Spellsword weapons (Epic Loot hides it).",
+      "zh": "显示附魔法杖和咒剑武器的埃达之能消耗（Epic Loot 会把它藏起来）。",
+      "seg": "tips"
+    },
+    "DigiTeam mods installed twice": {
+      "src": "DigiTeam mods installed twice",
+      "zh": "DigiTeam 模组重复安装"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Select all {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "local:17"
+      ],
+      "homes": [
+        "method:EpicLootStorageMaterials.SacrificeRarityButtons.AddButtons"
+      ]
+    },
+    {
+      "template": "{0}x drops",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:EpicLootFixes.Plugin.OnLucky"
+      ]
+    },
+    {
+      "template": ", +{0} magic item roll{1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:EpicLootFixes.Plugin.OnLucky"
+      ]
+    },
+    {
+      "template": "{0}: legendary={1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.LogDiagnostics"
+      ]
+    },
+    {
+      "template": "shown='{0}'({1}) effects=[{2}]",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.LogDiagnostics"
+      ]
+    },
+    {
+      "template": "Your auras: [{0}] on character: [{1}]{2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.LogDiagnostics"
+      ]
+    }
+  ],
+  "tokens": {
+    "mod_epicloot_vitals_col_epicloot": {
+      "src": "Epic Loot",
+      "zh": "史诗战利品",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:EpicLootStorageMaterials.Plugin/ContainerRegistry"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:EpicLootFixes.Plugin.RegisterRpc"
+      ]
+    },
+    "caption_seagull": {
+      "src": "Seagull",
+      "zh": "海鸥",
+      "homes": [
+        "method:EpicLootFixes.Plugin.BirdDropsBefore"
+      ]
+    },
+    "mp_hall_time_always": {
+      "src": "Always",
+      "zh": "始终",
+      "homes": [
+        "method:EnchantGlowToggle.Plugin.Awake"
+      ]
+    }
+  },
+  "tables": {
+    "DigiCore.DigiPlugin": {
+      "randyknapp.mods.epicloot": "Epic Loot",
+      "com.jotunn.jotunn": "Jotunn",
+      "ValheimLegends": "Valheim Legends",
+      "vapok.mods.adventurebackpacks": "Adventure Backpacks",
+      "MidnightsFX.StarLevelSystem": "Star Level System",
+      "sosal.nordicrugs": "Nordic Rugs",
+      "LuminairPrime.valheim.localcraftfromstorageprime": "Local Craft From Storage Prime"
+    }
+  }
+}

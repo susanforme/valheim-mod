@@ -1,0 +1,362 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "yay.spikehimself.xportal",
+    "targetName": "XPortal",
+    "targetVersion": "1.2.26",
+    "displayName": "XPortal - 传送门列表",
+    "md5": "c6ff21947c1b0c219cdfac492391f877",
+    "size": 55296
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用"
+    },
+    "config": {
+      "General::NexusID": {
+        "name": "Nexus ID",
+        "desc": {
+          "src": "Nexus mod ID for updates (do not change)",
+          "zh": "用于检查更新的 Nexus 模组 ID（请勿修改）"
+        }
+      },
+      "General::PingMapDisabled": {
+        "name": "禁用 Ping 地图",
+        "desc": {
+          "src": "Disable the Ping Map button completely. For players who wish to play without a map. This setting is enforced (but not overwritten) by the server.",
+          "zh": "完全禁用「地图标记」按钮，适合不想使用地图的玩家。该设置由服务器强制生效，但不会覆写本地配置。"
+        }
+      },
+      "General::DisplayPortalColour": {
+        "name": "在列表中显示传送门颜色标记",
+        "desc": {
+          "src": "Show a \">>\" tag in the list of portals that has the same colour as the light that the portal emits (integration with \"Advanced Portals\" by RandyKnapp).",
+          "zh": "在传送门列表中显示一个「>>」标记，其颜色与该传送门发出的光一致（与 RandyKnapp 的「Advanced Portals」联动）。"
+        }
+      },
+      "General::DoublePortalCosts": {
+        "name": "传送门成本翻倍",
+        "desc": {
+          "src": "By using XPortal, you effectively only need half the amount of portals. To compensate for that, we can double the costs of portals. This setting is enforced (but not overwritten) by the server.",
+          "zh": "使用 XPortal 后，实际所需的传送门数量可以减少一半，因此可以把传送门的建造成本翻倍作为平衡。该设置由服务器强制生效，但不会覆写本地配置。"
+        }
+      },
+      "General::DefaultPortal": {
+        "name": "默认传送门",
+        "desc": {
+          "src": "The Portal that newly built Portals immediately connect to.",
+          "zh": "新建的传送门会立即连接到的那个传送门。"
+        }
+      },
+      "General::HidePortalDistance": {
+        "name": "隐藏传送门距离",
+        "desc": {
+          "src": "In the list of portals, do not show how far away other portals are. This setting is enforced (but not overwritten) by the server.",
+          "zh": "在传送门列表中不显示其他传送门的距离。该设置由服务器强制生效，但不会覆写本地配置。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Fetching portal info...": {
+      "src": "Fetching portal info...",
+      "zh": "正在获取传送门信息……",
+      "homes": [
+        "method:XPortal.OnPrePortalHover"
+      ],
+      "seg": "hover"
+    },
+    "Dropdown scroll up": {
+      "src": "Dropdown scroll up",
+      "zh": "下拉列表向上滚动",
+      "homes": [
+        "method:PortalConfigurationPanel.AddInputs"
+      ],
+      "seg": "dialogs"
+    },
+    "Dropdown scroll down": {
+      "src": "Dropdown scroll down",
+      "zh": "下拉列表向下滚动",
+      "homes": [
+        "method:PortalConfigurationPanel.AddInputs"
+      ],
+      "seg": "dialogs"
+    },
+    "GuiHook not found": {
+      "src": "GuiHook not found",
+      "zh": "未找到 GuiHook",
+      "homes": [
+        "method:PortalConfigurationPanel.InitialiseUI"
+      ],
+      "seg": "dialogs"
+    },
+    "XPortal_PanelHeader": {
+      "src": "XPortal_PanelHeader",
+      "zh": "",
+      "homes": [
+        "method:PortalConfigurationPanel.InitialiseUI"
+      ],
+      "seg": "dialogs"
+    },
+    "Item Label": {
+      "src": "Item Label",
+      "zh": "物品标签",
+      "homes": [
+        "method:PortalConfigurationPanel.ApplyDropdownStyle"
+      ],
+      "seg": "dialogs"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Nexus mod ID for updates (do not change)": {
+      "src": "Nexus mod ID for updates (do not change)",
+      "zh": "用于检查更新的 Nexus 模组 ID（请勿修改）",
+      "seg": "tips"
+    },
+    "Disable the Ping Map button completely. For players who wish to play without a map. This setting is enforced (but not overwritten) by the server.": {
+      "src": "Disable the Ping Map button completely. For players who wish to play without a map. This setting is enforced (but not overwritten) by the server.",
+      "zh": "完全禁用「地图标记」按钮，适合不想使用地图的玩家。该设置由服务器强制生效，但不会覆写本地配置。",
+      "seg": "tips"
+    },
+    "Show a \">>\" tag in the list of portals that has the same colour as the light that the portal emits (integration with \"Advanced Portals\" by RandyKnapp).": {
+      "src": "Show a \">>\" tag in the list of portals that has the same colour as the light that the portal emits (integration with \"Advanced Portals\" by RandyKnapp).",
+      "zh": "在传送门列表中显示一个「>>」标记，其颜色与该传送门发出的光一致（与 RandyKnapp 的「Advanced Portals」联动）。",
+      "seg": "tips"
+    },
+    "By using XPortal, you effectively only need half the amount of portals. To compensate for that, we can double the costs of portals. This setting is enforced (but not overwritten) by the server.": {
+      "src": "By using XPortal, you effectively only need half the amount of portals. To compensate for that, we can double the costs of portals. This setting is enforced (but not overwritten) by the server.",
+      "zh": "使用 XPortal 后，实际所需的传送门数量可以减少一半，因此可以把传送门的建造成本翻倍作为平衡。该设置由服务器强制生效，但不会覆写本地配置。",
+      "seg": "tips"
+    },
+    "The Portal that newly built Portals immediately connect to.": {
+      "src": "The Portal that newly built Portals immediately connect to.",
+      "zh": "新建的传送门会立即连接到的那个传送门。",
+      "seg": "tips"
+    },
+    "In the list of portals, do not show how far away other portals are. This setting is enforced (but not overwritten) by the server.": {
+      "src": "In the list of portals, do not show how far away other portals are. This setting is enforced (but not overwritten) by the server.",
+      "zh": "在传送门列表中不显示其他传送门的距离。该设置由服务器强制生效，但不会覆写本地配置。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "A portal was removed": {
+      "src": "A portal was removed",
+      "zh": "已移除一个传送门",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "This portal doesn't actually appear to exist. Heimdallr sees you...": {
+      "src": "This portal doesn't actually appear to exist. Heimdallr sees you...",
+      "zh": "这个传送门似乎并不存在。海姆达尔正看着你……",
+      "seg": "tips"
+    },
+    "Local portal list was updated": {
+      "src": "Local portal list was updated",
+      "zh": "本地传送门列表已更新",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "PingMapDisabled {{ Local: {0}, Server: {1} }}",
+      "replacement": "PingMapDisabled {{ Local: {0}, Server: {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.XPortalConfig.ReceiveServerConfig"
+      ]
+    },
+    {
+      "template": "DoublePortalCosts {{ Local: {0}, Server: {1} }}",
+      "replacement": "DoublePortalCosts {{ Local: {0}, Server: {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.XPortalConfig.ReceiveServerConfig"
+      ]
+    },
+    {
+      "template": "HidePortalDistance {{ Local: {0}, Server: {1} }}",
+      "replacement": "HidePortalDistance {{ Local: {0}, Server: {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.XPortalConfig.ReceiveServerConfig"
+      ]
+    },
+    {
+      "template": "{0} (invalid)",
+      "replacement": "{0}（无效）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.KnownPortal.GetFriendlyTargetName"
+      ]
+    },
+    {
+      "template": "{{ Id: `{0}`, Name; `{1}`, Location: `{2}`, Target: `{3}` (`{4}`), Colour: `{5}` }}",
+      "replacement": "{{ Id: `{0}`, Name; `{1}`, Location: `{2}`, Target: `{3}` (`{4}`), Colour: `{5}` }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.KnownPortal.ToString"
+      ]
+    },
+    {
+      "template": "{0} ({1}) has joined the game",
+      "replacement": "{0}（{1}）加入了游戏",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:XPortal.XPortal.MinimapManager_OnVanillaMapDataLoaded"
+      ]
+    },
+    {
+      "template": "Doubling amount for requirement {0} for item {1} from {2} to {3}",
+      "replacement": "将物品 {1} 的需求 {0} 数量翻倍：从 {2} 到 {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.XPortal.UpdatePortalRecipe"
+      ]
+    },
+    {
+      "template": "Resetting amount for requirement {0} for item {1} to {2}",
+      "replacement": "将物品 {1} 的需求 {0} 数量重置为 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.XPortal.UpdatePortalRecipe"
+      ]
+    },
+    {
+      "template": "Hovering over portal `{0}` which has invalid target `{1}`",
+      "replacement": "悬停在传送门 `{0}` 上，其目标 `{1}` 无效",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.OnPrePortalHover"
+      ]
+    },
+    {
+      "template": "{0} m",
+      "replacement": "{0} 米",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PortalConfigurationPanel.PopulateDropdown"
+      ]
+    },
+    {
+      "template": "{0:0.0} km",
+      "replacement": "{0:0.0} 公里",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PortalConfigurationPanel.PopulateDropdown"
+      ]
+    },
+    {
+      "template": "Setting portal tag `{0}` and target `{1}` on behalf of {2}",
+      "replacement": "代表 {2} 设置传送门标签 `{0}` 与目标 `{1}`",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.RPC.Server.ServerEvents.RPC_AddOrUpdateRequest"
+      ]
+    },
+    {
+      "template": "Connecting: `{0}` (`{1}`)  ==>  `{2}` (`{3}`)",
+      "replacement": "正在连接：`{0}`（`{1}`）  ==>  `{2}`（`{3}`）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.Patches.ZDOMan_ConnectPortals.Prefix"
+      ]
+    },
+    {
+      "template": "<color={0}>>> </color>{1}  ({2:0.0} km)",
+      "replacement": "<color={0}>>> </color>{1}  （{2:0.0} 千米）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:XPortal.UI.PortalConfigurationPanel.PopulateDropdown"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "piece_portal_description": {
+      "src": "Connects to another portal",
+      "zh": "连接到另一座传送门"
+    },
+    "piece_portal_settag": {
+      "src": "Configure",
+      "zh": "配置"
+    },
+    "piece_portal_tag": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "piece_portal_target": {
+      "src": "Destination",
+      "zh": "目的地"
+    },
+    "piece_portal_target_none": {
+      "src": "(None)",
+      "zh": "（无）"
+    },
+    "piece_portal_tag_none": {
+      "src": "(No Name)",
+      "zh": "（无名称）"
+    },
+    "piece_portal_defaultportal": {
+      "src": "Default portal",
+      "zh": "默认传送门"
+    },
+    "hud_xportal_title": {
+      "src": "Hail, traveller!",
+      "zh": "你好，旅人！"
+    },
+    "sls_cfg_raids_hide_spawns": {
+      "src": "Hide",
+      "zh": "隐藏"
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "mp_compass_metres": {
+      "src": "{0} m",
+      "zh": "{0} 米"
+    }
+  }
+}

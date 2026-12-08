@@ -1,0 +1,4217 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.chebgonaz.ChebsNecromancy",
+    "targetName": "ChebsNecromancy",
+    "targetVersion": "5.2.1",
+    "displayName": "ChebsNecromancy - 亡灵法师",
+    "md5": "395cc6665ae5ca2dad584cdfe6fe4c9d",
+    "size": 222208
+  },
+  "objects": {
+    "config_section": {
+      "General (Client)": "常规（客户端）",
+      "General (Server Synced)": "常规（服务器同步）",
+      "Options (Client)": "选项（客户端）",
+      "UndeadMinion (Server Synced)": "不死随从（服务器同步）",
+      "UndeadMinion (Client)": "不死随从（客户端）",
+      "SkeletonMinion (Server Synced)": "骷髅随从（服务器同步）",
+      "PoisonSkeleton (Server Synced)": "毒骷髅（服务器同步）",
+      "SkeletonArcherFire (Server Synced)": "火焰骷髅怪弓手（服务器同步）",
+      "SkeletonArcherFrost (Server Synced)": "冰霜骷髅怪弓手（服务器同步）",
+      "SkeletonArcherPoison (Server Synced)": "剧毒骷髅怪弓手（服务器同步）",
+      "SkeletonArcherSilver (Server Synced)": "银制骷髅怪弓手（服务器同步）",
+      "SkeletonArcherTier1 (Server Synced)": "一阶骷髅怪弓手（服务器同步）",
+      "SkeletonArcherTier2 (Server Synced)": "二阶骷髅怪弓手（服务器同步）",
+      "SkeletonArcherTier3 (Server Synced)": "三阶骷髅怪弓手（服务器同步）",
+      "SkeletonMage (Server Synced)": "骷髅怪法师（服务器同步）",
+      "SkeletonWarrior (Server Synced)": "骷髅怪战士（服务器同步）",
+      "SkeletonWoodcutter (Server Synced)": "骷髅伐木工（服务器同步）",
+      "SkeletonMiner (Server Synced)": "骷髅矿工（服务器同步）",
+      "SkeletonPriest (Server Synced)": "骷髅祭司（服务器同步）",
+      "DraugrMinion (Server Synced)": "尸鬼随从（服务器同步）",
+      "DraugrMinion (Client)": "尸鬼随从（客户端）",
+      "DraugrWarrior (Server Synced)": "尸鬼战士（服务器同步）",
+      "DraugrArcherFire (Server Synced)": "火焰尸鬼弓手（服务器同步）",
+      "DraugrArcherFrost (Server Synced)": "冰霜尸鬼弓手（服务器同步）",
+      "DraugrArcherPoison (Server Synced)": "剧毒尸鬼弓手（服务器同步）",
+      "DraugrArcherSilver (Server Synced)": "银制尸鬼弓手（服务器同步）",
+      "DraugrArcherTier1 (Server Synced)": "一阶尸鬼弓手（服务器同步）",
+      "DraugrArcherTier2 (Server Synced)": "二阶尸鬼弓手（服务器同步）",
+      "DraugrArcherTier3 (Server Synced)": "三阶尸鬼弓手（服务器同步）",
+      "SpectralShroud (Server Synced)": "幽影披风（服务器同步）",
+      "LeechMinion (Server Synced)": "蚂蟥随从（服务器同步）",
+      "BattleNeckroMinion(Server Synced)": "战斗亡灵随从（服务器同步）",
+      "Wands (Client)": "魔杖（客户端）",
+      "Keybinds (Client)": "按键绑定（本地）",
+      "Wands (Server Synced)": "魔杖（服务器同步）",
+      "SkeletonWand (Client)": "骷髅魔杖（客户端）",
+      "SkeletonWand (Server Synced)": "骷髅魔杖（与服务器同步）",
+      "DraugrWand (Client)": "尸鬼魔杖（客户端）",
+      "DraugrWand (Server Synced)": "尸鬼魔杖（与服务器同步）",
+      "OrbOfBeckoning (Server Synced)": "引魂宝珠（与服务器同步）",
+      "NecromancerHood (Server Synced)": "死灵法师兜帽（与服务器同步）",
+      "SpiritPylon": "灵魂尖塔",
+      "RefuelerPylon": "加料尖塔",
+      "NeckroGathererPylon": "拾荒蜥灵尖塔",
+      "BatBeacon": "蝙蝠信标",
+      "BatLantern": "蝙蝠灯",
+      "FarmingPylon": "耕作尖塔",
+      "RepairPylon": "修理尖塔",
+      "TreasurePylon": "寻宝尖塔",
+      "Phylactery": "圣物匣",
+      "NeckroGatherer (Server Synced)": "亡灵采集者（服务器同步）",
+      "NeckroGatherer (Client)": "亡灵采集者（客户端）",
+      "PvP Options (Client)": "PvP 选项（客户端）"
+    },
+    "config": {
+      "General (Client)::HeavyLogging": {
+        "name": "详细日志",
+        "desc": {
+          "src": "Switch on to fill the logs with excessive logging to assist with debugging.",
+          "zh": "开启后日志将记录大量信息以辅助调试。"
+        }
+      },
+      "General (Server Synced)::PvPAllowed": {
+        "name": "允许 PvP",
+        "desc": {
+          "src": "Whether minions will target and attack other players and their minions.",
+          "zh": "是否允许仆从攻击其他玩家及其仆从。"
+        }
+      },
+      "General (Client)::RadeonFriendly": {
+        "name": "兼容 Radeon 显卡",
+        "desc": {
+          "src": "ONLY set this to true if you have graphical issues with the mod. It will disable all particle effects for the mod's prefabs which seem to give users with Radeon cards trouble for unknown reasons. If you have problems with lag it might also help to switchthis setting on.",
+          "zh": "仅当该模组出现画面问题时才设为 true。它将禁用本模组预制件上的所有粒子特效——这些特效似乎会让 Radeon 显卡用户莫名出错。如果你遇到卡顿，开启此设置可能也有帮助。"
+        }
+      },
+      "Options (Client)::OpenOptions": {
+        "name": "开放选项",
+        "desc": {
+          "src": "Open the mod options window.",
+          "zh": "打开本模组的选项窗口。"
+        }
+      },
+      "General (Client)::NoWraithSmoke": {
+        "name": "关闭鬼魅烟雾",
+        "desc": {
+          "src": "Set this to true if you want to disable smoke on the wraith.",
+          "zh": "若想禁用鬼魅身上的烟雾，设为 true。"
+        }
+      },
+      "General (Server Synced)::BoneFragmentsDroppedAmountMin": {
+        "name": "白骨碎片掉落量下限",
+        "desc": {
+          "src": "The minimum amount of bones dropped by creatures.",
+          "zh": "生物掉落骨头的最少数量。"
+        }
+      },
+      "General (Server Synced)::BoneFragmentsDroppedAmountMax": {
+        "name": "白骨碎片掉落量上限",
+        "desc": {
+          "src": "The maximum amount of bones dropped by creatures.",
+          "zh": "生物掉落骨头的最多数量。"
+        }
+      },
+      "General (Server Synced)::BoneFragmentsDroppedChance": {
+        "name": "白骨碎片掉落几率",
+        "desc": {
+          "src": "The chance of bones dropped by creatures (0 = 0%, 1 = 100%).",
+          "zh": "生物掉落骨头的几率（0 = 0%，1 = 100%）。"
+        }
+      },
+      "General (Server Synced)::ArmorLeatherScrapsRequired": {
+        "name": "皮甲所需皮碎片",
+        "desc": {
+          "src": "The amount of LeatherScraps required to craft a minion in leather armor.",
+          "zh": "制作皮甲仆从所需的皮碎片数量。"
+        }
+      },
+      "General (Server Synced)::ArmorBronzeRequired": {
+        "name": "青铜甲所需青铜",
+        "desc": {
+          "src": "The amount of Bronze required to craft a minion in bronze armor.",
+          "zh": "制作青铜甲仆从所需的青铜数量。"
+        }
+      },
+      "General (Server Synced)::ArmoredIronRequired": {
+        "name": "铁甲所需铁",
+        "desc": {
+          "src": "The amount of Iron required to craft a minion in iron armor.",
+          "zh": "制作铁甲仆从所需的铁数量。"
+        }
+      },
+      "General (Server Synced)::ArmorBlackIronRequired": {
+        "name": "黑金属甲所需黑金属",
+        "desc": {
+          "src": "The amount of Black Metal required to craft a minion in black iron armor.",
+          "zh": "制作黑铁甲仆从所需的黑金属数量。"
+        }
+      },
+      "General (Server Synced)::NeedlesRequired": {
+        "name": "所需毒针",
+        "desc": {
+          "src": "The amount of needles required to craft a needle warrior.",
+          "zh": "制作毒针战士所需的毒针数量。"
+        }
+      },
+      "General (Server Synced)::DurabilityDamage": {
+        "name": "耐久损耗",
+        "desc": {
+          "src": "Whether using a wand damages its durability.",
+          "zh": "使用法杖召唤时是否损耗耐久。"
+        }
+      },
+      "General (Server Synced)::DurabilityDamageWarrior": {
+        "name": "耐久损耗（战士）",
+        "desc": {
+          "src": "How much creating a warrior damages a wand.",
+          "zh": "召唤战士对法杖造成的耐久损耗。"
+        }
+      },
+      "General (Server Synced)::DurabilityDamageArcher": {
+        "name": "耐久损耗（弓箭手）",
+        "desc": {
+          "src": "How much creating an archer damages a wand.",
+          "zh": "召唤弓手对法杖造成的耐久损耗。"
+        }
+      },
+      "General (Server Synced)::DurabilityDamageMage": {
+        "name": "耐久损耗（法师）",
+        "desc": {
+          "src": "How much creating a mage damages a wand.",
+          "zh": "召唤法师对法杖造成的耐久损耗。"
+        }
+      },
+      "General (Server Synced)::DurabilityDamagePoison": {
+        "name": "耐久损耗（毒骷髅）",
+        "desc": {
+          "src": "How much creating a poison skeleton damages a wand.",
+          "zh": "召唤剧毒骷髅怪对法杖造成的耐久损耗。"
+        }
+      },
+      "General (Server Synced)::DurabilityDamageLeather": {
+        "name": "耐久损耗（皮甲）",
+        "desc": {
+          "src": "How much armoring the minion in leather damages the wand (value is added on top of damage from minion type).",
+          "zh": "给仆从穿皮甲对法杖造成的耐久损耗（在仆从类型损耗的基础上叠加）。"
+        }
+      },
+      "General (Server Synced)::DurabilityDamageBronze": {
+        "name": "耐久损耗（青铜甲）",
+        "desc": {
+          "src": "How much armoring the minion in bronze damages the wand (value is added on top of damage from minion type)",
+          "zh": "给仆从穿青铜甲对法杖造成的耐久损耗（在仆从类型损耗的基础上叠加）"
+        }
+      },
+      "General (Server Synced)::DurabilityDamageIron": {
+        "name": "耐久损耗（铁甲）",
+        "desc": {
+          "src": "How much armoring the minion in iron damages the wand (value is added on top of damage from minion type)",
+          "zh": "给仆从穿铁甲对法杖造成的耐久损耗（在仆从类型损耗的基础上叠加）"
+        }
+      },
+      "General (Server Synced)::DurabilityDamageBlackIron": {
+        "name": "耐久损耗（黑金属甲）",
+        "desc": {
+          "src": "How much armoring the minion in black iron damages the wand (value is added on top of damage from minion type)",
+          "zh": "给仆从穿黑铁甲对法杖造成的耐久损耗（在仆从类型损耗的基础上叠加）"
+        }
+      },
+      "UndeadMinion (Server Synced)::DropOnDeath": {
+        "name": "死亡时掉落",
+        "desc": {
+          "src": "Whether minions refund resources when they dies.",
+          "zh": "仆从死亡时是否返还消耗的资源。"
+        },
+        "value:Nothing": "无",
+        "value:JustResources": "仅资源",
+        "value:Everything": "全部"
+      },
+      "UndeadMinion (Server Synced)::CleanupAfter": {
+        "name": "清理等待时间",
+        "desc": {
+          "src": "Whether a minion should be cleaned up or not.",
+          "zh": "是否清理仆从。"
+        },
+        "value:None": "无",
+        "value:Time": "时间",
+        "value:Logout": "登出"
+      },
+      "UndeadMinion (Server Synced)::CleanupDelay": {
+        "name": "清理延迟",
+        "desc": {
+          "src": "The delay, in seconds, after which a minion will be destroyed. It has no effect if CleanupAfter is set to None.",
+          "zh": "仆从生成多少秒后销毁。CleanupAfter 设为 None 时无效。"
+        }
+      },
+      "UndeadMinion (Client)::Commandable": {
+        "name": "可指挥",
+        "desc": {
+          "src": "If true, minions can be commanded individually with E (or equivalent) keybind.",
+          "zh": "若为 true，可用 E（或等效按键）单独指挥爪牙。"
+        }
+      },
+      "UndeadMinion (Client)::RoamRange": {
+        "name": "游荡范围",
+        "desc": {
+          "src": "How far a unit is allowed to roam from its current position.",
+          "zh": "单位可离开当前位置游荡的距离。"
+        }
+      },
+      "UndeadMinion (Server Synced)::PackDroppedItemsIntoCargoCrate": {
+        "name": "掉落物品装入板条箱",
+        "desc": {
+          "src": "If set to true, dropped items will be packed into a cargo crate. This means they won't sink in water, which is useful for more valuable drops like Surtling Cores and metal ingots.",
+          "zh": "设为 true 时，掉落物会打包进货箱，不会沉入水里，适合焰灵核心、金属锭这类贵重掉落物。"
+        }
+      },
+      "SkeletonMinion (Server Synced)::SkeletonBaseHealth": {
+        "name": "骷髅基础生命值",
+        "desc": {
+          "src": "HP = BaseHealth + NecromancyLevel * HealthMultiplier",
+          "zh": "HP = BaseHealth + NecromancyLevel * HealthMultiplier（生命值 = 基础生命 + 亡灵法师等级 × 生命倍率）"
+        }
+      },
+      "SkeletonMinion (Server Synced)::SkeletonHealthMultiplier": {
+        "name": "骷髅生命值倍率",
+        "desc": {
+          "src": "HP = BaseHealth + NecromancyLevel * HealthMultiplier",
+          "zh": "HP = BaseHealth + NecromancyLevel * HealthMultiplier（生命值 = 基础生命 + 亡灵法师等级 × 生命倍率）"
+        }
+      },
+      "SkeletonMinion (Server Synced)::NecromancyLevelIncrease": {
+        "name": "亡灵巫术等级提升",
+        "desc": {
+          "src": "How much crafting a skeleton contributes to your Necromancy level increasing.",
+          "zh": "召唤骷髅怪时获得的亡灵法师经验增量。"
+        }
+      },
+      "SkeletonMinion (Server Synced)::PoisonSkeletonNecromancyLevelIncrease": {
+        "name": "毒骷髅亡灵巫术等级提升",
+        "desc": {
+          "src": "How much crafting a Poison Skeleton contributes to your Necromancy level increasing.",
+          "zh": "召唤剧毒骷髅怪时获得的亡灵法师经验增量。"
+        }
+      },
+      "SkeletonMinion (Server Synced)::ArcherSkeletonNecromancyLevelIncrease": {
+        "name": "弓箭手骷髅亡灵巫术等级提升",
+        "desc": {
+          "src": "How much crafting an Archer Skeleton contributes to your Necromancy level increasing.",
+          "zh": "召唤弓手骷髅怪时获得的亡灵法师经验增量。"
+        }
+      },
+      "SkeletonMinion (Server Synced)::MageSkeletonNecromancyLevelIncrease": {
+        "name": "法师骷髅亡灵巫术等级提升",
+        "desc": {
+          "src": "How much crafting a Poison Skeleton contributes to your Necromancy level increasing.",
+          "zh": "召唤剧毒骷髅怪时获得的亡灵法师经验增量。"
+        }
+      },
+      "SkeletonMinion (Server Synced)::MaximumSkeletons": {
+        "name": "骷髅最大数量",
+        "desc": {
+          "src": "The maximum amount of skeletons that can be made (0 = unlimited).",
+          "zh": "骷髅怪的召唤上限（0 = 不限）。"
+        }
+      },
+      "SkeletonMinion (Server Synced)::MinionLimitIncrementsEveryXLevels": {
+        "name": "随从上限每 X 级提升",
+        "desc": {
+          "src": "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 skeletons and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.",
+          "zh": "注意：关闭仆从上限时无效。玩家每升 X 级亡灵法师，仆从上限加 1。例如上限为 3 个骷髅怪、此项设为 10，那么亡灵法师 10 级时玩家可拥有 4 个仆从，20 级时 5 个，以此类推。"
+        }
+      },
+      "PoisonSkeleton (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,Guck:1",
+          "zh": ""
+        }
+      },
+      "PoisonSkeleton (Server Synced)::LevelRequirement": {
+        "name": "等级要求",
+        "desc": {
+          "src": "The Necromancy level required to create a poison skeleton.",
+          "zh": "召唤剧毒骷髅怪所需的亡灵法师等级。"
+        }
+      },
+      "PoisonSkeleton (Server Synced)::BaseHealth": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "The poison skeleton's base HP value.",
+          "zh": "剧毒骷髅怪的基础生命数。"
+        }
+      },
+      "SkeletonArcherFire (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,ArrowFire:10",
+          "zh": ""
+        }
+      },
+      "SkeletonArcherFrost (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,ArrowFrost:10",
+          "zh": ""
+        }
+      },
+      "SkeletonArcherPoison (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,ArrowPoison:10",
+          "zh": ""
+        }
+      },
+      "SkeletonArcherSilver (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,ArrowSilver:10",
+          "zh": ""
+        }
+      },
+      "SkeletonArcherTier1 (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,ArrowWood:10",
+          "zh": ""
+        }
+      },
+      "SkeletonArcherTier2 (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,ArrowBronze:10",
+          "zh": ""
+        }
+      },
+      "SkeletonArcherTier3 (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,ArrowIron:10",
+          "zh": ""
+        }
+      },
+      "SkeletonMage (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "SkeletonWarrior (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6",
+          "zh": ""
+        }
+      },
+      "SkeletonWoodcutter (Server Synced)::SkeletonWoodcutterUpdateDelay": {
+        "name": "骷髅伐木工更新间隔",
+        "desc": {
+          "src": "The delay, in seconds, between wood searching attempts. Attention: small values may impact performance.",
+          "zh": "两次搜寻木材之间的间隔（秒）。注意：数值过小可能影响性能。"
+        }
+      },
+      "SkeletonWoodcutter (Server Synced)::LookRadius": {
+        "name": "搜索半径",
+        "desc": {
+          "src": "How far it can see wood. High values may damage performance.",
+          "zh": "能发现木材的距离。数值过高可能影响性能。"
+        }
+      },
+      "SkeletonWoodcutter (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,Flint:1",
+          "zh": ""
+        }
+      },
+      "SkeletonWoodcutter (Server Synced)::ToolDamage": {
+        "name": "工具伤害",
+        "desc": {
+          "src": "Damage dealt by the worker's tool to stuff it's harvesting.",
+          "zh": "工人工具对开采物造成的伤害。"
+        }
+      },
+      "SkeletonWoodcutter (Server Synced)::ToolTier": {
+        "name": "工具等级",
+        "desc": {
+          "src": "Worker's tool tier (determines what stuff it can mine/harvest).",
+          "zh": "工人的工具等级（决定能开采哪些东西）。"
+        }
+      },
+      "SkeletonWoodcutter (Server Synced)::ChatInterval": {
+        "name": "聊天间隔",
+        "desc": {
+          "src": "The delay, in seconds, between worker updates. Set to 0 for no chatting.",
+          "zh": "工人两次汇报的间隔（秒）。设为 0 则不说话。"
+        }
+      },
+      "SkeletonWoodcutter (Server Synced)::ChatDistance": {
+        "name": "聊天距离",
+        "desc": {
+          "src": "How close a player must be for the worker to speak.",
+          "zh": "玩家需要靠多近工人才会说话。"
+        }
+      },
+      "SkeletonMiner (Server Synced)::UpdateDelay": {
+        "name": "更新间隔",
+        "desc": {
+          "src": "The delay, in seconds, between rock/ore searching attempts. Attention: small values may impact performance.",
+          "zh": "两次搜寻矿石之间的间隔（秒）。注意：数值过小可能影响性能。"
+        }
+      },
+      "SkeletonMiner (Server Synced)::LookRadius": {
+        "name": "搜索半径",
+        "desc": {
+          "src": "How far it can see rock/ore. High values may damage performance.",
+          "zh": "能发现矿石的距离。数值过高可能影响性能。"
+        }
+      },
+      "SkeletonMiner (Server Synced)::RockInternalIDsList": {
+        "name": "岩石内部 ID 列表",
+        "desc": {
+          "src": "The types of rock the miner will attempt to mine. Internal IDs only.",
+          "zh": "矿工会开采的岩石类型。只能填内部 ID。"
+        }
+      },
+      "SkeletonMiner (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,HardAntler:1",
+          "zh": ""
+        }
+      },
+      "SkeletonMiner (Server Synced)::ToolDamage": {
+        "name": "工具伤害",
+        "desc": {
+          "src": "Damage dealt by the worker's tool to stuff it's harvesting.",
+          "zh": "工人工具对开采物造成的伤害。"
+        }
+      },
+      "SkeletonMiner (Server Synced)::ToolTier": {
+        "name": "工具等级",
+        "desc": {
+          "src": "Worker's tool tier (determines what stuff it can mine/harvest).",
+          "zh": "工人的工具等级（决定能开采哪些东西）。"
+        }
+      },
+      "SkeletonMiner (Server Synced)::ChatInterval": {
+        "name": "聊天间隔",
+        "desc": {
+          "src": "The delay, in seconds, between worker updates. Set to 0 for no chatting.",
+          "zh": "工人两次汇报的间隔（秒）。设为 0 则不说话。"
+        }
+      },
+      "SkeletonMiner (Server Synced)::ChatDistance": {
+        "name": "聊天距离",
+        "desc": {
+          "src": "How close a player must be for the worker to speak.",
+          "zh": "玩家需要靠多近工人才会说话。"
+        }
+      },
+      "SkeletonPriest (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "SkeletonPriest (Server Synced)::HealingPerParticle": {
+        "name": "每个粒子治疗量",
+        "desc": {
+          "src": "The amount of healing granted by each particle.",
+          "zh": "每个治疗粒子回复的生命值。"
+        }
+      },
+      "DraugrMinion (Server Synced)::MaximumDraugr": {
+        "name": "尸鬼最大数量",
+        "desc": {
+          "src": "The maximum Draugr allowed to be created (0 = unlimited).",
+          "zh": "尸鬼的召唤上限（0 = 不限）。"
+        }
+      },
+      "DraugrMinion (Server Synced)::MinionLimitIncrementsEveryXLevels": {
+        "name": "随从上限每 X 级提升",
+        "desc": {
+          "src": "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 draugr and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.",
+          "zh": "注意：关闭仆从上限时无效。玩家每升 X 级亡灵法师，仆从上限加 1。例如上限为 3 个尸鬼、此项设为 10，那么亡灵法师 10 级时玩家可拥有 4 个仆从，20 级时 5 个，以此类推。"
+        }
+      },
+      "DraugrMinion (Server Synced)::DraugrNecromancyLevelIncrease": {
+        "name": "尸鬼亡灵巫术等级提升",
+        "desc": {
+          "src": "How much creating a Draugr contributes to your Necromancy level increasing.",
+          "zh": "召唤尸鬼时获得的亡灵法师经验增量。"
+        }
+      },
+      "DraugrMinion (Server Synced)::DraugrArcherNecromancyLevelIncrease": {
+        "name": "尸鬼弓箭手亡灵巫术等级提升",
+        "desc": {
+          "src": "How much creating a Draugr Archer contributes to your Necromancy level increasing.",
+          "zh": "召唤尸鬼弓手时获得的亡灵法师经验增量。"
+        }
+      },
+      "DraugrMinion (Client)::IdleSoundsEnabled": {
+        "name": "启用待机音效",
+        "desc": {
+          "src": "Set to false to make the draugr quiet.",
+          "zh": "设为 false 可让尸鬼安静下来。"
+        }
+      },
+      "DraugrWarrior (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2",
+          "zh": ""
+        }
+      },
+      "DraugrArcherFire (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2,ArrowFire:10",
+          "zh": ""
+        }
+      },
+      "DraugrArcherFrost (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2,ArrowFrost:10",
+          "zh": ""
+        }
+      },
+      "DraugrArcherPoison (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2,ArrowPoison:10",
+          "zh": ""
+        }
+      },
+      "DraugrArcherSilver (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2,ArrowSilver:10",
+          "zh": ""
+        }
+      },
+      "DraugrArcherTier1 (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2,ArrowWood:10",
+          "zh": ""
+        }
+      },
+      "DraugrArcherTier2 (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2,ArrowBronze:10",
+          "zh": ""
+        }
+      },
+      "DraugrArcherTier3 (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "BoneFragments:6,RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:2,ArrowIron:10",
+          "zh": ""
+        }
+      },
+      "SpectralShroud (Server Synced)::GuardianWraithLevelRequirement": {
+        "name": "守护鬼魅等级要求",
+        "desc": {
+          "src": "The Necromancy level required to control a Guardian Wraith.",
+          "zh": "控制守护幽灵所需的亡灵法师等级。"
+        }
+      },
+      "SpectralShroud (Server Synced)::GuardianWraithDuration": {
+        "name": "守护鬼魅持续时间",
+        "desc": {
+          "src": "The lifetime of a Guardian Wraith.",
+          "zh": "守护幽灵的存在时间。"
+        }
+      },
+      "LeechMinion (Server Synced)::Allowed": {
+        "name": "允许",
+        "desc": {
+          "src": "Set to false to disable leeches.",
+          "zh": "设为 false 可禁用蚂蟥。"
+        }
+      },
+      "LeechMinion (Server Synced)::MaximumLeech": {
+        "name": "蚂蟥最大数量",
+        "desc": {
+          "src": "The maximum leeches allowed to be created (0 = unlimited).",
+          "zh": "蚂蟥的召唤上限（0 = 不限）。"
+        }
+      },
+      "LeechMinion (Server Synced)::MinionLimitIncrementsEveryXLevels": {
+        "name": "随从上限每 X 级提升",
+        "desc": {
+          "src": "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 leeches and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.",
+          "zh": "注意：关闭仆从上限时无效。玩家每升 X 级亡灵法师，仆从上限加 1。例如上限为 3 只蚂蟥、此项设为 10，那么亡灵法师 10 级时玩家可拥有 4 个仆从，20 级时 5 个，以此类推。"
+        }
+      },
+      "LeechMinion (Server Synced)::LeechBaseHealth": {
+        "name": "蚂蟥基础生命值",
+        "desc": {
+          "src": "HP = BaseHealth + NecromancyLevel * HealthMultiplier",
+          "zh": "HP = BaseHealth + NecromancyLevel * HealthMultiplier（生命值 = 基础生命 + 亡灵法师等级 × 生命倍率）"
+        }
+      },
+      "LeechMinion (Server Synced)::LeechHealthMultiplier": {
+        "name": "蚂蟥生命值倍率",
+        "desc": {
+          "src": "HP = BaseHealth + NecromancyLevel * HealthMultiplier",
+          "zh": "HP = BaseHealth + NecromancyLevel * HealthMultiplier（生命值 = 基础生命 + 亡灵法师等级 × 生命倍率）"
+        }
+      },
+      "LeechMinion (Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a Leech. Please use a comma-delimited list of prefab names with a : and integer for amount. [Synced with Server]",
+          "zh": "召唤蚂蟥时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Entrails|Bloodbag:1",
+          "zh": ""
+        }
+      },
+      "LeechMinion (Server Synced)::LeechTierOneQuality": {
+        "name": "蚂蟥一阶品质",
+        "desc": {
+          "src": "Star Quality of tier 1 Leech minions",
+          "zh": "一阶蚂蟥仆从的星级品质"
+        }
+      },
+      "LeechMinion (Server Synced)::LeechTierTwoQuality": {
+        "name": "蚂蟥二阶品质",
+        "desc": {
+          "src": "Star Quality of tier 2 Leech minions",
+          "zh": "二阶蚂蟥仆从的星级品质"
+        }
+      },
+      "LeechMinion (Server Synced)::LeechTierTwoLevelReq": {
+        "name": "蚂蟥二阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 2 Leech",
+          "zh": "召唤二阶蚂蟥所需的亡灵法师等级"
+        }
+      },
+      "LeechMinion (Server Synced)::LeechTierThreeQuality": {
+        "name": "蚂蟥三阶品质",
+        "desc": {
+          "src": "Star Quality of tier 3 Leech minions",
+          "zh": "三阶蚂蟥仆从的星级品质"
+        }
+      },
+      "LeechMinion (Server Synced)::LeechTierThreeLevelReq": {
+        "name": "蚂蟥三阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 3 Leech",
+          "zh": "召唤三阶蚂蟥所需的亡灵法师等级"
+        }
+      },
+      "LeechMinion (Server Synced)::LevelIncrease": {
+        "name": "等级提升",
+        "desc": {
+          "src": "How much creating a leech contributes to necromancy level.",
+          "zh": "召唤蚂蟥时获得的亡灵法师经验增量。"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::Allowed": {
+        "name": "允许",
+        "desc": {
+          "src": "Whether this minion can be made or not.",
+          "zh": "是否允许召唤这种仆从。"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::MaximumBattleNeckros": {
+        "name": "战斗亡灵最大数量",
+        "desc": {
+          "src": "The maximum Battle Neckro allowed to be created (0 = unlimited).",
+          "zh": "战斗蜥灵的召唤上限（0 = 不限）。"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::MinionLimitIncrementsEveryXLevels": {
+        "name": "随从上限每 X 级提升",
+        "desc": {
+          "src": "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 draugr and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.",
+          "zh": "注意：关闭仆从上限时无效。玩家每升 X 级亡灵法师，仆从上限加 1。例如上限为 3 个尸鬼、此项设为 10，那么亡灵法师 10 级时玩家可拥有 4 个仆从，20 级时 5 个，以此类推。"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::BaseHP": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "How much HP a Battle Neckro has before level scaling.",
+          "zh": "战斗蜥灵未算等级加成时的生命数。"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::BonusHPPerNecromancyLevel": {
+        "name": "每级亡灵巫术加成生命值",
+        "desc": {
+          "src": "How much extra HP a Battle Neckro gets per Necromancy level.",
+          "zh": "亡灵法师每升一级，战斗蜥灵额外获得的生命数。"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::TierOneQuality": {
+        "name": "一阶品质",
+        "desc": {
+          "src": "Star Quality of tier 1 minions",
+          "zh": "一阶仆从的星级品质"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::TierTwoQuality": {
+        "name": "二阶品质",
+        "desc": {
+          "src": "Star Quality of tier 2  minions",
+          "zh": "二阶仆从的星级品质"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::TierTwoLevelReq": {
+        "name": "二阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 2 ",
+          "zh": "召唤二阶仆从所需的亡灵法师等级。"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::TierThreeQuality": {
+        "name": "三阶品质",
+        "desc": {
+          "src": "Star Quality of tier 3 minions",
+          "zh": "三阶仆从的星级品质"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::TierThreeLevelReq": {
+        "name": "三阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 3",
+          "zh": "召唤三阶仆从所需的亡灵法师等级"
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::ItemsCost": {
+        "name": "召唤消耗物品",
+        "desc": {
+          "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal. [Synced with Server]",
+          "zh": "召唤仆从时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。可用 | 指定替代物品，如 Wood|Coal:5 表示木材和/或木炭。 [与服务器同步]"
+        },
+        "value": {
+          "src": "RawMeat|DeerMeat|WolfMeat|LoxMeat|SerpentMeat|HareMeat|BugMeat|ChickenMeat:50",
+          "zh": ""
+        }
+      },
+      "BattleNeckroMinion(Server Synced)::NecromancyLevelIncrease": {
+        "name": "亡灵巫术等级提升",
+        "desc": {
+          "src": "The Necromancy level increase factor when creating this minion.",
+          "zh": "召唤这种仆从时获得的亡灵法师经验增量。"
+        }
+      },
+      "Wands (Client)::FollowByDefault": {
+        "name": "默认跟随",
+        "desc": {
+          "src": "Whether minions will automatically be set to follow upon being created or not.",
+          "zh": "爪牙被召唤后是否自动设为跟随。"
+        }
+      },
+      "Wands (Client)::FollowDistance": {
+        "name": "跟随距离",
+        "desc": {
+          "src": "How closely a minion will follow you (0 = standing on top of you, 3 = default).",
+          "zh": "爪牙跟随你的紧密程度（0 = 贴在你身上，3 = 默认）。"
+        }
+      },
+      "Wands (Client)::RunDistance": {
+        "name": "奔跑距离",
+        "desc": {
+          "src": "How close a following minion needs to be to you before it stops running and starts walking (0 = always running, 10 = default).",
+          "zh": "跟随的爪牙距你多近才停止奔跑改为行走（0 = 一直奔跑，10 = 默认）。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandCreateMinion": {
+        "name": "召唤仆从键",
+        "desc": {
+          "src": "The key to create a warrior minion with.",
+          "zh": "召唤战士仆从的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandCreateMinionGamepad": {
+        "name": "召唤仆从键（手柄）",
+        "desc": {
+          "src": "The key to gamepad button to create a warrior minion with.",
+          "zh": "召唤战士仆从的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandNextMinion": {
+        "name": "切换仆从键",
+        "desc": {
+          "src": "The key to cycle minion types.",
+          "zh": "切换仆从类型的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandNextMinionGamepad": {
+        "name": "切换仆从键（手柄）",
+        "desc": {
+          "src": "The key to gamepad button to cycle minion types.",
+          "zh": "切换仆从类型的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandFollow": {
+        "name": "跟随键",
+        "desc": {
+          "src": "The key to tell minions to follow.",
+          "zh": "让仆从跟随的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandFollowGamepad": {
+        "name": "跟随键（手柄）",
+        "desc": {
+          "src": "The gamepad button to tell minions to follow.",
+          "zh": "让仆从跟随的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandWait": {
+        "name": "原地等待键",
+        "desc": {
+          "src": "The key to tell minions to wait.",
+          "zh": "让仆从原地等待的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandWaitGamepad": {
+        "name": "原地等待键（手柄）",
+        "desc": {
+          "src": "The gamepad button to tell minions to wait.",
+          "zh": "让仆从原地等待的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandTeleport": {
+        "name": "传送仆从键",
+        "desc": {
+          "src": "The key to teleport following minions to you.",
+          "zh": "把跟随的仆从传送到你身边的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandTeleportGamepad": {
+        "name": "传送仆从键（手柄）",
+        "desc": {
+          "src": "The gamepad button to teleport following minions to you.",
+          "zh": "把跟随的仆从传送到你身边的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Wands (Server Synced)::TeleportCooldown": {
+        "name": "传送冷却",
+        "desc": {
+          "src": "How long a player must wait before being able to teleport minions again (0 for no cooldown).",
+          "zh": "再次传送仆从前需要等多久（0 = 无冷却）。"
+        }
+      },
+      "Wands (Server Synced)::TeleportDurabilityCost": {
+        "name": "传送耐久损耗",
+        "desc": {
+          "src": "How much damage a wand receives from being used to teleport minions with (0 for no damage).",
+          "zh": "用传送功能时法杖受到多少损耗（0 = 不损耗）。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_SkeletonWandUnlockExtraResourceConsumption": {
+        "name": "解除额外材料锁定键",
+        "desc": {
+          "src": "The key to permit consumption of additional resources when creating the minion eg. iron to make an armored skeleton.",
+          "zh": "允许消耗额外材料升级仆从的按键，例如用铁打造披甲骷髅怪。"
+        }
+      },
+      "SkeletonWand (Client)::SkeletonCommandRange": {
+        "name": "骷髅怪指挥范围",
+        "desc": {
+          "src": "The distance which nearby skeletons will hear your commands.",
+          "zh": "附近的骷髅怪能听到你指挥的距离。"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonWandAllowed": {
+        "name": "允许骷髅法杖",
+        "desc": {
+          "src": "Whether crafting a Skeleton Wand is allowed or not.",
+          "zh": "是否允许制作骷髅法杖。"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonWandCraftingStation": {
+        "name": "骷髅法杖制作台",
+        "desc": {
+          "src": "Crafting station where Skeleton Wand is available",
+          "zh": "可制作骷髅法杖的制作台"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:BlackForge": "黑金属锻造炉"
+      },
+      "SkeletonWand (Server Synced)::SkeletonWandCraftingStationLevel": {
+        "name": "法杖制作台等级",
+        "desc": {
+          "src": "Crafting station level required to craft Skeleton Wand",
+          "zh": "制作骷髅法杖所需的制作台等级"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonWandCraftingCosts": {
+        "name": "法杖制作消耗",
+        "desc": {
+          "src": "Materials needed to craft Skeleton Wand. None or Blank will use Default settings.",
+          "zh": "制作骷髅法杖所需的材料。留空则使用默认设置。"
+        },
+        "value": {
+          "src": "Wood:5,Stone:1",
+          "zh": ""
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonsAllowed": {
+        "name": "允许骷髅怪",
+        "desc": {
+          "src": "If false, skeletons can't be summoned.",
+          "zh": "设为 false 时无法召唤骷髅怪。"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonTierOneQuality": {
+        "name": "骷髅怪一阶星级",
+        "desc": {
+          "src": "Star Quality of tier 1 Skeleton minions",
+          "zh": "一阶骷髅怪仆从的星级品质"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonTierTwoQuality": {
+        "name": "骷髅怪二阶星级",
+        "desc": {
+          "src": "Star Quality of tier 2 Skeleton minions",
+          "zh": "二阶骷髅怪仆从的星级品质"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonTierTwoLevelReq": {
+        "name": "骷髅怪二阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 2 Skeleton",
+          "zh": "召唤二阶骷髅怪所需的亡灵法师等级"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonTierThreeQuality": {
+        "name": "骷髅怪三阶星级",
+        "desc": {
+          "src": "Star Quality of tier 3 Skeleton minions",
+          "zh": "三阶骷髅怪仆从的星级品质"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonTierThreeLevelReq": {
+        "name": "骷髅怪三阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 3 Skeleton",
+          "zh": "召唤三阶骷髅怪所需的亡灵法师等级"
+        }
+      },
+      "SkeletonWand (Server Synced)::SkeletonArmorValueMultiplier": {
+        "name": "骷髅怪护甲倍率",
+        "desc": {
+          "src": "If you find the armor value for skeletons to be too low, you can multiply it here. By default, a skeleton wearing iron armor will have an armor value of 42 (14+14+14). A multiplier of 1.5 will cause this armor value to increase to 63.",
+          "zh": "如果觉得骷髅怪的护甲值太低，可以在这里乘一个倍率。默认穿铁甲的骷髅怪护甲值为 42（14+14+14），倍率 1.5 会把护甲值提高到 63。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandCreateMinion": {
+        "name": "召唤仆从键",
+        "desc": {
+          "src": "The key to create a warrior minion with.",
+          "zh": "召唤战士仆从的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandCreateMinionGamepad": {
+        "name": "召唤仆从键（手柄）",
+        "desc": {
+          "src": "The key to gamepad button to create a warrior minion with.",
+          "zh": "召唤战士仆从的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandNextMinion": {
+        "name": "切换仆从键",
+        "desc": {
+          "src": "The key to cycle minion types.",
+          "zh": "切换仆从类型的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandNextMinionGamepad": {
+        "name": "切换仆从键（手柄）",
+        "desc": {
+          "src": "The key to gamepad button to cycle minion types.",
+          "zh": "切换仆从类型的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandFollow": {
+        "name": "跟随键",
+        "desc": {
+          "src": "The key to tell minions to follow.",
+          "zh": "让仆从跟随的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandFollowGamepad": {
+        "name": "跟随键（手柄）",
+        "desc": {
+          "src": "The gamepad button to tell minions to follow.",
+          "zh": "让仆从跟随的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandWait": {
+        "name": "原地等待键",
+        "desc": {
+          "src": "The key to tell minions to wait.",
+          "zh": "让仆从原地等待的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandWaitGamepad": {
+        "name": "原地等待键（手柄）",
+        "desc": {
+          "src": "The gamepad button to tell minions to wait.",
+          "zh": "让仆从原地等待的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandTeleport": {
+        "name": "传送仆从键",
+        "desc": {
+          "src": "The key to teleport following minions to you.",
+          "zh": "把跟随的仆从传送到你身边的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandTeleportGamepad": {
+        "name": "传送仆从键（手柄）",
+        "desc": {
+          "src": "The gamepad button to teleport following minions to you.",
+          "zh": "把跟随的仆从传送到你身边的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_DraugrWandUnlockExtraResourceConsumption": {
+        "name": "解除额外材料锁定键",
+        "desc": {
+          "src": "The key to permit consumption of additional resources when creating the minion eg. iron to make an armored skeleton.",
+          "zh": "允许消耗额外材料升级仆从的按键，例如用铁打造披甲骷髅怪。"
+        }
+      },
+      "DraugrWand (Client)::DraugrCommandRange": {
+        "name": "尸鬼指挥范围",
+        "desc": {
+          "src": "The range from which nearby Draugr will hear your command.",
+          "zh": "附近的尸鬼能听到你指挥的距离。"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrWandAllowed": {
+        "name": "允许尸鬼法杖",
+        "desc": {
+          "src": "Whether crafting a Draugr Wand is allowed or not.",
+          "zh": "是否允许制作尸鬼法杖。"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrWandCraftingStation": {
+        "name": "尸鬼法杖制作台",
+        "desc": {
+          "src": "Crafting station where Draugr Wand is available",
+          "zh": "可制作尸鬼法杖的制作台"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:BlackForge": "黑金属锻造炉"
+      },
+      "DraugrWand (Server Synced)::DraugrWandCraftingStationLevel": {
+        "name": "法杖制作台等级",
+        "desc": {
+          "src": "Crafting station level required to craft Draugr Wand",
+          "zh": "制作尸鬼法杖所需的制作台等级"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrWandCraftingCosts": {
+        "name": "法杖制作消耗",
+        "desc": {
+          "src": "Materials needed to craft Draugr Wand. None or Blank will use Default settings.",
+          "zh": "制作尸鬼法杖所需的材料。留空则使用默认设置。"
+        },
+        "value": {
+          "src": "ElderBark:5,FineWood:5,Bronze:5,TrophyDraugr:1",
+          "zh": ""
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrAllowed": {
+        "name": "允许尸鬼",
+        "desc": {
+          "src": "If false, draugr aren't loaded at all and can't be summoned.",
+          "zh": "设为 false 时完全不加载尸鬼，无法召唤。"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrBaseHealth": {
+        "name": "尸鬼基础生命",
+        "desc": {
+          "src": "HP = BaseHealth + NecromancyLevel * HealthMultiplier",
+          "zh": "HP = BaseHealth + NecromancyLevel * HealthMultiplier（生命值 = 基础生命 + 亡灵法师等级 × 生命倍率）"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrHealthMultiplier": {
+        "name": "尸鬼生命倍率",
+        "desc": {
+          "src": "HP = BaseHealth + NecromancyLevel * HealthMultiplier",
+          "zh": "HP = BaseHealth + NecromancyLevel * HealthMultiplier（生命值 = 基础生命 + 亡灵法师等级 × 生命倍率）"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrTierOneQuality": {
+        "name": "尸鬼一阶星级",
+        "desc": {
+          "src": "Star Quality of tier 1 Draugr minions",
+          "zh": "一阶尸鬼仆从的星级品质"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrTierTwoQuality": {
+        "name": "尸鬼二阶星级",
+        "desc": {
+          "src": "Star Quality of tier 2 Draugr minions",
+          "zh": "二阶尸鬼仆从的星级品质"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrTierTwoLevelReq": {
+        "name": "尸鬼二阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 2 Draugr",
+          "zh": "召唤二阶尸鬼所需的亡灵法师等级"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrTierThreeQuality": {
+        "name": "尸鬼三阶星级",
+        "desc": {
+          "src": "Star Quality of tier 3 Draugr minions",
+          "zh": "三阶尸鬼仆从的星级品质"
+        }
+      },
+      "DraugrWand (Server Synced)::DraugrTierThreeLevelReq": {
+        "name": "尸鬼三阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 3 Draugr",
+          "zh": "召唤三阶尸鬼所需的亡灵法师等级"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningCreateMinion": {
+        "name": "召唤仆从键",
+        "desc": {
+          "src": "The key to create a warrior minion with.",
+          "zh": "召唤战士仆从的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningCreateMinionGamepad": {
+        "name": "召唤仆从键（手柄）",
+        "desc": {
+          "src": "The key to gamepad button to create a warrior minion with.",
+          "zh": "召唤战士仆从的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningNextMinion": {
+        "name": "切换仆从键",
+        "desc": {
+          "src": "The key to cycle minion types.",
+          "zh": "切换仆从类型的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningNextMinionGamepad": {
+        "name": "切换仆从键（手柄）",
+        "desc": {
+          "src": "The key to gamepad button to cycle minion types.",
+          "zh": "切换仆从类型的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningFollow": {
+        "name": "跟随键",
+        "desc": {
+          "src": "The key to tell minions to follow.",
+          "zh": "让仆从跟随的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningFollowGamepad": {
+        "name": "跟随键（手柄）",
+        "desc": {
+          "src": "The gamepad button to tell minions to follow.",
+          "zh": "让仆从跟随的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningWait": {
+        "name": "原地等待键",
+        "desc": {
+          "src": "The key to tell minions to wait.",
+          "zh": "让仆从原地等待的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningWaitGamepad": {
+        "name": "原地等待键（手柄）",
+        "desc": {
+          "src": "The gamepad button to tell minions to wait.",
+          "zh": "让仆从原地等待的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningTeleport": {
+        "name": "传送仆从键",
+        "desc": {
+          "src": "The key to teleport following minions to you.",
+          "zh": "把跟随的仆从传送到你身边的按键。"
+        }
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningTeleportGamepad": {
+        "name": "传送仆从键（手柄）",
+        "desc": {
+          "src": "The gamepad button to teleport following minions to you.",
+          "zh": "把跟随的仆从传送到你身边的手柄按键。"
+        },
+        "value:None": "无",
+        "value:DPadUp": "十字键上",
+        "value:DPadDown": "十字键下",
+        "value:DPadLeft": "十字键左",
+        "value:DPadRight": "十字键右",
+        "value:ButtonSouth": "南键",
+        "value:ButtonEast": "东键",
+        "value:ButtonWest": "西键",
+        "value:ButtonNorth": "北键",
+        "value:LeftShoulder": "左肩键",
+        "value:RightShoulder": "右肩键",
+        "value:LeftTrigger": "左扳机",
+        "value:RightTrigger": "右扳机",
+        "value:SelectButton": "选择键",
+        "value:StartButton": "开始键",
+        "value:LeftStickButton": "左摇杆键",
+        "value:RightStickButton": "右摇杆键"
+      },
+      "Keybinds (Client)::ChebGonaz_OrbOfBeckoningUnlockExtraResourceConsumption": {
+        "name": "解除额外材料锁定键",
+        "desc": {
+          "src": "The key to permit consumption of additional resources when creating the minion eg. iron to make an armored skeleton.",
+          "zh": "允许消耗额外材料升级仆从的按键，例如用铁打造披甲骷髅怪。"
+        }
+      },
+      "OrbOfBeckoning (Server Synced)::OrbOfBeckoningAllowed": {
+        "name": "允许召唤宝珠",
+        "desc": {
+          "src": "Whether crafting an Orb of Beckoning is allowed or not.",
+          "zh": "是否允许制作召唤宝珠。"
+        }
+      },
+      "OrbOfBeckoning (Server Synced)::OrbOfBeckoningCraftingStation": {
+        "name": "宝珠制作台",
+        "desc": {
+          "src": "Crafting station where it's available",
+          "zh": "可制作它的制作台"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:BlackForge": "黑金属锻造炉"
+      },
+      "OrbOfBeckoning (Server Synced)::OrbOfBeckoningCraftingStationLevel": {
+        "name": "宝珠制作台等级",
+        "desc": {
+          "src": "Crafting station level required to craft.",
+          "zh": "制作所需的制作台等级。"
+        }
+      },
+      "OrbOfBeckoning (Server Synced)::OrbOfBeckoningCraftingCosts": {
+        "name": "宝珠制作消耗",
+        "desc": {
+          "src": "Materials needed to craft it. None or Blank will use Default settings.",
+          "zh": "制作所需的材料。留空则使用默认设置。"
+        },
+        "value": {
+          "src": "Crystal:5,SurtlingCore:5,Tar:25",
+          "zh": ""
+        }
+      },
+      "SpectralShroud (Server Synced)::SpectralShroudAllowed": {
+        "name": "允许灵体披风",
+        "desc": {
+          "src": "Whether crafting a Spectral Shroud is allowed or not.",
+          "zh": "是否允许制作灵体披风。"
+        }
+      },
+      "SpectralShroud (Server Synced)::SpectralShroudCraftingStation": {
+        "name": "灵体披风制作台",
+        "desc": {
+          "src": "Crafting station where Spectral Shroud is available",
+          "zh": "可制作灵体披风的制作台"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:BlackForge": "黑金属锻造炉"
+      },
+      "SpectralShroud (Server Synced)::SpectralShroudCraftingStationLevel": {
+        "name": "灵体披风制作台等级",
+        "desc": {
+          "src": "Crafting station level required to craft Spectral Shroud",
+          "zh": "制作灵体披风所需的制作台等级"
+        }
+      },
+      "SpectralShroud (Server Synced)::SpectralShroudCraftingCosts": {
+        "name": "灵体披风制作消耗",
+        "desc": {
+          "src": "Materials needed to craft Spectral Shroud. None or Blank will use Default settings.",
+          "zh": "制作灵体披风所需的材料。留空则使用默认设置。"
+        },
+        "value": {
+          "src": "Chain:5,TrollHide:10",
+          "zh": ""
+        }
+      },
+      "SpectralShroud (Server Synced)::SpectralShroudSpawnWraith": {
+        "name": "鬼魅是否生成",
+        "desc": {
+          "src": "Whether wraiths spawn or not.",
+          "zh": "是否生成鬼魅。"
+        }
+      },
+      "SpectralShroud (Server Synced)::SpectralShroudSkillBonus": {
+        "name": "灵体披风技能加成",
+        "desc": {
+          "src": "How much wearing the item should raise the Necromancy level (set to 0 to have no set effect at all).",
+          "zh": "穿上后提升多少亡灵法师等级（设为 0 则完全没有套装效果）。"
+        }
+      },
+      "SpectralShroud (Server Synced)::SpectralShroudWraithDelay": {
+        "name": "鬼魅生成间隔",
+        "desc": {
+          "src": "How much time must pass after a wraith spawns before a new one is able to spawn.",
+          "zh": "一个鬼魅生成后，需过多久才能再生成下一个。"
+        }
+      },
+      "SpectralShroud (Server Synced)::GuardianWraithTierOneQuality": {
+        "name": "守护幽灵一阶星级",
+        "desc": {
+          "src": "Star Quality of tier 1 GuardianWraith minions",
+          "zh": "一阶守护幽灵仆从的星级品质"
+        }
+      },
+      "SpectralShroud (Server Synced)::GuardianWraithTierTwoQuality": {
+        "name": "守护幽灵二阶星级",
+        "desc": {
+          "src": "Star Quality of tier 2 GuardianWraith minions",
+          "zh": "二阶守护幽灵仆从的星级品质"
+        }
+      },
+      "SpectralShroud (Server Synced)::GuardianWraithTierTwoLevelReq": {
+        "name": "守护幽灵二阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 2 GuardianWraith",
+          "zh": "召唤二阶守护幽灵所需的亡灵法师等级"
+        }
+      },
+      "SpectralShroud (Server Synced)::GuardianWraithTierThreeQuality": {
+        "name": "守护幽灵三阶星级",
+        "desc": {
+          "src": "Star Quality of tier 3 GuardianWraith minions",
+          "zh": "三阶守护幽灵仆从的星级品质"
+        }
+      },
+      "SpectralShroud (Server Synced)::GuardianWraithTierThreeLevelReq": {
+        "name": "守护幽灵三阶等级要求",
+        "desc": {
+          "src": "Necromancy skill level required to summon Tier 3 GuardianWraith",
+          "zh": "召唤三阶守护幽灵所需的亡灵法师等级"
+        }
+      },
+      "NecromancerHood (Server Synced)::NecromancerHoodAllowed": {
+        "name": "允许死灵法师兜帽",
+        "desc": {
+          "src": "Whether crafting a Necromancer's Hood is allowed or not.",
+          "zh": "是否允许制作死灵法师兜帽。"
+        }
+      },
+      "NecromancerHood (Server Synced)::NecromancerHoodCraftingStation": {
+        "name": "兜帽制作台",
+        "desc": {
+          "src": "Crafting station where Necromancer Hood is available",
+          "zh": "可制作死灵法师兜帽的制作台"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:BlackForge": "黑金属锻造炉"
+      },
+      "NecromancerHood (Server Synced)::NecromancerHoodCraftingStationLevel": {
+        "name": "兜帽制作台等级",
+        "desc": {
+          "src": "Crafting station level required to craft Necromancer Hood",
+          "zh": "制作死灵法师兜帽所需的制作台等级"
+        }
+      },
+      "NecromancerHood (Server Synced)::NecromancerHoodCraftingCosts": {
+        "name": "兜帽制作消耗",
+        "desc": {
+          "src": "Materials needed to craft Necromancer Hood. None or Blank will use Default settings.",
+          "zh": "制作死灵法师兜帽所需的材料。留空则使用默认设置。"
+        },
+        "value": {
+          "src": "WitheredBone:2,TrollHide:5",
+          "zh": ""
+        }
+      },
+      "NecromancerHood (Server Synced)::NecromancerHoodSkillBonus": {
+        "name": "兜帽技能加成",
+        "desc": {
+          "src": "How much wearing the item should raise the Necromancy level (set to 0 to have no set effect at all).",
+          "zh": "穿上后提升多少亡灵法师等级（设为 0 则完全没有套装效果）。"
+        }
+      },
+      "SpiritPylon::SpiritPylonAllowed": {
+        "name": "允许灵魂塔",
+        "desc": {
+          "src": "Whether making a Spirit Pylon is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作灵魂塔。 [与服务器同步]"
+        }
+      },
+      "SpiritPylon::SpiritPylonBuildCosts": {
+        "name": "灵魂塔建造消耗",
+        "desc": {
+          "src": "Materials needed to build Spirit Pylon. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造灵魂塔所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "Stone:15,Wood:15,BoneFragments:15,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "SpiritPylon::SpiritPylonSightRadius": {
+        "name": "灵魂塔感知半径",
+        "desc": {
+          "src": "How far a Spirit Pylon can see enemies. [Synced with Server]",
+          "zh": "灵魂塔发现敌人的距离。 [与服务器同步]"
+        }
+      },
+      "SpiritPylon::SpiritPylonGhostDuration": {
+        "name": "幽灵存在时长",
+        "desc": {
+          "src": "How long a Spirit Pylon's ghost persists. [Synced with Server]",
+          "zh": "灵魂塔的幽灵能存在多久。 [与服务器同步]"
+        }
+      },
+      "SpiritPylon::SpiritPylonDelayBetweenGhosts": {
+        "name": "生成幽灵间隔",
+        "desc": {
+          "src": "How long a Spirit Pylon must wait before being able to spawn another ghost. [Synced with Server]",
+          "zh": "灵魂塔再次生成幽灵前的等待时间。 [与服务器同步]"
+        }
+      },
+      "SpiritPylon::SpiritPylonMaxGhosts": {
+        "name": "幽灵数量上限",
+        "desc": {
+          "src": "The maximum number of ghosts that a Spirit Pylon can spawn. [Synced with Server]",
+          "zh": "灵魂塔能生成的幽灵数量上限。 [与服务器同步]"
+        }
+      },
+      "RefuelerPylon::RefuelerPylonAllowed": {
+        "name": "允许燃料补充塔",
+        "desc": {
+          "src": "Whether making a Refueler Pylon is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作燃料补充塔。 [与服务器同步]"
+        }
+      },
+      "RefuelerPylon::RefuelerPylonBuildCosts": {
+        "name": "燃料补充塔建造消耗",
+        "desc": {
+          "src": "Materials needed to build a Refueler Pylon. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造燃料补充塔所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "Stone:15,Coal:15,BoneFragments:15,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "RefuelerPylon::RefuelerPylonSightRadius": {
+        "name": "燃料补充塔感知半径",
+        "desc": {
+          "src": "How far a Refueler Pylon can reach containers. [Synced with Server]",
+          "zh": "燃料补充塔能覆盖到的容器范围。 [与服务器同步]"
+        }
+      },
+      "RefuelerPylon::RefuelerPylonUpdateInterval": {
+        "name": "燃料补充塔检查间隔",
+        "desc": {
+          "src": "How long a Refueler Pylon waits between checking containers (lower values may negatively impact performance). [Synced with Server]",
+          "zh": "燃料补充塔检查容器的间隔（数值过小可能影响性能）。 [与服务器同步]"
+        }
+      },
+      "RefuelerPylon::ManageFireplaces": {
+        "name": "管理壁炉",
+        "desc": {
+          "src": "Whether making a Refueler Pylon will manage fireplaces. [Synced with Server]",
+          "zh": "燃料补充塔是否管理壁炉。 [与服务器同步]"
+        }
+      },
+      "RefuelerPylon::ManageSmelters": {
+        "name": "管理冶炼炉",
+        "desc": {
+          "src": "Whether making a Refueler Pylon will manage smelters. [Synced with Server]",
+          "zh": "燃料补充塔是否管理冶炼炉。 [与服务器同步]"
+        }
+      },
+      "RefuelerPylon::ManageCookingStations": {
+        "name": "管理烹饪台",
+        "desc": {
+          "src": "Whether making a Refueler Pylon will manage cooking stations. [Synced with Server]",
+          "zh": "燃料补充塔是否管理烹饪台。 [与服务器同步]"
+        }
+      },
+      "NeckroGathererPylon::NeckroGathererPylonAllowed": {
+        "name": "允许死灵收集者塔",
+        "desc": {
+          "src": "Whether making a the pylon is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作死灵收集者塔。 [与服务器同步]"
+        }
+      },
+      "NeckroGathererPylon::NeckroGathererPylonBuildCosts": {
+        "name": "死灵收集者塔建造消耗",
+        "desc": {
+          "src": "Materials needed to build the pylon. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造死灵收集者塔所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "Stone:15,NeckTail:25,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "NeckroGathererPylon::NeckroGathererSpawnInterval": {
+        "name": "生成拾荒蜥灵间隔",
+        "desc": {
+          "src": "How often the pylon will attempt to create a Neckro Gatherer. [Synced with Server]",
+          "zh": "死灵收集者塔尝试生成拾荒蜥灵的间隔。 [与服务器同步]"
+        }
+      },
+      "NeckroGathererPylon::NeckroGathererCost": {
+        "name": "拾荒蜥灵召唤消耗",
+        "desc": {
+          "src": "The items that are consumed when creating a Neckro Gatherer. Please use a comma-delimited list of prefab names with a : and integer for amount. [Synced with Server]",
+          "zh": "召唤拾荒蜥灵时消耗的物品。请用逗号分隔的预制体名列表，冒号后跟数量。 [与服务器同步]"
+        },
+        "value": {
+          "src": "NeckTail:1",
+          "zh": ""
+        }
+      },
+      "BatBeacon::BatBeaconAllowed": {
+        "name": "允许蝙蝠信标",
+        "desc": {
+          "src": "Whether making a Spirit Pylon is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作灵魂塔。 [与服务器同步]"
+        }
+      },
+      "BatBeacon::BatBeaconBuildCosts": {
+        "name": "蝙蝠信标建造消耗",
+        "desc": {
+          "src": "Materials needed to build the bat beacon. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造蝙蝠信标所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "FineWood:10,Silver:5,Guck:15",
+          "zh": ""
+        }
+      },
+      "BatBeacon::BatBeaconSightRadius": {
+        "name": "信标感知半径",
+        "desc": {
+          "src": "How far a bat beacon can see enemies. [Synced with Server]",
+          "zh": "蝙蝠信标发现敌人的距离。 [与服务器同步]"
+        }
+      },
+      "BatBeacon::BatBeaconGhostDuration": {
+        "name": "幽灵存在时长",
+        "desc": {
+          "src": "How long a bat persists. [Synced with Server]",
+          "zh": "邪蝠能存在多久。 [与服务器同步]"
+        }
+      },
+      "BatBeacon::BatBeaconDelayBetweenBats": {
+        "name": "生成邪蝠间隔",
+        "desc": {
+          "src": "How long a bat beacon wait before being able to spawn another bat. [Synced with Server]",
+          "zh": "蝙蝠信标再次生成邪蝠前的等待时间。 [与服务器同步]"
+        }
+      },
+      "BatBeacon::BatBeaconMaxBats": {
+        "name": "邪蝠数量上限",
+        "desc": {
+          "src": "The maximum number of bats that a bat beacon can spawn. [Synced with Server]",
+          "zh": "蝙蝠信标能生成的邪蝠数量上限。 [与服务器同步]"
+        }
+      },
+      "BatLantern::BatLanternAllowed": {
+        "name": "允许蝙蝠灯笼",
+        "desc": {
+          "src": "Whether making a bat lantern is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作蝙蝠灯笼。 [与服务器同步]"
+        }
+      },
+      "BatLantern::BatLanternBuildCosts": {
+        "name": "蝙蝠灯笼建造消耗",
+        "desc": {
+          "src": "Materials needed to build the bat lantern. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造蝙蝠灯笼所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "FineWood:10,Silver:5,Guck:15",
+          "zh": ""
+        }
+      },
+      "FarmingPylon::FarmingPylonAllowed": {
+        "name": "允许农业塔",
+        "desc": {
+          "src": "Whether making a Farming Pylon is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作农业塔。 [与服务器同步]"
+        }
+      },
+      "FarmingPylon::FarmingPylonBuildCosts": {
+        "name": "农业塔建造消耗",
+        "desc": {
+          "src": "Materials needed to build a Farming Pylon. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造农业塔所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "FineWood:15,IronNails:15,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "FarmingPylon::FarmingPylonSightRadius": {
+        "name": "农业塔感知半径",
+        "desc": {
+          "src": "How far a Farming Pylon can reach  and crops. [Synced with Server]",
+          "zh": "农业塔的作用范围（覆盖容器和农作物）。 [与服务器同步]"
+        }
+      },
+      "FarmingPylon::FarmingPylonUpdateInterval": {
+        "name": "农业塔检查间隔",
+        "desc": {
+          "src": "How long a Farming Pylon waits between checking containers and crops (lower values may negatively impact performance). [Synced with Server]",
+          "zh": "农业塔检查容器和农作物的间隔（数值过小可能影响性能）。 [与服务器同步]"
+        }
+      },
+      "FarmingPylon::FarmingPylonPickableList": {
+        "name": "可拾取物列表",
+        "desc": {
+          "src": "A list of pickable IDs. [Synced with Server]",
+          "zh": "可拾取物的 ID 列表。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Pickable_Barley,Pickable_Barley_Wild,Pickable_Carrot,Pickable_Dandelion,Pickable_Flax,Pickable_Flax_Wild,Pickable_Mushroom,Pickable_Mushroom_blue,Pickable_Mushroom_JotunPuffs,Pickable_Mushroom_Magecap,Pickable_Mushroom_yellow,Pickable_Onion,Pickable_SeedCarrot,Pickable_SeedOnion,Pickable_SeedTurnip,Pickable_Thistle,Pickable_Turnip",
+          "zh": ""
+        }
+      },
+      "RepairPylon::RepairPylonAllowed": {
+        "name": "允许修复塔",
+        "desc": {
+          "src": "Whether making a Repair Pylon is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作修复塔。 [与服务器同步]"
+        }
+      },
+      "RepairPylon::RepairPylonBuildCosts": {
+        "name": "修复塔建造消耗",
+        "desc": {
+          "src": "Materials needed to build a Repair Pylon. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造修复塔所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "Stone:15,GreydwarfEye:50,SurtlingCore:1",
+          "zh": ""
+        }
+      },
+      "RepairPylon::RepairPylonSightRadius": {
+        "name": "修复塔感知半径",
+        "desc": {
+          "src": "How far a Repair Pylon can reach containers. [Synced with Server]",
+          "zh": "修复塔能覆盖到的容器范围。 [与服务器同步]"
+        }
+      },
+      "RepairPylon::RepairPylonUpdateInterval": {
+        "name": "修复塔检查间隔",
+        "desc": {
+          "src": "How long a Repair Pylon waits between checking containers (lower values may negatively impact performance). [Synced with Server]",
+          "zh": "修复塔检查容器的间隔（数值过小可能影响性能）。 [与服务器同步]"
+        }
+      },
+      "RepairPylon::FuelConsumedPerPointOfDamage": {
+        "name": "每点修复燃料消耗",
+        "desc": {
+          "src": "How much fuel is consumed per point of damage. For example at 0.01 it will cost 1 fuel per 100 points of damage healed. [Synced with Server]",
+          "zh": "每修复 1 点消耗的燃料。例如设为 0.01，每修复 100 点需要 1 个燃料。 [与服务器同步]"
+        }
+      },
+      "RepairPylon::RepairWoodWhen": {
+        "name": "木质结构修复阈值",
+        "desc": {
+          "src": "How low a wooden structure's health must drop in order for it to be repaired. Set to 0 to repair regardless of damage. [Synced with Server]",
+          "zh": "木制建筑耐久降到多低才修理。设为 0 则不管损不损坏都修。 [与服务器同步]"
+        }
+      },
+      "RepairPylon::RepairOtherWhen": {
+        "name": "非木质修复阈值",
+        "desc": {
+          "src": "How low a non-wood structure's health must drop in order for it to be repaired. Set to 0 to repair regardless of damage. [Synced with Server]",
+          "zh": "非木制建筑耐久降到多低才修理。设为 0 则不管损不损坏都修。 [与服务器同步]"
+        }
+      },
+      "RepairPylon::AlwaysRepair": {
+        "name": "始终修复列表",
+        "desc": {
+          "src": "These prefabs are always repaired no matter their damage and ignore the RepairWoodWhen/RepairOtherWhen thresholds. This is good for defensive things like stakes which should always be kept at maximum health. Please use a comma-delimited list of prefab names. [Synced with Server]",
+          "zh": "这些预制体无论损坏与否都会修理，不受 RepairWoodWhen/RepairOtherWhen 阈值限制。适合防御性建筑，比如尖木桩最好始终保持满耐久。请用逗号分隔的预制体名列表。 [与服务器同步]"
+        }
+      },
+      "RepairPylon::Fuels": {
+        "name": "燃料列表",
+        "desc": {
+          "src": "The items that are consumed as fuel when repairing. Please use a comma-delimited list of prefab names. [Synced with Server]",
+          "zh": "修理时消耗的燃料物品。请用逗号分隔的预制体名列表。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Resin,GreydwarfEye,Pukeberries",
+          "zh": ""
+        }
+      },
+      "TreasurePylon::Allowed": {
+        "name": "允许制作",
+        "desc": {
+          "src": "Whether making a Treasure Pylon is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作宝藏塔。 [与服务器同步]"
+        }
+      },
+      "TreasurePylon::BuildCosts": {
+        "name": "建造消耗",
+        "desc": {
+          "src": "Materials needed to build a Treasure Pylon. None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造宝藏塔所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "Coins:200,Ruby:2",
+          "zh": ""
+        }
+      },
+      "TreasurePylon::SightRadius": {
+        "name": "感知半径",
+        "desc": {
+          "src": "How far a Treasure Pylon can reach containers. [Synced with Server]",
+          "zh": "宝藏塔能覆盖到的容器范围。 [与服务器同步]"
+        }
+      },
+      "TreasurePylon::UpdateInterval": {
+        "name": "检查间隔",
+        "desc": {
+          "src": "How long a Treasure Pylon waits between checking containers (lower values may negatively impact performance). [Synced with Server]",
+          "zh": "宝藏塔检查容器的间隔（数值过小可能影响性能）。 [与服务器同步]"
+        }
+      },
+      "TreasurePylon::ContainerWhitelist": {
+        "name": "容器白名单",
+        "desc": {
+          "src": "The containers that are sorted. Please use a comma-delimited list of prefab names. [Synced with Server]",
+          "zh": "需要整理的容器。请用逗号分隔的预制体名列表。 [与服务器同步]"
+        }
+      },
+      "Phylactery::PhylacteryAllowed": {
+        "name": "允许护命匣",
+        "desc": {
+          "src": "Whether making a Phylactery  is allowed or not. [Synced with Server]",
+          "zh": "是否允许制作护命匣。 [与服务器同步]"
+        }
+      },
+      "Phylactery::PhylacteryBuildCosts": {
+        "name": "护命匣建造消耗",
+        "desc": {
+          "src": "Materials needed to build a Phylactery . None or Blank will use Default settings. Format: <Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [Synced with Server]",
+          "zh": "建造护命匣所需的材料。留空则使用默认设置。格式：<Prefab1>:<quantity>[[,<PreFab2>:<quantity>], ...] [与服务器同步]"
+        },
+        "value": {
+          "src": "Stone:100,Coal:100",
+          "zh": ""
+        }
+      },
+      "Phylactery::Fuel": {
+        "name": "燃料",
+        "desc": {
+          "src": "The prefab name that is consumed as fuel.",
+          "zh": "用作燃料的预制体名称。"
+        },
+        "value": {
+          "src": "DragonEgg",
+          "zh": ""
+        }
+      },
+      "NeckroGatherer (Server Synced)::NeckroGathererLookRadius": {
+        "name": "亡灵采集者搜索半径",
+        "desc": {
+          "src": "The radius in which the Neckro Gatherer can see items from.",
+          "zh": "死灵收集者发现物品的范围半径。"
+        }
+      },
+      "NeckroGatherer (Server Synced)::NeckroGathererDropoffPointRadius": {
+        "name": "亡灵采集者投放点半径",
+        "desc": {
+          "src": "The radius in which the Neckro Gatherer looks for a container to store its load in.",
+          "zh": "拾荒蜥灵寻找容器存放货物的范围半径。"
+        }
+      },
+      "NeckroGatherer (Server Synced)::NeckroGathererUpdateDelay": {
+        "name": "亡灵采集者更新间隔",
+        "desc": {
+          "src": "The delay, in seconds, between item searching & pickup attempts. Attention: small values may impact performance.",
+          "zh": "两次搜寻和拾取物品之间的间隔（秒）。注意：数值过小可能影响性能。"
+        }
+      },
+      "NeckroGatherer (Server Synced)::NeckroGathererPickupDelay": {
+        "name": "亡灵采集者拾取间隔",
+        "desc": {
+          "src": "The Neckro won't pick up items immediately upon seeing them. Rather, it will make note of them and pick them up if they're still on the ground after this delay.",
+          "zh": "拾荒蜥灵发现物品后不会立刻去捡，而是先记下来，过了这段延迟后物品还在地上才去捡。"
+        }
+      },
+      "NeckroGatherer (Server Synced)::NeckroGathererPickupDistance": {
+        "name": "亡灵采集者拾取距离",
+        "desc": {
+          "src": "How close a Neckro needs to be to an item to pick it up.",
+          "zh": "拾荒蜥灵需要靠近物品多近才能拾取。"
+        }
+      },
+      "NeckroGatherer (Client)::MaxSecondsBeforeDropoff": {
+        "name": "投放前最长秒数",
+        "desc": {
+          "src": "The maximum amount of time, in seconds, before a Neckro is forced to return whatever it is currently carrying. If set to 0, this condition is ignored.",
+          "zh": "Neckro 被强制归还其携带物品前的最长时间（秒）。设为 0 则忽略该条件。"
+        }
+      },
+      "NeckroGatherer (Server Synced)::ContainerWhitelist": {
+        "name": "容器白名单",
+        "desc": {
+          "src": "The containers that are considered dropoff points. Please use a comma-delimited list of prefab names.",
+          "zh": "被视为交货点的容器。请用逗号分隔的预制体名列表。"
+        }
+      },
+      "PvP Options (Client)::PvPOpenOptions": {
+        "name": "PvP 开放选项",
+        "desc": {
+          "src": "Open the mod PvP options window.",
+          "zh": "打开本模组的 PvP 选项窗口。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Follow": {
+      "src": "Follow",
+      "zh": "跟随",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "(Client)": {
+      "src": "(Client)",
+      "zh": "（客户端）",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "CreateMinion": {
+      "src": "CreateMinion",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "CreateMinionGamepad": {
+      "src": "CreateMinionGamepad",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "NextMinion": {
+      "src": "NextMinion",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "NextMinionGamepad": {
+      "src": "NextMinionGamepad",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "FollowGamepad": {
+      "src": "FollowGamepad",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "WaitGamepad": {
+      "src": "WaitGamepad",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Teleport": {
+      "src": "Teleport",
+      "zh": "传送",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "TeleportGamepad": {
+      "src": "TeleportGamepad",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "UnlockExtraResourceConsumption": {
+      "src": "UnlockExtraResourceConsumption",
+      "zh": "",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "General (Client)": {
+      "src": "General (Client)",
+      "zh": "通用（本地）",
+      "seg": "tips"
+    },
+    "General (Server Synced)": {
+      "src": "General (Server Synced)",
+      "zh": "通用（服务器同步）",
+      "seg": "tips"
+    },
+    "Whether minions will target and attack other players and their minions.": {
+      "src": "Whether minions will target and attack other players and their minions.",
+      "zh": "是否允许召唤物攻击其他玩家及其召唤物。",
+      "seg": "tips"
+    },
+    "The minimum amount of bones dropped by creatures.": {
+      "src": "The minimum amount of bones dropped by creatures.",
+      "zh": "生物掉落骨头的最少数量。",
+      "seg": "tips"
+    },
+    "The maximum amount of bones dropped by creatures.": {
+      "src": "The maximum amount of bones dropped by creatures.",
+      "zh": "生物掉落骨头的最多数量。",
+      "seg": "tips"
+    },
+    "The chance of bones dropped by creatures (0 = 0%, 1 = 100%).": {
+      "src": "The chance of bones dropped by creatures (0 = 0%, 1 = 100%).",
+      "zh": "生物掉落骨头的几率（0 = 0%，1 = 100%）。",
+      "seg": "tips"
+    },
+    "The amount of LeatherScraps required to craft a minion in leather armor.": {
+      "src": "The amount of LeatherScraps required to craft a minion in leather armor.",
+      "zh": "制作皮甲召唤物所需的皮碎片数量。",
+      "seg": "tips"
+    },
+    "The amount of Bronze required to craft a minion in bronze armor.": {
+      "src": "The amount of Bronze required to craft a minion in bronze armor.",
+      "zh": "制作青铜甲召唤物所需的青铜数量。",
+      "seg": "tips"
+    },
+    "The amount of Iron required to craft a minion in iron armor.": {
+      "src": "The amount of Iron required to craft a minion in iron armor.",
+      "zh": "制作铁甲召唤物所需的铁数量。",
+      "seg": "tips"
+    },
+    "The amount of Black Metal required to craft a minion in black iron armor.": {
+      "src": "The amount of Black Metal required to craft a minion in black iron armor.",
+      "zh": "制作黑铁甲召唤物所需的黑金属数量。",
+      "seg": "tips"
+    },
+    "The amount of needles required to craft a needle warrior.": {
+      "src": "The amount of needles required to craft a needle warrior.",
+      "zh": "制作毒针战士所需的毒针数量。",
+      "seg": "tips"
+    },
+    "Whether using a wand damages its durability.": {
+      "src": "Whether using a wand damages its durability.",
+      "zh": "使用法杖召唤时是否损耗耐久。",
+      "seg": "tips"
+    },
+    "How much creating a warrior damages a wand.": {
+      "src": "How much creating a warrior damages a wand.",
+      "zh": "召唤战士对法杖造成的耐久损耗。",
+      "seg": "tips"
+    },
+    "How much creating an archer damages a wand.": {
+      "src": "How much creating an archer damages a wand.",
+      "zh": "召唤弓手对法杖造成的耐久损耗。",
+      "seg": "tips"
+    },
+    "How much creating a mage damages a wand.": {
+      "src": "How much creating a mage damages a wand.",
+      "zh": "召唤法师对法杖造成的耐久损耗。",
+      "seg": "tips"
+    },
+    "How much creating a poison skeleton damages a wand.": {
+      "src": "How much creating a poison skeleton damages a wand.",
+      "zh": "召唤剧毒骷髅怪对法杖造成的耐久损耗。",
+      "seg": "tips"
+    },
+    "How much armoring the minion in leather damages the wand (value is added on top of damage from minion type).": {
+      "src": "How much armoring the minion in leather damages the wand (value is added on top of damage from minion type).",
+      "zh": "给召唤物穿皮甲对法杖造成的耐久损耗（在召唤物类型损耗的基础上叠加）。",
+      "seg": "tips"
+    },
+    "How much armoring the minion in bronze damages the wand (value is added on top of damage from minion type)": {
+      "src": "How much armoring the minion in bronze damages the wand (value is added on top of damage from minion type)",
+      "zh": "给召唤物穿青铜甲对法杖造成的耐久损耗（在召唤物类型损耗的基础上叠加）",
+      "seg": "tips"
+    },
+    "How much armoring the minion in iron damages the wand (value is added on top of damage from minion type)": {
+      "src": "How much armoring the minion in iron damages the wand (value is added on top of damage from minion type)",
+      "zh": "给召唤物穿铁甲对法杖造成的耐久损耗（在召唤物类型损耗的基础上叠加）",
+      "seg": "tips"
+    },
+    "How much armoring the minion in black iron damages the wand (value is added on top of damage from minion type)": {
+      "src": "How much armoring the minion in black iron damages the wand (value is added on top of damage from minion type)",
+      "zh": "给召唤物穿黑铁甲对法杖造成的耐久损耗（在召唤物类型损耗的基础上叠加）",
+      "seg": "tips"
+    },
+    "Ghost": {
+      "src": "Ghost",
+      "zh": "幽灵",
+      "seg": "tips"
+    },
+    "Whether making a Spirit Pylon is allowed or not.": {
+      "src": "Whether making a Spirit Pylon is allowed or not.",
+      "zh": " 是否允许制作灵魂尖塔。",
+      "seg": "tips"
+    },
+    "How far a bat beacon can see enemies.": {
+      "src": "How far a bat beacon can see enemies.",
+      "zh": " 蝙蝠信标发现敌人的距离。",
+      "seg": "tips"
+    },
+    "How long a bat persists.": {
+      "src": "How long a bat persists.",
+      "zh": " 蝙蝠的存续时间。",
+      "seg": "tips"
+    },
+    "How long a bat beacon wait before being able to spawn another bat.": {
+      "src": "How long a bat beacon wait before being able to spawn another bat.",
+      "zh": " 蝙蝠信标生成下一只蝙蝠前的等待时间。",
+      "seg": "tips"
+    },
+    "The maximum number of bats that a bat beacon can spawn.": {
+      "src": "The maximum number of bats that a bat beacon can spawn.",
+      "zh": " 蝙蝠信标可生成的蝙蝠数量上限。",
+      "seg": "tips"
+    },
+    "Misc": {
+      "src": "Misc",
+      "zh": "杂项",
+      "seg": "tips"
+    },
+    "Whether making a bat lantern is allowed or not.": {
+      "src": "Whether making a bat lantern is allowed or not.",
+      "zh": " 是否允许制作蝙蝠灯。",
+      "seg": "tips"
+    },
+    "Whether making a Farming Pylon is allowed or not.": {
+      "src": "Whether making a Farming Pylon is allowed or not.",
+      "zh": " 是否允许制作耕作尖塔。",
+      "seg": "tips"
+    },
+    "How far a Farming Pylon can reach  and crops.": {
+      "src": "How far a Farming Pylon can reach  and crops.",
+      "zh": " 耕作尖塔可达的容器与作物距离。",
+      "seg": "tips"
+    },
+    "How long a Farming Pylon waits between checking containers and crops (lower values may negatively impact performance).": {
+      "src": "How long a Farming Pylon waits between checking containers and crops (lower values may negatively impact performance).",
+      "zh": " 耕作尖塔检查容器与作物的间隔（数值过低可能影响性能）。",
+      "seg": "tips"
+    },
+    "A list of pickable IDs.": {
+      "src": "A list of pickable IDs.",
+      "zh": " 可采集物 ID 列表。",
+      "seg": "tips"
+    },
+    "Whether making a the pylon is allowed or not.": {
+      "src": "Whether making a the pylon is allowed or not.",
+      "zh": " 是否允许制作该尖塔。",
+      "seg": "tips"
+    },
+    "How often the pylon will attempt to create a Neckro Gatherer.": {
+      "src": "How often the pylon will attempt to create a Neckro Gatherer.",
+      "zh": " 尖塔尝试生成 Neckro 收集者的频率。",
+      "seg": "tips"
+    },
+    "The items that are consumed when creating a Neckro Gatherer. Please use a comma-delimited list of prefab names with a : and integer for amount.": {
+      "src": "The items that are consumed when creating a Neckro Gatherer. Please use a comma-delimited list of prefab names with a : and integer for amount.",
+      "zh": " 生成 Neckro 收集者时消耗的物品。请用逗号分隔的预制件名列表，格式为「名字:数量」。",
+      "seg": "tips"
+    },
+    "Whether making a Phylactery  is allowed or not.": {
+      "src": "Whether making a Phylactery  is allowed or not.",
+      "zh": " 是否允许制作圣物匣。",
+      "seg": "tips"
+    },
+    "Fuel": {
+      "src": "Fuel",
+      "zh": "燃料",
+      "seg": "tips"
+    },
+    "The prefab name that is consumed as fuel.": {
+      "src": "The prefab name that is consumed as fuel.",
+      "zh": "用作燃料的预制体名称。",
+      "seg": "tips"
+    },
+    "Whether making a Refueler Pylon is allowed or not.": {
+      "src": "Whether making a Refueler Pylon is allowed or not.",
+      "zh": " 是否允许制作加料尖塔。",
+      "seg": "tips"
+    },
+    "How far a Refueler Pylon can reach containers.": {
+      "src": "How far a Refueler Pylon can reach containers.",
+      "zh": " 加料尖塔可达的容器距离。",
+      "seg": "tips"
+    },
+    "How long a Refueler Pylon waits between checking containers (lower values may negatively impact performance).": {
+      "src": "How long a Refueler Pylon waits between checking containers (lower values may negatively impact performance).",
+      "zh": " 加料尖塔检查容器的间隔（数值过低可能影响性能）。",
+      "seg": "tips"
+    },
+    "Whether making a Refueler Pylon will manage fireplaces.": {
+      "src": "Whether making a Refueler Pylon will manage fireplaces.",
+      "zh": " 加料尖塔是否管理壁炉。",
+      "seg": "tips"
+    },
+    "Whether making a Refueler Pylon will manage smelters.": {
+      "src": "Whether making a Refueler Pylon will manage smelters.",
+      "zh": " 加料尖塔是否管理熔炉。",
+      "seg": "tips"
+    },
+    "Whether making a Refueler Pylon will manage cooking stations.": {
+      "src": "Whether making a Refueler Pylon will manage cooking stations.",
+      "zh": " 加料尖塔是否管理烹饪台。",
+      "seg": "tips"
+    },
+    "Whether making a Repair Pylon is allowed or not.": {
+      "src": "Whether making a Repair Pylon is allowed or not.",
+      "zh": " 是否允许制作修理尖塔。",
+      "seg": "tips"
+    },
+    "How far a Repair Pylon can reach containers.": {
+      "src": "How far a Repair Pylon can reach containers.",
+      "zh": " 修理尖塔可达的容器距离。",
+      "seg": "tips"
+    },
+    "How long a Repair Pylon waits between checking containers (lower values may negatively impact performance).": {
+      "src": "How long a Repair Pylon waits between checking containers (lower values may negatively impact performance).",
+      "zh": " 修理尖塔检查容器的间隔（数值过低可能影响性能）。",
+      "seg": "tips"
+    },
+    "How much fuel is consumed per point of damage. For example at 0.01 it will cost 1 fuel per 100 points of damage healed.": {
+      "src": "How much fuel is consumed per point of damage. For example at 0.01 it will cost 1 fuel per 100 points of damage healed.",
+      "zh": " 每点伤害消耗的燃料。例如 0.01 表示每修复 100 点伤害消耗 1 份燃料。",
+      "seg": "tips"
+    },
+    "How low a wooden structure's health must drop in order for it to be repaired. Set to 0 to repair regardless of damage.": {
+      "src": "How low a wooden structure's health must drop in order for it to be repaired. Set to 0 to repair regardless of damage.",
+      "zh": " 木制建筑血量降到多低才会被修理。设为 0 则不论损伤一律修理。",
+      "seg": "tips"
+    },
+    "How low a non-wood structure's health must drop in order for it to be repaired. Set to 0 to repair regardless of damage.": {
+      "src": "How low a non-wood structure's health must drop in order for it to be repaired. Set to 0 to repair regardless of damage.",
+      "zh": " 非木制建筑血量降到多低才会被修理。设为 0 则不论损伤一律修理。",
+      "seg": "tips"
+    },
+    "These prefabs are always repaired no matter their damage and ignore the RepairWoodWhen/RepairOtherWhen thresholds. This is good for defensive things like stakes which should always be kept at maximum health. Please use a comma-delimited list of prefab names.": {
+      "src": "These prefabs are always repaired no matter their damage and ignore the RepairWoodWhen/RepairOtherWhen thresholds. This is good for defensive things like stakes which should always be kept at maximum health. Please use a comma-delimited list of prefab names.",
+      "zh": " 这些预制件不论损伤一律修理，忽略 RepairWoodWhen/RepairOtherWhen 阈值。适合防御设施（如木桩）等应始终保持满血的东西。请用逗号分隔的预制件名列表。",
+      "seg": "tips"
+    },
+    "The items that are consumed as fuel when repairing. Please use a comma-delimited list of prefab names.": {
+      "src": "The items that are consumed as fuel when repairing. Please use a comma-delimited list of prefab names.",
+      "zh": " 修理时作为燃料消耗的物品。请用逗号分隔的预制件名列表。",
+      "seg": "tips"
+    },
+    "How far a Spirit Pylon can see enemies.": {
+      "src": "How far a Spirit Pylon can see enemies.",
+      "zh": " 灵魂尖塔发现敌人的距离。",
+      "seg": "tips"
+    },
+    "How long a Spirit Pylon's ghost persists.": {
+      "src": "How long a Spirit Pylon's ghost persists.",
+      "zh": " 灵魂尖塔幽灵的存续时间。",
+      "seg": "tips"
+    },
+    "How long a Spirit Pylon must wait before being able to spawn another ghost.": {
+      "src": "How long a Spirit Pylon must wait before being able to spawn another ghost.",
+      "zh": " 灵魂尖塔生成下一个幽灵前的等待时间。",
+      "seg": "tips"
+    },
+    "The maximum number of ghosts that a Spirit Pylon can spawn.": {
+      "src": "The maximum number of ghosts that a Spirit Pylon can spawn.",
+      "zh": " 灵魂尖塔可生成的幽灵数量上限。",
+      "seg": "tips"
+    },
+    "Whether making a Treasure Pylon is allowed or not.": {
+      "src": "Whether making a Treasure Pylon is allowed or not.",
+      "zh": " 是否允许制作寻宝尖塔。",
+      "seg": "tips"
+    },
+    "How far a Treasure Pylon can reach containers.": {
+      "src": "How far a Treasure Pylon can reach containers.",
+      "zh": " 寻宝尖塔可达的容器距离。",
+      "seg": "tips"
+    },
+    "How long a Treasure Pylon waits between checking containers (lower values may negatively impact performance).": {
+      "src": "How long a Treasure Pylon waits between checking containers (lower values may negatively impact performance).",
+      "zh": " 寻宝尖塔检查容器的间隔（数值过低可能影响性能）。",
+      "seg": "tips"
+    },
+    "The containers that are sorted. Please use a comma-delimited list of prefab names.": {
+      "src": "The containers that are sorted. Please use a comma-delimited list of prefab names.",
+      "zh": " 会被整理的容器。请用逗号分隔的预制件名列表。",
+      "seg": "tips"
+    },
+    "PvP Options (Client)": {
+      "src": "PvP Options (Client)",
+      "zh": "PvP 选项（本地）",
+      "seg": "tips"
+    },
+    "GUIManager instance is null": {
+      "src": "GUIManager instance is null",
+      "zh": "GUIManager 实例为 null",
+      "seg": "tips"
+    },
+    "GUIManager CustomGUI is null": {
+      "src": "GUIManager CustomGUI is null",
+      "zh": "GUIManager CustomGUI 为 null",
+      "seg": "tips"
+    },
+    "PvP Options": {
+      "src": "PvP Options",
+      "zh": "PvP 选项",
+      "seg": "tips"
+    },
+    "PvP Allies:": {
+      "src": "PvP Allies:",
+      "zh": "PvP 盟友：",
+      "seg": "tips"
+    },
+    "Ally (case sensitive):": {
+      "src": "Ally (case sensitive):",
+      "zh": "盟友（区分大小写）：",
+      "seg": "tips"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Emblem": {
+      "src": "Emblem",
+      "zh": "徽记",
+      "seg": "tips"
+    },
+    "Options (Client)": {
+      "src": "Options (Client)",
+      "zh": "选项（本地）",
+      "seg": "tips"
+    },
+    "Cheb's Necromancy Options": {
+      "src": "Cheb's Necromancy Options",
+      "zh": "Cheb's Necromancy 选项",
+      "seg": "tips"
+    },
+    "Minion Eye Color:": {
+      "src": "Minion Eye Color:",
+      "zh": "召唤物眼睛颜色：",
+      "seg": "tips"
+    },
+    "Skeleton Bone Color:": {
+      "src": "Skeleton Bone Color:",
+      "zh": "骷髅怪骨头颜色：",
+      "seg": "tips"
+    },
+    "Minion Cape Emblem:": {
+      "src": "Minion Cape Emblem:",
+      "zh": "召唤物披风纹章：",
+      "seg": "tips"
+    },
+    "BattleNeckroMinion(Server Synced)": {
+      "src": "BattleNeckroMinion(Server Synced)",
+      "zh": "战斗蜥灵（服务器同步）",
+      "seg": "tips"
+    },
+    "Whether this minion can be made or not.": {
+      "src": "Whether this minion can be made or not.",
+      "zh": "是否允许召唤这种召唤物。",
+      "seg": "tips"
+    },
+    "The maximum Battle Neckro allowed to be created (0 = unlimited).": {
+      "src": "The maximum Battle Neckro allowed to be created (0 = unlimited).",
+      "zh": "战斗蜥灵的召唤上限（0 = 不限）。",
+      "seg": "tips"
+    },
+    "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 draugr and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.": {
+      "src": "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 draugr and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.",
+      "zh": "注意：关闭召唤物上限时无效。玩家每升 X 级亡灵法师，召唤物上限加 1。例如上限为 3 个尸鬼、此项设为 10，那么亡灵法师 10 级时玩家可拥有 4 个召唤物，20 级时 5 个，以此类推。",
+      "seg": "tips"
+    },
+    "How much HP a Battle Neckro has before level scaling.": {
+      "src": "How much HP a Battle Neckro has before level scaling.",
+      "zh": "战斗蜥灵未算等级加成时的生命数。",
+      "seg": "tips"
+    },
+    "How much extra HP a Battle Neckro gets per Necromancy level.": {
+      "src": "How much extra HP a Battle Neckro gets per Necromancy level.",
+      "zh": "亡灵法师每升一级，战斗蜥灵额外获得的生命数。",
+      "seg": "tips"
+    },
+    "Star Quality of tier 1 minions": {
+      "src": "Star Quality of tier 1 minions",
+      "zh": "一阶召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Star Quality of tier 2  minions": {
+      "src": "Star Quality of tier 2  minions",
+      "zh": "二阶召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Star Quality of tier 3 minions": {
+      "src": "Star Quality of tier 3 minions",
+      "zh": "三阶召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 3": {
+      "src": "Necromancy skill level required to summon Tier 3",
+      "zh": "召唤三阶召唤物所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal.": {
+      "src": "The items that are consumed when creating a minion. Please use a comma-delimited list of prefab names with a : and integer for amount. Alternative items can be specified with a | eg. Wood|Coal:5 to mean wood and/or coal.",
+      "zh": " 生成爪牙时消耗的物品。请用逗号分隔的预制件名列表，格式为「名字:数量」。可用 | 指定替代物品，如 Wood|Coal:5 表示木头和/或煤。",
+      "seg": "tips"
+    },
+    "The Necromancy level increase factor when creating this minion.": {
+      "src": "The Necromancy level increase factor when creating this minion.",
+      "zh": "召唤这种召唤物时获得的亡灵法师经验增量。",
+      "seg": "tips"
+    },
+    "SpectralShroud (Server Synced)": {
+      "src": "SpectralShroud (Server Synced)",
+      "zh": "灵体披风（服务器同步）",
+      "seg": "tips"
+    },
+    "The Necromancy level required to control a Guardian Wraith.": {
+      "src": "The Necromancy level required to control a Guardian Wraith.",
+      "zh": "控制守护幽灵所需的亡灵法师等级。",
+      "seg": "tips"
+    },
+    "The lifetime of a Guardian Wraith.": {
+      "src": "The lifetime of a Guardian Wraith.",
+      "zh": "守护幽灵的存在时间。",
+      "seg": "tips"
+    },
+    "LeechMinion (Server Synced)": {
+      "src": "LeechMinion (Server Synced)",
+      "zh": "蚂蟥召唤物（服务器同步）",
+      "seg": "tips"
+    },
+    "Set to false to disable leeches.": {
+      "src": "Set to false to disable leeches.",
+      "zh": "设为 false 可禁用蚂蟥。",
+      "seg": "tips"
+    },
+    "The maximum leeches allowed to be created (0 = unlimited).": {
+      "src": "The maximum leeches allowed to be created (0 = unlimited).",
+      "zh": "蚂蟥的召唤上限（0 = 不限）。",
+      "seg": "tips"
+    },
+    "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 leeches and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.": {
+      "src": "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 leeches and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.",
+      "zh": "注意：关闭召唤物上限时无效。玩家每升 X 级亡灵法师，召唤物上限加 1。例如上限为 3 只蚂蟥、此项设为 10，那么亡灵法师 10 级时玩家可拥有 4 个召唤物，20 级时 5 个，以此类推。",
+      "seg": "tips"
+    },
+    "HP = BaseHealth + NecromancyLevel * HealthMultiplier": {
+      "src": "HP = BaseHealth + NecromancyLevel * HealthMultiplier",
+      "zh": "HP = BaseHealth + NecromancyLevel * HealthMultiplier（生命值 = 基础生命 + 亡灵法师等级 × 生命倍数）",
+      "seg": "tips"
+    },
+    "The items that are consumed when creating a Leech. Please use a comma-delimited list of prefab names with a : and integer for amount.": {
+      "src": "The items that are consumed when creating a Leech. Please use a comma-delimited list of prefab names with a : and integer for amount.",
+      "zh": " 生成水蛭时消耗的物品。请用逗号分隔的预制件名列表，格式为「名字:数量」。",
+      "seg": "tips"
+    },
+    "Star Quality of tier 1 Leech minions": {
+      "src": "Star Quality of tier 1 Leech minions",
+      "zh": "一阶蚂蟥召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Star Quality of tier 2 Leech minions": {
+      "src": "Star Quality of tier 2 Leech minions",
+      "zh": "二阶蚂蟥召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 2 Leech": {
+      "src": "Necromancy skill level required to summon Tier 2 Leech",
+      "zh": "召唤二阶蚂蟥所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "Star Quality of tier 3 Leech minions": {
+      "src": "Star Quality of tier 3 Leech minions",
+      "zh": "三阶蚂蟥召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 3 Leech": {
+      "src": "Necromancy skill level required to summon Tier 3 Leech",
+      "zh": "召唤三阶蚂蟥所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "How much creating a leech contributes to necromancy level.": {
+      "src": "How much creating a leech contributes to necromancy level.",
+      "zh": "召唤蚂蟥时获得的亡灵法师经验增量。",
+      "seg": "tips"
+    },
+    "NeckroGatherer (Server Synced)": {
+      "src": "NeckroGatherer (Server Synced)",
+      "zh": "拾荒蜥灵（服务器同步）",
+      "seg": "tips"
+    },
+    "The radius in which the Neckro Gatherer can see items from.": {
+      "src": "The radius in which the Neckro Gatherer can see items from.",
+      "zh": "死灵收集者发现物品的范围半径。",
+      "seg": "tips"
+    },
+    "The radius in which the Neckro Gatherer looks for a container to store its load in.": {
+      "src": "The radius in which the Neckro Gatherer looks for a container to store its load in.",
+      "zh": "拾荒蜥灵寻找容器存放货物的范围半径。",
+      "seg": "tips"
+    },
+    "The delay, in seconds, between item searching & pickup attempts. Attention: small values may impact performance.": {
+      "src": "The delay, in seconds, between item searching & pickup attempts. Attention: small values may impact performance.",
+      "zh": "两次搜寻和拾取物品之间的间隔（秒）。注意：数值过小可能影响性能。",
+      "seg": "tips"
+    },
+    "The Neckro won't pick up items immediately upon seeing them. Rather, it will make note of them and pick them up if they're still on the ground after this delay.": {
+      "src": "The Neckro won't pick up items immediately upon seeing them. Rather, it will make note of them and pick them up if they're still on the ground after this delay.",
+      "zh": "拾荒蜥灵发现物品后不会立刻去捡，而是先记下来，过了这段延迟后物品还在地上才去捡。",
+      "seg": "tips"
+    },
+    "How close a Neckro needs to be to an item to pick it up.": {
+      "src": "How close a Neckro needs to be to an item to pick it up.",
+      "zh": "拾荒蜥灵需要靠近物品多近才能拾取。",
+      "seg": "tips"
+    },
+    "NeckroGatherer (Client)": {
+      "src": "NeckroGatherer (Client)",
+      "zh": "拾荒蜥灵（本地）",
+      "seg": "tips"
+    },
+    "The containers that are considered dropoff points. Please use a comma-delimited list of prefab names.": {
+      "src": "The containers that are considered dropoff points. Please use a comma-delimited list of prefab names.",
+      "zh": "被视为交货点的容器。请用逗号分隔的预制体名列表。",
+      "seg": "tips"
+    },
+    "Can't find a container": {
+      "src": "Can't find a container",
+      "zh": "找不到容器",
+      "seg": "tips"
+    },
+    "Looking for items...": {
+      "src": "Looking for items...",
+      "zh": "正在找东西...",
+      "seg": "tips"
+    },
+    "Picking up": {
+      "src": "Picking up",
+      "zh": "正在拾取",
+      "seg": "tips"
+    },
+    "UndeadMinion (Server Synced)": {
+      "src": "UndeadMinion (Server Synced)",
+      "zh": "不死生物召唤物（服务器同步）",
+      "seg": "tips"
+    },
+    "Whether minions refund resources when they dies.": {
+      "src": "Whether minions refund resources when they dies.",
+      "zh": "召唤物死亡时是否返还消耗的资源。",
+      "seg": "tips"
+    },
+    "Whether a minion should be cleaned up or not.": {
+      "src": "Whether a minion should be cleaned up or not.",
+      "zh": "是否清理召唤物。",
+      "seg": "tips"
+    },
+    "The delay, in seconds, after which a minion will be destroyed. It has no effect if CleanupAfter is set to None.": {
+      "src": "The delay, in seconds, after which a minion will be destroyed. It has no effect if CleanupAfter is set to None.",
+      "zh": "召唤物生成多少秒后销毁。CleanupAfter 设为 None 时无效。",
+      "seg": "tips"
+    },
+    "UndeadMinion (Client)": {
+      "src": "UndeadMinion (Client)",
+      "zh": "不死生物召唤物（本地）",
+      "seg": "tips"
+    },
+    "If set to true, dropped items will be packed into a cargo crate. This means they won't sink in water, which is useful for more valuable drops like Surtling Cores and metal ingots.": {
+      "src": "If set to true, dropped items will be packed into a cargo crate. This means they won't sink in water, which is useful for more valuable drops like Surtling Cores and metal ingots.",
+      "zh": "设为 true 时，掉落物会打包进货箱，不会沉入水里，适合焰灵核心、金属锭这类贵重掉落物。",
+      "seg": "tips"
+    },
+    "PoisonSkeleton (Server Synced)": {
+      "src": "PoisonSkeleton (Server Synced)",
+      "zh": "剧毒骷髅怪（服务器同步）",
+      "seg": "tips"
+    },
+    "The Necromancy level required to create a poison skeleton.": {
+      "src": "The Necromancy level required to create a poison skeleton.",
+      "zh": "召唤剧毒骷髅怪所需的亡灵法师等级。",
+      "seg": "tips"
+    },
+    "The poison skeleton's base HP value.": {
+      "src": "The poison skeleton's base HP value.",
+      "zh": "剧毒骷髅怪的基础生命数。",
+      "seg": "tips"
+    },
+    "SkeletonArcherFire (Server Synced)": {
+      "src": "SkeletonArcherFire (Server Synced)",
+      "zh": "火焰骷髅怪弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonArcherFrost (Server Synced)": {
+      "src": "SkeletonArcherFrost (Server Synced)",
+      "zh": "冰霜骷髅怪弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonArcherPoison (Server Synced)": {
+      "src": "SkeletonArcherPoison (Server Synced)",
+      "zh": "剧毒骷髅怪弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonArcherSilver (Server Synced)": {
+      "src": "SkeletonArcherSilver (Server Synced)",
+      "zh": "银制骷髅怪弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonArcherTier1 (Server Synced)": {
+      "src": "SkeletonArcherTier1 (Server Synced)",
+      "zh": "一阶骷髅怪弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonArcherTier2 (Server Synced)": {
+      "src": "SkeletonArcherTier2 (Server Synced)",
+      "zh": "二阶骷髅怪弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonArcherTier3 (Server Synced)": {
+      "src": "SkeletonArcherTier3 (Server Synced)",
+      "zh": "三阶骷髅怪弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonMage (Server Synced)": {
+      "src": "SkeletonMage (Server Synced)",
+      "zh": "骷髅怪法师（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonMiner (Server Synced)": {
+      "src": "SkeletonMiner (Server Synced)",
+      "zh": "骷髅怪矿工（服务器同步）",
+      "seg": "tips"
+    },
+    "The delay, in seconds, between rock/ore searching attempts. Attention: small values may impact performance.": {
+      "src": "The delay, in seconds, between rock/ore searching attempts. Attention: small values may impact performance.",
+      "zh": "两次搜寻矿石之间的间隔（秒）。注意：数值过小可能影响性能。",
+      "seg": "tips"
+    },
+    "How far it can see rock/ore. High values may damage performance.": {
+      "src": "How far it can see rock/ore. High values may damage performance.",
+      "zh": "能发现矿石的距离。数值过高可能影响性能。",
+      "seg": "tips"
+    },
+    "The types of rock the miner will attempt to mine. Internal IDs only.": {
+      "src": "The types of rock the miner will attempt to mine. Internal IDs only.",
+      "zh": "矿工会开采的岩石类型。只能填内部 ID。",
+      "seg": "tips"
+    },
+    "Damage dealt by the worker's tool to stuff it's harvesting.": {
+      "src": "Damage dealt by the worker's tool to stuff it's harvesting.",
+      "zh": "工人工具对开采物造成的伤害。",
+      "seg": "tips"
+    },
+    "Worker's tool tier (determines what stuff it can mine/harvest).": {
+      "src": "Worker's tool tier (determines what stuff it can mine/harvest).",
+      "zh": "工人的工具等级（决定能开采哪些东西）。",
+      "seg": "tips"
+    },
+    "The delay, in seconds, between worker updates. Set to 0 for no chatting.": {
+      "src": "The delay, in seconds, between worker updates. Set to 0 for no chatting.",
+      "zh": "工人两次汇报的间隔（秒）。设为 0 则不说话。",
+      "seg": "tips"
+    },
+    "How close a player must be for the worker to speak.": {
+      "src": "How close a player must be for the worker to speak.",
+      "zh": "玩家需要靠多近工人才会说话。",
+      "seg": "tips"
+    },
+    "SkeletonMinion (Server Synced)": {
+      "src": "SkeletonMinion (Server Synced)",
+      "zh": "骷髅怪召唤物（服务器同步）",
+      "seg": "tips"
+    },
+    "How much crafting a skeleton contributes to your Necromancy level increasing.": {
+      "src": "How much crafting a skeleton contributes to your Necromancy level increasing.",
+      "zh": "召唤骷髅怪时获得的亡灵法师经验增量。",
+      "seg": "tips"
+    },
+    "How much crafting a Poison Skeleton contributes to your Necromancy level increasing.": {
+      "src": "How much crafting a Poison Skeleton contributes to your Necromancy level increasing.",
+      "zh": "召唤剧毒骷髅怪时获得的亡灵法师经验增量。",
+      "seg": "tips"
+    },
+    "How much crafting an Archer Skeleton contributes to your Necromancy level increasing.": {
+      "src": "How much crafting an Archer Skeleton contributes to your Necromancy level increasing.",
+      "zh": "召唤弓手骷髅怪时获得的亡灵法师经验增量。",
+      "seg": "tips"
+    },
+    "The maximum amount of skeletons that can be made (0 = unlimited).": {
+      "src": "The maximum amount of skeletons that can be made (0 = unlimited).",
+      "zh": "骷髅怪的召唤上限（0 = 不限）。",
+      "seg": "tips"
+    },
+    "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 skeletons and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.": {
+      "src": "Attention: has no effect if minion limits are off. Increases player's maximum minion count by 1 every X levels. For example, if the limit is 3 skeletons and this is set to 10, then at level 10 Necromancy the player can have 4 minions. Then 5 at level 20, and so on.",
+      "zh": "注意：关闭召唤物上限时无效。玩家每升 X 级亡灵法师，召唤物上限加 1。例如上限为 3 个骷髅怪、此项设为 10，那么亡灵法师 10 级时玩家可拥有 4 个召唤物，20 级时 5 个，以此类推。",
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "tips"
+    },
+    "SkeletonPriest (Server Synced)": {
+      "src": "SkeletonPriest (Server Synced)",
+      "zh": "骷髅怪祭司（服务器同步）",
+      "seg": "tips"
+    },
+    "The amount of healing granted by each particle.": {
+      "src": "The amount of healing granted by each particle.",
+      "zh": "每个治疗粒子回复的生命值。",
+      "seg": "tips"
+    },
+    "SkeletonWarrior (Server Synced)": {
+      "src": "SkeletonWarrior (Server Synced)",
+      "zh": "骷髅怪战士（服务器同步）",
+      "seg": "tips"
+    },
+    "SkeletonWoodcutter (Server Synced)": {
+      "src": "SkeletonWoodcutter (Server Synced)",
+      "zh": "骷髅怪伐木工（服务器同步）",
+      "seg": "tips"
+    },
+    "The delay, in seconds, between wood searching attempts. Attention: small values may impact performance.": {
+      "src": "The delay, in seconds, between wood searching attempts. Attention: small values may impact performance.",
+      "zh": "两次搜寻木材之间的间隔（秒）。注意：数值过小可能影响性能。",
+      "seg": "tips"
+    },
+    "How far it can see wood. High values may damage performance.": {
+      "src": "How far it can see wood. High values may damage performance.",
+      "zh": "能发现木材的距离。数值过高可能影响性能。",
+      "seg": "tips"
+    },
+    "DraugrArcherFire (Server Synced)": {
+      "src": "DraugrArcherFire (Server Synced)",
+      "zh": "火焰尸鬼弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "DraugrArcherFrost (Server Synced)": {
+      "src": "DraugrArcherFrost (Server Synced)",
+      "zh": "冰霜尸鬼弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "DraugrArcherPoison (Server Synced)": {
+      "src": "DraugrArcherPoison (Server Synced)",
+      "zh": "剧毒尸鬼弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "DraugrArcherSilver (Server Synced)": {
+      "src": "DraugrArcherSilver (Server Synced)",
+      "zh": "银制尸鬼弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "DraugrArcherTier1 (Server Synced)": {
+      "src": "DraugrArcherTier1 (Server Synced)",
+      "zh": "一阶尸鬼弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "DraugrArcherTier2 (Server Synced)": {
+      "src": "DraugrArcherTier2 (Server Synced)",
+      "zh": "二阶尸鬼弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "DraugrArcherTier3 (Server Synced)": {
+      "src": "DraugrArcherTier3 (Server Synced)",
+      "zh": "三阶尸鬼弓手（服务器同步）",
+      "seg": "tips"
+    },
+    "DraugrMinion (Server Synced)": {
+      "src": "DraugrMinion (Server Synced)",
+      "zh": "尸鬼召唤物（服务器同步）",
+      "seg": "tips"
+    },
+    "The maximum Draugr allowed to be created (0 = unlimited).": {
+      "src": "The maximum Draugr allowed to be created (0 = unlimited).",
+      "zh": "尸鬼的召唤上限（0 = 不限）。",
+      "seg": "tips"
+    },
+    "How much creating a Draugr contributes to your Necromancy level increasing.": {
+      "src": "How much creating a Draugr contributes to your Necromancy level increasing.",
+      "zh": "召唤尸鬼时获得的亡灵法师经验增量。",
+      "seg": "tips"
+    },
+    "How much creating a Draugr Archer contributes to your Necromancy level increasing.": {
+      "src": "How much creating a Draugr Archer contributes to your Necromancy level increasing.",
+      "zh": "召唤尸鬼弓手时获得的亡灵法师经验增量。",
+      "seg": "tips"
+    },
+    "DraugrMinion (Client)": {
+      "src": "DraugrMinion (Client)",
+      "zh": "尸鬼召唤物（本地）",
+      "seg": "tips"
+    },
+    "DraugrWarrior (Server Synced)": {
+      "src": "DraugrWarrior (Server Synced)",
+      "zh": "尸鬼战士（服务器同步）",
+      "seg": "tips"
+    },
+    "Whether crafting a Draugr Wand is allowed or not.": {
+      "src": "Whether crafting a Draugr Wand is allowed or not.",
+      "zh": "是否允许制作尸鬼法杖。",
+      "seg": "tips"
+    },
+    "Crafting station where Draugr Wand is available": {
+      "src": "Crafting station where Draugr Wand is available",
+      "zh": "可制作尸鬼法杖的制作台",
+      "seg": "tips"
+    },
+    "Crafting station level required to craft Draugr Wand": {
+      "src": "Crafting station level required to craft Draugr Wand",
+      "zh": "制作尸鬼法杖所需的制作台等级",
+      "seg": "tips"
+    },
+    "Materials needed to craft Draugr Wand. None or Blank will use Default settings.": {
+      "src": "Materials needed to craft Draugr Wand. None or Blank will use Default settings.",
+      "zh": "制作尸鬼法杖所需的材料。留空则使用默认设置。",
+      "seg": "tips"
+    },
+    "If false, draugr aren't loaded at all and can't be summoned.": {
+      "src": "If false, draugr aren't loaded at all and can't be summoned.",
+      "zh": "设为 false 时完全不加载尸鬼，无法召唤。",
+      "seg": "tips"
+    },
+    "Star Quality of tier 1 Draugr minions": {
+      "src": "Star Quality of tier 1 Draugr minions",
+      "zh": "一阶尸鬼召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Star Quality of tier 2 Draugr minions": {
+      "src": "Star Quality of tier 2 Draugr minions",
+      "zh": "二阶尸鬼召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 2 Draugr": {
+      "src": "Necromancy skill level required to summon Tier 2 Draugr",
+      "zh": "召唤二阶尸鬼所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "Star Quality of tier 3 Draugr minions": {
+      "src": "Star Quality of tier 3 Draugr minions",
+      "zh": "三阶尸鬼召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 3 Draugr": {
+      "src": "Necromancy skill level required to summon Tier 3 Draugr",
+      "zh": "召唤三阶尸鬼所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "Whether crafting an Orb of Beckoning is allowed or not.": {
+      "src": "Whether crafting an Orb of Beckoning is allowed or not.",
+      "zh": "是否允许制作召唤宝珠。",
+      "seg": "tips"
+    },
+    "Crafting station where it's available": {
+      "src": "Crafting station where it's available",
+      "zh": "可制作它的制作台",
+      "seg": "tips"
+    },
+    "Crafting station level required to craft.": {
+      "src": "Crafting station level required to craft.",
+      "zh": "制作所需的制作台等级。",
+      "seg": "tips"
+    },
+    "Materials needed to craft it. None or Blank will use Default settings.": {
+      "src": "Materials needed to craft it. None or Blank will use Default settings.",
+      "zh": "制作所需的材料。留空则使用默认设置。",
+      "seg": "tips"
+    },
+    "Whether crafting a Skeleton Wand is allowed or not.": {
+      "src": "Whether crafting a Skeleton Wand is allowed or not.",
+      "zh": "是否允许制作骷髅法杖。",
+      "seg": "tips"
+    },
+    "Crafting station where Skeleton Wand is available": {
+      "src": "Crafting station where Skeleton Wand is available",
+      "zh": "可制作骷髅法杖的制作台",
+      "seg": "tips"
+    },
+    "Crafting station level required to craft Skeleton Wand": {
+      "src": "Crafting station level required to craft Skeleton Wand",
+      "zh": "制作骷髅法杖所需的制作台等级",
+      "seg": "tips"
+    },
+    "Materials needed to craft Skeleton Wand. None or Blank will use Default settings.": {
+      "src": "Materials needed to craft Skeleton Wand. None or Blank will use Default settings.",
+      "zh": "制作骷髅法杖所需的材料。留空则使用默认设置。",
+      "seg": "tips"
+    },
+    "If false, skeletons can't be summoned.": {
+      "src": "If false, skeletons can't be summoned.",
+      "zh": "设为 false 时无法召唤骷髅怪。",
+      "seg": "tips"
+    },
+    "Star Quality of tier 1 Skeleton minions": {
+      "src": "Star Quality of tier 1 Skeleton minions",
+      "zh": "一阶骷髅怪召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Star Quality of tier 2 Skeleton minions": {
+      "src": "Star Quality of tier 2 Skeleton minions",
+      "zh": "二阶骷髅怪召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 2 Skeleton": {
+      "src": "Necromancy skill level required to summon Tier 2 Skeleton",
+      "zh": "召唤二阶骷髅怪所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "Star Quality of tier 3 Skeleton minions": {
+      "src": "Star Quality of tier 3 Skeleton minions",
+      "zh": "三阶骷髅怪召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 3 Skeleton": {
+      "src": "Necromancy skill level required to summon Tier 3 Skeleton",
+      "zh": "召唤三阶骷髅怪所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "If you find the armor value for skeletons to be too low, you can multiply it here. By default, a skeleton wearing iron armor will have an armor value of 42 (14+14+14). A multiplier of 1.5 will cause this armor value to increase to 63.": {
+      "src": "If you find the armor value for skeletons to be too low, you can multiply it here. By default, a skeleton wearing iron armor will have an armor value of 42 (14+14+14). A multiplier of 1.5 will cause this armor value to increase to 63.",
+      "zh": "如果觉得骷髅怪的护甲值太低，可以在这里乘一个倍率。默认穿铁甲的骷髅怪护甲值为 42（14+14+14），倍率 1.5 会把护甲值提高到 63。",
+      "seg": "tips"
+    },
+    "Wands (Client)": {
+      "src": "Wands (Client)",
+      "zh": "法杖（本地）",
+      "seg": "tips"
+    },
+    "Wands (Server Synced)": {
+      "src": "Wands (Server Synced)",
+      "zh": "法杖（服务器同步）",
+      "seg": "tips"
+    },
+    "How long a player must wait before being able to teleport minions again (0 for no cooldown).": {
+      "src": "How long a player must wait before being able to teleport minions again (0 for no cooldown).",
+      "zh": "再次传送召唤物前需要等多久（0 = 无冷却）。",
+      "seg": "tips"
+    },
+    "How much damage a wand receives from being used to teleport minions with (0 for no damage).": {
+      "src": "How much damage a wand receives from being used to teleport minions with (0 for no damage).",
+      "zh": "用传送功能时法杖受到多少损耗（0 = 不损耗）。",
+      "seg": "tips"
+    },
+    "Whether crafting a Necromancer's Hood is allowed or not.": {
+      "src": "Whether crafting a Necromancer's Hood is allowed or not.",
+      "zh": "是否允许制作死灵法师兜帽。",
+      "seg": "tips"
+    },
+    "Crafting station where Necromancer Hood is available": {
+      "src": "Crafting station where Necromancer Hood is available",
+      "zh": "可制作死灵法师兜帽的制作台",
+      "seg": "tips"
+    },
+    "Crafting station level required to craft Necromancer Hood": {
+      "src": "Crafting station level required to craft Necromancer Hood",
+      "zh": "制作死灵法师兜帽所需的制作台等级",
+      "seg": "tips"
+    },
+    "Materials needed to craft Necromancer Hood. None or Blank will use Default settings.": {
+      "src": "Materials needed to craft Necromancer Hood. None or Blank will use Default settings.",
+      "zh": "制作死灵法师兜帽所需的材料。留空则使用默认设置。",
+      "seg": "tips"
+    },
+    "How much wearing the item should raise the Necromancy level (set to 0 to have no set effect at all).": {
+      "src": "How much wearing the item should raise the Necromancy level (set to 0 to have no set effect at all).",
+      "zh": "穿上后提升多少亡灵法师等级（设为 0 则完全没有套装效果）。",
+      "seg": "tips"
+    },
+    "Whether crafting a Spectral Shroud is allowed or not.": {
+      "src": "Whether crafting a Spectral Shroud is allowed or not.",
+      "zh": "是否允许制作灵体披风。",
+      "seg": "tips"
+    },
+    "Crafting station where Spectral Shroud is available": {
+      "src": "Crafting station where Spectral Shroud is available",
+      "zh": "可制作灵体披风的制作台",
+      "seg": "tips"
+    },
+    "Crafting station level required to craft Spectral Shroud": {
+      "src": "Crafting station level required to craft Spectral Shroud",
+      "zh": "制作灵体披风所需的制作台等级",
+      "seg": "tips"
+    },
+    "Materials needed to craft Spectral Shroud. None or Blank will use Default settings.": {
+      "src": "Materials needed to craft Spectral Shroud. None or Blank will use Default settings.",
+      "zh": "制作灵体披风所需的材料。留空则使用默认设置。",
+      "seg": "tips"
+    },
+    "Whether wraiths spawn or not.": {
+      "src": "Whether wraiths spawn or not.",
+      "zh": "是否生成鬼魅。",
+      "seg": "tips"
+    },
+    "How much time must pass after a wraith spawns before a new one is able to spawn.": {
+      "src": "How much time must pass after a wraith spawns before a new one is able to spawn.",
+      "zh": "一个鬼魅生成后，需过多久才能再生成下一个。",
+      "seg": "tips"
+    },
+    "Star Quality of tier 1 GuardianWraith minions": {
+      "src": "Star Quality of tier 1 GuardianWraith minions",
+      "zh": "一阶守护幽灵召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Star Quality of tier 2 GuardianWraith minions": {
+      "src": "Star Quality of tier 2 GuardianWraith minions",
+      "zh": "二阶守护幽灵召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 2 GuardianWraith": {
+      "src": "Necromancy skill level required to summon Tier 2 GuardianWraith",
+      "zh": "召唤二阶守护幽灵所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "Star Quality of tier 3 GuardianWraith minions": {
+      "src": "Star Quality of tier 3 GuardianWraith minions",
+      "zh": "三阶守护幽灵召唤物的星级品质",
+      "seg": "tips"
+    },
+    "Necromancy skill level required to summon Tier 3 GuardianWraith": {
+      "src": "Necromancy skill level required to summon Tier 3 GuardianWraith",
+      "zh": "召唤三阶守护幽灵所需的亡灵法师等级",
+      "seg": "tips"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "seg": "tips"
+    },
+    "Kills all of your undead minions (won't kill other players' minions). Admins can ignore the ownership check with f": {
+      "src": "Kills all of your undead minions (won't kill other players' minions). Admins can ignore the ownership check with f",
+      "zh": "杀死你所有的不死召唤物（不会影响其他玩家的召唤物）。管理员可用 f 忽略归属检查",
+      "seg": "tips"
+    },
+    "Only admins can use the force argument with this command.": {
+      "src": "Only admins can use the force argument with this command.",
+      "zh": "只有管理员才能在此命令中使用 force 参数。",
+      "seg": "tips"
+    },
+    "Kills Neckros (won't kill other players' minions). Admins can ignore ownership with f": {
+      "src": "Kills Neckros (won't kill other players' minions). Admins can ignore ownership with f",
+      "zh": "杀死所有蜥灵（不会影响其他玩家的召唤物）。管理员可用 f 忽略归属限制",
+      "seg": "tips"
+    },
+    "Lists your current PvP friends.": {
+      "src": "Lists your current PvP friends.",
+      "zh": "列出你当前的 PvP 盟友。",
+      "seg": "tips"
+    },
+    "Requires admin. Changes all minions' ownership in the specified radius. Usage: [PLAYERNAME] [RADIUS]": {
+      "src": "Requires admin. Changes all minions' ownership in the specified radius. Usage: [PLAYERNAME] [RADIUS]",
+      "zh": "需要管理员权限。更改指定范围内所有召唤物的归属。用法：[PLAYERNAME] [RADIUS]",
+      "seg": "tips"
+    },
+    "Only admins can run this command.": {
+      "src": "Only admins can run this command.",
+      "zh": "只有管理员才能使用此命令。",
+      "seg": "tips"
+    },
+    "Sets Neckros' home (on players' minions). Admins can ignore ownership with f": {
+      "src": "Sets Neckros' home (on players' minions). Admins can ignore ownership with f",
+      "zh": "设置蜥灵的家（只对自己的召唤物生效）。管理员可用 f 忽略归属限制",
+      "seg": "tips"
+    },
+    "Shows mod options.": {
+      "src": "Shows mod options.",
+      "zh": "显示 MOD 选项。",
+      "seg": "tips"
+    },
+    "Summons all of your undead minions to your location (won't summon other players' minions)": {
+      "src": "Summons all of your undead minions to your location (won't summon other players' minions)",
+      "zh": "把你所有的不死召唤物召唤到你身边（不会召唤其他玩家的召唤物）",
+      "seg": "tips"
+    },
+    "Teleports all nearby/loaded player-owned Neckros to the player. Admins can ignore ownership with f": {
+      "src": "Teleports all nearby/loaded player-owned Neckros to the player. Admins can ignore ownership with f",
+      "zh": "将附近/已加载的所有属于你的蜥灵传送到你身边。管理员可用 f 忽略归属限制",
+      "seg": "tips"
+    },
+    "Red": {
+      "src": "Red",
+      "zh": "红色",
+      "seg": "tips"
+    },
+    "Materials needed to build the bat beacon. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build the bat beacon. None or Blank will use Default settings. Format:",
+      "zh": "建造蝙蝠信标所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build the bat lantern. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build the bat lantern. None or Blank will use Default settings. Format:",
+      "zh": "建造蝙蝠灯笼所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build a Farming Pylon. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build a Farming Pylon. None or Blank will use Default settings. Format:",
+      "zh": "建造农耕塔所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build the pylon. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build the pylon. None or Blank will use Default settings. Format:",
+      "zh": "建造塔所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build a Phylactery . None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build a Phylactery . None or Blank will use Default settings. Format:",
+      "zh": "建造命匣所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build a Refueler Pylon. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build a Refueler Pylon. None or Blank will use Default settings. Format:",
+      "zh": "建造燃料塔所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build a Repair Pylon. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build a Repair Pylon. None or Blank will use Default settings. Format:",
+      "zh": "建造修理塔所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build Spirit Pylon. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build Spirit Pylon. None or Blank will use Default settings. Format:",
+      "zh": "建造灵魄塔所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Materials needed to build a Treasure Pylon. None or Blank will use Default settings. Format:": {
+      "src": "Materials needed to build a Treasure Pylon. None or Blank will use Default settings. Format:",
+      "zh": "建造藏宝塔所需的材料。留空或填 None 将沿用默认设置。格式："
+    },
+    "Moving toward": {
+      "src": "Moving toward",
+      "zh": "正在前往"
+    },
+    "Keybinds (Client)": {
+      "src": "Keybinds (Client)",
+      "zh": "按键绑定（本地）"
+    },
+    "Invalid type:": {
+      "src": "Invalid type:",
+      "zh": "无效类型："
+    },
+    "Switch on to fill the logs with excessive logging to assist with debugging.": {
+      "src": "Switch on to fill the logs with excessive logging to assist with debugging.",
+      "zh": "开启后日志将记录大量信息以辅助调试。",
+      "from": "legacy"
+    },
+    "ONLY set this to true if you have graphical issues with the mod. It will disable all particle effects for the mod's prefabs which seem to give users with Radeon cards trouble for unknown reasons. If you have problems with lag it might also help to switchthis setting on.": {
+      "src": "ONLY set this to true if you have graphical issues with the mod. It will disable all particle effects for the mod's prefabs which seem to give users with Radeon cards trouble for unknown reasons. If you have problems with lag it might also help to switchthis setting on.",
+      "zh": "仅当该模组出现画面问题时才设为 true。它将禁用本模组预制件上的所有粒子特效——这些特效似乎会让 Radeon 显卡用户莫名出错。如果你遇到卡顿，开启此设置可能也有帮助。",
+      "from": "legacy"
+    },
+    "Set this to true if you want to disable smoke on the wraith.": {
+      "src": "Set this to true if you want to disable smoke on the wraith.",
+      "zh": "若想禁用鬼魅身上的烟雾，设为 true。",
+      "from": "legacy"
+    },
+    "Open the mod PvP options window.": {
+      "src": "Open the mod PvP options window.",
+      "zh": "打开本模组的 PvP 选项窗口。",
+      "from": "legacy"
+    },
+    "Open the mod options window.": {
+      "src": "Open the mod options window.",
+      "zh": "打开本模组的选项窗口。",
+      "from": "legacy"
+    },
+    "The maximum amount of time, in seconds, before a Neckro is forced to return whatever it is currently carrying. If set to 0, this condition is ignored.": {
+      "src": "The maximum amount of time, in seconds, before a Neckro is forced to return whatever it is currently carrying. If set to 0, this condition is ignored.",
+      "zh": "Neckro 被强制归还其携带物品前的最长时间（秒）。设为 0 则忽略该条件。",
+      "from": "legacy"
+    },
+    "If true, minions can be commanded individually with E (or equivalent) keybind.": {
+      "src": "If true, minions can be commanded individually with E (or equivalent) keybind.",
+      "zh": "若为 true，可用 E（或等效按键）单独指挥爪牙。",
+      "from": "legacy"
+    },
+    "How far a unit is allowed to roam from its current position.": {
+      "src": "How far a unit is allowed to roam from its current position.",
+      "zh": "单位可离开当前位置游荡的距离。",
+      "from": "legacy"
+    },
+    "Set to false to make the draugr quiet.": {
+      "src": "Set to false to make the draugr quiet.",
+      "zh": "设为 false 可让尸鬼安静下来。",
+      "from": "legacy"
+    },
+    "The range from which nearby Draugr will hear your command.": {
+      "src": "The range from which nearby Draugr will hear your command.",
+      "zh": "附近尸鬼能听到你指令的范围。",
+      "from": "legacy"
+    },
+    "The distance which nearby skeletons will hear your commands.": {
+      "src": "The distance which nearby skeletons will hear your commands.",
+      "zh": "附近骷髅怪能听到你指令的距离。",
+      "from": "legacy"
+    },
+    "Whether minions will automatically be set to follow upon being created or not.": {
+      "src": "Whether minions will automatically be set to follow upon being created or not.",
+      "zh": "爪牙被召唤后是否自动设为跟随。",
+      "from": "legacy"
+    },
+    "How closely a minion will follow you (0 = standing on top of you, 3 = default).": {
+      "src": "How closely a minion will follow you (0 = standing on top of you, 3 = default).",
+      "zh": "爪牙跟随你的紧密程度（0 = 贴在你身上，3 = 默认）。",
+      "from": "legacy"
+    },
+    "How close a following minion needs to be to you before it stops running and starts walking (0 = always running, 10 = default).": {
+      "src": "How close a following minion needs to be to you before it stops running and starts walking (0 = always running, 10 = default).",
+      "zh": "跟随的爪牙距你多近才停止奔跑改为行走（0 = 一直奔跑，10 = 默认）。",
+      "from": "legacy"
+    },
+    "The key to create a warrior minion with.": {
+      "src": "The key to create a warrior minion with.",
+      "zh": "召唤战士爪牙的按键。",
+      "from": "legacy"
+    },
+    "The key to gamepad button to create a warrior minion with.": {
+      "src": "The key to gamepad button to create a warrior minion with.",
+      "zh": "召唤战士爪牙的手柄按键。",
+      "from": "legacy"
+    },
+    "The key to cycle minion types.": {
+      "src": "The key to cycle minion types.",
+      "zh": "切换爪牙类型的按键。",
+      "from": "legacy"
+    },
+    "The key to gamepad button to cycle minion types.": {
+      "src": "The key to gamepad button to cycle minion types.",
+      "zh": "切换爪牙类型的手柄按键。",
+      "from": "legacy"
+    },
+    "The key to tell minions to follow.": {
+      "src": "The key to tell minions to follow.",
+      "zh": "命令爪牙跟随的按键。",
+      "from": "legacy"
+    },
+    "The gamepad button to tell minions to follow.": {
+      "src": "The gamepad button to tell minions to follow.",
+      "zh": "命令爪牙跟随的手柄按键。",
+      "from": "legacy"
+    },
+    "The key to tell minions to wait.": {
+      "src": "The key to tell minions to wait.",
+      "zh": "命令爪牙等待的按键。",
+      "from": "legacy"
+    },
+    "The gamepad button to tell minions to wait.": {
+      "src": "The gamepad button to tell minions to wait.",
+      "zh": "命令爪牙等待的手柄按键。",
+      "from": "legacy"
+    },
+    "The key to teleport following minions to you.": {
+      "src": "The key to teleport following minions to you.",
+      "zh": "将跟随中的爪牙传送到身边的按键。",
+      "from": "legacy"
+    },
+    "The gamepad button to teleport following minions to you.": {
+      "src": "The gamepad button to teleport following minions to you.",
+      "zh": "将跟随中的爪牙传送到身边的手柄按键。",
+      "from": "legacy"
+    },
+    "The key to permit consumption of additional resources when creating the minion eg. iron to make an armored skeleton.": {
+      "src": "The key to permit consumption of additional resources when creating the minion eg. iron to make an armored skeleton.",
+      "zh": "允许在召唤爪牙时消耗额外资源的按键，例如用铁造出带甲骷髅。",
+      "from": "legacy"
+    },
+    "does not exist": {
+      "src": "does not exist",
+      "zh": "不存在",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "(Server Synced)": {
+      "src": "(Server Synced)",
+      "zh": "（已与服务器同步）",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} does not exist",
+      "replacement": "{0} 不存在",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:InternalName::GetName"
+      ],
+      "homes": [
+        "method:ChebsNecromancy.Minions.LeechMinion.InstantiateLeech"
+      ]
+    },
+    {
+      "template": "Returning home! ({0})",
+      "replacement": "正在回家！（{0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Minions.NeckroGathererMinion.Update"
+      ]
+    },
+    {
+      "template": "Setting '{0}'s owner to '{1}' and scaling to {2}.",
+      "replacement": "正在将 '{0}' 的归属设为 '{1}'，并缩放到 {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Commands.SetMinionOwnership/<>c__DisplayClass4_0.<Run>b__1"
+      ]
+    },
+    {
+      "template": "Materials needed to build the bat beacon. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造蝙蝠信标所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.BatBeacon.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build the bat lantern. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造蝙蝠灯笼所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.BatLantern.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build a Farming Pylon. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造耕种塔架所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.FarmingPylon.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build the pylon. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造塔架所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.NeckroGathererPylon.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build a Phylactery . None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造命匣所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.Phylactery.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build a Refueler Pylon. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造燃料补给塔架所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.RefuelerPylon.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build a Repair Pylon. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造维修塔架所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.RepairPylon.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build Spirit Pylon. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造灵魂塔架所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.SpiritPylon.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Materials needed to build a Treasure Pylon. None or Blank will use Default settings. Format: {0}",
+      "replacement": "建造寻宝塔架所需的材料。留空或填 None 将使用默认设置。格式：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Structures.TreasurePylon.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Moving toward {0}",
+      "replacement": "正在移向 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Minions.NeckroGathererMinion.Update"
+      ]
+    },
+    {
+      "template": "Picking up {0}",
+      "replacement": "正在拾取 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ChebsNecromancy.Minions.NeckroGathererMinion.AttemptItemPickup"
+      ]
+    },
+    {
+      "template": "Storing {0} in {1}",
+      "replacement": "正在将 {0} 存入 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Minions.NeckroGathererMinion.StoreItem"
+      ]
+    },
+    {
+      "template": "{0} (Client)",
+      "replacement": "{0}（客户端）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Items.Wands.DraugrWand.CreateConfigs"
+      ]
+    },
+    {
+      "template": "Invalid type: {0}. Valid options: {1}",
+      "replacement": "无效类型：{0}。有效选项：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ChebsNecromancy.Commands.Appearance.SetBoneColor.Run"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_panel_type_misc": {
+      "src": "Misc",
+      "zh": "杂项"
+    },
+    "piece_plateautem_fuel": {
+      "src": "Fuel",
+      "zh": "燃料"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "label_teleport": {
+      "src": "Teleport",
+      "zh": "传送"
+    },
+    "friendlyskeletonwand_necromancy": {
+      "src": "Necromancy",
+      "zh": "亡灵法师"
+    },
+    "friendlyskeletonwand_necromancy_desc": {
+      "src": "The art of creating Undead to serve you.",
+      "zh": "创造亡灵为你效力的技艺。"
+    },
+    "chebgonaz_farmingpylon_name": {
+      "src": "Farming Pylon",
+      "zh": "耕作尖塔"
+    },
+    "chebgonaz_farmingpylon_desc": {
+      "src": "The Farming Pylon toils for all eternity in your fields.",
+      "zh": "耕作尖塔在你的田地里永无止境地劳作。"
+    },
+    "chebgonaz_treasurepylon_name": {
+      "src": "Treasure Pylon",
+      "zh": "寻宝尖塔"
+    },
+    "chebgonaz_treasurepylon_desc": {
+      "src": "A pylon whose spirits toil to sort your trash.",
+      "zh": "一座尖塔，其幽灵辛勤地为你分拣杂物。"
+    },
+    "chebgonaz_neckrogathererpylon_name": {
+      "src": "Neckro Gatherer Pylon",
+      "zh": "拾荒蜥灵尖塔"
+    },
+    "chebgonaz_neckrogathererpylon_desc": {
+      "src": "Reanimate Necks into Neckro Gatherers who will collect items for you.",
+      "zh": "将蜥蜴精复活为拾荒蜥灵，为你收集物品。"
+    },
+    "chebgonaz_refuelerpylon_name": {
+      "src": "Refueler Pylon",
+      "zh": "加料尖塔"
+    },
+    "chebgonaz_refuelerpylon_desc": {
+      "src": "Ghosts toil away endlessly refueling your furnaces with coal.",
+      "zh": "幽灵不知疲倦地劳作，用木炭为你的熔炉加料。"
+    },
+    "chebgonaz_batlantern_name": {
+      "src": "Bat Lantern",
+      "zh": "蝙蝠灯"
+    },
+    "chebgonaz_batlantern_desc": {
+      "src": "Enemies that approach this baleful flame will find themselves beset upon by winged flappers.",
+      "zh": "接近这邪焰的敌人，会被带翅的扑翼者群起而攻。"
+    },
+    "chebgonaz_batbeacon_name": {
+      "src": "Bat Beacon",
+      "zh": "蝙蝠信标"
+    },
+    "chebgonaz_batbeacon_desc": {
+      "src": "Enemies that approach this baleful flame will find themselves beset upon by winged flappers.",
+      "zh": "接近这邪焰的敌人，会被带翅的扑翼者群起而攻。"
+    },
+    "chebgonaz_repairpylon_name": {
+      "src": "Repair Pylon",
+      "zh": "修理尖塔"
+    },
+    "chebgonaz_repairpylon_desc": {
+      "src": "Dump your useless resin in here to torment spirits into fixing your damaged structures.",
+      "zh": "把没用的树脂倒进去，折磨幽灵为你修复受损的建筑。"
+    },
+    "chebgonaz_spiritpylon_name": {
+      "src": "Spirit Pylon",
+      "zh": "灵魂尖塔"
+    },
+    "chebgonaz_spiritpylon_desc": {
+      "src": "Spectral entities flock to this necrotic beacon like moths to the moon.",
+      "zh": "灵体像飞蛾扑月般涌向这座死灵信标。"
+    },
+    "chebgonaz_notyourminion": {
+      "src": "You don't own this minion and it ignores you.",
+      "zh": "这个召唤物不属于你，它对你视而不见。"
+    },
+    "chebgonaz_following": {
+      "src": "Following, master...",
+      "zh": "正在跟随，主人…"
+    },
+    "chebgonaz_waiting": {
+      "src": "Waiting, master...",
+      "zh": "正在等待，主人…"
+    },
+    "chebgonaz_roaming": {
+      "src": "Roaming, master...",
+      "zh": "正在游荡，主人…"
+    },
+    "chebgonaz_wait": {
+      "src": "Wait",
+      "zh": "等待"
+    },
+    "chebgonaz_roam": {
+      "src": "Roam",
+      "zh": "游荡"
+    },
+    "chebgonaz_follow": {
+      "src": "Follow",
+      "zh": "跟随"
+    },
+    "chebgonaz_owner": {
+      "src": "Owner",
+      "zh": "主人"
+    },
+    "item_friendlyskeletonwand": {
+      "src": "Skeleton Wand",
+      "zh": "骷髅法杖"
+    },
+    "item_chebgonaz_necromancerhood": {
+      "src": "Necromancer's Hood",
+      "zh": "亡灵法师兜帽"
+    },
+    "item_chebgonaz_necromancerhood_desc": {
+      "src": "This hood smells earthy; of gravedust, and blood.",
+      "zh": "这顶兜帽带着土腥味；那是墓尘与血的气息。"
+    },
+    "item_friendlyskeletonwand_spectralshroud": {
+      "src": "Spectral Shroud",
+      "zh": "灵体披风"
+    },
+    "item_friendlyskeletonwand_spectralshroud_desc": {
+      "src": "Attracts spirits to you to serve you, provided you're skilled enough.",
+      "zh": "吸引亡灵来为你效力，前提是你技艺足够娴熟。"
+    },
+    "item_friendlyskeletonwand_spectralshroud_backpack": {
+      "src": "Spectral Shroud of Holding",
+      "zh": "灵体储物披风"
+    },
+    "friendlyskeletonwand_wraithmessage": {
+      "src": "Master... I come to serve thee...",
+      "zh": "主人…我来侍奉您…"
+    },
+    "friendlyskeletonwand_wraithangrymessage": {
+      "src": "You are weak! I will punish you!",
+      "zh": "你太弱了！我要惩罚你！"
+    },
+    "item_chebgonaz_orbofbeckoning": {
+      "src": "Orb of Beckoning",
+      "zh": "召唤宝珠"
+    },
+    "item_chebgonaz_orbofbeckoning_desc": {
+      "src": "Tar infused with wails of the dead - minions are drawn to its call.",
+      "zh": "注入了亡者哀嚎的沥青——召唤物会被它的呼唤吸引。"
+    },
+    "friendlyskeletonwand_notenoughbones": {
+      "src": "You need more bone fragments",
+      "zh": "你需要更多白骨碎片"
+    },
+    "chebgonaz_notenoughcores": {
+      "src": "You need more Surtling Cores.",
+      "zh": "你需要更多焰灵之核。"
+    },
+    "chebgonaz_magesrequirearmor": {
+      "src": "Mages require Bronze, Iron, or Black Metal.",
+      "zh": "法师需要青铜、铁或黑金属。"
+    },
+    "chebgonaz_notenoughbloodbags": {
+      "src": "Not enough bloodbags",
+      "zh": "血袋不足"
+    },
+    "chebgonaz_notenoughentrails": {
+      "src": "Not enough entrails",
+      "zh": "内脏不足"
+    },
+    "chebgonaz_orbofbeckoning_create": {
+      "src": "Create Mage",
+      "zh": "召唤法师"
+    },
+    "friendlyskeletonwand_follow": {
+      "src": "Follow",
+      "zh": "跟随"
+    },
+    "friendlyskeletonwand_wait": {
+      "src": "Wait",
+      "zh": "等待"
+    },
+    "friendlyskeletonwand_teleport": {
+      "src": "Teleport",
+      "zh": "传送"
+    },
+    "friendlyskeletonwand_unlockextraresourceconsumption": {
+      "src": "Use Resources",
+      "zh": "使用资源"
+    },
+    "item_friendlyskeletonwand_desc": {
+      "src": "Spawn skeleton minions.",
+      "zh": "召唤骷髅召唤物。"
+    },
+    "friendlyskeletonwand_notenougharrows": {
+      "src": "Not enough wood arrows.",
+      "zh": "木箭不足。"
+    },
+    "chebgonaz_notenoughflint": {
+      "src": "Not enough flint",
+      "zh": "燧石不足"
+    },
+    "chebgonaz_notenoughhardantler": {
+      "src": "Not enough hard antler",
+      "zh": "硬鹿角不足"
+    },
+    "chebgonaz_necromancyleveltoolow": {
+      "src": "Necromancy level too low",
+      "zh": "亡灵法师等级过低"
+    },
+    "chebgonaz_notenoughguck": {
+      "src": "Not enough guck",
+      "zh": "树脓不足"
+    },
+    "item_friendlyskeletonwand_draugrwand": {
+      "src": "Draugr Wand",
+      "zh": "尸鬼法杖"
+    },
+    "item_friendlyskeletonwand_draugrwand_desc": {
+      "src": "Spawn draugr minions.",
+      "zh": "召唤尸鬼召唤物。"
+    },
+    "friendlydraugrwand_notenoughbones": {
+      "src": "Not enough bones",
+      "zh": "骨头不足"
+    },
+    "friendlyskeletonwand_notenoughmeat": {
+      "src": "You need more meat.",
+      "zh": "你需要更多肉。"
+    },
+    "chebgonaz_wand_createminion": {
+      "src": "Create",
+      "zh": "召唤"
+    },
+    "chebgonaz_wand_nextminion": {
+      "src": "Next Minion",
+      "zh": "下一个召唤物"
+    },
+    "friendlyskeletonwand_skeletonfollowing": {
+      "src": "Following, master...",
+      "zh": "正在跟随，主人…"
+    },
+    "chebgonaz_guardianwraith": {
+      "src": "Guardian Wraith",
+      "zh": "守护幽灵"
+    },
+    "chebgonaz_necroseteffect_name": {
+      "src": "Necro I",
+      "zh": "亡灵 I"
+    },
+    "chebgonaz_necroseteffect_name2": {
+      "src": "Necro II",
+      "zh": "亡灵 II"
+    },
+    "chebgonaz_necroseteffect_tooltip": {
+      "src": "Danse Macabre",
+      "zh": "死亡之舞"
+    },
+    "chebgonaz_necroseteffect_tooltip2": {
+      "src": "Charnel Pit",
+      "zh": "骸骨坑"
+    },
+    "chebgonaz_spiritpylonghost": {
+      "src": "Spirit Pylon Ghost",
+      "zh": "灵魂尖塔幽灵"
+    },
+    "friendlyskeletonwand_attack": {
+      "src": "Attack",
+      "zh": "攻击"
+    },
+    "friendlyskeletonwand_attacktarget": {
+      "src": "Target",
+      "zh": "目标"
+    },
+    "friendlyskeletonwand_create": {
+      "src": "Create Minion",
+      "zh": "召唤召唤物"
+    },
+    "friendlyskeletonwand_create_archer": {
+      "src": "Create Archer",
+      "zh": "召唤弓手"
+    },
+    "friendlyskeletonwand_limitexceeded": {
+      "src": "Weakling! You cannot command more minions!",
+      "zh": "弱者！你无法再指挥更多召唤物！"
+    },
+    "friendlyskeletonwand_notargetfound": {
+      "src": "No target found.",
+      "zh": "未找到目标。"
+    },
+    "friendlyskeletonwand_skeletonwaiting": {
+      "src": "Waiting, master...",
+      "zh": "正在等待，主人…"
+    },
+    "friendlyskeletonwand_targetfound": {
+      "src": "Go forth, minions!",
+      "zh": "上吧，召唤物们！"
+    },
+    "chebgonaz_minionstatus_following": {
+      "src": "Following",
+      "zh": "跟随中"
+    },
+    "chebgonaz_minionstatus_waiting": {
+      "src": "Waiting",
+      "zh": "等待"
+    },
+    "chebgonaz_minionstatus_roaming": {
+      "src": "Roaming",
+      "zh": "游荡"
+    },
+    "chebgonaz_wand_create": {
+      "src": "Create",
+      "zh": "召唤"
+    },
+    "chebgonaz_miniontype_warrior": {
+      "src": "Warrior",
+      "zh": "战士"
+    },
+    "chebgonaz_miniontype_archer": {
+      "src": "Archer",
+      "zh": "弓箭手"
+    },
+    "chebgonaz_miniontype_miner": {
+      "src": "Miner",
+      "zh": "矿工"
+    },
+    "chebgonaz_miniontype_woodcutter": {
+      "src": "Woodcutter",
+      "zh": "伐木工"
+    },
+    "chebgonaz_miniontype_poison": {
+      "src": "Poison",
+      "zh": "毒素"
+    },
+    "chebgonaz_miniontype_mage": {
+      "src": "Mage",
+      "zh": "法师"
+    },
+    "chebgonaz_miniontype_leech": {
+      "src": "Leech",
+      "zh": "蚂蟥"
+    },
+    "chebgonaz_miniontype_priest": {
+      "src": "Priest",
+      "zh": "祭司"
+    },
+    "chebgonaz_miniontype_battleneckro": {
+      "src": "Battle Neckro",
+      "zh": "战斗蜥灵"
+    },
+    "chebgonaz_worker_target": {
+      "src": "Target",
+      "zh": "目标"
+    },
+    "chebgonaz_worker_cantfindtarget": {
+      "src": "Can't find target.",
+      "zh": "找不到目标。"
+    },
+    "chebgonaz_phylactery_name": {
+      "src": "Phylactery",
+      "zh": "圣物匣"
+    },
+    "chebgonaz_phylactery_desc": {
+      "src": "For a necromancer, death is easy to escape. All that is required is a different soul to be offered up to the gods rather than your own.",
+      "zh": "对亡灵法师而言，摆脱死亡轻而易举。只需献上一个别人的灵魂给诸神，而非你自己的。"
+    },
+    "mp_admin_mode_ghost": {
+      "src": "Ghost",
+      "zh": "幽灵"
+    },
+    "smx_fuel": {
+      "src": "fuel",
+      "zh": "燃料"
+    },
+    "mp_tabs_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "sls_cfg_button_save": {
+      "src": "Save",
+      "zh": "保存"
+    }
+  }
+}

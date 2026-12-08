@@ -1,0 +1,453 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "cjayride.vigor",
+    "targetName": "Cjayride.Vigor",
+    "targetVersion": "1.0.2",
+    "displayName": "Vigor - 活力",
+    "md5": "9d8b7d47b4ae4c0915e3ca884b0c6048",
+    "size": 23040
+  },
+  "objects": {
+    "config_section": {
+      "Logging": "日志",
+      "Constitution": "体质",
+      "Vitality": "活力",
+      "Death": "死亡"
+    },
+    "config": {
+      "Logging::Logging Enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Enable extra Vigor log lines.",
+          "zh": "启用额外的 Vigor 日志行。"
+        }
+      },
+      "Constitution::BaseHealthAdjust": {
+        "name": "基础生命值调整",
+        "desc": {
+          "src": "Health added to the base pool (pack default).",
+          "zh": "加入基础生命池的生命值（整合包默认值）。"
+        }
+      },
+      "Constitution::BaseStaminaAdjust": {
+        "name": "基础耐力调整",
+        "desc": {
+          "src": "Stamina added to the base pool (pack default).",
+          "zh": "加入基础耐力池的耐力值（整合包默认值）。"
+        }
+      },
+      "Constitution::ConstitutionGainHealthModifier": {
+        "name": "体质生命成长系数",
+        "desc": {
+          "src": "Food-health constitution XP. Pack used 0.2 (upstream default 0.25).",
+          "zh": "食物生命对应的体质经验。整合包用 0.2（上游默认 0.25）。"
+        }
+      },
+      "Constitution::ConstitutionGainStaminaModifier": {
+        "name": "体质耐力成长系数",
+        "desc": {
+          "src": "Food-stamina constitution XP. Pack used 0.2.",
+          "zh": "食物耐力对应的体质经验。整合包用 0.2。"
+        }
+      },
+      "Constitution::HealthPerConstitution": {
+        "name": "每点体质生命值",
+        "desc": {
+          "src": "Health per constitution level.",
+          "zh": "每级体质提供的生命值。"
+        }
+      },
+      "Constitution::StaminaPerConstitution": {
+        "name": "每点体质耐力",
+        "desc": {
+          "src": "Stamina per constitution level.",
+          "zh": "每级体质提供的耐力值。"
+        }
+      },
+      "Constitution::ActivityToSkillModifer": {
+        "name": "活动转化技能系数",
+        "desc": {
+          "src": "Stamina that must be spent (as a fraction of current skill) before food XP applies.",
+          "zh": "在食物经验生效前必须消耗的耐力（占当前技能的比例）。"
+        }
+      },
+      "Vitality::MaxIncrease": {
+        "name": "上限提升",
+        "desc": {
+          "src": "Extra max health at vitality 100.",
+          "zh": "活力达到 100 时的额外最大生命。"
+        }
+      },
+      "Vitality::RegenerationIncrease": {
+        "name": "回复速度提升",
+        "desc": {
+          "src": "Health regen increase % at vitality 100.",
+          "zh": "活力达到 100 时的生命回复提升百分比。"
+        }
+      },
+      "Vitality::MaxStaminaIncrease": {
+        "name": "耐力上限提升",
+        "desc": {
+          "src": "Extra max stamina at vitality 100. Pack used 150 (upstream 40).",
+          "zh": "活力达到 100 时的额外最大耐力。整合包用 150（上游 40）。"
+        }
+      },
+      "Vitality::MaxEitrIncrease": {
+        "name": "埃达之能上限提升",
+        "desc": {
+          "src": "Extra max eitr at vitality 100 if food eitr > 0.",
+          "zh": "若食物埃达之能大于 0，活力达到 100 时的额外最大埃达之能。"
+        }
+      },
+      "Vitality::StaminaRegenerationIncrease": {
+        "name": "耐力回复提升",
+        "desc": {
+          "src": "Stamina regen increase % at vitality 100. Pack used 24 (upstream 72).",
+          "zh": "活力达到 100 时的耐力回复提升百分比。整合包用 24（上游 72）。"
+        }
+      },
+      "Vitality::EitrRegenerationIncrease": {
+        "name": "埃达之能回复提升",
+        "desc": {
+          "src": "Eitr regen increase % at vitality 100.",
+          "zh": "活力达到 100 时的埃达之能回复提升百分比。"
+        }
+      },
+      "Vitality::RegenerationDelayReduction": {
+        "name": "回复延迟降低",
+        "desc": {
+          "src": "Stamina regen delay reduction % at vitality 100.",
+          "zh": "活力达到 100 时的耐力回复延迟减少百分比。"
+        }
+      },
+      "Vitality::JumpCostReduction": {
+        "name": "跳跃耐力消耗降低",
+        "desc": {
+          "src": "Jump stamina cost reduction % at vitality 100. Pack used 50.",
+          "zh": "活力达到 100 时的跳跃耐力消耗减少百分比。整合包用 50。"
+        }
+      },
+      "Vitality::SwimCostReduction": {
+        "name": "游泳耐力消耗降低",
+        "desc": {
+          "src": "Swim stamina cost reduction % at vitality 100. Pack used 75.",
+          "zh": "活力达到 100 时的游泳耐力消耗减少百分比。整合包用 75。"
+        }
+      },
+      "Vitality::WalkingBase": {
+        "name": "步行基础速度",
+        "desc": {
+          "src": "Walk speed increase at vitality 100.",
+          "zh": "活力达到 100 时的步行速度提升。"
+        }
+      },
+      "Vitality::RunBase": {
+        "name": "奔跑基础速度",
+        "desc": {
+          "src": "Run speed increase at vitality 100.",
+          "zh": "活力达到 100 时的奔跑速度提升。"
+        }
+      },
+      "Vitality::SwimBase": {
+        "name": "游泳基础速度",
+        "desc": {
+          "src": "Swim speed increase % at vitality 100.",
+          "zh": "活力达到 100 时的游泳速度提升百分比。"
+        }
+      },
+      "Vitality::Carryweight": {
+        "name": "负重上限",
+        "desc": {
+          "src": "Extra carry weight at vitality 100.",
+          "zh": "活力达到 100 时的额外负重。"
+        }
+      },
+      "Vitality::JumpHeight": {
+        "name": "跳跃高度",
+        "desc": {
+          "src": "Jump height increase % at vitality 100.",
+          "zh": "活力达到 100 时的跳跃高度提升百分比。"
+        }
+      },
+      "Vitality::FallDamageReduction": {
+        "name": "摔落伤害降低",
+        "desc": {
+          "src": "Fall damage reduction % at vitality 100.",
+          "zh": "活力达到 100 时的坠落伤害减少百分比。"
+        }
+      },
+      "Vitality::DoubleJumpFallDamageReset": {
+        "name": "二段跳重置摔落伤害",
+        "desc": {
+          "src": "Reset fall height on jump (EpicLoot air jump).",
+          "zh": "跳跃时重置坠落高度（EpicLoot 空中跳）。"
+        }
+      },
+      "Vitality::WoodcuttingIncrease": {
+        "name": "伐木加成",
+        "desc": {
+          "src": "Chop damage increase % at vitality 100.",
+          "zh": "活力达到 100 时的砍伐伤害提升百分比。"
+        }
+      },
+      "Vitality::MiningIncrease": {
+        "name": "采矿加成",
+        "desc": {
+          "src": "Pickaxe damage increase % at vitality 100.",
+          "zh": "活力达到 100 时的镐击伤害提升百分比。"
+        }
+      },
+      "Vitality::GeneralMultiplier": {
+        "name": "通用倍率",
+        "desc": {
+          "src": "Vitality XP multiplier.",
+          "zh": "活力经验倍率。"
+        }
+      },
+      "Vitality::WorkDamageMultiplier": {
+        "name": "劳作伤害倍率",
+        "desc": {
+          "src": "Extra vitality XP from tool damage.",
+          "zh": "工具伤害提供的额外活力经验。"
+        }
+      },
+      "Death::Skill Experience Loss": {
+        "name": "技能经验损失",
+        "desc": {
+          "src": "Percent of Vitality and Constitution level lost on death, then snapped down to a whole level so SkillsReworked can spend points back up to the cap. Independent of SkillsReworked Level XP drain.",
+          "zh": "死亡时损失的活力与体质等级百分比，随后向下取整到整级，以便 SkillsReworked 能把点数重新花回上限。与 SkillsReworked 的等级经验流失互不影响。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Cjayride Vigor": {
+      "src": "Cjayride Vigor",
+      "zh": "Cjayride Vigor",
+      "seg": "names"
+    },
+    "Vigor: config applied": {
+      "src": "Vigor: config applied",
+      "zh": "Vigor：配置已应用",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Vitality": {
+      "src": "Vitality",
+      "zh": "活力",
+      "seg": "tips"
+    },
+    "Travel and hard labor raise your base body. Stacks with Constitution.": {
+      "src": "Travel and hard labor raise your base body. Stacks with Constitution.",
+      "zh": "旅行与重体力劳作强化你的基础体魄。与体质叠加。",
+      "seg": "tips"
+    },
+    "Constitution": {
+      "src": "Constitution",
+      "zh": "体质",
+      "seg": "tips"
+    },
+    "Honest meals and spent stamina harden the body. Stacks with Vitality.": {
+      "src": "Honest meals and spent stamina harden the body. Stacks with Vitality.",
+      "zh": "实在的饭菜与消耗的耐力锤炼身体。与活力叠加。",
+      "seg": "tips"
+    },
+    "reload | apply — Vigor config": {
+      "src": "reload | apply — Vigor config",
+      "zh": "reload | apply — Vigor 配置",
+      "seg": "tips"
+    },
+    "Logging": {
+      "src": "Logging",
+      "zh": "日志",
+      "seg": "tips"
+    },
+    "Logging Enabled": {
+      "src": "Logging Enabled",
+      "zh": "启用日志",
+      "seg": "tips"
+    },
+    "Enable extra Vigor log lines.": {
+      "src": "Enable extra Vigor log lines.",
+      "zh": "启用额外的 Vigor 日志行。",
+      "seg": "tips"
+    },
+    "Health added to the base pool (pack default).": {
+      "src": "Health added to the base pool (pack default).",
+      "zh": "加入基础生命上限的生命值（整合包默认值）。",
+      "seg": "tips"
+    },
+    "Stamina added to the base pool (pack default).": {
+      "src": "Stamina added to the base pool (pack default).",
+      "zh": "加入基础耐力上限的耐力值（整合包默认值）。",
+      "seg": "tips"
+    },
+    "Food-health constitution XP. Pack used 0.2 (upstream default 0.25).": {
+      "src": "Food-health constitution XP. Pack used 0.2 (upstream default 0.25).",
+      "zh": "食物生命对应的体质经验。整合包用 0.2（上游默认 0.25）。",
+      "seg": "tips"
+    },
+    "Food-stamina constitution XP. Pack used 0.2.": {
+      "src": "Food-stamina constitution XP. Pack used 0.2.",
+      "zh": "食物耐力对应的体质经验。整合包用 0.2。",
+      "seg": "tips"
+    },
+    "Health per constitution level.": {
+      "src": "Health per constitution level.",
+      "zh": "每级体质提供的生命值。",
+      "seg": "tips"
+    },
+    "Stamina per constitution level.": {
+      "src": "Stamina per constitution level.",
+      "zh": "每级体质提供的耐力值。",
+      "seg": "tips"
+    },
+    "Stamina that must be spent (as a fraction of current skill) before food XP applies.": {
+      "src": "Stamina that must be spent (as a fraction of current skill) before food XP applies.",
+      "zh": "在食物经验生效前必须消耗的耐力（占当前技能的比例）。",
+      "seg": "tips"
+    },
+    "Extra max health at vitality 100.": {
+      "src": "Extra max health at vitality 100.",
+      "zh": "活力达到 100 时的额外最大生命。",
+      "seg": "tips"
+    },
+    "Health regen increase % at vitality 100.": {
+      "src": "Health regen increase % at vitality 100.",
+      "zh": "活力达到 100 时的生命回复提升百分比。",
+      "seg": "tips"
+    },
+    "Extra max stamina at vitality 100. Pack used 150 (upstream 40).": {
+      "src": "Extra max stamina at vitality 100. Pack used 150 (upstream 40).",
+      "zh": "活力达到 100 时的额外最大耐力。整合包用 150（上游 40）。",
+      "seg": "tips"
+    },
+    "Extra max eitr at vitality 100 if food eitr > 0.": {
+      "src": "Extra max eitr at vitality 100 if food eitr > 0.",
+      "zh": "若食物埃达之能大于 0，活力达到 100 时的额外最大埃达之能。",
+      "seg": "tips"
+    },
+    "Stamina regen increase % at vitality 100. Pack used 24 (upstream 72).": {
+      "src": "Stamina regen increase % at vitality 100. Pack used 24 (upstream 72).",
+      "zh": "活力达到 100 时的耐力回复提升百分比。整合包用 24（上游 72）。",
+      "seg": "tips"
+    },
+    "Eitr regen increase % at vitality 100.": {
+      "src": "Eitr regen increase % at vitality 100.",
+      "zh": "活力达到 100 时的埃达之能回复提升百分比。",
+      "seg": "tips"
+    },
+    "Stamina regen delay reduction % at vitality 100.": {
+      "src": "Stamina regen delay reduction % at vitality 100.",
+      "zh": "活力达到 100 时的耐力回复延迟减少百分比。",
+      "seg": "tips"
+    },
+    "Jump stamina cost reduction % at vitality 100. Pack used 50.": {
+      "src": "Jump stamina cost reduction % at vitality 100. Pack used 50.",
+      "zh": "活力达到 100 时的跳跃耐力消耗减少百分比。整合包用 50。",
+      "seg": "tips"
+    },
+    "Swim stamina cost reduction % at vitality 100. Pack used 75.": {
+      "src": "Swim stamina cost reduction % at vitality 100. Pack used 75.",
+      "zh": "活力达到 100 时的游泳耐力消耗减少百分比。整合包用 75。",
+      "seg": "tips"
+    },
+    "Walk speed increase at vitality 100.": {
+      "src": "Walk speed increase at vitality 100.",
+      "zh": "活力达到 100 时的步行速度提升。",
+      "seg": "tips"
+    },
+    "Run speed increase at vitality 100.": {
+      "src": "Run speed increase at vitality 100.",
+      "zh": "活力达到 100 时的奔跑速度提升。",
+      "seg": "tips"
+    },
+    "Swim speed increase % at vitality 100.": {
+      "src": "Swim speed increase % at vitality 100.",
+      "zh": "活力达到 100 时的游泳速度提升百分比。",
+      "seg": "tips"
+    },
+    "Extra carry weight at vitality 100.": {
+      "src": "Extra carry weight at vitality 100.",
+      "zh": "活力达到 100 时的额外负重。",
+      "seg": "tips"
+    },
+    "Jump height increase % at vitality 100.": {
+      "src": "Jump height increase % at vitality 100.",
+      "zh": "活力达到 100 时的跳跃高度提升百分比。",
+      "seg": "tips"
+    },
+    "Fall damage reduction % at vitality 100.": {
+      "src": "Fall damage reduction % at vitality 100.",
+      "zh": "活力达到 100 时的坠落伤害减少百分比。",
+      "seg": "tips"
+    },
+    "Reset fall height on jump (EpicLoot air jump).": {
+      "src": "Reset fall height on jump (EpicLoot air jump).",
+      "zh": "跳跃时重置坠落高度（EpicLoot 空中跳）。",
+      "seg": "tips"
+    },
+    "Chop damage increase % at vitality 100.": {
+      "src": "Chop damage increase % at vitality 100.",
+      "zh": "活力达到 100 时的砍伐伤害提升百分比。",
+      "seg": "tips"
+    },
+    "Pickaxe damage increase % at vitality 100.": {
+      "src": "Pickaxe damage increase % at vitality 100.",
+      "zh": "活力达到 100 时的镐击伤害提升百分比。",
+      "seg": "tips"
+    },
+    "Vitality XP multiplier.": {
+      "src": "Vitality XP multiplier.",
+      "zh": "活力经验倍率。",
+      "seg": "tips"
+    },
+    "Extra vitality XP from tool damage.": {
+      "src": "Extra vitality XP from tool damage.",
+      "zh": "工具伤害提供的额外活力经验。",
+      "seg": "tips"
+    },
+    "Death": {
+      "src": "Death",
+      "zh": "死亡",
+      "seg": "tips"
+    },
+    "Skill Experience Loss": {
+      "src": "Skill Experience Loss",
+      "zh": "技能经验损失",
+      "seg": "tips"
+    },
+    "Percent of Vitality and Constitution level lost on death, then snapped down to a whole level so SkillsReworked can spend points back up to the cap. Independent of SkillsReworked Level XP drain.": {
+      "src": "Percent of Vitality and Constitution level lost on death, then snapped down to a whole level so SkillsReworked can spend points back up to the cap. Independent of SkillsReworked Level XP drain.",
+      "zh": "死亡时损失的活力与体质等级百分比，随后向下取整到整级，以便 SkillsReworked 能把点数重新花回上限。与 SkillsReworked 的等级经验流失互不影响。",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    }
+  },
+  "tokens": {
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "skill_1059474661": {
+      "src": "Constitution",
+      "zh": "体质"
+    }
+  },
+  "patterns": []
+}

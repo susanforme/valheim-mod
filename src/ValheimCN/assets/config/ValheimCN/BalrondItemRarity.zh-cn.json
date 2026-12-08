@@ -1,0 +1,1126 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.Runeforging",
+    "targetName": "BalrondItemRarity",
+    "targetVersion": "1.1.11",
+    "displayName": "balrondruneforging - 符文锻造",
+    "md5": "f3fb9e0b5672e6d4149eb8ecf1291e51",
+    "size": 254464
+  },
+  "objects": {
+    "config_section": {
+      "Server": "服务器",
+      "Visuals": "视觉",
+      "Improve": "提升",
+      "Runeforging Skill": "符文锻造技能",
+      "00 - Server": "00 - 服务器",
+      "10 - Visuals": "10 - 视觉",
+      "20 - Improve": "20 - 提升",
+      "30 - Runeforging Skill": "30 - 符文锻造技能"
+    },
+    "config": {
+      "Server::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Lock all synchronized Balrond Runeforging settings to the server/host values.",
+          "zh": "将 Balrond 符文锻造设置锁定同步到服务器/房主数值。"
+        }
+      },
+      "Visuals::EnableLootBeams": {
+        "name": "启用掉落光柱",
+        "desc": {
+          "src": "Enable rarity beam and world glow for dropped items.",
+          "zh": "为掉落物品启用稀有度光柱与世界光辉。"
+        }
+      },
+      "Visuals::EnableEquippedGlow": {
+        "name": "启用装备光辉",
+        "desc": {
+          "src": "Enable rarity glow for equipped items.",
+          "zh": "为已装备物品启用稀有度光辉。"
+        }
+      },
+      "Improve::ImproveMaxDiscount": {
+        "name": "最大强化折扣",
+        "desc": {
+          "src": "Maximum Improve material-cost discount at Runeforging skill 100. Value is clamped to 0..1 by gameplay code.",
+          "zh": "符文锻造技能 100 时强化的材料消耗最大折扣。数值由游戏代码限制在 0..1。"
+        }
+      },
+      "Runeforging Skill::SkillIncreaseStep": {
+        "name": "技能每次提升量",
+        "desc": {
+          "src": "Runeforging skill definition increase step. Default preserves the original progression.",
+          "zh": "符文锻造技能每次提升量。默认保留原始进度。"
+        }
+      },
+      "Runeforging Skill::CraftBaseXP": {
+        "name": "制作基础经验",
+        "desc": {
+          "src": "Base Runeforging XP awarded for crafting an eligible item.",
+          "zh": "制作合格物品获得的基础符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::CraftBonusXPUncommon": {
+        "name": "制作额外经验-非凡",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Uncommon rarity.",
+          "zh": "制作物品产出“非凡”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::CraftBonusXPRare": {
+        "name": "制作额外经验-稀有",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Rare rarity.",
+          "zh": "制作物品产出“稀有”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::CraftBonusXPEpic": {
+        "name": "制作额外经验-史诗",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Epic rarity.",
+          "zh": "制作物品产出“史诗”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::CraftBonusXPLegendary": {
+        "name": "制作额外经验-传说",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Legendary rarity.",
+          "zh": "制作物品产出“传说”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::ImproveXPToUncommon": {
+        "name": "强化经验至非凡",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Uncommon.",
+          "zh": "将物品强化至“非凡”获得的符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::ImproveXPToRare": {
+        "name": "强化经验至稀有",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Rare.",
+          "zh": "将物品强化至“稀有”获得的符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::ImproveXPToEpic": {
+        "name": "强化经验至史诗",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Epic.",
+          "zh": "将物品强化至“史诗”获得的符文锻造经验。"
+        }
+      },
+      "Runeforging Skill::ImproveXPToLegendary": {
+        "name": "强化经验至传说",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Legendary.",
+          "zh": "将物品强化至“传说”获得的符文锻造经验。"
+        }
+      },
+      "00 - Server::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Lock all synchronized Balrond Runeforging settings to the server/host values.",
+          "zh": "将 Balrond 符文锻造设置锁定同步到服务器/房主数值。"
+        }
+      },
+      "10 - Visuals::Enable Loot Beams": {
+        "name": "启用战利品光柱",
+        "desc": {
+          "src": "Enable rarity beam and world glow for dropped items.",
+          "zh": "为掉在地上的物品启用稀有度光柱与世界辉光。"
+        }
+      },
+      "10 - Visuals::Enable Equipped Glow": {
+        "name": "启用装备辉光",
+        "desc": {
+          "src": "Enable rarity glow for equipped items.",
+          "zh": "为已装备的物品启用稀有度辉光。"
+        }
+      },
+      "20 - Improve::Maximum Material Discount": {
+        "name": "最大材料折扣",
+        "desc": {
+          "src": "Maximum Improve material-cost discount at Runeforging skill 100. Value is clamped to 0..1 by gameplay code.",
+          "zh": "符文锻造技能 100 时强化的材料消耗最大折扣。数值由游戏代码限制在 0..1。"
+        }
+      },
+      "30 - Runeforging Skill::Skill Increase Step": {
+        "name": "技能每次提升量",
+        "desc": {
+          "src": "Runeforging skill definition increase step. Default preserves the original progression.",
+          "zh": "符文锻造技能每次提升量。默认保留原始进度。"
+        }
+      },
+      "30 - Runeforging Skill::Craft Base XP": {
+        "name": "制作基础经验",
+        "desc": {
+          "src": "Base Runeforging XP awarded for crafting an eligible item.",
+          "zh": "制作合格物品获得的基础符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Craft Bonus XP - Uncommon": {
+        "name": "制作额外经验-非凡",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Uncommon rarity.",
+          "zh": "制作物品产出“非凡”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Craft Bonus XP - Rare": {
+        "name": "制作额外经验-稀有",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Rare rarity.",
+          "zh": "制作物品产出“稀有”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Craft Bonus XP - Epic": {
+        "name": "制作额外经验-史诗",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Epic rarity.",
+          "zh": "制作物品产出“史诗”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Craft Bonus XP - Legendary": {
+        "name": "制作额外经验-传说",
+        "desc": {
+          "src": "Additional Runeforging XP awarded when a crafted item rolls Legendary rarity.",
+          "zh": "制作物品产出“传说”稀有度时获得的额外符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Improve XP - Uncommon": {
+        "name": "强化经验至非凡",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Uncommon.",
+          "zh": "将物品强化至“非凡”获得的符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Improve XP - Rare": {
+        "name": "强化经验至稀有",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Rare.",
+          "zh": "将物品强化至“稀有”获得的符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Improve XP - Epic": {
+        "name": "强化经验至史诗",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Epic.",
+          "zh": "将物品强化至“史诗”获得的符文锻造经验。"
+        }
+      },
+      "30 - Runeforging Skill::Improve XP - Legendary": {
+        "name": "强化经验至传说",
+        "desc": {
+          "src": "Runeforging XP awarded for improving an item to Legendary.",
+          "zh": "将物品强化至“传说”获得的符文锻造经验。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Balrond Runeforging": {
+      "src": "Balrond Runeforging",
+      "zh": "Balrond 符文锻造",
+      "seg": "names"
+    },
+    "Maximum Material Discount": {
+      "src": "Maximum Material Discount",
+      "zh": "最大材料折扣",
+      "seg": "names"
+    },
+    "Runeforging Skill": {
+      "src": "Runeforging Skill",
+      "zh": "符文锻造技能",
+      "seg": "names"
+    },
+    "Improve XP - Uncommon": {
+      "src": "Improve XP - Uncommon",
+      "zh": "强化经验-非凡",
+      "seg": "names"
+    },
+    "Improve XP - Rare": {
+      "src": "Improve XP - Rare",
+      "zh": "强化经验-稀有",
+      "seg": "names"
+    },
+    "Improve XP - Epic": {
+      "src": "Improve XP - Epic",
+      "zh": "强化经验-史诗",
+      "seg": "names"
+    },
+    "Improve XP - Legendary": {
+      "src": "Improve XP - Legendary",
+      "zh": "强化经验-传说",
+      "seg": "names"
+    },
+    "Particles/Standard Unlit": {
+      "src": "Particles/Standard Unlit",
+      "zh": "Particles/Standard Unlit",
+      "seg": "names"
+    },
+    "Balrond Runeforging-translation": {
+      "src": "Balrond Runeforging-translation",
+      "zh": "Balrond 符文锻造-翻译",
+      "seg": "names"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:ImproveTabAwakePatch.Postfix"
+      ],
+      "seg": "dialogs"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Common": {
+      "src": "Common",
+      "zh": "普通",
+      "seg": "tips"
+    },
+    "Uncommon": {
+      "src": "Uncommon",
+      "zh": "优良",
+      "seg": "tips"
+    },
+    "Rare": {
+      "src": "Rare",
+      "zh": "稀有",
+      "seg": "tips"
+    },
+    "Epic": {
+      "src": "Epic",
+      "zh": "史诗",
+      "seg": "tips"
+    },
+    "Legendary": {
+      "src": "Legendary",
+      "zh": "传说",
+      "seg": "tips"
+    },
+    "Plugin GUID is required.": {
+      "src": "Plugin GUID is required.",
+      "zh": "必须提供插件 GUID。",
+      "seg": "tips"
+    },
+    "Server": {
+      "src": "Server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "Lock all synchronized Balrond Runeforging settings to the server/host values.": {
+      "src": "Lock all synchronized Balrond Runeforging settings to the server/host values.",
+      "zh": "将 Balrond 符文锻造设置锁定同步到服务器/房主数值。",
+      "seg": "tips"
+    },
+    "00 - Server": {
+      "src": "00 - Server",
+      "zh": "00 - 服务器",
+      "seg": "tips"
+    },
+    "Visuals": {
+      "src": "Visuals",
+      "zh": "视觉",
+      "seg": "tips"
+    },
+    "Enable rarity beam and world glow for dropped items.": {
+      "src": "Enable rarity beam and world glow for dropped items.",
+      "zh": "为掉落物品启用稀有度光柱与世界光辉。",
+      "seg": "tips"
+    },
+    "10 - Visuals": {
+      "src": "10 - Visuals",
+      "zh": "10 - 视觉",
+      "seg": "tips"
+    },
+    "Enable Loot Beams": {
+      "src": "Enable Loot Beams",
+      "zh": "启用掉落光柱",
+      "seg": "tips"
+    },
+    "Enable rarity glow for equipped items.": {
+      "src": "Enable rarity glow for equipped items.",
+      "zh": "为已装备物品启用稀有度光辉。",
+      "seg": "tips"
+    },
+    "Enable Equipped Glow": {
+      "src": "Enable Equipped Glow",
+      "zh": "启用装备光辉",
+      "seg": "tips"
+    },
+    "Improve": {
+      "src": "Improve",
+      "zh": "提升",
+      "seg": "tips"
+    },
+    "Maximum Improve material-cost discount at Runeforging skill 100. Value is clamped to 0..1 by gameplay code.": {
+      "src": "Maximum Improve material-cost discount at Runeforging skill 100. Value is clamped to 0..1 by gameplay code.",
+      "zh": "符文锻造技能 100 时强化的材料消耗最大折扣。数值由游戏代码限制在 0..1。",
+      "seg": "tips"
+    },
+    "20 - Improve": {
+      "src": "20 - Improve",
+      "zh": "20 - 强化",
+      "seg": "tips"
+    },
+    "Runeforging skill definition increase step. Default preserves the original progression.": {
+      "src": "Runeforging skill definition increase step. Default preserves the original progression.",
+      "zh": "符文锻造技能每次提升量。默认保留原始进度。",
+      "seg": "tips"
+    },
+    "30 - Runeforging Skill": {
+      "src": "30 - Runeforging Skill",
+      "zh": "30 - 符文锻造技能",
+      "seg": "tips"
+    },
+    "Skill Increase Step": {
+      "src": "Skill Increase Step",
+      "zh": "技能每次提升量",
+      "seg": "tips"
+    },
+    "Base Runeforging XP awarded for crafting an eligible item.": {
+      "src": "Base Runeforging XP awarded for crafting an eligible item.",
+      "zh": "制作合格物品获得的基础符文锻造经验。",
+      "seg": "tips"
+    },
+    "Craft Base XP": {
+      "src": "Craft Base XP",
+      "zh": "制作基础经验",
+      "seg": "tips"
+    },
+    "Additional Runeforging XP awarded when a crafted item rolls Uncommon rarity.": {
+      "src": "Additional Runeforging XP awarded when a crafted item rolls Uncommon rarity.",
+      "zh": "制作物品产出“非凡”稀有度时获得的额外符文锻造经验。",
+      "seg": "tips"
+    },
+    "Craft Bonus XP - Uncommon": {
+      "src": "Craft Bonus XP - Uncommon",
+      "zh": "制作额外经验-非凡",
+      "seg": "tips"
+    },
+    "Additional Runeforging XP awarded when a crafted item rolls Rare rarity.": {
+      "src": "Additional Runeforging XP awarded when a crafted item rolls Rare rarity.",
+      "zh": "制作物品产出“稀有”稀有度时获得的额外符文锻造经验。",
+      "seg": "tips"
+    },
+    "Craft Bonus XP - Rare": {
+      "src": "Craft Bonus XP - Rare",
+      "zh": "制作额外经验-稀有",
+      "seg": "tips"
+    },
+    "Additional Runeforging XP awarded when a crafted item rolls Epic rarity.": {
+      "src": "Additional Runeforging XP awarded when a crafted item rolls Epic rarity.",
+      "zh": "制作物品产出“史诗”稀有度时获得的额外符文锻造经验。",
+      "seg": "tips"
+    },
+    "Craft Bonus XP - Epic": {
+      "src": "Craft Bonus XP - Epic",
+      "zh": "制作额外经验-史诗",
+      "seg": "tips"
+    },
+    "Additional Runeforging XP awarded when a crafted item rolls Legendary rarity.": {
+      "src": "Additional Runeforging XP awarded when a crafted item rolls Legendary rarity.",
+      "zh": "制作物品产出“传说”稀有度时获得的额外符文锻造经验。",
+      "seg": "tips"
+    },
+    "Craft Bonus XP - Legendary": {
+      "src": "Craft Bonus XP - Legendary",
+      "zh": "制作额外经验-传说",
+      "seg": "tips"
+    },
+    "Runeforging XP awarded for improving an item to Uncommon.": {
+      "src": "Runeforging XP awarded for improving an item to Uncommon.",
+      "zh": "将物品强化至“非凡”获得的符文锻造经验。",
+      "seg": "tips"
+    },
+    "Runeforging XP awarded for improving an item to Rare.": {
+      "src": "Runeforging XP awarded for improving an item to Rare.",
+      "zh": "将物品强化至“稀有”获得的符文锻造经验。",
+      "seg": "tips"
+    },
+    "Runeforging XP awarded for improving an item to Epic.": {
+      "src": "Runeforging XP awarded for improving an item to Epic.",
+      "zh": "将物品强化至“史诗”获得的符文锻造经验。",
+      "seg": "tips"
+    },
+    "Runeforging XP awarded for improving an item to Legendary.": {
+      "src": "Runeforging XP awarded for improving an item to Legendary.",
+      "zh": "将物品强化至“传说”获得的符文锻造经验。",
+      "seg": "tips"
+    },
+    "Glow": {
+      "src": "Glow",
+      "zh": "发光",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/Additive": {
+      "src": "Legacy Shaders/Particles/Additive",
+      "zh": "Legacy Shaders/Particles/Additive",
+      "seg": "tips"
+    },
+    "Upgrader": {
+      "src": "Upgrader",
+      "zh": "升级器",
+      "seg": "tips"
+    },
+    "Weapon": {
+      "src": "Weapon",
+      "zh": "武器",
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "seg": "tips"
+    },
+    "OUTLINE_ON": {
+      "src": "OUTLINE_ON",
+      "zh": "",
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "rune forging": {
+      "src": "rune forging",
+      "zh": "符文锻造",
+      "seg": "tips"
+    },
+    "Runeforging": {
+      "src": "Runeforging",
+      "zh": "符文锻造",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "价值",
+      "seg": "tips"
+    },
+    "[<color=yellow><b>1-8</b></color>] Rename item : Legendary": {
+      "src": "[<color=yellow><b>1-8</b></color>] Rename item : Legendary",
+      "zh": "[<color=yellow><b>1-8</b></color>] 重命名物品：传说",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "embedded English": {
+      "src": "embedded English",
+      "zh": "内嵌英文",
+      "seg": "tips"
+    },
+    "External Harmony owner": {
+      "src": "External Harmony owner",
+      "zh": "外部 Harmony 拥有者",
+      "seg": "tips"
+    },
+    "Compatibility shim": {
+      "src": "Compatibility shim",
+      "zh": "兼容层",
+      "seg": "tips"
+    },
+    "SkillsReworked not loaded": {
+      "src": "SkillsReworked not loaded",
+      "zh": "未加载 SkillsReworked",
+      "seg": "tips"
+    },
+    "SkillsReworked detected; Harmony unavailable": {
+      "src": "SkillsReworked detected; Harmony unavailable",
+      "zh": "检测到 SkillsReworked；Harmony 不可用",
+      "seg": "tips"
+    },
+    "SkillsReworked detected; IsManagedSkill capability not found": {
+      "src": "SkillsReworked detected; IsManagedSkill capability not found",
+      "zh": "检测到 SkillsReworked；未找到 IsManagedSkill 能力",
+      "seg": "tips"
+    },
+    "SkillsReworked detected; ownership prefix unavailable": {
+      "src": "SkillsReworked detected; ownership prefix unavailable",
+      "zh": "检测到 SkillsReworked；所有权前缀不可用",
+      "seg": "tips"
+    },
+    "SkillsReworked display active; Runeforging progression remains ItemRarity-owned": {
+      "src": "SkillsReworked display active; Runeforging progression remains ItemRarity-owned",
+      "zh": "SkillsReworked 显示已生效；符文锻造进度仍由 ItemRarity 管理",
+      "seg": "tips"
+    },
+    "not checked": {
+      "src": "not checked",
+      "zh": "未检查",
+      "seg": "tips"
+    },
+    "Invalid rarity. Use: Common, Uncommon, Rare, Epic, Legendary.": {
+      "src": "Invalid rarity. Use: Common, Uncommon, Rare, Epic, Legendary.",
+      "zh": "无效稀有度。可用：普通、非凡、稀有、史诗、传说。",
+      "seg": "tips"
+    },
+    "is not eligible for Runeforging rarity.": {
+      "src": "is not eligible for Runeforging rarity.",
+      "zh": "不符合符文锻造稀有度条件。",
+      "seg": "tips"
+    },
+    "Spawned": {
+      "src": "Spawned",
+      "zh": "已生成",
+      "seg": "tips"
+    },
+    "right": {
+      "src": "right",
+      "zh": "右",
+      "seg": "tips"
+    },
+    "left": {
+      "src": "left",
+      "zh": "左",
+      "seg": "tips"
+    },
+    "helmet": {
+      "src": "helmet",
+      "zh": "头盔",
+      "seg": "tips"
+    },
+    "chest": {
+      "src": "chest",
+      "zh": "上装",
+      "seg": "tips"
+    },
+    "legs": {
+      "src": "legs",
+      "zh": "护腿",
+      "seg": "tips"
+    },
+    "cape": {
+      "src": "cape",
+      "zh": "披风",
+      "seg": "tips"
+    },
+    "belt": {
+      "src": "belt",
+      "zh": "腰带",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "SkillsReworked detected; ownership override failed:": {
+      "src": "SkillsReworked detected; ownership override failed:",
+      "zh": "检测到 SkillsReworked；所有权覆盖失败："
+    },
+    "[Balrond Runeforging]": {
+      "src": "[Balrond Runeforging]",
+      "zh": "【Balrond 符文锻造】"
+    },
+    "Improves your chance to craft rare equipment and reduces the cost of improving item rarity.": {
+      "src": "Improves your chance to craft rare equipment and reduces the cost of improving item rarity.",
+      "zh": "提高制作稀有装备的几率，并降低强化物品稀有度的消耗。",
+      "from": "legacy"
+    },
+    "Skill increased {0}: {1}": {
+      "src": "Skill increased {0}: {1}",
+      "zh": "技能提升 {0}：{1}",
+      "from": "legacy-slot"
+    },
+    "Skill {0} = {1}": {
+      "src": "Skill {0} = {1}",
+      "zh": "技能 {0} = {1}",
+      "from": "legacy-slot"
+    },
+    "Skill {0} reset": {
+      "src": "Skill {0} reset",
+      "zh": "技能 {0} 已重置",
+      "from": "legacy-slot"
+    },
+    "IMPROVE": {
+      "src": "IMPROVE",
+      "zh": "强化",
+      "from": "legacy"
+    },
+    "Max Rarity": {
+      "src": "Max Rarity",
+      "zh": "最大稀有度",
+      "from": "legacy"
+    },
+    "Improve: {0} → {1}": {
+      "src": "Improve: {0} → {1}",
+      "zh": "强化：{0} → {1}",
+      "from": "legacy-slot"
+    },
+    "Rarity: {0} → {1}": {
+      "src": "Rarity: {0} → {1}",
+      "zh": "稀有度：{0} → {1}",
+      "from": "legacy-slot"
+    },
+    "Improved to {0}\nRuneforging +{1}": {
+      "src": "Improved to {0}\nRuneforging +{1}",
+      "zh": "已强化至 {0}\n符文锻造 +{1}",
+      "from": "legacy-slot"
+    },
+    "Name your legendary item": {
+      "src": "Name your legendary item",
+      "zh": "为你的传说物品命名",
+      "from": "legacy"
+    },
+    "Rename legendary item": {
+      "src": "Rename legendary item",
+      "zh": "重命名传说物品",
+      "from": "legacy"
+    },
+    "Only Legendary items can be renamed at a crafting station": {
+      "src": "Only Legendary items can be renamed at a crafting station",
+      "zh": "只有传说物品能在制作站重命名",
+      "from": "legacy"
+    },
+    "Only the creator of this Legendary item can rename it": {
+      "src": "Only the creator of this Legendary item can rename it",
+      "zh": "只有此传说物品的创造者才能重命名",
+      "from": "legacy"
+    },
+    "Text input is not available": {
+      "src": "Text input is not available",
+      "zh": "文本输入不可用",
+      "from": "legacy"
+    },
+    "Crafted {0} {1}\nRuneforging +{2}": {
+      "src": "Crafted {0} {1}\nRuneforging +{2}",
+      "zh": "已制作 {0} {1}\n符文锻造 +{2}",
+      "from": "legacy-slot"
+    },
+    "Preview after Improve": {
+      "src": "Preview after Improve",
+      "zh": "强化后预览",
+      "from": "legacy"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "JsonData 未初始化",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    },
+    "Missing prefab:": {
+      "src": "Missing prefab:",
+      "zh": "缺少预制体：",
+      "from": "legacy"
+    },
+    "Prefab is not an ItemDrop:": {
+      "src": "Prefab is not an ItemDrop:",
+      "zh": "预制体不是 ItemDrop：",
+      "from": "legacy"
+    },
+    "| Quality:": {
+      "src": "| Quality:",
+      "zh": "| 品质：",
+      "from": "legacy"
+    },
+    "No equipped item found in slot:": {
+      "src": "No equipped item found in slot:",
+      "zh": "插槽中未找到已装备的物品：",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Missing prefab: {0}",
+      "replacement": "缺少 prefab：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleEventArgs::get_Item"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.SpawnRuneforgedItem"
+      ]
+    },
+    {
+      "template": "Prefab is not an ItemDrop: {0}",
+      "replacement": "Prefab 不是 ItemDrop：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleEventArgs::get_Item"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.SpawnRuneforgedItem"
+      ]
+    },
+    {
+      "template": "{0} is not eligible for Runeforging rarity.",
+      "replacement": "{0} 不符合符文锻造稀有度条件。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.SpawnRuneforgedItem"
+      ]
+    },
+    {
+      "template": "Spawned {0}x {1} | Rarity: {2} | Quality: {3}",
+      "replacement": "已生成 {0}x {1} | 稀有度：{2} | 品质：{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Object::get_name",
+        "",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.SpawnRuneforgedItem"
+      ]
+    },
+    {
+      "template": "No equipped item found in slot: {0}",
+      "replacement": "栏位中没有已装备的物品：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:RarityAdminCommands::NormalizeSlot"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.SetEquippedSlotRarity"
+      ]
+    },
+    {
+      "template": "Set {0} item rarity: {1} -> {2}",
+      "replacement": "设置 {0} 稀有度：{1} -> {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:RarityAdminCommands::NormalizeSlot",
+        "call:Localization::Localize",
+        ""
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.SetEquippedSlotRarity"
+      ]
+    },
+    {
+      "template": "Slot: {0}\nItem: {1}\nShared name: {2}\nQuality: {3}\nRarity: {4}\nCreator: -\nCustom name: -\nEligible: {5}",
+      "replacement": "槽位：{0}\n物品：{1}\n共享名称：{2}\n品质：{3}\n稀有度：{4}\n制作者：-\n自定义名称：-\n符合条件：{5}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:RarityAdminCommands::NormalizeSlot",
+        "call:Localization::Localize",
+        "field:SharedData.m_name",
+        "call:Int32::ToString",
+        "",
+        "call:Boolean::ToString"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.PrintEquippedSlotInfo"
+      ]
+    },
+    {
+      "template": "Slot: {0}",
+      "replacement": "槽位：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:RarityAdminCommands::NormalizeSlot"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.PrintEquippedSlotInfo"
+      ]
+    },
+    {
+      "template": "Item: {0}",
+      "replacement": "物品：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Localization::Localize"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.PrintEquippedSlotInfo"
+      ]
+    },
+    {
+      "template": "Shared name: {0}",
+      "replacement": "共享名称：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:SharedData.m_name"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.PrintEquippedSlotInfo"
+      ]
+    },
+    {
+      "template": "Quality: {0}",
+      "replacement": "品质：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.PrintEquippedSlotInfo"
+      ]
+    },
+    {
+      "template": "Rarity: {0}",
+      "replacement": "稀有度：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        ""
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.PrintEquippedSlotInfo"
+      ]
+    },
+    {
+      "template": "Eligible: {0}",
+      "replacement": "符合条件：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Boolean::ToString"
+      ],
+      "homes": [
+        "method:BalrondItemRarity.Admin.RarityAdminCommands.PrintEquippedSlotInfo"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_rarity_tier_epic": {
+      "src": "Epic",
+      "zh": "史诗"
+    },
+    "mp_rarity_tier_legendary": {
+      "src": "Legendary",
+      "zh": "传说"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "mp_newest_snap_right": {
+      "src": "right",
+      "zh": "右"
+    },
+    "mp_newest_snap_left": {
+      "src": "left",
+      "zh": "左"
+    },
+    "mp_transmog_slot_helmet": {
+      "src": "helmet",
+      "zh": "头盔"
+    },
+    "mp_transmog_slot_legs": {
+      "src": "legs",
+      "zh": "腿"
+    },
+    "mp_transmog_slot_cape": {
+      "src": "cape",
+      "zh": "披风"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "sls_cfg_raids_hide_spawns": {
+      "src": "Hide",
+      "zh": "隐藏"
+    },
+    "skill_16050": {
+      "src": "Runeforging",
+      "zh": "符文锻造"
+    },
+    "balrond_runeforging_skill_name": {
+      "src": "Runeforging",
+      "zh": "符文锻造"
+    },
+    "balrond_runeforging_skill_desc": {
+      "src": "Improves your chance to craft rare equipment and reduces the cost of improving item rarity.",
+      "zh": "提高打造稀有装备的几率，并降低提升物品品质的费用。"
+    },
+    "balrond_rarity_common": {
+      "src": "Common",
+      "zh": "普通"
+    },
+    "balrond_rarity_uncommon": {
+      "src": "Uncommon",
+      "zh": "优良"
+    },
+    "balrond_rarity_rare": {
+      "src": "Rare",
+      "zh": "稀有"
+    },
+    "balrond_rarity_epic": {
+      "src": "Epic",
+      "zh": "史诗"
+    },
+    "balrond_rarity_legendary": {
+      "src": "Legendary",
+      "zh": "传说"
+    },
+    "balrond_improve_tab": {
+      "src": "IMPROVE",
+      "zh": "提升"
+    },
+    "balrond_improve_button": {
+      "src": "Improve",
+      "zh": "提升"
+    },
+    "balrond_improve_max": {
+      "src": "Max Rarity",
+      "zh": "最高品质"
+    },
+    "balrond_improve_header": {
+      "src": "Improve: {0} → {1}",
+      "zh": "提升：{0} → {1}"
+    },
+    "balrond_improve_rarity_line": {
+      "src": "Rarity: {0} → {1}",
+      "zh": "品质：{0} → {1}"
+    },
+    "balrond_improve_success": {
+      "src": "Improved to {0}\nRuneforging +{1}",
+      "zh": "已提升至 {0}\n符文锻造 +{1}"
+    },
+    "balrond_legendary_name_prompt": {
+      "src": "Name your legendary item",
+      "zh": "为你的传说物品命名"
+    },
+    "balrond_legendary_rename_prompt": {
+      "src": "Rename legendary item",
+      "zh": "重命名传说物品"
+    },
+    "balrond_legendary_only_rename": {
+      "src": "Only Legendary items can be renamed at a crafting station",
+      "zh": "只有传说物品能在制作台重命名"
+    },
+    "balrond_legendary_creator_only": {
+      "src": "Only the creator of this Legendary item can rename it",
+      "zh": "只有该传说物品的打造者才能重命名它"
+    },
+    "balrond_text_input_unavailable": {
+      "src": "Text input is not available",
+      "zh": "文本输入不可用"
+    },
+    "balrond_crafted_rarity": {
+      "src": "Crafted {0} {1}\nRuneforging +{2}",
+      "zh": "已打造 {0} {1}\n符文锻造 +{2}"
+    },
+    "balrond_skill_increased": {
+      "src": "Skill increased {0}: {1}",
+      "zh": "技能提升 {0}：{1}"
+    },
+    "balrond_skill_console_value": {
+      "src": "Skill {0} = {1}",
+      "zh": "技能 {0} = {1}"
+    },
+    "balrond_skill_console_reset": {
+      "src": "Skill {0} reset",
+      "zh": "技能 {0} 已重置"
+    },
+    "balrond_improve_preview": {
+      "src": "Preview after Improve",
+      "zh": "提升后预览"
+    },
+    "fairy_fenring_ap_glow": {
+      "src": "Glow",
+      "zh": "发光"
+    },
+    "mp_rarity_tier_rare": {
+      "src": "Rare",
+      "zh": "稀有"
+    },
+    "mp_choice_server": {
+      "src": "Server",
+      "zh": "服务器"
+    },
+    "mp_panel_type_weapon": {
+      "src": "Weapon",
+      "zh": "武器"
+    },
+    "mp_legend_where_chest": {
+      "src": "chest",
+      "zh": "上装"
+    }
+  }
+}

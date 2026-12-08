@@ -1,9 +1,10 @@
 #requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('Build', 'Detect', 'Install', 'Uninstall', 'Rollback')]
+    [ValidateSet('Build', 'BuildMod', 'Detect', 'Install', 'Uninstall', 'Rollback')]
     [string]$Mode = 'Build',
     [string]$Profile = 'profiles/valheim.json',
+    [string]$Project,
     [string]$ReleaseVersion,
     [string]$Compiler,
     [switch]$StageOnly,
@@ -116,11 +117,14 @@ function Get-InstallPath([string]$Name, [string]$Relative) {
     return "BepInEx/plugins/$Name/$leaf"
 }
 
-function Add-Package([string]$Path, [string]$Name, [string]$Payload) {
-    $directory = [IO.Directory]::Exists($Path)
+function Add-Package([string]$Path, [string]$Name, [string]$Payload, [string]$Assembly) {
+    $directory = $Path -and [IO.Directory]::Exists($Path)
+    $assemblyName = [IO.Path]::GetFileName($Assembly)
+    $assemblyTarget = $null
     $zip = $null
     try {
-        if ($directory) { $files = @(Get-TreeFiles $Path) }
+        if (!$Path) { $files = @() }
+        elseif ($directory) { $files = @(Get-TreeFiles $Path) }
         else {
             $zip = [IO.Compression.ZipFile]::OpenRead($Path)
             $files = @($zip.Entries | Where-Object Name)
@@ -133,12 +137,24 @@ function Add-Package([string]$Path, [string]$Name, [string]$Payload) {
             $null = Get-SafePath $Payload $relative
             $target = Get-InstallPath $Name $relative
             if (!$target) { continue }
+            if ($Assembly -and [IO.Path]::GetFileName($target) -eq $assemblyName) {
+                if ($assemblyTarget) { throw "Package $Name contains more than one copy of $assemblyName." }
+                $assemblyTarget = $target
+                continue
+            }
             $destination = Get-SafePath $Payload $target
             if ([IO.File]::Exists($destination)) {
                 throw "Package file collision at $target (package $Name)."
             }
             if ($directory) { Copy-PackFile $file.FullName $destination }
             else { Write-ZipEntry $file $destination }
+            $count++
+        }
+        if ($Assembly) {
+            if (!$assemblyTarget) { $assemblyTarget = Get-InstallPath $Name $assemblyName }
+            $destination = Get-SafePath $Payload $assemblyTarget
+            if ([IO.File]::Exists($destination)) { throw "Package file collision at $assemblyTarget (package $Name)." }
+            Copy-PackFile $Assembly $destination
             $count++
         }
         if (!$count) { throw "No installable files found for $Name." }
@@ -161,6 +177,96 @@ function Add-ProfileConfig($Zip, [string]$Payload) {
         $destination = Get-SafePath $Payload $relative
         Write-ZipEntry $entry $destination -Overwrite
     }
+}
+
+function Build-LocalAssembly([string]$Project, [string]$Output) {
+    if ([IO.Path]::GetExtension($Project) -ne '.csproj' -or ![IO.File]::Exists($Project)) {
+        throw "Local MOD project must be an existing .csproj: $Project"
+    }
+    dotnet build $Project --configuration Release --output $Output --nologo | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "Local MOD build failed: $Project" }
+
+    $fileName = dotnet msbuild $Project -nologo -getProperty:TargetFileName -property:Configuration=Release
+    if ($LASTEXITCODE -ne 0 -or $fileName -isnot [string] -or
+        [IO.Path]::GetExtension($fileName) -ne '.dll' -or [IO.Path]::GetFileName($fileName) -cne $fileName) {
+        throw "Could not determine the DLL output for $Project."
+    }
+    $assembly = Get-SafePath $Output $fileName
+    if (![IO.File]::Exists($assembly)) { throw "Expected DLL was not built: $assembly" }
+    $assembly
+}
+
+function Build-ModArchive([string]$Selection) {
+    if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Build requires PowerShell 7.' }
+    if ([string]::IsNullOrWhiteSpace($Selection)) { throw 'Supply a project name or repository-relative project path.' }
+
+    $repo = Split-Path $PSScriptRoot
+    $relative = $Selection.Trim().TrimEnd('/', '\')
+    if ($relative -notmatch '[/\\]' -and [IO.Path]::GetExtension($relative) -ne '.csproj') {
+        $relative = "src/$relative"
+    }
+    $projectPath = Get-SafePath $repo $relative
+    if ([IO.Directory]::Exists($projectPath)) {
+        $projects = @(Get-ChildItem -LiteralPath $projectPath -Filter '*.csproj' -File)
+        if ($projects.Count -ne 1) { throw "Expected exactly one .csproj in $relative. Supply a project file path." }
+        $projectPath = Get-SafePath $projectPath $projects[0].Name
+    }
+    if ([IO.Path]::GetExtension($projectPath) -ne '.csproj' -or ![IO.File]::Exists($projectPath)) {
+        throw "Project not found: $relative"
+    }
+
+    $metadata = Get-SafePath (Split-Path $projectPath) 'package'
+    $required = @('manifest.json', 'README.md', 'icon.png')
+    foreach ($file in $required) {
+        if (![IO.File]::Exists((Get-SafePath $metadata $file))) { throw "Missing package/$file for $relative." }
+    }
+    $manifest = Read-Json (Join-Path $metadata 'manifest.json')
+    $packageVersion = '[0-9]+\.[0-9]+\.[0-9]+'
+    if ($manifest.name -isnot [string] -or $manifest.name -notmatch '^[A-Za-z0-9_]{1,128}$' -or
+        $manifest.version_number -isnot [string] -or $manifest.version_number -notmatch "^$packageVersion$" -or
+        $manifest.description -isnot [string] -or $manifest.description.Length -gt 250 -or
+        $manifest.website_url -isnot [string] -or $manifest.dependencies -isnot [array]) {
+        throw "Invalid Thunderstore manifest for $relative."
+    }
+    foreach ($dependency in $manifest.dependencies) {
+        if ($dependency -isnot [string] -or $dependency -notmatch "^$packagePattern-$packageVersion$") {
+            throw "Invalid Thunderstore dependency: $dependency"
+        }
+    }
+    $icon = [IO.File]::ReadAllBytes((Join-Path $metadata 'icon.png'))
+    if ($icon.Length -lt 24 -or [BitConverter]::ToString($icon, 0, 8) -ne '89-50-4E-47-0D-0A-1A-0A' -or
+        [Text.Encoding]::ASCII.GetString($icon, 12, 4) -cne 'IHDR' -or
+        [BitConverter]::ToString($icon, 16, 8) -ne '00-00-01-00-00-00-01-00') {
+        throw 'package/icon.png must be a 256×256 PNG.'
+    }
+
+    $stage = Join-Path ([IO.Path]::GetTempPath()) ("valheim-mod-" + [guid]::NewGuid())
+    $package = Join-Path $stage 'package'
+    [void][IO.Directory]::CreateDirectory($package)
+    try {
+        $assembly = Build-LocalAssembly $projectPath (Join-Path $stage 'build')
+        foreach ($file in $required) {
+            Copy-PackFile (Join-Path $metadata $file) (Join-Path $package $file)
+        }
+        Copy-PackFile $assembly (Join-Path $package "plugins/$([IO.Path]::GetFileName($assembly))")
+        $fileName = "$($manifest.name)-$($manifest.version_number).zip"
+        $archive = Join-Path $stage $fileName
+        [IO.Compression.ZipFile]::CreateFromDirectory($package, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)
+        $zipPath = Get-SafePath $repo "dist-mod/$fileName"
+        Copy-PackFile $archive $zipPath
+        [pscustomobject]@{ Name = $manifest.name; Version = $manifest.version_number; ZipPath = $zipPath }
+    } finally {
+        Remove-Item -LiteralPath $stage -Recurse -Force
+    }
+}
+
+function Get-HttpsUri([string]$Url) {
+    $uri = $null
+    if (![uri]::TryCreate($Url, [UriKind]::Absolute, [ref]$uri) -or
+        $uri.Scheme -ne 'https' -or $uri.UserInfo) {
+        throw 'Use a direct HTTPS download link without embedded username or password.'
+    }
+    $uri
 }
 
 function Save-SharedProfile([guid]$Code, [string]$Path) {
@@ -204,11 +310,7 @@ function Build-Modpack {
             $extension = '.r2z'
             $profileLabel = 'shared.r2z'
         } elseif ($fromUrl) {
-            $uri = $null
-            if (![uri]::TryCreate($Profile, [UriKind]::Absolute, [ref]$uri) -or
-                $uri.Scheme -ne 'https' -or $uri.UserInfo) {
-                throw 'Use a direct HTTPS download link without embedded username or password.'
-            }
+            $uri = Get-HttpsUri $Profile
             $inputPath = Join-Path $stage 'downloaded-profile'
             try {
                 Invoke-WebRequest -Uri $uri -OutFile $inputPath -TimeoutSec 60
@@ -267,7 +369,7 @@ function Build-Modpack {
             $localPath = Get-SafePath $repo 'local-mods.json'
             if (Test-Path -LiteralPath $localPath -PathType Leaf) {
                 foreach ($mod in (Read-Json $localPath).mods) {
-                    if ($mod.source -ne 'Local') { throw 'local-mods.json accepts only Local entries.' }
+                    if ($mod.source -notin @('Local', 'Url')) { throw 'local-mods.json accepts only Local and Url entries.' }
                     $entries += $mod
                 }
             }
@@ -285,6 +387,7 @@ function Build-Modpack {
         }
 
         $mods = @{}
+        $downloads = @{}
         foreach ($entry in $entries) {
             $name = $entry.name
             $source = $entry.source
@@ -293,10 +396,11 @@ function Build-Modpack {
                 'Thunderstore' { 'Thunderstore' }
                 'Hexium' { 'Hexium' }
                 'Local' { 'Local' }
+                'Url' { 'Url' }
                 default { throw "Unsupported MOD source: $source" }
             }
             $allowedName = $packagePattern
-            if ($source -eq 'Local') { $allowedName = '[A-Za-z0-9_-]+' }
+            if ($source -in @('Local', 'Url')) { $allowedName = '[A-Za-z0-9_-]+' }
             if ($name -notmatch "^$allowedName$") { throw "Invalid MOD name: $name" }
             $version = $entry.version
             if (!$version) { $version = $entry.versionNumber }
@@ -315,9 +419,18 @@ function Build-Modpack {
                 enabled = $entry.enabled -ne $false
             }
             if ($source -eq 'Local') {
-                if (!$entry.path) { throw "Missing repository path for $name." }
-                $mod.path = $entry.path
+                if (!$entry.path -and !$entry.project) { throw "Missing repository path or project for $name." }
+                if ($entry.path) { $mod.path = $entry.path }
+                if ($entry.project) { $mod.project = $entry.project }
                 $mod.commit = $commit
+            }
+            if ($source -eq 'Url') {
+                $uri = Get-HttpsUri $entry.url
+                if ($entry.sha256 -and $entry.sha256 -notmatch '^[a-fA-F0-9]{64}$') {
+                    throw "Invalid ZIP SHA-256 for $name."
+                }
+                $downloads[$name] = @{ Uri = $uri; Sha256 = $entry.sha256 }
+                $mod.downloadHost = $uri.Host
             }
             if ($mods.ContainsKey($name)) { throw "Duplicate MOD: $name" }
             $mods[$name] = $mod
@@ -326,12 +439,32 @@ function Build-Modpack {
         foreach ($mod in ($mods.Values | Sort-Object { $_.name })) {
             if (!$mod.enabled) { continue }
             Write-Host "[$($mod.source)] $($mod.name) $($mod.version)"
+            $package = $null
+            $assembly = $null
             if ($mod.source -eq 'Local') {
-                $package = Get-SafePath $repo $mod.path
-                if (![IO.Directory]::Exists($package) -and ([IO.Path]::GetExtension($package) -ne '.zip' -or ![IO.File]::Exists($package))) {
-                    throw "Local MOD must be an existing directory or .zip: $($mod.path)"
+                if ($mod.path) {
+                    $package = Get-SafePath $repo $mod.path
+                    if (![IO.Directory]::Exists($package) -and ([IO.Path]::GetExtension($package) -ne '.zip' -or ![IO.File]::Exists($package))) {
+                        throw "Local MOD must be an existing directory or .zip: $($mod.path)"
+                    }
                 }
-            } else {
+                if ($mod.project) {
+                    $assembly = Build-LocalAssembly (Get-SafePath $repo $mod.project) (Join-Path $stage "build/$($mod.name)")
+                }
+            }
+            $download = $downloads[$mod.name]
+            if ($download) {
+                $package = Join-Path $stage 'package.zip'
+                try {
+                    Invoke-WebRequest -Uri $download.Uri -OutFile $package -TimeoutSec 60 -MaximumRetryCount 2 -RetryIntervalSec 2
+                } catch {
+                    throw "Could not download the ZIP for $($mod.name) from $($mod.downloadHost)."
+                }
+                $mod.archiveSha256 = Get-Hash $package
+                if ($download.Sha256 -and $mod.archiveSha256 -ne $download.Sha256) {
+                    throw "ZIP SHA-256 mismatch for $($mod.name)."
+                }
+            } elseif ($mod.source -in @('Thunderstore', 'Hexium')) {
                 $owner, $name = $mod.name -split '-', 2
                 $url = if ($mod.source -eq 'Hexium') { "https://cdn.hexium.gg/uploads/$owner/$name/$($mod.version).zip" }
                 else { "https://thunderstore.io/package/download/$owner/$name/$($mod.version)/" }
@@ -340,7 +473,7 @@ function Build-Modpack {
                 $mod.url = $url
                 $mod.archiveSha256 = Get-Hash $package
             }
-            Add-Package $package $mod.name $payload
+            Add-Package $package $mod.name $payload $assembly
         }
         if ($zip) { Add-ProfileConfig $zip $payload }
         if (!(Test-Path -LiteralPath (Join-Path $payload 'winhttp.dll') -PathType Leaf) -or
@@ -593,6 +726,8 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
 
 if ($Mode -eq 'Build') {
     Build-Modpack
+} elseif ($Mode -eq 'BuildMod') {
+    Build-ModArchive $Project
 } else {
     $result = Join-Path $WorkDirectory 'result.txt'
     $data = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Valheim-Modpack'

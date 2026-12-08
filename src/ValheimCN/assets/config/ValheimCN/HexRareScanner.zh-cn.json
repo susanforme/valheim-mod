@@ -1,0 +1,928 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.hex.rarescanner",
+    "targetName": "HexRareScanner",
+    "targetVersion": "1.4.3",
+    "displayName": "HexRareScanner - 稀有生物扫描",
+    "md5": "5f7cb23468289bd413c17f02d4d0751d",
+    "size": 25600
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "Sounds": "声音",
+      "Map Pins": "地图标记",
+      "Tracked Creatures - Ocean": "追踪生物 - 无尽之海",
+      "Tracked Creatures - Meadows": "追踪生物 - 青青草原",
+      "Tracked Creatures - Black Forest": "追踪生物 - 黑暗林山",
+      "Tracked Creatures - Swamp": "追踪生物 - 泥泞沼泽",
+      "Tracked Creatures - Mountains": "追踪生物 - 凛冽雪山",
+      "Tracked Creatures - Plains": "追踪生物 - 北境平原",
+      "Tracked Creatures - Mistlands": "追踪生物 - 迷雾之地",
+      "Tracked Creatures - Ashlands": "追踪生物 - 灰烬之地",
+      "Tracked Creatures - Deep North": "追踪生物 - 北方深境"
+    },
+    "config": {
+      "General::IsModEnabled": {
+        "name": "启用模组",
+        "desc": {
+          "src": "Enable or disable the mod.",
+          "zh": "启用或禁用该模组。"
+        }
+      },
+      "Sounds::PlayTrackedCreatureSound": {
+        "name": "播放追踪生物音效",
+        "desc": {
+          "src": "Enable or disable the tracked creature spawn sound.",
+          "zh": "启用或禁用被追踪生物的刷新音效。"
+        }
+      },
+      "Map Pins::Enable Manual Pin Removal": {
+        "name": "启用手动移除标记",
+        "desc": {
+          "src": "Allow tracked creature pins to be removed by right-clicking them on the map.",
+          "zh": "在地图上右键点击被追踪的生物标记即可移除它。"
+        }
+      },
+      "Map Pins::Enable Creature Icons": {
+        "name": "启用生物图标",
+        "desc": {
+          "src": "Use creature icons for tracked creature map pins. When disabled, the default Valheim blue ping icon is used. Requires a game restart.",
+          "zh": "地图上追踪生物的标记使用生物图标。禁用后使用英灵神殿默认的蓝色标记图标。需要重启游戏。"
+        }
+      },
+      "Map Pins::Enable Labels": {
+        "name": "启用标记",
+        "desc": {
+          "src": "Enables tracked creature labels.",
+          "zh": "启用被追踪生物的标记。"
+        }
+      },
+      "Map Pins::Enable Creature Spawn Alert": {
+        "name": "启用生物刷新警报",
+        "desc": {
+          "src": "Enables the yellow message in the middle of the screen that triggers, when a creature spawns.",
+          "zh": "启用生物刷新时出现在屏幕中央的那条黄色提示。"
+        }
+      },
+      "Tracked Creatures - Ocean::Track Sea Serpents": {
+        "name": "追踪蛟龙",
+        "desc": {
+          "src": "Enable or disable tracking of Sea Serpent.",
+          "zh": "启用或禁用对蛟龙的追踪。"
+        }
+      },
+      "Tracked Creatures - Ocean::Track Bonemaw Serpents": {
+        "name": "追踪骨骺蛟龙",
+        "desc": {
+          "src": "Enable or disable tracking of Bonemaw Serpent.",
+          "zh": "启用或禁用对骨骺蛟龙的追踪。"
+        }
+      },
+      "Tracked Creatures - Meadows::Track 2-star Deer": {
+        "name": "追踪两星鹿",
+        "desc": {
+          "src": "Enable or disable tracking of Deer.",
+          "zh": "启用或禁用对鹿的追踪。"
+        }
+      },
+      "Tracked Creatures - Meadows::Track White Deer": {
+        "name": "追踪白鹿",
+        "desc": {
+          "src": "Enable or disable tracking of White Deer.",
+          "zh": "启用或禁用对白鹿的追踪。"
+        }
+      },
+      "Tracked Creatures - Meadows::Track 2-star Boars": {
+        "name": "追踪两星鬓猪",
+        "desc": {
+          "src": "Enable or disable tracking of Boar.",
+          "zh": "启用或禁用对鬓猪的追踪。"
+        }
+      },
+      "Tracked Creatures - Black Forest::Track Trolls": {
+        "name": "追踪巨魔",
+        "desc": {
+          "src": "Enable or disable tracking of Troll.",
+          "zh": "启用或禁用对巨魔的追踪。"
+        }
+      },
+      "Tracked Creatures - Black Forest::Track Black Forest Bears": {
+        "name": "追踪黑暗林山熊",
+        "desc": {
+          "src": "Enable or disable tracking of Bear.",
+          "zh": "启用或禁用对巨熊的追踪。"
+        }
+      },
+      "Tracked Creatures - Swamp::Track Abominations": {
+        "name": "追踪邪煞之树",
+        "desc": {
+          "src": "Enable or disable tracking of Abomination.",
+          "zh": "启用或禁用对邪煞之树的追踪。"
+        }
+      },
+      "Tracked Creatures - Swamp::Track Writhan": {
+        "name": "追踪扭曲根须",
+        "desc": {
+          "src": "Enable or disable tracking of Writhan.",
+          "zh": "启用或禁用对扭曲根须的追踪。"
+        }
+      },
+      "Tracked Creatures - Swamp::Track Wraiths": {
+        "name": "追踪鬼魅",
+        "desc": {
+          "src": "Enable or disable tracking of Wraith.",
+          "zh": "启用或禁用对鬼魅的追踪。"
+        }
+      },
+      "Tracked Creatures - Mountains::Track Stone Golems": {
+        "name": "追踪石魔哥伦",
+        "desc": {
+          "src": "Enable or disable tracking of Stone Golem.",
+          "zh": "启用或禁用对石魔哥伦的追踪。"
+        }
+      },
+      "Tracked Creatures - Mountains::Track 2-star Wolves": {
+        "name": "追踪两星狼",
+        "desc": {
+          "src": "Enable or disable tracking of Wolf.",
+          "zh": "启用或禁用对狼的追踪。"
+        }
+      },
+      "Tracked Creatures - Mountains::Track Fenring": {
+        "name": "追踪芬里",
+        "desc": {
+          "src": "Enable or disable tracking of Fenring.",
+          "zh": "启用或禁用对芬里的追踪。"
+        }
+      },
+      "Tracked Creatures - Plains::Track Vile Bears": {
+        "name": "追踪恶骨熊",
+        "desc": {
+          "src": "Enable or disable tracking of Vile.",
+          "zh": "启用或禁用对恶骨的追踪。"
+        }
+      },
+      "Tracked Creatures - Mistlands::Track Seeker Soldiers": {
+        "name": "追踪邪蛛侦察兵",
+        "desc": {
+          "src": "Enable or disable tracking of Soldier.",
+          "zh": "启用或禁用对邪蛛侦察兵的追踪。"
+        }
+      },
+      "Tracked Creatures - Mistlands::Track 1-star or higher Seekers": {
+        "name": "追踪一星及以上邪蛛探索者",
+        "desc": {
+          "src": "Enable or disable tracking of Seeker.",
+          "zh": "启用或禁用对邪蛛探索者的追踪。"
+        }
+      },
+      "Tracked Creatures - Mistlands::Track Gjalls": {
+        "name": "追踪壁虱后",
+        "desc": {
+          "src": "Enable or disable tracking of Gjall.",
+          "zh": "启用或禁用对壁虱后的追踪。"
+        }
+      },
+      "Tracked Creatures - Ashlands::Track 2-star Asksvin": {
+        "name": "追踪两星灰烬刚鬣",
+        "desc": {
+          "src": "Enable or disable tracking of Asksvin.",
+          "zh": "启用或禁用对灰烬刚鬣的追踪。"
+        }
+      },
+      "Tracked Creatures - Ashlands::Track Fallen Valkyrie": {
+        "name": "追踪坠落女武神",
+        "desc": {
+          "src": "Enable or disable tracking of Valkyrie.",
+          "zh": "启用或禁用对坠落女武神的追踪。"
+        }
+      },
+      "Tracked Creatures - Ashlands::Track Morgens": {
+        "name": "追踪摩根",
+        "desc": {
+          "src": "Enable or disable tracking of Morgen.",
+          "zh": "启用或禁用对摩根的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Barkas": {
+        "name": "追踪灰巨人",
+        "desc": {
+          "src": "Enable or disable tracking of Barka.",
+          "zh": "启用或禁用对灰巨人的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Shadow Persons": {
+        "name": "追踪暗影人",
+        "desc": {
+          "src": "Enable or disable tracking of Shadow Person.",
+          "zh": "启用或禁用对暗影人的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Deep North Skeletons": {
+        "name": "追踪北方深境骷髅怪",
+        "desc": {
+          "src": "Enable or disable tracking of Skeleton.",
+          "zh": "启用或禁用对骷髅怪的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track 2-star Frozen Greydwarfs": {
+        "name": "追踪两星冰霜灰矮人",
+        "desc": {
+          "src": "Enable or disable tracking of Greydwarf.",
+          "zh": "启用或禁用对灰矮人的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Gammeltrolls": {
+        "name": "追踪巨魔长老",
+        "desc": {
+          "src": "Enable or disable tracking of Gammeltroll.",
+          "zh": "启用或禁用对巨魔长老的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Moose": {
+        "name": "追踪驼鹿",
+        "desc": {
+          "src": "Enable or disable tracking of Moose.",
+          "zh": "启用或禁用对驼鹿的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Fallen Warriors": {
+        "name": "追踪堕落战士",
+        "desc": {
+          "src": "Enable or disable tracking of Fallen Warrior.",
+          "zh": "启用或禁用对堕落战士的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Eyeless One": {
+        "name": "追踪无眼者",
+        "desc": {
+          "src": "Enable or disable tracking of Eyeless One.",
+          "zh": "启用或禁用对无眼者的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Elaking": {
+        "name": "追踪厄妖",
+        "desc": {
+          "src": "Enable or disable tracking of Elaking.",
+          "zh": "启用或禁用对厄妖的追踪。"
+        }
+      },
+      "Tracked Creatures - Deep North::Track Seals": {
+        "name": "追踪海豹",
+        "desc": {
+          "src": "Enable or disable tracking of Seal.",
+          "zh": "启用或禁用对海豹的追踪。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Map Pins": {
+      "src": "Map Pins",
+      "zh": "地图标记",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "names"
+    },
+    "Sea Serpent": {
+      "src": "Sea Serpent",
+      "zh": "蛟龙",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "names"
+    },
+    "Bonemaw Serpent": {
+      "src": "Bonemaw Serpent",
+      "zh": "骨骺蛟龙",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "names"
+    },
+    "White Deer": {
+      "src": "White Deer",
+      "zh": "白鹿",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "names"
+    },
+    "Stone Golem": {
+      "src": "Stone Golem",
+      "zh": "石魔哥伦",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "names"
+    },
+    "Shadow Person": {
+      "src": "Shadow Person",
+      "zh": "暗影人",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "names"
+    },
+    "Fallen Warrior": {
+      "src": "Fallen Warrior",
+      "zh": "堕落战士",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "names"
+    },
+    "Eyeless One": {
+      "src": "Eyeless One",
+      "zh": "无眼者",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "names"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "homes": [
+        "method:HexRareScanner.PinManager.UpdateCreaturePinVisuals",
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Abomination": {
+      "src": "Abomination",
+      "zh": "邪煞之树",
+      "homes": [
+        "method:HexRareScanner.PinManager.UpdateCreaturePinVisuals",
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bottom": {
+      "src": "Bottom",
+      "zh": "底部",
+      "homes": [
+        "method:HexRareScanner.PinManager.AddIconBorder"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable or disable the mod.": {
+      "src": "Enable or disable the mod.",
+      "zh": "启用或禁用该模组。",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable or disable the tracked creature spawn sound.": {
+      "src": "Enable or disable the tracked creature spawn sound.",
+      "zh": "启用或禁用被追踪生物的刷新音效。",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable Manual Pin Removal": {
+      "src": "Enable Manual Pin Removal",
+      "zh": "启用手动移除标记",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Allow tracked creature pins to be removed by right-clicking them on the map.": {
+      "src": "Allow tracked creature pins to be removed by right-clicking them on the map.",
+      "zh": "在地图上右键点击被追踪的生物标记即可移除它。",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable Creature Icons": {
+      "src": "Enable Creature Icons",
+      "zh": "启用生物图标",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Use creature icons for tracked creature map pins. When disabled, the default Valheim blue ping icon is used. Requires a game restart.": {
+      "src": "Use creature icons for tracked creature map pins. When disabled, the default Valheim blue ping icon is used. Requires a game restart.",
+      "zh": "地图上追踪生物的标记使用生物图标。禁用后使用英灵神殿默认的蓝色标记图标。需要重启游戏。",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable Labels": {
+      "src": "Enable Labels",
+      "zh": "启用标记",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enables tracked creature labels.": {
+      "src": "Enables tracked creature labels.",
+      "zh": "启用被追踪生物的标记。",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable Creature Spawn Alert": {
+      "src": "Enable Creature Spawn Alert",
+      "zh": "启用生物刷新警报",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enables the yellow message in the middle of the screen that triggers, when a creature spawns.": {
+      "src": "Enables the yellow message in the middle of the screen that triggers, when a creature spawns.",
+      "zh": "启用生物刷新时出现在屏幕中央的那条黄色提示。",
+      "homes": [
+        "method:HexRareScanner.Plugin.InitializeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Ocean": {
+      "src": "Tracked Creatures - Ocean",
+      "zh": "追踪生物 - 无尽之海",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Serpent": {
+      "src": "Serpent",
+      "zh": "蛟龙",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Sea Serpents": {
+      "src": "Track Sea Serpents",
+      "zh": "追踪蛟龙",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Bonemaw Serpents": {
+      "src": "Track Bonemaw Serpents",
+      "zh": "追踪骨骺蛟龙",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Meadows": {
+      "src": "Tracked Creatures - Meadows",
+      "zh": "追踪生物 - 青青草原",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Deer": {
+      "src": "Deer",
+      "zh": "鹿",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track 2-star Deer": {
+      "src": "Track 2-star Deer",
+      "zh": "追踪两星鹿",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track White Deer": {
+      "src": "Track White Deer",
+      "zh": "追踪白鹿",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track 2-star Boars": {
+      "src": "Track 2-star Boars",
+      "zh": "追踪两星鬓猪",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Black Forest": {
+      "src": "Tracked Creatures - Black Forest",
+      "zh": "追踪生物 - 黑暗林山",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Trolls": {
+      "src": "Track Trolls",
+      "zh": "追踪巨魔",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bjorn": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Black Forest Bears": {
+      "src": "Track Black Forest Bears",
+      "zh": "追踪黑暗林山熊",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bear": {
+      "src": "Bear",
+      "zh": "巨熊",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Swamp": {
+      "src": "Tracked Creatures - Swamp",
+      "zh": "追踪生物 - 泥泞沼泽",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Abominations": {
+      "src": "Track Abominations",
+      "zh": "追踪邪煞之树",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Writhan": {
+      "src": "Track Writhan",
+      "zh": "追踪扭曲根须",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Wraiths": {
+      "src": "Track Wraiths",
+      "zh": "追踪鬼魅",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Mountains": {
+      "src": "Tracked Creatures - Mountains",
+      "zh": "追踪生物 - 凛冽雪山",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Stone Golems": {
+      "src": "Track Stone Golems",
+      "zh": "追踪石魔哥伦",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track 2-star Wolves": {
+      "src": "Track 2-star Wolves",
+      "zh": "追踪两星狼",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Fenring": {
+      "src": "Track Fenring",
+      "zh": "追踪芬里",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Plains": {
+      "src": "Tracked Creatures - Plains",
+      "zh": "追踪生物 - 北境平原",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Vile Bears": {
+      "src": "Track Vile Bears",
+      "zh": "追踪恶骨熊",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Vile": {
+      "src": "Vile",
+      "zh": "恶骨",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Mistlands": {
+      "src": "Tracked Creatures - Mistlands",
+      "zh": "追踪生物 - 迷雾之地",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Seeker Soldiers": {
+      "src": "Track Seeker Soldiers",
+      "zh": "追踪邪蛛侦察兵",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Soldier": {
+      "src": "Soldier",
+      "zh": "侦察兵",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track 1-star or higher Seekers": {
+      "src": "Track 1-star or higher Seekers",
+      "zh": "追踪一星及以上邪蛛探索者",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Gjalls": {
+      "src": "Track Gjalls",
+      "zh": "追踪壁虱后",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Ashlands": {
+      "src": "Tracked Creatures - Ashlands",
+      "zh": "追踪生物 - 灰烬之地",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track 2-star Asksvin": {
+      "src": "Track 2-star Asksvin",
+      "zh": "追踪两星灰烬刚鬣",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Fallen Valkyrie": {
+      "src": "Track Fallen Valkyrie",
+      "zh": "追踪坠落女武神",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Valkyrie": {
+      "src": "Valkyrie",
+      "zh": "女武神",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Morgens": {
+      "src": "Track Morgens",
+      "zh": "追踪摩根",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tracked Creatures - Deep North": {
+      "src": "Tracked Creatures - Deep North",
+      "zh": "追踪生物 - 北方深境",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Barkas": {
+      "src": "Track Barkas",
+      "zh": "追踪灰巨人",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Shadow Persons": {
+      "src": "Track Shadow Persons",
+      "zh": "追踪暗影人",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Deep North Skeletons": {
+      "src": "Track Deep North Skeletons",
+      "zh": "追踪北方深境骷髅怪",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track 2-star Frozen Greydwarfs": {
+      "src": "Track 2-star Frozen Greydwarfs",
+      "zh": "追踪两星冰霜灰矮人",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Gammeltrolls": {
+      "src": "Track Gammeltrolls",
+      "zh": "追踪巨魔长老",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Moose": {
+      "src": "Moose",
+      "zh": "驼鹿",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Moose": {
+      "src": "Track Moose",
+      "zh": "追踪驼鹿",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Fallen Warriors": {
+      "src": "Track Fallen Warriors",
+      "zh": "追踪堕落战士",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Eyeless One": {
+      "src": "Track Eyeless One",
+      "zh": "追踪无眼者",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Elaking": {
+      "src": "Track Elaking",
+      "zh": "追踪厄妖",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Seal": {
+      "src": "Seal",
+      "zh": "海豹",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Track Seals": {
+      "src": "Track Seals",
+      "zh": "追踪海豹",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable or disable tracking of": {
+      "src": "Enable or disable tracking of",
+      "zh": "启用或禁用以下追踪："
+    }
+  },
+  "patterns": [
+    {
+      "template": "A {0} spawned!",
+      "replacement": "出现了一只{0}！",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "local:3"
+      ],
+      "homes": [
+        "method:HexRareScanner.Patches.PatchCharacterAwake.Postfix"
+      ]
+    },
+    {
+      "template": "{0}-star {1}",
+      "replacement": "{0} 星 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:HexRareScanner.Patches.PatchCharacterAwake.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "vnpc_n_m0": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ]
+    },
+    "rov_troop_sverm_soldier": {
+      "src": "Soldier",
+      "zh": "侦察兵",
+      "homes": [
+        "method:HexRareScanner.TrackedCreatureDefinition..cctor"
+      ]
+    }
+  }
+}

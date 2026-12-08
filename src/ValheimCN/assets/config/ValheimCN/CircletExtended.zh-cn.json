@@ -1,0 +1,1597 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "shudnal.CircletExtended",
+    "targetName": "CircletExtended",
+    "targetVersion": "1.1.13",
+    "displayName": "Circlet Extended - 头环扩展",
+    "md5": "4c5cee80452b1a30f0a6f8aa79a9d103",
+    "size": 99328
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Circlet": "头环",
+      "Circlet - Features": "头环 - 功能",
+      "Circlet - Fuel": "头环 - 燃料",
+      "Circlet - Overload demister": "头环 - 过载驱雾",
+      "Circlet - Put on top": "头环 - 叠戴",
+      "Circlet - Crafting": "头环 - 制作",
+      "Circlet - Recipe": "头环 - 配方",
+      "Circlet - Restrictions": "头环 - 限制",
+      "Circlet - Visual state": "头环 - 视觉状态",
+      "Circlet - Custom slot": "头环 - 自定义槽位",
+      "Hotkeys": "快捷键",
+      "Hotkeys - Extra": "快捷键 - 额外",
+      "Light - Default": "光照 - 默认",
+      "Light - Quality 2": "光照 - 品质 2",
+      "Light - Quality 3": "光照 - 品质 3",
+      "Light - Quality 4": "光照 - 品质 4"
+    },
+    "config": {
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Configuration is locked and can be changed by server admins only.",
+          "zh": "配置已锁定，仅服务器管理员可修改。"
+        }
+      },
+      "General::Logging enabled": {
+        "name": "启用日志",
+        "desc": {
+          "src": "Enable logging. [Not Synced with Server]",
+          "zh": "启用日志记录。[不与服务器同步]"
+        }
+      },
+      "Circlet::Light color": {
+        "name": "光照颜色",
+        "desc": {
+          "src": "Circlet beam light color. Changing this ingame will change current Circlet color [Not Synced with Server]",
+          "zh": "头环光束的颜色。在游戏中更改会实时改变当前头环的颜色 [不与服务器同步]"
+        }
+      },
+      "Circlet::Disable when sleeping": {
+        "name": "睡觉时关闭",
+        "desc": {
+          "src": "Turn off the light when sleeping. [Not Synced with Server]",
+          "zh": "睡觉时关闭灯光。[不与服务器同步]"
+        }
+      },
+      "Circlet::Enables shadows toggle": {
+        "name": "启用阴影开关",
+        "desc": {
+          "src": "Enables option to toggle Circlet's light to emit shadows. Disable if it impacts your performance. [Not Synced with Server]",
+          "zh": "启用切换头环灯光投射阴影的选项。若影响性能可关闭。[不与服务器同步]"
+        }
+      },
+      "Circlet - Features::Get features by circlet upgrade": {
+        "name": "通过升级头环解锁功能",
+        "desc": {
+          "src": "Get Circlet features by upgrading it. If False all features are available by default.\nIf True the order of upgrades are \"Default\" -> \"Put on top\" -> \"Overload\" -> \"Demister\"",
+          "zh": "头环功能随升级逐步解锁。关闭时，所有功能默认全部可用。\n开启后，升级顺序为「默认」→「置于头顶」→「过载」→「除雾」。"
+        }
+      },
+      "Circlet - Features::Overload charges": {
+        "name": "过载次数",
+        "desc": {
+          "src": "How many overload charges is available. It is the fraction of durability being damaged on Overload use. x2 if upgrades are disabled or quality is maximum.",
+          "zh": "可用过载次数。数值为每次过载消耗的耐久比例。若禁用升级或品质已满，则翻倍。"
+        }
+      },
+      "Circlet - Features::Enable overload": {
+        "name": "启用过载",
+        "desc": {
+          "src": "Enables overload. Press hotkey to blind opponents with a bright flash at the cost of some Circlet durability",
+          "zh": "启用过载。按快捷键，以消耗部分头环耐久为代价，用强光致盲对手"
+        }
+      },
+      "Circlet - Features::Enable demister": {
+        "name": "启用驱雾器",
+        "desc": {
+          "src": "Enables demister. Press hotkey to spawn a little wisp to push away the mists",
+          "zh": "启用驱雾。按快捷键召唤一只小光灵驱散迷雾"
+        }
+      },
+      "Circlet - Features::Enable put on top": {
+        "name": "启用叠戴",
+        "desc": {
+          "src": "Enables equipping Circlet on top of other helmet. Equip Circlet without using a helmet slot.",
+          "zh": "允许将头环叠戴在头盔之上。无需占用头盔槽位即可佩戴头环。"
+        }
+      },
+      "Circlet - Features::Enable spot light": {
+        "name": "启用聚光灯",
+        "desc": {
+          "src": "Enables toggleable omnidirectional dim light in a small radius around Circlet bearer. You may want to disable it if you use HipLantern mod.",
+          "zh": "在头环佩戴者周围的小范围内开启可开关的全向微光。若你使用 HipLantern 模组，建议关闭此项。"
+        }
+      },
+      "Circlet - Features::Overload emote": {
+        "name": "过载表情动作",
+        "desc": {
+          "src": "Play emote on overload use",
+          "zh": "使用过载时播放表情动作"
+        }
+      },
+      "Circlet - Fuel::Basic fuel capacity": {
+        "name": "基础燃料容量",
+        "desc": {
+          "src": "Time in minutes required to consume all fuel. Set to 0 to not consume fuel.",
+          "zh": "耗尽全部燃料所需的分钟数。设为 0 则不消耗燃料。"
+        }
+      },
+      "Circlet - Fuel::Fuel per level": {
+        "name": "每级燃料",
+        "desc": {
+          "src": "Time in minutes added per quality level",
+          "zh": "每提升一级品质增加的分钟数"
+        }
+      },
+      "Circlet - Fuel::Fuel drain min intensity factor": {
+        "name": "最小强度燃料消耗系数",
+        "desc": {
+          "src": "Factor of fuel drain when intensity is at minimum",
+          "zh": "强度最小时的燃料消耗系数"
+        }
+      },
+      "Circlet - Fuel::Fuel drain max intensity factor": {
+        "name": "最大强度燃料消耗系数",
+        "desc": {
+          "src": "Factor of fuel drain when intensity is at maximum",
+          "zh": "强度最大时的燃料消耗系数"
+        }
+      },
+      "Circlet - Overload demister::Enable temporary demister on overload": {
+        "name": "过载时临时驱雾",
+        "desc": {
+          "src": "Push away mist on overload activation",
+          "zh": "激活过载时驱散迷雾"
+        }
+      },
+      "Circlet - Overload demister::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "Maximum range",
+          "zh": "最大射程"
+        }
+      },
+      "Circlet - Overload demister::Time": {
+        "name": "时间",
+        "desc": {
+          "src": "Time to gradually decrease effect radius",
+          "zh": "效果半径逐渐缩小所需的时间"
+        }
+      },
+      "Circlet - Put on top::Equip under helmet": {
+        "name": "头盔下佩戴",
+        "desc": {
+          "src": "If enabled - Circlet will be invisible if put on top of the helmet.\nIf disabled - Circlet will replace helmet",
+          "zh": "开启时：头环戴在头盔之上会隐藏。\n关闭时：头环会替换掉头盔。"
+        }
+      },
+      "Circlet - Put on top::Show when helmet equipped": {
+        "name": "佩戴头盔时显示",
+        "desc": {
+          "src": "Comma separated list. If you have \"Equip under helmet\" enabled and wear a helmet from that list the Circlet will be shown.\nAdd identifier \"AllHelmets\" to show circlet with every helmet equiped. Use that to test how it looks with different helmets.\nThere is only Troll Leather Helmet of Vanilla helmets that looks good with Circlet.",
+          "zh": "逗号分隔的列表。若你已开启「戴在头盔下」，且佩戴的头盔在此列表中，头环仍会显示。\n加入标识符 \"AllHelmets\" 可让头环在任何头盔下都显示，方便测试不同头盔的搭配效果。\n原版头盔中只有巨魔皮头盔与头环搭配好看。"
+        },
+        "value": {
+          "src": "HelmetTrollLeather,HelmetStrawHat,HelmetHat10,HelmetHat9,HelmetHat8,HelmetHat7,HelmetHat6,HelmetHat5,HelmetHat4,HelmetHat3,HelmetHat2,HelmetHat1,HelmetFishingHat,HelmetRootCrown,HelmetMidsummerCrown",
+          "zh": ""
+        }
+      },
+      "Circlet - Crafting::Crafting enabled": {
+        "name": "启用制作",
+        "desc": {
+          "src": "Enabled recipe to craft circlet.",
+          "zh": "启用制作头环的配方。"
+        }
+      },
+      "Circlet - Crafting::Crafting station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Where to craft circet. Leave empty to disable crafting but set repair station.",
+          "zh": "在何处制作头环。留空则禁用制作，但仍会设置修复台。"
+        },
+        "value": {
+          "src": "$piece_forge",
+          "zh": ""
+        }
+      },
+      "Circlet - Crafting::Repair station": {
+        "name": "修复台",
+        "desc": {
+          "src": "Additional station where circet can be repaired. Crafting station is always used as well if set.",
+          "zh": "可修复头环的额外工作台。若已设置制作台，制作台也始终可用于修复。"
+        },
+        "value": {
+          "src": "$piece_forge",
+          "zh": ""
+        }
+      },
+      "Circlet - Crafting::Crafting station lvl": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Base crafting station level required. Upgrades follow vanilla rules and require one additional station level per quality.",
+          "zh": "所需的制作台基础等级。升级遵循原版规则，每提升一级品质就需要制作台再高一级。"
+        }
+      },
+      "Circlet - Crafting::Repair station lvl": {
+        "name": "修复台等级",
+        "desc": {
+          "src": "Level of repair station required.",
+          "zh": "修复台所需的等级。"
+        }
+      },
+      "Circlet - Recipe::Create": {
+        "name": "创建",
+        "desc": {
+          "src": "Recipe to create circet",
+          "zh": "制作头环的配方"
+        },
+        "value": {
+          "src": "Bronze:10,Ruby:1,SilverNecklace:1,SurtlingCore:10",
+          "zh": ""
+        }
+      },
+      "Circlet - Recipe::Upgrade quality 2": {
+        "name": "升级至品质 2",
+        "desc": {
+          "src": "Recipe to upgrade circet to quality 2",
+          "zh": "将头环升级到品质 2 的配方"
+        },
+        "value": {
+          "src": "Resin:20,LeatherScraps:10,IronNails:10,Chain:1",
+          "zh": ""
+        }
+      },
+      "Circlet - Recipe::Upgrade quality 3": {
+        "name": "升级至品质 3",
+        "desc": {
+          "src": "Recipe to upgrade circet to quality 3",
+          "zh": "将头环升级到品质 3 的配方"
+        },
+        "value": {
+          "src": "Thunderstone:5,Silver:1,JuteRed:2",
+          "zh": ""
+        }
+      },
+      "Circlet - Recipe::Upgrade quality 4": {
+        "name": "升级至品质 4",
+        "desc": {
+          "src": "Recipe to upgrade circet to quality 4",
+          "zh": "将头环升级到品质 4 的配方"
+        },
+        "value": {
+          "src": "Demister:1,BlackCore:1",
+          "zh": ""
+        }
+      },
+      "Circlet - Recipe::Unknown requirement icon color": {
+        "name": "未解锁需求图标颜色",
+        "desc": {
+          "src": "Icon color used for undiscovered upgrade recipe requirements.",
+          "zh": "未解锁的升级配方需求图标所使用的颜色。"
+        }
+      },
+      "Circlet - Restrictions::Helmet white list": {
+        "name": "头盔白名单",
+        "desc": {
+          "src": "List of helmets where hoop can ONLY be used with",
+          "zh": "只能与该头环搭配使用的头盔列表"
+        }
+      },
+      "Circlet - Restrictions::Helmet black list": {
+        "name": "头盔黑名单",
+        "desc": {
+          "src": "List of helmets where hoop can NOT be used with",
+          "zh": "无法与该头环搭配使用的头盔列表"
+        }
+      },
+      "Circlet - Visual state::Enable itemdrop state": {
+        "name": "掉落地面保留状态",
+        "desc": {
+          "src": "Circlet dropped on the ground will preserve light state",
+          "zh": "头环掉落在地时会保留光照状态"
+        }
+      },
+      "Circlet - Visual state::Enable item stand state": {
+        "name": "物品架保留状态",
+        "desc": {
+          "src": "Circlet put on the item stand will preserve light state",
+          "zh": "头环放在物品架上时会保留光照状态"
+        }
+      },
+      "Circlet - Visual state::Enable armor stand state": {
+        "name": "盔甲架保留状态",
+        "desc": {
+          "src": "Circlet put on the armor stand will preserve light state",
+          "zh": "头环放在盔甲架上时会保留光照状态"
+        }
+      },
+      "Circlet - Custom slot::Slot type": {
+        "name": "槽位类型",
+        "desc": {
+          "src": "Custom item slot type. Change it only if you have issues with other mods compatibility. Game restart is recommended after change.",
+          "zh": "自定义物品槽位类型。仅当与其他 MOD 存在兼容问题时才需更改。更改后建议重启游戏。"
+        }
+      },
+      "Circlet - Custom slot::AzuEPI - Create slot": {
+        "name": "AzuEPI - 创建槽位",
+        "desc": {
+          "src": "Create custom equipment slot with AzuExtendedPlayerInventory. Slot will be created/removed on config change.",
+          "zh": "使用 AzuExtendedPlayerInventory 创建自定义装备槽位。槽位会随配置更改而创建/移除。"
+        }
+      },
+      "Circlet - Custom slot::AzuEPI - Slot name": {
+        "name": "AzuEPI - 槽位名称",
+        "desc": {
+          "src": "Custom equipment slot name. Game restart is required to apply changes.",
+          "zh": "自定义装备槽位名称。需重启游戏才能生效。"
+        },
+        "value": {
+          "src": "Circlet",
+          "zh": ""
+        }
+      },
+      "Circlet - Custom slot::AzuEPI - Slot index": {
+        "name": "AzuEPI - 槽位索引",
+        "desc": {
+          "src": "Slot index (position). Remove and add slot to apply changes.",
+          "zh": "槽位索引（位置）。移除并重新添加槽位以应用更改。"
+        }
+      },
+      "Circlet - Custom slot::ExtraSlots - Create slot": {
+        "name": "ExtraSlots - 创建槽位",
+        "desc": {
+          "src": "Create custom equipment slot with ExtraSlots. Slot will be created/removed on config change.",
+          "zh": "使用 ExtraSlots 创建自定义装备槽位。槽位会随配置更改而创建/移除。"
+        }
+      },
+      "Circlet - Custom slot::ExtraSlots - Slot name": {
+        "name": "ExtraSlots - 槽位名称",
+        "desc": {
+          "src": "Custom equipment slot name.",
+          "zh": "自定义装备槽位名称。"
+        },
+        "value": {
+          "src": "Circlet",
+          "zh": ""
+        }
+      },
+      "Circlet - Custom slot::ExtraSlots - Slot index": {
+        "name": "ExtraSlots - 槽位索引",
+        "desc": {
+          "src": "Slot index (position). Remove and add slot to apply changes.",
+          "zh": "槽位索引（位置）。移除并重新添加槽位以应用更改。"
+        }
+      },
+      "Circlet - Custom slot::ExtraSlots - Available after discovery": {
+        "name": "ExtraSlots - 发现后可用",
+        "desc": {
+          "src": "If enabled - slot will be active only if you know circlet item.",
+          "zh": "启用后，仅当你已解锁头环物品时该槽位才会生效。"
+        }
+      },
+      "Hotkeys::Beam widen": {
+        "name": "加宽光束",
+        "desc": {
+          "src": "Widen beam shortcut. [Not Synced with Server]",
+          "zh": "加宽光束的快捷键。[不与服务器同步]"
+        }
+      },
+      "Hotkeys::Beam narrow": {
+        "name": "收窄光束",
+        "desc": {
+          "src": "Narrow beam shortcut. [Not Synced with Server]",
+          "zh": "收窄光束的快捷键。[不与服务器同步]"
+        }
+      },
+      "Hotkeys::Overload": {
+        "name": "超载",
+        "desc": {
+          "src": "Overload shortcut. Blind opponents with a bright flash at the cost of some circlet durability. [Not Synced with Server]",
+          "zh": "过载快捷键。以消耗部分头环耐久为代价，用强光致盲对手。[不与服务器同步]"
+        }
+      },
+      "Hotkeys::Toggle light": {
+        "name": "开关灯光",
+        "desc": {
+          "src": "Toggle main light shortcut. Enable/disable frontlight. [Not Synced with Server]",
+          "zh": "开关主灯的快捷键。开启/关闭前照灯。[不与服务器同步]"
+        }
+      },
+      "Hotkeys::Toggle demister": {
+        "name": "开关驱雾",
+        "desc": {
+          "src": "Toggle demister shortcut. Spawn/despawn demister wisplight. [Not Synced with Server]",
+          "zh": "开关驱雾的快捷键。召唤/收回驱雾光灵。[不与服务器同步]"
+        }
+      },
+      "Hotkeys - Extra::Intensity increase": {
+        "name": "提高强度",
+        "desc": {
+          "src": "Increase intensity shortcut. Light becomes brighter and have more range. Intensity is capped at 150% [Not Synced with Server]",
+          "zh": "提高强度的快捷键。灯光变亮、射程变大，强度上限为 150% [不与服务器同步]"
+        }
+      },
+      "Hotkeys - Extra::Intensity decrease": {
+        "name": "降低强度",
+        "desc": {
+          "src": "Decrease intensity shortcut. Light becomes darker and have less range. Intensity is capped at 50% [Not Synced with Server]",
+          "zh": "降低强度的快捷键。灯光变暗、射程变小，强度下限为 50% [不与服务器同步]"
+        }
+      },
+      "Hotkeys - Extra::Toggle shadows": {
+        "name": "开关阴影",
+        "desc": {
+          "src": "Toggle shadows shortcut. Enables/disables the current light source to emit soft shadows. [Not Synced with Server]",
+          "zh": "开关阴影的快捷键。开启/关闭当前光源投射柔和阴影。[不与服务器同步]"
+        }
+      },
+      "Hotkeys - Extra::Toggle radiance": {
+        "name": "开关聚光",
+        "desc": {
+          "src": "Toggle spotlight shortcut. Enables/disables the radiance when circlet is equipped. [Not Synced with Server]",
+          "zh": "开关聚光灯的快捷键。在佩戴头环时开启/关闭聚光。[不与服务器同步]"
+        }
+      },
+      "Hotkeys - Extra::Toggle radiance with main light": {
+        "name": "随主灯开关聚光",
+        "desc": {
+          "src": "Toggle spotlight with main light. [Not Synced with Server]",
+          "zh": "随主灯一起开关聚光灯。[不与服务器同步]"
+        }
+      },
+      "Light - Default::Max Steps": {
+        "name": "最大档位",
+        "desc": {
+          "src": "Define how many steps of focus the Dverger light beam has. Must be at least 2.",
+          "zh": "设置矮人光束的聚焦档位数。至少为 2。"
+        }
+      },
+      "Light - Default::Min Angle": {
+        "name": "最小角度",
+        "desc": {
+          "src": "The angle of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的角度。"
+        }
+      },
+      "Light - Default::Max Angle": {
+        "name": "最大角度",
+        "desc": {
+          "src": "The angle of the beam at the widest setting.",
+          "zh": "光束在最宽档位的角度。"
+        }
+      },
+      "Light - Default::Min Intensity": {
+        "name": "最小强度",
+        "desc": {
+          "src": "The intensity of the beam at the widest setting.",
+          "zh": "光束在最宽档位的强度。"
+        }
+      },
+      "Light - Default::Max Intensity": {
+        "name": "最大强度",
+        "desc": {
+          "src": "The intensity of the beam at the narrowest setting",
+          "zh": "光束在最窄档位的强度"
+        }
+      },
+      "Light - Default::Min Range": {
+        "name": "最小射程",
+        "desc": {
+          "src": "The range of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的射程。"
+        }
+      },
+      "Light - Default::Max Range": {
+        "name": "最大距离",
+        "desc": {
+          "src": "The range of the beam at the widest setting",
+          "zh": "光束在最宽档位的射程"
+        }
+      },
+      "Light - Default::Point Intensity": {
+        "name": "点光源强度",
+        "desc": {
+          "src": "The intensity of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的强度。"
+        }
+      },
+      "Light - Default::Point Range": {
+        "name": "点光源射程",
+        "desc": {
+          "src": "The range of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的射程。"
+        }
+      },
+      "Light - Default::Spot Intensity": {
+        "name": "聚光灯强度",
+        "desc": {
+          "src": "The intensity of the Dverger spot light.",
+          "zh": "矮人聚光灯的强度。"
+        }
+      },
+      "Light - Default::Spot Range": {
+        "name": "聚光灯射程",
+        "desc": {
+          "src": "The range of the Dverger spot light pool.",
+          "zh": "矮人聚光灯斑的射程。"
+        }
+      },
+      "Light - Quality 2::Max Steps": {
+        "name": "最大档位",
+        "desc": {
+          "src": "Define how many steps of focus the Dverger light beam has. Must be at least 2.",
+          "zh": "设置矮人光束的聚焦档位数。至少为 2。"
+        }
+      },
+      "Light - Quality 2::Min Angle": {
+        "name": "最小角度",
+        "desc": {
+          "src": "The angle of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的角度。"
+        }
+      },
+      "Light - Quality 2::Max Angle": {
+        "name": "最大角度",
+        "desc": {
+          "src": "The angle of the beam at the widest setting.",
+          "zh": "光束在最宽档位的角度。"
+        }
+      },
+      "Light - Quality 2::Min Intensity": {
+        "name": "最小强度",
+        "desc": {
+          "src": "The intensity of the beam at the widest setting.",
+          "zh": "光束在最宽档位的强度。"
+        }
+      },
+      "Light - Quality 2::Max Intensity": {
+        "name": "最大强度",
+        "desc": {
+          "src": "The intensity of the beam at the narrowest setting",
+          "zh": "光束在最窄档位的强度"
+        }
+      },
+      "Light - Quality 2::Min Range": {
+        "name": "最小射程",
+        "desc": {
+          "src": "The range of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的射程。"
+        }
+      },
+      "Light - Quality 2::Max Range": {
+        "name": "最大距离",
+        "desc": {
+          "src": "The range of the beam at the widest setting",
+          "zh": "光束在最宽档位的射程"
+        }
+      },
+      "Light - Quality 2::Point Intensity": {
+        "name": "点光源强度",
+        "desc": {
+          "src": "The intensity of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的强度。"
+        }
+      },
+      "Light - Quality 2::Point Range": {
+        "name": "点光源射程",
+        "desc": {
+          "src": "The range of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的射程。"
+        }
+      },
+      "Light - Quality 2::Spot Intensity": {
+        "name": "聚光灯强度",
+        "desc": {
+          "src": "The intensity of the Dverger spot light.",
+          "zh": "矮人聚光灯的强度。"
+        }
+      },
+      "Light - Quality 2::Spot Range": {
+        "name": "聚光灯射程",
+        "desc": {
+          "src": "The range of the Dverger spot light pool.",
+          "zh": "矮人聚光灯斑的射程。"
+        }
+      },
+      "Light - Quality 3::Max Steps": {
+        "name": "最大档位",
+        "desc": {
+          "src": "Define how many steps of focus the Dverger light beam has. Must be at least 2.",
+          "zh": "设置矮人光束的聚焦档位数。至少为 2。"
+        }
+      },
+      "Light - Quality 3::Min Angle": {
+        "name": "最小角度",
+        "desc": {
+          "src": "The angle of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的角度。"
+        }
+      },
+      "Light - Quality 3::Max Angle": {
+        "name": "最大角度",
+        "desc": {
+          "src": "The angle of the beam at the widest setting.",
+          "zh": "光束在最宽档位的角度。"
+        }
+      },
+      "Light - Quality 3::Min Intensity": {
+        "name": "最小强度",
+        "desc": {
+          "src": "The intensity of the beam at the widest setting.",
+          "zh": "光束在最宽档位的强度。"
+        }
+      },
+      "Light - Quality 3::Max Intensity": {
+        "name": "最大强度",
+        "desc": {
+          "src": "The intensity of the beam at the narrowest setting",
+          "zh": "光束在最窄档位的强度"
+        }
+      },
+      "Light - Quality 3::Min Range": {
+        "name": "最小射程",
+        "desc": {
+          "src": "The range of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的射程。"
+        }
+      },
+      "Light - Quality 3::Max Range": {
+        "name": "最大距离",
+        "desc": {
+          "src": "The range of the beam at the widest setting",
+          "zh": "光束在最宽档位的射程"
+        }
+      },
+      "Light - Quality 3::Point Intensity": {
+        "name": "点光源强度",
+        "desc": {
+          "src": "The intensity of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的强度。"
+        }
+      },
+      "Light - Quality 3::Point Range": {
+        "name": "点光源射程",
+        "desc": {
+          "src": "The range of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的射程。"
+        }
+      },
+      "Light - Quality 3::Spot Intensity": {
+        "name": "聚光灯强度",
+        "desc": {
+          "src": "The intensity of the Dverger spot light.",
+          "zh": "矮人聚光灯的强度。"
+        }
+      },
+      "Light - Quality 3::Spot Range": {
+        "name": "聚光灯射程",
+        "desc": {
+          "src": "The range of the Dverger spot light pool.",
+          "zh": "矮人聚光灯斑的射程。"
+        }
+      },
+      "Light - Quality 4::Max Steps": {
+        "name": "最大档位",
+        "desc": {
+          "src": "Define how many steps of focus the Dverger light beam has. Must be at least 2.",
+          "zh": "设置矮人光束的聚焦档位数。至少为 2。"
+        }
+      },
+      "Light - Quality 4::Min Angle": {
+        "name": "最小角度",
+        "desc": {
+          "src": "The angle of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的角度。"
+        }
+      },
+      "Light - Quality 4::Max Angle": {
+        "name": "最大角度",
+        "desc": {
+          "src": "The angle of the beam at the widest setting.",
+          "zh": "光束在最宽档位的角度。"
+        }
+      },
+      "Light - Quality 4::Min Intensity": {
+        "name": "最小强度",
+        "desc": {
+          "src": "The intensity of the beam at the widest setting.",
+          "zh": "光束在最宽档位的强度。"
+        }
+      },
+      "Light - Quality 4::Max Intensity": {
+        "name": "最大强度",
+        "desc": {
+          "src": "The intensity of the beam at the narrowest setting",
+          "zh": "光束在最窄档位的强度"
+        }
+      },
+      "Light - Quality 4::Min Range": {
+        "name": "最小射程",
+        "desc": {
+          "src": "The range of the beam at the narrowest setting.",
+          "zh": "光束在最窄档位的射程。"
+        }
+      },
+      "Light - Quality 4::Max Range": {
+        "name": "最大距离",
+        "desc": {
+          "src": "The range of the beam at the widest setting",
+          "zh": "光束在最宽档位的射程"
+        }
+      },
+      "Light - Quality 4::Point Intensity": {
+        "name": "点光源强度",
+        "desc": {
+          "src": "The intensity of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的强度。"
+        }
+      },
+      "Light - Quality 4::Point Range": {
+        "name": "点光源射程",
+        "desc": {
+          "src": "The range of the Dverger light pool on the point light setting.",
+          "zh": "点光源模式下矮人光斑的射程。"
+        }
+      },
+      "Light - Quality 4::Spot Intensity": {
+        "name": "聚光灯强度",
+        "desc": {
+          "src": "The intensity of the Dverger spot light.",
+          "zh": "矮人聚光灯的强度。"
+        }
+      },
+      "Light - Quality 4::Spot Range": {
+        "name": "聚光灯射程",
+        "desc": {
+          "src": "The range of the Dverger spot light pool.",
+          "zh": "矮人聚光灯斑的射程。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Circlet Extended": {
+      "src": "Circlet Extended",
+      "zh": "头环扩展",
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Circlet - Features": {
+      "src": "Circlet - Features",
+      "zh": "头环 - 功能",
+      "seg": "names"
+    },
+    "Circlet - Fuel": {
+      "src": "Circlet - Fuel",
+      "zh": "头环 - 燃料",
+      "seg": "names"
+    },
+    "Circlet - Crafting": {
+      "src": "Circlet - Crafting",
+      "zh": "头环 - 制作",
+      "seg": "names"
+    },
+    "Circlet - Recipe": {
+      "src": "Circlet - Recipe",
+      "zh": "头环 - 配方",
+      "seg": "names"
+    },
+    "Circlet - Restrictions": {
+      "src": "Circlet - Restrictions",
+      "zh": "头环 - 限制",
+      "seg": "names"
+    },
+    "Hotkeys - Extra": {
+      "src": "Hotkeys - Extra",
+      "zh": "快捷键 - 额外",
+      "seg": "names"
+    },
+    "Max Steps": {
+      "src": "Max Steps",
+      "zh": "最大档位",
+      "seg": "names"
+    },
+    "Min Angle": {
+      "src": "Min Angle",
+      "zh": "最小角度",
+      "seg": "names"
+    },
+    "Max Angle": {
+      "src": "Max Angle",
+      "zh": "最大角度",
+      "seg": "names"
+    },
+    "Min Intensity": {
+      "src": "Min Intensity",
+      "zh": "最小强度",
+      "seg": "names"
+    },
+    "Max Intensity": {
+      "src": "Max Intensity",
+      "zh": "最大强度",
+      "seg": "names"
+    },
+    "Point Intensity": {
+      "src": "Point Intensity",
+      "zh": "点光源强度",
+      "seg": "names"
+    },
+    "Spot Intensity": {
+      "src": "Spot Intensity",
+      "zh": "聚光灯强度",
+      "seg": "names"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Configuration is locked and can be changed by server admins only.": {
+      "src": "Configuration is locked and can be changed by server admins only.",
+      "zh": "配置已锁定，仅服务器管理员可修改。",
+      "seg": "tips"
+    },
+    "Logging enabled": {
+      "src": "Logging enabled",
+      "zh": "启用日志",
+      "seg": "tips"
+    },
+    "Enable logging. [Not Synced with Server]": {
+      "src": "Enable logging. [Not Synced with Server]",
+      "zh": "启用日志记录。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Light color": {
+      "src": "Light color",
+      "zh": "光照颜色",
+      "seg": "tips"
+    },
+    "Circlet beam light color. Changing this ingame will change current Circlet color [Not Synced with Server]": {
+      "src": "Circlet beam light color. Changing this ingame will change current Circlet color [Not Synced with Server]",
+      "zh": "头环光束的颜色。在游戏中更改会实时改变当前头环的颜色 [不与服务器同步]",
+      "seg": "tips"
+    },
+    "Disable when sleeping": {
+      "src": "Disable when sleeping",
+      "zh": "睡觉时关闭",
+      "seg": "tips"
+    },
+    "Turn off the light when sleeping. [Not Synced with Server]": {
+      "src": "Turn off the light when sleeping. [Not Synced with Server]",
+      "zh": "睡觉时关闭灯光。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Enables shadows toggle": {
+      "src": "Enables shadows toggle",
+      "zh": "启用阴影开关",
+      "seg": "tips"
+    },
+    "Enables option to toggle Circlet's light to emit shadows. Disable if it impacts your performance. [Not Synced with Server]": {
+      "src": "Enables option to toggle Circlet's light to emit shadows. Disable if it impacts your performance. [Not Synced with Server]",
+      "zh": "启用切换头环灯光投射阴影的选项。若影响性能可关闭。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Get features by circlet upgrade": {
+      "src": "Get features by circlet upgrade",
+      "zh": "通过升级头环解锁功能",
+      "seg": "tips"
+    },
+    "Get Circlet features by upgrading it. If False all features are available by default.\nIf True the order of upgrades are \"Default\" -> \"Put on top\" -> \"Overload\" -> \"Demister\"": {
+      "src": "Get Circlet features by upgrading it. If False all features are available by default.\nIf True the order of upgrades are \"Default\" -> \"Put on top\" -> \"Overload\" -> \"Demister\"",
+      "zh": "头环功能随升级逐步解锁。关闭时，所有功能默认全部可用。\n开启后，升级顺序为「默认」→「置于头顶」→「过载」→「除雾」。",
+      "seg": "tips"
+    },
+    "Overload charges": {
+      "src": "Overload charges",
+      "zh": "过载次数",
+      "seg": "tips"
+    },
+    "How many overload charges is available. It is the fraction of durability being damaged on Overload use. x2 if upgrades are disabled or quality is maximum.": {
+      "src": "How many overload charges is available. It is the fraction of durability being damaged on Overload use. x2 if upgrades are disabled or quality is maximum.",
+      "zh": "可用过载次数。数值为每次过载消耗的耐久比例。若禁用升级或品质已满，则翻倍。",
+      "seg": "tips"
+    },
+    "Enable overload": {
+      "src": "Enable overload",
+      "zh": "启用过载",
+      "seg": "tips"
+    },
+    "Enables overload. Press hotkey to blind opponents with a bright flash at the cost of some Circlet durability": {
+      "src": "Enables overload. Press hotkey to blind opponents with a bright flash at the cost of some Circlet durability",
+      "zh": "启用过载。按快捷键，以消耗部分头环耐久为代价，用强光致盲对手",
+      "seg": "tips"
+    },
+    "Enable demister": {
+      "src": "Enable demister",
+      "zh": "启用驱雾",
+      "seg": "tips"
+    },
+    "Enables demister. Press hotkey to spawn a little wisp to push away the mists": {
+      "src": "Enables demister. Press hotkey to spawn a little wisp to push away the mists",
+      "zh": "启用驱雾。按快捷键召唤一只小光灵驱散迷雾",
+      "seg": "tips"
+    },
+    "Enable put on top": {
+      "src": "Enable put on top",
+      "zh": "启用叠戴",
+      "seg": "tips"
+    },
+    "Enables equipping Circlet on top of other helmet. Equip Circlet without using a helmet slot.": {
+      "src": "Enables equipping Circlet on top of other helmet. Equip Circlet without using a helmet slot.",
+      "zh": "允许将头环叠戴在头盔之上。无需占用头盔槽位即可佩戴头环。",
+      "seg": "tips"
+    },
+    "Enable spot light": {
+      "src": "Enable spot light",
+      "zh": "启用聚光灯",
+      "seg": "tips"
+    },
+    "Enables toggleable omnidirectional dim light in a small radius around Circlet bearer. You may want to disable it if you use HipLantern mod.": {
+      "src": "Enables toggleable omnidirectional dim light in a small radius around Circlet bearer. You may want to disable it if you use HipLantern mod.",
+      "zh": "在头环佩戴者周围的小范围内开启可开关的全向微光。若你使用 HipLantern 模组，建议关闭此项。",
+      "seg": "tips"
+    },
+    "Overload emote": {
+      "src": "Overload emote",
+      "zh": "过载表情动作",
+      "seg": "tips"
+    },
+    "Play emote on overload use": {
+      "src": "Play emote on overload use",
+      "zh": "使用过载时播放表情动作",
+      "seg": "tips"
+    },
+    "Basic fuel capacity": {
+      "src": "Basic fuel capacity",
+      "zh": "基础燃料容量",
+      "seg": "tips"
+    },
+    "Time in minutes required to consume all fuel. Set to 0 to not consume fuel.": {
+      "src": "Time in minutes required to consume all fuel. Set to 0 to not consume fuel.",
+      "zh": "耗尽全部燃料所需的分钟数。设为 0 则不消耗燃料。",
+      "seg": "tips"
+    },
+    "Fuel per level": {
+      "src": "Fuel per level",
+      "zh": "每级燃料",
+      "seg": "tips"
+    },
+    "Time in minutes added per quality level": {
+      "src": "Time in minutes added per quality level",
+      "zh": "每提升一级品质增加的分钟数",
+      "seg": "tips"
+    },
+    "Fuel drain min intensity factor": {
+      "src": "Fuel drain min intensity factor",
+      "zh": "最小强度燃料消耗系数",
+      "seg": "tips"
+    },
+    "Fuel drain max intensity factor": {
+      "src": "Fuel drain max intensity factor",
+      "zh": "最大强度燃料消耗系数",
+      "seg": "tips"
+    },
+    "Circlet - Overload demister": {
+      "src": "Circlet - Overload demister",
+      "zh": "头环 - 过载驱雾",
+      "seg": "tips"
+    },
+    "Enable temporary demister on overload": {
+      "src": "Enable temporary demister on overload",
+      "zh": "过载时临时驱雾",
+      "seg": "tips"
+    },
+    "Push away mist on overload activation": {
+      "src": "Push away mist on overload activation",
+      "zh": "激活过载时驱散迷雾",
+      "seg": "tips"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围",
+      "seg": "tips"
+    },
+    "Maximum range": {
+      "src": "Maximum range",
+      "zh": "最大射程",
+      "seg": "tips"
+    },
+    "Time": {
+      "src": "Time",
+      "zh": "时间",
+      "seg": "tips"
+    },
+    "Time to gradually decrease effect radius": {
+      "src": "Time to gradually decrease effect radius",
+      "zh": "效果半径逐渐缩小所需的时间",
+      "seg": "tips"
+    },
+    "Circlet - Put on top": {
+      "src": "Circlet - Put on top",
+      "zh": "头环 - 叠戴",
+      "seg": "tips"
+    },
+    "Equip under helmet": {
+      "src": "Equip under helmet",
+      "zh": "头盔下佩戴",
+      "seg": "tips"
+    },
+    "If enabled - Circlet will be invisible if put on top of the helmet.\nIf disabled - Circlet will replace helmet": {
+      "src": "If enabled - Circlet will be invisible if put on top of the helmet.\nIf disabled - Circlet will replace helmet",
+      "zh": "开启时：头环戴在头盔之上会隐藏。\n关闭时：头环会替换掉头盔。",
+      "seg": "tips"
+    },
+    "Crafting enabled": {
+      "src": "Crafting enabled",
+      "zh": "启用制作",
+      "seg": "tips"
+    },
+    "Enabled recipe to craft circlet.": {
+      "src": "Enabled recipe to craft circlet.",
+      "zh": "启用制作头环的配方。",
+      "seg": "tips"
+    },
+    "Crafting station": {
+      "src": "Crafting station",
+      "zh": "制作台",
+      "seg": "tips"
+    },
+    "Where to craft circet. Leave empty to disable crafting but set repair station.": {
+      "src": "Where to craft circet. Leave empty to disable crafting but set repair station.",
+      "zh": "在何处制作头环。留空则禁用制作，但仍会设置修复台。",
+      "seg": "tips"
+    },
+    "Repair station": {
+      "src": "Repair station",
+      "zh": "修复台",
+      "seg": "tips"
+    },
+    "Additional station where circet can be repaired. Crafting station is always used as well if set.": {
+      "src": "Additional station where circet can be repaired. Crafting station is always used as well if set.",
+      "zh": "可修复头环的额外工作台。若已设置制作台，制作台也始终可用于修复。",
+      "seg": "tips"
+    },
+    "Crafting station lvl": {
+      "src": "Crafting station lvl",
+      "zh": "制作台等级",
+      "seg": "tips"
+    },
+    "Base crafting station level required. Upgrades follow vanilla rules and require one additional station level per quality.": {
+      "src": "Base crafting station level required. Upgrades follow vanilla rules and require one additional station level per quality.",
+      "zh": "所需的制作台基础等级。升级遵循原版规则，每提升一级品质就需要制作台再高一级。",
+      "seg": "tips"
+    },
+    "Repair station lvl": {
+      "src": "Repair station lvl",
+      "zh": "修复台等级",
+      "seg": "tips"
+    },
+    "Level of repair station required.": {
+      "src": "Level of repair station required.",
+      "zh": "修复台所需的等级。",
+      "seg": "tips"
+    },
+    "Recipe to create circet": {
+      "src": "Recipe to create circet",
+      "zh": "制作头环的配方",
+      "seg": "tips"
+    },
+    "Upgrade quality 2": {
+      "src": "Upgrade quality 2",
+      "zh": "升级至品质 2",
+      "seg": "tips"
+    },
+    "Recipe to upgrade circet to quality 2": {
+      "src": "Recipe to upgrade circet to quality 2",
+      "zh": "将头环升级到品质 2 的配方",
+      "seg": "tips"
+    },
+    "Upgrade quality 3": {
+      "src": "Upgrade quality 3",
+      "zh": "升级至品质 3",
+      "seg": "tips"
+    },
+    "Recipe to upgrade circet to quality 3": {
+      "src": "Recipe to upgrade circet to quality 3",
+      "zh": "将头环升级到品质 3 的配方",
+      "seg": "tips"
+    },
+    "Upgrade quality 4": {
+      "src": "Upgrade quality 4",
+      "zh": "升级至品质 4",
+      "seg": "tips"
+    },
+    "Recipe to upgrade circet to quality 4": {
+      "src": "Recipe to upgrade circet to quality 4",
+      "zh": "将头环升级到品质 4 的配方",
+      "seg": "tips"
+    },
+    "Unknown requirement icon color": {
+      "src": "Unknown requirement icon color",
+      "zh": "未解锁需求图标颜色",
+      "seg": "tips"
+    },
+    "Icon color used for undiscovered upgrade recipe requirements.": {
+      "src": "Icon color used for undiscovered upgrade recipe requirements.",
+      "zh": "未解锁的升级配方需求图标所使用的颜色。",
+      "seg": "tips"
+    },
+    "Helmet white list": {
+      "src": "Helmet white list",
+      "zh": "头盔白名单",
+      "seg": "tips"
+    },
+    "List of helmets where hoop can ONLY be used with": {
+      "src": "List of helmets where hoop can ONLY be used with",
+      "zh": "只能与该头环搭配使用的头盔列表",
+      "seg": "tips"
+    },
+    "Helmet black list": {
+      "src": "Helmet black list",
+      "zh": "头盔黑名单",
+      "seg": "tips"
+    },
+    "List of helmets where hoop can NOT be used with": {
+      "src": "List of helmets where hoop can NOT be used with",
+      "zh": "无法与该头环搭配使用的头盔列表",
+      "seg": "tips"
+    },
+    "Circlet - Visual state": {
+      "src": "Circlet - Visual state",
+      "zh": "头环 - 视觉状态",
+      "seg": "tips"
+    },
+    "Enable itemdrop state": {
+      "src": "Enable itemdrop state",
+      "zh": "掉落地面保留状态",
+      "seg": "tips"
+    },
+    "Circlet dropped on the ground will preserve light state": {
+      "src": "Circlet dropped on the ground will preserve light state",
+      "zh": "头环掉落在地时会保留光照状态",
+      "seg": "tips"
+    },
+    "Enable item stand state": {
+      "src": "Enable item stand state",
+      "zh": "物品架保留状态",
+      "seg": "tips"
+    },
+    "Circlet put on the item stand will preserve light state": {
+      "src": "Circlet put on the item stand will preserve light state",
+      "zh": "头环放在物品架上时会保留光照状态",
+      "seg": "tips"
+    },
+    "Enable armor stand state": {
+      "src": "Enable armor stand state",
+      "zh": "盔甲架保留状态",
+      "seg": "tips"
+    },
+    "Circlet put on the armor stand will preserve light state": {
+      "src": "Circlet put on the armor stand will preserve light state",
+      "zh": "头环放在盔甲架上时会保留光照状态",
+      "seg": "tips"
+    },
+    "Circlet - Custom slot": {
+      "src": "Circlet - Custom slot",
+      "zh": "头环 - 自定义槽位",
+      "seg": "tips"
+    },
+    "Slot type": {
+      "src": "Slot type",
+      "zh": "槽位类型",
+      "seg": "tips"
+    },
+    "Custom item slot type. Change it only if you have issues with other mods compatibility. Game restart is recommended after change.": {
+      "src": "Custom item slot type. Change it only if you have issues with other mods compatibility. Game restart is recommended after change.",
+      "zh": "自定义物品槽位类型。仅当与其他 MOD 存在兼容问题时才需更改。更改后建议重启游戏。",
+      "seg": "tips"
+    },
+    "AzuEPI - Create slot": {
+      "src": "AzuEPI - Create slot",
+      "zh": "AzuEPI - 创建槽位",
+      "seg": "tips"
+    },
+    "Create custom equipment slot with AzuExtendedPlayerInventory. Slot will be created/removed on config change.": {
+      "src": "Create custom equipment slot with AzuExtendedPlayerInventory. Slot will be created/removed on config change.",
+      "zh": "使用 AzuExtendedPlayerInventory 创建自定义装备槽位。槽位会随配置更改而创建/移除。",
+      "seg": "tips"
+    },
+    "AzuEPI - Slot name": {
+      "src": "AzuEPI - Slot name",
+      "zh": "AzuEPI - 槽位名称",
+      "seg": "tips"
+    },
+    "Custom equipment slot name. Game restart is required to apply changes.": {
+      "src": "Custom equipment slot name. Game restart is required to apply changes.",
+      "zh": "自定义装备槽位名称。需重启游戏才能生效。",
+      "seg": "tips"
+    },
+    "AzuEPI - Slot index": {
+      "src": "AzuEPI - Slot index",
+      "zh": "AzuEPI - 槽位索引",
+      "seg": "tips"
+    },
+    "Slot index (position). Remove and add slot to apply changes.": {
+      "src": "Slot index (position). Remove and add slot to apply changes.",
+      "zh": "槽位索引（位置）。移除并重新添加槽位以应用更改。",
+      "seg": "tips"
+    },
+    "ExtraSlots - Create slot": {
+      "src": "ExtraSlots - Create slot",
+      "zh": "ExtraSlots - 创建槽位",
+      "seg": "tips"
+    },
+    "Create custom equipment slot with ExtraSlots. Slot will be created/removed on config change.": {
+      "src": "Create custom equipment slot with ExtraSlots. Slot will be created/removed on config change.",
+      "zh": "使用 ExtraSlots 创建自定义装备槽位。槽位会随配置更改而创建/移除。",
+      "seg": "tips"
+    },
+    "ExtraSlots - Slot name": {
+      "src": "ExtraSlots - Slot name",
+      "zh": "ExtraSlots - 槽位名称",
+      "seg": "tips"
+    },
+    "Custom equipment slot name.": {
+      "src": "Custom equipment slot name.",
+      "zh": "自定义装备槽位名称。",
+      "seg": "tips"
+    },
+    "ExtraSlots - Slot index": {
+      "src": "ExtraSlots - Slot index",
+      "zh": "ExtraSlots - 槽位索引",
+      "seg": "tips"
+    },
+    "ExtraSlots - Available after discovery": {
+      "src": "ExtraSlots - Available after discovery",
+      "zh": "ExtraSlots - 发现后可用",
+      "seg": "tips"
+    },
+    "If enabled - slot will be active only if you know circlet item.": {
+      "src": "If enabled - slot will be active only if you know circlet item.",
+      "zh": "启用后，仅当你已解锁头环物品时该槽位才会生效。",
+      "seg": "tips"
+    },
+    "Hotkeys": {
+      "src": "Hotkeys",
+      "zh": "快捷键",
+      "seg": "tips"
+    },
+    "Beam widen": {
+      "src": "Beam widen",
+      "zh": "加宽光束",
+      "seg": "tips"
+    },
+    "Widen beam shortcut. [Not Synced with Server]": {
+      "src": "Widen beam shortcut. [Not Synced with Server]",
+      "zh": "加宽光束的快捷键。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Beam narrow": {
+      "src": "Beam narrow",
+      "zh": "收窄光束",
+      "seg": "tips"
+    },
+    "Narrow beam shortcut. [Not Synced with Server]": {
+      "src": "Narrow beam shortcut. [Not Synced with Server]",
+      "zh": "收窄光束的快捷键。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Overload shortcut. Blind opponents with a bright flash at the cost of some circlet durability. [Not Synced with Server]": {
+      "src": "Overload shortcut. Blind opponents with a bright flash at the cost of some circlet durability. [Not Synced with Server]",
+      "zh": "过载快捷键。以消耗部分头环耐久为代价，用强光致盲对手。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Toggle light": {
+      "src": "Toggle light",
+      "zh": "开关灯光",
+      "seg": "tips"
+    },
+    "Toggle main light shortcut. Enable/disable frontlight. [Not Synced with Server]": {
+      "src": "Toggle main light shortcut. Enable/disable frontlight. [Not Synced with Server]",
+      "zh": "开关主灯的快捷键。开启/关闭前照灯。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Toggle demister": {
+      "src": "Toggle demister",
+      "zh": "开关驱雾",
+      "seg": "tips"
+    },
+    "Toggle demister shortcut. Spawn/despawn demister wisplight. [Not Synced with Server]": {
+      "src": "Toggle demister shortcut. Spawn/despawn demister wisplight. [Not Synced with Server]",
+      "zh": "开关驱雾的快捷键。召唤/收回驱雾光灵。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Intensity increase": {
+      "src": "Intensity increase",
+      "zh": "提高强度",
+      "seg": "tips"
+    },
+    "Increase intensity shortcut. Light becomes brighter and have more range. Intensity is capped at 150% [Not Synced with Server]": {
+      "src": "Increase intensity shortcut. Light becomes brighter and have more range. Intensity is capped at 150% [Not Synced with Server]",
+      "zh": "提高强度的快捷键。灯光变亮、射程变大，强度上限为 150% [不与服务器同步]",
+      "seg": "tips"
+    },
+    "Intensity decrease": {
+      "src": "Intensity decrease",
+      "zh": "降低强度",
+      "seg": "tips"
+    },
+    "Decrease intensity shortcut. Light becomes darker and have less range. Intensity is capped at 50% [Not Synced with Server]": {
+      "src": "Decrease intensity shortcut. Light becomes darker and have less range. Intensity is capped at 50% [Not Synced with Server]",
+      "zh": "降低强度的快捷键。灯光变暗、射程变小，强度下限为 50% [不与服务器同步]",
+      "seg": "tips"
+    },
+    "Toggle shadows": {
+      "src": "Toggle shadows",
+      "zh": "开关阴影",
+      "seg": "tips"
+    },
+    "Toggle shadows shortcut. Enables/disables the current light source to emit soft shadows. [Not Synced with Server]": {
+      "src": "Toggle shadows shortcut. Enables/disables the current light source to emit soft shadows. [Not Synced with Server]",
+      "zh": "开关阴影的快捷键。开启/关闭当前光源投射柔和阴影。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Toggle radiance": {
+      "src": "Toggle radiance",
+      "zh": "开关聚光",
+      "seg": "tips"
+    },
+    "Toggle spotlight shortcut. Enables/disables the radiance when circlet is equipped. [Not Synced with Server]": {
+      "src": "Toggle spotlight shortcut. Enables/disables the radiance when circlet is equipped. [Not Synced with Server]",
+      "zh": "开关聚光灯的快捷键。在佩戴头环时开启/关闭聚光。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Toggle radiance with main light": {
+      "src": "Toggle radiance with main light",
+      "zh": "随主灯开关聚光",
+      "seg": "tips"
+    },
+    "Toggle spotlight with main light. [Not Synced with Server]": {
+      "src": "Toggle spotlight with main light. [Not Synced with Server]",
+      "zh": "随主灯一起开关聚光灯。[不与服务器同步]",
+      "seg": "tips"
+    },
+    "Light - Default": {
+      "src": "Light - Default",
+      "zh": "光照 - 默认",
+      "seg": "tips"
+    },
+    "Define how many steps of focus the Dverger light beam has. Must be at least 2.": {
+      "src": "Define how many steps of focus the Dverger light beam has. Must be at least 2.",
+      "zh": "设置矮人光束的聚焦档位数。至少为 2。",
+      "seg": "tips"
+    },
+    "The angle of the beam at the narrowest setting.": {
+      "src": "The angle of the beam at the narrowest setting.",
+      "zh": "光束在最窄档位的角度。",
+      "seg": "tips"
+    },
+    "The angle of the beam at the widest setting.": {
+      "src": "The angle of the beam at the widest setting.",
+      "zh": "光束在最宽档位的角度。",
+      "seg": "tips"
+    },
+    "The intensity of the beam at the widest setting.": {
+      "src": "The intensity of the beam at the widest setting.",
+      "zh": "光束在最宽档位的强度。",
+      "seg": "tips"
+    },
+    "The intensity of the beam at the narrowest setting": {
+      "src": "The intensity of the beam at the narrowest setting",
+      "zh": "光束在最窄档位的强度",
+      "seg": "tips"
+    },
+    "Min Range": {
+      "src": "Min Range",
+      "zh": "最小射程",
+      "seg": "tips"
+    },
+    "The range of the beam at the narrowest setting.": {
+      "src": "The range of the beam at the narrowest setting.",
+      "zh": "光束在最窄档位的射程。",
+      "seg": "tips"
+    },
+    "Max Range": {
+      "src": "Max Range",
+      "zh": "最大射程",
+      "seg": "tips"
+    },
+    "The range of the beam at the widest setting": {
+      "src": "The range of the beam at the widest setting",
+      "zh": "光束在最宽档位的射程",
+      "seg": "tips"
+    },
+    "The intensity of the Dverger light pool on the point light setting.": {
+      "src": "The intensity of the Dverger light pool on the point light setting.",
+      "zh": "点光源模式下矮人光斑的强度。",
+      "seg": "tips"
+    },
+    "Point Range": {
+      "src": "Point Range",
+      "zh": "点光源射程",
+      "seg": "tips"
+    },
+    "The range of the Dverger light pool on the point light setting.": {
+      "src": "The range of the Dverger light pool on the point light setting.",
+      "zh": "点光源模式下矮人光斑的射程。",
+      "seg": "tips"
+    },
+    "The intensity of the Dverger spot light.": {
+      "src": "The intensity of the Dverger spot light.",
+      "zh": "矮人聚光灯的强度。",
+      "seg": "tips"
+    },
+    "Spot Range": {
+      "src": "Spot Range",
+      "zh": "聚光灯射程",
+      "seg": "tips"
+    },
+    "The range of the Dverger spot light pool.": {
+      "src": "The range of the Dverger spot light pool.",
+      "zh": "矮人聚光灯斑的射程。",
+      "seg": "tips"
+    },
+    "Light - Quality 2": {
+      "src": "Light - Quality 2",
+      "zh": "光照 - 品质 2",
+      "seg": "tips"
+    },
+    "Light - Quality 3": {
+      "src": "Light - Quality 3",
+      "zh": "光照 - 品质 3",
+      "seg": "tips"
+    },
+    "Light - Quality 4": {
+      "src": "Light - Quality 4",
+      "zh": "光照 - 品质 4",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Toggle": {
+      "src": "Toggle",
+      "zh": "切换",
+      "seg": "tips"
+    },
+    "Demister": {
+      "src": "Demister",
+      "zh": "除雾器",
+      "seg": "tips"
+    },
+    "lightning": {
+      "src": "lightning",
+      "zh": "闪电",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "昵称",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Show when helmet equipped": {
+      "src": "Show when helmet equipped",
+      "zh": "佩戴头盔时显示"
+    },
+    "Comma separated list. If you have \"Equip under helmet\" enabled and wear a helmet from that list the Circlet will be shown.\nAdd identifier \"": {
+      "src": "Comma separated list. If you have \"Equip under helmet\" enabled and wear a helmet from that list the Circlet will be shown.\nAdd identifier \"",
+      "zh": "以逗号分隔的列表。若你启用了“戴在头盔下”并佩戴列表中的头盔，将显示头环。\n添加标识符 \""
+    },
+    "\" to show circlet with every helmet equiped. Use that to test how it looks with different helmets.\nThere is only Troll Leather Helmet of Vanilla helmets that looks good with Circlet.": {
+      "src": "\" to show circlet with every helmet equiped. Use that to test how it looks with different helmets.\nThere is only Troll Leather Helmet of Vanilla helmets that looks good with Circlet.",
+      "zh": "\" 则佩戴任何头盔时都会显示头环。可用它测试不同头盔下的外观效果。\n原版头盔中只有巨魔皮头盔与头环搭配效果较好。"
+    },
+    "Force off": {
+      "src": "Force off",
+      "zh": "强制关闭"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开"
+    },
+    "Toggle spot": {
+      "src": "Toggle spot",
+      "zh": "开关聚光灯"
+    },
+    "Factor of fuel drain when intensity is at minimum": {
+      "src": "Factor of fuel drain when intensity is at minimum",
+      "zh": "亮度为最低时的燃料消耗系数",
+      "from": "legacy"
+    },
+    "Factor of fuel drain when intensity is at maximum": {
+      "src": "Factor of fuel drain when intensity is at maximum",
+      "zh": "亮度为最高时的燃料消耗系数",
+      "from": "legacy"
+    },
+    "Particle System Force Field": {
+      "src": "Particle System Force Field",
+      "zh": "粒子系统力场",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Widen {0}",
+      "replacement": "加宽 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CircletExtended.DvergerLightController.StateChanged"
+      ]
+    },
+    {
+      "template": "Narrow {0}",
+      "replacement": "收窄 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CircletExtended.DvergerLightController.StateChanged"
+      ]
+    },
+    {
+      "template": "Increase intensity {0}%",
+      "replacement": "亮度提高 {0}%",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CircletExtended.DvergerLightController.StateChanged"
+      ]
+    },
+    {
+      "template": "Decrease intensity {0}%",
+      "replacement": "亮度降低 {0}%",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CircletExtended.DvergerLightController.StateChanged"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "mp_panel_cmd_demister": {
+      "src": "Demister",
+      "zh": "除雾"
+    },
+    "mp_boss_damage_lightning": {
+      "src": "lightning",
+      "zh": "闪电"
+    }
+  }
+}

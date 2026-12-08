@@ -1,0 +1,1065 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.hex.resourcetracker",
+    "targetName": "HexResourceTracker",
+    "targetVersion": "1.6.1",
+    "displayName": "HexResourceTracker - 资源追踪",
+    "md5": "7299f8411a1136d08bbab2c5ceba93f8",
+    "size": 64512
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "Tracking Mode": "追踪模式",
+      "Dungeon Labels": "地牢标签",
+      "Deposit Labels": "矿脉标签",
+      "Resources To Track": "追踪的资源",
+      "Dungeons To Track": "要追踪的地牢",
+      "Creatures To Track": "追踪的生物"
+    },
+    "config": {
+      "General::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable or disable the HexResourceTracker mod.",
+          "zh": "启用或禁用 HexResourceTracker 模组。"
+        }
+      },
+      "Tracking Mode::Tracking Mode": {
+        "name": "追踪模式",
+        "desc": {
+          "src": "Controls how tracked map objects are discovered. ZoneBased adds pins as Valheim loads zones. RangeScanner only displays tracked objects within the configured range of the player.",
+          "zh": "决定追踪的地图物件如何被发现。按区域：游戏加载区域时逐个添加图钉。范围扫描：只显示玩家设定范围内被追踪的物件。"
+        },
+        "value:ZoneBased": "区域制",
+        "value:RangeScanner": "范围扫描"
+      },
+      "Tracking Mode::Tracking Range": {
+        "name": "追踪范围",
+        "desc": {
+          "src": "Maximum distance in meters from the player to track resources, dungeons, and creatures when using RangeScanner mode.",
+          "zh": "使用范围扫描模式时，能从玩家身边追踪资源、地下城和生物的最远距离（米）。"
+        }
+      },
+      "Dungeon Labels::Hide Dungeon Labels": {
+        "name": "隐藏地牢标签",
+        "desc": {
+          "src": "Hide labels on tracked dungeon pins.",
+          "zh": "隐藏已追踪地牢标记上的标签。"
+        }
+      },
+      "Dungeon Labels::Burial Chamber Label": {
+        "name": "诡秘墓穴标签",
+        "desc": {
+          "src": "Label displayed for Burial Chamber.",
+          "zh": "为诡秘墓穴显示的标签。"
+        },
+        "value": {
+          "src": "Burial Chamber",
+          "zh": ""
+        }
+      },
+      "Dungeon Labels::Sunken Crypt Label": {
+        "name": "地下圣堂标签",
+        "desc": {
+          "src": "Label displayed for Sunken Crypt.",
+          "zh": "为地下圣堂显示的标签。"
+        },
+        "value": {
+          "src": "Sunken Crypt",
+          "zh": ""
+        }
+      },
+      "Dungeon Labels::Frost Cave Label": {
+        "name": "冰霜洞穴标签",
+        "desc": {
+          "src": "Label displayed for Frost Cave.",
+          "zh": "为冰霜洞穴显示的标签。"
+        },
+        "value": {
+          "src": "Frost Cave",
+          "zh": ""
+        }
+      },
+      "Dungeon Labels::Infested Mine Label": {
+        "name": "腐疫矿区标签",
+        "desc": {
+          "src": "Label displayed for Infested Mine.",
+          "zh": "为腐疫矿区显示的标签。"
+        },
+        "value": {
+          "src": "Infested Mine",
+          "zh": ""
+        }
+      },
+      "Dungeon Labels::Morkhalla Label": {
+        "name": "莫克哈拉标签",
+        "desc": {
+          "src": "Label displayed for Morkhalla.",
+          "zh": "为莫克哈拉显示的标签。"
+        },
+        "value": {
+          "src": "Morkhalla",
+          "zh": ""
+        }
+      },
+      "Dungeon Labels::Winding Tunnel Label": {
+        "name": "蜿蜒隧道标签",
+        "desc": {
+          "src": "Label displayed for Winding Tunnel.",
+          "zh": "为蜿蜒隧道显示的标签。"
+        },
+        "value": {
+          "src": "Winding Tunnel",
+          "zh": ""
+        }
+      },
+      "Deposit Labels::Hide Deposit Labels": {
+        "name": "隐藏矿脉标签",
+        "desc": {
+          "src": "Hide labels on tracked deposit pins.",
+          "zh": "隐藏已追踪矿脉标记上的标签。"
+        }
+      },
+      "Resources To Track::Track Mushrooms": {
+        "name": "追踪蘑菇",
+        "desc": {
+          "src": "Enable or disable tracking for Mushrooms.",
+          "zh": "启用或禁用对蘑菇的追踪。"
+        }
+      },
+      "Resources To Track::Track Dandelions": {
+        "name": "追踪蒲公英",
+        "desc": {
+          "src": "Enable or disable tracking for Dandelions.",
+          "zh": "启用或禁用对蒲公英的追踪。"
+        }
+      },
+      "Resources To Track::Track Raspberries": {
+        "name": "追踪覆盆子",
+        "desc": {
+          "src": "Enable or disable tracking for Raspberries.",
+          "zh": "启用或禁用对覆盆子的追踪。"
+        }
+      },
+      "Resources To Track::Track Blueberries": {
+        "name": "追踪蓝莓",
+        "desc": {
+          "src": "Enable or disable tracking for Blueberries.",
+          "zh": "启用或禁用对蓝莓的追踪。"
+        }
+      },
+      "Resources To Track::Track Thistle": {
+        "name": "追踪蓟草",
+        "desc": {
+          "src": "Enable or disable tracking for Thistle.",
+          "zh": "启用或禁用对蓟草的追踪。"
+        }
+      },
+      "Resources To Track::Track Carrot Seeds": {
+        "name": "追踪胡萝卜种子",
+        "desc": {
+          "src": "Enable or disable tracking for Carrot Seeds.",
+          "zh": "启用或禁用对胡萝卜种子的追踪。"
+        }
+      },
+      "Resources To Track::Track Copper": {
+        "name": "追踪铜",
+        "desc": {
+          "src": "Enable or disable tracking for Copper.",
+          "zh": "启用或禁用对铜的追踪。"
+        }
+      },
+      "Deposit Labels::Copper Label": {
+        "name": "铜矿标签",
+        "desc": {
+          "src": "Label displayed for Copper deposits.",
+          "zh": "为铜矿脉显示的标签。"
+        },
+        "value": {
+          "src": "Copper",
+          "zh": ""
+        }
+      },
+      "Resources To Track::Track Turnip Seeds": {
+        "name": "追踪芜菁种子",
+        "desc": {
+          "src": "Enable or disable tracking for Turnip Seeds.",
+          "zh": "启用或禁用对芜菁种子的追踪。"
+        }
+      },
+      "Resources To Track::Track Dragon Eggs": {
+        "name": "追踪龙蛋",
+        "desc": {
+          "src": "Enable or disable tracking for Dragon Eggs.",
+          "zh": "启用或禁用对龙蛋的追踪。"
+        }
+      },
+      "Resources To Track::Track Onion Seeds": {
+        "name": "追踪洋葱种子",
+        "desc": {
+          "src": "Enable or disable tracking for Onion Seeds.",
+          "zh": "启用或禁用对洋葱种子的追踪。"
+        }
+      },
+      "Resources To Track::Track Silver": {
+        "name": "追踪银",
+        "desc": {
+          "src": "Enable or disable tracking for Silver.",
+          "zh": "启用或禁用对银的追踪。"
+        }
+      },
+      "Deposit Labels::Silver Label": {
+        "name": "银矿标签",
+        "desc": {
+          "src": "Label displayed for Silver deposits.",
+          "zh": "为银矿脉显示的标签。"
+        },
+        "value": {
+          "src": "Silver",
+          "zh": ""
+        }
+      },
+      "Resources To Track::Track Flax": {
+        "name": "追踪亚麻",
+        "desc": {
+          "src": "Enable or disable tracking for Flax.",
+          "zh": "启用或禁用对亚麻的追踪。"
+        }
+      },
+      "Resources To Track::Track Barley": {
+        "name": "追踪大麦",
+        "desc": {
+          "src": "Enable or disable tracking for Barley.",
+          "zh": "启用或禁用对大麦的追踪。"
+        }
+      },
+      "Resources To Track::Track Cloudberries": {
+        "name": "追踪云莓",
+        "desc": {
+          "src": "Enable or disable tracking for Cloudberries.",
+          "zh": "启用或禁用对云莓的追踪。"
+        }
+      },
+      "Resources To Track::Track Jotun Puffs": {
+        "name": "追踪巨人泡泡",
+        "desc": {
+          "src": "Enable or disable tracking for Jotun Puffs.",
+          "zh": "启用或禁用对巨人泡泡的追踪。"
+        }
+      },
+      "Resources To Track::Track Magecap": {
+        "name": "追踪法师帽菇",
+        "desc": {
+          "src": "Enable or disable tracking for Magecap.",
+          "zh": "启用或禁用对法师帽菇的追踪。"
+        }
+      },
+      "Resources To Track::Track Giant Skull": {
+        "name": "追踪巨型头骨",
+        "desc": {
+          "src": "Enable or disable tracking for Giant Skull.",
+          "zh": "启用或禁用对巨型头骨的追踪。"
+        }
+      },
+      "Deposit Labels::Giant Skull Label": {
+        "name": "巨型头骨标签",
+        "desc": {
+          "src": "Label displayed for Giant Skull deposits.",
+          "zh": "为巨型头骨矿脉显示的标签。"
+        },
+        "value": {
+          "src": "Giant Skull",
+          "zh": ""
+        }
+      },
+      "Resources To Track::Track Vineberries": {
+        "name": "追踪酒莓",
+        "desc": {
+          "src": "Enable or disable tracking for Vineberries.",
+          "zh": "启用或禁用对酒莓的追踪。"
+        }
+      },
+      "Resources To Track::Track Smoke Puffs": {
+        "name": "追踪余烬泡泡",
+        "desc": {
+          "src": "Enable or disable tracking for Smoke Puffs.",
+          "zh": "启用或禁用对余烬泡泡的追踪。"
+        }
+      },
+      "Resources To Track::Track Fiddleheads": {
+        "name": "追踪蕨菜花",
+        "desc": {
+          "src": "Enable or disable tracking for Fiddleheads.",
+          "zh": "启用或禁用对蕨菜花的追踪。"
+        }
+      },
+      "Resources To Track::Track Flametal": {
+        "name": "追踪焰金属",
+        "desc": {
+          "src": "Enable or disable tracking for Flametal.",
+          "zh": "启用或禁用对焰金属的追踪。"
+        }
+      },
+      "Deposit Labels::Flametal Label": {
+        "name": "焰金属标签",
+        "desc": {
+          "src": "Label displayed for Flametal deposits.",
+          "zh": "为焰金属矿脉显示的标签。"
+        },
+        "value": {
+          "src": "Flametal",
+          "zh": ""
+        }
+      },
+      "Resources To Track::Track Lingonberries": {
+        "name": "追踪越橘",
+        "desc": {
+          "src": "Enable or disable tracking for Lingonberries.",
+          "zh": "启用或禁用对越橘的追踪。"
+        }
+      },
+      "Resources To Track::Track Kale Seeds": {
+        "name": "追踪羽衣甘蓝种子",
+        "desc": {
+          "src": "Enable or disable tracking for Kale Seeds.",
+          "zh": "启用或禁用对羽衣甘蓝种子的追踪。"
+        }
+      },
+      "Resources To Track::Track Oat Seeds": {
+        "name": "追踪燕麦种子",
+        "desc": {
+          "src": "Enable or disable tracking for Oat Seeds.",
+          "zh": "开启或关闭对燕麦种子的追踪。"
+        }
+      },
+      "Resources To Track::Track Potato Seeds": {
+        "name": "追踪土豆种子",
+        "desc": {
+          "src": "Enable or disable tracking for Potato Seeds.",
+          "zh": "开启或关闭对土豆种子的追踪。"
+        }
+      },
+      "Dungeons To Track::Track Burial Chambers": {
+        "name": "追踪诡秘墓穴",
+        "desc": {
+          "src": "Enable or disable tracking for Burial Chambers.",
+          "zh": "启用或禁用对诡秘墓穴的追踪。"
+        }
+      },
+      "Dungeons To Track::Track Sunken Crypts": {
+        "name": "追踪地下圣堂",
+        "desc": {
+          "src": "Enable or disable tracking for Sunken Crypts.",
+          "zh": "启用或禁用对地下圣堂的追踪。"
+        }
+      },
+      "Dungeons To Track::Track Frost Caves": {
+        "name": "追踪冰霜洞穴",
+        "desc": {
+          "src": "Enable or disable tracking for Frost Caves.",
+          "zh": "启用或禁用对冰霜洞穴的追踪。"
+        }
+      },
+      "Dungeons To Track::Track Infested Mines": {
+        "name": "追踪腐疫矿区",
+        "desc": {
+          "src": "Enable or disable tracking for Infested Mines.",
+          "zh": "启用或禁用对腐疫矿区的追踪。"
+        }
+      },
+      "Dungeons To Track::Track Morkhalla": {
+        "name": "追踪莫克哈拉",
+        "desc": {
+          "src": "Enable or disable tracking for Morkhalla.",
+          "zh": "启用或禁用对莫克哈拉的追踪。"
+        }
+      },
+      "Dungeons To Track::Track Winding Tunnel": {
+        "name": "追踪蜿蜒隧道",
+        "desc": {
+          "src": "Enable or disable tracking for Winding Tunnel.",
+          "zh": "启用或禁用对蜿蜒隧道的追踪。"
+        }
+      },
+      "Creatures To Track::Track Deer": {
+        "name": "追踪鹿",
+        "desc": {
+          "src": "Enable or disable tracking for Deer.",
+          "zh": "是否追踪鹿。"
+        }
+      },
+      "Creatures To Track::Track Boar": {
+        "name": "追踪鬓猪",
+        "desc": {
+          "src": "Enable or disable tracking for Boar.",
+          "zh": "是否追踪鬓猪。"
+        }
+      },
+      "Creatures To Track::Track Hare": {
+        "name": "追踪野兔",
+        "desc": {
+          "src": "Enable or disable tracking for Hare.",
+          "zh": "是否追踪野兔。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Burial Chambers": {
+      "src": "Burial Chambers",
+      "zh": "诡秘墓穴",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Burial Chamber": {
+      "src": "Burial Chamber",
+      "zh": "诡秘墓穴",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Sunken Crypts": {
+      "src": "Sunken Crypts",
+      "zh": "地下圣堂",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Sunken Crypt": {
+      "src": "Sunken Crypt",
+      "zh": "地下圣堂",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Frost Caves": {
+      "src": "Frost Caves",
+      "zh": "冰霜洞穴",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Frost Cave": {
+      "src": "Frost Cave",
+      "zh": "冰霜洞穴",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Infested Mines": {
+      "src": "Infested Mines",
+      "zh": "腐疫矿区",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Infested Mine": {
+      "src": "Infested Mine",
+      "zh": "腐疫矿区",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Winding Tunnel": {
+      "src": "Winding Tunnel",
+      "zh": "蜿蜒隧道",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Winding Tunnels": {
+      "src": "Winding Tunnels",
+      "zh": "蜿蜒隧道",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ],
+      "seg": "names"
+    },
+    "Carrot Seeds": {
+      "src": "Carrot Seeds",
+      "zh": "胡萝卜种子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Turnip Seeds": {
+      "src": "Turnip Seeds",
+      "zh": "芜菁种子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Dragon Eggs": {
+      "src": "Dragon Eggs",
+      "zh": "龙蛋",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Onion Seeds": {
+      "src": "Onion Seeds",
+      "zh": "洋葱种子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Jotun Puffs": {
+      "src": "Jotun Puffs",
+      "zh": "巨人泡泡",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Giant Skull": {
+      "src": "Giant Skull",
+      "zh": "巨型头骨",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Smoke Puffs": {
+      "src": "Smoke Puffs",
+      "zh": "余烬泡泡",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Kale Seeds": {
+      "src": "Kale Seeds",
+      "zh": "羽衣甘蓝种子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Oat Seeds": {
+      "src": "Oat Seeds",
+      "zh": "燕麦种子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names",
+      "zhsrc": "official"
+    },
+    "Potato Seeds": {
+      "src": "Potato Seeds",
+      "zh": "",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "names"
+    },
+    "Map Tracking": {
+      "src": "Map Tracking",
+      "zh": "地图追踪",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Enable": {
+      "src": "Enable",
+      "zh": "启用",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Enable or disable the HexResourceTracker mod.": {
+      "src": "Enable or disable the HexResourceTracker mod.",
+      "zh": "启用或禁用 HexResourceTracker 模组。",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Tracking Mode": {
+      "src": "Tracking Mode",
+      "zh": "追踪模式",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Controls how tracked map objects are discovered. ZoneBased adds pins as Valheim loads zones. RangeScanner only displays tracked objects within the configured range of the player.": {
+      "src": "Controls how tracked map objects are discovered. ZoneBased adds pins as Valheim loads zones. RangeScanner only displays tracked objects within the configured range of the player.",
+      "zh": "决定追踪的地图物件如何被发现。按区域：游戏加载区域时逐个添加图钉。范围扫描：只显示玩家设定范围内被追踪的物件。",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Tracking Range": {
+      "src": "Tracking Range",
+      "zh": "追踪范围",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Dungeon Labels": {
+      "src": "Dungeon Labels",
+      "zh": "地牢标签",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.BindDungeonLabel",
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Hide Dungeon Labels": {
+      "src": "Hide Dungeon Labels",
+      "zh": "隐藏地牢标签",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Hide labels on tracked dungeon pins.": {
+      "src": "Hide labels on tracked dungeon pins.",
+      "zh": "隐藏已追踪地牢标记上的标签。",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Deposit Labels": {
+      "src": "Deposit Labels",
+      "zh": "矿脉标签",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.BindDepositLabel",
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Hide Deposit Labels": {
+      "src": "Hide Deposit Labels",
+      "zh": "隐藏矿脉标签",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Hide labels on tracked deposit pins.": {
+      "src": "Hide labels on tracked deposit pins.",
+      "zh": "隐藏已追踪矿脉标记上的标签。",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Track": {
+      "src": "Track",
+      "zh": "追踪",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.BindCreature",
+        "method:HexResourceTracker.PluginConfig.BindDungeon",
+        "method:HexResourceTracker.PluginConfig.BindResource"
+      ],
+      "seg": "tips"
+    },
+    "Resources": {
+      "src": "Resources",
+      "zh": "资源",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerMapOverlay.BuildResources"
+      ],
+      "seg": "tips"
+    },
+    "Deposits": {
+      "src": "Deposits",
+      "zh": "矿脉",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerMapOverlay.BuildDeposits"
+      ],
+      "seg": "tips"
+    },
+    "Dungeons": {
+      "src": "Dungeons",
+      "zh": "地牢",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerMapOverlay.BuildDungeons"
+      ],
+      "seg": "tips"
+    },
+    "Creatures": {
+      "src": "Creatures",
+      "zh": "生物",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerMapOverlay.BuildCreatures"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:HexResourceTracker.Patches.PatchMineRockStart"
+      ],
+      "seg": "tips"
+    },
+    "Delete this class after refactor": {
+      "src": "Delete this class after refactor",
+      "zh": "重构后删除此类",
+      "homes": [
+        "method:HexResourceTracker.Models.ResourceDefinitionModel"
+      ],
+      "seg": "tips"
+    },
+    "Deer": {
+      "src": "Deer",
+      "zh": "鹿",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedCreatures..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedCreatures..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hare": {
+      "src": "Hare",
+      "zh": "野兔",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedCreatures..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mushrooms": {
+      "src": "Mushrooms",
+      "zh": "蘑菇",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Raspberries": {
+      "src": "Raspberries",
+      "zh": "覆盆子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Softtissue": {
+      "src": "Softtissue",
+      "zh": "软组织",
+      "homes": [
+        "method:HexResourceTracker.Core.PinManagers.ResourcePinManager..cctor",
+        "method:HexResourceTracker.Core.TrackedResourceDefinitions..cctor",
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Flametal": {
+      "src": "Flametal",
+      "zh": "焰金属",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bottom": {
+      "src": "Bottom",
+      "zh": "底部",
+      "homes": [
+        "method:HexResourceTracker.Core.PinManagers.ResourcePinManager.AddOnionSeedsBorder"
+      ],
+      "seg": "tips"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "homes": [
+        "method:HexResourceTracker.Core.PinManagers.ResourcePinManager..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Resources To Track": {
+      "src": "Resources To Track",
+      "zh": "追踪的资源",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.BindResource"
+      ]
+    },
+    "Enable or disable tracking for": {
+      "src": "Enable or disable tracking for",
+      "zh": "启用或禁用以下追踪："
+    },
+    "Label displayed for": {
+      "src": "Label displayed for",
+      "zh": "显示的标签"
+    },
+    "Dungeons To Track": {
+      "src": "Dungeons To Track",
+      "zh": "要追踪的地牢",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.BindDungeon"
+      ]
+    },
+    "Creatures To Track": {
+      "src": "Creatures To Track",
+      "zh": "追踪的生物",
+      "homes": [
+        "method:HexResourceTracker.PluginConfig.BindCreature"
+      ]
+    },
+    "Arrow": {
+      "src": "Arrow",
+      "zh": "箭",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerOverlayUiFactory.CreateCollapseButton"
+      ],
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerOverlayUiFactory.AddSectionHeader"
+      ],
+      "seg": "tips"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerOverlayUiFactory.CreateToggle"
+      ],
+      "seg": "tips"
+    }
+  },
+  "tokens": {
+    "mp_house_mood_content": {
+      "src": "Content",
+      "zh": "内容"
+    },
+    "mp_admin_map_kind_dungeon": {
+      "src": "Dungeons",
+      "zh": "地牢",
+      "homes": [
+        "method:HexResourceTracker.UI.ResourceTrackerMapOverlay.BuildDungeons"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:HexResourceTracker.Patches.PatchCharacterAwake"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:HexResourceTracker.Patches.PatchMineRockStart"
+      ]
+    },
+    "carturpins_boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedCreatures..cctor"
+      ]
+    },
+    "carturpins_frost_cave": {
+      "src": "Frost Cave",
+      "zh": "冰霜洞穴",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ]
+    },
+    "carturpins_infested_mine": {
+      "src": "Infested Mine",
+      "zh": "腐疫矿区",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ]
+    },
+    "weather_morkhalla": {
+      "src": "Morkhalla",
+      "zh": "莫克哈拉",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ]
+    },
+    "carturpins_winding_tunnels": {
+      "src": "Winding Tunnels",
+      "zh": "蜿蜒隧道",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedDungeons..cctor"
+      ]
+    },
+    "mp_featb_plant_mushroom_name": {
+      "src": "Mushrooms",
+      "zh": "蘑菇",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "mp_choice_raspberries": {
+      "src": "Raspberries",
+      "zh": "覆盆子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "mp_choice_blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_jotun_puffs": {
+      "src": "Jotun Puffs",
+      "zh": "巨人泡泡",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_magecap": {
+      "src": "Magecap",
+      "zh": "法师菇",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_giant_skull": {
+      "src": "Giant Skull",
+      "zh": "巨型头骨",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_flametal": {
+      "src": "Flametal",
+      "zh": "焰金属",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "carturpins_kale_seeds": {
+      "src": "Kale Seeds",
+      "zh": "羽衣甘蓝种子",
+      "homes": [
+        "method:HexResourceTracker.Core.TrackedResources..cctor"
+      ]
+    },
+    "mp_choice_bottom": {
+      "src": "Bottom",
+      "zh": "底部",
+      "homes": [
+        "method:HexResourceTracker.Core.PinManagers.ResourcePinManager.AddOnionSeedsBorder"
+      ]
+    }
+  }
+}

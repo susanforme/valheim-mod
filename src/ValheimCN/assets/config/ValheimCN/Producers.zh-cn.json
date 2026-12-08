@@ -1,0 +1,2098 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "radamanto.Producers",
+    "targetName": "Producers",
+    "targetVersion": "1.0.9",
+    "displayName": "Producers - 自动生产设施",
+    "md5": "550d2d9d536d0aa35380ca368fc4e310",
+    "size": 9656832
+  },
+  "objects": {
+    "config_section": {
+      "01 - General": "01 - 通用",
+      "02 - BeeHive": "蜂房",
+      "03 - BirdHouse": "鸟舍",
+      "04 - FishTrap": "鱼笼",
+      "05 - CompostBin": "堆肥箱",
+      "06 - Vanilla BeeHive": "原版蜂房",
+      "07 - FishingItems": "钓鱼物品"
+    },
+    "config": {
+      "01 - General::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If true, the server locks synchronized configs.",
+          "zh": "若为 true，服务器将锁定已同步的配置。"
+        }
+      },
+      "02 - BeeHive::02.01 - SecondsPerCycle": {
+        "name": "每周期秒数",
+        "desc": {
+          "src": "Seconds required to complete one production cycle. [Synced with Server]",
+          "zh": "完成一个生产周期所需的时间（秒）。 [与服务器同步]"
+        }
+      },
+      "02 - BeeHive::02.02 - HoneyPerCycle": {
+        "name": "每周期蜂蜜产量",
+        "desc": {
+          "src": "Honey produced per production cycle. [Synced with Server]",
+          "zh": "每个生产周期产出的蜂蜜。 [与服务器同步]"
+        }
+      },
+      "02 - BeeHive::02.03 - ConsumablePerCycle": {
+        "name": "每周期消耗量",
+        "desc": {
+          "src": "Amount of the configured consumable prefab consumed per production cycle. [Synced with Server]",
+          "zh": "每个生产周期消耗的指定消耗品数量。 [与服务器同步]"
+        }
+      },
+      "02 - BeeHive::02.04 - MaxHoney": {
+        "name": "蜂蜜上限",
+        "desc": {
+          "src": "Maximum honey stored inside the beehive container. [Synced with Server]",
+          "zh": "蜂房容器内可储存的蜂蜜上限。 [与服务器同步]"
+        }
+      },
+      "02 - BeeHive::02.05 - ConsumablePrefab": {
+        "name": "消耗品 Prefab",
+        "desc": {
+          "src": "Prefab names of valid consumable items for the beehive, separated by commas. Supports up to 10 items. [Synced with Server]",
+          "zh": "蜂房可接受的消耗品 prefab 名称，用逗号分隔，最多支持 10 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Dandelion",
+          "zh": ""
+        }
+      },
+      "03 - BirdHouse::03.01 - SecondsPerCycle": {
+        "name": "每周期秒数",
+        "desc": {
+          "src": "Seconds required to complete one production cycle. [Synced with Server]",
+          "zh": "完成一个生产周期所需的时间（秒）。 [与服务器同步]"
+        }
+      },
+      "03 - BirdHouse::03.02 - FeathersPerCycle": {
+        "name": "每周期羽毛产量",
+        "desc": {
+          "src": "Feathers produced per production cycle. [Synced with Server]",
+          "zh": "每个生产周期产出的羽毛。 [与服务器同步]"
+        }
+      },
+      "03 - BirdHouse::03.03 - ConsumablePerCycle": {
+        "name": "每周期消耗量",
+        "desc": {
+          "src": "Amount of valid consumable items consumed per production cycle. [Synced with Server]",
+          "zh": "每个生产周期消耗的有效消耗品数量。 [与服务器同步]"
+        }
+      },
+      "03 - BirdHouse::03.04 - MaxFeathers": {
+        "name": "羽毛上限",
+        "desc": {
+          "src": "Maximum feathers stored inside the birdhouse container. [Synced with Server]",
+          "zh": "鸟舍容器内可储存的羽毛上限。 [与服务器同步]"
+        }
+      },
+      "03 - BirdHouse::03.05 - ConsumablePrefabs": {
+        "name": "消耗品 Prefab",
+        "desc": {
+          "src": "Prefab names of valid consumable items for the birdhouse, separated by commas. Supports up to 10 items. [Synced with Server]",
+          "zh": "鸟舍可接受的消耗品 prefab 名称，用逗号分隔，最多支持 10 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "TurnipSeeds,CarrotSeeds,OnionSeeds",
+          "zh": ""
+        }
+      },
+      "04 - FishTrap::04.01 - SecondsPerFish": {
+        "name": "每条鱼秒数",
+        "desc": {
+          "src": "Seconds required to produce one fish. [Synced with Server]",
+          "zh": "产出一条鱼所需的时间（秒）。 [与服务器同步]"
+        }
+      },
+      "04 - FishTrap::04.02 - MaxFish": {
+        "name": "鱼上限",
+        "desc": {
+          "src": "Maximum fish stored inside the trap container. [Synced with Server]",
+          "zh": "鱼笼容器内可储存的鱼上限。 [与服务器同步]"
+        }
+      },
+      "04 - FishTrap::04.03 - ChanceToIncreaseQuality": {
+        "name": "提质概率",
+        "desc": {
+          "src": "Chance to increase fish quality by one step per roll. Range: 0.0 to 1.0. [Synced with Server]",
+          "zh": "每次判定提升一档鱼品质的概率，范围 0.0～1.0。 [与服务器同步]"
+        }
+      },
+      "05 - CompostBin::05.01 - SecondsPerCycle": {
+        "name": "每周期秒数",
+        "desc": {
+          "src": "Seconds required to complete one production cycle. [Synced with Server]",
+          "zh": "完成一个生产周期所需的时间（秒）。 [与服务器同步]"
+        }
+      },
+      "05 - CompostBin::05.02 - ConsumablePerCycle": {
+        "name": "每周期消耗量",
+        "desc": {
+          "src": "Amount of the consumable item consumed per production cycle. [Synced with Server]",
+          "zh": "每个生产周期消耗的消耗品数量。 [与服务器同步]"
+        }
+      },
+      "05 - CompostBin::05.03 - MaxBait": {
+        "name": "鱼饵上限",
+        "desc": {
+          "src": "Maximum bait (all types combined) stored inside the compost bin container. [Synced with Server]",
+          "zh": "堆肥箱容器内可储存的鱼饵上限（所有类型合计）。 [与服务器同步]"
+        }
+      },
+      "05 - CompostBin::05.04 - Fishing Bait Consumable": {
+        "name": "鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "RawMeat",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.05 - Mossy Fishing Bait Consumable": {
+        "name": "苔藓鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Mossy Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出苔藓鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "DeerMeat",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.06 - Sticky Fishing Bait Consumable": {
+        "name": "腐臭鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Sticky Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出腐臭鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Entrails",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.07 - Cold Fishing Bait Consumable": {
+        "name": "冷鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Cold Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出冷鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "WolfMeat",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.08 - Stingy Fishing Bait Consumable": {
+        "name": "针刺鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Stingy Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出针刺鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "LoxMeat",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.09 - Heavy Fishing Bait Consumable": {
+        "name": "重磅鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Heavy Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出重磅鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "SerpentMeat",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.10 - Misty Fishing Bait Consumable": {
+        "name": "迷雾鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Misty Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出迷雾鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "HareMeat",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.11 - Hot Fishing Bait Consumable": {
+        "name": "热辣鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Hot Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出热辣鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "AsksvinMeat",
+          "zh": ""
+        }
+      },
+      "05 - CompostBin::05.12 - Frosty Fishing Bait Consumable": {
+        "name": "冰霜鱼饵消耗品",
+        "desc": {
+          "src": "Prefab name of the consumable item that produces Frosty Fishing Bait. Accepts 1 item. [Synced with Server]",
+          "zh": "产出冰霜鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]"
+        },
+        "value": {
+          "src": "SealBlubber",
+          "zh": ""
+        }
+      },
+      "06 - Vanilla BeeHive::06.01 - BlockVanillaBeeHive": {
+        "name": "禁用原版蜂房",
+        "desc": {
+          "src": "Disables the vanilla beehive recipe and removes it from the hammer build menu. [Synced with Server]",
+          "zh": "禁用原版蜂房配方，并从锤子建造菜单中移除。 [与服务器同步]"
+        }
+      },
+      "07 - FishingItems::07.01 - BlockHaldorFishingRod": {
+        "name": "下架商人鱼竿",
+        "desc": {
+          "src": "Removes Fishing Rod from Haldor shop. [Synced with Server]",
+          "zh": "从商人哈尔多商店中移除鱼竿。 [与服务器同步]"
+        }
+      },
+      "07 - FishingItems::07.02 - BlockHaldorFishingBait": {
+        "name": "下架商人鱼饵",
+        "desc": {
+          "src": "Removes Fishing Bait from Haldor shop. [Synced with Server]",
+          "zh": "从商人哈尔多商店中移除鱼饵。 [与服务器同步]"
+        }
+      },
+      "蜂房::Build Table Category": {
+        "name": "建造分类",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "蜂房::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "蜂房::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "蜂房::Tools": {
+        "name": "工具",
+        "value": {
+          "src": "Hammer",
+          "zh": ""
+        }
+      },
+      "蜂房::Crafting Station": {
+        "name": "制作台",
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "蜂房::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "蜂房::Crafting Costs": {
+        "name": "制作材料",
+        "value": {
+          "src": "QueenBee:3:True,Wood:25:True",
+          "zh": ""
+        }
+      },
+      "鸟屋::Build Table Category": {
+        "name": "建造台分类",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "建筑工作台",
+        "value:BuildingStonecutter": "建筑石头切割机",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "鸟屋::Custom Build Category": {
+        "name": "自定义建造分类"
+      },
+      "鸟屋::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "光",
+        "value:Decor": "装饰",
+        "value:Storage": "存储",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节性"
+      },
+      "鸟屋::Tools": {
+        "name": "工具",
+        "value": {
+          "src": "Hammer",
+          "zh": ""
+        }
+      },
+      "鸟屋::Crafting Station": {
+        "name": "制作台",
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:MageTable": "法师台",
+        "value:BlackForge": "黑金属锻造炉",
+        "value:FoodPreparationTable": "食物准备台",
+        "value:MeadKetill": "蜜酒锅",
+        "value:Custom": "自定义"
+      },
+      "鸟屋::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "鸟屋::Crafting Costs": {
+        "name": "制作材料",
+        "value": {
+          "src": "Wood:10:True,BronzeNails:5:True",
+          "zh": ""
+        }
+      },
+      "捕鱼笼::Build Table Category": {
+        "name": "建造分类",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "捕鱼笼::Custom Build Category": {
+        "name": "自定义建造分类"
+      },
+      "捕鱼笼::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "捕鱼笼::Tools": {
+        "name": "工具",
+        "value": {
+          "src": "Hammer",
+          "zh": ""
+        }
+      },
+      "捕鱼笼::Crafting Station": {
+        "name": "制作台",
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "捕鱼笼::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "捕鱼笼::Crafting Costs": {
+        "name": "制作材料",
+        "value": {
+          "src": "RoundLog:20:True,Resin:20:True,BronzeNails:10:True",
+          "zh": ""
+        }
+      },
+      "堆肥箱::Build Table Category": {
+        "name": "建造分类",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "堆肥箱::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "堆肥箱::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "堆肥箱::Tools": {
+        "name": "工具",
+        "value": {
+          "src": "Hammer",
+          "zh": ""
+        }
+      },
+      "堆肥箱::Crafting Station": {
+        "name": "制作台",
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "堆肥箱::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "堆肥箱::Crafting Costs": {
+        "name": "制作材料",
+        "value": {
+          "src": "Wood:20:True,BronzeNails:5:True",
+          "zh": ""
+        }
+      },
+      "鸟舍::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "Compost Bin::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "Fish Trap::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "鸟舍::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "Birdhouse::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value:Crafting": "制作"
+      },
+      "鸟舍::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "Beehive::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value:Crafting": "制作"
+      },
+      "Fish Trap::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value:Crafting": "制作"
+      },
+      "鸟舍::Crafting Station": {
+        "name": "制作台",
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Compost Bin::Custom Build Category": {
+        "name": "自定义建造分类",
+        "value:Crafting": "制作"
+      },
+      "Birdhouse::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "鸟舍::Crafting Costs": {
+        "name": "制作材料",
+        "value": {
+          "src": "Wood:10:True,BronzeNails:5:True",
+          "zh": ""
+        }
+      },
+      "鸟舍::Tools": {
+        "name": "工具",
+        "value": {
+          "src": "Hammer",
+          "zh": ""
+        }
+      },
+      "鸟舍::Build Table Category": {
+        "name": "建造分类",
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "Beehive::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "Beehive::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "desc": {
+          "src": "Tags [piece_RDP_beehive] is listed under in the build menu.",
+          "zh": "[piece_RDP_beehive] 在建造菜单中归属的标签。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "Beehive::Tools": {
+        "name": "工具",
+        "desc": {
+          "src": "Comma separated list of tools where [piece_RDP_beehive] is available.",
+          "zh": "逗号分隔的工具列表，[piece_RDP_beehive] 可用这些工具建造。"
+        },
+        "value:Hammer": "工具锤"
+      },
+      "Birdhouse::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "desc": {
+          "src": "Tags [piece_RDP_birdhouse] is listed under in the build menu.",
+          "zh": "[piece_RDP_birdhouse] 在建造菜单中归属的标签。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "Fish Trap::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "desc": {
+          "src": "Tags [piece_RDP_fishtrap] is listed under in the build menu.",
+          "zh": "[piece_RDP_fishtrap] 在建造菜单中归属的标签。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "Fish Trap::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where [piece_RDP_fishtrap] is available.",
+          "zh": "可制作 [piece_RDP_fishtrap] 的制作站。"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Compost Bin::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft [piece_RDP_compost_bin]",
+          "zh": "制作 [piece_RDP_compost_bin] 所需的材料"
+        },
+        "value:Wood:20:True,BronzeNails:5:True": ""
+      },
+      "Fish Trap::Build Table Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Build Category where [piece_RDP_fishtrap] is available.",
+          "zh": "[piece_RDP_fishtrap] 可用的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "Birdhouse::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft [piece_RDP_birdhouse]",
+          "zh": "制作 [piece_RDP_birdhouse] 所需的材料"
+        },
+        "value:Wood:10:True,BronzeNails:5:True": ""
+      },
+      "Beehive::Build Table Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Build Category where [piece_RDP_beehive] is available.",
+          "zh": "[piece_RDP_beehive] 可用的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "Birdhouse::Build Table Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Build Category where [piece_RDP_birdhouse] is available.",
+          "zh": "[piece_RDP_birdhouse] 可用的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      },
+      "Fish Trap::Tools": {
+        "name": "工具",
+        "desc": {
+          "src": "Comma separated list of tools where [piece_RDP_fishtrap] is available.",
+          "zh": "逗号分隔的工具列表，[piece_RDP_fishtrap] 可用这些工具建造。"
+        },
+        "value:Hammer": "工具锤"
+      },
+      "Compost Bin::Tools": {
+        "name": "工具",
+        "desc": {
+          "src": "Comma separated list of tools where [piece_RDP_compost_bin] is available.",
+          "zh": "逗号分隔的工具列表，[piece_RDP_compost_bin] 可用这些工具建造。"
+        },
+        "value:Hammer": "工具锤"
+      },
+      "Birdhouse::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where [piece_RDP_birdhouse] is available.",
+          "zh": "可制作 [piece_RDP_birdhouse] 的制作站。"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Beehive::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft [piece_RDP_beehive]",
+          "zh": "制作 [piece_RDP_beehive] 所需的材料"
+        },
+        "value:QueenBee:3:True,Wood:25:True": ""
+      },
+      "Beehive::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where [piece_RDP_beehive] is available.",
+          "zh": "可制作 [piece_RDP_beehive] 的制作站。"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Birdhouse::Tools": {
+        "name": "工具",
+        "desc": {
+          "src": "Comma separated list of tools where [piece_RDP_birdhouse] is available.",
+          "zh": "逗号分隔的工具列表，[piece_RDP_birdhouse] 可用这些工具建造。"
+        },
+        "value:Hammer": "工具锤"
+      },
+      "Compost Bin::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where [piece_RDP_compost_bin] is available.",
+          "zh": "可制作 [piece_RDP_compost_bin] 的制作站。"
+        },
+        "value:None": "无",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "切石机",
+        "value:MageTable": "古咒法台",
+        "value:BlackForge": "黑熔炉",
+        "value:FoodPreparationTable": "灶台",
+        "value:MeadKetill": "蜜酒壶",
+        "value:Custom": "自定义"
+      },
+      "Compost Bin::Build Menu Tags": {
+        "name": "建造菜单标签",
+        "desc": {
+          "src": "Tags [piece_RDP_compost_bin] is listed under in the build menu.",
+          "zh": "[piece_RDP_compost_bin] 在建造菜单中归属的标签。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:Floor": "地板",
+        "value:Wall": "墙壁",
+        "value:Roof": "屋顶",
+        "value:Architecture": "建筑物",
+        "value:Furniture": "家具",
+        "value:Lighting": "照明",
+        "value:Decor": "装饰",
+        "value:Storage": "物品栏",
+        "value:Transport": "运输",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Feasts": "盛宴",
+        "value:Defense": "防御",
+        "value:Stacks": "堆叠",
+        "value:Stairs": "楼梯",
+        "value:Doors": "门",
+        "value:Seasonal": "季节"
+      },
+      "Fish Trap::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to craft [piece_RDP_fishtrap]",
+          "zh": "制作 [piece_RDP_fishtrap] 所需的材料"
+        },
+        "value:RoundLog:20:True,Resin:20:True,BronzeNails:10:True": ""
+      },
+      "Compost Bin::Build Table Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Build Category where [piece_RDP_compost_bin] is available.",
+          "zh": "[piece_RDP_compost_bin] 可用的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "工作台建造",
+        "value:BuildingStonecutter": "切石机建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "北方深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      }
+    }
+  },
+  "strings": {
+    "Fishing Bait": {
+      "src": "Fishing Bait",
+      "zh": "鱼饵",
+      "seg": "names"
+    },
+    "Mossy Fishing Bait": {
+      "src": "Mossy Fishing Bait",
+      "zh": "苔藓鱼饵",
+      "seg": "names"
+    },
+    "Sticky Fishing Bait": {
+      "src": "Sticky Fishing Bait",
+      "zh": "腐臭鱼饵",
+      "seg": "names"
+    },
+    "Cold Fishing Bait": {
+      "src": "Cold Fishing Bait",
+      "zh": "冷鱼饵",
+      "seg": "names"
+    },
+    "Stingy Fishing Bait": {
+      "src": "Stingy Fishing Bait",
+      "zh": "针刺鱼饵",
+      "seg": "names"
+    },
+    "Heavy Fishing Bait": {
+      "src": "Heavy Fishing Bait",
+      "zh": "重磅鱼饵",
+      "seg": "names"
+    },
+    "Misty Fishing Bait": {
+      "src": "Misty Fishing Bait",
+      "zh": "迷雾鱼饵",
+      "seg": "names"
+    },
+    "Hot Fishing Bait": {
+      "src": "Hot Fishing Bait",
+      "zh": "热辣鱼饵",
+      "seg": "names"
+    },
+    "Frosty Fishing Bait": {
+      "src": "Frosty Fishing Bait",
+      "zh": "冰霜鱼饵",
+      "seg": "names"
+    },
+    "Extends Station": {
+      "src": "Extends Station",
+      "zh": "扩展制作站",
+      "seg": "names"
+    },
+    "Max Station Distance": {
+      "src": "Max Station Distance",
+      "zh": "制作站最大距离",
+      "seg": "names"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "seg": "tips"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "seg": "tips"
+    },
+    "north": {
+      "src": "north",
+      "zh": "北方",
+      "seg": "tips"
+    },
+    "frost": {
+      "src": "frost",
+      "zh": "冰霜",
+      "seg": "tips"
+    },
+    "02 - BeeHive": {
+      "src": "02 - BeeHive",
+      "zh": "蜂房",
+      "seg": "tips"
+    },
+    "02.01 - SecondsPerCycle": {
+      "src": "02.01 - SecondsPerCycle",
+      "zh": "每周期秒数",
+      "seg": "tips"
+    },
+    "Seconds required to complete one production cycle.": {
+      "src": "Seconds required to complete one production cycle.",
+      "zh": "完成一个生产周期所需的时间（秒）。",
+      "seg": "tips"
+    },
+    "02.02 - HoneyPerCycle": {
+      "src": "02.02 - HoneyPerCycle",
+      "zh": "每周期蜂蜜产量",
+      "seg": "tips"
+    },
+    "Honey produced per production cycle.": {
+      "src": "Honey produced per production cycle.",
+      "zh": "每个生产周期产出的蜂蜜。",
+      "seg": "tips"
+    },
+    "02.03 - ConsumablePerCycle": {
+      "src": "02.03 - ConsumablePerCycle",
+      "zh": "每周期消耗量",
+      "seg": "tips"
+    },
+    "Amount of the configured consumable prefab consumed per production cycle.": {
+      "src": "Amount of the configured consumable prefab consumed per production cycle.",
+      "zh": "每个生产周期消耗的指定消耗品数量。",
+      "seg": "tips"
+    },
+    "02.04 - MaxHoney": {
+      "src": "02.04 - MaxHoney",
+      "zh": "蜂蜜上限",
+      "seg": "tips"
+    },
+    "Maximum honey stored inside the beehive container.": {
+      "src": "Maximum honey stored inside the beehive container.",
+      "zh": "蜂房容器内可储存的蜂蜜上限。",
+      "seg": "tips"
+    },
+    "02.05 - ConsumablePrefab": {
+      "src": "02.05 - ConsumablePrefab",
+      "zh": "消耗品 Prefab",
+      "seg": "tips"
+    },
+    "Prefab names of valid consumable items for the beehive, separated by commas. Supports up to 10 items.": {
+      "src": "Prefab names of valid consumable items for the beehive, separated by commas. Supports up to 10 items.",
+      "zh": "蜂房可接受的消耗品 prefab 名称，用逗号分隔，最多支持 10 种。",
+      "seg": "tips"
+    },
+    "03 - BirdHouse": {
+      "src": "03 - BirdHouse",
+      "zh": "鸟舍",
+      "seg": "tips"
+    },
+    "03.01 - SecondsPerCycle": {
+      "src": "03.01 - SecondsPerCycle",
+      "zh": "每周期秒数",
+      "seg": "tips"
+    },
+    "03.02 - FeathersPerCycle": {
+      "src": "03.02 - FeathersPerCycle",
+      "zh": "每周期羽毛产量",
+      "seg": "tips"
+    },
+    "Feathers produced per production cycle.": {
+      "src": "Feathers produced per production cycle.",
+      "zh": "每个生产周期产出的羽毛。",
+      "seg": "tips"
+    },
+    "03.03 - ConsumablePerCycle": {
+      "src": "03.03 - ConsumablePerCycle",
+      "zh": "每周期消耗量",
+      "seg": "tips"
+    },
+    "Amount of valid consumable items consumed per production cycle.": {
+      "src": "Amount of valid consumable items consumed per production cycle.",
+      "zh": "每个生产周期消耗的有效消耗品数量。",
+      "seg": "tips"
+    },
+    "03.04 - MaxFeathers": {
+      "src": "03.04 - MaxFeathers",
+      "zh": "羽毛上限",
+      "seg": "tips"
+    },
+    "Maximum feathers stored inside the birdhouse container.": {
+      "src": "Maximum feathers stored inside the birdhouse container.",
+      "zh": "鸟舍容器内可储存的羽毛上限。",
+      "seg": "tips"
+    },
+    "03.05 - ConsumablePrefabs": {
+      "src": "03.05 - ConsumablePrefabs",
+      "zh": "消耗品 Prefab",
+      "seg": "tips"
+    },
+    "Prefab names of valid consumable items for the birdhouse, separated by commas. Supports up to 10 items.": {
+      "src": "Prefab names of valid consumable items for the birdhouse, separated by commas. Supports up to 10 items.",
+      "zh": "鸟舍可接受的消耗品 prefab 名称，用逗号分隔，最多支持 10 种。",
+      "seg": "tips"
+    },
+    "04 - FishTrap": {
+      "src": "04 - FishTrap",
+      "zh": "鱼笼",
+      "seg": "tips"
+    },
+    "04.01 - SecondsPerFish": {
+      "src": "04.01 - SecondsPerFish",
+      "zh": "每条鱼秒数",
+      "seg": "tips"
+    },
+    "Seconds required to produce one fish.": {
+      "src": "Seconds required to produce one fish.",
+      "zh": "产出一条鱼所需的时间（秒）。",
+      "seg": "tips"
+    },
+    "04.02 - MaxFish": {
+      "src": "04.02 - MaxFish",
+      "zh": "鱼上限",
+      "seg": "tips"
+    },
+    "Maximum fish stored inside the trap container.": {
+      "src": "Maximum fish stored inside the trap container.",
+      "zh": "鱼笼容器内可储存的鱼上限。",
+      "seg": "tips"
+    },
+    "04.03 - ChanceToIncreaseQuality": {
+      "src": "04.03 - ChanceToIncreaseQuality",
+      "zh": "提质概率",
+      "seg": "tips"
+    },
+    "Chance to increase fish quality by one step per roll. Range: 0.0 to 1.0.": {
+      "src": "Chance to increase fish quality by one step per roll. Range: 0.0 to 1.0.",
+      "zh": "每次判定提升一档鱼品质的概率，范围 0.0～1.0。",
+      "seg": "tips"
+    },
+    "05 - CompostBin": {
+      "src": "05 - CompostBin",
+      "zh": "堆肥箱",
+      "seg": "tips"
+    },
+    "05.01 - SecondsPerCycle": {
+      "src": "05.01 - SecondsPerCycle",
+      "zh": "每周期秒数",
+      "seg": "tips"
+    },
+    "05.02 - ConsumablePerCycle": {
+      "src": "05.02 - ConsumablePerCycle",
+      "zh": "每周期消耗量",
+      "seg": "tips"
+    },
+    "Amount of the consumable item consumed per production cycle.": {
+      "src": "Amount of the consumable item consumed per production cycle.",
+      "zh": "每个生产周期消耗的消耗品数量。",
+      "seg": "tips"
+    },
+    "05.03 - MaxBait": {
+      "src": "05.03 - MaxBait",
+      "zh": "鱼饵上限",
+      "seg": "tips"
+    },
+    "Maximum bait (all types combined) stored inside the compost bin container.": {
+      "src": "Maximum bait (all types combined) stored inside the compost bin container.",
+      "zh": "堆肥箱容器内可储存的鱼饵上限（所有类型合计）。",
+      "seg": "tips"
+    },
+    "06 - Vanilla BeeHive": {
+      "src": "06 - Vanilla BeeHive",
+      "zh": "原版蜂房",
+      "seg": "tips"
+    },
+    "06.01 - BlockVanillaBeeHive": {
+      "src": "06.01 - BlockVanillaBeeHive",
+      "zh": "禁用原版蜂房",
+      "seg": "tips"
+    },
+    "Disables the vanilla beehive recipe and removes it from the hammer build menu.": {
+      "src": "Disables the vanilla beehive recipe and removes it from the hammer build menu.",
+      "zh": "禁用原版蜂房配方，并从锤子建造菜单中移除。",
+      "seg": "tips"
+    },
+    "07 - FishingItems": {
+      "src": "07 - FishingItems",
+      "zh": "钓鱼物品",
+      "seg": "tips"
+    },
+    "07.01 - BlockHaldorFishingRod": {
+      "src": "07.01 - BlockHaldorFishingRod",
+      "zh": "下架商人鱼竿",
+      "seg": "tips"
+    },
+    "Removes Fishing Rod from Haldor shop.": {
+      "src": "Removes Fishing Rod from Haldor shop.",
+      "zh": "从商人哈尔多商店中移除鱼竿。",
+      "seg": "tips"
+    },
+    "07.02 - BlockHaldorFishingBait": {
+      "src": "07.02 - BlockHaldorFishingBait",
+      "zh": "下架商人鱼饵",
+      "seg": "tips"
+    },
+    "Removes Fishing Bait from Haldor shop.": {
+      "src": "Removes Fishing Bait from Haldor shop.",
+      "zh": "从商人哈尔多商店中移除鱼饵。",
+      "seg": "tips"
+    },
+    "01 - General": {
+      "src": "01 - General",
+      "zh": "01 - 通用",
+      "seg": "tips"
+    },
+    "If true, the server locks synchronized configs.": {
+      "src": "If true, the server locks synchronized configs.",
+      "zh": "若为 true，服务器将锁定已同步的配置。",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Disables generation of the configs for your pieces. This is global, this turns it off for all pieces in your mod.": {
+      "src": "Disables generation of the configs for your pieces. This is global, this turns it off for all pieces in your mod.",
+      "zh": "禁用为你的建造件生成配置。此项为全局设置，会关闭你模组中所有建造件的配置生成。",
+      "seg": "tips"
+    },
+    "Specifies the resources needed to craft the piece.\nUse .Add to add resources with their internal ID and an amount.\nUse one .Add for each resource type the building piece should need.": {
+      "src": "Specifies the resources needed to craft the piece.\nUse .Add to add resources with their internal ID and an amount.\nUse one .Add for each resource type the building piece should need.",
+      "zh": "指定制作该建造件所需的资源。\n用 .Add 按内部 ID 和数量添加资源。\n建造件所需的每种资源各用一个 .Add。",
+      "seg": "tips"
+    },
+    "Sets the category for the building piece.": {
+      "src": "Sets the category for the building piece.",
+      "zh": "设置该建造件的分类。",
+      "seg": "tips"
+    },
+    "Sets which tags the piece is listed under in the build menu.\nLeave it empty and one gets picked from the category.": {
+      "src": "Sets which tags the piece is listed under in the build menu.\nLeave it empty and one gets picked from the category.",
+      "zh": "设置该建造件在建造菜单中归入哪些标签。\n留空则会从分类中自动挑选一个。",
+      "seg": "tips"
+    },
+    "Specifies the tool needed to build your piece.\nUse .Add to add a tool.": {
+      "src": "Specifies the tool needed to build your piece.\nUse .Add to add a tool.",
+      "zh": "指定建造你的建造件所需的工具。\n用 .Add 添加一个工具。",
+      "seg": "tips"
+    },
+    "Specifies the crafting station needed to build your piece.\nUse .Add to add a crafting station, using the CraftingTable enum and a minimum level for the crafting station.": {
+      "src": "Specifies the crafting station needed to build your piece.\nUse .Add to add a crafting station, using the CraftingTable enum and a minimum level for the crafting station.",
+      "zh": "指定建造你的建造件所需的制作站。\n用 .Add 添加一个制作站，使用 CraftingTable 枚举并为该制作站指定最低等级。",
+      "seg": "tips"
+    },
+    "Makes this piece a station extension": {
+      "src": "Makes this piece a station extension",
+      "zh": "将该建造件设为制作台扩展件",
+      "seg": "tips"
+    },
+    "Change the extended/special properties of your build piece.": {
+      "src": "Change the extended/special properties of your build piece.",
+      "zh": "修改建造件的扩展/特殊属性。",
+      "seg": "tips"
+    },
+    "Specifies a config entry which toggles whether a recipe is active.": {
+      "src": "Specifies a config entry which toggles whether a recipe is active.",
+      "zh": "指定一个配置项，用于切换某配方是否启用。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Build Table Category": {
+      "src": "Build Table Category",
+      "zh": "建造分类",
+      "seg": "tips"
+    },
+    "Build Category where": {
+      "src": "Build Category where",
+      "zh": "可使用……的建造分类",
+      "seg": "tips"
+    },
+    "Custom Build Category": {
+      "src": "Custom Build Category",
+      "zh": "自定义建造分类",
+      "seg": "tips"
+    },
+    "Build Menu Tags": {
+      "src": "Build Menu Tags",
+      "zh": "建造菜单标签",
+      "seg": "tips"
+    },
+    "is listed under in the build menu.": {
+      "src": "is listed under in the build menu.",
+      "zh": "）在建造菜单中列出。",
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "seg": "tips"
+    },
+    "Comma separated list of tools where": {
+      "src": "Comma separated list of tools where",
+      "zh": "可使用……的工具列表，以逗号分隔",
+      "seg": "tips"
+    },
+    "Crafting station that": {
+      "src": "Crafting station that",
+      "zh": "……所扩展的制作台",
+      "seg": "tips"
+    },
+    "Custom Extend Station": {
+      "src": "Custom Extend Station",
+      "zh": "自定义扩展制作站",
+      "seg": "tips"
+    },
+    "Distance from the station that": {
+      "src": "Distance from the station that",
+      "zh": "距制作站的距离……",
+      "seg": "tips"
+    },
+    "can be placed.": {
+      "src": "can be placed.",
+      "zh": "）可被放置。",
+      "seg": "tips"
+    },
+    "Conversion input item within": {
+      "src": "Conversion input item within",
+      "zh": "……内的转换输入物品",
+      "seg": "tips"
+    },
+    "Conversion Output Item": {
+      "src": "Conversion Output Item",
+      "zh": "转化输出物品",
+      "seg": "tips"
+    },
+    "Conversion output item within": {
+      "src": "Conversion output item within",
+      "zh": "……内的转换输出物品",
+      "seg": "tips"
+    },
+    "Recover": {
+      "src": "Recover",
+      "zh": "恢复",
+      "seg": "tips"
+    },
+    "Max": {
+      "src": "Max",
+      "zh": "最大",
+      "seg": "tips"
+    },
+    "RefreshCategories: Could not find background image": {
+      "src": "RefreshCategories: Could not find background image",
+      "zh": "RefreshCategories: 找不到背景图片",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "damage dealt by": {
+      "src": "damage dealt by",
+      "zh": "造成的伤害",
+      "seg": "tips"
+    },
+    "Damage Per Level": {
+      "src": "Damage Per Level",
+      "zh": "每级伤害",
+      "seg": "tips"
+    },
+    "damage dealt increase per level for": {
+      "src": "damage dealt increase per level for",
+      "zh": "每级伤害提升，针对",
+      "seg": "tips"
+    },
+    "Camera": {
+      "src": "Camera",
+      "zh": "相机",
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光亮",
+      "seg": "tips"
+    },
+    "Individual costs per upgrade level": {
+      "src": "Individual costs per upgrade level",
+      "zh": "每级升级单独消耗材料",
+      "seg": "tips"
+    },
+    "Prefab name of the consumable item that produces": {
+      "src": "Prefab name of the consumable item that produces",
+      "zh": "产出型消耗品的预制件名"
+    },
+    "Accepted items: {0}": {
+      "src": "Accepted items: {0}",
+      "zh": "接受的物品：{0}",
+      "from": "legacy-slot"
+    },
+    "Beehive": {
+      "src": "Beehive",
+      "zh": "蜂房",
+      "from": "legacy"
+    },
+    "Produces honey over time when supplied with the configured item.": {
+      "src": "Produces honey over time when supplied with the configured item.",
+      "zh": "供给指定物品后，随时间产出蜂蜜。",
+      "from": "legacy"
+    },
+    "Birdhouse": {
+      "src": "Birdhouse",
+      "zh": "鸟舍",
+      "from": "legacy"
+    },
+    "Produces feathers over time when supplied with configured items.": {
+      "src": "Produces feathers over time when supplied with configured items.",
+      "zh": "供给指定物品后，随时间产出羽毛。",
+      "from": "legacy"
+    },
+    "Fish Trap": {
+      "src": "Fish Trap",
+      "zh": "捕鱼笼",
+      "from": "legacy"
+    },
+    "Catches fish over time when placed in shallow water and supplied with bait.": {
+      "src": "Catches fish over time when placed in shallow water and supplied with bait.",
+      "zh": "放置在浅水并提供鱼饵后，随时间捕获鱼类。",
+      "from": "legacy"
+    },
+    "Compost Bin": {
+      "src": "Compost Bin",
+      "zh": "堆肥箱",
+      "from": "legacy"
+    },
+    "Turns food into fishing bait over time. The bait type depends on the item supplied.": {
+      "src": "Turns food into fishing bait over time. The bait type depends on the item supplied.",
+      "zh": "将食物随时间转化为鱼饵。鱼饵类型取决于投入的物品。",
+      "from": "legacy"
+    },
+    "Producing honey": {
+      "src": "Producing honey",
+      "zh": "正在产蜜",
+      "from": "legacy"
+    },
+    "No consumable item": {
+      "src": "No consumable item",
+      "zh": "没有消耗品",
+      "from": "legacy"
+    },
+    "Inventory full": {
+      "src": "Inventory full",
+      "zh": "容器已满",
+      "from": "legacy"
+    },
+    "Producing feathers": {
+      "src": "Producing feathers",
+      "zh": "正在产羽毛",
+      "from": "legacy"
+    },
+    "Must be placed in shallow water.": {
+      "src": "Must be placed in shallow water.",
+      "zh": "必须放置在浅水中。",
+      "from": "legacy"
+    },
+    "Fishing": {
+      "src": "Fishing",
+      "zh": "钓鱼",
+      "from": "legacy"
+    },
+    "No fish compatible with this biome": {
+      "src": "No fish compatible with this biome",
+      "zh": "此生物群系没有可捕获的鱼",
+      "from": "legacy"
+    },
+    "No valid bait found": {
+      "src": "No valid bait found",
+      "zh": "未找到有效鱼饵",
+      "from": "legacy"
+    },
+    "Accepted bait: {0}": {
+      "src": "Accepted bait: {0}",
+      "zh": "接受的鱼饵：{0}",
+      "from": "legacy-slot"
+    },
+    "Available fish: {0}": {
+      "src": "Available fish: {0}",
+      "zh": "可捕获的鱼：{0}",
+      "from": "legacy-slot"
+    },
+    "Producing bait": {
+      "src": "Producing bait",
+      "zh": "正在产鱼饵",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "Prefab name of the consumable item that produces Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Mossy Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Mossy Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出苔藓鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Sticky Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Sticky Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出腐臭鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Cold Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Cold Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出冷鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Stingy Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Stingy Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出针刺鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Heavy Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Heavy Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出重磅鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Misty Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Misty Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出迷雾鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Hot Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Hot Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出热辣鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab name of the consumable item that produces Frosty Fishing Bait. Accepts 1 item. [Synced with Server]": {
+      "src": "Prefab name of the consumable item that produces Frosty Fishing Bait. Accepts 1 item. [Synced with Server]",
+      "zh": "产出冰霜鱼饵的消耗品 prefab 名称，只接受 1 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Seconds required to complete one production cycle. [Synced with Server]": {
+      "src": "Seconds required to complete one production cycle. [Synced with Server]",
+      "zh": "完成一个生产周期所需的时间（秒）。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Honey produced per production cycle. [Synced with Server]": {
+      "src": "Honey produced per production cycle. [Synced with Server]",
+      "zh": "每个生产周期产出的蜂蜜。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Amount of the configured consumable prefab consumed per production cycle. [Synced with Server]": {
+      "src": "Amount of the configured consumable prefab consumed per production cycle. [Synced with Server]",
+      "zh": "每个生产周期消耗的指定消耗品数量。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Maximum honey stored inside the beehive container. [Synced with Server]": {
+      "src": "Maximum honey stored inside the beehive container. [Synced with Server]",
+      "zh": "蜂房容器内可储存的蜂蜜上限。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab names of valid consumable items for the beehive, separated by commas. Supports up to 10 items. [Synced with Server]": {
+      "src": "Prefab names of valid consumable items for the beehive, separated by commas. Supports up to 10 items. [Synced with Server]",
+      "zh": "蜂房可接受的消耗品 prefab 名称，用逗号分隔，最多支持 10 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Feathers produced per production cycle. [Synced with Server]": {
+      "src": "Feathers produced per production cycle. [Synced with Server]",
+      "zh": "每个生产周期产出的羽毛。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Amount of valid consumable items consumed per production cycle. [Synced with Server]": {
+      "src": "Amount of valid consumable items consumed per production cycle. [Synced with Server]",
+      "zh": "每个生产周期消耗的有效消耗品数量。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Maximum feathers stored inside the birdhouse container. [Synced with Server]": {
+      "src": "Maximum feathers stored inside the birdhouse container. [Synced with Server]",
+      "zh": "鸟舍容器内可储存的羽毛上限。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Prefab names of valid consumable items for the birdhouse, separated by commas. Supports up to 10 items. [Synced with Server]": {
+      "src": "Prefab names of valid consumable items for the birdhouse, separated by commas. Supports up to 10 items. [Synced with Server]",
+      "zh": "鸟舍可接受的消耗品 prefab 名称，用逗号分隔，最多支持 10 种。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Seconds required to produce one fish. [Synced with Server]": {
+      "src": "Seconds required to produce one fish. [Synced with Server]",
+      "zh": "产出一条鱼所需的时间（秒）。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Maximum fish stored inside the trap container. [Synced with Server]": {
+      "src": "Maximum fish stored inside the trap container. [Synced with Server]",
+      "zh": "鱼笼容器内可储存的鱼上限。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Chance to increase fish quality by one step per roll. Range: 0.0 to 1.0. [Synced with Server]": {
+      "src": "Chance to increase fish quality by one step per roll. Range: 0.0 to 1.0. [Synced with Server]",
+      "zh": "每次判定提升一档鱼品质的概率，范围 0.0～1.0。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Amount of the consumable item consumed per production cycle. [Synced with Server]": {
+      "src": "Amount of the consumable item consumed per production cycle. [Synced with Server]",
+      "zh": "每个生产周期消耗的消耗品数量。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Maximum bait (all types combined) stored inside the compost bin container. [Synced with Server]": {
+      "src": "Maximum bait (all types combined) stored inside the compost bin container. [Synced with Server]",
+      "zh": "堆肥箱容器内可储存的鱼饵上限（所有类型合计）。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Disables the vanilla beehive recipe and removes it from the hammer build menu. [Synced with Server]": {
+      "src": "Disables the vanilla beehive recipe and removes it from the hammer build menu. [Synced with Server]",
+      "zh": "禁用原版蜂房配方，并从锤子建造菜单中移除。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Removes Fishing Rod from Haldor shop. [Synced with Server]": {
+      "src": "Removes Fishing Rod from Haldor shop. [Synced with Server]",
+      "zh": "从商人哈尔多商店中移除鱼竿。 [与服务器同步]",
+      "from": "legacy"
+    },
+    "Removes Fishing Bait from Haldor shop. [Synced with Server]": {
+      "src": "Removes Fishing Bait from Haldor shop. [Synced with Server]",
+      "zh": "从商人哈尔多商店中移除鱼饵。 [与服务器同步]",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "05.{0:00} - {1} Consumable",
+      "replacement": "05.{0:00} - {1} 消耗品",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Producers.ProducersPlugin.Configure"
+      ]
+    },
+    {
+      "template": "Upgrade level {0}:",
+      "replacement": "升级等级 {0}：",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass85_0.<drawRequirementsConfigTable>b__0"
+      ]
+    },
+    {
+      "template": "Prefab name of the consumable item that produces {0}. Accepts 1 item.",
+      "replacement": "产出 {0} 的消耗品物品的 prefab 名称。接受 1 个物品。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Producers.ProducersPlugin.Configure"
+      ]
+    },
+    {
+      "template": "Build Category where {0} is available.",
+      "replacement": "可以使用 {0} 的建造分类。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Tags {0} is listed under in the build menu.",
+      "replacement": "建造菜单中 {0} 所属的标签。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Comma separated list of tools where {0} is available.",
+      "replacement": "可使用 {0} 的工具列表，以逗号分隔。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Crafting station that {0} extends.",
+      "replacement": "{0} 所扩展的制作台。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Distance from the station that {0} can be placed.",
+      "replacement": "{0} 可放置的距制作台距离。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Crafting station where {0} is available.",
+      "replacement": "可制作 {0} 的制作台。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Item costs to craft {0}",
+      "replacement": "制作 {0} 的物品消耗",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Conversion input item within {0}",
+      "replacement": "{0} 内的转换输入物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Conversion output item within {0}",
+      "replacement": "{0} 内的转换输出物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "{0} PMAdminStatusSync",
+      "replacement": "{0} 管理状态同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.AdminSyncing.AdminStatusSync"
+      ]
+    },
+    {
+      "template": "{0} damage dealt by {1}.",
+      "replacement": "{0} 伤害由 {1} 造成。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage",
+      "replacement": "{0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} damage dealt increase per level for {1}.",
+      "replacement": "{1} 每级提升的 {0} 伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage Per Level",
+      "replacement": "每级 {0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_norse_m_fjadrir": {
+      "src": "Feathers",
+      "zh": "羽毛"
+    },
+    "mp_boss_damage_frost": {
+      "src": "frost",
+      "zh": "冰霜"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mp_fgrp_knockback": {
+      "src": "Knockback",
+      "zh": "击退"
+    },
+    "mp_choice_slash": {
+      "src": "Slash",
+      "zh": "劈砍"
+    },
+    "mp_choice_pierce": {
+      "src": "Pierce",
+      "zh": "戳刺"
+    },
+    "mp_choice_blunt": {
+      "src": "Blunt",
+      "zh": "锤击"
+    },
+    "mp_choice_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mp_choice_pickaxe": {
+      "src": "Pickaxe",
+      "zh": "镐"
+    },
+    "mp_choice_fire": {
+      "src": "Fire",
+      "zh": "火焰"
+    },
+    "mp_choice_poison": {
+      "src": "Poison",
+      "zh": "蛊毒"
+    },
+    "mp_choice_lightning": {
+      "src": "Lightning",
+      "zh": "闪电"
+    },
+    "mp_choice_light": {
+      "src": "Light",
+      "zh": "光辉"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "piece_RDP_beehive": {
+      "src": "Beehive",
+      "zh": "蜂房"
+    },
+    "piece_RDP_beehive_description": {
+      "src": "Produces honey over time when supplied with the configured item.",
+      "zh": "供给配置物品后，随时间产出蜂蜜。"
+    },
+    "ve_beehive_working": {
+      "src": "Producing honey",
+      "zh": "正在产蜜"
+    },
+    "ve_beehive_no_consumable": {
+      "src": "No consumable item",
+      "zh": "没有消耗品"
+    },
+    "ve_beehive_full": {
+      "src": "Inventory full",
+      "zh": "存储已满"
+    },
+    "ve_beehive_accepted_items": {
+      "src": "Accepted items: {0}",
+      "zh": "接受物品：{0}"
+    },
+    "piece_RDP_birdhouse": {
+      "src": "Birdhouse",
+      "zh": "鸟屋"
+    },
+    "piece_RDP_birdhouse_description": {
+      "src": "Produces feathers over time when supplied with configured items.",
+      "zh": "供给配置物品后，随时间产出羽毛。"
+    },
+    "ve_birdhouse_working": {
+      "src": "Producing feathers",
+      "zh": "正在产羽毛"
+    },
+    "ve_birdhouse_no_consumable": {
+      "src": "No consumable item",
+      "zh": "没有消耗品"
+    },
+    "ve_birdhouse_full": {
+      "src": "Inventory full",
+      "zh": "存储已满"
+    },
+    "ve_birdhouse_accepted_items": {
+      "src": "Accepted items: {0}",
+      "zh": "接受物品：{0}"
+    },
+    "piece_RDP_fishtrap": {
+      "src": "Fish Trap",
+      "zh": "捕鱼笼"
+    },
+    "piece_RDP_fishtrap_description": {
+      "src": "Catches fish over time when placed in shallow water and supplied with bait.",
+      "zh": "放在浅水中并提供鱼饵后，随时间捕获鱼类。"
+    },
+    "ve_fishtrap_invalid_water": {
+      "src": "Must be placed in shallow water.",
+      "zh": "必须放置在浅水中。"
+    },
+    "ve_fishtrap_working": {
+      "src": "Fishing",
+      "zh": "捕鱼中"
+    },
+    "ve_fishtrap_wrong_biome": {
+      "src": "No fish compatible with this biome",
+      "zh": "该群系没有可捕获的鱼"
+    },
+    "ve_fishtrap_no_bait": {
+      "src": "No valid bait found",
+      "zh": "未找到有效鱼饵"
+    },
+    "ve_fishtrap_full": {
+      "src": "Inventory full",
+      "zh": "存储已满"
+    },
+    "ve_fishtrap_accepted_bait": {
+      "src": "Accepted bait: {0}",
+      "zh": "接受鱼饵：{0}"
+    },
+    "ve_fishtrap_available_fish": {
+      "src": "Available fish: {0}",
+      "zh": "可捕获鱼类：{0}"
+    },
+    "piece_RDP_compost_bin": {
+      "src": "Compost Bin",
+      "zh": "堆肥箱"
+    },
+    "piece_RDP_compost_bin_description": {
+      "src": "Turns food into fishing bait over time. The bait type depends on the item supplied.",
+      "zh": "随时间把食物转化为鱼饵。鱼饵类型取决于投入的物品。"
+    },
+    "ve_compostbin_working": {
+      "src": "Producing bait",
+      "zh": "正在产鱼饵"
+    },
+    "ve_compostbin_no_consumable": {
+      "src": "No consumable item",
+      "zh": "没有消耗品"
+    },
+    "ve_compostbin_full": {
+      "src": "Inventory full",
+      "zh": "存储已满"
+    },
+    "ve_compostbin_accepted_items": {
+      "src": "Accepted items: {0}",
+      "zh": "接受物品：{0}"
+    },
+    "mp_qol_wind_n": {
+      "src": "north",
+      "zh": "北"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "piece_plateautem_tools": {
+      "src": "Tools",
+      "zh": "工具"
+    },
+    "mp_craftsort_weight": {
+      "src": "Weight",
+      "zh": "重量"
+    },
+    "fairy_spell_d_resistance_name": {
+      "src": "Resistance",
+      "zh": "抗性"
+    },
+    "vnpc_roster_hp": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "mod_epicloot_me_increaseeitr_prefix1": {
+      "src": "Eitr",
+      "zh": "埃达之能"
+    },
+    "vnpc_order_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mod_epicloot_bounties_prefix_spirit": {
+      "src": "Spirit",
+      "zh": "精神"
+    },
+    "smx_capacity": {
+      "src": "capacity",
+      "zh": "容量"
+    },
+    "vnpc_stat_block": {
+      "src": "Block",
+      "zh": "格挡"
+    }
+  }
+}

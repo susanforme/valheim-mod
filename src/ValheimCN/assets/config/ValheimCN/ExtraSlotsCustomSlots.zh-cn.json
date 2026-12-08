@@ -1,0 +1,1228 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "shudnal.ExtraSlotsCustomSlots",
+    "targetName": "ExtraSlotsCustomSlots",
+    "targetVersion": "1.0.23",
+    "displayName": "Extra Slots Custom Slots - 自定义槽位扩展",
+    "md5": "fe7371f5f7eaaded87a57e26a49b1837",
+    "size": 104960
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Mod - Adventure Backpacks": "模组 - 冒险背包",
+      "Mod - Backpacks": "模组 - 背包",
+      "Mod - BowsBeforeHoes": "模组 - BowsBeforeHoes",
+      "Mod - CircletExtended": "模组 - 头环扩展",
+      "Mod - HipLantern": "模组 - 腰灯",
+      "Mod - Jewelcrafting - Neck": "模组 - 珠宝制作 - 项链",
+      "Mod - Jewelcrafting - Ring": "模组 - 珠宝制作 - 戒指",
+      "Mod - Magic Plugin - Tome": "模组 - 魔法插件 - 魔典",
+      "Mod - Magic Plugin - Earring": "模组 - 魔法插件 - 耳环",
+      "Mod - Judes Equipment": "模组 - Judes 装备",
+      "Mod - Rusty Bags": "模组 - 锈袋",
+      "Mod - Rusty Bags - Quiver": "模组 - 锈袋 - 箭袋",
+      "Mod - Vikings Summoner": "模组 - 维京召唤师",
+      "User defined - Custom slot 1": "用户自定义 - 自定义栏位1",
+      "User defined - Custom slot 2": "用户自定义 - 自定义栏位2",
+      "User defined - Custom slot 3": "用户自定义 - 自定义栏位3",
+      "User defined - Custom slot 4": "用户自定义 - 自定义栏位4",
+      "User defined - Custom slot 5": "用户自定义 - 自定义栏位5",
+      "User defined - Custom slot 6": "用户自定义 - 自定义栏位6",
+      "User defined - Custom slot 7": "用户自定义 - 自定义栏位7",
+      "User defined - Custom slot 8": "用户自定义 - 自定义栏位8"
+    },
+    "config": {
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Configuration is locked and can be changed by server admins only.",
+          "zh": "配置已锁定，只有服务器管理员可以修改。"
+        }
+      },
+      "General::Logging enabled": {
+        "name": "日志记录已启用",
+        "desc": {
+          "src": "Enable logging. [Client controlled by default]",
+          "zh": "启用日志记录。 [默认由客户端控制]"
+        }
+      },
+      "General::Slots order": {
+        "name": "槽位顺序",
+        "desc": {
+          "src": "Comma-separated slot ID order of custom slots",
+          "zh": "自定义槽位的槽位 ID 顺序，以逗号分隔"
+        },
+        "value": {
+          "src": "Backpacks,AdventureBackpacks,JudesEquipmentBackpack,RustyBagsBag,RustyBagsQuiver,CircletExtended,JewelcraftingNeck,MagicPluginEarring,JewelcraftingRing,MagicPluginTome,VikingsSummoner,BowsBeforeHoes,HipLantern,CustomSlot1,CustomSlot2,CustomSlot3,CustomSlot4,CustomSlot5,CustomSlot6,CustomSlot7,CustomSlot8",
+          "zh": ""
+        }
+      },
+      "Mod - Adventure Backpacks::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable adventure backpack slot. Restart the game after change to avoid potential issues.",
+          "zh": "启用冒险背包槽。修改后请重启游戏，以免出现问题。"
+        }
+      },
+      "Mod - Adventure Backpacks::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Backpack",
+          "zh": ""
+        }
+      },
+      "Mod - Adventure Backpacks::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Adventure Backpacks::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$vapok_mod_item_backpack_meadows,$vapok_mod_item_backpack_blackforest,$vapok_mod_item_backpack_swamp,$vapok_mod_item_backpack_mountains,$vapok_mod_item_backpack_plains,$vapok_mod_item_backpack_mistlands,$vapok_mod_item_rugged_backpack,$vapok_mod_item_arctic_backpack",
+          "zh": ""
+        }
+      },
+      "Mod - Adventure Backpacks::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make the equipped backpack visible on the player model.",
+          "zh": "让已装备的背包显示在角色模型上。"
+        }
+      },
+      "Mod - Backpacks::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable backpack slot",
+          "zh": "启用背包槽"
+        }
+      },
+      "Mod - Backpacks::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name",
+          "zh": "槽位名称"
+        },
+        "value": {
+          "src": "$bp_backpack_slot_name",
+          "zh": ""
+        }
+      },
+      "Mod - Backpacks::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Backpacks::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$item_explorer",
+          "zh": ""
+        }
+      },
+      "Mod - BowsBeforeHoes::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable quiver slot",
+          "zh": "启用箭袋槽"
+        }
+      },
+      "Mod - BowsBeforeHoes::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name",
+          "zh": "槽位名称"
+        },
+        "value": {
+          "src": "$bbh_slot_quiver",
+          "zh": ""
+        }
+      },
+      "Mod - BowsBeforeHoes::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - BowsBeforeHoes::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$item_quiver_blackforest,$item_quiver_seeker,$item_quiver_leather,$item_quiver_odinplus,$item_quiver_plainslox",
+          "zh": ""
+        }
+      },
+      "Mod - CircletExtended::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable circlet slot",
+          "zh": "启用头环槽"
+        }
+      },
+      "Mod - CircletExtended::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Circlet",
+          "zh": ""
+        }
+      },
+      "Mod - CircletExtended::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - CircletExtended::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$item_helmet_dverger",
+          "zh": ""
+        }
+      },
+      "Mod - HipLantern::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable hip lantern slot",
+          "zh": "启用腰灯槽"
+        }
+      },
+      "Mod - HipLantern::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "$hiplantern_slot",
+          "zh": ""
+        }
+      },
+      "Mod - HipLantern::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - HipLantern::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$item_hiplantern",
+          "zh": ""
+        }
+      },
+      "Mod - Jewelcrafting - Neck::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable neck slot",
+          "zh": "启用项链槽"
+        }
+      },
+      "Mod - Jewelcrafting - Neck::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Neck",
+          "zh": ""
+        }
+      },
+      "Mod - Jewelcrafting - Neck::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Jewelcrafting - Neck::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$jc_necklace_red,$jc_necklace_green,$jc_necklace_blue,$jc_necklace_yellow,$jc_necklace_purple,$jc_necklace_orange,$jc_necklace_dvergrnecklace,$jc_necklace_eitrnecklace,$jc_necklace_fireresistnecklace,$jc_necklace_frostresistnecklace,$jc_necklace_poisonresistnecklace,",
+          "zh": ""
+        }
+      },
+      "Mod - Jewelcrafting - Ring::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable Ring slot",
+          "zh": "启用戒指槽"
+        }
+      },
+      "Mod - Jewelcrafting - Ring::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Finger",
+          "zh": ""
+        }
+      },
+      "Mod - Jewelcrafting - Ring::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Jewelcrafting - Ring::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$jc_ring_purple,$jc_ring_green,$jc_ring_red,$jc_ring_blue,$jc_ring_black,$jc_ring_dvergrring,$jc_ring_eitrring,$jc_ring_fireresistring,$jc_ring_frostresistring,$jc_ring_poisonresistring",
+          "zh": ""
+        }
+      },
+      "Mod - Magic Plugin - Tome::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable tome slot",
+          "zh": "启用魔典槽"
+        }
+      },
+      "Mod - Magic Plugin - Tome::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name",
+          "zh": "槽位名称"
+        },
+        "value": {
+          "src": "$bmp_tomeslot",
+          "zh": ""
+        }
+      },
+      "Mod - Magic Plugin - Tome::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Magic Plugin - Tome::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$bmp_advance_magicbook,$bmp_beginners_magicbook",
+          "zh": ""
+        }
+      },
+      "Mod - Magic Plugin - Earring::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable earring slot",
+          "zh": "启用耳环槽"
+        }
+      },
+      "Mod - Magic Plugin - Earring::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name",
+          "zh": "槽位名称"
+        },
+        "value": {
+          "src": "$bmp_earringslot",
+          "zh": ""
+        }
+      },
+      "Mod - Magic Plugin - Earring::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Magic Plugin - Earring::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$bmp_dvergr_earring,$bmp_fireresist_earring,$bmp_frostresist_earring,$bmp_poisonresist_earring,$bmp_eitr_earring",
+          "zh": ""
+        }
+      },
+      "Mod - Judes Equipment::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable Judes Equipment backpack slot. Restart the game after change to avoid potential issues.",
+          "zh": "启用 Judes Equipment 背包槽。修改后请重启游戏，以免出现问题。"
+        }
+      },
+      "Mod - Judes Equipment::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Backpack",
+          "zh": ""
+        }
+      },
+      "Mod - Judes Equipment::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Judes Equipment::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "$BackpackSimple,$BackpackHeavy",
+          "zh": ""
+        }
+      },
+      "Mod - Judes Equipment::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make the equipped backpack visible on the player model.",
+          "zh": "让已装备的背包显示在角色模型上。"
+        }
+      },
+      "Mod - Rusty Bags::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable Rusty Bags backpack slot.",
+          "zh": "启用 Rusty Bags 背包槽。"
+        }
+      },
+      "Mod - Rusty Bags::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Bag",
+          "zh": ""
+        }
+      },
+      "Mod - Rusty Bags::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Rusty Bags::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "LeatherBag_RS,BarrelBag_RS,MinerBag_RS,UnbjornBag_RS,DvergerBag_RS",
+          "zh": ""
+        }
+      },
+      "Mod - Rusty Bags::Allow quivers": {
+        "name": "允许箭袋",
+        "desc": {
+          "src": "By default quivers will not go into this slot. Enable to allow quivers. Do not forget to add quivers from quiver slot item list.",
+          "zh": "默认情况下，箭袋不会放进该槽位。启用后即可放入箭袋。别忘了在箭袋槽的物品列表中添加箭袋。"
+        }
+      },
+      "Mod - Rusty Bags - Quiver::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable Rusty Bags backpack slot.",
+          "zh": "启用 Rusty Bags 背包槽。"
+        }
+      },
+      "Mod - Rusty Bags - Quiver::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Quiver",
+          "zh": ""
+        }
+      },
+      "Mod - Rusty Bags - Quiver::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Rusty Bags - Quiver::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "Quiver_RS,MountainQuiver_RS,CrossbowQuiver_RS",
+          "zh": ""
+        }
+      },
+      "Mod - Vikings Summoner::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable Vikings Summoner grimoire slot.",
+          "zh": "启用 Vikings Summoner 魔典槽。"
+        }
+      },
+      "Mod - Vikings Summoner::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Grimoire",
+          "zh": ""
+        }
+      },
+      "Mod - Vikings Summoner::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "Mod - Vikings Summoner::Items discovered": {
+        "name": "已发现的物品",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。"
+        },
+        "value": {
+          "src": "RD_grimoire_01,RD_grimoire_02,RD_grimoire_03",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 1::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 1::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 1::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 1::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 1::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      },
+      "User defined - Custom slot 2::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 2::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 2::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 2::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 2::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      },
+      "User defined - Custom slot 3::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 3::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 3::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 3::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 3::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      },
+      "User defined - Custom slot 4::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 4::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 4::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 4::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 4::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      },
+      "User defined - Custom slot 5::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 5::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 5::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 5::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 5::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      },
+      "User defined - Custom slot 6::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 6::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 6::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 6::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 6::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      },
+      "User defined - Custom slot 7::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 7::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 7::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 7::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 7::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      },
+      "User defined - Custom slot 8::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable custom slot.",
+          "zh": "启用自定义槽位。"
+        }
+      },
+      "User defined - Custom slot 8::Name": {
+        "name": "名称",
+        "desc": {
+          "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+          "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。"
+        },
+        "value": {
+          "src": "Slot",
+          "zh": ""
+        }
+      },
+      "User defined - Custom slot 8::Global keys": {
+        "name": "全局按键",
+        "desc": {
+          "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+          "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 8::Item list": {
+        "name": "物品列表",
+        "desc": {
+          "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+          "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。"
+        }
+      },
+      "User defined - Custom slot 8::Item is visible": {
+        "name": "物品可见",
+        "desc": {
+          "src": "Make item in that slot visible on player model (if supported by an item itself).",
+          "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Mod - Adventure Backpacks": {
+      "src": "Mod - Adventure Backpacks",
+      "zh": "模组 - 冒险背包",
+      "seg": "names"
+    },
+    "Mod - Backpacks": {
+      "src": "Mod - Backpacks",
+      "zh": "模组 - 背包",
+      "seg": "names"
+    },
+    "Mod - BowsBeforeHoes": {
+      "src": "Mod - BowsBeforeHoes",
+      "zh": "模组 - BowsBeforeHoes",
+      "seg": "names"
+    },
+    "Mod - CircletExtended": {
+      "src": "Mod - CircletExtended",
+      "zh": "模组 - 头环扩展",
+      "seg": "names"
+    },
+    "Mod - HipLantern": {
+      "src": "Mod - HipLantern",
+      "zh": "模组 - 腰灯",
+      "seg": "names"
+    },
+    "Mod - Jewelcrafting - Neck": {
+      "src": "Mod - Jewelcrafting - Neck",
+      "zh": "模组 - 珠宝制作 - 项链",
+      "seg": "names"
+    },
+    "Mod - Jewelcrafting - Ring": {
+      "src": "Mod - Jewelcrafting - Ring",
+      "zh": "模组 - 珠宝制作 - 戒指",
+      "seg": "names"
+    },
+    "Mod - Judes Equipment": {
+      "src": "Mod - Judes Equipment",
+      "zh": "模组 - Judes 装备",
+      "seg": "names"
+    },
+    "Mod - Rusty Bags": {
+      "src": "Mod - Rusty Bags",
+      "zh": "模组 - 锈袋",
+      "seg": "names"
+    },
+    "Mod - Vikings Summoner": {
+      "src": "Mod - Vikings Summoner",
+      "zh": "模组 - 维京召唤师",
+      "seg": "names"
+    },
+    "Epic Loot": {
+      "src": "Epic Loot",
+      "zh": "Epic Loot",
+      "seg": "names"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Extra Slots Custom Slots": {
+      "src": "Extra Slots Custom Slots",
+      "zh": "自定义槽位扩展",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Configuration is locked and can be changed by server admins only.": {
+      "src": "Configuration is locked and can be changed by server admins only.",
+      "zh": "配置已锁定，只有服务器管理员可以修改。",
+      "seg": "tips"
+    },
+    "Logging enabled": {
+      "src": "Logging enabled",
+      "zh": "日志记录已启用",
+      "seg": "tips"
+    },
+    "Enable logging. [Client controlled by default]": {
+      "src": "Enable logging. [Client controlled by default]",
+      "zh": "启用日志记录。 [默认由客户端控制]",
+      "seg": "tips"
+    },
+    "Slots order": {
+      "src": "Slots order",
+      "zh": "槽位顺序",
+      "seg": "tips"
+    },
+    "Comma-separated slot ID order of custom slots": {
+      "src": "Comma-separated slot ID order of custom slots",
+      "zh": "自定义槽位的槽位 ID 顺序，以逗号分隔",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Enable adventure backpack slot. Restart the game after change to avoid potential issues.": {
+      "src": "Enable adventure backpack slot. Restart the game after change to avoid potential issues.",
+      "zh": "启用冒险背包槽。修改后请重启游戏，以免出现问题。",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "Backpack": {
+      "src": "Backpack",
+      "zh": "背包",
+      "seg": "tips"
+    },
+    "Slot name. Use ExtraSlots translation files to add localized string.": {
+      "src": "Slot name. Use ExtraSlots translation files to add localized string.",
+      "zh": "槽位名称。可借助 ExtraSlots 的翻译文件添加本地化字符串。",
+      "seg": "tips"
+    },
+    "Global keys": {
+      "src": "Global keys",
+      "zh": "全局按键",
+      "seg": "tips"
+    },
+    "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.": {
+      "src": "Comma-separated list of global keys and player unique keys. Slot will be active only if any key is enabled or list is not set.",
+      "zh": "以逗号分隔的全局按键与玩家专属按键列表。仅当任意按键启用或列表未设置时，槽位才会激活。",
+      "seg": "tips"
+    },
+    "Items discovered": {
+      "src": "Items discovered",
+      "zh": "已发现的物品",
+      "seg": "tips"
+    },
+    "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.": {
+      "src": "Comma-separated list of items. Slot will be active only if any item is discovered or list is not set.",
+      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现或列表未设置时，槽位才会激活。",
+      "seg": "tips"
+    },
+    "Item is visible": {
+      "src": "Item is visible",
+      "zh": "物品可见",
+      "seg": "tips"
+    },
+    "Make the equipped backpack visible on the player model.": {
+      "src": "Make the equipped backpack visible on the player model.",
+      "zh": "让已装备的背包显示在角色模型上。",
+      "seg": "tips"
+    },
+    "Enable backpack slot": {
+      "src": "Enable backpack slot",
+      "zh": "启用背包槽",
+      "seg": "tips"
+    },
+    "Slot name": {
+      "src": "Slot name",
+      "zh": "槽位名称",
+      "seg": "tips"
+    },
+    "Enable quiver slot": {
+      "src": "Enable quiver slot",
+      "zh": "启用箭袋槽",
+      "seg": "tips"
+    },
+    "Enable circlet slot": {
+      "src": "Enable circlet slot",
+      "zh": "启用头环槽",
+      "seg": "tips"
+    },
+    "Enable hip lantern slot": {
+      "src": "Enable hip lantern slot",
+      "zh": "启用腰灯槽",
+      "seg": "tips"
+    },
+    "Enable neck slot": {
+      "src": "Enable neck slot",
+      "zh": "启用项链槽",
+      "seg": "tips"
+    },
+    "Neck": {
+      "src": "Neck",
+      "zh": "蜥蜴精",
+      "seg": "tips"
+    },
+    "Enable Ring slot": {
+      "src": "Enable Ring slot",
+      "zh": "启用戒指槽",
+      "seg": "tips"
+    },
+    "Mod - Magic Plugin - Tome": {
+      "src": "Mod - Magic Plugin - Tome",
+      "zh": "模组 - 魔法插件 - 魔典",
+      "seg": "tips"
+    },
+    "Enable tome slot": {
+      "src": "Enable tome slot",
+      "zh": "启用魔典槽",
+      "seg": "tips"
+    },
+    "Mod - Magic Plugin - Earring": {
+      "src": "Mod - Magic Plugin - Earring",
+      "zh": "模组 - 魔法插件 - 耳环",
+      "seg": "tips"
+    },
+    "Enable earring slot": {
+      "src": "Enable earring slot",
+      "zh": "启用耳环槽",
+      "seg": "tips"
+    },
+    "Enable Judes Equipment backpack slot. Restart the game after change to avoid potential issues.": {
+      "src": "Enable Judes Equipment backpack slot. Restart the game after change to avoid potential issues.",
+      "zh": "启用 Judes Equipment 背包槽。修改后请重启游戏，以免出现问题。",
+      "seg": "tips"
+    },
+    "Enable Rusty Bags backpack slot.": {
+      "src": "Enable Rusty Bags backpack slot.",
+      "zh": "启用 Rusty Bags 背包槽。",
+      "seg": "tips"
+    },
+    "Bag": {
+      "src": "Bag",
+      "zh": "背包",
+      "seg": "tips"
+    },
+    "Allow quivers": {
+      "src": "Allow quivers",
+      "zh": "允许箭袋",
+      "seg": "tips"
+    },
+    "By default quivers will not go into this slot. Enable to allow quivers. Do not forget to add quivers from quiver slot item list.": {
+      "src": "By default quivers will not go into this slot. Enable to allow quivers. Do not forget to add quivers from quiver slot item list.",
+      "zh": "默认情况下，箭袋不会放进该槽位。启用后即可放入箭袋。别忘了在箭袋槽的物品列表中添加箭袋。",
+      "seg": "tips"
+    },
+    "Mod - Rusty Bags - Quiver": {
+      "src": "Mod - Rusty Bags - Quiver",
+      "zh": "模组 - 锈袋 - 箭袋",
+      "seg": "tips"
+    },
+    "Quiver": {
+      "src": "Quiver",
+      "zh": "箭袋",
+      "seg": "tips"
+    },
+    "Enable Vikings Summoner grimoire slot.": {
+      "src": "Enable Vikings Summoner grimoire slot.",
+      "zh": "启用 Vikings Summoner 魔典槽。",
+      "seg": "tips"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "seg": "tips"
+    },
+    "unknown version": {
+      "src": "unknown version",
+      "zh": "未知版本",
+      "seg": "tips"
+    },
+    "legacy pre-0.13 compatibility": {
+      "src": "legacy pre-0.13 compatibility",
+      "zh": "0.13 之前的旧版兼容",
+      "seg": "tips"
+    },
+    "0.13 or later compatibility": {
+      "src": "0.13 or later compatibility",
+      "zh": "0.13 及之后版本兼容",
+      "seg": "tips"
+    },
+    "Utility": {
+      "src": "Utility",
+      "zh": "实用",
+      "seg": "tips"
+    },
+    "Quality": {
+      "src": "Quality",
+      "zh": "品质",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "seg": "tips"
+    },
+    "Enable custom slot.": {
+      "src": "Enable custom slot.",
+      "zh": "启用自定义槽位。",
+      "seg": "tips"
+    },
+    "Item list": {
+      "src": "Item list",
+      "zh": "物品列表",
+      "seg": "tips"
+    },
+    "Comma-separated list of items. Slot will be active only if any item is discovered.": {
+      "src": "Comma-separated list of items. Slot will be active only if any item is discovered.",
+      "zh": "以逗号分隔的物品列表。仅当任意物品已被发现时，槽位才会激活。",
+      "seg": "tips"
+    },
+    "Make item in that slot visible on player model (if supported by an item itself).": {
+      "src": "Make item in that slot visible on player model (if supported by an item itself).",
+      "zh": "让该槽位中的物品显示在角色模型上（前提是物品本身支持）。",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "User defined - Custom slot {0}",
+      "replacement": "用户自定义 - 自定义槽位 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ExtraSlotsCustomSlots.UserDefinedSlot..ctor"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_panel_reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "mp_panel_quality": {
+      "src": "Quality",
+      "zh": "品质"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "载入"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "名称"
+    },
+    "mp_backpack_name": {
+      "src": "Backpack",
+      "zh": "背包"
+    },
+    "mp_lout_slot_utility": {
+      "src": "Utility",
+      "zh": "工具物品"
+    }
+  }
+}

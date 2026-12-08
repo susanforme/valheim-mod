@@ -1,0 +1,702 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "marlthon.ReturnScroll",
+    "targetName": "ReturnScroll",
+    "targetVersion": "0.1.3",
+    "displayName": "Return Scroll - 归途卷轴",
+    "md5": "cdfa2341443535eda23dab9bf05cc782",
+    "size": 716288
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If enabled, the configuration is locked and can only be changed by server admins. [Synced with Server]",
+          "zh": "启用后配置会被锁住，只有服务器管理员才能改。 [Synced with Server]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - General::Allow Teleport Without Restriction": {
+        "name": "允许无限制传送",
+        "desc": {
+          "src": "Allow teleportation without restrictions [Synced with Server]",
+          "zh": "允许无限制传送 [Synced with Server]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - General::Admin Teleport Without Restriction": {
+        "name": "管理员无限制传送",
+        "desc": {
+          "src": "Admins can teleport without restrictions [Synced with Server]",
+          "zh": "管理员可以无限制传送 [Synced with Server]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "1 - General::Cooldown Time": {
+        "name": "冷却时间",
+        "desc": {
+          "src": "Cooldown time in seconds, default is 1800 (30 min) [Synced with Server]",
+          "zh": "冷却时间，单位为秒，默认 1800（30 分钟） [Synced with Server]"
+        }
+      },
+      "回城卷轴::Crafting Station": {
+        "name": "制作台",
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "铸铁锅",
+        "value:MeadCauldron": "酒锅",
+        "value:Forge": "熔炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石头切割机",
+        "value:MageTable": "法师台",
+        "value:PrepTable": "准备台",
+        "value:BlackForge": "黑金属锻造炉",
+        "value:Custom": "自定义"
+      },
+      "回城卷轴::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "回城卷轴::Crafting Station Level": {
+        "name": "制作台等级"
+      },
+      "回城卷轴::Require only one resource": {
+        "name": "仅需一种资源",
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "回城卷轴::Quality Multiplier": {
+        "name": "品质倍率"
+      },
+      "回城卷轴::Crafting Costs": {
+        "name": "制作材料",
+        "value": {
+          "src": "Coins:100,Resin:1,DeerHide:1",
+          "zh": ""
+        }
+      },
+      "回城卷轴::Drops from": {
+        "name": "掉落来源"
+      },
+      "回城卷轴::Weight": {
+        "name": "重量"
+      },
+      "回城卷轴::Trader Value": {
+        "name": "商人售价"
+      },
+      "回城卷轴::Trader Selling": {
+        "name": "商人出售",
+        "value:None": "无",
+        "value:Haldor": "霍尔德",
+        "value:Hildir": "希尔德"
+      },
+      "回城卷轴::Trader Price": {
+        "name": "商人价格"
+      },
+      "回城卷轴::Trader Stack": {
+        "name": "商人堆叠上限"
+      },
+      "回城卷轴::Trader Required Global Key": {
+        "name": "商人所需全局键"
+      },
+      "归途卷轴::Trader Value": {
+        "name": "商人价值"
+      },
+      "归途卷轴::Quality Multiplier": {
+        "name": "品质倍率"
+      },
+      "归途卷轴::Crafting Station Level": {
+        "name": "制作台等级"
+      },
+      "归途卷轴::Drops from": {
+        "name": "掉落来源"
+      },
+      "归途卷轴::Require only one resource": {
+        "name": "只需单一材料",
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "归途卷轴::Weight": {
+        "name": "重量"
+      },
+      "归途卷轴::Crafting Station": {
+        "name": "制作台",
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "大锅",
+        "value:MeadCauldron": "蜜酒大锅",
+        "value:Forge": "锻造炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石匠台",
+        "value:MageTable": "法师桌",
+        "value:PrepTable": "备餐台",
+        "value:BlackForge": "黑锻炉",
+        "value:Custom": "自定义"
+      },
+      "归途卷轴::Trader Price": {
+        "name": "商人售价"
+      },
+      "归途卷轴::Trader Selling": {
+        "name": "出售商人",
+        "value:None": "无",
+        "value:Haldor": "霍尔德",
+        "value:Hildir": "希尔德"
+      },
+      "归途卷轴::Trader Required Global Key": {
+        "name": "商人所需全局密钥"
+      },
+      "归途卷轴::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "归途卷轴::Trader Stack": {
+        "name": "商人堆叠"
+      },
+      "Return Scroll::Custom Crafting Station": {
+        "name": "自定义制作台"
+      },
+      "归途卷轴::Crafting Costs": {
+        "name": "制作消耗",
+        "value": {
+          "src": "Coins:100,Resin:1,DeerHide:1",
+          "zh": ""
+        }
+      },
+      "Return Scroll::Weight": {
+        "name": "重量",
+        "desc": {
+          "src": "Weight of Return Scroll.",
+          "zh": "归途卷轴的重量。"
+        }
+      },
+      "Return Scroll::Require only one resource": {
+        "name": "只需单一材料",
+        "desc": {
+          "src": "Whether only one of the ingredients is needed to craft Return Scroll",
+          "zh": "做归途卷轴时是否只缺其中一种材料就够了"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Return Scroll::Drops from": {
+        "name": "掉落来源",
+        "desc": {
+          "src": "Return Scroll drops from this creature.",
+          "zh": "归途卷轴 由该生物掉落。"
+        }
+      },
+      "Return Scroll::Crafting Costs": {
+        "name": "制作消耗",
+        "desc": {
+          "src": "Item costs to craft Return Scroll",
+          "zh": "做归途卷轴要花的物品"
+        },
+        "value:Coins:100,Resin:1,DeerHide:1": ""
+      },
+      "Return Scroll::Quality Multiplier": {
+        "name": "品质倍率",
+        "desc": {
+          "src": "Multiplies the crafted amount based on the quality of the resources when crafting Return Scroll. Only works, if Require Only One Resource is true.",
+          "zh": "做归途卷轴时，按材料的品质乘以产出数量。只有「只需一种材料」为 true 时才生效。"
+        }
+      },
+      "Return Scroll::Trader Stack": {
+        "name": "商人堆叠",
+        "desc": {
+          "src": "Stack size of Return Scroll in the trader. Also known as the number of items sold by a trader in one transaction.",
+          "zh": "归途卷轴在商人处的堆叠上限，也就是商人一次交易会卖给你多少个。"
+        }
+      },
+      "Return Scroll::Trader Value": {
+        "name": "商人价值",
+        "desc": {
+          "src": "Trader value of Return Scroll.",
+          "zh": "归途卷轴的商人价值。"
+        }
+      },
+      "Return Scroll::Trader Required Global Key": {
+        "name": "商人所需全局密钥",
+        "desc": {
+          "src": "Required global key to unlock Return Scroll at the trader.",
+          "zh": "在商人处解锁归途卷轴所需的全局钥匙。"
+        }
+      },
+      "Return Scroll::Trader Selling": {
+        "name": "出售商人",
+        "desc": {
+          "src": "Which traders sell Return Scroll.",
+          "zh": "哪些商人会卖归途卷轴。"
+        },
+        "value:None": "无",
+        "value:Haldor": "霍尔德",
+        "value:Hildir": "希尔德"
+      },
+      "Return Scroll::Trader Price": {
+        "name": "商人售价",
+        "desc": {
+          "src": "Price of Return Scroll at the trader.",
+          "zh": "归途卷轴在商人处的售价。"
+        }
+      },
+      "Return Scroll::Crafting Station": {
+        "name": "制作台",
+        "desc": {
+          "src": "Crafting station where Return Scroll is available.",
+          "zh": "能做归途卷轴的制作台。"
+        },
+        "value:Disabled": "禁用",
+        "value:Inventory": "物品栏",
+        "value:Workbench": "工作台",
+        "value:Cauldron": "大锅",
+        "value:MeadCauldron": "蜜酒大锅",
+        "value:Forge": "锻造炉",
+        "value:ArtisanTable": "工匠台",
+        "value:StoneCutter": "石匠台",
+        "value:MageTable": "法师桌",
+        "value:PrepTable": "备餐台",
+        "value:BlackForge": "黑锻炉",
+        "value:Custom": "自定义"
+      },
+      "Return Scroll::Crafting Station Level": {
+        "name": "制作台等级",
+        "desc": {
+          "src": "Required crafting station level to craft Return Scroll.",
+          "zh": "做归途卷轴需要制作台达到这个等级。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Cooldown Time": {
+      "src": "Cooldown Time",
+      "zh": "冷却时间",
+      "seg": "names"
+    },
+    "Return Cooldown": {
+      "src": "Return Cooldown",
+      "zh": "归途卷轴冷却",
+      "seg": "names"
+    },
+    "Cooldown do Pergaminho de Retorno foi resetado.": {
+      "src": "Cooldown do Pergaminho de Retorno foi resetado.",
+      "zh": "归途卷轴的冷却时间已重置。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "[Not Synced]": {
+      "src": "[Not Synced]",
+      "zh": "[不同步]",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "seg": "tips"
+    },
+    "If enabled, the configuration is locked and can only be changed by server admins.": {
+      "src": "If enabled, the configuration is locked and can only be changed by server admins.",
+      "zh": "启用后配置会被锁住，只有服务器管理员才能改。",
+      "seg": "tips"
+    },
+    "Allow Teleport Without Restriction": {
+      "src": "Allow Teleport Without Restriction",
+      "zh": "允许无限制传送",
+      "seg": "tips"
+    },
+    "Allow teleportation without restrictions": {
+      "src": "Allow teleportation without restrictions",
+      "zh": "允许无限制传送",
+      "seg": "tips"
+    },
+    "Admin Teleport Without Restriction": {
+      "src": "Admin Teleport Without Restriction",
+      "zh": "管理员无限制传送",
+      "seg": "tips"
+    },
+    "Admins can teleport without restrictions": {
+      "src": "Admins can teleport without restrictions",
+      "zh": "管理员可以无限制传送",
+      "seg": "tips"
+    },
+    "Cooldown time in seconds, default is 1800 (30 min)": {
+      "src": "Cooldown time in seconds, default is 1800 (30 min)",
+      "zh": "冷却时间，单位为秒，默认 1800（30 分钟）",
+      "seg": "tips"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "{0}h": {
+      "src": "{0}h",
+      "zh": "{0} 小时",
+      "seg": "tips"
+    },
+    "Unbanning user admintest": {
+      "src": "Unbanning user admintest",
+      "zh": "正在解封用户 admintest",
+      "seg": "tips"
+    },
+    "Reseta o tempo de recarga do Pergaminho de Retorno.": {
+      "src": "Reseta o tempo de recarga do Pergaminho de Retorno.",
+      "zh": "已重置归途卷轴的冷却时间。",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "damage dealt by": {
+      "src": "damage dealt by",
+      "zh": "造成的伤害来源为",
+      "seg": "tips"
+    },
+    "Damage Per Level": {
+      "src": "Damage Per Level",
+      "zh": "每级伤害",
+      "seg": "tips"
+    },
+    "damage dealt increase per level for": {
+      "src": "damage dealt increase per level for",
+      "zh": "每级伤害提升，对象为",
+      "seg": "tips"
+    },
+    "Camera": {
+      "src": "Camera",
+      "zh": "相机",
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光亮",
+      "seg": "tips"
+    },
+    "Individual costs per upgrade level": {
+      "src": "Individual costs per upgrade level",
+      "zh": "每一级升级各自需要的点数",
+      "seg": "tips"
+    },
+    "Return Cooldown\nTime remaining:": {
+      "src": "Return Cooldown\nTime remaining:",
+      "zh": "回城冷却\n剩余时间："
+    },
+    "Return Scroll": {
+      "src": "Return Scroll",
+      "zh": "归途卷轴",
+      "from": "legacy"
+    },
+    "Teleports you home or to the starting temple if you don't have a bed.": {
+      "src": "Teleports you home or to the starting temple if you don't have a bed.",
+      "zh": "把你传送回家；要是你没有床，就送到出生地的神庙。",
+      "from": "legacy"
+    },
+    "No bed found, teleporting to the starting temple.": {
+      "src": "No bed found, teleporting to the starting temple.",
+      "zh": "没找到床，改为传送至出生地的神庙。",
+      "from": "legacy"
+    },
+    "Return Scroll is on cooldown.": {
+      "src": "Return Scroll is on cooldown.",
+      "zh": "归途卷轴还在冷却中。",
+      "from": "legacy"
+    },
+    "Channeling return...": {
+      "src": "Channeling return...",
+      "zh": "正在引导归途……",
+      "from": "legacy"
+    },
+    "You begin to channel the power of the scroll...": {
+      "src": "You begin to channel the power of the scroll...",
+      "zh": "你开始引导卷轴里的力量……",
+      "from": "legacy"
+    },
+    "Admin; Teleporting despite restrictions": {
+      "src": "Admin; Teleporting despite restrictions",
+      "zh": "管理员; 无视限制执行传送",
+      "from": "legacy"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "Chance: ": {
+      "src": "Chance: ",
+      "zh": "几率：",
+      "from": "legacy-frag"
+    },
+    "% Amount: ": {
+      "src": "% Amount: ",
+      "zh": "% 数量：",
+      "from": "legacy-frag"
+    },
+    "Level scaling drop amount": {
+      "src": "Level scaling drop amount",
+      "zh": "掉落量随等级提升",
+      "from": "legacy"
+    },
+    "drops from this creature.": {
+      "src": "drops from this creature.",
+      "zh": "由该生物掉落。",
+      "from": "legacy"
+    },
+    "If enabled, the configuration is locked and can only be changed by server admins. [Synced with Server]": {
+      "src": "If enabled, the configuration is locked and can only be changed by server admins. [Synced with Server]",
+      "zh": "启用后配置会被锁住，只有服务器管理员才能改。 [Synced with Server]",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}m {1}s",
+      "replacement": "{0}米 {1}秒",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ReturnScroll.Patches.PlayerPatches.CanUseScroll",
+        "method:ReturnScroll.Patches.ReturnScrollCooldownStatusEffect.UpdateStatusEffect"
+      ]
+    },
+    {
+      "template": "Upgrade level {0}:",
+      "replacement": "升级等级 {0}：",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass86_0.<drawRequirementsConfigTable>b__0"
+      ]
+    },
+    {
+      "template": "{0}\n{1}h {2}m {3}s",
+      "replacement": "{0}\n{1}时 {2}分 {3}秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ReturnScroll.Patches.PlayerPatches.CanUseScroll"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} damage dealt by {1}.",
+      "replacement": "{0} 由 {1} 造成的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage",
+      "replacement": "{0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} damage dealt increase per level for {1}.",
+      "replacement": "{0} 为 {1} 每级提升的伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage Per Level",
+      "replacement": "{0} 每级伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "Chance: {0}",
+      "replacement": "几率：{0}"
+    },
+    {
+      "template": "% Amount: {0}",
+      "replacement": "% 数量：{0}"
+    },
+    {
+      "template": "{0} drops from this creature.",
+      "replacement": "{0} 由该生物掉落。"
+    }
+  ],
+  "tokens": {
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_rest_time_ms": {
+      "src": "{0}m {1}s",
+      "zh": "{0}米 {1}秒"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mp_fgrp_knockback": {
+      "src": "Knockback",
+      "zh": "击退"
+    },
+    "mp_choice_slash": {
+      "src": "Slash",
+      "zh": "劈砍"
+    },
+    "mp_choice_pierce": {
+      "src": "Pierce",
+      "zh": "戳刺"
+    },
+    "mp_choice_blunt": {
+      "src": "Blunt",
+      "zh": "锤击"
+    },
+    "mp_choice_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mp_choice_pickaxe": {
+      "src": "Pickaxe",
+      "zh": "镐"
+    },
+    "mp_choice_fire": {
+      "src": "Fire",
+      "zh": "火焰"
+    },
+    "mp_choice_poison": {
+      "src": "Poison",
+      "zh": "蛊毒"
+    },
+    "mp_choice_lightning": {
+      "src": "Lightning",
+      "zh": "闪电"
+    },
+    "mp_choice_light": {
+      "src": "Light",
+      "zh": "光辉"
+    },
+    "item_returnscroll": {
+      "src": "Return Scroll",
+      "zh": "回城卷轴"
+    },
+    "item_returnscroll_description": {
+      "src": "Teleports you home or to the starting temple if you don't have a bed.",
+      "zh": "将你传送回家；若没有床，则传送至起始神殿。"
+    },
+    "msg_teleport_home": {
+      "src": "No bed found, teleporting to the starting temple.",
+      "zh": "未找到床，将传送至起始神殿。"
+    },
+    "msg_teleport_cooldown": {
+      "src": "Return Scroll is on cooldown.",
+      "zh": "回城卷轴正在冷却。"
+    },
+    "msg_channeling_return": {
+      "src": "Channeling return...",
+      "zh": "正在引导回城..."
+    },
+    "msg_scroll_used": {
+      "src": "You begin to channel the power of the scroll...",
+      "zh": "你开始引导卷轴之力..."
+    },
+    "msg_admin_bypass_teleport": {
+      "src": "Admin; Teleporting despite restrictions",
+      "zh": "管理员；无视限制进行传送"
+    },
+    "smx_capacity": {
+      "src": "capacity",
+      "zh": "容量"
+    },
+    "vnpc_stat_block": {
+      "src": "Block",
+      "zh": "格挡"
+    },
+    "mp_craftsort_weight": {
+      "src": "Weight",
+      "zh": "重量"
+    },
+    "fairy_spell_d_resistance_name": {
+      "src": "Resistance",
+      "zh": "抗性"
+    },
+    "vnpc_roster_hp": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "mod_epicloot_me_increaseeitr_prefix1": {
+      "src": "Eitr",
+      "zh": "埃达之能"
+    },
+    "vnpc_order_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mod_epicloot_bounties_prefix_spirit": {
+      "src": "Spirit",
+      "zh": "精神"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "unknown.guid.ItemDrawers.Core",
+    "targetName": "ItemDrawers.Core",
+    "targetVersion": "0.0",
+    "displayName": "Item Drawers - 物品抽屉",
+    "md5": "5e20162634133ec79be94e49e0cb1cfd",
+    "size": 31744
+  },
+  "objects": {},
+  "strings": {
+    "(empty drawer)": {
+      "src": "(empty drawer)",
+      "zh": "",
+      "seg": "tips"
+    },
+    "Nothing to deposit": {
+      "src": "Nothing to deposit",
+      "zh": "没有可存入的物品",
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "This drawer has an invalid capacity": {
+      "src": "This drawer has an invalid capacity",
+      "zh": "这个抽屉的容量无效",
+      "seg": "tips"
+    },
+    "This drawer holds a different item": {
+      "src": "This drawer holds a different item",
+      "zh": "这个抽屉里装的是另一种物品",
+      "seg": "tips"
+    },
+    "This drawer is full": {
+      "src": "This drawer is full",
+      "zh": "这个抽屉满了",
+      "seg": "tips"
+    },
+    "This drawer has not been assigned": {
+      "src": "This drawer has not been assigned",
+      "zh": "这个抽屉还没有指定物品",
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "This drawer has been drained": {
+      "src": "This drawer has been drained",
+      "zh": "这个抽屉已被抽空",
+      "seg": "tips"
+    },
+    "Empty the drawer before clearing it": {
+      "src": "Empty the drawer before clearing it",
+      "zh": "清空抽屉后再清除它",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips",
+      "zhsrc": "reuse"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} x{1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Core.DrawerSnapshot.ToString"
+      ]
+    },
+    {
+      "template": "but maximum icon size for maxDimension={0} is {1}×{2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Core.IconAtlasPacker.Pack"
+      ]
+    },
+    {
+      "template": "Cannot fit {0} icons into a {1}×{2} atlas.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Core.IconAtlasPacker.Pack"
+      ]
+    }
+  ]
+}

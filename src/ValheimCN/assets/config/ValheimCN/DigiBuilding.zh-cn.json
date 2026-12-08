@@ -1,0 +1,1493 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "digi.valheim.building",
+    "targetName": "DigiBuilding",
+    "targetVersion": "1.0.4",
+    "displayName": "Digi's Building Tweaks - 建筑调整",
+    "md5": "7ed3ece063d24bbb0309d0cb3b625afe",
+    "size": 73728
+  },
+  "objects": {
+    "config_section": {
+      "0 - Sub-mods": "0 - 子模组",
+      "Build Restrictions - Restrictions": "建造限制 - 限制项",
+      "Station Extension Range - General": "制作台扩建范围 - 通用",
+      "No Weather Damage - Rain": "免疫天气损伤 - 雨水",
+      "No Weather Damage - Water": "免疫天气损伤 - 浸水",
+      "Repair Nearby - General": "修理附近 - 通用",
+      "Roof Swap - Roof Swap": "屋顶替换 - 屋顶替换",
+      "Safe Portals - General": "安全传送门 - 通用",
+      "Spawn-Free Range - Range": "免刷怪范围 - 范围",
+      "Dismantle Vehicles - General": "拆解载具 - 通用",
+      "Level Strength - Level ground": "整平强度 - 整平地面"
+    },
+    "config": {
+      "0 - Sub-mods::Build Restrictions": {
+        "name": "建造限制",
+        "desc": {
+          "src": "Choose which building rules apply, set by the host for everyone. Needs Jotunn.",
+          "zh": "选择启用哪些建造规则，由主机为所有人设定。需要 Jotunn。"
+        }
+      },
+      "0 - Sub-mods::Station Extension Range": {
+        "name": "制作台扩建范围",
+        "desc": {
+          "src": "Station upgrades connect from further away and can stand next to each other.",
+          "zh": "制作台的升级设备能从更远处连接，也能紧挨着摆放。"
+        }
+      },
+      "0 - Sub-mods::No Weather Damage": {
+        "name": "免疫天气损伤",
+        "desc": {
+          "src": "No rain damage on your buildings, and docks don't rot in water.",
+          "zh": "你的建筑不会因下雨受损，码头也不会泡在水里腐烂。"
+        }
+      },
+      "0 - Sub-mods::Repair Nearby": {
+        "name": "修理附近",
+        "desc": {
+          "src": "Press Keypad + to repair every damaged building piece around you.",
+          "zh": "按小键盘 + 修复周围所有受损的建筑构件。"
+        }
+      },
+      "0 - Sub-mods::Roof Swap": {
+        "name": "屋顶替换",
+        "desc": {
+          "src": "Swap thatch roofs to darkwood shingles in one click. Needs Jotunn.",
+          "zh": "一键将茅草屋顶换成黑木瓦。需要 Jotunn。"
+        }
+      },
+      "0 - Sub-mods::Rug Lift": {
+        "name": "地毯提升",
+        "desc": {
+          "src": "Nordic Rugs stop clipping into stone floors, and can hang on walls. Needs Jotunn and Nordic Rugs.",
+          "zh": "北欧地毯不会穿进石地板，还能挂在墙上。需要 Jotunn 和北欧地毯。"
+        }
+      },
+      "0 - Sub-mods::Safe Portals": {
+        "name": "安全传送门",
+        "desc": {
+          "src": "Enemies stop going for your portals: in vanilla every portal is a priority target.",
+          "zh": "敌人不再盯着你的传送门打：原版里每个传送门都是优先目标。"
+        }
+      },
+      "0 - Sub-mods::Spawn-Free Range": {
+        "name": "免刷怪范围",
+        "desc": {
+          "src": "Workbenches, campfires and portals keep enemies from spawning twice as far away (a slider per kind).",
+          "zh": "工作台、营火和传送门的免刷怪范围翻倍（每类一个滑块）。"
+        }
+      },
+      "0 - Sub-mods::Dismantle Vehicles": {
+        "name": "拆解载具",
+        "desc": {
+          "src": "The hammer can take apart your ships, carts, battering ram and catapult: all materials back, cargo drops out.",
+          "zh": "锤子可以拆掉你的船、推车、攻城棰和投石器：材料全数返还，货物掉落出来。"
+        }
+      },
+      "0 - Sub-mods::Level Strength": {
+        "name": "整平强度",
+        "desc": {
+          "src": "Makes the hoe's Level ground actually flatten the whole area. Needs Jotunn.",
+          "zh": "让锄头的「整平地面」真正把整片区域整平。需要 Jotunn。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore all restrictions": {
+        "name": "忽略所有限制",
+        "desc": {
+          "src": "Turns every rule below off at once. Set by the host, the same for everyone.",
+          "zh": "一次性关闭下面所有规则。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore invalid placement": {
+        "name": "忽略无效放置",
+        "desc": {
+          "src": "Place pieces where the game says \"Invalid placement\", e.g. a campfire on a wooden floor, ground-only pieces on floors, or pieces on steep slopes. Set by the host, the same for everyone.",
+          "zh": "让游戏提示「无法放置」的部件也能放下去，比如木地板上的营火、只能放地上的部件放上地板，或陡坡上的部件。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore player in the way": {
+        "name": "忽略挡路的玩家",
+        "desc": {
+          "src": "Build even when a player is standing where the piece goes. Set by the host, the same for everyone.",
+          "zh": "即使有玩家站在建造位置上也能建。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore no-build zones": {
+        "name": "忽略禁建区",
+        "desc": {
+          "src": "Build in protected places like the trader's camp and boss altars. Set by the host, the same for everyone.",
+          "zh": "可以在商人营地、首领祭坛这类受保护的地方建造。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore space needed": {
+        "name": "忽略所需空间",
+        "desc": {
+          "src": "Build pieces that need free space around them (like beds and portals) in tight spots. Set by the host, the same for everyone.",
+          "zh": "在狭窄的地方也能建造那些需要周围留空地的部件（比如床和传送门）。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore teleport areas": {
+        "name": "忽略禁传送区",
+        "desc": {
+          "src": "Place pieces that are normally only allowed in special teleport areas anywhere (rarely matters). Set by the host, the same for everyone.",
+          "zh": "让通常只能在特殊传送区域放置的部件随处可放（很少用到）。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore extension without station": {
+        "name": "无视无制作台的扩建",
+        "desc": {
+          "src": "Build station upgrades (chopping block, tanning rack, forge bellows, ...) without their crafting station nearby. Set by the host, the same for everyone.",
+          "zh": "不用附近有对应工作台，也能建造工作台升级件（劈柴墩、皮革架、熔炉风箱……）。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore missing workbench": {
+        "name": "忽略缺少工作台",
+        "desc": {
+          "src": "Build without a workbench (or the other station a piece needs) nearby. Set by the host, the same for everyone.",
+          "zh": "附近没有工作台（或该部件所需的其它工作台）也能建造。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore biome restrictions": {
+        "name": "忽略群系限制",
+        "desc": {
+          "src": "Build pieces that are limited to certain biomes anywhere. Set by the host, the same for everyone.",
+          "zh": "不受群系限制地放置只能在特定群系建造的部件。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore cultivated ground": {
+        "name": "忽略耕地",
+        "desc": {
+          "src": "Plant crops and saplings without cultivated ground. Set by the host, the same for everyone.",
+          "zh": "无需耕地也能种作物和树苗。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore dirt requirement": {
+        "name": "忽略泥土要求",
+        "desc": {
+          "src": "Place pieces that need dirt or grass on any ground. Set by the host, the same for everyone.",
+          "zh": "让需要泥土或草地的部件能放在任何地面上。由主机设定，对所有人一致。"
+        }
+      },
+      "Build Restrictions - Restrictions::Ignore dungeon restrictions": {
+        "name": "忽略地牢限制",
+        "desc": {
+          "src": "Build inside dungeons, crypts and other places where building is normally blocked. Set by the host, the same for everyone.",
+          "zh": "可以在地牢、墓穴等通常禁止建造的地方建造。由主机设定，对所有人一致。"
+        }
+      },
+      "Station Extension Range - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Turn the mod on or off.",
+          "zh": "开启或关闭本模块。"
+        }
+      },
+      "Station Extension Range - General::Connection distance (m)": {
+        "name": "连接距离(米)",
+        "desc": {
+          "src": "How far a station upgrade (chopping block, tanning rack, forge bellows, ...) can be from its crafting station, in meters. Normal is 5. Stations with their own distance under \"Per station\" use that instead.",
+          "zh": "制作台升级件（劈柴墩、皮革架、锻造风箱……）可以离它的制作台多远（米）。默认为 5。在「按制作台设置」里另有距离的，以那里为准。"
+        }
+      },
+      "Station Extension Range - General::Allow extensions next to each other": {
+        "name": "允许扩建件相邻",
+        "desc": {
+          "src": "Upgrades of the same kind can be built close together (normally blocked).",
+          "zh": "同类型的升级件可以紧挨着建造（原本会被挡住）。"
+        }
+      },
+      "No Weather Damage - Rain::Protect from rain": {
+        "name": "防雨",
+        "desc": {
+          "src": "Buildings without a roof do not lose health in the rain.",
+          "zh": "没有屋顶的建筑被雨淋也不会掉耐久。"
+        }
+      },
+      "No Weather Damage - Rain::Max rain damage (%)": {
+        "name": "最大雨水损伤（%）",
+        "desc": {
+          "src": "How much health rain may still take from a piece: 0 = none, 50 = normal (rain normally stops at half health).",
+          "zh": "雨水还能从一个部件上扣掉多少生命：0 = 一点不扣，50 = 正常（雨水通常扣到一半生命就停）。"
+        }
+      },
+      "No Weather Damage - Rain::Which pieces": {
+        "name": "哪些部件",
+        "desc": {
+          "src": "All = protect every piece. OnlyListed = only pieces that match the list below. AllExceptListed = every piece except those.",
+          "zh": "全部 = 保护所有部件。仅列表 = 只保护下面列表里匹配的部件。列表除外 = 除列表里的以外全都保护。"
+        },
+        "value:All": "全部",
+        "value:OnlyListed": "仅列出的",
+        "value:AllExceptListed": "除列出外全部"
+      },
+      "No Weather Damage - Rain::Piece list": {
+        "name": "建筑部件列表",
+        "desc": {
+          "src": "Words matched against piece names, comma-separated, e.g. \"wood_floor, roof\".",
+          "zh": "用来匹配部件名称的关键词，用逗号分隔，例如 \"wood_floor, roof\"。"
+        }
+      },
+      "No Weather Damage - Water::Protect from water": {
+        "name": "防水",
+        "desc": {
+          "src": "Pieces standing in water or just above it (docks, piers, boathouses) do not rot. Ships are not affected.",
+          "zh": "立在水里或紧贴水面的部件（码头、栈桥、船库）不会腐朽。船只不受影响。"
+        }
+      },
+      "No Weather Damage - Water::Waterline height (m)": {
+        "name": "水线高度（米）",
+        "desc": {
+          "src": "How far above the water a piece still counts as \"at the water\", in meters.",
+          "zh": "部件高出水面多少仍算「在水边」（米）。"
+        }
+      },
+      "Repair Nearby - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Turn the repair key on or off.",
+          "zh": "开启或关闭修复按键。"
+        }
+      },
+      "Repair Nearby - General::Radius (m)": {
+        "name": "半径（米）",
+        "desc": {
+          "src": "Building pieces up to this many meters from you are repaired.",
+          "zh": "距离你这么多米以内的建筑部件会被修复。"
+        }
+      },
+      "Repair Nearby - General::Key": {
+        "name": "按键",
+        "desc": {
+          "src": "Key that repairs all damaged building pieces around you.",
+          "zh": "修复周围所有受损建筑部件的按键。"
+        }
+      },
+      "Roof Swap - Roof Swap::Whole roof key": {
+        "name": "整片屋顶按键",
+        "desc": {
+          "src": "Hold this key while clicking with Roof Swap to swap every connected thatch roof piece at once.",
+          "zh": "使用屋顶替换点击时按住这个键，就能一次替换所有相连的茅草屋顶部件。"
+        }
+      },
+      "Roof Swap - Roof Swap::Max pieces per whole-roof swap": {
+        "name": "整片屋顶替换时的最大部件数",
+        "desc": {
+          "src": "Most pieces one whole-roof swap may change (safety limit).",
+          "zh": "一次整片屋顶替换最多可改动的建筑数量（安全上限）。"
+        }
+      },
+      "Roof Swap - Roof Swap::Chest range (m)": {
+        "name": "箱子范围(米)",
+        "desc": {
+          "src": "Missing materials are taken from chests up to this many meters away.",
+          "zh": "缺材料时，会从最远这个距离（米）内的箱子里取用。"
+        }
+      },
+      "Safe Portals - General::Enemies ignore portals": {
+        "name": "敌人无视传送门",
+        "desc": {
+          "src": "In vanilla every portal is a priority target: enemies go for it before your other buildings. On: enemies no longer choose portals to attack (they still go for you and your other buildings). A portal can still be hit by accident, e.g. by an area attack.",
+          "zh": "原版里每个传送门都是优先目标：敌人会先打它再打你别的建筑。开启后：敌人不再挑传送门下手（但照样打你和其他建筑）。传送门仍可能被误伤，比如范围攻击。"
+        }
+      },
+      "Spawn-Free Range - Range::Workbenches and crafting stations": {
+        "name": "工作台与制作站",
+        "desc": {
+          "src": "How far enemies stay from spawning around these, times their vanilla range: 2 = twice as far, 1 = vanilla. Workbench, forge, artisan table, black forge, galdr table and other crafting stations (20 m in vanilla).",
+          "zh": "这些建筑周围的免刷怪范围是原版的多少倍：2＝两倍远，1＝原版。工作台、熔炉、工匠台、黑熔炉、古咒法台等制作站（原版 20 米）。"
+        }
+      },
+      "Spawn-Free Range - Range::Campfires and fires": {
+        "name": "营火与火堆",
+        "desc": {
+          "src": "How far enemies stay from spawning around these, times their vanilla range: 2 = twice as far, 1 = vanilla. Campfires (25 m in vanilla), hearths and bonfires (30 m), torches, braziers and other fires (mostly 20 m).",
+          "zh": "这些建筑周围的免刷怪范围是原版的多少倍：2＝两倍远，1＝原版。营火（原版 25 米）、灶和篝火（30 米）、火把、火盆等其他火源（多为 20 米）。"
+        }
+      },
+      "Spawn-Free Range - Range::Portals": {
+        "name": "传送门",
+        "desc": {
+          "src": "How far enemies stay from spawning around these, times their vanilla range: 2 = twice as far, 1 = vanilla. Portals (20 m in vanilla, as a ball). Here a column like a workbench, so nothing spawns below a portal on a tower or a cliff either.",
+          "zh": "这些建筑周围的免刷怪范围是原版的多少倍：2＝两倍远，1＝原版。传送门（原版是半径 20 米的球形）。这里改成和工作台一样的柱状，所以塔上或悬崖边的传送门下方也不会刷怪。"
+        }
+      },
+      "Spawn-Free Range - Range::Other buildings": {
+        "name": "其他建筑",
+        "desc": {
+          "src": "How far enemies stay from spawning around these, times their vanilla range: 2 = twice as far, 1 = vanilla. Everything else with a spawn-free area: beds, smelters, kilns, ovens, guard stones and more (mostly 20 m).",
+          "zh": "这些建筑周围的免刷怪范围是原版的多少倍：2＝两倍远，1＝原版。其他所有带免刷怪范围的建筑：床、冶炼炉、木炭窑、烤炉、守护石等等（多为 20 米）。"
+        }
+      },
+      "Dismantle Vehicles - General::Ships": {
+        "name": "船只",
+        "desc": {
+          "src": "Rafts, karves and longships (also the Ashlands one) can be taken apart with the hammer.",
+          "zh": "木筏、维京船和维京长船（含灰烬之地那艘）都能用锤子拆掉。"
+        }
+      },
+      "Dismantle Vehicles - General::Carts": {
+        "name": "推车",
+        "desc": {
+          "src": "Carts can be taken apart with the hammer.",
+          "zh": "推车可以用锤子拆掉。"
+        }
+      },
+      "Dismantle Vehicles - General::Siege engines": {
+        "name": "攻城器械",
+        "desc": {
+          "src": "The battering ram and the catapult can be taken apart with the hammer.",
+          "zh": "攻城棰和投石器可以用锤子拆掉。"
+        }
+      },
+      "Level Strength - Level ground::Level strength": {
+        "name": "整平强度",
+        "desc": {
+          "src": "How flat the hoe's Level ground makes things: 0 = normal (only the middle gets flat), 100 = the whole circle becomes exactly flat. Set by the host, the same for everyone.",
+          "zh": "锄头的「平整地面」能把地面整得多平：0 = 正常（只有中间那块变平），100 = 整个圆圈变得完全平整。由主机设定，对所有人一致。"
+        }
+      },
+      "Level Strength - Level ground::Max height change (m)": {
+        "name": "最大高度变化（米）",
+        "desc": {
+          "src": "How far one spot of ground can be raised or lowered in total by levelling, in meters. Normal is 8 (and only 1 for the hoe's Level ground). Set by the host, the same for everyone.",
+          "zh": "一次平整地面总共能把一块地抬高或压低多少（米）。默认为 8（锄头的「平整地面」只有 1）。由主机设定，对所有人一致。"
+        }
+      },
+      "Level Strength - Level ground::Include cultivator": {
+        "name": "包含耕地钯",
+        "desc": {
+          "src": "Also use this strength for the cultivator, which smooths the ground the same way. Set by the host, the same for everyone.",
+          "zh": "耕地耙也用这个力度，它平整地面的方式相同。由主机设定，所有人一致。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:RoofSwap.Plugin.AddTool",
+        "method:RugLift.Plugin.AddWall",
+        "method:RugLift.Plugin.SortRugs"
+      ],
+      "seg": "native"
+    },
+    "Epic Loot": {
+      "src": "Epic Loot",
+      "zh": "史诗战利品",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Valheim Legends": {
+      "src": "Valheim Legends",
+      "zh": "Valheim Legends",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Adventure Backpacks": {
+      "src": "Adventure Backpacks",
+      "zh": "冒险背包",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Star Level System": {
+      "src": "Star Level System",
+      "zh": "星级系统",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Nordic Rugs": {
+      "src": "Nordic Rugs",
+      "zh": "北欧地毯",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Digi's Building Tweaks": {
+      "src": "Digi's Building Tweaks",
+      "zh": "Digi 的建筑调整",
+      "homes": [
+        "method:DigiBuilding.Plugin"
+      ],
+      "seg": "names"
+    },
+    "No Weather Damage": {
+      "src": "No Weather Damage",
+      "zh": "免疫天气损伤",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Repair Nearby": {
+      "src": "Repair Nearby",
+      "zh": "修理附近",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Roof Swap": {
+      "src": "Roof Swap",
+      "zh": "屋顶替换",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor",
+        "method:RoofSwap.Plugin.AddTool",
+        "method:RoofSwap.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Rug Lift": {
+      "src": "Rug Lift",
+      "zh": "地毯提升",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Safe Portals": {
+      "src": "Safe Portals",
+      "zh": "安全传送门",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Dismantle Vehicles": {
+      "src": "Dismantle Vehicles",
+      "zh": "拆解载具",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Own connection distance for": {
+      "src": "Own connection distance for",
+      "zh": "为以下对象单独设置连接距离",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "upgrades, in meters. 0 = use the general distance.": {
+      "src": "upgrades, in meters. 0 = use the general distance.",
+      "zh": "升级用，单位米。0 = 使用通用距离。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "How far Nordic Rugs float above the floor so stone floors do not poke through, in meters (0.03 = 3 cm, like normal rugs). 0 = off.": {
+      "src": "How far Nordic Rugs float above the floor so stone floors do not poke through, in meters (0.03 = 3 cm, like normal rugs). 0 = off.",
+      "zh": "北欧地毯要离地面多高（米），才不会让石地板穿出来（0.03 = 3 厘米，和普通地毯一样）。0 = 关闭。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "How far wall rugs hang from the wall, in meters, so bumpy log walls do not poke through.": {
+      "src": "How far wall rugs hang from the wall, in meters, so bumpy log walls do not poke through.",
+      "zh": "墙挂地毯离墙多远（米），免得凹凸不平的原木墙穿出来。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Order": {
+      "src": "Order",
+      "zh": "顺序",
+      "homes": [
+        "method:SettingOrder.Apply"
+      ],
+      "seg": "tips"
+    },
+    "Needs": {
+      "src": "Needs",
+      "zh": "需要",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Local Craft From Storage Prime": {
+      "src": "Local Craft From Storage Prime",
+      "zh": "本地储物制作（优先）",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Build Restrictions": {
+      "src": "Build Restrictions",
+      "zh": "建造限制",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Choose which building rules apply, set by the host for everyone.": {
+      "src": "Choose which building rules apply, set by the host for everyone.",
+      "zh": "选择启用哪些建造规则，由主机为所有人设定。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Station Extension Range": {
+      "src": "Station Extension Range",
+      "zh": "制作台扩建范围",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Station upgrades connect from further away and can stand next to each other.": {
+      "src": "Station upgrades connect from further away and can stand next to each other.",
+      "zh": "制作台的升级设备能从更远处连接，也能紧挨着摆放。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "No rain damage on your buildings, and docks don't rot in water.": {
+      "src": "No rain damage on your buildings, and docks don't rot in water.",
+      "zh": "你的建筑不会因下雨受损，码头也不会泡在水里腐烂。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Press Keypad + to repair every damaged building piece around you.": {
+      "src": "Press Keypad + to repair every damaged building piece around you.",
+      "zh": "按小键盘 + 修复周围所有受损的建筑构件。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Swap thatch roofs to darkwood shingles in one click.": {
+      "src": "Swap thatch roofs to darkwood shingles in one click.",
+      "zh": "一键将茅草屋顶换成黑木瓦。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Nordic Rugs stop clipping into stone floors, and can hang on walls.": {
+      "src": "Nordic Rugs stop clipping into stone floors, and can hang on walls.",
+      "zh": "北欧地毯不会穿进石地板，还能挂在墙上。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enemies stop going for your portals: in vanilla every portal is a priority target.": {
+      "src": "Enemies stop going for your portals: in vanilla every portal is a priority target.",
+      "zh": "敌人不再盯着你的传送门打：原版里每个传送门都是优先目标。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Spawn-Free Range": {
+      "src": "Spawn-Free Range",
+      "zh": "免刷怪范围",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Workbenches, campfires and portals keep enemies from spawning twice as far away (a slider per kind).": {
+      "src": "Workbenches, campfires and portals keep enemies from spawning twice as far away (a slider per kind).",
+      "zh": "工作台、营火和传送门的免刷怪范围翻倍（每类一个滑块）。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "The hammer can take apart your ships, carts, battering ram and catapult: all materials back, cargo drops out.": {
+      "src": "The hammer can take apart your ships, carts, battering ram and catapult: all materials back, cargo drops out.",
+      "zh": "锤子可以拆掉你的船、推车、攻城棰和投石器：材料全数返还，货物掉落出来。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Level Strength": {
+      "src": "Level Strength",
+      "zh": "整平强度",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Makes the hoe's Level ground actually flatten the whole area.": {
+      "src": "Makes the hoe's Level ground actually flatten the whole area.",
+      "zh": "让锄头的「整平地面」真正把整片区域整平。",
+      "homes": [
+        "method:DigiBuilding.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "homes": [
+        "method:DismantleVehicles.Plugin.Awake",
+        "method:RepairNearby.Plugin.Awake",
+        "method:RugLift.Plugin.Awake",
+        "method:SafePortals.Plugin.Awake",
+        "method:StationExtensionRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:RepairNearby.Plugin.Awake",
+        "method:StationExtensionRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Turn the mod on or off.": {
+      "src": "Turn the mod on or off.",
+      "zh": "开启或关闭本模块。",
+      "homes": [
+        "method:StationExtensionRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Connection distance (m)": {
+      "src": "Connection distance (m)",
+      "zh": "连接距离(米)",
+      "homes": [
+        "method:StationExtensionRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Allow extensions next to each other": {
+      "src": "Allow extensions next to each other",
+      "zh": "允许扩建件相邻",
+      "homes": [
+        "method:StationExtensionRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Upgrades of the same kind can be built close together (normally blocked).": {
+      "src": "Upgrades of the same kind can be built close together (normally blocked).",
+      "zh": "同类型的升级件可以紧挨着建造（原本会被挡住）。",
+      "homes": [
+        "method:StationExtensionRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Workbenches and crafting stations": {
+      "src": "Workbenches and crafting stations",
+      "zh": "工作台与制作站",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Workbench, forge, artisan table, black forge, galdr table and other crafting stations (20 m in vanilla).": {
+      "src": "Workbench, forge, artisan table, black forge, galdr table and other crafting stations (20 m in vanilla).",
+      "zh": "工作台、熔炉、工匠台、黑熔炉、古咒法台等制作站（原版 20 米）。",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Campfires and fires": {
+      "src": "Campfires and fires",
+      "zh": "营火与火堆",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Campfires (25 m in vanilla), hearths and bonfires (30 m), torches, braziers and other fires (mostly 20 m).": {
+      "src": "Campfires (25 m in vanilla), hearths and bonfires (30 m), torches, braziers and other fires (mostly 20 m).",
+      "zh": "营火（原版 25 米）、灶和篝火（30 米）、火把、火盆等其他火源（多为 20 米）。",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Portals": {
+      "src": "Portals",
+      "zh": "传送门",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Portals (20 m in vanilla, as a ball). Here a column like a workbench, so nothing spawns below a portal on a tower or a cliff either.": {
+      "src": "Portals (20 m in vanilla, as a ball). Here a column like a workbench, so nothing spawns below a portal on a tower or a cliff either.",
+      "zh": "传送门（原版是半径 20 米的球形）。这里改成和工作台一样的柱状，所以塔上或悬崖边的传送门下方也不会刷怪。",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Other buildings": {
+      "src": "Other buildings",
+      "zh": "其他建筑",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Everything else with a spawn-free area: beds, smelters, kilns, ovens, guard stones and more (mostly 20 m).": {
+      "src": "Everything else with a spawn-free area: beds, smelters, kilns, ovens, guard stones and more (mostly 20 m).",
+      "zh": "其他所有带免刷怪范围的建筑：床、冶炼炉、木炭窑、烤炉、守护石等等（多为 20 米）。",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Digi Spawn-Free Range": {
+      "src": "Digi Spawn-Free Range",
+      "zh": "Digi 免刷怪范围",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围",
+      "homes": [
+        "method:SpawnFreeRange.Plugin.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enemies ignore portals": {
+      "src": "Enemies ignore portals",
+      "zh": "敌人无视传送门",
+      "homes": [
+        "method:SafePortals.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "In vanilla every portal is a priority target: enemies go for it before your other buildings. On: enemies no longer choose portals to attack (they still go for you and your other buildings). A portal can still be hit by accident, e.g. by an area attack.": {
+      "src": "In vanilla every portal is a priority target: enemies go for it before your other buildings. On: enemies no longer choose portals to attack (they still go for you and your other buildings). A portal can still be hit by accident, e.g. by an area attack.",
+      "zh": "原版里每个传送门都是优先目标：敌人会先打它再打你别的建筑。开启后：敌人不再挑传送门下手（但照样打你和其他建筑）。传送门仍可能被误伤，比如范围攻击。",
+      "homes": [
+        "method:SafePortals.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Lift (m)": {
+      "src": "Lift (m)",
+      "zh": "抬升高度（米）",
+      "homes": [
+        "method:RugLift.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Wall rugs": {
+      "src": "Wall rugs",
+      "zh": "壁挂地毯",
+      "homes": [
+        "method:RugLift.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Add wall versions": {
+      "src": "Add wall versions",
+      "zh": "添加墙挂版本",
+      "homes": [
+        "method:RugLift.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Add a \"(wall)\" version of every Nordic rug to the hammer's Furniture tab, to hang on walls. Needs a restart.": {
+      "src": "Add a \"(wall)\" version of every Nordic rug to the hammer's Furniture tab, to hang on walls. Needs a restart.",
+      "zh": "为每种北欧地毯在锤子的家具页里加一个「(墙挂)」版本，可以挂到墙上。需要重启游戏。",
+      "homes": [
+        "method:RugLift.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Add sideways wall versions": {
+      "src": "Add sideways wall versions",
+      "zh": "添加横向墙挂版本",
+      "homes": [
+        "method:RugLift.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also add a \"(wall, sideways)\" version: the wall rug turned 90 degrees. Needs a restart.": {
+      "src": "Also add a \"(wall, sideways)\" version: the wall rug turned 90 degrees. Needs a restart.",
+      "zh": "同时添加「(墙挂, 横向)」版本：把墙挂地毯转 90 度。需要重启。",
+      "homes": [
+        "method:RugLift.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Gap from wall (m)": {
+      "src": "Gap from wall (m)",
+      "zh": "与墙的间距（米）",
+      "homes": [
+        "method:RugLift.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "All": {
+      "src": "All",
+      "zh": "全部",
+      "homes": [
+        "method:RugLift.Plugin.AddWallRugs"
+      ],
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:RugLift.Plugin.AddWallRugs"
+      ],
+      "seg": "tips"
+    },
+    "Furniture": {
+      "src": "Furniture",
+      "zh": "家具",
+      "homes": [
+        "method:RugLift.Plugin.AddWall"
+      ],
+      "seg": "tips"
+    },
+    "Whole roof key": {
+      "src": "Whole roof key",
+      "zh": "整片屋顶按键",
+      "homes": [
+        "method:RoofSwap.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hold this key while clicking with Roof Swap to swap every connected thatch roof piece at once.": {
+      "src": "Hold this key while clicking with Roof Swap to swap every connected thatch roof piece at once.",
+      "zh": "使用屋顶替换点击时按住这个键，就能一次替换所有相连的茅草屋顶部件。",
+      "homes": [
+        "method:RoofSwap.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Max pieces per whole-roof swap": {
+      "src": "Max pieces per whole-roof swap",
+      "zh": "整片屋顶替换时的最大部件数",
+      "homes": [
+        "method:RoofSwap.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Chest range (m)": {
+      "src": "Chest range (m)",
+      "zh": "箱子范围(米)",
+      "homes": [
+        "method:RoofSwap.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Building": {
+      "src": "Building",
+      "zh": "建造",
+      "homes": [
+        "method:RoofSwap.Plugin.AddTool"
+      ],
+      "seg": "tips"
+    },
+    "Roof Swap only works on thatch roof pieces": {
+      "src": "Roof Swap only works on thatch roof pieces",
+      "zh": "屋顶替换只适用于茅草屋顶部件",
+      "homes": [
+        "method:RoofSwap.Plugin.Swap"
+      ],
+      "seg": "tips"
+    },
+    "You have not unlocked shingle roofs yet": {
+      "src": "You have not unlocked shingle roofs yet",
+      "zh": "你还没有解锁青瓦屋顶",
+      "homes": [
+        "method:RoofSwap.Plugin.Swap"
+      ],
+      "seg": "tips"
+    },
+    "Turn the repair key on or off.": {
+      "src": "Turn the repair key on or off.",
+      "zh": "开启或关闭修复按键。",
+      "homes": [
+        "method:RepairNearby.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Radius (m)": {
+      "src": "Radius (m)",
+      "zh": "半径（米）",
+      "homes": [
+        "method:RepairNearby.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key": {
+      "src": "Key",
+      "zh": "按键",
+      "homes": [
+        "method:RepairNearby.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key that repairs all damaged building pieces around you.": {
+      "src": "Key that repairs all damaged building pieces around you.",
+      "zh": "修复周围所有受损建筑部件的按键。",
+      "homes": [
+        "method:RepairNearby.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Rain": {
+      "src": "Rain",
+      "zh": "雨",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Protect from rain": {
+      "src": "Protect from rain",
+      "zh": "防雨",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Buildings without a roof do not lose health in the rain.": {
+      "src": "Buildings without a roof do not lose health in the rain.",
+      "zh": "没有屋顶的建筑被雨淋也不会掉耐久。",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Max rain damage (%)": {
+      "src": "Max rain damage (%)",
+      "zh": "最大雨水损伤（%）",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Which pieces": {
+      "src": "Which pieces",
+      "zh": "哪些部件",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "All = protect every piece. OnlyListed = only pieces that match the list below. AllExceptListed = every piece except those.": {
+      "src": "All = protect every piece. OnlyListed = only pieces that match the list below. AllExceptListed = every piece except those.",
+      "zh": "全部 = 保护所有部件。仅列表 = 只保护下面列表里匹配的部件。列表除外 = 除列表里的以外全都保护。",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Piece list": {
+      "src": "Piece list",
+      "zh": "建筑部件列表",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Words matched against piece names, comma-separated, e.g. \"wood_floor, roof\".": {
+      "src": "Words matched against piece names, comma-separated, e.g. \"wood_floor, roof\".",
+      "zh": "用来匹配部件名称的关键词，用逗号分隔，例如 \"wood_floor, roof\"。",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "水",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Protect from water": {
+      "src": "Protect from water",
+      "zh": "防水",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Pieces standing in water or just above it (docks, piers, boathouses) do not rot. Ships are not affected.": {
+      "src": "Pieces standing in water or just above it (docks, piers, boathouses) do not rot. Ships are not affected.",
+      "zh": "立在水里或紧贴水面的部件（码头、栈桥、船库）不会腐朽。船只不受影响。",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Waterline height (m)": {
+      "src": "Waterline height (m)",
+      "zh": "水线高度（米）",
+      "homes": [
+        "method:NoWeatherDamage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Level ground": {
+      "src": "Level ground",
+      "zh": "整平地面",
+      "homes": [
+        "method:LevelStrength.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Level strength": {
+      "src": "Level strength",
+      "zh": "整平强度",
+      "homes": [
+        "method:LevelStrength.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How flat the hoe's Level ground makes things: 0 = normal (only the middle gets flat), 100 = the whole circle becomes exactly flat. Set by the host, the same for everyone.": {
+      "src": "How flat the hoe's Level ground makes things: 0 = normal (only the middle gets flat), 100 = the whole circle becomes exactly flat. Set by the host, the same for everyone.",
+      "zh": "锄头的「平整地面」能把地面整得多平：0 = 正常（只有中间那块变平），100 = 整个圆圈变得完全平整。由主机设定，对所有人一致。",
+      "homes": [
+        "method:LevelStrength.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Max height change (m)": {
+      "src": "Max height change (m)",
+      "zh": "最大高度变化（米）",
+      "homes": [
+        "method:LevelStrength.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How far one spot of ground can be raised or lowered in total by levelling, in meters. Normal is 8 (and only 1 for the hoe's Level ground). Set by the host, the same for everyone.": {
+      "src": "How far one spot of ground can be raised or lowered in total by levelling, in meters. Normal is 8 (and only 1 for the hoe's Level ground). Set by the host, the same for everyone.",
+      "zh": "一次平整地面总共能把一块地抬高或压低多少（米）。默认为 8（锄头的「平整地面」只有 1）。由主机设定，对所有人一致。",
+      "homes": [
+        "method:LevelStrength.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Include cultivator": {
+      "src": "Include cultivator",
+      "zh": "包含耕地钯",
+      "homes": [
+        "method:LevelStrength.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Rafts, karves and longships (also the Ashlands one) can be taken apart with the hammer.": {
+      "src": "Rafts, karves and longships (also the Ashlands one) can be taken apart with the hammer.",
+      "zh": "木筏、维京船和维京长船（含灰烬之地那艘）都能用锤子拆掉。",
+      "homes": [
+        "method:DismantleVehicles.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Carts can be taken apart with the hammer.": {
+      "src": "Carts can be taken apart with the hammer.",
+      "zh": "推车可以用锤子拆掉。",
+      "homes": [
+        "method:DismantleVehicles.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Siege engines": {
+      "src": "Siege engines",
+      "zh": "攻城器械",
+      "homes": [
+        "method:DismantleVehicles.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "The battering ram and the catapult can be taken apart with the hammer.": {
+      "src": "The battering ram and the catapult can be taken apart with the hammer.",
+      "zh": "攻城棰和投石器可以用锤子拆掉。",
+      "homes": [
+        "method:DismantleVehicles.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Catapult": {
+      "src": "Catapult",
+      "zh": "投石器",
+      "homes": [
+        "method:DismantleVehicles.Plugin.KindOf"
+      ],
+      "seg": "tips"
+    },
+    "Ignore all restrictions": {
+      "src": "Ignore all restrictions",
+      "zh": "忽略所有限制",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Turns every rule below off at once.": {
+      "src": "Turns every rule below off at once.",
+      "zh": "一次性关闭下面所有规则。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore invalid placement": {
+      "src": "Ignore invalid placement",
+      "zh": "忽略无效放置",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Place pieces where the game says \"Invalid placement\", e.g. a campfire on a wooden floor, ground-only pieces on floors, or pieces on steep slopes.": {
+      "src": "Place pieces where the game says \"Invalid placement\", e.g. a campfire on a wooden floor, ground-only pieces on floors, or pieces on steep slopes.",
+      "zh": "让游戏提示「无法放置」的部件也能放下去，比如木地板上的营火、只能放地上的部件放上地板，或陡坡上的部件。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore player in the way": {
+      "src": "Ignore player in the way",
+      "zh": "忽略挡路的玩家",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Build even when a player is standing where the piece goes.": {
+      "src": "Build even when a player is standing where the piece goes.",
+      "zh": "即使有玩家站在建造位置上也能建。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore no-build zones": {
+      "src": "Ignore no-build zones",
+      "zh": "忽略禁建区",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Build in protected places like the trader's camp and boss altars.": {
+      "src": "Build in protected places like the trader's camp and boss altars.",
+      "zh": "可以在商人营地、首领祭坛这类受保护的地方建造。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore space needed": {
+      "src": "Ignore space needed",
+      "zh": "忽略所需空间",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Build pieces that need free space around them (like beds and portals) in tight spots.": {
+      "src": "Build pieces that need free space around them (like beds and portals) in tight spots.",
+      "zh": "在狭窄的地方也能建造那些需要周围留空地的部件（比如床和传送门）。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore teleport areas": {
+      "src": "Ignore teleport areas",
+      "zh": "忽略禁传送区",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Place pieces that are normally only allowed in special teleport areas anywhere (rarely matters).": {
+      "src": "Place pieces that are normally only allowed in special teleport areas anywhere (rarely matters).",
+      "zh": "让通常只能在特殊传送区域放置的部件随处可放（很少用到）。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore extension without station": {
+      "src": "Ignore extension without station",
+      "zh": "无视无制作台的扩建",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Build station upgrades (chopping block, tanning rack, forge bellows, ...) without their crafting station nearby.": {
+      "src": "Build station upgrades (chopping block, tanning rack, forge bellows, ...) without their crafting station nearby.",
+      "zh": "不用附近有对应工作台，也能建造工作台升级件（劈柴墩、皮革架、熔炉风箱……）。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore missing workbench": {
+      "src": "Ignore missing workbench",
+      "zh": "忽略缺少工作台",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Build without a workbench (or the other station a piece needs) nearby.": {
+      "src": "Build without a workbench (or the other station a piece needs) nearby.",
+      "zh": "附近没有工作台（或该部件所需的其它工作台）也能建造。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore biome restrictions": {
+      "src": "Ignore biome restrictions",
+      "zh": "忽略群系限制",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Build pieces that are limited to certain biomes anywhere.": {
+      "src": "Build pieces that are limited to certain biomes anywhere.",
+      "zh": "不受群系限制地放置只能在特定群系建造的部件。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore cultivated ground": {
+      "src": "Ignore cultivated ground",
+      "zh": "忽略耕地",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Plant crops and saplings without cultivated ground.": {
+      "src": "Plant crops and saplings without cultivated ground.",
+      "zh": "无需耕地也能种作物和树苗。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore dirt requirement": {
+      "src": "Ignore dirt requirement",
+      "zh": "忽略泥土要求",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Place pieces that need dirt or grass on any ground.": {
+      "src": "Place pieces that need dirt or grass on any ground.",
+      "zh": "让需要泥土或草地的部件能放在任何地面上。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ignore dungeon restrictions": {
+      "src": "Ignore dungeon restrictions",
+      "zh": "忽略地牢限制",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Build inside dungeons, crypts and other places where building is normally blocked.": {
+      "src": "Build inside dungeons, crypts and other places where building is normally blocked.",
+      "zh": "可以在地牢、墓穴等通常禁止建造的地方建造。",
+      "homes": [
+        "method:BuildRestrictions.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "0 - Sub-mods": {
+      "src": "0 - Sub-mods",
+      "zh": "0 - 子模组",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ]
+    },
+    "Mods installed twice": {
+      "src": "Mods installed twice",
+      "zh": "MOD 重复安装",
+      "homes": [
+        "method:DigiCore.DigiPlugin/<ShowDuplicates>d__19.MoveNext"
+      ]
+    },
+    "These mods are installed twice: on their own and inside one of our combined mods.": {
+      "src": "These mods are installed twice: on their own and inside one of our combined mods.",
+      "zh": "这些 MOD 被安装了两遍：既单独安装，又包含在我们的某个合并 MOD 里。"
+    },
+    "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.": {
+      "src": "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.",
+      "zh": "合并 MOD 中的副本会保持关闭，直到你在 MOD 管理器里移除单独的那些（或用 Digi Modpack 新建一个配置档）。你的设置会被复制过来。"
+    },
+    "Per station": {
+      "src": "Per station",
+      "zh": "每个站点",
+      "homes": [
+        "method:StationExtensionRange.Plugin.SceneAwake"
+      ]
+    },
+    "(wall, sideways)": {
+      "src": "(wall, sideways)",
+      "zh": "（墙面，侧向）"
+    },
+    "Click a thatch roof piece to replace it with shingles (same shape, same spot).": {
+      "src": "Click a thatch roof piece to replace it with shingles (same shape, same spot).",
+      "zh": "点击一块茅草屋顶，把它换成木瓦（形状和位置不变）。"
+    },
+    "the thatch drops its materials.": {
+      "src": "the thatch drops its materials.",
+      "zh": "茅草顶会掉落它的材料。",
+      "homes": [
+        "method:RoofSwap.Plugin.AddTool"
+      ]
+    },
+    "Adding Roof Swap failed:": {
+      "src": "Adding Roof Swap failed:",
+      "zh": "添加屋顶替换功能失败："
+    },
+    "Roof swap failed:": {
+      "src": "Roof swap failed:",
+      "zh": "屋顶替换失败："
+    },
+    "Set by the host, the same for everyone.": {
+      "src": "Set by the host, the same for everyone.",
+      "zh": "由主机设定，对所有人一致。"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Hold {0} to swap the whole connected roof. Costs the shingle recipe;",
+      "replacement": "按住 {0} 把整片相连的屋顶换成木瓦。消耗木瓦的配方材料；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:RoofSwap.Plugin.AddTool"
+      ]
+    },
+    {
+      "template": "Not enough for {0} piece(s): {1}",
+      "replacement": "材料不够做 {0} 块：{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:RoofSwap.Plugin.Swap"
+      ]
+    },
+    {
+      "template": "Swapped {0} roof piece(s) to shingles",
+      "replacement": "已把 {0} 块屋顶换成木瓦",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:RoofSwap.Plugin.Swap"
+      ]
+    },
+    {
+      "template": "({0} skipped: no access)",
+      "replacement": "（跳过 {0} 块：够不着）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:RoofSwap.Plugin.Swap"
+      ]
+    },
+    {
+      "template": "Nothing to repair within {0:0} m",
+      "replacement": "{0:0} 米内没有需要修的东西",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:RepairNearby.Plugin.Repair"
+      ]
+    },
+    {
+      "template": "Repaired {0} building pieces within {1:0} m",
+      "replacement": "修好了 {1:0} 米内的 {0} 块建筑",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:RepairNearby.Plugin.Repair"
+      ]
+    },
+    {
+      "template": "Levelling: level radius {0:0.##}, smooth radius {1:0.##}, strength {2:P0}, max change {3:0.#} m",
+      "replacement": "整平：整平半径 {0:0.##}，平滑半径 {1:0.##}，力度 {2:P0}，最大落差 {3:0.#} 米",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LevelStrength.Plugin/DoOperationPatch.Prefix"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:RoofSwap.Plugin.AddTool",
+        "method:RugLift.Plugin.AddWall",
+        "method:RugLift.Plugin.SortRugs"
+      ]
+    }
+  },
+  "tables": {
+    "DigiCore.DigiPlugin": {
+      "randyknapp.mods.epicloot": "Epic Loot",
+      "com.jotunn.jotunn": "Jotunn",
+      "ValheimLegends": "Valheim Legends",
+      "vapok.mods.adventurebackpacks": "Adventure Backpacks",
+      "MidnightsFX.StarLevelSystem": "Star Level System",
+      "sosal.nordicrugs": "Nordic Rugs",
+      "LuminairPrime.valheim.localcraftfromstorageprime": "Local Craft From Storage Prime"
+    }
+  }
+}

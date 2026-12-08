@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "neobotics.valheim_mod.hudcompass",
+    "targetName": "HUDCompass",
+    "targetVersion": "1.2.1",
+    "displayName": "HUDCompass - 抬头显示罗盘",
+    "md5": "e66153bd4aa37df6c5f3099bd7abb6c6",
+    "size": 124928
+  },
+  "objects": {
+    "config_section": {
+      "A - HUD Compass": "A - 抬头显示罗盘",
+      "B - Compass Display": "B - 罗盘显示",
+      "C - Ignore": "C - 忽略标记",
+      "E - Compass Colors": "E - 罗盘颜色",
+      "F - Dynamic Pins": "F - 动态标记",
+      "G - Dynamic Types": "G - 动态标记类型",
+      "H - Dynamic Names": "H - 动态名称",
+      "I - Dynamic Map Colors": "I - 动态标记颜色",
+      "J - Visibility": "J - 标记可见性",
+      "K - Immersion": "K - 沉浸模式",
+      "L - Death Pin Management": "L - 死亡标记管理",
+      "M - Naming": "M - 命名",
+      "Z - Utility": "Z - 工具"
+    },
+    "config": {
+      "Z - Utility::LogLevel": {
+        "name": "日志级别",
+        "desc": {
+          "src": "Controls the level of information contained in the log",
+          "zh": "设置日志记录的详细程度。"
+        },
+        "value:Critical": "严重",
+        "value:Error": "错误",
+        "value:Warning": "警告",
+        "value:Info": "信息",
+        "value:Debug": "调试",
+        "value:Trace": "跟踪"
+      },
+      "A - HUD Compass::Enable Compass": {
+        "name": "启用罗盘",
+        "desc": {
+          "src": "Enable or Disable the Compass HUD.@",
+          "zh": "启用或禁用抬头显示罗盘。"
+        }
+      },
+      "A - HUD Compass::Show Compass": {
+        "name": "显示罗盘",
+        "desc": {
+          "src": "Show or Hide the HUD compass. Use the Toggle Compass key to change in-game.",
+          "zh": "显示或隐藏罗盘。可在游戏中按罗盘切换键更改。"
+        }
+      },
+      "B - Compass Display::Use Player Direction": {
+        "name": "按角色朝向定位",
+        "desc": {
+          "src": "Orient the compass based on the direction the player is facing, rather than the middle of the screen.",
+          "zh": "以角色面朝的方向为罗盘基准，而不是屏幕中央指向的方向。"
+        }
+      },
+      "B - Compass Display::Compass Scale": {
+        "name": "罗盘缩放",
+        "desc": {
+          "src": "Sets the overall scale of the compass on the screen",
+          "zh": "调整屏幕上罗盘的整体比例。"
+        }
+      },
+      "B - Compass Display::Offset (Y)": {
+        "name": "垂直偏移",
+        "desc": {
+          "src": "Offset from the top of the screen in pixels.",
+          "zh": "罗盘距屏幕顶部的像素数。"
+        }
+      },
+      "B - Compass Display::Distance (Minimum)": {
+        "name": "最小显示距离",
+        "desc": {
+          "src": "Minimum distance from pin to show on compass.@",
+          "zh": "距离玩家至少多远的标记才会显示在罗盘上。"
+        }
+      },
+      "B - Compass Display::Distance (Maximum)": {
+        "name": "最大显示距离",
+        "desc": {
+          "src": "Maximum distance from pin to show on compass.@",
+          "zh": "超出此距离的标记不会显示在罗盘上。"
+        }
+      },
+      "B - Compass Display::Player Pin Visibility": {
+        "name": "玩家标记可见性",
+        "desc": {
+          "src": "Force player pins (multiplayer) to appear or not appear on the compass and map, or let the player decide. Overrides Show My Player Pin if not set to PlayerChoice.@",
+          "zh": "联机时强制显示或隐藏罗盘和地图上的玩家标记，也可由玩家自行选择。强制设置会覆盖「显示我的玩家标记」。"
+        },
+        "value:ForceOn": "强制显示",
+        "value:ForceOff": "强制隐藏",
+        "value:PlayerChoice": "玩家自行选择"
+      },
+      "B - Compass Display::Show My Player Pin": {
+        "name": "显示我的玩家标记",
+        "desc": {
+          "src": "Shows or hides your player pin (multiplayer) on the compass if playing no-map where visibility setting is not available. Overriden by server if Player Pin Behavior is not set to PlayerChoice.",
+          "zh": "在无地图模式下控制罗盘是否显示自己的玩家标记。若服务器强制指定了玩家标记可见性，以服务器设置为准。"
+        }
+      },
+      "B - Compass Display::Pins Scale": {
+        "name": "标记缩放",
+        "desc": {
+          "src": "Sets the overall scale of the pins on the on the screen",
+          "zh": "调整屏幕上标记的整体比例。"
+        }
+      },
+      "B - Compass Display::Minimum Pin Size": {
+        "name": "最小标记尺寸",
+        "desc": {
+          "src": "Enlarge or shrink the scale of the pins at their furthest visible distance.",
+          "zh": "调整标记在最远可见距离处的缩放比例。"
+        }
+      },
+      "B - Compass Display::Show Center Mark": {
+        "name": "显示中央标记",
+        "desc": {
+          "src": "(Optional) Show center mark graphic.",
+          "zh": "在罗盘中央显示标记。"
+        }
+      },
+      "B - Compass Display::Hide HUD While Map Open": {
+        "name": "打开地图时隐藏罗盘",
+        "desc": {
+          "src": "Hide the HUD display while the large map is open.",
+          "zh": "展开大地图时隐藏罗盘。"
+        }
+      },
+      "C - Ignore::Pin Names": {
+        "name": "忽略的标记名称",
+        "desc": {
+          "src": "Ignore location pins with these names (comma separated, no spaces). A string ending with an asterisk (*) will match any pin name starFire,House,Pin,Portal,Start,Haldir,Hildir,Death,Bed,Shout,Boss,Player,RandomEvent,Ping,EventAreating with that string. A string beginning with an asterisk (*) will match any pin name ending with that string.@",
+          "zh": "忽略具有这些名称的地点标记。使用逗号分隔，不加空格。名称末尾加星号（*）可匹配以该名称开头的标记；名称开头加星号可匹配以该名称结尾的标记。"
+        }
+      },
+      "C - Ignore::Pin Types": {
+        "name": "忽略的标记类型",
+        "desc": {
+          "src": "Ignore location pins of these types (comma separated, no spaces). Types include: .@",
+          "zh": "忽略指定类型的地点标记。使用逗号分隔，不加空格。例如 Shout 或 Ping。"
+        }
+      },
+      "E - Compass Colors::Compass Color": {
+        "name": "罗盘颜色",
+        "desc": {
+          "src": "(Optional) Adjust the main color of the compass.",
+          "zh": "调整罗盘的主色。"
+        }
+      },
+      "E - Compass Colors::Pin Color": {
+        "name": "标记颜色",
+        "desc": {
+          "src": "(Optional) Adjust the color of the location pins on the compass.",
+          "zh": "调整罗盘上地点标记的颜色。"
+        }
+      },
+      "E - Compass Colors::Center Mark Color": {
+        "name": "中央标记颜色",
+        "desc": {
+          "src": "(Optional) Adjust the color of the center mark graphic.",
+          "zh": "调整中央标记的颜色。"
+        }
+      },
+      "F - Dynamic Pins::Show dynamic pins on map": {
+        "name": "在地图上显示动态标记",
+        "desc": {
+          "src": "Display pins for ships, carts and portals on the main and minimap. Controlled individually below.@",
+          "zh": "在大地图和小地图上标出船只、板车和传送门。下方可分别设置各类型。"
+        }
+      },
+      "F - Dynamic Pins::Show dynamic pins on compass": {
+        "name": "在罗盘上显示动态标记",
+        "desc": {
+          "src": "Display pins for ships, carts and portals on the compass. Controlled individually below.@",
+          "zh": "在罗盘上标出船只、板车和传送门。下方可分别设置各类型。"
+        }
+      },
+      "H - Dynamic Names::Show dynamic names on map": {
+        "name": "在地图上显示动态名称",
+        "desc": {
+          "src": "Display boat and cart types (i.e., Raft, Karve, Longship) and Portal names on the large map.",
+          "zh": "在大地图上显示船只与板车的类型（例如木筏、维京船、维京长船），以及传送门的名称。"
+        }
+      },
+      "F - Dynamic Pins::Player pin refresh pin interval": {
+        "name": "玩家标记刷新间隔",
+        "desc": {
+          "src": "Interval in seconds between refresh of player pins on map and compass. Decrease for 'smoother' updates of player pins. Zero refreshes every frame. NOTE: Valheim default for Player pin refresh is 2 seconds. Decreasing can reduce multiplayer performance.@",
+          "zh": "设置地图和罗盘上玩家标记的刷新间隔，单位为秒。调低可让移动更平滑，设为 0 则每帧刷新。原版默认每 2 秒刷新一次，缩短间隔可能降低联机性能。"
+        }
+      },
+      "G - Dynamic Types::Show Ships": {
+        "name": "显示船只",
+        "desc": {
+          "src": "Show ships on the map and compass.@",
+          "zh": "在地图和罗盘上显示船只。"
+        }
+      },
+      "G - Dynamic Types::Show Carts": {
+        "name": "显示板车",
+        "desc": {
+          "src": "Show carts on the map and compass.@",
+          "zh": "在地图和罗盘上显示板车。"
+        }
+      },
+      "G - Dynamic Types::Show Portals": {
+        "name": "显示传送门",
+        "desc": {
+          "src": "Show portals on the map and compass.@",
+          "zh": "在地图和罗盘上显示传送门。"
+        }
+      },
+      "I - Dynamic Map Colors::Active portal color on map": {
+        "name": "已连接传送门的颜色",
+        "desc": {
+          "src": "Color of portal icons with active connections.",
+          "zh": "设置地图上已建立连接的传送门图标颜色。"
+        }
+      },
+      "I - Dynamic Map Colors::Portal color": {
+        "name": "传送门的颜色",
+        "desc": {
+          "src": "Color of portal icons on map.",
+          "zh": "设置地图上的传送门图标颜色。"
+        }
+      },
+      "I - Dynamic Map Colors::Ship color": {
+        "name": "船只的颜色",
+        "desc": {
+          "src": "Color of ship icons on map.",
+          "zh": "设置地图上的船只图标颜色。"
+        }
+      },
+      "I - Dynamic Map Colors::Cart color": {
+        "name": "板车的颜色",
+        "desc": {
+          "src": "Color of cart icons on map.",
+          "zh": "设置地图上的板车图标颜色。"
+        }
+      },
+      "I - Dynamic Map Colors::Use colors on compass": {
+        "name": "罗盘沿用动态标记颜色",
+        "desc": {
+          "src": "Use colors for dynamic pins on the compass",
+          "zh": "在罗盘上应用所设的动态标记颜色。"
+        }
+      },
+      "J - Visibility::Always Visible": {
+        "name": "始终完整显示",
+        "desc": {
+          "src": "Always display pins of these types or names (comma separated, no spaces) at full size regardless of distance.@",
+          "zh": "无论距离多远，都以完整尺寸显示指定类型或名称的标记。使用逗号分隔，不加空格。"
+        }
+      },
+      "K - Immersion::Hide Compass in Mist": {
+        "name": "在迷雾中隐藏罗盘",
+        "desc": {
+          "src": "Turn off the compass in mist.@",
+          "zh": "进入迷雾时隐藏罗盘。"
+        }
+      },
+      "K - Immersion::Hide Compass in Combat": {
+        "name": "战斗时隐藏罗盘",
+        "desc": {
+          "src": "Turn off the compass while in combat.@",
+          "zh": "战斗中隐藏罗盘。"
+        }
+      },
+      "K - Immersion::Hide Compass in Combat delay": {
+        "name": "战斗后恢复显示的延迟",
+        "desc": {
+          "src": "The amount of time after combat actions before the compass is re-displayed.@",
+          "zh": "执行战斗动作后，等待多长时间重新显示罗盘。"
+        }
+      },
+      "K - Immersion::Hide Compass in Fog": {
+        "name": "在浓雾中隐藏罗盘",
+        "desc": {
+          "src": "Turn off the compass in dense fog.@",
+          "zh": "进入浓雾时隐藏罗盘。"
+        }
+      },
+      "K - Immersion::Hide Compass Indoors": {
+        "name": "在室内隐藏罗盘",
+        "desc": {
+          "src": "Turn off the compass when you're in dungeons or sheltered.@",
+          "zh": "进入地下城或处于遮蔽处时隐藏罗盘。"
+        }
+      },
+      "K - Immersion::Hide Compass While Running": {
+        "name": "奔跑时隐藏罗盘",
+        "desc": {
+          "src": "Turn off the compass while running. Stop or walk to get your bearings.@",
+          "zh": "奔跑时隐藏罗盘，停下或步行即可查看方向。"
+        }
+      },
+      "L - Death Pin Management::Auto Remove Death Pin": {
+        "name": "自动移除死亡标记",
+        "desc": {
+          "src": "Automatically remove death pin when Tombstone is emptied, or if no Tombstone is created.",
+          "zh": "清空墓碑后自动移除死亡标记。若死亡时没有生成墓碑，也会移除标记。"
+        }
+      },
+      "A - HUD Compass::Toggle Compass Key": {
+        "name": "罗盘切换键",
+        "desc": {
+          "src": "Key used in-game to toggle the compass visibility.",
+          "zh": "在游戏中切换罗盘显示状态的按键。"
+        }
+      },
+      "M - Naming::Allow Naming": {
+        "name": "允许命名",
+        "desc": {
+          "src": "Allow naming ships and carts to display on the map.@",
+          "zh": "允许给船只和板车命名，并在地图上显示名称。"
+        }
+      },
+      "M - Naming::Max Name Length": {
+        "name": "名称最大长度",
+        "desc": {
+          "src": "Maximum length of the Ship or Cart name.@",
+          "zh": "设置船只或板车名称的最大字符数。"
+        }
+      },
+      "M - Naming::Use Key Modifier": {
+        "name": "命名组合键",
+        "desc": {
+          "src": "Key when pressed along with your 'Use' key will open the Ship or Cart Naming dialog.",
+          "zh": "按住此键并按「使用」键，打开船只或板车的命名对话框。"
+        }
+      }
+    }
+  },
+  "tokens": {
+    "hudcompass_set_cart_name": {
+      "zh": "设置板车名称"
+    },
+    "hudcompass_set_ship_name": {
+      "zh": "设置船只名称"
+    },
+    "hudcompass_prompt_name": {
+      "zh": "输入名称"
+    }
+  }
+}

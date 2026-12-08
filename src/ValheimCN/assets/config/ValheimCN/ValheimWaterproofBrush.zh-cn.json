@@ -1,0 +1,1031 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "valheim.waterproofbrush",
+    "targetName": "ValheimWaterproofBrush",
+    "targetVersion": "1.0.27",
+    "displayName": "Waterproof Brush - 防水刷",
+    "md5": "41ad202435fe19e303ee53739d3a89f9",
+    "size": 557056
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Diagnostics": "诊断",
+      "Appearance": "外观",
+      "Audio": "音频",
+      "Camera controls": "镜头控制",
+      "Camera view": "镜头视角",
+      "Camera safety": "镜头安全",
+      "Waterproofing camera": "防水摄像机",
+      "Controls": "操作"
+    },
+    "config": {
+      "General::UseResin": {
+        "name": "使用树脂",
+        "desc": {
+          "src": "Consume 1 Resin per newly waterproofed piece: player inventory first, then eligible chests within 200m when Easy Craft & Build from own chests is installed and enabled. False keeps coating free. Set on each brush user client; this setting is not server-synchronized.",
+          "zh": "每为新部件做一次防水就消耗 1 个树脂：先扣玩家背包，装了并启用了「Easy Craft & Build from own chests」时再从 200 米内符合条件的箱子扣。设为关闭则涂覆免费。在每个使用刷子的客户端上设置；此设置不与服务器同步。"
+        }
+      },
+      "Diagnostics::DumpStatus": {
+        "name": "转储状态信息",
+        "desc": {
+          "src": "Write brush registration, selected recipe, UI state and patch owners to BepInEx/LogOutput.log.",
+          "zh": "把笔刷注册信息、当前选中的配方、界面状态以及补丁归属写入 BepInEx/LogOutput.log。"
+        }
+      },
+      "Appearance::CoatingTintStrength": {
+        "name": "涂层染色强度",
+        "desc": {
+          "src": "Subtle warm finish on waterproofed wood. Requires reloading the world after changing.",
+          "zh": "为防水木材添加淡淡的暖色调。更改后需重新加载世界。"
+        }
+      },
+      "Audio::BrushVolume": {
+        "name": "笔刷音量",
+        "desc": {
+          "src": "Volume of the resin rubbing sound; also follows the game's sound-effects volume.",
+          "zh": "树脂涂抹音效的音量；同时也会跟随游戏的音效音量设置。"
+        }
+      },
+      "Camera controls::ToggleKey": {
+        "name": "切换键",
+        "desc": {
+          "src": "Enter/leave waterproofing free camera; only while Waterproof Brush is equipped.",
+          "zh": "进入/退出防水自由镜头；只有当手上装备着防水笔刷时才有效。"
+        }
+      },
+      "Camera controls::ResetViewKey": {
+        "name": "重置视角键",
+        "desc": {
+          "src": "Reset the active waterproofing camera.",
+          "zh": "重置当前正在使用的防水镜头。"
+        }
+      },
+      "Camera controls::ControllerStickToggle": {
+        "name": "手柄双摇杆按下切换",
+        "desc": {
+          "src": "Press both stick buttons together to toggle. Release both before toggling again.",
+          "zh": "同时按下左右两个摇杆按钮即可切换。再次切换前需要先把两个按钮都松开。"
+        }
+      },
+      "Camera view::HideLocalPlayer": {
+        "name": "隐藏本地玩家模型",
+        "desc": {
+          "src": "Hide the local character on this client during waterproofing camera. Your body remains in the world.",
+          "zh": "防水镜头期间，在你自己的客户端上隐藏你的角色。身体本身仍留在世界里。"
+        }
+      },
+      "Camera safety::ExitOnDamage": {
+        "name": "受伤时退出",
+        "desc": {
+          "src": "Return to the normal camera when your body takes damage.",
+          "zh": "当你的身体受到伤害时，自动返回常规镜头。"
+        }
+      },
+      "Waterproofing camera::MoveSpeed": {
+        "name": "移动速度",
+        "desc": {
+          "src": "Flight speed in metres per second.",
+          "zh": "镜头的飞行速度，单位为米/秒。"
+        }
+      },
+      "Waterproofing camera::FastMultiplier": {
+        "name": "加速倍率",
+        "desc": {
+          "src": "Hold Run to fly faster.",
+          "zh": "按住奔跑键可以飞得更快。"
+        }
+      },
+      "Waterproofing camera::CameraRadius": {
+        "name": "镜头半径",
+        "desc": {
+          "src": "Free-camera radius in metres from your body.",
+          "zh": "自由镜头可以离开你身体的距离，单位为米。"
+        }
+      },
+      "Waterproofing camera::WaterproofReach": {
+        "name": "防水触及范围",
+        "desc": {
+          "src": "Waterproofing reach in metres from your body, only in free camera.",
+          "zh": "以你的身体为起点的防水施工距离，单位为米，仅在自由镜头下生效。"
+        }
+      },
+      "Waterproofing camera::StartingPitch": {
+        "name": "初始俯角",
+        "desc": {
+          "src": "Initial downward viewing angle.",
+          "zh": "进入镜头时初始的向下俯视角度。"
+        }
+      },
+      "Waterproofing camera::FieldOfView": {
+        "name": "视野范围",
+        "desc": {
+          "src": "Initial FOV. Page Up/Down zoom outside menus.",
+          "zh": "初始视野（FOV）。不在菜单里时可用 Page Up/Down 拉近。"
+        }
+      },
+      "Controls::ClearBuildingViewKey": {
+        "name": "清除建筑视角键",
+        "desc": {
+          "src": "While free build camera is active, toggle local sunny noon and hide weather fog/Mistlands mist. Real time/weather keep running. Restores on camera exit.",
+          "zh": "自由建造镜头激活时，切换本地正午晴光并隐藏天气雾／迷雾之地雾气。真实时间与天气继续运行，退出镜头时恢复。"
+        }
+      },
+      "Controls::ClearBuildingViewController": {
+        "name": "清除建筑视角（手柄）",
+        "desc": {
+          "src": "Hold left stick click and press Y (L3 + Triangle) in free build camera to toggle clear midday lighting and mist removal.",
+          "zh": "在自由建造镜头中按住左摇杆点击并按下 Y（L3 + 三角）以切换正午晴光与去雾。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Waterproofing Brush": {
+      "src": "Waterproofing Brush",
+      "zh": "防水刷",
+      "homes": [
+        "method:WaterproofBrushPlugin"
+      ],
+      "seg": "names"
+    },
+    "Waterproof Brush": {
+      "src": "Waterproof Brush",
+      "zh": "防水笔刷",
+      "homes": [
+        "method:WaterproofBrushPlugin.CreatePrefab",
+        "method:WaterproofBrushPlugin.Update"
+      ],
+      "seg": "names"
+    },
+    "Waterproof": {
+      "src": "Waterproof",
+      "zh": "防水",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=#66FF99><b>Already waterproofed</b></color>": {
+      "src": "<color=#66FF99><b>Already waterproofed</b></color>",
+      "zh": " <color=#66FF99><b>已做防水处理</b></color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Aim at wood": {
+      "src": "Aim at wood",
+      "zh": "对准木材",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "m reach": {
+      "src": "m reach",
+      "zh": "米触及范围",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=yellow>Waterproof</color>": {
+      "src": "<color=yellow>Waterproof</color>",
+      "zh": "<color=yellow>防水</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=yellow>Waterproof (1 Resin)</color>": {
+      "src": "<color=yellow>Waterproof (1 Resin)</color>",
+      "zh": "<color=yellow>防水（1 树脂）</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=#66FF99><b>Waterproofed</b></color>": {
+      "src": "<color=#66FF99><b>Waterproofed</b></color>",
+      "zh": "<color=#66FF99><b>已防水</b></color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:WaterproofBrushPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Consume 1 Resin per newly waterproofed piece: player inventory first, then eligible chests within 200m when Easy Craft & Build from own chests is installed and enabled. False keeps coating free. Set on each brush user client; this setting is not server-synchronized.": {
+      "src": "Consume 1 Resin per newly waterproofed piece: player inventory first, then eligible chests within 200m when Easy Craft & Build from own chests is installed and enabled. False keeps coating free. Set on each brush user client; this setting is not server-synchronized.",
+      "zh": "每为一个新建造件做防水消耗 1 个树脂：优先取玩家背包，其次在安装并启用“Easy Craft & Build from own chests”时取 200 米内可用的箱子。设为 False 则涂装免费。需在每名使用涂刷的客户端上分别设置；此设置不与服务器同步。",
+      "homes": [
+        "method:WaterproofBrushPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Diagnostics": {
+      "src": "Diagnostics",
+      "zh": "诊断",
+      "homes": [
+        "method:WaterproofBrushPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Write brush registration, selected recipe, UI state and patch owners to BepInEx/LogOutput.log.": {
+      "src": "Write brush registration, selected recipe, UI state and patch owners to BepInEx/LogOutput.log.",
+      "zh": "把笔刷注册信息、当前选中的配方、界面状态以及补丁归属写入 BepInEx/LogOutput.log。",
+      "homes": [
+        "method:WaterproofBrushPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:WaterproofBrushPlugin.ResolveApis"
+      ],
+      "seg": "tips"
+    },
+    "Brush inventory self-test failed. Please send BepInEx/LogOutput.log.": {
+      "src": "Brush inventory self-test failed. Please send BepInEx/LogOutput.log.",
+      "zh": "笔刷物品栏自检失败。请提供 BepInEx/LogOutput.log。",
+      "homes": [
+        "method:WaterproofBrushPlugin.CompleteCraft"
+      ],
+      "seg": "tips"
+    },
+    "The Waterproof Brush has no upgrades.": {
+      "src": "The Waterproof Brush has no upgrades.",
+      "zh": "防水笔刷没有可升级项。",
+      "homes": [
+        "method:WaterproofBrushPlugin.CompleteCraft"
+      ],
+      "seg": "tips"
+    },
+    "Use a workbench to craft the Waterproof Brush.": {
+      "src": "Use a workbench to craft the Waterproof Brush.",
+      "zh": "到工作台旁制作防水笔刷。",
+      "homes": [
+        "method:WaterproofBrushPlugin.CompleteCraft"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "homes": [
+        "method:WaterproofBrushPlugin.CompleteCraft"
+      ],
+      "seg": "tips"
+    },
+    "Brush crafting error. See BepInEx/LogOutput.log.": {
+      "src": "Brush crafting error. See BepInEx/LogOutput.log.",
+      "zh": "笔刷制作出错。详情见 BepInEx/LogOutput.log。",
+      "homes": [
+        "method:WaterproofBrushPlugin.CompleteCraft"
+      ],
+      "seg": "tips"
+    },
+    "WaterproofBrush self-test": {
+      "src": "WaterproofBrush self-test",
+      "zh": "防水笔刷自检",
+      "homes": [
+        "method:WaterproofBrushPlugin.RunInventorySelfTest"
+      ],
+      "seg": "tips"
+    },
+    "WaterproofBrush restore self-test": {
+      "src": "WaterproofBrush restore self-test",
+      "zh": "防水笔刷还原自检",
+      "homes": [
+        "method:WaterproofBrushPlugin.RunInventorySelfTest"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:WaterproofBrushPlugin.DumpStatus"
+      ],
+      "seg": "tips"
+    },
+    "Plugin destroyed": {
+      "src": "Plugin destroyed",
+      "zh": "插件已销毁",
+      "homes": [
+        "method:WaterproofBrushPlugin.OnDestroy"
+      ],
+      "seg": "tips"
+    },
+    "Camera controls": {
+      "src": "Camera controls",
+      "zh": "镜头控制",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enter/leave waterproofing free camera; only while Waterproof Brush is equipped.": {
+      "src": "Enter/leave waterproofing free camera; only while Waterproof Brush is equipped.",
+      "zh": "进入/退出防水自由镜头；只有当手上装备着防水笔刷时才有效。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Reset the active waterproofing camera.": {
+      "src": "Reset the active waterproofing camera.",
+      "zh": "重置当前正在使用的防水镜头。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Press both stick buttons together to toggle. Release both before toggling again.": {
+      "src": "Press both stick buttons together to toggle. Release both before toggling again.",
+      "zh": "同时按下左右两个摇杆按钮即可切换。再次切换前需要先把两个按钮都松开。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Camera view": {
+      "src": "Camera view",
+      "zh": "镜头视图",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Hide the local character on this client during waterproofing camera. Your body remains in the world.": {
+      "src": "Hide the local character on this client during waterproofing camera. Your body remains in the world.",
+      "zh": "防水镜头期间，在你自己的客户端上隐藏你的角色。身体本身仍留在世界里。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Camera safety": {
+      "src": "Camera safety",
+      "zh": "镜头安全",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Return to the normal camera when your body takes damage.": {
+      "src": "Return to the normal camera when your body takes damage.",
+      "zh": "当你的身体受到伤害时，自动返回常规镜头。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Flight speed in metres per second.": {
+      "src": "Flight speed in metres per second.",
+      "zh": "镜头的飞行速度，单位为米/秒。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Hold Run to fly faster.": {
+      "src": "Hold Run to fly faster.",
+      "zh": "按住奔跑键可以飞得更快。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Free-camera radius in metres from your body.": {
+      "src": "Free-camera radius in metres from your body.",
+      "zh": "自由镜头可以离开你身体的距离，单位为米。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Waterproofing reach in metres from your body, only in free camera.": {
+      "src": "Waterproofing reach in metres from your body, only in free camera.",
+      "zh": "以你的身体为起点的防水施工距离，单位为米，仅在自由镜头下生效。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Initial downward viewing angle.": {
+      "src": "Initial downward viewing angle.",
+      "zh": "进入镜头时初始的向下俯视角度。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Initial FOV. Page Up/Down zoom outside menus.": {
+      "src": "Initial FOV. Page Up/Down zoom outside menus.",
+      "zh": "初始视野（FOV）。不在菜单里时可用 Page Up/Down 拉近。",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindCameraConfig"
+      ],
+      "seg": "tips"
+    },
+    "Brush unequipped or player/camera changed": {
+      "src": "Brush unequipped or player/camera changed",
+      "zh": "笔刷已卸下，或玩家/镜头已切换",
+      "homes": [
+        "method:WaterproofBrushPlugin.EnsureBrushSession"
+      ],
+      "seg": "tips"
+    },
+    "Toggled off": {
+      "src": "Toggled off",
+      "zh": "已关闭",
+      "homes": [
+        "method:WaterproofBrushPlugin.TickBrushCamera"
+      ],
+      "seg": "tips"
+    },
+    "Camera error": {
+      "src": "Camera error",
+      "zh": "镜头出错",
+      "homes": [
+        "method:WaterproofBrushPlugin.LateUpdate",
+        "method:WaterproofBrushPlugin.TickBrushCamera"
+      ],
+      "seg": "tips"
+    },
+    "Stand on solid ground to enter the waterproofing camera.": {
+      "src": "Stand on solid ground to enter the waterproofing camera.",
+      "zh": "站在实地上才能进入防水镜头。",
+      "homes": [
+        "method:WaterproofBrushPlugin.StartBrushCamera"
+      ],
+      "seg": "tips"
+    },
+    "Forward": {
+      "src": "Forward",
+      "zh": "前进",
+      "homes": [
+        "method:WaterproofBrushPlugin.MoveWaterproofCamera"
+      ],
+      "seg": "tips"
+    },
+    "Backward": {
+      "src": "Backward",
+      "zh": "后退",
+      "homes": [
+        "method:WaterproofBrushPlugin.MoveWaterproofCamera"
+      ],
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "homes": [
+        "method:WaterproofBrushPlugin.MoveWaterproofCamera"
+      ],
+      "seg": "tips"
+    },
+    "Run": {
+      "src": "Run",
+      "zh": "奔跑",
+      "homes": [
+        "method:WaterproofBrushPlugin.MoveWaterproofCamera"
+      ],
+      "seg": "tips"
+    },
+    "Player damaged": {
+      "src": "Player damaged",
+      "zh": "玩家受伤",
+      "homes": [
+        "method:WaterproofBrushPlugin.WaterproofCameraDamaged"
+      ],
+      "seg": "tips"
+    },
+    "Plugin disabled": {
+      "src": "Plugin disabled",
+      "zh": "插件已停用",
+      "homes": [
+        "method:WaterproofBrushPlugin.OnDisable"
+      ],
+      "seg": "tips"
+    },
+    "Focus lost": {
+      "src": "Focus lost",
+      "zh": "窗口失去焦点",
+      "homes": [
+        "method:WaterproofBrushPlugin.OnApplicationFocus"
+      ],
+      "seg": "tips"
+    },
+    "Waterproof Brush selected": {
+      "src": "Waterproof Brush selected",
+      "zh": "已选中防水笔刷",
+      "homes": [
+        "method:WaterproofBrushPlugin.ReleaseExternalBuildCamera"
+      ],
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:WaterproofBrushPlugin.Register"
+      ],
+      "seg": "tips"
+    },
+    "Seal wooden building pieces against rain. Equip, aim at wood and left-click. Resin use is configurable. Sealed wood has a subtle warm finish.": {
+      "src": "Seal wooden building pieces against rain. Equip, aim at wood and left-click. Resin use is configurable. Sealed wood has a subtle warm finish.",
+      "zh": "为木质建造件密封防雨。装备，瞄准木材并左键点击。树脂用量可配置。密封的木材带有淡淡的暖色光泽。",
+      "homes": [
+        "method:WaterproofBrushPlugin.CreatePrefab"
+      ],
+      "seg": "tips"
+    },
+    "A ward prevents you from coating this piece.": {
+      "src": "A ward prevents you from coating this piece.",
+      "zh": "有一块守护石阻止你涂刷这个部件。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "This piece is not ready to save yet. Try again.": {
+      "src": "This piece is not ready to save yet. Try again.",
+      "zh": "这个部件还没准备好保存。请再试一次。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "This piece is already waterproof.": {
+      "src": "This piece is already waterproof.",
+      "zh": "这个部件已经做过防水了。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "Coating did not complete. See BepInEx/LogOutput.log.": {
+      "src": "Coating did not complete. See BepInEx/LogOutput.log.",
+      "zh": "涂刷没能完成。详情见 BepInEx/LogOutput.log。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "You need 1 Resin in your inventory or an accessible Easy Craft chest.": {
+      "src": "You need 1 Resin in your inventory or an accessible Easy Craft chest.",
+      "zh": "你需要背包中有 1 个树脂，或一个可访问的简易制作宝箱。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "Another chest operation is busy. Try again in a moment.": {
+      "src": "Another chest operation is busy. Try again in a moment.",
+      "zh": "另一个宝箱操作正忙。请稍后再试。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "Waiting for chest access. Try the brush again in a moment.": {
+      "src": "Waiting for chest access. Try the brush again in a moment.",
+      "zh": "等待宝箱访问。请稍后再试刷子。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "Already waterproof.": {
+      "src": "Already waterproof.",
+      "zh": "已经做过防水。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "Brush error. See BepInEx/LogOutput.log.": {
+      "src": "Brush error. See BepInEx/LogOutput.log.",
+      "zh": "笔刷出错。详情见 BepInEx/LogOutput.log。",
+      "homes": [
+        "method:WaterproofBrushPlugin.UseBrush"
+      ],
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:WaterproofBrushLogic.Transactions.Coat",
+        "method:WaterproofBrushPlugin.CoatWithResin"
+      ],
+      "seg": "tips"
+    },
+    "Appearance": {
+      "src": "Appearance",
+      "zh": "外观",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindFeedbackConfig"
+      ],
+      "seg": "tips"
+    },
+    "Audio": {
+      "src": "Audio",
+      "zh": "音频",
+      "homes": [
+        "method:WaterproofBrushPlugin.BindFeedbackConfig"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:BrushPieceStartPatch"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:BrushServerProtection.Install",
+        "method:WaterproofCameraEarlyInputPatch"
+      ],
+      "seg": "tips"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:BrushServerProtection.Install"
+      ],
+      "seg": "tips"
+    },
+    "Craft rollback failed": {
+      "src": "Craft rollback failed",
+      "zh": "制作回滚失败",
+      "homes": [
+        "method:WaterproofBrushLogic.Transactions.Craft"
+      ],
+      "seg": "tips"
+    },
+    "Resin rollback failed": {
+      "src": "Resin rollback failed",
+      "zh": "树脂回滚失败",
+      "homes": [
+        "method:WaterproofBrushLogic.Transactions.Coat"
+      ],
+      "seg": "tips"
+    },
+    "Coating rollback failed": {
+      "src": "Coating rollback failed",
+      "zh": "涂刷回滚失败",
+      "homes": [
+        "method:WaterproofBrushLogic.Transactions.Coat"
+      ],
+      "seg": "tips"
+    },
+    "Chests": {
+      "src": "Chests",
+      "zh": "箱子",
+      "homes": [
+        "method:WaterproofBrushLogic.ChestResinCompatibility..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Pending": {
+      "src": "Pending",
+      "zh": "待定",
+      "homes": [
+        "method:WaterproofBrushLogic.ChestResinCompatibility..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Plan": {
+      "src": "Plan",
+      "zh": "计划",
+      "homes": [
+        "method:WaterproofBrushLogic.ChestResinCompatibility..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Remove": {
+      "src": "Remove",
+      "zh": "移除",
+      "homes": [
+        "method:WaterproofBrushLogic.ChestResinCompatibility..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "操作",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "While free build camera is active, toggle local sunny noon and hide weather fog/Mistlands mist. Real time/weather keep running. Restores on camera exit.": {
+      "src": "While free build camera is active, toggle local sunny noon and hide weather fog/Mistlands mist. Real time/weather keep running. Restores on camera exit.",
+      "zh": "自由建造镜头激活时，切换本地正午晴光并隐藏天气雾／迷雾之地雾气。真实时间与天气继续运行，退出镜头时恢复。",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Hold left stick click and press Y (L3 + Triangle) in free build camera to toggle clear midday lighting and mist removal.": {
+      "src": "Hold left stick click and press Y (L3 + Triangle) in free build camera to toggle clear midday lighting and mist removal.",
+      "zh": "在自由建造镜头中按住左摇杆点击并按下 Y（L3 + 三角）以切换正午晴光与去雾。",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Clear building view unavailable: clear weather preset was not found.": {
+      "src": "Clear building view unavailable: clear weather preset was not found.",
+      "zh": "无法清空建造视图：未找到晴朗天气预设。",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Toggle"
+      ],
+      "seg": "tips"
+    },
+    "Clear building view OFF: normal weather and time restored.": {
+      "src": "Clear building view OFF: normal weather and time restored.",
+      "zh": "清空建造视图已关闭：天气与时间恢复正常。",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Toggle"
+      ],
+      "seg": "tips"
+    },
+    "Toggle": {
+      "src": "Toggle",
+      "zh": "切换",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.EnsureBuildCameraCompatibility"
+      ],
+      "seg": "tips"
+    },
+    "Stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.EnsureBuildCameraCompatibility"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "LS click + Y": {
+      "src": "LS click + Y",
+      "zh": "左摇杆点击 + Y",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Draw"
+      ],
+      "seg": "tips"
+    },
+    "OFF": {
+      "src": "OFF",
+      "zh": "关",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Draw"
+      ],
+      "seg": "tips"
+    },
+    "ON": {
+      "src": "ON",
+      "zh": "开",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.Draw"
+      ],
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView/<>c.<PrepareClear>b__39_0"
+      ],
+      "seg": "tips"
+    },
+    "[weather.failed] Protection could not be installed; brush disabled.": {
+      "src": "[weather.failed] Protection could not be installed; brush disabled.",
+      "zh": "[weather.failed] 无法安装防护；刷子已禁用。"
+    },
+    "[startup.failed] Brush tools disabled; saved-coating weather protection remains active.": {
+      "src": "[startup.failed] Brush tools disabled; saved-coating weather protection remains active.",
+      "zh": "[startup.failed] 刷子工具已禁用；已保存涂层的天气防护仍然有效。"
+    },
+    "Craft failed; inventory restored. See BepInEx/LogOutput.log.": {
+      "src": "Craft failed; inventory restored. See BepInEx/LogOutput.log.",
+      "zh": "制作失败，物品栏已还原。详情见 BepInEx/LogOutput.log。",
+      "homes": [
+        "method:WaterproofBrushPlugin.CompleteCraft"
+      ]
+    },
+    "You need": {
+      "src": "You need",
+      "zh": "你需要"
+    },
+    "WaterproofYourWood: unsupported controller axis": {
+      "src": "WaterproofYourWood: unsupported controller axis",
+      "zh": "WaterproofYourWood：不支持的手柄轴"
+    },
+    "Free Build Cam clear view:": {
+      "src": "Free Build Cam clear view:",
+      "zh": "自由建造镜头清空视图："
+    },
+    "Subtle warm finish on waterproofed wood. Requires reloading the world after changing.": {
+      "src": "Subtle warm finish on waterproofed wood. Requires reloading the world after changing.",
+      "zh": "为防水木材添加淡淡的暖色调。更改后需重新加载世界。",
+      "from": "legacy"
+    },
+    "Volume of the resin rubbing sound; also follows the game's sound-effects volume.": {
+      "src": "Volume of the resin rubbing sound; also follows the game's sound-effects volume.",
+      "zh": "树脂涂抹音效的音量；同时也会跟随游戏的音效音量设置。",
+      "from": "legacy"
+    },
+    "Seal wooden building pieces against rain. Equip, aim at wood and left-click; free to use. Sealed wood has a subtle warm finish.": {
+      "src": "Seal wooden building pieces against rain. Equip, aim at wood and left-click; free to use. Sealed wood has a subtle warm finish.",
+      "zh": "给木质建筑部件做防雨密封。装备后对准木材左键点击即可，免费使用。密封后的木材带有淡淡的暖色光泽。",
+      "from": "legacy"
+    },
+    "[startup.failed] Brush disabled; critical API/patch missing.": {
+      "src": "[startup.failed] Brush disabled; critical API/patch missing.",
+      "zh": "[startup.failed] 刷子已禁用；缺少关键 API/补丁。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}\n{1}: camera · both sticks: toggle · {2}m reach",
+      "replacement": "{0}\n{1}: 镜头 · 双摇杆: 切换 · {2}米范围",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:TMP_Text::get_text",
+        "",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:WaterproofBrushPlugin.UpdateBrushHud"
+      ]
+    },
+    {
+      "template": "{0}: camera · both sticks: toggle · {1}m reach",
+      "replacement": "{0}: 镜头 · 双摇杆: 切换 · {1}米范围",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:WaterproofBrushPlugin.UpdateBrushHud"
+      ]
+    },
+    {
+      "template": "You need {0} empty inventory slot(s).",
+      "replacement": "你需要 {0} 个空背包栏位。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:WaterproofBrushPlugin.CompleteCraft"
+      ]
+    },
+    {
+      "template": "WaterproofYourWood: unsupported controller axis {0}. This axis is disabled; keyboard/mouse remain available.",
+      "replacement": "WaterproofYourWood：不支持的手柄轴 {0}。该轴已禁用；键盘/鼠标仍可用。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BrushCameraCompatibility.StickInput.Bind"
+      ]
+    }
+  ],
+  "tokens": {
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:BrushDbAwakePatch",
+        "method:WaterproofBrushPlugin.Awake"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:WaterproofBrushPlugin.ResolveApis"
+      ]
+    },
+    "mp_tabs_dir_forward": {
+      "src": "Forward",
+      "zh": "前进",
+      "homes": [
+        "method:WaterproofBrushPlugin.MoveWaterproofCamera"
+      ]
+    },
+    "mp_tabs_dir_backward": {
+      "src": "Backward",
+      "zh": "后退",
+      "homes": [
+        "method:WaterproofBrushPlugin.MoveWaterproofCamera"
+      ]
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:WaterproofBrushLogic.Transactions.Coat",
+        "method:WaterproofBrushPlugin.CoatWithResin"
+      ]
+    },
+    "tag_status_waterproof_bal": {
+      "src": "Waterproof",
+      "zh": "防水",
+      "homes": [
+        "method:WaterproofBrushPlugin.UpdateBrushHud"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:BrushPieceStartPatch"
+      ]
+    },
+    "hc_radial_pending": {
+      "src": "Pending",
+      "zh": "待定",
+      "homes": [
+        "method:WaterproofBrushLogic.ChestResinCompatibility..ctor"
+      ]
+    },
+    "mp_feata_plan_title": {
+      "src": "Plan",
+      "zh": "计划",
+      "homes": [
+        "method:WaterproofBrushLogic.ChestResinCompatibility..ctor"
+      ]
+    },
+    "mp_siege_board_stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:ValheimBuildCamera.ClearBuildingView.EnsureBuildCameraCompatibility"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_panel_reset": {
+      "src": "Reset",
+      "zh": "重置"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "vnpc_opt_look": {
+      "src": "Appearance",
+      "zh": "外观"
+    }
+  }
+}

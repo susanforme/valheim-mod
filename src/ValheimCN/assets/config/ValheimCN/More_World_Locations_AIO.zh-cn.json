@@ -1,0 +1,4407 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "warpalicious.More_World_Locations_AIO",
+    "targetName": "More_World_Locations_AIO",
+    "targetVersion": "5.2.2",
+    "displayName": "MoreWorldLocations - 更多世界地点",
+    "md5": "9d09f21ef0a1eee6b2c35465f5155b4f",
+    "size": 60880896
+  },
+  "objects": {
+    "config_section": {
+      "Analytics": "统计",
+      "0 - Shipment Ports": "0 - 货运港口",
+      "0 - Features": "0 - 功能"
+    },
+    "config": {
+      "Analytics::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Send a single anonymous ping when the game starts. No gameplay data is collected.",
+          "zh": "游戏启动时发送一次匿名统计请求，不收集任何游戏数据。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Analytics::InstanceID": {
+        "name": "实例 ID",
+        "desc": {
+          "src": "Random anonymous ID. Change or delete to reset.",
+          "zh": "随机的匿名 ID。修改或删除即可重置。"
+        },
+        "value": {
+          "src": "32e5ae41-cbc5-42be-a3e6-d3a2ce5052da",
+          "zh": ""
+        }
+      },
+      "0 - Shipment Ports::Enable Port Locations": {
+        "name": "启用港口地点",
+        "desc": {
+          "src": "If Off, port locations will not spawn in the world [Synced with Server]",
+          "zh": "关闭后，港口地点将不会在世界中生成。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Shipment Ports::Panel Position": {
+        "name": "面板位置",
+        "desc": {
+          "src": "[Legacy] No longer used [Not Synced with Server]",
+          "zh": "[旧版] 已不再使用。[不与服务器同步]"
+        }
+      },
+      "0 - Shipment Ports::Panel Offset": {
+        "name": "面板偏差",
+        "desc": {
+          "src": "Offset from top-right corner (drag with Left Alt to reposition) [Not Synced with Server]",
+          "zh": "相对右上角的偏差量（按住左 Alt 拖动可重新定位）。[不与服务器同步]"
+        }
+      },
+      "0 - Shipment Ports::Background": {
+        "name": "背景",
+        "desc": {
+          "src": "Set background type [Not Synced with Server]",
+          "zh": "设置背景类型。[不与服务器同步]"
+        },
+        "value:Opaque": "不透明",
+        "value:Transparent": "半透明"
+      },
+      "0 - Shipment Ports::Time Per Meter": {
+        "name": "每米耗时",
+        "desc": {
+          "src": "Set seconds per meter for shipment transit [Synced with Server]",
+          "zh": "设置货运途中每米所需的秒数。[与服务器同步]"
+        }
+      },
+      "0 - Shipment Ports::Shipment Currency": {
+        "name": "货运货币",
+        "desc": {
+          "src": "Set item prefab to use as currency to ship items [Synced with Server]",
+          "zh": "设置用哪种物品预制体作为托运货物的货币。[与服务器同步]"
+        },
+        "value": {
+          "src": "Coins",
+          "zh": ""
+        }
+      },
+      "0 - Shipment Ports::Override Transit Duration": {
+        "name": "覆盖运输时长",
+        "desc": {
+          "src": "If on, transit time will be based off override instead of calculated based off distance [Synced with Server]",
+          "zh": "开启后，运输时长按此处的设定值计算，而不再按距离计算。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Shipment Ports::Transit Duration": {
+        "name": "运输时长",
+        "desc": {
+          "src": "Set override transit duration in seconds, 1800 = 30min [Synced with Server]",
+          "zh": "设置覆盖后的运输时长（秒），1800 = 30 分钟。[与服务器同步]"
+        }
+      },
+      "0 - Shipment Ports::Expires": {
+        "name": "会过期",
+        "desc": {
+          "src": "If on, shipments can expire [Synced with Server]",
+          "zh": "开启后，货运订单会过期。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Shipment Ports::Expiration Time": {
+        "name": "过期时间",
+        "desc": {
+          "src": "Set time until expiration, 3600 = 1 hour [Synced with Server]",
+          "zh": "设置多久之后过期，3600 = 1 小时。[与服务器同步]"
+        }
+      },
+      "0 - Shipment Ports::Teleport To Ports": {
+        "name": "传送至港口",
+        "desc": {
+          "src": "If on, players can teleport to ports [Synced with Server]",
+          "zh": "开启后，玩家可以传送到港口。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Shipment Ports::Teleport Cost Per Meter": {
+        "name": "每米传送费用",
+        "desc": {
+          "src": "Coins charged per meter when teleporting. Set to 0 for free teleports. Default 0.01 = 1 coin per 100 meters [Synced with Server]",
+          "zh": "传送时每米收取的硬币数量。设为 0 则免费传送。默认 0.01，即每 100 米 1 枚硬币。[与服务器同步]"
+        }
+      },
+      "0 - Features::Enable Shrines": {
+        "name": "启用神龛",
+        "desc": {
+          "src": "If Off, shrine ward objects will be destroyed on load [Synced with Server]",
+          "zh": "关闭后，神龛守护石物件会在加载时被销毁。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Features::Enable Waystones": {
+        "name": "启用路标石",
+        "desc": {
+          "src": "If Off, waystone ward objects will be destroyed on load [Synced with Server]",
+          "zh": "关闭后，路石守护石物件会在加载时被销毁。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Features::Enable Traders": {
+        "name": "启用商人",
+        "desc": {
+          "src": "If Off, trader locations (taverns, blacksmiths, material vendors) will not spawn [Synced with Server]",
+          "zh": "关闭后，商人地点（酒馆、铁匠铺、材料商）将不会生成。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Features::Enable Trainers": {
+        "name": "启用训练师",
+        "desc": {
+          "src": "If Off, trainer locations (skill book vendors) will not spawn [Synced with Server]",
+          "zh": "关闭后，训练师地点（技能书商人）将不会生成。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Features::Use Custom Trader Configs": {
+        "name": "使用自定义商人配置",
+        "desc": {
+          "src": "If On, uses warpalicious.More_World_Locations_TraderItems.yml from config folder. Auto-extracts default if missing. [Synced with Server]",
+          "zh": "开启后，将使用配置文件夹中的 warpalicious.More_World_Locations_TraderItems.yml。文件缺失时会自动导出默认配置。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Features::Use Custom Location YAML": {
+        "name": "使用自定义地点 YAML",
+        "desc": {
+          "src": "If On, location spawn quantities will be loaded from warpalicious.More_World_Locations_LocationConfigs.yml in BepInEx config folder. Auto-extracts defaults if missing. [Synced with Server]",
+          "zh": "开启后，地点的生成数量将从 BepInEx 配置文件夹中的 warpalicious.More_World_Locations_LocationConfigs.yml 读取。文件缺失时会自动导出默认配置。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "0 - Features::Use Custom Localization": {
+        "name": "使用自定义本地化文本",
+        "desc": {
+          "src": "If On, loads localization YAML files from BepInEx config folder. Place warpalicious.More_World_Locations_Localization.{Language}.yml in config folder. Auto-extracts English template if missing. [Not Synced with Server]",
+          "zh": "开启后，将从 BepInEx 配置文件夹加载本地化 YAML 文件。把 warpalicious.More_World_Locations_Localization.{Language}.yml 放进配置文件夹即可。文件缺失时会自动导出英文模板。[不与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      }
+    }
+  },
+  "strings": {
+    "Meadows": {
+      "src": "Meadows",
+      "zh": "青青草原",
+      "seg": "native"
+    },
+    "BlackForest": {
+      "src": "BlackForest",
+      "zh": "黑暗林山",
+      "seg": "native"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽",
+      "seg": "native"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "seg": "native"
+    },
+    "Ashlands": {
+      "src": "Ashlands",
+      "zh": "灰烬之地",
+      "seg": "native"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "seg": "native"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "seg": "native"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "native"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "seg": "native"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "seg": "native"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "seg": "native"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "native"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "seg": "native"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "native"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "seg": "native"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "seg": "native"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "native"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "seg": "native"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "seg": "native"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "根须",
+      "seg": "native"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "seg": "native"
+    },
+    "Obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "seg": "native"
+    },
+    "Softtissue": {
+      "src": "Softtissue",
+      "zh": "软组织",
+      "seg": "native"
+    },
+    "Needle": {
+      "src": "Needle",
+      "zh": "毒针",
+      "seg": "native"
+    },
+    "Underground Ruins": {
+      "src": "Underground Ruins",
+      "zh": "地下遗迹",
+      "seg": "names"
+    },
+    "Shipment Currency": {
+      "src": "Shipment Currency",
+      "zh": "货运货币",
+      "seg": "names"
+    },
+    "Expiration Time": {
+      "src": "Expiration Time",
+      "zh": "过期时间",
+      "seg": "names"
+    },
+    "Teleport To Ports": {
+      "src": "Teleport To Ports",
+      "zh": "传送至港口",
+      "seg": "names"
+    },
+    "Wooden Shipment": {
+      "src": "Wooden Shipment",
+      "zh": "木质货运",
+      "seg": "names"
+    },
+    "Barrel Shipment": {
+      "src": "Barrel Shipment",
+      "zh": "木桶货运",
+      "seg": "names"
+    },
+    "Fine Shipment": {
+      "src": "Fine Shipment",
+      "zh": "细木货运",
+      "seg": "names"
+    },
+    "Fuling Shipment": {
+      "src": "Fuling Shipment",
+      "zh": "丑地精货运",
+      "seg": "names"
+    },
+    "Dvergr Shipment": {
+      "src": "Dvergr Shipment",
+      "zh": "矮人货运",
+      "seg": "names"
+    },
+    "Ravensvik Port": {
+      "src": "Ravensvik Port",
+      "zh": "渡鸦湾港",
+      "seg": "names"
+    },
+    "Miststrand Port": {
+      "src": "Miststrand Port",
+      "zh": "迷雾海岸港",
+      "seg": "names"
+    },
+    "Eirsholm Port": {
+      "src": "Eirsholm Port",
+      "zh": "艾尔岛港",
+      "seg": "names"
+    },
+    "Vargrvik Port": {
+      "src": "Vargrvik Port",
+      "zh": "恶狼湾港",
+      "seg": "names"
+    },
+    "Ulfsfjord Port": {
+      "src": "Ulfsfjord Port",
+      "zh": "巨狼峡湾港",
+      "seg": "names"
+    },
+    "Dyrhavn Port": {
+      "src": "Dyrhavn Port",
+      "zh": "野兽港",
+      "seg": "names"
+    },
+    "Skaldhavn Port": {
+      "src": "Skaldhavn Port",
+      "zh": "诗人港",
+      "seg": "names"
+    },
+    "Sunken Crypt": {
+      "src": "Sunken Crypt",
+      "zh": "地下圣堂",
+      "seg": "names"
+    },
+    "Frost Cave": {
+      "src": "Frost Cave",
+      "zh": "冰霜洞穴",
+      "seg": "names"
+    },
+    "Infested Mine": {
+      "src": "Infested Mine",
+      "zh": "腐疫矿区",
+      "seg": "names"
+    },
+    "Odin's Waystone": {
+      "src": "Odin's Waystone",
+      "zh": "奥丁的路石",
+      "seg": "names"
+    },
+    "Odin's Shrine": {
+      "src": "Odin's Shrine",
+      "zh": "奥丁的神龛",
+      "seg": "names"
+    },
+    "Sacrificial Altar": {
+      "src": "Sacrificial Altar",
+      "zh": "献祭坛",
+      "seg": "names"
+    },
+    "Shrine": {
+      "src": "Shrine",
+      "zh": "神龛",
+      "homes": [
+        "method:Shrine.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Unknown Waystone": {
+      "src": "Unknown Waystone",
+      "zh": "未知路石",
+      "homes": [
+        "method:Waystone.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Waystone": {
+      "src": "Waystone",
+      "zh": "路石",
+      "homes": [
+        "method:Waystone.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Use Waystone": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Use Waystone",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 使用传送石",
+      "homes": [
+        "method:Waystone.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Plains challenge shrine": {
+      "src": "Plains challenge shrine",
+      "zh": "平原挑战神龛",
+      "homes": [
+        "method:FortressTributeShrine.GetHoverName"
+      ],
+      "seg": "hover",
+      "from": "backfill-20261016"
+    },
+    "Challenge in progress": {
+      "src": "Challenge in progress",
+      "zh": "挑战进行中",
+      "homes": [
+        "method:FortressTributeShrine.GetHoverText"
+      ],
+      "seg": "hover",
+      "from": "backfill-20261016"
+    },
+    "Unknown Shrine": {
+      "src": "Unknown Shrine",
+      "zh": "未知神龛",
+      "homes": [
+        "method:Shrine.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "<color=red>Shrine is misconfigured</color>": {
+      "src": "<color=red>Shrine is misconfigured</color>",
+      "zh": "<color=red>祭坛配置有误</color>",
+      "homes": [
+        "method:Shrine.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] Sacrifice": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] Sacrifice",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 献祭",
+      "homes": [
+        "method:AltarDoor.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:Tab..ctor",
+        "method:RightPanel..ctor"
+      ],
+      "seg": "dialogs"
+    },
+    "No shipments found": {
+      "src": "No shipments found",
+      "zh": "未找到任何货运订单",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "ZoneSystem not available": {
+      "src": "ZoneSystem not available",
+      "zh": "ZoneSystem 不可用",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "No local player": {
+      "src": "No local player",
+      "zh": "未找到本地玩家",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "index: which instance to go to (default: closest)": {
+      "src": "index: which instance to go to (default: closest)",
+      "zh": "index：前往第几个实例（默认：最近的一个）",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Minimap not available": {
+      "src": "Minimap not available",
+      "zh": "小地图不可用",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Use 'findlocations clear' to remove all pins": {
+      "src": "Use 'findlocations clear' to remove all pins",
+      "zh": "使用 'findlocations clear' 移除所有标记",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Use 'findlocations clear' to remove pins": {
+      "src": "Use 'findlocations clear' to remove pins",
+      "zh": "使用 'findlocations clear' 移除标记",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Custom skill books are stocked automatically with default trader configs. Use the book prefab names to set stock in custom trader YAML.": {
+      "src": "Custom skill books are stocked automatically with default trader configs. Use the book prefab names to set stock in custom trader YAML.",
+      "zh": "自定义技能书会在默认商人配置中自动上架。可在自定义商人 YAML 中使用技能书的 prefab 名称设置库存。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Panel/Description/MapButton/Text": {
+      "src": "Panel/Description/MapButton/Text",
+      "zh": "Panel/Description/MapButton/Text",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Plains.MWL_ShrineEvent1": {
+      "src": "0 # Development location; place manually for testing.",
+      "zh": "0 # 开发用地点；测试时需手动放置。",
+      "seg": "tips",
+      "from": "backfill-20261016"
+    },
+    "Spawn Quantity": {
+      "src": "Spawn Quantity",
+      "zh": "生成数量",
+      "seg": "tips"
+    },
+    "Amount of this location the game will attempt to place during world generation": {
+      "src": "Amount of this location the game will attempt to place during world generation",
+      "zh": "世界生成时，游戏会尝试放置该地点的数量",
+      "seg": "tips"
+    },
+    "Use Custom Creature YAML file": {
+      "src": "Use Custom Creature YAML file",
+      "zh": "使用自定义生物 YAML 文件",
+      "seg": "tips"
+    },
+    "When Off, location will spawn default creatures. When On, location will select creatures from the list in the warpalicious.More_World_Locations_CreatureLists.yml file in the BepInEx config folder": {
+      "src": "When Off, location will spawn default creatures. When On, location will select creatures from the list in the warpalicious.More_World_Locations_CreatureLists.yml file in the BepInEx config folder",
+      "zh": "关闭时，地点生成默认生物；开启时，地点会从 BepInEx 配置文件夹下 warpalicious.More_World_Locations_CreatureLists.yml 文件中的名单里挑选生物。",
+      "seg": "tips"
+    },
+    "Name of Creature List": {
+      "src": "Name of Creature List",
+      "zh": "生物名单名称",
+      "seg": "tips"
+    },
+    "The name of the creature list to use from warpalicious.More_World_Locations_CreatureLists.yml file": {
+      "src": "The name of the creature list to use from warpalicious.More_World_Locations_CreatureLists.yml file",
+      "zh": "要使用的生物名单名称，取自 warpalicious.More_World_Locations_CreatureLists.yml 文件",
+      "seg": "tips"
+    },
+    "Use Custom Loot YAML file": {
+      "src": "Use Custom Loot YAML file",
+      "zh": "使用自定义战利品 YAML 文件",
+      "seg": "tips"
+    },
+    "When Off, location will use default loot. When On, location will select loot from the list in the warpalicious.More_World_Locations_LootLists.yml file in the BepInEx config folder": {
+      "src": "When Off, location will use default loot. When On, location will select loot from the list in the warpalicious.More_World_Locations_LootLists.yml file in the BepInEx config folder",
+      "zh": "关闭时，地点使用默认战利品；开启时，地点会从 BepInEx 配置文件夹下 warpalicious.More_World_Locations_LootLists.yml 文件中的名单里挑选战利品。",
+      "seg": "tips"
+    },
+    "Name of Loot List": {
+      "src": "Name of Loot List",
+      "zh": "战利品名单名称",
+      "seg": "tips"
+    },
+    "The name of the loot list to use from warpalicious.More_World_Locations_LootLists.yml file": {
+      "src": "The name of the loot list to use from warpalicious.More_World_Locations_LootLists.yml file",
+      "zh": "要使用的战利品名单名称，取自 warpalicious.More_World_Locations_LootLists.yml 文件",
+      "seg": "tips"
+    },
+    "Use Custom PickableItem YAML file": {
+      "src": "Use Custom PickableItem YAML file",
+      "zh": "使用自定义可拾取物品 YAML 文件",
+      "seg": "tips"
+    },
+    "When Off, location will use default loot. When On, dungeon will select loot from list in the custom YAML file in BepinEx config folder": {
+      "src": "When Off, location will use default loot. When On, dungeon will select loot from list in the custom YAML file in BepinEx config folder",
+      "zh": "关闭时，地点使用默认战利品；开启时，地牢会从 BepInEx 配置文件夹下自定义 YAML 文件中的名单里挑选战利品。",
+      "seg": "tips"
+    },
+    "Name of PickableItem List": {
+      "src": "Name of PickableItem List",
+      "zh": "可拾取物品名单名称",
+      "seg": "tips"
+    },
+    "The name of the loot list to use from YAML file": {
+      "src": "The name of the loot list to use from YAML file",
+      "zh": "要使用的战利品名单名称，取自 YAML 文件",
+      "seg": "tips"
+    },
+    "weight": {
+      "src": "weight",
+      "zh": "重量",
+      "seg": "tips"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "seg": "tips"
+    },
+    "Analytics": {
+      "src": "Analytics",
+      "zh": "统计",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Send a single anonymous ping when the game starts. No gameplay data is collected.": {
+      "src": "Send a single anonymous ping when the game starts. No gameplay data is collected.",
+      "zh": "游戏启动时发送一次匿名统计请求，不收集任何游戏数据。",
+      "seg": "tips"
+    },
+    "Random anonymous ID. Change or delete to reset.": {
+      "src": "Random anonymous ID. Change or delete to reset.",
+      "zh": "随机的匿名 ID。修改或删除即可重置。",
+      "seg": "tips"
+    },
+    "Normal": {
+      "src": "Normal",
+      "zh": "普通",
+      "seg": "tips",
+      "from": "backfill-20261016"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "0 - Features": {
+      "src": "0 - Features",
+      "zh": "0 - 功能",
+      "seg": "tips"
+    },
+    "Enable Shrines": {
+      "src": "Enable Shrines",
+      "zh": "启用神龛",
+      "seg": "tips"
+    },
+    "If Off, shrine ward objects will be destroyed on load": {
+      "src": "If Off, shrine ward objects will be destroyed on load",
+      "zh": "关闭后，神龛守护石物件会在加载时被销毁。",
+      "seg": "tips"
+    },
+    "Enable Waystones": {
+      "src": "Enable Waystones",
+      "zh": "启用路标石",
+      "seg": "tips"
+    },
+    "If Off, waystone ward objects will be destroyed on load": {
+      "src": "If Off, waystone ward objects will be destroyed on load",
+      "zh": "关闭后，路石守护石物件会在加载时被销毁。",
+      "seg": "tips"
+    },
+    "Enable Traders": {
+      "src": "Enable Traders",
+      "zh": "启用商人",
+      "seg": "tips"
+    },
+    "If Off, trader locations (taverns, blacksmiths, material vendors) will not spawn": {
+      "src": "If Off, trader locations (taverns, blacksmiths, material vendors) will not spawn",
+      "zh": "关闭后，商人地点（酒馆、铁匠铺、材料商）将不会生成。",
+      "seg": "tips"
+    },
+    "Enable Trainers": {
+      "src": "Enable Trainers",
+      "zh": "启用训练师",
+      "seg": "tips"
+    },
+    "If Off, trainer locations (skill book vendors) will not spawn": {
+      "src": "If Off, trainer locations (skill book vendors) will not spawn",
+      "zh": "关闭后，训练师地点（技能书商人）将不会生成。",
+      "seg": "tips"
+    },
+    "Use Custom Trader Configs": {
+      "src": "Use Custom Trader Configs",
+      "zh": "使用自定义商人配置",
+      "seg": "tips"
+    },
+    "If On, uses warpalicious.More_World_Locations_TraderItems.yml from config folder. Auto-extracts default if missing.": {
+      "src": "If On, uses warpalicious.More_World_Locations_TraderItems.yml from config folder. Auto-extracts default if missing.",
+      "zh": "开启后，将使用配置文件夹中的 warpalicious.More_World_Locations_TraderItems.yml。文件缺失时会自动导出默认配置。",
+      "seg": "tips"
+    },
+    "Use Custom Location YAML": {
+      "src": "Use Custom Location YAML",
+      "zh": "使用自定义地点 YAML",
+      "seg": "tips"
+    },
+    "If On, location spawn quantities will be loaded from warpalicious.More_World_Locations_LocationConfigs.yml in BepInEx config folder. Auto-extracts defaults if missing.": {
+      "src": "If On, location spawn quantities will be loaded from warpalicious.More_World_Locations_LocationConfigs.yml in BepInEx config folder. Auto-extracts defaults if missing.",
+      "zh": "开启后，地点的生成数量将从 BepInEx 配置文件夹中的 warpalicious.More_World_Locations_LocationConfigs.yml 读取。文件缺失时会自动导出默认配置。",
+      "seg": "tips"
+    },
+    "Use Custom Localization": {
+      "src": "Use Custom Localization",
+      "zh": "使用自定义本地化文本",
+      "seg": "tips"
+    },
+    "If On, loads localization YAML files from BepInEx config folder. Place warpalicious.More_World_Locations_Localization.{Language}.yml in config folder. Auto-extracts English template if missing.": {
+      "src": "If On, loads localization YAML files from BepInEx config folder. Place warpalicious.More_World_Locations_Localization.{Language}.yml in config folder. Auto-extracts English template if missing.",
+      "zh": "开启后，将从 BepInEx 配置文件夹加载本地化 YAML 文件。把 warpalicious.More_World_Locations_Localization.{Language}.yml 放进配置文件夹即可。文件缺失时会自动导出英文模板。",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins1.prefab",
+      "zh": "青青草原·遗迹1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins2.prefab",
+      "zh": "青青草原·遗迹2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins3.prefab",
+      "zh": "青青草原·遗迹3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins6.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins6.prefab",
+      "zh": "青青草原·遗迹6",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins7.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins7.prefab",
+      "zh": "青青草原·遗迹7",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins8.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins8.prefab",
+      "zh": "青青草原·遗迹8",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsArena1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsArena1.prefab",
+      "zh": "青青草原·遗迹竞技场1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsArena3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsArena3.prefab",
+      "zh": "青青草原·遗迹竞技场3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsChurch1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsChurch1.prefab",
+      "zh": "青青草原·教堂遗迹1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsWell1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsWell1.prefab",
+      "zh": "青青草原·古井遗迹1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MaypoleHut1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MaypoleHut1.prefab",
+      "zh": "青青草原·仲夏柱小屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_DeerShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_DeerShrine1.prefab",
+      "zh": "青青草原·鹿神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_DeerShrine2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_DeerShrine2.prefab",
+      "zh": "青青草原·鹿神龛2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsBarn1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsBarn1.prefab",
+      "zh": "青青草原·谷仓1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_VikingSacrifice1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_VikingSacrifice1.prefab",
+      "zh": "青青草原·维京献祭场1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsHouse2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsHouse2.prefab",
+      "zh": "青青草原·屋舍2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_SmallMeadowHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_SmallMeadowHouse1.prefab",
+      "zh": "青青草原·小型屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsRuin1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsRuin1.prefab",
+      "zh": "青青草原·废墟1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTomb4.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTomb4.prefab",
+      "zh": "青青草原·墓冢4",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTower1.prefab",
+      "zh": "青青草原·塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_OakHut1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_OakHut1.prefab",
+      "zh": "青青草原·橡木小屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_SmallHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_SmallHouse1.prefab",
+      "zh": "青青草原·小型屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsFarm1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsFarm1.prefab",
+      "zh": "青青草原·农庄1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsLighthouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsLighthouse1.prefab",
+      "zh": "青青草原·灯塔1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsSawmill1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsSawmill1.prefab",
+      "zh": "青青草原·锯木厂1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsWall1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsWall1.prefab",
+      "zh": "青青草原·城墙1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTavern1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTavern1.prefab",
+      "zh": "青青草原·酒馆1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_StoneShrine2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_StoneShrine2.prefab",
+      "zh": "青青草原·石制神龛2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Meadows/MWL_StoreHouseStone1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Meadows/MWL_StoreHouseStone1.prefab",
+      "zh": "青青草原·石砌仓库1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsArena2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsArena2.prefab",
+      "zh": "黑暗林山·遗迹竞技场2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsCastle1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsCastle1.prefab",
+      "zh": "黑暗林山·城堡遗迹1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsCastle3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsCastle3.prefab",
+      "zh": "黑暗林山·城堡遗迹3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower3.prefab",
+      "zh": "黑暗林山·塔楼遗迹3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower6.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower6.prefab",
+      "zh": "黑暗林山·塔楼遗迹6",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower8.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower8.prefab",
+      "zh": "黑暗林山·塔楼遗迹8",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_Tavern1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_Tavern1.prefab",
+      "zh": "黑暗林山·酒馆1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_SupplyBarn1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_SupplyBarn1.prefab",
+      "zh": "黑暗林山·补给谷仓1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower1.prefab",
+      "zh": "黑暗林山·木构塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower2.prefab",
+      "zh": "黑暗林山·木构塔楼2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower3.prefab",
+      "zh": "黑暗林山·木构塔楼3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestForge1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestForge1.prefab",
+      "zh": "黑暗林山·森林熔炉1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestForge2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestForge2.prefab",
+      "zh": "黑暗林山·森林熔炉2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestGreatHouse2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestGreatHouse2.prefab",
+      "zh": "黑暗林山·森林大型屋舍2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestHouse2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestHouse2.prefab",
+      "zh": "黑暗林山·森林屋舍2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_CrookedHut1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_CrookedHut1.prefab",
+      "zh": "黑暗林山·歪斜小屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin1.prefab",
+      "zh": "黑暗林山·森林废墟1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower2.prefab",
+      "zh": "黑暗林山·森林塔楼2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower3.prefab",
+      "zh": "黑暗林山·森林塔楼3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_MassGrave1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_MassGrave1.prefab",
+      "zh": "黑暗林山·万人坑1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneFormation1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneFormation1.prefab",
+      "zh": "黑暗林山·石阵1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_GuardTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_GuardTower1.prefab",
+      "zh": "黑暗林山·哨塔1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RootRuins1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RootRuins1.prefab",
+      "zh": "黑暗林山·树根遗迹1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RootsTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RootsTower1.prefab",
+      "zh": "黑暗林山·树根塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RootsTower2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RootsTower2.prefab",
+      "zh": "黑暗林山·树根塔楼2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinedRootTower5.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinedRootTower5.prefab",
+      "zh": "黑暗林山·残破树根塔5",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin2.prefab",
+      "zh": "黑暗林山·森林废墟2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin3.prefab",
+      "zh": "黑暗林山·森林废墟3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestSkull1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestSkull1.prefab",
+      "zh": "黑暗林山·森林颅骨1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower4.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower4.prefab",
+      "zh": "黑暗林山·森林塔楼4",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower5.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestTower5.prefab",
+      "zh": "黑暗林山·森林塔楼5",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestPillar1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestPillar1.prefab",
+      "zh": "黑暗林山·森林石柱1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_CoastTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_CoastTower1.prefab",
+      "zh": "黑暗林山·海岸塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestGrove1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestGrove1.prefab",
+      "zh": "黑暗林山·森林树丛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RockShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RockShrine1.prefab",
+      "zh": "黑暗林山·岩石神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestCamp1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestCamp1.prefab",
+      "zh": "黑暗林山·森林营地1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinedTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinedTower1.prefab",
+      "zh": "黑暗林山·残塔1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTower3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTower3.prefab",
+      "zh": "黑暗林山·石制塔楼3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins1.prefab",
+      "zh": "黑暗林山·石塔遗迹1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_GuckPit1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_GuckPit1.prefab",
+      "zh": "泥泞沼泽·树脓坑1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar1.prefab",
+      "zh": "泥泞沼泽·祭坛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar2.prefab",
+      "zh": "泥泞沼泽·祭坛2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar3.prefab",
+      "zh": "泥泞沼泽·祭坛3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar4.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar4.prefab",
+      "zh": "泥泞沼泽·祭坛4",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampCastle2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampCastle2.prefab",
+      "zh": "泥泞沼泽·城堡2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampStakeFort1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampStakeFort1.prefab",
+      "zh": "泥泞沼泽·木桩堡1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampGrave1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampGrave1.prefab",
+      "zh": "泥泞沼泽·坟场1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampHouse1.prefab",
+      "zh": "泥泞沼泽·屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampRuin1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampRuin1.prefab",
+      "zh": "泥泞沼泽·废墟1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower1.prefab",
+      "zh": "泥泞沼泽·塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower2.prefab",
+      "zh": "泥泞沼泽·塔楼2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower3.prefab",
+      "zh": "泥泞沼泽·塔楼3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampWell1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampWell1.prefab",
+      "zh": "泥泞沼泽·古井1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_AbandonedHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_AbandonedHouse1.prefab",
+      "zh": "泥泞沼泽·废弃屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_Treehouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_Treehouse1.prefab",
+      "zh": "泥泞沼泽·树屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTreeHut1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTreeHut1.prefab",
+      "zh": "泥泞沼泽·树屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_Shipyard1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_Shipyard1.prefab",
+      "zh": "泥泞沼泽·造船厂1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_FortBakkarhalt1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_FortBakkarhalt1.prefab",
+      "zh": "泥泞沼泽·巴卡哈尔特要塞1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_Belmont1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_Belmont1.prefab",
+      "zh": "泥泞沼泽·贝尔蒙特1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampCourtyard1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampCourtyard1.prefab",
+      "zh": "泥泞沼泽·庭院1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampBrokenTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampBrokenTower1.prefab",
+      "zh": "泥泞沼泽·残破塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampBrokenTower3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampBrokenTower3.prefab",
+      "zh": "泥泞沼泽·残破塔楼3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_StoneCircle1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_StoneCircle1.prefab",
+      "zh": "泥泞沼泽·石圈1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTemple1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTemple1.prefab",
+      "zh": "泥泞沼泽·神殿1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTempleSmall1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTempleSmall1.prefab",
+      "zh": "泥泞沼泽·小型神殿1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTemple2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTemple2.prefab",
+      "zh": "泥泞沼泽·神殿2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampShrine1.prefab",
+      "zh": "泥泞沼泽·神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampSanctuary1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampSanctuary1.prefab",
+      "zh": "泥泞沼泽·圣所1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampComplex1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampComplex1.prefab",
+      "zh": "泥泞沼泽·建筑群1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_CastleCorner1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_CastleCorner1.prefab",
+      "zh": "泥泞沼泽·城堡转角1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_TreeTowers1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_TreeTowers1.prefab",
+      "zh": "泥泞沼泽·树塔群1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Swamp/MWL_StoneBeacon1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Swamp/MWL_StoneBeacon1.prefab",
+      "zh": "泥泞沼泽·石制烽火台1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab",
+      "zh": "凛冽雪山·石堡1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneFort1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneFort1.prefab",
+      "zh": "凛冽雪山·石制要塞1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneHall1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneHall1.prefab",
+      "zh": "凛冽雪山·石厅1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneTavern1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneTavern1.prefab",
+      "zh": "凛冽雪山·石制酒馆1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneTower1.prefab",
+      "zh": "凛冽雪山·石制塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneTower2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneTower2.prefab",
+      "zh": "凛冽雪山·石制塔楼2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsTower1.prefab",
+      "zh": "凛冽雪山·塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsPagota1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsPagota1.prefab",
+      "zh": "凛冽雪山·佛塔1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsHogan1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsHogan1.prefab",
+      "zh": "凛冽雪山·棚屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_WoodBarn1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_WoodBarn1.prefab",
+      "zh": "凛冽雪山·木构谷仓1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_WoodFarm1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_WoodFarm1.prefab",
+      "zh": "凛冽雪山·木构农庄1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_WoodHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_WoodHouse1.prefab",
+      "zh": "凛冽雪山·木构屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_TempleShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_TempleShrine1.prefab",
+      "zh": "凛冽雪山·神殿神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneAltar1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneAltar1.prefab",
+      "zh": "凛冽雪山·石制祭坛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainDvergrShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainDvergrShrine1.prefab",
+      "zh": "凛冽雪山·矮人神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainDvergrShrine2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainDvergrShrine2.prefab",
+      "zh": "凛冽雪山·矮人神龛2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainOverlook1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainOverlook1.prefab",
+      "zh": "凛冽雪山·观景台1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainCultShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainCultShrine1.prefab",
+      "zh": "凛冽雪山·教派神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_RuinsChurch2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_RuinsChurch2.prefab",
+      "zh": "凛冽雪山·教堂遗迹2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainShrine1.prefab",
+      "zh": "凛冽雪山·神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsAedicule1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsAedicule1.prefab",
+      "zh": "凛冽雪山·壁龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_GoblinFort1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_GoblinFort1.prefab",
+      "zh": "北境平原·丑地精要塞1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_PlainsArena2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_PlainsArena2.prefab",
+      "zh": "北境平原·竞技场2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingRock1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingRock1.prefab",
+      "zh": "北境平原·丑地精巨岩1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTarPit1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTarPit1.prefab",
+      "zh": "北境平原·丑地精焦油坑1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingVillage1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingVillage1.prefab",
+      "zh": "北境平原·丑地精村庄1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingVillage2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingVillage2.prefab",
+      "zh": "北境平原·丑地精村庄2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_PlainsPillar1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_PlainsPillar1.prefab",
+      "zh": "北境平原·石柱1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple1.prefab",
+      "zh": "北境平原·丑地精神殿1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple2.prefab",
+      "zh": "北境平原·丑地精神殿2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple3.prefab",
+      "zh": "北境平原·丑地精神殿3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTempleBroken1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTempleBroken1.prefab",
+      "zh": "北境平原·残破丑地精神殿1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple4.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple4.prefab",
+      "zh": "北境平原·丑地精神殿4",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_PlainsOracle1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_PlainsOracle1.prefab",
+      "zh": "北境平原·神谕所1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingWall1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingWall1.prefab",
+      "zh": "北境平原·丑地精城墙1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTower1.prefab",
+      "zh": "北境平原·丑地精塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_RockGarden1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_RockGarden1.prefab",
+      "zh": "北境平原·岩石庭院1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_MinddripHallow1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_MinddripHallow1.prefab",
+      "zh": "北境平原·蜜露洞窟1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_StoneTopHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_StoneTopHouse1.prefab",
+      "zh": "北境平原·石顶屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple5.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple5.prefab",
+      "zh": "北境平原·丑地精神殿5",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse1.prefab",
+      "zh": "北境平原·丑地精石制屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse2.prefab",
+      "zh": "北境平原·丑地精石制屋舍2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse3.prefab",
+      "zh": "北境平原·丑地精石制屋舍3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse4.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse4.prefab",
+      "zh": "北境平原·丑地精石制屋舍4",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse5.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse5.prefab",
+      "zh": "北境平原·丑地精石制屋舍5",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneOpen1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneOpen1.prefab",
+      "zh": "北境平原·丑地精露天石屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneOpen2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneOpen2.prefab",
+      "zh": "北境平原·丑地精露天石屋2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistFort2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistFort2.prefab",
+      "zh": "迷雾之地·要塞2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_SecretRoom1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_SecretRoom1.prefab",
+      "zh": "迷雾之地·密室1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistWorkshop1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistWorkshop1.prefab",
+      "zh": "迷雾之地·工坊1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistTower1.prefab",
+      "zh": "迷雾之地·塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistWall1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistWall1.prefab",
+      "zh": "迷雾之地·城墙1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistTower2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistTower2.prefab",
+      "zh": "迷雾之地·塔楼2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut1.prefab",
+      "zh": "迷雾之地·小屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrEitrSingularity1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrEitrSingularity1.prefab",
+      "zh": "迷雾之地·矮人埃达奇点1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouse1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouse1.prefab",
+      "zh": "迷雾之地·矮人屋舍1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouseWood1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouseWood1.prefab",
+      "zh": "迷雾之地·矮人木屋1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouseWood2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouseWood2.prefab",
+      "zh": "迷雾之地·矮人木屋2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleJail1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleJail1.prefab",
+      "zh": "迷雾之地·大理石牢狱1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleHome1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleHome1.prefab",
+      "zh": "迷雾之地·大理石居所1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleHome2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleHome2.prefab",
+      "zh": "迷雾之地·大理石居所2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleCliffAltar1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleCliffAltar1.prefab",
+      "zh": "迷雾之地·大理石崖祭坛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistPond1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistPond1.prefab",
+      "zh": "迷雾之地·池塘1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleCage1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleCage1.prefab",
+      "zh": "迷雾之地·大理石牢笼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrKnowledgeExtractor1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrKnowledgeExtractor1.prefab",
+      "zh": "迷雾之地·矮人知识抽取器1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_AncientShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_AncientShrine1.prefab",
+      "zh": "迷雾之地·古老神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistShrine1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistShrine1.prefab",
+      "zh": "迷雾之地·神龛1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut2.prefab",
+      "zh": "迷雾之地·小屋2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort1.prefab",
+      "zh": "灰烬之地·要塞1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort2.prefab",
+      "zh": "灰烬之地·要塞2",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort3.prefab",
+      "zh": "灰烬之地·要塞3",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshTower1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshTower1.prefab",
+      "zh": "灰烬之地·塔楼1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort4.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort4.prefab",
+      "zh": "灰烬之地·要塞4",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshWallPost1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshWallPost1.prefab",
+      "zh": "灰烬之地·城墙1",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ports/MWL_Port1.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ports/MWL_Port1.prefab",
+      "zh": "海运港口·1 号港",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ports/MWL_Port2.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ports/MWL_Port2.prefab",
+      "zh": "海运港口·2 号港",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ports/MWL_Port3.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ports/MWL_Port3.prefab",
+      "zh": "海运港口·3 号港",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ports/MWL_Port4.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ports/MWL_Port4.prefab",
+      "zh": "海运港口·4 号港",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ports/MWL_Port5.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ports/MWL_Port5.prefab",
+      "zh": "海运港口·5 号港",
+      "seg": "tips"
+    },
+    "Assets/WarpProjects/More World Locations/Ports/MWL_Port6.prefab": {
+      "src": "Assets/WarpProjects/More World Locations/Ports/MWL_Port6.prefab",
+      "zh": "海运港口·6 号港",
+      "seg": "tips"
+    },
+    "Mountains": {
+      "src": "Mountains",
+      "zh": "凛冽雪山",
+      "seg": "tips"
+    },
+    "Traders": {
+      "src": "Traders",
+      "zh": "商人",
+      "seg": "tips"
+    },
+    "0 - Shipment Ports": {
+      "src": "0 - Shipment Ports",
+      "zh": "0 - 货运港口",
+      "seg": "tips"
+    },
+    "Enable Port Locations": {
+      "src": "Enable Port Locations",
+      "zh": "启用港口地点",
+      "seg": "tips"
+    },
+    "If Off, port locations will not spawn in the world": {
+      "src": "If Off, port locations will not spawn in the world",
+      "zh": "关闭后，港口地点将不会在世界中生成。",
+      "seg": "tips"
+    },
+    "Panel Position": {
+      "src": "Panel Position",
+      "zh": "面板位置",
+      "seg": "tips"
+    },
+    "Panel Offset": {
+      "src": "Panel Offset",
+      "zh": "面板偏差",
+      "seg": "tips"
+    },
+    "Offset from top-right corner (drag with Left Alt to reposition)": {
+      "src": "Offset from top-right corner (drag with Left Alt to reposition)",
+      "zh": "相对右上角的偏差量（按住左 Alt 拖动可重新定位）。",
+      "seg": "tips"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "seg": "tips"
+    },
+    "Set background type": {
+      "src": "Set background type",
+      "zh": "设置背景类型。",
+      "seg": "tips"
+    },
+    "Time Per Meter": {
+      "src": "Time Per Meter",
+      "zh": "每米耗时",
+      "seg": "tips"
+    },
+    "Set seconds per meter for shipment transit": {
+      "src": "Set seconds per meter for shipment transit",
+      "zh": "设置货运途中每米所需的秒数。",
+      "seg": "tips"
+    },
+    "Set item prefab to use as currency to ship items": {
+      "src": "Set item prefab to use as currency to ship items",
+      "zh": "设置用哪种物品预制体作为托运货物的货币。",
+      "seg": "tips"
+    },
+    "Override Transit Duration": {
+      "src": "Override Transit Duration",
+      "zh": "覆盖运输时长",
+      "seg": "tips"
+    },
+    "If on, transit time will be based off override instead of calculated based off distance": {
+      "src": "If on, transit time will be based off override instead of calculated based off distance",
+      "zh": "开启后，运输时长按此处的设定值计算，而不再按距离计算。",
+      "seg": "tips"
+    },
+    "Transit Duration": {
+      "src": "Transit Duration",
+      "zh": "运输时长",
+      "seg": "tips"
+    },
+    "Set override transit duration in seconds, 1800 = 30min": {
+      "src": "Set override transit duration in seconds, 1800 = 30min",
+      "zh": "设置覆盖后的运输时长（秒），1800 = 30 分钟。",
+      "seg": "tips"
+    },
+    "If on, shipments can expire": {
+      "src": "If on, shipments can expire",
+      "zh": "开启后，货运订单会过期。",
+      "seg": "tips"
+    },
+    "Set time until expiration, 3600 = 1 hour": {
+      "src": "Set time until expiration, 3600 = 1 hour",
+      "zh": "设置多久之后过期，3600 = 1 小时。",
+      "seg": "tips"
+    },
+    "If on, players can teleport to ports": {
+      "src": "If on, players can teleport to ports",
+      "zh": "开启后，玩家可以传送到港口。",
+      "seg": "tips"
+    },
+    "Teleport Cost Per Meter": {
+      "src": "Teleport Cost Per Meter",
+      "zh": "每米传送费用",
+      "seg": "tips"
+    },
+    "Coins charged per meter when teleporting. Set to 0 for free teleports. Default 0.01 = 1 coin per 100 meters": {
+      "src": "Coins charged per meter when teleporting. Set to 0 for free teleports. Default 0.01 = 1 coin per 100 meters",
+      "zh": "传送时每米收取的硬币数量。设为 0 则免费传送。默认 0.01，即每 100 米 1 枚硬币。",
+      "seg": "tips"
+    },
+    "pins port locations on map": {
+      "src": "pins port locations on map",
+      "zh": "在地图上标出港口位置",
+      "seg": "tips"
+    },
+    "This shipment belongs to another player": {
+      "src": "This shipment belongs to another player",
+      "zh": "这批货物属于其他玩家",
+      "seg": "tips"
+    },
+    "Storm": {
+      "src": "Storm",
+      "zh": "风暴",
+      "seg": "tips"
+    },
+    "Mist": {
+      "src": "Mist",
+      "zh": "迷雾",
+      "seg": "tips"
+    },
+    "Seidr": {
+      "src": "Seidr",
+      "zh": "赛德尔魔法",
+      "seg": "tips"
+    },
+    "Frost": {
+      "src": "Frost",
+      "zh": "冰霜",
+      "seg": "tips"
+    },
+    "Elder": {
+      "src": "Elder",
+      "zh": "古树长老",
+      "seg": "tips"
+    },
+    "Bjorn": {
+      "src": "Bjorn",
+      "zh": "比约恩",
+      "seg": "tips"
+    },
+    "Grim": {
+      "src": "Grim",
+      "zh": "格里姆",
+      "seg": "tips"
+    },
+    "Port delivery check": {
+      "src": "Port delivery check",
+      "zh": "港口交付检查",
+      "seg": "tips"
+    },
+    "Port": {
+      "src": "Port",
+      "zh": "港口",
+      "seg": "tips"
+    },
+    "Port of Skjoldhavn": {
+      "src": "Port of Skjoldhavn",
+      "zh": "盾港",
+      "seg": "tips"
+    },
+    "Port of Jotunfjord": {
+      "src": "Port of Jotunfjord",
+      "zh": "巨人峡湾港",
+      "seg": "tips"
+    },
+    "Port of Stormhavn": {
+      "src": "Port of Stormhavn",
+      "zh": "风暴港",
+      "seg": "tips"
+    },
+    "Port of Hrafnnes": {
+      "src": "Port of Hrafnnes",
+      "zh": "渡鸦岬港",
+      "seg": "tips"
+    },
+    "Port of Frostsund": {
+      "src": "Port of Frostsund",
+      "zh": "霜寒海峡港",
+      "seg": "tips"
+    },
+    "Port of Ormsvik": {
+      "src": "Port of Ormsvik",
+      "zh": "巨蛇湾港",
+      "seg": "tips"
+    },
+    "Port of Seidrholm": {
+      "src": "Port of Seidrholm",
+      "zh": "塞德岛港",
+      "seg": "tips"
+    },
+    "Talk": {
+      "src": "Talk",
+      "zh": "谈话",
+      "seg": "tips"
+    },
+    "HUD": {
+      "src": "HUD",
+      "zh": "界面",
+      "seg": "tips"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "seg": "tips"
+    },
+    "Glow": {
+      "src": "Glow",
+      "zh": "发光",
+      "seg": "tips"
+    },
+    "{0}h": {
+      "src": "{0}h",
+      "zh": "{0} 小时",
+      "seg": "tips"
+    },
+    "{0}m": {
+      "src": "{0}m",
+      "zh": "{0}米",
+      "seg": "tips"
+    },
+    "{0}s": {
+      "src": "{0}s",
+      "zh": "{0}秒",
+      "seg": "tips"
+    },
+    "List custom skills and their book prefab names. Usage: mwl_skillbooks [filter]": {
+      "src": "List custom skills and their book prefab names. Usage: mwl_skillbooks [filter]",
+      "zh": "列出自定义技能及其技能书 prefab 名称。用法：mwl_skillbooks [筛选]",
+      "seg": "tips"
+    },
+    "Teleport to a location. Usage: gotolocation <name> [index]": {
+      "src": "Teleport to a location. Usage: gotolocation <name> [index]",
+      "zh": "传送到指定地点。用法：gotolocation <name> [index]",
+      "seg": "tips"
+    },
+    "Pin multiple locations on map. Usage: findlocations <name1> <name2> ...": {
+      "src": "Pin multiple locations on map. Usage: findlocations <name1> <name2> ...",
+      "zh": "在地图上标记多个地点。用法：findlocations <name1> <name2> ...",
+      "seg": "tips"
+    },
+    "Odin's Waystone of The Dragur": {
+      "src": "Odin's Waystone of The Dragur",
+      "zh": "奥丁的尸鬼路石",
+      "seg": "tips"
+    },
+    "Odin's Waystone of The Ulv": {
+      "src": "Odin's Waystone of The Ulv",
+      "zh": "奥丁的巨狼路石",
+      "seg": "tips"
+    },
+    "Odin's Waystone of The Seeker": {
+      "src": "Odin's Waystone of The Seeker",
+      "zh": "奥丁的邪蛛探索者路石",
+      "seg": "tips"
+    },
+    "Odin's Waystone of Far Sight": {
+      "src": "Odin's Waystone of Far Sight",
+      "zh": "奥丁的远视路石",
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "seg": "tips"
+    },
+    "Blob": {
+      "src": "Blob",
+      "zh": "软泥怪",
+      "seg": "tips"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "seg": "tips"
+    },
+    "Wraith": {
+      "src": "Wraith",
+      "zh": "鬼魅",
+      "seg": "tips"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "seg": "tips"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "丑地精",
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "seg": "tips"
+    },
+    "Gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "seg": "tips"
+    },
+    "All MWL locations to the world.": {
+      "src": "All MWL locations to the world.",
+      "zh": "所有 MWL 地点都加入世界。",
+      "seg": "tips"
+    },
+    "Adds MWL locations to the Meadows biome.": {
+      "src": "Adds MWL locations to the Meadows biome.",
+      "zh": "在青青草原生物群系中加入 MWL 地点。",
+      "seg": "tips"
+    },
+    "Adds MWL locations to the Black Forest biome.": {
+      "src": "Adds MWL locations to the Black Forest biome.",
+      "zh": "在黑暗林山生物群系中加入 MWL 地点。",
+      "seg": "tips"
+    },
+    "Adds MWL locations to the Swamp biome.": {
+      "src": "Adds MWL locations to the Swamp biome.",
+      "zh": "在泥泞沼泽生物群系中加入 MWL 地点。",
+      "seg": "tips"
+    },
+    "Adds MWL locations to the Mountains biome.": {
+      "src": "Adds MWL locations to the Mountains biome.",
+      "zh": "在山脉生物群系中加入 MWL 地点。",
+      "seg": "tips"
+    },
+    "Adds MWL locations to the Plains biome.": {
+      "src": "Adds MWL locations to the Plains biome.",
+      "zh": "在北境平原生物群系中加入 MWL 地点。",
+      "seg": "tips"
+    },
+    "Adds MWL locations to the Mistlands biome.": {
+      "src": "Adds MWL locations to the Mistlands biome.",
+      "zh": "在迷雾之地生物群系中加入 MWL 地点。",
+      "seg": "tips"
+    },
+    "Adds MWL locations to the Ashlands biome.": {
+      "src": "Adds MWL locations to the Ashlands biome.",
+      "zh": "在灰烬之地生物群系中加入 MWL 地点。",
+      "seg": "tips"
+    },
+    "Adds MWL shipping port locations to corresponding biomes.": {
+      "src": "Adds MWL shipping port locations to corresponding biomes.",
+      "zh": "在对应生物群系中加入 MWL 货运港口地点。",
+      "seg": "tips"
+    },
+    "Adds MWL trader locations to corresponding biomes.": {
+      "src": "Adds MWL trader locations to corresponding biomes.",
+      "zh": "在对应生物群系中加入 MWL 商人地点。",
+      "seg": "tips"
+    },
+    "Adds MWL dungeon locations to corresponding biomes.": {
+      "src": "Adds MWL dungeon locations to corresponding biomes.",
+      "zh": "在对应生物群系中加入 MWL 地牢地点。",
+      "seg": "tips"
+    },
+    "Using Blacksmith Stone to enhance an item...": {
+      "src": "Using Blacksmith Stone to enhance an item...",
+      "zh": "正在使用铁匠之石强化物品……",
+      "seg": "tips"
+    },
+    "No suitable item found in top left corner of inventory.": {
+      "src": "No suitable item found in top left corner of inventory.",
+      "zh": "物品栏左上角没有可强化的物品。",
+      "seg": "tips"
+    },
+    "A challenge is already in progress.": {
+      "src": "A challenge is already in progress.",
+      "zh": "已有挑战正在进行。",
+      "seg": "tips",
+      "from": "backfill-20261016"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips",
+      "from": "backfill-20261016"
+    },
+    "The shrine is busy. Try again.": {
+      "src": "The shrine is busy. Try again.",
+      "zh": "神龛正忙。请再试一次。",
+      "seg": "tips",
+      "from": "backfill-20261016"
+    },
+    "The shrine has no clear spawn points.": {
+      "src": "The shrine has no clear spawn points.",
+      "zh": "神龛周围没有空出来的刷新点。",
+      "seg": "tips",
+      "from": "backfill-20261016"
+    },
+    "The challenge could not start. Your offering was not consumed.": {
+      "src": "The challenge could not start. Your offering was not consumed.",
+      "zh": "挑战无法开始。你的供品没有被消耗。",
+      "seg": "tips",
+      "from": "backfill-20261016"
+    },
+    "Shrine can only be used once per day. Try again tomorrow!": {
+      "src": "Shrine can only be used once per day. Try again tomorrow!",
+      "zh": "神龛每天只能使用一次，明天再来吧！",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Boar": {
+      "src": "Odin's Shrine of The Boar",
+      "zh": "奥丁的鬓猪神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Deer": {
+      "src": "Odin's Shrine of The Deer",
+      "zh": "奥丁的鹿神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Neck": {
+      "src": "Odin's Shrine of The Neck",
+      "zh": "奥丁的蜥蜴精神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Greydwarf": {
+      "src": "Odin's Shrine of The Greydwarf",
+      "zh": "奥丁的灰矮人神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Skeleton": {
+      "src": "Odin's Shrine of The Skeleton",
+      "zh": "奥丁的骷髅怪神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Greydwarf Shaman": {
+      "src": "Odin's Shrine of The Greydwarf Shaman",
+      "zh": "奥丁的灰矮人萨满神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Poison Skeleton": {
+      "src": "Odin's Shrine of The Poison Skeleton",
+      "zh": "奥丁的蛊毒骷髅怪神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Draugr": {
+      "src": "Odin's Shrine of The Draugr",
+      "zh": "奥丁的尸鬼神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Leech": {
+      "src": "Odin's Shrine of The Leech",
+      "zh": "奥丁的蚂蟥神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Wraith": {
+      "src": "Odin's Shrine of The Wraith",
+      "zh": "奥丁的鬼魅神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Abomination": {
+      "src": "Odin's Shrine of The Abomination",
+      "zh": "奥丁的邪煞之树神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Wolf": {
+      "src": "Odin's Shrine of The Wolf",
+      "zh": "奥丁的狼神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Hatchling": {
+      "src": "Odin's Shrine of The Hatchling",
+      "zh": "奥丁的幼龙神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Ulv": {
+      "src": "Odin's Shrine of The Ulv",
+      "zh": "奥丁的巨狼神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Cultist": {
+      "src": "Odin's Shrine of The Cultist",
+      "zh": "奥丁的狂信徒神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Goblin": {
+      "src": "Odin's Shrine of The Goblin",
+      "zh": "奥丁的丑地精神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Deathsquito": {
+      "src": "Odin's Shrine of The Deathsquito",
+      "zh": "奥丁的杀人蜂神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Goblin Shaman": {
+      "src": "Odin's Shrine of The Goblin Shaman",
+      "zh": "奥丁的丑地精萨满神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Goblin Brute": {
+      "src": "Odin's Shrine of The Goblin Brute",
+      "zh": "奥丁的丑地精暴徒神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Seeker": {
+      "src": "Odin's Shrine of The Seeker",
+      "zh": "奥丁的邪蛛探索者神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Hare": {
+      "src": "Odin's Shrine of The Hare",
+      "zh": "奥丁的野兔神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Dvergr": {
+      "src": "Odin's Shrine of The Dvergr",
+      "zh": "奥丁的矮人神龛",
+      "seg": "tips"
+    },
+    "Odin's Shrine of The Seeker Brute": {
+      "src": "Odin's Shrine of The Seeker Brute",
+      "zh": "奥丁的邪蛛暴徒神龛",
+      "seg": "tips"
+    },
+    "HP per tick": {
+      "src": "HP per tick",
+      "zh": "每跳生命值",
+      "seg": "tips"
+    },
+    "Health over time": {
+      "src": "Health over time",
+      "zh": "持续生命回复",
+      "seg": "tips"
+    },
+    "Stamina over time": {
+      "src": "Stamina over time",
+      "zh": "持续耐力回复",
+      "seg": "tips"
+    },
+    "Eitr over time": {
+      "src": "Eitr over time",
+      "zh": "持续埃达之能回复",
+      "seg": "tips"
+    },
+    "Health regen": {
+      "src": "Health regen",
+      "zh": "生命值恢复",
+      "seg": "tips"
+    },
+    "Stamina regen": {
+      "src": "Stamina regen",
+      "zh": "耐力值恢复",
+      "seg": "tips"
+    },
+    "Eitr regen": {
+      "src": "Eitr regen",
+      "zh": "埃达之能恢复",
+      "seg": "tips"
+    },
+    "Carry weight": {
+      "src": "Carry weight",
+      "zh": "负重上限",
+      "seg": "tips"
+    },
+    "Speed": {
+      "src": "Speed",
+      "zh": "速度",
+      "seg": "tips"
+    },
+    "Stealth": {
+      "src": "Stealth",
+      "zh": "潜行",
+      "seg": "tips"
+    },
+    "Noise": {
+      "src": "Noise",
+      "zh": "噪声",
+      "seg": "tips"
+    },
+    "Fall damage": {
+      "src": "Fall damage",
+      "zh": "降落伤害",
+      "seg": "tips"
+    },
+    "Max fall speed": {
+      "src": "Max fall speed",
+      "zh": "最大坠落速度",
+      "seg": "tips"
+    },
+    "Run stamina drain": {
+      "src": "Run stamina drain",
+      "zh": "奔跑耐力流失",
+      "seg": "tips"
+    },
+    "Jump stamina use": {
+      "src": "Jump stamina use",
+      "zh": "跳跃耐力消耗",
+      "seg": "tips"
+    },
+    "Attack stamina use": {
+      "src": "Attack stamina use",
+      "zh": "攻击耐力消耗",
+      "seg": "tips"
+    },
+    "Block stamina use": {
+      "src": "Block stamina use",
+      "zh": "耐力使用",
+      "seg": "tips"
+    },
+    "Dodge stamina use": {
+      "src": "Dodge stamina use",
+      "zh": "闪避耐力消耗",
+      "seg": "tips"
+    },
+    "Swim stamina use": {
+      "src": "Swim stamina use",
+      "zh": "游泳耐力消耗",
+      "seg": "tips"
+    },
+    "Sneak stamina use": {
+      "src": "Sneak stamina use",
+      "zh": "潜行耐力消耗",
+      "seg": "tips"
+    },
+    "Run stamina use": {
+      "src": "Run stamina use",
+      "zh": "奔跑耐力消耗",
+      "seg": "tips"
+    },
+    "Blessing of the Boar": {
+      "src": "Blessing of the Boar",
+      "zh": "鬓猪之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Greydwarf": {
+      "src": "Blessing of the Greydwarf",
+      "zh": "灰矮人之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Draugr": {
+      "src": "Blessing of the Draugr",
+      "zh": "尸鬼之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Wolf": {
+      "src": "Blessing of the Wolf",
+      "zh": "狼之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Fuling": {
+      "src": "Blessing of the Fuling",
+      "zh": "丑地精之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Seeker": {
+      "src": "Blessing of the Seeker",
+      "zh": "邪蛛探索者之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Deer": {
+      "src": "Blessing of the Deer",
+      "zh": "鹿之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Skeleton": {
+      "src": "Blessing of the Skeleton",
+      "zh": "骷髅怪之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Leech": {
+      "src": "Blessing of the Leech",
+      "zh": "蚂蟥之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Hatchling": {
+      "src": "Blessing of the Hatchling",
+      "zh": "幼龙之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Deathsquito": {
+      "src": "Blessing of the Deathsquito",
+      "zh": "杀人蜂之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Hare": {
+      "src": "Blessing of the Hare",
+      "zh": "野兔之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Neck": {
+      "src": "Blessing of the Neck",
+      "zh": "蜥蜴精之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Greydwarf Shaman": {
+      "src": "Blessing of the Greydwarf Shaman",
+      "zh": "灰矮人萨满之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Wraith": {
+      "src": "Blessing of the Wraith",
+      "zh": "鬼魅之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Ulv": {
+      "src": "Blessing of the Ulv",
+      "zh": "巨狼之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Fuling Shaman": {
+      "src": "Blessing of the Fuling Shaman",
+      "zh": "丑地精萨满之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Dvergr": {
+      "src": "Blessing of the Dvergr",
+      "zh": "矮人之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Poison Skeleton": {
+      "src": "Blessing of the Poison Skeleton",
+      "zh": "蛊毒骷髅怪之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Abomination": {
+      "src": "Blessing of the Abomination",
+      "zh": "邪煞之树之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Cultist": {
+      "src": "Blessing of the Cultist",
+      "zh": "狂信徒之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Fuling Berserker": {
+      "src": "Blessing of the Fuling Berserker",
+      "zh": "丑地精狂战士之祝福",
+      "seg": "tips"
+    },
+    "Blessing of the Seeker Soldier": {
+      "src": "Blessing of the Seeker Soldier",
+      "zh": "邪蛛侦察兵之祝福",
+      "seg": "tips"
+    },
+    "You cannot deal damage in this area.": {
+      "src": "You cannot deal damage in this area.",
+      "zh": "你无法在此区域造成伤害。",
+      "seg": "tips"
+    },
+    "Manifest": {
+      "src": "Manifest",
+      "zh": "货单",
+      "seg": "tips"
+    },
+    "Teleport": {
+      "src": "Teleport",
+      "zh": "传送",
+      "seg": "tips"
+    },
+    "Quantity": {
+      "src": "Quantity",
+      "zh": "数量",
+      "seg": "tips"
+    },
+    "Set initial amount to spawn in world": {
+      "src": "Set initial amount to spawn in world",
+      "zh": "设置在世界中生成的初始数量",
+      "seg": "tips"
+    },
+    "was added to": {
+      "src": "was added to",
+      "zh": "已添加到"
+    },
+    "found in location with name:": {
+      "src": "found in location with name:",
+      "zh": "在以下名称的地点中找到："
+    },
+    "More_World_Locations_AIO Installed: 5.2.2\n Needed:": {
+      "src": "More_World_Locations_AIO Installed: 5.2.2\n Needed:",
+      "zh": "More_World_Locations_AIO 已安装版本：5.2.2\n所需版本：",
+      "from": "backfill-20261016"
+    },
+    "was enhanced": {
+      "src": "was enhanced",
+      "zh": "已强化"
+    },
+    "is already at max level": {
+      "src": "is already at max level",
+      "zh": "已达到最高等级"
+    },
+    "increased to": {
+      "src": "increased to",
+      "zh": "提升至"
+    },
+    "challenge is unavailable. Your offering was not consumed.": {
+      "src": "challenge is unavailable. Your offering was not consumed.",
+      "zh": "挑战当前不可用。你的供品没有被消耗。",
+      "from": "backfill-20261016"
+    },
+    "<color=red>Can only be used once per day</color>": {
+      "src": "<color=red>Can only be used once per day</color>",
+      "zh": "<color=red>每天只能使用一次</color>"
+    },
+    "If on,": {
+      "src": "If on,",
+      "zh": "若开启，"
+    },
+    "will load": {
+      "src": "will load",
+      "zh": "将加载"
+    },
+    "Blacksmith Stone (1)": {
+      "src": "Blacksmith Stone (1)",
+      "zh": "铁匠之石（1）",
+      "from": "legacy"
+    },
+    "Blacksmith Stone (2)": {
+      "src": "Blacksmith Stone (2)",
+      "zh": "铁匠之石（2）",
+      "from": "legacy"
+    },
+    "Blacksmith Stone (3)": {
+      "src": "Blacksmith Stone (3)",
+      "zh": "铁匠之石（3）",
+      "from": "legacy"
+    },
+    "Upgrades an armor or weapon past max quality. Place an armor or weapon in top left cell in inventory and consume this item.": {
+      "src": "Upgrades an armor or weapon past max quality. Place an armor or weapon in top left cell in inventory and consume this item.",
+      "zh": "把护甲或武器强化到超过最高品质。将护甲或武器放进物品栏左上角的格子，再消耗此物品即可生效。",
+      "from": "legacy"
+    },
+    "Number of items": {
+      "src": "Number of items",
+      "zh": "物品数量",
+      "from": "legacy"
+    },
+    "Items": {
+      "src": "Items",
+      "zh": "物品",
+      "from": "legacy"
+    },
+    "Skill Book": {
+      "src": "Skill Book",
+      "zh": "技能书",
+      "from": "legacy"
+    },
+    "Skill Book (1)": {
+      "src": "Skill Book (1)",
+      "zh": "技能书（1）",
+      "from": "legacy"
+    },
+    "Skill Book (2)": {
+      "src": "Skill Book (2)",
+      "zh": "技能书（2）",
+      "from": "legacy"
+    },
+    "Skill Book (3)": {
+      "src": "Skill Book (3)",
+      "zh": "技能书（3）",
+      "from": "legacy"
+    },
+    "Raises a skill by 1 level.": {
+      "src": "Raises a skill by 1 level.",
+      "zh": "使一项技能提升 1 级。",
+      "from": "legacy"
+    },
+    "Raises a skill by 3 levels.": {
+      "src": "Raises a skill by 3 levels.",
+      "zh": "使一项技能提升 3 级。",
+      "from": "legacy"
+    },
+    "Raises a skill by 5 levels.": {
+      "src": "Raises a skill by 5 levels.",
+      "zh": "使一项技能提升 5 级。",
+      "from": "legacy"
+    },
+    "Torvin": {
+      "src": "Torvin",
+      "zh": "托尔文",
+      "from": "legacy"
+    },
+    "Ragnir": {
+      "src": "Ragnir",
+      "zh": "拉格尼尔",
+      "from": "legacy"
+    },
+    "Volund": {
+      "src": "Volund",
+      "zh": "沃伦德",
+      "from": "legacy"
+    },
+    "Sindri": {
+      "src": "Sindri",
+      "zh": "辛德里",
+      "from": "legacy"
+    },
+    "Thorgrim": {
+      "src": "Thorgrim",
+      "zh": "索尔格林",
+      "from": "legacy"
+    },
+    "Dvalin": {
+      "src": "Dvalin",
+      "zh": "德瓦林",
+      "from": "legacy"
+    },
+    "Eirik": {
+      "src": "Eirik",
+      "zh": "埃里克",
+      "from": "legacy"
+    },
+    "Grimhild": {
+      "src": "Grimhild",
+      "zh": "格里姆希尔德",
+      "from": "legacy"
+    },
+    "Asmund": {
+      "src": "Asmund",
+      "zh": "阿斯蒙德",
+      "from": "legacy"
+    },
+    "Sigrun": {
+      "src": "Sigrun",
+      "zh": "西格伦",
+      "from": "legacy"
+    },
+    "Blacksmith Stone": {
+      "src": "Blacksmith Stone",
+      "zh": "铁匠之石",
+      "from": "legacy"
+    },
+    "Marble Jail Key": {
+      "src": "Marble Jail Key",
+      "zh": "大理石监牢钥匙",
+      "from": "legacy"
+    },
+    "A rusted iron key, worn with age. It unlocks the cell block.": {
+      "src": "A rusted iron key, worn with age. It unlocks the cell block.",
+      "zh": "一把锈迹斑斑的铁钥匙，已被岁月磨得发旧。它能打开那片牢房。",
+      "from": "legacy"
+    },
+    "Bleak finality": {
+      "src": "Bleak finality",
+      "zh": "凄冷的终局",
+      "from": "legacy"
+    },
+    "They forgot me here. Years turned to decades. The creatures below grew familiar — their howls, my only company. I go to them now. They waited for me. No one else did.": {
+      "src": "They forgot me here. Years turned to decades. The creatures below grew familiar — their howls, my only company. I go to them now. They waited for me. No one else did.",
+      "zh": "他们把我遗忘在这里。一年年过去，十年就这么过去了。地底下的怪物渐渐变得熟悉——它们的嚎叫，是我唯一的陪伴。如今我要下去找它们了。它们等着我，别的人没有。",
+      "from": "legacy"
+    },
+    "Dangerous Acquisition": {
+      "src": "Dangerous Acquisition",
+      "zh": "凶险的取物",
+      "from": "legacy"
+    },
+    "What rests upon the altar is not yours. It belongs to those who circle above, who wait in silence. Take it, and a deadly horn will break the silence of the mist.": {
+      "src": "What rests upon the altar is not yours. It belongs to those who circle above, who wait in silence. Take it, and a deadly horn will break the silence of the mist.",
+      "zh": "祭坛上放着的东西不属于你。它属于那些在高空盘旋、在寂静中等待的家伙。只要你拿走它，一声致命的号角就会划破迷雾的沉寂。",
+      "from": "legacy"
+    },
+    "Drelthor's Theft": {
+      "src": "Drelthor's Theft",
+      "zh": "德雷尔索之窃",
+      "from": "legacy"
+    },
+    "Cursed be to Drelthor the Covetous, King of the Dvergr in the Golden Age. For it was he who so desired knowledge that stole Odin’s Eye from Mimir's Well. The desecrated waters poisoned Yggdrasil, causing shoots to fall to Valheim in sickness and incurring the wrath of Odin himself.": {
+      "src": "Cursed be to Drelthor the Covetous, King of the Dvergr in the Golden Age. For it was he who so desired knowledge that stole Odin’s Eye from Mimir's Well. The desecrated waters poisoned Yggdrasil, causing shoots to fall to Valheim in sickness and incurring the wrath of Odin himself.",
+      "zh": "贪婪者德雷尔索当受诅咒，黄金时代的矮人之王。正是他，为了渴求知识，从密米尔之泉盗走了奥丁之眼。被亵渎的泉水毒害了世界之树，新芽带病坠入瓦尔海姆，也招来了奥丁本人的怒火。",
+      "from": "legacy"
+    },
+    "We Are Dvergr": {
+      "src": "We Are Dvergr",
+      "zh": "我们是矮人",
+      "from": "legacy"
+    },
+    "Cursed be to Drelthor the Covetous! Our great civilizations took a thousand years to build and moments to destroy. Our cities, trade hubs, fortresses and farms all laid waste by the forsaken. Why, then do we persist? To what end to we maintain our tiny fortresses and encampments in these hopeless times? Because we are Dvergr! And even the wrath of Odin will not end us. We will survive. We will rebuild. We will regain Odin’s favor. We will bring about a new golden age.": {
+      "src": "Cursed be to Drelthor the Covetous! Our great civilizations took a thousand years to build and moments to destroy. Our cities, trade hubs, fortresses and farms all laid waste by the forsaken. Why, then do we persist? To what end to we maintain our tiny fortresses and encampments in these hopeless times? Because we are Dvergr! And even the wrath of Odin will not end us. We will survive. We will rebuild. We will regain Odin’s favor. We will bring about a new golden age.",
+      "zh": "贪婪者德雷尔索当受诅咒！我们伟大的文明用一千年才建成，毁灭却只在一瞬。我们的城市、贸易枢纽、要塞与农庄，全被那些被放逐者糟蹋殆尽。既然如此，我们为何还要坚持？在这无望的年代里，我们守着这些小小的要塞和营地，究竟所为何来？因为我们是矮人！纵然是奥丁的怒火也灭不了我们。我们会活下去。我们会重建。我们会重新赢回奥丁的青睐。我们会开创一个新的黄金时代。",
+      "from": "legacy"
+    },
+    "Seeds of a New Era": {
+      "src": "Seeds of a New Era",
+      "zh": "新时代的种子",
+      "from": "legacy"
+    },
+    "Why maintain these ports – relics of a once great era long past? They serve no purpose save the occasional income from passing nomads. Because we shall need them when we rebuild! When the great Dvergr nations arise again, we will need trade and commerce! These are the seeds of a new era and they will flourish!\n\nOh, and cursed be to Drelthor the Covetous.": {
+      "src": "Why maintain these ports – relics of a once great era long past? They serve no purpose save the occasional income from passing nomads. Because we shall need them when we rebuild! When the great Dvergr nations arise again, we will need trade and commerce! These are the seeds of a new era and they will flourish!\n\nOh, and cursed be to Drelthor the Covetous.",
+      "zh": "为何还要维护这些港口——那个早已逝去的伟大时代留下的遗物？除了偶尔从路过的流浪者身上赚点钱，它们毫无用处。因为重建之时我们会用到它们！当伟大的矮人国度再度崛起，我们需要贸易与商路！这是新时代的种子，它们必将繁盛！\n\n哦，还有，贪婪者德雷尔索当受诅咒。",
+      "from": "legacy"
+    },
+    "Kingdoms in Ruin": {
+      "src": "Kingdoms in Ruin",
+      "zh": "王国倾覆",
+      "from": "legacy"
+    },
+    "Cursed be to Drelthor the Covetous, who plunged our prosperous Dvergr nations into ruin by angering Odin. The All-Father cast his most villainous forsaken and lost souls into our realm as punishment both for them and us. Our kingdoms crumbled. Our once-vibrant lands filled with mist and fire. Our people scattered and leaderless.": {
+      "src": "Cursed be to Drelthor the Covetous, who plunged our prosperous Dvergr nations into ruin by angering Odin. The All-Father cast his most villainous forsaken and lost souls into our realm as punishment both for them and us. Our kingdoms crumbled. Our once-vibrant lands filled with mist and fire. Our people scattered and leaderless.",
+      "zh": "贪婪者德雷尔索当受诅咒，他触怒奥丁，把繁荣的矮人国度拖进了废墟。众神之父把最邪恶的被放逐者与迷失的亡魂投进我们的疆域，既是对他们的惩罚，也是对我们的惩罚。我们的王国崩塌了。曾经生机勃勃的土地被迷雾与烈火填满。我们的人民四散飘零，无主可依。",
+      "from": "legacy"
+    },
+    "Drelthor's Lament": {
+      "src": "Drelthor's Lament",
+      "zh": "德雷尔索的悲叹",
+      "from": "legacy"
+    },
+    "I am Drelthor, one-time king of the Dvergr. In my arrogance I stole the eye of Odin and brought about our ruin. It is ironic that the Eye gave me wisdom to know I should never have stolen it. Would only that I could undo my transgression! But it is done. There is nothing left for me but to wander endlessly. For the Eye has also doomed me with immortality. So that I may watch the endless suffering of my people and the destruction of all I once ruled.\n\nCursed be to me.": {
+      "src": "I am Drelthor, one-time king of the Dvergr. In my arrogance I stole the eye of Odin and brought about our ruin. It is ironic that the Eye gave me wisdom to know I should never have stolen it. Would only that I could undo my transgression! But it is done. There is nothing left for me but to wander endlessly. For the Eye has also doomed me with immortality. So that I may watch the endless suffering of my people and the destruction of all I once ruled.\n\nCursed be to me.",
+      "zh": "我是德雷尔索，曾经的矮人之王。我因狂妄盗走了奥丁之眼，招致了我们的覆灭。讽刺的是，那只眼睛反倒给了我智慧，让我明白我当初根本就不该盗走它。我多么希望能抹去这桩罪孽！但事已至此。除了永无止境地游荡，我已一无所有。因为那只眼睛还以不死之身诅咒了我，让我只能眼睁睁看着我的族人无止境地受苦，看着我曾统治的一切走向毁灭。\n\n我当受诅咒。",
+      "from": "legacy"
+    },
+    "When the jarls passed, they were laid to rest above--cloaked in gold, untouched by time. Below, the lowborn--the laborers, the shieldless--were left to rot in shadow, their graves marked by stench and sorrow. In time, the filth festered, and a great mage intervened, sealing the depths to halt the spread of decay. Only the hollow crown of a jarl may unbind the seal and grant passage once more.": {
+      "src": "When the jarls passed, they were laid to rest above--cloaked in gold, untouched by time. Below, the lowborn--the laborers, the shieldless--were left to rot in shadow, their graves marked by stench and sorrow. In time, the filth festered, and a great mage intervened, sealing the depths to halt the spread of decay. Only the hollow crown of a jarl may unbind the seal and grant passage once more.",
+      "zh": "雅尔们过世后，被安葬在上方——身披黄金，不为岁月所侵。下方埋着出身低微的人——劳工、手无盾牌的人——任其在暗影中腐烂，坟前只剩恶臭与哀伤。久而久之，污秽溃烂，一位大法师出手干预，封住了深处，以阻断腐朽蔓延。唯有雅尔的空心王冠能解开这道封印，重新开启通路。",
+      "from": "legacy"
+    },
+    "Shipments": {
+      "src": "Shipments",
+      "zh": "托运",
+      "from": "legacy"
+    },
+    "Deliveries": {
+      "src": "Deliveries",
+      "zh": "送达货物",
+      "from": "legacy"
+    },
+    "Open Map": {
+      "src": "Open Map",
+      "zh": "打开地图",
+      "from": "legacy"
+    },
+    "Favorite": {
+      "src": "Favorite",
+      "zh": "收藏",
+      "from": "legacy"
+    },
+    "Unfavorite": {
+      "src": "Unfavorite",
+      "zh": "取消收藏",
+      "from": "legacy"
+    },
+    "In Transit": {
+      "src": "In Transit",
+      "zh": "运输中",
+      "from": "legacy"
+    },
+    "Delivered": {
+      "src": "Delivered",
+      "zh": "已送达",
+      "from": "legacy"
+    },
+    "Expired": {
+      "src": "Expired",
+      "zh": "已过期",
+      "from": "legacy"
+    },
+    "Open": {
+      "src": "Open",
+      "zh": "打开",
+      "from": "legacy"
+    },
+    "Successfully sent shipment!": {
+      "src": "Successfully sent shipment!",
+      "zh": "发货成功！",
+      "from": "legacy"
+    },
+    "Manifest is invalid": {
+      "src": "Manifest is invalid",
+      "zh": "货单无效",
+      "from": "legacy"
+    },
+    "Containers are not empty!": {
+      "src": "Containers are not empty!",
+      "zh": "货箱尚未清空！",
+      "from": "legacy"
+    },
+    "Current shipments": {
+      "src": "Current shipments",
+      "zh": "当前托运",
+      "from": "legacy"
+    },
+    "Cost": {
+      "src": "Cost",
+      "zh": "消耗",
+      "from": "legacy"
+    },
+    "Total weight": {
+      "src": "Total weight",
+      "zh": "总重量",
+      "from": "legacy"
+    },
+    "Contents": {
+      "src": "Contents",
+      "zh": "内含物品",
+      "from": "legacy"
+    },
+    "Estimated shipment time": {
+      "src": "Estimated shipment time",
+      "zh": "预计运输时间",
+      "from": "legacy"
+    },
+    "Origin": {
+      "src": "Origin",
+      "zh": "出发地",
+      "from": "legacy"
+    },
+    "Destination": {
+      "src": "Destination",
+      "zh": "目的地",
+      "from": "legacy"
+    },
+    "List of available ports": {
+      "src": "List of available ports",
+      "zh": "可用港口列表",
+      "from": "legacy"
+    },
+    "List of active shipments": {
+      "src": "List of active shipments",
+      "zh": "进行中的托运列表",
+      "from": "legacy"
+    },
+    "List of active deliveries": {
+      "src": "List of active deliveries",
+      "zh": "待领取的送达货物列表",
+      "from": "legacy"
+    },
+    "Purchase manifests": {
+      "src": "Purchase manifests",
+      "zh": "购买货单",
+      "from": "legacy"
+    },
+    "Teleport to ports": {
+      "src": "Teleport to ports",
+      "zh": "传送到港口",
+      "from": "legacy"
+    },
+    "Exit": {
+      "src": "Exit",
+      "zh": "退出",
+      "from": "legacy"
+    },
+    "Purchase": {
+      "src": "Purchase",
+      "zh": "购买",
+      "from": "legacy"
+    },
+    "Open Delivery": {
+      "src": "Open Delivery",
+      "zh": "打开送达货物",
+      "from": "legacy"
+    },
+    "Maximum shipments reached": {
+      "src": "Maximum shipments reached",
+      "zh": "托运数量已达上限",
+      "from": "legacy"
+    },
+    "Send shipment!": {
+      "src": "Send shipment!",
+      "zh": "发货！",
+      "from": "legacy"
+    },
+    "Origin port": {
+      "src": "Origin port",
+      "zh": "出发港口",
+      "from": "legacy"
+    },
+    "Destination port": {
+      "src": "Destination port",
+      "zh": "目的港口",
+      "from": "legacy"
+    },
+    "State": {
+      "src": "State",
+      "zh": "状态",
+      "from": "legacy"
+    },
+    "Required to defeat": {
+      "src": "Required to defeat",
+      "zh": "需要击败",
+      "from": "legacy"
+    },
+    "Capacity": {
+      "src": "Capacity",
+      "zh": "容量",
+      "from": "legacy"
+    },
+    "Cost to Ship": {
+      "src": "Cost to Ship",
+      "zh": "运输费用",
+      "from": "legacy"
+    },
+    "Delivery marked as collected": {
+      "src": "Delivery marked as collected",
+      "zh": "已标记为已取货",
+      "from": "legacy"
+    },
+    "Halmar": {
+      "src": "Halmar",
+      "zh": "哈尔马尔",
+      "from": "legacy"
+    },
+    "Halvar": {
+      "src": "Halvar",
+      "zh": "哈尔瓦尔",
+      "from": "legacy"
+    },
+    "Halrik": {
+      "src": "Halrik",
+      "zh": "哈尔里克",
+      "from": "legacy"
+    },
+    "Halgrim": {
+      "src": "Halgrim",
+      "zh": "哈尔格林",
+      "from": "legacy"
+    },
+    "Halden": {
+      "src": "Halden",
+      "zh": "哈尔登",
+      "from": "legacy"
+    },
+    "Halfi": {
+      "src": "Halfi",
+      "zh": "哈尔菲",
+      "from": "legacy"
+    },
+    "Halvor": {
+      "src": "Halvor",
+      "zh": "哈尔沃",
+      "from": "legacy"
+    },
+    "Halkar": {
+      "src": "Halkar",
+      "zh": "哈尔卡",
+      "from": "legacy"
+    },
+    "Ahh, another tall one wantin' me ships? Don't trip on the pier, human.": {
+      "src": "Ahh, another tall one wantin' me ships? Don't trip on the pier, human.",
+      "zh": "啊，又一个高个子想用我的船？别在码头上绊倒，人类。",
+      "from": "legacy"
+    },
+    "Coin first, cargo later. That's the way of the sea—and the way o' me beard!": {
+      "src": "Coin first, cargo later. That's the way of the sea—and the way o' me beard!",
+      "zh": "先付钱，后装货。这是大海的规矩——也是我这把胡子的规矩！",
+      "from": "legacy"
+    },
+    "Got goods to move? My boats are faster than a troll smell downwind.": {
+      "src": "Got goods to move? My boats are faster than a troll smell downwind.",
+      "zh": "有货要运？我的船比巨魔顺风闻到味儿还快。",
+      "from": "legacy"
+    },
+    "Humans always want somethin' shipped yesterday. Lucky for you, I run tomorrow's boats today!": {
+      "src": "Humans always want somethin' shipped yesterday. Lucky for you, I run tomorrow's boats today!",
+      "zh": "人类总想让货昨天就发走。算你走运，我今天就把明天的船开出去了！",
+      "from": "legacy"
+    },
+    "You pay, I haul. Simple as swingin' a hammer, less noisy too.": {
+      "src": "You pay, I haul. Simple as swingin' a hammer, less noisy too.",
+      "zh": "你付钱，我拉货。跟抡锤子一样简单，还没那么吵。",
+      "from": "legacy"
+    },
+    "Keep yer fingers off the rum barrels—those be for the crew, not the cargo!": {
+      "src": "Keep yer fingers off the rum barrels—those be for the crew, not the cargo!",
+      "zh": "手指别往朗姆酒桶上碰——那是给船员喝的，不是货物！",
+      "from": "legacy"
+    },
+    "By me beard, I've hauled heavier than you! Don't fret, yer shipment'll make it.": {
+      "src": "By me beard, I've hauled heavier than you! Don't fret, yer shipment'll make it.",
+      "zh": "凭我这把胡子起誓，比你还重的货我都拉过！别担心，你的货准能送到。",
+      "from": "legacy"
+    },
+    "Ports, manifests, and coin. That's my life. What's yours, eh human?": {
+      "src": "Ports, manifests, and coin. That's my life. What's yours, eh human?",
+      "zh": "港口、货单和金币，这就是我的一辈子。你呢，人类？",
+      "from": "legacy"
+    },
+    "Well met, longshanks! Come to send yer shiny things across the seas?": {
+      "src": "Well met, longshanks! Come to send yer shiny things across the seas?",
+      "zh": "幸会，长腿佬！是来把你的亮闪闪玩意儿送过海的？",
+      "from": "legacy"
+    },
+    "Har! Another customer! Mind the ropes, they trip taller folk like you.": {
+      "src": "Har! Another customer! Mind the ropes, they trip taller folk like you.",
+      "zh": "哈！又来一位客人！当心缆绳，专绊你这种高个子。",
+      "from": "legacy"
+    },
+    "A fair wind blows, and so do fair deals—if ye got the coin.": {
+      "src": "A fair wind blows, and so do fair deals—if ye got the coin.",
+      "zh": "风正顺，买卖也该公道——只要你掏得出金币。",
+      "from": "legacy"
+    },
+    "By me beard, you look travel-worn. Lucky for ye, I deal in travel.": {
+      "src": "By me beard, you look travel-worn. Lucky for ye, I deal in travel.",
+      "zh": "凭我这把胡子起誓，你看着风尘仆仆。算你走运，我做的正是这行。",
+      "from": "legacy"
+    },
+    "Step lively, human! Me dock's no place for daydreamers.": {
+      "src": "Step lively, human! Me dock's no place for daydreamers.",
+      "zh": "走快点，人类！我的码头可不是发呆的地方。",
+      "from": "legacy"
+    },
+    "Good day to ye! Got cargo? I got ships.": {
+      "src": "Good day to ye! Got cargo? I got ships.",
+      "zh": "日安！有货吗？我有船。",
+      "from": "legacy"
+    },
+    "Ah, the smell of coin on the breeze. You've got business, eh?": {
+      "src": "Ah, the smell of coin on the breeze. You've got business, eh?",
+      "zh": "啊，风里飘着金币的味道。你有生意要做，对吧？",
+      "from": "legacy"
+    },
+    "Welcome to me port! Don't touch nothin' shiny, 'less ye bought it.": {
+      "src": "Welcome to me port! Don't touch nothin' shiny, 'less ye bought it.",
+      "zh": "欢迎来到我的港口！亮闪闪的东西别碰——除非你付了钱。",
+      "from": "legacy"
+    },
+    "Fair winds, and don't sink me profits!": {
+      "src": "Fair winds, and don't sink me profits!",
+      "zh": "一路顺风，别把我的利润沉进海里！",
+      "from": "legacy"
+    },
+    "Off with ye then—me ships won't load themselves.": {
+      "src": "Off with ye then—me ships won't load themselves.",
+      "zh": "那就走吧——我的船可不会自己装货。",
+      "from": "legacy"
+    },
+    "Safe travels, longshanks. Spend more coin next time!": {
+      "src": "Safe travels, longshanks. Spend more coin next time!",
+      "zh": "一路平安，长腿佬。下次多花点金币！",
+      "from": "legacy"
+    },
+    "Mind the seas—they're rougher than me uncle after three ales.": {
+      "src": "Mind the seas—they're rougher than me uncle after three ales.",
+      "zh": "当心海面——比我叔叔灌下三杯麦酒之后还凶。",
+      "from": "legacy"
+    },
+    "Cargo waits for no one. Move along!": {
+      "src": "Cargo waits for no one. Move along!",
+      "zh": "货物不等人。快走吧！",
+      "from": "legacy"
+    },
+    "Till next tide, may yer boots stay dry.": {
+      "src": "Till next tide, may yer boots stay dry.",
+      "zh": "下次涨潮再见，愿你的靴子一直是干的。",
+      "from": "legacy"
+    },
+    "Don't be a stranger—or worse, a debtor.": {
+      "src": "Don't be a stranger—or worse, a debtor.",
+      "zh": "别当陌生人——更别当欠债的。",
+      "from": "legacy"
+    },
+    "Goodbye, and may yer beard grow as strong as yer purse.": {
+      "src": "Goodbye, and may yer beard grow as strong as yer purse.",
+      "zh": "再见，愿你的胡子长得和你的钱袋一样结实。",
+      "from": "legacy"
+    },
+    "More_World_Locations_AIO Installed: 5.2.1\n Needed:": {
+      "src": "More_World_Locations_AIO Installed: 5.2.1\n Needed:",
+      "zh": "More_World_Locations_AIO 已安装：5.2.1\n 需要：",
+      "from": "legacy"
+    },
+    "More_World_Locations_AIO Installed: 5.2.0\n Needed:": {
+      "src": "More_World_Locations_AIO Installed: 5.2.0\n Needed:",
+      "zh": "More_World_Locations_AIO 已安装：5.2.0\n 所需版本：",
+      "from": "legacy"
+    },
+    "Origin Port Name:": {
+      "src": "Origin Port Name:",
+      "zh": "起点港口名称:",
+      "from": "legacy"
+    },
+    "Destination Port Name:": {
+      "src": "Destination Port Name:",
+      "zh": "目的地港口名称:",
+      "from": "legacy"
+    },
+    "Origin Port ID:": {
+      "src": "Origin Port ID:",
+      "zh": "起点港口 ID:",
+      "from": "legacy"
+    },
+    "Destination Port ID:": {
+      "src": "Destination Port ID:",
+      "zh": "目的地港口 ID:",
+      "from": "legacy"
+    },
+    "Shipment ID:": {
+      "src": "Shipment ID:",
+      "zh": "货物 ID:",
+      "from": "legacy"
+    },
+    "Arrival Time:": {
+      "src": "Arrival Time:",
+      "zh": "到达时间:",
+      "from": "legacy"
+    },
+    "Items Count:": {
+      "src": "Items Count:",
+      "zh": "物品数量:",
+      "from": "legacy"
+    },
+    "Drakkarsund": {
+      "src": "Drakkarsund",
+      "zh": "龙船峡",
+      "from": "legacy"
+    },
+    "Ironvik": {
+      "src": "Ironvik",
+      "zh": "铁湾",
+      "from": "legacy"
+    },
+    "Njordhavn": {
+      "src": "Njordhavn",
+      "zh": "尼约德港",
+      "from": "legacy"
+    },
+    "Skeldholm": {
+      "src": "Skeldholm",
+      "zh": "盾屿",
+      "from": "legacy"
+    },
+    "Runavik": {
+      "src": "Runavik",
+      "zh": "符文湾",
+      "from": "legacy"
+    },
+    "Eldersund": {
+      "src": "Eldersund",
+      "zh": "长老湾",
+      "from": "legacy"
+    },
+    "MeadowsCreatures1": {
+      "src": "MeadowsCreatures1",
+      "zh": "草原生物1",
+      "from": "legacy"
+    },
+    "MeadowsCreatures2": {
+      "src": "MeadowsCreatures2",
+      "zh": "草原生物2",
+      "from": "legacy"
+    },
+    "MeadowsCreatures5": {
+      "src": "MeadowsCreatures5",
+      "zh": "草原生物5",
+      "from": "legacy"
+    },
+    "BlackforestCreatures3": {
+      "src": "BlackforestCreatures3",
+      "zh": "黑暗林山生物3",
+      "from": "legacy"
+    },
+    "BlackforestCreatures2": {
+      "src": "BlackforestCreatures2",
+      "zh": "黑暗林山生物2",
+      "from": "legacy"
+    },
+    "BlackforestCreatures1": {
+      "src": "BlackforestCreatures1",
+      "zh": "黑暗林山生物1",
+      "from": "legacy"
+    },
+    "SwampCreatures1": {
+      "src": "SwampCreatures1",
+      "zh": "沼泽生物1",
+      "from": "legacy"
+    },
+    "SwampCreatures3": {
+      "src": "SwampCreatures3",
+      "zh": "沼泽生物3",
+      "from": "legacy"
+    },
+    "SwampCreatures2": {
+      "src": "SwampCreatures2",
+      "zh": "沼泽生物2",
+      "from": "legacy"
+    },
+    "SwampCreatures4": {
+      "src": "SwampCreatures4",
+      "zh": "沼泽生物4",
+      "from": "legacy"
+    },
+    "MountainsCreatures1": {
+      "src": "MountainsCreatures1",
+      "zh": "高山生物1",
+      "from": "legacy"
+    },
+    "MountainsCreatures4": {
+      "src": "MountainsCreatures4",
+      "zh": "高山生物4",
+      "from": "legacy"
+    },
+    "MountainsCreatures2": {
+      "src": "MountainsCreatures2",
+      "zh": "高山生物2",
+      "from": "legacy"
+    },
+    "MountainsCreatures3": {
+      "src": "MountainsCreatures3",
+      "zh": "高山生物3",
+      "from": "legacy"
+    },
+    "PlainsCreatures2": {
+      "src": "PlainsCreatures2",
+      "zh": "北境平原生物2",
+      "from": "legacy"
+    },
+    "PlainsCreatures3": {
+      "src": "PlainsCreatures3",
+      "zh": "北境平原生物3",
+      "from": "legacy"
+    },
+    "PlainsCreatures1": {
+      "src": "PlainsCreatures1",
+      "zh": "北境平原生物1",
+      "from": "legacy"
+    },
+    "MistCreatures1": {
+      "src": "MistCreatures1",
+      "zh": "迷雾荒境生物1",
+      "from": "legacy"
+    },
+    "MistCreatures2": {
+      "src": "MistCreatures2",
+      "zh": "迷雾荒境生物2",
+      "from": "legacy"
+    },
+    "AshlandsCreatures1": {
+      "src": "AshlandsCreatures1",
+      "zh": "灰烬之地生物1",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "<color=orange>{0}</color> ({1}m)",
+      "replacement": "<color=orange>{0}</color>（{1} 米）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:PortID.Name",
+        "op:Box"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.PortUI/<>c__DisplayClass81_0.<AddPort>b__0"
+      ]
+    },
+    {
+      "template": "Origin Port Name:      {0}",
+      "replacement": "起点港口名称:      {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Shipment.OriginPortName"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "Destination Port Name: {0}",
+      "replacement": "目的地港口名称: {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Shipment.DestinationPortName"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "Origin Port ID:        {0}",
+      "replacement": "起点港口 ID:        {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Shipment.OriginPortID"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "Destination Port ID:   {0}",
+      "replacement": "目的地港口 ID:   {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Shipment.DestinationPortID"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "Shipment ID:           {0}",
+      "replacement": "货物 ID:           {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:Shipment.ShipmentID"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "State:                 {0}",
+      "replacement": "状态:                 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        ""
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "Arrival Time:          {0}",
+      "replacement": "到达时间:          {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Double::ToString"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "Items Count:           {0}",
+      "replacement": "物品数量:           {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.LogPrint"
+      ]
+    },
+    {
+      "template": "Index {0} out of range. Only {1} instances exist.",
+      "replacement": "索引 {0} 超出范围。仅存在 {1} 个实例。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.MWLCommands/<>c.<Postfix>b__0_0"
+      ]
+    },
+    {
+      "template": "Teleporting to {0} ({1}/{2})",
+      "replacement": "正在传送至 {0}（{1}/{2}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:ZoneLocation.m_prefabName",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.MWLCommands/<>c.<Postfix>b__0_0"
+      ]
+    },
+    {
+      "template": "Removed {0} location pins",
+      "replacement": "已移除 {0} 个地点标记",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.MWLCommands/<>c.<Postfix>b__0_2"
+      ]
+    },
+    {
+      "template": "No spawned instances found matching: , {0}",
+      "replacement": "未找到匹配的已生成实例: , {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:List`1::.ctor"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.MWLCommands/<>c.<Postfix>b__0_2"
+      ]
+    },
+    {
+      "template": "Added {0} pins:",
+      "replacement": "已添加 {0} 个标记：",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.MWLCommands/<>c.<Postfix>b__0_2"
+      ]
+    },
+    {
+      "template": "{0} | {1} | ID {2} | {3}",
+      "replacement": "{0} | {1} | ID {2} | {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Localization::Localize",
+        "field:CustomSkill.Identifier",
+        "op:Box",
+        "field:CustomSkill.Source"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Traders.CustomSkillBooks.ListBooks"
+      ]
+    },
+    {
+      "template": "  Default trainer: {0}",
+      "replacement": "  默认训练师：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CustomSkillBooks::DefaultTrainer"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Traders.CustomSkillBooks.ListBooks"
+      ]
+    },
+    {
+      "template": "{0} custom skills with books. Both the server and clients need the matching skill mods. Custom skill books are stocked automatically with default trader configs. Use the book prefab names to set stock in custom trader YAML.",
+      "replacement": "{0} 个附带技能书的自定义技能。服务器和客户端都需要安装对应的技能模组。自定义技能书会在默认商人配置中自动上架。可在自定义商人 YAML 中使用技能书的 prefab 名称设置库存。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Traders.CustomSkillBooks.ListBooks"
+      ]
+    },
+    {
+      "template": "{0}: <color=orange>{1}</color> <color=yellow>x{2}</color>",
+      "replacement": "{0}：<color=orange>{1}</color> <color=yellow>×{2}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Port.GetTooltip"
+      ]
+    },
+    {
+      "template": "~{0:0.#} days ({1})",
+      "replacement": "约 {0:0.#} 天（{1}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:More_World_Locations_AIO.Shipment.FormatTime"
+      ]
+    },
+    {
+      "template": "Waystone Type: MapReveal | Reveal Radius: {0} | Biome: {1}",
+      "replacement": "传送石类型: MapReveal ｜ 揭示半径: {0} ｜ 生态区: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Waystones.Waystone.Awake"
+      ]
+    },
+    {
+      "template": "Map revealed in radius of {0} meters",
+      "replacement": "已揭示 {0} 米半径内的地图",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:More_World_Locations_AIO.Waystones.Waystone.Interact"
+      ]
+    },
+    {
+      "template": "[<color=yellow><b>$KEY_Use</b></color>] Offer {0} $item_resin (Black Forest)\nUse {1} of a tribute item to select another tier.",
+      "replacement": "[<color=yellow><b>$KEY_Use</b></color>] 献上 {0} $item_resin（黑暗林山）\n使用 {1} 个其他供品可切换到别的层级。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FortressTributeShrine.GetHoverText"
+      ]
+    },
+    {
+      "template": "Offer {0} resin, guck, crystal, black metal, seeker meat, soft tissue, charred bone, seal fat, amber or ruby.",
+      "replacement": "献上 {0} 份下列物品之一：树脂、黏胶、水晶、黑金属、觅食者肉、软组织、焦骨、海豹脂肪、琥珀或红宝石。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Shrines.FortressTributeShrine.UseItem"
+      ]
+    },
+    {
+      "template": "You need {0} {1}.",
+      "replacement": "你需要 {0} 个 {1}。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:More_World_Locations_AIO.Shrines.FortressTributeShrine.Offer"
+      ]
+    },
+    {
+      "template": "[MWL ShrineEvent] Started {0}/{1}; consumed={2}; runner={3}; points={4}",
+      "replacement": "[MWL ShrineEvent] 已开始 {0}/{1}；已消耗={2}；执行者={3}；点数={4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Shrines.FortressTributeShrine/<StartOffering>d__28.MoveNext"
+      ]
+    },
+    {
+      "template": "Shrine Values - Duration: {0}, HealthRegen: {1}, StaminaRegen: {2}, EitrRegen: {3}, RaiseSkill: {4}",
+      "replacement": "神龛数值 - 持续: {0}，生命回复: {1}，耐力回复: {2}，埃达之能回复: {3}，提升技能: {4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Shrines.Shrine.Awake"
+      ]
+    },
+    {
+      "template": "Duration: <color=orange>{0:0.#} min</color>",
+      "replacement": "持续：<color=orange>{0:0.#} 分钟</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Shrine.GetHoverText"
+      ]
+    },
+    {
+      "template": "[<color=yellow><b>$KEY_Use</b></color>] Sacrifice {0}x <color=orange>{1}</color>",
+      "replacement": "[<color=yellow><b>$KEY_Use</b></color>] 献祭 {0}x <color=orange>{1}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Shrine.GetHoverText"
+      ]
+    },
+    {
+      "template": "AttachPuzzle: incomplete puzzle setup in dungeon at {0}.",
+      "replacement": "AttachPuzzle: 位于 {0} 的地下城谜题设置不完整。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Dungeons.AttachPuzzle.Initialize"
+      ]
+    },
+    {
+      "template": "Item: {0} was enhanced",
+      "replacement": "物品 {0} 已强化",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Traders.BlacksmithStone_SE.EnhanceItem"
+      ]
+    },
+    {
+      "template": "$skill_{0} is already at max level",
+      "replacement": "$skill_{0} 已达到最高等级",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Traders.SkillBook_SE.ApplySkillBook"
+      ]
+    },
+    {
+      "template": "Shrine\n[<color=yellow><b>$KEY_Use</b></color>] Sacrifice {0}x <color=orange>{1}</color>\n",
+      "replacement": "神龛\n[<color=yellow><b>$KEY_Use</b></color>] 献祭 {0}x <color=orange>{1}</color>\n",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Shrines.Shrine.GetHoverText"
+      ]
+    },
+    {
+      "template": "If on, {0} will load",
+      "replacement": "若开启，将加载 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:More_World_Locations_AIO.Managers.LocationManager/CustomLocation.Setup"
+      ]
+    },
+    {
+      "template": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] Sacrifice",
+      "replacement": "{0}\n[<color=yellow><b>$KEY_Use</b></color>] 献祭",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Forbidden_Catacombs.AltarDoor.GetHoverText"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "vnpc_n_m22": {
+      "src": "Grim",
+      "zh": "冷酷"
+    },
+    "label_port": {
+      "src": "Port",
+      "zh": "港口"
+    },
+    "rov_troop_sverm_seeker": {
+      "src": "Seeker",
+      "zh": "邪蛛探索者",
+      "from": "align-20261016"
+    },
+    "rov_troop_sverm_gjall": {
+      "src": "Gjall",
+      "zh": "壁虱后",
+      "from": "align-20261016"
+    },
+    "label_manifest": {
+      "src": "Manifest",
+      "zh": "货单"
+    },
+    "label_teleport": {
+      "src": "Teleport",
+      "zh": "传送"
+    },
+    "Plains.MWL_ShrineEvent1": {
+      "src": "0 # Development location; place manually for testing.",
+      "zh": "0 # 开发用地点；测试时需手动放置。",
+      "zhsrc": "reuse"
+    },
+    "mwl_plainstavern1_trader": {
+      "src": "Torvin",
+      "zh": "托尔文"
+    },
+    "mwl_plainscamp1_trader": {
+      "src": "Ragnir",
+      "zh": "拉格尼尔"
+    },
+    "mwl_blackforestblacksmith1_trader": {
+      "src": "Volund",
+      "zh": "沃伦德"
+    },
+    "mwl_blackforestblacksmith2_trader": {
+      "src": "Sindri",
+      "zh": "辛德里"
+    },
+    "mwl_mountainsblacksmith1_trader": {
+      "src": "Thorgrim",
+      "zh": "索尔格林"
+    },
+    "mwl_mistlandsblacksmith1_trader": {
+      "src": "Dvalin",
+      "zh": "德瓦林"
+    },
+    "mwl_oceantavern1_trader": {
+      "src": "Bjorn",
+      "zh": "比约恩"
+    },
+    "mwl_meadowstrainer1_trainer": {
+      "src": "Eirik",
+      "zh": "埃里克"
+    },
+    "mwl_swamptrainer1_trainer": {
+      "src": "Grimhild",
+      "zh": "格里姆希尔德"
+    },
+    "mwl_plainstrainer1_trainer": {
+      "src": "Asmund",
+      "zh": "阿斯蒙德"
+    },
+    "mwl_misttrainer1_trainer": {
+      "src": "Sigrun",
+      "zh": "西格伦"
+    },
+    "se_blacksmithStone": {
+      "src": "Blacksmith Stone",
+      "zh": "铁匠之石"
+    },
+    "se_skillBook": {
+      "src": "Skill Book",
+      "zh": "技能书"
+    },
+    "item_mwl_blacksmithstone_tier1": {
+      "src": "Blacksmith Stone (1)",
+      "zh": "铁匠之石（1）"
+    },
+    "item_mwl_blacksmithstone_tier2": {
+      "src": "Blacksmith Stone (2)",
+      "zh": "铁匠之石（2）"
+    },
+    "item_mwl_blacksmithstone_tier3": {
+      "src": "Blacksmith Stone (3)",
+      "zh": "铁匠之石（3）"
+    },
+    "item_mwl_blacksmithstone_description": {
+      "src": "Upgrades an armor or weapon past max quality. Place an armor or weapon in top left cell in inventory and consume this item.",
+      "zh": "把护甲或武器强化到超过最高品质。将护甲或武器放进物品栏左上角的格子，再消耗此物品即可生效。"
+    },
+    "mwl_skillbook_tier1": {
+      "src": "Skill Book (1)",
+      "zh": "技能书（1）"
+    },
+    "mwl_skillbook_tier2": {
+      "src": "Skill Book (2)",
+      "zh": "技能书（2）"
+    },
+    "mwl_skillbook_tier3": {
+      "src": "Skill Book (3)",
+      "zh": "技能书（3）"
+    },
+    "mwl_skillbook_desc_tier1": {
+      "src": "Raises a skill by 1 level.",
+      "zh": "使一项技能提升 1 级。"
+    },
+    "mwl_skillbook_desc_tier2": {
+      "src": "Raises a skill by 3 levels.",
+      "zh": "使一项技能提升 3 级。"
+    },
+    "mwl_skillbook_desc_tier3": {
+      "src": "Raises a skill by 5 levels.",
+      "zh": "使一项技能提升 5 级。"
+    },
+    "mwl_marblejail1_key": {
+      "src": "Marble Jail Key",
+      "zh": "大理石监牢钥匙"
+    },
+    "mwl_marblejail1_key_desc": {
+      "src": "A rusted iron key, worn with age. It unlocks the cell block.",
+      "zh": "一把锈迹斑斑的铁钥匙，已被岁月磨得发旧。它能打开那片牢房。"
+    },
+    "mwl_marblejail1_runestone": {
+      "src": "Bleak finality",
+      "zh": "凄冷的终局"
+    },
+    "mwl_marblejail1_runestone_text": {
+      "src": "They forgot me here. Years turned to decades. The creatures below grew familiar — their howls, my only company. I go to them now. They waited for me. No one else did.",
+      "zh": "他们把我遗忘在这里。一年年过去，十年就这么过去了。地底下的怪物渐渐变得熟悉——它们的嚎叫，是我唯一的陪伴。如今我要下去找它们了。它们等着我，别的人没有。"
+    },
+    "mwl_marblecliffaltar1_runestone": {
+      "src": "Dangerous Acquisition",
+      "zh": "凶险的取物"
+    },
+    "mwl_marblecliffaltar1_runestone_text": {
+      "src": "What rests upon the altar is not yours. It belongs to those who circle above, who wait in silence. Take it, and a deadly horn will break the silence of the mist.",
+      "zh": "祭坛上放着的东西不属于你。它属于那些在高空盘旋、在寂静中等待的家伙。只要你拿走它，一声致命的号角就会划破迷雾的沉寂。"
+    },
+    "mwl_port1_runestone": {
+      "src": "Drelthor's Theft",
+      "zh": "德雷尔索之窃"
+    },
+    "mwl_port1_runestone_text": {
+      "src": "Cursed be to Drelthor the Covetous, King of the Dvergr in the Golden Age. For it was he who so desired knowledge that stole Odin’s Eye from Mimir's Well. The desecrated waters poisoned Yggdrasil, causing shoots to fall to Valheim in sickness and incurring the wrath of Odin himself.",
+      "zh": "贪婪者德雷尔索当受诅咒，黄金时代的矮人之王。正是他，为了渴求知识，从密米尔之泉盗走了奥丁之眼。被亵渎的泉水毒害了世界之树，新芽带病坠入瓦尔海姆，也招来了奥丁本人的怒火。"
+    },
+    "mwl_port2_runestone": {
+      "src": "We Are Dvergr",
+      "zh": "我们是矮人"
+    },
+    "mwl_port2_runestone_text": {
+      "src": "Cursed be to Drelthor the Covetous! Our great civilizations took a thousand years to build and moments to destroy. Our cities, trade hubs, fortresses and farms all laid waste by the forsaken. Why, then do we persist? To what end to we maintain our tiny fortresses and encampments in these hopeless times? Because we are Dvergr! And even the wrath of Odin will not end us. We will survive. We will rebuild. We will regain Odin’s favor. We will bring about a new golden age.",
+      "zh": "贪婪者德雷尔索当受诅咒！我们伟大的文明用一千年才建成，毁灭却只在一瞬。我们的城市、贸易枢纽、要塞与农庄，全被那些被放逐者糟蹋殆尽。既然如此，我们为何还要坚持？在这无望的年代里，我们守着这些小小的要塞和营地，究竟所为何来？因为我们是矮人！纵然是奥丁的怒火也灭不了我们。我们会活下去。我们会重建。我们会重新赢回奥丁的青睐。我们会开创一个新的黄金时代。"
+    },
+    "mwl_port3_runestone": {
+      "src": "Seeds of a New Era",
+      "zh": "新时代的种子"
+    },
+    "mwl_port3_runestone_text": {
+      "src": "Why maintain these ports – relics of a once great era long past? They serve no purpose save the occasional income from passing nomads. Because we shall need them when we rebuild! When the great Dvergr nations arise again, we will need trade and commerce! These are the seeds of a new era and they will flourish!\n\nOh, and cursed be to Drelthor the Covetous.",
+      "zh": "为何还要维护这些港口——那个早已逝去的伟大时代留下的遗物？除了偶尔从路过的流浪者身上赚点钱，它们毫无用处。因为重建之时我们会用到它们！当伟大的矮人国度再度崛起，我们需要贸易与商路！这是新时代的种子，它们必将繁盛！\n\n哦，还有，贪婪者德雷尔索当受诅咒。"
+    },
+    "mwl_port4_runestone": {
+      "src": "Kingdoms in Ruin",
+      "zh": "王国倾覆"
+    },
+    "mwl_port4_runestone_text": {
+      "src": "Cursed be to Drelthor the Covetous, who plunged our prosperous Dvergr nations into ruin by angering Odin. The All-Father cast his most villainous forsaken and lost souls into our realm as punishment both for them and us. Our kingdoms crumbled. Our once-vibrant lands filled with mist and fire. Our people scattered and leaderless.",
+      "zh": "贪婪者德雷尔索当受诅咒，他触怒奥丁，把繁荣的矮人国度拖进了废墟。众神之父把最邪恶的被放逐者与迷失的亡魂投进我们的疆域，既是对他们的惩罚，也是对我们的惩罚。我们的王国崩塌了。曾经生机勃勃的土地被迷雾与烈火填满。我们的人民四散飘零，无主可依。"
+    },
+    "mwl_port5_runestone": {
+      "src": "Drelthor's Lament",
+      "zh": "德雷尔索的悲叹"
+    },
+    "mwl_port5_runestone_text": {
+      "src": "I am Drelthor, one-time king of the Dvergr. In my arrogance I stole the eye of Odin and brought about our ruin. It is ironic that the Eye gave me wisdom to know I should never have stolen it. Would only that I could undo my transgression! But it is done. There is nothing left for me but to wander endlessly. For the Eye has also doomed me with immortality. So that I may watch the endless suffering of my people and the destruction of all I once ruled.\n\nCursed be to me.",
+      "zh": "我是德雷尔索，曾经的矮人之王。我因狂妄盗走了奥丁之眼，招致了我们的覆灭。讽刺的是，那只眼睛反倒给了我智慧，让我明白我当初根本就不该盗走它。我多么希望能抹去这桩罪孽！但事已至此。除了永无止境地游荡，我已一无所有。因为那只眼睛还以不死之身诅咒了我，让我只能眼睁睁看着我的族人无止境地受苦，看着我曾统治的一切走向毁灭。\n\n我当受诅咒。"
+    },
+    "mwl_forbiddencatacombs_runestone_text": {
+      "src": "When the jarls passed, they were laid to rest above--cloaked in gold, untouched by time. Below, the lowborn--the laborers, the shieldless--were left to rot in shadow, their graves marked by stench and sorrow. In time, the filth festered, and a great mage intervened, sealing the depths to halt the spread of decay. Only the hollow crown of a jarl may unbind the seal and grant passage once more.",
+      "zh": "雅尔们过世后，被安葬在上方——身披黄金，不为岁月所侵。下方埋着出身低微的人——劳工、手无盾牌的人——任其在暗影中腐烂，坟前只剩恶臭与哀伤。久而久之，污秽溃烂，一位大法师出手干预，封住了深处，以阻断腐朽蔓延。唯有雅尔的空心王冠能解开这道封印，重新开启通路。"
+    },
+    "label_shipment": {
+      "src": "Shipments",
+      "zh": "托运"
+    },
+    "label_delivery": {
+      "src": "Deliveries",
+      "zh": "送达货物"
+    },
+    "label_open_map": {
+      "src": "Open Map",
+      "zh": "打开地图"
+    },
+    "label_add_favorite": {
+      "src": "Favorite",
+      "zh": "收藏"
+    },
+    "label_remove_favorite": {
+      "src": "Unfavorite",
+      "zh": "取消收藏"
+    },
+    "label_in_transit": {
+      "src": "In Transit",
+      "zh": "运输中"
+    },
+    "label_delivered": {
+      "src": "Delivered",
+      "zh": "已送达"
+    },
+    "label_expired": {
+      "src": "Expired",
+      "zh": "已过期"
+    },
+    "label_open": {
+      "src": "Open",
+      "zh": "打开"
+    },
+    "msg_successfully_sent": {
+      "src": "Successfully sent shipment!",
+      "zh": "发货成功！"
+    },
+    "msg_failed_to_send": {
+      "src": "Manifest is invalid",
+      "zh": "货单无效"
+    },
+    "msg_failed_to_load_delivery": {
+      "src": "Containers are not empty!",
+      "zh": "货箱尚未清空！"
+    },
+    "label_current_shipments": {
+      "src": "Current shipments",
+      "zh": "当前托运"
+    },
+    "label_cost": {
+      "src": "Cost",
+      "zh": "消耗"
+    },
+    "label_nr_of_items": {
+      "src": "Number of items",
+      "zh": "物品数量"
+    },
+    "label_total_weight": {
+      "src": "Total weight",
+      "zh": "总重量"
+    },
+    "label_contents": {
+      "src": "Contents",
+      "zh": "内含物品"
+    },
+    "label_estimated_ship_time": {
+      "src": "Estimated shipment time",
+      "zh": "预计运输时间"
+    },
+    "label_origin": {
+      "src": "Origin",
+      "zh": "出发地"
+    },
+    "label_destination": {
+      "src": "Destination",
+      "zh": "目的地"
+    },
+    "tooltip_port": {
+      "src": "List of available ports",
+      "zh": "可用港口列表"
+    },
+    "tooltip_shipment": {
+      "src": "List of active shipments",
+      "zh": "进行中的托运列表"
+    },
+    "tooltip_delivery": {
+      "src": "List of active deliveries",
+      "zh": "待领取的送达货物列表"
+    },
+    "tooltip_manifest": {
+      "src": "Purchase manifests",
+      "zh": "购买货单"
+    },
+    "tooltip_teleport": {
+      "src": "Teleport to ports",
+      "zh": "传送到港口"
+    },
+    "label_exit": {
+      "src": "Exit",
+      "zh": "离开"
+    },
+    "label_purchase": {
+      "src": "Purchase",
+      "zh": "购买"
+    },
+    "label_open_delivery": {
+      "src": "Open Delivery",
+      "zh": "打开送达货物"
+    },
+    "msg_max_shipments": {
+      "src": "Maximum shipments reached",
+      "zh": "托运数量已达上限"
+    },
+    "msg_send_shipment": {
+      "src": "Send shipment!",
+      "zh": "发货！"
+    },
+    "label_origin_port": {
+      "src": "Origin port",
+      "zh": "出发港口"
+    },
+    "label_destination_port": {
+      "src": "Destination port",
+      "zh": "目的港口"
+    },
+    "label_state": {
+      "src": "State",
+      "zh": "状态"
+    },
+    "label_items": {
+      "src": "Items",
+      "zh": "物品"
+    },
+    "label_required_to_defeat": {
+      "src": "Required to defeat",
+      "zh": "需要击败"
+    },
+    "label_capacity": {
+      "src": "Capacity",
+      "zh": "容量"
+    },
+    "label_cost_to_ship": {
+      "src": "Cost to Ship",
+      "zh": "运输费用"
+    },
+    "msg_delivery_collected": {
+      "src": "Delivery marked as collected",
+      "zh": "已标记为已取货"
+    },
+    "trader_port_name_1": {
+      "src": "Halmar",
+      "zh": "哈尔马尔"
+    },
+    "trader_port_name_2": {
+      "src": "Halvar",
+      "zh": "哈尔瓦尔"
+    },
+    "trader_port_name_3": {
+      "src": "Halrik",
+      "zh": "哈尔里克"
+    },
+    "trader_port_name_4": {
+      "src": "Halgrim",
+      "zh": "哈尔格林"
+    },
+    "trader_port_name_5": {
+      "src": "Halden",
+      "zh": "哈尔登"
+    },
+    "trader_port_name_6": {
+      "src": "Halfi",
+      "zh": "哈尔菲"
+    },
+    "trader_port_name_7": {
+      "src": "Halvor",
+      "zh": "哈尔沃"
+    },
+    "trader_port_name_8": {
+      "src": "Halkar",
+      "zh": "哈尔卡"
+    },
+    "msg_randomPortTalk_1": {
+      "src": "Ahh, another tall one wantin' me ships? Don't trip on the pier, human.",
+      "zh": "啊，又一个高个子想用我的船？别在码头上绊倒，人类。"
+    },
+    "msg_randomPortTalk_2": {
+      "src": "Coin first, cargo later. That's the way of the sea—and the way o' me beard!",
+      "zh": "先付钱，后装货。这是大海的规矩——也是我这把胡子的规矩！"
+    },
+    "msg_randomPortTalk_3": {
+      "src": "Got goods to move? My boats are faster than a troll smell downwind.",
+      "zh": "有货要运？我的船比巨魔顺风闻到味儿还快。"
+    },
+    "msg_randomPortTalk_4": {
+      "src": "Humans always want somethin' shipped yesterday. Lucky for you, I run tomorrow's boats today!",
+      "zh": "人类总想让货昨天就发走。算你走运，我今天就把明天的船开出去了！"
+    },
+    "msg_randomPortTalk_5": {
+      "src": "You pay, I haul. Simple as swingin' a hammer, less noisy too.",
+      "zh": "你付钱，我拉货。跟抡锤子一样简单，还没那么吵。"
+    },
+    "msg_randomPortTalk_6": {
+      "src": "Keep yer fingers off the rum barrels—those be for the crew, not the cargo!",
+      "zh": "手指别往朗姆酒桶上碰——那是给船员喝的，不是货物！"
+    },
+    "msg_randomPortTalk_7": {
+      "src": "By me beard, I've hauled heavier than you! Don't fret, yer shipment'll make it.",
+      "zh": "凭我这把胡子起誓，比你还重的货我都拉过！别担心，你的货准能送到。"
+    },
+    "msg_randomPortTalk_8": {
+      "src": "Ports, manifests, and coin. That's my life. What's yours, eh human?",
+      "zh": "港口、货单和金币，这就是我的一辈子。你呢，人类？"
+    },
+    "msg_randomGreet_1": {
+      "src": "Well met, longshanks! Come to send yer shiny things across the seas?",
+      "zh": "幸会，长腿佬！是来把你的亮闪闪玩意儿送过海的？"
+    },
+    "msg_randomGreet_2": {
+      "src": "Har! Another customer! Mind the ropes, they trip taller folk like you.",
+      "zh": "哈！又来一位客人！当心缆绳，专绊你这种高个子。"
+    },
+    "msg_randomGreet_3": {
+      "src": "A fair wind blows, and so do fair deals—if ye got the coin.",
+      "zh": "风正顺，买卖也该公道——只要你掏得出金币。"
+    },
+    "msg_randomGreet_4": {
+      "src": "By me beard, you look travel-worn. Lucky for ye, I deal in travel.",
+      "zh": "凭我这把胡子起誓，你看着风尘仆仆。算你走运，我做的正是这行。"
+    },
+    "msg_randomGreet_5": {
+      "src": "Step lively, human! Me dock's no place for daydreamers.",
+      "zh": "走快点，人类！我的码头可不是发呆的地方。"
+    },
+    "msg_randomGreet_6": {
+      "src": "Good day to ye! Got cargo? I got ships.",
+      "zh": "日安！有货吗？我有船。"
+    },
+    "msg_randomGreet_7": {
+      "src": "Ah, the smell of coin on the breeze. You've got business, eh?",
+      "zh": "啊，风里飘着金币的味道。你有生意要做，对吧？"
+    },
+    "msg_randomGreet_8": {
+      "src": "Welcome to me port! Don't touch nothin' shiny, 'less ye bought it.",
+      "zh": "欢迎来到我的港口！亮闪闪的东西别碰——除非你付了钱。"
+    },
+    "msg_randomGoodbye_1": {
+      "src": "Fair winds, and don't sink me profits!",
+      "zh": "一路顺风，别把我的利润沉进海里！"
+    },
+    "msg_randomGoodbye_2": {
+      "src": "Off with ye then—me ships won't load themselves.",
+      "zh": "那就走吧——我的船可不会自己装货。"
+    },
+    "msg_randomGoodbye_3": {
+      "src": "Safe travels, longshanks. Spend more coin next time!",
+      "zh": "一路平安，长腿佬。下次多花点金币！"
+    },
+    "msg_randomGoodbye_4": {
+      "src": "Mind the seas—they're rougher than me uncle after three ales.",
+      "zh": "当心海面——比我叔叔灌下三杯麦酒之后还凶。"
+    },
+    "msg_randomGoodbye_5": {
+      "src": "Cargo waits for no one. Move along!",
+      "zh": "货物不等人。快走吧！"
+    },
+    "msg_randomGoodbye_6": {
+      "src": "Till next tide, may yer boots stay dry.",
+      "zh": "下次涨潮再见，愿你的靴子一直是干的。"
+    },
+    "msg_randomGoodbye_7": {
+      "src": "Don't be a stranger—or worse, a debtor.",
+      "zh": "别当陌生人——更别当欠债的。"
+    },
+    "msg_randomGoodbye_8": {
+      "src": "Goodbye, and may yer beard grow as strong as yer purse.",
+      "zh": "再见，愿你的胡子长得和你的钱袋一样结实。"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_choice_shrine": {
+      "src": "Shrine",
+      "zh": "神龛"
+    },
+    "mp_admin_map_kind_trader": {
+      "src": "Traders",
+      "zh": "商人"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属"
+    },
+    "mp_lname_w_storm": {
+      "src": "Storm",
+      "zh": "风暴"
+    },
+    "mp_qol_weather_mist": {
+      "src": "Mist",
+      "zh": "迷雾"
+    },
+    "mp_lname_w_seidr": {
+      "src": "Seidr",
+      "zh": "塞德术"
+    },
+    "mp_vfolk_hover_talk": {
+      "src": "Talk",
+      "zh": "谈话"
+    },
+    "mp_panel_cmd_cart": {
+      "src": "Cart",
+      "zh": "板车"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_rest_time_s": {
+      "src": "{0}s",
+      "zh": "{0}秒"
+    },
+    "mp_norse_m_fjadrir": {
+      "src": "Feathers",
+      "zh": "羽毛"
+    },
+    "mp_choice_blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_choice_guck": {
+      "src": "Guck",
+      "zh": "树脓"
+    },
+    "mp_panel_stat_prefab": {
+      "src": "Prefab",
+      "zh": "预制体"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "fairy_fenring_ap_glow": {
+      "src": "Glow",
+      "zh": "发光"
+    },
+    "fairy_fenring_name": {
+      "src": "Fenring",
+      "zh": "芬里"
+    },
+    "vnpc_tut_trader_label": {
+      "src": "Traders",
+      "zh": "商人"
+    },
+    "vnpc_n_m25": {
+      "src": "Hrafn",
+      "zh": "赫拉芬"
+    },
+    "vnpc_age_2": {
+      "src": "Elder",
+      "zh": "长老"
+    },
+    "vnpc_n_m0": {
+      "src": "Bjorn",
+      "zh": "比约恩"
+    },
+    "vnpc_talk": {
+      "src": "Talk",
+      "zh": "谈话"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "mp_armpaint_slot_chest": {
+      "src": "Chest",
+      "zh": "胸部"
+    },
+    "mp_backpack_biome_meadows": {
+      "src": "Meadows",
+      "zh": "青青草原"
+    },
+    "mp_backpack_biome_swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽"
+    },
+    "mp_admin_faction_mountainmonsters": {
+      "src": "Mountains",
+      "zh": "山地"
+    },
+    "mp_admin_faction_plainsmonsters": {
+      "src": "Plains",
+      "zh": "北境平原"
+    },
+    "mp_admin_faction_mistlandsmonsters": {
+      "src": "Mistlands",
+      "zh": "迷雾之地"
+    },
+    "mp_panel_duration_m": {
+      "src": "{0}m",
+      "zh": "{0}米"
+    }
+  },
+  "officialKeys": [
+    "Ashlands",
+    "BlackForest",
+    "Meadows",
+    "Mistlands",
+    "Plains",
+    "Swamp"
+  ],
+  "tables": {
+    "More_World_Locations_AIO.PortNames": {
+      "$MWL_PortName_Skjoldhavn": "Port of Skjoldhavn",
+      "$MWL_PortName_Ravensvik": "Ravensvik Port",
+      "$MWL_PortName_Drakkarsund": "Drakkarsund",
+      "$MWL_PortName_Jotunfjord": "Port of Jotunfjord",
+      "$MWL_PortName_Miststrand": "Miststrand Port",
+      "$MWL_PortName_Ironvik": "Ironvik",
+      "$MWL_PortName_Stormhavn": "Port of Stormhavn",
+      "$MWL_PortName_Eirsholm": "Eirsholm Port",
+      "$MWL_PortName_Njordhavn": "Njordhavn",
+      "$MWL_PortName_Hrafnnes": "Port of Hrafnnes",
+      "$MWL_PortName_Vargrvik": "Vargrvik Port",
+      "$MWL_PortName_Skeldholm": "Skeldholm",
+      "$MWL_PortName_Frostsund": "Port of Frostsund",
+      "$MWL_PortName_Ulfsfjord": "Ulfsfjord Port",
+      "$MWL_PortName_Runavik": "Runavik",
+      "$MWL_PortName_Ormsvik": "Port of Ormsvik",
+      "$MWL_PortName_Dyrhavn": "Dyrhavn Port",
+      "$MWL_PortName_Eldersund": "Eldersund",
+      "$MWL_PortName_Seidrholm": "Port of Seidrholm",
+      "$MWL_PortName_Skaldhavn": "Skaldhavn Port"
+    },
+    "More_World_Locations_AIO.Utils.LocationCreatureMapping": {
+      "MWL_Ruins1": "MeadowsCreatures1",
+      "MWL_Ruins2": "MeadowsCreatures1",
+      "MWL_Ruins3": "MeadowsCreatures1",
+      "MWL_Ruins6": "MeadowsCreatures2",
+      "MWL_Ruins7": "MeadowsCreatures2",
+      "MWL_Ruins8": "MeadowsCreatures2",
+      "MWL_RuinsArena1": "MeadowsCreatures1",
+      "MWL_RuinsArena3": "MeadowsCreatures1",
+      "MWL_RuinsChurch1": "MeadowsCreatures1",
+      "MWL_RuinsWell1": "MeadowsCreatures1",
+      "MWL_DeerShrine1": "MeadowsCreatures1",
+      "MWL_DeerShrine2": "MeadowsCreatures1",
+      "MWL_MeadowsBarn1": "MeadowsCreatures5",
+      "MWL_MeadowsHouse2": "MeadowsCreatures2",
+      "MWL_MeadowsRuin1": "MeadowsCreatures1",
+      "MWL_MeadowsTomb4": "MeadowsCreatures1",
+      "MWL_MeadowsTower1": "MeadowsCreatures1",
+      "MWL_OakHut1": "MeadowsCreatures1",
+      "MWL_SmallHouse1": "MeadowsCreatures1",
+      "MWL_MeadowsFarm1": "MeadowsCreatures1",
+      "MWL_MeadowsLighthouse1": "MeadowsCreatures1",
+      "MWL_MeadowsSawmill1": "MeadowsCreatures1",
+      "MWL_MeadowsWall1": "MeadowsCreatures1",
+      "MWL_MeadowsTavern1": "MeadowsCreatures1",
+      "MWL_RuinsArena2": "BlackforestCreatures3",
+      "MWL_RuinsCastle1": "BlackforestCreatures2",
+      "MWL_RuinsCastle3": "BlackforestCreatures2",
+      "MWL_RuinsTower3": "BlackforestCreatures1",
+      "MWL_RuinsTower8": "BlackforestCreatures1",
+      "MWL_Tavern1": "BlackforestCreatures2",
+      "MWL_WoodTower1": "BlackforestCreatures1",
+      "MWL_WoodTower2": "BlackforestCreatures2",
+      "MWL_WoodTower3": "BlackforestCreatures3",
+      "MWL_RuinsTower6": "BlackforestCreatures1",
+      "MWL_ForestForge1": "BlackforestCreatures3",
+      "MWL_ForestForge2": "BlackforestCreatures3",
+      "MWL_ForestGreatHouse2": "BlackforestCreatures3",
+      "MWL_ForestHouse2": "BlackforestCreatures3",
+      "MWL_ForestRuin1": "BlackforestCreatures3",
+      "MWL_ForestTower2": "BlackforestCreatures1",
+      "MWL_ForestTower3": "BlackforestCreatures1",
+      "MWL_MassGrave1": "BlackforestCreatures3",
+      "MWL_StoneFormation1": "BlackforestCreatures3",
+      "MWL_GuardTower1": "BlackforestCreatures1",
+      "MWL_RootRuins1": "BlackforestCreatures3",
+      "MWL_RootsTower1": "BlackforestCreatures3",
+      "MWL_RootsTower2": "BlackforestCreatures3",
+      "MWL_RuinedRootTower5": "BlackforestCreatures3",
+      "MWL_ForestRuin2": "BlackforestCreatures2",
+      "MWL_ForestRuin3": "BlackforestCreatures3",
+      "MWL_ForestSkull1": "BlackforestCreatures1",
+      "MWL_ForestTower4": "BlackforestCreatures3",
+      "MWL_ForestTower5": "BlackforestCreatures3",
+      "MWL_ForestPillar1": "BlackforestCreatures3",
+      "MWL_CoastTower1": "BlackforestCreatures1",
+      "MWL_GuckPit1": "SwampCreatures1",
+      "MWL_SwampAltar1": "SwampCreatures3",
+      "MWL_SwampAltar2": "SwampCreatures3",
+      "MWL_SwampAltar3": "SwampCreatures3",
+      "MWL_SwampAltar4": "SwampCreatures2",
+      "MWL_SwampCastle2": "SwampCreatures2",
+      "MWL_SwampGrave1": "SwampCreatures2",
+      "MWL_SwampHouse1": "SwampCreatures3",
+      "MWL_SwampRuin1": "SwampCreatures3",
+      "MWL_SwampTower1": "SwampCreatures3",
+      "MWL_SwampTower2": "SwampCreatures4",
+      "MWL_SwampTower3": "SwampCreatures2",
+      "MWL_SwampWell1": "SwampCreatures1",
+      "MWL_AbandonedHouse1": "SwampCreatures3",
+      "MWL_Treehouse1": "SwampCreatures1",
+      "MWL_Shipyard1": "SwampCreatures2",
+      "MWL_FortBakkarhalt1": "SwampCreatures2",
+      "MWL_Belmont1": "SwampCreatures2",
+      "MWL_SwampCourtyard1": "SwampCreatures2",
+      "MWL_SwampBrokenTower1": "SwampCreatures2",
+      "MWL_SwampBrokenTower3": "SwampCreatures4",
+      "MWL_StoneCastle1": "MountainsCreatures1",
+      "MWL_StoneFort1": "MountainsCreatures1",
+      "MWL_StoneHall1": "MountainsCreatures4",
+      "MWL_StoneTavern1": "MountainsCreatures1",
+      "MWL_StoneTower1": "MountainsCreatures2",
+      "MWL_StoneTower2": "MountainsCreatures2",
+      "MWL_WoodBarn1": "MountainsCreatures1",
+      "MWL_WoodFarm1": "MountainsCreatures3",
+      "MWL_WoodHouse1": "MountainsCreatures1",
+      "MWL_TempleShrine1": "MountainsCreatures1",
+      "MWL_StoneAltar1": "MountainsCreatures1",
+      "MWL_GoblinFort1": "PlainsCreatures2",
+      "MWL_FulingRock1": "PlainsCreatures3",
+      "MWL_FulingVillage1": "PlainsCreatures3",
+      "MWL_FulingVillage2": "PlainsCreatures2",
+      "MWL_PlainsPillar1": "PlainsCreatures1",
+      "MWL_FulingTemple1": "PlainsCreatures2",
+      "MWL_FulingTemple2": "PlainsCreatures1",
+      "MWL_FulingTemple3": "PlainsCreatures1",
+      "MWL_FulingWall1": "PlainsCreatures3",
+      "MWL_FulingTower1": "PlainsCreatures3",
+      "MWL_RockGarden1": "PlainsCreatures3",
+      "MWL_MistFort2": "MistCreatures1",
+      "MWL_SecretRoom1": "MistCreatures2",
+      "MWL_MistWorkshop1": "MistCreatures2",
+      "MWL_MistTower1": "MistCreatures1",
+      "MWL_MistWall1": "MistCreatures2",
+      "MWL_MistTower2": "MistCreatures1",
+      "MWL_MistHut1": "MistCreatures1",
+      "MWL_DvergrEitrSingularity1": "MistCreatures1",
+      "MWL_DvergrHouse1": "PlainsCreatures3",
+      "MWL_DvergrKnowledgeExtractor1": "MistCreatures1",
+      "MWL_AncientShrine1": "MistCreatures1",
+      "MWL_MistShrine1": "MistCreatures1",
+      "MWL_AshlandsFort1": "AshlandsCreatures1",
+      "MWL_AshlandsFort2": "AshlandsCreatures1",
+      "MWL_AshlandsFort3": "AshlandsCreatures1",
+      "MWL_CastleCorner1": "SwampCreatures1",
+      "MWL_ForestCamp1": "BlackforestCreatures1",
+      "MWL_MistHut2": "MistCreatures1",
+      "MWL_MountainDvergrShrine1": "MistCreatures1",
+      "MWL_MountainShrine1": "MountainsCreatures1",
+      "MWL_RuinedTower1": "BlackforestCreatures2",
+      "MWL_TreeTowers1": "SwampCreatures1"
+    }
+  }
+}

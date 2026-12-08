@@ -1,0 +1,1288 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "poneis.valheim.TerrainShaperPlus",
+    "targetName": "TerrainShaperPlus",
+    "targetVersion": "1.0.18",
+    "displayName": "TerrainShaperPlus - 地形塑造增强版",
+    "md5": "ee8419a4c8b313942031fd8fc852cc0a",
+    "size": 93696
+  },
+  "objects": {
+    "config_section": {
+      "Localization": "本地化",
+      "Global": "全局",
+      "Radius": "半径",
+      "Sharpness": "硬度",
+      "Height": "高度",
+      "Panel": "面板",
+      "Grid": "网格",
+      "Placement": "放置",
+      "Stamina": "耐力",
+      "Terrain": "地形",
+      "Preview": "预览",
+      "Farm": "农田",
+      "Crafting": "制作",
+      "Durability": "耐久度",
+      "Tools": "工具"
+    },
+    "config": {
+      "Localization::Language": {
+        "name": "语言",
+        "desc": {
+          "src": "UI language. Auto follows the game. Values: Auto, English, Portuguese, Chinese (or any code with a JSON in BepInEx/config/TerrainShaperPlus/lang/). See TRANSLATIONS.md.",
+          "zh": "界面语言。默认跟随游戏。可选值：Auto、English、Portuguese、Chinese（或任何在 BepInEx/config/TerrainShaperPlus/lang/ 下有对应 JSON 的语言代码）。参见 TRANSLATIONS.md。"
+        },
+        "value": {
+          "src": "Auto",
+          "zh": ""
+        }
+      },
+      "Global::HoverInfo": {
+        "name": "悬停信息",
+        "desc": {
+          "src": "Show terrain height while placing square / precision tools.",
+          "zh": "放置方形/精确工具时显示地形高度。"
+        }
+      },
+      "Radius::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Allow changing tool radius with modifier key + scroll wheel.",
+          "zh": "允许用修饰键 + 滚轮调整工具半径。"
+        }
+      },
+      "Radius::ModifierKey": {
+        "name": "修饰键",
+        "desc": {
+          "src": "Key held while scrolling to change radius. Default Shift (Ctrl is used with Q/E to rotate).",
+          "zh": "滚轮调整半径时按住此键。默认 Shift（Ctrl 已用于配合 Q/E 旋转）。"
+        }
+      },
+      "Radius::ScrollScale": {
+        "name": "滚轮调节倍率",
+        "desc": {
+          "src": "Scroll sensitivity for radius.",
+          "zh": "滚轮调节半径的灵敏度。"
+        }
+      },
+      "Radius::MaxRadius": {
+        "name": "最大半径",
+        "desc": {
+          "src": "Maximum tool radius.",
+          "zh": "工具最大半径。"
+        }
+      },
+      "Sharpness::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Allow changing tool hardness with modifier key + scroll wheel.",
+          "zh": "允许用修饰键 + 滚轮调整工具硬度。"
+        }
+      },
+      "Sharpness::ModifierKey": {
+        "name": "修饰键",
+        "desc": {
+          "src": "Key held while scrolling to change hardness.",
+          "zh": "滚轮调整硬度时按住此键。"
+        }
+      },
+      "Sharpness::ScrollScale": {
+        "name": "滚轮调节倍率",
+        "desc": {
+          "src": "Scroll sensitivity for hardness.",
+          "zh": "滚轮调节硬度的灵敏度。"
+        }
+      },
+      "Height::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Allow changing raise/lower height in meters (like ValheimTooler Terrain Shaper depth).",
+          "zh": "允许以米为单位调整抬升/降低的高度（同 ValheimTooler 地形塑形器的深度）。"
+        }
+      },
+      "Height::ModifierKey": {
+        "name": "修饰键",
+        "desc": {
+          "src": "Optional extra key for height scroll. Default None = scroll alone on raise/lower (recommended). Do NOT use LeftShift — it conflicts with vanilla level aim.",
+          "zh": "调整高度滚轮时可额外按住的键。默认 None＝抬升/降低时单用滚轮即可（推荐）。不要用 LeftShift——会与原版的等级视角冲突。"
+        }
+      },
+      "Height::ScrollStep": {
+        "name": "滚轮步长",
+        "desc": {
+          "src": "Height change per scroll tick (meters). Use 0.5 or 1 for 1m/5m style steps.",
+          "zh": "每次滚动的高度变化（米）。想要 1m/5m 风格的步进可设为 0.5 或 1。"
+        }
+      },
+      "Height::MinMeters": {
+        "name": "最小高度（米）",
+        "desc": {
+          "src": "Minimum raise/lower height in meters.",
+          "zh": "抬高/降低的最小高度（米）。"
+        }
+      },
+      "Height::MaxMeters": {
+        "name": "最大高度（米）",
+        "desc": {
+          "src": "Maximum raise/lower height in meters for this tool. Vanilla game is ±8; raise this if you use an unlimited-height terrain mod (e.g. 64, 128, 256).",
+          "zh": "此工具抬高/降低的最大高度（米）。原版为 ±8；若使用无限制高度的地形模组可调高（例如 64、128、256）。"
+        }
+      },
+      "Panel::ToggleKey": {
+        "name": "切换键",
+        "desc": {
+          "src": "Main key for the Height × Width panel (used with ModifierKey).",
+          "zh": "高度×宽度面板的主按键（与 ModifierKey 配合使用）。"
+        }
+      },
+      "Panel::ModifierKey": {
+        "name": "修饰键",
+        "desc": {
+          "src": "Held with ToggleKey to open/close the panel. Default LeftControl → Ctrl+G. Set to None for a single key.",
+          "zh": "与 ToggleKey 同时按住以打开/关闭面板。默认 LeftControl → Ctrl+G。设为 None 则为单键触发。"
+        }
+      },
+      "Grid::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Allow Width-based grid snap for square placement (free aim by default).",
+          "zh": "允许方形放置按宽度吸附网格（默认自由瞄准）。"
+        }
+      },
+      "Grid::HoldKey": {
+        "name": "按住键",
+        "desc": {
+          "src": "Hold this key while placing to snap to the tile grid. Free placement when not held. Set to None to always snap when Enabled.",
+          "zh": "放置时按住此键可吸附到方块网格。不按则自由放置。设为 None 时只要启用就始终吸附。"
+        }
+      },
+      "Grid::Always": {
+        "name": "始终",
+        "desc": {
+          "src": "Also snap circular brushes (not only square tools), when snap is active.",
+          "zh": "吸附生效时，圆形笔刷也一起吸附（不只方形工具）。"
+        }
+      },
+      "Grid::FollowPieceRotation": {
+        "name": "跟随部件旋转",
+        "desc": {
+          "src": "Square brush, snap grid and preview follow piece yaw (vanilla Q/E). Makes rotated basements easy.",
+          "zh": "方形笔刷、吸附网格与预览跟随部件朝向（原版 Q/E）。转角度造地下室很方便。"
+        }
+      },
+      "Grid::RotationSnapDegrees": {
+        "name": "旋转吸附角度",
+        "desc": {
+          "src": "While placing square tools, snap ghost yaw to this step (0 = free rotation). 15 or 45 works well with builds.",
+          "zh": "放置方形工具时，预览体朝向按此角度吸附（0 = 自由旋转）。搭配建筑推荐 15 或 45。"
+        }
+      },
+      "Placement::RequireWorkbench": {
+        "name": "需要工作台",
+        "desc": {
+          "src": "If true, TSP pieces need a nearby Workbench (vanilla Hoe raise style). Default false = usable from boats / shores.",
+          "zh": "开启后 TSP 部件需要附近有工作台（同原版锄头的抬高方式）。默认 false＝在船上/岸边也能使用。"
+        }
+      },
+      "Stamina::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Drain stamina when placing with Terrain Shaper Plus.",
+          "zh": "使用 Terrain Shaper Plus 放置时消耗耐力。"
+        }
+      },
+      "Stamina::DrainPerUse": {
+        "name": "每次使用耐久消耗",
+        "desc": {
+          "src": "Stamina cost per place. -1 = use the tool's built-in attack stamina (Hoe clone). 0 = free. Typical Hoe is ~5–10.",
+          "zh": "每次放置消耗的耐力。-1 = 使用工具内置的攻击耐力（复制锄头）。0 = 免费。普通锄头约为 5–10。"
+        }
+      },
+      "Terrain::SoftSquareEdges": {
+        "name": "柔化方形边缘",
+        "desc": {
+          "src": "Bevel square raise/lower edges so platforms don't create black void cliffs (limbo).",
+          "zh": "给方形抬升/降低的边缘加倒角，避免平台边缘产生黑色虚空断崖（悬空面）。"
+        }
+      },
+      "Terrain::SoftSquareEdgesAlways": {
+        "name": "始终柔化方形边缘",
+        "desc": {
+          "src": "Apply soft square edges to all terrain mods, not only Terrain Shaper Plus.",
+          "zh": "对所有地形 MOD 都应用柔和方形边缘，不只 Terrain Shaper Plus。"
+        }
+      },
+      "Terrain::SoftSquareBevel": {
+        "name": "方形边缘斜角",
+        "desc": {
+          "src": "Edge bevel size as a fraction of brush radius (higher = softer ramp, less void).",
+          "zh": "边缘倒角占笔刷半径的比例（越高 = 坡度越缓，空洞越少）。"
+        }
+      },
+      "Preview::ShowBrushOutline": {
+        "name": "显示笔刷轮廓",
+        "desc": {
+          "src": "While placing a Terrain Shaper piece, draw a wireframe of Width (and Height for raise/lower).",
+          "zh": "放置地形塑形部件时，画出宽度（抬升/降低时另加高度）的线框。"
+        }
+      },
+      "Preview::ShowBrushGrid": {
+        "name": "显示笔刷网格",
+        "desc": {
+          "src": "Draw a light grid inside the brush footprint outline.",
+          "zh": "在笔刷覆盖范围轮廓内画一层浅色网格。"
+        }
+      },
+      "Farm::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Cultivator farm grid (FarmGrid-style): snap plants to spacing + optional visual grid. Disable FarmGrid mod to avoid double-patching.",
+          "zh": " cultivator 农田网格（FarmGrid 风格）：把作物吸附到固定间距，并可显示网格。为避免重复打补丁，请关闭 FarmGrid MOD。"
+        }
+      },
+      "Farm::ShowGrid": {
+        "name": "显示网格",
+        "desc": {
+          "src": "Draw the plant spacing grid while placing with the Cultivator.",
+          "zh": "用 Cultivator 放置作物时显示株距网格。"
+        }
+      },
+      "Farm::BlockOverlap": {
+        "name": "禁止重叠",
+        "desc": {
+          "src": "Prevent placing plants that would overlap another plant.",
+          "zh": "禁止放置会与已有作物重叠的作物。"
+        }
+      },
+      "Farm::PlantSpacing": {
+        "name": "植株间距",
+        "desc": {
+          "src": "Extra space between plants on top of growth radius.",
+          "zh": "在生长半径基础上植物之间的额外间距。"
+        }
+      },
+      "Farm::GridSections": {
+        "name": "网格分区数",
+        "desc": {
+          "src": "Grid lines on each side of the axis (visual size). Adjust in-game with SizeModKey + scroll.",
+          "zh": "轴线两侧各自的网格线数量（视觉尺寸）。可在游戏内用尺寸修饰键 + 滚轮调整。"
+        }
+      },
+      "Farm::SizeModKey": {
+        "name": "尺寸修饰键",
+        "desc": {
+          "src": "Hold this key and scroll while placing plants with the Cultivator to change farm grid size (GridSections).",
+          "zh": "用 Cultivator 放置作物时按住此键并滚轮，可改变农田网格大小（GridSections）。"
+        }
+      },
+      "Farm::SizeScrollStep": {
+        "name": "尺寸滚轮步长",
+        "desc": {
+          "src": "How many grid sections to add/remove per scroll tick.",
+          "zh": "每次滚动增加/移除的网格数量。"
+        }
+      },
+      "Farm::GridYOffset": {
+        "name": "网格 Y 偏移",
+        "desc": {
+          "src": "Grid height above ground.",
+          "zh": "网格离地高度。"
+        }
+      },
+      "Farm::GridColor": {
+        "name": "网格颜色",
+        "desc": {
+          "src": "Color of the farm grid lines.",
+          "zh": "农田网格线的颜色。"
+        }
+      },
+      "Farm::FixedRotationDegrees": {
+        "name": "固定旋转角度",
+        "desc": {
+          "src": "Fixed grid rotation in degrees (0 = auto from nearby plants). Use 360 for a fixed 0° axis.",
+          "zh": "网格固定旋转角度（0＝根据附近作物自动判定）。填 360 表示固定为 0° 轴。"
+        }
+      },
+      "Farm::PlantObjectMasks": {
+        "name": "植物对象遮罩",
+        "desc": {
+          "src": "Layer masks for plant overlap detection. Planting Plus tip: piece,piece_nonsolid,item",
+          "zh": "作物重叠检测用的层遮罩。Planting Plus 提示：piece,piece_nonsolid,item"
+        },
+        "value": {
+          "src": "piece,piece_nonsolid",
+          "zh": ""
+        }
+      },
+      "Farm::CustomPlants": {
+        "name": "自定义植物",
+        "desc": {
+          "src": "Non-Plant objects treated as plants: Name:size, Name:size (see FarmGrid/Planting Plus docs).",
+          "zh": "视作作物的非植物物体：Name:size, Name:size（见 FarmGrid/Planting Plus 说明）。"
+        }
+      },
+      "Crafting::EnableRecipe": {
+        "name": "启用配方",
+        "desc": {
+          "src": "Allow crafting Terrain Shaper Plus at the Workbench.",
+          "zh": "允许在工作台制作 Terrain Shaper Plus。"
+        }
+      },
+      "Crafting::MinWorkbenchLevel": {
+        "name": "工作台最低等级",
+        "desc": {
+          "src": "Minimum Workbench level required to craft Terrain Shaper Plus. Default 1 (basic Workbench).",
+          "zh": "制作地形塑形器 Plus（Terrain Shaper Plus）所需的最低工作台等级。默认 1（基础工作台）。"
+        }
+      },
+      "Crafting::WoodCost": {
+        "name": "木材消耗",
+        "desc": {
+          "src": "Wood required.",
+          "zh": "所需木材。"
+        }
+      },
+      "Crafting::StoneCost": {
+        "name": "石头消耗",
+        "desc": {
+          "src": "Stone required.",
+          "zh": "所需石头。"
+        }
+      },
+      "Durability::MaxDurability": {
+        "name": "最大耐久度",
+        "desc": {
+          "src": "Maximum durability of Terrain Shaper Plus (Hoe vanilla is ~200).",
+          "zh": "地形塑形器 Plus 的最大耐久（原版锄头约为 200）。"
+        }
+      },
+      "Durability::PerQualityLevel": {
+        "name": "每品质等级",
+        "desc": {
+          "src": "Extra durability per quality level above 1.",
+          "zh": "品质等级每超过 1 级增加的额外耐久。"
+        }
+      },
+      "Durability::DrainPerUse": {
+        "name": "每次使用耐久消耗",
+        "desc": {
+          "src": "Durability lost per use (1 = vanilla Hoe). Lower lasts longer.",
+          "zh": "每次使用损失的耐久（1 = 原版锄头）。数值越低越耐用。"
+        }
+      },
+      "Tools::TSP_level": {
+        "name": "TSP_整平",
+        "desc": {
+          "src": "Enable piece 'TSP_level' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_level'。"
+        }
+      },
+      "Tools::TSP_level_sq": {
+        "name": "TSP_整平_sq",
+        "desc": {
+          "src": "Enable piece 'TSP_level_sq' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_level_sq'。"
+        }
+      },
+      "Tools::TSP_raise": {
+        "name": "TSP_抬升",
+        "desc": {
+          "src": "Enable piece 'TSP_raise' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_raise'。"
+        }
+      },
+      "Tools::TSP_raise_sq": {
+        "name": "TSP_抬升_sq",
+        "desc": {
+          "src": "Enable piece 'TSP_raise_sq' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_raise_sq'。"
+        }
+      },
+      "Tools::TSP_lower": {
+        "name": "TSP_降低",
+        "desc": {
+          "src": "Enable piece 'TSP_lower' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_lower'。"
+        }
+      },
+      "Tools::TSP_lower_sq": {
+        "name": "TSP_降低_sq",
+        "desc": {
+          "src": "Enable piece 'TSP_lower_sq' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_lower_sq'。"
+        }
+      },
+      "Tools::TSP_smooth": {
+        "name": "TSP_平滑",
+        "desc": {
+          "src": "Enable piece 'TSP_smooth' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_smooth'。"
+        }
+      },
+      "Tools::TSP_reset": {
+        "name": "TSP_重置",
+        "desc": {
+          "src": "Enable piece 'TSP_reset' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_reset'。"
+        }
+      },
+      "Tools::TSP_paint_dirt": {
+        "name": "TSP_涂成泥土",
+        "desc": {
+          "src": "Enable piece 'TSP_paint_dirt' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_paint_dirt'。"
+        }
+      },
+      "Tools::TSP_paint_paved": {
+        "name": "TSP_涂成石板路",
+        "desc": {
+          "src": "Enable piece 'TSP_paint_paved' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_paint_paved'。"
+        }
+      },
+      "Tools::TSP_paint_cultivate": {
+        "name": "TSP_涂成耕地",
+        "desc": {
+          "src": "Enable piece 'TSP_paint_cultivate' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_paint_cultivate'。"
+        }
+      },
+      "Tools::TSP_paint_reset": {
+        "name": "TSP_重置涂色",
+        "desc": {
+          "src": "Enable piece 'TSP_paint_reset' on the Terrain Shaper Plus.",
+          "zh": "在 Terrain Shaper Plus 上启用部件 'TSP_paint_reset'。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "m": {
+      "src": "m",
+      "zh": "米",
+      "homes": [
+        "method:ShapePanel.DrawWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Localization": {
+      "src": "Localization",
+      "zh": "本地化",
+      "seg": "tips"
+    },
+    "Auto": {
+      "src": "Auto",
+      "zh": "自动附着",
+      "seg": "tips"
+    },
+    "UI language. Auto follows the game. Values: Auto, English, Portuguese, Chinese (or any code with a JSON in BepInEx/config/TerrainShaperPlus/lang/). See TRANSLATIONS.md.": {
+      "src": "UI language. Auto follows the game. Values: Auto, English, Portuguese, Chinese (or any code with a JSON in BepInEx/config/TerrainShaperPlus/lang/). See TRANSLATIONS.md.",
+      "zh": "界面语言。默认跟随游戏。可选值：Auto、English、Portuguese、Chinese（或任何在 BepInEx/config/TerrainShaperPlus/lang/ 下有对应 JSON 的语言代码）。参见 TRANSLATIONS.md。",
+      "seg": "tips"
+    },
+    "Global": {
+      "src": "Global",
+      "zh": "全局",
+      "seg": "tips"
+    },
+    "Show terrain height while placing square / precision tools.": {
+      "src": "Show terrain height while placing square / precision tools.",
+      "zh": "放置方形/精确工具时显示地形高度。",
+      "seg": "tips"
+    },
+    "Radius": {
+      "src": "Radius",
+      "zh": "半径",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Allow changing tool radius with modifier key + scroll wheel.": {
+      "src": "Allow changing tool radius with modifier key + scroll wheel.",
+      "zh": "允许用修饰键 + 滚轮调整工具半径。",
+      "seg": "tips"
+    },
+    "Key held while scrolling to change radius. Default Shift (Ctrl is used with Q/E to rotate).": {
+      "src": "Key held while scrolling to change radius. Default Shift (Ctrl is used with Q/E to rotate).",
+      "zh": "滚轮调整半径时按住此键。默认 Shift（Ctrl 已用于配合 Q/E 旋转）。",
+      "seg": "tips"
+    },
+    "Sharpness": {
+      "src": "Sharpness",
+      "zh": "锐度",
+      "seg": "tips"
+    },
+    "Allow changing tool hardness with modifier key + scroll wheel.": {
+      "src": "Allow changing tool hardness with modifier key + scroll wheel.",
+      "zh": "允许用修饰键 + 滚轮调整工具硬度。",
+      "seg": "tips"
+    },
+    "Key held while scrolling to change hardness.": {
+      "src": "Key held while scrolling to change hardness.",
+      "zh": "滚轮调整硬度时按住此键。",
+      "seg": "tips"
+    },
+    "Height": {
+      "src": "Height",
+      "zh": "高度",
+      "seg": "tips"
+    },
+    "Allow changing raise/lower height in meters (like ValheimTooler Terrain Shaper depth).": {
+      "src": "Allow changing raise/lower height in meters (like ValheimTooler Terrain Shaper depth).",
+      "zh": "允许以米为单位调整抬升/降低的高度（同 ValheimTooler 地形塑形器的深度）。",
+      "seg": "tips"
+    },
+    "Optional extra key for height scroll. Default None = scroll alone on raise/lower (recommended). Do NOT use LeftShift — it conflicts with vanilla level aim.": {
+      "src": "Optional extra key for height scroll. Default None = scroll alone on raise/lower (recommended). Do NOT use LeftShift — it conflicts with vanilla level aim.",
+      "zh": "调整高度滚轮时可额外按住的键。默认 None＝抬升/降低时单用滚轮即可（推荐）。不要用 LeftShift——会与原版的等级视角冲突。",
+      "seg": "tips"
+    },
+    "Panel": {
+      "src": "Panel",
+      "zh": "面板",
+      "seg": "tips"
+    },
+    "Main key for the Height × Width panel (used with ModifierKey).": {
+      "src": "Main key for the Height × Width panel (used with ModifierKey).",
+      "zh": "高度×宽度面板的主按键（与 ModifierKey 配合使用）。",
+      "seg": "tips"
+    },
+    "Held with ToggleKey to open/close the panel. Default LeftControl → Ctrl+G. Set to None for a single key.": {
+      "src": "Held with ToggleKey to open/close the panel. Default LeftControl → Ctrl+G. Set to None for a single key.",
+      "zh": "与 ToggleKey 同时按住以打开/关闭面板。默认 LeftControl → Ctrl+G。设为 None 则为单键触发。",
+      "seg": "tips"
+    },
+    "Grid": {
+      "src": "Grid",
+      "zh": "网格",
+      "seg": "tips"
+    },
+    "Allow Width-based grid snap for square placement (free aim by default).": {
+      "src": "Allow Width-based grid snap for square placement (free aim by default).",
+      "zh": "允许方形放置按宽度吸附网格（默认自由瞄准）。",
+      "seg": "tips"
+    },
+    "Hold this key while placing to snap to the tile grid. Free placement when not held. Set to None to always snap when Enabled.": {
+      "src": "Hold this key while placing to snap to the tile grid. Free placement when not held. Set to None to always snap when Enabled.",
+      "zh": "放置时按住此键可吸附到方块网格。不按则自由放置。设为 None 时只要启用就始终吸附。",
+      "seg": "tips"
+    },
+    "Also snap circular brushes (not only square tools), when snap is active.": {
+      "src": "Also snap circular brushes (not only square tools), when snap is active.",
+      "zh": "吸附生效时，圆形笔刷也一起吸附（不只方形工具）。",
+      "seg": "tips"
+    },
+    "Square brush, snap grid and preview follow piece yaw (vanilla Q/E). Makes rotated basements easy.": {
+      "src": "Square brush, snap grid and preview follow piece yaw (vanilla Q/E). Makes rotated basements easy.",
+      "zh": "方形笔刷、吸附网格与预览跟随部件朝向（原版 Q/E）。转角度造地下室很方便。",
+      "seg": "tips"
+    },
+    "Placement": {
+      "src": "Placement",
+      "zh": "放置",
+      "seg": "tips"
+    },
+    "If true, TSP pieces need a nearby Workbench (vanilla Hoe raise style). Default false = usable from boats / shores.": {
+      "src": "If true, TSP pieces need a nearby Workbench (vanilla Hoe raise style). Default false = usable from boats / shores.",
+      "zh": "开启后 TSP 部件需要附近有工作台（同原版锄头的抬高方式）。默认 false＝在船上/岸边也能使用。",
+      "seg": "tips"
+    },
+    "Stamina": {
+      "src": "Stamina",
+      "zh": "耐力",
+      "seg": "tips"
+    },
+    "Drain stamina when placing with Terrain Shaper Plus.": {
+      "src": "Drain stamina when placing with Terrain Shaper Plus.",
+      "zh": "使用 Terrain Shaper Plus 放置时消耗耐力。",
+      "seg": "tips"
+    },
+    "Terrain": {
+      "src": "Terrain",
+      "zh": "地形",
+      "seg": "tips"
+    },
+    "Bevel square raise/lower edges so platforms don't create black void cliffs (limbo).": {
+      "src": "Bevel square raise/lower edges so platforms don't create black void cliffs (limbo).",
+      "zh": "给方形抬升/降低的边缘加倒角，避免平台边缘产生黑色虚空断崖（悬空面）。",
+      "seg": "tips"
+    },
+    "Apply soft square edges to all terrain mods, not only Terrain Shaper Plus.": {
+      "src": "Apply soft square edges to all terrain mods, not only Terrain Shaper Plus.",
+      "zh": "对所有地形 MOD 都应用柔和方形边缘，不只 Terrain Shaper Plus。",
+      "seg": "tips"
+    },
+    "Preview": {
+      "src": "Preview",
+      "zh": "预览",
+      "seg": "tips"
+    },
+    "While placing a Terrain Shaper piece, draw a wireframe of Width (and Height for raise/lower).": {
+      "src": "While placing a Terrain Shaper piece, draw a wireframe of Width (and Height for raise/lower).",
+      "zh": "放置地形塑形部件时，画出宽度（抬升/降低时另加高度）的线框。",
+      "seg": "tips"
+    },
+    "Draw a light grid inside the brush footprint outline.": {
+      "src": "Draw a light grid inside the brush footprint outline.",
+      "zh": "在笔刷覆盖范围轮廓内画一层浅色网格。",
+      "seg": "tips"
+    },
+    "Farm": {
+      "src": "Farm",
+      "zh": "农田",
+      "seg": "tips"
+    },
+    "Cultivator farm grid (FarmGrid-style): snap plants to spacing + optional visual grid. Disable FarmGrid mod to avoid double-patching.": {
+      "src": "Cultivator farm grid (FarmGrid-style): snap plants to spacing + optional visual grid. Disable FarmGrid mod to avoid double-patching.",
+      "zh": " cultivator 农田网格（FarmGrid 风格）：把作物吸附到固定间距，并可显示网格。为避免重复打补丁，请关闭 FarmGrid MOD。",
+      "seg": "tips"
+    },
+    "Draw the plant spacing grid while placing with the Cultivator.": {
+      "src": "Draw the plant spacing grid while placing with the Cultivator.",
+      "zh": "用 Cultivator 放置作物时显示株距网格。",
+      "seg": "tips"
+    },
+    "Prevent placing plants that would overlap another plant.": {
+      "src": "Prevent placing plants that would overlap another plant.",
+      "zh": "禁止放置会与已有作物重叠的作物。",
+      "seg": "tips"
+    },
+    "Hold this key and scroll while placing plants with the Cultivator to change farm grid size (GridSections).": {
+      "src": "Hold this key and scroll while placing plants with the Cultivator to change farm grid size (GridSections).",
+      "zh": "用 Cultivator 放置作物时按住此键并滚轮，可改变农田网格大小（GridSections）。",
+      "seg": "tips"
+    },
+    "Color of the farm grid lines.": {
+      "src": "Color of the farm grid lines.",
+      "zh": "农田网格线的颜色。",
+      "seg": "tips"
+    },
+    "Fixed grid rotation in degrees (0 = auto from nearby plants). Use 360 for a fixed 0° axis.": {
+      "src": "Fixed grid rotation in degrees (0 = auto from nearby plants). Use 360 for a fixed 0° axis.",
+      "zh": "网格固定旋转角度（0＝根据附近作物自动判定）。填 360 表示固定为 0° 轴。",
+      "seg": "tips"
+    },
+    "Layer masks for plant overlap detection. Planting Plus tip: piece,piece_nonsolid,item": {
+      "src": "Layer masks for plant overlap detection. Planting Plus tip: piece,piece_nonsolid,item",
+      "zh": "作物重叠检测用的层遮罩。Planting Plus 提示：piece,piece_nonsolid,item",
+      "seg": "tips"
+    },
+    "Non-Plant objects treated as plants: Name:size, Name:size (see FarmGrid/Planting Plus docs).": {
+      "src": "Non-Plant objects treated as plants: Name:size, Name:size (see FarmGrid/Planting Plus docs).",
+      "zh": "视作作物的非植物物体：Name:size, Name:size（见 FarmGrid/Planting Plus 说明）。",
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "seg": "tips"
+    },
+    "Allow crafting Terrain Shaper Plus at the Workbench.": {
+      "src": "Allow crafting Terrain Shaper Plus at the Workbench.",
+      "zh": "允许在工作台制作 Terrain Shaper Plus。",
+      "seg": "tips"
+    },
+    "Durability": {
+      "src": "Durability",
+      "zh": "耐久",
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关",
+      "seg": "tips"
+    },
+    "always": {
+      "src": "always",
+      "zh": "恒常",
+      "seg": "tips"
+    },
+    "Hoe": {
+      "src": "Hoe",
+      "zh": "锄头",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Plant too close (Farm Grid)": {
+      "src": "Plant too close (Farm Grid)",
+      "zh": "作物距离过近（农田网格）",
+      "seg": "tips"
+    },
+    "Farm Grid ativo —": {
+      "src": "Farm Grid ativo —",
+      "zh": "耕地网格已启用 —"
+    },
+    "= tamanho": {
+      "src": "= tamanho",
+      "zh": " = 大小"
+    },
+    "Terrain Shaper Plus": {
+      "src": "Terrain Shaper Plus",
+      "zh": "地形塑造 Plus",
+      "from": "legacy"
+    },
+    "Advanced terrain tool. Crafted at Workbench. Ctrl+G panel. Alt snap. Hold Ctrl+Q/E rotate. Shift+scroll radius.": {
+      "src": "Advanced terrain tool. Crafted at Workbench. Ctrl+G panel. Alt snap. Hold Ctrl+Q/E rotate. Shift+scroll radius.",
+      "zh": "高级地形工具。工作台制作。Ctrl+G 面板。Alt 吸附。按住 Ctrl+Q/E 旋转。Shift+滚轮 半径。",
+      "from": "legacy"
+    },
+    "Level ground": {
+      "src": "Level ground",
+      "zh": "平整地面",
+      "from": "legacy"
+    },
+    "Flattens to player height (does NOT raise by meters). Use Raise for height. Shift+click aims.": {
+      "src": "Flattens to player height (does NOT raise by meters). Use Raise for height. Shift+click aims.",
+      "zh": "平整到玩家脚部高度（不会按米数抬升）。抬高请用“抬升地面”。Shift+点击瞄准。",
+      "from": "legacy"
+    },
+    "Level ground (square)": {
+      "src": "Level ground (square)",
+      "zh": "平整地面（方形）",
+      "from": "legacy"
+    },
+    "Square flatten to player height. For a 5 m tall square platform use Raise (square) with panel 5×W.": {
+      "src": "Square flatten to player height. For a 5 m tall square platform use Raise (square) with panel 5×W.",
+      "zh": "方形平整到脚部高度。若要 5 米高的方形平台，请用“抬升地面（方形）”并在面板设 5×宽。",
+      "from": "legacy"
+    },
+    "Raise ground": {
+      "src": "Raise ground",
+      "zh": "抬升地面",
+      "from": "legacy"
+    },
+    "Raises terrain. Open panel (G): type Height × Width e.g. 5 × 2. Default max 8 m (raise Height.MaxMeters in config).": {
+      "src": "Raises terrain. Open panel (G): type Height × Width e.g. 5 × 2. Default max 8 m (raise Height.MaxMeters in config).",
+      "zh": "抬升地形。打开面板（G）：输入高度×宽度，例如 5×2。默认上限 8 米（可在配置中提高）。",
+      "from": "legacy"
+    },
+    "Raise ground (square)": {
+      "src": "Raise ground (square)",
+      "zh": "抬升地面（方形）",
+      "from": "legacy"
+    },
+    "Square raise with soft edges (avoids black void cliffs). Panel (G): Height × Width.": {
+      "src": "Square raise with soft edges (avoids black void cliffs). Panel (G): Height × Width.",
+      "zh": "方形抬升，边缘柔化（减轻黑色虚空悬崖）。面板（G）：高度×宽度。",
+      "from": "legacy"
+    },
+    "Lower ground": {
+      "src": "Lower ground",
+      "zh": "降低地面",
+      "from": "legacy"
+    },
+    "Lowers terrain. Panel (G): Height × Width. Default max 8 m (raise Height.MaxMeters in config).": {
+      "src": "Lowers terrain. Panel (G): Height × Width. Default max 8 m (raise Height.MaxMeters in config).",
+      "zh": "降低地形。面板（G）：高度×宽度。默认上限 8 米（可在配置中提高）。",
+      "from": "legacy"
+    },
+    "Lower ground (square)": {
+      "src": "Lower ground (square)",
+      "zh": "降低地面（方形）",
+      "from": "legacy"
+    },
+    "Square lower. Panel (G) for Height × Width.": {
+      "src": "Square lower. Panel (G) for Height × Width.",
+      "zh": "方形降低。面板（G）设置高度×宽度。",
+      "from": "legacy"
+    },
+    "Smooth ground": {
+      "src": "Smooth ground",
+      "zh": "平滑地面",
+      "from": "legacy"
+    },
+    "Smooths height differences. Width from panel.": {
+      "src": "Smooths height differences. Width from panel.",
+      "zh": "平滑高度差。宽度来自面板。",
+      "from": "legacy"
+    },
+    "Reset modifications": {
+      "src": "Reset modifications",
+      "zh": "重置修改",
+      "from": "legacy"
+    },
+    "Removes terrain height and paint modifications in the width.": {
+      "src": "Removes terrain height and paint modifications in the width.",
+      "zh": "移除宽度范围内的地形高度与绘制修改。",
+      "from": "legacy"
+    },
+    "Paint dirt": {
+      "src": "Paint dirt",
+      "zh": "绘制泥土",
+      "from": "legacy"
+    },
+    "Paints dirt without changing height.": {
+      "src": "Paints dirt without changing height.",
+      "zh": "绘制泥土，不改变高度。",
+      "from": "legacy"
+    },
+    "Paint paved": {
+      "src": "Paint paved",
+      "zh": "绘制铺石",
+      "from": "legacy"
+    },
+    "Paints paved path without changing height.": {
+      "src": "Paints paved path without changing height.",
+      "zh": "绘制铺石路面，不改变高度。",
+      "from": "legacy"
+    },
+    "Paint cultivate": {
+      "src": "Paint cultivate",
+      "zh": "绘制耕地",
+      "from": "legacy"
+    },
+    "Paints cultivated soil without changing height.": {
+      "src": "Paints cultivated soil without changing height.",
+      "zh": "绘制耕地，不改变高度。",
+      "from": "legacy"
+    },
+    "Paint reset (grass)": {
+      "src": "Paint reset (grass)",
+      "zh": "重置绘制（草地）",
+      "from": "legacy"
+    },
+    "Resets ground paint / replants grass look without changing height.": {
+      "src": "Resets ground paint / replants grass look without changing height.",
+      "zh": "重置地面绘制 / 恢复草地外观，不改变高度。",
+      "from": "legacy"
+    },
+    "Terrain radius: {0:0.0}": {
+      "src": "Terrain radius: {0:0.0}",
+      "zh": "地形半径：{0:0.0}",
+      "from": "legacy-slot"
+    },
+    "Smooth hardness: {0:0}%": {
+      "src": "Smooth hardness: {0:0}%",
+      "zh": "平滑硬度：{0:0}%",
+      "from": "legacy-slot"
+    },
+    "Raise hardness: {0:0}%": {
+      "src": "Raise hardness: {0:0}%",
+      "zh": "抬升硬度：{0:0}%",
+      "from": "legacy-slot"
+    },
+    "Terrain height: {0:0.00}": {
+      "src": "Terrain height: {0:0.00}",
+      "zh": "地形高度：{0:0.00}",
+      "from": "legacy-slot"
+    },
+    "Raise height: {0:0.00}": {
+      "src": "Raise height: {0:0.00}",
+      "zh": "抬升高度：{0:0.00}",
+      "from": "legacy-slot"
+    },
+    "Shape height: {0:0.##} m": {
+      "src": "Shape height: {0:0.##} m",
+      "zh": "塑造高度：{0:0.##} 米",
+      "from": "legacy-slot"
+    },
+    "Type Height × Width (meters). Cap = Height.MaxMeters in config.": {
+      "src": "Type Height × Width (meters). Cap = Height.MaxMeters in config.",
+      "zh": "输入高度 × 宽度（米）。上限见配置 Height.MaxMeters。",
+      "from": "legacy"
+    },
+    "Height (up/down)": {
+      "src": "Height (up/down)",
+      "zh": "高度（升/降）",
+      "from": "legacy"
+    },
+    "Width (size)": {
+      "src": "Width (size)",
+      "zh": "宽度（大小）",
+      "from": "legacy"
+    },
+    "Square brush (align edges)": {
+      "src": "Square brush (align edges)",
+      "zh": "方形笔刷（对齐边缘）",
+      "from": "legacy"
+    },
+    "Preview: {0:0.##} m high × {1:0.##} m wide": {
+      "src": "Preview: {0:0.##} m high × {1:0.##} m wide",
+      "zh": "预览：{0:0.##} 米高 × {1:0.##} 米宽",
+      "from": "legacy-slot"
+    },
+    "Apply": {
+      "src": "Apply",
+      "zh": "应用",
+      "from": "legacy"
+    },
+    "Raise (square) + Apply. Hold Alt to snap. Hold Ctrl + Q/E to rotate. Shift+scroll = radius.": {
+      "src": "Raise (square) + Apply. Hold Alt to snap. Hold Ctrl + Q/E to rotate. Shift+scroll = radius.",
+      "zh": "选择抬升（方形）并应用。按住 Alt 吸附。按住 Ctrl+Q/E 旋转。Shift+滚轮 = 半径。",
+      "from": "legacy"
+    },
+    "Applied {0:0.##} × {1:0.##} m": {
+      "src": "Applied {0:0.##} × {1:0.##} m",
+      "zh": "已应用 {0:0.##} × {1:0.##} 米",
+      "from": "legacy-slot"
+    },
+    "Shaper: {0}=panel | hold {1}=snap | Ctrl+Q/E=rotate | {2}=radius": {
+      "src": "Shaper: {0}=panel | hold {1}=snap | Ctrl+Q/E=rotate | {2}=radius",
+      "zh": "塑造：{0}=面板 | 按住{1}=吸附 | Ctrl+Q/E=旋转 | {2}=半径",
+      "from": "legacy-slot"
+    },
+    "Scroll sensitivity for radius.": {
+      "src": "Scroll sensitivity for radius.",
+      "zh": "滚轮调节半径的灵敏度。",
+      "from": "legacy"
+    },
+    "Maximum tool radius.": {
+      "src": "Maximum tool radius.",
+      "zh": "工具最大半径。",
+      "from": "legacy"
+    },
+    "Scroll sensitivity for hardness.": {
+      "src": "Scroll sensitivity for hardness.",
+      "zh": "滚轮调节硬度的灵敏度。",
+      "from": "legacy"
+    },
+    "Height change per scroll tick (meters). Use 0.5 or 1 for 1m/5m style steps.": {
+      "src": "Height change per scroll tick (meters). Use 0.5 or 1 for 1m/5m style steps.",
+      "zh": "每次滚动的高度变化（米）。想要 1m/5m 风格的步进可设为 0.5 或 1。",
+      "from": "legacy"
+    },
+    "Minimum raise/lower height in meters.": {
+      "src": "Minimum raise/lower height in meters.",
+      "zh": "抬高/降低的最小高度（米）。",
+      "from": "legacy"
+    },
+    "Maximum raise/lower height in meters for this tool. Vanilla game is ±8; raise this if you use an unlimited-height terrain mod (e.g. 64, 128, 256).": {
+      "src": "Maximum raise/lower height in meters for this tool. Vanilla game is ±8; raise this if you use an unlimited-height terrain mod (e.g. 64, 128, 256).",
+      "zh": "此工具抬高/降低的最大高度（米）。原版为 ±8；若使用无限制高度的地形模组可调高（例如 64、128、256）。",
+      "from": "legacy"
+    },
+    "While placing square tools, snap ghost yaw to this step (0 = free rotation). 15 or 45 works well with builds.": {
+      "src": "While placing square tools, snap ghost yaw to this step (0 = free rotation). 15 or 45 works well with builds.",
+      "zh": "放置方形工具时，预览体朝向按此角度吸附（0 = 自由旋转）。搭配建筑推荐 15 或 45。",
+      "from": "legacy"
+    },
+    "Stamina cost per place. -1 = use the tool's built-in attack stamina (Hoe clone). 0 = free. Typical Hoe is ~5–10.": {
+      "src": "Stamina cost per place. -1 = use the tool's built-in attack stamina (Hoe clone). 0 = free. Typical Hoe is ~5–10.",
+      "zh": "每次放置消耗的耐力。-1 = 使用工具内置的攻击耐力（复制锄头）。0 = 免费。普通锄头约为 5–10。",
+      "from": "legacy"
+    },
+    "Edge bevel size as a fraction of brush radius (higher = softer ramp, less void).": {
+      "src": "Edge bevel size as a fraction of brush radius (higher = softer ramp, less void).",
+      "zh": "边缘倒角占笔刷半径的比例（越高 = 坡度越缓，空洞越少）。",
+      "from": "legacy"
+    },
+    "Extra space between plants on top of growth radius.": {
+      "src": "Extra space between plants on top of growth radius.",
+      "zh": "在生长半径基础上植物之间的额外间距。",
+      "from": "legacy"
+    },
+    "Grid lines on each side of the axis (visual size). Adjust in-game with SizeModKey + scroll.": {
+      "src": "Grid lines on each side of the axis (visual size). Adjust in-game with SizeModKey + scroll.",
+      "zh": "轴线两侧各自的网格线数量（视觉尺寸）。可在游戏内用尺寸修饰键 + 滚轮调整。",
+      "from": "legacy"
+    },
+    "How many grid sections to add/remove per scroll tick.": {
+      "src": "How many grid sections to add/remove per scroll tick.",
+      "zh": "每次滚动增加/移除的网格数量。",
+      "from": "legacy"
+    },
+    "Grid height above ground.": {
+      "src": "Grid height above ground.",
+      "zh": "网格离地高度。",
+      "from": "legacy"
+    },
+    "Minimum Workbench level required to craft Terrain Shaper Plus. Default 1 (basic Workbench).": {
+      "src": "Minimum Workbench level required to craft Terrain Shaper Plus. Default 1 (basic Workbench).",
+      "zh": "制作地形塑形器 Plus（Terrain Shaper Plus）所需的最低工作台等级。默认 1（基础工作台）。",
+      "from": "legacy"
+    },
+    "Wood required.": {
+      "src": "Wood required.",
+      "zh": "所需木材。",
+      "from": "legacy"
+    },
+    "Stone required.": {
+      "src": "Stone required.",
+      "zh": "所需石头。",
+      "from": "legacy"
+    },
+    "Maximum durability of Terrain Shaper Plus (Hoe vanilla is ~200).": {
+      "src": "Maximum durability of Terrain Shaper Plus (Hoe vanilla is ~200).",
+      "zh": "地形塑形器 Plus 的最大耐久（原版锄头约为 200）。",
+      "from": "legacy"
+    },
+    "Extra durability per quality level above 1.": {
+      "src": "Extra durability per quality level above 1.",
+      "zh": "品质等级每超过 1 级增加的额外耐久。",
+      "from": "legacy"
+    },
+    "Durability lost per use (1 = vanilla Hoe). Lower lasts longer.": {
+      "src": "Durability lost per use (1 = vanilla Hoe). Lower lasts longer.",
+      "zh": "每次使用损失的耐久（1 = 原版锄头）。数值越低越耐用。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "ResetTerrain.Apply at {0}, radius={1:0.##}m square={2} yaw={3:0.#}",
+      "replacement": "ResetTerrain.Apply 于 {0}，半径={1:0.##}米 方形={2} 偏航角={3:0.#}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:TerrainShaperPlus.Terrain.ResetTerrain.Apply"
+      ]
+    },
+    {
+      "template": "Grid snap ({0:0.##} m{1})",
+      "replacement": "网格吸附（{0:0.##} 米{1}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:TerrainShaperPlus.Patches.GridSnapPatch.UpdatePlacementGhostPostfix"
+      ]
+    },
+    {
+      "template": "Farm grid size: {0}",
+      "replacement": "农田网格尺寸：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:TerrainShaperPlus.Farm.FarmGridPatch.TryAdjustFarmGridSize"
+      ]
+    },
+    {
+      "template": "Farm Grid ativo — {0} = tamanho",
+      "replacement": "农场网格已启用 —— {0} = 尺寸",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:TerrainShaperPlus.Farm.FarmGridPatch.DrawFarmGrid"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "jotunn_cat_terrain": {
+      "src": "Terrain",
+      "zh": "地形"
+    },
+    "mp_ench_always": {
+      "src": "always",
+      "zh": "始终"
+    },
+    "tsp_item_name": {
+      "src": "Terrain Shaper Plus",
+      "zh": "地形塑造 Plus"
+    },
+    "tsp_item_desc": {
+      "src": "Advanced terrain tool. Crafted at Workbench. Ctrl+G panel. Alt snap. Hold Ctrl+Q/E rotate. Shift+scroll radius.",
+      "zh": "高级地形工具。工作台制作。Ctrl+G 面板。Alt 吸附。按住 Ctrl+Q/E 旋转。Shift+滚轮 半径。"
+    },
+    "tsp_piece_level": {
+      "src": "Level ground",
+      "zh": "平整地面"
+    },
+    "tsp_piece_level_desc": {
+      "src": "Flattens to player height (does NOT raise by meters). Use Raise for height. Shift+click aims.",
+      "zh": "平整到玩家脚部高度（不会按米数抬升）。抬高请用“抬升地面”。Shift+点击瞄准。"
+    },
+    "tsp_piece_level_sq": {
+      "src": "Level ground (square)",
+      "zh": "平整地面（方形）"
+    },
+    "tsp_piece_level_sq_desc": {
+      "src": "Square flatten to player height. For a 5 m tall square platform use Raise (square) with panel 5×W.",
+      "zh": "方形平整到脚部高度。若要 5 米高的方形平台，请用“抬升地面（方形）”并在面板设 5×宽。"
+    },
+    "tsp_piece_raise": {
+      "src": "Raise ground",
+      "zh": "抬升地面"
+    },
+    "tsp_piece_raise_desc": {
+      "src": "Raises terrain. Open panel (G): type Height × Width e.g. 5 × 2. Default max 8 m (raise Height.MaxMeters in config).",
+      "zh": "抬升地形。打开面板（G）：输入高度×宽度，例如 5×2。默认上限 8 米（可在配置中提高）。"
+    },
+    "tsp_piece_raise_sq": {
+      "src": "Raise ground (square)",
+      "zh": "抬升地面（方形）"
+    },
+    "tsp_piece_raise_sq_desc": {
+      "src": "Square raise with soft edges (avoids black void cliffs). Panel (G): Height × Width.",
+      "zh": "方形抬升，边缘柔化（减轻黑色虚空悬崖）。面板（G）：高度×宽度。"
+    },
+    "tsp_piece_lower": {
+      "src": "Lower ground",
+      "zh": "降低地面"
+    },
+    "tsp_piece_lower_desc": {
+      "src": "Lowers terrain. Panel (G): Height × Width. Default max 8 m (raise Height.MaxMeters in config).",
+      "zh": "降低地形。面板（G）：高度×宽度。默认上限 8 米（可在配置中提高）。"
+    },
+    "tsp_piece_lower_sq": {
+      "src": "Lower ground (square)",
+      "zh": "降低地面（方形）"
+    },
+    "tsp_piece_lower_sq_desc": {
+      "src": "Square lower. Panel (G) for Height × Width.",
+      "zh": "方形降低。面板（G）设置高度×宽度。"
+    },
+    "tsp_piece_smooth": {
+      "src": "Smooth ground",
+      "zh": "平滑地面"
+    },
+    "tsp_piece_smooth_desc": {
+      "src": "Smooths height differences. Width from panel.",
+      "zh": "平滑高度差。宽度来自面板。"
+    },
+    "tsp_piece_reset": {
+      "src": "Reset modifications",
+      "zh": "重置修改"
+    },
+    "tsp_piece_reset_desc": {
+      "src": "Removes terrain height and paint modifications in the width.",
+      "zh": "移除宽度范围内的地形高度与绘制修改。"
+    },
+    "tsp_piece_paint_dirt": {
+      "src": "Paint dirt",
+      "zh": "绘制泥土"
+    },
+    "tsp_piece_paint_dirt_desc": {
+      "src": "Paints dirt without changing height.",
+      "zh": "绘制泥土，不改变高度。"
+    },
+    "tsp_piece_paint_paved": {
+      "src": "Paint paved",
+      "zh": "绘制铺石"
+    },
+    "tsp_piece_paint_paved_desc": {
+      "src": "Paints paved path without changing height.",
+      "zh": "绘制铺石路面，不改变高度。"
+    },
+    "tsp_piece_paint_cultivate": {
+      "src": "Paint cultivate",
+      "zh": "绘制耕地"
+    },
+    "tsp_piece_paint_cultivate_desc": {
+      "src": "Paints cultivated soil without changing height.",
+      "zh": "绘制耕地，不改变高度。"
+    },
+    "tsp_piece_paint_reset": {
+      "src": "Paint reset (grass)",
+      "zh": "重置绘制（草地）"
+    },
+    "tsp_piece_paint_reset_desc": {
+      "src": "Resets ground paint / replants grass look without changing height.",
+      "zh": "重置地面绘制 / 恢复草地外观，不改变高度。"
+    },
+    "tsp_msg_radius": {
+      "src": "Terrain radius: {0:0.0}",
+      "zh": "地形半径：{0:0.0}"
+    },
+    "tsp_msg_sharpness_smooth": {
+      "src": "Smooth hardness: {0:0}%",
+      "zh": "平滑硬度：{0:0}%"
+    },
+    "tsp_msg_sharpness_raise": {
+      "src": "Raise hardness: {0:0}%",
+      "zh": "抬升硬度：{0:0}%"
+    },
+    "tsp_msg_height": {
+      "src": "Terrain height: {0:0.00}",
+      "zh": "地形高度：{0:0.00}"
+    },
+    "tsp_msg_raise_delta": {
+      "src": "Raise height: {0:0.00}",
+      "zh": "抬升高度：{0:0.00}"
+    },
+    "tsp_msg_height_meters": {
+      "src": "Shape height: {0:0.##} m",
+      "zh": "塑造高度：{0:0.##} 米"
+    },
+    "tsp_panel_title": {
+      "src": "Terrain Shaper Plus",
+      "zh": "地形塑造 Plus"
+    },
+    "tsp_panel_subtitle": {
+      "src": "Type Height × Width (meters). Cap = Height.MaxMeters in config.",
+      "zh": "输入高度 × 宽度（米）。上限见配置 Height.MaxMeters。"
+    },
+    "tsp_panel_height": {
+      "src": "Height (up/down)",
+      "zh": "高度（升/降）"
+    },
+    "tsp_panel_width": {
+      "src": "Width (size)",
+      "zh": "宽度（大小）"
+    },
+    "tsp_panel_square": {
+      "src": "Square brush (align edges)",
+      "zh": "方形笔刷（对齐边缘）"
+    },
+    "tsp_panel_preview": {
+      "src": "Preview: {0:0.##} m high × {1:0.##} m wide",
+      "zh": "预览：{0:0.##} 米高 × {1:0.##} 米宽"
+    },
+    "tsp_panel_apply": {
+      "src": "Apply",
+      "zh": "应用"
+    },
+    "tsp_panel_help": {
+      "src": "Raise (square) + Apply. Hold Alt to snap. Hold Ctrl + Q/E to rotate. Shift+scroll = radius.",
+      "zh": "选择抬升（方形）并应用。按住 Alt 吸附。按住 Ctrl+Q/E 旋转。Shift+滚轮 = 半径。"
+    },
+    "tsp_panel_applied": {
+      "src": "Applied {0:0.##} × {1:0.##} m",
+      "zh": "已应用 {0:0.##} × {1:0.##} 米"
+    },
+    "tsp_panel_hint": {
+      "src": "Shaper: {0}=panel | hold {1}=snap | Ctrl+Q/E=rotate | {2}=radius",
+      "zh": "塑造：{0}=面板 | 按住{1}=吸附 | Ctrl+Q/E=旋转 | {2}=半径"
+    },
+    "mp_lout_mode_auto": {
+      "src": "Auto",
+      "zh": "自动附着"
+    },
+    "piece_plateautem_radius": {
+      "src": "Radius",
+      "zh": "半径"
+    },
+    "vnpc_look_height": {
+      "src": "Height",
+      "zh": "高度"
+    },
+    "mp_armpaint_preview": {
+      "src": "Preview",
+      "zh": "预览"
+    },
+    "piece_plateautem_tools": {
+      "src": "Tools",
+      "zh": "工具"
+    }
+  }
+}

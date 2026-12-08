@@ -1,0 +1,823 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "cranflakes.ghostwalk",
+    "targetName": "GhostWalk",
+    "targetVersion": "1.4.3",
+    "displayName": "GhostWalk - 幽灵漫步",
+    "md5": "eae953d058fb4eded5c49575e4dd619c",
+    "size": 91136
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Ghost": "幽灵",
+      "Visuals": "视觉效果",
+      "Music": "音乐",
+      "Revive": "复活",
+      "SpiritOfResurrection": "复苏之灵"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for the mod.",
+          "zh": "模组的总开关。"
+        }
+      },
+      "Ghost::SpeedMultiplier": {
+        "name": "速度倍率",
+        "desc": {
+          "src": "How much faster you move while in spirit form.",
+          "zh": "灵魂状态下移动速度的提升幅度。"
+        }
+      },
+      "Ghost::SkipGhostModeRadius": {
+        "name": "跳过幽灵模式半径",
+        "desc": {
+          "src": "If you died within this many meters of your respawn point, skip the ghost sequence entirely (your tombstone is basically already next to you).",
+          "zh": "若你死亡的位置距离复活点在此范围内，则完全跳过幽灵流程（你的墓碑基本就在身边）。"
+        }
+      },
+      "Ghost::ReviveHealthFraction": {
+        "name": "复活生命值比例",
+        "desc": {
+          "src": "Fraction of max health restored on revive.",
+          "zh": "复活时恢复的最大生命值比例。"
+        }
+      },
+      "Ghost::ReviveStaminaFraction": {
+        "name": "复活耐力比例",
+        "desc": {
+          "src": "Fraction of max stamina restored on revive.",
+          "zh": "复活时恢复的最大耐力比例。"
+        }
+      },
+      "Ghost::Invulnerable": {
+        "name": "无敌",
+        "desc": {
+          "src": "Take no damage while in spirit form.",
+          "zh": "幽灵形态下不受任何伤害。"
+        }
+      },
+      "Ghost::BlockAttacks": {
+        "name": "禁止攻击",
+        "desc": {
+          "src": "Prevent attacking/blocking while in spirit form.",
+          "zh": "幽灵形态下禁止攻击与格挡。"
+        }
+      },
+      "Ghost::Flight": {
+        "name": "飞行",
+        "desc": {
+          "src": "Fly while in spirit form (uses the game's own fly mode: Space to rise, crouch to descend, move toward where the camera looks). Switched off again when you revive.",
+          "zh": "幽灵形态下可飞行（使用游戏自带的飞行模式：空格上升，蹲下下降，朝镜头朝向移动）。复活后自动关闭。"
+        }
+      },
+      "Ghost::FlightOnJumpOnly": {
+        "name": "仅跳跃时飞行",
+        "desc": {
+          "src": "Only takes effect while Flight above is on. Instead of flying the instant you enter spirit form, you start out walking normally on the ground and fly mode switches on the moment you press Jump and leave the ground - handy so ghosts don't float through floors/walls while navigating inside a base. Set to false to restore the old behavior of flying immediately on death.",
+          "zh": "仅在上方「飞行」开启时生效。进入幽灵形态时不会立即飞行，而是先在地面正常行走，当你按下跳跃离开地面时飞行模式才开启——这样幽灵在基地内移动时就不会穿墙穿地板。设为 false 可恢复死亡即飞行的旧行为。"
+        }
+      },
+      "Ghost::NoStaminaDrain": {
+        "name": "不消耗耐力",
+        "desc": {
+          "src": "Spirit form never drains stamina. Normal stamina behavior returns when you revive.",
+          "zh": "幽灵形态不会消耗耐力。复活后恢复正常耐力机制。"
+        }
+      },
+      "Ghost::BlockMapExploration": {
+        "name": "禁止探索地图",
+        "desc": {
+          "src": "While you're a ghost, the map doesn't reveal new areas as you move. Exploration works normally again once you revive.",
+          "zh": "处于幽灵状态时，移动不会在地图上解锁新区域。复活后探索恢复正常。"
+        }
+      },
+      "Ghost::PreventEnemyTargeting": {
+        "name": "防止敌人锁定",
+        "desc": {
+          "src": "Enemies ignore you entirely while you're a ghost - they won't target, pursue, or attack you. Also clears aggro from anything already locked onto you the moment ghost form starts.",
+          "zh": "处于幽灵状态时敌人完全无视你——不会锁定、追击或攻击你。幽灵形态启动的瞬间，还会清除已锁定你的目标的仇恨。"
+        }
+      },
+      "Ghost::ShowCorpsePin": {
+        "name": "显示尸体标记",
+        "desc": {
+          "src": "Drop a temporary minimap pin on your corpse location while you're a ghost.",
+          "zh": "处于幽灵状态时，在你的尸体位置放置一个临时小地图标记。"
+        }
+      },
+      "Visuals::EnableGhostVisual": {
+        "name": "启用幽灵特效",
+        "desc": {
+          "src": "Attach a simple spirit trail + tinted light to your character while in ghost form.",
+          "zh": "幽灵形态下，为你的角色附加一道简单的幽灵拖尾与染色光。"
+        }
+      },
+      "Visuals::WispModelWhileGhost": {
+        "name": "幽灵形态用鬼火模型",
+        "desc": {
+          "src": "Replace your character model with a glowing wisp while you're a ghost. Your normal model (and gear) comes back when you revive. Other GhostWalk players see the wisp too if they also have this on; without GhostWalk they see you normally.",
+          "zh": "处于幽灵状态时，用发光的幽光模型替换你的角色模型。复活后你的正常模型（与装备）会回来。其他装有 GhostWalk 的玩家若也开启此选项，也会看到幽光；未装 GhostWalk 的玩家看到的是你正常模样。"
+        }
+      },
+      "Visuals::GhostTintColor": {
+        "name": "幽灵色调",
+        "desc": {
+          "src": "Color of the spirit light/trail/wisp, and the tint applied to the Spirit of Resurrection.",
+          "zh": "幽灵光、拖尾与幽光的颜色，以及施加在复活之灵上的染色。"
+        }
+      },
+      "Ghost::HideFromOtherPlayers": {
+        "name": "对其他玩家隐藏",
+        "desc": {
+          "src": "Hide your character from other players while you're a ghost (they see a wisp instead if WispModelWhileGhost is on). This only works on screens of players who also have GhostWalk installed.",
+          "zh": "处于幽灵状态时对其他玩家隐藏你的角色（若「幽灵时显示幽光模型」开启，他们看到的是幽光）。此功能仅在同样装有 GhostWalk 的玩家的屏幕上生效。"
+        }
+      },
+      "Ghost::UseGameGhostMode": {
+        "name": "使用游戏幽灵模式",
+        "desc": {
+          "src": "Also switch on Valheim's built-in ghost mode while you're a spirit, which hides you from enemies and (depending on the game) from other players. Turn this off if it ever interferes with something; enemy targeting is still blocked separately.",
+          "zh": "处于幽灵状态时同时开启英灵神殿自带的幽灵模式，使敌人（以及视游戏版本而定，其他玩家）看不到你。若它与某些功能冲突可关闭此项；敌人锁定仍会单独被阻止。"
+        }
+      },
+      "Ghost::SilentFootsteps": {
+        "name": "无声脚步",
+        "desc": {
+          "src": "A ghost makes no sound: mute your footsteps while in spirit form.",
+          "zh": "幽灵无声无息：幽灵形态下静音你的脚步声。"
+        }
+      },
+      "Visuals::EnableFrostAura": {
+        "name": "启用冰霜光环",
+        "desc": {
+          "src": "Surround your ghost with the blue cold-mist effect the game shows when you're cold. Uses the game's own effect when it can be found, otherwise a similar built-in mist.",
+          "zh": "用角色寒冷时游戏显示的蓝色冷雾效果环绕你的幽灵。若可找到则使用游戏自带效果，否则使用类似的内建雾效。"
+        }
+      },
+      "Visuals::EnableScreenTint": {
+        "name": "启用屏幕染色",
+        "desc": {
+          "src": "Wash the whole screen in GhostTintColor while you're a ghost (the WoW spirit-world look).",
+          "zh": "处于幽灵状态时用「幽灵染色」色值冲刷整个屏幕（类似魔兽世界的灵魂世界观感）。"
+        }
+      },
+      "Visuals::ScreenTintStrength": {
+        "name": "屏幕染色强度",
+        "desc": {
+          "src": "How strong the screen wash is. 0 = none, 0.25 = subtle, 0.5 = heavy.",
+          "zh": "屏幕滤镜效果的强度。0 = 无，0.25 = 轻微，0.5 = 浓重。"
+        }
+      },
+      "Music::EnableGhostMusic": {
+        "name": "启用幽灵音乐",
+        "desc": {
+          "src": "Play your own music file while you're a ghost. Put a file named ghostwalk_music.ogg (or .mp3 / .wav) in the same folder as GhostWalk.dll. If no file is there, nothing plays.",
+          "zh": "当你处于幽灵状态时播放你自己的音乐文件。将名为 ghostwalk_music.ogg（或 .mp3 / .wav）的文件放在 GhostWalk.dll 所在文件夹中。若没有该文件，则不播放。"
+        }
+      },
+      "Music::GhostMusicVolume": {
+        "name": "幽灵音乐音量",
+        "desc": {
+          "src": "Volume of the ghost music. 0 = silent, 1 = full.",
+          "zh": "幽灵音乐的音量。0 = 静音，1 = 最大。"
+        }
+      },
+      "Music::MuteGameMusicWhileGhost": {
+        "name": "幽灵形态静音游戏音乐",
+        "desc": {
+          "src": "While your ghost music is playing, silence Valheim's own music so the two don't overlap. The game's music comes back when you revive.",
+          "zh": "播放幽灵音乐时，静音英灵神殿自带的音乐，避免两者重叠。复活后游戏音乐恢复。"
+        }
+      },
+      "Revive::ReviveRequiresEmptyTombstone": {
+        "name": "需清空墓碑才复活",
+        "desc": {
+          "src": "false (default): revive the moment you open your own tombstone. true: revive only after you've taken everything out of it.",
+          "zh": "false（默认）：打开自己的墓碑即刻复活。true：仅在你将其中物品全部取出后才复活。"
+        }
+      },
+      "Revive::TombstoneTeleportEnabled": {
+        "name": "启用墓碑传送",
+        "desc": {
+          "src": "Safety net: while you're a ghost, a secondary interact on any grave teleports you back to the Spirit of Resurrection instead of opening it. This is what saves you if the ownership check ever stops firing a revive after a game update.",
+          "zh": "安全网：处于幽灵状态时，对任意坟墓进行二次交互会传送到复活之灵而非打开它。若某次游戏更新后所有权检查不再触发复活，这便是救你一命的机制。"
+        }
+      },
+      "Revive::TombstoneTeleportTrigger": {
+        "name": "墓碑传送触发方式",
+        "desc": {
+          "src": "Which interact variant triggers the teleport. AltInteract (default) is the game's secondary-interact input. HoldInteract uses press-and-hold instead. Both accepts either, which is the most forgiving if one of them isn't reaching the mod.",
+          "zh": "触发传送的交互方式。AltInteract（默认）为游戏的二次交互输入。HoldInteract 改为长按触发。Both 则两者皆可，若其中一种输入未能送达模组，这是最宽容的选项。"
+        },
+        "value:AltInteract": "Alt键交互",
+        "value:HoldInteract": "长按交互",
+        "value:Both": "两者"
+      },
+      "Revive::TeleportHotkey": {
+        "name": "传送快捷键",
+        "desc": {
+          "src": "Failsafe: press this key while you're a ghost to teleport straight back to the Spirit of Resurrection from anywhere - no grave interaction involved. Set it to None to turn it off.",
+          "zh": "保险键：当你是幽灵时按下此键，可从任意位置直接传送回复活之灵处，无需与坟墓互动。设为 None 可关闭。"
+        }
+      },
+      "Revive::AllowTeleportWithRestrictedItems": {
+        "name": "允许带限传物品传送",
+        "desc": {
+          "src": "true (default): the teleport works no matter what you're carrying - it's an escape hatch, so it shouldn't refuse when you need it. false: respects the usual portal restriction on ore and other non-teleportable items.",
+          "zh": "true（默认）：无论携带什么都能传送——它是一道逃生口，所以你急需时不应被拒绝。false：遵循传送门对矿石等不可传送物品的常规限制。"
+        }
+      },
+      "SpiritOfResurrection::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Spawn a Spirit of Resurrection near you when you die, letting you force-revive on the spot instead of walking back to your corpse.",
+          "zh": "死亡时在你附近生成复活之灵，让你能就地强制复活，而无需走回尸体。"
+        }
+      },
+      "SpiritOfResurrection::SkillLossPercent": {
+        "name": "技能损失百分比",
+        "desc": {
+          "src": "Percentage knocked off every skill when you force-revive via the Spirit.",
+          "zh": "通过灵魂强制复活时，所有技能损失的百分比。"
+        }
+      },
+      "SpiritOfResurrection::DurabilityLossPercent": {
+        "name": "耐久损失百分比",
+        "desc": {
+          "src": "Percentage of max durability knocked off every currently equipped item (weapon, shield, armor) when you force-revive via the Spirit.",
+          "zh": "通过灵魂强制复活时，当前已装备的每件物品（武器、盾牌、护甲）损失的最大耐久百分比。"
+        }
+      },
+      "SpiritOfResurrection::SicknessDurationMinutes": {
+        "name": "疾病持续时间（分钟）",
+        "desc": {
+          "src": "How long Resurrection Sickness lasts after a Spirit-assisted revive.",
+          "zh": "灵魂协助复活后，复活虚弱的持续时间。"
+        }
+      },
+      "SpiritOfResurrection::SicknessStaminaRegenReductionPercent": {
+        "name": "疾病耐力回复降低百分比",
+        "desc": {
+          "src": "How much stamina regeneration is reduced by while sick.",
+          "zh": "虚弱期间耐力回复的降低幅度。"
+        }
+      },
+      "SpiritOfResurrection::SicknessFoodDurationReductionPercent": {
+        "name": "疾病食物时效降低百分比",
+        "desc": {
+          "src": "How much shorter newly-eaten food buffs are while sick.",
+          "zh": "虚弱期间新吃食物的增益缩短幅度。"
+        }
+      },
+      "SpiritOfResurrection::SicknessMaxHealth": {
+        "name": "疾病生命值上限",
+        "desc": {
+          "src": "Maximum health you can have while Resurrection Sickness lasts (25 is the no-food baseline, so food can't raise it). Healing stops at this cap. 0 = no cap.",
+          "zh": "复活虚弱期间的生命值上限（25 为无食物时的基础值，因此食物无法提高该上限）。治疗在此上限处停止。0 = 不设上限。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Particles/Standard Unlit": {
+      "src": "Particles/Standard Unlit",
+      "zh": "Particles/Standard Unlit",
+      "seg": "names"
+    },
+    "Resurrection Sickness": {
+      "src": "Resurrection Sickness",
+      "zh": "复活之疾",
+      "seg": "names"
+    },
+    "Recently pulled back from death by a Spirit of Resurrection.\nStamina regeneration is reduced and food buffs fade faster.": {
+      "src": "Recently pulled back from death by a Spirit of Resurrection.\nStamina regeneration is reduced and food buffs fade faster.",
+      "zh": "最近被复活之灵从死亡边缘拉了回来。\n耐力恢复减慢，食物增益消退更快。",
+      "homes": [
+        "method:GhostWalkController.BuildSicknessTooltip"
+      ],
+      "seg": "hover"
+    },
+    "Spirit of Resurrection": {
+      "src": "Spirit of Resurrection",
+      "zh": "复活之灵",
+      "homes": [
+        "method:SpiritOfResurrectionInteract.GetHoverName"
+      ],
+      "seg": "hover"
+    },
+    "reduced stamina regen, shorter food buffs": {
+      "src": "reduced stamina regen, shorter food buffs",
+      "zh": "耐力恢复削弱，食物增益缩短",
+      "homes": [
+        "method:SpiritOfResurrectionInteract.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Hold E": {
+      "src": "Hold E",
+      "zh": "长按 E",
+      "homes": [
+        "method:TombstoneUtil.BuildGhostHoverHint"
+      ],
+      "seg": "hover"
+    },
+    "Alt-interact or hold E": {
+      "src": "Alt-interact or hold E",
+      "zh": "Alt 交互或长按 E",
+      "homes": [
+        "method:TombstoneUtil.BuildGhostHoverHint"
+      ],
+      "seg": "hover"
+    },
+    "Resurrection Sickness has faded. Your strength returns.": {
+      "src": "Resurrection Sickness has faded. Your strength returns.",
+      "zh": "复活之疾已消退。你的力量回归。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Your spirit rises. Recover your body, or seek the Spirit of Resurrection.": {
+      "src": "Your spirit rises. Recover your body, or seek the Spirit of Resurrection.",
+      "zh": "你的灵魂升起。找回你的身体，或前往复活之灵。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Your body": {
+      "src": "Your body",
+      "zh": "你的身体",
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "seg": "tips"
+    },
+    "Universal Render Pipeline/Particles/Unlit": {
+      "src": "Universal Render Pipeline/Particles/Unlit",
+      "zh": "Universal Render Pipeline/Particles/Unlit",
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/Alpha Blended": {
+      "src": "Legacy Shaders/Particles/Alpha Blended",
+      "zh": "Legacy Shaders/Particles/Alpha Blended",
+      "seg": "tips"
+    },
+    "Cold": {
+      "src": "Cold",
+      "zh": "寒冷",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "There is nowhere for your spirit to return to.": {
+      "src": "There is nowhere for your spirit to return to.",
+      "zh": "你的灵魂已无处可归。",
+      "seg": "tips"
+    },
+    "The spirits refuse to carry what you are holding.": {
+      "src": "The spirits refuse to carry what you are holding.",
+      "zh": "幽灵不会携带你手持的物品。",
+      "seg": "tips"
+    },
+    "Your spirit returns to where you awoke.": {
+      "src": "Your spirit returns to where you awoke.",
+      "zh": "你的灵魂回到了你醒来的地方。",
+      "seg": "tips"
+    },
+    "Your spirit is drawn back to the Spirit of Resurrection.": {
+      "src": "Your spirit is drawn back to the Spirit of Resurrection.",
+      "zh": "你的灵魂被拉回复活之灵。",
+      "seg": "tips"
+    },
+    "You have returned to your body.": {
+      "src": "You have returned to your body.",
+      "zh": "你已回到自己的身体。",
+      "seg": "tips"
+    },
+    "The Spirit of Resurrection calls you home. Your skills and gear feel the toll.": {
+      "src": "The Spirit of Resurrection calls you home. Your skills and gear feel the toll.",
+      "zh": "复活之灵在召唤你回家。你的技能与装备都感到了损耗。",
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "seg": "tips"
+    },
+    "Explore": {
+      "src": "Explore",
+      "zh": "探索",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "TombStone.Interact (alt-interact teleport)": {
+      "src": "TombStone.Interact (alt-interact teleport)",
+      "zh": "TombStone.Interact（备用交互传送）",
+      "seg": "tips"
+    },
+    "TombStone.GetHoverText (teleport hint)": {
+      "src": "TombStone.GetHoverText (teleport hint)",
+      "zh": "TombStone.GetHoverText（传送提示）",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Master switch for the mod.": {
+      "src": "Master switch for the mod.",
+      "zh": "模组的总开关。",
+      "seg": "tips"
+    },
+    "Ghost": {
+      "src": "Ghost",
+      "zh": "幽灵",
+      "seg": "tips"
+    },
+    "If you died within this many meters of your respawn point, skip the ghost sequence entirely (your tombstone is basically already next to you).": {
+      "src": "If you died within this many meters of your respawn point, skip the ghost sequence entirely (your tombstone is basically already next to you).",
+      "zh": "若你死亡的位置距离复活点在此范围内，则完全跳过幽灵流程（你的墓碑基本就在身边）。",
+      "seg": "tips"
+    },
+    "Take no damage while in spirit form.": {
+      "src": "Take no damage while in spirit form.",
+      "zh": "幽灵形态下不受任何伤害。",
+      "seg": "tips"
+    },
+    "Prevent attacking/blocking while in spirit form.": {
+      "src": "Prevent attacking/blocking while in spirit form.",
+      "zh": "幽灵形态下禁止攻击与格挡。",
+      "seg": "tips"
+    },
+    "Flight": {
+      "src": "Flight",
+      "zh": "飞行",
+      "seg": "tips"
+    },
+    "Fly while in spirit form (uses the game's own fly mode: Space to rise, crouch to descend, move toward where the camera looks). Switched off again when you revive.": {
+      "src": "Fly while in spirit form (uses the game's own fly mode: Space to rise, crouch to descend, move toward where the camera looks). Switched off again when you revive.",
+      "zh": "幽灵形态下可飞行（使用游戏自带的飞行模式：空格上升，蹲下下降，朝镜头朝向移动）。复活后自动关闭。",
+      "seg": "tips"
+    },
+    "Only takes effect while Flight above is on. Instead of flying the instant you enter spirit form, you start out walking normally on the ground and fly mode switches on the moment you press Jump and leave the ground - handy so ghosts don't float through floors/walls while navigating inside a base. Set to false to restore the old behavior of flying immediately on death.": {
+      "src": "Only takes effect while Flight above is on. Instead of flying the instant you enter spirit form, you start out walking normally on the ground and fly mode switches on the moment you press Jump and leave the ground - handy so ghosts don't float through floors/walls while navigating inside a base. Set to false to restore the old behavior of flying immediately on death.",
+      "zh": "仅在上方「飞行」开启时生效。进入幽灵形态时不会立即飞行，而是先在地面正常行走，当你按下跳跃离开地面时飞行模式才开启——这样幽灵在基地内移动时就不会穿墙穿地板。设为 false 可恢复死亡即飞行的旧行为。",
+      "seg": "tips"
+    },
+    "Spirit form never drains stamina. Normal stamina behavior returns when you revive.": {
+      "src": "Spirit form never drains stamina. Normal stamina behavior returns when you revive.",
+      "zh": "幽灵形态不会消耗耐力。复活后恢复正常耐力机制。",
+      "seg": "tips"
+    },
+    "While you're a ghost, the map doesn't reveal new areas as you move. Exploration works normally again once you revive.": {
+      "src": "While you're a ghost, the map doesn't reveal new areas as you move. Exploration works normally again once you revive.",
+      "zh": "处于幽灵状态时，移动不会在地图上解锁新区域。复活后探索恢复正常。",
+      "seg": "tips"
+    },
+    "Enemies ignore you entirely while you're a ghost - they won't target, pursue, or attack you. Also clears aggro from anything already locked onto you the moment ghost form starts.": {
+      "src": "Enemies ignore you entirely while you're a ghost - they won't target, pursue, or attack you. Also clears aggro from anything already locked onto you the moment ghost form starts.",
+      "zh": "处于幽灵状态时敌人完全无视你——不会锁定、追击或攻击你。幽灵形态启动的瞬间，还会清除已锁定你的目标的仇恨。",
+      "seg": "tips"
+    },
+    "Drop a temporary minimap pin on your corpse location while you're a ghost.": {
+      "src": "Drop a temporary minimap pin on your corpse location while you're a ghost.",
+      "zh": "处于幽灵状态时，在你的尸体位置放置一个临时小地图标记。",
+      "seg": "tips"
+    },
+    "Visuals": {
+      "src": "Visuals",
+      "zh": "视觉",
+      "seg": "tips"
+    },
+    "Attach a simple spirit trail + tinted light to your character while in ghost form.": {
+      "src": "Attach a simple spirit trail + tinted light to your character while in ghost form.",
+      "zh": "幽灵形态下，为你的角色附加一道简单的幽灵拖尾与染色光。",
+      "seg": "tips"
+    },
+    "Replace your character model with a glowing wisp while you're a ghost. Your normal model (and gear) comes back when you revive. Other GhostWalk players see the wisp too if they also have this on; without GhostWalk they see you normally.": {
+      "src": "Replace your character model with a glowing wisp while you're a ghost. Your normal model (and gear) comes back when you revive. Other GhostWalk players see the wisp too if they also have this on; without GhostWalk they see you normally.",
+      "zh": "处于幽灵状态时，用发光的幽光模型替换你的角色模型。复活后你的正常模型（与装备）会回来。其他装有 GhostWalk 的玩家若也开启此选项，也会看到幽光；未装 GhostWalk 的玩家看到的是你正常模样。",
+      "seg": "tips"
+    },
+    "Color of the spirit light/trail/wisp, and the tint applied to the Spirit of Resurrection.": {
+      "src": "Color of the spirit light/trail/wisp, and the tint applied to the Spirit of Resurrection.",
+      "zh": "幽灵光、拖尾与幽光的颜色，以及施加在复活之灵上的染色。",
+      "seg": "tips"
+    },
+    "Hide your character from other players while you're a ghost (they see a wisp instead if WispModelWhileGhost is on). This only works on screens of players who also have GhostWalk installed.": {
+      "src": "Hide your character from other players while you're a ghost (they see a wisp instead if WispModelWhileGhost is on). This only works on screens of players who also have GhostWalk installed.",
+      "zh": "处于幽灵状态时对其他玩家隐藏你的角色（若「幽灵时显示幽光模型」开启，他们看到的是幽光）。此功能仅在同样装有 GhostWalk 的玩家的屏幕上生效。",
+      "seg": "tips"
+    },
+    "Also switch on Valheim's built-in ghost mode while you're a spirit, which hides you from enemies and (depending on the game) from other players. Turn this off if it ever interferes with something; enemy targeting is still blocked separately.": {
+      "src": "Also switch on Valheim's built-in ghost mode while you're a spirit, which hides you from enemies and (depending on the game) from other players. Turn this off if it ever interferes with something; enemy targeting is still blocked separately.",
+      "zh": "处于幽灵状态时同时开启英灵神殿自带的幽灵模式，使敌人（以及视游戏版本而定，其他玩家）看不到你。若它与某些功能冲突可关闭此项；敌人锁定仍会单独被阻止。",
+      "seg": "tips"
+    },
+    "A ghost makes no sound: mute your footsteps while in spirit form.": {
+      "src": "A ghost makes no sound: mute your footsteps while in spirit form.",
+      "zh": "幽灵无声无息：幽灵形态下静音你的脚步声。",
+      "seg": "tips"
+    },
+    "Surround your ghost with the blue cold-mist effect the game shows when you're cold. Uses the game's own effect when it can be found, otherwise a similar built-in mist.": {
+      "src": "Surround your ghost with the blue cold-mist effect the game shows when you're cold. Uses the game's own effect when it can be found, otherwise a similar built-in mist.",
+      "zh": "用角色寒冷时游戏显示的蓝色冷雾效果环绕你的幽灵。若可找到则使用游戏自带效果，否则使用类似的内建雾效。",
+      "seg": "tips"
+    },
+    "Wash the whole screen in GhostTintColor while you're a ghost (the WoW spirit-world look).": {
+      "src": "Wash the whole screen in GhostTintColor while you're a ghost (the WoW spirit-world look).",
+      "zh": "处于幽灵状态时用「幽灵染色」色值冲刷整个屏幕（类似魔兽世界的灵魂世界观感）。",
+      "seg": "tips"
+    },
+    "Music": {
+      "src": "Music",
+      "zh": "音乐",
+      "seg": "tips"
+    },
+    "Play your own music file while you're a ghost. Put a file named ghostwalk_music.ogg (or .mp3 / .wav) in the same folder as GhostWalk.dll. If no file is there, nothing plays.": {
+      "src": "Play your own music file while you're a ghost. Put a file named ghostwalk_music.ogg (or .mp3 / .wav) in the same folder as GhostWalk.dll. If no file is there, nothing plays.",
+      "zh": "当你处于幽灵状态时播放你自己的音乐文件。将名为 ghostwalk_music.ogg（或 .mp3 / .wav）的文件放在 GhostWalk.dll 所在文件夹中。若没有该文件，则不播放。",
+      "seg": "tips"
+    },
+    "While your ghost music is playing, silence Valheim's own music so the two don't overlap. The game's music comes back when you revive.": {
+      "src": "While your ghost music is playing, silence Valheim's own music so the two don't overlap. The game's music comes back when you revive.",
+      "zh": "播放幽灵音乐时，静音英灵神殿自带的音乐，避免两者重叠。复活后游戏音乐恢复。",
+      "seg": "tips"
+    },
+    "Revive": {
+      "src": "Revive",
+      "zh": "复活",
+      "seg": "tips"
+    },
+    "false (default): revive the moment you open your own tombstone. true: revive only after you've taken everything out of it.": {
+      "src": "false (default): revive the moment you open your own tombstone. true: revive only after you've taken everything out of it.",
+      "zh": "false（默认）：打开自己的墓碑即刻复活。true：仅在你将其中物品全部取出后才复活。",
+      "seg": "tips"
+    },
+    "Safety net: while you're a ghost, a secondary interact on any grave teleports you back to the Spirit of Resurrection instead of opening it. This is what saves you if the ownership check ever stops firing a revive after a game update.": {
+      "src": "Safety net: while you're a ghost, a secondary interact on any grave teleports you back to the Spirit of Resurrection instead of opening it. This is what saves you if the ownership check ever stops firing a revive after a game update.",
+      "zh": "安全网：处于幽灵状态时，对任意坟墓进行二次交互会传送到复活之灵而非打开它。若某次游戏更新后所有权检查不再触发复活，这便是救你一命的机制。",
+      "seg": "tips"
+    },
+    "Which interact variant triggers the teleport. AltInteract (default) is the game's secondary-interact input. HoldInteract uses press-and-hold instead. Both accepts either, which is the most forgiving if one of them isn't reaching the mod.": {
+      "src": "Which interact variant triggers the teleport. AltInteract (default) is the game's secondary-interact input. HoldInteract uses press-and-hold instead. Both accepts either, which is the most forgiving if one of them isn't reaching the mod.",
+      "zh": "触发传送的交互方式。AltInteract（默认）为游戏的二次交互输入。HoldInteract 改为长按触发。Both 则两者皆可，若其中一种输入未能送达模组，这是最宽容的选项。",
+      "seg": "tips"
+    },
+    "Failsafe: press this key while you're a ghost to teleport straight back to the Spirit of Resurrection from anywhere - no grave interaction involved. Set it to None to turn it off.": {
+      "src": "Failsafe: press this key while you're a ghost to teleport straight back to the Spirit of Resurrection from anywhere - no grave interaction involved. Set it to None to turn it off.",
+      "zh": "保险键：当你是幽灵时按下此键，可从任意位置直接传送回复活之灵处，无需与坟墓互动。设为 None 可关闭。",
+      "seg": "tips"
+    },
+    "true (default): the teleport works no matter what you're carrying - it's an escape hatch, so it shouldn't refuse when you need it. false: respects the usual portal restriction on ore and other non-teleportable items.": {
+      "src": "true (default): the teleport works no matter what you're carrying - it's an escape hatch, so it shouldn't refuse when you need it. false: respects the usual portal restriction on ore and other non-teleportable items.",
+      "zh": "true（默认）：无论携带什么都能传送——它是一道逃生口，所以你急需时不应被拒绝。false：遵循传送门对矿石等不可传送物品的常规限制。",
+      "seg": "tips"
+    },
+    "SpiritOfResurrection": {
+      "src": "SpiritOfResurrection",
+      "zh": "复活之灵",
+      "seg": "tips"
+    },
+    "Spawn a Spirit of Resurrection near you when you die, letting you force-revive on the spot instead of walking back to your corpse.": {
+      "src": "Spawn a Spirit of Resurrection near you when you die, letting you force-revive on the spot instead of walking back to your corpse.",
+      "zh": "死亡时在你附近生成复活之灵，让你能就地强制复活，而无需走回尸体。",
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/Additive": {
+      "src": "Legacy Shaders/Particles/Additive",
+      "zh": "Legacy Shaders/Particles/Additive",
+      "seg": "tips"
+    },
+    "Spirit of Resurrection\n[E] Force revive here": {
+      "src": "Spirit of Resurrection\n[E] Force revive here",
+      "zh": "复活之灵\n[E] 在此强制复活"
+    },
+    "</color>] Return to the Spirit of Resurrection": {
+      "src": "</color>] Return to the Spirit of Resurrection",
+      "zh": " </color>] 返回复活之灵"
+    },
+    "How much faster you move while in spirit form.": {
+      "src": "How much faster you move while in spirit form.",
+      "zh": "灵魂状态下移动速度的提升幅度。",
+      "from": "legacy"
+    },
+    "Fraction of max health restored on revive.": {
+      "src": "Fraction of max health restored on revive.",
+      "zh": "复活时恢复的最大生命值比例。",
+      "from": "legacy"
+    },
+    "Fraction of max stamina restored on revive.": {
+      "src": "Fraction of max stamina restored on revive.",
+      "zh": "复活时恢复的最大耐力比例。",
+      "from": "legacy"
+    },
+    "How strong the screen wash is. 0 = none, 0.25 = subtle, 0.5 = heavy.": {
+      "src": "How strong the screen wash is. 0 = none, 0.25 = subtle, 0.5 = heavy.",
+      "zh": "屏幕滤镜效果的强度。0 = 无，0.25 = 轻微，0.5 = 浓重。",
+      "from": "legacy"
+    },
+    "Volume of the ghost music. 0 = silent, 1 = full.": {
+      "src": "Volume of the ghost music. 0 = silent, 1 = full.",
+      "zh": "幽灵音乐的音量。0 = 静音，1 = 最大。",
+      "from": "legacy"
+    },
+    "Percentage knocked off every skill when you force-revive via the Spirit.": {
+      "src": "Percentage knocked off every skill when you force-revive via the Spirit.",
+      "zh": "通过灵魂强制复活时，所有技能损失的百分比。",
+      "from": "legacy"
+    },
+    "Percentage of max durability knocked off every currently equipped item (weapon, shield, armor) when you force-revive via the Spirit.": {
+      "src": "Percentage of max durability knocked off every currently equipped item (weapon, shield, armor) when you force-revive via the Spirit.",
+      "zh": "通过灵魂强制复活时，当前已装备的每件物品（武器、盾牌、护甲）损失的最大耐久百分比。",
+      "from": "legacy"
+    },
+    "How long Resurrection Sickness lasts after a Spirit-assisted revive.": {
+      "src": "How long Resurrection Sickness lasts after a Spirit-assisted revive.",
+      "zh": "灵魂协助复活后，复活虚弱的持续时间。",
+      "from": "legacy"
+    },
+    "How much stamina regeneration is reduced by while sick.": {
+      "src": "How much stamina regeneration is reduced by while sick.",
+      "zh": "虚弱期间耐力回复的降低幅度。",
+      "from": "legacy"
+    },
+    "How much shorter newly-eaten food buffs are while sick.": {
+      "src": "How much shorter newly-eaten food buffs are while sick.",
+      "zh": "虚弱期间新吃食物的增益缩短幅度。",
+      "from": "legacy"
+    },
+    "Maximum health you can have while Resurrection Sickness lasts (25 is the no-food baseline, so food can't raise it). Healing stops at this cap. 0 = no cap.": {
+      "src": "Maximum health you can have while Resurrection Sickness lasts (25 is the no-food baseline, so food can't raise it). Healing stops at this cap. 0 = no cap.",
+      "zh": "复活虚弱期间的生命值上限（25 为无食物时的基础值，因此食物无法提高该上限）。治疗在此上限处停止。0 = 不设上限。",
+      "from": "legacy"
+    },
+    "No method named 'Explore' exists on Minimap at all.": {
+      "src": "No method named 'Explore' exists on Minimap at all.",
+      "zh": "Minimap 上根本不存在名为 'Explore' 的方法。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Retrieved {0} items. {1} did not fit and were dropped at your feet.",
+      "replacement": "已取回 {0} 件物品。{1} 件放不下，掉在了你脚边。",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:GhostWalk.GhostWalkController.ReturnGearFromTombstone"
+      ]
+    },
+    {
+      "template": "(Enabled={0}, hasCorpse={1}).",
+      "replacement": "(已启用={0}, 有尸体={1}).",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GhostWalk.GhostWalkController.EnterGhostMode"
+      ]
+    },
+    {
+      "template": "SkipGhostModeRadius ({0}m),",
+      "replacement": "跳过幽灵模式半径 ({0}m),",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GhostWalk.GhostWalkController.EnterGhostMode"
+      ]
+    },
+    {
+      "template": "Retrieved {0} items from your tombstone.",
+      "replacement": "已从墓石取回 {0} 件物品。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GhostWalk.GhostWalkController.ReturnGearFromTombstone"
+      ]
+    },
+    {
+      "template": "Maximum health is limited to {0:0.#} until it fades.",
+      "replacement": "在消退前，生命上限被限制为 {0:0.#}。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GhostWalkController.BuildSicknessTooltip"
+      ]
+    },
+    {
+      "template": "Max health: <color=orange>{0:0.#}</color>",
+      "replacement": "生命上限：<color=orange>{0:0.#}</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SE_ResurrectionSickness.GetTooltipString"
+      ]
+    },
+    {
+      "template": ", max health {0:0.#}",
+      "replacement": "，生命上限 {0:0.#}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SpiritOfResurrectionInteract.GetHoverText"
+      ]
+    },
+    {
+      "template": "<color=orange>-{0:0.#}% to all skills,",
+      "replacement": "<color=orange>-{0:0.#}% 全部技能，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SpiritOfResurrectionInteract.GetHoverText"
+      ]
+    },
+    {
+      "template": "-{0:0.#}% durability on equipped gear,",
+      "replacement": "-{0:0.#}% 已装备物品耐久，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SpiritOfResurrectionInteract.GetHoverText"
+      ]
+    },
+    {
+      "template": "Resurrection Sickness for {0:0.#} min",
+      "replacement": "复活虚弱，持续 {0:0.#} 分钟",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SpiritOfResurrectionInteract.GetHoverText"
+      ]
+    },
+    {
+      "template": "Recently pulled back from death by a Spirit of Resurrection.",
+      "replacement": "最近被复活之灵从死亡中拉回。",
+      "scope": "local"
+    },
+    {
+      "template": "Recently pulled back from death by a Spirit of Resurrection.\nStamina regeneration is reduced and food buffs fade faster.\nMaximum health is limited to {0:0.#} until it fades.",
+      "replacement": "近期被复活之灵从死亡边缘拉回。\n耐力回复降低，食物增益消退更快。\n在消退之前，生命上限被限制为 {0:0.#}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GhostWalk.GhostWalkController.BuildSicknessTooltip"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_norse_vs_kald": {
+      "src": "Cold",
+      "zh": "寒冷"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_legend_use_ring_flight": {
+      "src": "Flight",
+      "zh": "飞行"
+    },
+    "mp_compb_hold_e": {
+      "src": "Hold E",
+      "zh": "长按 E"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "mp_admin_mode_ghost": {
+      "src": "Ghost",
+      "zh": "幽灵"
+    }
+  }
+}

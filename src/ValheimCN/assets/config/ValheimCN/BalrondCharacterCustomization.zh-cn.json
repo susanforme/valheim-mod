@@ -1,0 +1,1359 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondCharacterCustomization",
+    "targetName": "BalrondCharacterCustomization",
+    "targetVersion": "2.0.25",
+    "displayName": "Balrond CharacterCustomization - 角色定制",
+    "md5": "ac3562b09d1f5a5078332a79652055aa",
+    "size": 48963584
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "9 - Diagnostics": "9 - 诊断",
+      "4 - Race Fit": "4 - 种族适配"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "When true, connected clients use the server value for synchronized race settings.",
+          "zh": "为 true 时，连接的客户端使用服务器下发的同步种族设置数值。"
+        }
+      },
+      "1 - General::Enable Custom Races": {
+        "name": "启用自定义种族",
+        "desc": {
+          "src": "Enables custom race selection. When disabled, race controls are hidden and every player is rendered as the default Human race without deleting the stored race selection.",
+          "zh": "启用自定义种族选择。禁用时隐藏种族控件，所有玩家渲染为默认人类种族，但不会删除已存储的种族选择。"
+        }
+      },
+      "1 - General::Enable Tattoos": {
+        "name": "启用纹身",
+        "desc": {
+          "src": "Shows and enables the Tattoo selector. The selector is available even when no tattoo textures are installed, in which case the only choice is None. Disable this for a release that should hide the unfinished tattoo feature; stored tattoo selections are preserved.",
+          "zh": "显示并启用纹身选择器。即使未安装任何纹身贴图，选择器也可用，此时唯一选项是“无”。若发布版本需隐藏未完成的纹身功能，请禁用此项；已存储的纹身选择会保留。"
+        }
+      },
+      "9 - Diagnostics::Enable Debug Diagnostics": {
+        "name": "启用调试诊断",
+        "desc": {
+          "src": "Enables verbose startup, asset, compatibility, UI and model diagnostics, and repeated warnings. Disabled by default: routine messages are silent, real warnings appear once per code location per game process, and errors remain visible. Enable temporarily for troubleshooting.",
+          "zh": "开启详细的启动、资源、兼容性、界面与模型诊断，并输出重复警告。默认关闭：常规信息不输出；真实警告每个代码位置、每个游戏进程只出现一次；错误始终可见。仅在排查问题时临时开启。"
+        }
+      },
+      "4 - Race Fit::Cloth Helmet Uniform Scale": {
+        "name": "布料头盔统一大小",
+        "desc": {
+          "src": "Uniform extra size multiplier used only for runtime-scale-preserved head items on custom races. HelmetPointyHat is a guaranteed exception and uses a shape-preserving compensation wrapper that removes non-uniform Head/Neck race shear while retaining overall race/height scale. Similar cloth/MagicaCloth-style head items are still detected automatically from both the live attachment and source prefab. 1.0 keeps the automatic fit; increase slightly (for example 1.03-1.08) only if extra clearance is needed. Position and rotation are not changed.",
+          "zh": "仅用于自定义种族上含 Cloth/MagicaCloth 式组件的刚性头部附件的统一额外尺寸倍率。1.0 保留英灵神殿原始运行时贴合。仅当布料帽子在更大的自定义种族头部周围需要更多余量时才略微提高（如 1.03-1.08）。位置与旋转不变。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:DatabaseAddMethods.IsObjectDBValid"
+      ],
+      "seg": "dialogs"
+    },
+    "RANDOMIZE": {
+      "src": "RANDOMIZE",
+      "zh": "随机",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "RESET": {
+      "src": "RESET",
+      "zh": "重置",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "LT": {
+      "src": "LT",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "RACE": {
+      "src": "RACE",
+      "zh": "种族",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "BODY TYPE": {
+      "src": "BODY TYPE",
+      "zh": "体型",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Tattoo": {
+      "src": "Tattoo",
+      "zh": "纹身",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Skin slider": {
+      "src": "Skin slider",
+      "zh": "肤色滑块",
+      "homes": [
+        "method:PlayerColors.Launch.AdjustVisibilityAndOffset",
+        "method:PlayerColors.Launch.AdjustVisibilityAndOffsetAndAssignSlider",
+        "method:PlayerColors.Launch.CachePanelsAndSliders"
+      ],
+      "seg": "tips"
+    },
+    "Hair": {
+      "src": "Hair",
+      "zh": "头发",
+      "homes": [
+        "method:PlayerColors.Launch.FixCustomHairAndBeardMaterials",
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips"
+    },
+    "Beard": {
+      "src": "Beard",
+      "zh": "胡须",
+      "homes": [
+        "method:PlayerColors.Launch.FixCustomHairAndBeardMaterials"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:PlayerColors.Launch.GetTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Skin Color": {
+      "src": "Skin Color",
+      "zh": "肤色",
+      "homes": [
+        "method:PlayerColors.Launch.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Enter": {
+      "src": "Enter",
+      "zh": "进入",
+      "homes": [
+        "method:PlayerColors.Launch.StartCharacterEdit"
+      ],
+      "seg": "tips"
+    },
+    "left": {
+      "src": "left",
+      "zh": "左",
+      "homes": [
+        "method:PlayerColors.BodyTypeUI.BuildPanel",
+        "method:PlayerColors.Launch.NormalizeBarberChoice",
+        "method:PlayerColors.RaceUI.BuildBarberSelector",
+        "method:PlayerColors.TattooUI.BuildPanel"
+      ],
+      "seg": "tips"
+    },
+    "right": {
+      "src": "right",
+      "zh": "右",
+      "homes": [
+        "method:PlayerColors.BodyTypeUI.BuildPanel",
+        "method:PlayerColors.Launch.NormalizeBarberChoice",
+        "method:PlayerColors.RaceUI.BuildBarberSelector",
+        "method:PlayerColors.TattooUI.BuildPanel"
+      ],
+      "seg": "tips"
+    },
+    "BalrondCharacterCustomization: Randomize button template was not found.": {
+      "src": "BalrondCharacterCustomization: Randomize button template was not found.",
+      "zh": "BalrondCharacterCustomization: 未找到随机按钮模板。",
+      "homes": [
+        "method:PlayerColors.Launch.CreateRandomizeButton"
+      ],
+      "seg": "tips"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.MakeButton",
+        "method:PlayerColors.SeneaLEditorPane.TryReadSeneaLTheme"
+      ],
+      "seg": "tips"
+    },
+    "BalrondCharacterCustomization: Reset button template was not found.": {
+      "src": "BalrondCharacterCustomization: Reset button template was not found.",
+      "zh": "BalrondCharacterCustomization: 未找到重置按钮模板。",
+      "homes": [
+        "method:PlayerColors.Launch.CreateResetButton"
+      ],
+      "seg": "tips"
+    },
+    "Human": {
+      "src": "Human",
+      "zh": "人类",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization..ctor",
+        "method:PlayerColors.BalrondPlayerCustomization.AnimationCompatibilityLatePass",
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyExternalRaceMorphologyOverlay",
+        "method:PlayerColors.BalrondPlayerCustomization.CanRunWindstridesRaceBridge",
+        "method:PlayerColors.BalrondPlayerCustomization.ClearRaceExtras",
+        "method:PlayerColors.BalrondPlayerCustomization.DestroyRaceEars",
+        "method:PlayerColors.BalrondPlayerCustomization.GetRaceFromPlayerCustomData",
+        "method:PlayerColors.BalrondPlayerCustomization.GetRaceFromPlayerData",
+        "method:PlayerColors.BalrondPlayerCustomization.LateUpdate",
+        "method:PlayerColors.BalrondPlayerCustomization.NormalizeHeadAttachmentInstance",
+        "method:PlayerColors.BalrondPlayerCustomization.OnEquipmentVisualsChanged",
+        "method:PlayerColors.BalrondPlayerCustomization.ReconcileValheimEnforcerCustomData",
+        "method:PlayerColors.BalrondPlayerCustomization.RefreshExternalVisualRootReference",
+        "method:PlayerColors.BalrondPlayerCustomization.RefreshRacePolicy",
+        "method:PlayerColors.BalrondPlayerCustomization.ScheduledMaintenance",
+        "method:PlayerColors.BalrondPlayerCustomization.SetRace",
+        "method:PlayerColors.Launch.RandomizeAppearance",
+        "method:PlayerColors.Launch.ResetAppearance",
+        "method:PlayerColors.RaceManager.Initialize",
+        "method:PlayerColors.RaceManager.NormalizeRaceId",
+        "method:PlayerColors.RaceManager.TryGetRace",
+        "method:PlayerColors.RaceUI.AddDefaultLocalization",
+        "method:PlayerColors.RaceUI.BuildPanel",
+        "method:PlayerColors.RaceUI.GetOrderedRaceIds",
+        "method:PlayerColors.RaceUI.RefreshBarberSelected",
+        "method:PlayerColors.RaceUI.RefreshState",
+        "method:PlayerColors.SeneaLEditorPane.<Build>b__73_2"
+      ],
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization..ctor",
+        "method:PlayerColors.BalrondPlayerCustomization.GetTattooFromPlayerCustomData",
+        "method:PlayerColors.BalrondPlayerCustomization.GetTattooFromPlayerData",
+        "method:PlayerColors.BalrondPlayerCustomization.RefreshTattoo",
+        "method:PlayerColors.BalrondPlayerCustomization.ReleaseTattooComposite",
+        "method:PlayerColors.Launch.RandomizeAppearance",
+        "method:PlayerColors.Launch.ResetAppearance",
+        "method:PlayerColors.TattooManager.GetByOffset",
+        "method:PlayerColors.TattooManager.GetDisplayName",
+        "method:PlayerColors.TattooManager.Initialize",
+        "method:PlayerColors.TattooManager.NormalizeId",
+        "method:PlayerColors.TattooManager.TryGet",
+        "method:PlayerColors.TattooUI.AddDefaultLocalization",
+        "method:PlayerColors.TattooUI.RefreshSelected"
+      ],
+      "seg": "tips"
+    },
+    "Alfir": {
+      "src": "Alfir",
+      "zh": "阿尔菲人",
+      "homes": [
+        "method:PlayerColors.Launch.RandomizeAppearance",
+        "method:PlayerColors.RaceManager.Initialize",
+        "method:PlayerColors.RaceManager.ResolveRuntimeVisualScale",
+        "method:PlayerColors.RaceManager.ValidateRaceContract",
+        "method:PlayerColors.RaceUI.AddDefaultLocalization",
+        "method:PlayerColors.RaceUI.GetOrderedRaceIds"
+      ],
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "homes": [
+        "method:PlayerColors.Launch.RandomizeAppearance",
+        "method:PlayerColors.RaceManager.ApplyRaceSpecificTuning",
+        "method:PlayerColors.RaceManager.Initialize",
+        "method:PlayerColors.RaceManager.ResolveRuntimeVisualScale",
+        "method:PlayerColors.RaceUI.AddDefaultLocalization",
+        "method:PlayerColors.RaceUI.GetOrderedRaceIds"
+      ],
+      "seg": "tips"
+    },
+    "Fuling": {
+      "src": "Fuling",
+      "zh": "丑地精",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.CreateRaceEars",
+        "method:PlayerColors.Launch.RandomizeAppearance",
+        "method:PlayerColors.RaceManager.ApplyRaceSpecificTuning",
+        "method:PlayerColors.RaceManager.Initialize",
+        "method:PlayerColors.RaceManager.ResolveRuntimeVisualScale",
+        "method:PlayerColors.RaceManager.ValidateRaceContract",
+        "method:PlayerColors.RaceUI.AddDefaultLocalization",
+        "method:PlayerColors.RaceUI.GetOrderedRaceIds"
+      ],
+      "seg": "tips"
+    },
+    "SKIN COLOR": {
+      "src": "SKIN COLOR",
+      "zh": "肤色",
+      "homes": [
+        "method:PlayerColors.Launch.CreateHairColorBarberGui",
+        "method:PlayerColors.Launch.CreateHairPanel",
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips"
+    },
+    "HAIR COLOR": {
+      "src": "HAIR COLOR",
+      "zh": "发色",
+      "homes": [
+        "method:PlayerColors.Launch.CreateHairColorBarberGui",
+        "method:PlayerColors.Launch.CreateHairPanel",
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips"
+    },
+    "Red": {
+      "src": "Red",
+      "zh": "红色",
+      "homes": [
+        "method:PlayerColors.Launch.CreateHairColorBarberGui",
+        "method:PlayerColors.Launch.CreateHairPanel"
+      ],
+      "seg": "tips"
+    },
+    "Green": {
+      "src": "Green",
+      "zh": "绿色",
+      "homes": [
+        "method:PlayerColors.Launch.CreateHairColorBarberGui",
+        "method:PlayerColors.Launch.CreateHairPanel"
+      ],
+      "seg": "tips"
+    },
+    "Blue": {
+      "src": "Blue",
+      "zh": "蓝色",
+      "homes": [
+        "method:PlayerColors.Launch.CreateHairColorBarberGui",
+        "method:PlayerColors.Launch.CreateHairPanel"
+      ],
+      "seg": "tips"
+    },
+    "EYE COLOR": {
+      "src": "EYE COLOR",
+      "zh": "瞳色",
+      "homes": [
+        "method:PlayerColors.Launch.CreateHairColorBarberGui",
+        "method:PlayerColors.Launch.CreateHairPanel",
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips"
+    },
+    "Height": {
+      "src": "Height",
+      "zh": "身高",
+      "homes": [
+        "method:PlayerColors.Launch.CreateCharacterHeightGroup"
+      ],
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:PlayerColors.Launch/ZNetScene_Awake_Path/<>c.<Prefix>b__1_0"
+      ],
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable Custom Races": {
+      "src": "Enable Custom Races",
+      "zh": "启用自定义种族",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable Tattoos": {
+      "src": "Enable Tattoos",
+      "zh": "启用纹身",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "9 - Diagnostics": {
+      "src": "9 - Diagnostics",
+      "zh": "9 - 诊断",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable Debug Diagnostics": {
+      "src": "Enable Debug Diagnostics",
+      "zh": "启用调试诊断",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "4 - Race Fit": {
+      "src": "4 - Race Fit",
+      "zh": "4 - 种族适配",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Cloth Helmet Uniform Scale": {
+      "src": "Cloth Helmet Uniform Scale",
+      "zh": "布料头盔统一缩放",
+      "homes": [
+        "method:PlayerColors.RaceCustomizationConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "RacesOfValheim + LinejaeserasRace": {
+      "src": "RacesOfValheim + LinejaeserasRace",
+      "zh": "RacesOfValheim + LinejaeserasRace",
+      "homes": [
+        "method:PlayerColors.CompatibilityManager.get_ExternalRaceOwnerDescription"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:PlayerColors.CompatibilityManager.get_ExternalRaceOwnerDescription",
+        "method:PlayerColors.OdinHorseCompatibilityBridge.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:PlayerColors.CompatibilityManager.AuditKnownAnimationPatchOwners"
+      ],
+      "seg": "tips"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.Initialize",
+        "method:PlayerColors.SeneaLEditorPane.RootOf",
+        "method:PlayerColors.SeneaLUiBridge.Install"
+      ],
+      "seg": "tips"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.AddActions",
+        "method:PlayerColors.SeneaLUiBridge.Install"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "CHARACTER": {
+      "src": "CHARACTER",
+      "zh": "角色",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "HAIR  /  APPEARANCE": {
+      "src": "HAIR  /  APPEARANCE",
+      "zh": "头发 ／ 外观",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips"
+    },
+    "Appearance": {
+      "src": "Appearance",
+      "zh": "外观",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "CUSTOM COLORS": {
+      "src": "CUSTOM COLORS",
+      "zh": "",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.Build"
+      ],
+      "seg": "tips"
+    },
+    "Body": {
+      "src": "Body",
+      "zh": "体型",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.TryReadSeneaLTheme"
+      ],
+      "seg": "tips"
+    },
+    "Button": {
+      "src": "Button",
+      "zh": "按钮",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.TryReadSeneaLTheme"
+      ],
+      "seg": "tips"
+    },
+    "Label": {
+      "src": "Label",
+      "zh": "标签",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.AddChoice",
+        "method:PlayerColors.SeneaLEditorPane.AddRgb",
+        "method:PlayerColors.SeneaLEditorPane.AddSlider"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "数值",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.AddChoice"
+      ],
+      "seg": "tips"
+    },
+    "Next": {
+      "src": "Next",
+      "zh": "下一个",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.AddChoice"
+      ],
+      "seg": "tips"
+    },
+    "Track": {
+      "src": "Track",
+      "zh": "追踪",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.AddSlider"
+      ],
+      "seg": "tips"
+    },
+    "Randomize": {
+      "src": "Randomize",
+      "zh": "随机",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.AddActions"
+      ],
+      "seg": "tips"
+    },
+    "OdinHorse assembly could not be resolved.": {
+      "src": "OdinHorse assembly could not be resolved.",
+      "zh": "无法解析 OdinHorse 程序集。",
+      "homes": [
+        "method:PlayerColors.OdinHorseCompatibilityBridge.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "no compatible mounted predicate or doodad-controller accessor was found.": {
+      "src": "no compatible mounted predicate or doodad-controller accessor was found.",
+      "zh": "未找到兼容的骑乘判定或装饰物控制器访问器。",
+      "homes": [
+        "method:PlayerColors.OdinHorseCompatibilityBridge.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Windstrides assembly could not be resolved.": {
+      "src": "Windstrides assembly could not be resolved.",
+      "zh": "无法解析 Windstrides 程序集。",
+      "homes": [
+        "method:PlayerColors.WindstridesCompatibilityBridge.Install"
+      ],
+      "seg": "tips"
+    },
+    "BowDrawDriver and/or BowAimSpace could not be resolved.": {
+      "src": "BowDrawDriver and/or BowAimSpace could not be resolved.",
+      "zh": "无法解析 BowDrawDriver 和/或 BowAimSpace。",
+      "homes": [
+        "method:PlayerColors.WindstridesCompatibilityBridge.Install"
+      ],
+      "seg": "tips"
+    },
+    "required ApplyPose/RootPosition/ReferenceSpine members were not found with the expected shape.": {
+      "src": "required ApplyPose/RootPosition/ReferenceSpine members were not found with the expected shape.",
+      "zh": "未以预期的结构找到所需的 ApplyPose/RootPosition/ReferenceSpine 成员。",
+      "homes": [
+        "method:PlayerColors.WindstridesCompatibilityBridge.Install"
+      ],
+      "seg": "tips"
+    },
+    "BowAimSpace.ReferenceSpine did not contain a Vector3 value.": {
+      "src": "BowAimSpace.ReferenceSpine did not contain a Vector3 value.",
+      "zh": "BowAimSpace.ReferenceSpine 中未包含 Vector3 值。",
+      "homes": [
+        "method:PlayerColors.WindstridesCompatibilityBridge.Install"
+      ],
+      "seg": "tips"
+    },
+    "Visual": {
+      "src": "Visual",
+      "zh": "外观",
+      "homes": [
+        "method:PlayerColors.RaceManager.FindVisualRoot"
+      ],
+      "seg": "tips"
+    },
+    "Bow": {
+      "src": "Bow",
+      "zh": "弓",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.IsTwoHandedMeleeItem"
+      ],
+      "seg": "tips"
+    },
+    "Crossbow": {
+      "src": "Crossbow",
+      "zh": "弩",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.IsTwoHandedMeleeItem"
+      ],
+      "seg": "tips"
+    },
+    "Head": {
+      "src": "Head",
+      "zh": "头部",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ReportHelmetBindingIfChanged",
+        "method:PlayerColors.RaceManager.ApplyFulingTuning"
+      ],
+      "seg": "tips"
+    },
+    "Neck": {
+      "src": "Neck",
+      "zh": "蜥蛙",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ReportHelmetBindingIfChanged",
+        "method:PlayerColors.RaceManager.ApplyDvergerTuning",
+        "method:PlayerColors.RaceManager.ApplyFulingTuning"
+      ],
+      "seg": "tips"
+    },
+    "Male": {
+      "src": "Male",
+      "zh": "男性",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyBodyTypeToPlayer",
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Female": {
+      "src": "Female",
+      "zh": "女性",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyBodyTypeToPlayer",
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Race": {
+      "src": "Race",
+      "zh": "种族",
+      "homes": [
+        "method:PlayerColors.RaceManager.GetRaceIdFromAssetPath",
+        "method:PlayerColors.RaceManager.GetRaceIdFromName",
+        "method:PlayerColors.RaceManager.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "胸部",
+      "homes": [
+        "method:PlayerColors.RaceManager.ApplyFulingTuning"
+      ],
+      "seg": "tips"
+    },
+    "man": {
+      "src": "man",
+      "zh": "男性",
+      "homes": [
+        "method:PlayerColors.RaceManager.FindMaterialCandidate"
+      ],
+      "seg": "tips"
+    },
+    "woman": {
+      "src": "woman",
+      "zh": "女性",
+      "homes": [
+        "method:PlayerColors.RaceManager.FindMaterialCandidate"
+      ],
+      "seg": "tips"
+    },
+    "Male2": {
+      "src": "Male2",
+      "zh": "男性 2",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Male3": {
+      "src": "Male3",
+      "zh": "男性 3",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Male4": {
+      "src": "Male4",
+      "zh": "男性 4",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Male5": {
+      "src": "Male5",
+      "zh": "男性 5",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Male6": {
+      "src": "Male6",
+      "zh": "男性 6",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Female2": {
+      "src": "Female2",
+      "zh": "女性 2",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Female3": {
+      "src": "Female3",
+      "zh": "女性 3",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Female4": {
+      "src": "Female4",
+      "zh": "女性 4",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Female5": {
+      "src": "Female5",
+      "zh": "女性 5",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Female6": {
+      "src": "Female6",
+      "zh": "女性 6",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ],
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "homes": [
+        "method:PlayerColors.ShaderReplacment.checkNaming",
+        "method:PlayerColors.ShaderReplacment.setProperValue"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ],
+      "seg": "tips"
+    },
+    "[tag_edit_character_button]": {
+      "src": "[tag_edit_character_button]",
+      "zh": "[tag_edit_character_button]",
+      "seg": "runtime"
+    },
+    "[tag_edit_character_panel]": {
+      "src": "[tag_edit_character_panel]",
+      "zh": "[tag_edit_character_panel]",
+      "seg": "runtime"
+    },
+    "BalrondCharacterCustomization: Barber rollback failed; native Cancel will still close the UI.": {
+      "src": "BalrondCharacterCustomization: Barber rollback failed; native Cancel will still close the UI.",
+      "zh": "BalrondCharacterCustomization: 理发师回退失败；原生的「取消」仍会关闭界面。"
+    },
+    "BalrondCharacterCustomization: SeneaL failed-install rollback warning:": {
+      "src": "BalrondCharacterCustomization: SeneaL failed-install rollback warning:",
+      "zh": ""
+    },
+    "BalrondCharacterCustomization: optional SeneaL bridge installation failed:": {
+      "src": "BalrondCharacterCustomization: optional SeneaL bridge installation failed:",
+      "zh": ""
+    },
+    "BalrondCharacterCustomization: SeneaL UI bridge error; native UI remains available:": {
+      "src": "BalrondCharacterCustomization: SeneaL UI bridge error; native UI remains available:",
+      "zh": ""
+    },
+    "initialization failed:": {
+      "src": "initialization failed:",
+      "zh": "初始化失败："
+    },
+    "BalrondCharacterCustomization: Windstrides ApplyPose bridge installed, but ReferenceSpine IL shape differed from the audited build": {
+      "src": "BalrondCharacterCustomization: Windstrides ApplyPose bridge installed, but ReferenceSpine IL shape differed from the audited build",
+      "zh": "BalrondCharacterCustomization: Windstrides ApplyPose 桥已安装，但 ReferenceSpine IL 结构与审核版本不一致"
+    },
+    "BalrondCharacterCustomization: Windstrides race bridge installed on": {
+      "src": "BalrondCharacterCustomization: Windstrides race bridge installed on",
+      "zh": "BalrondCharacterCustomization: Windstrides 种族桥已安装于"
+    },
+    "BalrondCharacterCustomization: Barber implicit cancel rollback failed:": {
+      "src": "BalrondCharacterCustomization: Barber implicit cancel rollback failed:",
+      "zh": ""
+    },
+    "Edit": {
+      "src": "Edit",
+      "zh": "编辑",
+      "seg": "tips"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "JsonData 未初始化",
+      "from": "legacy"
+    },
+    "When true, connected clients use the server value for synchronized race settings.": {
+      "src": "When true, connected clients use the server value for synchronized race settings.",
+      "zh": "为 true 时，已连接客户端的种族同步设置采用服务器数值。",
+      "from": "legacy"
+    },
+    "Enables custom race selection. When disabled, race controls are hidden and every player is rendered as the default Human race without deleting the stored race selection.": {
+      "src": "Enables custom race selection. When disabled, race controls are hidden and every player is rendered as the default Human race without deleting the stored race selection.",
+      "zh": "启用自定义种族选择。禁用后隐藏种族控件，所有玩家按默认人类种族渲染，但不删除已保存的种族选择。",
+      "from": "legacy"
+    },
+    "Shows and enables the Tattoo selector. The selector is available even when no tattoo textures are installed, in which case the only choice is None. Disable this for a release that should hide the unfinished tattoo feature; stored tattoo selections are preserved.": {
+      "src": "Shows and enables the Tattoo selector. The selector is available even when no tattoo textures are installed, in which case the only choice is None. Disable this for a release that should hide the unfinished tattoo feature; stored tattoo selections are preserved.",
+      "zh": "显示并启用纹身选择器。即使未安装纹身贴图也可用，此时唯一选项为无。若发行版需隐藏未完成的纹身功能，可禁用；已保存的纹身选择会保留。",
+      "from": "legacy"
+    },
+    "Enables verbose BalrondRaceCustomization diagnostics. Disabled by default. Enable temporarily when comparing helmet attachment behavior.": {
+      "src": "Enables verbose BalrondRaceCustomization diagnostics. Disabled by default. Enable temporarily when comparing helmet attachment behavior.",
+      "zh": "启用 BalrondRaceCustomization 详细诊断。默认禁用。对比头盔挂载行为时可临时启用。",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}: {1} {2} is below the supported compatibility baseline",
+      "replacement": "{0}: {1} {2} 低于受支持的兼容性基线",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.CompatibilityManager.Initialize"
+      ]
+    },
+    {
+      "template": "{0}: compatibility detected {1} {2} (minimum {3}, OK).",
+      "replacement": "{0}: 检测到兼容性 {1} {2}（最低 {3}，正常）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.CompatibilityManager.Initialize"
+      ]
+    },
+    {
+      "template": "{0}: compatibility audit complete; {1}/{2} known mod(s) detected.",
+      "replacement": "{0}: 兼容性审计完成；检测到 {1}/{2} 个已知 MOD。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.CompatibilityManager.Initialize"
+      ]
+    },
+    {
+      "template": "{0}: Race bone '{1}' drifted from {2} to expected {3}; promoted to hot guard.",
+      "replacement": "{0}: 种族骨骼 '{1}' 从 {2} 偏移到预期 {3}；已提升为热监视。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.LateUpdate"
+      ]
+    },
+    {
+      "template": "live Spine reference Y={0:F5},",
+      "replacement": "实时 Spine 参考 Y={0:F5}，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.CaptureWindstridesReferenceSpine"
+      ]
+    },
+    {
+      "template": "{0}: only {1}/{2} authored bone paths matched",
+      "replacement": "{0}: 仅 {1}/{2} 条作者骨骼路径匹配",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyExternalRaceMorphologyOverlay"
+      ]
+    },
+    {
+      "template": "[BRC HelmetDiag] donorChild[{0}] attachCandidate={1}",
+      "replacement": "[BRC HelmetDiag] donorChild[{0}] attachCandidate={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ReportHelmetBindingIfChanged"
+      ]
+    },
+    {
+      "template": "mode=detached-world-isolation race={0} userUniform={1:F4}",
+      "replacement": "mode=detached-world-isolation race={0} userUniform={1:F4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyKnownRuntimeScaleHeadgearRule"
+      ]
+    },
+    {
+      "template": "mode=uniform-wrapper factor={0:F4}",
+      "replacement": "mode=uniform-wrapper factor={0:F4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyClothHelmetSpecialRule"
+      ]
+    },
+    {
+      "template": "{0}: external-race Body Type slot preparation failed for {1};",
+      "replacement": "{0}: 外部种族 Body Type 槽位准备失败，对象 {1}；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyBodyTypeToPlayer"
+      ]
+    },
+    {
+      "template": "{0}: external race mod rejected BRC Body Type {1} (model {2});",
+      "replacement": "{0}: 外部种族 MOD 拒绝了 BRC Body Type {1}（模型 {2}）；",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ApplyBodyTypeToPlayer"
+      ]
+    },
+    {
+      "template": "({0} authored scaled bones, {1} extras).",
+      "replacement": "（{0} 个作者定义的缩放骨骼，{1} 个额外项）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.RaceManager.Initialize"
+      ]
+    },
+    {
+      "template": "{0}: Race '{1}' extra '{2}' is outside the detected skeleton; slot {3} skipped.",
+      "replacement": "{0}: 种族 '{1}' 的附加件 '{2}' 位于检测到的骨架之外；槽位 {3} 已跳过。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.RaceManager.AddExtraIfPresent"
+      ]
+    },
+    {
+      "template": "{0} -> {1} for custom body types.",
+      "replacement": "{0} -> {1}，用于自定义体型。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.EnsureAdditionalModels"
+      ]
+    },
+    {
+      "template": "initialization failed: {0}: {1}",
+      "replacement": "初始化失败：{0}: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PlayerColors.OdinHorseCompatibilityBridge.Initialize"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_lname_n_axe_2": {
+      "src": "Beard",
+      "zh": "胡须",
+      "homes": [
+        "method:PlayerColors.Launch.FixCustomHairAndBeardMaterials"
+      ]
+    },
+    "brc_skin_color": {
+      "src": "Skin Color",
+      "zh": "肤色",
+      "homes": [
+        "method:PlayerColors.Launch.AddTranslations"
+      ]
+    },
+    "mp_newest_snap_left": {
+      "src": "left",
+      "zh": "左",
+      "homes": [
+        "method:PlayerColors.BodyTypeUI.BuildPanel",
+        "method:PlayerColors.Launch.NormalizeBarberChoice",
+        "method:PlayerColors.RaceUI.BuildBarberSelector",
+        "method:PlayerColors.TattooUI.BuildPanel"
+      ]
+    },
+    "mp_newest_snap_right": {
+      "src": "right",
+      "zh": "右",
+      "homes": [
+        "method:PlayerColors.BodyTypeUI.BuildPanel",
+        "method:PlayerColors.Launch.NormalizeBarberChoice",
+        "method:PlayerColors.RaceUI.BuildBarberSelector",
+        "method:PlayerColors.TattooUI.BuildPanel"
+      ]
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.MakeButton",
+        "method:PlayerColors.SeneaLEditorPane.TryReadSeneaLTheme"
+      ]
+    },
+    "brc_race_alfir": {
+      "src": "Alfir",
+      "zh": "阿尔菲人",
+      "homes": [
+        "method:PlayerColors.Launch.RandomizeAppearance",
+        "method:PlayerColors.RaceManager.Initialize",
+        "method:PlayerColors.RaceManager.ResolveRuntimeVisualScale",
+        "method:PlayerColors.RaceManager.ValidateRaceContract",
+        "method:PlayerColors.RaceUI.AddDefaultLocalization",
+        "method:PlayerColors.RaceUI.GetOrderedRaceIds"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:PlayerColors.CompatibilityManager.AuditKnownAnimationPatchOwners",
+        "method:PlayerColors.Launch/ObjectDB_Awake_Path",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_hall_edit": {
+      "src": "Edit",
+      "zh": "编辑"
+    },
+    "carturpins_tick": {
+      "src": "Tick",
+      "zh": "蜱虫",
+      "homes": [
+        "method:PlayerColors.SeneaLUiBridge.Install"
+      ]
+    },
+    "mp_lrune_next": {
+      "src": "Next",
+      "zh": "下一个",
+      "homes": [
+        "method:PlayerColors.SeneaLEditorPane.AddChoice"
+      ]
+    },
+    "item_ecp_spine": {
+      "src": "Spine",
+      "zh": "脊骨",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ResolveWindstridesSpineBone",
+        "method:PlayerColors.RaceManager.ApplyFulingTuning"
+      ]
+    },
+    "ecf_ui_slot_head": {
+      "src": "Head",
+      "zh": "头部",
+      "homes": [
+        "method:PlayerColors.BalrondPlayerCustomization.ReportHelmetBindingIfChanged",
+        "method:PlayerColors.RaceManager.ApplyFulingTuning"
+      ]
+    },
+    "mp_compa_woman": {
+      "src": "woman",
+      "zh": "女性",
+      "homes": [
+        "method:PlayerColors.RaceManager.FindMaterialCandidate"
+      ]
+    },
+    "brc_body_male2": {
+      "src": "Male2",
+      "zh": "男性 2",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_male3": {
+      "src": "Male3",
+      "zh": "男性 3",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_male4": {
+      "src": "Male4",
+      "zh": "男性 4",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_male5": {
+      "src": "Male5",
+      "zh": "男性 5",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_male6": {
+      "src": "Male6",
+      "zh": "男性 6",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_female2": {
+      "src": "Female2",
+      "zh": "女性 2",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_female3": {
+      "src": "Female3",
+      "zh": "女性 3",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_female4": {
+      "src": "Female4",
+      "zh": "女性 4",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_female5": {
+      "src": "Female5",
+      "zh": "女性 5",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "brc_body_female6": {
+      "src": "Female6",
+      "zh": "女性 6",
+      "homes": [
+        "method:PlayerColors.BodyTypeManager.GetId",
+        "method:PlayerColors.BodyTypeManager.Initialize",
+        "method:PlayerColors.BodyTypeUI.AddDefaultLocalization"
+      ]
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "rov_compendium_dvergar_weapon_crossbow": {
+      "src": "Crossbow",
+      "zh": "弩"
+    },
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义"
+    },
+    "vnpc_look_hair": {
+      "src": "Hair",
+      "zh": "头发"
+    },
+    "vnpc_look_beard": {
+      "src": "Beard",
+      "zh": "胡须"
+    },
+    "rov_race_human_name": {
+      "src": "Human",
+      "zh": "人类"
+    },
+    "mp_choice_green": {
+      "src": "Green",
+      "zh": "绿色"
+    },
+    "vnpc_look_height": {
+      "src": "Height",
+      "zh": "高度"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    },
+    "mp_armpaint_slot_chest": {
+      "src": "Chest",
+      "zh": "胸部"
+    },
+    "vnpc_look_female": {
+      "src": "woman",
+      "zh": "女"
+    }
+  },
+  "officialKeys": [
+    "$tag_edit_character_button",
+    "$tag_edit_character_panel"
+  ]
+}

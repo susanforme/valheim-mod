@@ -1,0 +1,334 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.ZBalrondWeaponCrate",
+    "targetName": "BalrondWeaponCrate",
+    "targetVersion": "0.1.1",
+    "displayName": "Balrond WeaponCrate - 武器箱",
+    "md5": "5acff48676ef39ab8d2a35ecc935bad4",
+    "size": 764416
+  },
+  "objects": {
+    "config_section": {
+      "Server": "服务器",
+      "Filtering": "筛选",
+      "Costs": "消耗",
+      "Diagnostics": "诊断"
+    },
+    "config": {
+      "Server::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Lock synchronized ZBalrondWeaponCrate settings to the server/host values.",
+          "zh": "将 ZBalrondWeaponCrate 设置锁定同步到服务器/房主数值。"
+        }
+      },
+      "Filtering::ShieldsAreWeapons": {
+        "name": "盾牌视为武器",
+        "desc": {
+          "src": "Treat shields as weapon entries instead of armor entries.",
+          "zh": "将盾牌视为武器条目而非护甲条目。"
+        }
+      },
+      "Filtering::RequireAttachChild": {
+        "name": "需要 Attach 子物体",
+        "desc": {
+          "src": "Only expose item prefabs that contain an 'attach' child transform.",
+          "zh": "只暴露含有 'attach' 子变换的物品预制体。"
+        }
+      },
+      "Filtering::ManualIncludeWeapons": {
+        "name": "手动包含武器",
+        "desc": {
+          "src": "Comma-separated prefab IDs that should be considered for the weapon category.",
+          "zh": "逗号分隔的预制体 ID，视为武器类别。"
+        }
+      },
+      "Filtering::ManualIncludeArmors": {
+        "name": "手动包含护甲",
+        "desc": {
+          "src": "Comma-separated prefab IDs that should be considered for the armor category.",
+          "zh": "逗号分隔的预制体 ID，视为护甲类别。"
+        }
+      },
+      "Filtering::ManualExclude": {
+        "name": "手动排除",
+        "desc": {
+          "src": "Comma-separated prefab IDs to exclude from Weapon Crate build-piece generation.",
+          "zh": "逗号分隔的预制体 ID，排除在武器箱建筑件生成之外。"
+        }
+      },
+      "Costs::ForceCostToSelf": {
+        "name": "强制消耗自身",
+        "desc": {
+          "src": "When enabled, generated display pieces cost copies of the displayed item itself.",
+          "zh": "启用时，生成的展示件消耗所展示物品本身的副本。"
+        }
+      },
+      "Costs::CostAmount": {
+        "name": "消耗数量",
+        "desc": {
+          "src": "Number of copies of the displayed item required when ForceCostToSelf is enabled.",
+          "zh": "启用 ForceCostToSelf 时所需展示物品的副本数量。"
+        }
+      },
+      "Diagnostics::DebugLogging": {
+        "name": "调试日志",
+        "desc": {
+          "src": "Enable additional ZBalrondWeaponCrate diagnostic logging. Local client setting; not synchronized.",
+          "zh": "启用额外的 ZBalrondWeaponCrate 诊断日志。本地客户端设置；不同步。"
+        }
+      },
+      "Diagnostics::AudioDebugLogging": {
+        "name": "音频调试日志",
+        "desc": {
+          "src": "Enable detailed AudioRoutingService logging. Local client setting; not synchronized.",
+          "zh": "启用详细的音频路由服务日志。本地客户端设置；不同步。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Master Mixer": {
+      "src": "Master Mixer",
+      "zh": "主混音器",
+      "seg": "names"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:DatabaseAddMethods.IsObjectDBValid"
+      ],
+      "seg": "dialogs"
+    },
+    "sfx_/vfx_/fx_ GameObject name": {
+      "src": "sfx_/vfx_/fx_ GameObject name",
+      "zh": "sfx_/vfx_/fx_ 游戏对象名称",
+      "seg": "tips"
+    },
+    "ZSFX context": {
+      "src": "ZSFX context",
+      "zh": "ZSFX 上下文",
+      "seg": "tips"
+    },
+    "default SFX fallback": {
+      "src": "default SFX fallback",
+      "zh": "默认音效回退",
+      "seg": "tips"
+    },
+    "effect": {
+      "src": "effect",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "matching runtime mixer-group name": {
+      "src": "matching runtime mixer-group name",
+      "zh": "匹配的运行时混音组名称",
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "主控",
+      "seg": "tips"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Server": {
+      "src": "Server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "Lock synchronized ZBalrondWeaponCrate settings to the server/host values.": {
+      "src": "Lock synchronized ZBalrondWeaponCrate settings to the server/host values.",
+      "zh": "将 ZBalrondWeaponCrate 设置锁定同步到服务器/房主数值。",
+      "seg": "tips"
+    },
+    "Filtering": {
+      "src": "Filtering",
+      "zh": "筛选",
+      "seg": "tips"
+    },
+    "Treat shields as weapon entries instead of armor entries.": {
+      "src": "Treat shields as weapon entries instead of armor entries.",
+      "zh": "将盾牌视为武器条目而非护甲条目。",
+      "seg": "tips"
+    },
+    "Only expose item prefabs that contain an 'attach' child transform.": {
+      "src": "Only expose item prefabs that contain an 'attach' child transform.",
+      "zh": "只暴露含有 'attach' 子变换的物品预制体。",
+      "seg": "tips"
+    },
+    "Comma-separated prefab IDs that should be considered for the weapon category.": {
+      "src": "Comma-separated prefab IDs that should be considered for the weapon category.",
+      "zh": "逗号分隔的预制体 ID，视为武器类别。",
+      "seg": "tips"
+    },
+    "Comma-separated prefab IDs that should be considered for the armor category.": {
+      "src": "Comma-separated prefab IDs that should be considered for the armor category.",
+      "zh": "逗号分隔的预制体 ID，视为护甲类别。",
+      "seg": "tips"
+    },
+    "Comma-separated prefab IDs to exclude from Weapon Crate build-piece generation.": {
+      "src": "Comma-separated prefab IDs to exclude from Weapon Crate build-piece generation.",
+      "zh": "逗号分隔的预制体 ID，排除在武器箱建筑件生成之外。",
+      "seg": "tips"
+    },
+    "Costs": {
+      "src": "Costs",
+      "zh": "消耗",
+      "seg": "tips"
+    },
+    "When enabled, generated display pieces cost copies of the displayed item itself.": {
+      "src": "When enabled, generated display pieces cost copies of the displayed item itself.",
+      "zh": "启用时，生成的展示件消耗所展示物品本身的副本。",
+      "seg": "tips"
+    },
+    "Number of copies of the displayed item required when ForceCostToSelf is enabled.": {
+      "src": "Number of copies of the displayed item required when ForceCostToSelf is enabled.",
+      "zh": "启用 ForceCostToSelf 时所需展示物品的副本数量。",
+      "seg": "tips"
+    },
+    "Diagnostics": {
+      "src": "Diagnostics",
+      "zh": "诊断",
+      "seg": "tips"
+    },
+    "Enable additional ZBalrondWeaponCrate diagnostic logging. Local client setting; not synchronized.": {
+      "src": "Enable additional ZBalrondWeaponCrate diagnostic logging. Local client setting; not synchronized.",
+      "zh": "启用额外的 ZBalrondWeaponCrate 诊断日志。本地客户端设置；不同步。",
+      "seg": "tips"
+    },
+    "Enable detailed AudioRoutingService logging. Local client setting; not synchronized.": {
+      "src": "Enable detailed AudioRoutingService logging. Local client setting; not synchronized.",
+      "zh": "启用详细的音频路由服务日志。本地客户端设置；不同步。",
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "seg": "tips"
+    },
+    "Particles/Standard Surface2": {
+      "src": "Particles/Standard Surface2",
+      "zh": "Particles/Standard Surface2",
+      "seg": "tips"
+    },
+    "Particles/Standard Unlit2": {
+      "src": "Particles/Standard Unlit2",
+      "zh": "Particles/Standard Unlit2",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "effects": {
+      "src": "effects",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "old mixer-group name:": {
+      "src": "old mixer-group name:",
+      "zh": "原混音器组名称："
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "未初始化的 JsonData",
+      "from": "legacy"
+    },
+    "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.": {
+      "src": "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.",
+      "zh": "未找到运行时 SFX 混音器组。回退到 AudioMan 主输出组。",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "WeaponCrate pieces ensured. Weapons={0} Armors={1} Skipped(NoIcon)={2} Skipped(NoVisual)={3}",
+      "replacement": "WeaponCrate 部件已确保。Weapons={0} Armors={1} Skipped(NoIcon)={2} Skipped(NoVisual)={3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondWeaponCrate.WeaponCrateBuilder.BuildWeaponCratePieces"
+      ]
+    },
+    {
+      "template": "old mixer-group name: {0}",
+      "replacement": "旧混音器组名：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_choice_server": {
+      "src": "Server",
+      "zh": "服务器"
+    }
+  }
+}

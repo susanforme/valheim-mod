@@ -1,0 +1,3008 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "wubarrk.njord",
+    "targetName": "Njord",
+    "targetVersion": "2.0.7",
+    "displayName": "Njord - 航海系统",
+    "md5": "7360912cc13bb3d1d571c027fdc5f199",
+    "size": 273920
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Wind System": "2 - 风力系统",
+      "3 - Steering": "3 - 转向",
+      "4 - Acceleration": "4 - 加速",
+      "5 - Sails": "5 - 船帆",
+      "6 - Speed Limits": "6 - 速度上限",
+      "9 - VFX": "9 - 特效",
+      "10 - Debug": "10 - 调试",
+      "11 - BarrkBOT Export": "11 - BarrkBOT 导出",
+      "12 - Shipwright": "12 - 造船师",
+      "13 - Hull Upgrades": "13 - 船体升级",
+      "HUD": "界面显示",
+      "7 - OdinShip Speed Limits": "7 - 奥丁之船速度上限",
+      "8 - OdinShipPlus Speed Limits": "8 - 奥丁之船 Plus 速度上限"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only.",
+          "zh": "开启后配置被锁定，只有服务器管理员能改。"
+        }
+      },
+      "2 - Wind System::Wind_SystemEnable": {
+        "name": "启用风系统",
+        "desc": {
+          "src": "Master switch for Njord wind physics and UI.",
+          "zh": "尼约德风物理与界面的总开关。"
+        }
+      },
+      "2 - Wind System::Wind_AlwaysFull": {
+        "name": "永远满顺风",
+        "desc": {
+          "src": "Always gives perfect tailwind, ignoring all other rules.",
+          "zh": "永远给出完美的顺风，忽略其他所有规则。"
+        }
+      },
+      "2 - Wind System::Wind_NoDeadZone": {
+        "name": "风无死区",
+        "desc": {
+          "src": "[EXPERIMENTAL] Enables nudging the wind just out of the dead zone (to the 130° edge).",
+          "zh": "[实验性] 允许把风轻推出死区（推到 130° 的边缘）。"
+        }
+      },
+      "2 - Wind System::Wind_BlendToFull": {
+        "name": "风过渡到满顺风",
+        "desc": {
+          "src": "[EXPERIMENTAL] Enables nudging the wind from the crosswind line to the perfect tailwind line.",
+          "zh": "[实验性] 允许把风从横风线推向完美顺风线。"
+        }
+      },
+      "2 - Wind System::Wind_BlendRate": {
+        "name": "风调整速率",
+        "desc": {
+          "src": "How fast the wind adjusts (degrees per second). [Range: 0f - 180f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "风调整的快慢（度/秒）。\n取值范围：0 - 180。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "2 - Wind System::Wind_GracePeriodDelay": {
+        "name": "风力宽限期",
+        "desc": {
+          "src": "Delay in seconds before the wind system starts assisting. [Range: 0f - 60f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "风系统开始助力前的延迟（秒）。\n取值范围：0 - 60。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "3 - Steering::SteeringMultiplier": {
+        "name": "转向倍数",
+        "desc": {
+          "src": "Multiplier applied to rudder steering. [Range: 0.1f - 10f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "作用于舵转向的倍数。\n取值范围：0.1 - 10。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "4 - Acceleration::AccelerationMultiplier": {
+        "name": "加速倍数",
+        "desc": {
+          "src": "Acceleration multiplier. [Range: 0.1f - 10f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "加速度倍数。\n取值范围：0.1 - 10。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "4 - Acceleration::BaseForwardForce": {
+        "name": "基础前进推力",
+        "desc": {
+          "src": "Base forward force. [Range: 0f - 10f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "基础前进推力。\n取值范围：0 - 10。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "4 - Acceleration::BaseReverseForce": {
+        "name": "基础倒车推力",
+        "desc": {
+          "src": "Base reverse force. [Range: 0f - 10f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "基础倒车推力。\n取值范围：0 - 10。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "5 - Sails::SailForwardForce": {
+        "name": "收帆前进推力",
+        "desc": {
+          "src": "Forward force when sails are down. [Range: 0f - 10f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "收帆时的前进推力。\n取值范围：0 - 10。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "5 - Sails::HalfSailForce": {
+        "name": "半帆推力",
+        "desc": {
+          "src": "Forward force at half sail. [Range: 0f - 10f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "半帆时的前进推力。\n取值范围：0 - 10。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "5 - Sails::FullSailForce": {
+        "name": "满帆推力",
+        "desc": {
+          "src": "Forward force at full sail. [Range: 0f - 20f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "满帆时的前进推力。\n取值范围：0 - 20。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "5 - Sails::ReverseKick": {
+        "name": "倒车反冲",
+        "desc": {
+          "src": "Reverse kick multiplier. [Range: 0f - 10f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "倒车反冲倍数。\n取值范围：0 - 10。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "6 - Speed Limits::MaxSpeed_Raft": {
+        "name": "木筏速度上限",
+        "desc": {
+          "src": "Absolute max speed for the Raft (m/s). [Range: 1f - 100f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "木筏的绝对最高速度（米/秒）。\n取值范围：1 - 100。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "6 - Speed Limits::MaxSpeed_Karve": {
+        "name": "维京船速度上限",
+        "desc": {
+          "src": "Absolute max speed for the Karve (m/s). [Range: 1f - 100f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "维京船的绝对最高速度（米/秒）。\n取值范围：1 - 100。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "6 - Speed Limits::MaxSpeed_Longship": {
+        "name": "维京长船速度上限",
+        "desc": {
+          "src": "Absolute max speed for the Longship (m/s). [Range: 1f - 100f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "维京长船的绝对最高速度（米/秒）。\n取值范围：1 - 100。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "6 - Speed Limits::MaxSpeed_Drakkar": {
+        "name": "灰烬长船速度上限",
+        "desc": {
+          "src": "Absolute max speed for the Drakkar (m/s). [Range: 1f - 100f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "灰烬长船的绝对最高速度（米/秒）。\n取值范围：1 - 100。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "9 - VFX::VFX_Enable": {
+        "name": "启用特效",
+        "desc": {
+          "src": "Enable rune VFX.",
+          "zh": "启用符文特效。"
+        }
+      },
+      "9 - VFX::VFX_Color": {
+        "name": "特效颜色",
+        "desc": {
+          "src": "Rune VFX color.",
+          "zh": "符文特效的颜色。"
+        }
+      },
+      "10 - Debug::Debug_Enable": {
+        "name": "启用调试",
+        "desc": {
+          "src": "Master switch to enable Njord debug logs.",
+          "zh": "尼约德调试日志的总开关。"
+        }
+      },
+      "10 - Debug::Debug_PhysicsWind": {
+        "name": "调试风与物理",
+        "desc": {
+          "src": "Enable logging for Wind calculations and Physics.",
+          "zh": "为风计算与物理开启日志。"
+        }
+      },
+      "10 - Debug::Debug_AuthControl": {
+        "name": "调试权限与控制",
+        "desc": {
+          "src": "Enable logging for ship ownership and control.",
+          "zh": "为船只归属与控制开启日志。"
+        }
+      },
+      "10 - Debug::Debug_Shipwright": {
+        "name": "调试造船师",
+        "desc": {
+          "src": "Enable logging for the Harbourmaster, the shipyard and hull tiers.",
+          "zh": "为港务长、船坞与船体等级开启日志。"
+        }
+      },
+      "11 - BarrkBOT Export::Barrkbot_Enable": {
+        "name": "启用 Barrkbot",
+        "desc": {
+          "src": "Write boat counts and top-speed records to BepInEx/config/Njord/barrkbot_boats.json for BarrkBOT to read. Server-side file; clients only sample and report.",
+          "zh": "把船只数量与最高速记录写到 BepInEx/config/Njord/barrkbot_boats.json 供 BarrkBOT 读取。这是服务端文件；客户端只做采样与上报。"
+        }
+      },
+      "11 - BarrkBOT Export::Barrkbot_WriteInterval": {
+        "name": "Barrkbot 写入间隔",
+        "desc": {
+          "src": "How often the server rewrites the export file, in seconds. Only rewrites when something changed. [Range: 5f - 3600f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "服务器改写导出文件的间隔（秒）。只在有变化时才重写。\n取值范围：5 - 3600。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "11 - BarrkBOT Export::Barrkbot_CensusInterval": {
+        "name": "Barrkbot 普查间隔",
+        "desc": {
+          "src": "How often the server counts the boats in the world, in seconds. This sweeps every ship ZDO and is the expensive half of the export, so it runs far less often than the speed table. [Range: 60f - 86400f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "服务器清点世界内船只的间隔（秒）。这一步会扫过所有船只 ZDO，是导出里最费的一半，所以比速度表少跑得多。\n取值范围：60 - 86400。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "11 - BarrkBOT Export::Barrkbot_MinSpeed": {
+        "name": "Barrkbot 最低速度",
+        "desc": {
+          "src": "Speeds below this (m/s) are ignored when recording, to keep drifting hulls out of the table. [Range: 0f - 100f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "低于此速度（米/秒）的记录会被忽略，免得漂着的船体混进表里。\n取值范围：0 - 100。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "11 - BarrkBOT Export::Barrkbot_Sailors_Enable": {
+        "name": "Barrkbot 船员数据",
+        "desc": {
+          "src": "Also write per-player sailing stats to BepInEx/config/Njord/barrkbot_sailors.json (distance sailed, time at the helm, boats wrecked and christened, per-hull bests). Requires Barrkbot_Enable. Turn off to publish fleet data without naming individual players.",
+          "zh": "同时把每位玩家的航海统计写到 BepInEx/config/Njord/barrkbot_sailors.json（航行距离、掌舵时长、弄沉与命名的船数、各船体最佳成绩）。需要开启 Barrkbot_Enable。关掉即可只公布舰队数据、不点名到个人。"
+        }
+      },
+      "11 - BarrkBOT Export::Barrkbot_RowBudget": {
+        "name": "Barrkbot 行数预算",
+        "desc": {
+          "src": "Rendered characters of rows per export file before it rolls over into a numbered continuation (_2, _3, ...). Match this to the reader's row budget. [Range: 200f - 100000f].\nNote: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+          "zh": "每个导出文件在滚到编号续篇（_2、_3……）之前渲染的行字符数。请与读取方的行预算对齐。\n取值范围：200 - 100000。\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。"
+        }
+      },
+      "12 - Shipwright::Vendor_Enable": {
+        "name": "启用商人",
+        "desc": {
+          "src": "Master switch for the Harbourmaster, the shop and the first-boat grant.",
+          "zh": "港务长、商店与首船赠送的总开关。"
+        }
+      },
+      "12 - Shipwright::Vendor_AutoPlace": {
+        "name": "商人自动安置",
+        "desc": {
+          "src": "Place the Harbourmaster automatically on the shoreline nearest the world spawn the first time a player loads that zone. Turn off to place her by hand with njord.harbour.place.",
+          "zh": "在玩家首次加载该区域时，自动把港务长安置到离世界出生点最近的岸线上。关掉则用 njord.harbour.place 手动安置。"
+        }
+      },
+      "12 - Shipwright::Vendor_Name": {
+        "name": "商人名字",
+        "desc": {
+          "src": "The name she goes by, on the hover label and at the top of her shop.",
+          "zh": "她在悬浮标签上和商店顶部显示的名字。"
+        },
+        "value": {
+          "src": "Harbourmaster",
+          "zh": ""
+        }
+      },
+      "12 - Shipwright::Vendor_HullList": {
+        "name": "商人船体清单",
+        "desc": {
+          "src": "Comma-separated prefab names of the hulls she sells, in order. Leave empty to offer every hull registered in the world, including modded ones.",
+          "zh": "她出售的船体预制体名，用逗号分隔，按顺序排列。留空则提供世界中注册的全部船体，包括模组添加的。"
+        }
+      },
+      "12 - Shipwright::Vendor_FirstBoat_Enable": {
+        "name": "启用首船赠送",
+        "desc": {
+          "src": "Give every player one free hull, once per player, for as long as this world exists.",
+          "zh": "给每位玩家一艘免费船体，每人一次，只要这个世界还在。"
+        }
+      },
+      "12 - Shipwright::Vendor_FirstBoat_Hull": {
+        "name": "首船船体",
+        "desc": {
+          "src": "Prefab name of the hull given away. Must carry a Ship component.",
+          "zh": "赠送船体的预制体名。必须带 Ship 组件。"
+        },
+        "value": {
+          "src": "Karve",
+          "zh": ""
+        }
+      },
+      "12 - Shipwright::Vendor_Cost_Default": {
+        "name": "默认价格",
+        "desc": {
+          "src": "Cost for any hull with no entry of its own - modded hulls included. Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".",
+          "zh": "没有单独定价的船体（含模组船体）都按这个价。价格写成 预制体:数量，用逗号分隔。例如 \"FineWood:60,DeerHide:20,BronzeNail:120\"。"
+        },
+        "value": {
+          "src": "Wood:60",
+          "zh": ""
+        }
+      },
+      "12 - Shipwright::Vendor_Cost_Raft": {
+        "name": "木筏价格",
+        "desc": {
+          "src": "Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".",
+          "zh": "价格写成 预制体:数量，用逗号分隔。例如 \"FineWood:60,DeerHide:20,BronzeNail:120\"。"
+        },
+        "value": {
+          "src": "Wood:40,LeatherScraps:12",
+          "zh": ""
+        }
+      },
+      "12 - Shipwright::Vendor_Cost_Karve": {
+        "name": "维京船价格",
+        "desc": {
+          "src": "Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".",
+          "zh": "价格写成 预制体:数量，用逗号分隔。例如 \"FineWood:60,DeerHide:20,BronzeNail:120\"。"
+        },
+        "value": {
+          "src": "FineWood:60,DeerHide:20,BronzeNails:80,Resin:40",
+          "zh": ""
+        }
+      },
+      "12 - Shipwright::Vendor_Cost_Longship": {
+        "name": "维京长船价格",
+        "desc": {
+          "src": "Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".",
+          "zh": "价格写成 预制体:数量，用逗号分隔。例如 \"FineWood:60,DeerHide:20,BronzeNail:120\"。"
+        },
+        "value": {
+          "src": "FineWood:80,ElderBark:80,IronNails:100,DeerHide:20",
+          "zh": ""
+        }
+      },
+      "12 - Shipwright::Vendor_Cost_Drakkar": {
+        "name": "灰烬长船价格",
+        "desc": {
+          "src": "Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".",
+          "zh": "价格写成 预制体:数量，用逗号分隔。例如 \"FineWood:60,DeerHide:20,BronzeNail:120\"。"
+        },
+        "value": {
+          "src": "FineWood:80,ElderBark:80,IronNails:100,BlackMetal:60",
+          "zh": ""
+        }
+      },
+      "13 - Hull Upgrades::Upgrade_Enable": {
+        "name": "启用升级",
+        "desc": {
+          "src": "Allow hulls to be upgraded at the Harbourmaster.",
+          "zh": "允许在港务长处升级船体。"
+        }
+      },
+      "13 - Hull Upgrades::Upgrade_MaxTier": {
+        "name": "最高等级",
+        "desc": {
+          "src": "Highest tier a hull can reach. Tier 1 is an unupgraded hull. [Range: 1 - 4].",
+          "zh": "船体能达到的最高等级。1 级是未升级的船体。"
+        }
+      },
+      "13 - Hull Upgrades::Upgrade_Tier2": {
+        "name": "2 级升级",
+        "desc": {
+          "src": "Multipliers against the hull's base stats, as KEY:VALUE pairs. Keys: speed, accel, health, cargo.\nspeed raises the CAP. If your MaxSpeed_* values are set above what a hull can physically reach, the cap is not what is holding her back and this key does nothing - accel is what makes her faster on such a server.\naccel raises forward force. Its effect on top speed is sub-linear, because drag rises with velocity, so a large number here buys a smaller gain than it looks. Measure it rather than assuming.\ncargo is EXTRA CONTAINER ROWS, not a multiplier, and it is the one stat that can destroy items - lowering it later, or removing Njord, takes those rows away with whatever is in them. Leave cargo at 0 unless you want that risk.",
+          "zh": "相对船体基础属性的倍数，写成 键:值。键：speed、accel、health、cargo。\nspeed 提升的是上限。如果你的 MaxSpeed_* 设得高于船体物理上能达到的速度，那限制她的就不是这个上限，这一项也就不起作用——在这种服务器上，让她更快的是 accel。\naccel 提升向前的推力。它对最高速的影响是次线性的，因为阻力随速度上升，所以这里填一个很大的数，换来的提升没有看上去那么多。别凭感觉，去实测。\ncargo 是额外的容器行数，不是倍数，也是唯一可能毁掉物品的属性——之后调低它，或者卸载尼约德，就会把这些行连同里面的东西一起拿走。除非你愿意承担这个风险，否则 cargo 留在 0。"
+        },
+        "value": {
+          "src": "speed:1.12,accel:1.25,health:1.25,cargo:0",
+          "zh": ""
+        }
+      },
+      "13 - Hull Upgrades::Upgrade_Tier3": {
+        "name": "3 级升级",
+        "desc": {
+          "src": "Multipliers against the hull's base stats, as KEY:VALUE pairs. Keys: speed, accel, health, cargo.\nspeed raises the CAP. If your MaxSpeed_* values are set above what a hull can physically reach, the cap is not what is holding her back and this key does nothing - accel is what makes her faster on such a server.\naccel raises forward force. Its effect on top speed is sub-linear, because drag rises with velocity, so a large number here buys a smaller gain than it looks. Measure it rather than assuming.\ncargo is EXTRA CONTAINER ROWS, not a multiplier, and it is the one stat that can destroy items - lowering it later, or removing Njord, takes those rows away with whatever is in them. Leave cargo at 0 unless you want that risk.",
+          "zh": "相对船体基础属性的倍数，写成 键:值。键：speed、accel、health、cargo。\nspeed 提升的是上限。如果你的 MaxSpeed_* 设得高于船体物理上能达到的速度，那限制她的就不是这个上限，这一项也就不起作用——在这种服务器上，让她更快的是 accel。\naccel 提升向前的推力。它对最高速的影响是次线性的，因为阻力随速度上升，所以这里填一个很大的数，换来的提升没有看上去那么多。别凭感觉，去实测。\ncargo 是额外的容器行数，不是倍数，也是唯一可能毁掉物品的属性——之后调低它，或者卸载尼约德，就会把这些行连同里面的东西一起拿走。除非你愿意承担这个风险，否则 cargo 留在 0。"
+        },
+        "value": {
+          "src": "speed:1.25,accel:1.55,health:1.60,cargo:0",
+          "zh": ""
+        }
+      },
+      "13 - Hull Upgrades::Upgrade_Tier4": {
+        "name": "4 级升级",
+        "desc": {
+          "src": "Multipliers against the hull's base stats, as KEY:VALUE pairs. Keys: speed, accel, health, cargo.\nspeed raises the CAP. If your MaxSpeed_* values are set above what a hull can physically reach, the cap is not what is holding her back and this key does nothing - accel is what makes her faster on such a server.\naccel raises forward force. Its effect on top speed is sub-linear, because drag rises with velocity, so a large number here buys a smaller gain than it looks. Measure it rather than assuming.\ncargo is EXTRA CONTAINER ROWS, not a multiplier, and it is the one stat that can destroy items - lowering it later, or removing Njord, takes those rows away with whatever is in them. Leave cargo at 0 unless you want that risk.",
+          "zh": "相对船体基础属性的倍数，写成 键:值。键：speed、accel、health、cargo。\nspeed 提升的是上限。如果你的 MaxSpeed_* 设得高于船体物理上能达到的速度，那限制她的就不是这个上限，这一项也就不起作用——在这种服务器上，让她更快的是 accel。\naccel 提升向前的推力。它对最高速的影响是次线性的，因为阻力随速度上升，所以这里填一个很大的数，换来的提升没有看上去那么多。别凭感觉，去实测。\ncargo 是额外的容器行数，不是倍数，也是唯一可能毁掉物品的属性——之后调低它，或者卸载尼约德，就会把这些行连同里面的东西一起拿走。除非你愿意承担这个风险，否则 cargo 留在 0。"
+        },
+        "value": {
+          "src": "speed:1.40,accel:1.95,health:2.00,cargo:0",
+          "zh": ""
+        }
+      },
+      "13 - Hull Upgrades::Upgrade_CostMultiplier": {
+        "name": "升级价格倍数",
+        "desc": {
+          "src": "What each upgrade costs, as a multiple of the hull's own price, for tiers 2, 3 and 4 in order.",
+          "zh": "2、3、4 级各要花多少钱，按船体自身价格的信数依次给出。"
+        },
+        "value": {
+          "src": "2,3,4",
+          "zh": ""
+        }
+      },
+      "HUD::HudPositionX": {
+        "name": "HUD X 坐标",
+        "desc": {
+          "src": "Njord HUD X position.",
+          "zh": "尼约德 HUD 的 X 坐标。"
+        }
+      },
+      "HUD::HudPositionY": {
+        "name": "HUD Y 坐标",
+        "desc": {
+          "src": "Njord HUD Y position.",
+          "zh": "尼约德 HUD 的 Y 坐标。"
+        }
+      },
+      "HUD::HudEnabled": {
+        "name": "显示蓄力指示条",
+        "desc": {
+          "src": "If false, Njord HUD is hidden (F7 toggles).",
+          "zh": "为 false 时隐藏尼约德 HUD（F7 开关）。"
+        }
+      },
+      "7 - OdinShip Speed Limits::MaxSpeed_MercantShip": {
+        "name": "MercantShip 速度上限"
+      },
+      "7 - OdinShip Speed Limits::MaxSpeed_CargoShip": {
+        "name": "CargoShip 速度上限"
+      },
+      "7 - OdinShip Speed Limits::MaxSpeed_BigCargoShip": {
+        "name": "BigCargoShip 速度上限"
+      },
+      "7 - OdinShip Speed Limits::MaxSpeed_RowingCanoe": {
+        "name": "RowingCanoe 速度上限"
+      },
+      "7 - OdinShip Speed Limits::MaxSpeed_DoubleRowingCanoe": {
+        "name": "DoubleRowingCanoe 速度上限"
+      },
+      "7 - OdinShip Speed Limits::MaxSpeed_LittleBoat": {
+        "name": "LittleBoat 速度上限"
+      },
+      "7 - OdinShip Speed Limits::MaxSpeed_WarShip": {
+        "name": "WarShip 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_CargoCaravel": {
+        "name": "CargoCaravel 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_HugeCargoShip": {
+        "name": "HugeCargoShip 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_CargoAnimalShip": {
+        "name": "CargoAnimalShip 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_HerculeShip": {
+        "name": "HerculeShip 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_Skuldelev": {
+        "name": "Skuldelev 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_TaurusWarShip": {
+        "name": "TaurusWarShip 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_FastShipSkuldelev": {
+        "name": "FastShipSkuldelev 速度上限"
+      },
+      "8 - OdinShipPlus Speed Limits::MaxSpeed_GoblinShip": {
+        "name": "GoblinShip 速度上限"
+      }
+    }
+  },
+  "strings": {
+    "Ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Particles/Standard Unlit": {
+      "src": "Particles/Standard Unlit",
+      "zh": "",
+      "homes": [
+        "method:Njord.NjordRuneVFX.GetOrCreateEmitterForShip",
+        "method:Njord.NjordRuneVFX_Helper.GetOrCreateRuneMaterial"
+      ],
+      "seg": "names"
+    },
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "names"
+    },
+    "Hrafn‑Skygg Rune": {
+      "src": "Hrafn‑Skygg Rune",
+      "zh": "鸦影符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Nafn‑Skip Rune": {
+      "src": "Nafn‑Skip Rune",
+      "zh": "名船符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Nafn‑Kall Rune": {
+      "src": "Nafn‑Kall Rune",
+      "zh": "唤名符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Heim‑Hrafn Rune": {
+      "src": "Heim‑Hrafn Rune",
+      "zh": "归鸦符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Brot‑Skip Rune": {
+      "src": "Brot‑Skip Rune",
+      "zh": "破船符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Kaup‑Kall Rune": {
+      "src": "Kaup‑Kall Rune",
+      "zh": "贸唤符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Stig‑Skip Rune": {
+      "src": "Stig‑Skip Rune",
+      "zh": "航路符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Tal‑Skips Rune": {
+      "src": "Tal‑Skips Rune",
+      "zh": "航数符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "Tal‑Lausn Rune": {
+      "src": "Tal‑Lausn Rune",
+      "zh": "解数符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "names"
+    },
+    "⚓ NJORD READOUT ⚓": {
+      "src": "⚓ NJORD READOUT ⚓",
+      "zh": "⚓ 尼约德读数 ⚓",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Vessel:": {
+      "src": "Vessel:",
+      "zh": "船只：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Hull:": {
+      "src": "Hull:",
+      "zh": "船体：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Hull:   unnamed  (Alt + Use at the helm to christen)": {
+      "src": "Hull:   unnamed  (Alt + Use at the helm to christen)",
+      "zh": "船体：  未命名（在舵位按 Alt + 使用来命名）",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Status:": {
+      "src": "Status:",
+      "zh": "状态：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Not Floating ✗": {
+      "src": "Not Floating ✗",
+      "zh": "未浮起 ✗",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Closed ✗": {
+      "src": "Closed ✗",
+      "zh": "收起 ✗",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Open ✓": {
+      "src": "Open ✓",
+      "zh": "展开 ✓",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "── Waterline ─────────────────────────────": {
+      "src": "── Waterline ─────────────────────────────",
+      "zh": "── 水线 ─────────────────────────────",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Water Level:": {
+      "src": "Water Level:",
+      "zh": "水位：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Boat Y:": {
+      "src": "Boat Y:",
+      "zh": "船体 Y：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "── Hull Integrity ───────────────────────": {
+      "src": "── Hull Integrity ───────────────────────",
+      "zh": "── 船体完好度 ───────────────────────",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "── Steering ─────────────────────────────": {
+      "src": "── Steering ─────────────────────────────",
+      "zh": "── 转向 ─────────────────────────────",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Njord:": {
+      "src": "Njord:",
+      "zh": "尼约德：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "── Speed ────────────────────────────────": {
+      "src": "── Speed ────────────────────────────────",
+      "zh": "── 速度 ────────────────────────────────",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "m/s": {
+      "src": "m/s",
+      "zh": "米/秒",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Mortal:": {
+      "src": "Mortal:",
+      "zh": "凡人：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Gift of the Deep:": {
+      "src": "Gift of the Deep:",
+      "zh": "深海之赐：",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "── Wind ─────────────────────────────────": {
+      "src": "── Wind ─────────────────────────────────",
+      "zh": "── 风向 ─────────────────────────────────",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Press F7 to toggle HUD (drag anywhere to move)": {
+      "src": "Press F7 to toggle HUD (drag anywhere to move)",
+      "zh": "按 F7 开关 HUD（在任意处拖动可移动）",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ],
+      "seg": "hud"
+    },
+    "Njord: VFX dump written to log.": {
+      "src": "Njord: VFX dump written to log.",
+      "zh": "尼约德：特效状态已写入日志。",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Njord VFX debug spawns active": {
+      "src": "Njord VFX debug spawns active",
+      "zh": "尼约德特效调试生成已启用",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Esc closes.": {
+      "src": "Esc closes.",
+      "zh": "Esc 关闭。",
+      "homes": [
+        "method:NjordShipwrightPanel.OnGUI"
+      ],
+      "seg": "dialogs"
+    },
+    "Hulls": {
+      "src": "Hulls",
+      "zh": "船身",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawTabs"
+      ],
+      "seg": "dialogs"
+    },
+    "Refit": {
+      "src": "Refit",
+      "zh": "改装",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawTabs",
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "Your First Hull": {
+      "src": "Your First Hull",
+      "zh": "你的第一艘船",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawTabs"
+      ],
+      "seg": "dialogs"
+    },
+    "There is nothing on the slipway.": {
+      "src": "There is nothing on the slipway.",
+      "zh": "船台上什么都没有。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawHulls"
+      ],
+      "seg": "dialogs"
+    },
+    "Not for sale —": {
+      "src": "Not for sale —",
+      "zh": "不卖 ——",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawHulls"
+      ],
+      "seg": "dialogs"
+    },
+    "Not enough": {
+      "src": "Not enough",
+      "zh": "不够",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawHulls",
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "Bring her alongside.": {
+      "src": "Bring her alongside.",
+      "zh": "把她开过来靠岸。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "Stand aboard the vessel you want refitted, or moor her here.": {
+      "src": "Stand aboard the vessel you want refitted, or moor her here.",
+      "zh": "站到你想改装的那艘船上，或者把她停泊到这里。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "Moored alongside.": {
+      "src": "Moored alongside.",
+      "zh": "已停泊在旁。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "Aboard.": {
+      "src": "Aboard.",
+      "zh": "已在船上。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "She is as good as this harbour can make her.": {
+      "src": "She is as good as this harbour can make her.",
+      "zh": "这个港口能做的，都已经做了。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "no price is set": {
+      "src": "no price is set",
+      "zh": "没有设定价格",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "Top speed:  no cap on this hull — the refit will not raise one.": {
+      "src": "Top speed:  no cap on this hull — the refit will not raise one.",
+      "zh": "最高速度：这种船体没有上限——改装也不会凭空加出一个。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ],
+      "seg": "dialogs"
+    },
+    "Raft": {
+      "src": "Raft",
+      "zh": "木筏",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawFirstBoat"
+      ],
+      "seg": "dialogs"
+    },
+    "Every Viking gets one keel from me.": {
+      "src": "Every Viking gets one keel from me.",
+      "zh": "每个维京人都能从我这领一副龙骨。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawFirstBoat"
+      ],
+      "seg": "dialogs"
+    },
+    "A": {
+      "src": "A",
+      "zh": "",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawFirstBoat"
+      ],
+      "seg": "dialogs"
+    },
+    ", free, once — and she'll carry your name.": {
+      "src": ", free, once — and she'll carry your name.",
+      "zh": "",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawFirstBoat"
+      ],
+      "seg": "dialogs"
+    },
+    "Sink her and that is your own story to tell.": {
+      "src": "Sink her and that is your own story to tell.",
+      "zh": "把船弄沉了，那故事就由你自己讲。",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawFirstBoat"
+      ],
+      "seg": "dialogs"
+    },
+    "Claim her": {
+      "src": "Claim her",
+      "zh": "认领她",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawFirstBoat"
+      ],
+      "seg": "dialogs"
+    },
+    "Asking…": {
+      "src": "Asking…",
+      "zh": "询问中…",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawFirstBoat"
+      ],
+      "seg": "dialogs"
+    },
+    "Max speed for MercantShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for MercantShip (m/s). [Range: 1f - 100f].",
+      "zh": "MercantShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for CargoShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for CargoShip (m/s). [Range: 1f - 100f].",
+      "zh": "CargoShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for BigCargoShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for BigCargoShip (m/s). [Range: 1f - 100f].",
+      "zh": "BigCargoShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for RowingCanoe (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for RowingCanoe (m/s). [Range: 1f - 100f].",
+      "zh": "RowingCanoe 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for DoubleRowingCanoe (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for DoubleRowingCanoe (m/s). [Range: 1f - 100f].",
+      "zh": "DoubleRowingCanoe 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for LittleBoat (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for LittleBoat (m/s). [Range: 1f - 100f].",
+      "zh": "LittleBoat 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for WarShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for WarShip (m/s). [Range: 1f - 100f].",
+      "zh": "WarShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for CargoCaravel (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for CargoCaravel (m/s). [Range: 1f - 100f].",
+      "zh": "CargoCaravel 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for HugeCargoShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for HugeCargoShip (m/s). [Range: 1f - 100f].",
+      "zh": "HugeCargoShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for CargoAnimalShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for CargoAnimalShip (m/s). [Range: 1f - 100f].",
+      "zh": "CargoAnimalShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for HerculeShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for HerculeShip (m/s). [Range: 1f - 100f].",
+      "zh": "HerculeShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for Skuldelev (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for Skuldelev (m/s). [Range: 1f - 100f].",
+      "zh": "Skuldelev 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for TaurusWarShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for TaurusWarShip (m/s). [Range: 1f - 100f].",
+      "zh": "TaurusWarShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for FastShipSkuldelev (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for FastShipSkuldelev (m/s). [Range: 1f - 100f].",
+      "zh": "FastShipSkuldelev 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Max speed for GoblinShip (m/s). [Range: 1f - 100f].": {
+      "src": "Max speed for GoblinShip (m/s). [Range: 1f - 100f].",
+      "zh": "GoblinShip 的最高速度（米/秒）。\n取值范围：1 - 100。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "homes": [
+        "method:Njord.Core.NjordShipName.GetHullName",
+        "method:Njord.Core.Njord_Telemetry..cctor",
+        "method:Njord.NjordBoatController.GetShipPrefabName"
+      ],
+      "seg": "tips"
+    },
+    "HUD": {
+      "src": "HUD",
+      "zh": "HUD",
+      "homes": [
+        "method:Njord.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Njord HUD X position.": {
+      "src": "Njord HUD X position.",
+      "zh": "尼约德 HUD 的 X 坐标。",
+      "homes": [
+        "method:Njord.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Njord HUD Y position.": {
+      "src": "Njord HUD Y position.",
+      "zh": "尼约德 HUD 的 Y 坐标。",
+      "homes": [
+        "method:Njord.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "If false, Njord HUD is hidden (F7 toggles).": {
+      "src": "If false, Njord HUD is hidden (F7 toggles).",
+      "zh": "为 false 时隐藏尼约德 HUD（F7 开关）。",
+      "homes": [
+        "method:Njord.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Dump Njord VFX emitter state to the log.": {
+      "src": "Dump Njord VFX emitter state to the log.",
+      "zh": "把尼约德的特效发射器状态写入日志。",
+      "homes": [
+        "method:Njord.Plugin.RegisterConsoleCommands"
+      ],
+      "seg": "tips"
+    },
+    "njord.vfx.orientation <flat|flatinv|upright|camera> - set rune spawn orientation.": {
+      "src": "njord.vfx.orientation <flat|flatinv|upright|camera> - set rune spawn orientation.",
+      "zh": "njord.vfx.orientation <flat|flatinv|upright|camera> —— 设定符文的生成朝向。",
+      "homes": [
+        "method:Njord.Plugin.RegisterConsoleCommands"
+      ],
+      "seg": "tips"
+    },
+    "Spawn a short test trail of runes behind you.": {
+      "src": "Spawn a short test trail of runes behind you.",
+      "zh": "在你身后生成一小段测试符文拖尾。",
+      "homes": [
+        "method:Njord.Plugin.RegisterConsoleCommands"
+      ],
+      "seg": "tips"
+    },
+    "Post the Harbourmaster where you are standing. Admin only, run from your own game.": {
+      "src": "Post the Harbourmaster where you are standing. Admin only, run from your own game.",
+      "zh": "把港务长安置在你此刻站立的位置。仅限管理员，需在自己客户端里执行。",
+      "homes": [
+        "method:Njord.Plugin.RegisterHarbourCommands"
+      ],
+      "seg": "tips"
+    },
+    "njord.harbour.placeat <x> <y> <z> - post the Harbourmaster at world coordinates. Admin only.": {
+      "src": "njord.harbour.placeat <x> <y> <z> - post the Harbourmaster at world coordinates. Admin only.",
+      "zh": "njord.harbour.placeat <x> <y> <z> —— 按世界坐标安置港务长。仅限管理员。",
+      "homes": [
+        "method:Njord.Plugin.RegisterHarbourCommands"
+      ],
+      "seg": "tips"
+    },
+    "Report where the Harbourmaster is posted, or diagnose why she is nowhere.": {
+      "src": "Report where the Harbourmaster is posted, or diagnose why she is nowhere.",
+      "zh": "报告港务长被安置在哪里，或者诊断她为何不见踪影。",
+      "homes": [
+        "method:Njord.Plugin.RegisterHarbourCommands"
+      ],
+      "seg": "tips"
+    },
+    "Destroy the Harbourmaster near you and forget the site. Admin only.": {
+      "src": "Destroy the Harbourmaster near you and forget the site. Admin only.",
+      "zh": "销毁你附近的港务长并清除地点记录。仅限管理员。",
+      "homes": [
+        "method:Njord.Plugin.RegisterHarbourCommands"
+      ],
+      "seg": "tips"
+    },
+    "Forget the recorded harbour site without destroying her. Admin only.": {
+      "src": "Forget the recorded harbour site without destroying her. Admin only.",
+      "zh": "清除记录的港口地点，但不销毁她。仅限管理员。",
+      "homes": [
+        "method:Njord.Plugin.RegisterHarbourCommands"
+      ],
+      "seg": "tips"
+    },
+    "Print what Njord thinks your identity and admin status are, and why.": {
+      "src": "Print what Njord thinks your identity and admin status are, and why.",
+      "zh": "打印尼约德认定的你的身份与管理员状态，以及它这样判断的理由。",
+      "homes": [
+        "method:Njord.Plugin.RegisterHarbourCommands"
+      ],
+      "seg": "tips"
+    },
+    "njord.firstboat.revoke <playerID> - let a player claim a first hull again. Admin only.": {
+      "src": "njord.firstboat.revoke <playerID> - let a player claim a first hull again. Admin only.",
+      "zh": "njord.firstboat.revoke <玩家ID> —— 让某位玩家可以重新认领第一艘船。仅限管理员。",
+      "homes": [
+        "method:Njord.Plugin.RegisterHarbourCommands"
+      ],
+      "seg": "tips"
+    },
+    "This is a headless server: it has no ground to measure, so it cannot place her. Run this from your own game, standing where you want her.": {
+      "src": "This is a headless server: it has no ground to measure, so it cannot place her. Run this from your own game, standing where you want her.",
+      "zh": "这是一台无图形服务器：它没有地面可供测量，所以放不下她。请在自己客户端里、站到你想要的位置执行本命令。",
+      "homes": [
+        "method:Njord.Plugin.CanSiteHere"
+      ],
+      "seg": "tips"
+    },
+    "No world is loaded, so there is no server to ask.": {
+      "src": "No world is loaded, so there is no server to ask.",
+      "zh": "没有加载任何世界，没有服务器可问。",
+      "homes": [
+        "method:Njord.Plugin.RouteToServer"
+      ],
+      "seg": "tips"
+    },
+    "This machine is headless: it has no colliders or heightmaps, so it cannot measure a site. Ask this from a player's game instead.": {
+      "src": "This machine is headless: it has no colliders or heightmaps, so it cannot measure a site. Ask this from a player's game instead.",
+      "zh": "这台机器是无图形模式：没有碰撞体也没有高度图，量不出地点。请改在玩家的客户端里执行。",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ],
+      "seg": "tips"
+    },
+    "The world spawn is not known yet, so no site can be chosen.": {
+      "src": "The world spawn is not known yet, so no site can be chosen.",
+      "zh": "还不知道世界出生点，无法选址。",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ],
+      "seg": "tips"
+    },
+    "That zone is not loaded on THIS machine, so the shoreline cannot be measured from here. Travel to the world spawn and ask again - she is sited by whoever loads it, so arriving there is itself the trigger.": {
+      "src": "That zone is not loaded on THIS machine, so the shoreline cannot be measured from here. Travel to the world spawn and ask again - she is sited by whoever loads it, so arriving there is itself the trigger.",
+      "zh": "那个区域在本机没有加载，所以从这里量不了岸线。去世界出生点再问一次——选址由加载该区域的一方完成，所以你到那儿本身就是触发。",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ],
+      "seg": "tips"
+    },
+    "That zone is loaded here, so siting should have been attempted.": {
+      "src": "That zone is loaded here, so siting should have been attempted.",
+      "zh": "这个区域已在本机加载，选址理应已经尝试过。",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ],
+      "seg": "tips"
+    },
+    "The search finds NO acceptable site near spawn - no shoreline in the beach band with deep enough water off it. That is the beach filter, and njord.harbour.place is the answer.": {
+      "src": "The search finds NO acceptable site near spawn - no shoreline in the beach band with deep enough water off it. That is the beach filter, and njord.harbour.place is the answer.",
+      "zh": "出生点附近找不到任何合适的地点——滩涂带里没有岸线、且外侧水够深的地方。这是滩涂筛选器的结果，njord.harbour.place 就是解法。",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ],
+      "seg": "tips"
+    },
+    "Njord: this machine does not think you are an admin, but the server decides, so the command is being sent anyway. Run njord.whoami to see why it thinks that, and watch the server log for what it makes of the request.": {
+      "src": "Njord: this machine does not think you are an admin, but the server decides, so the command is being sent anyway. Run njord.whoami to see why it thinks that, and watch the server log for what it makes of the request.",
+      "zh": "尼约德：本机不认为你是管理员，但最终由服务器决定，所以命令照样发出。运行 njord.whoami 看它为何这样判断，并留意服务器日志怎么处理这次请求。",
+      "homes": [
+        "method:Njord.Plugin.IsAdmin"
+      ],
+      "seg": "tips"
+    },
+    "Njord: dumped VFX emitter state to the log.": {
+      "src": "Njord: dumped VFX emitter state to the log.",
+      "zh": "尼约德：特效发射器状态已写入日志。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterConsoleCommands>b__20_0"
+      ],
+      "seg": "tips"
+    },
+    "Flat": {
+      "src": "Flat",
+      "zh": "平铺",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterConsoleCommands>b__20_1"
+      ],
+      "seg": "tips"
+    },
+    "njord.testtrail: there is no local player, so there is nothing to trail behind.": {
+      "src": "njord.testtrail: there is no local player, so there is nothing to trail behind.",
+      "zh": "njord.testtrail：本机没有玩家，身后没有东西可拖。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterConsoleCommands>b__20_2"
+      ],
+      "seg": "tips"
+    },
+    "njord.harbour.place: you are not in a world, so there is nowhere to put her.": {
+      "src": "njord.harbour.place: you are not in a world, so there is nowhere to put her.",
+      "zh": "njord.harbour.place：你不在世界里，没地方安置她。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_0"
+      ],
+      "seg": "tips"
+    },
+    "admin": {
+      "src": "admin",
+      "zh": "管理员",
+      "homes": [
+        "method:Njord.Core.NjordHarbour.RecordSite",
+        "method:Njord.Core.NjordHarbour.ReportSited",
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_1"
+      ],
+      "seg": "tips"
+    },
+    "No harbour is recorded in this world.": {
+      "src": "No harbour is recorded in this world.",
+      "zh": "这个世界没有记录任何港口。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_2"
+      ],
+      "seg": "tips"
+    },
+    "The site is forgotten.": {
+      "src": "The site is forgotten.",
+      "zh": "地点记录已清除。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_3"
+      ],
+      "seg": "tips"
+    },
+    "The harbour site is forgotten.": {
+      "src": "The harbour site is forgotten.",
+      "zh": "港口地点记录已清除。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_4"
+      ],
+      "seg": "tips"
+    },
+    "Njord identity on this machine:": {
+      "src": "Njord identity on this machine:",
+      "zh": "尼约德在本机认定的身份：",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_5"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:Njord.Core.NjordHarbourSite.get_SolidMask",
+        "method:Njord.NjordRunePiggyback.CreatePooledGO",
+        "method:Njord.NjordRunePiggyback.SpawnVisual",
+        "method:Njord.NjordRuneSpriteTrail.CreatePooledGO"
+      ],
+      "seg": "tips"
+    },
+    "speed": {
+      "src": "speed",
+      "zh": "速度",
+      "homes": [
+        "method:Njord.Core.NjordShipTier.ParseTier",
+        "method:Njord.NjordRunePiggyback/Emitter.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "(none)": {
+      "src": "(none)",
+      "zh": "（无）",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "水",
+      "homes": [
+        "method:Njord.NjordRunePiggyback/Emitter.Update",
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Sea": {
+      "src": "Sea",
+      "zh": "海",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Legacy Shaders/Particles/Alpha Blended": {
+      "src": "Legacy Shaders/Particles/Alpha Blended",
+      "zh": "",
+      "homes": [
+        "method:Njord.NjordRuneVFX.GetOrCreateEmitterForShip",
+        "method:Njord.NjordRuneVFX_Helper.GetOrCreateRuneMaterial"
+      ],
+      "seg": "tips"
+    },
+    "Particles/Alpha Blended": {
+      "src": "Particles/Alpha Blended",
+      "zh": "",
+      "homes": [
+        "method:Njord.NjordRuneVFX.GetOrCreateEmitterForShip",
+        "method:Njord.NjordRuneVFX_Helper.GetOrCreateRuneMaterial"
+      ],
+      "seg": "tips"
+    },
+    "Stop": {
+      "src": "Stop",
+      "zh": "停止",
+      "homes": [
+        "method:Njord.NjordSeaDogEngineVFXTriggers.Process",
+        "method:Njord.Patches.NjordSeaDogEngine.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Full": {
+      "src": "Full",
+      "zh": "完整",
+      "homes": [
+        "method:Njord.NjordSeaDogEngineVFXTriggers.Process",
+        "method:Njord.Patches.NjordSeaDogEngine.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:Njord.NjordSeaDogEngineVFXTriggers.Process",
+        "method:Njord.Patches.NjordSeaDogEngine.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "[<color=yellow><b>$KEY_Use</b></color>] the shipyard": {
+      "src": "[<color=yellow><b>$KEY_Use</b></color>] the shipyard",
+      "zh": "[<color=yellow><b>$KEY_Use</b></color>] 船坞",
+      "homes": [
+        "method:Njord.Patches.Njord_Trader_GetHoverText_Harbour.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Ship": {
+      "src": "Ship",
+      "zh": "船",
+      "homes": [
+        "method:Njord.Patches.NjordSeaDogEngine.TargetMethod"
+      ],
+      "seg": "tips"
+    },
+    "OFF": {
+      "src": "OFF",
+      "zh": "关",
+      "homes": [
+        "method:Njord.Patches.NjordSeaDogEngine.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:Njord.Patches.Njord_Ship_Start_ShipName"
+      ],
+      "seg": "tips"
+    },
+    "Release [E] to leave helm": {
+      "src": "Release [E] to leave helm",
+      "zh": "松开 [E] 离开舵位",
+      "homes": [
+        "method:Njord.HUD.NjordReleaseIndicator.Draw"
+      ],
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置被锁定，只有服务器管理员能改。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Note: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.": {
+      "src": "Note: This value is safely clamped at runtime to protect against NaN, Infinity, and out-of-bounds inputs breaking physics.",
+      "zh": "\n注意：运行时会对该值做安全钳制，以防 NaN、无穷大或越界输入破坏物理表现。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "2 - Wind System": {
+      "src": "2 - Wind System",
+      "zh": "2 - 风系统",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Master switch for Njord wind physics and UI.": {
+      "src": "Master switch for Njord wind physics and UI.",
+      "zh": "尼约德风物理与界面的总开关。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Always gives perfect tailwind, ignoring all other rules.": {
+      "src": "Always gives perfect tailwind, ignoring all other rules.",
+      "zh": "永远给出完美的顺风，忽略其他所有规则。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "9 - VFX": {
+      "src": "9 - VFX",
+      "zh": "9 - 特效",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable rune VFX.": {
+      "src": "Enable rune VFX.",
+      "zh": "启用符文特效。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Rune VFX color.": {
+      "src": "Rune VFX color.",
+      "zh": "符文特效的颜色。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "10 - Debug": {
+      "src": "10 - Debug",
+      "zh": "10 - 调试",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Master switch to enable Njord debug logs.": {
+      "src": "Master switch to enable Njord debug logs.",
+      "zh": "尼约德调试日志的总开关。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable logging for Wind calculations and Physics.": {
+      "src": "Enable logging for Wind calculations and Physics.",
+      "zh": "为风计算与物理开启日志。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable logging for ship ownership and control.": {
+      "src": "Enable logging for ship ownership and control.",
+      "zh": "为船只归属与控制开启日志。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable logging for the Harbourmaster, the shipyard and hull tiers.": {
+      "src": "Enable logging for the Harbourmaster, the shipyard and hull tiers.",
+      "zh": "为港务长、船坞与船体等级开启日志。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "11 - BarrkBOT Export": {
+      "src": "11 - BarrkBOT Export",
+      "zh": "11 - BarrkBOT 导出",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Write boat counts and top-speed records to BepInEx/config/Njord/barrkbot_boats.json for BarrkBOT to read. Server-side file; clients only sample and report.": {
+      "src": "Write boat counts and top-speed records to BepInEx/config/Njord/barrkbot_boats.json for BarrkBOT to read. Server-side file; clients only sample and report.",
+      "zh": "把船只数量与最高速记录写到 BepInEx/config/Njord/barrkbot_boats.json 供 BarrkBOT 读取。这是服务端文件；客户端只做采样与上报。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Also write per-player sailing stats to BepInEx/config/Njord/barrkbot_sailors.json (distance sailed, time at the helm, boats wrecked and christened, per-hull bests). Requires Barrkbot_Enable. Turn off to publish fleet data without naming individual players.": {
+      "src": "Also write per-player sailing stats to BepInEx/config/Njord/barrkbot_sailors.json (distance sailed, time at the helm, boats wrecked and christened, per-hull bests). Requires Barrkbot_Enable. Turn off to publish fleet data without naming individual players.",
+      "zh": "同时把每位玩家的航海统计写到 BepInEx/config/Njord/barrkbot_sailors.json（航行距离、掌舵时长、弄沉与命名的船数、各船体最佳成绩）。需要开启 Barrkbot_Enable。关掉即可只公布舰队数据、不点名到个人。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "12 - Shipwright": {
+      "src": "12 - Shipwright",
+      "zh": "12 - 造船师",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Master switch for the Harbourmaster, the shop and the first-boat grant.": {
+      "src": "Master switch for the Harbourmaster, the shop and the first-boat grant.",
+      "zh": "港务长、商店与首船赠送的总开关。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Place the Harbourmaster automatically on the shoreline nearest the world spawn the first time a player loads that zone. Turn off to place her by hand with njord.harbour.place.": {
+      "src": "Place the Harbourmaster automatically on the shoreline nearest the world spawn the first time a player loads that zone. Turn off to place her by hand with njord.harbour.place.",
+      "zh": "在玩家首次加载该区域时，自动把港务长安置到离世界出生点最近的岸线上。关掉则用 njord.harbour.place 手动安置。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "The name she goes by, on the hover label and at the top of her shop.": {
+      "src": "The name she goes by, on the hover label and at the top of her shop.",
+      "zh": "她在悬浮标签上和商店顶部显示的名字。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Comma-separated prefab names of the hulls she sells, in order. Leave empty to offer every hull registered in the world, including modded ones.": {
+      "src": "Comma-separated prefab names of the hulls she sells, in order. Leave empty to offer every hull registered in the world, including modded ones.",
+      "zh": "她出售的船体预制体名，用逗号分隔，按顺序排列。留空则提供世界中注册的全部船体，包括模组添加的。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Give every player one free hull, once per player, for as long as this world exists.": {
+      "src": "Give every player one free hull, once per player, for as long as this world exists.",
+      "zh": "给每位玩家一艘免费船体，每人一次，只要这个世界还在。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Prefab name of the hull given away. Must carry a Ship component.": {
+      "src": "Prefab name of the hull given away. Must carry a Ship component.",
+      "zh": "赠送船体的预制体名。必须带 Ship 组件。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Cost for any hull with no entry of its own - modded hulls included. Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".": {
+      "src": "Cost for any hull with no entry of its own - modded hulls included. Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".",
+      "zh": "没有单独定价的船体（含模组船体）都按这个价。价格写成 预制体:数量，用逗号分隔。例如 \"FineWood:60,DeerHide:20,BronzeNail:120\"。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".": {
+      "src": "Cost as PREFAB:AMOUNT, comma separated. Example: \"FineWood:60,DeerHide:20,BronzeNail:120\".",
+      "zh": "价格写成 预制体:数量，用逗号分隔。例如 \"FineWood:60,DeerHide:20,BronzeNail:120\"。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "13 - Hull Upgrades": {
+      "src": "13 - Hull Upgrades",
+      "zh": "13 - 船体升级",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Allow hulls to be upgraded at the Harbourmaster.": {
+      "src": "Allow hulls to be upgraded at the Harbourmaster.",
+      "zh": "允许在港务长处升级船体。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Multipliers against the hull's base stats, as KEY:VALUE pairs. Keys: speed, accel, health, cargo.\nspeed raises the CAP. If your MaxSpeed_* values are set above what a hull can physically reach, the cap is not what is holding her back and this key does nothing - accel is what makes her faster on such a server.\naccel raises forward force. Its effect on top speed is sub-linear, because drag rises with velocity, so a large number here buys a smaller gain than it looks. Measure it rather than assuming.\ncargo is EXTRA CONTAINER ROWS, not a multiplier, and it is the one stat that can destroy items - lowering it later, or removing Njord, takes those rows away with whatever is in them. Leave cargo at 0 unless you want that risk.": {
+      "src": "Multipliers against the hull's base stats, as KEY:VALUE pairs. Keys: speed, accel, health, cargo.\nspeed raises the CAP. If your MaxSpeed_* values are set above what a hull can physically reach, the cap is not what is holding her back and this key does nothing - accel is what makes her faster on such a server.\naccel raises forward force. Its effect on top speed is sub-linear, because drag rises with velocity, so a large number here buys a smaller gain than it looks. Measure it rather than assuming.\ncargo is EXTRA CONTAINER ROWS, not a multiplier, and it is the one stat that can destroy items - lowering it later, or removing Njord, takes those rows away with whatever is in them. Leave cargo at 0 unless you want that risk.",
+      "zh": "相对船体基础属性的倍数，写成 键:值。键：speed、accel、health、cargo。\nspeed 提升的是上限。如果你的 MaxSpeed_* 设得高于船体物理上能达到的速度，那限制她的就不是这个上限，这一项也就不起作用——在这种服务器上，让她更快的是 accel。\naccel 提升向前的推力。它对最高速的影响是次线性的，因为阻力随速度上升，所以这里填一个很大的数，换来的提升没有看上去那么多。别凭感觉，去实测。\ncargo 是额外的容器行数，不是倍数，也是唯一可能毁掉物品的属性——之后调低它，或者卸载尼约德，就会把这些行连同里面的东西一起拿走。除非你愿意承担这个风险，否则 cargo 留在 0。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "What each upgrade costs, as a multiple of the hull's own price, for tiers 2, 3 and 4 in order.": {
+      "src": "What each upgrade costs, as a multiple of the hull's own price, for tiers 2, 3 and 4 in order.",
+      "zh": "2、3、4 级各要花多少钱，按船体自身价格的信数依次给出。",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "The hull could not be launched. Speak to the Harbourmaster again.": {
+      "src": "The hull could not be launched. Speak to the Harbourmaster again.",
+      "zh": "船体没能下水。再去和港务长谈谈。",
+      "homes": [
+        "method:Njord.Core.NjordFirstBoat.RPC_Grant"
+      ],
+      "seg": "tips"
+    },
+    "This harbour gives nothing away.": {
+      "src": "This harbour gives nothing away.",
+      "zh": "这个港口什么都不会白给。",
+      "homes": [
+        "method:Njord.Core.NjordFirstBoat.RPC_Request"
+      ],
+      "seg": "tips"
+    },
+    "The Harbourmaster does not know who you are.": {
+      "src": "The Harbourmaster does not know who you are.",
+      "zh": "港务长不认识你是谁。",
+      "homes": [
+        "method:Njord.Core.NjordFirstBoat.RPC_Request"
+      ],
+      "seg": "tips"
+    },
+    "You have had your hull from me. There is only the one.": {
+      "src": "You have had your hull from me. There is only the one.",
+      "zh": "你已经从我这领过船了。就这么一艘。",
+      "homes": [
+        "method:Njord.Core.NjordFirstBoat.RPC_Request"
+      ],
+      "seg": "tips"
+    },
+    "The Harbourmaster has nothing on the slipway.": {
+      "src": "The Harbourmaster has nothing on the slipway.",
+      "zh": "港务长的船台上什么都没有。",
+      "homes": [
+        "method:Njord.Core.NjordFirstBoat.RPC_Request"
+      ],
+      "seg": "tips"
+    },
+    "This harbour has no slipway yet.": {
+      "src": "This harbour has no slipway yet.",
+      "zh": "这个港口还没有船台。",
+      "homes": [
+        "method:Njord.Core.NjordFirstBoat.RPC_Request"
+      ],
+      "seg": "tips"
+    },
+    "the vendor is disabled": {
+      "src": "the vendor is disabled",
+      "zh": "商人被禁用了",
+      "homes": [
+        "method:Njord.Core.NjordHarbour.ServerDecide"
+      ],
+      "seg": "tips"
+    },
+    "she is already in this world": {
+      "src": "she is already in this world",
+      "zh": "她已经在这个世界里了",
+      "homes": [
+        "method:Njord.Core.NjordHarbour.ServerDecide"
+      ],
+      "seg": "tips"
+    },
+    "Vendor_AutoPlace is off and no site is recorded": {
+      "src": "Vendor_AutoPlace is off and no site is recorded",
+      "zh": "Vendor_AutoPlace 关闭，且没有记录地点",
+      "homes": [
+        "method:Njord.Core.NjordHarbour.ServerDecide"
+      ],
+      "seg": "tips"
+    },
+    "another machine is siting her": {
+      "src": "another machine is siting her",
+      "zh": "另一台机器正在给她选址",
+      "homes": [
+        "method:Njord.Core.NjordHarbour.ServerDecide"
+      ],
+      "seg": "tips"
+    },
+    "granted, choose a site": {
+      "src": "granted, choose a site",
+      "zh": "已授权，请选择地点",
+      "homes": [
+        "method:Njord.Core.NjordHarbour.ServerDecide"
+      ],
+      "seg": "tips"
+    },
+    "granted, at the recorded site": {
+      "src": "granted, at the recorded site",
+      "zh": "已授权，在记录的地点",
+      "homes": [
+        "method:Njord.Core.NjordHarbour.ServerDecide"
+      ],
+      "seg": "tips"
+    },
+    "Fair winds. You'll be wanting a keel under you.": {
+      "src": "Fair winds. You'll be wanting a keel under you.",
+      "zh": "一帆风顺。你大概想要副龙骨垫在脚下。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Ah - another one washed up on my beach.": {
+      "src": "Ah - another one washed up on my beach.",
+      "zh": "啊——又有一个被冲上我的海滩。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Come in off the water, then.": {
+      "src": "Come in off the water, then.",
+      "zh": "那就先从水里上来吧。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Mind the rocks.": {
+      "src": "Mind the rocks.",
+      "zh": "当心那些礁石。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Njord keep your keel dry.": {
+      "src": "Njord keep your keel dry.",
+      "zh": "愿尼约德保你的龙骨不湿。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Off with you, and don't sink her.": {
+      "src": "Off with you, and don't sink her.",
+      "zh": "去吧，别把她弄沉了。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Every Viking wants a longship. Most of them want a raft and won't say so.": {
+      "src": "Every Viking wants a longship. Most of them want a raft and won't say so.",
+      "zh": "每个维京人都想要一艘长船。多数人其实只想要张木筏，嘴上不说。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "I've re-nailed more hulls than you've seen sunrises.": {
+      "src": "I've re-nailed more hulls than you've seen sunrises.",
+      "zh": "我重新钉过的船体，比你见过的日出还多。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "A boat is a hole in the water. Mine are better holes.": {
+      "src": "A boat is a hole in the water. Mine are better holes.",
+      "zh": "船就是水里的一个洞。我做的洞更好。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Name her before you sail her. She'll notice.": {
+      "src": "Name her before you sail her. She'll notice.",
+      "zh": "出海之前先给她起个名。她会在意的。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Timber's timber. Show me yours.": {
+      "src": "Timber's timber. Show me yours.",
+      "zh": "木料就是木料。让我看看你的。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "Let's see what you're carrying.": {
+      "src": "Let's see what you're carrying.",
+      "zh": "看看你带着什么。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "She's yours. Treat her kindly.": {
+      "src": "She's yours. Treat her kindly.",
+      "zh": "她是你的了。待她好点。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "I've no use for that.": {
+      "src": "I've no use for that.",
+      "zh": "那个我用不上。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "You've had that from me already.": {
+      "src": "You've had that from me already.",
+      "zh": "这个你已经从我这儿拿过了。",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ],
+      "seg": "tips"
+    },
+    "\"  -> normalised \"": {
+      "src": "\"  -> normalised \"",
+      "zh": "\"  -> 已规范化 \"",
+      "homes": [
+        "method:Njord.Core.NjordRole.DescribeLocalAdmin"
+      ],
+      "seg": "tips"
+    },
+    "Longship": {
+      "src": "Longship",
+      "zh": "维京长船",
+      "homes": [
+        "method:Njord.Core.NjordShipyard.DisplayName"
+      ],
+      "seg": "tips"
+    },
+    "There is nobody here to sell to.": {
+      "src": "There is nobody here to sell to.",
+      "zh": "这里没人可卖。",
+      "homes": [
+        "method:Njord.Core.NjordShipyard.BuyHull"
+      ],
+      "seg": "tips"
+    },
+    "Your payment could not be taken.": {
+      "src": "Your payment could not be taken.",
+      "zh": "没法收你的钱。",
+      "homes": [
+        "method:Njord.Core.NjordShipyard.BuyHull"
+      ],
+      "seg": "tips"
+    },
+    "This harbour does not refit hulls.": {
+      "src": "This harbour does not refit hulls.",
+      "zh": "这个港口不做船体改装。",
+      "homes": [
+        "method:Njord.Core.NjordShipyard.UpgradeShip"
+      ],
+      "seg": "tips"
+    },
+    "Stand aboard the vessel you want refitted.": {
+      "src": "Stand aboard the vessel you want refitted.",
+      "zh": "站到你想改装的那艘船上。",
+      "homes": [
+        "method:Njord.Core.NjordShipyard.UpgradeShip"
+      ],
+      "seg": "tips"
+    },
+    "She is already as good as this harbour can make her.": {
+      "src": "She is already as good as this harbour can make her.",
+      "zh": "这个港口能做的，都已经做了。",
+      "homes": [
+        "method:Njord.Core.NjordShipyard.UpgradeShip"
+      ],
+      "seg": "tips"
+    },
+    "You cannot pay for the refit.": {
+      "src": "You cannot pay for the refit.",
+      "zh": "你付不起这次改装。",
+      "homes": [
+        "method:Njord.Core.NjordShipyard.UpgradeShip"
+      ],
+      "seg": "tips"
+    },
+    "no cost is set": {
+      "src": "no cost is set",
+      "zh": "没有设定花费",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Parse"
+      ],
+      "seg": "tips"
+    },
+    "the item database is not up yet": {
+      "src": "the item database is not up yet",
+      "zh": "物品数据库还没就绪",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Parse"
+      ],
+      "seg": "tips"
+    },
+    "there is no item called \"": {
+      "src": "there is no item called \"",
+      "zh": "这个世界上没有叫 \"",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Parse"
+      ],
+      "seg": "tips"
+    },
+    "\" in this world - did you mean \"": {
+      "src": "\" in this world - did you mean \"",
+      "zh": "\" 的物品——你是指 \"",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Parse"
+      ],
+      "seg": "tips"
+    },
+    "not for sale": {
+      "src": "not for sale",
+      "zh": "非卖品",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Describe"
+      ],
+      "seg": "tips"
+    },
+    "Njord tugs the world‑threads taut; the longship joins the weave.": {
+      "src": "Njord tugs the world‑threads taut; the longship joins the weave.",
+      "zh": "尼约德绷紧世界之线；长船并入这缕编织。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Thread‑Rune slips from Njord’s grasp, but the sea waits for no one.": {
+      "src": "The Thread‑Rune slips from Njord’s grasp, but the sea waits for no one.",
+      "zh": "线之符文从尼约德掌中滑落，但大海从不等人。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The thread is checked again as the sailor wakes upon the shore.": {
+      "src": "The thread is checked again as the sailor wakes upon the shore.",
+      "zh": "水手在岸上醒来时，那根线又被校验了一遍。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Waking Rune goes unread; the thread was already taut.": {
+      "src": "The Waking Rune goes unread; the thread was already taut.",
+      "zh": "苏醒符文无人读取；线早已绷紧。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "When a thread is cut, Njord frees the helm it held.": {
+      "src": "When a thread is cut, Njord frees the helm it held.",
+      "zh": "线一断，尼约德便松开它握着的舵。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Severing Rune goes unread; a lost helmsman's helm waits for the sea to notice.": {
+      "src": "The Severing Rune goes unread; a lost helmsman's helm waits for the sea to notice.",
+      "zh": "断离符文无人读取；失去舵手的舵位等着大海察觉。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Njord’s Fang‑Rune": {
+      "src": "Njord’s Fang‑Rune",
+      "zh": "尼约德的獠牙符文",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The deep bares its fangs and drives the longship onward.": {
+      "src": "The deep bares its fangs and drives the longship onward.",
+      "zh": "深海露出獠牙，推着长船向前。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Fang‑Rune cracks, but the sea remembers its path.": {
+      "src": "The Fang‑Rune cracks, but the sea remembers its path.",
+      "zh": "獠牙符文裂了，但大海记得它的航路。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The ravens whisper the winds’ hidden counsel.": {
+      "src": "The ravens whisper the winds’ hidden counsel.",
+      "zh": "渡鸦低语着风隐藏的劝告。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Raven‑Sight Rune dims, yet the sky still watches.": {
+      "src": "The Raven‑Sight Rune dims, yet the sky still watches.",
+      "zh": "鸦视符文暗了下去，天空仍在注视。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The helm‑heart beats in rhythm with mortal will.": {
+      "src": "The helm‑heart beats in rhythm with mortal will.",
+      "zh": "舵心随凡人的意志跳动。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Helm‑Heart falters, but the rudder keeps its vigil.": {
+      "src": "The Helm‑Heart falters, but the rudder keeps its vigil.",
+      "zh": "舵心动摇了，舵仍守着它的岗。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Njord knots the helmsman’s spirit to the vessel’s wyrd.": {
+      "src": "Njord knots the helmsman’s spirit to the vessel’s wyrd.",
+      "zh": "尼约德把舵手的魂魄系在船的命运上。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Binding Rune slips, yet the helm awaits another hand.": {
+      "src": "The Binding Rune slips, yet the helm awaits another hand.",
+      "zh": "束缚符文滑开了，舵还在等下一个人。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Njord loosens the knot; the helm drifts free into quiet waters.": {
+      "src": "Njord loosens the knot; the helm drifts free into quiet waters.",
+      "zh": "尼约德松开结；舵漂向宁静的水面。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Loosening Rune fades, but the sea releases its hold.": {
+      "src": "The Loosening Rune fades, but the sea releases its hold.",
+      "zh": "解缚符文褪去，大海松开它的手。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Njord opens the naming-book; every keel may bear a name.": {
+      "src": "Njord opens the naming-book; every keel may bear a name.",
+      "zh": "尼约德翻开名册；每一副龙骨都可以有个名字。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Naming Rune goes quiet, yet the hull sails on unnamed.": {
+      "src": "The Naming Rune goes quiet, yet the hull sails on unnamed.",
+      "zh": "命名符文静了下来，船体仍无名航行。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The helm listens for a christening.": {
+      "src": "The helm listens for a christening.",
+      "zh": "舵在等一场命名礼。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Christening Rune slips; the helm hears only orders.": {
+      "src": "The Christening Rune slips; the helm hears only orders.",
+      "zh": "命名礼符文滑脱；舵只听得见命令。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "A vessel's name rises to meet the eye.": {
+      "src": "A vessel's name rises to meet the eye.",
+      "zh": "船名浮起，映入眼帘。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Name‑Sight Rune dims; the hull keeps her name to herself.": {
+      "src": "The Name‑Sight Rune dims; the hull keeps her name to herself.",
+      "zh": "名视符文暗下，船体把名字留给自己。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The sea speaks each vessel by name.": {
+      "src": "The sea speaks each vessel by name.",
+      "zh": "大海用名字称呼每一艘船。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Name‑Call Rune fades; the sea calls her only 'ship'.": {
+      "src": "The Name‑Call Rune fades; the sea calls her only 'ship'.",
+      "zh": "唤名符文褪去；大海只叫她『船』。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The saga‑raven takes wing to carry the fleet's tally ashore.": {
+      "src": "The saga‑raven takes wing to carry the fleet's tally ashore.",
+      "zh": "萨迦渡鸦振翅，把舰队的战绩带上岸。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Saga‑Raven Rune falls silent; the fleet sails uncounted.": {
+      "src": "The Saga‑Raven Rune falls silent; the fleet sails uncounted.",
+      "zh": "萨迦渡鸦符文沉默；舰队无人计数。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The raven returns home and sets down what it saw.": {
+      "src": "The raven returns home and sets down what it saw.",
+      "zh": "渡鸦归巢，把看到的一一放下。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Homing Rune frays; the last of the tally scatters on the wind.": {
+      "src": "The Homing Rune frays; the last of the tally scatters on the wind.",
+      "zh": "归巢符文磨断；最后的计数散在风里。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The sea keeps a tally of every hull it swallows.": {
+      "src": "The sea keeps a tally of every hull it swallows.",
+      "zh": "大海为它吞下的每一副船体记账。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Wreck‑Rune sinks unread; the drowned go uncounted.": {
+      "src": "The Wreck‑Rune sinks unread; the drowned go uncounted.",
+      "zh": "沉船符文无人读取；沉者不被计数。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The harbour-warden is written into the world's roll of names.": {
+      "src": "The harbour-warden is written into the world's roll of names.",
+      "zh": "港务长被写进世界的名录。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Harbour Rune goes unread; the wharf stands empty.": {
+      "src": "The Harbour Rune goes unread; the wharf stands empty.",
+      "zh": "港口符文无人读取；码头空着。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Njord calls the Harbourmaster to her post.": {
+      "src": "Njord calls the Harbourmaster to her post.",
+      "zh": "尼约德唤港务长归位。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Calling Rune falls quiet; nobody keeps the slipway.": {
+      "src": "The Calling Rune falls quiet; nobody keeps the slipway.",
+      "zh": "召唤符文静下；没人看守船台。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The harbour shutters for the night.": {
+      "src": "The harbour shutters for the night.",
+      "zh": "港口入夜打烊。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Closing Rune frays; the harbour is left open behind us.": {
+      "src": "The Closing Rune frays; the harbour is left open behind us.",
+      "zh": "闭港符文磨断；港口被留在身后敞着。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The shipyard opens its books to mortal hands.": {
+      "src": "The shipyard opens its books to mortal hands.",
+      "zh": "船坞向凡人翻开账本。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Trade Rune slips; the Harbourmaster has nothing to say.": {
+      "src": "The Trade Rune slips; the Harbourmaster has nothing to say.",
+      "zh": "贸易符文滑开；港务长无话可说。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The wharf sign rises to meet the eye.": {
+      "src": "The wharf sign rises to meet the eye.",
+      "zh": "码头招牌浮起，映入眼帘。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Ledger-Sight Rune dims; the sign hangs blank.": {
+      "src": "The Ledger-Sight Rune dims; the sign hangs blank.",
+      "zh": "账目视符文暗下；招牌空着。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The harbour speaks its keeper's name.": {
+      "src": "The harbour speaks its keeper's name.",
+      "zh": "港口说出看守者的名字。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Name-Call Rune fades; she answers to Haldor's name.": {
+      "src": "The Name-Call Rune fades; she answers to Haldor's name.",
+      "zh": "唤名符文褪去；她以霍尔德之名应答。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The shop's shadow falls across the helm; hands and eyes go still.": {
+      "src": "The shop's shadow falls across the helm; hands and eyes go still.",
+      "zh": "商店的影子落在舵位上；手和眼都静了。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Shadow Rune thins; the world moves on while the ledger is open.": {
+      "src": "The Shadow Rune thins; the world moves on while the ledger is open.",
+      "zh": "暗影符文变薄；账本开着时，世界继续走。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Every keel remembers the work done to her.": {
+      "src": "Every keel remembers the work done to her.",
+      "zh": "每一副龙骨都记得为它花过的心思。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Refit Rune slips; a rebuilt hull sails as she was born.": {
+      "src": "The Refit Rune slips; a rebuilt hull sails as she was born.",
+      "zh": "改装符文滑开；重造的船体照旧下水。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "A refitted hull wears her stars where the helmsman can see them.": {
+      "src": "A refitted hull wears her stars where the helmsman can see them.",
+      "zh": "改装过的船体把她的星级挂出来，让舵手看得见。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Star-Sight Rune dims; her work goes uncounted.": {
+      "src": "The Star-Sight Rune dims; her work goes uncounted.",
+      "zh": "星视符文暗下；她的功夫无人记账。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The ground is finished before anything is set upon it.": {
+      "src": "The ground is finished before anything is set upon it.",
+      "zh": "地先打好，才往上放东西。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Ground-Warden Rune sleeps; the sand may yet swallow the unwary.": {
+      "src": "The Ground-Warden Rune sleeps; the sand may yet swallow the unwary.",
+      "zh": "守地图腾符文沉睡；沙子或许仍会吞下大意的人。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Njord counts each soul aboard but once, however the deck sways.": {
+      "src": "Njord counts each soul aboard but once, however the deck sways.",
+      "zh": "无论甲板怎么晃，尼约德对每副灵魂只数一次。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Tally Rune falters; the deck-count may drift as the waves toss her.": {
+      "src": "The Tally Rune falters; the deck-count may drift as the waves toss her.",
+      "zh": "计数符文动摇；浪把船一抛，甲板人数就可能偏。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "Njord marks a soul ashore only when the sea truly parts them from her.": {
+      "src": "Njord marks a soul ashore only when the sea truly parts them from her.",
+      "zh": "只有大海真的把人分开，尼约德才在岸上标记这副灵魂。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "The Tally-Rune's release falters; a departure may go unmarked.": {
+      "src": "The Tally-Rune's release falters; a departure may go unmarked.",
+      "zh": "计数符文的释放动摇；有人离开也可能没被记下。",
+      "homes": [
+        "method:Njord.Core.NjordPatchCaller.ApplyPatches"
+      ],
+      "seg": "tips"
+    },
+    "If she is still absent, the server refused the claim - see the server log.": {
+      "src": "If she is still absent, the server refused the claim - see the server log.",
+      "zh": "如果她还是不在，说明服务器拒绝了这次认领——看服务器日志。",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ]
+    },
+    "Unknown orientation. Valid: flat, flatinv, upright, camera": {
+      "src": "Unknown orientation. Valid: flat, flatinv, upright, camera",
+      "zh": "朝向未知。可用：flat、flatinv、upright、camera",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterConsoleCommands>b__20_1"
+      ]
+    },
+    "Njord: set VFX spawn orientation ->": {
+      "src": "Njord: set VFX spawn orientation ->",
+      "zh": "尼约德：已设定特效生成朝向 ->"
+    },
+    "njord.vfx.orientation failed:": {
+      "src": "njord.vfx.orientation failed:",
+      "zh": "njord.vfx.orientation 失败："
+    },
+    "njord.testtrail: spawned a test trail behind you.": {
+      "src": "njord.testtrail: spawned a test trail behind you.",
+      "zh": "njord.testtrail：已在你身后生成一段测试拖尾。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterConsoleCommands>b__20_2"
+      ]
+    },
+    "njord.testtrail failed:": {
+      "src": "njord.testtrail failed:",
+      "zh": "njord.testtrail 失败："
+    },
+    "cannot be measured. Stand near the spot and use njord.harbour.place.": {
+      "src": "cannot be measured. Stand near the spot and use njord.harbour.place.",
+      "zh": "无法测量。请站到位置附近并使用 njord.harbour.place。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_1"
+      ]
+    },
+    "No Harbourmaster is loaded here, so none was destroyed. She is only destroyable while her zone is loaded - njord.harbour.find will say where she is posted.": {
+      "src": "No Harbourmaster is loaded here, so none was destroyed. She is only destroyable while her zone is loaded - njord.harbour.find will say where she is posted.",
+      "zh": "这里没有加载港务长，所以没销毁任何东西。只有她所在区域加载时才可销毁——njord.harbour.find 会告诉你她被安置在哪。",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_3"
+      ]
+    },
+    "before it snapped.": {
+      "src": "before it snapped.",
+      "zh": "在它断掉之前。"
+    },
+    "Floating ✓": {
+      "src": "Floating ✓",
+      "zh": "浮起 ✓",
+      "homes": [
+        "method:Njord.HUD.NjordHudManager.OnGUI"
+      ]
+    },
+    "Steering Gate:": {
+      "src": "Steering Gate:",
+      "zh": "转向闸："
+    },
+    "Refit:": {
+      "src": "Refit:",
+      "zh": "改装："
+    },
+    "3 - Steering": {
+      "src": "3 - Steering",
+      "zh": "3 - 转向",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ]
+    },
+    "4 - Acceleration": {
+      "src": "4 - Acceleration",
+      "zh": "4 - 加速",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ]
+    },
+    "5 - Sails": {
+      "src": "5 - Sails",
+      "zh": "5 - 风帆",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ]
+    },
+    "6 - Speed Limits": {
+      "src": "6 - Speed Limits",
+      "zh": "6 - 速度上限",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ]
+    },
+    "7 - OdinShip Speed Limits": {
+      "src": "7 - OdinShip Speed Limits",
+      "zh": "7 - OdinShip 速度上限",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ]
+    },
+    "8 - OdinShipPlus Speed Limits": {
+      "src": "8 - OdinShipPlus Speed Limits",
+      "zh": "8 - OdinShipPlus 速度上限",
+      "homes": [
+        "method:Njord.Core.NjordConfig.Bind"
+      ]
+    },
+    "You cannot pay for a": {
+      "src": "You cannot pay for a",
+      "zh": "你付不起这艘"
+    },
+    "launched. She's yours.": {
+      "src": "launched. She's yours.",
+      "zh": "已下水。她是你的了。"
+    },
+    "refitted to": {
+      "src": "refitted to",
+      "zh": "改装为"
+    },
+    "Refitted to": {
+      "src": "Refitted to",
+      "zh": "已改装为"
+    },
+    "\" is not PREFAB:AMOUNT": {
+      "src": "\" is not PREFAB:AMOUNT",
+      "zh": "\" 不是 预制体:数量 格式",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Parse"
+      ]
+    },
+    "\" has no positive amount": {
+      "src": "\" has no positive amount",
+      "zh": "\" 的数量不是正数",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Parse"
+      ]
+    },
+    "\" in this world": {
+      "src": "\" in this world",
+      "zh": "\" 在这个世界里",
+      "homes": [
+        "method:Njord.Core.NjordShipyardCosts.Parse"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "njord.dumpvfx failed: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Exception::get_Message"
+      ],
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterConsoleCommands>b__20_0"
+      ]
+    },
+    {
+      "template": "World spawn is {0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ]
+    },
+    {
+      "template": "The search DOES find a site: stand {0}, slipway {1}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin.ReportSiteSearch"
+      ]
+    },
+    {
+      "template": "Posting the Harbourmaster at {0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_0",
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_1"
+      ]
+    },
+    {
+      "template": "njord.harbour.placeat: the zone at {0} is not loaded here, so her ground",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_1"
+      ]
+    },
+    {
+      "template": "({0:0}m away)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_2"
+      ]
+    },
+    {
+      "template": "Harbour at {0}, slipway at {1}{2}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_2"
+      ]
+    },
+    {
+      "template": "Dismissed {0} Harbourmaster(s) loaded here.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_3"
+      ]
+    },
+    {
+      "template": "njord.firstboat.revoke {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_6"
+      ]
+    },
+    {
+      "template": "Player {0} has no claim on record.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_6"
+      ]
+    },
+    {
+      "template": "Player {0} may claim a first hull again.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Plugin/<>c.<RegisterHarbourCommands>b__21_6"
+      ]
+    },
+    {
+      "template": "[VFX-Piggyback] Created emitter for ship {0} (stern={1})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRunePiggyback.StartTrailForShip"
+      ]
+    },
+    {
+      "template": "[VFX-Piggyback] Emitter for {0}: active={1} go={2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRunePiggyback.DumpEmitters"
+      ]
+    },
+    {
+      "template": "[VFX-Piggyback] Wake sample: count={0} speed={1} minSpeed={2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRunePiggyback/Emitter.Update"
+      ]
+    },
+    {
+      "template": "[VFX-Sprite] Emitter for {0}: active={1} enabled={2} tele={3} cachedY={4} lastSpawnPos={5} lastSample={6} mask={7} sternAlive={8}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail.DumpEmitters"
+      ]
+    },
+    {
+      "template": "[VFX-Sprite] Telemetry emitter seeded cachedY={0:F2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ]
+    },
+    {
+      "template": "[VFX-Sprite] Resolved water layer -> '{0}' mask={1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ]
+    },
+    {
+      "template": "[VFX-Sprite] Immediate water sample cachedY={0:F2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ]
+    },
+    {
+      "template": "[VFX-Sprite] SpawnOneAt: sprite is null for spawned GO at {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.SpawnOneAt"
+      ]
+    },
+    {
+      "template": "[VFX-Sprite] SpawnOneAt: pos={0} cachedY={1} {2} goLayer={3} sortingOrder={4} active={5}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.SpawnOneAt"
+      ]
+    },
+    {
+      "template": "[Helm‑Bind] StartDoodadControl: player={0} ship={1} isServer={2} legacyFallback={3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Patches.NjordDoodadControlRune.Postfix"
+      ]
+    },
+    {
+      "template": "[Helm‑Bind] {0} is simulated by peer {1}; awaiting hand-off.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Patches.NjordDoodadControlRune.Postfix"
+      ]
+    },
+    {
+      "template": "[Helm‑Bind] Player {0} takes helm of {1}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Patches.NjordDoodadControlRune.Postfix"
+      ]
+    },
+    {
+      "template": "[Helm‑Release] Player {0} let go of the helm of {1} but is still aboard; the sea keeps her course.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Patches.NjordDoodadReleaseRune.Postfix"
+      ]
+    },
+    {
+      "template": "[Helm‑Release] Player {0} released helm of {1}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Patches.NjordDoodadReleaseRune.Postfix"
+      ]
+    },
+    {
+      "template": "Depth:         {0}   (Disable: {1:F3})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ]
+    },
+    {
+      "template": "Readiness:     {0:F2} / {1:F2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ]
+    },
+    {
+      "template": "HP: {0:F0} / {1:F0}  ({2:F1}%)",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ]
+    },
+    {
+      "template": "Mult: {0:F2}x",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ]
+    },
+    {
+      "template": "Gain: {0:+0.00;-0.00;0.00}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ]
+    },
+    {
+      "template": "UI Blend:        {0:F2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ]
+    },
+    {
+      "template": "UI Color:        ({0:F2}, {1:F2}, {2:F2})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordHudManager.OnGUI"
+      ]
+    },
+    {
+      "template": "Top speed:  {0:0.0} → {1:0.0} m/s",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ]
+    },
+    {
+      "template": "Drive:      ×{0:0.00}        Hull:  ×{1:0.00}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ]
+    },
+    {
+      "template": "Cargo:  +{0} row{1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawRefit"
+      ]
+    },
+    {
+      "template": "{0,5}  {1}   (you have {2})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:NjordShipwrightPanel.DrawCost"
+      ]
+    },
+    {
+      "template": "vanilla says:    LocalPlayerIsAdminOrHost={0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Njord.Core.NjordRole.DescribeLocalAdmin"
+      ]
+    }
+  ],
+  "tokens": {
+    "ecr_recap_type_water": {
+      "src": "water",
+      "zh": "水面",
+      "homes": [
+        "method:Njord.NjordRuneSpriteTrail/Emitter.Initialize"
+      ]
+    },
+    "carturpins_haldor": {
+      "src": "Haldor",
+      "zh": "霍尔德",
+      "homes": [
+        "method:Njord.Core.NjordHarbourPrefab.Build"
+      ]
+    }
+  }
+}

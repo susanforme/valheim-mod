@@ -1,0 +1,152 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "blacks7ar.WieldEquipmentWhileSwimming",
+    "targetName": "WieldEquipmentWhileSwimming",
+    "targetVersion": "1.1.4",
+    "displayName": "WieldEquipmentWhileSwimming - 游泳时允许使用装备",
+    "md5": "54f2c3e3860ecfe0725baae41ba37591",
+    "size": 55296
+  },
+  "objects": {
+    "config_section": {
+      "1- ServerSync": "1- 服务器同步",
+      "2- General": "2- 通用"
+    },
+    "config": {
+      "1- ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If On, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "若开启，配置将被锁定，仅服务器管理员可更改。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- General::Allow": {
+        "name": "允许",
+        "desc": {
+          "src": "Allow selected options to use in water. [Synced with Server]",
+          "zh": "允许在水中使用所选的选项。 [与服务器同步]"
+        },
+        "value:All": "全部",
+        "value:WeaponsOnly": "仅武器",
+        "value:ToolsOnly": "仅工具",
+        "value:Custom": "自定义"
+      },
+      "2- General::Custom": {
+        "name": "自定义",
+        "desc": {
+          "src": "Allow only the items in the list when Allow is set to Custom. [Synced with Server]",
+          "zh": "当「允许」设为「自定义」时，仅允许列表中的物品。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Hammer,AxeBronze,Hoe,PickaxeAntler",
+          "zh": ""
+        }
+      },
+      "2- General::Black List": {
+        "name": "黑名单",
+        "desc": {
+          "src": "Dont allow items on this list to be use while swimming. [Synced with Server]",
+          "zh": "不允许在游泳时使用此列表中的物品。 [与服务器同步]"
+        },
+        "value": {
+          "src": "Hoe",
+          "zh": ""
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "1- ServerSync": {
+      "src": "1- ServerSync",
+      "zh": "1- 服务器同步",
+      "seg": "tips"
+    },
+    "2- General": {
+      "src": "2- General",
+      "zh": "2- 通用",
+      "seg": "tips"
+    },
+    "Custom": {
+      "src": "Custom",
+      "zh": "自定义",
+      "seg": "tips"
+    },
+    "Allow only the items in the list when Allow is set to Custom.": {
+      "src": "Allow only the items in the list when Allow is set to Custom.",
+      "zh": "当「允许」设为「自定义」时，仅允许列表中的物品。",
+      "seg": "tips"
+    },
+    "Black List": {
+      "src": "Black List",
+      "zh": "黑名单",
+      "seg": "tips"
+    },
+    "Hoe": {
+      "src": "Hoe",
+      "zh": "锄头",
+      "seg": "tips"
+    },
+    "Dont allow items on this list to be use while swimming.": {
+      "src": "Dont allow items on this list to be use while swimming.",
+      "zh": "不允许在游泳时使用此列表中的物品。",
+      "seg": "tips"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "If On, the configuration is locked and can be changed by server admins only.": {
+      "src": "If On, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后，配置将锁定，仅服务器管理员可以修改。",
+      "from": "legacy"
+    },
+    "Allow selected options to use in water.": {
+      "src": "Allow selected options to use in water.",
+      "zh": "允许在水中使用所选类别。",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_choice_custom": {
+      "src": "Custom",
+      "zh": "自定义"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

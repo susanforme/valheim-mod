@@ -1,0 +1,531 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.Kadrio.RecipePinner",
+    "targetName": "RecipePinner",
+    "targetVersion": "1.7.0",
+    "displayName": "RecipePinner - 配方固定",
+    "md5": "71c0a5484cb491dc624e8d5ebd209d3e",
+    "size": 224768
+  },
+  "objects": {
+    "config_section": {
+      "01 - General": "01 - 通用",
+      "02 - Controls": "02 - 控制",
+      "03 - Chest Scanner": "03 - 箱子扫描",
+      "04 - HUD Appearance": "04 - HUD 外观",
+      "05 - Colors": "05 - 颜色",
+      "06 - Pagination": "06 - 分页",
+      "07 - Gathering List": "07 - 收集列表",
+      "08 - Groups": "08 - 分组",
+      "09 - My Pins Panel": "09 - 我的固定面板",
+      "10 - Layout (Vertical Mode)": "10 - 布局（纵向）",
+      "11 - Layout (Horizontal - Map Side)": "11 - 布局（横向，地图旁）",
+      "12 - Layout (Horizontal - Bottom Right)": "12 - 布局（横向，右下角）",
+      "13 - Debug": "13 - 调试"
+    },
+    "config": {
+      "01 - General::AutoUnpinAfterBuilding": {
+        "name": "建造后自动取消固定",
+        "desc": {
+          "src": "Automatically unpin a recipe after placing a building piece.",
+          "zh": "放置建造部件后，自动取消固定对应的配方。"
+        }
+      },
+      "01 - General::AutoUnpinAfterCrafting": {
+        "name": "制作后自动取消固定",
+        "desc": {
+          "src": "Automatically unpin a recipe after it is crafted.",
+          "zh": "完成制作后，自动取消固定对应的配方。"
+        }
+      },
+      "01 - General::EnableMod": {
+        "name": "启用 MOD",
+        "desc": {
+          "src": "Enable or disable the mod completely.",
+          "zh": "启用或停用此 MOD 的全部功能。"
+        }
+      },
+      "01 - General::LanguageOverride": {
+        "name": "指定语言",
+        "desc": {
+          "src": "Force a specific language (e.g., 'German', 'Turkish'). 'Auto' uses the game language.",
+          "zh": "强制使用指定语言，例如 German 或 Turkish。设为 Auto 时跟随游戏语言。"
+        }
+      },
+      "01 - General::LayoutMode": {
+        "name": "固定配方布局",
+        "desc": {
+          "src": "HUD pin layout position.",
+          "zh": "设置 HUD 上固定配方的位置和布局。"
+        },
+        "value:AutoDetect": "自动检测",
+        "value:ForceVertical": "强制纵向",
+        "value:ForceHorizontal": "强制横向（地图旁）",
+        "value:ForceBottomRightHorizontal": "强制横向（右下角）"
+      },
+      "01 - General::MaximumPins": {
+        "name": "最多固定数量",
+        "desc": {
+          "src": "Maximum number of pins allowed at once.",
+          "zh": "同时允许固定的配方数上限。"
+        }
+      },
+      "01 - General::PinsPerPage": {
+        "name": "每页固定数量",
+        "desc": {
+          "src": "How many pins to show per HUD page.",
+          "zh": "每个 HUD 页面显示的固定配方数量。"
+        }
+      },
+      "02 - Controls::FitKeyHintBar": {
+        "name": "缩小按键提示栏",
+        "desc": {
+          "src": "Shrink Valheim's button-hint bar just enough to fit on screen when the Pin and Unpin hints would push it past the edge.",
+          "zh": "如果加入固定和取消固定提示后会超出屏幕，则适当缩小游戏的按键提示栏。"
+        }
+      },
+      "02 - Controls::HotkeyClearAll": {
+        "name": "清除全部固定项快捷键",
+        "desc": {
+          "src": "Hotkey to clear all pinned recipes.",
+          "zh": "设置清除全部固定配方的快捷键。"
+        }
+      },
+      "02 - Controls::HotkeyGatheringList": {
+        "name": "收集列表快捷键",
+        "desc": {
+          "src": "Hotkey to toggle the Gathering List panel.",
+          "zh": "设置显示或隐藏收集列表的快捷键。"
+        }
+      },
+      "02 - Controls::HotkeyPageSwitch": {
+        "name": "翻页快捷键",
+        "desc": {
+          "src": "Press this key to cycle through HUD pages.",
+          "zh": "按下此键可循环切换 HUD 页面。"
+        }
+      },
+      "02 - Controls::HotkeyPin": {
+        "name": "固定配方快捷键",
+        "desc": {
+          "src": "Hotkey to pin the currently viewed recipe.",
+          "zh": "固定当前查看配方的快捷键。"
+        }
+      },
+      "02 - Controls::HotkeyPinCount": {
+        "name": "固定数量快捷键",
+        "desc": {
+          "src": "Key that opens the pin count panel over a recipe or build piece. None: hold the Pin hotkey instead.",
+          "zh": "指向配方或建造部件时，按此键打开固定数量面板。设为 None 时，改为长按固定配方键。"
+        }
+      },
+      "02 - Controls::HotkeyToggleVisibility": {
+        "name": "切换界面显示快捷键",
+        "desc": {
+          "src": "Hotkey to show/hide the HUD pin overlay.",
+          "zh": "设置显示或隐藏固定配方 HUD 的快捷键。"
+        }
+      },
+      "02 - Controls::HotkeyUnpin": {
+        "name": "取消固定快捷键",
+        "desc": {
+          "src": "Hold this key + press the Pin hotkey over a recipe or build piece to decrease/remove that pin.",
+          "zh": "指向配方或建造部件时，按住此键并按下固定配方键，即可减少该项数量或取消固定。"
+        }
+      },
+      "03 - Chest Scanner::ChestScanInterval": {
+        "name": "箱子扫描间隔",
+        "desc": {
+          "src": "How often (seconds) chests are re-scanned.",
+          "zh": "重新扫描箱子的间隔，单位为秒。"
+        }
+      },
+      "03 - Chest Scanner::ChestScanRange": {
+        "name": "箱子扫描范围",
+        "desc": {
+          "src": "Radius (meters) in which chests are scanned.",
+          "zh": "扫描箱子的半径，单位为米。"
+        }
+      },
+      "03 - Chest Scanner::EnableChestScanning": {
+        "name": "启用箱子扫描",
+        "desc": {
+          "src": "Count materials found in nearby chests towards requirements.",
+          "zh": "将附近箱子内的材料计入配方需求。"
+        }
+      },
+      "04 - HUD Appearance::BackgroundOpacity": {
+        "name": "背景不透明度",
+        "desc": {
+          "src": "Background panel opacity (0 = transparent, 1 = opaque).",
+          "zh": "背景面板的不透明度，0 为透明，1 为不透明。"
+        }
+      },
+      "04 - HUD Appearance::EnableCraftReadiness": {
+        "name": "显示可制作状态",
+        "desc": {
+          "src": "Show a colored accent bar indicating whether a recipe can be crafted.",
+          "zh": "用彩色状态条标示配方当前能否制作。"
+        }
+      },
+      "04 - HUD Appearance::FontSizeMaterials": {
+        "name": "材料字号",
+        "desc": {
+          "src": "Font size for material names and amounts in HUD pins.",
+          "zh": "固定配方 HUD 上材料名称及数量的字号。"
+        }
+      },
+      "04 - HUD Appearance::FontSizeRecipeName": {
+        "name": "配方名称字号",
+        "desc": {
+          "src": "Font size for recipe/group name in HUD pins.",
+          "zh": "固定配方 HUD 上配方或分组名称的字号。"
+        }
+      },
+      "04 - HUD Appearance::HudGroupIconSize": {
+        "name": "分组图标大小",
+        "desc": {
+          "src": "Size (px) of the group icon (stacked cards) in the HUD pin header.",
+          "zh": "固定配方 HUD 标题中叠卡图标的大小，单位为像素。"
+        }
+      },
+      "04 - HUD Appearance::HudMaterialIconSize": {
+        "name": "材料图标大小",
+        "desc": {
+          "src": "Size (px) of the material icons in the HUD pin resource list.",
+          "zh": "固定配方 HUD 材料列表中图标的大小，单位为像素。"
+        }
+      },
+      "04 - HUD Appearance::HudRecipeIconSize": {
+        "name": "配方图标大小",
+        "desc": {
+          "src": "Size (px) of the recipe icon in the HUD pin header.",
+          "zh": "固定配方 HUD 标题中配方图标的大小，单位为像素。"
+        }
+      },
+      "04 - HUD Appearance::InventoryBackground": {
+        "name": "使用物品栏背景",
+        "desc": {
+          "src": "While the inventory is open, give each pin and the Gathering List the inventory window's own background instead of their dark boxes.",
+          "zh": "打开物品栏时，固定项和收集列表使用物品栏背景，替换原来的深色背景框。"
+        }
+      },
+      "04 - HUD Appearance::ShowPinsOnlyWithInventory": {
+        "name": "仅在物品栏或建造时显示",
+        "desc": {
+          "src": "Show the pins and the Gathering List only while the inventory is open (any crafting station, cauldron or chest counts) or a build tool is equipped. The visibility and Gathering List hotkeys still work while they are shown.",
+          "zh": "只在打开物品栏、制作台、铸铁锅、箱子或装备建造工具时显示固定项和收集列表。显示时仍可使用界面和收集列表快捷键。"
+        }
+      },
+      "04 - HUD Appearance::ShowSingleUnitRequirement": {
+        "name": "显示单件材料需求",
+        "desc": {
+          "src": "On a recipe pinned more than once, append what one unit costs in brackets, e.g. 8/50(5). The bracket is colored on its own, so it turns green as soon as a single unit is affordable.",
+          "zh": "配方固定数量大于 1 时，在括号里标出制作单件所需的数量，例如 8/50(5)。括号独立着色，材料够做单件时变绿。"
+        }
+      },
+      "04 - HUD Appearance::ShowStationRequirement": {
+        "name": "显示制作台要求",
+        "desc": {
+          "src": "Show the crafting station a pinned recipe needs, and its minimum level, at the right of the recipe's name on the HUD and in My Pins. Inside that station's build area the level turns green when the station is high enough and red when it is not.",
+          "zh": "在 HUD 和“我的固定”里，显示配方需要的制作台及最低等级。在该制作台的建造范围内，等级满足时显示绿色，否则显示红色。"
+        }
+      },
+      "04 - HUD Appearance::UIScale": {
+        "name": "界面缩放",
+        "desc": {
+          "src": "Global UI scale multiplier.",
+          "zh": "全局界面缩放倍率。"
+        }
+      },
+      "05 - Colors::ColorCraftNotReady": {
+        "name": "材料不足状态颜色",
+        "desc": {
+          "src": "Accent bar color when materials are missing.",
+          "zh": "缺少材料时状态条的颜色。"
+        }
+      },
+      "05 - Colors::ColorCraftReady": {
+        "name": "材料充足状态颜色",
+        "desc": {
+          "src": "Accent bar color when all materials are available.",
+          "zh": "材料全部齐备时状态条的颜色。"
+        }
+      },
+      "05 - Colors::ColorEnoughInInventory": {
+        "name": "物品栏材料充足颜色",
+        "desc": {
+          "src": "Material amount color when you have enough in your inventory.",
+          "zh": "物品栏内的材料充足时，材料数量显示的颜色。"
+        }
+      },
+      "05 - Colors::ColorEnoughWithChests": {
+        "name": "计入箱子后充足颜色",
+        "desc": {
+          "src": "Material amount color when enough only if chests are counted.",
+          "zh": "只有计入箱子内的材料才充足时，材料数量显示的颜色。"
+        }
+      },
+      "05 - Colors::ColorHeader": {
+        "name": "标题颜色",
+        "desc": {
+          "src": "Recipe/group name text color.",
+          "zh": "配方和分组名称的文字颜色。"
+        }
+      },
+      "05 - Colors::ColorMissing": {
+        "name": "缺少材料颜色",
+        "desc": {
+          "src": "Material amount color when materials are missing.",
+          "zh": "缺少材料时，材料数量显示的颜色。"
+        }
+      },
+      "06 - Pagination::ColorPaginationActive": {
+        "name": "当前页指示颜色",
+        "desc": {
+          "src": "Active page indicator dot color.",
+          "zh": "当前页指示点的颜色。"
+        }
+      },
+      "06 - Pagination::PaginationDotSize": {
+        "name": "分页指示大小",
+        "desc": {
+          "src": "Size of the pagination dot squares.",
+          "zh": "分页指示方块的大小。"
+        }
+      },
+      "06 - Pagination::PaginationDotSpacing": {
+        "name": "分页指示间距",
+        "desc": {
+          "src": "Space between pagination squares.",
+          "zh": "分页指示方块之间的间距。"
+        }
+      },
+      "06 - Pagination::PaginationInactiveOpacity": {
+        "name": "非当前页不透明度",
+        "desc": {
+          "src": "Opacity of inactive page indicator dots.",
+          "zh": "非当前页指示点的不透明度。"
+        }
+      },
+      "07 - Gathering List::AutoOpenGatheringListAt": {
+        "name": "自动打开收集列表的固定数量",
+        "desc": {
+          "src": "Open the Gathering List by itself once this many recipes are pinned, and close it again below that. 0 = never. A list you close with the hotkey stays closed until the count drops below this number and climbs back to it.",
+          "zh": "固定配方达到此数量时自动打开收集列表，低于此数量时关闭。设为 0 时关闭自动打开。用快捷键手动关闭后，数量需先降到阈值以下，再达到阈值才会重新打开。"
+        }
+      },
+      "07 - Gathering List::ContainerGatheringListPosition": {
+        "name": "收集列表与箱子的间距",
+        "desc": {
+          "src": "Gap between the container window's top-right corner and the Gathering List's top-left corner, when a chest is open. With no chest open the list takes the container window's own place under the inventory instead. X is to the right, Y is up. Values with a negative X are from the pre-1.3.1 screen-centre scheme and are ignored in favour of the default.",
+          "zh": "打开箱子时，设置容器窗口右上角到收集列表左上角的间距。未打开箱子时，列表会放在物品栏下方原本显示容器窗口的位置。X 向右，Y 向上。1.3.1 以前按屏幕中心计算的负 X 值会被忽略，改用默认值。"
+        }
+      },
+      "07 - Gathering List::EnableGatheringList": {
+        "name": "启用收集列表",
+        "desc": {
+          "src": "Enable the Gathering List (aggregated material overview).",
+          "zh": "启用汇总材料需求的收集列表。"
+        }
+      },
+      "07 - Gathering List::GatheringListColumns": {
+        "name": "收集列表列数",
+        "desc": {
+          "src": "Number of columns in the Gathering List grid (horizontal modes only). Panel width adjusts proportionally.",
+          "zh": "横向布局下收集列表网格的列数。面板宽度会按比例调整。"
+        }
+      },
+      "07 - Gathering List::GatheringListFontSizeMaterials": {
+        "name": "收集列表材料字号",
+        "desc": {
+          "src": "Font size for material amounts in the Gathering List.",
+          "zh": "收集列表内材料数量的字号。"
+        }
+      },
+      "07 - Gathering List::GatheringListFontSizeTitle": {
+        "name": "收集列表标题字号",
+        "desc": {
+          "src": "Font size for the Gathering List title.",
+          "zh": "收集列表标题的字号。"
+        }
+      },
+      "07 - Gathering List::SinglePinBesideChest": {
+        "name": "单个固定项移到箱子旁",
+        "desc": {
+          "src": "With exactly one pin and the Gathering List closed, move that pin to where the Gathering List goes while the inventory is open: beside an open chest (using ContainerGatheringListPosition's gap), or in the container window's place under the inventory when no chest is open.",
+          "zh": "只有一个固定项且收集列表关闭时，打开物品栏会把该项移到收集列表的位置。打开箱子时放在箱子旁，沿用“收集列表与箱子的间距”设置。未打开箱子时放在物品栏下方原本显示容器窗口的位置。"
+        }
+      },
+      "08 - Groups::GroupCompactMaxRows": {
+        "name": "紧凑分组最多行数",
+        "desc": {
+          "src": "Number of grid rows a compact group pin shows before collapsing the rest into a \"+N\" cell. Default: 3.",
+          "zh": "紧凑分组固定项在网格中最多显示的行数，其余内容折叠到“+N”方格中。默认为 3。"
+        }
+      },
+      "08 - Groups::GroupCompactThreshold": {
+        "name": "紧凑分组材料阈值",
+        "desc": {
+          "src": "Number of unique materials above which a group pin switches to compact (grid) layout. Default: 4 (triggers at 5+).",
+          "zh": "分组中不同材料的种类数超过此值时切换为紧凑网格。默认为 4，即从 5 种起切换。"
+        }
+      },
+      "08 - Groups::GroupIconFontSize": {
+        "name": "分组图标计数字号",
+        "desc": {
+          "src": "Font size of the member count number displayed on the group icon.",
+          "zh": "分组图标上显示的成员数量的字号。"
+        }
+      },
+      "09 - My Pins Panel::ButtonIconColor": {
+        "name": "固定按钮图标颜色",
+        "desc": {
+          "src": "Tint color of the pin icon on the My Pins button (default: #ffa13d).",
+          "zh": "“我的固定”按钮上的图钉颜色，默认为 #ffa13d。"
+        }
+      },
+      "09 - My Pins Panel::MaterialFontSize": {
+        "name": "材料数量字号",
+        "desc": {
+          "src": "Font size of the have/required amount next to each material icon.",
+          "zh": "各材料图标旁的持有量和需求量的字号。"
+        }
+      },
+      "09 - My Pins Panel::MaterialIconSize": {
+        "name": "材料图标大小",
+        "desc": {
+          "src": "Size of each material icon on a pin's materials strip, in pixels.",
+          "zh": "每个固定项的材料栏内图标的大小，单位为像素。"
+        }
+      },
+      "09 - My Pins Panel::MaterialStripHeight": {
+        "name": "材料栏高度",
+        "desc": {
+          "src": "Height the materials strip adds to each pin row. Raising it makes rows taller, so fewer of them fit in the panel at a given PanelHeight.",
+          "zh": "材料栏为每个固定项增加的高度。此值越大，在同样的面板高度下能显示的固定项越少。"
+        }
+      },
+      "09 - My Pins Panel::MyPinsButtonPosition": {
+        "name": "我的固定按钮位置",
+        "desc": {
+          "src": "Position offset (X, Y) of the My Pins button from the inventory.",
+          "zh": "“我的固定”按钮相对于物品栏的偏移量（X、Y）。"
+        }
+      },
+      "09 - My Pins Panel::MyPinsButtonSize": {
+        "name": "我的固定按钮大小",
+        "desc": {
+          "src": "Size of the My Pins icon button in pixels.",
+          "zh": "“我的固定”图标按钮的大小，单位为像素。"
+        }
+      },
+      "09 - My Pins Panel::PanelHeight": {
+        "name": "我的固定面板高度",
+        "desc": {
+          "src": "Height of the My Pins panel.",
+          "zh": "“我的固定”面板的高度。"
+        }
+      },
+      "09 - My Pins Panel::PanelPosition": {
+        "name": "我的固定面板位置",
+        "desc": {
+          "src": "Position offset (X, Y) of the My Pins panel from the screen center. (0, 0) = perfectly centered.",
+          "zh": "“我的固定”面板相对于屏幕中心的偏移量（X、Y）。（0，0）表示完全居中。"
+        }
+      },
+      "09 - My Pins Panel::PanelWidth": {
+        "name": "我的固定面板宽度",
+        "desc": {
+          "src": "Width of the My Pins panel.",
+          "zh": "“我的固定”面板的宽度。"
+        }
+      },
+      "10 - Layout (Vertical Mode)::ListWidth": {
+        "name": "列表宽度",
+        "desc": {
+          "src": "Width of the pin list panel.",
+          "zh": "固定配方列表面板的宽度。"
+        }
+      },
+      "10 - Layout (Vertical Mode)::PinSpacing": {
+        "name": "固定项间距",
+        "desc": {
+          "src": "Vertical spacing between pin cards.",
+          "zh": "固定项卡片之间的纵向间距。"
+        }
+      },
+      "10 - Layout (Vertical Mode)::Position": {
+        "name": "锚点位置",
+        "desc": {
+          "src": "Anchor position offset (X, Y).",
+          "zh": "锚点的位置偏移量（X、Y）。"
+        }
+      },
+      "11 - Layout (Horizontal - Map Side)::ColumnWidth": {
+        "name": "列宽",
+        "desc": {
+          "src": "Width of each pin column.",
+          "zh": "固定配方每列的宽度。"
+        }
+      },
+      "11 - Layout (Horizontal - Map Side)::PinSpacing": {
+        "name": "固定项间距",
+        "desc": {
+          "src": "Spacing between pin cards in the column.",
+          "zh": "同列固定项卡片之间的间距。"
+        }
+      },
+      "11 - Layout (Horizontal - Map Side)::Position": {
+        "name": "锚点位置",
+        "desc": {
+          "src": "Anchor position offset (X, Y).",
+          "zh": "锚点的位置偏移量（X、Y）。"
+        }
+      },
+      "12 - Layout (Horizontal - Bottom Right)::AvoidKeyHintBar": {
+        "name": "避开按键提示栏",
+        "desc": {
+          "src": "Raise the pin list while Valheim's button-hint bar is on screen, so the hints do not cover it. That bar is on by default in the game's own settings.",
+          "zh": "显示游戏的按键提示栏时向上移动固定列表，防止提示遮挡。游戏设置中默认开启按键提示栏。"
+        }
+      },
+      "12 - Layout (Horizontal - Bottom Right)::ColumnWidth": {
+        "name": "列宽",
+        "desc": {
+          "src": "Width of each pin column.",
+          "zh": "固定配方每列的宽度。"
+        }
+      },
+      "12 - Layout (Horizontal - Bottom Right)::KeyHintBarOffset": {
+        "name": "按键提示栏避让高度",
+        "desc": {
+          "src": "How far up the list moves while that bar is showing. Added to Position's Y, so the default 30 sits at 70.",
+          "zh": "提示栏显示时将此值加到位置的 Y 坐标，向上移动列表。默认位置 30 会变为 70。"
+        }
+      },
+      "12 - Layout (Horizontal - Bottom Right)::PinSpacing": {
+        "name": "固定项间距",
+        "desc": {
+          "src": "Spacing between pin cards in the column.",
+          "zh": "同列固定项卡片之间的间距。"
+        }
+      },
+      "12 - Layout (Horizontal - Bottom Right)::Position": {
+        "name": "锚点位置",
+        "desc": {
+          "src": "Anchor position offset (X, Y).",
+          "zh": "锚点的位置偏移量（X、Y）。"
+        }
+      },
+      "13 - Debug::EnableDebugLogging": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Enable verbose debug logging to the BepInEx console.",
+          "zh": "在 BepInEx 控制台记录详细调试信息。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3783 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "server_devcommands",
+    "targetName": "ServerDevcommands",
+    "targetVersion": "1.116",
+    "displayName": "Server Devcommands - 服务器管理命令",
+    "md5": "26afcc635a0558d8c873d1fdcdbd78de",
+    "size": 577536
+  },
+  "objects": {
+    "config_section": {
+      "1. General": "1. 通用",
+      "2. Console": "2. 控制台",
+      "3. Formatting": "3. 格式"
+    },
+    "config": {
+      "1. General::Invisible to other players with ghost mode": {
+        "name": "幽灵模式下对其他玩家不可见"
+      },
+      "1. General::Disables spawns with ghost mode": {
+        "name": "幽灵模式下禁止生成生物"
+      },
+      "1. General::Ignores sleep check with ghost mode": {
+        "name": "幽灵模式下忽略睡眠判定"
+      },
+      "1. General::Server chat": {
+        "name": "服务器聊天",
+        "desc": {
+          "src": "Adds the server as a fake player to allow server to send chat messages.",
+          "zh": "把服务器作为假玩家加入，以便服务器发送聊天消息。"
+        }
+      },
+      "1. General::Server chat name": {
+        "name": "服务器聊天名",
+        "desc": {
+          "src": "Name of the server chat player.",
+          "zh": "服务器聊天玩家的名字。"
+        },
+        "value": {
+          "src": "Server",
+          "zh": ""
+        }
+      },
+      "1. General::No creature drops": {
+        "name": "生物不掉落",
+        "desc": {
+          "src": "Disables drops from creatures (if you control the zone), intended to fix high star enemies crashing the game.",
+          "zh": "禁止生物掉落（在你控制该区域时生效），用于修复高星敌人导致游戏崩溃的问题。"
+        }
+      },
+      "1. General::No clip view": {
+        "name": "穿墙视角",
+        "desc": {
+          "src": "Removes collision check for the camera.",
+          "zh": "取消相机的碰撞检测。"
+        }
+      },
+      "1. General::Automatic debug mode": {
+        "name": "自动调试模式",
+        "desc": {
+          "src": "Automatically enables debug mode when enabling devcommands.",
+          "zh": "启用 devcommands 时自动开启调试模式。"
+        }
+      },
+      "1. General::Kill destroys spawners": {
+        "name": "清除命令销毁生成器",
+        "desc": {
+          "src": "Destroys spawners when using kill commands",
+          "zh": "使用 kill 类命令时销毁生成器"
+        }
+      },
+      "1. General::Automatic fly mode": {
+        "name": "自动飞行模式",
+        "desc": {
+          "src": "Automatically enables fly mode when enabling devcommands.",
+          "zh": "启用 devcommands 时自动开启飞行。"
+        }
+      },
+      "1. General::Automatic environment": {
+        "name": "自动环境",
+        "desc": {
+          "src": "Automatically enables environment when enabling devcommands (for example clear).",
+          "zh": "启用 devcommands 时自动开启环境设置（例如 clear）。"
+        }
+      },
+      "1. General::Automatic time of day": {
+        "name": "自动时刻",
+        "desc": {
+          "src": "Automatically enables time of day when enabling devcommands (for example 0.33).",
+          "zh": "启用 devcommands 时自动开启时刻设置（例如 0.33）。"
+        }
+      },
+      "1. General::Automatic no cost mode": {
+        "name": "自动免材料模式",
+        "desc": {
+          "src": "Automatically enables no cost mode when enabling devcommands.",
+          "zh": "启用 devcommands 时自动开启免材料模式。"
+        }
+      },
+      "1. General::Automatic god mode": {
+        "name": "自动无敌模式",
+        "desc": {
+          "src": "Automatically enables god mode when enabling devcommands.",
+          "zh": "启用 devcommands 时自动开启无敌模式。"
+        }
+      },
+      "1. General::Automatic ghost mode": {
+        "name": "自动幽灵模式",
+        "desc": {
+          "src": "Automatically enables ghost mode when enabling devcommands.",
+          "zh": "启用 devcommands 时自动开启幽灵模式。"
+        }
+      },
+      "1. General::Automatic item pick up": {
+        "name": "自动拾取物品",
+        "desc": {
+          "src": "Sets the automatic item pick up feature. Default keeps the game's current value.",
+          "zh": "设定自动拾取物品功能。默认保持游戏当前的值。"
+        },
+        "value:Default": "默认",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1. General::Automatic devcommands": {
+        "name": "自动 devcommands",
+        "desc": {
+          "src": "Automatically enables devcommands when joining servers.",
+          "zh": "加入服务器时自动启用 devcommands。"
+        }
+      },
+      "1. General::Debug mode fast teleport": {
+        "name": "调试模式快速传送",
+        "desc": {
+          "src": "All teleporting is much faster with the debug mode.",
+          "zh": "开启调试模式后所有传送都快得多。"
+        }
+      },
+      "1. General::Disable no map": {
+        "name": "禁用「无地图」",
+        "desc": {
+          "src": "Disables no map having effect.",
+          "zh": "让「无地图」设置失效。"
+        }
+      },
+      "1. General::No stamina usage with god mode": {
+        "name": "无敌模式不耗体力"
+      },
+      "1. General::No eitr usage with god mode": {
+        "name": "无敌模式不耗埃达之能"
+      },
+      "1. General::No item usage with god mode": {
+        "name": "无敌模式不耗物品"
+      },
+      "1. General::No weight limit with god mode": {
+        "name": "无敌模式无负重上限"
+      },
+      "1. General::Always dodge with god mode": {
+        "name": "无敌模式总是闪避"
+      },
+      "1. General::Always parry with god mode (when not blocking)": {
+        "name": "无敌模式总是招架（不在格挡时）"
+      },
+      "1. General::No staggering with god mode": {
+        "name": "无敌模式不会踉跄"
+      },
+      "1. General::Hide shout pings": {
+        "name": "隐藏喊话标记",
+        "desc": {
+          "src": "Forces shout pings at the world center.",
+          "zh": "把喊话标记强制放在世界中心。"
+        }
+      },
+      "1. General::Limit recipes to station with nocost mode": {
+        "name": "免材料模式只列当前制作台的配方",
+        "desc": {
+          "src": "When nocost mode is active, only show recipes craftable at your current crafting station.",
+          "zh": "免材料模式启用时，只显示能在当前制作台制作的配方。"
+        }
+      },
+      "1. General::Respect station level with nocost mode": {
+        "name": "免材料模式遵守制作台等级",
+        "desc": {
+          "src": "When limiting recipes to station, also require the station's upgrade level.",
+          "zh": "限制到制作台时，也要求制作台的升级等级。"
+        }
+      },
+      "1. General::No edge of world pull with god mode": {
+        "name": "无敌模式不被世界边缘拉扯"
+      },
+      "1. General::Disable start shout": {
+        "name": "禁用进入时的喊话",
+        "desc": {
+          "src": "Removes the initial shout message when joining the server.",
+          "zh": "移除加入服务器时的初始喊话消息。"
+        }
+      },
+      "1. General::Access private chests": {
+        "name": "可开私人箱子",
+        "desc": {
+          "src": "Allows opening private chests.",
+          "zh": "允许打开私人箱子。"
+        }
+      },
+      "1. General::Access warded areas": {
+        "name": "可进守护石区域",
+        "desc": {
+          "src": "Allows accessing warded areas.",
+          "zh": "允许进入受守护石保护的区域。"
+        }
+      },
+      "1. General::No clip with fly mode": {
+        "name": "飞行模式可穿墙"
+      },
+      "1. General::Free fly uses camera invert": {
+        "name": "自由飞行使用镜头反转",
+        "desc": {
+          "src": "Makes free fly to use camera invert settings.",
+          "zh": "让自由飞行沿用镜头反转设置。"
+        }
+      },
+      "1. General::No clip clears forced environments": {
+        "name": "穿墙时清除强制环境",
+        "desc": {
+          "src": "Removes any forced environments when the noclip is enabled. This disables any dark dungeon environments and prevents them from staying on when exiting the dungeon.",
+          "zh": "启用穿墙时移除所有强制环境。这会关闭黑暗地牢的环境，也避免走出地牢后环境仍然残留。"
+        }
+      },
+      "1. General::No knockback with god mode": {
+        "name": "无敌模式不被击退"
+      },
+      "1. General::No Mistlands mist with god mode": {
+        "name": "无敌模式不起迷雾"
+      },
+      "1. General::Show map coordinates": {
+        "name": "显示地图坐标",
+        "desc": {
+          "src": "The map shows coordinates on hover.",
+          "zh": "鼠标悬停时地图显示坐标。"
+        }
+      },
+      "1. General::Show minimap coordinates": {
+        "name": "显示小地图坐标",
+        "desc": {
+          "src": "The minimap shows player coordinates.",
+          "zh": "小地图显示玩家坐标。"
+        }
+      },
+      "1. General::Show alternative biomes": {
+        "name": "显示替代生态区",
+        "desc": {
+          "src": "The map shows alternative biomes in the current zone.",
+          "zh": "地图显示当前区域的替代生态区。"
+        }
+      },
+      "1. General::Show private players": {
+        "name": "显示私人玩家",
+        "desc": {
+          "src": "The map shows private players.",
+          "zh": "地图显示私人玩家。"
+        }
+      },
+      "1. General::Disable random events": {
+        "name": "禁用随机事件",
+        "desc": {
+          "src": "Disables random events (server side setting).",
+          "zh": "禁用随机事件（服务端设置）。"
+        }
+      },
+      "1. General::Disable unlock messages": {
+        "name": "禁用解锁提示",
+        "desc": {
+          "src": "Disables messages about new pieces and items.",
+          "zh": "禁用新建筑件与新物品的提示消息。"
+        }
+      },
+      "1. General::Disable debug mode keys": {
+        "name": "禁用调试模式按键",
+        "desc": {
+          "src": "Removes debug mode key bindings for killall, removedrops, fly and no cost.",
+          "zh": "移除 killall、removedrops、fly 与免材料的调试快捷键。"
+        }
+      },
+      "1. General::Disabled global keys": {
+        "name": "禁用的全局键",
+        "desc": {
+          "src": "Global keys separated by , that won't be set (server side setting).",
+          "zh": "用 , 分隔的全局键，这些键不会被设置（服务端设置）。"
+        }
+      },
+      "1. General::Max undo steps": {
+        "name": "最大撤销步数",
+        "desc": {
+          "src": "How many undo actions are stored.",
+          "zh": "保存多少步撤销操作。"
+        },
+        "value": {
+          "src": "50",
+          "zh": ""
+        }
+      },
+      "2. Console::Disable messages": {
+        "name": "禁用消息",
+        "desc": {
+          "src": "Prevents messages from commands.",
+          "zh": "阻止命令发出消息。"
+        }
+      },
+      "2. Console::Disable help command": {
+        "name": "禁用 help 命令",
+        "desc": {
+          "src": "Disables the built-in help command.",
+          "zh": "禁用内置的 help 命令。"
+        }
+      },
+      "2. Console::Map teleport bind key": {
+        "name": "地图传送绑定键",
+        "desc": {
+          "src": "Key bind for map teleport.",
+          "zh": "地图传送的按键绑定。"
+        }
+      },
+      "2. Console::Auto exec boot": {
+        "name": "启动时自动执行",
+        "desc": {
+          "src": "Executes the given command when starting the game.",
+          "zh": "启动游戏时执行给定命令。"
+        }
+      },
+      "2. Console::Auto exec dev on": {
+        "name": "启用时自动执行",
+        "desc": {
+          "src": "Executes the given command when enabling devcommands.",
+          "zh": "启用 devcommands 时执行给定命令。"
+        }
+      },
+      "2. Console::Auto exec dev off": {
+        "name": "禁用时自动执行",
+        "desc": {
+          "src": "Executes the given command when disabling devcommands.",
+          "zh": "关闭 devcommands 时执行给定命令。"
+        }
+      },
+      "2. Console::Auto exec": {
+        "name": "加入时自动执行",
+        "desc": {
+          "src": "Executes the given command when joining a server (before admin is checked).",
+          "zh": "加入服务器时执行给定命令（在检查管理员之前）。"
+        }
+      },
+      "2. Console::Command descriptions": {
+        "name": "命令说明",
+        "desc": {
+          "src": "Shows command descriptions as autocomplete.",
+          "zh": "在自动补全里显示命令说明。"
+        }
+      },
+      "2. Console::Alias system": {
+        "name": "别名系统",
+        "desc": {
+          "src": "Enables the command aliasing system (allows creating new commands).",
+          "zh": "启用命令别名系统（可以创建新命令）。"
+        }
+      },
+      "2. Console::Improved autocomplete": {
+        "name": "增强自动补全",
+        "desc": {
+          "src": "Enables parameter info or options for every parameter.",
+          "zh": "为每个参数提供说明或可选值。"
+        }
+      },
+      "2. Console::Multiple commands per line": {
+        "name": "一行多条命令",
+        "desc": {
+          "src": "Enables multiple commands when separated with ;.",
+          "zh": "允许用 ; 分隔，在一行里写多条命令。"
+        }
+      },
+      "2. Console::Improved chat": {
+        "name": "增强聊天",
+        "desc": {
+          "src": "Enables alias and multicommands system for chat.",
+          "zh": "为聊天启用别名与多命令系统。"
+        }
+      },
+      "2. Console::Disable cheat tracking": {
+        "name": "禁用作弊记录",
+        "desc": {
+          "src": "Prevents commands from marking the character as having used cheats.",
+          "zh": "阻止命令把角色标记为使用过作弊。"
+        }
+      },
+      "2. Console::Substitution": {
+        "name": "替换",
+        "desc": {
+          "src": "Enables the command parameter substitution system (substitution gets replaced with the next free parameter).",
+          "zh": "启用命令参数替换系统（替换符会被换成下一个空闲参数）。"
+        },
+        "value": {
+          "src": "$$",
+          "zh": ""
+        }
+      },
+      "2. Console::Wrapping": {
+        "name": "换行包裹",
+        "desc": {
+          "src": "Allows using space bars in command parameters.",
+          "zh": "允许在命令参数里使用空格。"
+        },
+        "value": {
+          "src": "\"",
+          "zh": ""
+        }
+      },
+      "2. Console::Key for fly up": {
+        "name": "上升按键",
+        "desc": {
+          "src": "Key codes separated by ,",
+          "zh": "用 , 分隔的键码"
+        },
+        "value": {
+          "src": "Space",
+          "zh": ""
+        }
+      },
+      "2. Console::Key for fly down": {
+        "name": "下降按键",
+        "desc": {
+          "src": "Key codes separated by ,",
+          "zh": "用 , 分隔的键码"
+        },
+        "value": {
+          "src": "LeftControl",
+          "zh": ""
+        }
+      },
+      "2. Console::Chat output": {
+        "name": "聊天输出",
+        "desc": {
+          "src": "Sends messages to the chat window from bound keys.",
+          "zh": "把绑定按键的消息发送到聊天窗口。"
+        }
+      },
+      "3. Formatting::Player list format": {
+        "name": "玩家列表格式",
+        "desc": {
+          "src": "Format of playerlist command.",
+          "zh": "playerlist 命令的格式。"
+        },
+        "value": {
+          "src": "{player_id}/{character_name}/{character_id} ({pos_x:F0}, {pos_z:F0}, {pos_y:F0})",
+          "zh": ""
+        }
+      },
+      "3. Formatting::Command log format": {
+        "name": "命令日志格式",
+        "desc": {
+          "src": "Format for the command log.",
+          "zh": "命令日志的格式。"
+        },
+        "value": {
+          "src": "{player_id}/{character_name} ({pos_x:F0}, {pos_z:F0}, {pos_y:F0}): {command}",
+          "zh": ""
+        }
+      },
+      "3. Formatting::Find format": {
+        "name": "find 格式",
+        "desc": {
+          "src": "Format for the find command. Server side setting.",
+          "zh": "find 命令的格式。服务端设置。"
+        },
+        "value": {
+          "src": "{pos_x:F0}, {pos_z:F0}, {pos_y:F0}, distance {distance:F0} ({name})",
+          "zh": ""
+        }
+      },
+      "3. Formatting::Minimap format": {
+        "name": "小地图格式",
+        "desc": {
+          "src": "Format for minimap coordinates.",
+          "zh": "小地图坐标的格式。"
+        },
+        "value": {
+          "src": "x: {pos_x:F0}, z: {pos_z:F0}, y: {pos_y:F0}",
+          "zh": ""
+        }
+      }
+    }
+  },
+  "strings": {
+    "silver": {
+      "src": "silver",
+      "zh": "银",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Name / IP / UserId": {
+      "src": "Name / IP / UserId",
+      "zh": "名字 / IP / 用户 ID",
+      "homes": [
+        "method:ServerDevcommands.AutoComplete/<>c.<RegisterAdmin>b__11_0"
+      ],
+      "seg": "names"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:Selector.GetHovered"
+      ],
+      "seg": "hover"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:Selector.GetHovered"
+      ],
+      "seg": "hover"
+    },
+    "Authenticating for devcommands...": {
+      "src": "Authenticating for devcommands...",
+      "zh": "正在验证 devcommands 权限……",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Character cheat status cleared.": {
+      "src": "Character cheat status cleared.",
+      "zh": "角色作弊状态已清除。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing coordinate X": {
+      "src": "Error: Missing coordinate X",
+      "zh": "错误：缺少 X 坐标",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing coordinate Z": {
+      "src": "Error: Missing coordinate Z",
+      "zh": "错误：缺少 Z 坐标",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Invalid format for X coordinate.": {
+      "src": "Error: Invalid format for X coordinate.",
+      "zh": "错误：X 坐标格式无效。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Invalid format for Z coordinate.": {
+      "src": "Error: Invalid format for Z coordinate.",
+      "zh": "错误：Z 坐标格式无效。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Invalid format for radius.": {
+      "src": "Error: Invalid format for radius.",
+      "zh": "错误：半径格式无效。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Error: Missing the types or the position.": {
+      "src": "Error: Missing the types or the position.",
+      "zh": "错误：缺少类型或位置。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Over 100 results, printing to the log file.": {
+      "src": "Over 100 results, printing to the log file.",
+      "zh": "结果超过 100 条，改为输出到日志文件。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Over 50 results, printing to the log file.": {
+      "src": "Over 50 results, printing to the log file.",
+      "zh": "结果超过 50 条，改为输出到日志文件。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Random event not found:": {
+      "src": "Random event not found:",
+      "zh": "找不到随机事件：",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "No binds found.": {
+      "src": "No binds found.",
+      "zh": "没有找到按键绑定。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Wheel binds:": {
+      "src": "Wheel binds:",
+      "zh": "滚轮绑定：",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Authorized to use devcommands.": {
+      "src": "Authorized to use devcommands.",
+      "zh": "已获得使用 devcommands 的权限。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Unauthorized to use devcommands.": {
+      "src": "Unauthorized to use devcommands.",
+      "zh": "没有使用 devcommands 的权限。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:Service.TextInput_OnCancel_Patch"
+      ],
+      "seg": "tips"
+    },
+    "all": {
+      "src": "all",
+      "zh": "全部",
+      "homes": [
+        "method:ServerDevcommands.DmgCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.InventoryCommand..cctor",
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_0",
+        "method:Service.PlayerInfo.FindPlayers"
+      ],
+      "seg": "tips"
+    },
+    "Effect duration in seconds.": {
+      "src": "Effect duration in seconds.",
+      "zh": "效果持续时间（秒）。",
+      "homes": [
+        "method:ServerDevcommands.AddStatusCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Effect intensity.": {
+      "src": "Effect intensity.",
+      "zh": "效果强度。",
+      "homes": [
+        "method:ServerDevcommands.AddStatusCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Missing status name": {
+      "src": "Missing status name",
+      "zh": "缺少状态名",
+      "homes": [
+        "method:ServerDevcommands.AddStatusCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Burning": {
+      "src": "Burning",
+      "zh": "燃烧",
+      "homes": [
+        "method:ServerDevcommands.AddStatusCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Name of the alias.": {
+      "src": "Name of the alias.",
+      "zh": "别名的名称。",
+      "homes": [
+        "method:ServerDevcommands.AliasCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:ServerDevcommands.BindCommand.ExecuteBestBinds"
+      ],
+      "seg": "tips"
+    },
+    "Prints all key binds.": {
+      "src": "Prints all key binds.",
+      "zh": "打印所有按键绑定。",
+      "homes": [
+        "method:ServerDevcommands.BindCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Removes all custom key binds.": {
+      "src": "Removes all custom key binds.",
+      "zh": "移除所有自定义按键绑定。",
+      "homes": [
+        "method:ServerDevcommands.BindCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Missing the center/side parameter.": {
+      "src": "Missing the center/side parameter.",
+      "zh": "缺少 center/side 参数。",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_0",
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_2"
+      ],
+      "seg": "tips"
+    },
+    "Missing the message": {
+      "src": "Missing the message",
+      "zh": "缺少消息内容",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_0",
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_2"
+      ],
+      "seg": "tips"
+    },
+    "Bolds the text.": {
+      "src": "Bolds the text.",
+      "zh": "把文字加粗。",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_4",
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_8"
+      ],
+      "seg": "tips"
+    },
+    "Italics the text.": {
+      "src": "Italics the text.",
+      "zh": "把文字变为斜体。",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_5",
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_9"
+      ],
+      "seg": "tips"
+    },
+    "Size in pixels.": {
+      "src": "Size in pixels.",
+      "zh": "大小（像素）。",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_11",
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_7"
+      ],
+      "seg": "tips"
+    },
+    "Missing the player parameter.": {
+      "src": "Missing the player parameter.",
+      "zh": "缺少 player 参数。",
+      "homes": [
+        "method:ServerDevcommands.BroadcastCommand/<>c.<.ctor>b__2_2"
+      ],
+      "seg": "tips"
+    },
+    "Radius": {
+      "src": "Radius",
+      "zh": "半径",
+      "homes": [
+        "method:ServerDevcommands.CalmCommand/<>c.<.ctor>b__0_0",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_10",
+        "method:ServerDevcommands.PullCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.RepairCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "a positive integer": {
+      "src": "a positive integer",
+      "zh": "正整数",
+      "homes": [
+        "method:ServerDevcommands.CalmCommand/<>c.<.ctor>b__0_0",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_14",
+        "method:ServerDevcommands.PosCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.PullCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.RepairCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete.Register"
+      ],
+      "seg": "tips"
+    },
+    "banned": {
+      "src": "banned",
+      "zh": "已封禁",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete.Register"
+      ],
+      "seg": "tips"
+    },
+    "players": {
+      "src": "players",
+      "zh": "玩家",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete.Register"
+      ],
+      "seg": "tips"
+    },
+    "time": {
+      "src": "time",
+      "zh": "时间",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete.Register"
+      ],
+      "seg": "tips"
+    },
+    "a positive number": {
+      "src": "a positive number",
+      "zh": "正数",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_0",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_2"
+      ],
+      "seg": "tips"
+    },
+    "Page": {
+      "src": "Page",
+      "zh": "页",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Page size": {
+      "src": "Page size",
+      "zh": "每页条数",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "a positive integer (default is 5)": {
+      "src": "a positive integer (default is 5)",
+      "zh": "正整数（默认 5）",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Amount of skill levels gained or lost (if negative).": {
+      "src": "Amount of skill levels gained or lost (if negative).",
+      "zh": "获得或失去的技能等级数（负数为失去）。",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_4"
+      ],
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_5",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_6",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_7"
+      ],
+      "seg": "tips"
+    },
+    "0 = normal, 1 = add smooth movement": {
+      "src": "0 = normal, 1 = add smooth movement",
+      "zh": "0 = 正常，1 = 加入平滑移动",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_9"
+      ],
+      "seg": "tips"
+    },
+    "in meters (from 0.0 to 50.0, default is 5.0).": {
+      "src": "in meters (from 0.0 to 50.0, default is 5.0).",
+      "zh": "单位米（0.0 到 50.0，默认 5.0）。",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_10"
+      ],
+      "seg": "tips"
+    },
+    "keep": {
+      "src": "keep",
+      "zh": "保留",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_12"
+      ],
+      "seg": "tips"
+    },
+    "<color=yellow>0</color> = male, <color=yellow>1</color> = female": {
+      "src": "<color=yellow>0</color> = male, <color=yellow>1</color> = female",
+      "zh": "<color=yellow>0</color> = 男，<color=yellow>1</color> = 女",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_15"
+      ],
+      "seg": "tips"
+    },
+    "a positive integer (0 disables the override)": {
+      "src": "a positive integer (0 disables the override)",
+      "zh": "正整数（0 取消覆盖）",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_16"
+      ],
+      "seg": "tips"
+    },
+    "a positive integer (default 1)": {
+      "src": "a positive integer (default 1)",
+      "zh": "正整数（默认 1）",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_21"
+      ],
+      "seg": "tips"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_21"
+      ],
+      "seg": "tips"
+    },
+    "<color=yellow>p</color> to automatically pick up items. <color=yellow>e</color> to automatically equip items.": {
+      "src": "<color=yellow>p</color> to automatically pick up items. <color=yellow>e</color> to automatically equip items.",
+      "zh": "<color=yellow>p</color> 自动拾取物品。<color=yellow>e</color> 自动装备物品。",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_21"
+      ],
+      "seg": "tips"
+    },
+    "sets how fast the time goes (from 0.0 to 3.0). Value 0 can be used to pause the game.": {
+      "src": "sets how fast the time goes (from 0.0 to 3.0). Value 0 can be used to pause the game.",
+      "zh": "设定时间流逝的快慢（0.0 到 3.0）。值 0 可以暂停游戏。",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_23"
+      ],
+      "seg": "tips"
+    },
+    "Transition duration": {
+      "src": "Transition duration",
+      "zh": "过渡时长",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_23"
+      ],
+      "seg": "tips"
+    },
+    "causes the change to be applied gradually over time (seconds). Default value 0 applies the change instantly.": {
+      "src": "causes the change to be applied gradually over time (seconds). Default value 0 applies the change instantly.",
+      "zh": "让改动随时间逐渐生效（秒）。默认值 0 立即生效。",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_23"
+      ],
+      "seg": "tips"
+    },
+    "Time": {
+      "src": "Time",
+      "zh": "时间",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_24"
+      ],
+      "seg": "tips"
+    },
+    "overrides the time of the day (from 0.0 to 1.0, with 0.5 being the mid day). Value -1 removes the override.": {
+      "src": "overrides the time of the day (from 0.0 to 1.0, with 0.5 being the mid day). Value -1 removes the override.",
+      "zh": "覆盖当前时刻（0.0 到 1.0，0.5 为正午）。值 -1 取消覆盖。",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_24"
+      ],
+      "seg": "tips"
+    },
+    "Toggles cheats": {
+      "src": "Toggles cheats",
+      "zh": "切换作弊",
+      "homes": [
+        "method:ServerDevcommands.DevcommandsCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Clears the character cheat status.": {
+      "src": "Clears the character cheat status.",
+      "zh": "清除角色的作弊状态。",
+      "homes": [
+        "method:ServerDevcommands.DevcommandsCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Missing target.": {
+      "src": "Missing target.",
+      "zh": "缺少目标。",
+      "homes": [
+        "method:ServerDevcommands.DmgCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Missing amount.": {
+      "src": "Missing amount.",
+      "zh": "缺少数量。",
+      "homes": [
+        "method:ServerDevcommands.DmgCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Positive = damage / Negative = healing": {
+      "src": "Positive = damage / Negative = healing",
+      "zh": "正数 = 伤害 / 负数 = 治疗",
+      "homes": [
+        "method:ServerDevcommands.DmgCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Missing the search term.": {
+      "src": "Missing the search term.",
+      "zh": "缺少搜索词。",
+      "homes": [
+        "method:ServerDevcommands.FindCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Max amount": {
+      "src": "Max amount",
+      "zh": "最大数量",
+      "homes": [
+        "method:ServerDevcommands.FindCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "a positive integer (default 10)": {
+      "src": "a positive integer (default 10)",
+      "zh": "正整数（默认 10）",
+      "homes": [
+        "method:ServerDevcommands.FindCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "X coordinate": {
+      "src": "X coordinate",
+      "zh": "X 坐标",
+      "homes": [
+        "method:ServerDevcommands.FindCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.StartEventCommand/<>c.<.ctor>b__1_1"
+      ],
+      "seg": "tips"
+    },
+    "if not specified, the current position is used": {
+      "src": "if not specified, the current position is used",
+      "zh": "不填则使用当前位置",
+      "homes": [
+        "method:ServerDevcommands.FindCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Z coordinate": {
+      "src": "Z coordinate",
+      "zh": "Z 坐标",
+      "homes": [
+        "method:ServerDevcommands.FindCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.StartEventCommand/<>c.<.ctor>b__1_1"
+      ],
+      "seg": "tips"
+    },
+    "[x,z,y or altitude or last or player or no parameter] - Teleports to the coordinates. If y is not given, teleports to the ground level.": {
+      "src": "[x,z,y or altitude or last or player or no parameter] - Teleports to the coordinates. If y is not given, teleports to the ground level.",
+      "zh": "[x,z,y 或 altitude 或 last 或 player 或不填] —— 传送到该坐标。不给 y 时传送到地面高度。",
+      "homes": [
+        "method:ServerDevcommands.GotoCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Coordinates": {
+      "src": "Coordinates",
+      "zh": "坐标",
+      "homes": [
+        "method:ServerDevcommands.GotoCommand/<>c.<.ctor>b__3_0",
+        "method:ServerDevcommands.TeleportCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Error: No HUD instance.": {
+      "src": "Error: No HUD instance.",
+      "zh": "错误：没有 HUD 实例。",
+      "homes": [
+        "method:ServerDevcommands.HUDCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "1 = enable, 0 = disable, no value = toggle": {
+      "src": "1 = enable, 0 = disable, no value = toggle",
+      "zh": "1 = 启用，0 = 禁用，不填 = 切换",
+      "homes": [
+        "method:ServerDevcommands.HUDCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Missing clear, level, refill, repair or upgrade.": {
+      "src": "Missing clear, level, refill, repair or upgrade.",
+      "zh": "缺少 clear、level、refill、repair 或 upgrade。",
+      "homes": [
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_0"
+      ],
+      "seg": "tips"
+    },
+    "How many levels to upgrade.": {
+      "src": "How many levels to upgrade.",
+      "zh": "要升几级。",
+      "homes": [
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_1"
+      ],
+      "seg": "tips"
+    },
+    "kill nearby creatures": {
+      "src": "kill nearby creatures",
+      "zh": "杀死附近的生物",
+      "homes": [
+        "method:ServerDevcommands.KillCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "kill nearby enemies": {
+      "src": "kill nearby enemies",
+      "zh": "杀死附近的敌人",
+      "homes": [
+        "method:ServerDevcommands.KillCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "X coordinate.": {
+      "src": "X coordinate.",
+      "zh": "X 坐标。",
+      "homes": [
+        "method:ServerDevcommands.MappingCommand/<>c.<.ctor>b__5_0",
+        "method:ServerDevcommands.MappingCommand/<>c.<Register>b__2_0"
+      ],
+      "seg": "tips"
+    },
+    "Z coordinate.": {
+      "src": "Z coordinate.",
+      "zh": "Z 坐标。",
+      "homes": [
+        "method:ServerDevcommands.MappingCommand/<>c.<.ctor>b__5_0",
+        "method:ServerDevcommands.MappingCommand/<>c.<Register>b__2_0"
+      ],
+      "seg": "tips"
+    },
+    "Radius (default 0).": {
+      "src": "Radius (default 0).",
+      "zh": "半径（默认 0）。",
+      "homes": [
+        "method:ServerDevcommands.MappingCommand/<>c.<.ctor>b__5_0",
+        "method:ServerDevcommands.MappingCommand/<>c.<Register>b__2_0"
+      ],
+      "seg": "tips"
+    },
+    "pins removed.": {
+      "src": "pins removed.",
+      "zh": "个图钉已移除。",
+      "homes": [
+        "method:ServerDevcommands.MappingCommand/<>c.<.ctor>b__5_1"
+      ],
+      "seg": "tips"
+    },
+    "[x,z,y] Moves the default spawn point to the given coordinates (player's current coordinates if not given).": {
+      "src": "[x,z,y] Moves the default spawn point to the given coordinates (player's current coordinates if not given).",
+      "zh": "[x,z,y] 把默认出生点移到指定坐标（不填则用玩家当前坐标）。",
+      "homes": [
+        "method:ServerDevcommands.MoveSpawn..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Missing the coordinates.": {
+      "src": "Missing the coordinates.",
+      "zh": "缺少坐标。",
+      "homes": [
+        "method:ServerDevcommands.MoveSpawn.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Default spawn point not found. Creating a new one.": {
+      "src": "Default spawn point not found. Creating a new one.",
+      "zh": "找不到默认出生点，正在新建一个。",
+      "homes": [
+        "method:ServerDevcommands.MoveSpawn.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Multiple spawn points found, moving the first one.": {
+      "src": "Multiple spawn points found, moving the first one.",
+      "zh": "找到多个出生点，正在移动第一个。",
+      "homes": [
+        "method:ServerDevcommands.MoveSpawn.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Coordinates (player's current coordinates if not given).": {
+      "src": "Coordinates (player's current coordinates if not given).",
+      "zh": "坐标（不填则用玩家当前坐标）。",
+      "homes": [
+        "method:ServerDevcommands.MoveSpawn/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "1 = disable map, 0 = enable map, no value = toggle": {
+      "src": "1 = disable map, 0 = enable map, no value = toggle",
+      "zh": "1 = 禁用地图，0 = 启用地图，不填 = 切换",
+      "homes": [
+        "method:ServerDevcommands.NoMapCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "client and server": {
+      "src": "client and server",
+      "zh": "客户端与服务器",
+      "homes": [
+        "method:ServerDevcommands.NoMapCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "server": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerDevcommands.NoMapCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.ServerCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Map": {
+      "src": "Map",
+      "zh": "地图",
+      "homes": [
+        "method:ServerDevcommands.NoMapCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Group name": {
+      "src": "Group name",
+      "zh": "分组名",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.GetOperationSpecificHints"
+      ],
+      "seg": "tips"
+    },
+    "Command name": {
+      "src": "Command name",
+      "zh": "命令名",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.GetOperationSpecificHints"
+      ],
+      "seg": "tips"
+    },
+    "Feature section": {
+      "src": "Feature section",
+      "zh": "功能分区",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.GetOperationSpecificHints"
+      ],
+      "seg": "tips"
+    },
+    "Feature name": {
+      "src": "Feature name",
+      "zh": "功能名",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.GetOperationSpecificHints"
+      ],
+      "seg": "tips"
+    },
+    "Unknown operation. Use: add_group, remove_group, clear_groups, add_command, ban_command, clear_command, add_feature, ban_feature, force_feature, clear_feature, clear_all": {
+      "src": "Unknown operation. Use: add_group, remove_group, clear_groups, add_command, ban_command, clear_command, add_feature, ban_feature, force_feature, clear_feature, clear_all",
+      "zh": "未知操作。可用：add_group、remove_group、clear_groups、add_command、ban_command、clear_command、add_feature、ban_feature、force_feature、clear_feature、clear_all",
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.GetOperationSpecificHints"
+      ],
+      "seg": "tips"
+    },
+    "Precision": {
+      "src": "Precision",
+      "zh": "精度",
+      "homes": [
+        "method:ServerDevcommands.PosCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "full": {
+      "src": "full",
+      "zh": "完整",
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand.GetMode",
+        "method:ServerDevcommands.ResolutionCommand.SetResolution",
+        "method:ServerDevcommands.ResolutionCommand/<>c.<.ctor>b__3_1"
+      ],
+      "seg": "tips"
+    },
+    "a positive integer (max supported if not given)": {
+      "src": "a positive integer (max supported if not given)",
+      "zh": "正整数（不填则用支持的最大值）",
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand/<>c.<.ctor>b__3_1"
+      ],
+      "seg": "tips"
+    },
+    "Height": {
+      "src": "Height",
+      "zh": "高度",
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand/<>c.<.ctor>b__3_1"
+      ],
+      "seg": "tips"
+    },
+    "Refresh rate": {
+      "src": "Refresh rate",
+      "zh": "刷新频率",
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand/<>c.<.ctor>b__3_1"
+      ],
+      "seg": "tips"
+    },
+    "RPC name.": {
+      "src": "RPC name.",
+      "zh": "RPC 名称。",
+      "homes": [
+        "method:ServerDevcommands.RPCCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Missing id.": {
+      "src": "Missing id.",
+      "zh": "缺少 id。",
+      "homes": [
+        "method:ServerDevcommands.RPCCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Missing RPC name": {
+      "src": "Missing RPC name",
+      "zh": "缺少 RPC 名称",
+      "homes": [
+        "method:ServerDevcommands.RPCCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Missing the object/location": {
+      "src": "Missing the object/location",
+      "zh": "缺少对象/位置",
+      "homes": [
+        "method:ServerDevcommands.SearchComponentCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Missing the component": {
+      "src": "Missing the component",
+      "zh": "缺少组件",
+      "homes": [
+        "method:ServerDevcommands.SearchComponentCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Search component": {
+      "src": "Search component",
+      "zh": "搜索组件",
+      "homes": [
+        "method:ServerDevcommands.SearchComponentCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Max lines": {
+      "src": "Max lines",
+      "zh": "最大行数",
+      "homes": [
+        "method:ServerDevcommands.SearchComponentCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.SearchIdCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "number (default 5)": {
+      "src": "number (default 5)",
+      "zh": "数字（默认 5）",
+      "homes": [
+        "method:ServerDevcommands.SearchComponentCommand/<>c.<.ctor>b__0_1",
+        "method:ServerDevcommands.SearchIdCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "[field,value] [field,value] ...  - Searches items.": {
+      "src": "[field,value] [field,value] ...  - Searches items.",
+      "zh": "[字段,值] [字段,值] …… —— 搜索物品。",
+      "homes": [
+        "method:ServerDevcommands.SearchItemCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Missing the search term": {
+      "src": "Missing the search term",
+      "zh": "缺少搜索词",
+      "homes": [
+        "method:ServerDevcommands.SearchItemCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "Search term": {
+      "src": "Search term",
+      "zh": "搜索词",
+      "homes": [
+        "method:ServerDevcommands.SearchIdCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Prints the world seed.": {
+      "src": "Prints the world seed.",
+      "zh": "打印世界种子。",
+      "homes": [
+        "method:ServerDevcommands.SeedCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "a number (default 240.0)": {
+      "src": "a number (default 240.0)",
+      "zh": "数字（默认 240.0）",
+      "homes": [
+        "method:ServerDevcommands.ServerCommand/<>c.<.ctor>b__1_1"
+      ],
+      "seg": "tips"
+    },
+    "Shutting down...": {
+      "src": "Shutting down...",
+      "zh": "正在关闭……",
+      "homes": [
+        "method:ServerDevcommands.ShutdownCommand/<>c.<.ctor>b__0_0"
+      ],
+      "seg": "tips"
+    },
+    "number (default is the current position)": {
+      "src": "number (default is the current position)",
+      "zh": "数字（默认为当前位置）",
+      "homes": [
+        "method:ServerDevcommands.StartEventCommand/<>c.<.ctor>b__1_1"
+      ],
+      "seg": "tips"
+    },
+    "Missing player id/name.": {
+      "src": "Missing player id/name.",
+      "zh": "缺少玩家 id/名字。",
+      "homes": [
+        "method:ServerDevcommands.TeleportCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Reverts some commands.": {
+      "src": "Reverts some commands.",
+      "zh": "撤销部分命令。",
+      "homes": [
+        "method:ServerDevcommands.UndoRedoCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Restores reverted commands.": {
+      "src": "Restores reverted commands.",
+      "zh": "恢复被撤销的命令。",
+      "homes": [
+        "method:ServerDevcommands.UndoRedoCommand..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Duration in milliseconds.": {
+      "src": "Duration in milliseconds.",
+      "zh": "持续时间（毫秒）。",
+      "homes": [
+        "method:ServerDevcommands.WaitCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "a number (from -360.0 to 360.0)": {
+      "src": "a number (from -360.0 to 360.0)",
+      "zh": "数字（-360.0 到 360.0）",
+      "homes": [
+        "method:ServerDevcommands.WindCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "Intensity": {
+      "src": "Intensity",
+      "zh": "强度",
+      "homes": [
+        "method:ServerDevcommands.WindCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "a positive number (from 0.0 to 1.0)": {
+      "src": "a positive number (from 0.0 to 1.0)",
+      "zh": "正数（0.0 到 1.0）",
+      "homes": [
+        "method:ServerDevcommands.WindCommand/<>c.<.ctor>b__0_1"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:ServerDevcommands.BindManager.ToData"
+      ],
+      "seg": "tips"
+    },
+    "Both": {
+      "src": "Both",
+      "zh": "两者",
+      "homes": [
+        "method:ServerDevcommands.Yaml.ConsolidateDefaultFile"
+      ],
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "homes": [
+        "method:ServerDevcommands.FlyFeatures.UpdateDebugFlyTranspiler"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:ServerDevcommands.GodFeatures.AttackStartPrefix"
+      ],
+      "seg": "tips"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "homes": [
+        "method:ServerDevcommands.Minimap_ShowPos.Format"
+      ],
+      "seg": "tips"
+    },
+    "Not available": {
+      "src": "Not available",
+      "zh": "不可用",
+      "homes": [
+        "method:ServerDevcommands.Minimap_ShowPos.Format"
+      ],
+      "seg": "tips"
+    },
+    "No players found!": {
+      "src": "No players found!",
+      "zh": "没有找到玩家！",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo.get_PlayerNames"
+      ],
+      "seg": "tips"
+    },
+    "No public players found!": {
+      "src": "No public players found!",
+      "zh": "没有找到公开玩家！",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo.get_PublicPlayerNames"
+      ],
+      "seg": "tips"
+    },
+    "black": {
+      "src": "black",
+      "zh": "黑",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "blue": {
+      "src": "blue",
+      "zh": "蓝色",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "brown": {
+      "src": "brown",
+      "zh": "棕",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "green": {
+      "src": "green",
+      "zh": "绿色",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "grey": {
+      "src": "grey",
+      "zh": "灰",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "purple": {
+      "src": "purple",
+      "zh": "紫色",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "white": {
+      "src": "white",
+      "zh": "白",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "No autocomplete available.": {
+      "src": "No autocomplete available.",
+      "zh": "没有可用的自动补全。",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hair": {
+      "src": "Hair",
+      "zh": "头发",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo/<>c.<.cctor>b__100_7"
+      ],
+      "seg": "tips"
+    },
+    "Beard": {
+      "src": "Beard",
+      "zh": "胡须",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo/<>c.<.cctor>b__100_8"
+      ],
+      "seg": "tips"
+    },
+    "Server": {
+      "src": "Server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerDevcommands.ServerChat.GetServerUserId",
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Server Devcommands": {
+      "src": "Server Devcommands",
+      "zh": "服务器开发命令",
+      "homes": [
+        "method:ServerDevcommands.ServerDevcommands"
+      ],
+      "seg": "tips"
+    },
+    "Unbanning user admintest_": {
+      "src": "Unbanning user admintest_",
+      "zh": "正在解封用户 admintest_",
+      "homes": [
+        "method:ServerDevcommands.Admin.Verify"
+      ],
+      "seg": "tips"
+    },
+    "You are not admin": {
+      "src": "You are not admin",
+      "zh": "你不是管理员",
+      "homes": [
+        "method:ServerDevcommands.Admin.Verify"
+      ],
+      "seg": "tips"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开",
+      "homes": [
+        "method:ServerDevcommands.Parse..cctor",
+        "method:ServerDevcommands.Settings..cctor"
+      ],
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关",
+      "homes": [
+        "method:ServerDevcommands.Parse..cctor",
+        "method:ServerDevcommands.Settings..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Nothing to undo.": {
+      "src": "Nothing to undo.",
+      "zh": "没有可撤销的内容。",
+      "homes": [
+        "method:ServerDevcommands.UndoManager.Undo"
+      ],
+      "seg": "tips"
+    },
+    "Undo": {
+      "src": "Undo",
+      "zh": "撤销",
+      "homes": [
+        "method:ServerDevcommands.UndoManager.Undo"
+      ],
+      "seg": "tips"
+    },
+    "Nothing to redo.": {
+      "src": "Nothing to redo.",
+      "zh": "没有可重做的操作。",
+      "homes": [
+        "method:ServerDevcommands.UndoManager.Redo"
+      ],
+      "seg": "tips"
+    },
+    "admin": {
+      "src": "admin",
+      "zh": "管理员",
+      "homes": [
+        "method:ServerDevcommands.PermissionYaml..cctor",
+        "method:ServerDevcommands.PermissionYaml.ParseEntry",
+        "method:ServerDevcommands.PermissionYaml.SerializeEntry"
+      ],
+      "seg": "tips"
+    },
+    "permissions: no": {
+      "src": "permissions: no",
+      "zh": "权限：无",
+      "homes": [
+        "method:ServerDevcommands.PermissionLoader.CreateFile"
+      ],
+      "seg": "tips"
+    },
+    "1. General": {
+      "src": "1. General",
+      "zh": "1. 通用",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Invisible to other players with ghost mode": {
+      "src": "Invisible to other players with ghost mode",
+      "zh": "幽灵模式下对其他玩家不可见",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disables spawns with ghost mode": {
+      "src": "Disables spawns with ghost mode",
+      "zh": "幽灵模式下禁止生成生物",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Ignores sleep check with ghost mode": {
+      "src": "Ignores sleep check with ghost mode",
+      "zh": "幽灵模式下忽略睡眠判定",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Server chat": {
+      "src": "Server chat",
+      "zh": "服务器聊天",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Adds the server as a fake player to allow server to send chat messages.": {
+      "src": "Adds the server as a fake player to allow server to send chat messages.",
+      "zh": "把服务器作为假玩家加入，以便服务器发送聊天消息。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Server chat name": {
+      "src": "Server chat name",
+      "zh": "服务器聊天名",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Name of the server chat player.": {
+      "src": "Name of the server chat player.",
+      "zh": "服务器聊天玩家的名字。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No creature drops": {
+      "src": "No creature drops",
+      "zh": "生物不掉落",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disables drops from creatures (if you control the zone), intended to fix high star enemies crashing the game.": {
+      "src": "Disables drops from creatures (if you control the zone), intended to fix high star enemies crashing the game.",
+      "zh": "禁止生物掉落（在你控制该区域时生效），用于修复高星敌人导致游戏崩溃的问题。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No clip view": {
+      "src": "No clip view",
+      "zh": "穿墙视角",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Removes collision check for the camera.": {
+      "src": "Removes collision check for the camera.",
+      "zh": "取消相机的碰撞检测。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic debug mode": {
+      "src": "Automatic debug mode",
+      "zh": "自动调试模式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables debug mode when enabling devcommands.": {
+      "src": "Automatically enables debug mode when enabling devcommands.",
+      "zh": "启用 devcommands 时自动开启调试模式。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Kill destroys spawners": {
+      "src": "Kill destroys spawners",
+      "zh": "清除命令销毁生成器",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Destroys spawners when using kill commands": {
+      "src": "Destroys spawners when using kill commands",
+      "zh": "使用 kill 类命令时销毁生成器",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic fly mode": {
+      "src": "Automatic fly mode",
+      "zh": "自动飞行模式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables fly mode when enabling devcommands.": {
+      "src": "Automatically enables fly mode when enabling devcommands.",
+      "zh": "启用 devcommands 时自动开启飞行。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic environment": {
+      "src": "Automatic environment",
+      "zh": "自动环境",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables environment when enabling devcommands (for example clear).": {
+      "src": "Automatically enables environment when enabling devcommands (for example clear).",
+      "zh": "启用 devcommands 时自动开启环境设置（例如 clear）。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic time of day": {
+      "src": "Automatic time of day",
+      "zh": "自动时刻",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables time of day when enabling devcommands (for example 0.33).": {
+      "src": "Automatically enables time of day when enabling devcommands (for example 0.33).",
+      "zh": "启用 devcommands 时自动开启时刻设置（例如 0.33）。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic no cost mode": {
+      "src": "Automatic no cost mode",
+      "zh": "自动免材料模式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables no cost mode when enabling devcommands.": {
+      "src": "Automatically enables no cost mode when enabling devcommands.",
+      "zh": "启用 devcommands 时自动开启免材料模式。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic god mode": {
+      "src": "Automatic god mode",
+      "zh": "自动无敌模式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables god mode when enabling devcommands.": {
+      "src": "Automatically enables god mode when enabling devcommands.",
+      "zh": "启用 devcommands 时自动开启无敌模式。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic ghost mode": {
+      "src": "Automatic ghost mode",
+      "zh": "自动幽灵模式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables ghost mode when enabling devcommands.": {
+      "src": "Automatically enables ghost mode when enabling devcommands.",
+      "zh": "启用 devcommands 时自动开启幽灵模式。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic item pick up": {
+      "src": "Automatic item pick up",
+      "zh": "自动拾取物品",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Sets the automatic item pick up feature. Default keeps the game's current value.": {
+      "src": "Sets the automatic item pick up feature. Default keeps the game's current value.",
+      "zh": "设定自动拾取物品功能。默认保持游戏当前的值。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Automatic devcommands": {
+      "src": "Automatic devcommands",
+      "zh": "自动 devcommands",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enables devcommands when joining servers.": {
+      "src": "Automatically enables devcommands when joining servers.",
+      "zh": "加入服务器时自动启用 devcommands。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Debug mode fast teleport": {
+      "src": "Debug mode fast teleport",
+      "zh": "调试模式快速传送",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "All teleporting is much faster with the debug mode.": {
+      "src": "All teleporting is much faster with the debug mode.",
+      "zh": "开启调试模式后所有传送都快得多。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable no map": {
+      "src": "Disable no map",
+      "zh": "禁用「无地图」",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Disables no map having effect.": {
+      "src": "Disables no map having effect.",
+      "zh": "让「无地图」设置失效。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No stamina usage with god mode": {
+      "src": "No stamina usage with god mode",
+      "zh": "无敌模式不耗体力",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No eitr usage with god mode": {
+      "src": "No eitr usage with god mode",
+      "zh": "无敌模式不耗埃达之能",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No item usage with god mode": {
+      "src": "No item usage with god mode",
+      "zh": "无敌模式不耗物品",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No weight limit with god mode": {
+      "src": "No weight limit with god mode",
+      "zh": "无敌模式无负重上限",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Always dodge with god mode": {
+      "src": "Always dodge with god mode",
+      "zh": "无敌模式总是闪避",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Always parry with god mode (when not blocking)": {
+      "src": "Always parry with god mode (when not blocking)",
+      "zh": "无敌模式总是招架（不在格挡时）",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No staggering with god mode": {
+      "src": "No staggering with god mode",
+      "zh": "无敌模式不会踉跄",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Hide shout pings": {
+      "src": "Hide shout pings",
+      "zh": "隐藏喊话标记",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Forces shout pings at the world center.": {
+      "src": "Forces shout pings at the world center.",
+      "zh": "把喊话标记强制放在世界中心。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Limit recipes to station with nocost mode": {
+      "src": "Limit recipes to station with nocost mode",
+      "zh": "免材料模式只列当前制作台的配方",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "When nocost mode is active, only show recipes craftable at your current crafting station.": {
+      "src": "When nocost mode is active, only show recipes craftable at your current crafting station.",
+      "zh": "免材料模式启用时，只显示能在当前制作台制作的配方。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Respect station level with nocost mode": {
+      "src": "Respect station level with nocost mode",
+      "zh": "免材料模式遵守制作台等级",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "When limiting recipes to station, also require the station's upgrade level.": {
+      "src": "When limiting recipes to station, also require the station's upgrade level.",
+      "zh": "限制到制作台时，也要求制作台的升级等级。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No edge of world pull with god mode": {
+      "src": "No edge of world pull with god mode",
+      "zh": "无敌模式不被世界边缘拉扯",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable start shout": {
+      "src": "Disable start shout",
+      "zh": "禁用进入时的喊话",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Removes the initial shout message when joining the server.": {
+      "src": "Removes the initial shout message when joining the server.",
+      "zh": "移除加入服务器时的初始喊话消息。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Access private chests": {
+      "src": "Access private chests",
+      "zh": "可开私人箱子",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allows opening private chests.": {
+      "src": "Allows opening private chests.",
+      "zh": "允许打开私人箱子。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Access warded areas": {
+      "src": "Access warded areas",
+      "zh": "可进守护石区域",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allows accessing warded areas.": {
+      "src": "Allows accessing warded areas.",
+      "zh": "允许进入受守护石保护的区域。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No clip with fly mode": {
+      "src": "No clip with fly mode",
+      "zh": "飞行模式可穿墙",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Free fly uses camera invert": {
+      "src": "Free fly uses camera invert",
+      "zh": "自由飞行使用镜头反转",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Makes free fly to use camera invert settings.": {
+      "src": "Makes free fly to use camera invert settings.",
+      "zh": "让自由飞行沿用镜头反转设置。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No clip clears forced environments": {
+      "src": "No clip clears forced environments",
+      "zh": "穿墙时清除强制环境",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Removes any forced environments when the noclip is enabled. This disables any dark dungeon environments and prevents them from staying on when exiting the dungeon.": {
+      "src": "Removes any forced environments when the noclip is enabled. This disables any dark dungeon environments and prevents them from staying on when exiting the dungeon.",
+      "zh": "启用穿墙时移除所有强制环境。这会关闭黑暗地牢的环境，也避免走出地牢后环境仍然残留。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No knockback with god mode": {
+      "src": "No knockback with god mode",
+      "zh": "无敌模式不被击退",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "No Mistlands mist with god mode": {
+      "src": "No Mistlands mist with god mode",
+      "zh": "无敌模式不起迷雾",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Show map coordinates": {
+      "src": "Show map coordinates",
+      "zh": "显示地图坐标",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "The map shows coordinates on hover.": {
+      "src": "The map shows coordinates on hover.",
+      "zh": "鼠标悬停时地图显示坐标。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Show minimap coordinates": {
+      "src": "Show minimap coordinates",
+      "zh": "显示小地图坐标",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "The minimap shows player coordinates.": {
+      "src": "The minimap shows player coordinates.",
+      "zh": "小地图显示玩家坐标。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Show alternative biomes": {
+      "src": "Show alternative biomes",
+      "zh": "显示替代生态区",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "The map shows alternative biomes in the current zone.": {
+      "src": "The map shows alternative biomes in the current zone.",
+      "zh": "地图显示当前区域的替代生态区。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Show private players": {
+      "src": "Show private players",
+      "zh": "显示私人玩家",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "The map shows private players.": {
+      "src": "The map shows private players.",
+      "zh": "地图显示私人玩家。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable random events": {
+      "src": "Disable random events",
+      "zh": "禁用随机事件",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disables random events (server side setting).": {
+      "src": "Disables random events (server side setting).",
+      "zh": "禁用随机事件（服务端设置）。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable unlock messages": {
+      "src": "Disable unlock messages",
+      "zh": "禁用解锁提示",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disables messages about new pieces and items.": {
+      "src": "Disables messages about new pieces and items.",
+      "zh": "禁用新建筑件与新物品的提示消息。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable debug mode keys": {
+      "src": "Disable debug mode keys",
+      "zh": "禁用调试模式按键",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Removes debug mode key bindings for killall, removedrops, fly and no cost.": {
+      "src": "Removes debug mode key bindings for killall, removedrops, fly and no cost.",
+      "zh": "移除 killall、removedrops、fly 与免材料的调试快捷键。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disabled global keys": {
+      "src": "Disabled global keys",
+      "zh": "禁用的全局键",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Global keys separated by , that won't be set (server side setting).": {
+      "src": "Global keys separated by , that won't be set (server side setting).",
+      "zh": "用 , 分隔的全局键，这些键不会被设置（服务端设置）。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Max undo steps": {
+      "src": "Max undo steps",
+      "zh": "最大撤销步数",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "How many undo actions are stored.": {
+      "src": "How many undo actions are stored.",
+      "zh": "保存多少步撤销操作。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "2. Console": {
+      "src": "2. Console",
+      "zh": "2. 控制台",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable messages": {
+      "src": "Disable messages",
+      "zh": "禁用消息",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Prevents messages from commands.": {
+      "src": "Prevents messages from commands.",
+      "zh": "阻止命令发出消息。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable help command": {
+      "src": "Disable help command",
+      "zh": "禁用 help 命令",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disables the built-in help command.": {
+      "src": "Disables the built-in help command.",
+      "zh": "禁用内置的 help 命令。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Map teleport bind key": {
+      "src": "Map teleport bind key",
+      "zh": "地图传送绑定键",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Key bind for map teleport.": {
+      "src": "Key bind for map teleport.",
+      "zh": "地图传送的按键绑定。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Auto exec boot": {
+      "src": "Auto exec boot",
+      "zh": "启动时自动执行",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Executes the given command when starting the game.": {
+      "src": "Executes the given command when starting the game.",
+      "zh": "启动游戏时执行给定命令。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Auto exec dev on": {
+      "src": "Auto exec dev on",
+      "zh": "启用时自动执行",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Executes the given command when enabling devcommands.": {
+      "src": "Executes the given command when enabling devcommands.",
+      "zh": "启用 devcommands 时执行给定命令。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Auto exec dev off": {
+      "src": "Auto exec dev off",
+      "zh": "禁用时自动执行",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Executes the given command when disabling devcommands.": {
+      "src": "Executes the given command when disabling devcommands.",
+      "zh": "关闭 devcommands 时执行给定命令。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Auto exec": {
+      "src": "Auto exec",
+      "zh": "加入时自动执行",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Executes the given command when joining a server (before admin is checked).": {
+      "src": "Executes the given command when joining a server (before admin is checked).",
+      "zh": "加入服务器时执行给定命令（在检查管理员之前）。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Command descriptions": {
+      "src": "Command descriptions",
+      "zh": "命令说明",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Shows command descriptions as autocomplete.": {
+      "src": "Shows command descriptions as autocomplete.",
+      "zh": "在自动补全里显示命令说明。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Alias system": {
+      "src": "Alias system",
+      "zh": "别名系统",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Enables the command aliasing system (allows creating new commands).": {
+      "src": "Enables the command aliasing system (allows creating new commands).",
+      "zh": "启用命令别名系统（可以创建新命令）。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Improved autocomplete": {
+      "src": "Improved autocomplete",
+      "zh": "增强自动补全",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Enables parameter info or options for every parameter.": {
+      "src": "Enables parameter info or options for every parameter.",
+      "zh": "为每个参数提供说明或可选值。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Multiple commands per line": {
+      "src": "Multiple commands per line",
+      "zh": "一行多条命令",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Enables multiple commands when separated with ;.": {
+      "src": "Enables multiple commands when separated with ;.",
+      "zh": "允许用 ; 分隔，在一行里写多条命令。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Improved chat": {
+      "src": "Improved chat",
+      "zh": "增强聊天",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Enables alias and multicommands system for chat.": {
+      "src": "Enables alias and multicommands system for chat.",
+      "zh": "为聊天启用别名与多命令系统。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Disable cheat tracking": {
+      "src": "Disable cheat tracking",
+      "zh": "禁用作弊记录",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Prevents commands from marking the character as having used cheats.": {
+      "src": "Prevents commands from marking the character as having used cheats.",
+      "zh": "阻止命令把角色标记为使用过作弊。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Enables the command parameter substitution system (substitution gets replaced with the next free parameter).": {
+      "src": "Enables the command parameter substitution system (substitution gets replaced with the next free parameter).",
+      "zh": "启用命令参数替换系统（替换符会被换成下一个空闲参数）。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Allows using space bars in command parameters.": {
+      "src": "Allows using space bars in command parameters.",
+      "zh": "允许在命令参数里使用空格。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Key for fly up": {
+      "src": "Key for fly up",
+      "zh": "上升按键",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Key codes separated by ,": {
+      "src": "Key codes separated by ,",
+      "zh": "用 , 分隔的键码",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Key for fly down": {
+      "src": "Key for fly down",
+      "zh": "下降按键",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Chat output": {
+      "src": "Chat output",
+      "zh": "聊天输出",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init",
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Sends messages to the chat window from bound keys.": {
+      "src": "Sends messages to the chat window from bound keys.",
+      "zh": "把绑定按键的消息发送到聊天窗口。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "3. Formatting": {
+      "src": "3. Formatting",
+      "zh": "3. 格式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Player list format": {
+      "src": "Player list format",
+      "zh": "玩家列表格式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "{player_id}/{character_name}/{character_id} ({pos_x:F0}, {pos_z:F0}, {pos_y:F0})": {
+      "src": "{player_id}/{character_name}/{character_id} ({pos_x:F0}, {pos_z:F0}, {pos_y:F0})",
+      "zh": "",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Format of playerlist command.": {
+      "src": "Format of playerlist command.",
+      "zh": "playerlist 命令的格式。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Command log format": {
+      "src": "Command log format",
+      "zh": "命令日志格式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "{player_id}/{character_name} ({pos_x:F0}, {pos_z:F0}, {pos_y:F0}): {command}": {
+      "src": "{player_id}/{character_name} ({pos_x:F0}, {pos_z:F0}, {pos_y:F0}): {command}",
+      "zh": "",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Format for the command log.": {
+      "src": "Format for the command log.",
+      "zh": "命令日志的格式。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Find format": {
+      "src": "Find format",
+      "zh": "find 格式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "{pos_x:F0}, {pos_z:F0}, {pos_y:F0}, distance {distance:F0} ({name})": {
+      "src": "{pos_x:F0}, {pos_z:F0}, {pos_y:F0}, distance {distance:F0} ({name})",
+      "zh": "",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Format for the find command. Server side setting.": {
+      "src": "Format for the find command. Server side setting.",
+      "zh": "find 命令的格式。服务端设置。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Minimap format": {
+      "src": "Minimap format",
+      "zh": "小地图格式",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "x: {pos_x:F0}, z: {pos_z:F0}, y: {pos_y:F0}": {
+      "src": "x: {pos_x:F0}, z: {pos_z:F0}, y: {pos_y:F0}",
+      "zh": "",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Format for minimap coordinates.": {
+      "src": "Format for minimap coordinates.",
+      "zh": "小地图坐标的格式。",
+      "homes": [
+        "method:ServerDevcommands.Settings.Init"
+      ],
+      "seg": "tips"
+    },
+    "Command messages": {
+      "src": "Command messages",
+      "zh": "命令消息",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Help command": {
+      "src": "Help command",
+      "zh": "help 命令",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Map coordinates": {
+      "src": "Map coordinates",
+      "zh": "地图坐标",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Minimap coordinates": {
+      "src": "Minimap coordinates",
+      "zh": "小地图坐标",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Alternative biomes": {
+      "src": "Alternative biomes",
+      "zh": "替代生态区",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Private players": {
+      "src": "Private players",
+      "zh": "私人玩家",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Automatic fly": {
+      "src": "Automatic fly",
+      "zh": "自动飞行",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Automatic no cost": {
+      "src": "Automatic no cost",
+      "zh": "自动免材料",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Creature drops": {
+      "src": "Creature drops",
+      "zh": "生物掉落",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Command aliasing": {
+      "src": "Command aliasing",
+      "zh": "命令别名",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Unlock messages": {
+      "src": "Unlock messages",
+      "zh": "解锁提示",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Random events": {
+      "src": "Random events",
+      "zh": "随机事件",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Stamina usage with god mode": {
+      "src": "Stamina usage with god mode",
+      "zh": "无敌模式体力消耗",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Eitr usage with god mode": {
+      "src": "Eitr usage with god mode",
+      "zh": "无敌模式埃达之能消耗",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Item usage with god mode": {
+      "src": "Item usage with god mode",
+      "zh": "无敌模式物品消耗",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Weight limit with god mode": {
+      "src": "Weight limit with god mode",
+      "zh": "无敌模式负重上限",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Staggering with god mode": {
+      "src": "Staggering with god mode",
+      "zh": "无敌模式踉跄",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Shout pings": {
+      "src": "Shout pings",
+      "zh": "喊话标记",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Edge of world pull with god mode": {
+      "src": "Edge of world pull with god mode",
+      "zh": "无敌模式世界边缘拉扯",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Knockback with god mode": {
+      "src": "Knockback with god mode",
+      "zh": "无敌模式击退",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Mist with god mode": {
+      "src": "Mist with god mode",
+      "zh": "无敌模式迷雾",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Invisibility with ghost mode": {
+      "src": "Invisibility with ghost mode",
+      "zh": "幽灵模式隐身",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Spawns with ghost": {
+      "src": "Spawns with ghost",
+      "zh": "幽灵模式生成",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Sleeping checked with ghost": {
+      "src": "Sleeping checked with ghost",
+      "zh": "幽灵模式睡眠判定",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Debug mode key bindings": {
+      "src": "Debug mode key bindings",
+      "zh": "调试模式按键绑定",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Always parry with god mode": {
+      "src": "Always parry with god mode",
+      "zh": "无敌模式总是招架",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Start shout": {
+      "src": "Start shout",
+      "zh": "进入喊话",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Kill commands destroy spawners": {
+      "src": "Kill commands destroy spawners",
+      "zh": "清除命令销毁生成器",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Free fly camera invert": {
+      "src": "Free fly camera invert",
+      "zh": "自由飞行镜头反转",
+      "homes": [
+        "method:ServerDevcommands.Settings.UpdateValue"
+      ],
+      "seg": "tips"
+    },
+    "Hud": {
+      "src": "Hud",
+      "zh": "界面"
+    },
+    "Missing players": {
+      "src": "Missing players",
+      "zh": "缺少玩家",
+      "homes": [
+        "method:ServerDevcommands.RecallCommand/<>c.<.ctor>b__0_1"
+      ]
+    },
+    "Search item results:": {
+      "src": "Search item results:",
+      "zh": "物品搜索结果："
+    },
+    "=<color=yellow>min-max</color> |": {
+      "src": "=<color=yellow>min-max</color> |",
+      "zh": ""
+    },
+    "=<color=yellow>X</color>,Z,Y |": {
+      "src": "=<color=yellow>X</color>,Z,Y |",
+      "zh": ""
+    },
+    "=X,<color=yellow>Z</color>,Y |": {
+      "src": "=X,<color=yellow>Z</color>,Y |",
+      "zh": ""
+    },
+    "=X,Z,<color=yellow>Y</color> |": {
+      "src": "=X,Z,<color=yellow>Y</color> |",
+      "zh": ""
+    },
+    "<color=yellow>X</color>,Z,Y,R |": {
+      "src": "<color=yellow>X</color>,Z,Y,R |",
+      "zh": ""
+    },
+    "X,<color=yellow>Z</color>,Y,R |": {
+      "src": "X,<color=yellow>Z</color>,Y,R |",
+      "zh": ""
+    },
+    "X,Z,<color=yellow>Y</color>,R |": {
+      "src": "X,Z,<color=yellow>Y</color>,R |",
+      "zh": ""
+    },
+    "X,Z,Y,<color=yellow>R</color> |": {
+      "src": "X,Z,Y,<color=yellow>R</color> |",
+      "zh": ""
+    },
+    "<color=yellow>X</color>,Z,Y |": {
+      "src": "<color=yellow>X</color>,Z,Y |",
+      "zh": ""
+    },
+    "X,<color=yellow>Z</color>,Y |": {
+      "src": "X,<color=yellow>Z</color>,Y |",
+      "zh": ""
+    },
+    "X,Z,<color=yellow>Y</color> |": {
+      "src": "X,Z,<color=yellow>Y</color> |",
+      "zh": ""
+    },
+    "=X,<color=yellow>Y</color>,Z |": {
+      "src": "=X,<color=yellow>Y</color>,Z |",
+      "zh": ""
+    },
+    "=X,Y,<color=yellow>Z</color> |": {
+      "src": "=X,Y,<color=yellow>Z</color> |",
+      "zh": ""
+    },
+    "X,<color=yellow>Y</color>,Z |": {
+      "src": "X,<color=yellow>Y</color>,Z |",
+      "zh": ""
+    },
+    "X,Y,<color=yellow>Z</color> |": {
+      "src": "X,Y,<color=yellow>Z</color> |",
+      "zh": ""
+    },
+    "=<color=yellow>Y</color>,X,Z |": {
+      "src": "=<color=yellow>Y</color>,X,Z |",
+      "zh": ""
+    },
+    "=Y,<color=yellow>X</color>,Z |": {
+      "src": "=Y,<color=yellow>X</color>,Z |",
+      "zh": ""
+    },
+    "=Y,X,<color=yellow>Z</color> |": {
+      "src": "=Y,X,<color=yellow>Z</color> |",
+      "zh": ""
+    },
+    "<color=yellow>Y</color>,X,Z |": {
+      "src": "<color=yellow>Y</color>,X,Z |",
+      "zh": ""
+    },
+    "Y,<color=yellow>X</color>,Z |": {
+      "src": "Y,<color=yellow>X</color>,Z |",
+      "zh": ""
+    },
+    "Y,X,<color=yellow>Z</color> |": {
+      "src": "Y,X,<color=yellow>Z</color> |",
+      "zh": ""
+    },
+    "=<color=yellow>X</color>,Z |": {
+      "src": "=<color=yellow>X</color>,Z |",
+      "zh": ""
+    },
+    "=X,<color=yellow>Z</color> |": {
+      "src": "=X,<color=yellow>Z</color> |",
+      "zh": ""
+    },
+    "<color=yellow>X</color>,Z |": {
+      "src": "<color=yellow>X</color>,Z |",
+      "zh": ""
+    },
+    "X,<color=yellow>Z</color> |": {
+      "src": "X,<color=yellow>Z</color> |",
+      "zh": ""
+    },
+    "=<color=yellow>forward</color>,right,up |": {
+      "src": "=<color=yellow>forward</color>,right,up |",
+      "zh": ""
+    },
+    "=forward,<color=yellow>right</color>,up |": {
+      "src": "=forward,<color=yellow>right</color>,up |",
+      "zh": ""
+    },
+    "=forward,right,<color=yellow>up</color> |": {
+      "src": "=forward,right,<color=yellow>up</color> |",
+      "zh": ""
+    },
+    "<color=yellow>forward</color>,right,up |": {
+      "src": "<color=yellow>forward</color>,right,up |",
+      "zh": ""
+    },
+    "forward,<color=yellow>right</color>,up |": {
+      "src": "forward,<color=yellow>right</color>,up |",
+      "zh": ""
+    },
+    "forward,right,<color=yellow>up</color> |": {
+      "src": "forward,right,<color=yellow>up</color> |",
+      "zh": ""
+    },
+    "=<color=yellow>X</color>,Z,Y,free |": {
+      "src": "=<color=yellow>X</color>,Z,Y,free |",
+      "zh": ""
+    },
+    "=X,<color=yellow>Y</color>,Z,free  |": {
+      "src": "=X,<color=yellow>Y</color>,Z,free  |",
+      "zh": ""
+    },
+    "=X,Y,<color=yellow>Z</color>,free  |": {
+      "src": "=X,Y,<color=yellow>Z</color>,free  |",
+      "zh": ""
+    },
+    "=X,Y,Z<color=yellow>free</color>  | If given, each axis is randomized separately.": {
+      "src": "=X,Y,Z<color=yellow>free</color>  | If given, each axis is randomized separately.",
+      "zh": "",
+      "homes": [
+        "method:ServerDevcommands.ParameterInfo.Scale"
+      ]
+    },
+    "<color=yellow>number</color> or": {
+      "src": "<color=yellow>number</color> or",
+      "zh": ""
+    },
+    "=<color=yellow>roll</color>,pitch,yaw |": {
+      "src": "=<color=yellow>roll</color>,pitch,yaw |",
+      "zh": ""
+    },
+    "=roll,<color=yellow>pitch</color>,yaw |": {
+      "src": "=roll,<color=yellow>pitch</color>,yaw |",
+      "zh": ""
+    },
+    "=roll,pitch,<color=yellow>yaw</color> |": {
+      "src": "=roll,pitch,<color=yellow>yaw</color> |",
+      "zh": ""
+    },
+    "<color=yellow>roll</color>,pitch,yaw |": {
+      "src": "<color=yellow>roll</color>,pitch,yaw |",
+      "zh": ""
+    },
+    "roll,<color=yellow>pitch</color>,yaw |": {
+      "src": "roll,<color=yellow>pitch</color>,yaw |",
+      "zh": ""
+    },
+    "roll,pitch,<color=yellow>yaw</color> |": {
+      "src": "roll,pitch,<color=yellow>yaw</color> |",
+      "zh": ""
+    },
+    "=<color=yellow>yaw</color>,roll,pitch |": {
+      "src": "=<color=yellow>yaw</color>,roll,pitch |",
+      "zh": ""
+    },
+    "=yaw,<color=yellow>roll</color>,pitch |": {
+      "src": "=yaw,<color=yellow>roll</color>,pitch |",
+      "zh": ""
+    },
+    "=yaw,roll,<color=yellow>pitch</color> |": {
+      "src": "=yaw,roll,<color=yellow>pitch</color> |",
+      "zh": ""
+    },
+    "<color=yellow>yaw</color>,roll,pitch |": {
+      "src": "<color=yellow>yaw</color>,roll,pitch |",
+      "zh": ""
+    },
+    "yaw,<color=yellow>roll</color>,pitch |": {
+      "src": "yaw,<color=yellow>roll</color>,pitch |",
+      "zh": ""
+    },
+    "yaw,roll,<color=yellow>pitch</color> |": {
+      "src": "yaw,roll,<color=yellow>pitch</color> |",
+      "zh": ""
+    },
+    "Missing object": {
+      "src": "Missing object",
+      "zh": "缺少对象"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Calmed {0} creatures.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.CalmCommand/<>c.<.ctor>b__0_1"
+      ]
+    },
+    {
+      "template": "Devcommands: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Boolean::ToString"
+      ],
+      "homes": [
+        "method:ServerDevcommands.DevcommandsCommand.Set"
+      ]
+    },
+    {
+      "template": "{0} damage applied to: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        ""
+      ],
+      "homes": [
+        "method:ServerDevcommands.DmgCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Environment: {0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:EnvMan::GetCurrentEnvironment"
+      ],
+      "homes": [
+        "method:ServerDevcommands.EnvCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Setting debug environment: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:String::Replace"
+      ],
+      "homes": [
+        "method:ServerDevcommands.EnvCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Found {0} of {1}. Showing {2} closest:",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "call:ConsoleEventArgs::get_Item",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.FindCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Teleported to (X,Z,Y): {0}, {1}, {2}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.GotoCommand.<.ctor>b__3_1"
+      ]
+    },
+    {
+      "template": "{0} items repaired.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_0"
+      ]
+    },
+    {
+      "template": "{0} items filled.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_0"
+      ]
+    },
+    {
+      "template": "{0} items cleared.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_0"
+      ]
+    },
+    {
+      "template": "{0} items upgraded.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_0"
+      ]
+    },
+    {
+      "template": "{0} spots explored.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:ServerDevcommands.MappingCommand.ExploreRadius"
+      ]
+    },
+    {
+      "template": "{0} pins removed.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:ServerDevcommands.MappingCommand/<>c.<.ctor>b__5_1"
+      ]
+    },
+    {
+      "template": "Spawn created at {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Helper::PrintVectorXZY"
+      ],
+      "homes": [
+        "method:ServerDevcommands.MoveSpawn.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Spawn moved to {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Helper::PrintVectorXZY"
+      ],
+      "homes": [
+        "method:ServerDevcommands.MoveSpawn.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Map disabled for the {0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "local:3"
+      ],
+      "homes": [
+        "method:ServerDevcommands.NoMapCommand/<>c.<.ctor>b__0_1"
+      ]
+    },
+    {
+      "template": "Permissions updated for {0} ({1}).",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:ValueTuple`3.Item3",
+        "call:PermissionData::PeerKey"
+      ],
+      "homes": [
+        "method:ServerDevcommands.PermissionsCommand.HandlePlayerEdit"
+      ]
+    },
+    {
+      "template": "Player position (X,Z,Y): ({0}, {1}, {2})",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Single::ToString",
+        "call:Single::ToString",
+        "call:Single::ToString"
+      ],
+      "homes": [
+        "method:ServerDevcommands.PosCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Pulled items within {0:F0} meters.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.PullCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "tp {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleEventArgs::get_Item"
+      ],
+      "homes": [
+        "method:ServerDevcommands.RecallCommand/<>c.<.ctor>b__0_1"
+      ]
+    },
+    {
+      "template": "Repaired {0} structures.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.RepairCommand/<>c.<.ctor>b__0_1"
+      ]
+    },
+    {
+      "template": "Reset dungeon {0} at {1} with m_originalPosition {2}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name",
+        "call:Helper::PrintVectorXZY",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.ResetDungeonCommand/<>c.<.ctor>b__2_0"
+      ]
+    },
+    {
+      "template": "Resolution is {0}x{1} ({2}x{3}) with {4} hz and {5} mode.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "call:ResolutionCommand::GetMode"
+      ],
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand.PrintResolution"
+      ]
+    },
+    {
+      "template": "Resolution set to {0}x{1} with max hz and {2} mode.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "call:Parse::String"
+      ],
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand.SetResolution"
+      ]
+    },
+    {
+      "template": "Invalid search term: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConsoleEventArgs::get_Item"
+      ],
+      "homes": [
+        "method:ServerDevcommands.SearchItemCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Random event not found:{0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:ServerDevcommands.StartEventCommand.DoStartEvent"
+      ]
+    },
+    {
+      "template": "Wind: {0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.WindCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Sending command: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_0"
+      ],
+      "homes": [
+        "method:ServerDevcommands.ServerExecution.Send"
+      ]
+    },
+    {
+      "template": "Unbanning user admintest_{0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int64::ToString"
+      ],
+      "homes": [
+        "method:ServerDevcommands.Admin.Verify"
+      ]
+    },
+    {
+      "template": "Error: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_1"
+      ],
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ]
+    },
+    {
+      "template": "{0} set to {1}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_2",
+        "op:Ldarg_3"
+      ],
+      "homes": [
+        "method:ServerDevcommands.Settings.SetValue"
+      ]
+    },
+    {
+      "template": "Automatic item pick up: {0}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ServerDevcommands.Settings.SetPickUp"
+      ]
+    },
+    {
+      "template": "{0}{1} applied to: {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerDevcommands.DmgCommand/<>c.<.ctor>b__0_0"
+      ]
+    },
+    {
+      "template": "Killed {0} monsters{1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerDevcommands.KillCommand/<>c.<.ctor>b__0_0",
+        "method:ServerDevcommands.KillCommand/<>c.<.ctor>b__0_1"
+      ]
+    },
+    {
+      "template": "& {0} spawners.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerDevcommands.KillCommand/<>c.<.ctor>b__0_0",
+        "method:ServerDevcommands.KillCommand/<>c.<.ctor>b__0_1"
+      ]
+    },
+    {
+      "template": "Resolution set to {0}x{1} with {2} hz and {3} mode.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerDevcommands.ResolutionCommand.SetResolution"
+      ]
+    },
+    {
+      "template": "distance: {0:F0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerDevcommands.Minimap_ShowPos.GetText"
+      ]
+    }
+  ],
+  "tokens": {
+    "hs_common_hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:Service.TextInput_OnCancel_Patch"
+      ]
+    },
+    "ecr_recap_type_self": {
+      "src": "self",
+      "zh": "自身\tD",
+      "homes": [
+        "method:Service.PlayerInfo..ctor"
+      ]
+    },
+    "caption_player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:ServerDevcommands.ResetDungeonCommand..cctor",
+        "method:Service.Selector..cctor",
+        "method:Service.Selector.GetHovered",
+        "method:Service.Selector/<>c.<GetSafePrefabs>b__16_0"
+      ]
+    },
+    "hs_store_amount": {
+      "src": "Amount",
+      "zh": "数量",
+      "homes": [
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_0",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_14",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_16",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_2",
+        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_21",
+        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_1"
+      ]
+    },
+    "caption_healing": {
+      "src": "healing",
+      "zh": "治疗"
+    },
+    "ironbound_ui_section_gameplay_server_title": {
+      "src": "Server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerDevcommands.ServerChat.GetServerUserId",
+        "method:ServerDevcommands.Settings.Init"
+      ]
+    }
+  }
+}

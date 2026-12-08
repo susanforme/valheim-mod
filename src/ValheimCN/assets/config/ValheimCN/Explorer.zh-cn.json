@@ -1,0 +1,703 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "blacks7ar.Explorer",
+    "targetName": "Explorer",
+    "targetVersion": "1.1.7",
+    "displayName": "Explorer - 探索者",
+    "md5": "e0fedfc08be4d56cc3e989ac63f0b83c",
+    "size": 192000
+  },
+  "objects": {
+    "config_section": {
+      "1- ServerSync": "1- 服务器同步",
+      "2- Exploration": "2- 探索",
+      "3- Skills Exp": "3- 技能经验",
+      "4- Resources": "4- 资源",
+      "5- Dungeons": "5- 地下城"
+    },
+    "config": {
+      "1- ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If On, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "若开启，配置将被锁定，仅服务器管理员可更改。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- Exploration::Detection Radius": {
+        "name": "探测半径",
+        "desc": {
+          "src": "Detection radius for tracking down resources. [Synced with Server]",
+          "zh": "追踪资源时的探测半径。[与服务器同步]"
+        }
+      },
+      "2- Exploration::Radius Increase Per Level": {
+        "name": "每级半径增量",
+        "desc": {
+          "src": "Exploration radius increase per level. [Synced with Server]",
+          "zh": "每提升一级增加的探索半径。[与服务器同步]"
+        }
+      },
+      "2- Exploration::Lore Stone Exp Gain": {
+        "name": "石碑经验获取",
+        "desc": {
+          "src": "Base exp factor gain when you interact to a runestone that gives lores about valheim. [Synced with Server]",
+          "zh": "阅读讲述英灵神殿传说的符文石时获得的基础经验倍率。[与服务器同步]"
+        }
+      },
+      "2- Exploration::Discovered Location Exp Gain": {
+        "name": "发现新地点经验",
+        "desc": {
+          "src": "Base exp factor gain when you discovered a new location. [Synced with Server]",
+          "zh": "发现新地点时获得的基础经验倍率。[与服务器同步]"
+        }
+      },
+      "2- Exploration::New Biome Exp Gain": {
+        "name": "发现新群系经验",
+        "desc": {
+          "src": "Base exp factor gain when you discover a new biome. [Synced with Server]",
+          "zh": "发现新群系时获得的基础经验倍率。[与服务器同步]"
+        }
+      },
+      "2- Exploration::Icons Only": {
+        "name": "仅显示图标",
+        "desc": {
+          "src": "If On, only icons will be visible on the world map. [Synced with Server]",
+          "zh": "若开启，世界地图上只显示图标。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "2- Exploration::Max Pin": {
+        "name": "标记数量上限",
+        "desc": {
+          "src": "Max number of pins of the same type to be displayed on the map. [Synced with Server]",
+          "zh": "地图上同类标记的最大显示数量。[与服务器同步]"
+        }
+      },
+      "2- Exploration::Hide Pin Hotkey": {
+        "name": "隐藏标记热键",
+        "desc": {
+          "src": "Quick hotkey to hide pins on the map [Not Synced with Server]",
+          "zh": "在地图上快速隐藏标记的快捷键。[与服务器不同步]"
+        }
+      },
+      "3- Skills Exp::Display Exp Gain": {
+        "name": "显示经验获取",
+        "desc": {
+          "src": "Enable/Disables exp gain notification. [Synced with Server]",
+          "zh": "启用/禁用经验获取提示。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "3- Skills Exp::Exp Gain Factor": {
+        "name": "经验获取倍率",
+        "desc": {
+          "src": "Exp gain factor for explorer skill. [Synced with Server]",
+          "zh": "探索者技能的经验获取倍率。[与服务器同步]"
+        }
+      },
+      "3- Skills Exp::Exp Loss Amount": {
+        "name": "经验损失量",
+        "desc": {
+          "src": "Skills exp loss on death. [Synced with Server]",
+          "zh": "死亡时的技能经验损失。[与服务器同步]"
+        }
+      },
+      "4- Resources::Tier1 Meadows": {
+        "name": "1级 青青草原",
+        "desc": {
+          "src": "Prefab names of resources that you can gather in meadows biome.\nNOTE: You need to logout if you added additional resources while in-game. [Synced with Server]",
+          "zh": "在青青草原群系可采集的资源预制体名称。\n注意：如果你是在游戏运行中添加了额外资源，需要退出重进。[与服务器同步]"
+        },
+        "value": {
+          "src": "Flint,Mushroom,Raspberry,Honey",
+          "zh": ""
+        }
+      },
+      "4- Resources::Tier1 Meadows Level": {
+        "name": "1级 青青草原 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down resources in meadows and pin them on the map. [Synced with Server]",
+          "zh": "在青青草原追踪资源并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      },
+      "4- Resources::Tier2 BlackForest": {
+        "name": "2级 黑暗林山",
+        "desc": {
+          "src": "Prefab names of resources that you can gather in black forest biome.\nNOTE: You need to logout if you added additional resources while in-game. [Synced with Server]",
+          "zh": "在黑暗林山群系可采集的资源预制体名称。\n注意：如果你是在游戏运行中添加了额外资源，需要退出重进。[与服务器同步]"
+        },
+        "value": {
+          "src": "Blueberries,CarrotSeeds,Thistle,CopperOre,TinOre",
+          "zh": ""
+        }
+      },
+      "4- Resources::Tier2 BlackForest Level": {
+        "name": "2级 黑暗林山 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down resources in black forest and pin them on the map. [Synced with Server]",
+          "zh": "在黑暗林山追踪资源并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      },
+      "4- Resources::Tier3 Swamp": {
+        "name": "3级 泥泞沼泽",
+        "desc": {
+          "src": "Prefab names of resources that you can gather in swamp biome.\nNOTE: You need to logout if you added additional resources while in-game. [Synced with Server]",
+          "zh": "在泥泞沼泽群系可采集的资源预制体名称。\n注意：如果你是在游戏运行中添加了额外资源，需要退出重进。[与服务器同步]"
+        },
+        "value": {
+          "src": "TurnipSeeds,Guck,Chitin",
+          "zh": ""
+        }
+      },
+      "4- Resources::Tier3 Swamp Level": {
+        "name": "3级 泥泞沼泽 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down resources in swamp and pin them on the map. [Synced with Server]",
+          "zh": "在泥泞沼泽追踪资源并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      },
+      "4- Resources::Tier4 Mountain": {
+        "name": "4级 凛冽雪山",
+        "desc": {
+          "src": "Prefab names of resources that you can gather in mountain biome.\nNOTE: You need to logout if you added additional resources while in-game. [Synced with Server]",
+          "zh": "在凛冽雪山群系可采集的资源预制体名称。\n注意：如果你是在游戏运行中添加了额外资源，需要退出重进。[与服务器同步]"
+        },
+        "value": {
+          "src": "DragonEgg,OnionSeeds,SilverOre",
+          "zh": ""
+        }
+      },
+      "4- Resources::Tier4 Mountain Level": {
+        "name": "4级 凛冽雪山 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down resources in mountain and pin them on the map. [Synced with Server]",
+          "zh": "在凛冽雪山追踪资源并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      },
+      "4- Resources::Tier5 Plains": {
+        "name": "5级 北境平原",
+        "desc": {
+          "src": "Prefab names of resources that you can gather in plains biome.\nNOTE: You need to logout if you added additional resources while in-game. [Synced with Server]",
+          "zh": "在北境平原群系可采集的资源预制体名称。\n注意：如果你是在游戏运行中添加了额外资源，需要退出重进。[与服务器同步]"
+        },
+        "value": {
+          "src": "Barley,Cloudberry,Flax,Tar",
+          "zh": ""
+        }
+      },
+      "4- Resources::Tier5 Plains Level": {
+        "name": "5级 北境平原 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down resources in plains and pin them on the map. [Synced with Server]",
+          "zh": "在北境平原追踪资源并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      },
+      "4- Resources::Tier6 Mistlands": {
+        "name": "6级 迷雾之地",
+        "desc": {
+          "src": "Prefab names of resources that you can gather in mistlands biome.\nNOTE: You need to logout if you added additional resources while in-game. [Synced with Server]",
+          "zh": "在迷雾之地群系可采集的资源预制体名称。\n注意：如果你是在游戏运行中添加了额外资源，需要退出重进。[与服务器同步]"
+        },
+        "value": {
+          "src": "MushroomJotunPuffs,MushroomMagecap,Softtissue,BlackMarble,IronScrap,CopperScrap",
+          "zh": ""
+        }
+      },
+      "4- Resources::Tier6 Mistlands Level": {
+        "name": "6级 迷雾之地 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down resources in plains and pin them on the map. [Synced with Server]",
+          "zh": "在北境平原追踪资源并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      },
+      "4- Resources::Tier7 Ashlands": {
+        "name": "7级 灰烬之地",
+        "desc": {
+          "src": "Prefab names of resources that you can pick in ashlands biome.\nNOTE: You need to logout if you added additional resources while in-game. [Synced with Server]",
+          "zh": "在灰烬之地群系可采集的资源预制体名称。\n注意：如果你是在游戏运行中添加了额外资源，需要退出重进。[与服务器同步]"
+        },
+        "value": {
+          "src": "Fiddleheadfern,MushroomSmokePuff,FlametalOreNew,ProustitePowder,SulfurStone",
+          "zh": ""
+        }
+      },
+      "4- Resources::Tier7 Ashlands Level": {
+        "name": "7级 灰烬之地 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down resources in ashlands and pin them on the map. [Synced with Server]",
+          "zh": "在灰烬之地追踪资源并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      },
+      "5- Dungeons::Dungeons Level": {
+        "name": "地下城 所需等级",
+        "desc": {
+          "src": "Required skill level needed to track down dungeons and caves and pins them on the map. [Synced with Server]",
+          "zh": "追踪地下城与洞穴并在地图上标记所需的技能等级。[与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Max Pin": {
+      "src": "Max Pin",
+      "zh": "标记数量上限",
+      "seg": "names"
+    },
+    "Dungeons Level": {
+      "src": "Dungeons Level",
+      "zh": "地下城 所需等级",
+      "seg": "names"
+    },
+    "Explorer": {
+      "src": "Explorer",
+      "zh": "探索者",
+      "seg": "tips"
+    },
+    "Pins resources on the map while you explore and increases exploration radius.": {
+      "src": "Pins resources on the map while you explore and increases exploration radius.",
+      "zh": "探索时会在地图上标记出资源，并扩大探索半径。",
+      "seg": "tips"
+    },
+    "1- ServerSync": {
+      "src": "1- ServerSync",
+      "zh": "1- 服务器同步",
+      "seg": "tips"
+    },
+    "2- Exploration": {
+      "src": "2- Exploration",
+      "zh": "2- 探索",
+      "seg": "tips"
+    },
+    "Detection Radius": {
+      "src": "Detection Radius",
+      "zh": "探测半径",
+      "seg": "tips"
+    },
+    "Radius Increase Per Level": {
+      "src": "Radius Increase Per Level",
+      "zh": "每级半径增量",
+      "seg": "tips"
+    },
+    "Exploration radius increase per level.": {
+      "src": "Exploration radius increase per level.",
+      "zh": " 每级提升的探索半径。",
+      "seg": "tips"
+    },
+    "Lore Stone Exp Gain": {
+      "src": "Lore Stone Exp Gain",
+      "zh": "石碑经验获取",
+      "seg": "tips"
+    },
+    "Base exp factor gain when you interact to a runestone that gives lores about valheim.": {
+      "src": "Base exp factor gain when you interact to a runestone that gives lores about valheim.",
+      "zh": " 交互阅读讲述英灵神殿传说的符文石时获得的基础经验倍数。",
+      "seg": "tips"
+    },
+    "Discovered Location Exp Gain": {
+      "src": "Discovered Location Exp Gain",
+      "zh": "发现新地点经验",
+      "seg": "tips"
+    },
+    "New Biome Exp Gain": {
+      "src": "New Biome Exp Gain",
+      "zh": "发现新群系经验",
+      "seg": "tips"
+    },
+    "Icons Only": {
+      "src": "Icons Only",
+      "zh": "仅显示图标",
+      "seg": "tips"
+    },
+    "Hide Pin Hotkey": {
+      "src": "Hide Pin Hotkey",
+      "zh": "隐藏标记热键",
+      "seg": "tips"
+    },
+    "3- Skills Exp": {
+      "src": "3- Skills Exp",
+      "zh": "3- 技能经验",
+      "seg": "tips"
+    },
+    "Display Exp Gain": {
+      "src": "Display Exp Gain",
+      "zh": "显示经验获取",
+      "seg": "tips"
+    },
+    "Exp Gain Factor": {
+      "src": "Exp Gain Factor",
+      "zh": "经验获取倍数",
+      "seg": "tips"
+    },
+    "Exp Loss Amount": {
+      "src": "Exp Loss Amount",
+      "zh": "经验损失量",
+      "seg": "tips"
+    },
+    "4- Resources": {
+      "src": "4- Resources",
+      "zh": "4- 资源",
+      "seg": "tips"
+    },
+    "Tier1 Meadows": {
+      "src": "Tier1 Meadows",
+      "zh": "1级 青青草原",
+      "seg": "tips"
+    },
+    "Prefab names of resources that you can gather in meadows biome.\nNOTE: You need to logout if you added additional resources while in-game.": {
+      "src": "Prefab names of resources that you can gather in meadows biome.\nNOTE: You need to logout if you added additional resources while in-game.",
+      "zh": "可在青青草原采集的资源 prefab 名。\n注意：游戏内新增资源后需要登出才会生效。",
+      "seg": "tips"
+    },
+    "Tier1 Meadows Level": {
+      "src": "Tier1 Meadows Level",
+      "zh": "1级 青青草原 所需等级",
+      "seg": "tips"
+    },
+    "Required skill level needed to track down resources in meadows and pin them on the map.": {
+      "src": "Required skill level needed to track down resources in meadows and pin them on the map.",
+      "zh": " 在青青草原追踪资源并标记到地图所需的技能等级。",
+      "seg": "tips"
+    },
+    "Tier2 BlackForest": {
+      "src": "Tier2 BlackForest",
+      "zh": "2级 黑暗林山",
+      "seg": "tips"
+    },
+    "Prefab names of resources that you can gather in black forest biome.\nNOTE: You need to logout if you added additional resources while in-game.": {
+      "src": "Prefab names of resources that you can gather in black forest biome.\nNOTE: You need to logout if you added additional resources while in-game.",
+      "zh": "可在黑暗林山采集的资源 prefab 名。\n注意：游戏内新增资源后需要登出才会生效。",
+      "seg": "tips"
+    },
+    "Tier2 BlackForest Level": {
+      "src": "Tier2 BlackForest Level",
+      "zh": "2级 黑暗林山 所需等级",
+      "seg": "tips"
+    },
+    "Required skill level needed to track down resources in black forest and pin them on the map.": {
+      "src": "Required skill level needed to track down resources in black forest and pin them on the map.",
+      "zh": " 在黑暗林山追踪资源并标记到地图所需的技能等级。",
+      "seg": "tips"
+    },
+    "Tier3 Swamp": {
+      "src": "Tier3 Swamp",
+      "zh": "3级 泥泞沼泽",
+      "seg": "tips"
+    },
+    "Prefab names of resources that you can gather in swamp biome.\nNOTE: You need to logout if you added additional resources while in-game.": {
+      "src": "Prefab names of resources that you can gather in swamp biome.\nNOTE: You need to logout if you added additional resources while in-game.",
+      "zh": "可在沼泽采集的资源 prefab 名。\n注意：游戏内新增资源后需要登出才会生效。",
+      "seg": "tips"
+    },
+    "Tier3 Swamp Level": {
+      "src": "Tier3 Swamp Level",
+      "zh": "3级 泥泞沼泽 所需等级",
+      "seg": "tips"
+    },
+    "Required skill level needed to track down resources in swamp and pin them on the map.": {
+      "src": "Required skill level needed to track down resources in swamp and pin them on the map.",
+      "zh": " 在沼泽追踪资源并标记到地图所需的技能等级。",
+      "seg": "tips"
+    },
+    "Tier4 Mountain": {
+      "src": "Tier4 Mountain",
+      "zh": "4级 凛冽雪山",
+      "seg": "tips"
+    },
+    "Prefab names of resources that you can gather in mountain biome.\nNOTE: You need to logout if you added additional resources while in-game.": {
+      "src": "Prefab names of resources that you can gather in mountain biome.\nNOTE: You need to logout if you added additional resources while in-game.",
+      "zh": "可在山地采集的资源 prefab 名。\n注意：游戏内新增资源后需要登出才会生效。",
+      "seg": "tips"
+    },
+    "Tier4 Mountain Level": {
+      "src": "Tier4 Mountain Level",
+      "zh": "4级 凛冽雪山 所需等级",
+      "seg": "tips"
+    },
+    "Required skill level needed to track down resources in mountain and pin them on the map.": {
+      "src": "Required skill level needed to track down resources in mountain and pin them on the map.",
+      "zh": " 在山地追踪资源并标记到地图所需的技能等级。",
+      "seg": "tips"
+    },
+    "Tier5 Plains": {
+      "src": "Tier5 Plains",
+      "zh": "5级 北境平原",
+      "seg": "tips"
+    },
+    "Prefab names of resources that you can gather in plains biome.\nNOTE: You need to logout if you added additional resources while in-game.": {
+      "src": "Prefab names of resources that you can gather in plains biome.\nNOTE: You need to logout if you added additional resources while in-game.",
+      "zh": "可在平原采集的资源 prefab 名。\n注意：游戏内新增资源后需要登出才会生效。",
+      "seg": "tips"
+    },
+    "Tier5 Plains Level": {
+      "src": "Tier5 Plains Level",
+      "zh": "5级 北境平原 所需等级",
+      "seg": "tips"
+    },
+    "Required skill level needed to track down resources in plains and pin them on the map.": {
+      "src": "Required skill level needed to track down resources in plains and pin them on the map.",
+      "zh": " 在平原追踪资源并标记到地图所需的技能等级。",
+      "seg": "tips"
+    },
+    "Tier6 Mistlands": {
+      "src": "Tier6 Mistlands",
+      "zh": "6级 迷雾之地",
+      "seg": "tips"
+    },
+    "Prefab names of resources that you can gather in mistlands biome.\nNOTE: You need to logout if you added additional resources while in-game.": {
+      "src": "Prefab names of resources that you can gather in mistlands biome.\nNOTE: You need to logout if you added additional resources while in-game.",
+      "zh": "可在迷雾之地采集的资源 prefab 名。\n注意：游戏内新增资源后需要登出才会生效。",
+      "seg": "tips"
+    },
+    "Tier6 Mistlands Level": {
+      "src": "Tier6 Mistlands Level",
+      "zh": "6级 迷雾之地 所需等级",
+      "seg": "tips"
+    },
+    "Tier7 Ashlands": {
+      "src": "Tier7 Ashlands",
+      "zh": "7级 灰烬之地",
+      "seg": "tips"
+    },
+    "Prefab names of resources that you can pick in ashlands biome.\nNOTE: You need to logout if you added additional resources while in-game.": {
+      "src": "Prefab names of resources that you can pick in ashlands biome.\nNOTE: You need to logout if you added additional resources while in-game.",
+      "zh": "可在灰烬之地采集的资源 prefab 名。\n注意：游戏内新增资源后需要登出才会生效。",
+      "seg": "tips"
+    },
+    "Tier7 Ashlands Level": {
+      "src": "Tier7 Ashlands Level",
+      "zh": "7级 灰烬之地 所需等级",
+      "seg": "tips"
+    },
+    "Required skill level needed to track down resources in ashlands and pin them on the map.": {
+      "src": "Required skill level needed to track down resources in ashlands and pin them on the map.",
+      "zh": " 在灰烬之地追踪资源并标记到地图所需的技能等级。",
+      "seg": "tips"
+    },
+    "5- Dungeons": {
+      "src": "5- Dungeons",
+      "zh": "5- 地下城",
+      "seg": "tips"
+    },
+    "Required skill level needed to track down dungeons and caves and pins them on the map.": {
+      "src": "Required skill level needed to track down dungeons and caves and pins them on the map.",
+      "zh": " 追踪地穴与洞穴并标记到地图所需的技能等级。",
+      "seg": "tips"
+    },
+    "Explorer pins are turned Off.": {
+      "src": "Explorer pins are turned Off.",
+      "zh": "探索者标记已关闭。",
+      "seg": "tips"
+    },
+    "Explorer pins are turned On.": {
+      "src": "Explorer pins are turned On.",
+      "zh": "探索者标记已开启。",
+      "seg": "tips"
+    },
+    "Beehive": {
+      "src": "Beehive",
+      "zh": "蜂房",
+      "seg": "tips"
+    },
+    "Explore": {
+      "src": "Explore",
+      "zh": "探索",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Discovered a new location!": {
+      "src": "Discovered a new location!",
+      "zh": "发现新地点！",
+      "seg": "tips"
+    },
+    "Skill gain factor": {
+      "src": "Skill gain factor",
+      "zh": "技能经验倍率",
+      "seg": "tips"
+    },
+    "The rate at which you gain experience for the skill.": {
+      "src": "The rate at which you gain experience for the skill.",
+      "zh": "你获取该技能经验的速度。",
+      "seg": "tips"
+    },
+    "Skill effect factor": {
+      "src": "Skill effect factor",
+      "zh": "技能效果倍率",
+      "seg": "tips"
+    },
+    "The power of the skill, based on the default power.": {
+      "src": "The power of the skill, based on the default power.",
+      "zh": "技能强度，以默认强度为基准。",
+      "seg": "tips"
+    },
+    "Skill loss": {
+      "src": "Skill loss",
+      "zh": "技能损失",
+      "seg": "tips"
+    },
+    "How much experience to lose on death.": {
+      "src": "How much experience to lose on death.",
+      "zh": "死亡时损失多少经验。",
+      "seg": "tips"
+    },
+    "Skill increased": {
+      "src": "Skill increased",
+      "zh": "技能提升",
+      "seg": "tips"
+    },
+    "Skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Explorer IncreaseSkill": {
+      "src": "Explorer IncreaseSkill",
+      "zh": "探险家技能提升",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "If On, the configuration is locked and can be changed by server admins only.": {
+      "src": "If On, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后，配置将锁定，仅服务器管理员可以修改。",
+      "from": "legacy"
+    },
+    "Detection radius for tracking down resources.": {
+      "src": "Detection radius for tracking down resources.",
+      "zh": "追踪资源的侦测半径。",
+      "from": "legacy"
+    },
+    "Base exp factor gain when you discovered a new location.": {
+      "src": "Base exp factor gain when you discovered a new location.",
+      "zh": "发现新地点时的基础经验获取系数。",
+      "from": "legacy"
+    },
+    "Base exp factor gain when you discover a new biome.": {
+      "src": "Base exp factor gain when you discover a new biome.",
+      "zh": "发现新生物群系时的基础经验获取系数。",
+      "from": "legacy"
+    },
+    "If On, only icons will be visible on the world map.": {
+      "src": "If On, only icons will be visible on the world map.",
+      "zh": "开启后，世界地图上仅显示图标。",
+      "from": "legacy"
+    },
+    "Max number of pins of the same type to be displayed on the map.": {
+      "src": "Max number of pins of the same type to be displayed on the map.",
+      "zh": "地图上同类型标记可显示的最大数量。",
+      "from": "legacy"
+    },
+    "Quick hotkey to hide pins on the map": {
+      "src": "Quick hotkey to hide pins on the map",
+      "zh": "在地图上隐藏标记的快捷键",
+      "from": "legacy"
+    },
+    "Enable/Disables exp gain notification.": {
+      "src": "Enable/Disables exp gain notification.",
+      "zh": "启用/禁用经验获取通知。",
+      "from": "legacy"
+    },
+    "Exp gain factor for explorer skill.": {
+      "src": "Exp gain factor for explorer skill.",
+      "zh": "探险家技能的经验获取系数。",
+      "from": "legacy"
+    },
+    "Skills exp loss on death.": {
+      "src": "Skills exp loss on death.",
+      "zh": "死亡时的技能经验损失。",
+      "from": "legacy"
+    },
+    "Explorer Skill Factor": {
+      "src": "Explorer Skill Factor",
+      "zh": "探险家技能系数",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Level {0} Explorer [{1}/{2}] ({3}%)",
+      "replacement": "探索者 Lv.{0} [{1}/{2}] ({3}%)",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Explorer.Patches.SkillsPatch.Postfix"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "template": "Skill increased {0}: {1}",
+      "replacement": "{0} 技能提升：{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatRaiseskill"
+      ]
+    },
+    {
+      "template": "Skill {0} = {1}",
+      "replacement": "技能 {0} = {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatRaiseskill"
+      ]
+    },
+    {
+      "template": "Skill {0} reset",
+      "replacement": "技能 {0} 已重置",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatResetSkill"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    }
+  }
+}

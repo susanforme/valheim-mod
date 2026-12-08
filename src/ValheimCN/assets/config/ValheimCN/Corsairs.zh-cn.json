@@ -1,0 +1,4073 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "marlthon.Corsairs",
+    "targetName": "Corsairs",
+    "targetVersion": "0.2.8",
+    "displayName": "Corsairs - 海盗",
+    "md5": "36ff38553a68fff081c75dd6a500afa2",
+    "size": 41392640
+  },
+  "objects": {
+    "config": {
+      "掠夺者罗洛::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "掠夺者罗洛::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "掠夺者罗洛::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "掠夺者罗洛::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "掠夺者罗洛::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "掠夺者罗洛::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "掠夺者罗洛::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "掠夺者罗洛::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "掠夺者罗洛::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "掠夺者罗洛::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "掠夺者罗洛::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "掠夺者罗洛::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "掠夺者罗洛::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（青青草原）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "海盗（青青草原）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "海盗（青青草原）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "海盗（青青草原）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "海盗（青青草原）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "海盗（青青草原）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "海盗（青青草原）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "海盗（青青草原）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "海盗（青青草原）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "海盗（青青草原）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "海盗（青青草原）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "海盗（青青草原）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "海盗（青青草原）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（青青草原）::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "海盗（青青草原）::Drop config": {
+        "name": "掉落配置",
+        "value": {
+          "src": "Coins:10-20:100:unrestricted:multiplyByLevel,Amber:2-4:100:unrestricted:multiplyByLevel,Ruby:1-2:100:unrestricted:multiplyByLevel,AmberPearl:1-2:40:unrestricted:multiplyByLevel",
+          "zh": ""
+        }
+      },
+      "自由奴隶（青青草原）::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（青青草原）::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "自由奴隶（青青草原）::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "自由奴隶（青青草原）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "自由奴隶（青青草原）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "自由奴隶（青青草原）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "自由奴隶（青青草原）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "自由奴隶（青青草原）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "自由奴隶（青青草原）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "自由奴隶（青青草原）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "自由奴隶（青青草原）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "自由奴隶（青青草原）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（青青草原）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "自由奴隶（青青草原）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "自由奴隶（青青草原）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "自由奴隶（青青草原）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（黑森林）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "海盗（黑森林）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "海盗（黑森林）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "海盗（黑森林）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "海盗（黑森林）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "海盗（黑森林）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "海盗（黑森林）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "海盗（黑森林）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "海盗（黑森林）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "海盗（黑森林）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "海盗（黑森林）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "海盗（黑森林）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "海盗（黑森林）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（黑森林）::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "海盗（黑森林）::Drop config": {
+        "name": "掉落配置",
+        "value": {
+          "src": "Coins:20-40:100:unrestricted:multiplyByLevel,AmberPearl:4-6:100:unrestricted:multiplyByLevel,Ruby:2-4:100:unrestricted:multiplyByLevel,SurtlingCore:1-1:40:unrestricted:multiplyByLevel",
+          "zh": ""
+        }
+      },
+      "自由奴隶（黑森林）::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（黑森林）::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "自由奴隶（黑森林）::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "自由奴隶（黑森林）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "自由奴隶（黑森林）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "自由奴隶（黑森林）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "自由奴隶（黑森林）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "自由奴隶（黑森林）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "自由奴隶（黑森林）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "自由奴隶（黑森林）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "自由奴隶（黑森林）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "自由奴隶（黑森林）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（黑森林）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "自由奴隶（黑森林）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "自由奴隶（黑森林）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "自由奴隶（黑森林）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（沼泽）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "海盗（沼泽）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "海盗（沼泽）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "海盗（沼泽）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "海盗（沼泽）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "海盗（沼泽）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "海盗（沼泽）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "海盗（沼泽）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "海盗（沼泽）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "海盗（沼泽）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "海盗（沼泽）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "海盗（沼泽）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "海盗（沼泽）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（沼泽）::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "海盗（沼泽）::Drop config": {
+        "name": "掉落配置",
+        "value": {
+          "src": "Coins:40-60:100:unrestricted:multiplyByLevel,AmberPearl:2-4:100:unrestricted:multiplyByLevel,Ruby:2-4:100:unrestricted:multiplyByLevel,IronScrap:1-2:40:unrestricted:multiplyByLevel",
+          "zh": ""
+        }
+      },
+      "自由奴隶（沼泽）::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（沼泽）::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "自由奴隶（沼泽）::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "自由奴隶（沼泽）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "自由奴隶（沼泽）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "自由奴隶（沼泽）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "自由奴隶（沼泽）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "自由奴隶（沼泽）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "自由奴隶（沼泽）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "自由奴隶（沼泽）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "自由奴隶（沼泽）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "自由奴隶（沼泽）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（沼泽）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "自由奴隶（沼泽）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "自由奴隶（沼泽）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "自由奴隶（沼泽）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（山地）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "海盗（山地）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "海盗（山地）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "海盗（山地）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "海盗（山地）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "海盗（山地）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "海盗（山地）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "海盗（山地）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "海盗（山地）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "海盗（山地）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "海盗（山地）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "海盗（山地）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "海盗（山地）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（山地）::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "海盗（山地）::Drop config": {
+        "name": "掉落配置",
+        "value": {
+          "src": "Coins:80-100:100:unrestricted:multiplyByLevel,AmberPearl:2-4:100:unrestricted:multiplyByLevel,SilverNecklace:1-2:100:unrestricted:multiplyByLevel,SilverOre:1-2:40:unrestricted:multiplyByLevel",
+          "zh": ""
+        }
+      },
+      "自由奴隶（山地）::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（山地）::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "自由奴隶（山地）::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "自由奴隶（山地）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "自由奴隶（山地）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "自由奴隶（山地）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "自由奴隶（山地）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "自由奴隶（山地）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "自由奴隶（山地）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "自由奴隶（山地）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "自由奴隶（山地）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "自由奴隶（山地）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（山地）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "自由奴隶（山地）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "自由奴隶（山地）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "自由奴隶（山地）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（平原）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "海盗（平原）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "海盗（平原）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "海盗（平原）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "海盗（平原）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "海盗（平原）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "海盗（平原）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "海盗（平原）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "海盗（平原）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "海盗（平原）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "海盗（平原）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "海盗（平原）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "海盗（平原）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "海盗（平原）::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "海盗（平原）::Drop config": {
+        "name": "掉落配置",
+        "value": {
+          "src": "Coins:100-140:100:unrestricted:multiplyByLevel,Tar:1-2:100:unrestricted:multiplyByLevel,SilverNecklace:2-4:100:unrestricted:multiplyByLevel",
+          "zh": ""
+        }
+      },
+      "自由奴隶（平原）::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（平原）::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "自由奴隶（平原）::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        },
+        "value:Disabled": "禁用",
+        "value:Default": "默认",
+        "value:Custom": "自定义"
+      },
+      "自由奴隶（平原）::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        },
+        "value:Day": "天",
+        "value:Night": "夜晚",
+        "value:Always": "始终"
+      },
+      "自由奴隶（平原）::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "自由奴隶（平原）::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "自由奴隶（平原）::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        },
+        "value:None": "无",
+        "value:KilledBonemass": "击杀邪骨恶灵",
+        "value:KilledElder": "击杀古树",
+        "value:KilledYagluth": "击杀亚格鲁斯",
+        "value:KilledModer": "击杀魔像之母",
+        "value:KilledEikthyr": "击杀赤血灵鹿",
+        "value:KilledTroll": "击杀巨魔",
+        "value:KilledSurtling": "击杀焰灵"
+      },
+      "自由奴隶（平原）::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "自由奴隶（平原）::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        },
+        "value:None": "无",
+        "value:Meadows": "青青草原",
+        "value:Swamp": "泥泞沼泽",
+        "value:Mountain": "凛冽雪山",
+        "value:BlackForest": "黑暗林山",
+        "value:Plains": "北境平原",
+        "value:AshLands": "灰烬之地",
+        "value:DeepNorth": "北方深境",
+        "value:Ocean": "无尽之海",
+        "value:Mistlands": "迷雾之地",
+        "value:Land": "陆地",
+        "value:All": "全部"
+      },
+      "自由奴隶（平原）::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        },
+        "value:Center": "中心",
+        "value:Edge": "边缘",
+        "value:Everywhere": "各处"
+      },
+      "自由奴隶（平原）::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        },
+        "value:None": "无",
+        "value:ClearSkies": "晴空",
+        "value:MeadowsClearSkies": "草原晴空",
+        "value:LightRain": "小雨",
+        "value:Rain": "雨",
+        "value:ThunderStorm": "雷暴",
+        "value:ClearThunderStorm": "晴空雷暴",
+        "value:SwampRain": "沼泽降雨",
+        "value:MistlandsDark": "迷雾之境昏暗",
+        "value:AshlandsAshrain": "灰烬雨",
+        "value:MountainSnow": "雪山降雪",
+        "value:MountainBlizzard": "雪山暴风雪",
+        "value:BlackForestFog": "黑暗林山浓雾",
+        "value:Fog": "浓雾",
+        "value:DeepNorthSnow": "极北降雪",
+        "value:DeepNorthSnowStorm": "极北暴风雪",
+        "value:DeepNorthClear": "极北晴空",
+        "value:EikyrsThunderstorm": "赤血灵鹿雷暴",
+        "value:EldersHaze": "古树阴霾",
+        "value:BonemassDownpour": "邪骨恶灵暴雨",
+        "value:ModersVortex": "魔像之母漩涡",
+        "value:YagluthsMagicBlizzard": "亚格鲁斯魔法暴风雪",
+        "value:Crypt": "地穴",
+        "value:SunkenCrypt": "沉沦地穴"
+      },
+      "自由奴隶（平原）::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "自由奴隶（平原）::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "自由奴隶（平原）::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "自由奴隶（平原）::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        },
+        "value:Yes": "是",
+        "value:No": "否",
+        "value:Both": "两者"
+      },
+      "自由奴隶（平原）::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Meadows)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "Corsair (Plains)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "Corsair (Florest)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "免费 Slave (Florest)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Meadows)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "Corsair (Swamp)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "Corsair (Mountain)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "Corsair (Swamp)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "Corsair (Swamp)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "免费 Slave (Meadows)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Corsair (Meadows)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Plains)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "免费 Slave (Meadows)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "Corsair (Mountain)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "免费 Slave (Mountain)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "免费 Slave (Mountain)::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        }
+      },
+      "免费 Slave (Swamp)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "Corsair (Meadows)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "免费 Slave (Florest)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "Corsair (Meadows)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "免费 Slave (Florest)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "免费 Slave (Mountain)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Swamp)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "Rollo The looter::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "免费 Slave (Swamp)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "免费 Slave (Mountain)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Corsair (Florest)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "免费 Slave (Meadows)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "Corsair (Meadows)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Corsair (Swamp)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "免费 Slave (Swamp)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "免费 Slave (Plains)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "免费 Slave (Plains)::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        }
+      },
+      "Rollo The looter::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "Corsair (Meadows)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "免费 Slave (Mountain)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "Rollo The looter::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "Corsair (Florest)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "免费 Slave (Plains)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Rollo The looter::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "Corsair (Mountain)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "Corsair (Mountain)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "Corsair (Mountain)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "Corsair (Meadows)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Corsair (Mountain)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Swamp)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "免费 Slave (Swamp)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "Corsair (Meadows)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "免费 Slave (Florest)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Mountain)::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "Corsair (Florest)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Corsair (Swamp)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "免费 Slave (Swamp)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "免费 Slave (Meadows)::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        }
+      },
+      "免费 Slave (Plains)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "Corsair (Plains)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "免费 Slave (Swamp)::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        }
+      },
+      "免费 Slave (Florest)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "免费 Slave (Meadows)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Mountain)::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        }
+      },
+      "Corsair (Plains)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Plains)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "免费 Slave (Plains)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "免费 Slave (Florest)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "免费 Slave (Mountain)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "免费 Slave (Florest)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "Corsair (Swamp)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Rollo The looter::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "免费 Slave (Swamp)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Rollo The looter::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "免费 Slave (Plains)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Florest)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "Corsair (Florest)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "Rollo The looter::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "免费 Slave (Mountain)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Meadows)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Meadows)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "免费 Slave (Mountain)::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        }
+      },
+      "Corsair (Swamp)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "Corsair (Plains)::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        }
+      },
+      "免费 Slave (Meadows)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "Rollo The looter::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "免费 Slave (Swamp)::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "Corsair (Swamp)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Rollo The looter::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "免费 Slave (Florest)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "Corsair (Florest)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Swamp)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "Corsair (Florest)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Swamp)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "免费 Slave (Plains)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Swamp)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Meadows)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "免费 Slave (Meadows)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Corsair (Mountain)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Corsair (Mountain)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "免费 Slave (Meadows)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "Corsair (Plains)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Corsair (Meadows)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Swamp)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Meadows)::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        }
+      },
+      "免费 Slave (Plains)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "Rollo The looter::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "免费 Slave (Florest)::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "免费 Slave (Florest)::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        }
+      },
+      "免费 Slave (Florest)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Corsair (Plains)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "Corsair (Florest)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "免费 Slave (Meadows)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Plains)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Corsair (Plains)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "免费 Slave (Mountain)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "免费 Slave (Swamp)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "免费 Slave (Swamp)::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        }
+      },
+      "免费 Slave (Meadows)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "Corsair (Mountain)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "Corsair (Swamp)::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        }
+      },
+      "免费 Slave (Florest)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Swamp)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "免费 Slave (Meadows)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "免费 Slave (Mountain)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "Corsair (Florest)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "Corsair (Florest)::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        }
+      },
+      "Corsair (Mountain)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "Corsair (Meadows)::Drops": {
+        "name": "掉落物",
+        "desc": {
+          "src": "Configures the drops for the creature.",
+          "zh": "配置该生物的掉落。"
+        }
+      },
+      "Corsair (Swamp)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "Corsair (Florest)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "免费 Slave (Plains)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "Corsair (Plains)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Meadows)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "Corsair (Florest)::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Mountain)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "Corsair (Florest)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "免费 Slave (Plains)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "免费 Slave (Plains)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "免费 Slave (Florest)::Can be tamed": {
+        "name": "可被驯服",
+        "desc": {
+          "src": "Decides, if the creature can be tamed.",
+          "zh": "决定是否可驯服该生物。"
+        }
+      },
+      "Corsair (Plains)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "Corsair (Plains)::Group size": {
+        "name": "群体规模",
+        "desc": {
+          "src": "Configures the size of the groups in which the creature spawns.",
+          "zh": "配置该生物成群生成的规模。"
+        }
+      },
+      "免费 Slave (Florest)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "Corsair (Florest)::Biome": {
+        "name": "生物群系",
+        "desc": {
+          "src": "Configures the biome required for the creature to spawn.",
+          "zh": "配置该生物生成所需的群系。"
+        }
+      },
+      "Corsair (Mountain)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "Rollo The looter::Spawn time": {
+        "name": "生成时间",
+        "desc": {
+          "src": "Configures the time of day for the creature to spawn.",
+          "zh": "配置该生物生成的时段。"
+        }
+      },
+      "免费 Slave (Mountain)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "Corsair (Mountain)::Can have stars": {
+        "name": "可拥有星级",
+        "desc": {
+          "src": "If the creature can have stars.",
+          "zh": "该生物是否可以拥有星级。"
+        }
+      },
+      "Corsair (Meadows)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "免费 Slave (Mountain)::Required altitude": {
+        "name": "所需海拔",
+        "desc": {
+          "src": "Configures the altitude required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海拔高度。"
+        }
+      },
+      "Corsair (Meadows)::Spawn area": {
+        "name": "生成区域",
+        "desc": {
+          "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+          "zh": "配置该生物是更倾向于在群系中心还是边缘生成。"
+        }
+      },
+      "Corsair (Plains)::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "Rollo The looter::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "免费 Slave (Mountain)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "免费 Slave (Plains)::Spawn": {
+        "name": "生成",
+        "desc": {
+          "src": "Configures the spawn for the creature.",
+          "zh": "配置该生物的重生。"
+        }
+      },
+      "免费 Slave (Meadows)::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "Rollo The looter::Required weather": {
+        "name": "所需天气",
+        "desc": {
+          "src": "Configures the weather required for the creature to spawn.",
+          "zh": "配置该生物生成所需的天气。"
+        }
+      },
+      "Corsair (Mountain)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Plains)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "免费 Slave (Swamp)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "免费 Slave (Plains)::Maximum spawn interval": {
+        "name": "最大生成间隔",
+        "desc": {
+          "src": "Configures the timespan that Valheim has to make the creature spawn.",
+          "zh": "配置英灵神殿生成该生物所需的时间跨度。"
+        }
+      },
+      "免费 Slave (Mountain)::Required ocean depth": {
+        "name": "所需海洋深度",
+        "desc": {
+          "src": "Configures the ocean depth required for the creature to spawn.",
+          "zh": "配置该生物生成所需的海洋深度。"
+        }
+      },
+      "Corsair (Swamp)::Maximum creature count": {
+        "name": "最大生物数量",
+        "desc": {
+          "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+          "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。"
+        }
+      },
+      "Corsair (Plains)::Forest condition": {
+        "name": "森林条件",
+        "desc": {
+          "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+          "zh": "该生物能否在森林中生成，或不能，或两者皆可。"
+        }
+      },
+      "Corsair (Swamp)::Spawn chance": {
+        "name": "生成几率",
+        "desc": {
+          "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+          "zh": "每次英灵神殿检查重生时，该生物被生成的概率。"
+        }
+      },
+      "免费 Slave (Florest)::Required global key": {
+        "name": "所需全局密钥",
+        "desc": {
+          "src": "Configures the global key required for the creature to spawn.",
+          "zh": "配置该生物生成所需的全局钥匙。"
+        }
+      },
+      "免费 Slave (Plains)::Food items": {
+        "name": "食物物品",
+        "desc": {
+          "src": "The items the creature consumes to get tame.",
+          "zh": "该生物驯服时所消耗的物品。"
+        }
+      },
+      "Corsair (Florest)::Drop config": {
+        "name": "掉落配置",
+        "value:Coins:20-40:100:unrestricted:multiplyByLevel,AmberPearl:4-6:100:unrestricted:multiplyByLevel,Ruby:2-4:100:unrestricted:multiplyByLevel,SurtlingCore:1-1:40:unrestricted:multiplyByLevel": ""
+      },
+      "Corsair (Mountain)::Drop config": {
+        "name": "掉落配置",
+        "value:Coins:80-100:100:unrestricted:multiplyByLevel,AmberPearl:2-4:100:unrestricted:multiplyByLevel,SilverNecklace:1-2:100:unrestricted:multiplyByLevel,SilverOre:1-2:40:unrestricted:multiplyByLevel": ""
+      },
+      "Corsair (Swamp)::Drop config": {
+        "name": "掉落配置",
+        "value:Coins:40-60:100:unrestricted:multiplyByLevel,AmberPearl:2-4:100:unrestricted:multiplyByLevel,Ruby:2-4:100:unrestricted:multiplyByLevel,IronScrap:1-2:40:unrestricted:multiplyByLevel": ""
+      },
+      "Corsair (Plains)::Drop config": {
+        "name": "掉落配置",
+        "value:Coins:100-140:100:unrestricted:multiplyByLevel,Tar:1-2:100:unrestricted:multiplyByLevel,SilverNecklace:2-4:100:unrestricted:multiplyByLevel": ""
+      },
+      "Corsair (Meadows)::Drop config": {
+        "name": "掉落配置",
+        "value:Coins:10-20:100:unrestricted:multiplyByLevel,Amber:2-4:100:unrestricted:multiplyByLevel,Ruby:1-2:100:unrestricted:multiplyByLevel,AmberPearl:1-2:40:unrestricted:multiplyByLevel": ""
+      }
+    }
+  },
+  "strings": {
+    "Extends Station": {
+      "src": "Extends Station",
+      "zh": "扩展制作站",
+      "seg": "names"
+    },
+    "Max Station Distance": {
+      "src": "Max Station Distance",
+      "zh": "制作站最大距离",
+      "seg": "names"
+    },
+    "Corsair Sword": {
+      "src": "Corsair Sword",
+      "zh": "海盗之剑",
+      "seg": "names"
+    },
+    "Corsair Bow": {
+      "src": "Corsair Bow",
+      "zh": "海盗之弓",
+      "seg": "names"
+    },
+    "Corsair Mace": {
+      "src": "Corsair Mace",
+      "zh": "海盗钉头锤",
+      "seg": "names"
+    },
+    "Corsair Shield": {
+      "src": "Corsair Shield",
+      "zh": "海盗之盾",
+      "seg": "names"
+    },
+    "Bronze Padlock": {
+      "src": "Bronze Padlock",
+      "zh": "青铜挂锁",
+      "seg": "names"
+    },
+    "Marlthon Sword": {
+      "src": "Marlthon Sword",
+      "zh": "马尔松之剑",
+      "seg": "names"
+    },
+    "Marlthon Shield": {
+      "src": "Marlthon Shield",
+      "zh": "马尔松之盾",
+      "seg": "names"
+    },
+    "Locations regeneradas com sucesso!": {
+      "src": "Locations regeneradas com sucesso!",
+      "zh": "已成功重新生成地点！",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Disables generation of the configs for your pieces. This is global, this turns it off for all pieces in your mod.": {
+      "src": "Disables generation of the configs for your pieces. This is global, this turns it off for all pieces in your mod.",
+      "zh": "禁用为你的建造件生成配置。此项为全局设置，会关闭你模组中所有建造件的配置生成。",
+      "seg": "tips"
+    },
+    "Specifies the resources needed to craft the piece.\nUse .Add to add resources with their internal ID and an amount.\nUse one .Add for each resource type the building piece should need.": {
+      "src": "Specifies the resources needed to craft the piece.\nUse .Add to add resources with their internal ID and an amount.\nUse one .Add for each resource type the building piece should need.",
+      "zh": "指定制作该建造件所需的资源。\n用 .Add 按内部 ID 和数量添加资源。\n建造件所需的每种资源各用一个 .Add。",
+      "seg": "tips"
+    },
+    "Sets the category for the building piece.": {
+      "src": "Sets the category for the building piece.",
+      "zh": "设置该建造件的分类。",
+      "seg": "tips"
+    },
+    "Sets which tags the piece is listed under in the build menu.\nLeave it empty and one gets picked from the category.": {
+      "src": "Sets which tags the piece is listed under in the build menu.\nLeave it empty and one gets picked from the category.",
+      "zh": "设置该建造件在建造菜单中归入哪些标签。\n留空则会从分类中自动挑选一个。",
+      "seg": "tips"
+    },
+    "Specifies the tool needed to build your piece.\nUse .Add to add a tool.": {
+      "src": "Specifies the tool needed to build your piece.\nUse .Add to add a tool.",
+      "zh": "指定建造你的建造件所需的工具。\n用 .Add 添加一个工具。",
+      "seg": "tips"
+    },
+    "Specifies the crafting station needed to build your piece.\nUse .Add to add a crafting station, using the CraftingTable enum and a minimum level for the crafting station.": {
+      "src": "Specifies the crafting station needed to build your piece.\nUse .Add to add a crafting station, using the CraftingTable enum and a minimum level for the crafting station.",
+      "zh": "指定建造你的建造件所需的制作站。\n用 .Add 添加一个制作站，使用 CraftingTable 枚举并为该制作站指定最低等级。",
+      "seg": "tips"
+    },
+    "Makes this piece a station extension": {
+      "src": "Makes this piece a station extension",
+      "zh": "将该建造件设为制作台扩展件",
+      "seg": "tips"
+    },
+    "Change the extended/special properties of your build piece.": {
+      "src": "Change the extended/special properties of your build piece.",
+      "zh": "修改建造件的扩展/特殊属性。",
+      "seg": "tips"
+    },
+    "Specifies a config entry which toggles whether a recipe is active.": {
+      "src": "Specifies a config entry which toggles whether a recipe is active.",
+      "zh": "指定一个配置项，用于切换某配方是否启用。",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Build Table Category": {
+      "src": "Build Table Category",
+      "zh": "建造分类",
+      "seg": "tips"
+    },
+    "Build Category where": {
+      "src": "Build Category where",
+      "zh": "可使用……的建造分类",
+      "seg": "tips"
+    },
+    "Custom Build Category": {
+      "src": "Custom Build Category",
+      "zh": "自定义建造分类",
+      "seg": "tips"
+    },
+    "Build Menu Tags": {
+      "src": "Build Menu Tags",
+      "zh": "建造菜单标签",
+      "seg": "tips"
+    },
+    "is listed under in the build menu.": {
+      "src": "is listed under in the build menu.",
+      "zh": "）在建造菜单中列出。",
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "seg": "tips"
+    },
+    "Comma separated list of tools where": {
+      "src": "Comma separated list of tools where",
+      "zh": "可使用……的工具列表，以逗号分隔",
+      "seg": "tips"
+    },
+    "Crafting station that": {
+      "src": "Crafting station that",
+      "zh": "……所扩展的制作台",
+      "seg": "tips"
+    },
+    "Custom Extend Station": {
+      "src": "Custom Extend Station",
+      "zh": "自定义扩展制作站",
+      "seg": "tips"
+    },
+    "Distance from the station that": {
+      "src": "Distance from the station that",
+      "zh": "距制作站的距离……",
+      "seg": "tips"
+    },
+    "can be placed.": {
+      "src": "can be placed.",
+      "zh": "）可被放置。",
+      "seg": "tips"
+    },
+    "Conversion input item within": {
+      "src": "Conversion input item within",
+      "zh": "……内的转换输入物品",
+      "seg": "tips"
+    },
+    "Conversion Output Item": {
+      "src": "Conversion Output Item",
+      "zh": "转化输出物品",
+      "seg": "tips"
+    },
+    "Conversion output item within": {
+      "src": "Conversion output item within",
+      "zh": "……内的转换输出物品",
+      "seg": "tips"
+    },
+    "Recover": {
+      "src": "Recover",
+      "zh": "恢复",
+      "seg": "tips"
+    },
+    "Max": {
+      "src": "Max",
+      "zh": "最大",
+      "seg": "tips"
+    },
+    "RefreshCategories: Could not find background image": {
+      "src": "RefreshCategories: Could not find background image",
+      "zh": "RefreshCategories：找不到背景图片",
+      "seg": "tips"
+    },
+    "If the location should spawn more towards the edge of the biome or towards the center.\nUse 'Edge' to make it spawn towards the edge.\nUse 'Median' to make it spawn towards the center.\nUse 'Everything' if it doesn't matter.": {
+      "src": "If the location should spawn more towards the edge of the biome or towards the center.\nUse 'Edge' to make it spawn towards the edge.\nUse 'Median' to make it spawn towards the center.\nUse 'Everything' if it doesn't matter.",
+      "zh": "该地点是更倾向于生成在生物群系的边缘还是中心。\n用 'Edge' 让它生成得靠近边缘。\n用 'Median' 让它生成得靠近中心。\n用 'Everything' 表示怎样都行。",
+      "seg": "tips"
+    },
+    "Maximum number of locations to spawn in.\nDoes not mean that this many locations will spawn. But Valheim will try its best to spawn this many, if there is space.": {
+      "src": "Maximum number of locations to spawn in.\nDoes not mean that this many locations will spawn. But Valheim will try its best to spawn this many, if there is space.",
+      "zh": "可生成的地点数量上限。\n并不意味着一定会生成这么多地点。但只要有空间，英灵神殿会尽力生成这么多。",
+      "seg": "tips"
+    },
+    "If set to true, this location will be prioritized over other locations, if they would spawn in the same area.": {
+      "src": "If set to true, this location will be prioritized over other locations, if they would spawn in the same area.",
+      "zh": "设为 true 时，若与其他地点生成在同一区域，本地点将优先于其他地点。",
+      "seg": "tips"
+    },
+    "If set to true, Valheim will try to spawn your location as close to the center of the map as possible.": {
+      "src": "If set to true, Valheim will try to spawn your location as close to the center of the map as possible.",
+      "zh": "设为 true 时，英灵神殿会尽量让你的地点生成在靠近地图中心的位置。",
+      "seg": "tips"
+    },
+    "If set to true, all other locations will be deleted, once the first one has been discovered by a player.": {
+      "src": "If set to true, all other locations will be deleted, once the first one has been discovered by a player.",
+      "zh": "设为 true 时，一旦有玩家发现第一个地点，其他所有地点都会被删除。",
+      "seg": "tips"
+    },
+    "The name of the group of the location, used by the minimum distance from group setting.": {
+      "src": "The name of the group of the location, used by the minimum distance from group setting.",
+      "zh": "该地点所属分组的名称，供“与同组的最小距离”设置使用。",
+      "seg": "tips"
+    },
+    "Locations in the same group will keep at least this much distance between each other.": {
+      "src": "Locations in the same group will keep at least this much distance between each other.",
+      "zh": "同组地点之间至少保持这么远的距离。",
+      "seg": "tips"
+    },
+    "When to show the map icon of the location. Requires an icon to be set.\nUse 'Never' to not show a map icon for the location.\nUse 'Always' to always show a map icon for the location.\nUse 'Explored' to start showing a map icon for the location as soon as a player has explored the area.": {
+      "src": "When to show the map icon of the location. Requires an icon to be set.\nUse 'Never' to not show a map icon for the location.\nUse 'Always' to always show a map icon for the location.\nUse 'Explored' to start showing a map icon for the location as soon as a player has explored the area.",
+      "zh": "何时显示该地点的地图图标。需要先设置一个图标。\n用 'Never' 表示不显示该地点的地图图标。\n用 'Always' 表示始终显示该地点的地图图标。\n用 'Explored' 表示玩家探索过该区域后就开始显示其地图图标。",
+      "seg": "tips"
+    },
+    "Sets the map icon for the location.": {
+      "src": "Sets the map icon for the location.",
+      "zh": "设置该地点的地图图标。",
+      "seg": "tips"
+    },
+    "How to rotate the location.\nUse 'Fixed' to use the rotation of the prefab.\nUse 'Random' to randomize the rotation.\nUse 'Slope' to rotate the location along a possible slope.": {
+      "src": "How to rotate the location.\nUse 'Fixed' to use the rotation of the prefab.\nUse 'Random' to randomize the rotation.\nUse 'Slope' to rotate the location along a possible slope.",
+      "zh": "如何旋转该地点。\n用 'Fixed' 使用预制体的旋转。\n用 'Random' 随机旋转。\n用 'Slope' 沿可能的坡度旋转该地点。",
+      "seg": "tips"
+    },
+    "The minimum and maximum height difference of the terrain below the location.": {
+      "src": "The minimum and maximum height difference of the terrain below the location.",
+      "zh": "地点下方地形的最小与最大高度差。",
+      "seg": "tips"
+    },
+    "If the location should spawn near water.": {
+      "src": "If the location should spawn near water.",
+      "zh": "地点是否在水边生成。",
+      "seg": "tips"
+    },
+    "If the location should spawn in a forest.\nEverything above 1.15 is considered a forest by Valheim.\n2.19 is considered a thick forest by Valheim.": {
+      "src": "If the location should spawn in a forest.\nEverything above 1.15 is considered a forest by Valheim.\n2.19 is considered a thick forest by Valheim.",
+      "zh": "该地点是否应生成在森林中。\n英灵神殿把一切高于 1.15 的地方视为森林。\n英灵神殿把 2.19 视为茂密森林。",
+      "seg": "tips"
+    },
+    "Minimum and maximum range from the center of the map for the location.": {
+      "src": "Minimum and maximum range from the center of the map for the location.",
+      "zh": "地点距地图中心的最小与最大距离。",
+      "seg": "tips"
+    },
+    "Minimum and maximum altitude for the location.": {
+      "src": "Minimum and maximum altitude for the location.",
+      "zh": "地点的最低与最高海拔。",
+      "seg": "tips"
+    },
+    "If set to true, vegetation is removed inside the location exterior radius.": {
+      "src": "If set to true, vegetation is removed inside the location exterior radius.",
+      "zh": "设为 true 时，会清除地点外缘半径内的植被。",
+      "seg": "tips"
+    },
+    "Adds a creature to a spawner that has been added to the location prefab.": {
+      "src": "Adds a creature to a spawner that has been added to the location prefab.",
+      "zh": "向已添加到地点预制体中的生成器添加一种生物。",
+      "seg": "tips"
+    },
+    "Regenera todas as locations customizadas no mapa atual": {
+      "src": "Regenera todas as locations customizadas no mapa atual",
+      "zh": " 重新生成当前地图上的所有自定义地点",
+      "seg": "tips"
+    },
+    "Biome": {
+      "src": "Biome",
+      "zh": "生物群系",
+      "seg": "tips"
+    },
+    "Can be tamed": {
+      "src": "Can be tamed",
+      "zh": "可被驯服",
+      "seg": "tips"
+    },
+    "Decides, if the creature can be tamed.": {
+      "src": "Decides, if the creature can be tamed.",
+      "zh": "决定是否可驯服该生物。",
+      "seg": "tips"
+    },
+    "Food items": {
+      "src": "Food items",
+      "zh": "食物物品",
+      "seg": "tips"
+    },
+    "The items the creature consumes to get tame.": {
+      "src": "The items the creature consumes to get tame.",
+      "zh": "该生物驯服时所消耗的物品。",
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "seg": "tips"
+    },
+    "Configures the spawn for the creature.": {
+      "src": "Configures the spawn for the creature.",
+      "zh": "配置该生物的重生。",
+      "seg": "tips"
+    },
+    "Spawn time": {
+      "src": "Spawn time",
+      "zh": "生成时间",
+      "seg": "tips"
+    },
+    "Configures the time of day for the creature to spawn.": {
+      "src": "Configures the time of day for the creature to spawn.",
+      "zh": "配置该生物生成的时段。",
+      "seg": "tips"
+    },
+    "Required altitude": {
+      "src": "Required altitude",
+      "zh": "所需海拔",
+      "seg": "tips"
+    },
+    "Configures the altitude required for the creature to spawn.": {
+      "src": "Configures the altitude required for the creature to spawn.",
+      "zh": "配置该生物生成所需的海拔高度。",
+      "seg": "tips"
+    },
+    "Required ocean depth": {
+      "src": "Required ocean depth",
+      "zh": "所需海洋深度",
+      "seg": "tips"
+    },
+    "Configures the ocean depth required for the creature to spawn.": {
+      "src": "Configures the ocean depth required for the creature to spawn.",
+      "zh": "配置该生物生成所需的海洋深度。",
+      "seg": "tips"
+    },
+    "Required global key": {
+      "src": "Required global key",
+      "zh": "所需全局密钥",
+      "seg": "tips"
+    },
+    "Configures the global key required for the creature to spawn.": {
+      "src": "Configures the global key required for the creature to spawn.",
+      "zh": "配置该生物生成所需的全局钥匙。",
+      "seg": "tips"
+    },
+    "Group size": {
+      "src": "Group size",
+      "zh": "群体规模",
+      "seg": "tips"
+    },
+    "Configures the size of the groups in which the creature spawns.": {
+      "src": "Configures the size of the groups in which the creature spawns.",
+      "zh": "配置该生物成群生成的规模。",
+      "seg": "tips"
+    },
+    "Configures the biome required for the creature to spawn.": {
+      "src": "Configures the biome required for the creature to spawn.",
+      "zh": "配置该生物生成所需的群系。",
+      "seg": "tips"
+    },
+    "Spawn area": {
+      "src": "Spawn area",
+      "zh": "生成区域",
+      "seg": "tips"
+    },
+    "Configures if the creature spawns more towards the center or the edge of the biome.": {
+      "src": "Configures if the creature spawns more towards the center or the edge of the biome.",
+      "zh": "配置该生物是更倾向于在群系中心还是边缘生成。",
+      "seg": "tips"
+    },
+    "Required weather": {
+      "src": "Required weather",
+      "zh": "所需天气",
+      "seg": "tips"
+    },
+    "Configures the weather required for the creature to spawn.": {
+      "src": "Configures the weather required for the creature to spawn.",
+      "zh": "配置该生物生成所需的天气。",
+      "seg": "tips"
+    },
+    "Spawn altitude": {
+      "src": "Spawn altitude",
+      "zh": "生成海拔",
+      "seg": "tips"
+    },
+    "Configures the height from the ground in which the creature will spawn.": {
+      "src": "Configures the height from the ground in which the creature will spawn.",
+      "zh": "配置该生物生成的离地高度。",
+      "seg": "tips"
+    },
+    "Can have stars": {
+      "src": "Can have stars",
+      "zh": "可拥有星级",
+      "seg": "tips"
+    },
+    "If the creature can have stars.": {
+      "src": "If the creature can have stars.",
+      "zh": "该生物是否可以拥有星级。",
+      "seg": "tips"
+    },
+    "Hunt player": {
+      "src": "Hunt player",
+      "zh": "猎杀玩家",
+      "seg": "tips"
+    },
+    "Makes the creature immediately hunt down the player after it spawns.": {
+      "src": "Makes the creature immediately hunt down the player after it spawns.",
+      "zh": "使该生物生成后立刻追击玩家。",
+      "seg": "tips"
+    },
+    "Maximum spawn interval": {
+      "src": "Maximum spawn interval",
+      "zh": "最大生成间隔",
+      "seg": "tips"
+    },
+    "Configures the timespan that Valheim has to make the creature spawn.": {
+      "src": "Configures the timespan that Valheim has to make the creature spawn.",
+      "zh": "配置英灵神殿生成该生物所需的时间跨度。",
+      "seg": "tips"
+    },
+    "Spawn chance": {
+      "src": "Spawn chance",
+      "zh": "生成几率",
+      "seg": "tips"
+    },
+    "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.": {
+      "src": "Sets the chance for the creature to be spawned, every time Valheim checks the spawn.",
+      "zh": "每次英灵神殿检查重生时，该生物被生成的概率。",
+      "seg": "tips"
+    },
+    "Forest condition": {
+      "src": "Forest condition",
+      "zh": "森林条件",
+      "seg": "tips"
+    },
+    "If the creature can spawn in forests or cannot spawn in forests. Or both.": {
+      "src": "If the creature can spawn in forests or cannot spawn in forests. Or both.",
+      "zh": "该生物能否在森林中生成，或不能，或两者皆可。",
+      "seg": "tips"
+    },
+    "Maximum creature count": {
+      "src": "Maximum creature count",
+      "zh": "最大生物数量",
+      "seg": "tips"
+    },
+    "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.": {
+      "src": "The maximum number of this creature near the player, before Valheim stops spawning it in. Setting this lower than the upper limit of the group size does not make sense.",
+      "zh": "在英灵神殿停止生成前，玩家附近该生物的最大数量。设得低于群组规模上限没有意义。",
+      "seg": "tips"
+    },
+    "Configures the drops for the creature.": {
+      "src": "Configures the drops for the creature.",
+      "zh": "配置该生物的掉落。",
+      "seg": "tips"
+    },
+    "Drop config": {
+      "src": "Drop config",
+      "zh": "掉落配置",
+      "seg": "tips"
+    },
+    "Maximum health points of the creature.": {
+      "src": "Maximum health points of the creature.",
+      "zh": "该生物的最大生命值。",
+      "seg": "tips"
+    },
+    "Regen All HP Time": {
+      "src": "Regen All HP Time",
+      "zh": "完全回血时间",
+      "seg": "tips"
+    },
+    "Time in seconds to fully regenerate HP (0 = disabled).": {
+      "src": "Time in seconds to fully regenerate HP (0 = disabled).",
+      "zh": "完全恢复生命值所需的秒数（0 表示禁用）。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Blunt": {
+      "src": "Damage Modifier: Blunt",
+      "zh": "伤害倍数：锤击",
+      "seg": "tips"
+    },
+    "Resistance to blunt damage.": {
+      "src": "Resistance to blunt damage.",
+      "zh": "对锤击伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Slash": {
+      "src": "Damage Modifier: Slash",
+      "zh": "伤害倍数：劈砍",
+      "seg": "tips"
+    },
+    "Resistance to slash damage.": {
+      "src": "Resistance to slash damage.",
+      "zh": "对劈砍伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Pierce": {
+      "src": "Damage Modifier: Pierce",
+      "zh": "伤害倍数：戳刺",
+      "seg": "tips"
+    },
+    "Resistance to pierce damage.": {
+      "src": "Resistance to pierce damage.",
+      "zh": "对戳刺伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Chop": {
+      "src": "Damage Modifier: Chop",
+      "zh": "伤害倍数：砍伐",
+      "seg": "tips"
+    },
+    "Resistance to chop damage.": {
+      "src": "Resistance to chop damage.",
+      "zh": "对砍伐伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Pickaxe": {
+      "src": "Damage Modifier: Pickaxe",
+      "zh": "伤害倍数：镐击",
+      "seg": "tips"
+    },
+    "Resistance to pickaxe damage.": {
+      "src": "Resistance to pickaxe damage.",
+      "zh": "对镐击伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Fire": {
+      "src": "Damage Modifier: Fire",
+      "zh": "伤害倍数：火焰",
+      "seg": "tips"
+    },
+    "Resistance to fire damage.": {
+      "src": "Resistance to fire damage.",
+      "zh": "对火焰伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Frost": {
+      "src": "Damage Modifier: Frost",
+      "zh": "伤害倍数：冰霜",
+      "seg": "tips"
+    },
+    "Resistance to frost damage.": {
+      "src": "Resistance to frost damage.",
+      "zh": "对冰霜伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Lightning": {
+      "src": "Damage Modifier: Lightning",
+      "zh": "伤害倍数：闪电",
+      "seg": "tips"
+    },
+    "Resistance to lightning damage.": {
+      "src": "Resistance to lightning damage.",
+      "zh": "对闪电伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Poison": {
+      "src": "Damage Modifier: Poison",
+      "zh": "伤害倍数：毒素",
+      "seg": "tips"
+    },
+    "Resistance to poison damage.": {
+      "src": "Resistance to poison damage.",
+      "zh": "对毒素伤害的抗性。",
+      "seg": "tips"
+    },
+    "Damage Modifier: Spirit": {
+      "src": "Damage Modifier: Spirit",
+      "zh": "伤害倍数：精神",
+      "seg": "tips"
+    },
+    "Resistance to spirit damage.": {
+      "src": "Resistance to spirit damage.",
+      "zh": "对精神伤害的抗性。",
+      "seg": "tips"
+    },
+    "per level": {
+      "src": "per level",
+      "zh": "每级",
+      "seg": "tips"
+    },
+    "Loot is multiplied by the creature's level.": {
+      "src": "Loot is multiplied by the creature's level.",
+      "zh": "战利品数量乘以生物的等级。",
+      "seg": "tips"
+    },
+    "per player": {
+      "src": "per player",
+      "zh": "每名玩家",
+      "seg": "tips"
+    },
+    "Drops one per player.": {
+      "src": "Drops one per player.",
+      "zh": "每名玩家掉落一个。",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Found invalid prefab name": {
+      "src": "Found invalid prefab name",
+      "zh": "发现无效的 prefab 名称",
+      "seg": "tips"
+    },
+    "Adds Corsair camps to already explored areas.": {
+      "src": "Adds Corsair camps to already explored areas.",
+      "zh": "在已探索区域添加海盗营地。",
+      "seg": "tips"
+    },
+    "Remove all Corsair camps to the map.": {
+      "src": "Remove all Corsair camps to the map.",
+      "zh": "从地图上移除所有海盗营地。",
+      "seg": "tips"
+    },
+    "Rollo, O saqueador": {
+      "src": "Rollo, O saqueador",
+      "zh": "掠夺者罗洛",
+      "seg": "tips"
+    },
+    "Rollo The looter": {
+      "src": "Rollo The looter",
+      "zh": "掠夺者罗洛",
+      "seg": "tips"
+    },
+    "Corsair (Meadows)": {
+      "src": "Corsair (Meadows)",
+      "zh": "海盗（青青草原）",
+      "seg": "tips"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "金币",
+      "seg": "tips"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "seg": "tips"
+    },
+    "Escravo Livre (Prado)": {
+      "src": "Escravo Livre (Prado)",
+      "zh": "自由奴隶（青青草原）",
+      "seg": "tips"
+    },
+    "Free Slave (Meadows)": {
+      "src": "Free Slave (Meadows)",
+      "zh": "自由奴隶（青青草原）",
+      "seg": "tips"
+    },
+    "Corsair (Florest)": {
+      "src": "Corsair (Florest)",
+      "zh": "海盗（黑森林）",
+      "seg": "tips"
+    },
+    "Escravo Livre (Floresta)": {
+      "src": "Escravo Livre (Floresta)",
+      "zh": "自由奴隶（黑森林）",
+      "seg": "tips"
+    },
+    "Free Slave (Florest)": {
+      "src": "Free Slave (Florest)",
+      "zh": "自由奴隶（黑森林）",
+      "seg": "tips"
+    },
+    "Corsair (Swamp)": {
+      "src": "Corsair (Swamp)",
+      "zh": "海盗（沼泽）",
+      "seg": "tips"
+    },
+    "Free Slave (Swamp)": {
+      "src": "Free Slave (Swamp)",
+      "zh": "自由奴隶（沼泽）",
+      "seg": "tips"
+    },
+    "Corsair (Mountain)": {
+      "src": "Corsair (Mountain)",
+      "zh": "海盗（山地）",
+      "seg": "tips"
+    },
+    "Escravo Livre (Montanha)": {
+      "src": "Escravo Livre (Montanha)",
+      "zh": "自由奴隶（山地）",
+      "seg": "tips"
+    },
+    "Free Slave (Mountain)": {
+      "src": "Free Slave (Mountain)",
+      "zh": "自由奴隶（山地）",
+      "seg": "tips"
+    },
+    "Corsair (Plains)": {
+      "src": "Corsair (Plains)",
+      "zh": "海盗（平原）",
+      "seg": "tips"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "seg": "tips"
+    },
+    "Free Slave (Plains)": {
+      "src": "Free Slave (Plains)",
+      "zh": "自由奴隶（平原）",
+      "seg": "tips"
+    },
+    "Used to summon Rollo the Corsair Boss": {
+      "src": "Used to summon Rollo the Corsair Boss",
+      "zh": "用于召唤海盗首领罗洛",
+      "seg": "tips"
+    },
+    "Cadeado de Bronze": {
+      "src": "Cadeado de Bronze",
+      "zh": "青铜挂锁",
+      "seg": "tips"
+    },
+    "Sword that belongs to the mod's creator, stolen by Rollo, the corsair chief.": {
+      "src": "Sword that belongs to the mod's creator, stolen by Rollo, the corsair chief.",
+      "zh": "属于本模组作者的剑，被海盗头目罗洛偷走了。",
+      "seg": "tips"
+    },
+    "Espada do Marlthon": {
+      "src": "Espada do Marlthon",
+      "zh": "马尔松之剑",
+      "seg": "tips"
+    },
+    "Shield that belongs to the mod's creator, stolen by Rollo, the corsair chief.": {
+      "src": "Shield that belongs to the mod's creator, stolen by Rollo, the corsair chief.",
+      "zh": "属于本模组作者的盾，被海盗头目罗洛偷走了。",
+      "seg": "tips"
+    },
+    "Escudo do Marlthon": {
+      "src": "Escudo do Marlthon",
+      "zh": "马尔松之盾",
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "seg": "tips"
+    },
+    "damage dealt by": {
+      "src": "damage dealt by",
+      "zh": "造成的伤害来源为",
+      "seg": "tips"
+    },
+    "Damage Per Level": {
+      "src": "Damage Per Level",
+      "zh": "每级伤害",
+      "seg": "tips"
+    },
+    "damage dealt increase per level for": {
+      "src": "damage dealt increase per level for",
+      "zh": "每级伤害提升，对象为",
+      "seg": "tips"
+    },
+    "Camera": {
+      "src": "Camera",
+      "zh": "相机",
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光亮",
+      "seg": "tips"
+    },
+    "Individual costs per upgrade level": {
+      "src": "Individual costs per upgrade level",
+      "zh": "每级升级单独消耗材料",
+      "seg": "tips"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Removidas {0} instances antigas",
+      "replacement": "已移除 {0} 个旧实例",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:LocationManager.Location/<>c.<AddConsoleCommands>b__44_0"
+      ]
+    },
+    {
+      "template": "Erro: {0}",
+      "replacement": "错误：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Exception::get_Message"
+      ],
+      "homes": [
+        "method:LocationManager.Location/<>c.<AddConsoleCommands>b__44_0"
+      ]
+    },
+    {
+      "template": "Erro completo em regen_locations: {0}",
+      "replacement": "regen_locations 中发生错误：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LocationManager.Location/<>c.<AddConsoleCommands>b__44_0"
+      ]
+    },
+    {
+      "template": "Upgrade level {0}:",
+      "replacement": "升级等级 {0}：",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass86_0.<drawRequirementsConfigTable>b__0"
+      ]
+    },
+    {
+      "template": "Build Category where {0} is available.",
+      "replacement": "可以使用 {0} 的建造分类。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Tags {0} is listed under in the build menu.",
+      "replacement": "建造菜单中 {0} 所属的标签。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Comma separated list of tools where {0} is available.",
+      "replacement": "可使用 {0} 的工具列表，以逗号分隔。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Crafting station that {0} extends.",
+      "replacement": "{0} 所扩展的制作台。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Distance from the station that {0} can be placed.",
+      "replacement": "{0} 可放置的距制作台距离。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Crafting station where {0} is available.",
+      "replacement": "可制作 {0} 的制作台。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Item costs to craft {0}",
+      "replacement": "制作 {0} 的物品消耗",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Conversion input item within {0}",
+      "replacement": "{0} 内的转换输入物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "Conversion output item within {0}",
+      "replacement": "{0} 内的转换输出物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:PieceManager.BuildPiece.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "{0} spawns",
+      "replacement": "{0} 生成",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LocationManager.Location.Patch_FejdStartup"
+      ]
+    },
+    {
+      "template": "{0} damage dealt by {1}.",
+      "replacement": "{0} 伤害由 {1} 造成。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage",
+      "replacement": "{0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} damage dealt increase per level for {1}.",
+      "replacement": "{1} 每级提升的 {0} 伤害。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    },
+    {
+      "template": "{0} Damage Per Level",
+      "replacement": "每级 {0} 伤害",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemManager.Item/<>c__DisplayClass63_0.<Patch_FejdStartup>g__SetDmg|68"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    },
+    "mp_hudlayout_stamina": {
+      "src": "Stamina",
+      "zh": "耐力"
+    },
+    "mp_fgrp_knockback": {
+      "src": "Knockback",
+      "zh": "击退"
+    },
+    "mp_choice_slash": {
+      "src": "Slash",
+      "zh": "劈砍"
+    },
+    "mp_choice_pierce": {
+      "src": "Pierce",
+      "zh": "戳刺"
+    },
+    "mp_choice_blunt": {
+      "src": "Blunt",
+      "zh": "锤击"
+    },
+    "mp_choice_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mp_choice_pickaxe": {
+      "src": "Pickaxe",
+      "zh": "镐"
+    },
+    "mp_choice_fire": {
+      "src": "Fire",
+      "zh": "火焰"
+    },
+    "mp_choice_poison": {
+      "src": "Poison",
+      "zh": "蛊毒"
+    },
+    "mp_choice_lightning": {
+      "src": "Lightning",
+      "zh": "闪电"
+    },
+    "mp_choice_light": {
+      "src": "Light",
+      "zh": "光辉"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "piece_plateautem_tools": {
+      "src": "Tools",
+      "zh": "工具"
+    },
+    "vnpc_roster_hp": {
+      "src": "Health",
+      "zh": "健康"
+    },
+    "mp_craftsort_weight": {
+      "src": "Weight",
+      "zh": "重量"
+    },
+    "fairy_spell_d_resistance_name": {
+      "src": "Resistance",
+      "zh": "抗性"
+    },
+    "mod_epicloot_me_increaseeitr_prefix1": {
+      "src": "Eitr",
+      "zh": "埃达之能"
+    },
+    "vnpc_order_chop": {
+      "src": "Chop",
+      "zh": "切剁"
+    },
+    "mod_epicloot_bounties_prefix_spirit": {
+      "src": "Spirit",
+      "zh": "精神"
+    }
+  }
+}

@@ -1,0 +1,673 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "digitalroot.mods.betterWisps",
+    "targetName": "Digitalroot.Valheim.BetterWisps",
+    "targetVersion": "1.0.44",
+    "displayName": "Better Wisps - 冥火增强",
+    "md5": "e1fb8f7dd4aec770fb8087f40777679b",
+    "size": 76288
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Advanced": "高级"
+    },
+    "config": {
+      "General::NexusID": {
+        "name": "Nexus 编号",
+        "desc": {
+          "src": "Nexus mod ID for updates",
+          "zh": "Nexus 模组 ID（用于检查更新）"
+        }
+      },
+      "General::Base Range": {
+        "name": "基础范围",
+        "desc": {
+          "src": "Base clear range of the Wisp Light.",
+          "zh": "冥火之光的基础驱散范围。"
+        }
+      },
+      "General::Increased Range Per Level": {
+        "name": "每级范围增量",
+        "desc": {
+          "src": "How much the clear range is Increased per level of the Wisp Light.",
+          "zh": "冥火之光每提升一级增加多少驱散范围。"
+        }
+      },
+      "Advanced::Max Level": {
+        "name": "最高等级",
+        "desc": {
+          "src": "Max level of the Wisp Light.",
+          "zh": "冥火之光的最高等级。"
+        }
+      },
+      "Advanced::Wisps Per Level": {
+        "name": "每级冥火",
+        "desc": {
+          "src": "Amount of Wisps needed per level.",
+          "zh": "每级所需的冥火数量。"
+        }
+      },
+      "Advanced::Silver Per Level": {
+        "name": "每级银",
+        "desc": {
+          "src": "Amount of Silver needed per level.",
+          "zh": "每级所需的银数量。"
+        }
+      },
+      "Advanced::Eitr Per Level": {
+        "name": "每级埃达之能",
+        "desc": {
+          "src": "Amount of Eitr needed per level (only for upgrade).",
+          "zh": "每级所需的埃达之能数量（仅升级时消耗）。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor",
+        "method:Digitalroot.Valheim.Common.Utils.IsObjectDBReady"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Battleaxe": {
+      "src": "Battleaxe",
+      "zh": "战斧",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Blackwood": {
+      "src": "Blackwood",
+      "zh": "灰烬之木",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Bow": {
+      "src": "Bow",
+      "zh": "粗弓",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Carapace": {
+      "src": "Carapace",
+      "zh": "甲壳",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Chitin": {
+      "src": "Chitin",
+      "zh": "甲壳素",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Club": {
+      "src": "Club",
+      "zh": "棍子",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Demister": {
+      "src": "Demister",
+      "zh": "冥火之光",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Flametal": {
+      "src": "Flametal",
+      "zh": "上古金属",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Hoe": {
+      "src": "Hoe",
+      "zh": "锄头",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Lantern": {
+      "src": "Lantern",
+      "zh": "矮人灯笼",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Needle": {
+      "src": "Needle",
+      "zh": "毒针",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Scythe": {
+      "src": "Scythe",
+      "zh": "镰刀",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Softtissue": {
+      "src": "Softtissue",
+      "zh": "软组织",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Tar": {
+      "src": "Tar",
+      "zh": "沥青",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Torch": {
+      "src": "Torch",
+      "zh": "火把",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Wishbone": {
+      "src": "Wishbone",
+      "zh": "愿望骨",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Better Wisps": {
+      "src": "Better Wisps",
+      "zh": "冥火增强",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main"
+      ],
+      "seg": "names"
+    },
+    "Max Level": {
+      "src": "Max Level",
+      "zh": "最高等级",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "names"
+    },
+    "Wisps Per Level": {
+      "src": "Wisps Per Level",
+      "zh": "每级冥火",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "names"
+    },
+    "Silver Per Level": {
+      "src": "Silver Per Level",
+      "zh": "每级银",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "names"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Nexus mod ID for updates": {
+      "src": "Nexus mod ID for updates",
+      "zh": "Nexus 模组 ID（用于检查更新）",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Base Range": {
+      "src": "Base Range",
+      "zh": "基础范围",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Base clear range of the Wisp Light.": {
+      "src": "Base clear range of the Wisp Light.",
+      "zh": "冥火之光的基础驱散范围。",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Increased Range Per Level": {
+      "src": "Increased Range Per Level",
+      "zh": "每级范围增量",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How much the clear range is Increased per level of the Wisp Light.": {
+      "src": "How much the clear range is Increased per level of the Wisp Light.",
+      "zh": "冥火之光每提升一级增加多少驱散范围。",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Advanced": {
+      "src": "Advanced",
+      "zh": "高级",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Max level of the Wisp Light.": {
+      "src": "Max level of the Wisp Light.",
+      "zh": "冥火之光的最高等级。",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Amount of Wisps needed per level.": {
+      "src": "Amount of Wisps needed per level.",
+      "zh": "每级所需的冥火数量。",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Amount of Silver needed per level.": {
+      "src": "Amount of Silver needed per level.",
+      "zh": "每级所需的银数量。",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Eitr Per Level": {
+      "src": "Eitr Per Level",
+      "zh": "每级埃达之能",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Amount of Eitr needed per level (only for upgrade).": {
+      "src": "Amount of Eitr needed per level (only for upgrade).",
+      "zh": "每级所需的埃达之能数量（仅升级时消耗）。",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Use Deserialize<T>()": {
+      "src": "Use Deserialize<T>()",
+      "zh": "Use Deserialize<T>()",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Json.JsonSerializationProvider.FromJson"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Source = {Source}, EnableTrace = {EnableTrace}": {
+      "src": "Source = {Source}, EnableTrace = {EnableTrace}",
+      "zh": "Source = {Source}, EnableTrace = {EnableTrace}",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.StaticSourceLogger"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "does not exist on type:": {
+      "src": "does not exist on type:",
+      "zh": "在以下类型上不存在："
+    }
+  },
+  "patterns": [
+    {
+      "template": "Updated {0} of {1}, set {2} m_amountPerLevel to {3}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.UpdateWisp"
+      ]
+    },
+    {
+      "template": "Added {0} to {1} of {2}, set {3} m_amountPerLevel to {4}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.UpdateWisp"
+      ]
+    },
+    {
+      "template": "Updated {0} set m_maxQuality to {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Main.UpdateWisp"
+      ]
+    },
+    {
+      "template": "[{0}.{1}] Updated {2} range to {3}.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Digitalroot.Valheim.BetterWisps.Patch/PatchDemisterOnEnable.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "ecf_essence_stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:Digitalroot.Valheim.Common.Names.Vanilla.ItemDropNames..cctor"
+      ]
+    }
+  }
+}

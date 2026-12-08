@@ -1,0 +1,96 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "dev.crystal.comfortable",
+    "targetName": "Comfortable",
+    "targetVersion": "1.2.3.0",
+    "displayName": "Comfortable - 舒适度调节",
+    "md5": "d534dbb6179caa3e00209c8ec1aa0271",
+    "size": 14848
+  },
+  "objects": {
+    "config_section": {
+      "Comfort": "舒适"
+    },
+    "config": {
+      "Comfort::BaseRestTime": {
+        "name": "基础休息时间",
+        "desc": {
+          "src": "The base time of the rested buff, in seconds. Game default 480. [The value will be enforced on a server.]",
+          "zh": "休息好了效果的基础持续时间（秒）。游戏默认为 480。[该值将由服务器强制生效。]"
+        }
+      },
+      "Comfort::RestTimePerComfort": {
+        "name": "每级舒适增加的休息时间",
+        "desc": {
+          "src": "The time to add to the rested buff, in seconds, for each comfort level beyond 1. Game default 60. [The value will be enforced on a server.]",
+          "zh": "舒适程度每高出 1 点，休息好了效果额外增加的时长（秒）。游戏默认为 60。[该值将由服务器强制生效。]"
+        }
+      },
+      "Comfort::ComfortItemRadius": {
+        "name": "舒适物品作用半径",
+        "desc": {
+          "src": "The range at which comforting items will affect the comfort level of players. Game default 10. [The value will be enforced on a server.]",
+          "zh": "提供舒适度的物品能在多大范围内影响玩家的舒适程度。游戏默认为 10。[该值将由服务器强制生效。]"
+        }
+      },
+      "Comfort::FireItemRadiusMultiplier": {
+        "name": "火焰物品半径倍率",
+        "desc": {
+          "src": "A multiplier to apply to the range at which items provide the \"Fire\" buff. Game default 1. Very high values may cause performance issues. [The value will be enforced on a server.]",
+          "zh": "物品提供\"火焰\"效果的作用范围倍率。游戏默认为 1。填得过高可能造成性能问题。[该值将由服务器强制生效。]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Comfortable": {
+      "src": "Comfortable",
+      "zh": "舒适",
+      "homes": [
+        "method:ComfortablePlugin..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Comfort": {
+      "src": "Comfort",
+      "zh": "舒适度",
+      "homes": [
+        "method:ComfortablePlugin.Awake"
+      ],
+      "seg": "dialogs"
+    },
+    "The base time of the rested buff, in seconds. Game default 480. [The value will be enforced on a server.]": {
+      "src": "The base time of the rested buff, in seconds. Game default 480. [The value will be enforced on a server.]",
+      "zh": "休息好了效果的基础持续时间（秒）。游戏默认为 480。[该值将由服务器强制生效。]",
+      "homes": [
+        "method:ComfortablePlugin.Awake"
+      ],
+      "seg": "dialogs"
+    },
+    "The time to add to the rested buff, in seconds, for each comfort level beyond 1. Game default 60. [The value will be enforced on a server.]": {
+      "src": "The time to add to the rested buff, in seconds, for each comfort level beyond 1. Game default 60. [The value will be enforced on a server.]",
+      "zh": "舒适程度每高出 1 点，休息好了效果额外增加的时长（秒）。游戏默认为 60。[该值将由服务器强制生效。]",
+      "homes": [
+        "method:ComfortablePlugin.Awake"
+      ],
+      "seg": "dialogs"
+    },
+    "The range at which comforting items will affect the comfort level of players. Game default 10. [The value will be enforced on a server.]": {
+      "src": "The range at which comforting items will affect the comfort level of players. Game default 10. [The value will be enforced on a server.]",
+      "zh": "提供舒适度的物品能在多大范围内影响玩家的舒适程度。游戏默认为 10。[该值将由服务器强制生效。]",
+      "homes": [
+        "method:ComfortablePlugin.Awake"
+      ],
+      "seg": "dialogs"
+    },
+    "A multiplier to apply to the range at which items provide the \"Fire\" buff. Game default 1. Very high values may cause performance issues. [The value will be enforced on a server.]": {
+      "src": "A multiplier to apply to the range at which items provide the \"Fire\" buff. Game default 1. Very high values may cause performance issues. [The value will be enforced on a server.]",
+      "zh": "物品提供\"火焰\"效果的作用范围倍率。游戏默认为 1。填得过高可能造成性能问题。[该值将由服务器强制生效。]",
+      "homes": [
+        "method:ComfortablePlugin.Awake"
+      ],
+      "seg": "dialogs"
+    }
+  }
+}

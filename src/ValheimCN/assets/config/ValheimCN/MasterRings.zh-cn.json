@@ -1,0 +1,727 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "goblinheim.masterrings",
+    "targetName": "MasterRings",
+    "targetVersion": "1.2.2",
+    "displayName": "Master Rings - 大师指环",
+    "md5": "8ef7d7b030735c97f47d944350501e0d",
+    "size": 879104
+  },
+  "objects": {
+    "config_section": {
+      "Diagnostics": "诊断"
+    },
+    "config": {
+      "Diagnostics::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable detailed diagnostic messages for troubleshooting.",
+          "zh": "启用详细的诊断信息以便排查问题。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Master Rings": {
+      "src": "Master Rings",
+      "zh": "大师戒指",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin"
+      ],
+      "seg": "names"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:GoblinHeim.MasterRings.AlliedDestructibleDamagePatch"
+      ],
+      "seg": "tips"
+    },
+    "Diagnostics": {
+      "src": "Diagnostics",
+      "zh": "诊断",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enable detailed diagnostic messages for troubleshooting.": {
+      "src": "Enable detailed diagnostic messages for troubleshooting.",
+      "zh": "启用详细的诊断信息以便排查问题。",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Tin": {
+      "src": "Tin",
+      "zh": "锡",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ],
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ],
+      "seg": "tips"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ],
+      "seg": "tips"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ],
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ],
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ],
+      "seg": "tips"
+    },
+    "Obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ],
+      "seg": "tips"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor",
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.ComputeConstructedOrPath"
+      ],
+      "seg": "tips"
+    },
+    "Paved": {
+      "src": "Paved",
+      "zh": "已铺路",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.ComputeConstructedOrPath"
+      ],
+      "seg": "tips"
+    },
+    "Lich King: resurrected Skeleton expired after 30 seconds.": {
+      "src": "Lich King: resurrected Skeleton expired after 30 seconds.",
+      "zh": "巫妖王：复活的骷髅已在 30 秒后消散。",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.ProcessBoundSkeletonExpiry"
+      ],
+      "seg": "tips"
+    },
+    "Inactive": {
+      "src": "Inactive",
+      "zh": "未激活",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.Update"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:GoblinHeim.MasterRings.LichNecromancy.TryRaise",
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.Update",
+        "method:GoblinHeim.MasterRings.StaminaDiagnostics.Log"
+      ],
+      "seg": "tips"
+    },
+    "Lich King spawn failed: vanilla prefab Skeleton was not found.": {
+      "src": "Lich King spawn failed: vanilla prefab Skeleton was not found.",
+      "zh": "巫妖王生成失败：未找到原版 prefab Skeleton。",
+      "homes": [
+        "method:GoblinHeim.MasterRings.LichNecromancy.TryRaise"
+      ],
+      "seg": "tips"
+    },
+    "Lich King spawn failed: spawned Skeleton has no Character component.": {
+      "src": "Lich King spawn failed: spawned Skeleton has no Character component.",
+      "zh": "巫妖王生成失败：生成的骷髅缺少 Character 组件。",
+      "homes": [
+        "method:GoblinHeim.MasterRings.LichNecromancy.TryRaise"
+      ],
+      "seg": "tips"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "湿",
+      "homes": [
+        "method:GoblinHeim.MasterRings.DreadfulWetImmunityPatch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Charred": {
+      "src": "Charred",
+      "zh": "灰烬亡灵",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules.IsDreadfulSkeleton"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Troll": {
+      "src": "Troll",
+      "zh": "巨魔",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules.IsExcluded"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Goblin": {
+      "src": "Goblin",
+      "zh": "哥布林",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dverger": {
+      "src": "Dverger",
+      "zh": "矮人",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dvergr": {
+      "src": "Dvergr",
+      "zh": "矮人",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "MasterRing equip requested:": {
+      "src": "MasterRing equip requested:",
+      "zh": "已请求装备主宰之戒："
+    },
+    "MasterRing exclusivity: unequipped": {
+      "src": "MasterRing exclusivity: unequipped",
+      "zh": "主宰之戒互斥：已卸下"
+    },
+    "MasterRing invalid state repaired: unequipped": {
+      "src": "MasterRing invalid state repaired: unequipped",
+      "zh": "主宰之戒异常状态已修复：已卸下"
+    },
+    "Dreadful Wet immunity skipped incompatible overload:": {
+      "src": "Dreadful Wet immunity skipped incompatible overload:",
+      "zh": "恐怖潮湿免疫已跳过不兼容的重载："
+    },
+    "Dreadful Wet immunity installed on": {
+      "src": "Dreadful Wet immunity installed on",
+      "zh": "恐怖潮湿免疫已安装于"
+    },
+    "AddStatusEffect overload(s).": {
+      "src": "AddStatusEffect overload(s).",
+      "zh": "AddStatusEffect 重载方法。"
+    },
+    "Sylvian seed prefab not found:": {
+      "src": "Sylvian seed prefab not found:",
+      "zh": "未找到西尔维安种子 prefab："
+    },
+    "Sylvian tree gift on SpawnLog:": {
+      "src": "Sylvian tree gift on SpawnLog:",
+      "zh": "西尔维安之树在 SpawnLog 上的赠礼："
+    },
+    "from": {
+      "src": "from",
+      "zh": "来自"
+    },
+    "Sylvian SpawnLog gift:": {
+      "src": "Sylvian SpawnLog gift:",
+      "zh": "西尔维安 SpawnLog 赠礼："
+    },
+    "Set": {
+      "src": "Set",
+      "zh": "套装",
+      "seg": "tips"
+    },
+    "Anneau du Seigneur des Prairies": {
+      "src": "Anneau du Seigneur des Prairies",
+      "zh": "草原之主的戒指",
+      "from": "legacy"
+    },
+    "Il régnait sans partage sur la Prairie": {
+      "src": "Il régnait sans partage sur la Prairie",
+      "zh": "他曾独掌草原的统治",
+      "from": "legacy"
+    },
+    "Seigneur des Prairies": {
+      "src": "Seigneur des Prairies",
+      "zh": "草原之主",
+      "from": "legacy"
+    },
+    "Bonus actifs dans la Prairie:\n+10% de vitesse\n-10% de consommation d'endurance\n+20% de dégâts aux animaux\n+20 à la fabrication": {
+      "src": "Bonus actifs dans la Prairie:\n+10% de vitesse\n-10% de consommation d'endurance\n+20% de dégâts aux animaux\n+20 à la fabrication",
+      "zh": "草原中生效的加成：\n+10% 速度\n-10% 耐力消耗\n+20% 对动物伤害\n+20 制作",
+      "from": "legacy"
+    },
+    "Anneau Sylvestre": {
+      "src": "Anneau Sylvestre",
+      "zh": "林间之戒",
+      "from": "legacy"
+    },
+    "La forêt refleurira": {
+      "src": "La forêt refleurira",
+      "zh": "森林将再度繁花盛开",
+      "from": "legacy"
+    },
+    "Forêt noire": {
+      "src": "Forêt noire",
+      "zh": "黑暗林山",
+      "from": "legacy"
+    },
+    "Bonus actifs dans la Forêt noire:\n+10% de vitesse\n-10% de consommation d'endurance\n+20 à l'agriculture": {
+      "src": "Bonus actifs dans la Forêt noire:\n+10% de vitesse\n-10% de consommation d'endurance\n+20 à l'agriculture",
+      "zh": "黑暗林山中生效的加成：\n+10% 速度\n-10% 耐力消耗\n+20 耕作",
+      "from": "legacy"
+    },
+    "Vous faites parti de la forêt.": {
+      "src": "Vous faites parti de la forêt.",
+      "zh": "你已是森林的一部分。",
+      "from": "legacy"
+    },
+    "Anneau d'Effroi": {
+      "src": "Anneau d'Effroi",
+      "zh": "恐惧之戒",
+      "from": "legacy"
+    },
+    "Un royaume de vase et de boue": {
+      "src": "Un royaume de vase et de boue",
+      "zh": "淤泥与烂泥的国度",
+      "from": "legacy"
+    },
+    "Marais": {
+      "src": "Marais",
+      "zh": "沼泽",
+      "from": "legacy"
+    },
+    "Bonus actifs dans les Marais:\n+10% de vitesse\n-10% de consommation d'endurance": {
+      "src": "Bonus actifs dans les Marais:\n+10% de vitesse\n-10% de consommation d'endurance",
+      "zh": "沼泽中生效的加成：\n+10% 速度\n-10% 耐力消耗",
+      "from": "legacy"
+    },
+    "Insensible à l'humidité\nNécromancien": {
+      "src": "Insensible à l'humidité\nNécromancien",
+      "zh": "免疫潮湿\n死灵法师",
+      "from": "legacy"
+    },
+    "Anneau du Maître des Vents": {
+      "src": "Anneau du Maître des Vents",
+      "zh": "御风者之戒",
+      "from": "legacy"
+    },
+    "Le dernier souffle de la Reine des Dragons": {
+      "src": "Le dernier souffle de la Reine des Dragons",
+      "zh": "龙后的最后一口气",
+      "from": "legacy"
+    },
+    "Montagne": {
+      "src": "Montagne",
+      "zh": "高山",
+      "from": "legacy"
+    },
+    "Bonus actifs dans la Montagne:\n+10% de vitesse\n-10% de consommation d'endurance": {
+      "src": "Bonus actifs dans la Montagne:\n+10% de vitesse\n-10% de consommation d'endurance",
+      "zh": "高山中生效的加成：\n+10% 速度\n-10% 耐力消耗",
+      "from": "legacy"
+    },
+    "Maître des Vents": {
+      "src": "Maître des Vents",
+      "zh": "御风者",
+      "from": "legacy"
+    },
+    "Le vent arrive toujours en poupe quand vous naviguez": {
+      "src": "Le vent arrive toujours en poupe quand vous naviguez",
+      "zh": "航行时风永远顺着你吹",
+      "from": "legacy"
+    },
+    "Anneau du Roi-Liche": {
+      "src": "Anneau du Roi-Liche",
+      "zh": "巫妖王之戒",
+      "from": "legacy"
+    },
+    "Le vent souffle sur les plaines": {
+      "src": "Le vent souffle sur les plaines",
+      "zh": "风吹过平原",
+      "from": "legacy"
+    },
+    "Très résistant au feu\nNécromancien": {
+      "src": "Très résistant au feu\nNécromancien",
+      "zh": "极强抗火\n死灵法师",
+      "from": "legacy"
+    },
+    "Plaines": {
+      "src": "Plaines",
+      "zh": "北境平原",
+      "from": "legacy"
+    },
+    "Bonus actifs dans les plaines :\n+10% de vitesse\n-10% de consommation d'endurance\nInsensible au ralentissement du goudron": {
+      "src": "Bonus actifs dans les plaines :\n+10% de vitesse\n-10% de consommation d'endurance\nInsensible au ralentissement du goudron",
+      "zh": "北境平原中生效的加成：\n+10% 速度\n-10% 耐力消耗\n免疫沥青减速",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "carturpins_greydwarf": {
+      "src": "Greydwarf",
+      "zh": "灰矮人",
+      "homes": [
+        "method:GoblinHeim.Common.PlayerAlliance.IsPlayerAlly",
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor",
+        "method:GoblinHeim.MasterRings.RingCreatureRules.IsGreydwarf"
+      ],
+      "zhsrc": "reuse"
+    },
+    "ecr_book_col_attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "zhsrc": "reuse"
+    },
+    "carturpins_copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ]
+    },
+    "carturpins_obsidian": {
+      "src": "Obsidian",
+      "zh": "黑曜石",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.RegisterRings"
+      ]
+    },
+    "tag_equipment_unknown_bal": {
+      "src": "Unknown",
+      "zh": "未知",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor",
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin.ComputeConstructedOrPath"
+      ]
+    },
+    "mr_meadows_name": {
+      "src": "Meadows Lord Ring",
+      "zh": "草地之主指环",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_meadows_item": {
+      "src": "He ruled the Meadows without equal",
+      "zh": "他曾无可匹敌地统治草地",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_meadows_effect_name": {
+      "src": "Lord of the Meadows",
+      "zh": "草地之主",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_meadows_effect": {
+      "src": "Active bonuses in the Meadows:\n+10% movement speed\n-10% stamina consumption\n+20% damage to animals\n+20 Crafting",
+      "zh": "草地中的生效加成： ⏎ +10% 移动速度 ⏎ -10% 体力消耗 ⏎ 对动物伤害 +20% ⏎ +20 制作",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_sylvian_item": {
+      "src": "The forest will bloom again",
+      "zh": "森林会再次开花",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_sylvian_effect": {
+      "src": "Active bonuses in the Black Forest:\n+10% movement speed\n-10% stamina consumption\n+20 Farming",
+      "zh": "黑暗林山中的生效加成： ⏎ +10% 移动速度 ⏎ -10% 体力消耗 ⏎ +20 农耕",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_sylvian_perm": {
+      "src": "You are part of the forest.",
+      "zh": "你是森林的一部分。",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_dread_item": {
+      "src": "A kingdom of slime and mud",
+      "zh": "一个黏泥与烂泥的国度",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_dread_effect": {
+      "src": "Active bonuses in the Swamp:\n+10% movement speed\n-10% stamina consumption",
+      "zh": "沼泽中的生效加成： ⏎ +10% 移动速度 ⏎ -10% 体力消耗",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_dread_perm": {
+      "src": "Unaffected by wetness\nNecromancer",
+      "zh": "不受潮湿影响 ⏎ 死灵法师",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_wind_name": {
+      "src": "Wind Master Ring",
+      "zh": "风之主指环",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_wind_item": {
+      "src": "The Dragon Queen's last breath",
+      "zh": "龙母的最后一息",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_wind_effect": {
+      "src": "Active bonuses in the Mountains:\n+10% movement speed\n-10% stamina consumption",
+      "zh": "山地中的生效加成： ⏎ +10% 移动速度 ⏎ -10% 体力消耗",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_wind_perm_name": {
+      "src": "Master of Winds",
+      "zh": "风之主",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_wind_perm": {
+      "src": "The wind is always at your back when sailing",
+      "zh": "航行时风向永远顺风",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_lich_item": {
+      "src": "The wind blows across the plains",
+      "zh": "风掠过平原",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_lich_perm": {
+      "src": "Very resistant to fire\nNecromancer",
+      "zh": "对火焰有极强抗性 ⏎ 死灵法师",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "mr_lich_effect": {
+      "src": "Active bonuses in the Plains:\n+10% movement speed\n-10% stamina consumption\nImmune to tar slowdown",
+      "zh": "北境平原中的生效加成： ⏎ +10% 移动速度 ⏎ -10% 体力消耗 ⏎ 免疫焦油减速",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingsPlugin..cctor"
+      ]
+    },
+    "ecf_table_pill_prefix": {
+      "src": "Prefix",
+      "zh": "前缀",
+      "homes": [
+        "method:GoblinHeim.MasterRings.DreadfulWetImmunityPatch.Install"
+      ],
+      "zhsrc": "reuse"
+    },
+    "carturpins_charred": {
+      "src": "Charred",
+      "zh": "灰烬亡灵",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules.IsDreadfulSkeleton"
+      ],
+      "zhsrc": "reuse"
+    },
+    "carturpins_brenna": {
+      "src": "Brenna",
+      "zh": "布蕾娜",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules.IsExcluded"
+      ]
+    },
+    "carturpins_draugr": {
+      "src": "Draugr",
+      "zh": "尸鬼",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor"
+      ]
+    },
+    "carturpins_fenring": {
+      "src": "Fenring",
+      "zh": "芬里",
+      "homes": [
+        "method:GoblinHeim.MasterRings.RingCreatureRules..cctor"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "MasterRing equip requested: {0}",
+      "replacement": "请求装备主戒：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingExclusivity.PrepareEquip"
+      ]
+    },
+    {
+      "template": "MasterRing exclusivity: unequipped {0}",
+      "replacement": "主戒独占：已卸下 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingExclusivity.PrepareEquip"
+      ]
+    },
+    {
+      "template": "MasterRing invalid state repaired: unequipped {0}",
+      "replacement": "主戒异常状态已修复：卸下 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.MasterRingExclusivity.Enforce"
+      ]
+    },
+    {
+      "template": "Dreadful Wet immunity skipped incompatible overload: {0}",
+      "replacement": "可畏潮湿免疫跳过不兼容重载：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.DreadfulWetImmunityPatch.Install"
+      ]
+    },
+    {
+      "template": "Dreadful Wet immunity installed on {0} AddStatusEffect overload(s).",
+      "replacement": "可畏潮湿免疫已挂载到 {0} 个 AddStatusEffect 重载上。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.DreadfulWetImmunityPatch.Install"
+      ]
+    },
+    {
+      "template": "Sylvian seed prefab not found: {0}",
+      "replacement": "未找到西尔维安种子预制体：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.SylvianTreeGift.OnSpawnLog"
+      ]
+    },
+    {
+      "template": "Sylvian tree gift on SpawnLog: {0} from {1}",
+      "replacement": "SpawnLog 上的西尔维安树木馈赠：{0} 来自 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.SylvianTreeGift.OnSpawnLog"
+      ]
+    },
+    {
+      "template": "Sylvian SpawnLog gift: {0}",
+      "replacement": "西尔维安 SpawnLog 馈赠：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GoblinHeim.MasterRings.SylvianTreeGift.OnSpawnLog"
+      ]
+    }
+  ],
+  "tables": {
+    "GoblinHeim.MasterRings.MasterRingsPlugin": {
+      "mr_meadows_name": "Anneau du Seigneur des Prairies",
+      "mr_meadows_item": "Il régnait sans partage sur la Prairie",
+      "mr_meadows_effect_name": "Seigneur des Prairies",
+      "mr_meadows_effect": "Bonus actifs dans la Prairie:\n+10% de vitesse\n-10% de consommation d'endurance\n+20% de dégâts aux animaux\n+20 à la fabrication",
+      "mr_sylvian_name": "Anneau Sylvestre",
+      "mr_sylvian_item": "La forêt refleurira",
+      "mr_sylvian_effect_name": "Forêt noire",
+      "mr_sylvian_effect": "Bonus actifs dans la Forêt noire:\n+10% de vitesse\n-10% de consommation d'endurance\n+20 à l'agriculture",
+      "mr_sylvian_perm_name": "Anneau Sylvestre",
+      "mr_sylvian_perm": "Vous faites parti de la forêt.",
+      "mr_dread_name": "Anneau d'Effroi",
+      "mr_dread_item": "Un royaume de vase et de boue",
+      "mr_dread_effect_name": "Marais",
+      "mr_dread_effect": "Bonus actifs dans les Marais:\n+10% de vitesse\n-10% de consommation d'endurance",
+      "mr_dread_perm_name": "Anneau d'Effroi",
+      "mr_dread_perm": "Insensible à l'humidité\nNécromancien",
+      "mr_wind_name": "Anneau du Maître des Vents",
+      "mr_wind_item": "Le dernier souffle de la Reine des Dragons",
+      "mr_wind_effect_name": "Montagne",
+      "mr_wind_effect": "Bonus actifs dans la Montagne:\n+10% de vitesse\n-10% de consommation d'endurance",
+      "mr_wind_perm_name": "Maître des Vents",
+      "mr_wind_perm": "Le vent arrive toujours en poupe quand vous naviguez",
+      "mr_lich_name": "Anneau du Roi-Liche",
+      "mr_lich_item": "Le vent souffle sur les plaines",
+      "mr_lich_perm_name": "Anneau du Roi-Liche",
+      "mr_lich_perm": "Très résistant au feu\nNécromancien",
+      "mr_lich_effect_name": "Plaines",
+      "mr_lich_effect": "Bonus actifs dans les plaines :\n+10% de vitesse\n-10% de consommation d'endurance\nInsensible au ralentissement du goudron"
+    }
+  }
+}

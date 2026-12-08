@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "dethkube.Valheim.FortifySkillsReborn",
+    "targetName": "FortifySkillsReborn",
+    "targetVersion": "1.7.1",
+    "displayName": "FortifySkillsReborn - 技能强化重生版",
+    "md5": "e22571fcea04095543fe08a0f574f702",
+    "size": 28672
+  },
+  "objects": {
+    "config_section": {
+      "Global": "全局",
+      "Mechanics": "机制",
+      "Modded Skill Settings": "模组技能设置",
+      "Swords": "剑",
+      "Knives": "刀",
+      "Clubs": "棍",
+      "Polearms": "长柄武器",
+      "Spears": "矛",
+      "Blocking": "格挡",
+      "Axes": "斧",
+      "Bows": "弓",
+      "ElementalMagic": "元素魔法",
+      "BloodMagic": "嗜血魔法",
+      "Unarmed": "徒手",
+      "Pickaxes": "镐",
+      "WoodCutting": "伐木",
+      "Crossbows": "弩",
+      "Jump": "跳跃",
+      "Sneak": "潜行",
+      "Run": "奔跑",
+      "Swim": "游泳",
+      "Fishing": "钓鱼",
+      "Cooking": "烹饪",
+      "Farming": "耕作",
+      "Crafting": "制作",
+      "Dodge": "闪避",
+      "Ride": "骑乘"
+    },
+    "config": {
+      "Global::Verbosity": {
+        "name": "日志详细程度",
+        "desc": {
+          "src": "Low will log basic information about the mod. Medium will log information that is useful for troubleshooting. High will log a lot of information, do not set it to this without good reason as it will slow down your game. [Not Synced with Server]",
+          "zh": "低：记录基本信息。中：记录有助于排查问题的信息。高：记录大量信息，可能降低游戏性能。 [不与服务器同步]"
+        },
+        "value:Low": "低",
+        "value:Medium": "中",
+        "value:High": "高"
+      },
+      "Global::Skill Loss Mode": {
+        "name": "死亡技能损失模式",
+        "desc": {
+          "src": "How your skills are reduced when you die. FortifyFloor: you lose the normal game penalty (5% by default, scaled by world modifiers) but never drop below your fortified skill level. ResetToFortify: your skills are set straight to their fortified skill level, which can cost more than the normal penalty (this is how FortifySkillsRedux behaved). If you use ResetToFortify, also set Active Skill XP Multiplier to 1.5 and Max Fortify Skill XP Rate to 0.8 to match how FortifySkillsRedux was tuned. [Synced with Server]",
+          "zh": "决定死亡时如何降低技能等级。「强化等级为下限」应用原版惩罚（默认 5%，会随世界调整器变化），技能等级不会低于强化等级。「重置到强化等级」直接把技能降到强化等级，损失可能超过原版惩罚，原版 FortifySkillsRedux 采用此方式。要沿用 FortifySkillsRedux 的平衡设置，请在选用「重置到强化等级」时将「主动技能经验倍率」设为 1.5，并将「强化技能经验最大速率」设为 0.8。 [与服务器同步]"
+        },
+        "value:FortifyFloor": "强化等级为下限",
+        "value:ResetToFortify": "重置到强化等级"
+      },
+      "Global::Keep All Items on Death": {
+        "name": "死亡时保留全部物品",
+        "desc": {
+          "src": "Whether to keep all items on death. [Synced with Server]",
+          "zh": "决定死亡时是否保留全部物品。 [与服务器同步]"
+        }
+      },
+      "Global::Keep Equipped Items on Death": {
+        "name": "死亡时保留已装备物品",
+        "desc": {
+          "src": "Whether to keep your equiped items when you die. [Synced with Server]",
+          "zh": "决定死亡时是否保留身上已装备的物品。 [与服务器同步]"
+        }
+      },
+      "Global::Use Individual Settings": {
+        "name": "使用独立设置",
+        "desc": {
+          "src": "If enabled, use the config settings for each individual Vanilla skill and the Modded skill config settings for all skills added by mods. If disabled use the config setting from the Mechanics section for all skills. [Synced with Server]",
+          "zh": "启用后，每项原版技能使用各自的设置，模组新增的技能统一使用「模组技能设置」。禁用后，所有技能都使用「机制」设置。 [与服务器同步]"
+        }
+      },
+      "Mechanics::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Mechanics::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Mechanics::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Modded Skill Settings::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Modded Skill Settings::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Modded Skill Settings::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Swords::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Swords::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Swords::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Knives::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Knives::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Knives::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Clubs::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Clubs::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Clubs::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Polearms::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Polearms::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Polearms::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Spears::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Spears::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Spears::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Blocking::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Blocking::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Blocking::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Axes::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Axes::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Axes::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Bows::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Bows::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Bows::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "ElementalMagic::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "ElementalMagic::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "ElementalMagic::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "BloodMagic::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "BloodMagic::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "BloodMagic::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Unarmed::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Unarmed::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Unarmed::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Pickaxes::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Pickaxes::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Pickaxes::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "WoodCutting::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "WoodCutting::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "WoodCutting::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Crossbows::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Crossbows::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Crossbows::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Jump::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Jump::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Jump::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Sneak::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Sneak::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Sneak::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Run::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Run::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Run::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Swim::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Swim::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Swim::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Fishing::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Fishing::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Fishing::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Cooking::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Cooking::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Cooking::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Farming::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Farming::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Farming::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Crafting::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Crafting::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Crafting::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Dodge::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Dodge::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Dodge::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      },
+      "Ride::Active Skill XP Multiplier": {
+        "name": "主动技能经验倍率",
+        "desc": {
+          "src": "Controls XP gained for the active skill level. 1 = base game XP, 1.5 = 50% bonus XP, 0.8 = 20% less XP. [Synced with Server]",
+          "zh": "控制已激活技能等级获得的经验。1 = 原版游戏经验，1.5 = 额外 50% 经验，0.8 = 减少 20% 经验。 [与服务器同步]"
+        }
+      },
+      "Ride::Max Fortify Skill XP Rate": {
+        "name": "强化技能经验最大速率",
+        "desc": {
+          "src": "Controls maximum rate of XP earned for the fortified skill as a percentage of vanilla XP rates.Values below 1 mean that fortified skills will always increase slower than vanilla skills.Values above 1 mean that fortified skills can increase faster than vanilla skills if your active skill level is high enough. [Synced with Server]",
+          "zh": "控制强化技能获得经验的最高速率，以原版经验速率的百分比计。低于 1 表示强化技能永远比原版技能增长慢；高于 1 表示在已激活技能等级足够高时，强化技能可快于原版技能。 [与服务器同步]"
+        }
+      },
+      "Ride::Fortify Skill XP Per Level": {
+        "name": "强化技能每级经验",
+        "desc": {
+          "src": "Controls XP gained for the fortified skill. For every level the active skill is above the fortified skill increasethe percentage of XP gained for the fortified skill by this amount up to Max Fortify Skill XP Rate. [Synced with Server]",
+          "zh": "控制强化技能获得的经验。已激活技能每比强化技能高 1 级，强化技能获得的经验百分比就按此数值提升，直至达到「强化技能经验最高速率」。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "patterns": [
+    {
+      "template": "Fortified skill improved {0}: {1}",
+      "replacement": "强化技能提升 {0}：{1}",
+      "scope": "local"
+    }
+  ]
+}

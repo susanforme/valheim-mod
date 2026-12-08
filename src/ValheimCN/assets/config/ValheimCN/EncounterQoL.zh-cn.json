@@ -1,0 +1,6185 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.windd.encounterqol",
+    "targetName": "EncounterQoL",
+    "targetVersion": "0.0.11",
+    "displayName": "Encounter QoL - 体验优化",
+    "md5": "fa15e613a82c958dfe7c63f9f3ccd5c0",
+    "size": 846336
+  },
+  "objects": {
+    "config_section": {
+      "Config Manager": "配置管理器",
+      "Help & Welcome": "帮助与欢迎",
+      "Interface & General QoL": "界面与通用便利",
+      "Extra Slots - Layout": "额外快捷栏 - 布局",
+      "Extra Slots - Hotkeys": "额外快捷栏 - 快捷键",
+      "Core": "核心",
+      "Chest Recipe Discovery": "箱子配方解锁",
+      "Farming": "农耕",
+      "Plant Easily": "便捷种植",
+      "Inventory": "物品栏",
+      "Player": "玩家",
+      "Smart Auto-Pickup": "智能自动拾取",
+      "Auto-Pickup Range": "自动拾取范围",
+      "Combat": "战斗",
+      "Build Camera": "建造相机",
+      "Nearby Containers": "附近容器",
+      "Hammer Quick Pull": "锤子快速取材",
+      "Portals": "传送门",
+      "Lighting": "照明",
+      "Stump Regrowth": "树桩再生"
+    },
+    "config": {
+      "Config Manager::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "Enable the built-in configuration manager.",
+          "zh": "启用内置的配置管理器。"
+        }
+      },
+      "Config Manager::Toggle Key": {
+        "name": "配置管理器·开关按键",
+        "desc": {
+          "src": "Open or close the Encounter QoL configuration manager.",
+          "zh": "打开或关闭 Encounter QoL 配置管理器。"
+        }
+      },
+      "Help & Welcome::Keybind Reference Key": {
+        "name": "按键说明按键",
+        "desc": {
+          "src": "Open or close the Encounter QoL keybind reference. Default: F7.",
+          "zh": "打开或关闭 Encounter QoL 按键说明。默认 F7。"
+        }
+      },
+      "Help & Welcome::Show Welcome On Login": {
+        "name": "登录时显示欢迎",
+        "desc": {
+          "src": "Show the Encounter QoL welcome popup for the current character when entering a world. This preference is stored per character and can also be changed with the popup's Do Not Show Again button.",
+          "zh": "进入世界时给当前角色显示 Encounter QoL 欢迎弹窗。这个偏好按角色保存，也可以用弹窗上的「不再显示」按钮改。"
+        }
+      },
+      "Interface & General QoL::Skip Intro": {
+        "name": "跳过开场简介",
+        "desc": {
+          "src": "Skip Valheim's launch logos and the new-character Valkyrie/text intro. Default: Off. Startup movie settings remain controlled by Valheim.",
+          "zh": "跳过 Valheim 的启动 Logo 和新角色 Valkyrie/文字开场。默认关闭。启动影片仍由 Valheim 自己控制。"
+        }
+      },
+      "Extra Slots - Layout::Additional Inventory Rows": {
+        "name": "增加的背包行数",
+        "desc": {
+          "src": "Extra regular inventory rows (0 to 4). Default is the existing one extra row. If reducing rows would leave items without a valid slot, the change is refused.",
+          "zh": "额外增加几行普通背包（0 到 4）。默认保留原有的那一行。若减少行数会导致物品没有合法格子，则拒绝改动。"
+        }
+      },
+      "Extra Slots - Layout::Quick Slot Count": {
+        "name": "快捷栏数量",
+        "desc": {
+          "src": "Number of usable Quick Slots (0 to 6). Default is 6. Removing occupied Quick Slots moves items to free regular/remaining Quick cells, or refuses the reduction if full. The six original slot positions are reserved so other saved slot groups never shift.",
+          "zh": "可用的快捷格数量（0 到 6），默认 6。减少时会先把占用中的物品挪到空的普通格或剩余快捷格，实在放不下就拒绝减少。原来六个格位始终保留，其他已保存的格组不会错位。"
+        }
+      },
+      "Extra Slots - Layout::Misc Slot Count": {
+        "name": "杂项格数",
+        "desc": {
+          "src": "Usable Misc Slots (0 to 2); original default 2. Existing items are relocated safely, or the reduction is refused if there is no free destination.",
+          "zh": "可用的杂项格数量（0 到 2），原版默认 2。现有物品会被安全转移，没有空位则拒绝减少。"
+        }
+      },
+      "Extra Slots - Layout::Ammo Slot Count": {
+        "name": "弹药格数",
+        "desc": {
+          "src": "Usable Ammo Slots (0 to 3); original default 3. Disabled slots preserve their original coordinates and hotkeys. Full-inventory reductions are refused.",
+          "zh": "可用的弹药格数量（0 到 3），原版默认 3。被停用的格子保留原坐标与快捷键。背包满时拒绝减少。"
+        }
+      },
+      "Extra Slots - Layout::Food Slot Count": {
+        "name": "食物格数",
+        "desc": {
+          "src": "Usable Food Slots (0 to 3); original default 3. Occupied removed slots are safely relocated or the reduction is refused. Hotkeys are preserved.",
+          "zh": "可用的食物格数量（0 到 3），原版默认 3。被删掉的格子里有物品时会先安全转移，放不下则拒绝减少。快捷键保留。"
+        }
+      },
+      "Extra Slots - Hotkeys::Quick Slot 1": {
+        "name": "快捷格 1",
+        "desc": {
+          "src": "Hotkey for Quick Slot 1.",
+          "zh": "快捷栏第 1 格的快捷键。"
+        }
+      },
+      "Extra Slots - Hotkeys::Quick Slot 2": {
+        "name": "快捷格 2",
+        "desc": {
+          "src": "Hotkey for Quick Slot 2.",
+          "zh": "快捷栏第 2 格的快捷键。"
+        }
+      },
+      "Extra Slots - Hotkeys::Quick Slot 3": {
+        "name": "快捷格 3",
+        "desc": {
+          "src": "Hotkey for Quick Slot 3.",
+          "zh": "快捷栏第 3 格的快捷键。"
+        }
+      },
+      "Extra Slots - Hotkeys::Quick Slot 4": {
+        "name": "快捷格 4",
+        "desc": {
+          "src": "Hotkey for Quick Slot 4.",
+          "zh": "快捷栏第 4 格的快捷键。"
+        }
+      },
+      "Extra Slots - Hotkeys::Quick Slot 5": {
+        "name": "快捷格 5",
+        "desc": {
+          "src": "Hotkey for Quick Slot 5.",
+          "zh": "快捷栏第 5 格的快捷键。"
+        }
+      },
+      "Extra Slots - Hotkeys::Quick Slot 6": {
+        "name": "快捷格 6",
+        "desc": {
+          "src": "Hotkey for Quick Slot 6.",
+          "zh": "快捷栏第 6 格的快捷键。"
+        }
+      },
+      "Extra Slots - Hotkeys::Ammo Slot 1": {
+        "name": "弹药格 1",
+        "desc": {
+          "src": "Select Ammo Slot 1.",
+          "zh": "选中弹药格 1。"
+        }
+      },
+      "Extra Slots - Hotkeys::Ammo Slot 2": {
+        "name": "弹药格 2",
+        "desc": {
+          "src": "Select Ammo Slot 2.",
+          "zh": "选中弹药格 2。"
+        }
+      },
+      "Extra Slots - Hotkeys::Ammo Slot 3": {
+        "name": "弹药格 3",
+        "desc": {
+          "src": "Select Ammo Slot 3.",
+          "zh": "选中弹药格 3。"
+        }
+      },
+      "Extra Slots - Hotkeys::Food Slot 1": {
+        "name": "食物槽 1",
+        "desc": {
+          "src": "Use Food Slot 1.",
+          "zh": "使用食物格 1。"
+        }
+      },
+      "Extra Slots - Hotkeys::Food Slot 2": {
+        "name": "食物槽 2",
+        "desc": {
+          "src": "Use Food Slot 2.",
+          "zh": "使用食物格 2。"
+        }
+      },
+      "Extra Slots - Hotkeys::Food Slot 3": {
+        "name": "食物槽 3",
+        "desc": {
+          "src": "Use Food Slot 3.",
+          "zh": "使用食物格 3。"
+        }
+      },
+      "Core::Enable Core Proof Module": {
+        "name": "启用核心验证模块",
+        "desc": {
+          "src": "Temporary proof setting. This module can be removed once the first real QoL feature exists. [Synced with Server]",
+          "zh": "临时的验证用设置。第一个真正的体验功能做出来后这个模块就会被删掉。[与服务器同步]"
+        }
+      },
+      "Core::Example Shared Value": {
+        "name": "示例共享值",
+        "desc": {
+          "src": "Temporary shared value used to verify authoritative configuration and live changes. [Synced with Server]",
+          "zh": "临时的共享值，用来验证权威配置与实时改动能正常工作。[与服务器同步]"
+        }
+      },
+      "Chest Recipe Discovery::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "Opening a container teaches the local player the items inside for normal Valheim recipe discovery without moving or consuming them. [Not Synced with Server]",
+          "zh": "打开容器时，让本地玩家「认识」里面的物品，以便正常解锁配方，但不移动也不消耗它们。[不与服务器同步]"
+        }
+      },
+      "Farming::Grow Crops In Any Biome": {
+        "name": "任意群系可种作物",
+        "desc": {
+          "src": "Allows crops to grow outside their normal biome restrictions. All other vanilla growth requirements remain unchanged. [Synced with Server]",
+          "zh": "允许作物在原本不允许的群系里生长。其他原版生长条件不变。[与服务器同步]"
+        }
+      },
+      "Plant Easily::Plant Grid Snapping": {
+        "name": "种植网格吸附",
+        "desc": {
+          "src": "Enable intelligent plant-grid snapping.",
+          "zh": "启用智能种植网格吸附。"
+        }
+      },
+      "Plant Easily::Plant Grid Snapping Toggle Key": {
+        "name": "种植网格吸附开关按键",
+        "desc": {
+          "src": "Toggle intelligent plant-grid snapping on or off.",
+          "zh": "开关智能种植网格吸附。"
+        }
+      },
+      "Plant Easily::Auto Replant": {
+        "name": "自动补种",
+        "desc": {
+          "src": "Automatically replant harvested crops when planting resources are available.",
+          "zh": "有种植材料时，自动补种收割过的作物。"
+        }
+      },
+      "Plant Easily::Auto Replant Toggle Key": {
+        "name": "自动补种开关按键",
+        "desc": {
+          "src": "Toggle Auto Replant on or off.",
+          "zh": "开关自动补种。"
+        }
+      },
+      "Plant Easily::Plant Grid Modifier Key": {
+        "name": "种植网格修饰键",
+        "desc": {
+          "src": "Hold this key while changing the plant grid size.",
+          "zh": "改变种植网格大小时按住这个键。"
+        }
+      },
+      "Plant Easily::Plant Grid Increase Columns Key": {
+        "name": "种植网格·增加列按键",
+        "desc": {
+          "src": "Increase plant grid columns by one.",
+          "zh": "种植网格列数加一。"
+        }
+      },
+      "Plant Easily::Plant Grid Decrease Columns Key": {
+        "name": "种植网格·减少列按键",
+        "desc": {
+          "src": "Decrease plant grid columns by one.",
+          "zh": "种植网格列数减一。"
+        }
+      },
+      "Plant Easily::Plant Grid Increase Rows Key": {
+        "name": "种植网格·增加行按键",
+        "desc": {
+          "src": "Increase plant grid rows by one.",
+          "zh": "种植网格行数加一。"
+        }
+      },
+      "Plant Easily::Plant Grid Decrease Rows Key": {
+        "name": "种植网格·减少行按键",
+        "desc": {
+          "src": "Decrease plant grid rows by one.",
+          "zh": "种植网格行数减一。"
+        }
+      },
+      "Inventory::Recycle Key": {
+        "name": "回收按键",
+        "desc": {
+          "src": "Recycle the item stack currently held by the mouse. The recipe must be known. Default: Delete.",
+          "zh": "回收鼠标当前拿着的这叠物品。必须已解锁对应配方。默认 Delete。"
+        }
+      },
+      "Inventory::Trash Key": {
+        "name": "丢弃按键",
+        "desc": {
+          "src": "Permanently delete the item stack currently held by the mouse. Default: Shift+End.",
+          "zh": "永久删除鼠标当前拿着的这叠物品。默认 Shift+End。"
+        }
+      },
+      "Inventory::Quick Stack Key": {
+        "name": "快速堆叠按键",
+        "desc": {
+          "src": "Move regular inventory items into nearby chests that already contain the same compatible item type. Default: Shift+Home.",
+          "zh": "把普通背包里的物品放进附近已有同类物品的箱子。默认 Shift+Home。"
+        }
+      },
+      "Inventory::Auto Sort Key": {
+        "name": "自动整理按键",
+        "desc": {
+          "src": "Sort the regular backpack while leaving the vanilla hotbar, equipped items, and all dedicated Extra Slots untouched. Default: Shift+PageUp.",
+          "zh": "整理普通背包，不动原版快捷栏、已装备物品与所有额外格。默认 Shift+PageUp。"
+        }
+      },
+      "Inventory::Auto Sort Chest Key": {
+        "name": "自动整理箱子按键",
+        "desc": {
+          "src": "Sort the currently open storage container. Default: Shift+PageDown.",
+          "zh": "整理当前打开的储物容器。默认 Shift+PageDown。"
+        }
+      },
+      "Player::Sitting Health Regen - Normal (HP/s)": {
+        "name": "静坐回血·常温（HP/秒）",
+        "desc": {
+          "src": "Extra health regenerated per second while sitting normally. [Synced with Server]",
+          "zh": "正常坐着时每秒额外回复的生命。[与服务器同步]"
+        }
+      },
+      "Player::Sitting Health Regen - Cold (HP/s)": {
+        "name": "静坐回血·寒冷（HP/秒）",
+        "desc": {
+          "src": "Extra health regenerated per second while sitting with the Cold status. [Synced with Server]",
+          "zh": "带寒冷状态坐着时每秒额外回复的生命。[与服务器同步]"
+        }
+      },
+      "Player::Sitting Health Regen - Wet or Freezing (HP/s)": {
+        "name": "静坐回血·潮湿或冰冻（HP/秒）",
+        "desc": {
+          "src": "Extra health regenerated per second while sitting with Wet or Freezing. This harshest tier takes priority. [Synced with Server]",
+          "zh": "带潮湿或冰冻状态坐着时每秒额外回复的生命，这一档最严、优先级最高。[与服务器同步]"
+        }
+      },
+      "Smart Auto-Pickup::Only Previously Collected Items": {
+        "name": "只拾取曾收集过的物品",
+        "desc": {
+          "src": "When enabled, automatic pickup only collects item types that have entered this character's inventory before. Manual pickup remains allowed. Collection history is saved with the character. [Not Synced with Server]",
+          "zh": "开启后，自动拾取只捡这个角色以前捡过的物品种类，手动拾取不受限。拾取记录随角色保存。[不与服务器同步]"
+        }
+      },
+      "Auto-Pickup Range::Distance (meters, 2-20)": {
+        "name": "拾取距离（米，2-20）",
+        "desc": {
+          "src": "Maximum automatic pickup distance for ordinary items. Valid range: 2 to 20 meters. Protected thrown spears retain their existing independent 20m recovery behavior. [Not Synced with Server]",
+          "zh": "普通物品的自动拾取最大距离，有效范围 2 到 20 米。被投出的矛仍按原来的 20 米独立回收。[不与服务器同步]"
+        }
+      },
+      "Combat::Enable Enemy Hitbox Highlight": {
+        "name": "高亮敌人判定框",
+        "desc": {
+          "src": "Show a subtle outline of nearby hostile creatures' primary collision capsules. Client-side visual only; does not change damage, targeting, or combat physics. [Not Synced with Server]",
+          "zh": "为附近敌对生物的主碰撞胶囊画一层淡描边。仅客户端视觉，不改变伤害、锁定或战斗物理。[不与服务器同步]"
+        }
+      },
+      "Build Camera::Toggle Build Camera": {
+        "name": "开关建造镜头",
+        "desc": {
+          "src": "Toggle the detached Hammer build camera. Default: Shift+B.",
+          "zh": "开关脱手建造镜头。默认 Shift+B。"
+        }
+      },
+      "Nearby Containers::Container Range (10-100 m)": {
+        "name": "容器范围（10-100 米）",
+        "desc": {
+          "src": "Maximum distance in meters from which nearby containers may supply materials. [Synced with Server]",
+          "zh": "附近容器可以提供材料的最大距离（米）。[与服务器同步]"
+        }
+      },
+      "Hammer Quick Pull::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "Press G while hovering a known Hammer build piece to pull the missing materials for one placement from usable chests within 30 m. [Not Synced with Server]",
+          "zh": "对着已解锁的锤子建造件按 G，可从 30 米内可用的箱子里取出放这一次所需缺的材料。[不与服务器同步]"
+        }
+      },
+      "Portals::Anything Through Portals": {
+        "name": "任意物品可过传送门",
+        "desc": {
+          "src": "When enabled, normally restricted carried items may pass through portals. World-level portal availability rules such as No Portals remain authoritative. [Synced with Server]",
+          "zh": "开启后，通常不能带过门的物品也能通过传送门。世界级的传送门规则（例如「禁用传送门」）仍然优先。[与服务器同步]"
+        }
+      },
+      "Lighting::Fuel-Free Campfires": {
+        "name": "营火免燃料",
+        "desc": {
+          "src": "When enabled, player-built campfires, hearths, bonfires, and similar smoke-producing fires do not consume fuel. Dedicated lights are always fuel-free. [Synced with Server]",
+          "zh": "开启后，玩家自建的营火、灶、篝火等明火不再消耗燃料。专职灯具本来就是免燃料的。[与服务器同步]"
+        }
+      },
+      "Stump Regrowth::Stump Regrowth Time (1-60 min)": {
+        "name": "树桩重生时间（1-60 分钟）",
+        "desc": {
+          "src": "Real-time gameplay minutes before an intact tree stump regrows its original tree. Destroying the stump permanently prevents regrowth. [Synced with Server]",
+          "zh": "完好的树桩重新长出原树需要多少现实游戏分钟。把树桩破坏掉则永久不会重生。[与服务器同步]"
+        }
+      },
+      "Farming::Plant Grid Snapping Toggle Key": {
+        "name": "种植网格吸附开关按键",
+        "desc": {
+          "src": "Toggle intelligent plant-grid snapping on or off.",
+          "zh": "开关智能种植网格吸附。"
+        }
+      },
+      "Farming::Auto Replant Toggle Key": {
+        "name": "自动补种开关按键",
+        "desc": {
+          "src": "Toggle automatic crop replanting on or off.",
+          "zh": "开关自动补种作物。"
+        }
+      },
+      "Farming::Plant Grid Snapping": {
+        "name": "种植网格吸附",
+        "desc": {
+          "src": "Whether intelligent plant-grid snapping is currently active. F10 toggles this setting.",
+          "zh": "智能种植网格吸附当前是否生效。按 F10 切换。"
+        }
+      },
+      "Farming::Auto Replant": {
+        "name": "自动补种",
+        "desc": {
+          "src": "Whether harvested crops are automatically replanted when requirements are available. F6 toggles this setting.",
+          "zh": "条件满足时是否自动补种已收割的作物。按 F6 切换。"
+        }
+      },
+      "Farming::Plant Grid Modifier Key": {
+        "name": "种植网格修饰键",
+        "desc": {
+          "src": "Hold this key while using the plant grid resize keys.",
+          "zh": "使用种植网格缩放按键时按住这个键。"
+        }
+      },
+      "Farming::Plant Grid Increase Columns Key": {
+        "name": "种植网格·增加列按键",
+        "desc": {
+          "src": "Increase plant grid columns by one.",
+          "zh": "种植网格列数加一。"
+        }
+      },
+      "Farming::Plant Grid Decrease Columns Key": {
+        "name": "种植网格·减少列按键",
+        "desc": {
+          "src": "Decrease plant grid columns by one.",
+          "zh": "种植网格列数减一。"
+        }
+      },
+      "Farming::Plant Grid Increase Rows Key": {
+        "name": "种植网格·增加行按键",
+        "desc": {
+          "src": "Increase plant grid rows by one.",
+          "zh": "种植网格行数加一。"
+        }
+      },
+      "Farming::Plant Grid Decrease Rows Key": {
+        "name": "种植网格·减少行按键",
+        "desc": {
+          "src": "Decrease plant grid rows by one.",
+          "zh": "种植网格行数减一。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.IsKnownValuable",
+        "method:EncounterQoL.Modules.ExtraSlotsModule..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:EncounterQoL.Modules.BlacksmithChestModule.TryStoreKilnCoal"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Encounter QoL": {
+      "src": "Encounter QoL",
+      "zh": "Encounter QoL",
+      "homes": [
+        "method:EncounterQoL.Plugin"
+      ],
+      "seg": "names"
+    },
+    "Achievement Freedom": {
+      "src": "Achievement Freedom",
+      "zh": "成就自由",
+      "homes": [
+        "method:EncounterQoL.Modules.AchievementFreedomModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Any-Biome Crops": {
+      "src": "Any-Biome Crops",
+      "zh": "任意生态区作物",
+      "homes": [
+        "method:EncounterQoL.Modules.AnyBiomeCropsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Arrow Recovery": {
+      "src": "Arrow Recovery",
+      "zh": "箭矢回收",
+      "homes": [
+        "method:EncounterQoL.Modules.ArrowRecoveryModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Beehive Improvements": {
+      "src": "Beehive Improvements",
+      "zh": "蜂房改进",
+      "homes": [
+        "method:EncounterQoL.Modules.BeehiveModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Better Ladders": {
+      "src": "Better Ladders",
+      "zh": "更好的梯子",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterLaddersModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Better Portals": {
+      "src": "Better Portals",
+      "zh": "更好的传送门",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Anything Through Portals": {
+      "src": "Anything Through Portals",
+      "zh": "万物皆可过传送门",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Better Sleep": {
+      "src": "Better Sleep",
+      "zh": "更好的睡眠",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Mouse X": {
+      "src": "Mouse X",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildCameraModule.UpdateCameraRotation"
+      ],
+      "seg": "names"
+    },
+    "Mouse Y": {
+      "src": "Mouse Y",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildCameraModule.UpdateCameraRotation"
+      ],
+      "seg": "names"
+    },
+    "Cart Auto Attach": {
+      "src": "Cart Auto Attach",
+      "zh": "板车自动挂接",
+      "homes": [
+        "method:EncounterQoL.Modules.CartAutoAttachModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Character Selection Stats": {
+      "src": "Character Selection Stats",
+      "zh": "角色选择统计",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Player Hits": {
+      "src": "Player Hits",
+      "zh": "玩家命中",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Player Kills": {
+      "src": "Player Kills",
+      "zh": "玩家击杀",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Boss Kills": {
+      "src": "Boss Kills",
+      "zh": "首领击杀",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Guardian Power Uses": {
+      "src": "Guardian Power Uses",
+      "zh": "守护之力使用次数",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Food Eaten": {
+      "src": "Food Eaten",
+      "zh": "进食次数",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Bees Harvested": {
+      "src": "Bees Harvested",
+      "zh": "已采集蜂巢",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Sap Harvested": {
+      "src": "Sap Harvested",
+      "zh": "已采集树液",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Creatures Tamed": {
+      "src": "Creatures Tamed",
+      "zh": "已驯服生物",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Portals Used": {
+      "src": "Portals Used",
+      "zh": "已用传送门",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Arrows Shot": {
+      "src": "Arrows Shot",
+      "zh": "已射箭数",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "names"
+    },
+    "Core Proof": {
+      "src": "Core Proof",
+      "zh": "核心验证",
+      "homes": [
+        "method:EncounterQoL.Modules.CoreProofModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "New Recipes": {
+      "src": "New Recipes",
+      "zh": "新配方",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.EnsureNewButton"
+      ],
+      "seg": "names"
+    },
+    "Alt Click Transfer": {
+      "src": "Alt Click Transfer",
+      "zh": "Alt 点击转移",
+      "homes": [
+        "method:EncounterQoL.Modules.DoubleClickTransferModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Dual Wield": {
+      "src": "Dual Wield",
+      "zh": "双持",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Dual Swords": {
+      "src": "Dual Swords",
+      "zh": "双持剑",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Dual Axes": {
+      "src": "Dual Axes",
+      "zh": "双持斧",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Dual Knives": {
+      "src": "Dual Knives",
+      "zh": "双持小刀",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Dual Clubs": {
+      "src": "Dual Clubs",
+      "zh": "双持棍",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Enemy Hitbox Highlight": {
+      "src": "Enemy Hitbox Highlight",
+      "zh": "敌人碰撞体高亮",
+      "homes": [
+        "method:EncounterQoL.Modules.EnemyHitboxHighlightModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Favorite Items": {
+      "src": "Favorite Items",
+      "zh": "收藏物品",
+      "homes": [
+        "method:EncounterQoL.Modules.FavoriteItemsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Faster Fermentation": {
+      "src": "Faster Fermentation",
+      "zh": "加快发酵",
+      "homes": [
+        "method:EncounterQoL.Modules.FermenterModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Floating Items": {
+      "src": "Floating Items",
+      "zh": "漂浮物品",
+      "homes": [
+        "method:EncounterQoL.Modules.FloatingItemsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Fuel-Free Lighting": {
+      "src": "Fuel-Free Lighting",
+      "zh": "免燃料照明",
+      "homes": [
+        "method:EncounterQoL.Modules.FuelFreeLightingModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Fuel-Free Campfires": {
+      "src": "Fuel-Free Campfires",
+      "zh": "免燃料营火",
+      "homes": [
+        "method:EncounterQoL.Modules.FuelFreeLightingModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Half Fall Damage": {
+      "src": "Half Fall Damage",
+      "zh": "坠落伤害减半",
+      "homes": [
+        "method:EncounterQoL.Modules.HalfFallDamageModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Hammer Quick Pull": {
+      "src": "Hammer Quick Pull",
+      "zh": "锤子快速取材",
+      "homes": [
+        "method:EncounterQoL.Modules.HammerQuickPullModule.Initialize",
+        "method:EncounterQoL.Modules.HammerQuickPullModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Hotbar Ammo Information": {
+      "src": "Hotbar Ammo Information",
+      "zh": "快捷栏弹药信息",
+      "homes": [
+        "method:EncounterQoL.Modules.HotbarAmmoModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Expanded Hover Details": {
+      "src": "Expanded Hover Details",
+      "zh": "扩展悬停详情",
+      "homes": [
+        "method:EncounterQoL.Modules.HoverDetailsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Instant Monster Loot": {
+      "src": "Instant Monster Loot",
+      "zh": "怪物掉落即时入包",
+      "homes": [
+        "method:EncounterQoL.Modules.InstantMonsterLootModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Block Armor": {
+      "src": "Block Armor",
+      "zh": "格挡护甲",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "names"
+    },
+    "Block Force": {
+      "src": "Block Force",
+      "zh": "格挡力度",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "names"
+    },
+    "Parry Bonus": {
+      "src": "Parry Bonus",
+      "zh": "招架加成",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "names"
+    },
+    "Blunt Resist": {
+      "src": "Blunt Resist",
+      "zh": "锤击抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Slash Resist": {
+      "src": "Slash Resist",
+      "zh": "劈砍抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Pierce Resist": {
+      "src": "Pierce Resist",
+      "zh": "戳刺抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Fire Resist": {
+      "src": "Fire Resist",
+      "zh": "火焰抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Frost Resist": {
+      "src": "Frost Resist",
+      "zh": "冰霜抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Lightning Resist": {
+      "src": "Lightning Resist",
+      "zh": "抗闪电",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Poison Resist": {
+      "src": "Poison Resist",
+      "zh": "抗毒",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Spirit Resist": {
+      "src": "Spirit Resist",
+      "zh": "精神抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendResistanceRows"
+      ],
+      "seg": "names"
+    },
+    "Slightly Weak": {
+      "src": "Slightly Weak",
+      "zh": "略有弱点",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.GetModifierName"
+      ],
+      "seg": "names"
+    },
+    "Very Weak": {
+      "src": "Very Weak",
+      "zh": "极弱",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.GetModifierName"
+      ],
+      "seg": "names"
+    },
+    "Slightly Resistant": {
+      "src": "Slightly Resistant",
+      "zh": "微抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.GetModifierName"
+      ],
+      "seg": "names"
+    },
+    "Very Resistant": {
+      "src": "Very Resistant",
+      "zh": "强抗性",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.GetModifierName"
+      ],
+      "seg": "names"
+    },
+    "Mass Gather": {
+      "src": "Mass Gather",
+      "zh": "批量采集",
+      "homes": [
+        "method:EncounterQoL.Modules.MassGatherModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Material Quality Normalization": {
+      "src": "Material Quality Normalization",
+      "zh": "材料品质统一",
+      "homes": [
+        "method:EncounterQoL.Modules.MaterialQualityNormalizationModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Nearby Containers": {
+      "src": "Nearby Containers",
+      "zh": "附近容器",
+      "homes": [
+        "method:EncounterQoL.Modules.NearbyContainersModule.Initialize",
+        "method:EncounterQoL.Modules.NearbyContainersModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Perfect Parry Stamina": {
+      "src": "Perfect Parry Stamina",
+      "zh": "完美招架精力",
+      "homes": [
+        "method:EncounterQoL.Modules.PerfectParryStaminaModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Personal Death Counter": {
+      "src": "Personal Death Counter",
+      "zh": "个人死亡计数",
+      "homes": [
+        "method:EncounterQoL.Modules.PersonalDeathCounterModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Pickup & Spear Recovery": {
+      "src": "Pickup & Spear Recovery",
+      "zh": "拾取与长矛回收",
+      "homes": [
+        "method:EncounterQoL.Modules.PickupAndSpearModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Plant Easily": {
+      "src": "Plant Easily",
+      "zh": "轻松种植",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantEasilyModule.get_Name",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration",
+        "method:EncounterQoL.Modules.PlantGridModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Right Arrow": {
+      "src": "Right Arrow",
+      "zh": "右方向键",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.GetKeyDisplayName"
+      ],
+      "seg": "names"
+    },
+    "Left Arrow": {
+      "src": "Left Arrow",
+      "zh": "左方向键",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.GetKeyDisplayName"
+      ],
+      "seg": "names"
+    },
+    "Up Arrow": {
+      "src": "Up Arrow",
+      "zh": "上方向键",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.GetKeyDisplayName"
+      ],
+      "seg": "names"
+    },
+    "Down Arrow": {
+      "src": "Down Arrow",
+      "zh": "下方向键",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.GetKeyDisplayName"
+      ],
+      "seg": "names"
+    },
+    "Private Tombstones": {
+      "src": "Private Tombstones",
+      "zh": "私人墓碑",
+      "homes": [
+        "method:EncounterQoL.Modules.PrivateTombstoneModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Processor Quick Fill": {
+      "src": "Processor Quick Fill",
+      "zh": "加工设施快速填充",
+      "homes": [
+        "method:EncounterQoL.Modules.ProcessorQuickFillModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Quick Stack": {
+      "src": "Quick Stack",
+      "zh": "快速堆叠(Q)",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Quick Stack Key": {
+      "src": "Quick Stack Key",
+      "zh": "快速堆叠键",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Recycle Key": {
+      "src": "Recycle Key",
+      "zh": "回收键",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Revive Other Players": {
+      "src": "Revive Other Players",
+      "zh": "复活其他玩家",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveOtherPlayersModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Respawn Now": {
+      "src": "Respawn Now",
+      "zh": "立即复活",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveRespawnPrompt.OnGUI"
+      ],
+      "seg": "names"
+    },
+    "Sap Extractor Improvements": {
+      "src": "Sap Extractor Improvements",
+      "zh": "树液采集器改进",
+      "homes": [
+        "method:EncounterQoL.Modules.SapCollectorModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Shared Chests": {
+      "src": "Shared Chests",
+      "zh": "共享箱子",
+      "homes": [
+        "method:EncounterQoL.Modules.SharedChestsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Ship Camera": {
+      "src": "Ship Camera",
+      "zh": "船只相机",
+      "homes": [
+        "method:EncounterQoL.Modules.ShipCameraModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Sitting Health Regen": {
+      "src": "Sitting Health Regen",
+      "zh": "坐姿回血",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Interface & General QoL": {
+      "src": "Interface & General QoL",
+      "zh": "界面与通用体验",
+      "homes": [
+        "method:EncounterQoL.Modules.SkipIntroModule..ctor"
+      ],
+      "seg": "names"
+    },
+    "Skip Intro": {
+      "src": "Skip Intro",
+      "zh": "跳过开场简介",
+      "homes": [
+        "method:EncounterQoL.Modules.SkipIntroModule..ctor",
+        "method:EncounterQoL.Modules.SkipIntroModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Smart Auto-Pickup": {
+      "src": "Smart Auto-Pickup",
+      "zh": "智能自动拾取",
+      "homes": [
+        "method:EncounterQoL.Modules.SmartAutoPickupModule.Initialize",
+        "method:EncounterQoL.Modules.SmartAutoPickupModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Stack Sizes": {
+      "src": "Stack Sizes",
+      "zh": "堆叠上限",
+      "homes": [
+        "method:EncounterQoL.Modules.StackSizesModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Stump Regrowth": {
+      "src": "Stump Regrowth",
+      "zh": "树桩再生",
+      "homes": [
+        "method:EncounterQoL.Modules.StumpRegrowthModule.Initialize",
+        "method:EncounterQoL.Modules.StumpRegrowthModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Tame Breeding": {
+      "src": "Tame Breeding",
+      "zh": "驯服生物繁殖",
+      "homes": [
+        "method:EncounterQoL.Modules.TameBreedingModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Tame Followers": {
+      "src": "Tame Followers",
+      "zh": "驯服随从",
+      "homes": [
+        "method:EncounterQoL.Modules.TameFollowersModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Stay All": {
+      "src": "Stay All",
+      "zh": "全部待命",
+      "homes": [
+        "method:EncounterQoL.Modules.TameFollowersModule.CommandNearbyTames"
+      ],
+      "seg": "names"
+    },
+    "Follow All": {
+      "src": "Follow All",
+      "zh": "全部跟随",
+      "homes": [
+        "method:EncounterQoL.Modules.TameFollowersModule.CommandNearbyTames"
+      ],
+      "seg": "names"
+    },
+    "Trash Key": {
+      "src": "Trash Key",
+      "zh": "丢弃键",
+      "homes": [
+        "method:EncounterQoL.Modules.TrashModule.Initialize"
+      ],
+      "seg": "names"
+    },
+    "Year-Round Seasonal Items": {
+      "src": "Year-Round Seasonal Items",
+      "zh": "四季常驻的时令物品",
+      "homes": [
+        "method:EncounterQoL.Modules.YearRoundSeasonalItemsModule.get_Name"
+      ],
+      "seg": "names"
+    },
+    "Help & Welcome": {
+      "src": "Help & Welcome",
+      "zh": "帮助与欢迎",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "names"
+    },
+    "Keybind Reference Key": {
+      "src": "Keybind Reference Key",
+      "zh": "按键参考键",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "names"
+    },
+    "Full": {
+      "src": "Full",
+      "zh": "",
+      "homes": [
+        "method:BeehiveHoverDetails.GetHoverTextPostfix"
+      ],
+      "seg": "hover"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:BetterPortalsModule.GetHoverDestination"
+      ],
+      "seg": "hover"
+    },
+    "Waiting for matching portal": {
+      "src": "Waiting for matching portal",
+      "zh": "等待匹配的传送门",
+      "homes": [
+        "method:BetterPortalsModule.GetHoverDestination"
+      ],
+      "seg": "hover"
+    },
+    "Unnamed Portal": {
+      "src": "Unnamed Portal",
+      "zh": "未命名传送门",
+      "homes": [
+        "method:BetterPortalsModule.GetHoverDestination"
+      ],
+      "seg": "hover"
+    },
+    "Unknown Portal": {
+      "src": "Unknown Portal",
+      "zh": "未知传送门",
+      "homes": [
+        "method:BetterPortalsModule.GetHoverDestination"
+      ],
+      "seg": "hover"
+    },
+    "Head Slot": {
+      "src": "Head Slot",
+      "zh": "头部栏位",
+      "homes": [
+        "method:ExtraSlotsUi.GetSlotHoverLabel"
+      ],
+      "seg": "hover"
+    },
+    "Chest Slot": {
+      "src": "Chest Slot",
+      "zh": "箱子栏位",
+      "homes": [
+        "method:ExtraSlotsUi.GetSlotHoverLabel"
+      ],
+      "seg": "hover"
+    },
+    "Legs Slot": {
+      "src": "Legs Slot",
+      "zh": "腿部栏位",
+      "homes": [
+        "method:ExtraSlotsUi.GetSlotHoverLabel"
+      ],
+      "seg": "hover"
+    },
+    "Back Slot": {
+      "src": "Back Slot",
+      "zh": "背部栏位",
+      "homes": [
+        "method:ExtraSlotsUi.GetSlotHoverLabel"
+      ],
+      "seg": "hover"
+    },
+    "Utility Slot 1": {
+      "src": "Utility Slot 1",
+      "zh": "功能栏位 1",
+      "homes": [
+        "method:ExtraSlotsUi.GetSlotHoverLabel"
+      ],
+      "seg": "hover"
+    },
+    "Trinket Slot": {
+      "src": "Trinket Slot",
+      "zh": "护符栏位",
+      "homes": [
+        "method:ExtraSlotsUi.GetSlotHoverLabel"
+      ],
+      "seg": "hover"
+    },
+    "Progress resets while uncovered": {
+      "src": "Progress resets while uncovered",
+      "zh": "暴露在外时进度会重置",
+      "homes": [
+        "method:FermenterHoverDetails.GetHoverTextPostfix"
+      ],
+      "seg": "hover"
+    },
+    "Progress resets while exposed": {
+      "src": "Progress resets while exposed",
+      "zh": "暴露在外时进度会重置",
+      "homes": [
+        "method:FermenterHoverDetails.GetHoverTextPostfix"
+      ],
+      "seg": "hover"
+    },
+    "Ready when conditions are valid": {
+      "src": "Ready when conditions are valid",
+      "zh": "条件满足时即可收获",
+      "homes": [
+        "method:HoverDetailsModule.PlantGetHoverTextPostfix"
+      ],
+      "seg": "hover"
+    },
+    "m)": {
+      "src": "m)",
+      "zh": "",
+      "homes": [
+        "method:MassGatherModule.PickableGetHoverTextPostfix",
+        "method:MassGatherModule.BeehiveGetHoverTextPostfix"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>Shift + $KEY_Use</b></color>] Max Fill": {
+      "src": "[<color=yellow><b>Shift + $KEY_Use</b></color>] Max Fill",
+      "zh": "[<color=yellow><b>Shift + $KEY_Use</b></color>] 填满",
+      "homes": [
+        "method:ProcessorQuickFillModule.OnHoverAddOrePostfix",
+        "method:ProcessorQuickFillModule.OnHoverAddFuelPostfix"
+      ],
+      "seg": "hover"
+    },
+    "Ready to regrow": {
+      "src": "Ready to regrow",
+      "zh": "已可再长",
+      "homes": [
+        "method:StumpRegrowthBehaviour.GetRegrowthHoverDetail"
+      ],
+      "seg": "hover"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:HudInformationModule.Initialize",
+        "method:InventoryHudModule.Initialize"
+      ],
+      "seg": "hud"
+    },
+    "Compact Status HUD": {
+      "src": "Compact Status HUD",
+      "zh": "紧凑状态栏",
+      "homes": [
+        "method:CompactStatusHudModule.get_Name"
+      ],
+      "seg": "hud"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:CompactStatusHudModule.CompactLiveEntries",
+        "method:CompactStatusHudModule.PlaceStatusEffectsBelowMinimap"
+      ],
+      "seg": "hud"
+    },
+    "Cooldown": {
+      "src": "Cooldown",
+      "zh": "冷却",
+      "homes": [
+        "method:CompactStatusHudModule.CompactLiveEntries"
+      ],
+      "seg": "hud"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:CompactStatusHudModule.CompactLiveEntries",
+        "method:CompactStatusHudModule.PlaceStatusEffectsBelowMinimap",
+        "method:SkillsScreenModule.CreateSortControls"
+      ],
+      "seg": "hud"
+    },
+    "HUD Information": {
+      "src": "HUD Information",
+      "zh": "HUD 信息",
+      "homes": [
+        "method:HudInformationModule.get_Name"
+      ],
+      "seg": "hud"
+    },
+    "Time": {
+      "src": "Time",
+      "zh": "时间",
+      "homes": [
+        "method:HudInformationModule.CreateClock"
+      ],
+      "seg": "hud"
+    },
+    "Rain": {
+      "src": "Rain",
+      "zh": "雨",
+      "homes": [
+        "method:HudInformationModule.GetWeatherLabel",
+        "method:HudInformationModule..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "雪",
+      "homes": [
+        "method:HudInformationModule.GetWeatherLabel"
+      ],
+      "seg": "hud"
+    },
+    "Storm": {
+      "src": "Storm",
+      "zh": "风暴",
+      "homes": [
+        "method:HudInformationModule.GetWeatherLabel"
+      ],
+      "seg": "hud"
+    },
+    "Mist": {
+      "src": "Mist",
+      "zh": "迷雾",
+      "homes": [
+        "method:HudInformationModule.GetWeatherLabel",
+        "method:HudInformationModule..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Ash": {
+      "src": "Ash",
+      "zh": "灰烬",
+      "homes": [
+        "method:HudInformationModule.GetWeatherLabel"
+      ],
+      "seg": "hud"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "homes": [
+        "method:HudInformationModule.GetWeatherLabel"
+      ],
+      "seg": "hud"
+    },
+    "Thunder": {
+      "src": "Thunder",
+      "zh": "雷声",
+      "homes": [
+        "method:HudInformationModule..cctor"
+      ],
+      "seg": "hud"
+    },
+    "Inventory HUD": {
+      "src": "Inventory HUD",
+      "zh": "背包界面",
+      "homes": [
+        "method:InventoryHudModule.get_Name"
+      ],
+      "seg": "hud"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:InventoryHudModule.CreateHud"
+      ],
+      "seg": "hud"
+    },
+    "Slots": {
+      "src": "Slots",
+      "zh": "槽位",
+      "homes": [
+        "method:InventoryHudModule.CreateHud"
+      ],
+      "seg": "hud"
+    },
+    "Hauling unlocked": {
+      "src": "Hauling unlocked",
+      "zh": "搬运已解锁",
+      "homes": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ],
+      "seg": "hints"
+    },
+    "Auto-Pickup Stability": {
+      "src": "Auto-Pickup Stability",
+      "zh": "自动拾取稳定性",
+      "homes": [
+        "method:AutoPickupStabilityModule.get_Name"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel": {
+      "src": "Panel",
+      "zh": "面板",
+      "homes": [
+        "method:BetterPortalWindow.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Portal Destinations": {
+      "src": "Portal Destinations",
+      "zh": "传送门目的地",
+      "homes": [
+        "method:BetterPortalWindow.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Matching names link normally; choose from unpaired named portals.": {
+      "src": "Matching names link normally; choose from unpaired named portals.",
+      "zh": "同名会正常连接；请从未配对的命名传送门里选。",
+      "homes": [
+        "method:BetterPortalWindow.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "No unpaired named portal destinations found.": {
+      "src": "No unpaired named portal destinations found.",
+      "zh": "没有找到未配对的命名传送门目的地。",
+      "homes": [
+        "method:BetterPortalWindow.BuildWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:BetterPortalWindow.CreateTextObject",
+        "method:ExtraSlotsUi.EnsureSlotHover",
+        "method:SkillsScreenModule.CreateSortButton"
+      ],
+      "seg": "dialogs"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:HelpWindow.HideKey"
+      ],
+      "seg": "dialogs"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:ConfigManagerWindow.DrawValueEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Core": {
+      "src": "Core",
+      "zh": "核心",
+      "homes": [
+        "method:ConfigManagerWindow.IsEntryBrowsable"
+      ],
+      "seg": "dialogs"
+    },
+    "Enable Core Proof Module": {
+      "src": "Enable Core Proof Module",
+      "zh": "启用核心验证模块",
+      "homes": [
+        "method:ConfigManagerWindow.IsEntryBrowsable"
+      ],
+      "seg": "dialogs"
+    },
+    "Example Shared Value": {
+      "src": "Example Shared Value",
+      "zh": "示例共享值",
+      "homes": [
+        "method:ConfigManagerWindow.IsEntryBrowsable"
+      ],
+      "seg": "dialogs"
+    },
+    "Farming Plantables": {
+      "src": "Farming Plantables",
+      "zh": "可种植作物",
+      "homes": [
+        "method:FarmingPlantablesModule.get_Name"
+      ],
+      "seg": "dialogs"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:FarmingPlantablesModule.TryInitialize"
+      ],
+      "zhsrc": "bridge",
+      "seg": "dialogs"
+    },
+    "Remove Planted Resource": {
+      "src": "Remove Planted Resource",
+      "zh": "移除种植资源",
+      "homes": [
+        "method:FarmingPlantablesModule.RegisterRemovePlantedResourceAction",
+        "method:FarmingPlantablesModule.UnlockKnownAddedPieces"
+      ],
+      "seg": "dialogs"
+    },
+    "Permanently remove a planted resource.": {
+      "src": "Permanently remove a planted resource.",
+      "zh": "永久移除一株种植资源。",
+      "homes": [
+        "method:FarmingPlantablesModule.RegisterRemovePlantedResourceAction"
+      ],
+      "seg": "dialogs"
+    },
+    "No planted resource targeted.": {
+      "src": "No planted resource targeted.",
+      "zh": "没有选中任何种植资源。",
+      "homes": [
+        "method:FarmingPlantablesModule.TryRemovePlantedResource"
+      ],
+      "seg": "dialogs"
+    },
+    "Too far away.": {
+      "src": "Too far away.",
+      "zh": "距离太远了。",
+      "homes": [
+        "method:FarmingPlantablesModule.TryRemovePlantedResource"
+      ],
+      "seg": "dialogs"
+    },
+    "Target is not a removable planted resource.": {
+      "src": "Target is not a removable planted resource.",
+      "zh": "目标不是可移除的种植资源。",
+      "homes": [
+        "method:FarmingPlantablesModule.TryRemovePlantedResource"
+      ],
+      "seg": "dialogs"
+    },
+    "Ready": {
+      "src": "Ready",
+      "zh": "就绪",
+      "homes": [
+        "method:FarmingPlantablesModule.FormatRemaining"
+      ],
+      "seg": "dialogs"
+    },
+    "Ancient Sapling": {
+      "src": "Ancient Sapling",
+      "zh": "上古之树树苗",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Autumn Birch Sapling": {
+      "src": "Autumn Birch Sapling",
+      "zh": "秋季桦树苗",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plains Variant": {
+      "src": "Plains Variant",
+      "zh": "北境平原变种",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Ygga Sapling": {
+      "src": "Ygga Sapling",
+      "zh": "世界之树树苗",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Ashwood Sapling": {
+      "src": "Ashwood Sapling",
+      "zh": "灰烬之木树苗",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Raspberry Bush": {
+      "src": "Raspberry Bush",
+      "zh": "覆盆子丛",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant raspberries to grow raspberry bushes.": {
+      "src": "Plant raspberries to grow raspberry bushes.",
+      "zh": "种下覆盆子，长出覆盆子丛。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Blueberry Bush": {
+      "src": "Blueberry Bush",
+      "zh": "蓝莓丛",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant blueberries to grow blueberry bushes.": {
+      "src": "Plant blueberries to grow blueberry bushes.",
+      "zh": "种下蓝莓，长出蓝莓丛。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Cloudberry Bush": {
+      "src": "Cloudberry Bush",
+      "zh": "云莓丛",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant cloudberries to grow cloudberry bushes.": {
+      "src": "Plant cloudberries to grow cloudberry bushes.",
+      "zh": "种下云莓，长出云莓丛。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Lingonberry Bush": {
+      "src": "Lingonberry Bush",
+      "zh": "越橘丛",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant lingonberries to grow lingonberry bushes.": {
+      "src": "Plant lingonberries to grow lingonberry bushes.",
+      "zh": "种下越橘，长出越橘丛。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Mushrooms": {
+      "src": "Pickable Mushrooms",
+      "zh": "可采摘蘑菇",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant mushrooms to grow more mushrooms.": {
+      "src": "Plant mushrooms to grow more mushrooms.",
+      "zh": "种下蘑菇就能长出更多蘑菇。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Yellow Mushrooms": {
+      "src": "Pickable Yellow Mushrooms",
+      "zh": "可采摘黄蘑菇",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant yellow mushrooms to grow more yellow mushrooms.": {
+      "src": "Plant yellow mushrooms to grow more yellow mushrooms.",
+      "zh": "种下黄蘑菇就能长出更多黄蘑菇。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Blue Mushrooms": {
+      "src": "Pickable Blue Mushrooms",
+      "zh": "可采摘蓝蘑菇",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant blue mushrooms to grow more blue mushrooms.": {
+      "src": "Plant blue mushrooms to grow more blue mushrooms.",
+      "zh": "种下蓝蘑菇就能长出更多蓝蘑菇。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Smoke Puff": {
+      "src": "Pickable Smoke Puff",
+      "zh": "可采摘余烬泡泡",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant smoke puffs to grow more smoke puffs.": {
+      "src": "Plant smoke puffs to grow more smoke puffs.",
+      "zh": "种下烟团就能长出更多烟团。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Thistle": {
+      "src": "Pickable Thistle",
+      "zh": "可采摘蓟草",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant thistle to grow more thistle.": {
+      "src": "Plant thistle to grow more thistle.",
+      "zh": "种下蓟草就能长出更多蓟草。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Dandelion": {
+      "src": "Pickable Dandelion",
+      "zh": "可采摘蒲公英",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant dandelions to grow more dandelions.": {
+      "src": "Plant dandelions to grow more dandelions.",
+      "zh": "种下蒲公英就能长出更多蒲公英。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Fiddlehead": {
+      "src": "Pickable Fiddlehead",
+      "zh": "可采摘蕨菜花",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant fiddlehead to grow more fiddlehead.": {
+      "src": "Plant fiddlehead to grow more fiddlehead.",
+      "zh": "种下蕨菜就能长出更多蕨菜。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Pickable Branch": {
+      "src": "Pickable Branch",
+      "zh": "可采摘树枝",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a respawning branch.": {
+      "src": "Plant a respawning branch.",
+      "zh": "种一株会重生的树枝。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "dialogs"
+    },
+    "Pickable Stone": {
+      "src": "Pickable Stone",
+      "zh": "可采摘石头",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant respawning stone.": {
+      "src": "Plant respawning stone.",
+      "zh": "种下会重生的石头。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "dialogs"
+    },
+    "Pickable Flint": {
+      "src": "Pickable Flint",
+      "zh": "可采摘燧石",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant respawning flint.": {
+      "src": "Plant respawning flint.",
+      "zh": "种下会重生的燧石。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "dialogs"
+    },
+    "Small Beech Tree": {
+      "src": "Small Beech Tree",
+      "zh": "小山毛榉",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a small beech tree.": {
+      "src": "Plant a small beech tree.",
+      "zh": "种下一棵小山毛榉。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Fir Tree": {
+      "src": "Small Fir Tree",
+      "zh": "小冷杉",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a small fir tree.": {
+      "src": "Plant a small fir tree.",
+      "zh": "种下一棵小冷杉。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Dead Fir Tree": {
+      "src": "Small Dead Fir Tree",
+      "zh": "小枯死冷杉",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a small dead fir tree.": {
+      "src": "Plant a small dead fir tree.",
+      "zh": "种下一棵枯死的小冷杉。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Bush 1": {
+      "src": "Small Bush 1",
+      "zh": "小灌木 1",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a small bush.": {
+      "src": "Plant a small bush.",
+      "zh": "种下一丛小灌木。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Bush 2": {
+      "src": "Small Bush 2",
+      "zh": "小灌木 2",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Plains Bush": {
+      "src": "Small Plains Bush",
+      "zh": "北境平原小灌木",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a bush native to the plains.": {
+      "src": "Plant a bush native to the plains.",
+      "zh": "种下一丛北境平原原生的灌木。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Shrub 1": {
+      "src": "Small Shrub 1",
+      "zh": "矮灌木 1",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a small shrub.": {
+      "src": "Plant a small shrub.",
+      "zh": "种下一丛矮灌木。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Shrub 2": {
+      "src": "Small Shrub 2",
+      "zh": "矮灌木 2",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Small Ygga Shoot": {
+      "src": "Small Ygga Shoot",
+      "zh": "世界之树嫩枝",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a small Ygga shoot.": {
+      "src": "Plant a small Ygga shoot.",
+      "zh": "种一株小号世界树苗。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Ashlands Fern": {
+      "src": "Ashlands Fern",
+      "zh": "灰烬之地蕨草",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Plant a fern native to the Ashlands.": {
+      "src": "Plant a fern native to the Ashlands.",
+      "zh": "种下一株灰烬之地的原生蕨类。",
+      "homes": [
+        "method:FarmingPlantablesModule..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Hauling": {
+      "src": "Hauling",
+      "zh": "搬运",
+      "homes": [
+        "method:SkillsScreenModule.ApplyHaulingLockedVisual"
+      ],
+      "seg": "dialogs"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "homes": [
+        "method:HelpWindow.UseKey"
+      ],
+      "seg": "dialogs"
+    },
+    "Skills Screen": {
+      "src": "Skills Screen",
+      "zh": "技能界面",
+      "homes": [
+        "method:SkillsScreenModule.get_Name"
+      ],
+      "seg": "dialogs"
+    },
+    "Increases maximum carry weight by 25 per level. Train Hauling by traveling while carrying within 50 weight of your maximum.": {
+      "src": "Increases maximum carry weight by 25 per level. Train Hauling by traveling while carrying within 50 weight of your maximum.",
+      "zh": "每级增加 25 点最大负重。在背到离最大负重 50 以内时赶路即可练「搬运」",
+      "homes": [
+        "method:SkillsScreenModule.UpdateHaulingDefinition"
+      ],
+      "seg": "dialogs"
+    },
+    "Locked - Equip Megingjord once to permanently unlock Hauling.": {
+      "src": "Locked - Equip Megingjord once to permanently unlock Hauling.",
+      "zh": "未解锁——装备一次梅金吉奥德腰带即可永久解锁「搬运」。",
+      "homes": [
+        "method:SkillsScreenModule.UpdateHaulingDefinition"
+      ],
+      "seg": "dialogs"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "homes": [
+        "method:SkillsScreenModule.CreateSortControls"
+      ],
+      "seg": "dialogs"
+    },
+    "Sort": {
+      "src": "Sort",
+      "zh": "排序",
+      "homes": [
+        "method:SkillsScreenModule.CreateSortButton"
+      ],
+      "seg": "dialogs"
+    },
+    "Shield": {
+      "src": "Shield",
+      "zh": "盾",
+      "homes": [
+        "method:ConfigManagerWindow.CreateInputBlocker",
+        "method:HelpWindow.CreateInputBlocker"
+      ],
+      "seg": "dialogs"
+    },
+    "Encounter QoL - Configuration": {
+      "src": "Encounter QoL - Configuration",
+      "zh": "Encounter QoL - 配置",
+      "homes": [
+        "method:ConfigManagerWindow.OnGUI"
+      ],
+      "seg": "dialogs"
+    },
+    "Search": {
+      "src": "Search",
+      "zh": "搜索",
+      "homes": [
+        "method:ConfigManagerWindow.DrawWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Refresh": {
+      "src": "Refresh",
+      "zh": "刷新",
+      "homes": [
+        "method:ConfigManagerWindow.DrawWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "homes": [
+        "method:ConfigManagerWindow.DrawWindow",
+        "method:HelpWindow.DrawWelcomeWindow",
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Loaded Mods": {
+      "src": "Loaded Mods",
+      "zh": "已加载模组",
+      "homes": [
+        "method:ConfigManagerWindow.DrawPluginList"
+      ],
+      "seg": "dialogs"
+    },
+    "Select a mod on the left.": {
+      "src": "Select a mod on the left.",
+      "zh": "请在左侧选择一个模组。",
+      "homes": [
+        "method:ConfigManagerWindow.DrawSettingsList"
+      ],
+      "seg": "dialogs"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:ConfigManagerWindow.DrawEntry"
+      ],
+      "seg": "dialogs"
+    },
+    "Failed to reset": {
+      "src": "Failed to reset",
+      "zh": "",
+      "homes": [
+        "method:ConfigManagerWindow.DrawEntry"
+      ],
+      "seg": "dialogs"
+    },
+    "Read-only or requires permission to edit.": {
+      "src": "Read-only or requires permission to edit.",
+      "zh": "只读，或者需要权限才能编辑。",
+      "homes": [
+        "method:ConfigManagerWindow.DrawEntry"
+      ],
+      "seg": "dialogs"
+    },
+    "Disabled": {
+      "src": "Disabled",
+      "zh": "禁用",
+      "homes": [
+        "method:ConfigManagerWindow.DrawValueEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Config editor failed for": {
+      "src": "Config editor failed for",
+      "zh": "",
+      "homes": [
+        "method:ConfigManagerWindow.DrawValueEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Not assigned": {
+      "src": "Not assigned",
+      "zh": "未指定",
+      "homes": [
+        "method:ConfigManagerWindow.DrawKeybindEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Press a key... (Esc cancels)": {
+      "src": "Press a key... (Esc cancels)",
+      "zh": "请按一个键……（Esc 取消）",
+      "homes": [
+        "method:ConfigManagerWindow.DrawKeybindEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "[ConfigManager] Recorded keybind:": {
+      "src": "[ConfigManager] Recorded keybind:",
+      "zh": "",
+      "homes": [
+        "method:ConfigManagerWindow.HandleKeybindRecording"
+      ],
+      "seg": "dialogs"
+    },
+    "Welcome to Encounter QoL!": {
+      "src": "Welcome to Encounter QoL!",
+      "zh": "欢迎使用 Encounter QoL！",
+      "homes": [
+        "method:HelpWindow.OnGUI"
+      ],
+      "seg": "dialogs"
+    },
+    "Encounter QoL - Keybind Reference": {
+      "src": "Encounter QoL - Keybind Reference",
+      "zh": "Encounter QoL - 按键参考",
+      "homes": [
+        "method:HelpWindow.OnGUI"
+      ],
+      "seg": "dialogs"
+    },
+    "Thanks for using Encounter QoL!": {
+      "src": "Thanks for using Encounter QoL!",
+      "zh": "感谢使用 Encounter QoL！",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Encounter QoL combines its settings and configurable hotkeys in the built-in configuration manager.": {
+      "src": "Encounter QoL combines its settings and configurable hotkeys in the built-in configuration manager.",
+      "zh": "Encounter QoL 把设置和可配置快捷键都整合进了内置的配置管理器。",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Quick Access": {
+      "src": "Quick Access",
+      "zh": "快速取用",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Open the Encounter QoL configuration manager.": {
+      "src": "Open the Encounter QoL configuration manager.",
+      "zh": "打开 Encounter QoL 配置管理器。",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Open the Keybind Reference. It lists built-in controls that are not configurable in F8, plus every configurable Encounter QoL hotkey and its current binding.": {
+      "src": "Open the Keybind Reference. It lists built-in controls that are not configurable in F8, plus every configurable Encounter QoL hotkey and its current binding.",
+      "zh": "打开按键参考。里面列出无法在 F8 里配置的内置操作，以及所有可配置的 Encounter 快捷键",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Ideas, Feedback & Feature Requests": {
+      "src": "Ideas, Feedback & Feature Requests",
+      "zh": "想法、反馈与功能请求",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Have an idea for Encounter QoL or a feature you would like to see? Reach out on Discord:": {
+      "src": "Have an idea for Encounter QoL or a feature you would like to see? Reach out on Discord:",
+      "zh": "对 Encounter QoL 有想法，或者想看到某个功能？来 Discord 找我们：",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Encounter9201": {
+      "src": "Encounter9201",
+      "zh": "",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Do Not Show Again": {
+      "src": "Do Not Show Again",
+      "zh": "不再显示",
+      "homes": [
+        "method:HelpWindow.DrawWelcomeWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Complete Encounter QoL controls": {
+      "src": "Complete Encounter QoL controls",
+      "zh": "Encounter QoL 全部操作说明",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Built-in controls below are fixed behaviors. The configurable section is read directly from Encounter QoL's F8 settings, so it always shows your current bindings.": {
+      "src": "Built-in controls below are fixed behaviors. The configurable section is read directly from Encounter QoL's F8 settings, so it always shows your current bindings.",
+      "zh": "下面这些内置操作是固定行为。可配置的那部分直接读取 Encounter QoL 的 F8 设置，",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Built-In Controls - Not Configurable in F8": {
+      "src": "Built-In Controls - Not Configurable in F8",
+      "zh": "内置操作——无法在 F8 里配置",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Alt + Left Click": {
+      "src": "Alt + Left Click",
+      "zh": "Alt + 左键",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Move a full stack between your inventory and the currently open storage container.": {
+      "src": "Move a full stack between your inventory and the currently open storage container.",
+      "zh": "把一整摞物品在你背包与当前打开的容器之间移动。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Hold": {
+      "src": "Hold",
+      "zh": "按住",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Revive a nearby fallen teammate while playing multiplayer.": {
+      "src": "Revive a nearby fallen teammate while playing multiplayer.",
+      "zh": "联机时复活附近倒下的队友。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Left Click - Respawn Now": {
+      "src": "Left Click - Respawn Now",
+      "zh": "左键——立即复活",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "While waiting for revival, click Respawn Now to respawn normally instead.": {
+      "src": "While waiting for revival, click Respawn Now to respawn normally instead.",
+      "zh": "等待复活时，点「立即复活」改为按正常方式复活。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "While hovering a known Hammer build piece, pull the materials needed for one placement from usable chests within 30 m.": {
+      "src": "While hovering a known Hammer build piece, pull the materials needed for one placement from usable chests within 30 m.",
+      "zh": "悬停在已知的锤子建造件上时，从 30 米内可用箱子里取来一次摆放所需的材料。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Max-fill a supported processor's material or fuel input.": {
+      "src": "Max-fill a supported processor's material or fuel input.",
+      "zh": "把受支持的加工设施的材料或燃料口一次填满。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Left Ctrl": {
+      "src": "Left Ctrl",
+      "zh": "左 Ctrl",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Command a tame to Follow or Stay.": {
+      "src": "Command a tame to Follow or Stay.",
+      "zh": "命令驯服动物跟随或待命。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "While using a Hoe or Cultivator terrain action, cycle the terrain-effect radius.": {
+      "src": "While using a Hoe or Cultivator terrain action, cycle the terrain-effect radius.",
+      "zh": "使用锄头或耕耘机做地形操作时，循环切换地形效果半径。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "W / A / S / D": {
+      "src": "W / A / S / D",
+      "zh": "W / A / S / D",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Move while Build Camera is active.": {
+      "src": "Move while Build Camera is active.",
+      "zh": "建造相机启用时移动。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Look around while Build Camera is active.": {
+      "src": "Look around while Build Camera is active.",
+      "zh": "建造相机启用时环顾四周。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Move upward while Build Camera is active.": {
+      "src": "Move upward while Build Camera is active.",
+      "zh": "建造相机启用时向上移动。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Leave Build Camera when switching hotbar equipment or using the game's Hide action.": {
+      "src": "Leave Build Camera when switching hotbar equipment or using the game's Hide action.",
+      "zh": "切换快捷栏装备、或使用游戏的「隐藏」动作时，退出建造相机。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Left Mouse Drag": {
+      "src": "Left Mouse Drag",
+      "zh": "鼠标左键拖动",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "While the Valheim menu is open, drag the compact Inventory HUD to reposition it.": {
+      "src": "While the Valheim menu is open, drag the compact Inventory HUD to reposition it.",
+      "zh": "Valheim 菜单打开时，可以拖动紧凑版背包 HUD 来挪位置。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Mouse Wheel": {
+      "src": "Mouse Wheel",
+      "zh": "鼠标滚轮",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Zoom the character preview on the character selection screen.": {
+      "src": "Zoom the character preview on the character selection screen.",
+      "zh": "在角色选择界面缩放角色预览。",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Configurable Keybinds - Available in F8": {
+      "src": "Configurable Keybinds - Available in F8",
+      "zh": "可配置快捷键——在 F8 里可用",
+      "homes": [
+        "method:HelpWindow.DrawReferenceWindow"
+      ],
+      "seg": "dialogs"
+    },
+    "Encounter QoL configuration entries could not be discovered.": {
+      "src": "Encounter QoL configuration entries could not be discovered.",
+      "zh": "",
+      "homes": [
+        "method:HelpWindow.DrawConfigurableKeybinds"
+      ],
+      "seg": "dialogs"
+    },
+    "Unbound": {
+      "src": "Unbound",
+      "zh": "未绑定",
+      "homes": [
+        "method:HelpWindow.DrawConfigurableKeybinds",
+        "method:HelpWindow.CurrentShortcut"
+      ],
+      "seg": "dialogs"
+    },
+    "No configurable Encounter QoL hotkeys were found.": {
+      "src": "No configurable Encounter QoL hotkeys were found.",
+      "zh": "",
+      "homes": [
+        "method:HelpWindow.DrawConfigurableKeybinds"
+      ],
+      "seg": "dialogs"
+    },
+    "Grid Size": {
+      "src": "Grid Size",
+      "zh": "网格大小",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Sleep Vote -": {
+      "src": "Sleep Vote -",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "s\nYou are already YES - waiting on the others\nNo response = YES": {
+      "src": "s\nYou are already YES - waiting on the others\nNo response = YES",
+      "zh": "秒\n你已经是「是」了——正在等其他人\n不回应＝同意",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "You voted YES - waiting on the others": {
+      "src": "You voted YES - waiting on the others",
+      "zh": "你投了「同意」——正在等其他人",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "No response = YES": {
+      "src": "No response = YES",
+      "zh": "不回应＝同意",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Sleep Vote - 0s\nNo response - counted as YES\nStarting sleep...": {
+      "src": "Sleep Vote - 0s\nNo response - counted as YES\nStarting sleep...",
+      "zh": "睡眠投票 - 0 秒\n不回应 - 视为同意\n开始入睡……",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "s\n[Enter] YES     [Backspace] NO\nNo response = YES": {
+      "src": "s\n[Enter] YES     [Backspace] NO\nNo response = YES",
+      "zh": "秒\n[回车] 同意     [退格] 拒绝\n不回应＝同意",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Eye Color": {
+      "src": "Eye Color",
+      "zh": "眼睛颜色",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Blue": {
+      "src": "Blue",
+      "zh": "蓝色",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Heterochromia": {
+      "src": "Heterochromia",
+      "zh": "异色瞳",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Right Eye": {
+      "src": "Right Eye",
+      "zh": "右眼",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Left Eye": {
+      "src": "Left Eye",
+      "zh": "左眼",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Search recipes...": {
+      "src": "Search recipes...",
+      "zh": "搜索配方……",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Next": {
+      "src": "Next",
+      "zh": "下一个",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "H": {
+      "src": "H",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Deaths:": {
+      "src": "Deaths:",
+      "zh": "",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Deaths: 0": {
+      "src": "Deaths: 0",
+      "zh": "死亡：0",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Farming": {
+      "src": "Farming",
+      "zh": "耕作",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.AnyBiomeCropsModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Plant Grid Snapping Toggle Key": {
+      "src": "Plant Grid Snapping Toggle Key",
+      "zh": "种植网格吸附开关键",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Toggle intelligent plant-grid snapping on or off.": {
+      "src": "Toggle intelligent plant-grid snapping on or off.",
+      "zh": "开关智能种植网格吸附。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Auto Replant Toggle Key": {
+      "src": "Auto Replant Toggle Key",
+      "zh": "自动补种开关键",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Toggle automatic crop replanting on or off.": {
+      "src": "Toggle automatic crop replanting on or off.",
+      "zh": "开关作物自动补种。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant Grid Snapping": {
+      "src": "Plant Grid Snapping",
+      "zh": "种植网格吸附",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Whether intelligent plant-grid snapping is currently active. F10 toggles this setting.": {
+      "src": "Whether intelligent plant-grid snapping is currently active. F10 toggles this setting.",
+      "zh": "智能种植网格吸附当前是否启用。F10 可以切换这一项。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Auto Replant": {
+      "src": "Auto Replant",
+      "zh": "自动补种",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Whether harvested crops are automatically replanted when requirements are available. F6 toggles this setting.": {
+      "src": "Whether harvested crops are automatically replanted when requirements are available. F6 toggles this setting.",
+      "zh": "条件满足时，收获的作物是否自动补种。F6 可以切换这一项。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant Grid Modifier Key": {
+      "src": "Plant Grid Modifier Key",
+      "zh": "种植网格修饰键",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Hold this key while using the plant grid resize keys.": {
+      "src": "Hold this key while using the plant grid resize keys.",
+      "zh": "使用种植网格缩放键时按住这个键。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant Grid Increase Columns Key": {
+      "src": "Plant Grid Increase Columns Key",
+      "zh": "种植网格加列键",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Increase plant grid columns by one.": {
+      "src": "Increase plant grid columns by one.",
+      "zh": "种植网格列数加一。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Plant Grid Decrease Columns Key": {
+      "src": "Plant Grid Decrease Columns Key",
+      "zh": "种植网格减列键",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Decrease plant grid columns by one.": {
+      "src": "Decrease plant grid columns by one.",
+      "zh": "种植网格列数减一。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Plant Grid Increase Rows Key": {
+      "src": "Plant Grid Increase Rows Key",
+      "zh": "种植网格加行键",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Increase plant grid rows by one.": {
+      "src": "Increase plant grid rows by one.",
+      "zh": "种植网格行数加一。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Plant Grid Decrease Rows Key": {
+      "src": "Plant Grid Decrease Rows Key",
+      "zh": "种植网格减行键",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Decrease plant grid rows by one.": {
+      "src": "Decrease plant grid rows by one.",
+      "zh": "种植网格行数减一。",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyConfig..ctor",
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Off": {
+      "src": "Off",
+      "zh": "关",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyInput.Postfix",
+        "method:EncounterQoL.Modules.FireplaceHoverDetails.GetPauseReason",
+        "method:EncounterQoL.Modules.PlantGridModule.FinishPlantHudSetup",
+        "method:EncounterQoL.Modules.PlantGridModule.TryToggleAutoReplant",
+        "method:EncounterQoL.Modules.PlantGridModule.TryToggleSnapping"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:Advize_PlantEasily.EncounterPlantEasilyKeyHints.StartPostfix",
+        "method:EncounterQoL.Modules.BetterSleepModule.Initialize",
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize",
+        "method:EncounterQoL.Modules.MapSyncModule.Initialize",
+        "method:EncounterQoL.Modules.SkipIntroModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:Advize_PlantEasily.CollisionScanner..cctor",
+        "method:EncounterQoL.Modules.BuildingWeatherModule.GetCoverMask",
+        "method:EncounterQoL.Modules.PlantGridModule.GetSnapMask"
+      ],
+      "seg": "tips"
+    },
+    "DrawerContainer, itemdrawers": {
+      "src": "DrawerContainer, itemdrawers",
+      "zh": "",
+      "homes": [
+        "method:MultiUserChest.ItemDrawerCompat..cctor",
+        "method:MultiUserChest.ItemDrawerCompat.UpdateItemOfDrawer"
+      ],
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载货",
+      "homes": [
+        "method:EncounterQoL.Modules.BlacksmithChestModule/PlayerLoadPatch",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.Initialize",
+        "method:EncounterQoL.Modules.MaterialQualityNormalizationModule.Initialize",
+        "method:MultiUserChest.Patches.InventoryLoadPatch/<TargetMethods>d__0.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Pickup": {
+      "src": "Pickup",
+      "zh": "拾取",
+      "homes": [
+        "method:EncounterQoL.Modules.PickupAndSpearModule.Initialize",
+        "method:MultiUserChest.Patches.PickupPatch.HaveEmptySlotPrefix"
+      ],
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:EncounterQoL.Modules.AchievementFreedomModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Active Server Time": {
+      "src": "Active Server Time",
+      "zh": "服务器活跃时间",
+      "homes": [
+        "method:EncounterQoL.Modules.ActiveServerTimeModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Grow Crops In Any Biome": {
+      "src": "Grow Crops In Any Biome",
+      "zh": "作物可在任何生态区生长",
+      "homes": [
+        "method:EncounterQoL.Modules.AnyBiomeCropsModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Allows crops to grow outside their normal biome restrictions. All other vanilla growth requirements remain unchanged.": {
+      "src": "Allows crops to grow outside their normal biome restrictions. All other vanilla growth requirements remain unchanged.",
+      "zh": "允许作物在原本不属于它生态区的地方生长。其它原版生长条件保持不变。",
+      "homes": [
+        "method:EncounterQoL.Modules.AnyBiomeCropsModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Area Repair & Vehicle Maintenance": {
+      "src": "Area Repair & Vehicle Maintenance",
+      "zh": "区域修复与载具维护",
+      "homes": [
+        "method:EncounterQoL.Modules.AreaRepairModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Repair": {
+      "src": "Repair",
+      "zh": "修理",
+      "homes": [
+        "method:EncounterQoL.Modules.AreaRepairModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.AreaRepairModule.PlayerRemovePiecePrefix",
+        "method:EncounterQoL.Modules.AreaRepairModule.PlayerRepairPrefix",
+        "method:EncounterQoL.Modules.FavoriteItemsModule..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Boat": {
+      "src": "Boat",
+      "zh": "船",
+      "homes": [
+        "method:EncounterQoL.Modules.AreaRepairModule.PlayerRemovePiecePrefix",
+        "method:EncounterQoL.Modules.AreaRepairModule.PlayerRepairPrefix"
+      ],
+      "seg": "tips"
+    },
+    "Boat cannot be dismantled while a player is aboard.": {
+      "src": "Boat cannot be dismantled while a player is aboard.",
+      "zh": "船上有玩家时不能拆船。",
+      "homes": [
+        "method:EncounterQoL.Modules.AreaRepairModule.PlayerRemovePiecePrefix"
+      ],
+      "seg": "tips"
+    },
+    "Cart must be detached before dismantling.": {
+      "src": "Cart must be detached before dismantling.",
+      "zh": "拆板车前必须先把它解开。",
+      "homes": [
+        "method:EncounterQoL.Modules.AreaRepairModule.PlayerRemovePiecePrefix"
+      ],
+      "seg": "tips"
+    },
+    "Auto-Pickup Range": {
+      "src": "Auto-Pickup Range",
+      "zh": "自动拾取范围",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoPickupRangeModule.Initialize",
+        "method:EncounterQoL.Modules.AutoPickupRangeModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Distance (meters, 2-20)": {
+      "src": "Distance (meters, 2-20)",
+      "zh": "距离（米，2-20）",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoPickupRangeModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum automatic pickup distance for ordinary items. Valid range: 2 to 20 meters. Protected thrown spears retain their existing independent 20m recovery behavior.": {
+      "src": "Maximum automatic pickup distance for ordinary items. Valid range: 2 to 20 meters. Protected thrown spears retain their existing independent 20m recovery behavior.",
+      "zh": "普通物品的自动拾取最大距离。有效范围 2 到 20 米。受保护的投掷长矛保持原有范围",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoPickupRangeModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Auto Repair": {
+      "src": "Auto Repair",
+      "zh": "自动修理",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoRepairModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Auto Sort": {
+      "src": "Auto Sort",
+      "zh": "自动整理",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "背包",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.Initialize",
+        "method:EncounterQoL.Modules.QuickStackModule.Initialize",
+        "method:EncounterQoL.Modules.RecycleModule.Initialize",
+        "method:EncounterQoL.Modules.TrashModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Auto Sort Key": {
+      "src": "Auto Sort Key",
+      "zh": "自动整理键",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Sort the regular backpack while leaving the vanilla hotbar, equipped items, and all dedicated Extra Slots untouched. Default: Shift+PageUp.": {
+      "src": "Sort the regular backpack while leaving the vanilla hotbar, equipped items, and all dedicated Extra Slots untouched. Default: Shift+PageUp.",
+      "zh": "只整理普通背包，不动原版快捷栏、已装备物品和所有专属额外栏位。默认",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Auto Sort Chest Key": {
+      "src": "Auto Sort Chest Key",
+      "zh": "自动整理箱子键",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Sort the currently open storage container. Default: Shift+PageDown.": {
+      "src": "Sort the currently open storage container. Default: Shift+PageDown.",
+      "zh": "整理当前打开的容器。默认：Shift+PageDown。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Sorting shared container...": {
+      "src": "Sorting shared container...",
+      "zh": "正在整理共享容器……",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.BeginRemoteSort"
+      ],
+      "seg": "tips"
+    },
+    "Container sort cancelled: place the held item first.": {
+      "src": "Container sort cancelled: place the held item first.",
+      "zh": "整理已取消：请先把手上的物品放下。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.ProcessRemoteSort"
+      ],
+      "seg": "tips"
+    },
+    "Container already sorted.": {
+      "src": "Container already sorted.",
+      "zh": "容器已经整理过了。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.ProcessRemoteSort",
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortContainer"
+      ],
+      "seg": "tips"
+    },
+    "Container sorted.": {
+      "src": "Container sorted.",
+      "zh": "容器已整理。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.ProcessRemoteSort",
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortContainer"
+      ],
+      "seg": "tips"
+    },
+    "Container sort could not continue.": {
+      "src": "Container sort could not continue.",
+      "zh": "容器整理无法继续。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.ProcessRemoteSort"
+      ],
+      "seg": "tips"
+    },
+    "Container sort stopped because a move was rejected.": {
+      "src": "Container sort stopped because a move was rejected.",
+      "zh": "整理中途停止，因为有一次移动被拒绝。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.ProcessRemoteSort"
+      ],
+      "seg": "tips"
+    },
+    "Container sort stopped after too many moves.": {
+      "src": "Container sort stopped after too many moves.",
+      "zh": "整理中途停止，因为移动次数过多。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.ProcessRemoteSort"
+      ],
+      "seg": "tips"
+    },
+    "Place the held item before sorting.": {
+      "src": "Place the held item before sorting.",
+      "zh": "整理前请先把手上的物品放下。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortContainer",
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortPlayer"
+      ],
+      "seg": "tips"
+    },
+    "Inventory already sorted.": {
+      "src": "Inventory already sorted.",
+      "zh": "背包已经整理过了。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortPlayer"
+      ],
+      "seg": "tips"
+    },
+    "Inventory sorted.": {
+      "src": "Inventory sorted.",
+      "zh": "背包已整理。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortPlayer"
+      ],
+      "seg": "tips"
+    },
+    "Open a storage container before sorting.": {
+      "src": "Open a storage container before sorting.",
+      "zh": "整理前请先打开一个储物容器。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortContainer"
+      ],
+      "seg": "tips"
+    },
+    "This container cannot be sorted safely.": {
+      "src": "This container cannot be sorted safely.",
+      "zh": "这个容器无法安全整理。",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.TrySortContainer"
+      ],
+      "seg": "tips"
+    },
+    "Portals": {
+      "src": "Portals",
+      "zh": "传送门",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, normally restricted carried items may pass through portals. World-level portal availability rules such as No Portals remain authoritative.": {
+      "src": "When enabled, normally restricted carried items may pass through portals. World-level portal availability rules such as No Portals remain authoritative.",
+      "zh": "开启后，通常受限的携带物品可以通过传送门。世界级的传送门可用规则等设置仍然生效",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "This portal uses vanilla tag linking; use a unique name for the list.": {
+      "src": "This portal uses vanilla tag linking; use a unique name for the list.",
+      "zh": "这个传送门用的是原版的标签连接；列表里请用唯一的名称。",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule/PortalInteractPatch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Teleport": {
+      "src": "Teleport",
+      "zh": "传送",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule/TeleportPortalPatch"
+      ],
+      "seg": "tips"
+    },
+    "everyone entered beds normally": {
+      "src": "everyone entered beds normally",
+      "zh": "所有人都正常上床了",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.EverybodyIsTryingToSleepPostfix"
+      ],
+      "seg": "tips"
+    },
+    "nobody remains in bed": {
+      "src": "nobody remains in bed",
+      "zh": "床上已经没人了",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.EverybodyIsTryingToSleepPostfix"
+      ],
+      "seg": "tips"
+    },
+    "all remaining players voted yes": {
+      "src": "all remaining players voted yes",
+      "zh": "其余所有玩家都投了同意",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.EverybodyIsTryingToSleepPostfix"
+      ],
+      "seg": "tips"
+    },
+    "30 second timeout defaulted to yes": {
+      "src": "30 second timeout defaulted to yes",
+      "zh": "30 秒超时，默认算作同意",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.EverybodyIsTryingToSleepPostfix"
+      ],
+      "seg": "tips"
+    },
+    "Blacksmith's Chest": {
+      "src": "Blacksmith's Chest",
+      "zh": "铁匠箱",
+      "homes": [
+        "method:EncounterQoL.Modules.BlacksmithChestModule.TryInitialize",
+        "method:EncounterQoL.Modules.BlacksmithChestModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Stores kiln and smelter materials. Loaded processors within 20 meters automatically pull compatible fuel and inputs from it.": {
+      "src": "Stores kiln and smelter materials. Loaded processors within 20 meters automatically pull compatible fuel and inputs from it.",
+      "zh": "存放窑炉和冶炼炉的材料。20 米内已装料的加工设施会自动从里面取相配的燃料与原料",
+      "homes": [
+        "method:EncounterQoL.Modules.BlacksmithChestModule.TryInitialize"
+      ],
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:EncounterQoL.Modules.BlacksmithChestModule/SmelterSpawnCoalPatch"
+      ],
+      "seg": "tips"
+    },
+    "Build Camera": {
+      "src": "Build Camera",
+      "zh": "建造相机",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildCameraModule.Initialize",
+        "method:EncounterQoL.Modules.BuildCameraModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Toggle Build Camera": {
+      "src": "Toggle Build Camera",
+      "zh": "开关建造相机",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildCameraModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Toggle the detached Hammer build camera. Default: Shift+B.": {
+      "src": "Toggle the detached Hammer build camera. Default: Shift+B.",
+      "zh": "开关脱离角色的锤子建造相机。默认：Shift+B。",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildCameraModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildCameraModule.EquipmentChangeRequested",
+        "method:EncounterQoL.Modules.ExtraSlotsUi.CreateBar"
+      ],
+      "seg": "tips"
+    },
+    "Building Weather Protection": {
+      "src": "Building Weather Protection",
+      "zh": "建筑防风雨保护",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildingWeatherModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Character Eye Colors": {
+      "src": "Character Eye Colors",
+      "zh": "角色眼睛颜色",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Added Eye Color and Heterochromia controls to character creation.": {
+      "src": "Added Eye Color and Heterochromia controls to character creation.",
+      "zh": "角色创建界面新增了眼睛颜色与异色瞳控制。",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.EnsureEyeUi"
+      ],
+      "seg": "tips"
+    },
+    "Red": {
+      "src": "Red",
+      "zh": "红",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "Green": {
+      "src": "Green",
+      "zh": "绿色",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "Black": {
+      "src": "Black",
+      "zh": "黑",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "White": {
+      "src": "White",
+      "zh": "白",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "Orange": {
+      "src": "Orange",
+      "zh": "橙色",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "Yellow": {
+      "src": "Yellow",
+      "zh": "黄色",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "Purple": {
+      "src": "Purple",
+      "zh": "紫色",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "Pink": {
+      "src": "Pink",
+      "zh": "粉色",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterEyeColorModule..cctor",
+        "method:EncounterQoL.Modules.CharacterEyeColorModule.GetTargetColor"
+      ],
+      "seg": "tips"
+    },
+    "Kills": {
+      "src": "Kills",
+      "zh": "击杀",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "tips"
+    },
+    "Deaths": {
+      "src": "Deaths",
+      "zh": "死亡",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix",
+        "method:EncounterQoL.Modules.PersonalDeathCounterModule.CreateHud"
+      ],
+      "seg": "tips"
+    },
+    "Builds": {
+      "src": "Builds",
+      "zh": "建造",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "tips"
+    },
+    "Jumps": {
+      "src": "Jumps",
+      "zh": "跳跃",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "tips"
+    },
+    "Sleep": {
+      "src": "Sleep",
+      "zh": "睡眠",
+      "homes": [
+        "method:EncounterQoL.Modules.CharacterSelectionStatsModule.UpdateCharacterListPostfix"
+      ],
+      "seg": "tips"
+    },
+    "Chest Recipe Discovery": {
+      "src": "Chest Recipe Discovery",
+      "zh": "开箱探索配方",
+      "homes": [
+        "method:EncounterQoL.Modules.ChestRecipeDiscoveryModule.Initialize",
+        "method:EncounterQoL.Modules.ChestRecipeDiscoveryModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Opening a container teaches the local player the items inside for normal Valheim recipe discovery without moving or consuming them.": {
+      "src": "Opening a container teaches the local player the items inside for normal Valheim recipe discovery without moving or consuming them.",
+      "zh": "打开容器时会教本地玩家认识里面的物品，用于原版的配方发现，不搬动也不消耗任何东西",
+      "homes": [
+        "method:EncounterQoL.Modules.ChestRecipeDiscoveryModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "No fire": {
+      "src": "No fire",
+      "zh": "没有火",
+      "homes": [
+        "method:EncounterQoL.Modules.CookingStationHoverDetails.IsActivelyCooking"
+      ],
+      "seg": "tips"
+    },
+    "No fuel": {
+      "src": "No fuel",
+      "zh": "没有燃料",
+      "homes": [
+        "method:EncounterQoL.Modules.CookingStationHoverDetails.IsActivelyCooking"
+      ],
+      "seg": "tips"
+    },
+    "Temporary proof setting. This module can be removed once the first real QoL feature exists.": {
+      "src": "Temporary proof setting. This module can be removed once the first real QoL feature exists.",
+      "zh": "临时的验证用设置。第一个真正的体验功能做出来后这个模块就会被删掉。",
+      "homes": [
+        "method:EncounterQoL.Modules.CoreProofModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Temporary shared value used to verify authoritative configuration and live changes.": {
+      "src": "Temporary shared value used to verify authoritative configuration and live changes.",
+      "zh": "临时的共享值，用来验证权威配置与实时改动能正常工作。",
+      "homes": [
+        "method:EncounterQoL.Modules.CoreProofModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "initial load": {
+      "src": "initial load",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.CoreProofModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "live change": {
+      "src": "live change",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.CoreProofModule.OnSettingChanged"
+      ],
+      "seg": "tips"
+    },
+    "live synchronization": {
+      "src": "live synchronization",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.CoreProofModule.OnConfigurationSynchronized"
+      ],
+      "seg": "tips"
+    },
+    "initial synchronization": {
+      "src": "initial synchronization",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.CoreProofModule.OnConfigurationSynchronized"
+      ],
+      "seg": "tips"
+    },
+    "Swords": {
+      "src": "Swords",
+      "zh": "剑",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Knives": {
+      "src": "Knives",
+      "zh": "小刀",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Clubs": {
+      "src": "Clubs",
+      "zh": "棍",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Polearms": {
+      "src": "Polearms",
+      "zh": "长柄武器",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Spears": {
+      "src": "Spears",
+      "zh": "长矛",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Axes": {
+      "src": "Axes",
+      "zh": "斧",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Bows": {
+      "src": "Bows",
+      "zh": "弓",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Crossbows": {
+      "src": "Crossbows",
+      "zh": "弩",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Magic": {
+      "src": "Magic",
+      "zh": "魔法",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Unarmed": {
+      "src": "Unarmed",
+      "zh": "徒手",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Shields": {
+      "src": "Shields",
+      "zh": "盾牌",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel",
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Ammo": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.AmmoCountSettingChanged",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.ApplyLoadedInventoryLayout",
+        "method:EncounterQoL.Modules.ExtraSlotsUi.CreateHud"
+      ],
+      "seg": "tips"
+    },
+    "Food": {
+      "src": "Food",
+      "zh": "食物",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.ApplyLoadedInventoryLayout",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.FoodCountSettingChanged",
+        "method:EncounterQoL.Modules.ExtraSlotsUi.CreateHud"
+      ],
+      "seg": "tips"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Materials": {
+      "src": "Materials",
+      "zh": "材料",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Utility": {
+      "src": "Utility",
+      "zh": "功能",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel",
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ],
+      "seg": "tips"
+    },
+    "Other": {
+      "src": "Other",
+      "zh": "其他",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ],
+      "seg": "tips"
+    },
+    "Text Area": {
+      "src": "Text Area",
+      "zh": "文本区域",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingMultiCraft.CreateAmountInput",
+        "method:EncounterQoL.Modules.CraftingRecipeSearch.CreateSearchBox"
+      ],
+      "seg": "tips"
+    },
+    "Cancel the current craft immediately.": {
+      "src": "Cancel the current craft immediately.",
+      "zh": "立即取消当前制作。",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingMultiCraft.CreateEncounterCancelButton"
+      ],
+      "seg": "tips"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingMultiCraft.CreateEncounterCancelButton"
+      ],
+      "seg": "tips"
+    },
+    "Crafting Recipe Search could not find the recipe-list parent.": {
+      "src": "Crafting Recipe Search could not find the recipe-list parent.",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingRecipeSearch.CreateSearchBox"
+      ],
+      "seg": "tips"
+    },
+    "Crafting Recipe Search could not find a text style template.": {
+      "src": "Crafting Recipe Search could not find a text style template.",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingRecipeSearch.CreateSearchBox"
+      ],
+      "seg": "tips"
+    },
+    "Extended Crafting Station Range": {
+      "src": "Extended Crafting Station Range",
+      "zh": "扩大制作台范围",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingStationRangeModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Crafting UI Improvements": {
+      "src": "Crafting UI Improvements",
+      "zh": "制作界面改进",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingUiModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Increases effectiveness while dual wielding swords.": {
+      "src": "Increases effectiveness while dual wielding swords.",
+      "zh": "双持剑时效果提升。",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Increases effectiveness while dual wielding axes.": {
+      "src": "Increases effectiveness while dual wielding axes.",
+      "zh": "双持斧时效果提升。",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Increases effectiveness while dual wielding knives.": {
+      "src": "Increases effectiveness while dual wielding knives.",
+      "zh": "双持小刀时效果提升。",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Increases effectiveness while dual wielding clubs.": {
+      "src": "Increases effectiveness while dual wielding clubs.",
+      "zh": "双持棍时效果提升。",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Combat": {
+      "src": "Combat",
+      "zh": "战斗",
+      "homes": [
+        "method:EncounterQoL.Modules.EnemyHitboxHighlightModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Enable Enemy Hitbox Highlight": {
+      "src": "Enable Enemy Hitbox Highlight",
+      "zh": "启用敌人碰撞体高亮",
+      "homes": [
+        "method:EncounterQoL.Modules.EnemyHitboxHighlightModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Show a subtle outline of nearby hostile creatures' primary collision capsules. Client-side visual only; does not change damage, targeting, or combat physics.": {
+      "src": "Show a subtle outline of nearby hostile creatures' primary collision capsules. Client-side visual only; does not change damage, targeting, or combat physics.",
+      "zh": "给附近敌对生物的主要碰撞胶囊显示一圈淡描边。纯客户端视觉，不改变任何判定",
+      "homes": [
+        "method:EncounterQoL.Modules.EnemyHitboxHighlightModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Extra Slots - Layout": {
+      "src": "Extra Slots - Layout",
+      "zh": "额外栏位——布局",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Additional Inventory Rows": {
+      "src": "Additional Inventory Rows",
+      "zh": "额外背包行",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Quick Slot Count": {
+      "src": "Quick Slot Count",
+      "zh": "快捷栏数量",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Misc Slot Count": {
+      "src": "Misc Slot Count",
+      "zh": "杂物位数量",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ammo Slot Count": {
+      "src": "Ammo Slot Count",
+      "zh": "弹药位数量",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Food Slot Count": {
+      "src": "Food Slot Count",
+      "zh": "食物位数量",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Extra Slots": {
+      "src": "Extra Slots",
+      "zh": "额外槽位",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Extra Slots - Hotkeys": {
+      "src": "Extra Slots - Hotkeys",
+      "zh": "额外栏位——快捷键",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Ammo Slot 1": {
+      "src": "Ammo Slot 1",
+      "zh": "弹药位 1",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Select Ammo Slot 1.": {
+      "src": "Select Ammo Slot 1.",
+      "zh": "选择 1 号弹药位。",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Ammo Slot 2": {
+      "src": "Ammo Slot 2",
+      "zh": "弹药位 2",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Select Ammo Slot 2.": {
+      "src": "Select Ammo Slot 2.",
+      "zh": "选择 2 号弹药位。",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Ammo Slot 3": {
+      "src": "Ammo Slot 3",
+      "zh": "弹药位 3",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Select Ammo Slot 3.": {
+      "src": "Select Ammo Slot 3.",
+      "zh": "选择 3 号弹药位。",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Food Slot 1": {
+      "src": "Food Slot 1",
+      "zh": "食物槽 1",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Use Food Slot 1.": {
+      "src": "Use Food Slot 1.",
+      "zh": "使用 1 号食物位。",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Food Slot 2": {
+      "src": "Food Slot 2",
+      "zh": "食物槽 2",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Use Food Slot 2.": {
+      "src": "Use Food Slot 2.",
+      "zh": "使用 2 号食物位。",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Food Slot 3": {
+      "src": "Food Slot 3",
+      "zh": "食物槽 3",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Use Food Slot 3.": {
+      "src": "Use Food Slot 3.",
+      "zh": "使用 3 号食物位。",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.BindHotkeys"
+      ],
+      "seg": "tips"
+    },
+    "Misc": {
+      "src": "Misc",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsModule.ApplyLoadedInventoryLayout",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.MiscCountSettingChanged"
+      ],
+      "seg": "tips"
+    },
+    "Head": {
+      "src": "Head",
+      "zh": "头部",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ],
+      "seg": "tips"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ],
+      "seg": "tips"
+    },
+    "Legs": {
+      "src": "Legs",
+      "zh": "腿甲",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ],
+      "seg": "tips"
+    },
+    "Back": {
+      "src": "Back",
+      "zh": "返回",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ],
+      "seg": "tips"
+    },
+    "Trinket": {
+      "src": "Trinket",
+      "zh": "护符",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ],
+      "seg": "tips"
+    },
+    "Quick": {
+      "src": "Quick",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.CreateHud"
+      ],
+      "seg": "tips"
+    },
+    "Bottom": {
+      "src": "Bottom",
+      "zh": "底部",
+      "homes": [
+        "method:EncounterQoL.Modules.FavoriteItemsModule.CreateBorder"
+      ],
+      "seg": "tips"
+    },
+    "Unfavorite this item before moving it to a container.": {
+      "src": "Unfavorite this item before moving it to a container.",
+      "zh": "把物品移进容器前，请先取消收藏。",
+      "homes": [
+        "method:EncounterQoL.Modules.FavoriteItemsModule.BlockFavoriteTransfer",
+        "method:EncounterQoL.Modules.FavoriteItemsModule/InventoryGridDropItemPatch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Raft": {
+      "src": "Raft",
+      "zh": "木筏",
+      "homes": [
+        "method:EncounterQoL.Modules.FavoriteItemsModule..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Karve": {
+      "src": "Karve",
+      "zh": "维京船",
+      "homes": [
+        "method:EncounterQoL.Modules.FavoriteItemsModule..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Equipped items cannot be favorited.": {
+      "src": "Equipped items cannot be favorited.",
+      "zh": "已装备的物品不能收藏。",
+      "homes": [
+        "method:EncounterQoL.Modules.FavoriteItemsModule/InventoryGuiUpdatePatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Unfavorite this item before dropping it.": {
+      "src": "Unfavorite this item before dropping it.",
+      "zh": "丢弃前请先取消收藏。",
+      "homes": [
+        "method:EncounterQoL.Modules.FavoriteItemsModule/HumanoidDropItemPatch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Smoke blocked": {
+      "src": "Smoke blocked",
+      "zh": "烟雾受阻",
+      "homes": [
+        "method:EncounterQoL.Modules.FireplaceHoverDetails.GetPauseReason",
+        "method:EncounterQoL.Modules.SmelterHoverDetails.GetPauseReason"
+      ],
+      "seg": "tips"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "潮湿",
+      "homes": [
+        "method:EncounterQoL.Modules.FireplaceHoverDetails.GetPauseReason"
+      ],
+      "seg": "tips"
+    },
+    "Not burning": {
+      "src": "Not burning",
+      "zh": "没有在燃烧",
+      "homes": [
+        "method:EncounterQoL.Modules.FireplaceHoverDetails.GetPauseReason"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, player-built campfires, hearths, bonfires, and similar smoke-producing fires do not consume fuel. Dedicated lights are always fuel-free.": {
+      "src": "When enabled, player-built campfires, hearths, bonfires, and similar smoke-producing fires do not consume fuel. Dedicated lights are always fuel-free.",
+      "zh": "开启后，玩家自己造的营火、灶、篝火等冒烟的火不再消耗燃料。专门用来",
+      "homes": [
+        "method:EncounterQoL.Modules.FuelFreeLightingModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:EncounterQoL.Modules.HalfFallDamageModule/CharacterDamagePatch",
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Press G while hovering a known Hammer build piece to pull the missing materials for one placement from usable chests within 30 m.": {
+      "src": "Press G while hovering a known Hammer build piece to pull the missing materials for one placement from usable chests within 30 m.",
+      "zh": "悬停在已知的锤子建造件上按 G，可以从可用箱子里取来这一次摆放所缺的材料",
+      "homes": [
+        "method:EncounterQoL.Modules.HammerQuickPullModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "No materials required.": {
+      "src": "No materials required.",
+      "zh": "无需材料。",
+      "homes": [
+        "method:EncounterQoL.Modules.HammerQuickPullModule.TryQuickPull"
+      ],
+      "seg": "tips"
+    },
+    "All materials gathered.": {
+      "src": "All materials gathered.",
+      "zh": "材料已全部备齐。",
+      "homes": [
+        "method:EncounterQoL.Modules.HammerQuickPullModule.TryQuickPull"
+      ],
+      "seg": "tips"
+    },
+    "EncounterQoL_HaulingUnlocked": {
+      "src": "EncounterQoL_HaulingUnlocked",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.HaulingModule.EquipItemPostfix",
+        "method:EncounterQoL.Modules.HaulingModule.IsUnlocked"
+      ],
+      "seg": "tips"
+    },
+    "Increases maximum carry weight by 25 per level.": {
+      "src": "Increases maximum carry weight by 25 per level.",
+      "zh": "每级增加 25 点最大负重。",
+      "homes": [
+        "method:EncounterQoL.Modules.HaulingModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Hauling permanently unlocked after equipping Megingjord.": {
+      "src": "Hauling permanently unlocked after equipping Megingjord.",
+      "zh": "装备梅金吉奥德腰带后，「搬运」已永久解锁。",
+      "homes": [
+        "method:EncounterQoL.Modules.HaulingModule.EquipItemPostfix"
+      ],
+      "seg": "tips"
+    },
+    "mead": {
+      "src": "mead",
+      "zh": "蜜酒",
+      "homes": [
+        "method:EncounterQoL.Modules.HotbarAmmoModule.UpdateElement"
+      ],
+      "seg": "tips"
+    },
+    "Increased Comfort Radius": {
+      "src": "Increased Comfort Radius",
+      "zh": "扩大舒适范围",
+      "homes": [
+        "method:EncounterQoL.Modules.IncreasedComfortRadiusModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Instant Armor Equip and Unequip": {
+      "src": "Instant Armor Equip and Unequip",
+      "zh": "瞬间穿脱盔甲",
+      "homes": [
+        "method:EncounterQoL.Modules.InstantArmorModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Item Comparison Tooltips": {
+      "src": "Item Comparison Tooltips",
+      "zh": "物品对比提示",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Durability": {
+      "src": "Durability",
+      "zh": "耐久",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Movement": {
+      "src": "Movement",
+      "zh": "移动",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Eitr Regen": {
+      "src": "Eitr Regen",
+      "zh": "埃达之能恢复",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Attack Stamina Modifier": {
+      "src": "Attack Stamina Modifier",
+      "zh": "攻击精力修正",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Block Stamina Modifier": {
+      "src": "Block Stamina Modifier",
+      "zh": "格挡精力修正",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Dodge Stamina Modifier": {
+      "src": "Dodge Stamina Modifier",
+      "zh": "闪避精力修正",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Run Stamina Modifier": {
+      "src": "Run Stamina Modifier",
+      "zh": "奔跑精力修正",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Knockback": {
+      "src": "Knockback",
+      "zh": "击退",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "Backstab": {
+      "src": "Backstab",
+      "zh": "背刺",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ],
+      "seg": "tips"
+    },
+    "<color=#FFC266><b>Compared to Equipped:": {
+      "src": "<color=#FFC266><b>Compared to Equipped:",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.StripComparison"
+      ],
+      "seg": "tips"
+    },
+    "Blunt": {
+      "src": "Blunt",
+      "zh": "锤击",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Slash": {
+      "src": "Slash",
+      "zh": "劈砍",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Pierce": {
+      "src": "Pierce",
+      "zh": "戳刺",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Chop": {
+      "src": "Chop",
+      "zh": "劈砍",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Pickaxe": {
+      "src": "Pickaxe",
+      "zh": "镐",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Fire": {
+      "src": "Fire",
+      "zh": "火焰",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Frost": {
+      "src": "Frost",
+      "zh": "冰霜",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Lightning": {
+      "src": "Lightning",
+      "zh": "闪电",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Poison": {
+      "src": "Poison",
+      "zh": "蛊毒",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Spirit": {
+      "src": "Spirit",
+      "zh": "精神",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ],
+      "seg": "tips"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.GetLocalizedName"
+      ],
+      "seg": "tips"
+    },
+    "Item Linking": {
+      "src": "Item Linking",
+      "zh": "物品链接",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Item Link: the linked item must be in your main bag, hotbar, or Extra Slots 1-6.": {
+      "src": "Item Link: the linked item must be in your main bag, hotbar, or Extra Slots 1-6.",
+      "zh": "物品链接：被链接的物品必须在主背包、快捷栏或 1 到 6 号额外栏位里。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryArmLink"
+      ],
+      "seg": "tips"
+    },
+    "Item Link: only shields or compatible dual-wield weapons can be linked.": {
+      "src": "Item Link: only shields or compatible dual-wield weapons can be linked.",
+      "zh": "物品链接：只有盾或可配对的双持武器能被链接。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryArmLink"
+      ],
+      "seg": "tips"
+    },
+    "Item Link: click a one-handed weapon.": {
+      "src": "Item Link: click a one-handed weapon.",
+      "zh": "物品链接：点击一件单手武器。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryArmLink"
+      ],
+      "seg": "tips"
+    },
+    "Item Link: select a weapon in your own inventory.": {
+      "src": "Item Link: select a weapon in your own inventory.",
+      "zh": "物品链接：从自己的背包里选一件武器。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryHandlePendingClick"
+      ],
+      "seg": "tips"
+    },
+    "Item Link: select a different weapon.": {
+      "src": "Item Link: select a different weapon.",
+      "zh": "物品链接：选择另一件武器。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryHandlePendingClick"
+      ],
+      "seg": "tips"
+    },
+    "Item Link: select a matching Sword, Axe, Knife, or Club.": {
+      "src": "Item Link: select a matching Sword, Axe, Knife, or Club.",
+      "zh": "物品链接：选择可配对的剑、斧、刀或棍。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryHandlePendingClick"
+      ],
+      "seg": "tips"
+    },
+    "Item Link: select a one-handed weapon.": {
+      "src": "Item Link: select a one-handed weapon.",
+      "zh": "物品链接：选择一件单手武器。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryHandlePendingClick"
+      ],
+      "seg": "tips"
+    },
+    "Item Link removed.": {
+      "src": "Item Link removed.",
+      "zh": "已解除物品链接。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryHandlePendingClick"
+      ],
+      "seg": "tips"
+    },
+    "Items linked.": {
+      "src": "Items linked.",
+      "zh": "物品已链接。",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemLinkingModule.TryHandlePendingClick"
+      ],
+      "seg": "tips"
+    },
+    "Cartography Auto Map Sync": {
+      "src": "Cartography Auto Map Sync",
+      "zh": "制图自动地图同步",
+      "homes": [
+        "method:EncounterQoL.Modules.MapSyncModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Auto Map Sync": {
+      "src": "Auto Map Sync",
+      "zh": "地图自动同步",
+      "homes": [
+        "method:EncounterQoL.Modules.MapSyncModule.RefreshLocalState",
+        "method:EncounterQoL.Modules.MapSyncModule.SwitchInteractPrefix"
+      ],
+      "seg": "tips"
+    },
+    "Automatically share exploration and map pins with other participating players.": {
+      "src": "Automatically share exploration and map pins with other participating players.",
+      "zh": "与其它同样启用的玩家自动共享探索进度和地图标记。",
+      "homes": [
+        "method:EncounterQoL.Modules.MapSyncModule.RefreshLocalState",
+        "method:EncounterQoL.Modules.MapSyncModule.SwitchInteractPrefix"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:EncounterQoL.Modules.MapSyncModule.Tick"
+      ],
+      "seg": "tips"
+    },
+    "Container Range (10-100 m)": {
+      "src": "Container Range (10-100 m)",
+      "zh": "容器范围（10-100 米）",
+      "homes": [
+        "method:EncounterQoL.Modules.NearbyContainersModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Maximum distance in meters from which nearby containers may supply materials.": {
+      "src": "Maximum distance in meters from which nearby containers may supply materials.",
+      "zh": "附近容器可供材料的最大距离（米）。",
+      "homes": [
+        "method:EncounterQoL.Modules.NearbyContainersModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Only the thrower can recover this spear.": {
+      "src": "Only the thrower can recover this spear.",
+      "zh": "只有投掷者才能捡回这支长矛。",
+      "homes": [
+        "method:EncounterQoL.Modules.PickupAndSpearModule.ItemDropInteractPrefix"
+      ],
+      "seg": "tips"
+    },
+    "Enable intelligent plant-grid snapping.": {
+      "src": "Enable intelligent plant-grid snapping.",
+      "zh": "启用智能种植网格吸附。",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Automatically replant harvested crops when planting resources are available.": {
+      "src": "Automatically replant harvested crops when planting resources are available.",
+      "zh": "有种植材料时，自动补种已收获的作物。",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Toggle Auto Replant on or off.": {
+      "src": "Toggle Auto Replant on or off.",
+      "zh": "开关自动补种。",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "Hold this key while changing the plant grid size.": {
+      "src": "Hold this key while changing the plant grid size.",
+      "zh": "改变种植网格大小时按住这个键。",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.BindConfiguration"
+      ],
+      "seg": "tips"
+    },
+    "<color=#FFD966>Plant Grid:": {
+      "src": "<color=#FFD966>Plant Grid:",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.FinishPlantHudSetup"
+      ],
+      "seg": "tips"
+    },
+    "<color=#FFD966>Plant Circle:": {
+      "src": "<color=#FFD966>Plant Circle:",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.FinishPlantHudSetup"
+      ],
+      "seg": "tips"
+    },
+    "Arrow": {
+      "src": "Arrow",
+      "zh": "箭",
+      "homes": [
+        "method:EncounterQoL.Modules.PlantGridModule.FinishPlantHudSetup"
+      ],
+      "seg": "tips"
+    },
+    "Preserve Food on Death": {
+      "src": "Preserve Food on Death",
+      "zh": "死亡时保留食物效果",
+      "homes": [
+        "method:EncounterQoL.Modules.PreserveFoodOnDeathModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Only the owner can open this tombstone.": {
+      "src": "Only the owner can open this tombstone.",
+      "zh": "只有所有者才能打开这块墓碑。",
+      "homes": [
+        "method:EncounterQoL.Modules.PrivateTombstoneModule.TombStoneInteractPrefix"
+      ],
+      "seg": "tips"
+    },
+    "Move regular inventory items into nearby chests that already contain the same compatible item type. Default: Shift+Home.": {
+      "src": "Move regular inventory items into nearby chests that already contain the same compatible item type. Default: Shift+Home.",
+      "zh": "把普通背包物品移进附近已有同类物品的箱子里。默认：Shift+Home。",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Place the held item before quick stacking.": {
+      "src": "Place the held item before quick stacking.",
+      "zh": "快速堆叠前请先把手上的物品放下。",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.TryQuickStack"
+      ],
+      "seg": "tips"
+    },
+    "No usable nearby chests.": {
+      "src": "No usable nearby chests.",
+      "zh": "附近没有可用的箱子。",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.TryQuickStack"
+      ],
+      "seg": "tips"
+    },
+    "Nothing to quick stack.": {
+      "src": "Nothing to quick stack.",
+      "zh": "没有可快速堆叠的东西。",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.TryQuickStack"
+      ],
+      "seg": "tips"
+    },
+    "chests": {
+      "src": "chests",
+      "zh": "箱子",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.TryQuickStack"
+      ],
+      "seg": "tips"
+    },
+    "chest": {
+      "src": "chest",
+      "zh": "箱子",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.TryQuickStack"
+      ],
+      "seg": "tips"
+    },
+    "Recycle": {
+      "src": "Recycle",
+      "zh": "回收",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Recycle the item stack currently held by the mouse. The recipe must be known. Default: Delete.": {
+      "src": "Recycle the item stack currently held by the mouse. The recipe must be known. Default: Delete.",
+      "zh": "回收鼠标当前拿着的那摞物品。必须已学会该配方。默认：Delete。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Move the item to your inventory before recycling.": {
+      "src": "Move the item to your inventory before recycling.",
+      "zh": "回收前请先把物品移到背包里。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "Unfavorite this item before recycling.": {
+      "src": "Unfavorite this item before recycling.",
+      "zh": "回收前请先取消收藏。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "Quest items cannot be recycled.": {
+      "src": "Quest items cannot be recycled.",
+      "zh": "任务物品不能回收。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "Recipe not known - cannot recycle.": {
+      "src": "Recipe not known - cannot recycle.",
+      "zh": "没学会配方——无法回收。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "This variable-ingredient recipe cannot be recycled exactly.": {
+      "src": "This variable-ingredient recipe cannot be recycled exactly.",
+      "zh": "这个材料可变的配方无法精确回收。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "This recipe cannot be recycled.": {
+      "src": "This recipe cannot be recycled.",
+      "zh": "这个配方不能回收。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "No exact recyclable materials were found for this item.": {
+      "src": "No exact recyclable materials were found for this item.",
+      "zh": "没有找到这件物品可精确回收的材料。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "Recycle aborted safely.": {
+      "src": "Recycle aborted safely.",
+      "zh": "回收已安全中止。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "Recycle failed safely.": {
+      "src": "Recycle failed safely.",
+      "zh": "回收已安全失败。",
+      "homes": [
+        "method:EncounterQoL.Modules.RecycleModule.TryRecycle"
+      ],
+      "seg": "tips"
+    },
+    "Revive request sent": {
+      "src": "Revive request sent",
+      "zh": "复活请求已发出",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveHoldInteraction.OnGUI"
+      ],
+      "seg": "tips"
+    },
+    "Hold E for 1 second to Revive": {
+      "src": "Hold E for 1 second to Revive",
+      "zh": "按住 E 一秒即可复活",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveHoldInteraction.OnGUI"
+      ],
+      "seg": "tips"
+    },
+    "Gravestone recovery timed out.": {
+      "src": "Gravestone recovery timed out.",
+      "zh": "墓碑回收超时。",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveRecoveryCoordinator.Tick"
+      ],
+      "seg": "tips"
+    },
+    "The original grave's complete inventory transfer could not be confirmed.": {
+      "src": "The original grave's complete inventory transfer could not be confirmed.",
+      "zh": "无法确认原坟墓里的物品是否已全部转移。",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveRecoveryCoordinator.Tick"
+      ],
+      "seg": "tips"
+    },
+    "Original gravestone unavailable.": {
+      "src": "Original gravestone unavailable.",
+      "zh": "原墓碑不可用。",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveRecoveryCoordinator.Tick"
+      ],
+      "seg": "tips"
+    },
+    "Original gravestone ownership could not be verified.": {
+      "src": "Original gravestone ownership could not be verified.",
+      "zh": "无法核实原墓碑的归属。",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveRecoveryCoordinator.Tick"
+      ],
+      "seg": "tips"
+    },
+    "Original gravestone has no items available for automatic recovery.": {
+      "src": "Original gravestone has no items available for automatic recovery.",
+      "zh": "原墓碑里没有可自动回收的物品。",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveRecoveryCoordinator.Tick"
+      ],
+      "seg": "tips"
+    },
+    "Insufficient free inventory slots.": {
+      "src": "Insufficient free inventory slots.",
+      "zh": "背包空位不够。",
+      "homes": [
+        "method:EncounterQoL.Modules.ReviveRecoveryCoordinator.Tick"
+      ],
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Sitting Health Regen - Normal (HP/s)": {
+      "src": "Sitting Health Regen - Normal (HP/s)",
+      "zh": "坐姿回血 - 正常（生命／秒）",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Extra health regenerated per second while sitting normally.": {
+      "src": "Extra health regenerated per second while sitting normally.",
+      "zh": "正常坐着时每秒额外恢复的生命值。",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Sitting Health Regen - Cold (HP/s)": {
+      "src": "Sitting Health Regen - Cold (HP/s)",
+      "zh": "坐姿回血 - 寒冷（生命／秒）",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Extra health regenerated per second while sitting with the Cold status.": {
+      "src": "Extra health regenerated per second while sitting with the Cold status.",
+      "zh": "坐着且处于寒冷状态时，每秒额外恢复的生命值。",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Sitting Health Regen - Wet or Freezing (HP/s)": {
+      "src": "Sitting Health Regen - Wet or Freezing (HP/s)",
+      "zh": "坐姿回血 - 潮湿或寒冷（生命／秒）",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Extra health regenerated per second while sitting with Wet or Freezing. This harshest tier takes priority.": {
+      "src": "Extra health regenerated per second while sitting with Wet or Freezing. This harshest tier takes priority.",
+      "zh": "坐着且处于潮湿或寒冷状态时，每秒额外恢复的生命值。这是最严苛的一档，优先适用。",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Skip Valheim's launch logos and the new-character Valkyrie/text intro. Default: Off. Startup movie settings remain controlled by Valheim.": {
+      "src": "Skip Valheim's launch logos and the new-character Valkyrie/text intro. Default: Off. Startup movie settings remain controlled by Valheim.",
+      "zh": "跳过 Valheim 的启动标志，以及新角色时的女武神／文字开场。默认：关。启动影片设置仍单独控制",
+      "homes": [
+        "method:EncounterQoL.Modules.SkipIntroModule..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Only Previously Collected Items": {
+      "src": "Only Previously Collected Items",
+      "zh": "只拾取曾收集过的物品",
+      "homes": [
+        "method:EncounterQoL.Modules.SmartAutoPickupModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, automatic pickup only collects item types that have entered this character's inventory before. Manual pickup remains allowed. Collection history is saved with the character.": {
+      "src": "When enabled, automatic pickup only collects item types that have entered this character's inventory before. Manual pickup remains allowed. Collection history is saved with the character.",
+      "zh": "开启后，自动拾取只收那些曾经进过本角色背包的物品类型。手动拾取不受限制",
+      "homes": [
+        "method:EncounterQoL.Modules.SmartAutoPickupModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Needs fuel": {
+      "src": "Needs fuel",
+      "zh": "需要燃料",
+      "homes": [
+        "method:EncounterQoL.Modules.SmelterHoverDetails.GetPauseReason"
+      ],
+      "seg": "tips"
+    },
+    "No input": {
+      "src": "No input",
+      "zh": "没有输入",
+      "homes": [
+        "method:EncounterQoL.Modules.SmelterHoverDetails.GetPauseReason"
+      ],
+      "seg": "tips"
+    },
+    "Needs roof": {
+      "src": "Needs roof",
+      "zh": "需要屋顶",
+      "homes": [
+        "method:EncounterQoL.Modules.SmelterHoverDetails.GetPauseReason"
+      ],
+      "seg": "tips"
+    },
+    "No wind": {
+      "src": "No wind",
+      "zh": "没有风",
+      "homes": [
+        "method:EncounterQoL.Modules.SmelterHoverDetails.GetPauseReason"
+      ],
+      "seg": "tips"
+    },
+    "Stump Regrowth Time (1-60 min)": {
+      "src": "Stump Regrowth Time (1-60 min)",
+      "zh": "树桩再生时间（1-60 分钟）",
+      "homes": [
+        "method:EncounterQoL.Modules.StumpRegrowthModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Real-time gameplay minutes before an intact tree stump regrows its original tree. Destroying the stump permanently prevents regrowth.": {
+      "src": "Real-time gameplay minutes before an intact tree stump regrows its original tree. Destroying the stump permanently prevents regrowth.",
+      "zh": "完整的树桩要过多少游戏内分钟才重新长出原来的树。把树桩毁掉就永远长不回来",
+      "homes": [
+        "method:EncounterQoL.Modules.StumpRegrowthModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Ready to grow up": {
+      "src": "Ready to grow up",
+      "zh": "已可成年",
+      "homes": [
+        "method:EncounterQoL.Modules.TameableHoverDetails.AppendGrowthDetails"
+      ],
+      "seg": "tips"
+    },
+    "love points": {
+      "src": "love points",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.TameableHoverDetails.AppendBreedingDetails"
+      ],
+      "seg": "tips"
+    },
+    "Follow": {
+      "src": "Follow",
+      "zh": "跟随",
+      "homes": [
+        "method:EncounterQoL.Modules.TameFollowersModule/TameableHoverPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Terrain Radius": {
+      "src": "Terrain Radius",
+      "zh": "地形半径",
+      "homes": [
+        "method:EncounterQoL.Modules.TerrainRadiusModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Trash": {
+      "src": "Trash",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.TrashModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Permanently delete the item stack currently held by the mouse. Default: Shift+End.": {
+      "src": "Permanently delete the item stack currently held by the mouse. Default: Shift+End.",
+      "zh": "永久删除鼠标当前拿着的那摞物品。默认：Shift+End。",
+      "homes": [
+        "method:EncounterQoL.Modules.TrashModule.Initialize"
+      ],
+      "seg": "tips"
+    },
+    "Move the item to your inventory before trashing.": {
+      "src": "Move the item to your inventory before trashing.",
+      "zh": "丢弃前请先把物品移到背包里。",
+      "homes": [
+        "method:EncounterQoL.Modules.TrashModule.TryTrash"
+      ],
+      "seg": "tips"
+    },
+    "Unfavorite this item before trashing.": {
+      "src": "Unfavorite this item before trashing.",
+      "zh": "丢弃前请先取消收藏。",
+      "homes": [
+        "method:EncounterQoL.Modules.TrashModule.TryTrash"
+      ],
+      "seg": "tips"
+    },
+    "Quest items cannot be trashed.": {
+      "src": "Quest items cannot be trashed.",
+      "zh": "任务物品不能丢弃。",
+      "homes": [
+        "method:EncounterQoL.Modules.TrashModule.TryTrash"
+      ],
+      "seg": "tips"
+    },
+    "Trash failed safely.": {
+      "src": "Trash failed safely.",
+      "zh": "丢弃已安全失败。",
+      "homes": [
+        "method:EncounterQoL.Modules.TrashModule.TryTrash"
+      ],
+      "seg": "tips"
+    },
+    "Ship": {
+      "src": "Ship",
+      "zh": "船",
+      "homes": [
+        "method:EncounterQoL.Modules.VehicleHoverDetails.GetShipName"
+      ],
+      "seg": "tips"
+    },
+    "Reduced Fog and Stronger Wisplight": {
+      "src": "Reduced Fog and Stronger Wisplight",
+      "zh": "减淡雾气与更强萤光",
+      "homes": [
+        "method:EncounterQoL.Modules.VisibilityModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Weapons and Tools in Water": {
+      "src": "Weapons and Tools in Water",
+      "zh": "水中的武器与工具",
+      "homes": [
+        "method:EncounterQoL.Modules.WaterEquipmentModule.get_Name"
+      ],
+      "seg": "tips"
+    },
+    "Config Manager": {
+      "src": "Config Manager",
+      "zh": "配置管理器",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable the built-in configuration manager.": {
+      "src": "Enable the built-in configuration manager.",
+      "zh": "启用内置配置管理器。",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Toggle Key": {
+      "src": "Toggle Key",
+      "zh": "开关键",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Open or close the Encounter QoL configuration manager.": {
+      "src": "Open or close the Encounter QoL configuration manager.",
+      "zh": "打开或关闭 Encounter QoL 的配置管理器。",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Open or close the Encounter QoL keybind reference. Default: F7.": {
+      "src": "Open or close the Encounter QoL keybind reference. Default: F7.",
+      "zh": "打开或关闭 Encounter QoL 的按键参考。默认：F7。",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Show Welcome On Login": {
+      "src": "Show Welcome On Login",
+      "zh": "登录时显示欢迎",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Show the Encounter QoL welcome popup for the current character when entering a world. This preference is stored per character and can also be changed with the popup's Do Not Show Again button.": {
+      "src": "Show the Encounter QoL welcome popup for the current character when entering a world. This preference is stored per character and can also be changed with the popup's Do Not Show Again button.",
+      "zh": "进入世界时给当前角色显示 Encounter QoL 的欢迎弹窗。这个偏好按角色分别保存",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerSettings.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Logs: 3": {
+      "src": "Logs: 3",
+      "zh": "原木：3",
+      "seg": "tips"
+    },
+    "Kills: 36\r\nDeaths: 8\r\nCrafts: 19\r\nBuilds: 9\r\n\r\nJumps: 371\r\nFood Eaten: 4\r\n\r\nTrees: 1\r\nLogs: 3": {
+      "src": "Kills: 36\r\nDeaths: 8\r\nCrafts: 19\r\nBuilds: 9\r\n\r\nJumps: 371\r\nFood Eaten: 4\r\n\r\nTrees: 1\r\nLogs: 3",
+      "zh": "击杀：36\n死亡：8\n制作：19\n建造：9\n\n跳跃：371\n进食：4\n\n树木：1\n原木：3",
+      "seg": "tips"
+    },
+    "Kills: 36": {
+      "src": "Kills: 36",
+      "zh": "击杀：36",
+      "seg": "runtime"
+    },
+    "Deaths: 8": {
+      "src": "Deaths: 8",
+      "zh": "死亡：8",
+      "seg": "runtime"
+    },
+    "Crafts: 19": {
+      "src": "Crafts: 19",
+      "zh": "制作：19",
+      "seg": "runtime"
+    },
+    "Builds: 9": {
+      "src": "Builds: 9",
+      "zh": "建造：9",
+      "seg": "runtime"
+    },
+    "Jumps: 371": {
+      "src": "Jumps: 371",
+      "zh": "跳跃：371",
+      "seg": "runtime"
+    },
+    "Food Eaten: 4": {
+      "src": "Food Eaten: 4",
+      "zh": "进食：4",
+      "seg": "runtime"
+    },
+    "Trees: 1": {
+      "src": "Trees: 1",
+      "zh": "树木：1",
+      "seg": "runtime"
+    },
+    "Auto Replant:": {
+      "src": "Auto Replant:",
+      "zh": ""
+    },
+    "Plant Grid Snapping:": {
+      "src": "Plant Grid Snapping:",
+      "zh": "种植网格吸附："
+    },
+    "must be empty to repair.": {
+      "src": "must be empty to repair.",
+      "zh": ""
+    },
+    "must be empty to dismantle.": {
+      "src": "must be empty to dismantle.",
+      "zh": ""
+    },
+    "Auto Repair failed while repairing items:": {
+      "src": "Auto Repair failed while repairing items:",
+      "zh": ""
+    },
+    "Blocked: Wrong biome": {
+      "src": "Blocked: Wrong biome",
+      "zh": "受阻：生态区不对"
+    },
+    "Blocked: Needs more open space": {
+      "src": "Blocked: Needs more open space",
+      "zh": "受阻：需要更多空地"
+    },
+    "Next honey: Ready now": {
+      "src": "Next honey: Ready now",
+      "zh": "下一份蜂蜜：现在就可收"
+    },
+    "Next honey:": {
+      "src": "Next honey:",
+      "zh": "下一份蜂蜜："
+    },
+    "Full: Ready now": {
+      "src": "Full: Ready now",
+      "zh": "满载：现在就可收"
+    },
+    "Full after catch-up:": {
+      "src": "Full after catch-up:",
+      "zh": ""
+    },
+    "Full in:": {
+      "src": "Full in:",
+      "zh": "满载倒计时："
+    },
+    "Full when conditions are valid": {
+      "src": "Full when conditions are valid",
+      "zh": "条件满足时即为满载"
+    },
+    "1 honey ready when conditions are valid": {
+      "src": "1 honey ready when conditions are valid",
+      "zh": "条件满足时，有 1 份蜂蜜可收"
+    },
+    "honey ready when conditions are valid": {
+      "src": "honey ready when conditions are valid",
+      "zh": "条件满足时，有蜂蜜可收"
+    },
+    "Next honey banked in:": {
+      "src": "Next honey banked in:",
+      "zh": ""
+    },
+    "Time continues accumulating": {
+      "src": "Time continues accumulating",
+      "zh": "时间仍在累积"
+    },
+    "Better Portals RPC registration failed:": {
+      "src": "Better Portals RPC registration failed:",
+      "zh": ""
+    },
+    "Portal connected to": {
+      "src": "Portal connected to",
+      "zh": "传送门已连接到"
+    },
+    "<color=orange>Connected to:</color>": {
+      "src": "<color=orange>Connected to:</color>",
+      "zh": "<color=orange>已连接到：</color>"
+    },
+    "[<color=yellow><b>Shift + E</b></color>] Portal List": {
+      "src": "[<color=yellow><b>Shift + E</b></color>] Portal List",
+      "zh": "[<color=yellow><b>Shift + E</b></color>] 传送门列表"
+    },
+    "<color=yellow>Vanilla matching-tag connection</color>": {
+      "src": "<color=yellow>Vanilla matching-tag connection</color>",
+      "zh": "<color=yellow>原版同标签连接</color>"
+    },
+    "voted no": {
+      "src": "voted no",
+      "zh": "投了反对"
+    },
+    "You voted NO - cancelling sleep": {
+      "src": "You voted NO - cancelling sleep",
+      "zh": "你投了「拒绝」——正在取消休眠",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.UpdateVoteUi"
+      ]
+    },
+    "Build Camera encountered an update error:": {
+      "src": "Build Camera encountered an update error:",
+      "zh": ""
+    },
+    "— Burnt": {
+      "src": "— Burnt",
+      "zh": "— 已燃尽"
+    },
+    "— Ready": {
+      "src": "— Ready",
+      "zh": "— 已就绪"
+    },
+    "Burns now": {
+      "src": "Burns now",
+      "zh": "正在燃烧",
+      "homes": [
+        "method:EncounterQoL.Modules.CookingStationHoverDetails.HoverTextPostfix"
+      ]
+    },
+    "Burns in:": {
+      "src": "Burns in:",
+      "zh": "燃尽倒计时："
+    },
+    "Ready now": {
+      "src": "Ready now",
+      "zh": "现在就好",
+      "homes": [
+        "method:EncounterQoL.Modules.CookingStationHoverDetails.HoverTextPostfix",
+        "method:EncounterQoL.Modules.HoverDetailsModule.PlantGetHoverTextPostfix"
+      ]
+    },
+    "Ready in:": {
+      "src": "Ready in:",
+      "zh": "就绪倒计时："
+    },
+    "Hotkey for Quick Slot": {
+      "src": "Hotkey for Quick Slot",
+      "zh": "快速栏位热键"
+    },
+    "Out of fuel": {
+      "src": "Out of fuel",
+      "zh": "燃料耗尽"
+    },
+    "Burn time:": {
+      "src": "Burn time:",
+      "zh": "燃烧时间："
+    },
+    "Fuel-Free Lighting initialized. Dedicated player-built lights use no fuel. Fuel-Free Campfires default:": {
+      "src": "Fuel-Free Lighting initialized. Dedicated player-built lights use no fuel. Fuel-Free Campfires default:",
+      "zh": "免燃料照明已启用。玩家专门造的光源不耗燃料。免燃料营火默认："
+    },
+    "Timer remaining:": {
+      "src": "Timer remaining:",
+      "zh": ""
+    },
+    "Pollinated: 1.5x growth": {
+      "src": "Pollinated: 1.5x growth",
+      "zh": "已授粉：生长速度 1.5 倍"
+    },
+    "Ready to respawn": {
+      "src": "Ready to respawn",
+      "zh": "已可重生",
+      "homes": [
+        "method:EncounterQoL.Modules.HoverDetailsModule.PickableGetHoverTextPostfix"
+      ]
+    },
+    "Respawns in:": {
+      "src": "Respawns in:",
+      "zh": "重生倒计时："
+    },
+    "Item comparison tooltip failed:": {
+      "src": "Item comparison tooltip failed:",
+      "zh": ""
+    },
+    "Stamina Use": {
+      "src": "Stamina Use",
+      "zh": "精力消耗",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendAttackRows"
+      ]
+    },
+    "Eitr Use": {
+      "src": "Eitr Use",
+      "zh": "埃达之能消耗",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendAttackRows"
+      ]
+    },
+    "Health Use": {
+      "src": "Health Use",
+      "zh": "生命消耗",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendAttackRows"
+      ]
+    },
+    "Health Use %": {
+      "src": "Health Use %",
+      "zh": "生命消耗比例",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendAttackRows"
+      ]
+    },
+    "Reload Time": {
+      "src": "Reload Time",
+      "zh": "装填时间",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendAttackRows"
+      ]
+    },
+    "Draw Time": {
+      "src": "Draw Time",
+      "zh": "拉弓时间",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendAttackRows"
+      ]
+    },
+    "Item Linking failed to clear the inventory drag:": {
+      "src": "Item Linking failed to clear the inventory drag:",
+      "zh": ""
+    },
+    "Auto Map Sync:": {
+      "src": "Auto Map Sync:",
+      "zh": ""
+    },
+    "OFF": {
+      "src": "OFF",
+      "zh": "关",
+      "homes": [
+        "method:EncounterQoL.Modules.MapSyncModule.SwitchHoverPostfix",
+        "method:EncounterQoL.Modules.MapSyncModule.SwitchInteractPrefix"
+      ]
+    },
+    "ON": {
+      "src": "ON",
+      "zh": "开",
+      "homes": [
+        "method:EncounterQoL.Modules.MapSyncModule.SwitchHoverPostfix",
+        "method:EncounterQoL.Modules.MapSyncModule.SwitchInteractPrefix"
+      ]
+    },
+    "[<color=yellow><b>Shift + $KEY_Use</b></color>] Auto Map Sync:": {
+      "src": "[<color=yellow><b>Shift + $KEY_Use</b></color>] Auto Map Sync:",
+      "zh": "[<color=yellow><b>Shift + $KEY_Use</b></color>] 地图同步："
+    },
+    "[Encounter QoL] Gravestone overflow spawn failed:": {
+      "src": "[Encounter QoL] Gravestone overflow spawn failed:",
+      "zh": ""
+    },
+    "<color=#FFA726>Only the owner can open this tombstone.</color>": {
+      "src": "<color=#FFA726>Only the owner can open this tombstone.</color>",
+      "zh": "<color=#FFA726>只有所有者才能打开这块墓碑。</color>"
+    },
+    "Selected:": {
+      "src": "Selected:",
+      "zh": "已选择："
+    },
+    "[<color=yellow><b>Left Ctrl</b></color>] Change Material": {
+      "src": "[<color=yellow><b>Left Ctrl</b></color>] Change Material",
+      "zh": "[<color=yellow><b>左 Ctrl</b></color>] 更换材料"
+    },
+    "Need at least": {
+      "src": "Need at least",
+      "zh": ""
+    },
+    "of this item to recycle one full recipe batch.": {
+      "src": "of this item to recycle one full recipe batch.",
+      "zh": ""
+    },
+    "[Encounter QoL] Revive RPC registration failed:": {
+      "src": "[Encounter QoL] Revive RPC registration failed:",
+      "zh": ""
+    },
+    "Revived! Check your gravestone.": {
+      "src": "Revived! Check your gravestone.",
+      "zh": "已复活！去查看你的墓碑。"
+    },
+    "Next sap: Waiting for root energy": {
+      "src": "Next sap: Waiting for root energy",
+      "zh": "下次树液：等待根部能量"
+    },
+    "Next sap: Ready now": {
+      "src": "Next sap: Ready now",
+      "zh": "下一份树液：现在就可取"
+    },
+    "Next sap:": {
+      "src": "Next sap:",
+      "zh": "下次树液："
+    },
+    "Skills Screen UI setup failed:": {
+      "src": "Skills Screen UI setup failed:",
+      "zh": ""
+    },
+    "Wind power:": {
+      "src": "Wind power:",
+      "zh": "风力："
+    },
+    "Next output: ~": {
+      "src": "Next output: ~",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.SmelterHoverDetails.AppendStatus"
+      ]
+    },
+    "All output: ~": {
+      "src": "All output: ~",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.SmelterHoverDetails.AppendStatus"
+      ]
+    },
+    "Next output:": {
+      "src": "Next output:",
+      "zh": "下次产出："
+    },
+    "All output:": {
+      "src": "All output:",
+      "zh": ""
+    },
+    "Regrows in:": {
+      "src": "Regrows in:",
+      "zh": "再次生长倒计时："
+    },
+    "Taming remaining:": {
+      "src": "Taming remaining:",
+      "zh": ""
+    },
+    "Taming remaining: ~": {
+      "src": "Taming remaining: ~",
+      "zh": ""
+    },
+    "Breeding blocked: Too many animals nearby": {
+      "src": "Breeding blocked: Too many animals nearby",
+      "zh": "繁殖受阻：附近的动物太多了"
+    },
+    "Breeding blocked: No mate nearby": {
+      "src": "Breeding blocked: No mate nearby",
+      "zh": "繁殖受阻：附近没有配偶"
+    },
+    "Birth in:": {
+      "src": "Birth in:",
+      "zh": "生产倒计时："
+    },
+    "Ready to give birth": {
+      "src": "Ready to give birth",
+      "zh": "已可生产"
+    },
+    "Hungry in:": {
+      "src": "Hungry in:",
+      "zh": "饥饿倒计时："
+    },
+    "</b></color>] Stay All (20m)": {
+      "src": "</b></color>] Stay All (20m)",
+      "zh": "",
+      "homes": [
+        "method:EncounterQoL.Modules.TameFollowersModule/TameableHoverPatch.Postfix"
+      ]
+    },
+    "Terrain radius:": {
+      "src": "Terrain radius:",
+      "zh": ""
+    },
+    "Middle Mouse": {
+      "src": "Middle Mouse",
+      "zh": "鼠标中键",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    },
+    "Favorite or unfavorite the hovered item in your player inventory.": {
+      "src": "Favorite or unfavorite the hovered item in your player inventory.",
+      "zh": "把玩家背包里悬停的物品设为收藏或取消收藏。",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    },
+    "for 1 second": {
+      "src": "for 1 second",
+      "zh": ""
+    },
+    "L while dragging an item": {
+      "src": "L while dragging an item",
+      "zh": "拖动物品时按 L",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    },
+    "Begin Item Linking with a shield or compatible second weapon, then click the one-handed weapon to link or unlink the pair.": {
+      "src": "Begin Item Linking with a shield or compatible second weapon, then click the one-handed weapon to link or unlink the pair.",
+      "zh": "先用盾或可配对的副手武器开始物品链接，再点击那把单手武器来建立或解除配对",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    },
+    "Shift +": {
+      "src": "Shift +",
+      "zh": ""
+    },
+    "Open the Better Portals destination list while interacting with a named portal.": {
+      "src": "Open the Better Portals destination list while interacting with a named portal.",
+      "zh": "与命名过的传送门交互时，打开「更好的传送门」目的地列表。",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    },
+    "Mass Gather nearby compatible resources when interacting with a supported resource.": {
+      "src": "Mass Gather nearby compatible resources when interacting with a supported resource.",
+      "zh": "与受支持的资源交互时，一次性采集附近同类的资源。",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    },
+    "While hovering a processor material input with multiple valid materials, cycle the selected material.": {
+      "src": "While hovering a processor material input with multiple valid materials, cycle the selected material.",
+      "zh": "悬停在有多个可选材料的加工原料口上时，循环切换选中的材料。",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    },
+    "Left Ctrl +": {
+      "src": "Left Ctrl +",
+      "zh": ""
+    },
+    "Move faster while Build Camera is active.": {
+      "src": "Move faster while Build Camera is active.",
+      "zh": "建造相机启用时加快移动。",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.DrawReferenceWindow"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0}  [Current]",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:PortalChoice.Name"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule/BetterPortalWindow.BuildWindow"
+      ]
+    },
+    {
+      "template": "Sleep Vote - {0}s\nYou are already YES - waiting on the others\nNo response = YES",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.UpdateVoteUi"
+      ]
+    },
+    {
+      "template": "Sleep Vote - {0}s",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.UpdateVoteUi"
+      ]
+    },
+    {
+      "template": "Sleep Vote - {0}s\nYou voted YES - waiting on the others\nNo response = YES",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.UpdateVoteUi"
+      ]
+    },
+    {
+      "template": "Sleep Vote - {0}s\n[Enter] YES     [Backspace] NO\nNo response = YES",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.BetterSleepModule.UpdateVoteUi"
+      ]
+    },
+    {
+      "template": "Quick Slot {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Call"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.UpdateSlotHover"
+      ]
+    },
+    {
+      "template": "Misc Slot {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotHoverLabel"
+      ]
+    },
+    {
+      "template": "Ammo Slot {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotHoverLabel"
+      ]
+    },
+    {
+      "template": "Food Slot {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotHoverLabel"
+      ]
+    },
+    {
+      "template": "Utility Slot {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotHoverLabel"
+      ]
+    },
+    {
+      "template": "{0} x{1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:HammerQuickPullModule::LocalizedName",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.HammerQuickPullModule.TryQuickPull"
+      ]
+    },
+    {
+      "template": "Missing: , {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:List`1::ToArray"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.HammerQuickPullModule.TryQuickPull"
+      ]
+    },
+    {
+      "template": "{0}d {1}h {2}m",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.HoverDetailsModule.FormatRemainingTime"
+      ]
+    },
+    {
+      "template": "{0}h {1}m {2}s",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.HoverDetailsModule.FormatRemainingTime"
+      ]
+    },
+    {
+      "template": "{0}m {1}s",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.HoverDetailsModule.FormatRemainingTime"
+      ]
+    },
+    {
+      "template": "Day {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.HudInformationModule.UpdateClock"
+      ]
+    },
+    {
+      "template": "\n\n<color=#FFC266><b>Compared to Equipped: {0}</b></color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ItemComparisonModule::GetLocalizedName"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.BuildTargetBlock"
+      ]
+    },
+    {
+      "template": "N {0}  H {1}\n<color=#FF6B6B>S {2}</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.NearbyRequirementDisplay.SetupRequirementPostfix"
+      ]
+    },
+    {
+      "template": "N {0}  H {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.NearbyRequirementDisplay.SetupRequirementPostfix"
+      ]
+    },
+    {
+      "template": "<color=#FF6B6B>S {0}</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.NearbyRequirementDisplay.SetupRequirementPostfix"
+      ]
+    },
+    {
+      "template": "Deaths: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.PersonalDeathCounterModule.HudUpdatePostfix"
+      ]
+    },
+    {
+      "template": "{0}\nAdult in: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldind_Ref",
+        "call:HoverDetailsModule::FormatRemainingTime"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.TameableHoverDetails.AppendGrowthDetails"
+      ]
+    },
+    {
+      "template": "Adult in: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:HoverDetailsModule::FormatRemainingTime"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.TameableHoverDetails.AppendGrowthDetails"
+      ]
+    },
+    {
+      "template": "{0}\nReady to grow up",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldind_Ref"
+      ],
+      "homes": [
+        "method:EncounterQoL.Modules.TameableHoverDetails.AppendGrowthDetails"
+      ]
+    },
+    {
+      "template": "{0} ({1}), is owner: {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MultiUserChest.InventoryOwner.GetDescription"
+      ]
+    },
+    {
+      "template": "InventoryPreview: Appended package {0} to inventory {1}, total packages: {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MultiUserChest.InventoryPreview.AppendPackage"
+      ]
+    },
+    {
+      "template": "InventoryPreview: Removed package {0} from inventory {1}, total packages: {2}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MultiUserChest.InventoryPreview.RemoveQueuedPackages"
+      ]
+    }
+  ],
+  "tokens": {
+    "hs_common_save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:EncounterQoL.Modules.AchievementFreedomModule.Initialize"
+      ]
+    },
+    "ironbound_ui_section_hud_inventory_title": {
+      "src": "Inventory",
+      "zh": "背包",
+      "homes": [
+        "method:EncounterQoL.Modules.AutoSortModule.Initialize",
+        "method:EncounterQoL.Modules.QuickStackModule.Initialize",
+        "method:EncounterQoL.Modules.RecycleModule.Initialize",
+        "method:EncounterQoL.Modules.TrashModule.Initialize"
+      ]
+    },
+    "ecr_altar_none": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:EncounterQoL.Modules.BetterPortalsModule.GetHoverDestination"
+      ]
+    },
+    "ironbound_ui_section_hud_hotbar_title": {
+      "src": "Hotbar",
+      "zh": "快捷栏",
+      "homes": [
+        "method:EncounterQoL.Modules.BuildCameraModule.EquipmentChangeRequested",
+        "method:EncounterQoL.Modules.ExtraSlotsUi.CreateBar"
+      ]
+    },
+    "hs_common_hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:EncounterQoL.Configuration.HelpWindow.HideKey",
+        "method:EncounterQoL.Modules.BuildCameraModule.EquipmentChangeRequested",
+        "method:EncounterQoL.Modules.CraftingMultiCraft.Apply",
+        "method:EncounterQoL.Modules.CraftingRecipeSearch.Apply",
+        "method:EncounterQoL.Modules.ItemLinkingModule/InventoryGuiHidePatch"
+      ]
+    },
+    "ecf_class_sword_1h": {
+      "src": "Swords",
+      "zh": "剑",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ]
+    },
+    "ecf_class_knife": {
+      "src": "Knives",
+      "zh": "小刀",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ]
+    },
+    "ecf_class_spear": {
+      "src": "Spears",
+      "zh": "长矛",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ]
+    },
+    "ecf_class_axe_1h": {
+      "src": "Axes",
+      "zh": "斧",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ]
+    },
+    "ecf_class_bow": {
+      "src": "Bows",
+      "zh": "弓",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ]
+    },
+    "ecf_class_crossbow": {
+      "src": "Crossbows",
+      "zh": "弩",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel"
+      ]
+    },
+    "valheim_vehicles_cannons_ammo_text": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.AmmoCountSettingChanged",
+        "method:EncounterQoL.Modules.ExtraSlotsModule.ApplyLoadedInventoryLayout",
+        "method:EncounterQoL.Modules.ExtraSlotsUi.CreateHud"
+      ]
+    },
+    "ecf_ui_category_utility": {
+      "src": "Utility",
+      "zh": "功能",
+      "homes": [
+        "method:EncounterQoL.Modules.CraftingCategoryFilters.GetCategoryLabel",
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ]
+    },
+    "skill_471665958": {
+      "src": "Dual Swords",
+      "zh": "双持剑",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ]
+    },
+    "skill_2121518462": {
+      "src": "Dual Knives",
+      "zh": "双持小刀",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ]
+    },
+    "skill_965225455": {
+      "src": "Dual Clubs",
+      "zh": "双持棍",
+      "homes": [
+        "method:EncounterQoL.Modules.DualWieldModule.Initialize"
+      ]
+    },
+    "ecf_ui_slot_head": {
+      "src": "Head",
+      "zh": "头部",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ]
+    },
+    "ecf_ui_slot_chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ]
+    },
+    "ecf_ui_slot_legs": {
+      "src": "Legs",
+      "zh": "腿甲",
+      "homes": [
+        "method:EncounterQoL.Modules.ExtraSlotsUi.GetSlotLabel"
+      ]
+    },
+    "hs_build_camera_ready": {
+      "src": "Ready",
+      "zh": "就绪",
+      "homes": [
+        "method:EncounterQoL.Modules.FarmingPlantablesModule.FormatRemaining"
+      ]
+    },
+    "carturpins_flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "homes": [
+        "method:EncounterQoL.Modules.FarmingPlantablesModule..cctor"
+      ]
+    },
+    "ecr_book_col_damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:EncounterQoL.Modules.HalfFallDamageModule/CharacterDamagePatch",
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ]
+    },
+    "hs_blueprint_missing": {
+      "src": "Missing:",
+      "zh": "缺少："
+    },
+    "skill_1330613400": {
+      "src": "Hauling",
+      "zh": "搬运",
+      "homes": [
+        "method:EncounterQoL.Modules.HaulingModule.Initialize",
+        "method:EncounterQoL.Modules.HaulingModule.get_Name",
+        "method:EncounterQoL.Modules.SkillsScreenModule.ApplyHaulingLockedVisual"
+      ]
+    },
+    "hs_common_clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "homes": [
+        "method:EncounterQoL.Modules.HudInformationModule.GetWeatherLabel",
+        "method:EncounterQoL.Modules.PreserveFoodOnDeathModule/PlayerOnDeathPatch.Transpiler"
+      ]
+    },
+    "ecf_essence_spirit": {
+      "src": "Spirit",
+      "zh": "精神",
+      "homes": [
+        "method:EncounterQoL.Modules.ItemComparisonModule.AppendDamageRows"
+      ]
+    },
+    "ironbound_ui_section_qualityoflife_quickstack_title": {
+      "src": "Quick Stack",
+      "zh": "快速堆叠(Q)",
+      "homes": [
+        "method:EncounterQoL.Modules.QuickStackModule.get_Name"
+      ]
+    },
+    "caption_player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:EncounterQoL.Modules.SittingHealthRegenModule.Initialize"
+      ]
+    },
+    "ironbound_ui_section_qualityoflife_inventorysort_title": {
+      "src": "Sort",
+      "zh": "排序",
+      "homes": [
+        "method:EncounterQoL.Modules.SkillsScreenModule.CreateSortButton"
+      ]
+    },
+    "ecf_ui_slot_shield": {
+      "src": "Shield",
+      "zh": "盾",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerWindow.CreateInputBlocker",
+        "method:EncounterQoL.Configuration.HelpWindow.CreateInputBlocker"
+      ]
+    },
+    "hs_common_refresh": {
+      "src": "Refresh",
+      "zh": "刷新",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerWindow.DrawWindow"
+      ]
+    },
+    "valheim_vehicles_shared_keys_reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerWindow.DrawEntry"
+      ]
+    },
+    "ironbound_ui_enum_none": {
+      "src": "Not assigned",
+      "zh": "未指定",
+      "homes": [
+        "method:EncounterQoL.Configuration.ConfigManagerWindow.DrawKeybindEditor"
+      ]
+    }
+  }
+}

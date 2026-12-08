@@ -1,0 +1,119 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "org.bepinex.plugins.spearfishing",
+    "targetName": "Spearfishing",
+    "targetVersion": "1.0.5",
+    "displayName": "Spearfishing - 投矛钓鱼",
+    "md5": "76f0db39efd6db6cf4e333dc41935bce",
+    "size": 54784
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用"
+    },
+    "config": {
+      "General::LockConfig": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with server]",
+          "zh": "开启后配置会被锁定，只有服务器管理员才能修改。[Synced with server]"
+        }
+      },
+      "General::EnableHarpoons": {
+        "name": "允许猎鱼标枪",
+        "desc": {
+          "src": "Enable fishing with harpoon",
+          "zh": "允许用猎鱼标枪钓鱼"
+        }
+      },
+      "General::EnableSpears": {
+        "name": "允许矛",
+        "desc": {
+          "src": "Enable fishing with spears",
+          "zh": "允许用矛钓鱼"
+        }
+      },
+      "General::EnableBows": {
+        "name": "允许弓",
+        "desc": {
+          "src": "Enable fishing with bows",
+          "zh": "允许用弓钓鱼"
+        }
+      },
+      "General::EnableCrossbows": {
+        "name": "允许弩",
+        "desc": {
+          "src": "Enable fishing with crossbows",
+          "zh": "允许用弩钓鱼"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Spearfishing": {
+      "src": "Spearfishing",
+      "zh": "鱼叉捕鱼",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only. [Synced with server]": {
+      "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with server]",
+      "zh": "开启后配置会被锁定，只有服务器管理员才能修改。[Synced with server]",
+      "seg": "tips"
+    },
+    "Enable fishing with harpoon": {
+      "src": "Enable fishing with harpoon",
+      "zh": "允许用猎鱼标枪钓鱼",
+      "seg": "tips"
+    },
+    "Enable fishing with spears": {
+      "src": "Enable fishing with spears",
+      "zh": "允许用矛钓鱼",
+      "seg": "tips"
+    },
+    "Enable fishing with bows": {
+      "src": "Enable fishing with bows",
+      "zh": "允许用弓钓鱼",
+      "seg": "tips"
+    },
+    "Enable fishing with crossbows": {
+      "src": "Enable fishing with crossbows",
+      "zh": "允许用弩钓鱼",
+      "seg": "tips"
+    }
+  },
+  "tokens": {
+    "mp_fgrp_spearfishing": {
+      "src": "Spearfishing",
+      "zh": "鱼叉捕鱼"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3214 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "advize.PlantEverything",
+    "targetName": "Advize_PlantEverything",
+    "targetVersion": "1.21.4",
+    "displayName": "PlantEverything - 万物种植",
+    "md5": "8c7dc973646d1238f2493b63c7ccf48c",
+    "size": 260096
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Difficulty": "难度",
+      "Berries": "浆果",
+      "Crops": "作物",
+      "Debris": "残骸",
+      "Mushrooms": "蘑菇",
+      "Flowers": "花卉",
+      "Saplings": "树苗",
+      "Seeds": "种子",
+      "UI": "界面",
+      "Vines": "藤蔓",
+      "Internal": "内部"
+    },
+    "config": {
+      "General::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only.",
+          "zh": "开启后配置会被锁定，只有服务器管理员能修改。"
+        }
+      },
+      "General::NexusID": {
+        "name": "Nexus模组ID",
+        "desc": {
+          "src": "Nexus mod ID for updates.",
+          "zh": "用于检查更新的 Nexus 模组 ID。"
+        }
+      },
+      "General::EnableDebugMessages": {
+        "name": "启用调试消息",
+        "desc": {
+          "src": "Enable mod debug messages in console.",
+          "zh": "开启后在控制台输出本模组的调试消息。"
+        }
+      },
+      "General::ShowPickableSpawners": {
+        "name": "显示可采集生成点",
+        "desc": {
+          "src": "Continue to show mushroom, thistle, and dandelion spawners after being picked. (Requires world reload on client to take effect.)",
+          "zh": "蘑菇、蓟草和蒲公英被摘过之后，生成点仍然留在原地。（客户端要重新加载世界才会生效。）"
+        }
+      },
+      "General::EnableMiscFlora": {
+        "name": "启用杂项植物",
+        "desc": {
+          "src": "Enables small trees, bushes, shrubs, vines, and large mushrooms.",
+          "zh": "会种出小树、灌木、矮灌木、藤蔓和大型蘑菇。"
+        }
+      },
+      "General::EnableDebris": {
+        "name": "启用残骸",
+        "desc": {
+          "src": "Allows for the placement of debris such as branches, flint, and stone.",
+          "zh": "可以种下树枝、燧石、石头这类散落物。"
+        }
+      },
+      "General::EnableExtraResources": {
+        "name": "启用额外资源",
+        "desc": {
+          "src": "When set to true, the mod will attempt to make user-defined prefabs buildable with the cultivator. Prefabs are defined in PlantEverything_ExtraResources.cfg. If file is not present, an example one will be generated for you.",
+          "zh": "开启后，MOD 会尝试让玩家自定义的预制体可以用耕地钯种出来。预制体在 PlantEverything_ExtraResources.cfg 中定义；若该文件不存在，会自动生成一份示例文件。"
+        }
+      },
+      "General::SnappableVines": {
+        "name": "藤蔓可吸附",
+        "desc": {
+          "src": "Enables snap points when placing vines adjacently.",
+          "zh": "在已有藤蔓旁边放藤蔓时开启吸附点。"
+        }
+      },
+      "General::EnableLocalization": {
+        "name": "启用本地化",
+        "desc": {
+          "src": "Enable this to attempt to load localized text data for the language set in the following setting.",
+          "zh": "开启后，游戏会按下一项设置的语言去加载本 MOD 自带的翻译文件。"
+        }
+      },
+      "General::Language": {
+        "name": "语言",
+        "desc": {
+          "src": "Language to be used. If EnableLocalization is enabled, game will attempt to load localized text from a file named {language}_PlantEverything.json.",
+          "zh": "要用的语言。开启上一项后，游戏会去找名为 {language}_PlantEverything.json 的翻译文件。"
+        },
+        "value": {
+          "src": "english",
+          "zh": ""
+        }
+      },
+      "General::DisabledResourceNames": {
+        "name": "禁用的资源名",
+        "desc": {
+          "src": "To disable specific resources added by this mod (and not add them to the cultivator), list their prefab names here separated by a comma. Names are case-sensitive.",
+          "zh": "想禁用本 MOD 添加的某些资源（不加入耕地钯）的话，在这里用英文逗号列出它们的预制体名称即可。名称区分大小写。"
+        }
+      },
+      "Difficulty::RequireCultivation": {
+        "name": "需耕地",
+        "desc": {
+          "src": "Pickable resources can only be planted on cultivated ground.",
+          "zh": "可采摘资源只能种在耕过的土地上。"
+        }
+      },
+      "Difficulty::PlaceAnywhere": {
+        "name": "可放在任意位置",
+        "desc": {
+          "src": "Allow resources to be placed anywhere (not just on the ground). Does not apply to mushrooms or flowers.",
+          "zh": "允许把资源放在任意位置（不限于地面）。对蘑菇和花卉无效。"
+        }
+      },
+      "Difficulty::EnforceBiomes": {
+        "name": "强制群系限制",
+        "desc": {
+          "src": "Restrict modded plantables (pickables and saplings) to being placed in their respective biome.",
+          "zh": "其他 MOD 添加的植物（可采摘物和树苗）只能种在它们各自的群系里。"
+        }
+      },
+      "Difficulty::EnforceBiomesVanilla": {
+        "name": "原版群系限制",
+        "desc": {
+          "src": "Restrict vanilla plantables (crops and saplings) to being placed in their respective biome.",
+          "zh": "原版植物（作物和树苗）只能种在它们各自的群系里。"
+        }
+      },
+      "Difficulty::PlantsRequireShielding": {
+        "name": "植物需防护罩",
+        "desc": {
+          "src": "Controls whether plants need shielding to survive in hostile environments.",
+          "zh": "决定植物要不要防护罩才能在恶劣环境里活下来。"
+        }
+      },
+      "Difficulty::CanRemoveFlora": {
+        "name": "可移除装饰植物",
+        "desc": {
+          "src": "Allows the cultivator to deconstruct decorative flora placed by a player. Useful for creative game types.",
+          "zh": "可以用耕地钯拆掉玩家自己种下的装饰植物。玩创造模式时比较方便。"
+        }
+      },
+      "Difficulty::RecoverResources": {
+        "name": "拆除返还材料",
+        "desc": {
+          "src": "Recover resources when pickables are removed with the cultivator. Applies to berries, mushrooms, and flowers.",
+          "zh": "用耕地钯拆除可采摘物时返还材料。对浆果、蘑菇和花卉有效。"
+        }
+      },
+      "Difficulty::ResourcesSpawnEmpty": {
+        "name": "生成时为空",
+        "desc": {
+          "src": "Specifies whether resources should spawn empty or full. Applies to berry bushes, mushrooms, flowers, and debris.",
+          "zh": "决定新种下的资源是空的还是满的。对浆果丛、蘑菇、花卉和散落物有效。"
+        }
+      },
+      "Difficulty::EnemiesTargetPieces": {
+        "name": "敌人攻击放置物",
+        "desc": {
+          "src": "When enabled, enemies may target and attack player placed resources added by the mod. If this setting is changed, pre-existing placed pieces will not be affected until the world/server is reloaded.",
+          "zh": "开启后，敌人可能会瞄准并攻击本 MOD 添加的、玩家种下的资源。改过这项之后，已经放下的东西要等世界/服务器重新加载才会受影响。"
+        }
+      },
+      "Berries::RaspberryCost": {
+        "name": "覆盆子种植消耗",
+        "desc": {
+          "src": "Number of raspberries required to place a raspberry bush. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下一丛覆盆子所需的覆盆子数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Berries::BlueberryCost": {
+        "name": "蓝莓种植消耗",
+        "desc": {
+          "src": "Number of blueberries required to place a blueberry bush. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下一丛蓝莓所需的蓝莓数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Berries::CloudberryCost": {
+        "name": "云莓种植消耗",
+        "desc": {
+          "src": "Number of cloudberries required to place a cloudberry bush. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下一丛云莓所需的云莓数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Berries::LingonberryCost": {
+        "name": "越橘种植消耗",
+        "desc": {
+          "src": "Number of lingonberries required to place a lingonberry bush. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下一丛越橘所需的越橘数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Berries::RaspberryRespawnTime": {
+        "name": "覆盆子重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for a raspberry bush to respawn berries.",
+          "zh": "覆盆子丛重新长出浆果所需的时间（分钟）。"
+        }
+      },
+      "Berries::BlueberryRespawnTime": {
+        "name": "蓝莓重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for a blueberry bush to respawn berries.",
+          "zh": "蓝莓丛重新长出浆果所需的时间（分钟）。"
+        }
+      },
+      "Berries::CloudberryRespawnTime": {
+        "name": "云莓重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for a cloudberry bush to respawn berries.",
+          "zh": "云莓丛重新长出浆果所需的时间（分钟）。"
+        }
+      },
+      "Berries::LingonberryRespawnTime": {
+        "name": "越橘重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for a lingonberry bush to respawn berries.",
+          "zh": "越橘丛重新长出浆果所需的时间（分钟）。"
+        }
+      },
+      "Berries::RaspberryReturn": {
+        "name": "覆盆子收获产出",
+        "desc": {
+          "src": "Number of berries a raspberry bush will spawn.",
+          "zh": "每丛覆盆子会长出的浆果数量。"
+        }
+      },
+      "Berries::BlueberryReturn": {
+        "name": "蓝莓收获产出",
+        "desc": {
+          "src": "Number of berries a blueberry bush will spawn.",
+          "zh": "每丛蓝莓会长出的浆果数量。"
+        }
+      },
+      "Berries::CloudberryReturn": {
+        "name": "云莓收获产出",
+        "desc": {
+          "src": "Number of berries a cloudberry bush will spawn.",
+          "zh": "每丛云莓会长出的浆果数量。"
+        }
+      },
+      "Berries::LingonberryReturn": {
+        "name": "越橘收获产出",
+        "desc": {
+          "src": "Number of berries a lingonberry bush will spawn.",
+          "zh": "每丛越橘会长出的浆果数量。"
+        }
+      },
+      "Crops::EnableCropOverrides": {
+        "name": "启用作物覆盖",
+        "desc": {
+          "src": "Enables the [Crops] section of this config.",
+          "zh": "启用本配置里的 [Crops]（作物）分区。"
+        }
+      },
+      "Crops::OverrideModdedCrops": {
+        "name": "覆盖 MOD 作物",
+        "desc": {
+          "src": "Applies all [Crops] settings to 3rd party modded crops.",
+          "zh": "[Crops] 分区里的全部设置也作用到其他 MOD 添加的作物上。"
+        }
+      },
+      "Crops::CropMinScale": {
+        "name": "作物最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale crops upon growth.",
+          "zh": "作物长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Crops::CropMaxScale": {
+        "name": "作物最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale crops upon growth.",
+          "zh": "作物长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Crops::CropGrowTimeMin": {
+        "name": "作物最短生长时间",
+        "desc": {
+          "src": "Minimum number of seconds it takes for crops to grow (will take at least 10 seconds after planting to grow).",
+          "zh": "作物生长所需的最短时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Crops::CropGrowTimeMax": {
+        "name": "作物最长生长时间",
+        "desc": {
+          "src": "Maximum number of seconds it takes for crops to grow (will take at least 10 seconds after planting to grow).",
+          "zh": "作物生长所需的最长时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Crops::CropGrowRadius": {
+        "name": "作物生长空地半径",
+        "desc": {
+          "src": "Radius of free space required for crops to grow.",
+          "zh": "作物生长所需的空地半径。"
+        }
+      },
+      "Crops::CropsRequireCultivation": {
+        "name": "作物需耕地",
+        "desc": {
+          "src": "Crops can only be planted on cultivated ground.",
+          "zh": "作物只能种在耕过的土地上。"
+        }
+      },
+      "Crops::CropsRequireSunlight": {
+        "name": "作物需阳光",
+        "desc": {
+          "src": "Crops can only grow under an open sky.",
+          "zh": "作物只能在露天环境下生长。"
+        }
+      },
+      "Crops::CropsRequireGrowthSpace": {
+        "name": "作物需留空地",
+        "desc": {
+          "src": "Crops require space to grow. This setting overrides the CropGrowRadius setting but without altering it, allowing grid spacing mods to continue functioning.",
+          "zh": "作物生长需要留出空地。它会顶替 CropGrowRadius 的作用，但不会改动那个设置本身，所以靠网格间距工作的 MOD 依然照常。"
+        }
+      },
+      "Crops::EnemiesTargetCrops": {
+        "name": "敌人攻击作物",
+        "desc": {
+          "src": "Determines whether enemies will target and attack crops. If this setting is changed, pre-existing placed crops will not be affected until the world/server is reloaded.",
+          "zh": "决定敌人会不会瞄准并攻击作物。改过这项之后，已经种下的作物要等世界/服务器重新加载才会受影响。"
+        }
+      },
+      "Crops::BarleyCost": {
+        "name": "大麦种植消耗",
+        "desc": {
+          "src": "Resource cost of planting barley.",
+          "zh": "种植大麦所消耗的资源。"
+        }
+      },
+      "Crops::BarleyReturn": {
+        "name": "大麦收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting barley (does not apply to wild barley).",
+          "zh": "收获大麦所获得的资源（不包括野生的）。"
+        }
+      },
+      "Crops::CarrotCost": {
+        "name": "胡萝卜种植消耗",
+        "desc": {
+          "src": "Resource cost of planting carrots.",
+          "zh": "种植胡萝卜所消耗的资源。"
+        }
+      },
+      "Crops::CarrotReturn": {
+        "name": "胡萝卜收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting carrots.",
+          "zh": "收获胡萝卜所获得的资源。"
+        }
+      },
+      "Crops::FlaxCost": {
+        "name": "亚麻种植消耗",
+        "desc": {
+          "src": "Resource cost of planting flax.",
+          "zh": "种植亚麻所消耗的资源。"
+        }
+      },
+      "Crops::FlaxReturn": {
+        "name": "亚麻收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting flax (does not apply to wild flax).",
+          "zh": "收获亚麻所获得的资源（不包括野生的）。"
+        }
+      },
+      "Crops::OnionCost": {
+        "name": "洋葱种植消耗",
+        "desc": {
+          "src": "Resource cost of planting onions.",
+          "zh": "种植洋葱所消耗的资源。"
+        }
+      },
+      "Crops::OnionReturn": {
+        "name": "洋葱收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting onions.",
+          "zh": "收获洋葱所获得的资源。"
+        }
+      },
+      "Crops::SeedCarrotCost": {
+        "name": "胡萝卜种子种植消耗",
+        "desc": {
+          "src": "Resource cost of planting seed carrots.",
+          "zh": "种植胡萝卜种子所消耗的资源。"
+        }
+      },
+      "Crops::SeedCarrotReturn": {
+        "name": "胡萝卜种子收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting seed carrots.",
+          "zh": "收获胡萝卜种子所获得的资源。"
+        }
+      },
+      "Crops::SeedOnionCost": {
+        "name": "洋葱种子种植消耗",
+        "desc": {
+          "src": "Resource cost of planting seed onions.",
+          "zh": "种植洋葱种子所消耗的资源。"
+        }
+      },
+      "Crops::SeedOnionReturn": {
+        "name": "洋葱种子收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting seed onions.",
+          "zh": "收获洋葱种子所获得的资源。"
+        }
+      },
+      "Crops::SeedTurnipCost": {
+        "name": "芜菁种子种植消耗",
+        "desc": {
+          "src": "Resource cost of planting seed turnips.",
+          "zh": "种植芜菁种子所消耗的资源。"
+        }
+      },
+      "Crops::SeedTurnipReturn": {
+        "name": "芜菁种子收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting seed turnips.",
+          "zh": "收获芜菁种子所获得的资源。"
+        }
+      },
+      "Crops::TurnipCost": {
+        "name": "芜菁种植消耗",
+        "desc": {
+          "src": "Resource cost of planting turnips.",
+          "zh": "种植芜菁所消耗的资源。"
+        }
+      },
+      "Crops::TurnipReturn": {
+        "name": "芜菁收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting turnips.",
+          "zh": "收获芜菁所获得的资源。"
+        }
+      },
+      "Crops::MagecapCost": {
+        "name": "法师帽菇种植消耗",
+        "desc": {
+          "src": "Resource cost of planting magecap.",
+          "zh": "种植法师帽菇所消耗的资源。"
+        }
+      },
+      "Crops::MagecapReturn": {
+        "name": "法师帽菇收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting magecap.",
+          "zh": "收获法师帽菇所获得的资源。"
+        }
+      },
+      "Crops::JotunPuffsCost": {
+        "name": "巨人泡泡种植消耗",
+        "desc": {
+          "src": "Resource cost of planting Jotun puffs.",
+          "zh": "种植巨人泡泡所消耗的资源。"
+        }
+      },
+      "Crops::JotunPuffsReturn": {
+        "name": "巨人泡泡收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting Jotun puffs.",
+          "zh": "收获巨人泡泡所获得的资源。"
+        }
+      },
+      "Crops::OatCost": {
+        "name": "燕麦种植消耗",
+        "desc": {
+          "src": "Resource cost of planting oats.",
+          "zh": "种植燕麦所消耗的资源。"
+        }
+      },
+      "Crops::OatReturn": {
+        "name": "燕麦收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting oats.",
+          "zh": "收获燕麦所获得的资源。"
+        }
+      },
+      "Crops::PoteitrCost": {
+        "name": "洋芋儿种植消耗",
+        "desc": {
+          "src": "Resource cost of planting poteitrs.",
+          "zh": "种植洋芋儿所消耗的资源。"
+        }
+      },
+      "Crops::PoteitrReturn": {
+        "name": "洋芋儿收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting poteitrs.",
+          "zh": "收获洋芋儿所获得的资源。"
+        }
+      },
+      "Crops::KaleCost": {
+        "name": "羽衣甘蓝种植消耗",
+        "desc": {
+          "src": "Resource cost of planting kale.",
+          "zh": "种植羽衣甘蓝所消耗的资源。"
+        }
+      },
+      "Crops::KaleReturn": {
+        "name": "羽衣甘蓝收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting kale.",
+          "zh": "收获羽衣甘蓝所获得的资源。"
+        }
+      },
+      "Crops::SeedKaleCost": {
+        "name": "羽衣甘蓝种子种植消耗",
+        "desc": {
+          "src": "Resource cost of planting seed kale.",
+          "zh": "种植羽衣甘蓝种子所消耗的资源。"
+        }
+      },
+      "Crops::SeedKaleReturn": {
+        "name": "羽衣甘蓝种子收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting seed kale.",
+          "zh": "收获羽衣甘蓝种子所获得的资源。"
+        }
+      },
+      "Debris::PickableBranchCost": {
+        "name": "树枝种植消耗",
+        "desc": {
+          "src": "Amount of wood required to place branch debris. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下一根树枝所需的木材。设为 0 就不能再种这种资源。"
+        }
+      },
+      "Debris::PickableBranchReturn": {
+        "name": "树枝采集产出",
+        "desc": {
+          "src": "Amount of wood that branch debris drops when picked.",
+          "zh": "采摘树枝时会掉落的木材数量。"
+        }
+      },
+      "Debris::PickableBranchRespawnTime": {
+        "name": "树枝重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for a pickable branch to respawn.",
+          "zh": "树枝重新长出所需的时间（分钟）。"
+        }
+      },
+      "Debris::PickableStoneCost": {
+        "name": "石头种植消耗",
+        "desc": {
+          "src": "Amount of stone required to place stone debris. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下一块石头所需的石头。设为 0 就不能再种这种资源。"
+        }
+      },
+      "Debris::PickableStoneReturn": {
+        "name": "石头采集产出",
+        "desc": {
+          "src": "Amount of stones that stone debris drops when picked.",
+          "zh": "采摘石头时会掉落的石头数量。"
+        }
+      },
+      "Debris::PickableStoneRespawnTime": {
+        "name": "石头重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for a pickable Stone to respawn.",
+          "zh": "石头重新长出所需的时间（分钟）。"
+        }
+      },
+      "Debris::PickableFlintCost": {
+        "name": "燧石种植消耗",
+        "desc": {
+          "src": "Amount of flint required to place flint debris. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下一块燧石所需的燧石。设为 0 就不能再种这种资源。"
+        }
+      },
+      "Debris::PickableFlintReturn": {
+        "name": "燧石采集产出",
+        "desc": {
+          "src": "Amount of flint that flint debris drops when picked.",
+          "zh": "采摘燧石时会掉落的燧石数量。"
+        }
+      },
+      "Debris::PickableFlintRespawnTime": {
+        "name": "燧石重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for pickable flint to respawn.",
+          "zh": "燧石重新长出所需的时间（分钟）。"
+        }
+      },
+      "Mushrooms::MushroomCost": {
+        "name": "蘑菇种植消耗",
+        "desc": {
+          "src": "Number of mushrooms required to place a pickable mushroom spawner. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下可采摘蘑菇所需的蘑菇数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Mushrooms::YellowMushroomCost": {
+        "name": "黄蘑菇种植消耗",
+        "desc": {
+          "src": "Number of yellow mushrooms required to place a pickable yellow mushroom spawner. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下可采摘黄蘑菇所需的黄蘑菇数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Mushrooms::BlueMushroomCost": {
+        "name": "蓝蘑菇种植消耗",
+        "desc": {
+          "src": "Number of blue mushrooms required to place a pickable blue mushroom spawner. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下可采摘蓝蘑菇所需的蓝蘑菇数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Mushrooms::SmokepuffCost": {
+        "name": "余烬泡泡种植消耗",
+        "desc": {
+          "src": "Number of smoke puffs required to place a pickable smoke puff spawner. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下可采摘余烬泡泡所需的余烬泡泡数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Mushrooms::MushroomRespawnTime": {
+        "name": "蘑菇重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for mushrooms to respawn.",
+          "zh": "蘑菇的重生时间（分钟）。"
+        }
+      },
+      "Mushrooms::YellowMushroomRespawnTime": {
+        "name": "黄蘑菇重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for yellow mushrooms to respawn.",
+          "zh": "黄蘑菇的重生时间（分钟）。"
+        }
+      },
+      "Mushrooms::BlueMushroomRespawnTime": {
+        "name": "蓝蘑菇重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for blue mushrooms to respawn.",
+          "zh": "蓝蘑菇的重生时间（分钟）。"
+        }
+      },
+      "Mushrooms::SmokepuffRespawnTime": {
+        "name": "余烬泡泡重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for smoke puffs to respawn.",
+          "zh": "余烬泡泡的重生时间（分钟）。"
+        }
+      },
+      "Mushrooms::MushroomReturn": {
+        "name": "蘑菇收获产出",
+        "desc": {
+          "src": "Number of mushrooms a pickable mushroom spawner will spawn.",
+          "zh": "每个可采摘蘑菇生成点会长出的蘑菇数量。"
+        }
+      },
+      "Mushrooms::YellowMushroomReturn": {
+        "name": "黄蘑菇收获产出",
+        "desc": {
+          "src": "Number of yellow mushrooms a pickable yellow mushroom spawner will spawn.",
+          "zh": "每个可采摘黄蘑菇生成点会长出的黄蘑菇数量。"
+        }
+      },
+      "Mushrooms::BlueMushroomReturn": {
+        "name": "蓝蘑菇收获产出",
+        "desc": {
+          "src": "Number of blue mushrooms a pickable blue mushroom spawner will spawn.",
+          "zh": "每个可采摘蓝蘑菇生成点会长出的蓝蘑菇数量。"
+        }
+      },
+      "Mushrooms::SmokepuffReturn": {
+        "name": "余烬泡泡收获产出",
+        "desc": {
+          "src": "Number of smoke puffs a pickable smoke puff spawner will spawn.",
+          "zh": "每个可采摘余烬泡泡生成点会长出的余烬泡泡数量。"
+        }
+      },
+      "Flowers::ThistleCost": {
+        "name": "蓟草种植消耗",
+        "desc": {
+          "src": "Number of thistle required to place a pickable thistle spawner. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下可采摘蓟草所需的蓟草数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Flowers::DandelionCost": {
+        "name": "蒲公英种植消耗",
+        "desc": {
+          "src": "Number of dandelion required to place a pickable dandelion spawner. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下可采摘蒲公英所需的蒲公英数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Flowers::FiddleheadCost": {
+        "name": "蕨菜花种植消耗",
+        "desc": {
+          "src": "Number of fiddlehead required to place a pickable fiddlehead spawner. Set to 0 to disable the ability to plant this resource.",
+          "zh": "种下可采摘蕨菜花所需的蕨菜花数量。设为 0 可禁用种植该资源。"
+        }
+      },
+      "Flowers::ThistleRespawnTime": {
+        "name": "蓟草重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for thistle to respawn.",
+          "zh": "蓟草的重生时间（分钟）。"
+        }
+      },
+      "Flowers::DandelionRespawnTime": {
+        "name": "蒲公英重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for dandelion to respawn.",
+          "zh": "蒲公英的重生时间（分钟）。"
+        }
+      },
+      "Flowers::FiddleheadRespawnTime": {
+        "name": "蕨菜花重生时间",
+        "desc": {
+          "src": "Number of minutes it takes for fiddlehead to respawn.",
+          "zh": "蕨菜花的重生时间（分钟）。"
+        }
+      },
+      "Flowers::ThistleReturn": {
+        "name": "蓟草收获产出",
+        "desc": {
+          "src": "Number of thistle a pickable thistle spawner will spawn.",
+          "zh": "每个可采摘蓟草生成点会长出的蓟草数量。"
+        }
+      },
+      "Flowers::DandelionReturn": {
+        "name": "蒲公英收获产出",
+        "desc": {
+          "src": "Number of dandelion a pickable dandelion spawner will spawn.",
+          "zh": "每个可采摘蒲公英生成点会长出的蒲公英数量。"
+        }
+      },
+      "Flowers::FiddleheadReturn": {
+        "name": "蕨菜花收获产出",
+        "desc": {
+          "src": "Number of fiddlehead a pickable fiddlehead spawner will spawn.",
+          "zh": "每个可采摘蕨菜花生成点会长出的蕨菜花数量。"
+        }
+      },
+      "Saplings::OverrideModdedSaplings": {
+        "name": "覆盖 MOD 树苗",
+        "desc": {
+          "src": "Applies all [Saplings]Modded* settings to 3rd party modded saplings.",
+          "zh": "[Saplings] 分区里 Modded* 开头的设置也作用到其他 MOD 添加的树苗上。"
+        }
+      },
+      "Saplings::ModdedSaplingMinScale": {
+        "name": "MOD 树苗最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a 3rd party modded tree upon growth.",
+          "zh": "其他 MOD 添加的树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::ModdedSaplingMaxScale": {
+        "name": "MOD 树苗最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale a 3rd party modded tree upon growth.",
+          "zh": "其他 MOD 添加的树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::ModdedSaplingGrowthTime": {
+        "name": "MOD 树苗生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for a 3rd party modded tree to grow from its modded sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "其他 MOD 添加的树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::ModdedSaplingGrowRadius": {
+        "name": "MOD 树苗生长半径",
+        "desc": {
+          "src": "Radius of free space required for a 3rd party modded sapling to grow.",
+          "zh": "其他 MOD 添加的树苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::BirchMinScale": {
+        "name": "桦树最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a birch tree upon growth.",
+          "zh": "桦树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::BirchMaxScale": {
+        "name": "桦树最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale a birch tree upon growth.",
+          "zh": "桦树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::OakMinScale": {
+        "name": "橡树最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale an oak tree upon growth.",
+          "zh": "橡树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::OakMaxScale": {
+        "name": "橡树最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale an oak tree upon growth.",
+          "zh": "橡树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::AncientMinScale": {
+        "name": "上古之树最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale an ancient tree upon growth.",
+          "zh": "上古之树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::AncientMaxScale": {
+        "name": "上古之树最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale an ancient tree upon growth.",
+          "zh": "上古之树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::BirchGrowthTime": {
+        "name": "桦树生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for a birch tree to grow from a birch sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "桦树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::OakGrowthTime": {
+        "name": "橡树生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for an oak tree to grow from an oak sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "橡树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::AncientGrowthTime": {
+        "name": "上古之树生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for an ancient tree to grow from an ancient sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "上古之树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::BirchGrowRadius": {
+        "name": "桦树生长半径",
+        "desc": {
+          "src": "Radius of free space required for a birch sapling to grow.",
+          "zh": "桦树苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::OakGrowRadius": {
+        "name": "橡树生长半径",
+        "desc": {
+          "src": "Radius of free space required for an oak sapling to grow.",
+          "zh": "橡树苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::AncientGrowRadius": {
+        "name": "上古之树生长半径",
+        "desc": {
+          "src": "Radius of free space required for an ancient sapling to grow.",
+          "zh": "上古之树苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::BeechGrowthTime": {
+        "name": "山毛榉生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for a beech tree to grow from a beech sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "山毛榉从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::PineGrowthTime": {
+        "name": "松树生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for a pine tree to grow from a pine sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "松树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::FirGrowthTime": {
+        "name": "冷杉生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for a fir tree to grow from a fir sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "冷杉从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::BeechMinScale": {
+        "name": "山毛榉最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a beech tree upon growth.",
+          "zh": "山毛榉长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::BeechMaxScale": {
+        "name": "山毛榉最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale a beech tree upon growth.",
+          "zh": "山毛榉长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::PineMinScale": {
+        "name": "松树最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a pine tree upon growth.",
+          "zh": "松树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::PineMaxScale": {
+        "name": "松树最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale a pine tree upon growth.",
+          "zh": "松树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::FirMinScale": {
+        "name": "冷杉最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a fir tree upon growth.",
+          "zh": "冷杉长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::FirMaxScale": {
+        "name": "冷杉最大大小",
+        "desc": {
+          "src": "The maximum scaling factor used to scale a fir tree upon growth.",
+          "zh": "冷杉长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::BeechGrowRadius": {
+        "name": "山毛榉生长半径",
+        "desc": {
+          "src": "Radius of free space required for a beech sapling to grow.",
+          "zh": "山毛榉苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::PineGrowRadius": {
+        "name": "松树生长半径",
+        "desc": {
+          "src": "Radius of free space required for a pine sapling to grow.",
+          "zh": "松树苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::FirGrowRadius": {
+        "name": "冷杉生长半径",
+        "desc": {
+          "src": "Radius of free space required for a fir sapling to grow.",
+          "zh": "冷杉苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::YggaMinScale": {
+        "name": "世界之树最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a ygga tree upon growth.",
+          "zh": "世界之树长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::YggaMaxScale": {
+        "name": "世界之树最大大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a ygga tree upon growth.",
+          "zh": "世界之树长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::YggaGrowthTime": {
+        "name": "世界之树生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for a ygga tree to grow from a ygga sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "世界之树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::YggaGrowRadius": {
+        "name": "世界之树生长半径",
+        "desc": {
+          "src": "Radius of free space required for a ygga sapling to grow.",
+          "zh": "世界之树苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::AutumnBirchMinScale": {
+        "name": "秋季桦树最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale an autumn birch tree upon growth.",
+          "zh": "秋季桦树长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::AutumnBirchMaxScale": {
+        "name": "秋季桦树最大大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale an autumn birch tree upon growth.",
+          "zh": "秋季桦树长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::AutumnBirchGrowthTime": {
+        "name": "秋季桦树生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for an autumn birch tree to grow from an autumn birch sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "秋季桦树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::AutumnBirchGrowRadius": {
+        "name": "秋季桦树生长半径",
+        "desc": {
+          "src": "Radius of free space required for an autumn birch sapling to grow.",
+          "zh": "秋季桦树苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::AshwoodMinScale": {
+        "name": "灰烬之木最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale an ashwood tree upon growth.",
+          "zh": "灰烬之木长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::AshwoodMaxScale": {
+        "name": "灰烬之木最大大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale an ashwood tree upon growth.",
+          "zh": "灰烬之木长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::AshwoodGrowthTime": {
+        "name": "灰烬之木生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for an ashwood tree to grow from an ashwood sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "灰烬之木从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::AshwoodGrowRadius": {
+        "name": "灰烬之木生长半径",
+        "desc": {
+          "src": "Radius of free space required for an ashwood sapling to grow.",
+          "zh": "灰烬之木苗生长所需的空地半径。"
+        }
+      },
+      "Saplings::TimberwoodMinScale": {
+        "name": "巨木冷杉最小大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a timberwood tree upon growth.",
+          "zh": "巨木冷杉长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::TimberwoodMaxScale": {
+        "name": "巨木冷杉最大大小",
+        "desc": {
+          "src": "The minimum scaling factor used to scale a timberwood tree upon growth.",
+          "zh": "巨木冷杉长成时的大小倍率。1 表示和正常大小一样。"
+        }
+      },
+      "Saplings::TimberwoodGrowthTime": {
+        "name": "巨木冷杉生长时间",
+        "desc": {
+          "src": "Number of seconds it takes for a timberwood tree to grow from a timberwood sapling (will take at least 10 seconds after planting to grow).",
+          "zh": "巨木冷杉从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。"
+        }
+      },
+      "Saplings::TimberwoodGrowRadius": {
+        "name": "巨木冷杉生长半径",
+        "desc": {
+          "src": "Radius of free space required for a timberwood sapling to grow.",
+          "zh": "巨木冷杉苗生长所需的空地半径。"
+        }
+      },
+      "Seeds::EnableSeedOverrides": {
+        "name": "启用种子覆盖",
+        "desc": {
+          "src": "Enables the [Seeds] section of this config.",
+          "zh": "启用本配置里的 [Seeds]（种子）分区。"
+        }
+      },
+      "Seeds::seedDropMin": {
+        "name": "种子掉落数量下限",
+        "desc": {
+          "src": "Determines minimum amount of seeds that can drop when trees drop seeds.",
+          "zh": "树木掉落种子时的最少掉落数量。"
+        }
+      },
+      "Seeds::seedDropMax": {
+        "name": "种子掉落数量上限",
+        "desc": {
+          "src": "Determines maximum amount of seeds that can drop when trees drop seeds.",
+          "zh": "树木掉落种子时的最多掉落数量。"
+        }
+      },
+      "Seeds::treeDropMin": {
+        "name": "伐木掉落次数下限",
+        "desc": {
+          "src": "Determines minimum amount of times a destroyed tree will attempt to select a drop from its drop table.",
+          "zh": "树木被砍倒后，从掉落表中抽取掉落的最少次数。"
+        }
+      },
+      "Seeds::treeDropMax": {
+        "name": "伐木掉落次数上限",
+        "desc": {
+          "src": "Determines (maximum amount of times - 1) a destroyed tree will attempt to select a drop from its drop table.",
+          "zh": "砍倒树木时最多从掉落表里抽几次（实际次数比这个数字少 1）。"
+        }
+      },
+      "Seeds::dropChance": {
+        "name": "掉落概率",
+        "desc": {
+          "src": "Chance that items will drop from trees when destroyed. Default value 0.5f (50%). Set between 0 and 1f.",
+          "zh": "砍倒树木时掉落东西的几率。默认 0.5（也就是 50%），可填 0 到 1 之间的小数。"
+        }
+      },
+      "Seeds::oneOfEach": {
+        "name": "每种仅掉一件",
+        "desc": {
+          "src": "When enabled, destroyed trees will not drop the same item from its drop table more than once.",
+          "zh": "启用后，树木被砍倒时，同一种物品最多只会掉落一次。"
+        }
+      },
+      "UI::EnablePickableTimers": {
+        "name": "启用可采集物倒计时",
+        "desc": {
+          "src": "Enables display of growth time remaining on pickable resources.",
+          "zh": "在可采摘的东西上显示还要多久成熟。"
+        }
+      },
+      "UI::EnablePlantTimers": {
+        "name": "启用种植倒计时",
+        "desc": {
+          "src": "Enables display of growth time remaining on planted resources, such as crops and saplings.",
+          "zh": "在自己种下的作物、树苗上显示还要多久成熟。"
+        }
+      },
+      "UI::GrowthAsPercentage": {
+        "name": "生长进度用百分比",
+        "desc": {
+          "src": "Enables display of growth time as a percentage instead of time remaining.",
+          "zh": "用百分比代替倒计时来显示生长进度。"
+        }
+      },
+      "Vines::EnableVineOverrides": {
+        "name": "启用藤蔓覆盖",
+        "desc": {
+          "src": "Enables/Disables the [Vines] section of this config with the exception of color related settings.",
+          "zh": "启用或禁用本配置里的 [Vines]（藤蔓）分区（颜色相关的设置不受影响）。"
+        }
+      },
+      "Vines::VineAttachDistance": {
+        "name": "藤蔓吸附距离",
+        "desc": {
+          "src": "Distance at which vine saplings can attach to walls.",
+          "zh": "藤蔓树苗能吸附到墙上的距离。"
+        }
+      },
+      "Vines::VineGrowRadius": {
+        "name": "藤蔓生长半径",
+        "desc": {
+          "src": "Distance from existing wall-attached vines required for an ashvine sapling to mature and attach to a wall.",
+          "zh": "灰烬藤蔓树苗要成熟并吸附到墙上，需要离已上墙的藤蔓多远。"
+        }
+      },
+      "Vines::VineGrowthTime": {
+        "name": "藤蔓生长时间",
+        "desc": {
+          "src": "Length of time (in seconds) that it takes for a vine ash sapling to mature.",
+          "zh": "灰烬藤蔓树苗成熟所需的时间（秒）。"
+        }
+      },
+      "Vines::VineBerryRespawnTime": {
+        "name": "藤蔓浆果重生时间",
+        "desc": {
+          "src": "Length of time (in minutes) that it takes for vine berries to regrow",
+          "zh": "藤蔓浆果重新长出所需的时间（分钟）。"
+        }
+      },
+      "Vines::VineBerryReturn": {
+        "name": "藤蔓浆果收获产出",
+        "desc": {
+          "src": "Resources gained upon harvesting vine berries.",
+          "zh": "收获藤蔓浆果所获得的资源。"
+        }
+      },
+      "Internal::NexusID": {
+        "name": "Nexus 编号",
+        "desc": {
+          "src": "Nexus mod ID for updates.",
+          "zh": "用于检查更新的 Nexus MOD 编号。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Ancient Sapling": {
+      "src": "Ancient Sapling",
+      "zh": "上古之树树苗",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Ygga Sapling": {
+      "src": "Ygga Sapling",
+      "zh": "世界之树树苗",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Autumn Birch Sapling": {
+      "src": "Autumn Birch Sapling",
+      "zh": "秋季桦树苗",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Plains Variant": {
+      "src": "Plains Variant",
+      "zh": "北境平原变种",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Ashwood Sapling": {
+      "src": "Ashwood Sapling",
+      "zh": "灰烬之木树苗",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Raspberry Bush": {
+      "src": "Raspberry Bush",
+      "zh": "覆盆子丛",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Blueberry Bush": {
+      "src": "Blueberry Bush",
+      "zh": "蓝莓丛",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Cloudberry Bush": {
+      "src": "Cloudberry Bush",
+      "zh": "云莓丛",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Lingonberry Bush": {
+      "src": "Lingonberry Bush",
+      "zh": "越橘丛",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Mushrooms": {
+      "src": "Pickable Mushrooms",
+      "zh": "可采摘蘑菇",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Yellow Mushrooms": {
+      "src": "Pickable Yellow Mushrooms",
+      "zh": "可采摘黄蘑菇",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Blue Mushrooms": {
+      "src": "Pickable Blue Mushrooms",
+      "zh": "可采摘蓝蘑菇",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Thistle": {
+      "src": "Pickable Thistle",
+      "zh": "可采摘蓟草",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Dandelion": {
+      "src": "Pickable Dandelion",
+      "zh": "可采摘蒲公英",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Small Beech Tree": {
+      "src": "Small Beech Tree",
+      "zh": "小山毛榉",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Small Fir Tree": {
+      "src": "Small Fir Tree",
+      "zh": "小冷杉",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Small Plains Bush": {
+      "src": "Small Plains Bush",
+      "zh": "北境平原小灌木",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Small Ygga Shoot": {
+      "src": "Small Ygga Shoot",
+      "zh": "世界之树嫩枝",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Ashlands Fern": {
+      "src": "Ashlands Fern",
+      "zh": "灰烬之地蕨草",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Branch": {
+      "src": "Pickable Branch",
+      "zh": "可采摘树枝",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Stone": {
+      "src": "Pickable Stone",
+      "zh": "可采摘石头",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Flint": {
+      "src": "Pickable Flint",
+      "zh": "可采摘燧石",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Smoke Puff": {
+      "src": "Pickable Smoke Puff",
+      "zh": "可采摘余烬泡泡",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Pickable Fiddlehead": {
+      "src": "Pickable Fiddlehead",
+      "zh": "可采摘蕨菜花",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "names"
+    },
+    "Core": {
+      "src": "Core",
+      "zh": "核心",
+      "homes": [
+        "method:Advize_PlantEverything.ConfigEventHandlers..cctor",
+        "method:Advize_PlantEverything.ConfigEventHandlers.CoreSettingChanged"
+      ],
+      "seg": "tips"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "homes": [
+        "method:Advize_PlantEverything.PluginInitUtils.InitPieces"
+      ],
+      "seg": "tips"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:Advize_PlantEverything.PluginInitUtils.InitCultivator",
+        "method:Advize_PlantEverything.PluginUtils.RemoveFromCultivator",
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:Advize_PlantEverything.StaticMembers..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:Advize_PlantEverything.PluginUtils.CreatePiece"
+      ],
+      "seg": "tips"
+    },
+    "Pickable": {
+      "src": "Pickable",
+      "zh": "可采集",
+      "homes": [
+        "method:Advize_PlantEverything.PluginUtils.CreatePiece"
+      ],
+      "seg": "tips"
+    },
+    "Plant this to grow more pickable mushrooms.": {
+      "src": "Plant this to grow more pickable mushrooms.",
+      "zh": "种下后可以长出更多可采摘的蘑菇。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent.GenerateExampleResources"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent.GeneratePieceRefs"
+      ],
+      "seg": "tips"
+    },
+    "Vines": {
+      "src": "Vines",
+      "zh": "藤蔓",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries",
+        "method:Advize_PlantEverything.StaticContent..cctor",
+        "method:Advize_PlantEverything.StaticContent.GeneratePieceRefs"
+      ],
+      "seg": "tips"
+    },
+    "Custom Ashvine": {
+      "src": "Custom Ashvine",
+      "zh": "自定义灰烬藤蔓",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plants an Ashvine sapling with the colours defined in the mod config.": {
+      "src": "Plants an Ashvine sapling with the colours defined in the mod config.",
+      "zh": "种下一株灰烬藤蔓树苗，颜色由 MOD 配置决定。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant raspberries to grow raspberry bushes.": {
+      "src": "Plant raspberries to grow raspberry bushes.",
+      "zh": "种下覆盆子，长出覆盆子丛。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant blueberries to grow blueberry bushes.": {
+      "src": "Plant blueberries to grow blueberry bushes.",
+      "zh": "种下蓝莓，长出蓝莓丛。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant cloudberries to grow cloudberry bushes.": {
+      "src": "Plant cloudberries to grow cloudberry bushes.",
+      "zh": "种下云莓，长出云莓丛。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant lingonberries to grow lingonberry bushes.": {
+      "src": "Plant lingonberries to grow lingonberry bushes.",
+      "zh": "种下越橘，长出越橘丛。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant mushrooms to grow more pickable mushrooms.": {
+      "src": "Plant mushrooms to grow more pickable mushrooms.",
+      "zh": "种下蘑菇，长出更多可采摘的蘑菇。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant yellow mushrooms to grow more pickable yellow mushrooms.": {
+      "src": "Plant yellow mushrooms to grow more pickable yellow mushrooms.",
+      "zh": "种下黄蘑菇，长出更多可采摘的黄蘑菇。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant blue mushrooms to grow more pickable blue mushrooms.": {
+      "src": "Plant blue mushrooms to grow more pickable blue mushrooms.",
+      "zh": "种下蓝蘑菇，长出更多可采摘的蓝蘑菇。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant thistle to grow more pickable thistle.": {
+      "src": "Plant thistle to grow more pickable thistle.",
+      "zh": "种下蓟草，长出更多可采摘的蓟草。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant dandelion to grow more pickable dandelion.": {
+      "src": "Plant dandelion to grow more pickable dandelion.",
+      "zh": "种下蒲公英，长出更多可采摘的蒲公英。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a small beech tree.": {
+      "src": "Plant a small beech tree.",
+      "zh": "种下一棵小山毛榉。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a small fir tree.": {
+      "src": "Plant a small fir tree.",
+      "zh": "种下一棵小冷杉。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Small Dead Fir Tree": {
+      "src": "Small Dead Fir Tree",
+      "zh": "小枯死冷杉",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a small dead fir tree.": {
+      "src": "Plant a small dead fir tree.",
+      "zh": "种下一棵枯死的小冷杉。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Small Bush 1": {
+      "src": "Small Bush 1",
+      "zh": "小灌木 1",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a small bush.": {
+      "src": "Plant a small bush.",
+      "zh": "种下一丛小灌木。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Small Bush 2": {
+      "src": "Small Bush 2",
+      "zh": "小灌木 2",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a bush native to the plains.": {
+      "src": "Plant a bush native to the plains.",
+      "zh": "种下一丛北境平原原生的灌木。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Small Shrub 1": {
+      "src": "Small Shrub 1",
+      "zh": "矮灌木 1",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a small shrub.": {
+      "src": "Plant a small shrub.",
+      "zh": "种下一丛矮灌木。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Small Shrub 2": {
+      "src": "Small Shrub 2",
+      "zh": "矮灌木 2",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a small ygga shoot.": {
+      "src": "Plant a small ygga shoot.",
+      "zh": "种下一段世界之树嫩枝。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant vines.": {
+      "src": "Plant vines.",
+      "zh": "种下藤蔓。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant a fern native to the ashlands.": {
+      "src": "Plant a fern native to the ashlands.",
+      "zh": "种下一株灰烬之地原生的蕨草。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant respawning pickable branches.": {
+      "src": "Plant respawning pickable branches.",
+      "zh": "种下会自行刷新的可采摘树枝。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant pickable stone.": {
+      "src": "Plant pickable stone.",
+      "zh": "种下可采摘的石头。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant respawning pickable flint.": {
+      "src": "Plant respawning pickable flint.",
+      "zh": "种下会自行刷新的可采摘燧石。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant smoke puffs to grow more pickable smoke puffs.": {
+      "src": "Plant smoke puffs to grow more pickable smoke puffs.",
+      "zh": "种下余烬泡泡，长出更多可采摘的余烬泡泡。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Plant fiddlehead to grow more pickable fiddlehead.": {
+      "src": "Plant fiddlehead to grow more pickable fiddlehead.",
+      "zh": "种下蕨菜花，长出更多可采摘的蕨菜花。",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ready in": {
+      "src": "Ready in",
+      "zh": "成熟还需",
+      "homes": [
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置将被锁定，只有服务器管理员才能修改。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Nexus mod ID for updates.": {
+      "src": "Nexus mod ID for updates.",
+      "zh": "用于检查更新的 Nexus 模组 ID。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enable mod debug messages in console.": {
+      "src": "Enable mod debug messages in console.",
+      "zh": "在控制台里显示本 MOD 的调试信息。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Continue to show mushroom, thistle, and dandelion spawners after being picked. (Requires world reload on client to take effect.)": {
+      "src": "Continue to show mushroom, thistle, and dandelion spawners after being picked. (Requires world reload on client to take effect.)",
+      "zh": "蘑菇、蓟草和蒲公英被摘过之后，生成点仍然留在原地。（客户端要重新加载世界才会生效。）",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables small trees, bushes, shrubs, vines, and large mushrooms.": {
+      "src": "Enables small trees, bushes, shrubs, vines, and large mushrooms.",
+      "zh": "会种出小树、灌木、矮灌木、藤蔓和大型蘑菇。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Allows for the placement of debris such as branches, flint, and stone.": {
+      "src": "Allows for the placement of debris such as branches, flint, and stone.",
+      "zh": "可以种下树枝、燧石、石头这类散落物。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "When set to true, the mod will attempt to make user-defined prefabs buildable with the cultivator. Prefabs are defined in PlantEverything_ExtraResources.cfg. If file is not present, an example one will be generated for you.": {
+      "src": "When set to true, the mod will attempt to make user-defined prefabs buildable with the cultivator. Prefabs are defined in PlantEverything_ExtraResources.cfg. If file is not present, an example one will be generated for you.",
+      "zh": "开启后，MOD 会尝试让玩家自定义的预制体可以用耕地钯种出来。预制体在 PlantEverything_ExtraResources.cfg 中定义；若该文件不存在，会自动生成一份示例文件。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables snap points when placing vines adjacently.": {
+      "src": "Enables snap points when placing vines adjacently.",
+      "zh": "在已有藤蔓旁边放藤蔓时开启吸附点。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enable this to attempt to load localized text data for the language set in the following setting.": {
+      "src": "Enable this to attempt to load localized text data for the language set in the following setting.",
+      "zh": "开启后，游戏会按下一项设置的语言去加载本 MOD 自带的翻译文件。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Language to be used. If EnableLocalization is enabled, game will attempt to load localized text from a file named {language}_PlantEverything.json.": {
+      "src": "Language to be used. If EnableLocalization is enabled, game will attempt to load localized text from a file named {language}_PlantEverything.json.",
+      "zh": "要用的语言。开启上一项后，游戏会去找名为 {language}_PlantEverything.json 的翻译文件。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "To disable specific resources added by this mod (and not add them to the cultivator), list their prefab names here separated by a comma. Names are case-sensitive.": {
+      "src": "To disable specific resources added by this mod (and not add them to the cultivator), list their prefab names here separated by a comma. Names are case-sensitive.",
+      "zh": "想禁用本 MOD 添加的某些资源（不加入耕地钯）的话，在这里用英文逗号列出它们的预制体名称即可。名称区分大小写。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Difficulty": {
+      "src": "Difficulty",
+      "zh": "难度",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Pickable resources can only be planted on cultivated ground.": {
+      "src": "Pickable resources can only be planted on cultivated ground.",
+      "zh": "可采摘资源只能种在耕过的土地上。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Allow resources to be placed anywhere (not just on the ground). Does not apply to mushrooms or flowers.": {
+      "src": "Allow resources to be placed anywhere (not just on the ground). Does not apply to mushrooms or flowers.",
+      "zh": "允许把资源放在任意位置（不限于地面）。对蘑菇和花卉无效。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Restrict modded plantables (pickables and saplings) to being placed in their respective biome.": {
+      "src": "Restrict modded plantables (pickables and saplings) to being placed in their respective biome.",
+      "zh": "其他 MOD 添加的植物（可采摘物和树苗）只能种在它们各自的群系里。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Restrict vanilla plantables (crops and saplings) to being placed in their respective biome.": {
+      "src": "Restrict vanilla plantables (crops and saplings) to being placed in their respective biome.",
+      "zh": "原版植物（作物和树苗）只能种在它们各自的群系里。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Controls whether plants need shielding to survive in hostile environments.": {
+      "src": "Controls whether plants need shielding to survive in hostile environments.",
+      "zh": "决定植物要不要防护罩才能在恶劣环境里活下来。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Allows the cultivator to deconstruct decorative flora placed by a player. Useful for creative game types.": {
+      "src": "Allows the cultivator to deconstruct decorative flora placed by a player. Useful for creative game types.",
+      "zh": "可以用耕地钯拆掉玩家自己种下的装饰植物。玩创造模式时比较方便。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Recover resources when pickables are removed with the cultivator. Applies to berries, mushrooms, and flowers.": {
+      "src": "Recover resources when pickables are removed with the cultivator. Applies to berries, mushrooms, and flowers.",
+      "zh": "用耕地钯拆除可采摘物时返还材料。对浆果、蘑菇和花卉有效。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Specifies whether resources should spawn empty or full. Applies to berry bushes, mushrooms, flowers, and debris.": {
+      "src": "Specifies whether resources should spawn empty or full. Applies to berry bushes, mushrooms, flowers, and debris.",
+      "zh": "决定新种下的资源是空的还是满的。对浆果丛、蘑菇、花卉和散落物有效。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, enemies may target and attack player placed resources added by the mod. If this setting is changed, pre-existing placed pieces will not be affected until the world/server is reloaded.": {
+      "src": "When enabled, enemies may target and attack player placed resources added by the mod. If this setting is changed, pre-existing placed pieces will not be affected until the world/server is reloaded.",
+      "zh": "开启后，敌人可能会瞄准并攻击本 MOD 添加的、玩家种下的资源。改过这项之后，已经放下的东西要等世界/服务器重新加载才会受影响。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Berries": {
+      "src": "Berries",
+      "zh": "浆果",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of raspberries required to place a raspberry bush. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of raspberries required to place a raspberry bush. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下一丛覆盆子所需的覆盆子数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of blueberries required to place a blueberry bush. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of blueberries required to place a blueberry bush. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下一丛蓝莓所需的蓝莓数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of cloudberries required to place a cloudberry bush. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of cloudberries required to place a cloudberry bush. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下一丛云莓所需的云莓数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of lingonberries required to place a lingonberry bush. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of lingonberries required to place a lingonberry bush. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下一丛越橘所需的越橘数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for a raspberry bush to respawn berries.": {
+      "src": "Number of minutes it takes for a raspberry bush to respawn berries.",
+      "zh": "覆盆子丛重新长出浆果所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for a blueberry bush to respawn berries.": {
+      "src": "Number of minutes it takes for a blueberry bush to respawn berries.",
+      "zh": "蓝莓丛重新长出浆果所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for a cloudberry bush to respawn berries.": {
+      "src": "Number of minutes it takes for a cloudberry bush to respawn berries.",
+      "zh": "云莓丛重新长出浆果所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for a lingonberry bush to respawn berries.": {
+      "src": "Number of minutes it takes for a lingonberry bush to respawn berries.",
+      "zh": "越橘丛重新长出浆果所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of berries a raspberry bush will spawn.": {
+      "src": "Number of berries a raspberry bush will spawn.",
+      "zh": "每丛覆盆子会长出的浆果数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of berries a blueberry bush will spawn.": {
+      "src": "Number of berries a blueberry bush will spawn.",
+      "zh": "每丛蓝莓会长出的浆果数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of berries a cloudberry bush will spawn.": {
+      "src": "Number of berries a cloudberry bush will spawn.",
+      "zh": "每丛云莓会长出的浆果数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of berries a lingonberry bush will spawn.": {
+      "src": "Number of berries a lingonberry bush will spawn.",
+      "zh": "每丛越橘会长出的浆果数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Crops": {
+      "src": "Crops",
+      "zh": "作物",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables the [Crops] section of this config.": {
+      "src": "Enables the [Crops] section of this config.",
+      "zh": "启用本配置里的 [Crops]（作物）分区。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Applies all [Crops] settings to 3rd party modded crops.": {
+      "src": "Applies all [Crops] settings to 3rd party modded crops.",
+      "zh": "[Crops] 分区里的全部设置也作用到其他 MOD 添加的作物上。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale crops upon growth.": {
+      "src": "The minimum scaling factor used to scale crops upon growth.",
+      "zh": "作物长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale crops upon growth.": {
+      "src": "The maximum scaling factor used to scale crops upon growth.",
+      "zh": "作物长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Minimum number of seconds it takes for crops to grow (will take at least 10 seconds after planting to grow).": {
+      "src": "Minimum number of seconds it takes for crops to grow (will take at least 10 seconds after planting to grow).",
+      "zh": "作物生长所需的最短时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Maximum number of seconds it takes for crops to grow (will take at least 10 seconds after planting to grow).": {
+      "src": "Maximum number of seconds it takes for crops to grow (will take at least 10 seconds after planting to grow).",
+      "zh": "作物生长所需的最长时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for crops to grow.": {
+      "src": "Radius of free space required for crops to grow.",
+      "zh": "作物生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Crops can only be planted on cultivated ground.": {
+      "src": "Crops can only be planted on cultivated ground.",
+      "zh": "作物只能种在耕过的土地上。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Crops can only grow under an open sky.": {
+      "src": "Crops can only grow under an open sky.",
+      "zh": "作物只能在露天环境下生长。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Crops require space to grow. This setting overrides the CropGrowRadius setting but without altering it, allowing grid spacing mods to continue functioning.": {
+      "src": "Crops require space to grow. This setting overrides the CropGrowRadius setting but without altering it, allowing grid spacing mods to continue functioning.",
+      "zh": "作物生长需要留出空地。它会顶替 CropGrowRadius 的作用，但不会改动那个设置本身，所以靠网格间距工作的 MOD 依然照常。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Determines whether enemies will target and attack crops. If this setting is changed, pre-existing placed crops will not be affected until the world/server is reloaded.": {
+      "src": "Determines whether enemies will target and attack crops. If this setting is changed, pre-existing placed crops will not be affected until the world/server is reloaded.",
+      "zh": "决定敌人会不会瞄准并攻击作物。改过这项之后，已经种下的作物要等世界/服务器重新加载才会受影响。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting barley.": {
+      "src": "Resource cost of planting barley.",
+      "zh": "种植大麦所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting barley (does not apply to wild barley).": {
+      "src": "Resources gained upon harvesting barley (does not apply to wild barley).",
+      "zh": "收获大麦所获得的资源（不包括野生的）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting carrots.": {
+      "src": "Resource cost of planting carrots.",
+      "zh": "种植胡萝卜所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting carrots.": {
+      "src": "Resources gained upon harvesting carrots.",
+      "zh": "收获胡萝卜所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting flax.": {
+      "src": "Resource cost of planting flax.",
+      "zh": "种植亚麻所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting flax (does not apply to wild flax).": {
+      "src": "Resources gained upon harvesting flax (does not apply to wild flax).",
+      "zh": "收获亚麻所获得的资源（不包括野生的）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting onions.": {
+      "src": "Resource cost of planting onions.",
+      "zh": "种植洋葱所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting onions.": {
+      "src": "Resources gained upon harvesting onions.",
+      "zh": "收获洋葱所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting seed carrots.": {
+      "src": "Resource cost of planting seed carrots.",
+      "zh": "种植胡萝卜种子所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting seed carrots.": {
+      "src": "Resources gained upon harvesting seed carrots.",
+      "zh": "收获胡萝卜种子所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting seed onions.": {
+      "src": "Resource cost of planting seed onions.",
+      "zh": "种植洋葱种子所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting seed onions.": {
+      "src": "Resources gained upon harvesting seed onions.",
+      "zh": "收获洋葱种子所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting seed turnips.": {
+      "src": "Resource cost of planting seed turnips.",
+      "zh": "种植芜菁种子所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting seed turnips.": {
+      "src": "Resources gained upon harvesting seed turnips.",
+      "zh": "收获芜菁种子所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting turnips.": {
+      "src": "Resource cost of planting turnips.",
+      "zh": "种植芜菁所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting turnips.": {
+      "src": "Resources gained upon harvesting turnips.",
+      "zh": "收获芜菁所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting magecap.": {
+      "src": "Resource cost of planting magecap.",
+      "zh": "种植法师帽菇所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting magecap.": {
+      "src": "Resources gained upon harvesting magecap.",
+      "zh": "收获法师帽菇所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting Jotun puffs.": {
+      "src": "Resource cost of planting Jotun puffs.",
+      "zh": "种植巨人泡泡所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting Jotun puffs.": {
+      "src": "Resources gained upon harvesting Jotun puffs.",
+      "zh": "收获巨人泡泡所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting oats.": {
+      "src": "Resource cost of planting oats.",
+      "zh": "种植燕麦所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting oats.": {
+      "src": "Resources gained upon harvesting oats.",
+      "zh": "收获燕麦所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting poteitrs.": {
+      "src": "Resource cost of planting poteitrs.",
+      "zh": "种植洋芋儿所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting poteitrs.": {
+      "src": "Resources gained upon harvesting poteitrs.",
+      "zh": "收获洋芋儿所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting kale.": {
+      "src": "Resource cost of planting kale.",
+      "zh": "种植羽衣甘蓝所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting kale.": {
+      "src": "Resources gained upon harvesting kale.",
+      "zh": "收获羽衣甘蓝所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resource cost of planting seed kale.": {
+      "src": "Resource cost of planting seed kale.",
+      "zh": "种植羽衣甘蓝种子所消耗的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting seed kale.": {
+      "src": "Resources gained upon harvesting seed kale.",
+      "zh": "收获羽衣甘蓝种子所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Debris": {
+      "src": "Debris",
+      "zh": "残骸",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Amount of wood required to place branch debris. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Amount of wood required to place branch debris. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下一根树枝所需的木材。设为 0 就不能再种这种资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Amount of wood that branch debris drops when picked.": {
+      "src": "Amount of wood that branch debris drops when picked.",
+      "zh": "采摘树枝时会掉落的木材数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for a pickable branch to respawn.": {
+      "src": "Number of minutes it takes for a pickable branch to respawn.",
+      "zh": "树枝重新长出所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Amount of stone required to place stone debris. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Amount of stone required to place stone debris. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下一块石头所需的石头。设为 0 就不能再种这种资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Amount of stones that stone debris drops when picked.": {
+      "src": "Amount of stones that stone debris drops when picked.",
+      "zh": "采摘石头时会掉落的石头数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for a pickable Stone to respawn.": {
+      "src": "Number of minutes it takes for a pickable Stone to respawn.",
+      "zh": "石头重新长出所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Amount of flint required to place flint debris. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Amount of flint required to place flint debris. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下一块燧石所需的燧石。设为 0 就不能再种这种资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Amount of flint that flint debris drops when picked.": {
+      "src": "Amount of flint that flint debris drops when picked.",
+      "zh": "采摘燧石时会掉落的燧石数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for pickable flint to respawn.": {
+      "src": "Number of minutes it takes for pickable flint to respawn.",
+      "zh": "燧石重新长出所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Mushrooms": {
+      "src": "Mushrooms",
+      "zh": "蘑菇",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of mushrooms required to place a pickable mushroom spawner. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of mushrooms required to place a pickable mushroom spawner. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下可采摘蘑菇所需的蘑菇数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of yellow mushrooms required to place a pickable yellow mushroom spawner. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of yellow mushrooms required to place a pickable yellow mushroom spawner. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下可采摘黄蘑菇所需的黄蘑菇数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of blue mushrooms required to place a pickable blue mushroom spawner. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of blue mushrooms required to place a pickable blue mushroom spawner. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下可采摘蓝蘑菇所需的蓝蘑菇数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of smoke puffs required to place a pickable smoke puff spawner. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of smoke puffs required to place a pickable smoke puff spawner. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下可采摘余烬泡泡所需的余烬泡泡数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for mushrooms to respawn.": {
+      "src": "Number of minutes it takes for mushrooms to respawn.",
+      "zh": "蘑菇的重生时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for yellow mushrooms to respawn.": {
+      "src": "Number of minutes it takes for yellow mushrooms to respawn.",
+      "zh": "黄蘑菇的重生时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for blue mushrooms to respawn.": {
+      "src": "Number of minutes it takes for blue mushrooms to respawn.",
+      "zh": "蓝蘑菇的重生时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for smoke puffs to respawn.": {
+      "src": "Number of minutes it takes for smoke puffs to respawn.",
+      "zh": "余烬泡泡的重生时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of mushrooms a pickable mushroom spawner will spawn.": {
+      "src": "Number of mushrooms a pickable mushroom spawner will spawn.",
+      "zh": "每个可采摘蘑菇生成点会长出的蘑菇数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of yellow mushrooms a pickable yellow mushroom spawner will spawn.": {
+      "src": "Number of yellow mushrooms a pickable yellow mushroom spawner will spawn.",
+      "zh": "每个可采摘黄蘑菇生成点会长出的黄蘑菇数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of blue mushrooms a pickable blue mushroom spawner will spawn.": {
+      "src": "Number of blue mushrooms a pickable blue mushroom spawner will spawn.",
+      "zh": "每个可采摘蓝蘑菇生成点会长出的蓝蘑菇数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of smoke puffs a pickable smoke puff spawner will spawn.": {
+      "src": "Number of smoke puffs a pickable smoke puff spawner will spawn.",
+      "zh": "每个可采摘余烬泡泡生成点会长出的余烬泡泡数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Flowers": {
+      "src": "Flowers",
+      "zh": "花卉",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of thistle required to place a pickable thistle spawner. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of thistle required to place a pickable thistle spawner. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下可采摘蓟草所需的蓟草数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of dandelion required to place a pickable dandelion spawner. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of dandelion required to place a pickable dandelion spawner. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下可采摘蒲公英所需的蒲公英数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of fiddlehead required to place a pickable fiddlehead spawner. Set to 0 to disable the ability to plant this resource.": {
+      "src": "Number of fiddlehead required to place a pickable fiddlehead spawner. Set to 0 to disable the ability to plant this resource.",
+      "zh": "种下可采摘蕨菜花所需的蕨菜花数量。设为 0 可禁用种植该资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for thistle to respawn.": {
+      "src": "Number of minutes it takes for thistle to respawn.",
+      "zh": "蓟草的重生时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for dandelion to respawn.": {
+      "src": "Number of minutes it takes for dandelion to respawn.",
+      "zh": "蒲公英的重生时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of minutes it takes for fiddlehead to respawn.": {
+      "src": "Number of minutes it takes for fiddlehead to respawn.",
+      "zh": "蕨菜花的重生时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of thistle a pickable thistle spawner will spawn.": {
+      "src": "Number of thistle a pickable thistle spawner will spawn.",
+      "zh": "每个可采摘蓟草生成点会长出的蓟草数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of dandelion a pickable dandelion spawner will spawn.": {
+      "src": "Number of dandelion a pickable dandelion spawner will spawn.",
+      "zh": "每个可采摘蒲公英生成点会长出的蒲公英数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of fiddlehead a pickable fiddlehead spawner will spawn.": {
+      "src": "Number of fiddlehead a pickable fiddlehead spawner will spawn.",
+      "zh": "每个可采摘蕨菜花生成点会长出的蕨菜花数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Saplings": {
+      "src": "Saplings",
+      "zh": "树苗",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Applies all [Saplings]Modded* settings to 3rd party modded saplings.": {
+      "src": "Applies all [Saplings]Modded* settings to 3rd party modded saplings.",
+      "zh": "[Saplings] 分区里 Modded* 开头的设置也作用到其他 MOD 添加的树苗上。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale a 3rd party modded tree upon growth.": {
+      "src": "The minimum scaling factor used to scale a 3rd party modded tree upon growth.",
+      "zh": "其他 MOD 添加的树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale a 3rd party modded tree upon growth.": {
+      "src": "The maximum scaling factor used to scale a 3rd party modded tree upon growth.",
+      "zh": "其他 MOD 添加的树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for a 3rd party modded tree to grow from its modded sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for a 3rd party modded tree to grow from its modded sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "其他 MOD 添加的树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for a 3rd party modded sapling to grow.": {
+      "src": "Radius of free space required for a 3rd party modded sapling to grow.",
+      "zh": "其他 MOD 添加的树苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale a birch tree upon growth.": {
+      "src": "The minimum scaling factor used to scale a birch tree upon growth.",
+      "zh": "桦树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale a birch tree upon growth.": {
+      "src": "The maximum scaling factor used to scale a birch tree upon growth.",
+      "zh": "桦树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale an oak tree upon growth.": {
+      "src": "The minimum scaling factor used to scale an oak tree upon growth.",
+      "zh": "橡树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale an oak tree upon growth.": {
+      "src": "The maximum scaling factor used to scale an oak tree upon growth.",
+      "zh": "橡树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale an ancient tree upon growth.": {
+      "src": "The minimum scaling factor used to scale an ancient tree upon growth.",
+      "zh": "上古之树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale an ancient tree upon growth.": {
+      "src": "The maximum scaling factor used to scale an ancient tree upon growth.",
+      "zh": "上古之树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for a birch tree to grow from a birch sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for a birch tree to grow from a birch sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "桦树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for an oak tree to grow from an oak sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for an oak tree to grow from an oak sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "橡树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for an ancient tree to grow from an ancient sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for an ancient tree to grow from an ancient sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "上古之树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for a birch sapling to grow.": {
+      "src": "Radius of free space required for a birch sapling to grow.",
+      "zh": "桦树苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for an oak sapling to grow.": {
+      "src": "Radius of free space required for an oak sapling to grow.",
+      "zh": "橡树苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for an ancient sapling to grow.": {
+      "src": "Radius of free space required for an ancient sapling to grow.",
+      "zh": "上古之树苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for a beech tree to grow from a beech sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for a beech tree to grow from a beech sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "山毛榉从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for a pine tree to grow from a pine sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for a pine tree to grow from a pine sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "松树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for a fir tree to grow from a fir sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for a fir tree to grow from a fir sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "冷杉从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale a beech tree upon growth.": {
+      "src": "The minimum scaling factor used to scale a beech tree upon growth.",
+      "zh": "山毛榉长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale a beech tree upon growth.": {
+      "src": "The maximum scaling factor used to scale a beech tree upon growth.",
+      "zh": "山毛榉长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale a pine tree upon growth.": {
+      "src": "The minimum scaling factor used to scale a pine tree upon growth.",
+      "zh": "松树长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale a pine tree upon growth.": {
+      "src": "The maximum scaling factor used to scale a pine tree upon growth.",
+      "zh": "松树长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale a fir tree upon growth.": {
+      "src": "The minimum scaling factor used to scale a fir tree upon growth.",
+      "zh": "冷杉长成时的大小最少是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The maximum scaling factor used to scale a fir tree upon growth.": {
+      "src": "The maximum scaling factor used to scale a fir tree upon growth.",
+      "zh": "冷杉长成时的大小最多是正常大小的几倍。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for a beech sapling to grow.": {
+      "src": "Radius of free space required for a beech sapling to grow.",
+      "zh": "山毛榉苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for a pine sapling to grow.": {
+      "src": "Radius of free space required for a pine sapling to grow.",
+      "zh": "松树苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for a fir sapling to grow.": {
+      "src": "Radius of free space required for a fir sapling to grow.",
+      "zh": "冷杉苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale a ygga tree upon growth.": {
+      "src": "The minimum scaling factor used to scale a ygga tree upon growth.",
+      "zh": "世界之树长成时的大小倍数。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for a ygga tree to grow from a ygga sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for a ygga tree to grow from a ygga sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "世界之树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for a ygga sapling to grow.": {
+      "src": "Radius of free space required for a ygga sapling to grow.",
+      "zh": "世界之树苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale an autumn birch tree upon growth.": {
+      "src": "The minimum scaling factor used to scale an autumn birch tree upon growth.",
+      "zh": "秋季桦树长成时的大小倍数。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for an autumn birch tree to grow from an autumn birch sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for an autumn birch tree to grow from an autumn birch sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "秋季桦树从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for an autumn birch sapling to grow.": {
+      "src": "Radius of free space required for an autumn birch sapling to grow.",
+      "zh": "秋季桦树苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale an ashwood tree upon growth.": {
+      "src": "The minimum scaling factor used to scale an ashwood tree upon growth.",
+      "zh": "灰烬之木长成时的大小倍数。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for an ashwood tree to grow from an ashwood sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for an ashwood tree to grow from an ashwood sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "灰烬之木从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for an ashwood sapling to grow.": {
+      "src": "Radius of free space required for an ashwood sapling to grow.",
+      "zh": "灰烬之木苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "The minimum scaling factor used to scale a timberwood tree upon growth.": {
+      "src": "The minimum scaling factor used to scale a timberwood tree upon growth.",
+      "zh": "巨木冷杉长成时的大小倍数。1 表示和正常大小一样。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Number of seconds it takes for a timberwood tree to grow from a timberwood sapling (will take at least 10 seconds after planting to grow).": {
+      "src": "Number of seconds it takes for a timberwood tree to grow from a timberwood sapling (will take at least 10 seconds after planting to grow).",
+      "zh": "巨木冷杉从树苗长成所需的时间（秒）（种下后至少要等 10 秒才会长成）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Radius of free space required for a timberwood sapling to grow.": {
+      "src": "Radius of free space required for a timberwood sapling to grow.",
+      "zh": "巨木冷杉苗生长所需的空地半径。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Seeds": {
+      "src": "Seeds",
+      "zh": "种子",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables the [Seeds] section of this config.": {
+      "src": "Enables the [Seeds] section of this config.",
+      "zh": "启用本配置里的 [Seeds]（种子）分区。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Determines minimum amount of seeds that can drop when trees drop seeds.": {
+      "src": "Determines minimum amount of seeds that can drop when trees drop seeds.",
+      "zh": "树木掉落种子时的最少掉落数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Determines maximum amount of seeds that can drop when trees drop seeds.": {
+      "src": "Determines maximum amount of seeds that can drop when trees drop seeds.",
+      "zh": "树木掉落种子时的最多掉落数量。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Determines minimum amount of times a destroyed tree will attempt to select a drop from its drop table.": {
+      "src": "Determines minimum amount of times a destroyed tree will attempt to select a drop from its drop table.",
+      "zh": "树木被砍倒后，从掉落表中抽取掉落的最少次数。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Determines (maximum amount of times - 1) a destroyed tree will attempt to select a drop from its drop table.": {
+      "src": "Determines (maximum amount of times - 1) a destroyed tree will attempt to select a drop from its drop table.",
+      "zh": "砍倒树木时最多从掉落表里抽几次（实际次数比这个数字少 1）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Chance that items will drop from trees when destroyed. Default value 0.5f (50%). Set between 0 and 1f.": {
+      "src": "Chance that items will drop from trees when destroyed. Default value 0.5f (50%). Set between 0 and 1f.",
+      "zh": "砍倒树木时掉落东西的几率。默认 0.5（也就是 50%），可填 0 到 1 之间的小数。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "When enabled, destroyed trees will not drop the same item from its drop table more than once.": {
+      "src": "When enabled, destroyed trees will not drop the same item from its drop table more than once.",
+      "zh": "启用后，树木被砍倒时，同一种物品最多只会掉落一次。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "UI": {
+      "src": "UI",
+      "zh": "界面",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables display of growth time remaining on pickable resources.": {
+      "src": "Enables display of growth time remaining on pickable resources.",
+      "zh": "在可采摘的东西上显示还要多久成熟。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables display of growth time remaining on planted resources, such as crops and saplings.": {
+      "src": "Enables display of growth time remaining on planted resources, such as crops and saplings.",
+      "zh": "在自己种下的作物、树苗上显示还要多久成熟。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables display of growth time as a percentage instead of time remaining.": {
+      "src": "Enables display of growth time as a percentage instead of time remaining.",
+      "zh": "用百分比代替倒计时来显示生长进度。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Enables/Disables the [Vines] section of this config with the exception of color related settings.": {
+      "src": "Enables/Disables the [Vines] section of this config with the exception of color related settings.",
+      "zh": "启用或禁用本配置里的 [Vines]（藤蔓）分区（颜色相关的设置不受影响）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Distance at which vine saplings can attach to walls.": {
+      "src": "Distance at which vine saplings can attach to walls.",
+      "zh": "藤蔓树苗能吸附到墙上的距离。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Distance from existing wall-attached vines required for an ashvine sapling to mature and attach to a wall.": {
+      "src": "Distance from existing wall-attached vines required for an ashvine sapling to mature and attach to a wall.",
+      "zh": "灰烬藤蔓树苗要成熟并吸附到墙上，需要离已上墙的藤蔓多远。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Length of time (in seconds) that it takes for a vine ash sapling to mature.": {
+      "src": "Length of time (in seconds) that it takes for a vine ash sapling to mature.",
+      "zh": "灰烬藤蔓树苗成熟所需的时间（秒）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Length of time (in minutes) that it takes for vine berries to regrow": {
+      "src": "Length of time (in minutes) that it takes for vine berries to regrow",
+      "zh": "藤蔓浆果重新长出所需的时间（分钟）。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "Resources gained upon harvesting vine berries.": {
+      "src": "Resources gained upon harvesting vine berries.",
+      "zh": "收获藤蔓浆果所获得的资源。",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ],
+      "seg": "tips"
+    },
+    "<color=#": {
+      "src": "<color=#",
+      "zh": "<color=#",
+      "homes": [
+        "method:Advize_PlantEverything.HoverTextPatches.FormatTime"
+      ],
+      "seg": "tips"
+    },
+    "Config change": {
+      "src": "Config change",
+      "zh": "配置更改"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{{ method = {0}, index = {1} }}",
+      "replacement": "{{ method = {0}, index = {1} }}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:<>f__AnonymousType0`2.ToString"
+      ]
+    },
+    {
+      "template": "{0:D2}h {1:D2}m {2:D2}s",
+      "replacement": "{0:D2}小时{1:D2}分{2:D2}秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEverything.HoverTextPatches.FormatTime"
+      ]
+    },
+    {
+      "template": "{0:D2}m {1:D2}s",
+      "replacement": "{0:D2}分{1:D2}秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_PlantEverything.HoverTextPatches.FormatTime"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_portalsetup_default_mark": {
+      "src": "default",
+      "zh": "默认"
+    },
+    "mp_panel_cmd_cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:Advize_PlantEverything.PluginInitUtils.InitCultivator",
+        "method:Advize_PlantEverything.PluginUtils.RemoveFromCultivator",
+        "method:Advize_PlantEverything.StaticContent..cctor"
+      ]
+    },
+    "mp_featb_plant_mushroom_name": {
+      "src": "Mushrooms",
+      "zh": "蘑菇",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ]
+    },
+    "mp_lbl_def_seeds": {
+      "src": "Seeds",
+      "zh": "种子",
+      "homes": [
+        "method:Advize_PlantEverything.ModConfig.BindConfigEntries"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:Advize_PlantEverything.ModInitPatches.Postfix",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ]
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ]
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_choice_default": {
+      "src": "Default",
+      "zh": "默认"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    }
+  },
+  "tables": {
+    "Advize_PlantEverything.StaticContent": {
+      "AncientSaplingName": "Ancient Sapling",
+      "YggaSaplingName": "Ygga Sapling",
+      "AutumnBirchSaplingName": "Autumn Birch Sapling",
+      "AutumnBirchSaplingDescription": "Plains Variant",
+      "AshwoodSaplingName": "Ashwood Sapling",
+      "VineAshSaplingName": "Custom Ashvine",
+      "VineAshSaplingDescription": "Plants an Ashvine sapling with the colours defined in the mod config.",
+      "RaspberryBushName": "Raspberry Bush",
+      "RaspberryBushDescription": "Plant raspberries to grow raspberry bushes.",
+      "BlueberryBushName": "Blueberry Bush",
+      "BlueberryBushDescription": "Plant blueberries to grow blueberry bushes.",
+      "CloudberryBushName": "Cloudberry Bush",
+      "CloudberryBushDescription": "Plant cloudberries to grow cloudberry bushes.",
+      "LingonberryBushName": "Lingonberry Bush",
+      "LingonberryBushDescription": "Plant lingonberries to grow lingonberry bushes.",
+      "PickableMushroomName": "Pickable Mushrooms",
+      "PickableMushroomDescription": "Plant mushrooms to grow more pickable mushrooms.",
+      "PickableYellowMushroomName": "Pickable Yellow Mushrooms",
+      "PickableYellowMushroomDescription": "Plant yellow mushrooms to grow more pickable yellow mushrooms.",
+      "PickableBlueMushroomName": "Pickable Blue Mushrooms",
+      "PickableBlueMushroomDescription": "Plant blue mushrooms to grow more pickable blue mushrooms.",
+      "PickableThistleName": "Pickable Thistle",
+      "PickableThistleDescription": "Plant thistle to grow more pickable thistle.",
+      "PickableDandelionName": "Pickable Dandelion",
+      "PickableDandelionDescription": "Plant dandelion to grow more pickable dandelion.",
+      "BeechSmallName": "Small Beech Tree",
+      "BeechSmallDescription": "Plant a small beech tree.",
+      "FirSmallName": "Small Fir Tree",
+      "FirSmallDescription": "Plant a small fir tree.",
+      "FirSmallDeadName": "Small Dead Fir Tree",
+      "FirSmallDeadDescription": "Plant a small dead fir tree.",
+      "Bush01Name": "Small Bush 1",
+      "Bush01Description": "Plant a small bush.",
+      "Bush02Name": "Small Bush 2",
+      "Bush02Description": "Plant a small bush.",
+      "PlainsBushName": "Small Plains Bush",
+      "PlainsBushDescription": "Plant a bush native to the plains.",
+      "Shrub01Name": "Small Shrub 1",
+      "Shrub01Description": "Plant a small shrub.",
+      "Shrub02Name": "Small Shrub 2",
+      "Shrub02Description": "Plant a small shrub.",
+      "YggaShootName": "Small Ygga Shoot",
+      "YggaShootDescription": "Plant a small ygga shoot.",
+      "VinesName": "Vines",
+      "VinesDescription": "Plant vines.",
+      "AshlandsFernName": "Ashlands Fern",
+      "AshlandsFernDescription": "Plant a fern native to the ashlands.",
+      "PickableBranchName": "Pickable Branch",
+      "PickableBranchDescription": "Plant respawning pickable branches.",
+      "PickableStoneName": "Pickable Stone",
+      "PickableStoneDescription": "Plant pickable stone.",
+      "PickableFlintName": "Pickable Flint",
+      "PickableFlintDescription": "Plant respawning pickable flint.",
+      "PickableSmokePuffName": "Pickable Smoke Puff",
+      "PickableSmokePuffDescription": "Plant smoke puffs to grow more pickable smoke puffs.",
+      "PickableFiddleheadName": "Pickable Fiddlehead",
+      "PickableFiddleheadDescription": "Plant fiddlehead to grow more pickable fiddlehead.",
+      "GrowthTimeHoverPrefix": "Ready in"
+    }
+  }
+}

@@ -1,0 +1,1265 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "TNS-Music-Overhaul",
+    "targetName": "TNSMusicOverhaul",
+    "targetVersion": "1.1.3",
+    "displayName": "Music Overhaul - 音乐重制",
+    "md5": "d33778aedb81ae6a699e592e3219216d",
+    "size": 102400
+  },
+  "objects": {
+    "config_section": {
+      "Music": "音乐",
+      "Weather": "天气",
+      "Sailing": "航海",
+      "Transitions": "过渡",
+      "Raids": "袭击",
+      "Places": "地点",
+      "Volume": "音量",
+      "Troubleshooting": "故障排查"
+    },
+    "config": {
+      "Music::MusicFolder": {
+        "name": "音乐文件夹",
+        "desc": {
+          "src": "Where all the music lives. Leave it empty for the default, AppData\\LocalLow\\IronGate\\Valheim\\TNS-MusicOverhaul on each PC: next to Valheim's own save files and outside every mod manager profile, so all your profiles share one copy, profile exports stay small, and a profile shared with friends works on their PCs too. Or name a folder of your own, such as D:\\ValheimMusic; %USERPROFILE% and other environment variables work, such as %USERPROFILE%\\Music\\Valheim. Change this and the music, including songs you added yourself, moves to the new folder the next time you start the game, for every profile on this PC. If the new folder already has music of its own, both are left as they are and the new one is used. If the folder can't be used at all, say a typo, a drive that isn't there, or another Windows user's folder from a shared config, the music stays where it is and a warning goes in the log. Only changing this moves the music: a profile that names a folder with no music in it, such as one shared from someone else's PC, plays from wherever the music already is.",
+          "zh": "所有音乐存放的位置。留空则使用默认路径 AppData\\LocalLow\\IronGate\\Valheim\\TNS-MusicOverhaul（每台电脑各自）：就在英灵神殿自己的存档文件旁边，并且位于所有 MOD 管理器配置档之外，因此你的所有配置档共用一份副本，配置档导出更小，分享给朋友的配置档在他们的电脑上也能用。也可以自己指定一个文件夹，例如 D:\\ValheimMusic；%USERPROFILE% 等环境变量也支持，例如 %USERPROFILE%\\Music\\Valheim。改动此项后，下次启动游戏时，音乐会（包括你自己添加的歌曲）移动到新文件夹，本机所有配置档都是如此。如果新文件夹里本来就有音乐，两份都保持原样，并使用新的那份。如果该文件夹完全没法用——比如拼错了、盘符不存在，或者共享配置里指向了另一个 Windows 用户的文件夹——音乐就留在原处，并在日志里留下一则警告。只有改动此项才会移动音乐：如果某个配置档指定的文件夹里没有音乐（例如从别人电脑分享过来的），它就会从现有音乐所在的位置播放。"
+        }
+      },
+      "Music::FallbackToClear": {
+        "name": "无曲目时回退到晴天音乐",
+        "desc": {
+          "src": "If a weather folder is empty, borrow another weather's songs from the same biome and time of day (clear weather first) instead of playing the vanilla music.",
+          "zh": "如果某个天气文件夹是空的，就借用同一群系、同一时段中其他天气的曲目（优先借用晴天的），而不是播放原声。"
+        }
+      },
+      "Music::Volume": {
+        "name": "音量",
+        "desc": {
+          "src": "Volume of all your songs (0-1). Still scaled by the in-game music volume slider, and [Volume] sets each biome, place and kind of music on top of it.",
+          "zh": "所有歌曲的音量（0-1）。仍会受游戏内音乐音量滑杆的倍率影响，[Volume] 部分则在此基础上进一步设置每个生物群系、地点和音乐类型的音量。"
+        }
+      },
+      "Music::FadeInTime": {
+        "name": "淡入时间",
+        "desc": {
+          "src": "Seconds to fade a custom track in.",
+          "zh": "自定义曲目淡入所需的秒数。"
+        }
+      },
+      "Music::MaxSilenceSeconds": {
+        "name": "最大静默秒数",
+        "desc": {
+          "src": "Longest the game waits before starting the next biome song, e.g. after you leave your base. Valheim picks a random wait each time; this caps it. 0 keeps Valheim's own waits.",
+          "zh": "游戏在开始下一首群系曲目前等待的最长时间，例如你离开基地之后。游戏每次随机取值，此处设上限。填 0 则沿用游戏原本的等待时间。"
+        }
+      },
+      "Music::DisabledBiomes": {
+        "name": "禁用的生物群系",
+        "desc": {
+          "src": "Comma-separated biomes that always keep their vanilla music, even if their folders have songs. Empty by default: a biome whose folders are empty plays vanilla music anyway. Names: Meadows, BlackForest, Swamp, Mountain, Plains, Mistlands, AshLands, DeepNorth, Ocean",
+          "zh": "以英文逗号分隔的生物群系，它们会始终保留原版音乐，即使对应文件夹里有歌曲。默认为空：文件夹为空的生物群系本来就会播放原版音乐。名称：Meadows（青青草原）、BlackForest（黑暗林山）、Swamp（泥泞沼泽）、Mountain（凛冽雪山）、Plains（北境平原）、Mistlands（迷雾之地）、AshLands（灰烬之地）、DeepNorth（北方深境）、Ocean（无尽之海）"
+        }
+      },
+      "Weather::ClearKeywords": {
+        "name": "晴天关键词",
+        "desc": {
+          "src": "Comma-separated. A weather preset whose name contains any of these counts as Clear, whatever else its name says (Ashlands_ashrain_clear is the ash rain clearing up). Checked first. Every preset and the folder it lands in is listed in vanilla-weather.txt.",
+          "zh": "英文逗号分隔。名称中含其中任一关键词的天气预设一律算作晴天，无论名称里还写了什么（Ashlands_ashrain_clear 就是灰烬之雨正在停歇）。最先判定。所有预设及其所在文件夹都列在 vanilla-weather.txt 中。"
+        },
+        "value": {
+          "src": "clear",
+          "zh": ""
+        }
+      },
+      "Weather::ThunderstormKeywords": {
+        "name": "雷暴关键词",
+        "desc": {
+          "src": "Comma-separated. A weather preset whose name contains any of these counts as Thunderstorm. Checked before Rain.",
+          "zh": "英文逗号分隔。名称中含其中任一关键词的天气预设算作雷暴。先于雨天判定。"
+        },
+        "value": {
+          "src": "thunder,storm,blizzard,meteor",
+          "zh": ""
+        }
+      },
+      "Weather::RainKeywords": {
+        "name": "降雨关键词",
+        "desc": {
+          "src": "Comma-separated. A weather preset whose name contains any of these, or that makes the player wet, counts as Rain.",
+          "zh": "英文逗号分隔。名称中含其中任一关键词、或会让玩家淋湿的天气预设算作雨天。"
+        },
+        "value": {
+          "src": "rain,snow",
+          "zh": ""
+        }
+      },
+      "Sailing::UseOceanMusic": {
+        "name": "使用海洋音乐",
+        "desc": {
+          "src": "While sailing, play the Ocean folder for the current weather and time of day instead of the vanilla sailing music. In the boiling sea around the Ashlands the AshlandsOcean folder is used instead, and while that is empty the vanilla music plays there.",
+          "zh": "航行时播放 Ocean 文件夹中对应天气与时段的曲目，替代原声航行音乐。在灰烬之地周边的沸腾海域则改用 AshlandsOcean 文件夹；该文件夹为空时播放原声。"
+        }
+      },
+      "Transitions::SkipVanillaWhenEmpty": {
+        "name": "文件夹为空时跳过原版音乐",
+        "desc": {
+          "src": "The game plays a short piece at sunrise and sunset. Tracks in Music/Transition/Morning and Music/Transition/Evening replace it. If that folder is empty: true skips the vanilla piece, false keeps it.",
+          "zh": "日出与日落时游戏会播一小段曲子。Music/Transition/Morning 与 Music/Transition/Evening 中的曲目会替换它。该文件夹为空时：true 跳过原声曲子，false 保留原声。"
+        }
+      },
+      "Raids::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Use the Music/Raids folders for raid music. Valheim gives every raid one of four levels of raid music; Raids/Tier1 to Tier4 replace those levels. A folder named after a single raid (e.g. Raids/army_moder, the names are in the log when a raid starts) replaces the music for just that raid.",
+          "zh": "袭击音乐放在 Music/Raids 文件夹。游戏为每次袭击指定四档袭击音乐之一，Raids/Tier1 至 Tier4 分别替换这四档。若文件夹以某次袭击命名（例如 Raids/army_moder，袭击开始时日志里会写出名称），则只替换该次袭击的音乐。"
+        }
+      },
+      "Places::Haldor": {
+        "name": "霍尔德营地",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\Haldor, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\Haldor 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::GreydwarfCamp": {
+        "name": "灰矮人营地",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\GreydwarfCamp, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\GreydwarfCamp 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::Hildir": {
+        "name": "希尔德营地",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\Hildir, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\Hildir 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::BogWitch": {
+        "name": "沼泽女巫",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\BogWitch, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\BogWitch 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::FulingCamp": {
+        "name": "缚灵者营地",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\FulingCamp, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\FulingCamp 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::DvergrTower": {
+        "name": "矮人之塔",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\DvergrTower, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\DvergrTower 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::MistlandsExcavation": {
+        "name": "迷雾之地挖掘点",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\MistlandsExcavation, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\MistlandsExcavation 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::AshlandsExcavation": {
+        "name": "灰烬之地挖掘点",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\AshlandsExcavation, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\AshlandsExcavation 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::CharredFortress": {
+        "name": "焦岩要塞",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\CharredFortress, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\CharredFortress 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::AshlandsRuins": {
+        "name": "灰烬之地遗迹",
+        "desc": {
+          "src": "Music at this place: your songs from Locations\\AshlandsRuins, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Locations\\AshlandsRuins 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::MeadowsVillage": {
+        "name": "草原村庄",
+        "desc": {
+          "src": "Music at this place: your songs from Extra\\MeadowsVillage, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Extra\\MeadowsVillage 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::MountainCottage": {
+        "name": "山地小屋",
+        "desc": {
+          "src": "Music at this place: your songs from Extra\\MountainCottage, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Extra\\MountainCottage 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::StoneHenge": {
+        "name": "石环",
+        "desc": {
+          "src": "Music at this place: your songs from Extra\\StoneHenge, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Extra\\StoneHenge 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Places::Discovery": {
+        "name": "发现",
+        "desc": {
+          "src": "Music at this place: your songs from Extra\\Discovery, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+          "zh": "此地点的音乐：来自 Extra\\Discovery 的自定义曲目；该文件夹为空时播放原声。填 false 可将其彻底静音，包括英灵神殿的原声。"
+        }
+      },
+      "Volume::Meadows": {
+        "name": "青青草原",
+        "desc": {
+          "src": "Your songs in the Meadows, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "青青草原中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::BlackForest": {
+        "name": "黑暗林山",
+        "desc": {
+          "src": "Your songs in the Black Forest, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "黑暗林山中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Swamp": {
+        "name": "泥泞沼泽",
+        "desc": {
+          "src": "Your songs in the Swamp, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "泥泞沼泽中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Mountain": {
+        "name": "凛冽雪山",
+        "desc": {
+          "src": "Your songs in the Mountain, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "凛冽雪山中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Plains": {
+        "name": "北境平原",
+        "desc": {
+          "src": "Your songs in the Plains, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "北境平原中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Mistlands": {
+        "name": "迷雾之地",
+        "desc": {
+          "src": "Your songs in the Mistlands, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "迷雾之地中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::AshLands": {
+        "name": "灰烬之地",
+        "desc": {
+          "src": "Your songs in the Ashlands, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "灰烬之地中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::DeepNorth": {
+        "name": "北方深境",
+        "desc": {
+          "src": "Your songs in the Deep North, in every weather, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "北方深境中各天气下的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Ocean": {
+        "name": "无尽之海",
+        "desc": {
+          "src": "Your songs on the open sea, sailing included, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "公海上的自定义曲目，含航行中，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::AshlandsOcean": {
+        "name": "灰烬海域",
+        "desc": {
+          "src": "Your songs on the boiling sea around the Ashlands, sailing included, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "灰烬之地周边沸腾海域上的自定义曲目，含航行中，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::HomeRest": {
+        "name": "基地休整",
+        "desc": {
+          "src": "Your songs while resting at a base, in every biome, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "在基地休整时的自定义曲目，所有群系通用，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Bosses": {
+        "name": "首领战",
+        "desc": {
+          "src": "Your boss fight songs, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "首领战的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Dungeons": {
+        "name": "地下城",
+        "desc": {
+          "src": "Your dungeon songs, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "地下城的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Raids": {
+        "name": "袭击",
+        "desc": {
+          "src": "Your raid songs, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "袭击的自定义曲目，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Transitions": {
+        "name": "过场",
+        "desc": {
+          "src": "Your sunrise and sunset pieces, 0 to 1, on top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "日出与日落的过场曲，0 到 1，叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Haldor": {
+        "name": "霍尔德营地",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\Haldor. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\Haldor。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::GreydwarfCamp": {
+        "name": "灰矮人营地",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\GreydwarfCamp. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\GreydwarfCamp。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Hildir": {
+        "name": "希尔德营地",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\Hildir. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\Hildir。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::BogWitch": {
+        "name": "沼泽女巫",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\BogWitch. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\BogWitch。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::FulingCamp": {
+        "name": "缚灵者营地",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\FulingCamp. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\FulingCamp。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::DvergrTower": {
+        "name": "矮人之塔",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\DvergrTower. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\DvergrTower。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::MistlandsExcavation": {
+        "name": "迷雾之地挖掘点",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\MistlandsExcavation. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\MistlandsExcavation。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::AshlandsExcavation": {
+        "name": "灰烬之地挖掘点",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\AshlandsExcavation. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\AshlandsExcavation。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::CharredFortress": {
+        "name": "焦岩要塞",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\CharredFortress. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\CharredFortress。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::AshlandsRuins": {
+        "name": "灰烬之地遗迹",
+        "desc": {
+          "src": "Your songs at this place, from Locations\\AshlandsRuins. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Locations\\AshlandsRuins。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::MeadowsVillage": {
+        "name": "草原村庄",
+        "desc": {
+          "src": "Your songs at this place, from Extra\\MeadowsVillage. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Extra\\MeadowsVillage。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::MountainCottage": {
+        "name": "山地小屋",
+        "desc": {
+          "src": "Your songs at this place, from Extra\\MountainCottage. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Extra\\MountainCottage。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::StoneHenge": {
+        "name": "石环",
+        "desc": {
+          "src": "Your songs at this place, from Extra\\StoneHenge. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Extra\\StoneHenge。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Volume::Discovery": {
+        "name": "发现",
+        "desc": {
+          "src": "Your songs at this place, from Extra\\Discovery. 1 plays them as loud as the game plays its own music here, which is quiet; up to 5 times that. On top of Volume under [Music]. Valheim's own music isn't changed.",
+          "zh": "此地点播放的曲目，来自 Extra\\Discovery。1＝与游戏在此处播放原声音乐的音量相同（那音量很轻），最高可到 5 倍。叠加在 [Music] 段的 Volume 之上。不改动英灵神殿的原声。"
+        }
+      },
+      "Troubleshooting::LogChanges": {
+        "name": "记录音乐切换",
+        "desc": {
+          "src": "Log the biome, time, weather preset and chosen folder whenever they change, each raid's name, and each place with music of its own. Useful for tuning the weather keywords and for bug reports.",
+          "zh": "群系、时段、天气预设与所选文件夹每次变化时都写入日志，每次袭击的名称，以及每个自带音乐的地点也一并记录。调试天气关键词和提交问题反馈时很有用。"
+        }
+      },
+      "Troubleshooting::LogNearbySounds": {
+        "name": "记录附近音效",
+        "desc": {
+          "src": "Log long sounds playing near you that aren't part of the music system, such as the music at Haldor's camp. Each one is logged once, with its name and the object playing it. For finding out what a sound is; leave it off otherwise.",
+          "zh": "记录附近播放的、不属于音乐系统的长音频，例如霍尔德营地的音乐。每条只记一次，附带名称与播放它的物体。用于查清某个声音的来源；平时建议关掉。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Ocean": {
+      "src": "Ocean",
+      "zh": "无尽之海",
+      "seg": "native"
+    },
+    "BlackForest": {
+      "src": "BlackForest",
+      "zh": "黑暗林山",
+      "seg": "native"
+    },
+    "Mistlands": {
+      "src": "Mistlands",
+      "zh": "迷雾之地",
+      "seg": "native"
+    },
+    "Meadows": {
+      "src": "Meadows",
+      "zh": "青青草原",
+      "seg": "native"
+    },
+    "Swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽",
+      "seg": "native"
+    },
+    "Mountain": {
+      "src": "Mountain",
+      "zh": "凛冽雪山",
+      "seg": "native"
+    },
+    "Plains": {
+      "src": "Plains",
+      "zh": "北境平原",
+      "seg": "native"
+    },
+    "TNS Music Overhaul": {
+      "src": "TNS Music Overhaul",
+      "zh": "TNS 音乐大修",
+      "seg": "names"
+    },
+    "AshlandsOcean SeaStorm": {
+      "src": "AshlandsOcean SeaStorm",
+      "zh": "AshlandsOcean - 海啸风暴",
+      "seg": "names"
+    },
+    "Black Forest - Haldor": {
+      "src": "Black Forest - Haldor",
+      "zh": "黑暗林山 - 霍尔德",
+      "seg": "names"
+    },
+    "Meadows - Hildir": {
+      "src": "Meadows - Hildir",
+      "zh": "青青草原 - 希尔德",
+      "seg": "names"
+    },
+    "Mistlands - Dvergr Tower": {
+      "src": "Mistlands - Dvergr Tower",
+      "zh": "迷雾之地 - 矮人塔",
+      "seg": "names"
+    },
+    "Ashland - Fortress": {
+      "src": "Ashland - Fortress",
+      "zh": "灰烬之地 - 要塞",
+      "seg": "names"
+    },
+    "Meadows - Village & Farm": {
+      "src": "Meadows - Village & Farm",
+      "zh": "青青草原 - 村庄与农场",
+      "seg": "names"
+    },
+    "Plains - Stone Henges": {
+      "src": "Plains - Stone Henges",
+      "zh": "北境平原 - 石阵",
+      "seg": "names"
+    },
+    "Volume": {
+      "src": "Volume",
+      "zh": "音量",
+      "seg": "tips"
+    },
+    "Raids": {
+      "src": "Raids",
+      "zh": "袭击",
+      "seg": "tips"
+    },
+    "Transitions": {
+      "src": "Transitions",
+      "zh": "过场",
+      "seg": "tips"
+    },
+    "Dungeons": {
+      "src": "Dungeons",
+      "zh": "地下城",
+      "seg": "tips"
+    },
+    "Bosses": {
+      "src": "Bosses",
+      "zh": "首领战",
+      "seg": "tips"
+    },
+    "Your songs on the open sea, sailing included": {
+      "src": "Your songs on the open sea, sailing included",
+      "zh": "公海上的自定义曲目，含航行中",
+      "seg": "tips"
+    },
+    "Your songs in the Black Forest, in every weather": {
+      "src": "Your songs in the Black Forest, in every weather",
+      "zh": "黑暗林山中各天气下的自定义曲目",
+      "seg": "tips"
+    },
+    "Your songs in the Deep North, in every weather": {
+      "src": "Your songs in the Deep North, in every weather",
+      "zh": "北方深境中各天气下的自定义曲目",
+      "seg": "tips"
+    },
+    "Your songs in the Ashlands, in every weather": {
+      "src": "Your songs in the Ashlands, in every weather",
+      "zh": "灰烬之地中各天气下的自定义曲目",
+      "seg": "tips"
+    },
+    "Your songs on the boiling sea around the Ashlands, sailing included": {
+      "src": "Your songs on the boiling sea around the Ashlands, sailing included",
+      "zh": "灰烬之地周边沸腾海域上的自定义曲目，含航行中",
+      "seg": "tips"
+    },
+    "Your songs while resting at a base, in every biome": {
+      "src": "Your songs while resting at a base, in every biome",
+      "zh": "在基地休整时的自定义曲目，所有群系通用",
+      "seg": "tips"
+    },
+    "Your boss fight songs": {
+      "src": "Your boss fight songs",
+      "zh": "首领战的自定义曲目",
+      "seg": "tips"
+    },
+    "Your dungeon songs": {
+      "src": "Your dungeon songs",
+      "zh": "地下城的自定义曲目",
+      "seg": "tips"
+    },
+    "Your raid songs": {
+      "src": "Your raid songs",
+      "zh": "袭击的自定义曲目",
+      "seg": "tips"
+    },
+    "Your sunrise and sunset pieces": {
+      "src": "Your sunrise and sunset pieces",
+      "zh": "日出与日落的过场曲",
+      "seg": "tips"
+    },
+    "Music": {
+      "src": "Music",
+      "zh": "音乐",
+      "seg": "tips"
+    },
+    "If a weather folder is empty, borrow another weather's songs from the same biome and time of day (clear weather first) instead of playing the vanilla music.": {
+      "src": "If a weather folder is empty, borrow another weather's songs from the same biome and time of day (clear weather first) instead of playing the vanilla music.",
+      "zh": "如果某个天气文件夹是空的，就借用同一群系、同一时段中其他天气的曲目（优先借用晴天的），而不是播放原声。",
+      "seg": "tips"
+    },
+    "Seconds to fade a custom track in.": {
+      "src": "Seconds to fade a custom track in.",
+      "zh": "自定义曲目淡入所需的秒数。",
+      "seg": "tips"
+    },
+    "Longest the game waits before starting the next biome song, e.g. after you leave your base. Valheim picks a random wait each time; this caps it. 0 keeps Valheim's own waits.": {
+      "src": "Longest the game waits before starting the next biome song, e.g. after you leave your base. Valheim picks a random wait each time; this caps it. 0 keeps Valheim's own waits.",
+      "zh": "游戏在开始下一首群系曲目前等待的最长时间，例如你离开基地之后。游戏每次随机取值，此处设上限。填 0 则沿用游戏原本的等待时间。",
+      "seg": "tips"
+    },
+    "Weather": {
+      "src": "Weather",
+      "zh": "天气",
+      "seg": "tips"
+    },
+    "Comma-separated. A weather preset whose name contains any of these counts as Clear, whatever else its name says (Ashlands_ashrain_clear is the ash rain clearing up). Checked first. Every preset and the folder it lands in is listed in vanilla-weather.txt.": {
+      "src": "Comma-separated. A weather preset whose name contains any of these counts as Clear, whatever else its name says (Ashlands_ashrain_clear is the ash rain clearing up). Checked first. Every preset and the folder it lands in is listed in vanilla-weather.txt.",
+      "zh": "英文逗号分隔。名称中含其中任一关键词的天气预设一律算作晴天，无论名称里还写了什么（Ashlands_ashrain_clear 就是灰烬之雨正在停歇）。最先判定。所有预设及其所在文件夹都列在 vanilla-weather.txt 中。",
+      "seg": "tips"
+    },
+    "Comma-separated. A weather preset whose name contains any of these counts as Thunderstorm. Checked before Rain.": {
+      "src": "Comma-separated. A weather preset whose name contains any of these counts as Thunderstorm. Checked before Rain.",
+      "zh": "英文逗号分隔。名称中含其中任一关键词的天气预设算作雷暴。先于雨天判定。",
+      "seg": "tips"
+    },
+    "Comma-separated. A weather preset whose name contains any of these, or that makes the player wet, counts as Rain.": {
+      "src": "Comma-separated. A weather preset whose name contains any of these, or that makes the player wet, counts as Rain.",
+      "zh": "英文逗号分隔。名称中含其中任一关键词、或会让玩家淋湿的天气预设算作雨天。",
+      "seg": "tips"
+    },
+    "Sailing": {
+      "src": "Sailing",
+      "zh": "航行",
+      "seg": "tips"
+    },
+    "While sailing, play the Ocean folder for the current weather and time of day instead of the vanilla sailing music. In the boiling sea around the Ashlands the AshlandsOcean folder is used instead, and while that is empty the vanilla music plays there.": {
+      "src": "While sailing, play the Ocean folder for the current weather and time of day instead of the vanilla sailing music. In the boiling sea around the Ashlands the AshlandsOcean folder is used instead, and while that is empty the vanilla music plays there.",
+      "zh": "航行时播放 Ocean 文件夹中对应天气与时段的曲目，替代原声航行音乐。在灰烬之地周边的沸腾海域则改用 AshlandsOcean 文件夹；该文件夹为空时播放原声。",
+      "seg": "tips"
+    },
+    "The game plays a short piece at sunrise and sunset. Tracks in Music/Transition/Morning and Music/Transition/Evening replace it. If that folder is empty: true skips the vanilla piece, false keeps it.": {
+      "src": "The game plays a short piece at sunrise and sunset. Tracks in Music/Transition/Morning and Music/Transition/Evening replace it. If that folder is empty: true skips the vanilla piece, false keeps it.",
+      "zh": "日出与日落时游戏会播一小段曲子。Music/Transition/Morning 与 Music/Transition/Evening 中的曲目会替换它。该文件夹为空时：true 跳过原声曲子，false 保留原声。",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Use the Music/Raids folders for raid music. Valheim gives every raid one of four levels of raid music; Raids/Tier1 to Tier4 replace those levels. A folder named after a single raid (e.g. Raids/army_moder, the names are in the log when a raid starts) replaces the music for just that raid.": {
+      "src": "Use the Music/Raids folders for raid music. Valheim gives every raid one of four levels of raid music; Raids/Tier1 to Tier4 replace those levels. A folder named after a single raid (e.g. Raids/army_moder, the names are in the log when a raid starts) replaces the music for just that raid.",
+      "zh": "袭击音乐放在 Music/Raids 文件夹。游戏为每次袭击指定四档袭击音乐之一，Raids/Tier1 至 Tier4 分别替换这四档。若文件夹以某次袭击命名（例如 Raids/army_moder，袭击开始时日志里会写出名称），则只替换该次袭击的音乐。",
+      "seg": "tips"
+    },
+    "Places": {
+      "src": "Places",
+      "zh": "地点",
+      "seg": "tips"
+    },
+    "Troubleshooting": {
+      "src": "Troubleshooting",
+      "zh": "疑难排查",
+      "seg": "tips"
+    },
+    "Log the biome, time, weather preset and chosen folder whenever they change, each raid's name, and each place with music of its own. Useful for tuning the weather keywords and for bug reports.": {
+      "src": "Log the biome, time, weather preset and chosen folder whenever they change, each raid's name, and each place with music of its own. Useful for tuning the weather keywords and for bug reports.",
+      "zh": "群系、时段、天气预设与所选文件夹每次变化时都写入日志，每次袭击的名称，以及每个自带音乐的地点也一并记录。调试天气关键词和提交问题反馈时很有用。",
+      "seg": "tips"
+    },
+    "Log long sounds playing near you that aren't part of the music system, such as the music at Haldor's camp. Each one is logged once, with its name and the object playing it. For finding out what a sound is; leave it off otherwise.": {
+      "src": "Log long sounds playing near you that aren't part of the music system, such as the music at Haldor's camp. Each one is logged once, with its name and the object playing it. For finding out what a sound is; leave it off otherwise.",
+      "zh": "记录附近播放的、不属于音乐系统的长音频，例如霍尔德营地的音乐。每条只记一次，附带名称与播放它的物体。用于查清某个声音的来源；平时建议关掉。",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "to replace it)": {
+      "src": "to replace it)",
+      "zh": "来替换它）",
+      "seg": "tips"
+    },
+    "home": {
+      "src": "home",
+      "zh": "家",
+      "seg": "tips"
+    },
+    "(or Locations/": {
+      "src": "(or Locations/",
+      "zh": "（或 Locations/",
+      "seg": "tips"
+    },
+    "it plays its music only once per world, and it already has": {
+      "src": "it plays its music only once per world, and it already has",
+      "zh": "每个存档只播放一次，而它已经播过了",
+      "seg": "tips"
+    },
+    "it waits until there are no enemies nearby": {
+      "src": "it waits until there are no enemies nearby",
+      "zh": "它会一直等到附近没有敌人",
+      "seg": "tips"
+    },
+    "Replacing vanilla, playing": {
+      "src": "Replacing vanilla, playing",
+      "zh": "替换原声，正在播放",
+      "seg": "tips"
+    },
+    "Sailing, playing": {
+      "src": "Sailing, playing",
+      "zh": "航行中，正在播放",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Preset": {
+      "src": "Preset",
+      "zh": "预设",
+      "seg": "tips"
+    },
+    "Track": {
+      "src": "Track",
+      "zh": "追踪",
+      "seg": "tips"
+    },
+    "Names": {
+      "src": "Names",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "Biome": {
+      "src": "Biome",
+      "zh": "生物群系",
+      "seg": "tips"
+    },
+    "READ ME.txt": {
+      "src": "READ ME.txt",
+      "zh": "READ ME.txt",
+      "seg": "tips"
+    },
+    "Smaller places with music of their own. The mod doesn't come with songs for these,": {
+      "src": "Smaller places with music of their own. The mod doesn't come with songs for these,",
+      "zh": "这些自带专属音乐的小地点，MOD 并未附带曲目，",
+      "seg": "tips"
+    },
+    "but you can add your own, and they work just like the Locations folders:": {
+      "src": "but you can add your own, and they work just like the Locations folders:",
+      "zh": "但你可以自行添加，用法与 Locations 文件夹完全一样：",
+      "seg": "tips"
+    },
+    "MeadowsVillage   - abandoned villages and farms in the Meadows": {
+      "src": "MeadowsVillage   - abandoned villages and farms in the Meadows",
+      "zh": "MeadowsVillage   - 青青草原中的废弃村庄与农场",
+      "seg": "tips"
+    },
+    "MountainCottage  - abandoned cottages in the Mountains": {
+      "src": "MountainCottage  - abandoned cottages in the Mountains",
+      "zh": "MountainCottage  - 凛冽雪山中的废弃小屋",
+      "seg": "tips"
+    },
+    "StoneHenge       - the standing stone circles in the Plains": {
+      "src": "StoneHenge       - the standing stone circles in the Plains",
+      "zh": "StoneHenge       - 北境平原中的立石阵",
+      "seg": "tips"
+    },
+    "Discovery        - the short cue the first time you walk into a point of interest": {
+      "src": "Discovery        - the short cue the first time you walk into a point of interest",
+      "zh": "Discovery        - 首次走进兴趣点时播放的短提示音",
+      "seg": "tips"
+    },
+    "An empty folder keeps the game's own music there.": {
+      "src": "An empty folder keeps the game's own music there.",
+      "zh": "文件夹留空，则该处保留游戏自带的音乐。",
+      "seg": "tips"
+    },
+    "Replace any of Valheim's own music tracks: dungeons, boss fights, the main menu,": {
+      "src": "Replace any of Valheim's own music tracks: dungeons, boss fights, the main menu,",
+      "zh": "想替换英灵神殿的任意曲目——地下城、首领战、主菜单，",
+      "seg": "tips"
+    },
+    "anything the game plays by name.": {
+      "src": "anything the game plays by name.",
+      "zh": "以及所有游戏按名称播放的音乐，都可以。",
+      "seg": "tips"
+    },
+    "Make a folder here named exactly like the track, and put your songs in it.": {
+      "src": "Make a folder here named exactly like the track, and put your songs in it.",
+      "zh": "在这里新建一个与曲目完全同名的文件夹，把自定义曲目放进去。",
+      "seg": "tips"
+    },
+    "Every track name is listed in vanilla-music.txt, in the mod's settings folder": {
+      "src": "Every track name is listed in vanilla-music.txt, in the mod's settings folder",
+      "zh": "所有曲目名都列在 MOD 设置文件夹中的 vanilla-music.txt，",
+      "seg": "tips"
+    },
+    "next to TNS-Music-Overhaul.cfg. With LogChanges on, the log also names each": {
+      "src": "next to TNS-Music-Overhaul.cfg. With LogChanges on, the log also names each",
+      "zh": "位置与 TNS-Music-Overhaul.cfg 相邻。开启 LogChanges 后，日志还会写出你进入各个",
+      "seg": "tips"
+    },
+    "dungeon's music as you walk in.": {
+      "src": "dungeon's music as you walk in.",
+      "zh": "地下城时其内部播放的音乐。",
+      "seg": "tips"
+    },
+    "All music for TNS Music Overhaul lives here, and SURVIVES MOD UPDATES.": {
+      "src": "All music for TNS Music Overhaul lives here, and SURVIVES MOD UPDATES.",
+      "zh": "TNS Music Overhaul 的全部音乐都放在这里，并且能在 MOD 更新后保留下来。",
+      "seg": "tips"
+    },
+    "The songs that come with the mod are copied here the first time you run it, and": {
+      "src": "The songs that come with the mod are copied here the first time you run it, and",
+      "zh": "MOD 自带的曲目会在你第一次运行时复制到这里，",
+      "seg": "tips"
+    },
+    "updates add any new ones. Everything else is yours to change:": {
+      "src": "updates add any new ones. Everything else is yours to change:",
+      "zh": "之后的更新会补上新增曲目。其他内容都随你修改：",
+      "seg": "tips"
+    },
+    "One song from that folder is picked at random each time.": {
+      "src": "One song from that folder is picked at random each time.",
+      "zh": "每次会从该文件夹中随机挑一首曲目播放。",
+      "seg": "tips"
+    },
+    "and by night. An empty one borrows another weather's songs from the same": {
+      "src": "and by night. An empty one borrows another weather's songs from the same",
+      "zh": "以及夜间。文件夹为空时，就借用同一群系、同一时段中其他天气的曲目，",
+      "seg": "tips"
+    },
+    "biome and time of day, or plays Valheim's own music if there are none.": {
+      "src": "biome and time of day, or plays Valheim's own music if there are none.",
+      "zh": "若一首都没有，则播放英灵神殿的原声。",
+      "seg": "tips"
+    },
+    "Valheim's own music for that fight or place.": {
+      "src": "Valheim's own music for that fight or place.",
+      "zh": "该场战斗或该地点播放的英灵神殿原声。",
+      "seg": "tips"
+    },
+    "start the game. This folder is the only copy once the mod has run.": {
+      "src": "start the game. This folder is the only copy once the mod has run.",
+      "zh": "启动游戏。MOD 运行过之后，这个文件夹就是唯一的副本。",
+      "seg": "tips"
+    },
+    "To keep a biome's original music, add it to DisabledBiomes in": {
+      "src": "To keep a biome's original music, add it to DisabledBiomes in",
+      "zh": "想保留某个群系原有的音乐，把它加到",
+      "seg": "tips"
+    },
+    "To silence a place completely, Valheim's own music included, switch it off": {
+      "src": "To silence a place completely, Valheim's own music included, switch it off",
+      "zh": "想让某个地点彻底静音（包括英灵神殿的原声），在同一文件的",
+      "seg": "tips"
+    },
+    "under [Places] in the same file.": {
+      "src": "under [Places] in the same file.",
+      "zh": "[Places] 段中将其关闭。",
+      "seg": "tips"
+    },
+    "installed-songs.txt and music-folder.txt are the mod's notes on what it has": {
+      "src": "installed-songs.txt and music-folder.txt are the mod's notes on what it has",
+      "zh": "installed-songs.txt 和 music-folder.txt 是该模组关于其已安装内容的说明",
+      "seg": "tips"
+    },
+    "installed here and where the music is; best left alone.": {
+      "src": "installed here and where the music is; best left alone.",
+      "zh": "安装在这里以及音乐在哪里；最好别动。",
+      "seg": "tips"
+    },
+    "This file is the mod's and is rewritten when an update changes it.": {
+      "src": "This file is the mod's and is rewritten when an update changes it.",
+      "zh": "本文件属于 MOD，更新改动它时会被重写。",
+      "seg": "tips"
+    },
+    "Snow": {
+      "src": "Snow",
+      "zh": "下雪",
+      "seg": "tips"
+    },
+    "Thunderstorm": {
+      "src": "Thunderstorm",
+      "zh": "雷暴",
+      "seg": "tips"
+    },
+    "Blizzard": {
+      "src": "Blizzard",
+      "zh": "暴风雪",
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "seg": "tips"
+    },
+    "dungeons": {
+      "src": "dungeons",
+      "zh": "地牢",
+      "seg": "tips"
+    },
+    "Misty": {
+      "src": "Misty",
+      "zh": "迷雾",
+      "seg": "tips"
+    },
+    "Storm": {
+      "src": "Storm",
+      "zh": "风暴",
+      "seg": "tips"
+    },
+    "Black Forest - Greydwarf Camp": {
+      "src": "Black Forest - Greydwarf Camp",
+      "zh": "黑暗林山 - 灰矮人营地",
+      "seg": "tips"
+    },
+    "Swamps - Bogwitch v2": {
+      "src": "Swamps - Bogwitch v2",
+      "zh": "泥泞沼泽 - 沼泽女巫 v2",
+      "seg": "tips"
+    },
+    "Plains - Fuling Camp": {
+      "src": "Plains - Fuling Camp",
+      "zh": "北境平原 - 浮沦者营地",
+      "seg": "tips"
+    },
+    "Mistlands - Dvergr Excavation Site": {
+      "src": "Mistlands - Dvergr Excavation Site",
+      "zh": "迷雾之地 - 矮人挖掘场",
+      "seg": "tips"
+    },
+    "Ashlands - Ruins 1": {
+      "src": "Ashlands - Ruins 1",
+      "zh": "灰烬之地 - 遗迹 1",
+      "seg": "tips"
+    },
+    "Ashlands - Ruins 2": {
+      "src": "Ashlands - Ruins 2",
+      "zh": "灰烬之地 - 遗迹 2",
+      "seg": "tips"
+    },
+    "Ashlands - Ruins 3": {
+      "src": "Ashlands - Ruins 3",
+      "zh": "灰烬之地 - 遗迹 3",
+      "seg": "tips"
+    },
+    "Mountains - Abandoned cottages": {
+      "src": "Mountains - Abandoned cottages",
+      "zh": "凛冽雪山 - 废弃小屋",
+      "seg": "tips"
+    },
+    "Caves": {
+      "src": "Caves",
+      "zh": "洞穴",
+      "seg": "tips"
+    },
+    "Drop .ogg or .wav files in this folder and restart the game. File names don't matter;": {
+      "src": "Drop .ogg or .wav files in this folder and restart the game. File names don't matter;",
+      "zh": "把 .ogg 或 .wav 文件放进这个文件夹后重启游戏。文件名无关紧要；",
+      "seg": "tips"
+    },
+    "one song is picked at random each time. Until then, this moment plays the music": {
+      "src": "one song is picked at random each time. Until then, this moment plays the music",
+      "zh": "每次会随机挑一首。在此之前，这个时刻播放的音乐",
+      "seg": "tips"
+    },
+    "described in the READ ME at the top of the music folder.": {
+      "src": "described in the READ ME at the top of the music folder.",
+      "zh": "见音乐文件夹顶部 READ ME 中的说明。",
+      "seg": "tips"
+    },
+    "it's in another user's folder, likely from a config shared from another PC": {
+      "src": "it's in another user's folder, likely from a config shared from another PC",
+      "zh": "它在另一个用户的文件夹中，可能来自从另一台电脑分享的配置",
+      "seg": "tips"
+    },
+    "Your songs in the": {
+      "src": "Your songs in the",
+      "zh": "你的歌曲位于"
+    },
+    "Comma-separated biomes that always keep their vanilla music, even if their folders have songs. Empty by default: a biome whose folders are empty plays vanilla music anyway. Names:": {
+      "src": "Comma-separated biomes that always keep their vanilla music, even if their folders have songs. Empty by default: a biome whose folders are empty plays vanilla music anyway. Names:",
+      "zh": "以英文逗号分隔的群系，这些群系即使文件夹里有曲子也始终播放原版音乐。默认为空：文件夹为空的群系本来就会播放原版音乐。名称："
+    },
+    "Music at this place: your songs from": {
+      "src": "Music at this place: your songs from",
+      "zh": "此地点的音乐：你的歌曲来自"
+    },
+    "your songs in": {
+      "src": "your songs in",
+      "zh": "你的歌曲位于"
+    },
+    "by night": {
+      "src": "by night",
+      "zh": "在夜间"
+    },
+    "(in the": {
+      "src": "(in the",
+      "zh": "（位于"
+    },
+    "(everyday weather)": {
+      "src": "(everyday weather)",
+      "zh": "（各种天气）"
+    },
+    "This note is only here while the folder has no songs; the mod removes it once it does.": {
+      "src": "This note is only here while the folder has no songs; the mod removes it once it does.",
+      "zh": "只要文件夹里没有歌曲，这条说明就会一直在这里；歌曲就位后模组会将其移除。"
+    },
+    "the default folder,": {
+      "src": "the default folder,",
+      "zh": "默认文件夹，"
+    },
+    "Valheim's own music isn't changed.": {
+      "src": "Valheim's own music isn't changed.",
+      "zh": "不改动英灵神殿自带的音乐。",
+      "from": "legacy"
+    },
+    "Volume of all your songs (0-1). Still scaled by the in-game music volume slider, and [Volume] sets each biome, place and kind of music on top of it.": {
+      "src": "Volume of all your songs (0-1). Still scaled by the in-game music volume slider, and [Volume] sets each biome, place and kind of music on top of it.",
+      "zh": "所有歌曲的音量（0-1）。仍会按游戏内音乐音量滑杆折算，[Volume] 部分则在此基础上进一步设置每个生物群系、地点和音乐类型的音量。",
+      "from": "legacy"
+    },
+    "Where all the music lives. By default that's AppData\\LocalLow\\IronGate\\Valheim\\TNS-MusicOverhaul, next to Valheim's own save files and outside every mod manager profile, so all your profiles share one copy and profile exports stay small. Change this and the music, including songs you added yourself, moves to the new folder the next time you start the game. If the new folder already has music of its own, both are left as they are and the new one is used. If the folder can't be used at all, say a typo or a drive that isn't there, the music stays where it is and a warning goes in the log.": {
+      "src": "Where all the music lives. By default that's AppData\\LocalLow\\IronGate\\Valheim\\TNS-MusicOverhaul, next to Valheim's own save files and outside every mod manager profile, so all your profiles share one copy and profile exports stay small. Change this and the music, including songs you added yourself, moves to the new folder the next time you start the game. If the new folder already has music of its own, both are left as they are and the new one is used. If the folder can't be used at all, say a typo or a drive that isn't there, the music stays where it is and a warning goes in the log.",
+      "zh": "所有音乐的存放位置。默认为 AppData\\LocalLow\\IronGate\\Valheim\\TNS-MusicOverhaul，与英灵神殿自身的存档文件放在一起，且不处于任何 MOD 管理器的配置档案内，因此所有配置档共用一份，导出配置档时也更小。修改此项后，下次启动游戏时音乐会移到新文件夹，包括你自己添加的曲目。若新文件夹内已有音乐，两边都保持原样并使用新的那个。若该文件夹完全无法使用（拼写错误、磁盘不存在等），音乐会留在原处，并在日志中写入警告。",
+      "from": "legacy"
+    },
+    "no folder set": {
+      "src": "no folder set",
+      "zh": "未设置文件夹",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "its own music here, which is quiet; up to {0:0} times that. On top of Volume under [Music].",
+      "replacement": "此处播放它自己的音乐，音量很小；最多可达其 {0:0} 倍。叠加在 [Music] 下的音量之上。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.Awake"
+      ]
+    },
+    {
+      "template": "(volume {0:0.##}; the game's own plays at {1:0.##})",
+      "replacement": "（音量 {0:0.##}；游戏自带音乐为 {1:0.##}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.OnMusicLocationAwake"
+      ]
+    },
+    {
+      "template": "Vanilla '{0}' now plays {1} song(s) of yours",
+      "replacement": "原版「{0}」现在会播放你的 {1} 首歌曲",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.ApplyNamedReplacements"
+      ]
+    },
+    {
+      "template": "Vanilla waits {0:0}-{1:0} s",
+      "replacement": "原版等待 {0:0}-{1:0} 秒",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.CapSilence"
+      ]
+    },
+    {
+      "template": "Installed {0} song(s) into {1} in {2:0.0} s",
+      "replacement": "已在 {2:0.0} 秒内将 {0} 首歌曲安装到 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicInstaller/<Install>d__9.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} song(s) in {1} never play: {2}",
+      "replacement": "{1} 中有 {0} 首歌曲从不播放：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicLibrary.ReportUnusedFolders"
+      ]
+    },
+    {
+      "template": "{0} song(s) in {1} aren't used anymore: home music",
+      "replacement": "{1} 中有 {0} 首歌曲不再使用：家园音乐",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicLibrary.ReportUnusedFolders"
+      ]
+    },
+    {
+      "template": "{0}: {1} track(s)",
+      "replacement": "{0}：{1} 首曲目",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicLibrary.AddSlot"
+      ]
+    },
+    {
+      "template": "in {0:0.0} s (main thread {1:0} ms, slowest track {2:0} ms)",
+      "replacement": "用时 {0:0.0} 秒（主线程 {1:0} 毫秒，最慢曲目 {2:0} 毫秒）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicLibrary/<Load>d__52.MoveNext"
+      ]
+    },
+    {
+      "template": "Moved {0} file(s) from {1} to {2} in {3:0.0} s",
+      "replacement": "已在 {3:0.0} 秒内将 {0} 个文件从 {1} 移动到 {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicMover/<Move>d__18.MoveNext"
+      ]
+    },
+    {
+      "template": "; {0} were already there",
+      "replacement": "；{0} 个已存在",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicMover/<Move>d__18.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} Valheim's own music isn't changed.",
+      "replacement": "{0} 英灵神殿自带的音乐不会改变。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.BindVolume"
+      ]
+    },
+    {
+      "template": "Your songs in the {0}, in every weather",
+      "replacement": "你在 {0} 中的歌曲，在所有天气下",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.VolumeGroupDescription"
+      ]
+    },
+    {
+      "template": "Comma-separated biomes that always keep their vanilla music, even if their folders have songs. Empty by default: a biome whose folders are empty plays vanilla music anyway. Names: {0}",
+      "replacement": "始终保留原版音乐的生物群系，用逗号分隔，即使其文件夹里有歌曲。默认为空：文件夹为空的生物群系本就会播放原版音乐。名称：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.Awake"
+      ]
+    },
+    {
+      "template": "Music at this place: your songs from {0}, or Valheim's own while that folder is empty. false silences it completely, Valheim's own music included.",
+      "replacement": "该地点的音乐：来自 {0} 的你的歌曲；当该文件夹为空时，则播放英灵神殿自带的音乐。设为 false 会完全静音，包括英灵神殿自带的音乐。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.Awake"
+      ]
+    },
+    {
+      "template": "{0}, 0 to 1, on top of Volume under [Music].",
+      "replacement": "{0}，0 到 1，叠加在 [Music] 下的 Volume 之上。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.Awake"
+      ]
+    },
+    {
+      "template": "Your songs at this place, from {0}. 1 plays them as loud as the game plays its own music here, which is quiet; up to {1:0} times that. On top of Volume under [Music].",
+      "replacement": "你在该地点的歌曲，来自 {0}。设为 1 时，音量与游戏在此处播放自带音乐时相当（本就较小）；最高可为其 {1:0} 倍。叠加在 [Music] 下的 Volume 之上。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.BiomeMusicPlugin.Awake"
+      ]
+    },
+    {
+      "template": "{0} (in the {1})",
+      "replacement": "{0}（在 {1} 中）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicLibrary.DungeonFolderFor"
+      ]
+    },
+    {
+      "template": "{0} (everyday weather)",
+      "replacement": "{0}（日常天气）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BiomeMusic.MusicLibrary.FolderLabel"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_admin_map_kind_dungeon": {
+      "src": "Dungeons",
+      "zh": "地下城"
+    },
+    "mp_choice_preset": {
+      "src": "Preset",
+      "zh": "预设"
+    },
+    "mp_qol_weather_storm": {
+      "src": "Thunderstorm",
+      "zh": "雷暴"
+    },
+    "mp_rest_shared_tag": {
+      "src": "(shared)",
+      "zh": "（共享）"
+    },
+    "mp_mapfind_wishbone_dungeons": {
+      "src": "dungeons",
+      "zh": "地牢"
+    },
+    "mp_lname_w_storm": {
+      "src": "Storm",
+      "zh": "风暴"
+    },
+    "mp_admin_cat_bosses": {
+      "src": "Bosses",
+      "zh": "首领战"
+    },
+    "mp_admin_clear": {
+      "src": "Clear",
+      "zh": "清除"
+    },
+    "mp_admin_faction_mistlandsmonsters": {
+      "src": "Mistlands",
+      "zh": "迷雾之地"
+    },
+    "mp_admin_faction_plainsmonsters": {
+      "src": "Plains",
+      "zh": "北境平原"
+    },
+    "mp_backpack_biome_meadows": {
+      "src": "Meadows",
+      "zh": "青青草原"
+    },
+    "mp_backpack_biome_swamp": {
+      "src": "Swamp",
+      "zh": "泥泞沼泽"
+    },
+    "mp_qol_weather_snow": {
+      "src": "Snow",
+      "zh": "雪"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    }
+  }
+}

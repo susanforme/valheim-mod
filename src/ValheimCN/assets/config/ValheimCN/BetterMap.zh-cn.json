@@ -1,0 +1,1847 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "xtav1m.BetterMap",
+    "targetName": "BetterMap",
+    "targetVersion": "1.1.0",
+    "displayName": "BetterMap - 改良地图",
+    "md5": "2752d8ba8e5a4570e5ca62a232d67f3c",
+    "size": 317440
+  },
+  "objects": {
+    "config_section": {
+      "1 - ServerSync": "1 - 服务器同步",
+      "Creatures": "生物",
+      "Vehicles": "载具",
+      "Auto Pins": "自动标记",
+      "Map": "地图",
+      "Auto Pins - Meadows": "自动标记 - 草原",
+      "Auto Pins - BlackForest": "自动标记 - 黑暗林山",
+      "Auto Pins - Swamp": "自动标记 - 泥泞沼泽",
+      "Auto Pins - Mountain": "自动标记 - 凛冽雪山",
+      "Auto Pins - Plains": "自动标记 - 北境平原",
+      "Auto Pins - Mistlands": "自动标记 - 迷雾之地",
+      "Auto Pins - AshLands": "自动标记 - 灰烬之地",
+      "Auto Pins - DeepNorth": "自动标记 - 极北",
+      "Auto Pins - Ocean": "自动标记 - 海洋",
+      "Debug": "调试"
+    },
+    "config": {
+      "1 - ServerSync::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If enabled, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "启用后配置将被锁定，只有服务器管理员才能改动。[与服务器同步]"
+        }
+      },
+      "Creatures::Show Creatures": {
+        "name": "显示生物",
+        "desc": {
+          "src": "Show creatures on the minimap and the map, using their trophy as the icon. [Synced with Server]",
+          "zh": "在小地图和大地图上显示生物，用它们的战利品作图标。[与服务器同步]"
+        }
+      },
+      "Creatures::Creature Refresh Interval": {
+        "name": "生物刷新间隔",
+        "desc": {
+          "src": "How often, in seconds, the set of tracked creatures is rebuilt. Their pins follow them every frame regardless. [Not Synced with Server]",
+          "zh": "每隔多少秒（秒）重建一次追踪中的生物名单。无论如何，它们的标记每帧都跟着走。[不与服务器同步]"
+        }
+      },
+      "Creatures::Creature Radius": {
+        "name": "生物半径",
+        "desc": {
+          "src": "How far from you, in meters, creatures are shown. The game only loads the area around you, so past about 200 there is nothing more to see. [Synced with Server]",
+          "zh": "在距你多少米（米）之内显示生物。游戏只加载你周围的区域，所以超过约 200 米就没有更多可看的了。[与服务器同步]"
+        }
+      },
+      "Creatures::Show Creature Names": {
+        "name": "显示生物名称",
+        "desc": {
+          "src": "Show a name under every creature pin. Creatures with no trophy icon, and tamed creatures that have been given a name, always show theirs regardless of this setting. [Not Synced with Server]",
+          "zh": "在每个生物标记下显示名称。没有战利品图标的生物，以及已被起名的驯养生物，无论此设置如何都始终显示名称。[不与服务器同步]"
+        }
+      },
+      "Creatures::Show Creature Stars": {
+        "name": "显示生物星级",
+        "desc": {
+          "src": "Show a star and a number above a creature's pin when it has stars, using the game's own star. The number is how many stars it has, so creatures past two stars from other mods show too. [Not Synced with Server]",
+          "zh": "生物有星级时，在它的标记上方显示星星和数字，用游戏自带的星星样式。数字就是星数，所以别的 MOD 提到二星以上的生物也会显示。[不与服务器同步]"
+        }
+      },
+      "Creatures::Tint Tamed Creatures": {
+        "name": "驯养生物染色",
+        "desc": {
+          "src": "Tint the pins of tamed creatures green so they stand out from the wildlife. [Not Synced with Server]",
+          "zh": "把驯养生物的标记染成绿色，让它们从野生生物中显眼地分出来。[不与服务器同步]"
+        }
+      },
+      "Creatures::Tint Hostile Creatures": {
+        "name": "敌对生物染色",
+        "desc": {
+          "src": "Tint red the pins of creatures that will attack you on sight. Only applies to creatures with no trophy to use as an icon, which are drawn with a plain pin: a creature drawn as its own trophy is already recognisable. [Not Synced with Server]",
+          "zh": "把见你就攻击的生物标记染成红色。只对没有战利品可用作图标的生物生效，它们用普通标记绘制：已经画成自身战利品的生物本来就认得出来。[不与服务器同步]"
+        }
+      },
+      "Vehicles::Show Boats": {
+        "name": "显示船只",
+        "desc": {
+          "src": "Show boats on the map. Boats are found anywhere in the world, not only near you, which is what makes one you left adrift findable. Playing alone or hosting, that means every boat there is. As a guest on a server you get the ones in every area you have loaded since connecting, and a boat far away sits where it was when you were last near it. [Synced with Server]",
+          "zh": "在地图上显示船只。船只遍布世界各地，不只在你附近——也正因为如此，你放漂在外面的那条船才找得回来。单机或开服时，这等于显示所有船只。作为服务器上的访客，你只能拿到自连接以来加载过的每个区域里的船，离得远的船会停在你上次靠近它时的位置。[与服务器同步]"
+        }
+      },
+      "Vehicles::Show Carts": {
+        "name": "显示板车",
+        "desc": {
+          "src": "Show carts on the map, wherever you left them. [Synced with Server]",
+          "zh": "在地图上显示板车，无论你把它们丢在哪儿。[与服务器同步]"
+        }
+      },
+      "Vehicles::Rotate Boat Icons": {
+        "name": "旋转船只图标",
+        "desc": {
+          "src": "Turn boat icons to point the way the boat is facing. While you are sailing, this also replaces the game's own boat marker so both look the same. [Not Synced with Server]",
+          "zh": "让船只图标指向船头方向。你在航行时，它还会顶替游戏自带的船只标记，让两者看起来一致。[不与服务器同步]"
+        }
+      },
+      "Vehicles::Show Vehicle Names": {
+        "name": "显示载具名称",
+        "desc": {
+          "src": "Show what each vehicle is under its icon, so a raft can be told from a longship. [Not Synced with Server]",
+          "zh": "在每个载具的图标下面显示它是什么，好让木筏和维京长船能分辨开。[不与服务器同步]"
+        }
+      },
+      "Vehicles::Vehicle Refresh Interval": {
+        "name": "载具刷新间隔",
+        "desc": {
+          "src": "How often, in seconds, vehicles anywhere in the world are looked up. Vehicles near the player follow them continuously. [Synced with Server]",
+          "zh": "每隔多少秒（秒）查询一次世界各地的载具。玩家附近的载具会持续跟随。[与服务器同步]"
+        }
+      },
+      "Vehicles::Vehicle Radius": {
+        "name": "载具半径",
+        "desc": {
+          "src": "How far from you, in meters, vehicles are followed as they move. Past it they are shown where they were last looked up. [Not Synced with Server]",
+          "zh": "载具移动时，在距你多少米（米）之内跟随。超出这个范围，就显示它们上次被查询时的位置。[不与服务器同步]"
+        }
+      },
+      "Auto Pins::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Pin resources as you come across them. What gets pinned is chosen biome by biome below, and a pin you delete is never put back. [Synced with Server]",
+          "zh": "遇到资源就顺手标记。标哪些由下方按群系逐个决定，你删掉的标记不会再被放回来。[与服务器同步]"
+        }
+      },
+      "Auto Pins::Sweep Interval": {
+        "name": "扫描间隔",
+        "desc": {
+          "src": "How often, in seconds, the loaded world is looked over for anything worth pinning. [Not Synced with Server]",
+          "zh": "每隔多少秒（秒）巡查一次已加载的世界，找值得标记的目标。[不与服务器同步]"
+        }
+      },
+      "Auto Pins::Pin Radius": {
+        "name": "标记半径",
+        "desc": {
+          "src": "How far from you, in meters, anything worth pinning is spotted. The game only loads the area around you, so past about 200 there is nothing more to find. [Synced with Server]",
+          "zh": "在距你多少米（米）之内发现值得标记的目标。游戏只加载你周围的区域，所以超过约 200 米就没有更多可找的了。[与服务器同步]"
+        }
+      },
+      "Auto Pins::Pin Portals": {
+        "name": "标记传送门",
+        "desc": {
+          "src": "Pin portals where they stand, named by their tag, using the game's own portal icon. Renaming a portal renames its pin. [Not Synced with Server]",
+          "zh": "把传送门标在它所在的地方，用它的标签作名字，并借用游戏自带的传送门图标。重命名传送门时，它的标记也跟着改名。[不与服务器同步]"
+        }
+      },
+      "Auto Pins::Reveal Traders": {
+        "name": "显示商人",
+        "desc": {
+          "src": "Put every trader in the world on your map at once, Haldor and Hildir and the bog witch, without having to stumble across them. Off by default because finding them is part of the game. On a server this is decided by the server, and takes effect the next time you connect. [Synced with Server]",
+          "zh": "一次性把世界各地所有商人都标到你的地图上——霍尔德、希尔德和沼泽女巫——不用再靠误打误撞碰见他们。默认关闭，因为找到他们本身就是游戏的一部分。在服务器上由服务器说了算，下次连接时生效。[与服务器同步]"
+        }
+      },
+      "Auto Pins::Name Trader Pins": {
+        "name": "商人标记命名",
+        "desc": {
+          "src": "Put the trader's name on the pin the game already places for them, so Haldor, Hildir and the bog witch can be told apart on the map. [Not Synced with Server]",
+          "zh": "在游戏已经为他们放好的标记上写上商人的名字，这样地图上就能分清霍尔德、希尔德和沼泽女巫。[不与服务器同步]"
+        }
+      },
+      "Auto Pins::Merge Distance": {
+        "name": "合并距离",
+        "desc": {
+          "src": "Do not place an automatic pin within this many meters of one that is already there, so walking past the same deposit does not stack pins on it. [Not Synced with Server]",
+          "zh": "若这个距离（米）内已有标记，就不再放自动标记，免得走过同一处矿脉时标记叠成一堆。[不与服务器同步]"
+        }
+      },
+      "Map::Death Markers Kept": {
+        "name": "保留死亡标记数",
+        "desc": {
+          "src": "How many of your death markers to keep on the map. The game drops a marker where you died but never saves it, so without this they are gone the next time you load the world. [Not Synced with Server]",
+          "zh": "在地图上保留多少个死亡标记。游戏会在你死的地方放一个标记，却从不保存，所以不设这一项的话，下次载入世界它们就没了。[不与服务器同步]"
+        }
+      },
+      "Map::Exploration Radius": {
+        "name": "探索半径",
+        "desc": {
+          "src": "How much of the map is uncovered as you walk, in meters. 100 is the vanilla value. Creatures, vehicles and auto pins each have a radius of their own. [Synced with Server]",
+          "zh": "边走边揭开地图的范围，单位为米。100 是原版数值。生物、载具和自动标记各有各的半径。[与服务器同步]"
+        }
+      },
+      "Map::Icon Scale": {
+        "name": "图标大小",
+        "desc": {
+          "src": "Size of every pin on the map, as a multiple of its normal size. 1 leaves the game's own size, 32 pixels on the minimap and 48 on the map. [Not Synced with Server]",
+          "zh": "地图上所有标记相对原尺寸的倍率。1 表示沿用游戏自己的尺寸：小地图上 32 像素，大地图上 48 像素。[不与服务器同步]"
+        }
+      },
+      "Map::Smooth Zoom": {
+        "name": "平滑拉近",
+        "desc": {
+          "src": "Glide between zoom levels on the map and the minimap instead of jumping. [Not Synced with Server]",
+          "zh": "在大地图和小地图的拉近档位之间平滑过渡，而不是直接跳档。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Beehives": {
+        "name": "蜂巢",
+        "desc": {
+          "src": "Wild beehives, in and around the abandoned houses. Honey and a queen bee. [Not Synced with Server]",
+          "zh": "废弃房屋里外的野生蜂箱。可收蜂蜜和蜂王。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Vegvisirs": {
+        "name": "导向符文石",
+        "desc": {
+          "src": "The runestones that reveal a boss on your map. [Not Synced with Server]",
+          "zh": "能在地图上揭示首领的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Raspberry Bushes": {
+        "name": "覆盆子丛",
+        "desc": {
+          "src": "Raspberry bushes. [Not Synced with Server]",
+          "zh": "覆盆子丛。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Flint": {
+        "name": "燧石",
+        "desc": {
+          "src": "Flint along the shoreline. [Not Synced with Server]",
+          "zh": "海岸线上的燧石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Mushrooms": {
+        "name": "蘑菇",
+        "desc": {
+          "src": "Ordinary mushrooms. [Not Synced with Server]",
+          "zh": "普通蘑菇。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Dandelions": {
+        "name": "蒲公英",
+        "desc": {
+          "src": "Dandelions. [Not Synced with Server]",
+          "zh": "蒲公英。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Boar Runestones": {
+        "name": "鬓猪符文石",
+        "desc": {
+          "src": "Runestones ringed by boar spawners. A place to farm, not a place to gather. [Not Synced with Server]",
+          "zh": "被鬓猪刷怪点包围的符文石。这是刷怪的地方，不是采集的地方。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Meadows::Altar of Eikthyr": {
+        "name": "赤血灵鹿祭坛",
+        "desc": {
+          "src": "Where Eikthyr is summoned. Off by default: use a vegvisir and the game pins it for you. [Not Synced with Server]",
+          "zh": "赤血灵鹿的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Vegvisirs": {
+        "name": "导向符文石",
+        "desc": {
+          "src": "The runestones that reveal a boss on your map. Pinned wherever they stand, rather than the ruin around them. [Not Synced with Server]",
+          "zh": "能在地图上揭示首领的符文石。标的是符文石所在之处，而不是四周的废墟。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Copper Deposits": {
+        "name": "铜矿脉",
+        "desc": {
+          "src": "The large half buried rocks you mine for copper. [Not Synced with Server]",
+          "zh": "开采铜矿用的大型半掩埋岩石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Tin Deposits": {
+        "name": "锡矿脉",
+        "desc": {
+          "src": "Tin along the water's edge. [Not Synced with Server]",
+          "zh": "水边的锡矿。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Beehives": {
+        "name": "蜂巢",
+        "desc": {
+          "src": "Wild beehives in the abandoned houses. [Not Synced with Server]",
+          "zh": "废弃房屋里的野生蜂箱。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Blueberry Bushes": {
+        "name": "蓝莓丛",
+        "desc": {
+          "src": "Blueberry bushes. Common enough that pinning them fills the map quickly. [Not Synced with Server]",
+          "zh": "蓝莓丛。数量足够多，标满地图很快。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Thistle": {
+        "name": "蓟草",
+        "desc": {
+          "src": "Thistle, which glows at night and is easier to spot than to pin. [Not Synced with Server]",
+          "zh": "蓟草，夜里会发光，看到它比标上它更容易。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Carrot Seeds": {
+        "name": "胡萝卜种子",
+        "desc": {
+          "src": "Wild carrot seeds. Rare, and the only way to start a carrot farm. [Not Synced with Server]",
+          "zh": "野生胡萝卜种子。稀少，且是开胡萝卜农场的唯一途径。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Greydwarf Nests": {
+        "name": "灰矮人巢穴",
+        "desc": {
+          "src": "The nests that keep sending greydwarfs at you. Break one for an ancient seed. [Not Synced with Server]",
+          "zh": "不断派灰矮人来犯的巢穴。砸开一个可得远古种子。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Greydwarf Runestones": {
+        "name": "灰矮人符文石",
+        "desc": {
+          "src": "Runestones ringed by greydwarf spawners. [Not Synced with Server]",
+          "zh": "被灰矮人刷怪点包围的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Burial Chambers": {
+        "name": "墓室",
+        "desc": {
+          "src": "The entrances to burial chambers, where the surtling cores are. [Not Synced with Server]",
+          "zh": "墓室的入口，焰灵之核就在里面。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Troll Caves": {
+        "name": "巨魔洞穴",
+        "desc": {
+          "src": "Troll cave entrances. [Not Synced with Server]",
+          "zh": "巨魔洞穴入口。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Bear Caves": {
+        "name": "熊洞穴",
+        "desc": {
+          "src": "Bear cave entrances. [Not Synced with Server]",
+          "zh": "熊洞穴入口。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Mushrooms": {
+        "name": "蘑菇",
+        "desc": {
+          "src": "Ordinary mushrooms. [Not Synced with Server]",
+          "zh": "普通蘑菇。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - BlackForest::Altar of the Elder": {
+        "name": "古树长老祭坛",
+        "desc": {
+          "src": "Where the Elder is summoned. Off by default: use a vegvisir and the game pins it for you. [Not Synced with Server]",
+          "zh": "古树长老的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Vegvisirs": {
+        "name": "导向符文石",
+        "desc": {
+          "src": "The runestones that reveal a boss on your map. [Not Synced with Server]",
+          "zh": "能在地图上揭示首领的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Turnip Seeds": {
+        "name": "芜菁种子",
+        "desc": {
+          "src": "Wild turnip seeds. Rare, and the only way to start a turnip farm. [Not Synced with Server]",
+          "zh": "野生芜菁种子。稀少，且是开芜菁农场的唯一途径。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Thistle": {
+        "name": "蓟草",
+        "desc": {
+          "src": "Thistle. [Not Synced with Server]",
+          "zh": "蓟草。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Sunken Crypts": {
+        "name": "沉没墓穴",
+        "desc": {
+          "src": "The iron doors into the sunken crypts, where the iron scrap is. [Not Synced with Server]",
+          "zh": "进入沉没墓穴的铁门，铁碎料就在里面。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Muddy Scrap Piles": {
+        "name": "泥浆废料堆",
+        "desc": {
+          "src": "The mud piles you dig for iron scrap. Only inside the crypts, so rarely worth a pin. [Not Synced with Server]",
+          "zh": "可以挖出铁碎料的泥堆。只在墓穴内部，所以很少值得标。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Surtling Fire Holes": {
+        "name": "焰灵火坑",
+        "desc": {
+          "src": "The burning holes that keep producing surtlings. [Not Synced with Server]",
+          "zh": "源源不断产出焰灵的燃烧坑洞。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Draugr Runestones": {
+        "name": "尸鬼符文石",
+        "desc": {
+          "src": "Runestones ringed by draugr spawners. [Not Synced with Server]",
+          "zh": "被尸鬼刷怪点包围的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Mushrooms": {
+        "name": "蘑菇",
+        "desc": {
+          "src": "Ordinary mushrooms. [Not Synced with Server]",
+          "zh": "普通蘑菇。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Swamp::Altar of Bonemass": {
+        "name": "邪骨恶灵祭坛",
+        "desc": {
+          "src": "Where Bonemass is summoned. Off by default: use a vegvisir and the game pins it for you. [Not Synced with Server]",
+          "zh": "邪骨恶灵的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mountain::Vegvisirs": {
+        "name": "导向符文石",
+        "desc": {
+          "src": "The runestones that reveal a boss on your map. [Not Synced with Server]",
+          "zh": "能在地图上揭示首领的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mountain::Silver Deposits": {
+        "name": "银矿脉",
+        "desc": {
+          "src": "Silver under the snow. Buried, so a pin is worth more here than anywhere else. [Not Synced with Server]",
+          "zh": "雪层之下的银矿。埋着，所以这里的标记比别处都值。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mountain::Obsidian Deposits": {
+        "name": "黑曜石矿脉",
+        "desc": {
+          "src": "The black spires you mine for obsidian. [Not Synced with Server]",
+          "zh": "开采黑曜石的黑色尖岩。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mountain::Drake Nests": {
+        "name": "霜龙巢",
+        "desc": {
+          "src": "The nests on the peaks, each holding a dragon egg. [Not Synced with Server]",
+          "zh": "山峰上的巢穴，每个都躺着一枚龙蛋。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mountain::Frost Caves": {
+        "name": "霜寒洞穴",
+        "desc": {
+          "src": "The cave mouths in the snow, holding fenring, cultists and the wolf armour. [Not Synced with Server]",
+          "zh": "雪中的洞口，里面有芬里、狂信徒和狼铠。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mountain::Altar of Moder": {
+        "name": "冰霜龙母祭坛",
+        "desc": {
+          "src": "Where Moder is summoned. Off by default: use a vegvisir and the game pins it for you. [Not Synced with Server]",
+          "zh": "冰霜龙母的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Plains::Vegvisirs": {
+        "name": "导向符文石",
+        "desc": {
+          "src": "The runestones that reveal a boss on your map. [Not Synced with Server]",
+          "zh": "能在地图上揭示首领的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Plains::Tar Pits": {
+        "name": "沥青池",
+        "desc": {
+          "src": "The black pools, with growths to pick and a nest of tar blobs guarding them. [Not Synced with Server]",
+          "zh": "黑色水塘，可以采焦油怪，还有焦油软泥怪巢守着。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Plains::Fuling Totems": {
+        "name": "丑地精图腾",
+        "desc": {
+          "src": "The totem in a fuling village, and the only way to summon Yagluth. Pinned instead of the village around it. [Not Synced with Server]",
+          "zh": "丑地精村落里的图腾，也是召唤亚格鲁斯的唯一途径。标图腾，而不是它周围的村落。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Plains::Cloudberry Bushes": {
+        "name": "云莓丛",
+        "desc": {
+          "src": "Cloudberry bushes. [Not Synced with Server]",
+          "zh": "云莓丛。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Plains::Altar of Yagluth": {
+        "name": "亚格鲁斯祭坛",
+        "desc": {
+          "src": "Where Yagluth is summoned. Off by default: use a vegvisir and the game pins it for you. [Not Synced with Server]",
+          "zh": "亚格鲁斯的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Yggdrasil Roots": {
+        "name": "世界树根须",
+        "desc": {
+          "src": "The hanging roots you tap for sap. [Not Synced with Server]",
+          "zh": "可以敲出树汁的悬垂根须。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Giant Remains": {
+        "name": "巨人遗骸",
+        "desc": {
+          "src": "The bones and armour of the fallen giants. Black marble, and iron and copper scrap. [Not Synced with Server]",
+          "zh": "倒下巨人的骨骸与护甲。有黑大理石，还有铁碎料和铜碎料。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Giant Skulls": {
+        "name": "巨人头骨",
+        "desc": {
+          "src": "The skulls of the fallen giants. Black marble, and soft tissue from the brain inside. [Not Synced with Server]",
+          "zh": "倒下巨人的头骨。有黑大理石，还有脑子里的软组织。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Magecap": {
+        "name": "法师帽菇",
+        "desc": {
+          "src": "The blue glowing mushrooms, for eitr. [Not Synced with Server]",
+          "zh": "发出蓝光的蘑菇，用来采埃达之能。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Jotun Puffs": {
+        "name": "巨人泡泡",
+        "desc": {
+          "src": "The pale puffball mushrooms, for eitr. [Not Synced with Server]",
+          "zh": "苍白的马勃蘑菇，用来采埃达之能。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Entrance to the Queen": {
+        "name": "蛊虫之后入口",
+        "desc": {
+          "src": "The way into the infested mine where the Queen waits. Off by default: use a vegvisir and the game pins it for you. [Not Synced with Server]",
+          "zh": "通往蛊虫之后所在的腐疫矿区的路。默认关闭：使用导向符文石后，游戏会帮你标上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Infested Mines": {
+        "name": "腐疫矿区",
+        "desc": {
+          "src": "The dvergr town gates, and the infested mine behind them. [Not Synced with Server]",
+          "zh": "矮人城镇的城门，以及城门后的腐疫矿区。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Dvergr Needle Crates": {
+        "name": "矮人针板条箱",
+        "desc": {
+          "src": "The long crate holding a dvergr needle, which is what a sap extractor is built from. One stands in each guard tower, excavation, harbour and lighthouse. [Not Synced with Server]",
+          "zh": "装着矮人针的长条板条箱，树汁提取器就是用它造的。每座哨塔、发掘场、港口和灯塔里都立着一座。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Mistlands::Dvergr Excavations": {
+        "name": "矮人发掘场",
+        "desc": {
+          "src": "Dvergr dig sites, with crates to break and dvergr who mind you breaking them. [Not Synced with Server]",
+          "zh": "矮人挖掘点，有板条箱可以砸，还有会在意的矮人。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Vegvisirs": {
+        "name": "导向符文石",
+        "desc": {
+          "src": "The runestones that reveal a boss on your map. [Not Synced with Server]",
+          "zh": "能在地图上揭示首领的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Flametal": {
+        "name": "焰金属",
+        "desc": {
+          "src": "The flametal in the lava lakes. [Not Synced with Server]",
+          "zh": "岩浆湖里的焰金属。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Sulfur Arches": {
+        "name": "硫磺拱",
+        "desc": {
+          "src": "The yellow arches you pick for sulfur stone. [Not Synced with Server]",
+          "zh": "可以采硫磺石料的黄色硫磺拱。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Unstable Lava Rock": {
+        "name": "不稳定岩浆岩",
+        "desc": {
+          "src": "The cracked rocks holding proustite powder. [Not Synced with Server]",
+          "zh": "含着深红银矿粉末的裂岩。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Vineberries": {
+        "name": "酒莓",
+        "desc": {
+          "src": "The vines in the charred ruins. Vineberries, which can be replanted. [Not Synced with Server]",
+          "zh": "焦黑废墟里的藤蔓。可采酒莓，且能重新栽种。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Smoke Puffs": {
+        "name": "余烬泡泡",
+        "desc": {
+          "src": "The smoking mushrooms. [Not Synced with Server]",
+          "zh": "冒烟的蘑菇。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Ash Pots": {
+        "name": "灰烬陶罐",
+        "desc": {
+          "src": "The red clay pots, which break open for bronze and iron. [Not Synced with Server]",
+          "zh": "红色陶罐，砸开可得青铜和铁。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Places of Mystery": {
+        "name": "神秘之地",
+        "desc": {
+          "src": "Where the pieces of Dyrnwyn are. Three in the world, and no way to finish the sword without them. [Not Synced with Server]",
+          "zh": "火龙剑碎片的所在之处。世上共三块，不凑齐就无法完成这把剑。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Charred Fortresses": {
+        "name": "焦黑要塞",
+        "desc": {
+          "src": "The fortresses, holding a molten core, a bell fragment and a great many charred. [Not Synced with Server]",
+          "zh": "要塞，里面有熔岩之核、古钟碎片，还有大量焦骸。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Putrid Holes": {
+        "name": "腐臭洞穴",
+        "desc": {
+          "src": "The dens a morgen sleeps in, three chests apiece and a vegvisir. [Not Synced with Server]",
+          "zh": "摩根睡觉的洞穴，每个都有三个箱子和一块导向符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Charred Skulls": {
+        "name": "焦黑头骨",
+        "desc": {
+          "src": "Skulls on the ground, picked for charred skull. [Not Synced with Server]",
+          "zh": "地上的头骨，拾取可得焦黑头骨。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Volture Nests": {
+        "name": "灰烬之鹫巢",
+        "desc": {
+          "src": "Volture nests, built on asksvin carrion worth picking over. [Not Synced with Server]",
+          "zh": "灰烬之鹫的巢，筑在值得翻找的灰烬刚鬣腐肉上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Charred Tower Ruins": {
+        "name": "焦黑塔楼遗迹",
+        "desc": {
+          "src": "Ruined towers with pots and fiddlehead. [Not Synced with Server]",
+          "zh": "有陶罐和蕨菜花的废墟塔楼。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Charred Spawner Towers": {
+        "name": "焦骸刷怪塔",
+        "desc": {
+          "src": "Ruined towers built around a charred spawner. [Not Synced with Server]",
+          "zh": "围绕焦骸刷怪点建起的废墟塔楼。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Dvergr Town": {
+        "name": "矮人城镇",
+        "desc": {
+          "src": "The dvergr settlements out on the ash sea. [Not Synced with Server]",
+          "zh": "灰烬之海上的矮人聚落。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - AshLands::Altar of Fader": {
+        "name": "青焰龙王祭坛",
+        "desc": {
+          "src": "Where Fader is summoned. Off by default: use a vegvisir and the game pins it for you. [Not Synced with Server]",
+          "zh": "青焰龙王的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::Vegvisirs": {
+        "name": "导向符文石",
+        "desc": {
+          "src": "The runestones that reveal a boss on your map. [Not Synced with Server]",
+          "zh": "能在地图上揭示首领的符文石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::Frozen Trolls": {
+        "name": "冰封巨魔",
+        "desc": {
+          "src": "The trolls frozen into the ice, mined for gold ore. Needs a black metal pickaxe. [Not Synced with Server]",
+          "zh": "冻进冰里的巨魔，可开采金矿。需要黑金属镐。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::Morkhalla": {
+        "name": "魔阁哈拉",
+        "desc": {
+          "src": "The black keeps, holding the ancient gemstones. [Not Synced with Server]",
+          "zh": "黑色石堡，里面有远古宝石。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::Memorial Places": {
+        "name": "纪念地",
+        "desc": {
+          "src": "Eleven chests around a runestone and an offering bowl. [Not Synced with Server]",
+          "zh": "符文石与供碗周围的十一个箱子。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::Kale Seeds": {
+        "name": "羽衣甘蓝种子",
+        "desc": {
+          "src": "Wild kale seeds. Rare, and the only way to start a kale farm. [Not Synced with Server]",
+          "zh": "野生羽衣甘蓝种子。稀少，且是开羽衣甘蓝农场的唯一途径。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::Lingonberry Bushes": {
+        "name": "越橘丛",
+        "desc": {
+          "src": "Lingonberry bushes. [Not Synced with Server]",
+          "zh": "越橘丛。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::Snowballs": {
+        "name": "雪球",
+        "desc": {
+          "src": "Snowballs. [Not Synced with Server]",
+          "zh": "雪球。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - DeepNorth::The Hole": {
+        "name": "冰洞营地",
+        "desc": {
+          "src": "A camp built around a hole in the ice, with real goods in it. [Not Synced with Server]",
+          "zh": "围着冰洞搭起的营地，里面有货真价实的东西。[不与服务器同步]"
+        }
+      },
+      "Auto Pins - Ocean::Leviathans": {
+        "name": "利维坦",
+        "desc": {
+          "src": "The sleeping leviathans, mined for chitin. They dive once you start. [Not Synced with Server]",
+          "zh": "沉睡的利维坦，可开采甲壳素。你一动手它们就潜下去。[不与服务器同步]"
+        }
+      },
+      "Debug::Debug Mode": {
+        "name": "调试模式",
+        "desc": {
+          "src": "Log what is being pinned and tracked. [Not Synced with Server]",
+          "zh": "把正在标记和追踪的东西写进日志。[不与服务器同步]"
+        }
+      },
+      "Debug::Forget Pinned Places": {
+        "name": "清除已标记地点",
+        "desc": {
+          "src": "Once, on the next world you load, throw away this character's record of where it has already pinned, so everything is pinned again. Turn it back off afterwards. This also undoes every automatic pin you deleted on purpose. [Not Synced with Server]",
+          "zh": "只生效一次：下次载入世界时，丢掉这个角色「已经在哪些地方标过」的记录，于是所有东西会重新被标一遍。用完记得再关掉。它同时也会撤销你有意删掉的每一个自动标记。[不与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "seg": "names"
+    },
+    "Tint Tamed Creatures": {
+      "src": "Tint Tamed Creatures",
+      "zh": "驯养生物染色",
+      "seg": "names"
+    },
+    "Tint Hostile Creatures": {
+      "src": "Tint Hostile Creatures",
+      "zh": "敌对生物染色",
+      "seg": "names"
+    },
+    "Pin Portals": {
+      "src": "Pin Portals",
+      "zh": "标记传送门",
+      "seg": "names"
+    },
+    "Reveal Traders": {
+      "src": "Reveal Traders",
+      "zh": "显示商人",
+      "seg": "names"
+    },
+    "Name Trader Pins": {
+      "src": "Name Trader Pins",
+      "zh": "商人标记命名",
+      "seg": "names"
+    },
+    "Merge Distance": {
+      "src": "Merge Distance",
+      "zh": "合并距离",
+      "seg": "names"
+    },
+    "Death Markers Kept": {
+      "src": "Death Markers Kept",
+      "zh": "保留死亡标记数",
+      "seg": "names"
+    },
+    "Smooth Zoom": {
+      "src": "Smooth Zoom",
+      "zh": "平滑拉近",
+      "seg": "names"
+    },
+    "Forget Pinned Places": {
+      "src": "Forget Pinned Places",
+      "zh": "清除已标记地点",
+      "seg": "names"
+    },
+    "Raspberry Bushes": {
+      "src": "Raspberry Bushes",
+      "zh": "覆盆子丛",
+      "seg": "names"
+    },
+    "Boar Runestones": {
+      "src": "Boar Runestones",
+      "zh": "鬓猪符文石",
+      "seg": "names"
+    },
+    "Copper Deposits": {
+      "src": "Copper Deposits",
+      "zh": "铜矿脉",
+      "seg": "names"
+    },
+    "Tin Deposits": {
+      "src": "Tin Deposits",
+      "zh": "锡矿脉",
+      "seg": "names"
+    },
+    "Blueberry Bushes": {
+      "src": "Blueberry Bushes",
+      "zh": "蓝莓丛",
+      "seg": "names"
+    },
+    "Carrot Seeds": {
+      "src": "Carrot Seeds",
+      "zh": "胡萝卜种子",
+      "seg": "names"
+    },
+    "Greydwarf Nests": {
+      "src": "Greydwarf Nests",
+      "zh": "灰矮人巢穴",
+      "seg": "names"
+    },
+    "Greydwarf Nest": {
+      "src": "Greydwarf Nest",
+      "zh": "灰矮人巢穴",
+      "seg": "names"
+    },
+    "Greydwarf Runestones": {
+      "src": "Greydwarf Runestones",
+      "zh": "灰矮人符文石",
+      "seg": "names"
+    },
+    "Burial Chambers": {
+      "src": "Burial Chambers",
+      "zh": "诡秘墓穴",
+      "seg": "names"
+    },
+    "Troll Caves": {
+      "src": "Troll Caves",
+      "zh": "巨魔洞穴",
+      "seg": "names"
+    },
+    "Bear Caves": {
+      "src": "Bear Caves",
+      "zh": "熊洞穴",
+      "seg": "names"
+    },
+    "Turnip Seeds": {
+      "src": "Turnip Seeds",
+      "zh": "芜菁种子",
+      "seg": "names"
+    },
+    "Sunken Crypts": {
+      "src": "Sunken Crypts",
+      "zh": "地下圣堂",
+      "seg": "names"
+    },
+    "Muddy Scrap Piles": {
+      "src": "Muddy Scrap Piles",
+      "zh": "泥浆废料堆",
+      "seg": "names"
+    },
+    "Surtling Fire Holes": {
+      "src": "Surtling Fire Holes",
+      "zh": "焰灵火坑",
+      "seg": "names"
+    },
+    "Draugr Runestones": {
+      "src": "Draugr Runestones",
+      "zh": "尸鬼符文石",
+      "seg": "names"
+    },
+    "Silver Deposits": {
+      "src": "Silver Deposits",
+      "zh": "银矿脉",
+      "seg": "names"
+    },
+    "Obsidian Deposits": {
+      "src": "Obsidian Deposits",
+      "zh": "黑曜石矿脉",
+      "seg": "names"
+    },
+    "Drake Nests": {
+      "src": "Drake Nests",
+      "zh": "霜龙巢",
+      "seg": "names"
+    },
+    "Frost Caves": {
+      "src": "Frost Caves",
+      "zh": "冰霜洞穴",
+      "seg": "names"
+    },
+    "Tar Pits": {
+      "src": "Tar Pits",
+      "zh": "沥青池",
+      "seg": "names"
+    },
+    "Fuling Totems": {
+      "src": "Fuling Totems",
+      "zh": "丑地精图腾",
+      "seg": "names"
+    },
+    "Cloudberry Bushes": {
+      "src": "Cloudberry Bushes",
+      "zh": "云莓丛",
+      "seg": "names"
+    },
+    "Yggdrasil Roots": {
+      "src": "Yggdrasil Roots",
+      "zh": "世界树根须",
+      "seg": "names"
+    },
+    "Giant Remains": {
+      "src": "Giant Remains",
+      "zh": "巨人遗骸",
+      "seg": "names"
+    },
+    "Giant Skulls": {
+      "src": "Giant Skulls",
+      "zh": "巨人头骨",
+      "seg": "names"
+    },
+    "Jotun Puffs": {
+      "src": "Jotun Puffs",
+      "zh": "巨人泡泡",
+      "seg": "names"
+    },
+    "Infested Mines": {
+      "src": "Infested Mines",
+      "zh": "腐疫矿区",
+      "seg": "names"
+    },
+    "Dvergr Needle Crates": {
+      "src": "Dvergr Needle Crates",
+      "zh": "矮人针板条箱",
+      "seg": "names"
+    },
+    "Dvergr Excavations": {
+      "src": "Dvergr Excavations",
+      "zh": "矮人发掘场",
+      "seg": "names"
+    },
+    "Sulfur Arches": {
+      "src": "Sulfur Arches",
+      "zh": "硫磺拱",
+      "seg": "names"
+    },
+    "Unstable Lava Rock": {
+      "src": "Unstable Lava Rock",
+      "zh": "不稳定的火山岩石",
+      "seg": "names"
+    },
+    "Smoke Puffs": {
+      "src": "Smoke Puffs",
+      "zh": "余烬泡泡",
+      "seg": "names"
+    },
+    "Ash Pots": {
+      "src": "Ash Pots",
+      "zh": "灰烬陶罐",
+      "seg": "names"
+    },
+    "Ash Pot": {
+      "src": "Ash Pot",
+      "zh": "灰烬陶罐",
+      "seg": "names"
+    },
+    "Charred Fortresses": {
+      "src": "Charred Fortresses",
+      "zh": "焦黑要塞",
+      "seg": "names"
+    },
+    "Putrid Holes": {
+      "src": "Putrid Holes",
+      "zh": "腐臭洞穴",
+      "seg": "names"
+    },
+    "Charred Skulls": {
+      "src": "Charred Skulls",
+      "zh": "焦黑头骨",
+      "seg": "names"
+    },
+    "Volture Nests": {
+      "src": "Volture Nests",
+      "zh": "灰烬之鹫巢",
+      "seg": "names"
+    },
+    "Charred Tower Ruins": {
+      "src": "Charred Tower Ruins",
+      "zh": "焦黑塔楼遗迹",
+      "seg": "names"
+    },
+    "Dvergr Town": {
+      "src": "Dvergr Town",
+      "zh": "矮人城镇",
+      "seg": "names"
+    },
+    "Frozen Trolls": {
+      "src": "Frozen Trolls",
+      "zh": "冰封巨魔",
+      "seg": "names"
+    },
+    "Memorial Places": {
+      "src": "Memorial Places",
+      "zh": "纪念地",
+      "seg": "names"
+    },
+    "Kale Seeds": {
+      "src": "Kale Seeds",
+      "zh": "羽衣甘蓝种子",
+      "seg": "names"
+    },
+    "Lingonberry Bushes": {
+      "src": "Lingonberry Bushes",
+      "zh": "越橘丛",
+      "seg": "names"
+    },
+    "The Hole": {
+      "src": "The Hole",
+      "zh": "蜿蜒隧道",
+      "seg": "names"
+    },
+    "1 - ServerSync": {
+      "src": "1 - ServerSync",
+      "zh": "1 - 服务器同步",
+      "seg": "tips"
+    },
+    "Creatures": {
+      "src": "Creatures",
+      "zh": "生物",
+      "seg": "tips"
+    },
+    "Show Creatures": {
+      "src": "Show Creatures",
+      "zh": "显示生物",
+      "seg": "tips"
+    },
+    "Creature Refresh Interval": {
+      "src": "Creature Refresh Interval",
+      "zh": "生物刷新间隔",
+      "seg": "tips"
+    },
+    "Creature Radius": {
+      "src": "Creature Radius",
+      "zh": "生物半径",
+      "seg": "tips"
+    },
+    "Show Creature Names": {
+      "src": "Show Creature Names",
+      "zh": "显示生物名称",
+      "seg": "tips"
+    },
+    "Show Creature Stars": {
+      "src": "Show Creature Stars",
+      "zh": "显示生物星级",
+      "seg": "tips"
+    },
+    "Vehicles": {
+      "src": "Vehicles",
+      "zh": "载具",
+      "seg": "tips"
+    },
+    "Show Boats": {
+      "src": "Show Boats",
+      "zh": "显示船只",
+      "seg": "tips"
+    },
+    "Show Carts": {
+      "src": "Show Carts",
+      "zh": "显示板车",
+      "seg": "tips"
+    },
+    "Rotate Boat Icons": {
+      "src": "Rotate Boat Icons",
+      "zh": "旋转船只图标",
+      "seg": "tips"
+    },
+    "Show Vehicle Names": {
+      "src": "Show Vehicle Names",
+      "zh": "显示载具名称",
+      "seg": "tips"
+    },
+    "Vehicle Refresh Interval": {
+      "src": "Vehicle Refresh Interval",
+      "zh": "载具刷新间隔",
+      "seg": "tips"
+    },
+    "Vehicle Radius": {
+      "src": "Vehicle Radius",
+      "zh": "载具半径",
+      "seg": "tips"
+    },
+    "Auto Pins": {
+      "src": "Auto Pins",
+      "zh": "自动标记",
+      "seg": "tips"
+    },
+    "Enable": {
+      "src": "Enable",
+      "zh": "启用",
+      "seg": "tips"
+    },
+    "Sweep Interval": {
+      "src": "Sweep Interval",
+      "zh": "扫描间隔",
+      "seg": "tips"
+    },
+    "Pin Radius": {
+      "src": "Pin Radius",
+      "zh": "标记半径",
+      "seg": "tips"
+    },
+    "Map": {
+      "src": "Map",
+      "zh": "地图",
+      "seg": "tips"
+    },
+    "Exploration Radius": {
+      "src": "Exploration Radius",
+      "zh": "探索半径",
+      "seg": "tips"
+    },
+    "Icon Scale": {
+      "src": "Icon Scale",
+      "zh": "图标大小",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Debug Mode": {
+      "src": "Debug Mode",
+      "zh": "调试模式",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Trophy": {
+      "src": "Trophy",
+      "zh": "战利品",
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "seg": "tips"
+    },
+    "Beehives": {
+      "src": "Beehives",
+      "zh": "蜂巢",
+      "seg": "tips"
+    },
+    "Wild beehives, in and around the abandoned houses. Honey and a queen bee.": {
+      "src": "Wild beehives, in and around the abandoned houses. Honey and a queen bee.",
+      "zh": "废弃房屋里外的野生蜂箱。可收蜂蜜和蜂王。",
+      "seg": "tips"
+    },
+    "Beehive": {
+      "src": "Beehive",
+      "zh": "蜂房",
+      "seg": "tips"
+    },
+    "The runestones that reveal a boss on your map.": {
+      "src": "The runestones that reveal a boss on your map.",
+      "zh": "能在地图上揭示首领的符文石。",
+      "seg": "tips"
+    },
+    "Raspberry bushes.": {
+      "src": "Raspberry bushes.",
+      "zh": "覆盆子丛。",
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "seg": "tips"
+    },
+    "Flint along the shoreline.": {
+      "src": "Flint along the shoreline.",
+      "zh": "海岸线上的燧石。",
+      "seg": "tips"
+    },
+    "Mushrooms": {
+      "src": "Mushrooms",
+      "zh": "蘑菇",
+      "seg": "tips"
+    },
+    "Ordinary mushrooms.": {
+      "src": "Ordinary mushrooms.",
+      "zh": "普通蘑菇。",
+      "seg": "tips"
+    },
+    "Runestones ringed by boar spawners. A place to farm, not a place to gather.": {
+      "src": "Runestones ringed by boar spawners. A place to farm, not a place to gather.",
+      "zh": "被鬓猪刷怪点包围的符文石。这是刷怪的地方，不是采集的地方。",
+      "seg": "tips"
+    },
+    "Altar of Eikthyr": {
+      "src": "Altar of Eikthyr",
+      "zh": "赤血灵鹿祭坛",
+      "seg": "tips"
+    },
+    "Where Eikthyr is summoned. Off by default: use a vegvisir and the game pins it for you.": {
+      "src": "Where Eikthyr is summoned. Off by default: use a vegvisir and the game pins it for you.",
+      "zh": "赤血灵鹿的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。",
+      "seg": "tips"
+    },
+    "The runestones that reveal a boss on your map. Pinned wherever they stand, rather than the ruin around them.": {
+      "src": "The runestones that reveal a boss on your map. Pinned wherever they stand, rather than the ruin around them.",
+      "zh": "能在地图上揭示首领的符文石。标的是符文石所在之处，而不是四周的废墟。",
+      "seg": "tips"
+    },
+    "The large half buried rocks you mine for copper.": {
+      "src": "The large half buried rocks you mine for copper.",
+      "zh": "开采铜矿用的大型半掩埋岩石。",
+      "seg": "tips"
+    },
+    "Tin along the water's edge.": {
+      "src": "Tin along the water's edge.",
+      "zh": "水边的锡矿。",
+      "seg": "tips"
+    },
+    "Wild beehives in the abandoned houses.": {
+      "src": "Wild beehives in the abandoned houses.",
+      "zh": "废弃房屋里的野生蜂箱。",
+      "seg": "tips"
+    },
+    "Blueberry bushes. Common enough that pinning them fills the map quickly.": {
+      "src": "Blueberry bushes. Common enough that pinning them fills the map quickly.",
+      "zh": "蓝莓丛。数量足够多，标满地图很快。",
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "seg": "tips"
+    },
+    "Thistle, which glows at night and is easier to spot than to pin.": {
+      "src": "Thistle, which glows at night and is easier to spot than to pin.",
+      "zh": "蓟草，夜里会发光，看到它比标上它更容易。",
+      "seg": "tips"
+    },
+    "Wild carrot seeds. Rare, and the only way to start a carrot farm.": {
+      "src": "Wild carrot seeds. Rare, and the only way to start a carrot farm.",
+      "zh": "野生胡萝卜种子。稀少，且是开胡萝卜农场的唯一途径。",
+      "seg": "tips"
+    },
+    "The nests that keep sending greydwarfs at you. Break one for an ancient seed.": {
+      "src": "The nests that keep sending greydwarfs at you. Break one for an ancient seed.",
+      "zh": "不断派灰矮人来犯的巢穴。砸开一个可得远古种子。",
+      "seg": "tips"
+    },
+    "Runestones ringed by greydwarf spawners.": {
+      "src": "Runestones ringed by greydwarf spawners.",
+      "zh": "被灰矮人刷怪点包围的符文石。",
+      "seg": "tips"
+    },
+    "The entrances to burial chambers, where the surtling cores are.": {
+      "src": "The entrances to burial chambers, where the surtling cores are.",
+      "zh": "墓室的入口，焰灵之核就在里面。",
+      "seg": "tips"
+    },
+    "Troll cave entrances.": {
+      "src": "Troll cave entrances.",
+      "zh": "巨魔洞穴入口。",
+      "seg": "tips"
+    },
+    "Bear cave entrances.": {
+      "src": "Bear cave entrances.",
+      "zh": "熊洞穴入口。",
+      "seg": "tips"
+    },
+    "Altar of the Elder": {
+      "src": "Altar of the Elder",
+      "zh": "古树长老祭坛",
+      "seg": "tips"
+    },
+    "Where the Elder is summoned. Off by default: use a vegvisir and the game pins it for you.": {
+      "src": "Where the Elder is summoned. Off by default: use a vegvisir and the game pins it for you.",
+      "zh": "古树长老的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。",
+      "seg": "tips"
+    },
+    "Wild turnip seeds. Rare, and the only way to start a turnip farm.": {
+      "src": "Wild turnip seeds. Rare, and the only way to start a turnip farm.",
+      "zh": "野生芜菁种子。稀少，且是开芜菁农场的唯一途径。",
+      "seg": "tips"
+    },
+    "The iron doors into the sunken crypts, where the iron scrap is.": {
+      "src": "The iron doors into the sunken crypts, where the iron scrap is.",
+      "zh": "进入沉没墓穴的铁门，铁碎料就在里面。",
+      "seg": "tips"
+    },
+    "The mud piles you dig for iron scrap. Only inside the crypts, so rarely worth a pin.": {
+      "src": "The mud piles you dig for iron scrap. Only inside the crypts, so rarely worth a pin.",
+      "zh": "可以挖出铁碎料的泥堆。只在墓穴内部，所以很少值得标。",
+      "seg": "tips"
+    },
+    "The burning holes that keep producing surtlings.": {
+      "src": "The burning holes that keep producing surtlings.",
+      "zh": "源源不断产出焰灵的燃烧坑洞。",
+      "seg": "tips"
+    },
+    "Runestones ringed by draugr spawners.": {
+      "src": "Runestones ringed by draugr spawners.",
+      "zh": "被尸鬼刷怪点包围的符文石。",
+      "seg": "tips"
+    },
+    "Altar of Bonemass": {
+      "src": "Altar of Bonemass",
+      "zh": "邪骨恶灵祭坛",
+      "seg": "tips"
+    },
+    "Where Bonemass is summoned. Off by default: use a vegvisir and the game pins it for you.": {
+      "src": "Where Bonemass is summoned. Off by default: use a vegvisir and the game pins it for you.",
+      "zh": "邪骨恶灵的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。",
+      "seg": "tips"
+    },
+    "Bonemass": {
+      "src": "Bonemass",
+      "zh": "邪骨恶灵",
+      "seg": "tips"
+    },
+    "Silver under the snow. Buried, so a pin is worth more here than anywhere else.": {
+      "src": "Silver under the snow. Buried, so a pin is worth more here than anywhere else.",
+      "zh": "雪层之下的银矿。埋着，所以这里的标记比别处都值。",
+      "seg": "tips"
+    },
+    "The black spires you mine for obsidian.": {
+      "src": "The black spires you mine for obsidian.",
+      "zh": "开采黑曜石的黑色尖岩。",
+      "seg": "tips"
+    },
+    "The nests on the peaks, each holding a dragon egg.": {
+      "src": "The nests on the peaks, each holding a dragon egg.",
+      "zh": "山峰上的巢穴，每个都躺着一枚龙蛋。",
+      "seg": "tips"
+    },
+    "The cave mouths in the snow, holding fenring, cultists and the wolf armour.": {
+      "src": "The cave mouths in the snow, holding fenring, cultists and the wolf armour.",
+      "zh": "雪中的洞口，里面有芬里、狂信徒和狼铠。",
+      "seg": "tips"
+    },
+    "Altar of Moder": {
+      "src": "Altar of Moder",
+      "zh": "冰霜龙母祭坛",
+      "seg": "tips"
+    },
+    "Where Moder is summoned. Off by default: use a vegvisir and the game pins it for you.": {
+      "src": "Where Moder is summoned. Off by default: use a vegvisir and the game pins it for you.",
+      "zh": "冰霜龙母的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。",
+      "seg": "tips"
+    },
+    "The black pools, with growths to pick and a nest of tar blobs guarding them.": {
+      "src": "The black pools, with growths to pick and a nest of tar blobs guarding them.",
+      "zh": "黑色水塘，可以采焦油怪，还有焦油软泥怪巢守着。",
+      "seg": "tips"
+    },
+    "The totem in a fuling village, and the only way to summon Yagluth. Pinned instead of the village around it.": {
+      "src": "The totem in a fuling village, and the only way to summon Yagluth. Pinned instead of the village around it.",
+      "zh": "丑地精村落里的图腾，也是召唤亚格鲁斯的唯一途径。标图腾，而不是它周围的村落。",
+      "seg": "tips"
+    },
+    "Cloudberry bushes.": {
+      "src": "Cloudberry bushes.",
+      "zh": "云莓丛。",
+      "seg": "tips"
+    },
+    "Altar of Yagluth": {
+      "src": "Altar of Yagluth",
+      "zh": "亚格鲁斯祭坛",
+      "seg": "tips"
+    },
+    "Where Yagluth is summoned. Off by default: use a vegvisir and the game pins it for you.": {
+      "src": "Where Yagluth is summoned. Off by default: use a vegvisir and the game pins it for you.",
+      "zh": "亚格鲁斯的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。",
+      "seg": "tips"
+    },
+    "The hanging roots you tap for sap.": {
+      "src": "The hanging roots you tap for sap.",
+      "zh": "可以敲出树汁的悬垂根须。",
+      "seg": "tips"
+    },
+    "The bones and armour of the fallen giants. Black marble, and iron and copper scrap.": {
+      "src": "The bones and armour of the fallen giants. Black marble, and iron and copper scrap.",
+      "zh": "倒下巨人的骨骸与护甲。有黑大理石，还有铁碎料和铜碎料。",
+      "seg": "tips"
+    },
+    "The skulls of the fallen giants. Black marble, and soft tissue from the brain inside.": {
+      "src": "The skulls of the fallen giants. Black marble, and soft tissue from the brain inside.",
+      "zh": "倒下巨人的头骨。有黑大理石，还有脑子里的软组织。",
+      "seg": "tips"
+    },
+    "The blue glowing mushrooms, for eitr.": {
+      "src": "The blue glowing mushrooms, for eitr.",
+      "zh": "发出蓝光的蘑菇，用来采埃达之能。",
+      "seg": "tips"
+    },
+    "The pale puffball mushrooms, for eitr.": {
+      "src": "The pale puffball mushrooms, for eitr.",
+      "zh": "苍白的马勃蘑菇，用来采埃达之能。",
+      "seg": "tips"
+    },
+    "Entrance to the Queen": {
+      "src": "Entrance to the Queen",
+      "zh": "蛊虫之后入口",
+      "seg": "tips"
+    },
+    "The way into the infested mine where the Queen waits. Off by default: use a vegvisir and the game pins it for you.": {
+      "src": "The way into the infested mine where the Queen waits. Off by default: use a vegvisir and the game pins it for you.",
+      "zh": "通往蛊虫之后所在的腐疫矿区的路。默认关闭：使用导向符文石后，游戏会帮你标上。",
+      "seg": "tips"
+    },
+    "The dvergr town gates, and the infested mine behind them.": {
+      "src": "The dvergr town gates, and the infested mine behind them.",
+      "zh": "矮人城镇的城门，以及城门后的腐疫矿区。",
+      "seg": "tips"
+    },
+    "The long crate holding a dvergr needle, which is what a sap extractor is built from. One stands in each guard tower, excavation, harbour and lighthouse.": {
+      "src": "The long crate holding a dvergr needle, which is what a sap extractor is built from. One stands in each guard tower, excavation, harbour and lighthouse.",
+      "zh": "装着矮人针的长条板条箱，树汁提取器就是用它造的。每座哨塔、发掘场、港口和灯塔里都立着一座。",
+      "seg": "tips"
+    },
+    "Dvergr dig sites, with crates to break and dvergr who mind you breaking them.": {
+      "src": "Dvergr dig sites, with crates to break and dvergr who mind you breaking them.",
+      "zh": "矮人挖掘点，有板条箱可以砸，还有会在意的矮人。",
+      "seg": "tips"
+    },
+    "Flametal": {
+      "src": "Flametal",
+      "zh": "焰金属",
+      "seg": "tips"
+    },
+    "The flametal in the lava lakes.": {
+      "src": "The flametal in the lava lakes.",
+      "zh": "岩浆湖里的焰金属。",
+      "seg": "tips"
+    },
+    "The yellow arches you pick for sulfur stone.": {
+      "src": "The yellow arches you pick for sulfur stone.",
+      "zh": "可以采硫磺石料的黄色硫磺拱。",
+      "seg": "tips"
+    },
+    "The cracked rocks holding proustite powder.": {
+      "src": "The cracked rocks holding proustite powder.",
+      "zh": "含着深红银矿粉末的裂岩。",
+      "seg": "tips"
+    },
+    "The vines in the charred ruins. Vineberries, which can be replanted.": {
+      "src": "The vines in the charred ruins. Vineberries, which can be replanted.",
+      "zh": "焦黑废墟里的藤蔓。可采酒莓，且能重新栽种。",
+      "seg": "tips"
+    },
+    "The smoking mushrooms.": {
+      "src": "The smoking mushrooms.",
+      "zh": "冒烟的蘑菇。",
+      "seg": "tips"
+    },
+    "The red clay pots, which break open for bronze and iron.": {
+      "src": "The red clay pots, which break open for bronze and iron.",
+      "zh": "红色陶罐，砸开可得青铜和铁。",
+      "seg": "tips"
+    },
+    "Places of Mystery": {
+      "src": "Places of Mystery",
+      "zh": "神秘之地",
+      "seg": "tips"
+    },
+    "Where the pieces of Dyrnwyn are. Three in the world, and no way to finish the sword without them.": {
+      "src": "Where the pieces of Dyrnwyn are. Three in the world, and no way to finish the sword without them.",
+      "zh": "火龙剑碎片的所在之处。世上共三块，不凑齐就无法完成这把剑。",
+      "seg": "tips"
+    },
+    "The fortresses, holding a molten core, a bell fragment and a great many charred.": {
+      "src": "The fortresses, holding a molten core, a bell fragment and a great many charred.",
+      "zh": "要塞，里面有熔岩之核、古钟碎片，还有大量焦骸。",
+      "seg": "tips"
+    },
+    "The dens a morgen sleeps in, three chests apiece and a vegvisir.": {
+      "src": "The dens a morgen sleeps in, three chests apiece and a vegvisir.",
+      "zh": "摩根睡觉的洞穴，每个都有三个箱子和一块导向符文石。",
+      "seg": "tips"
+    },
+    "Skulls on the ground, picked for charred skull.": {
+      "src": "Skulls on the ground, picked for charred skull.",
+      "zh": "地上的头骨，拾取可得焦黑头骨。",
+      "seg": "tips"
+    },
+    "Volture nests, built on asksvin carrion worth picking over.": {
+      "src": "Volture nests, built on asksvin carrion worth picking over.",
+      "zh": "灰烬之鹫的巢，筑在值得翻找的灰烬刚鬣腐肉上。",
+      "seg": "tips"
+    },
+    "Ruined towers with pots and fiddlehead.": {
+      "src": "Ruined towers with pots and fiddlehead.",
+      "zh": "有陶罐和蕨菜花的废墟塔楼。",
+      "seg": "tips"
+    },
+    "Charred Spawner Towers": {
+      "src": "Charred Spawner Towers",
+      "zh": "焦骸刷怪塔",
+      "seg": "tips"
+    },
+    "Ruined towers built around a charred spawner.": {
+      "src": "Ruined towers built around a charred spawner.",
+      "zh": "围绕焦骸刷怪点建起的废墟塔楼。",
+      "seg": "tips"
+    },
+    "The dvergr settlements out on the ash sea.": {
+      "src": "The dvergr settlements out on the ash sea.",
+      "zh": "灰烬之海上的矮人聚落。",
+      "seg": "tips"
+    },
+    "Altar of Fader": {
+      "src": "Altar of Fader",
+      "zh": "青焰龙王祭坛",
+      "seg": "tips"
+    },
+    "Where Fader is summoned. Off by default: use a vegvisir and the game pins it for you.": {
+      "src": "Where Fader is summoned. Off by default: use a vegvisir and the game pins it for you.",
+      "zh": "青焰龙王的召唤处。默认关闭：使用导向符文石后，游戏会帮你标上。",
+      "seg": "tips"
+    },
+    "The trolls frozen into the ice, mined for gold ore. Needs a black metal pickaxe.": {
+      "src": "The trolls frozen into the ice, mined for gold ore. Needs a black metal pickaxe.",
+      "zh": "冻进冰里的巨魔，可开采金矿。需要黑金属镐。",
+      "seg": "tips"
+    },
+    "The black keeps, holding the ancient gemstones.": {
+      "src": "The black keeps, holding the ancient gemstones.",
+      "zh": "黑色石堡，里面有远古宝石。",
+      "seg": "tips"
+    },
+    "Eleven chests around a runestone and an offering bowl.": {
+      "src": "Eleven chests around a runestone and an offering bowl.",
+      "zh": "符文石与供碗周围的十一个箱子。",
+      "seg": "tips"
+    },
+    "Wild kale seeds. Rare, and the only way to start a kale farm.": {
+      "src": "Wild kale seeds. Rare, and the only way to start a kale farm.",
+      "zh": "野生羽衣甘蓝种子。稀少，且是开羽衣甘蓝农场的唯一途径。",
+      "seg": "tips"
+    },
+    "Lingonberry bushes.": {
+      "src": "Lingonberry bushes.",
+      "zh": "越橘丛。",
+      "seg": "tips"
+    },
+    "Snowballs": {
+      "src": "Snowballs",
+      "zh": "雪球",
+      "seg": "tips"
+    },
+    "A camp built around a hole in the ice, with real goods in it.": {
+      "src": "A camp built around a hole in the ice, with real goods in it.",
+      "zh": "围着冰洞搭起的营地，里面有货真价实的东西。",
+      "seg": "tips"
+    },
+    "The sleeping leviathans, mined for chitin. They dive once you start.": {
+      "src": "The sleeping leviathans, mined for chitin. They dive once you start.",
+      "zh": "沉睡的利维坦，可开采甲壳素。你一动手它们就潜下去。",
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "seg": "tips"
+    },
+    "AutoPins: \"": {
+      "src": "AutoPins: \"",
+      "zh": "自动标记：\"",
+      "seg": "tips"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "If enabled, the configuration is locked and can be changed by server admins only.": {
+      "src": "If enabled, the configuration is locked and can be changed by server admins only.",
+      "zh": "启用后配置将锁定，仅服务器管理员可更改。",
+      "from": "legacy"
+    },
+    "Show creatures on the minimap and the map, using their trophy as the icon.": {
+      "src": "Show creatures on the minimap and the map, using their trophy as the icon.",
+      "zh": "在小地图和大地图上显示生物，以其战利品作为图标。",
+      "from": "legacy"
+    },
+    "How often, in seconds, the set of tracked creatures is rebuilt. Their pins follow them every frame regardless.": {
+      "src": "How often, in seconds, the set of tracked creatures is rebuilt. Their pins follow them every frame regardless.",
+      "zh": "重建被追踪生物集合的频率（秒）。无论如何，其标记每帧都会跟随。",
+      "from": "legacy"
+    },
+    "How far from you, in meters, creatures are shown. The game only loads the area around you, so past about 200 there is nothing more to see.": {
+      "src": "How far from you, in meters, creatures are shown. The game only loads the area around you, so past about 200 there is nothing more to see.",
+      "zh": "显示生物的距离（米）。游戏只加载你周围区域，超过约 200 米便无更多可见。",
+      "from": "legacy"
+    },
+    "Show a name under every creature pin. Creatures with no trophy icon, and tamed creatures that have been given a name, always show theirs regardless of this setting.": {
+      "src": "Show a name under every creature pin. Creatures with no trophy icon, and tamed creatures that have been given a name, always show theirs regardless of this setting.",
+      "zh": "在每个生物标记下显示名称。没有战利品图标的生物、以及被起名的驯化生物，无论如何都会显示名称。",
+      "from": "legacy"
+    },
+    "Show a star and a number above a creature's pin when it has stars, using the game's own star. The number is how many stars it has, so creatures past two stars from other mods show too.": {
+      "src": "Show a star and a number above a creature's pin when it has stars, using the game's own star. The number is how many stars it has, so creatures past two stars from other mods show too.",
+      "zh": "带星生物的标记上方显示星标和数字，使用游戏自带的星形。数字为星数，因此其他模组超过两星的生物也能显示。",
+      "from": "legacy"
+    },
+    "Tint the pins of tamed creatures green so they stand out from the wildlife.": {
+      "src": "Tint the pins of tamed creatures green so they stand out from the wildlife.",
+      "zh": "驯化生物的标记染成绿色，以便与野生生物区分。",
+      "from": "legacy"
+    },
+    "Tint red the pins of creatures that will attack you on sight. Only applies to creatures with no trophy to use as an icon, which are drawn with a plain pin: a creature drawn as its own trophy is already recognisable.": {
+      "src": "Tint red the pins of creatures that will attack you on sight. Only applies to creatures with no trophy to use as an icon, which are drawn with a plain pin: a creature drawn as its own trophy is already recognisable.",
+      "zh": "会主动攻击你的生物标记染红。只适用于没有战利品可作图标、以普通标记绘制的生物：以自身战利品绘制的生物本就易于辨认。",
+      "from": "legacy"
+    },
+    "Show boats on the map. Boats are found anywhere in the world, not only near you, which is what makes one you left adrift findable. Playing alone or hosting, that means every boat there is. As a guest on a server you get the ones in every area you have loaded since connecting, and a boat far away sits where it was when you were last near it.": {
+      "src": "Show boats on the map. Boats are found anywhere in the world, not only near you, which is what makes one you left adrift findable. Playing alone or hosting, that means every boat there is. As a guest on a server you get the ones in every area you have loaded since connecting, and a boat far away sits where it was when you were last near it.",
+      "zh": "在地图上显示船只。船在世界任何位置都能找到，而不只在你附近，这正是让你丢弃的漂流船能被找回的原因。单人或当主机时即世界的全部船只。作为服务器客人，你只能看到自连接以来加载过区域的船，远处的船停在你最后一次靠近时的位置。",
+      "from": "legacy"
+    },
+    "Show carts on the map, wherever you left them.": {
+      "src": "Show carts on the map, wherever you left them.",
+      "zh": "在地图上显示矿车，无论你停在哪里。",
+      "from": "legacy"
+    },
+    "Turn boat icons to point the way the boat is facing. While you are sailing, this also replaces the game's own boat marker so both look the same.": {
+      "src": "Turn boat icons to point the way the boat is facing. While you are sailing, this also replaces the game's own boat marker so both look the same.",
+      "zh": "船图标按船头朝向旋转。航行时还会替换游戏自带的船标记，两者外观一致。",
+      "from": "legacy"
+    },
+    "Show what each vehicle is under its icon, so a raft can be told from a longship.": {
+      "src": "Show what each vehicle is under its icon, so a raft can be told from a longship.",
+      "zh": "在载具图标下显示其种类，便于区分木筏与维京长船。",
+      "from": "legacy"
+    },
+    "How often, in seconds, vehicles anywhere in the world are looked up. Vehicles near the player follow them continuously.": {
+      "src": "How often, in seconds, vehicles anywhere in the world are looked up. Vehicles near the player follow them continuously.",
+      "zh": "查询世界各处载具的频率（秒）。玩家附近的载具持续跟随。",
+      "from": "legacy"
+    },
+    "How far from you, in meters, vehicles are followed as they move. Past it they are shown where they were last looked up.": {
+      "src": "How far from you, in meters, vehicles are followed as they move. Past it they are shown where they were last looked up.",
+      "zh": "载具移动时持续跟随的距离（米）。超出后显示其上次查询的位置。",
+      "from": "legacy"
+    },
+    "Pin resources as you come across them. What gets pinned is chosen biome by biome below, and a pin you delete is never put back.": {
+      "src": "Pin resources as you come across them. What gets pinned is chosen biome by biome below, and a pin you delete is never put back.",
+      "zh": "遇到资源时自动做标记。标记内容由下方按群系选择，删除的标记绝不复加。",
+      "from": "legacy"
+    },
+    "How often, in seconds, the loaded world is looked over for anything worth pinning.": {
+      "src": "How often, in seconds, the loaded world is looked over for anything worth pinning.",
+      "zh": "巡查已加载世界中有无值得标记之物的频率（秒）。",
+      "from": "legacy"
+    },
+    "How far from you, in meters, anything worth pinning is spotted. The game only loads the area around you, so past about 200 there is nothing more to find.": {
+      "src": "How far from you, in meters, anything worth pinning is spotted. The game only loads the area around you, so past about 200 there is nothing more to find.",
+      "zh": "发现可标记之物的距离（米）。游戏只加载你周围区域，超过约 200 米便无更多可寻。",
+      "from": "legacy"
+    },
+    "Pin portals where they stand, named by their tag, using the game's own portal icon. Renaming a portal renames its pin.": {
+      "src": "Pin portals where they stand, named by their tag, using the game's own portal icon. Renaming a portal renames its pin.",
+      "zh": "传送门就地标记，以其标签命名，使用游戏自带的传送门图标。重命名传送门会同步重命名标记。",
+      "from": "legacy"
+    },
+    "Put every trader in the world on your map at once, Haldor and Hildir and the bog witch, without having to stumble across them. Off by default because finding them is part of the game. On a server this is decided by the server, and takes effect the next time you connect.": {
+      "src": "Put every trader in the world on your map at once, Haldor and Hildir and the bog witch, without having to stumble across them. Off by default because finding them is part of the game. On a server this is decided by the server, and takes effect the next time you connect.",
+      "zh": "把世界上的每位商人——霍尔德、希尔德和沼泽女巫——一次性标上地图，无需偶遇。默认关闭，因为寻找他们也是游戏乐趣。服务器上由服务器决定，下次连接时生效。",
+      "from": "legacy"
+    },
+    "Put the trader's name on the pin the game already places for them, so Haldor, Hildir and the bog witch can be told apart on the map.": {
+      "src": "Put the trader's name on the pin the game already places for them, so Haldor, Hildir and the bog witch can be told apart on the map.",
+      "zh": "在游戏已有的商人标记上标注其名称，便于在地图上区分霍尔德、希尔德和沼泽女巫。",
+      "from": "legacy"
+    },
+    "Do not place an automatic pin within this many meters of one that is already there, so walking past the same deposit does not stack pins on it.": {
+      "src": "Do not place an automatic pin within this many meters of one that is already there, so walking past the same deposit does not stack pins on it.",
+      "zh": "已存在标记的该距离（米）内不再自动加标，避免路过同一矿点时堆叠标记。",
+      "from": "legacy"
+    },
+    "How many of your death markers to keep on the map. The game drops a marker where you died but never saves it, so without this they are gone the next time you load the world.": {
+      "src": "How many of your death markers to keep on the map. The game drops a marker where you died but never saves it, so without this they are gone the next time you load the world.",
+      "zh": "地图上保留的死亡标记数量。游戏会在死亡处放置标记但不保存，没有此项下次读档即消失。",
+      "from": "legacy"
+    },
+    "How much of the map is uncovered as you walk, in meters. 100 is the vanilla value. Creatures, vehicles and auto pins each have a radius of their own.": {
+      "src": "How much of the map is uncovered as you walk, in meters. 100 is the vanilla value. Creatures, vehicles and auto pins each have a radius of their own.",
+      "zh": "行走时地图揭示的范围（米）。100 为原版值。生物、载具和自动标记各有自己的半径。",
+      "from": "legacy"
+    },
+    "Size of every pin on the map, as a multiple of its normal size. 1 leaves the game's own size, 32 pixels on the minimap and 48 on the map.": {
+      "src": "Size of every pin on the map, as a multiple of its normal size. 1 leaves the game's own size, 32 pixels on the minimap and 48 on the map.",
+      "zh": "地图上所有标记的尺寸（正常尺寸的倍数）。1 保持游戏原始大小：小地图 32 像素、大地图 48 像素。",
+      "from": "legacy"
+    },
+    "Glide between zoom levels on the map and the minimap instead of jumping.": {
+      "src": "Glide between zoom levels on the map and the minimap instead of jumping.",
+      "zh": "地图和小地图缩放时平滑过渡，而非跳变。",
+      "from": "legacy"
+    },
+    "Log what is being pinned and tracked.": {
+      "src": "Log what is being pinned and tracked.",
+      "zh": "记录正在标记和追踪的内容。",
+      "from": "legacy"
+    },
+    "Once, on the next world you load, throw away this character's record of where it has already pinned, so everything is pinned again. Turn it back off afterwards. This also undoes every automatic pin you deleted on purpose.": {
+      "src": "Once, on the next world you load, throw away this character's record of where it has already pinned, so everything is pinned again. Turn it back off afterwards. This also undoes every automatic pin you deleted on purpose.",
+      "zh": "下次加载世界时，一次性清空该角色的已标记记录，让所有内容重新标记。之后请关闭此项。这也会恢复你手动删除过的所有自动标记。",
+      "from": "legacy"
+    },
+    "$npc_haldor": {
+      "src": "$npc_haldor",
+      "zh": "霍尔德",
+      "from": "legacy"
+    },
+    "$npc_hildir": {
+      "src": "$npc_hildir",
+      "zh": "耐力消耗",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Auto Pins - {0}",
+      "replacement": "自动标记 - {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BetterMap.Plugin.BindPinRules"
+      ]
+    },
+    {
+      "template": "AutoPins: {0} ({1}) at {2} as \"{3}\"",
+      "replacement": "AutoPins：{0}（{1}）位于 {2}，标记为 \"{3}\"",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterMap.Scripts.Pins.AutoPins.Place"
+      ]
+    },
+    {
+      "template": "AutoPins: watching {0} prefabs, {1} places and {2} built in",
+      "replacement": "AutoPins：监视 {0} 个 prefab、{1} 个地点和 {2} 个内置项",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterMap.Scripts.Pins.AutoPins.Build"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "vnei_category_creature": {
+      "src": "Show Creatures",
+      "zh": "显示生物"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_panel_type_trophy": {
+      "src": "Trophy",
+      "zh": "战利品"
+    },
+    "mp_fgrp_beehives": {
+      "src": "Beehives",
+      "zh": "蜂巢"
+    },
+    "mp_featb_plant_mushroom_name": {
+      "src": "Mushrooms",
+      "zh": "蘑菇"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_admin_cat_creatures": {
+      "src": "Creatures",
+      "zh": "生物"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    }
+  },
+  "tables": {
+    "BetterMap.Scripts.Pins.NamedPins": {
+      "Vendor_BlackForest": "$npc_haldor",
+      "Hildir_camp": "$npc_hildir",
+      "BogWitch_Camp": "$npc_bogwitch"
+    }
+  }
+}

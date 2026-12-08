@@ -1,0 +1,339 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.paintingframe",
+    "targetName": "BalrondPaintingFrame",
+    "targetVersion": "1.0.2",
+    "displayName": "Balrond PaintingFrame - 画框",
+    "md5": "6a53d7a488e7726b81de9e12e7b7c2e5",
+    "size": 20726784
+  },
+  "objects": {
+    "config_section": {
+      "Server": "服务器",
+      "Interaction": "交互",
+      "Editor": "编辑器",
+      "Diagnostics": "诊断"
+    },
+    "config": {
+      "Server::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Lock synchronized BalrondPaintingFrame settings to the server/host values.",
+          "zh": "将 BalrondPaintingFrame 设置锁定同步到服务器/房主数值。"
+        }
+      },
+      "Interaction::RequireWardAccess": {
+        "name": "需要防护罩权限",
+        "desc": {
+          "src": "Require PrivateArea/ward access before a player may edit a painting.",
+          "zh": "玩家编辑画作前需拥有私有区域/防护罩访问权限。"
+        }
+      },
+      "Interaction::EditLockTimeoutSeconds": {
+        "name": "编辑锁超时秒数",
+        "desc": {
+          "src": "How long an abandoned painting edit lock remains valid before another player may take it over.",
+          "zh": "废弃的画作编辑锁在他人可接管前的有效时长。"
+        }
+      },
+      "Editor::ZoomStep": {
+        "name": "每次拉近幅度",
+        "desc": {
+          "src": "Base zoom speed used by the painting editor.",
+          "zh": "画作编辑器的基准拉近速度。"
+        }
+      },
+      "Editor::MaxZoom": {
+        "name": "最大放大",
+        "desc": {
+          "src": "Maximum painting image zoom. Values below 1 are clamped by the component.",
+          "zh": "画作图像最大放大。低于 1 的值会被组件限制。"
+        }
+      },
+      "Editor::MoveStep": {
+        "name": "每次平移量",
+        "desc": {
+          "src": "Base image pan speed used by the painting editor.",
+          "zh": "画作编辑器的基准平移速度。"
+        }
+      },
+      "Diagnostics::AudioDebugLogging": {
+        "name": "音频调试日志",
+        "desc": {
+          "src": "Enable detailed AudioRoutingService logging. Local client setting; not synchronized.",
+          "zh": "启用详细的音频路由服务日志。本地客户端设置；不同步。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Master Mixer": {
+      "src": "Master Mixer",
+      "zh": "主混音器",
+      "seg": "names"
+    },
+    "sfx_/vfx_/fx_ GameObject name": {
+      "src": "sfx_/vfx_/fx_ GameObject name",
+      "zh": "sfx_/vfx_/fx_ 游戏对象名称",
+      "seg": "tips"
+    },
+    "ZSFX context": {
+      "src": "ZSFX context",
+      "zh": "ZSFX 上下文",
+      "seg": "tips"
+    },
+    "default SFX fallback": {
+      "src": "default SFX fallback",
+      "zh": "默认音效回退",
+      "seg": "tips"
+    },
+    "effect": {
+      "src": "effect",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "matching runtime mixer-group name": {
+      "src": "matching runtime mixer-group name",
+      "zh": "匹配的运行时混音组名称",
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "主控",
+      "seg": "tips"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "seg": "tips"
+    },
+    "Server": {
+      "src": "Server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "Lock synchronized BalrondPaintingFrame settings to the server/host values.": {
+      "src": "Lock synchronized BalrondPaintingFrame settings to the server/host values.",
+      "zh": "将 BalrondPaintingFrame 设置锁定同步到服务器/房主数值。",
+      "seg": "tips"
+    },
+    "Interaction": {
+      "src": "Interaction",
+      "zh": "交互",
+      "seg": "tips"
+    },
+    "Require PrivateArea/ward access before a player may edit a painting.": {
+      "src": "Require PrivateArea/ward access before a player may edit a painting.",
+      "zh": "玩家编辑画作前需拥有私有区域/防护罩访问权限。",
+      "seg": "tips"
+    },
+    "How long an abandoned painting edit lock remains valid before another player may take it over.": {
+      "src": "How long an abandoned painting edit lock remains valid before another player may take it over.",
+      "zh": "废弃的画作编辑锁在他人可接管前的有效时长。",
+      "seg": "tips"
+    },
+    "Editor": {
+      "src": "Editor",
+      "zh": "编辑器",
+      "seg": "tips"
+    },
+    "Base zoom speed used by the painting editor.": {
+      "src": "Base zoom speed used by the painting editor.",
+      "zh": "画作编辑器放大缩小的基准速度。",
+      "seg": "tips"
+    },
+    "Maximum painting image zoom. Values below 1 are clamped by the component.": {
+      "src": "Maximum painting image zoom. Values below 1 are clamped by the component.",
+      "zh": "画作图像最大放大倍数。低于 1 的值会被组件限制。",
+      "seg": "tips"
+    },
+    "Base image pan speed used by the painting editor.": {
+      "src": "Base image pan speed used by the painting editor.",
+      "zh": "画作编辑器的基准平移速度。",
+      "seg": "tips"
+    },
+    "Diagnostics": {
+      "src": "Diagnostics",
+      "zh": "诊断",
+      "seg": "tips"
+    },
+    "Enable detailed AudioRoutingService logging. Local client setting; not synchronized.": {
+      "src": "Enable detailed AudioRoutingService logging. Local client setting; not synchronized.",
+      "zh": "启用详细的音频路由服务日志。本地客户端设置；不同步。",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Default image": {
+      "src": "Default image",
+      "zh": "默认图像",
+      "seg": "tips"
+    },
+    "Frame editing": {
+      "src": "Frame editing",
+      "zh": "画框编辑",
+      "seg": "tips"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "seg": "tips"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "old mixer-group name:": {
+      "src": "old mixer-group name:",
+      "zh": "原混音器组名称："
+    },
+    "[<color=yellow><b>Shift+$KEY_Use</b></color>] $paintingframe_use_previous\n[<color=yellow><b>Alt+$KEY_Use</b></color>] $paintingframe_use_reset\n[<color=yellow><b>Ctrl+$KEY_Use</b></color>] $paintingframe_use_edit": {
+      "src": "[<color=yellow><b>Shift+$KEY_Use</b></color>] $paintingframe_use_previous\n[<color=yellow><b>Alt+$KEY_Use</b></color>] $paintingframe_use_reset\n[<color=yellow><b>Ctrl+$KEY_Use</b></color>] $paintingframe_use_edit",
+      "zh": "[<color=yellow><b>Shift+$KEY_Use</b></color>] $paintingframe_use_previous\n[<color=yellow><b>Alt+$KEY_Use</b></color>] $paintingframe_use_reset\n[<color=yellow><b>Ctrl+$KEY_Use</b></color>] $paintingframe_use_edit"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "未初始化的 JsonData",
+      "from": "legacy"
+    },
+    "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.": {
+      "src": "Runtime SFX mixer group was not found. Falling back to the AudioMan master output group.",
+      "zh": "未找到运行时 SFX 混音器组。回退到 AudioMan 主输出组。",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "[{0}] Awake finished. Prefabs={1}, Textures={2}",
+      "replacement": "[{0}] Awake 完成。Prefabs={1}, Textures={2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondPaintingFrame.Launch.Awake"
+      ]
+    },
+    {
+      "template": "[{0}] ConfigurePaintingComponent '{1}' textures={2}",
+      "replacement": "[{0}] ConfigurePaintingComponent '{1}' textures={2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondPaintingFrame.PrefabSetup.ConfigurePaintingComponent"
+      ]
+    },
+    {
+      "template": "[{0}] Piece '{1}' configured with {2} resources, category={3}, usage={4}, icon={5}",
+      "replacement": "[{0}] 部件 '{1}' 已配置 {2} 个资源，category={3}, usage={4}, icon={5}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondPaintingFrame.PrefabSetup.ConfigurePiece"
+      ]
+    },
+    {
+      "template": "[{0}] Build-piece metadata audit: total={1}, noPiece={2}, disabled={3}, zeroUsage={4}, invalidCategory={5}, missingIcon={6}",
+      "replacement": "[{0}] 建筑部件元数据审计：total={1}, noPiece={2}, disabled={3}, zeroUsage={4}, invalidCategory={5}, missingIcon={6}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondPaintingFrame.PrefabSetup.AuditBuildPieceMetadata"
+      ]
+    },
+    {
+      "template": "[{0}] Resource[{1}] {2} x{3} recover={4}",
+      "replacement": "[{0}] Resource[{1}] {2} x{3} recover={4}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BalrondPaintingFrame.PrefabSetup.ValidatePiece"
+      ]
+    },
+    {
+      "template": "old mixer-group name: {0}",
+      "replacement": "旧混音器组名：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_choice_server": {
+      "src": "Server",
+      "zh": "服务器"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  }
+}

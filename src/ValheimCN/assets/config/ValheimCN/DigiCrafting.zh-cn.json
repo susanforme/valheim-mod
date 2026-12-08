@@ -1,0 +1,3518 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "digi.valheim.crafting",
+    "targetName": "DigiCrafting",
+    "targetVersion": "1.0.8",
+    "displayName": "Digi's Crafting and Automation - 制作与自动化",
+    "md5": "94a780a2179241b0431d9ce908fbb933",
+    "size": 157696
+  },
+  "objects": {
+    "config_section": {
+      "0 - Sub-mods": "0 - 子模组",
+      "Auto Processing - 1 - General": "自动加工 - 1 - 通用",
+      "Auto Processing - 2 - Capacity": "自动加工 - 2 - 容量",
+      "Auto Processing - 3 - Furnaces": "自动加工 - 3 - 熔炉",
+      "Auto Processing - 4 - Charcoal kiln": "自动加工 - 4 - 木炭窑",
+      "Auto Processing - 4 - Frigid kiln": "自动加工 - 4 - 寒冰窑",
+      "Auto Processing - 5 - Spinning wheel": "自动加工 - 5 - 纺车",
+      "Auto Processing - 6 - Eitr refinery": "自动加工 - 6 - 埃达之力提炼器",
+      "Auto Processing - 7 - Windmill": "自动加工 - 7 - 风车",
+      "Auto Processing - 8 - Sap extractor": "自动加工 - 8 - 树汁提取器",
+      "Auto Processing - 9 - Beehives": "自动加工 - 9 - 蜂房",
+      "Auto Processing - 9 - Bird nests": "自动加工 - 9 - 鸟巢",
+      "Auto Oven - General": "自动烤箱 - 通用",
+      "Auto Fermenter - General": "自动发酵 - 通用",
+      "Fermenter Timer - General": "发酵桶计时 - 常规",
+      "Sap Timer - General": "树汁计时 - 通用",
+      "Craft Batch - Crafting": "批量制作 - 制作",
+      "Recycle Tab - General": "回收页签 - 常规",
+      "Auto Repair - General": "自动修理 - 通用",
+      "Restyle Items - General": "重塑物品外观 - 通用",
+      "Cooking Mastery - 1 - General": "烹饪精通 - 1 - 通用",
+      "Cooking Mastery - 2 - Bonus at Cooking 100": "烹饪精通 - 2 - 烹饪 100 的加成",
+      "Cooking Mastery - 3 - Skill": "烹饪精通 - 3 - 技能",
+      "Cooking Mastery - 4 - Display": "烹饪精通 - 4 - 显示",
+      "Cooking Mastery - 5 - Debug": "烹饪精通 - 5 - 调试",
+      "Cookbook - 1 - General": "食谱 - 1 - 通用",
+      "Cookbook - 2 - Window": "食谱 - 2 - 窗口",
+      "Windmill": "风车",
+      "General": "常规"
+    },
+    "config": {
+      "0 - Sub-mods::Auto Processing": {
+        "name": "自动加工",
+        "desc": {
+          "src": "Smelters, kilns (also the frigid kiln), spinning wheels, eitr refineries and windmills fill themselves from nearby chests and store their output; sap extractors and beehives too.",
+          "zh": "冶炼炉、木炭窑、纺车、埃达之力提炼器和风车会自己从附近的箱子里取料、把产物存回去；树汁提取器和蜂房也一样。"
+        }
+      },
+      "0 - Sub-mods::Auto Oven": {
+        "name": "自动烤箱",
+        "desc": {
+          "src": "Ovens and the frost foundry fill, fuel and empty themselves using nearby chests; Shift+E adds max fuel.",
+          "zh": "烤炉会用附近的箱子自动填料、加燃料和清空。"
+        }
+      },
+      "0 - Sub-mods::Auto Fermenter": {
+        "name": "自动发酵",
+        "desc": {
+          "src": "Fermenters refill with mead base and tap finished mead into a chest by themselves.",
+          "zh": "发酵桶会自动补充蜜酒主成分，并把酿好的蜜酒注入箱子。"
+        }
+      },
+      "0 - Sub-mods::Fermenter Timer": {
+        "name": "发酵桶计时",
+        "desc": {
+          "src": "Shows how long a fermenter still needs and what it will give.",
+          "zh": "显示发酵桶还需要多久，以及会产出什么。"
+        }
+      },
+      "0 - Sub-mods::Sap Timer": {
+        "name": "树汁计时",
+        "desc": {
+          "src": "Shows how much sap an ancient root holds and when a sap extractor collects its next sap.",
+          "zh": "显示远古树根储存了多少树汁，以及树汁提取器下次采集的时间。"
+        }
+      },
+      "0 - Sub-mods::Craft Batch": {
+        "name": "批量制作",
+        "desc": {
+          "src": "Ctrl+Shift+Craft makes 20 at once.",
+          "zh": "Ctrl+Shift+制作可一次做 20 个。"
+        }
+      },
+      "0 - Sub-mods::Shift Fill From Storage": {
+        "name": "Shift 从仓库填充",
+        "desc": {
+          "src": "Shift-fill smelters and fermenters straight from nearby chests. Needs Local Craft From Storage Prime.",
+          "zh": "按住 Shift 可直接从附近的箱子为冶炼炉和发酵桶补料。需要 Local Craft From Storage Prime。"
+        }
+      },
+      "0 - Sub-mods::Recycle Tab": {
+        "name": "回收页签",
+        "desc": {
+          "src": "A Recycle tab at crafting stations to get materials back from items you don't need.",
+          "zh": "在制作台增加一个回收页签，可从不需要的物品中取回材料。"
+        }
+      },
+      "0 - Sub-mods::Auto Repair": {
+        "name": "自动修理",
+        "desc": {
+          "src": "Opening a crafting station repairs all your gear at once.",
+          "zh": "打开工作台时，一次性修好你所有装备。"
+        }
+      },
+      "0 - Sub-mods::Restyle Items": {
+        "name": "重塑物品外观",
+        "desc": {
+          "src": "Change the style of an item you already own at a station.",
+          "zh": "在工作台给已有物品换个样式。"
+        }
+      },
+      "0 - Sub-mods::Cooking Mastery": {
+        "name": "烹饪精通",
+        "desc": {
+          "src": "Your Cooking skill makes all food stronger and longer lasting.",
+          "zh": "你的烹饪技能会让所有食物效果更强、持续更久。"
+        }
+      },
+      "0 - Sub-mods::Craft From Storage Speedup": {
+        "name": "仓储制作加速",
+        "desc": {
+          "src": "Crafting stations with Local Craft From Storage no longer reload every nearby chest for every count: much less lag. Needs Local Craft From Storage Prime.",
+          "zh": "带「本地仓储制作」的制作站不再为每次统计把附近箱子全读一遍：卡顿少得多。需要「本地仓储制作 Prime」。"
+        }
+      },
+      "0 - Sub-mods::Cookbook": {
+        "name": "食谱",
+        "desc": {
+          "src": "Press K for a book of every food you found: stats, where it is made and from what, sortable.",
+          "zh": "按 K 打开一本收录你已发现所有食物的书：属性、在哪里做、用什么做，还能排序。"
+        }
+      },
+      "Auto Processing - 1 - General::Automation enabled": {
+        "name": "已开启自动化",
+        "desc": {
+          "src": "Stations fill themselves and store what they make, using the chests near them. Off = only the capacity, speed and Shift+E changes.",
+          "zh": "制作台会利用附近的箱子自动补料，并存放产出的东西。关闭 = 只保留容量、速度和 Shift+E 的改动。"
+        }
+      },
+      "Auto Processing - 1 - General::Chest range (m)": {
+        "name": "箱子范围(米)",
+        "desc": {
+          "src": "Chests up to this many meters from a station are used.",
+          "zh": "使用距离工作台这么多米以内的箱子。"
+        }
+      },
+      "Auto Processing - 1 - General::Shift+E adds max": {
+        "name": "Shift+E 补至上限",
+        "desc": {
+          "src": "Hold Shift while adding something (ore, coal, barley, ...) to put in as much as fits from your inventory.",
+          "zh": "添加东西（矿石、木炭、大麦……）时按住 Shift，就能按背包里的存量尽可能多地放进去。"
+        }
+      },
+      "Auto Processing - 1 - General::Spread input evenly": {
+        "name": "均匀分配输入",
+        "desc": {
+          "src": "Stations near the same chests share what is in them: the station with the shortest queue gets the next item, so they all work at once (many windmills, say) instead of the first one filling up while the others wait. Off = each station fills up in turn.",
+          "zh": "靠近同一批箱子的制作台会共享箱内物资：排队最短的那台先拿到下一个物品，于是它们能同时开工（比如一排风车），而不是第一台塞满、其余干等。关闭则各台轮流填满。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Furnace max ore": {
+        "name": "熔炉矿石上限",
+        "desc": {
+          "src": "How much ore a smelter or blast furnace holds (normal 10). Needs a restart.",
+          "zh": "冶炼炉或高炉能装多少矿石（正常是 10）。需要重启。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Furnace max fuel": {
+        "name": "熔炉燃料上限",
+        "desc": {
+          "src": "How much coal a smelter or blast furnace holds (normal 20). Needs a restart.",
+          "zh": "冶炼炉或高炉能装多少木炭（正常是 20）。需要重启。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Kiln max wood": {
+        "name": "炭窑木材上限",
+        "desc": {
+          "src": "How much wood a charcoal kiln holds (normal 25). Needs a restart.",
+          "zh": "木炭窑能装多少木材（正常是 25）。需要重启。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Frigid kiln max ice": {
+        "name": "寒冰窑冰块上限",
+        "desc": {
+          "src": "How much ice a frigid kiln holds (normal 25). Needs a restart.",
+          "zh": "寒冰窑能存多少冰块（通常为 25）。需重启游戏生效。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Spinning wheel and refinery multiplier": {
+        "name": "纺车与提炼器倍数",
+        "desc": {
+          "src": "How much a spinning wheel and eitr refinery hold, times this (1 = normal). Needs a restart.",
+          "zh": "纺车和埃达之能提炼器的储量是这个的多少倍（1 = 正常）。需要重启。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Windmill multiplier": {
+        "name": "风车倍率",
+        "desc": {
+          "src": "How much grain a windmill holds, times this (1 = normal 50). Needs a restart.",
+          "zh": "风车能装多少大麦，是这个的多少倍（1 = 正常的 50）。需要重启。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Beehive max honey": {
+        "name": "蜂房蜂蜜上限",
+        "desc": {
+          "src": "How much honey a beehive holds before you collect it (normal 4). Needs a restart.",
+          "zh": "蜂房在你收取之前能装多少蜂蜜（正常是 4）。需要重启。"
+        }
+      },
+      "Auto Processing - 2 - Capacity::Bird nest max feathers": {
+        "name": "鸟巢羽毛上限",
+        "desc": {
+          "src": "How many feathers a birds' nest holds before you collect them (normal 4). Needs a restart.",
+          "zh": "鸟巢里攒到多少根羽毛才能收（原版 4 根）。需要重启游戏。"
+        }
+      },
+      "Auto Processing - 3 - Furnaces::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast this station works: 2 = twice as fast, 1 = normal. Needs a restart.",
+          "zh": "这个设施干活有多快：2 = 快一倍，1 = 正常。需要重启。"
+        }
+      },
+      "Auto Processing - 3 - Furnaces::Fill from chests": {
+        "name": "从箱子补充",
+        "desc": {
+          "src": "Ore and scrap is topped up from nearby chests.",
+          "zh": "矿石与废料会从附近的箱子自动补足。"
+        }
+      },
+      "Auto Processing - 3 - Furnaces::Fuel from chests": {
+        "name": "从箱子补充燃料",
+        "desc": {
+          "src": "Coal is added from nearby chests, as much as the queued ore and scrap needs.",
+          "zh": "木炭会从附近箱子自动补充，数量以排队矿石和废料所需为准。"
+        }
+      },
+      "Auto Processing - 3 - Furnaces::Output to chest": {
+        "name": "产出存入箱子",
+        "desc": {
+          "src": "The metal goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.",
+          "zh": "金属会存入附近的箱子：优先存入已有金属的箱子，否则存入最近且有空间的箱子。关闭 = 直接掉在地上。"
+        }
+      },
+      "Auto Processing - 4 - Charcoal kiln::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast this station works: 2 = twice as fast, 1 = normal. Needs a restart.",
+          "zh": "这个设施干活有多快：2 = 快一倍，1 = 正常。需要重启。"
+        }
+      },
+      "Auto Processing - 4 - Charcoal kiln::Fill from chests": {
+        "name": "从箱子补充",
+        "desc": {
+          "src": "Wood is topped up from nearby chests. Off by default: it would also burn your building wood.",
+          "zh": "木材会自动从附近的箱子里补足。默认关闭：它会把你的建筑木材也一起烧掉。"
+        }
+      },
+      "Auto Processing - 4 - Charcoal kiln::Output to chest": {
+        "name": "产出存入箱子",
+        "desc": {
+          "src": "The coal goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.",
+          "zh": "木炭会存入附近的箱子：优先存入已有木炭的箱子，否则存入最近且有空间的箱子。关闭 = 直接掉在地上。"
+        }
+      },
+      "Auto Processing - 4 - Frigid kiln::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast this station works: 2 = twice as fast, 1 = normal. Needs a restart.",
+          "zh": "这个设施干活有多快：2 = 快一倍，1 = 正常。需要重启。"
+        }
+      },
+      "Auto Processing - 4 - Frigid kiln::Fuel from chests": {
+        "name": "从箱子取燃料",
+        "desc": {
+          "src": "Ice is added from nearby chests, keeping the station full.",
+          "zh": "从附近的箱子自动补充冰块，让设备始终保持满料。"
+        }
+      },
+      "Auto Processing - 4 - Frigid kiln::Output to chest": {
+        "name": "产物入箱",
+        "desc": {
+          "src": "The liquid frost goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.",
+          "zh": "液态冰霜会存进附近的箱子：优先存进已经有它的箱子，否则存进最近的、还有空位的箱子。关闭则掉在地上。"
+        }
+      },
+      "Auto Processing - 5 - Spinning wheel::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast this station works: 2 = twice as fast, 1 = normal. Needs a restart.",
+          "zh": "这个设施干活有多快：2 = 快一倍，1 = 正常。需要重启。"
+        }
+      },
+      "Auto Processing - 5 - Spinning wheel::Fill from chests": {
+        "name": "从箱子补充",
+        "desc": {
+          "src": "Flax is topped up from nearby chests.",
+          "zh": "亚麻会从附近的箱子自动补充。"
+        }
+      },
+      "Auto Processing - 5 - Spinning wheel::Output to chest": {
+        "name": "产出存入箱子",
+        "desc": {
+          "src": "The linen thread goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.",
+          "zh": "亚麻线会存入附近的箱子：优先存入已有亚麻线的箱子，否则存入最近且有空间的箱子。关闭 = 直接掉在地上。"
+        }
+      },
+      "Auto Processing - 6 - Eitr refinery::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast this station works: 2 = twice as fast, 1 = normal. Needs a restart.",
+          "zh": "这个设施干活有多快：2 = 快一倍，1 = 正常。需要重启。"
+        }
+      },
+      "Auto Processing - 6 - Eitr refinery::Fill from chests": {
+        "name": "从箱子补充",
+        "desc": {
+          "src": "Soft tissue is topped up from nearby chests.",
+          "zh": "软组织会从附近的箱子里自动补充。"
+        }
+      },
+      "Auto Processing - 6 - Eitr refinery::Fuel from chests": {
+        "name": "从箱子补充燃料",
+        "desc": {
+          "src": "Sap is added from nearby chests, as much as the queued soft tissue needs.",
+          "zh": "树汁会从附近的箱子中自动补入，数量按队列中软组织所需。"
+        }
+      },
+      "Auto Processing - 6 - Eitr refinery::Output to chest": {
+        "name": "产出存入箱子",
+        "desc": {
+          "src": "The eitr goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.",
+          "zh": "埃达之能会存入附近的箱子：优先存入已有埃达之能的箱子，否则存入最近且有空间的箱子。关闭 = 直接掉在地上。"
+        }
+      },
+      "Auto Processing - 7 - Windmill::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast this station works: 2 = twice as fast, 1 = normal. Needs a restart.",
+          "zh": "这个设施干活有多快：2 = 快一倍，1 = 正常。需要重启。"
+        }
+      },
+      "Auto Processing - 7 - Windmill::Fill from chests": {
+        "name": "从箱子补充",
+        "desc": {
+          "src": "Grain (barley, oat seeds, oats) is topped up from nearby chests.",
+          "zh": "大麦会自动从附近的箱子补足。"
+        }
+      },
+      "Auto Processing - 7 - Windmill::Output to chest": {
+        "name": "产出存入箱子",
+        "desc": {
+          "src": "The flour goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.",
+          "zh": "面粉会存入附近的箱子：优先存入已有面粉的箱子，否则存入最近且有空间的箱子。关闭 = 直接掉在地上。"
+        }
+      },
+      "Auto Processing - 7 - Windmill::Barley into flour (%)": {
+        "name": "大麦磨粉比例（%）",
+        "desc": {
+          "src": "How much of the barley in the chests near it the windmill turns into barley flour. 100 = all of it, 50 = until there is as much barley flour as barley left, 0 = none (keep it all to plant). What the windmills already hold counts too. Adding by hand and Shift+E are not affected.",
+          "zh": "风车把附近箱子里的多少大麦磨成大麦面粉。100 = 全部，50 = 磨到剩下的大麦与面粉数量相等为止，0 = 一粒不磨（全留着播种）。风车里已有的存量也算在内。手动放入与 Shift+E 不受影响。"
+        }
+      },
+      "Auto Processing - 7 - Windmill::Oat seeds into oats (%)": {
+        "name": "燕麦种子转燕麦比例（%）",
+        "desc": {
+          "src": "How much of the oat seeds in the chests near it the windmill turns into oats (and the oat flour made from them). 100 = all of it, 50 = until there is as much oats (and the oat flour made from them) as oat seeds left, 0 = none (keep them all to plant). What the windmills already hold counts too. Adding by hand and Shift+E are not affected.",
+          "zh": "风车把附近箱子里的多少燕麦种子加工成燕麦（以及由它磨出的燕麦粉）。100 = 全部，50 = 加工到剩下的燕麦种子与产出数量相等为止，0 = 一个不动（全留着播种）。风车里已有的存量也算在内。手动放入与 Shift+E 不受影响。"
+        }
+      },
+      "Auto Processing - 7 - Windmill::Oats into flour (%)": {
+        "name": "燕麦磨粉比例（%）",
+        "desc": {
+          "src": "How much of the oats in the chests near it the windmill turns into oat flour. 100 = all of it, 50 = until there is as much oat flour as oats left, 0 = none (keep them all, e.g. for oat milk and oatmeal). What the windmills already hold counts too. Adding by hand and Shift+E are not affected.",
+          "zh": "风车把附近箱子里的多少燕麦磨成燕麦粉。100 = 全部，50 = 磨到剩下的燕麦与面粉数量相等为止，0 = 一点不磨（全留着，比如做燕麦奶和燕麦粥）。风车里已有的存量也算在内。手动放入与 Shift+E 不受影响。"
+        }
+      },
+      "Auto Processing - 8 - Sap extractor::Output to chest": {
+        "name": "产出存入箱子",
+        "desc": {
+          "src": "The sap goes into a nearby chest: one that already has sap, otherwise the nearest one with room. Off = you collect it by hand.",
+          "zh": "树汁会存入附近的箱子：优先存入已有树汁的箱子，否则存入最近且有空间的箱子。关闭 = 你需要手动收集。"
+        }
+      },
+      "Auto Processing - 8 - Sap extractor::Take root sap at once": {
+        "name": "树汁一次取完",
+        "desc": {
+          "src": "When you get there, the sap an ancient root saved up while you were away goes into the chest right away (a stack per few seconds), instead of the extractor pulling 1 per minute. Needs Output to chest.",
+          "zh": "你去的时候，古树根在你离开期间攒下的树汁会立刻进箱子（每几秒一堆），而不是让提取器每分钟抽 1 份。需要开启「产出到箱子」。"
+        }
+      },
+      "Auto Processing - 8 - Sap extractor::Count sap while away": {
+        "name": "离线也计算树汁",
+        "desc": {
+          "src": "A root stops at 50 sap (about 5.5 hours). On: what it would have made after that while you were away is counted too and goes into the chest when you get there, as if you had stayed (about 9 sap per hour per root). Only for roots with an extractor.",
+          "zh": "树根攒到 50 份树汁（约 5.5 小时）就停了。开启后：你不在时本该继续产出的部分也会算上，到你回来时一起进箱子，就像你一直待在那儿（每根每小时约 9 份）。只对装了提取器的树根有效。"
+        }
+      },
+      "Auto Processing - 9 - Beehives::Output to chest": {
+        "name": "产出到箱子",
+        "desc": {
+          "src": "Puts the honey into a nearby chest: one that already has honey, otherwise the nearest one with room. Off = you collect it by hand.",
+          "zh": "把蜂蜜放进附近的箱子：优先放已经有蜂蜜的，否则放最近的有空位的。关闭＝你自己动手收。"
+        }
+      },
+      "Auto Processing - 9 - Beehives::Chest range (m)": {
+        "name": "箱子范围（米）",
+        "desc": {
+          "src": "Chests up to this many meters from a beehive are used (beehives often stand a bit away from the house).",
+          "zh": "蜂房这么多米内的箱子都会被用到（蜂房常常离屋子有点远）。"
+        }
+      },
+      "Auto Processing - 9 - Beehives::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast beehives make honey: 2 = twice as fast (one every 10 minutes instead of 20), 1 = normal. Needs a restart.",
+          "zh": "蜂房产蜂蜜有多快：2＝快一倍（10 分钟一个而不是 20 分钟），1＝正常。需要重启游戏。"
+        }
+      },
+      "Auto Processing - 9 - Beehives::Works in any biome": {
+        "name": "任何群系可用",
+        "desc": {
+          "src": "Beehives work in every biome (normally only in the Meadows, Black Forest and Plains). Needs a restart.",
+          "zh": "蜂房在任何群系都能工作（原本只在青青草原、黑暗林山和北境平原）。需要重启游戏。"
+        }
+      },
+      "Auto Processing - 9 - Beehives::No room needed": {
+        "name": "无需空地",
+        "desc": {
+          "src": "Beehives also work when they are built in or closed in (normally they need open space). Lighter too: the game no longer checks the space around each one every 10 seconds. Needs a restart.",
+          "zh": "蜂房建在室内或被围起来也照样工作（原本需要空地）。也更省：游戏不再每 10 秒检查每个周围的空地。需要重启游戏。"
+        }
+      },
+      "Auto Processing - 9 - Beehives::Show time to next": {
+        "name": "显示下次时间",
+        "desc": {
+          "src": "Aiming at a beehive shows when the next honey is ready.",
+          "zh": "准星指向蜂房时会显示下一份蜂蜜什么时候好。"
+        }
+      },
+      "Auto Processing - 9 - Bird nests::Output to chest": {
+        "name": "产出到箱子",
+        "desc": {
+          "src": "Puts the feathers into a nearby chest: one that already has feathers, otherwise the nearest one with room. Off = you collect it by hand.",
+          "zh": "把羽毛放进附近的箱子：优先放已经有羽毛的，否则放最近的有空位的。关闭＝你自己动手收。"
+        }
+      },
+      "Auto Processing - 9 - Bird nests::Chest range (m)": {
+        "name": "箱子范围（米）",
+        "desc": {
+          "src": "Chests up to this many meters from a birds' nest are used (birds' nests often stand a bit away from the house).",
+          "zh": "鸟巢这么多米内的箱子都会被用到（鸟巢常常离屋子有点远）。"
+        }
+      },
+      "Auto Processing - 9 - Bird nests::Speed multiplier": {
+        "name": "速度倍数",
+        "desc": {
+          "src": "How fast birds' nests make feathers: 2 = twice as fast (one every 10 minutes instead of 20), 1 = normal. Needs a restart.",
+          "zh": "鸟巢产羽毛有多快：2＝快一倍（10 分钟一根而不是 20 分钟），1＝正常。需要重启游戏。"
+        }
+      },
+      "Auto Processing - 9 - Bird nests::Works in any biome": {
+        "name": "任何群系可用",
+        "desc": {
+          "src": "Birds' nests work in every biome (normally only in the Meadows, Black Forest and Plains). Needs a restart.",
+          "zh": "鸟巢在任何群系都能工作（原本只在青青草原、黑暗林山和北境平原）。需要重启游戏。"
+        }
+      },
+      "Auto Processing - 9 - Bird nests::No room needed": {
+        "name": "无需空地",
+        "desc": {
+          "src": "Birds' nests also work when they are built in or closed in (normally they need open space). Lighter too: the game no longer checks the space around each one every 10 seconds. Needs a restart.",
+          "zh": "鸟巢建在室内或被围起来也照样工作（原本需要空地）。也更省：游戏不再每 10 秒检查每个周围的空地。需要重启游戏。"
+        }
+      },
+      "Auto Processing - 9 - Bird nests::Show time to next": {
+        "name": "显示下次时间",
+        "desc": {
+          "src": "Aiming at a birds' nest shows when the next feather is ready.",
+          "zh": "准星指向鸟巢时会显示下一根羽毛什么时候好。"
+        }
+      },
+      "Auto Oven - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Ovens fill, fuel and empty themselves using the chests near them.",
+          "zh": "烤炉会用身边的箱子自动填料、加燃料和清空。"
+        }
+      },
+      "Auto Oven - General::Chest range (m)": {
+        "name": "箱子范围(米)",
+        "desc": {
+          "src": "Chests up to this many meters from the oven are used.",
+          "zh": "使用距离烤箱这么多米以内的箱子。"
+        }
+      },
+      "Auto Oven - General::Fill from chests": {
+        "name": "从箱子补充",
+        "desc": {
+          "src": "Empty oven slots are filled with anything the oven can bake (bread dough, uncooked pies, ...) from nearby chests.",
+          "zh": "空着的烤箱槽位会自动从附近箱子取来烤箱能烘焙的东西（面包面团、未烤的派……）填满。"
+        }
+      },
+      "Auto Oven - General::Add fuel from chests": {
+        "name": "从箱子补充燃料",
+        "desc": {
+          "src": "While something is baking, the oven takes its fuel from nearby chests (wood; liquid frost for the frost foundry).",
+          "zh": "有东西在烘焙时，烤炉会从附近的箱子里取木材。"
+        }
+      },
+      "Auto Oven - General::Fuel to keep": {
+        "name": "保留燃料量",
+        "desc": {
+          "src": "How much fuel the oven keeps in stock while baking.",
+          "zh": "烤箱在烘焙时储备多少木材。"
+        }
+      },
+      "Auto Oven - General::Empty into chest": {
+        "name": "倒入箱子",
+        "desc": {
+          "src": "Baked food (and the frost foundry's finished gear) goes into a nearby chest: one that already has it, otherwise the nearest one with room.",
+          "zh": "烤好的食物会放进附近的箱子：优先放已有该食物的箱子，否则放最近还有空位的箱子。"
+        }
+      },
+      "Auto Oven - General::Cooking XP": {
+        "name": "烹饪经验",
+        "desc": {
+          "src": "You get Cooking XP and the chance of bonus food, as if you took the food out by hand.",
+          "zh": "你会获得烹饪经验，也有机会拿到额外食物，就跟你亲手把食物取出来一样。"
+        }
+      },
+      "Auto Oven - General::Shift+E adds max fuel": {
+        "name": "Shift+E 加满燃料",
+        "desc": {
+          "src": "Hold Shift while adding fuel (wood to an oven, liquid frost to the frost foundry) to put in as much as fits from your inventory.",
+          "zh": "加燃料时（往烤炉里加木柴、往霜铸熔炉里加液态冰霜）按住 Shift，会把背包里装得下的量一次全部放入。"
+        }
+      },
+      "Auto Fermenter - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Fermenters fill and empty themselves using the chests near them.",
+          "zh": "发酵桶会利用附近的箱子自动加料和取料。"
+        }
+      },
+      "Auto Fermenter - General::Chest range (m)": {
+        "name": "箱子范围(米)",
+        "desc": {
+          "src": "Chests up to this many meters from the fermenter are used.",
+          "zh": "使用距离发酵桶这么多米以内的箱子。"
+        }
+      },
+      "Auto Fermenter - General::Fill from chests": {
+        "name": "从箱子补充",
+        "desc": {
+          "src": "An empty fermenter takes a mead base from a nearby chest.",
+          "zh": "空的发酵桶会自动从附近的箱子里取用蜜酒主成分。"
+        }
+      },
+      "Auto Fermenter - General::Tap into chest": {
+        "name": "连通箱子",
+        "desc": {
+          "src": "Finished mead goes into a nearby chest: one that already has that mead, otherwise the nearest one with room.",
+          "zh": "酿好的蜜酒会放进附近的箱子：优先放已经有这种蜜酒的，否则放最近且有空间的。"
+        }
+      },
+      "Fermenter Timer - General::Show yield": {
+        "name": "显示产量",
+        "desc": {
+          "src": "Also show what the barrel will give, e.g. \"6x Minor healing mead\".",
+          "zh": "同时显示桶里会产出什么，例如「6x 小份治疗蜜酒」。"
+        }
+      },
+      "Sap Timer - General::Show on ancient roots": {
+        "name": "在古老之根上显示",
+        "desc": {
+          "src": "Show how much sap an ancient root holds and when it is full again.",
+          "zh": "显示古老之根中储有多少树汁，以及何时再次蓄满。"
+        }
+      },
+      "Sap Timer - General::Show on sap extractors": {
+        "name": "在树汁提取器上显示",
+        "desc": {
+          "src": "Show when a sap extractor collects its next sap and when it is full.",
+          "zh": "显示树汁提取器下次采集树汁的时间，以及何时装满。"
+        }
+      },
+      "Craft Batch - Crafting::Shift amount": {
+        "name": "Shift 数量",
+        "desc": {
+          "src": "How many Shift+Craft makes at once (normal 5).",
+          "zh": "按 Shift+制作 时一次做多少个（正常是 5）。"
+        }
+      },
+      "Craft Batch - Crafting::Ctrl+Shift amount": {
+        "name": "Ctrl+Shift 数量",
+        "desc": {
+          "src": "How many Ctrl+Shift+Craft makes at once.",
+          "zh": "按 Ctrl+Shift+制作 时一次做多少个。"
+        }
+      },
+      "Craft Batch - Crafting::Big batch key": {
+        "name": "批量制作按键",
+        "desc": {
+          "src": "Hold this key together with Shift when you press Craft to make the big batch (Right Ctrl works too when this is Left Ctrl).",
+          "zh": "按住这个键，再同时按住 Shift 并点击制作，就能一次做一大批（当这个键是左 Ctrl 时，右 Ctrl 同样有效）。"
+        }
+      },
+      "Recycle Tab - General::Materials returned (%)": {
+        "name": "返还材料（%）",
+        "desc": {
+          "src": "How much of the crafting materials you get back: 100 = all, 50 = half.",
+          "zh": "你能取回多少制作材料：100 = 全部，50 = 一半。"
+        }
+      },
+      "Recycle Tab - General::Keep item data on downgrade": {
+        "name": "降级时保留物品数据",
+        "desc": {
+          "src": "An item that drops one quality level keeps its enchantments and crafter name. Off = you get a plain new item.",
+          "zh": "掉一级品质的物品会保留附魔和制作者署名。关闭 = 只会得到一个全新的普通物品。"
+        }
+      },
+      "Recycle Tab - General::Show equipped and hotbar items": {
+        "name": "显示已装备与快捷栏中的物品",
+        "desc": {
+          "src": "Also list what you are wearing and what is on your hotbar.",
+          "zh": "同时列出你身上穿的和快捷栏里放的东西。"
+        }
+      },
+      "Recycle Tab - General::Confirm equipped and hotbar items": {
+        "name": "确认装备和快捷栏物品",
+        "desc": {
+          "src": "Ask before recycling something you are wearing or have on your hotbar.",
+          "zh": "回收身上穿着或快捷栏里的东西前先询问。"
+        }
+      },
+      "Recycle Tab - General::Stations without the tab": {
+        "name": "不显示该页签的制作台",
+        "desc": {
+          "src": "Stations that get no Recycle tab, as words matched against the station name, comma-separated (the cauldron by default).",
+          "zh": "不显示「回收」页签的制作台，按制作台名称匹配的关键词，用逗号分隔（默认是大锅）。"
+        },
+        "value": {
+          "src": "cauldron",
+          "zh": ""
+        }
+      },
+      "Auto Repair - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Opening a workbench, forge or other crafting station repairs everything that station can repair.",
+          "zh": "打开工作台、熔炉或其他制作台时，该站点能修的东西会全部修好。"
+        }
+      },
+      "Auto Repair - General::Include equipped items": {
+        "name": "包含已装备的物品",
+        "desc": {
+          "src": "Also repair what you are wearing and holding, not only the items in your inventory.",
+          "zh": "除了背包里的物品，也修理你身上穿的和手里拿的。"
+        }
+      },
+      "Auto Repair - General::Crafting XP": {
+        "name": "制作经验",
+        "desc": {
+          "src": "You get the same Crafting XP as repairing each item by hand.",
+          "zh": "你获得的制作经验，和亲手修理每一件物品一样多。"
+        }
+      },
+      "Auto Repair - General::Show message": {
+        "name": "显示提示",
+        "desc": {
+          "src": "Show \"Repaired 5 items\" in the middle of the screen.",
+          "zh": "在屏幕中央显示「已修理 5 件物品」。"
+        }
+      },
+      "Restyle Items - General::Restyle key": {
+        "name": "重塑快捷键",
+        "desc": {
+          "src": "At a station that can craft the item, hover over it in your inventory and press this key to pick another style.",
+          "zh": "在能制作该物品的设施旁，把鼠标停在背包里的它上面，按这个键即可另选一种样式。"
+        }
+      },
+      "Cooking Mastery - 1 - General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Food gets stronger the higher your Cooking skill is.",
+          "zh": "烹饪技能越高，食物效果越强。"
+        }
+      },
+      "Cooking Mastery - 1 - General::No stat decay": {
+        "name": "属性不衰减",
+        "desc": {
+          "src": "Food keeps its full health, stamina and eitr until it runs out (normally it weakens over time).",
+          "zh": "食物在吃完之前始终保持完整的生命、耐力和埃达之能加成（正常情况下会随时间减弱）。"
+        }
+      },
+      "Cooking Mastery - 2 - Bonus at Cooking 100::Health": {
+        "name": "生命值",
+        "desc": {
+          "src": "Health multiplier at Cooking 100 (1 = vanilla). Lower skill gives part of it.",
+          "zh": "烹饪 100 时的生命值倍数（1 = 原版）。技能较低时只能拿到其中一部分。"
+        }
+      },
+      "Cooking Mastery - 2 - Bonus at Cooking 100::Stamina": {
+        "name": "耐力",
+        "desc": {
+          "src": "Stamina multiplier at Cooking 100 (1 = vanilla). Lower skill gives part of it.",
+          "zh": "烹饪 100 时的耐力倍数（1 = 原版）。技能较低时只能获得其中一部分。"
+        }
+      },
+      "Cooking Mastery - 2 - Bonus at Cooking 100::Eitr": {
+        "name": "埃达之能",
+        "desc": {
+          "src": "Eitr multiplier at Cooking 100 (1 = vanilla). Lower skill gives part of it.",
+          "zh": "烹饪 100 时的埃达之能倍数（1 = 原版）。技能较低时只能拿到其中一部分。"
+        }
+      },
+      "Cooking Mastery - 2 - Bonus at Cooking 100::Healing per tick": {
+        "name": "每次恢复量",
+        "desc": {
+          "src": "Healing per tick multiplier at Cooking 100 (1 = vanilla). Lower skill gives part of it.",
+          "zh": "烹饪 100 时每次恢复量的倍数（1 = 原版）。技能较低时只能拿到其中一部分。"
+        }
+      },
+      "Cooking Mastery - 2 - Bonus at Cooking 100::Duration": {
+        "name": "持续时间",
+        "desc": {
+          "src": "Food duration multiplier at Cooking 100 (1 = vanilla). Lower skill gives part of it.",
+          "zh": "烹饪技能达到 100 时食物持续时间的倍数（1 = 原版）。技能越低，只享受其中一部分。"
+        }
+      },
+      "Cooking Mastery - 3 - Skill::Cooking XP multiplier": {
+        "name": "烹饪经验倍数",
+        "desc": {
+          "src": "All Cooking XP times this (5 = five times as fast).",
+          "zh": "所有烹饪经验都乘以这个数（5 = 快五倍）。"
+        }
+      },
+      "Cooking Mastery - 3 - Skill::Crafting food trains Cooking": {
+        "name": "制作食物可练烹饪",
+        "desc": {
+          "src": "Making food at any station (cauldron, workbench, ...) or in your inventory gives Cooking XP.",
+          "zh": "在任何制作设施（大锅、工作台……）或背包里做食物都能获得烹饪经验。"
+        }
+      },
+      "Cooking Mastery - 4 - Display::Show bonus in tooltips": {
+        "name": "在提示中显示加成",
+        "desc": {
+          "src": "Food tooltips show the extra you get from your Cooking skill, e.g. \"40 +10\".",
+          "zh": "食物提示中会显示烹饪技能带来的额外加成，例如「40 +10」。"
+        }
+      },
+      "Cooking Mastery - 5 - Debug::Log Cooking XP": {
+        "name": "记录烹饪经验",
+        "desc": {
+          "src": "Write every Cooking XP gain to the log file (for troubleshooting).",
+          "zh": "把每一次获得的烹饪经验都写进日志文件（用于排查问题）。"
+        }
+      },
+      "Cookbook - 1 - General::Key": {
+        "name": "按键",
+        "desc": {
+          "src": "Key that opens and closes the cookbook.",
+          "zh": "打开和关闭食谱书的按键。"
+        }
+      },
+      "Cookbook - 1 - General::Show undiscovered": {
+        "name": "显示未发现项",
+        "desc": {
+          "src": "Also list foods you have not found yet (the checkbox in the book).",
+          "zh": "同时列出你还没找到过的食物（书本里的那个勾选项）。"
+        }
+      },
+      "Cookbook - 1 - General::Group by": {
+        "name": "分组方式",
+        "desc": {
+          "src": "Type: health, stamina, eitr and balanced food. Station: where it is made. None: one list.",
+          "zh": "类型：生命、耐力、埃达之能和均衡食物。站点：制作地点。无：合并为一份列表。"
+        },
+        "value:Type": "类型",
+        "value:Station": "工作台",
+        "value:None": "无"
+      },
+      "Cookbook - 1 - General::Sort by": {
+        "name": "排序方式",
+        "desc": {
+          "src": "Column the list is sorted by (click a column title in the book to change it).",
+          "zh": "列表排序所依据的列（点击书中列标题即可更改）。"
+        },
+        "value:Name": "名称",
+        "value:Health": "生命",
+        "value:Stamina": "耐力",
+        "value:Eitr": "埃达之能",
+        "value:Total": "总计",
+        "value:Duration": "持续",
+        "value:Healing": "治疗",
+        "value:Station": "工作台"
+      },
+      "Cookbook - 1 - General::Highest first": {
+        "name": "从高到低",
+        "desc": {
+          "src": "Sort from high to low (click the same column title again to flip it).",
+          "zh": "从高到低排序（再次点击同一列标题可反转）。"
+        }
+      },
+      "Cookbook - 1 - General::Show Cooking skill bonus": {
+        "name": "显示烹饪技能加成",
+        "desc": {
+          "src": "With Cooking Mastery installed: show what your Cooking skill adds to each food, e.g. \"40 +10\".",
+          "zh": "装了「烹饪精通」时：显示烹饪技能给每种食物加了多少，例如 \"40 +10\"。"
+        }
+      },
+      "Cookbook - 2 - Window::Scroll speed (rows)": {
+        "name": "滚动速度（行）",
+        "desc": {
+          "src": "How many rows one mouse wheel step scrolls.",
+          "zh": "滚轮滚一格会翻多少行。"
+        }
+      },
+      "Cookbook - 2 - Window::Width": {
+        "name": "宽度",
+        "desc": {
+          "src": "Width of the book, in the game's UI units (1920 = full width). Applies the next time you start the game.",
+          "zh": "书册的宽度，用游戏的界面单位（1920 = 满宽）。下次启动游戏时生效。"
+        }
+      },
+      "Cookbook - 2 - Window::Height": {
+        "name": "高度",
+        "desc": {
+          "src": "Height of the book (1080 = full height). Applies the next time you start the game.",
+          "zh": "书页的高度（1080 = 满屏高度）。下次启动游戏时生效。"
+        }
+      },
+      "Windmill::Capacity multiplier": {
+        "name": "容量倍数"
+      },
+      "Windmill::Speed multiplier": {
+        "name": "速度倍数"
+      },
+      "General::Fill from chests": {
+        "name": "从箱子补充"
+      },
+      "General::Store flour in chest": {
+        "name": "面粉存入箱子"
+      }
+    }
+  },
+  "strings": {
+    "Epic Loot": {
+      "src": "Epic Loot",
+      "zh": "史诗战利品",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Valheim Legends": {
+      "src": "Valheim Legends",
+      "zh": "Valheim Legends",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Adventure Backpacks": {
+      "src": "Adventure Backpacks",
+      "zh": "冒险背包",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Star Level System": {
+      "src": "Star Level System",
+      "zh": "星级系统",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Nordic Rugs": {
+      "src": "Nordic Rugs",
+      "zh": "北欧地毯",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "names"
+    },
+    "Fermenter Timer": {
+      "src": "Fermenter Timer",
+      "zh": "发酵桶计时",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Sap Timer": {
+      "src": "Sap Timer",
+      "zh": "树汁计时",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Restyle Items": {
+      "src": "Restyle Items",
+      "zh": "重塑物品外观",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Cooking Mastery": {
+      "src": "Cooking Mastery",
+      "zh": "烹饪精通",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "names"
+    },
+    "Cooking XP": {
+      "src": "Cooking XP",
+      "zh": "烹饪经验",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "output": {
+      "src": "output",
+      "zh": "产出",
+      "homes": [
+        "method:Plugin.BeehiveHover"
+      ],
+      "seg": "hover"
+    },
+    "Next": {
+      "src": "Next",
+      "zh": "下一个",
+      "homes": [
+        "method:Plugin.BeehiveHover"
+      ],
+      "seg": "hover"
+    },
+    "in <color=yellow>": {
+      "src": "in <color=yellow>",
+      "zh": "还剩 <color=yellow>",
+      "homes": [
+        "method:Plugin.BeehiveHover"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>Shift + $KEY_Use</b></color>] Add max": {
+      "src": "[<color=yellow><b>Shift + $KEY_Use</b></color>] Add max",
+      "zh": "[<color=yellow><b>Shift + $KEY_Use</b></color>] 加至上限",
+      "homes": [
+        "method:Plugin.HoverFuel"
+      ],
+      "seg": "hover"
+    },
+    "Cookbook": {
+      "src": "Cookbook",
+      "zh": "食谱书",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Station": {
+      "src": "Station",
+      "zh": "制作台",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命值",
+      "homes": [
+        "method:CookbookWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Stamina": {
+      "src": "Stamina",
+      "zh": "耐力",
+      "homes": [
+        "method:CookbookWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "homes": [
+        "method:CookbookWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Show undiscovered": {
+      "src": "Show undiscovered",
+      "zh": "显示未发现项",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Group by": {
+      "src": "Group by",
+      "zh": "分组方式",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Type": {
+      "src": "Type",
+      "zh": "类型",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "Group": {
+      "src": "Group",
+      "zh": "分组",
+      "homes": [
+        "method:CookbookWindow.BuildGroupHeader"
+      ],
+      "seg": "dialogs"
+    },
+    "Ingredients": {
+      "src": "Ingredients",
+      "zh": "配料",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "List": {
+      "src": "List",
+      "zh": "列表",
+      "homes": [
+        "method:CookbookWindow.Build"
+      ],
+      "seg": "dialogs"
+    },
+    "food": {
+      "src": "food",
+      "zh": "食物",
+      "homes": [
+        "method:CookbookWindow.Refresh"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "reuse"
+    },
+    "Gathered": {
+      "src": "Gathered",
+      "zh": "已采集",
+      "homes": [
+        "method:CookbookWindow.BuildRow"
+      ],
+      "seg": "dialogs"
+    },
+    "found in the world": {
+      "src": "found in the world",
+      "zh": "在世界中获取",
+      "homes": [
+        "method:CookbookWindow.BuildRow"
+      ],
+      "seg": "dialogs"
+    },
+    "{0}s": {
+      "src": "{0}s",
+      "zh": "{0}s",
+      "homes": [
+        "method:CookbookWindow.Minutes"
+      ],
+      "seg": "dialogs"
+    },
+    "{0}m": {
+      "src": "{0}m",
+      "zh": "{0}m",
+      "homes": [
+        "method:CookbookWindow.Minutes"
+      ],
+      "seg": "dialogs"
+    },
+    "Background": {
+      "src": "Background",
+      "zh": "背景",
+      "homes": [
+        "method:CookbookWindow.Checkbox"
+      ],
+      "seg": "dialogs"
+    },
+    "Search": {
+      "src": "Search",
+      "zh": "搜索",
+      "homes": [
+        "method:CookbookWindow.SearchBox"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "reuse"
+    },
+    "Text Area": {
+      "src": "Text Area",
+      "zh": "文本区域",
+      "homes": [
+        "method:CookbookWindow.SearchBox"
+      ],
+      "seg": "dialogs",
+      "zhsrc": "reuse"
+    },
+    "Search food or ingredient...": {
+      "src": "Search food or ingredient...",
+      "zh": "搜索食物或材料……",
+      "homes": [
+        "method:CookbookWindow.SearchBox"
+      ],
+      "seg": "dialogs"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:CookbookWindow.Text"
+      ],
+      "seg": "dialogs"
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:CookbookWindow.Icon"
+      ],
+      "seg": "dialogs"
+    },
+    "Food": {
+      "src": "Food",
+      "zh": "食物",
+      "homes": [
+        "method:CookbookWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Healing": {
+      "src": "Healing",
+      "zh": "治疗",
+      "homes": [
+        "method:CookbookWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Made at": {
+      "src": "Made at",
+      "zh": "制作于",
+      "homes": [
+        "method:CookbookWindow..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "How long the loaded nearby chests are reused for the crafting window's counts. Longer = lighter, but a change in a chest made by another player shows up that much later in the window (your own crafting and taking items are always up to date). 0 = off.": {
+      "src": "How long the loaded nearby chests are reused for the crafting window's counts. Longer = lighter, but a change in a chest made by another player shows up that much later in the window (your own crafting and taking items are always up to date). 0 = off.",
+      "zh": "制作窗口统计材料时，多久重新读一遍附近箱子里的东西。越久越省，但别人在箱子里动过的东西要等那么久才会在窗口里更新（你自己制作和取东西永远是实时的）。0＝关闭。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Cooking Mastery - 2 - Bonus at Cooking 100": {
+      "src": "Cooking Mastery - 2 - Bonus at Cooking 100",
+      "zh": "烹饪精通 - 2 - 烹饪 100 的加成",
+      "homes": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "faces": [
+        "api:ConfigDefinition..ctor"
+      ],
+      "seg": "cm"
+    },
+    "RECYCLE": {
+      "src": "RECYCLE",
+      "zh": "回收",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "[  ] Include equipped": {
+      "src": "[  ] Include equipped",
+      "zh": "[  ] 包含已装备的",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "[X] Include equipped": {
+      "src": "[X] Include equipped",
+      "zh": "[X] 包含已装备的",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=yellow>(Hotbar)</color>": {
+      "src": "<color=yellow>(Hotbar)</color>",
+      "zh": "<color=yellow>（快捷栏）</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=yellow>(Equipped)</color>": {
+      "src": "<color=yellow>(Equipped)</color>",
+      "zh": "<color=yellow>（已装备）</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Recycling...": {
+      "src": "Recycling...",
+      "zh": "回收中…",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "x": {
+      "src": "x",
+      "zh": "x",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Item will be recycled": {
+      "src": "Item will be recycled",
+      "zh": "物品将被回收",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Recycle": {
+      "src": "Recycle",
+      "zh": "回收",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<size=70%>v</size>": {
+      "src": "<size=70%>v</size>",
+      "zh": "<size=70%>v</size>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<color=#9a948a>x{0}</color>": {
+      "src": "<color=#9a948a>x{0}</color>",
+      "zh": "<color=#9a948a>x{0}</color>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "<size=75%><color=#9a948a>(not found yet)</color></size>": {
+      "src": "<size=75%><color=#9a948a>(not found yet)</color></size>",
+      "zh": "<size=75%><color=#9a948a>（尚未发现）</color></size>",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Order": {
+      "src": "Order",
+      "zh": "顺序",
+      "homes": [
+        "method:SettingOrder.Apply"
+      ],
+      "seg": "tips"
+    },
+    "Settings": {
+      "src": "Settings",
+      "zh": "设置",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Resolve",
+        "method:StoreRules.Resolve"
+      ],
+      "seg": "tips"
+    },
+    "Needs": {
+      "src": "Needs",
+      "zh": "需要",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Local Craft From Storage Prime": {
+      "src": "Local Craft From Storage Prime",
+      "zh": "本地储物制作（优先）",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Digi's Crafting and Automation": {
+      "src": "Digi's Crafting and Automation",
+      "zh": "Digi 的制造与自动化",
+      "homes": [
+        "method:DigiCrafting.Plugin"
+      ],
+      "seg": "tips"
+    },
+    "Auto Processing": {
+      "src": "Auto Processing",
+      "zh": "自动加工",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Smelters, kilns (also the frigid kiln), spinning wheels, eitr refineries and windmills fill themselves from nearby chests and store their output; sap extractors and beehives too.": {
+      "src": "Smelters, kilns (also the frigid kiln), spinning wheels, eitr refineries and windmills fill themselves from nearby chests and store their output; sap extractors and beehives too.",
+      "zh": "冶炼炉、木炭窑、纺车、埃达之力提炼器和风车会自己从附近的箱子里取料、把产物存回去；树汁提取器和蜂房也一样。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Auto Oven": {
+      "src": "Auto Oven",
+      "zh": "自动烤箱",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ovens and the frost foundry fill, fuel and empty themselves using nearby chests; Shift+E adds max fuel.": {
+      "src": "Ovens and the frost foundry fill, fuel and empty themselves using nearby chests; Shift+E adds max fuel.",
+      "zh": "烤炉会用附近的箱子自动填料、加燃料和清空。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Auto Fermenter": {
+      "src": "Auto Fermenter",
+      "zh": "自动发酵",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fermenters refill with mead base and tap finished mead into a chest by themselves.": {
+      "src": "Fermenters refill with mead base and tap finished mead into a chest by themselves.",
+      "zh": "发酵桶会自动补充蜜酒主成分，并把酿好的蜜酒注入箱子。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows how long a fermenter still needs and what it will give.": {
+      "src": "Shows how long a fermenter still needs and what it will give.",
+      "zh": "显示发酵桶还需要多久，以及会产出什么。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Shows how much sap an ancient root holds and when a sap extractor collects its next sap.": {
+      "src": "Shows how much sap an ancient root holds and when a sap extractor collects its next sap.",
+      "zh": "显示远古树根储存了多少树汁，以及树汁提取器下次采集的时间。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Craft Batch": {
+      "src": "Craft Batch",
+      "zh": "批量制作",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ctrl+Shift+Craft makes 20 at once.": {
+      "src": "Ctrl+Shift+Craft makes 20 at once.",
+      "zh": "Ctrl+Shift+制作可一次做 20 个。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Shift Fill From Storage": {
+      "src": "Shift Fill From Storage",
+      "zh": "Shift 从仓库填充",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Shift-fill smelters and fermenters straight from nearby chests.": {
+      "src": "Shift-fill smelters and fermenters straight from nearby chests.",
+      "zh": "按住 Shift 可直接从附近的箱子为冶炼炉和发酵桶补料。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Recycle Tab": {
+      "src": "Recycle Tab",
+      "zh": "回收页签",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "A Recycle tab at crafting stations to get materials back from items you don't need.": {
+      "src": "A Recycle tab at crafting stations to get materials back from items you don't need.",
+      "zh": "在制作台增加一个回收页签，可从不需要的物品中取回材料。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Auto Repair": {
+      "src": "Auto Repair",
+      "zh": "自动修理",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Opening a crafting station repairs all your gear at once.": {
+      "src": "Opening a crafting station repairs all your gear at once.",
+      "zh": "打开工作台时，一次性修好你所有装备。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Change the style of an item you already own at a station.": {
+      "src": "Change the style of an item you already own at a station.",
+      "zh": "在工作台给已有物品换个样式。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Your Cooking skill makes all food stronger and longer lasting.": {
+      "src": "Your Cooking skill makes all food stronger and longer lasting.",
+      "zh": "你的烹饪技能会让所有食物效果更强、持续更久。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Craft From Storage Speedup": {
+      "src": "Craft From Storage Speedup",
+      "zh": "仓储制作加速",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Crafting stations with Local Craft From Storage no longer reload every nearby chest for every count: much less lag.": {
+      "src": "Crafting stations with Local Craft From Storage no longer reload every nearby chest for every count: much less lag.",
+      "zh": "带「本地仓储制作」的制作站不再为每次统计把附近箱子全读一遍：卡顿少得多。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Press K for a book of every food you found: stats, where it is made and from what, sortable.": {
+      "src": "Press K for a book of every food you found: stats, where it is made and from what, sortable.",
+      "zh": "按 K 打开一本收录你已发现所有食物的书：属性、在哪里做、用什么做，还能排序。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fermenter": {
+      "src": "Fermenter",
+      "zh": "发酵桶",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Fill from storage": {
+      "src": "Fill from storage",
+      "zh": "从储物中补充",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Using an empty fermenter while you carry no mead base takes one from a nearby chest.": {
+      "src": "Using an empty fermenter while you carry no mead base takes one from a nearby chest.",
+      "zh": "在你没带蜜酒主成分时使用空发酵桶，会从附近的箱子中取一份。",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Resolve"
+      ],
+      "seg": "tips"
+    },
+    "Carried": {
+      "src": "Carried",
+      "zh": "携带中",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.PatchFermenter"
+      ],
+      "seg": "tips"
+    },
+    "Send": {
+      "src": "Send",
+      "zh": "发送",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.PatchFermenter"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "homes": [
+        "method:AutoFermenter.Plugin.Awake",
+        "method:AutoOven.Plugin.Awake",
+        "method:AutoProcessing.Plugin.TakeWindmillSettings",
+        "method:AutoRepair.Plugin.Awake",
+        "method:CraftStorageSpeedup.Plugin.Awake",
+        "method:FermenterTimer.Plugin.Awake",
+        "method:RecycleTab.Plugin.Awake",
+        "method:RestyleItems.Plugin.Awake",
+        "method:SapTimer.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show on ancient roots": {
+      "src": "Show on ancient roots",
+      "zh": "在古老之根上显示",
+      "homes": [
+        "method:SapTimer.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show how much sap an ancient root holds and when it is full again.": {
+      "src": "Show how much sap an ancient root holds and when it is full again.",
+      "zh": "显示古老之根中储有多少树汁，以及何时再次蓄满。",
+      "homes": [
+        "method:SapTimer.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show on sap extractors": {
+      "src": "Show on sap extractors",
+      "zh": "在树汁提取器上显示",
+      "homes": [
+        "method:SapTimer.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show when a sap extractor collects its next sap and when it is full.": {
+      "src": "Show when a sap extractor collects its next sap and when it is full.",
+      "zh": "显示树汁提取器下次采集树汁的时间，以及何时装满。",
+      "homes": [
+        "method:SapTimer.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "method:SapTimer.Plugin.RootText"
+      ],
+      "seg": "tips"
+    },
+    "Full in <color=yellow>": {
+      "src": "Full in <color=yellow>",
+      "zh": "装满还需 <color=yellow>",
+      "homes": [
+        "method:SapTimer.Plugin.RootText"
+      ],
+      "seg": "tips"
+    },
+    "<color=orange>Full: empty it to keep collecting</color>": {
+      "src": "<color=orange>Full: empty it to keep collecting</color>",
+      "zh": "<color=orange>已满：清空后才会继续收集</color>",
+      "homes": [
+        "method:SapTimer.Plugin.ExtractorText"
+      ],
+      "seg": "tips"
+    },
+    "Next sap in <color=yellow>": {
+      "src": "Next sap in <color=yellow>",
+      "zh": "距下次出液还有 <color=yellow>",
+      "homes": [
+        "method:SapTimer.Plugin.ExtractorText"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:RestyleItems.Plugin.UpdatePostfix"
+      ],
+      "seg": "tips"
+    },
+    "Restyle key": {
+      "src": "Restyle key",
+      "zh": "重塑快捷键",
+      "homes": [
+        "method:RestyleItems.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "At a station that can craft the item, hover over it in your inventory and press this key to pick another style.": {
+      "src": "At a station that can craft the item, hover over it in your inventory and press this key to pick another style.",
+      "zh": "在能制作该物品的设施旁，把鼠标停在背包里的它上面，按这个键即可另选一种样式。",
+      "homes": [
+        "method:RestyleItems.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "This item has no other styles": {
+      "src": "This item has no other styles",
+      "zh": "该物品没有其它样式",
+      "homes": [
+        "method:RestyleItems.Plugin.UpdatePostfix"
+      ],
+      "seg": "tips"
+    },
+    "Style changed": {
+      "src": "Style changed",
+      "zh": "样式已更改",
+      "homes": [
+        "method:RestyleItems.Plugin.OnVariantSelectedPrefix"
+      ],
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:RecycleTab.Plugin.Hide"
+      ],
+      "seg": "tips"
+    },
+    "Materials returned (%)": {
+      "src": "Materials returned (%)",
+      "zh": "返还材料（%）",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Keep item data on downgrade": {
+      "src": "Keep item data on downgrade",
+      "zh": "降级时保留物品数据",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "An item that drops one quality level keeps its enchantments and crafter name. Off = you get a plain new item.": {
+      "src": "An item that drops one quality level keeps its enchantments and crafter name. Off = you get a plain new item.",
+      "zh": "掉一级品质的物品会保留附魔和制作者署名。关闭 = 只会得到一个全新的普通物品。",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show equipped and hotbar items": {
+      "src": "Show equipped and hotbar items",
+      "zh": "显示已装备与快捷栏中的物品",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also list what you are wearing and what is on your hotbar.": {
+      "src": "Also list what you are wearing and what is on your hotbar.",
+      "zh": "同时列出你身上穿的和快捷栏里放的东西。",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Confirm equipped and hotbar items": {
+      "src": "Confirm equipped and hotbar items",
+      "zh": "确认装备和快捷栏物品",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ask before recycling something you are wearing or have on your hotbar.": {
+      "src": "Ask before recycling something you are wearing or have on your hotbar.",
+      "zh": "回收身上穿着或快捷栏里的东西前先询问。",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stations without the tab": {
+      "src": "Stations without the tab",
+      "zh": "不显示该页签的制作台",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stations that get no Recycle tab, as words matched against the station name, comma-separated (the cauldron by default).": {
+      "src": "Stations that get no Recycle tab, as words matched against the station name, comma-separated (the cauldron by default).",
+      "zh": "不显示「回收」页签的制作台，按制作台名称匹配的关键词，用逗号分隔（默认是大锅）。",
+      "homes": [
+        "method:RecycleTab.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Workstation level too low": {
+      "src": "Workstation level too low",
+      "zh": "工作台等级不足",
+      "homes": [
+        "method:RecycleTab.Plugin.Recipe"
+      ],
+      "seg": "tips"
+    },
+    "Recycle item": {
+      "src": "Recycle item",
+      "zh": "回收物品",
+      "homes": [
+        "method:RecycleTab.Plugin.CraftPressed"
+      ],
+      "seg": "tips"
+    },
+    "This item is equipped or on your hotbar.\nRecycle it anyway?": {
+      "src": "This item is equipped or on your hotbar.\nRecycle it anyway?",
+      "zh": "该物品已装备或在快捷栏中。\n仍要回收它吗？",
+      "homes": [
+        "method:RecycleTab.Plugin.CraftPressed"
+      ],
+      "seg": "tips"
+    },
+    "Recycled": {
+      "src": "Recycled",
+      "zh": "已回收",
+      "homes": [
+        "method:RecycleTab.Plugin.Recycle"
+      ],
+      "seg": "tips"
+    },
+    "Show yield": {
+      "src": "Show yield",
+      "zh": "显示产量",
+      "homes": [
+        "method:FermenterTimer.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also show what the barrel will give, e.g. \"6x Minor healing mead\".": {
+      "src": "Also show what the barrel will give, e.g. \"6x Minor healing mead\".",
+      "zh": "同时显示桶里会产出什么，例如「6x 小份治疗蜜酒」。",
+      "homes": [
+        "method:FermenterTimer.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "homes": [
+        "method:CraftStorageSpeedup.Plugin.Opened"
+      ],
+      "seg": "tips"
+    },
+    "Reuse chest list for (s)": {
+      "src": "Reuse chest list for (s)",
+      "zh": "箱子列表复用（秒）",
+      "homes": [
+        "method:CraftStorageSpeedup.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Mode": {
+      "src": "Mode",
+      "zh": "模式",
+      "homes": [
+        "method:CraftStorageSpeedup.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Player": {
+      "src": "Player",
+      "zh": "玩家",
+      "homes": [
+        "method:CraftStorageSpeedup.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Origin": {
+      "src": "Origin",
+      "zh": "来源",
+      "homes": [
+        "method:CraftStorageSpeedup.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "homes": [
+        "method:CraftBatch.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Shift amount": {
+      "src": "Shift amount",
+      "zh": "Shift 数量",
+      "homes": [
+        "method:CraftBatch.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ctrl+Shift amount": {
+      "src": "Ctrl+Shift amount",
+      "zh": "Ctrl+Shift 数量",
+      "homes": [
+        "method:CraftBatch.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Big batch key": {
+      "src": "Big batch key",
+      "zh": "批量制作按键",
+      "homes": [
+        "method:CraftBatch.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hold this key together with Shift when you press Craft to make the big batch (Right Ctrl works too when this is Left Ctrl).": {
+      "src": "Hold this key together with Shift when you press Craft to make the big batch (Right Ctrl works too when this is Left Ctrl).",
+      "zh": "按住这个键，再同时按住 Shift 并点击制作，就能一次做一大批（当这个键是左 Ctrl 时，右 Ctrl 同样有效）。",
+      "homes": [
+        "method:CraftBatch.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "1 - General": {
+      "src": "1 - General",
+      "zh": "1 - 通用",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake",
+        "method:Cookbook.Plugin.Awake",
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Food gets stronger the higher your Cooking skill is.": {
+      "src": "Food gets stronger the higher your Cooking skill is.",
+      "zh": "烹饪技能越高，食物效果越强。",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "No stat decay": {
+      "src": "No stat decay",
+      "zh": "属性不衰减",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Food keeps its full health, stamina and eitr until it runs out (normally it weakens over time).": {
+      "src": "Food keeps its full health, stamina and eitr until it runs out (normally it weakens over time).",
+      "zh": "食物在吃完之前始终保持完整的生命、耐力和埃达之能加成（正常情况下会随时间减弱）。",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Healing per tick": {
+      "src": "Healing per tick",
+      "zh": "每次恢复量",
+      "homes": [
+        "method:Cookbook.CookingBonus.Current",
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "2 - Bonus at Cooking 100": {
+      "src": "2 - Bonus at Cooking 100",
+      "zh": "2 - 烹饪100级加成",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake",
+        "method:CookingMastery.Plugin.Factor"
+      ],
+      "seg": "tips"
+    },
+    "Duration": {
+      "src": "Duration",
+      "zh": "持续时间",
+      "homes": [
+        "method:Cookbook.CookingBonus.Current",
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "3 - Skill": {
+      "src": "3 - Skill",
+      "zh": "3 - 技能",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Cooking XP multiplier": {
+      "src": "Cooking XP multiplier",
+      "zh": "烹饪经验倍数",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Crafting food trains Cooking": {
+      "src": "Crafting food trains Cooking",
+      "zh": "制作食物可练烹饪",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Making food at any station (cauldron, workbench, ...) or in your inventory gives Cooking XP.": {
+      "src": "Making food at any station (cauldron, workbench, ...) or in your inventory gives Cooking XP.",
+      "zh": "在任何制作设施（大锅、工作台……）或背包里做食物都能获得烹饪经验。",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "4 - Display": {
+      "src": "4 - Display",
+      "zh": "4 - 显示",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show bonus in tooltips": {
+      "src": "Show bonus in tooltips",
+      "zh": "在提示中显示加成",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Food tooltips show the extra you get from your Cooking skill, e.g. \"40 +10\".": {
+      "src": "Food tooltips show the extra you get from your Cooking skill, e.g. \"40 +10\".",
+      "zh": "食物提示中会显示烹饪技能带来的额外加成，例如「40 +10」。",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "5 - Debug": {
+      "src": "5 - Debug",
+      "zh": "5 - 调试",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Log Cooking XP": {
+      "src": "Log Cooking XP",
+      "zh": "记录烹饪经验",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Write every Cooking XP gain to the log file (for troubleshooting).": {
+      "src": "Write every Cooking XP gain to the log file (for troubleshooting).",
+      "zh": "把每一次获得的烹饪经验都写进日志文件（用于排查问题）。",
+      "homes": [
+        "method:CookingMastery.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Cooking Mastery - 1 - General": {
+      "src": "Cooking Mastery - 1 - General",
+      "zh": "烹饪精通 - 1 - 通用",
+      "homes": [
+        "method:Cookbook.CookingBonus.Current"
+      ],
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "背包",
+      "homes": [
+        "method:Cookbook.FoodData.Collect",
+        "method:Cookbook.FoodData.StationName"
+      ],
+      "seg": "tips"
+    },
+    "Health food": {
+      "src": "Health food",
+      "zh": "生命值食物",
+      "homes": [
+        "method:Cookbook.FoodData.TypeName"
+      ],
+      "seg": "tips"
+    },
+    "Stamina food": {
+      "src": "Stamina food",
+      "zh": "耐力食物",
+      "homes": [
+        "method:Cookbook.FoodData.TypeName"
+      ],
+      "seg": "tips"
+    },
+    "Eitr food": {
+      "src": "Eitr food",
+      "zh": "埃达之能食物",
+      "homes": [
+        "method:Cookbook.FoodData.TypeName"
+      ],
+      "seg": "tips"
+    },
+    "Balanced food": {
+      "src": "Balanced food",
+      "zh": "均衡食物",
+      "homes": [
+        "method:Cookbook.FoodData.TypeName"
+      ],
+      "seg": "tips"
+    },
+    "Key": {
+      "src": "Key",
+      "zh": "按键",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key that opens and closes the cookbook.": {
+      "src": "Key that opens and closes the cookbook.",
+      "zh": "打开和关闭食谱书的按键。",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also list foods you have not found yet (the checkbox in the book).": {
+      "src": "Also list foods you have not found yet (the checkbox in the book).",
+      "zh": "同时列出你还没找到过的食物（书本里的那个勾选项）。",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Type: health, stamina, eitr and balanced food. Station: where it is made. None: one list.": {
+      "src": "Type: health, stamina, eitr and balanced food. Station: where it is made. None: one list.",
+      "zh": "类型：生命、耐力、埃达之能和均衡食物。站点：制作地点。无：合并为一份列表。",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sort by": {
+      "src": "Sort by",
+      "zh": "排序方式",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Column the list is sorted by (click a column title in the book to change it).": {
+      "src": "Column the list is sorted by (click a column title in the book to change it).",
+      "zh": "列表排序所依据的列（点击书中列标题即可更改）。",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Highest first": {
+      "src": "Highest first",
+      "zh": "从高到低",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sort from high to low (click the same column title again to flip it).": {
+      "src": "Sort from high to low (click the same column title again to flip it).",
+      "zh": "从高到低排序（再次点击同一列标题可反转）。",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show Cooking skill bonus": {
+      "src": "Show Cooking skill bonus",
+      "zh": "显示烹饪技能加成",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "With Cooking Mastery installed: show what your Cooking skill adds to each food, e.g. \"40 +10\".": {
+      "src": "With Cooking Mastery installed: show what your Cooking skill adds to each food, e.g. \"40 +10\".",
+      "zh": "装了「烹饪精通」时：显示烹饪技能给每种食物加了多少，例如 \"40 +10\"。",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "2 - Window": {
+      "src": "2 - Window",
+      "zh": "2 - 窗口",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Scroll speed (rows)": {
+      "src": "Scroll speed (rows)",
+      "zh": "滚动速度（行）",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Height": {
+      "src": "Height",
+      "zh": "高度",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Menu": {
+      "src": "Menu",
+      "zh": "菜单",
+      "homes": [
+        "method:Cookbook.Plugin.EscapeCloses"
+      ],
+      "seg": "tips"
+    },
+    "Opening a workbench, forge or other crafting station repairs everything that station can repair.": {
+      "src": "Opening a workbench, forge or other crafting station repairs everything that station can repair.",
+      "zh": "打开工作台、熔炉或其他制作台时，该站点能修的东西会全部修好。",
+      "homes": [
+        "method:AutoRepair.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Include equipped items": {
+      "src": "Include equipped items",
+      "zh": "包含已装备的物品",
+      "homes": [
+        "method:AutoRepair.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Also repair what you are wearing and holding, not only the items in your inventory.": {
+      "src": "Also repair what you are wearing and holding, not only the items in your inventory.",
+      "zh": "除了背包里的物品，也修理你身上穿的和手里拿的。",
+      "homes": [
+        "method:AutoRepair.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Crafting XP": {
+      "src": "Crafting XP",
+      "zh": "制作经验",
+      "homes": [
+        "method:AutoRepair.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "You get the same Crafting XP as repairing each item by hand.": {
+      "src": "You get the same Crafting XP as repairing each item by hand.",
+      "zh": "你获得的制作经验，和亲手修理每一件物品一样多。",
+      "homes": [
+        "method:AutoRepair.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show message": {
+      "src": "Show message",
+      "zh": "显示提示",
+      "homes": [
+        "method:AutoRepair.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show \"Repaired 5 items\" in the middle of the screen.": {
+      "src": "Show \"Repaired 5 items\" in the middle of the screen.",
+      "zh": "在屏幕中央显示「已修理 5 件物品」。",
+      "homes": [
+        "method:AutoRepair.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Repaired 1 item": {
+      "src": "Repaired 1 item",
+      "zh": "已修理 1 件物品",
+      "homes": [
+        "method:AutoRepair.Plugin.Show"
+      ],
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:AutoProcessing.Plugin.Spawn"
+      ],
+      "seg": "tips"
+    },
+    "Automation enabled": {
+      "src": "Automation enabled",
+      "zh": "已开启自动化",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stations fill themselves and store what they make, using the chests near them. Off = only the capacity, speed and Shift+E changes.": {
+      "src": "Stations fill themselves and store what they make, using the chests near them. Off = only the capacity, speed and Shift+E changes.",
+      "zh": "制作台会利用附近的箱子自动补料，并存放产出的东西。关闭 = 只保留容量、速度和 Shift+E 的改动。",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Chest range (m)": {
+      "src": "Chest range (m)",
+      "zh": "箱子范围(米)",
+      "homes": [
+        "method:AutoFermenter.Plugin.Awake",
+        "method:AutoOven.Plugin.Awake",
+        "method:AutoProcessing.Plugin.Awake",
+        "method:AutoProcessing.Plugin.BindHives"
+      ],
+      "seg": "tips"
+    },
+    "Shift+E adds max": {
+      "src": "Shift+E adds max",
+      "zh": "Shift+E 补至上限",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hold Shift while adding something (ore, coal, barley, ...) to put in as much as fits from your inventory.": {
+      "src": "Hold Shift while adding something (ore, coal, barley, ...) to put in as much as fits from your inventory.",
+      "zh": "添加东西（矿石、木炭、大麦……）时按住 Shift，就能按背包里的存量尽可能多地放进去。",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Spread input evenly": {
+      "src": "Spread input evenly",
+      "zh": "均匀分配输入",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stations near the same chests share what is in them: the station with the shortest queue gets the next item, so they all work at once (many windmills, say) instead of the first one filling up while the others wait. Off = each station fills up in turn.": {
+      "src": "Stations near the same chests share what is in them: the station with the shortest queue gets the next item, so they all work at once (many windmills, say) instead of the first one filling up while the others wait. Off = each station fills up in turn.",
+      "zh": "靠近同一批箱子的制作台会共享箱内物资：排队最短的那台先拿到下一个物品，于是它们能同时开工（比如一排风车），而不是第一台塞满、其余干等。关闭则各台轮流填满。",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "2 - Capacity": {
+      "src": "2 - Capacity",
+      "zh": "2 - 容量",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Furnace max ore": {
+      "src": "Furnace max ore",
+      "zh": "熔炉矿石上限",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Furnace max fuel": {
+      "src": "Furnace max fuel",
+      "zh": "熔炉燃料上限",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Kiln max wood": {
+      "src": "Kiln max wood",
+      "zh": "炭窑木材上限",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Frigid kiln max ice": {
+      "src": "Frigid kiln max ice",
+      "zh": "严寒窑最大冰量",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Spinning wheel and refinery multiplier": {
+      "src": "Spinning wheel and refinery multiplier",
+      "zh": "纺车与提炼器倍数",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Windmill multiplier": {
+      "src": "Windmill multiplier",
+      "zh": "风车倍率",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Beehive max honey": {
+      "src": "Beehive max honey",
+      "zh": "蜂房蜂蜜上限",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Bird nest max feathers": {
+      "src": "Bird nest max feathers",
+      "zh": "鸟巢羽毛上限",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "3 - Furnaces": {
+      "src": "3 - Furnaces",
+      "zh": "3 - 熔炉",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ore and scrap": {
+      "src": "Ore and scrap",
+      "zh": "矿石与废料",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "4 - Charcoal kiln": {
+      "src": "4 - Charcoal kiln",
+      "zh": "4 - 木炭窑",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "coal": {
+      "src": "coal",
+      "zh": "木炭",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "4 - Frigid kiln": {
+      "src": "4 - Frigid kiln",
+      "zh": "4 - 霜寒窑",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ice": {
+      "src": "Ice",
+      "zh": "冰",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "liquid frost": {
+      "src": "liquid frost",
+      "zh": "液态霜",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "5 - Spinning wheel": {
+      "src": "5 - Spinning wheel",
+      "zh": "5 - 纺车",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "linen thread": {
+      "src": "linen thread",
+      "zh": "亚麻线",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "6 - Eitr refinery": {
+      "src": "6 - Eitr refinery",
+      "zh": "6 - 埃达之能提炼厂",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Soft tissue": {
+      "src": "Soft tissue",
+      "zh": "软组织",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "7 - Windmill": {
+      "src": "7 - Windmill",
+      "zh": "7 - 风车",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Grain (barley, oat seeds, oats)": {
+      "src": "Grain (barley, oat seeds, oats)",
+      "zh": "谷物（大麦、燕麦种、燕麦）",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Barley into flour (%)": {
+      "src": "Barley into flour (%)",
+      "zh": "大麦磨粉率（%）",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "barley flour": {
+      "src": "barley flour",
+      "zh": "大麦面粉",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "keep it all to plant": {
+      "src": "keep it all to plant",
+      "zh": "全部留着播种",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Oat seeds into oats (%)": {
+      "src": "Oat seeds into oats (%)",
+      "zh": "燕麦种出燕麦率（%）",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "oat seeds": {
+      "src": "oat seeds",
+      "zh": "燕麦种子",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "oats (and the oat flour made from them)": {
+      "src": "oats (and the oat flour made from them)",
+      "zh": "燕麦（以及用它磨的燕麦粉）",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "keep them all to plant": {
+      "src": "keep them all to plant",
+      "zh": "全部留着播种",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Oats into flour (%)": {
+      "src": "Oats into flour (%)",
+      "zh": "燕麦磨粉率（%）",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "oat flour": {
+      "src": "oat flour",
+      "zh": "燕麦粉",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "keep them all, e.g. for oat milk and oatmeal": {
+      "src": "keep them all, e.g. for oat milk and oatmeal",
+      "zh": "全部留着，例如做燕麦奶和燕麦粥",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "8 - Sap extractor": {
+      "src": "8 - Sap extractor",
+      "zh": "8 - 树液提取器",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Output to chest": {
+      "src": "Output to chest",
+      "zh": "产出存入箱子",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake",
+        "method:AutoProcessing.Plugin.Bind",
+        "method:AutoProcessing.Plugin.BindHives"
+      ],
+      "seg": "tips"
+    },
+    "The sap goes into a nearby chest: one that already has sap, otherwise the nearest one with room. Off = you collect it by hand.": {
+      "src": "The sap goes into a nearby chest: one that already has sap, otherwise the nearest one with room. Off = you collect it by hand.",
+      "zh": "树汁会存入附近的箱子：优先存入已有树汁的箱子，否则存入最近且有空间的箱子。关闭 = 你需要手动收集。",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Take root sap at once": {
+      "src": "Take root sap at once",
+      "zh": "树汁一次取完",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "When you get there, the sap an ancient root saved up while you were away goes into the chest right away (a stack per few seconds), instead of the extractor pulling 1 per minute. Needs Output to chest.": {
+      "src": "When you get there, the sap an ancient root saved up while you were away goes into the chest right away (a stack per few seconds), instead of the extractor pulling 1 per minute. Needs Output to chest.",
+      "zh": "你去的时候，古树根在你离开期间攒下的树汁会立刻进箱子（每几秒一堆），而不是让提取器每分钟抽 1 份。需要开启「产出到箱子」。",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Count sap while away": {
+      "src": "Count sap while away",
+      "zh": "离线也计算树汁",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "A root stops at 50 sap (about 5.5 hours). On: what it would have made after that while you were away is counted too and goes into the chest when you get there, as if you had stayed (about 9 sap per hour per root). Only for roots with an extractor.": {
+      "src": "A root stops at 50 sap (about 5.5 hours). On: what it would have made after that while you were away is counted too and goes into the chest when you get there, as if you had stayed (about 9 sap per hour per root). Only for roots with an extractor.",
+      "zh": "树根攒到 50 份树汁（约 5.5 小时）就停了。开启后：你不在时本该继续产出的部分也会算上，到你回来时一起进箱子，就像你一直待在那儿（每根每小时约 9 份）。只对装了提取器的树根有效。",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "9 - Beehives": {
+      "src": "9 - Beehives",
+      "zh": "9 - 蜂房",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "honey": {
+      "src": "honey",
+      "zh": "蜂蜜",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "9 - Bird nests": {
+      "src": "9 - Bird nests",
+      "zh": "9 - 鸟巢",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "birds' nest": {
+      "src": "birds' nest",
+      "zh": "鸟巢",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "birds' nests": {
+      "src": "birds' nests",
+      "zh": "鸟巢",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Speed multiplier": {
+      "src": "Speed multiplier",
+      "zh": "速度倍数",
+      "homes": [
+        "method:AutoProcessing.Plugin.Bind",
+        "method:AutoProcessing.Plugin.BindHives",
+        "method:AutoProcessing.Plugin.TakeWindmillSettings"
+      ],
+      "seg": "tips"
+    },
+    "Works in any biome": {
+      "src": "Works in any biome",
+      "zh": "任何群系可用",
+      "homes": [
+        "method:AutoProcessing.Plugin.BindHives"
+      ],
+      "seg": "tips"
+    },
+    "No room needed": {
+      "src": "No room needed",
+      "zh": "无需空地",
+      "homes": [
+        "method:AutoProcessing.Plugin.BindHives"
+      ],
+      "seg": "tips"
+    },
+    "Show time to next": {
+      "src": "Show time to next",
+      "zh": "显示下次时间",
+      "homes": [
+        "method:AutoProcessing.Plugin.BindHives"
+      ],
+      "seg": "tips"
+    },
+    "Fill from chests": {
+      "src": "Fill from chests",
+      "zh": "从箱子补充",
+      "homes": [
+        "method:AutoFermenter.Plugin.Awake",
+        "method:AutoOven.Plugin.Awake",
+        "method:AutoProcessing.Plugin.Bind",
+        "method:AutoProcessing.Plugin.TakeWindmillSettings"
+      ],
+      "seg": "tips"
+    },
+    "Fuel from chests": {
+      "src": "Fuel from chests",
+      "zh": "从箱子补充燃料",
+      "homes": [
+        "method:AutoProcessing.Plugin.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Windmill": {
+      "src": "Windmill",
+      "zh": "风车",
+      "homes": [
+        "method:AutoProcessing.Plugin.TakeWindmillSettings"
+      ],
+      "seg": "tips"
+    },
+    "Capacity multiplier": {
+      "src": "Capacity multiplier",
+      "zh": "容量倍数",
+      "homes": [
+        "method:AutoProcessing.Plugin.TakeWindmillSettings"
+      ],
+      "seg": "tips"
+    },
+    "Store flour in chest": {
+      "src": "Store flour in chest",
+      "zh": "面粉存入箱子",
+      "homes": [
+        "method:AutoProcessing.Plugin.TakeWindmillSettings"
+      ],
+      "seg": "tips"
+    },
+    "HoneyPlease (now in Auto Processing)": {
+      "src": "HoneyPlease (now in Auto Processing)",
+      "zh": "HoneyPlease（现已并入自动加工）",
+      "homes": [
+        "method:AutoProcessing.Plugin.Start"
+      ],
+      "seg": "tips"
+    },
+    "Ovens fill, fuel and empty themselves using the chests near them.": {
+      "src": "Ovens fill, fuel and empty themselves using the chests near them.",
+      "zh": "烤炉会用身边的箱子自动填料、加燃料和清空。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Empty oven slots are filled with anything the oven can bake (bread dough, uncooked pies, ...) from nearby chests.": {
+      "src": "Empty oven slots are filled with anything the oven can bake (bread dough, uncooked pies, ...) from nearby chests.",
+      "zh": "空着的烤箱槽位会自动从附近箱子取来烤箱能烘焙的东西（面包面团、未烤的派……）填满。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Add fuel from chests": {
+      "src": "Add fuel from chests",
+      "zh": "从箱子补充燃料",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "While something is baking, the oven takes its fuel from nearby chests (wood; liquid frost for the frost foundry).": {
+      "src": "While something is baking, the oven takes its fuel from nearby chests (wood; liquid frost for the frost foundry).",
+      "zh": "有东西在烘焙时，烤炉会从附近的箱子里取木材。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Fuel to keep": {
+      "src": "Fuel to keep",
+      "zh": "保留燃料量",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Empty into chest": {
+      "src": "Empty into chest",
+      "zh": "倒入箱子",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Baked food (and the frost foundry's finished gear) goes into a nearby chest: one that already has it, otherwise the nearest one with room.": {
+      "src": "Baked food (and the frost foundry's finished gear) goes into a nearby chest: one that already has it, otherwise the nearest one with room.",
+      "zh": "烤好的食物会放进附近的箱子：优先放已有该食物的箱子，否则放最近还有空位的箱子。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "You get Cooking XP and the chance of bonus food, as if you took the food out by hand.": {
+      "src": "You get Cooking XP and the chance of bonus food, as if you took the food out by hand.",
+      "zh": "你会获得烹饪经验，也有机会拿到额外食物，就跟你亲手把食物取出来一样。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Shift+E adds max fuel": {
+      "src": "Shift+E adds max fuel",
+      "zh": "Shift+E 加满燃料",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Hold Shift while adding fuel (wood to an oven, liquid frost to the frost foundry) to put in as much as fits from your inventory.": {
+      "src": "Hold Shift while adding fuel (wood to an oven, liquid frost to the frost foundry) to put in as much as fits from your inventory.",
+      "zh": "加燃料时（往烤炉里加木柴、往霜铸熔炉里加液态冰霜）按住 Shift，会把背包里装得下的量一次全部放入。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Fermenters fill and empty themselves using the chests near them.": {
+      "src": "Fermenters fill and empty themselves using the chests near them.",
+      "zh": "发酵桶会利用附近的箱子自动加料和取料。",
+      "homes": [
+        "method:AutoFermenter.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "An empty fermenter takes a mead base from a nearby chest.": {
+      "src": "An empty fermenter takes a mead base from a nearby chest.",
+      "zh": "空的发酵桶会自动从附近的箱子里取用蜜酒主成分。",
+      "homes": [
+        "method:AutoFermenter.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Tap into chest": {
+      "src": "Tap into chest",
+      "zh": "连通箱子",
+      "homes": [
+        "method:AutoFermenter.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Finished mead goes into a nearby chest: one that already has that mead, otherwise the nearest one with room.": {
+      "src": "Finished mead goes into a nearby chest: one that already has that mead, otherwise the nearest one with room.",
+      "zh": "酿好的蜜酒会放进附近的箱子：优先放已经有这种蜜酒的，否则放最近且有空间的。",
+      "homes": [
+        "method:AutoFermenter.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "0 - Sub-mods": {
+      "src": "0 - Sub-mods",
+      "zh": "0 - 子模组",
+      "homes": [
+        "method:DigiCore.DigiPlugin.Awake"
+      ]
+    },
+    "Mods installed twice": {
+      "src": "Mods installed twice",
+      "zh": "MOD 重复安装",
+      "homes": [
+        "method:DigiCore.DigiPlugin/<ShowDuplicates>d__19.MoveNext"
+      ]
+    },
+    "These mods are installed twice: on their own and inside one of our combined mods.": {
+      "src": "These mods are installed twice: on their own and inside one of our combined mods.",
+      "zh": "这些 MOD 被安装了两遍：既单独安装，又包含在我们的某个合并 MOD 里。"
+    },
+    "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.": {
+      "src": "The copy in the combined mod stays off until you remove the separate ones in your mod manager (or make a new profile with Digi Modpack). Your settings are copied over.",
+      "zh": "合并 MOD 中的副本会保持关闭，直到你在 MOD 管理器里移除单独的那些（或用 Digi Modpack 新建一个配置档）。你的设置会被复制过来。"
+    },
+    "they share": {
+      "src": "they share",
+      "zh": "它们共享",
+      "homes": [
+        "method:SapTimer.Plugin.RootText"
+      ]
+    },
+    "it collects": {
+      "src": "it collects",
+      "zh": "它会收集",
+      "homes": [
+        "method:SapTimer.Plugin.RootText"
+      ]
+    },
+    "(the root is regrowing)": {
+      "src": "(the root is regrowing)",
+      "zh": "（根系正在重新生长）"
+    },
+    "Full in <color=yellow>~": {
+      "src": "Full in <color=yellow>~",
+      "zh": "装满还需约 <color=yellow>~"
+    },
+    "Hover an item at its crafting station and press": {
+      "src": "Hover an item at its crafting station and press",
+      "zh": "在制作台上把准星停在物品上，然后按下"
+    },
+    "Restyle at a crafting station": {
+      "src": "Restyle at a crafting station",
+      "zh": "在工作台重塑",
+      "homes": [
+        "method:RestyleItems.Plugin.UpdatePostfix"
+      ]
+    },
+    "Restyle at a": {
+      "src": "Restyle at a",
+      "zh": "重塑需在"
+    },
+    "<color=orange>Not fermenting: needs a roof, timer restarts</color>": {
+      "src": "<color=orange>Not fermenting: needs a roof, timer restarts</color>",
+      "zh": "<color=orange>未在发酵：需要屋顶，倒计时将重新开始</color>"
+    },
+    "Ready in <color=yellow>": {
+      "src": "Ready in <color=yellow>",
+      "zh": "还需 <color=yellow>"
+    },
+    "Cooked on:": {
+      "src": "Cooked on:",
+      "zh": "烹制于："
+    },
+    "work in every biome (normally only in the Meadows, Black Forest and Plains). Needs a restart.": {
+      "src": "work in every biome (normally only in the Meadows, Black Forest and Plains). Needs a restart.",
+      "zh": "在任何群系都能工作（原本只在青青草原、黑暗林山和北境平原）。需要重启游戏。"
+    },
+    "also work when they are built in or closed in (normally they need open space). Lighter too: the game no longer checks the space around each one every 10 seconds. Needs a restart.": {
+      "src": "also work when they are built in or closed in (normally they need open space). Lighter too: the game no longer checks the space around each one every 10 seconds. Needs a restart.",
+      "zh": "建在室内或被围起来也照样工作（原本需要空地）。也更省：游戏不再每 10 秒检查每个周围的空地。需要重启游戏。"
+    },
+    "is ready.": {
+      "src": "is ready.",
+      "zh": "已就绪。"
+    },
+    "is topped up from nearby chests.": {
+      "src": "is topped up from nearby chests.",
+      "zh": "会从附近的箱子补满。"
+    },
+    "Off by default: it would also burn your building wood.": {
+      "src": "Off by default: it would also burn your building wood.",
+      "zh": "默认关闭：它连你建筑用的木材也会一起烧掉。"
+    },
+    "is added from nearby chests, as much as the queued": {
+      "src": "is added from nearby chests, as much as the queued",
+      "zh": "会从附近的箱子补足，最多补到队列中的数量"
+    },
+    "is added from nearby chests, keeping the station full.": {
+      "src": "is added from nearby chests, keeping the station full.",
+      "zh": "会从附近箱子里补入，让工位始终保持充足。"
+    },
+    "goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.": {
+      "src": "goes into a nearby chest: one that already has it, otherwise the nearest one with room. Off = it drops on the ground.",
+      "zh": "会放进附近的箱子：优先已有该物品的，否则找最近的还有空位的。关闭 = 直接掉在地上。"
+    },
+    "<color=orange>Full: empty it to keep making": {
+      "src": "<color=orange>Full: empty it to keep making",
+      "zh": "<color=orange>满了：清空才能继续产出"
+    },
+    "Smelters, kilns, spinning wheels, eitr refineries and windmills fill themselves from nearby chests and store their output; sap extractors and beehives too.": {
+      "src": "Smelters, kilns, spinning wheels, eitr refineries and windmills fill themselves from nearby chests and store their output; sap extractors and beehives too.",
+      "zh": "冶炼炉、木炭窑、纺车、埃达之力提炼器和风车会自己从附近的箱子里取料、把产物存回去；树汁提取器和蜂房也一样。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ovens fill, fuel and empty themselves using nearby chests.": {
+      "src": "Ovens fill, fuel and empty themselves using nearby chests.",
+      "zh": "烤炉会用附近的箱子自动填料、加燃料和清空。",
+      "homes": [
+        "method:DigiCrafting.Plugin..ctor"
+      ],
+      "seg": "tips"
+    },
+    "While something is baking, the oven takes wood from nearby chests.": {
+      "src": "While something is baking, the oven takes wood from nearby chests.",
+      "zh": "有东西在烘焙时，烤炉会从附近的箱子里取木材。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Baked food goes into a nearby chest: one that already has that food, otherwise the nearest one with room.": {
+      "src": "Baked food goes into a nearby chest: one that already has that food, otherwise the nearest one with room.",
+      "zh": "烤好的食物会放进附近的箱子：优先放已有该食物的箱子，否则放最近还有空位的箱子。",
+      "homes": [
+        "method:AutoOven.Plugin.Awake"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} <color=yellow>(Equipped)</color>",
+      "replacement": "{0} <color=yellow>（已装备）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:TMP_Text::get_text"
+      ],
+      "homes": [
+        "method:RecycleTab.Plugin.RecipeList"
+      ]
+    },
+    {
+      "template": "{0} x{1}",
+      "replacement": "{0} x{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Localization::Localize",
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:RecycleTab.Plugin.Recipe"
+      ]
+    },
+    {
+      "template": "{0} <size=70%>v</size>",
+      "replacement": "{0} <size=70%>v</size>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref"
+      ],
+      "homes": [
+        "method:Cookbook.CookbookWindow.Refresh"
+      ]
+    },
+    {
+      "template": "<color=#ffb85c>{0} food with \"{1}\".</color>   Discovered {2} of {3} foods.   Click a column to sort; hover a food for its details.   <color=#8fd17a>Green: your Cooking skill bonus (Cooking {4:0}).</color>",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "field:CookbookWindow._query",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:Cookbook.CookbookWindow.Refresh"
+      ]
+    },
+    {
+      "template": "Gathered <color=#9a948a>x{0}</color>",
+      "replacement": "已采集 <color=#9a948a>x{0}</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:Cookbook.CookbookWindow.BuildRow"
+      ]
+    },
+    {
+      "template": "{0}x {1}\n{2}",
+      "replacement": "{0}x {1}\n{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "field:Ingredient.Name",
+        "field:Ingredient.Note"
+      ],
+      "homes": [
+        "method:Cookbook.CookbookWindow.BuildRow"
+      ]
+    },
+    {
+      "template": "{0}x {1}",
+      "replacement": "{0}x {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "field:Ingredient.Name"
+      ],
+      "homes": [
+        "method:Cookbook.CookbookWindow.BuildRow"
+      ]
+    },
+    {
+      "template": "Sap: <color=yellow>{0} / {1:0}</color>, regrows 1 every {2}",
+      "replacement": "树汁：<color=yellow>{0} / {1:0}</color>，每 {2} 恢复 1",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SapTimer.Plugin.RootText"
+      ]
+    },
+    {
+      "template": "Tapped by {0} extractor{1}: {2} the sap as it regrows",
+      "replacement": "接了 {0} 个树汁提取器{1}：{2} 恢复中的树汁",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SapTimer.Plugin.RootText"
+      ]
+    },
+    {
+      "template": "Root: {0} / {1:0} sap",
+      "replacement": "树根：{0} / {1:0} 份树汁",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SapTimer.Plugin.ExtractorText"
+      ]
+    },
+    {
+      "template": "Lowers {0} to quality {1}",
+      "replacement": "把 {0} 降到品质 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ]
+    },
+    {
+      "template": "Opened in {0} ms: {1} foods, {2} discovered, {3} rows built.",
+      "replacement": "{0} 毫秒打开：{1} 种食物，{2} 已发现，{3} 行已生成。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CookbookWindow.Open"
+      ]
+    },
+    {
+      "template": "Discovered {0} of {1} foods.   Click a column to sort; hover a food for its details.",
+      "replacement": "已发现 {0}/{1} 种食物。   点列标题可以排序；把鼠标停在食物上看详情。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CookbookWindow.Refresh"
+      ]
+    },
+    {
+      "template": "<color=#8fd17a>Green: your Cooking skill bonus (Cooking {0:0}).</color>",
+      "replacement": "<color=#8fd17a>绿色：你的烹饪技能加成（烹饪 {0:0}）。</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:TMP_Text.set_text"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ]
+    },
+    {
+      "template": "Refresh: {0} ms, {1} rows built.",
+      "replacement": "刷新：{0} 毫秒，{1} 行已生成。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:CookbookWindow.Refresh"
+      ]
+    },
+    {
+      "template": "(makes {0})",
+      "replacement": "（产出 {0}）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Cookbook.FoodData.MadeFrom"
+      ]
+    },
+    {
+      "template": "Repaired {0} items",
+      "replacement": "修好了 {0} 件物品",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:AutoRepair.Plugin.Show"
+      ]
+    },
+    {
+      "template": "$msg_added {0} x{1}",
+      "replacement": "$msg_added {0} x{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoOven.Plugin.AddFuel",
+        "method:AutoProcessing.Plugin.AddFuel",
+        "method:AutoProcessing.Plugin.AddOre"
+      ]
+    },
+    {
+      "template": "Station at {0}: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutoProcessing.Plugin.FillStations",
+        "method:AutoProcessing.Plugin.Update"
+      ]
+    },
+    {
+      "template": "Discovered {0} of {1} foods.   Click a column to sort; hover a food for its details.   <color=#8fd17a>Green: your Cooking skill bonus (Cooking {2:0}).</color>",
+      "replacement": "已发现 {0}/{1} 种食物。   点列标题可以排序；把鼠标停在食物上看详情。   <color=#8fd17a>绿色：你的烹饪技能加成（烹饪 {2:0}）。</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:Cookbook.CookbookWindow.Refresh"
+      ]
+    }
+  ],
+  "tokens": {
+    "mod_epicloot_vitals_col_epicloot": {
+      "src": "Epic Loot",
+      "zh": "史诗战利品",
+      "homes": [
+        "method:DigiCore.DigiPlugin..cctor"
+      ]
+    },
+    "ecf_table_pill_prefix": {
+      "src": "Prefix",
+      "zh": "前缀",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Awake"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_stchoice_kind_fermenter": {
+      "src": "Fermenter",
+      "zh": "发酵桶",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Awake"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.Resolve"
+      ]
+    },
+    "mp_unlocks_kind_station": {
+      "src": "Station",
+      "zh": "制作台",
+      "homes": [
+        "method:Cookbook.CookbookWindow.Build",
+        "method:CraftStorageSpeedup.Plugin.Awake",
+        "method:ShiftFillFromStorage.Plugin.PatchFermenter"
+      ]
+    },
+    "mp_slots_band_carried": {
+      "src": "Carried",
+      "zh": "携带中",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.PatchFermenter"
+      ]
+    },
+    "mp_cai_choose": {
+      "src": "Pick",
+      "zh": "选取",
+      "homes": [
+        "method:ShiftFillFromStorage.Plugin.PatchFermenter"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:SapTimer.Plugin.ExtractorAwake"
+      ],
+      "zhsrc": "reuse"
+    },
+    "tag_perfect_meal_duration_bal": {
+      "src": "Duration",
+      "zh": "持续时间",
+      "homes": [
+        "method:Cookbook.CookingBonus.Current",
+        "method:CookingMastery.Plugin.Awake"
+      ]
+    },
+    "ecr_render_ingredients": {
+      "src": "Ingredients",
+      "zh": "配料",
+      "homes": [
+        "method:Cookbook.CookbookWindow.Build"
+      ]
+    },
+    "ok_recipe_view_list": {
+      "src": "List",
+      "zh": "列表",
+      "homes": [
+        "method:Cookbook.CookbookWindow.Build"
+      ]
+    },
+    "mp_house_mood_content": {
+      "src": "Content",
+      "zh": "内容",
+      "homes": [
+        "method:Cookbook.CookbookWindow.Build"
+      ]
+    },
+    "gs_fish_bar_line": {
+      "src": "Line",
+      "zh": "直线",
+      "homes": [
+        "method:Cookbook.CookbookWindow.BuildGroupHeader"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_rest_time_s": {
+      "src": "{0}s",
+      "zh": "{0}s",
+      "homes": [
+        "method:Cookbook.CookbookWindow.Minutes"
+      ]
+    },
+    "ok_recipe_search": {
+      "src": "Search",
+      "zh": "搜索",
+      "homes": [
+        "method:Cookbook.CookbookWindow.SearchBox"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:Cookbook.CookbookWindow.Text"
+      ]
+    },
+    "mod_epicloot_vitals_col_total": {
+      "src": "Total",
+      "zh": "合计",
+      "homes": [
+        "method:Cookbook.CookbookWindow..cctor"
+      ]
+    },
+    "mp_qol_browser_made_at": {
+      "src": "Made at",
+      "zh": "制作于",
+      "homes": [
+        "method:Cookbook.CookbookWindow..cctor"
+      ]
+    },
+    "gs_book_sort_by": {
+      "src": "Sort by",
+      "zh": "排序方式",
+      "homes": [
+        "method:Cookbook.Plugin.Awake"
+      ]
+    },
+    "ok_autorepair_one": {
+      "src": "Repaired 1 item",
+      "zh": "已修理 1 件物品",
+      "homes": [
+        "method:AutoRepair.Plugin.Show"
+      ]
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "homes": [
+        "method:AutoProcessing.Plugin.Spawn"
+      ]
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ]
+    },
+    "carturpins_flax": {
+      "src": "Flax",
+      "zh": "亚麻",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ]
+    },
+    "carturpins_barley": {
+      "src": "Barley",
+      "zh": "大麦",
+      "homes": [
+        "method:AutoProcessing.Plugin.Awake"
+      ]
+    },
+    "mp_stchoice_kind_windmill": {
+      "src": "Windmill",
+      "zh": "风车",
+      "homes": [
+        "method:AutoProcessing.Plugin.TakeWindmillSettings"
+      ]
+    },
+    "mp_lrune_next": {
+      "src": "Next",
+      "zh": "下一个"
+    },
+    "ramp_paint_none": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:Cookbook.CookbookWindow.Build"
+      ]
+    }
+  },
+  "tables": {
+    "DigiCore.DigiPlugin": {
+      "randyknapp.mods.epicloot": "Epic Loot",
+      "com.jotunn.jotunn": "Jotunn",
+      "ValheimLegends": "Valheim Legends",
+      "vapok.mods.adventurebackpacks": "Adventure Backpacks",
+      "MidnightsFX.StarLevelSystem": "Star Level System",
+      "sosal.nordicrugs": "Nordic Rugs",
+      "LuminairPrime.valheim.localcraftfromstorageprime": "Local Craft From Storage Prime"
+    }
+  }
+}

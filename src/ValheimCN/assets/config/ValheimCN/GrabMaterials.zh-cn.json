@@ -1,0 +1,2191 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "DeathMonger.GrabMaterialsMod",
+    "targetName": "GrabMaterials",
+    "targetVersion": "2.6.1",
+    "displayName": "GrabMaterials - 就地取材",
+    "md5": "ed17bf82ecddbcf96361fe85486b59a7",
+    "size": 114688
+  },
+  "objects": {
+    "config_section": {
+      "Grab Selected Piece": "抓取选中建筑",
+      "Client config": "客户端配置",
+      "Panel UI": "面板界面",
+      "Distance HUD": "距离HUD",
+      "Pack HUD": "材料包HUD",
+      "Grab Pack 1": "抓取包 1",
+      "Grab Pack 2": "抓取包 2",
+      "Grab Pack 3": "抓取包 3",
+      "Grab Pack 4": "抓取包 4",
+      "Grab Pack 5": "抓取包 5",
+      "Grab Pack 6": "抓取包 6",
+      "Grab Pack 7": "抓取包 7",
+      "Grab Pack 8": "抓取包 8",
+      "Grab Pack 9": "抓取包 9",
+      "Grab Pack 10": "抓取包 10"
+    },
+    "config": {
+      "Grab Selected Piece::GrabSelectedPieceMatsKey": {
+        "name": "抓取选中材料键",
+        "desc": {
+          "src": "Key to grab materials for the currently selectede build piece",
+          "zh": "为当前选中的建筑部件抓取材料的按键"
+        }
+      },
+      "Client config::Highlight Duration": {
+        "name": "高亮持续时间",
+        "desc": {
+          "src": "Duration in seconds to highlight containers when grabbing materials",
+          "zh": "抓取材料时高亮容器的时长（秒）"
+        }
+      },
+      "Client config::Container Range": {
+        "name": "容器范围",
+        "desc": {
+          "src": "How far away (in meters) a container can be and still be used by every command in this mod: grabs, packs, the build-piece hotkey, /inventory, /search and /store. Set it to match your craft-from-containers and auto-store mods so one distance means 'in reach' everywhere.",
+          "zh": "容器可被本模组所有命令使用的最远距离（米）：抓取、打包、建筑部件热键、/inventory、/search 和 /store。建议与你其他“从箱子制作”和“自动存放”模组的距离保持一致，让“够得着”在全游戏是同一个距离。"
+        }
+      },
+      "Client config::Grab Delta (default)": {
+        "name": "抓取差额(默认)",
+        "desc": {
+          "src": "If true, all grabs (packs, individual build pieces, /grab <piece>) only grab the shortfall between what you already have and what's needed. Per-pack settings can override this.",
+          "zh": "若开启，所有抓取（打包、单个建筑部件、/grab <piece>）只补足你已有与所需之间的差额。各打包的设置可以单独覆盖此项。"
+        }
+      },
+      "Client config::Grab Delta Ledger Timeout (seconds)": {
+        "name": "抓取账本超时(秒)",
+        "desc": {
+          "src": "Back-to-back delta grabs share a ledger so the same inventory isn't credited toward two different builds (e.g. /g cart then /g explore won't both 'see' the same 10 wood). After this many seconds without a delta grab, the ledger clears so the next grab considers only what's currently in your inventory. Set to 0 to effectively disable cross-grab tracking.",
+          "zh": "连续的差额抓取共享一个台账，避免同一批物品被计入两次不同建造（例如 /g cart 之后 /g explore 不会都“看到”同一批 10 木材）。超过该秒数没有差额抓取，台账即清空，下次抓取只考虑当前物品栏。设为 0 可视为关闭跨抓取跟踪。"
+        }
+      },
+      "Panel UI::Idle Timeout (seconds)": {
+        "name": "空闲超时(秒)",
+        "desc": {
+          "src": "Seconds the grab-results panel stays fully visible before fading out automatically. 0 means it never fades on its own.",
+          "zh": "抓取结果面板自动淡出前完整显示的秒数。"
+        }
+      },
+      "Panel UI::Fade Duration (seconds)": {
+        "name": "淡出时间(秒)",
+        "desc": {
+          "src": "Seconds the grab-results panel takes to fade out. 0 hides it at once when the idle timeout ends.",
+          "zh": "抓取结果面板淡出所需的秒数。"
+        }
+      },
+      "Panel UI::Dismiss On Movement": {
+        "name": "移动时关闭",
+        "desc": {
+          "src": "Start fading the panel when the player begins moving, attacking, blocking, or jumping. If false, only the idle timeout dismisses the panel.",
+          "zh": "玩家开始移动、攻击、格挡或跳跃时开始淡出面板。若关闭，则只有闲置超时才会收起面板。"
+        }
+      },
+      "Panel UI::Inventory Style": {
+        "name": "物品栏样式",
+        "desc": {
+          "src": "Display style for the /inventory panel. List = grouped by category, count + name per row (counts right-aligned). Table = flat 3-column table with Category / Item / Count headers.",
+          "zh": "/inventory 面板的显示样式。列表 = 按类别分组，每行数量 + 名称（数量右对齐）。表格 = 三列平铺表格，表头为类别 / 物品 / 数量。"
+        },
+        "value:List": "列表",
+        "value:Table": "桌子"
+      },
+      "Panel UI::Category Underlines": {
+        "name": "分类下划线",
+        "desc": {
+          "src": "In List mode, draw a thin orange line under each category name. Has no effect in Table mode.",
+          "zh": "列表模式下在每个类别名下画一条细橙线。表格模式下无效。"
+        }
+      },
+      "Panel UI::Inventory Shape": {
+        "name": "物品栏形状",
+        "desc": {
+          "src": "Target shape for the inventory panel in List mode. The panel auto-picks the column count that produces the closest match. MaxHeight = always 1 column. MaxWidth = fan out as many columns as fit on the screen.",
+          "zh": "列表模式下物品栏面板的目标形状。面板会自动选择最接近的列数。MaxHeight = 始终 1 列。MaxWidth = 按屏幕宽度尽量铺开多列。"
+        },
+        "value:MaxHeight": "最大高度",
+        "value:VeryTall": "很高",
+        "value:Tall": "高",
+        "value:SlightlyTall": "略高",
+        "value:Square": "方形",
+        "value:SlightlyWide": "略宽",
+        "value:Wide": "宽",
+        "value:VeryWide": "很宽",
+        "value:MaxWidth": "最大宽度"
+      },
+      "Panel UI::Show Item Icons": {
+        "name": "显示物品图标",
+        "desc": {
+          "src": "Show each item's icon next to its name in the inventory panel.",
+          "zh": "在物品栏面板中，物品名旁显示其图标。"
+        }
+      },
+      "Panel UI::Mark Undiscovered Items": {
+        "name": "标记未发现物品",
+        "desc": {
+          "src": "Mark items in the /inventory panel that this character has never held with a '(new)' tag. Handy in multiplayer, where a shared chest is often full of a friend's crafting you have never handled yourself.",
+          "zh": "在 /inventory 面板中，为该角色从未持有过的物品加上“(新)”标记。联机时很实用——共享箱子常装满你从未经手的朋友制作物。"
+        }
+      },
+      "Panel UI::Pause While Inventory Panel Open": {
+        "name": "打开面板时暂停",
+        "desc": {
+          "src": "Pause the game while the /inventory panel is up, the way the ESC menu does. Toggle it from the button in the panel's top-right corner. This works by itself when playing solo or hosting alone; on a dedicated server it takes the Pause My Server mod. The button shows whether the pause actually took effect.",
+          "zh": "显示 /inventory 面板时暂停游戏，如同 ESC 菜单。通过面板右上角按钮切换。单人或自己开主机时独立生效；专用服务器上需要 Pause My Server 模组。按钮会显示暂停是否真正生效。"
+        }
+      },
+      "Panel UI::Icon Size": {
+        "name": "图标大小",
+        "desc": {
+          "src": "Width of the item-icon column in pixels. Icons are square and sized to fit. Beyond ~26 the row stays the same height so icons get visually capped by the row.",
+          "zh": "物品图标列的宽度（像素）。图标为正方形并自适应。超过约 26 后行高不变，图标会被行高视觉封顶。"
+        }
+      },
+      "Panel UI::Scroll Rows": {
+        "name": "滚轮行数",
+        "desc": {
+          "src": "Rows a panel scrolls per mouse-wheel notch when it is taller than the screen.",
+          "zh": "面板高过屏幕时，鼠标滚轮每格滚动的行数。"
+        }
+      },
+      "Distance HUD::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show a small always-on widget displaying the player's horizontal distance from the world center.",
+          "zh": "显示一个常驻小部件，显示玩家与世界中心的水平距离。"
+        }
+      },
+      "Distance HUD::Show Coordinates": {
+        "name": "显示坐标",
+        "desc": {
+          "src": "Also include the player's (X, Z) coordinates in the distance widget.",
+          "zh": "在距离小部件中同时显示玩家的 (X, Z) 坐标。"
+        }
+      },
+      "Distance HUD::Offset X (px)": {
+        "name": "水平偏移(像素)",
+        "desc": {
+          "src": "Horizontal offset from the upper-left corner of the screen.",
+          "zh": "相对屏幕左上角的水平偏移。"
+        }
+      },
+      "Distance HUD::Offset Y (px)": {
+        "name": "垂直偏移(像素)",
+        "desc": {
+          "src": "Vertical offset from the top of the screen.",
+          "zh": "相对屏幕顶部的垂直偏移。"
+        }
+      },
+      "Pack HUD::Show Pack HUD": {
+        "name": "显示材料包HUD",
+        "desc": {
+          "src": "Show a small on-screen list of your grab packs and their hotkeys, like the quick-slot labels in AzuExtendedPlayerInventory. Packs with no items are left out. The toggle key below flips this setting, so the state persists.",
+          "zh": "在屏幕上显示抓取包及其热键的小列表，类似 AzuExtendedPlayerInventory 的快捷栏标签。空打包不显示。下方的切换键可翻转此设置，状态会保存。"
+        }
+      },
+      "Pack HUD::Toggle Key": {
+        "name": "切换键",
+        "desc": {
+          "src": "Key to show or hide the pack HUD.",
+          "zh": "显示或隐藏打包HUD的按键。"
+        }
+      },
+      "Pack HUD::Anchor": {
+        "name": "锚点",
+        "desc": {
+          "src": "Which corner of the screen the pack HUD sits in. Offsets below are measured from that corner.",
+          "zh": "打包HUD停靠在屏幕哪个角。下方偏移量以该角为基准。"
+        },
+        "value:TopLeft": "左上",
+        "value:TopRight": "右上",
+        "value:BottomLeft": "左下",
+        "value:BottomRight": "右下"
+      },
+      "Pack HUD::Offset X (px)": {
+        "name": "水平偏移(像素)",
+        "desc": {
+          "src": "Horizontal distance from the anchored corner.",
+          "zh": "距停靠角的水平距离。"
+        }
+      },
+      "Pack HUD::Offset Y (px)": {
+        "name": "垂直偏移(像素)",
+        "desc": {
+          "src": "Vertical distance from the anchored corner. The default clears the health and stamina bars in the bottom-left.",
+          "zh": "距停靠角的垂直距离。默认值避开左下角的生命值和耐力条。"
+        }
+      },
+      "Pack HUD::Show Build Piece Key": {
+        "name": "显示建筑按键",
+        "desc": {
+          "src": "Also list the key that grabs materials for the build piece under the cursor.",
+          "zh": "同时列出为光标所指建筑部件抓取材料的按键。"
+        }
+      },
+      "Pack HUD::Hide Undiscovered Packs": {
+        "name": "隐藏未发现材料包",
+        "desc": {
+          "src": "Hide packs that need a material you have never held. A pack reappears once you have picked up every material it needs, so early-game clutter like Karve or Longship packs stays out of the way until nails and the like are in hand.",
+          "zh": "隐藏需要你从未持有材料的打包。集齐所需材料后打包重新出现，这样早期像小船或维京长船这类打包就不会碍事，直到钉子等材料到手。"
+        }
+      },
+      "Grab Pack 1::Grab Pack 1 Name": {
+        "name": "抓取包 1 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Explore",
+          "zh": ""
+        }
+      },
+      "Grab Pack 1::Grab Pack 1 Key": {
+        "name": "抓取包 1 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 1::Grab Pack 1 Items": {
+        "name": "抓取包 1 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        },
+        "value": {
+          "src": "Workbench,Chest,Portal",
+          "zh": ""
+        }
+      },
+      "Grab Pack 1::Grab Pack 1 Grab Delta": {
+        "name": "抓取包 1 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 2::Grab Pack 2 Name": {
+        "name": "抓取包 2 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Karve Explore",
+          "zh": ""
+        }
+      },
+      "Grab Pack 2::Grab Pack 2 Key": {
+        "name": "抓取包 2 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 2::Grab Pack 2 Items": {
+        "name": "抓取包 2 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        },
+        "value": {
+          "src": "Workbench,Chest,Portal,Karve",
+          "zh": ""
+        }
+      },
+      "Grab Pack 2::Grab Pack 2 Grab Delta": {
+        "name": "抓取包 2 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 3::Grab Pack 3 Name": {
+        "name": "抓取包 3 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Longship Explore",
+          "zh": ""
+        }
+      },
+      "Grab Pack 3::Grab Pack 3 Key": {
+        "name": "抓取包 3 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 3::Grab Pack 3 Items": {
+        "name": "抓取包 3 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        },
+        "value": {
+          "src": "Workbench,Chest,Portal,Longship",
+          "zh": ""
+        }
+      },
+      "Grab Pack 3::Grab Pack 3 Grab Delta": {
+        "name": "抓取包 3 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 4::Grab Pack 4 Name": {
+        "name": "抓取包 4 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Swamp Explore",
+          "zh": ""
+        }
+      },
+      "Grab Pack 4::Grab Pack 4 Key": {
+        "name": "抓取包 4 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 4::Grab Pack 4 Items": {
+        "name": "抓取包 4 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        },
+        "value": {
+          "src": "Workbench,Chest,Portal,Campfire",
+          "zh": ""
+        }
+      },
+      "Grab Pack 4::Grab Pack 4 Grab Delta": {
+        "name": "抓取包 4 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 5::Grab Pack 5 Name": {
+        "name": "抓取包 5 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Ashlands Explore",
+          "zh": ""
+        }
+      },
+      "Grab Pack 5::Grab Pack 5 Key": {
+        "name": "抓取包 5 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 5::Grab Pack 5 Items": {
+        "name": "抓取包 5 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        },
+        "value": {
+          "src": "Workbench,Portal,Campfire:10",
+          "zh": ""
+        }
+      },
+      "Grab Pack 5::Grab Pack 5 Grab Delta": {
+        "name": "抓取包 5 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 6::Grab Pack 6 Name": {
+        "name": "抓取包 6 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Ashlands Flametal",
+          "zh": ""
+        }
+      },
+      "Grab Pack 6::Grab Pack 6 Key": {
+        "name": "抓取包 6 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 6::Grab Pack 6 Items": {
+        "name": "抓取包 6 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        },
+        "value": {
+          "src": "Workbench,Stone Cutter,Stone Portal,Shield Generator,Bones:10",
+          "zh": ""
+        }
+      },
+      "Grab Pack 6::Grab Pack 6 Grab Delta": {
+        "name": "抓取包 6 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 7::Grab Pack 7 Name": {
+        "name": "抓取包 7 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Grab Pack 7",
+          "zh": ""
+        }
+      },
+      "Grab Pack 7::Grab Pack 7 Key": {
+        "name": "抓取包 7 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 7::Grab Pack 7 Items": {
+        "name": "抓取包 7 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        }
+      },
+      "Grab Pack 7::Grab Pack 7 Grab Delta": {
+        "name": "抓取包 7 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 8::Grab Pack 8 Name": {
+        "name": "抓取包 8 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Grab Pack 8",
+          "zh": ""
+        }
+      },
+      "Grab Pack 8::Grab Pack 8 Key": {
+        "name": "抓取包 8 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 8::Grab Pack 8 Items": {
+        "name": "抓取包 8 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        }
+      },
+      "Grab Pack 8::Grab Pack 8 Grab Delta": {
+        "name": "抓取包 8 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 9::Grab Pack 9 Name": {
+        "name": "抓取包 9 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Grab Pack 9",
+          "zh": ""
+        }
+      },
+      "Grab Pack 9::Grab Pack 9 Key": {
+        "name": "抓取包 9 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 9::Grab Pack 9 Items": {
+        "name": "抓取包 9 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        }
+      },
+      "Grab Pack 9::Grab Pack 9 Grab Delta": {
+        "name": "抓取包 9 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "Grab Pack 10::Grab Pack 10 Name": {
+        "name": "抓取包 10 名称",
+        "desc": {
+          "src": "Name of the grab pack",
+          "zh": "抓取包名称"
+        },
+        "value": {
+          "src": "Grab Pack 10",
+          "zh": ""
+        }
+      },
+      "Grab Pack 10::Grab Pack 10 Key": {
+        "name": "抓取包 10 按键",
+        "desc": {
+          "src": "Key to grab materials for the grab pack",
+          "zh": "抓取该抓取包材料的按键"
+        }
+      },
+      "Grab Pack 10::Grab Pack 10 Items": {
+        "name": "抓取包 10 物品",
+        "desc": {
+          "src": "Items to grab for the grab pack",
+          "zh": "该抓取包要抓取的物品"
+        }
+      },
+      "Grab Pack 10::Grab Pack 10 Grab Delta": {
+        "name": "抓取包 10 差额抓取",
+        "desc": {
+          "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+          "zh": "沿用全局＝遵循「差额抓取（默认）」的设置；开＝只抓差额（例如该包需要 10 木材而你已有 7，就只抓 3）；关＝总是抓满额。"
+        },
+        "value:UseGlobal": "使用全局",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      }
+    }
+  },
+  "strings": {
+    "Grab Materials": {
+      "src": "Grab Materials",
+      "zh": "抓取材料",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod"
+      ],
+      "seg": "names"
+    },
+    "Grab Selected Piece": {
+      "src": "Grab Selected Piece",
+      "zh": "抓取所选部件",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Dismiss On Movement": {
+      "src": "Dismiss On Movement",
+      "zh": "移动时关闭面板",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Inventory Style": {
+      "src": "Inventory Style",
+      "zh": "库存面板样式",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Category Underlines": {
+      "src": "Category Underlines",
+      "zh": "分类下划线",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Inventory Shape": {
+      "src": "Inventory Shape",
+      "zh": "面板形状",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Mark Undiscovered Items": {
+      "src": "Mark Undiscovered Items",
+      "zh": "标记未获得物品",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Scroll Rows": {
+      "src": "Scroll Rows",
+      "zh": "滚轮行数",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Distance HUD": {
+      "src": "Distance HUD",
+      "zh": "距离信息",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Pack HUD": {
+      "src": "Pack HUD",
+      "zh": "抓取包信息",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Karve Explore": {
+      "src": "Karve Explore",
+      "zh": "卡威号探索",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Longship Explore": {
+      "src": "Longship Explore",
+      "zh": "长船探索",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Swamp Explore": {
+      "src": "Swamp Explore",
+      "zh": "泥泞沼泽探索",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Ashlands Explore": {
+      "src": "Ashlands Explore",
+      "zh": "灰烬之地探索",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "Ashlands Flametal": {
+      "src": "Ashlands Flametal",
+      "zh": "灰烬之地焰金属",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "names"
+    },
+    "New Items": {
+      "src": "New Items",
+      "zh": "新物品",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabUndiscoveredItems",
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListLocalInventory"
+      ],
+      "seg": "names"
+    },
+    "Empty Containers": {
+      "src": "Empty Containers",
+      "zh": "空容器",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListEmptyContainers"
+      ],
+      "seg": "names"
+    },
+    "Grab Packs": {
+      "src": "Grab Packs",
+      "zh": "抓取包",
+      "homes": [
+        "method:PackHud.Rebuild"
+      ],
+      "seg": "hud"
+    },
+    "Build piece under cursor": {
+      "src": "Build piece under cursor",
+      "zh": "光标所指的建造部件",
+      "homes": [
+        "method:PackHud.Rebuild"
+      ],
+      "seg": "hud"
+    },
+    "Keys": {
+      "src": "Keys",
+      "zh": "按键",
+      "homes": [
+        "method:PackHud.EnsureCreated"
+      ],
+      "seg": "hud"
+    },
+    "Names": {
+      "src": "Names",
+      "zh": "名称",
+      "homes": [
+        "method:PackHud.EnsureCreated"
+      ],
+      "seg": "hud"
+    },
+    "Off": {
+      "src": "Off",
+      "zh": "关",
+      "homes": [
+        "method:MaterialsPanel.DeltaSettingLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Name:": {
+      "src": "Name:",
+      "zh": "名称：",
+      "homes": [
+        "method:MaterialsPanel.ShowPackEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:MaterialsPanel.ShowPackEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "homes": [
+        "method:MaterialsPanel.ShowPackEditor"
+      ],
+      "seg": "dialogs"
+    },
+    "Use Global": {
+      "src": "Use Global",
+      "zh": "沿用全局设置",
+      "homes": [
+        "method:MaterialsPanel.DeltaSettingLabel"
+      ],
+      "seg": "dialogs"
+    },
+    "Hotkey": {
+      "src": "Hotkey",
+      "zh": "快捷键",
+      "homes": [
+        "method:MaterialsPanel.ShowPacks",
+        "method:MaterialsPanel.BuildPackHeadersRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Delta": {
+      "src": "Delta",
+      "zh": "变化量",
+      "homes": [
+        "method:MaterialsPanel.ShowPacks",
+        "method:MaterialsPanel.BuildPackHeadersRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:MaterialsPanel.ComputeTablePanelWidth",
+        "method:MaterialsPanel.BuildColumnHeadersRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Count": {
+      "src": "Count",
+      "zh": "数量",
+      "homes": [
+        "method:MaterialsPanel.ComputeTablePanelWidth",
+        "method:MaterialsPanel.BuildColumnHeadersRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Category": {
+      "src": "Category",
+      "zh": "分类",
+      "homes": [
+        "method:MaterialsPanel.ComputeTablePanelWidth",
+        "method:MaterialsPanel.BuildColumnHeadersRow"
+      ],
+      "seg": "dialogs"
+    },
+    "Bar": {
+      "src": "Bar",
+      "zh": "条",
+      "homes": [
+        "method:MaterialsPanel.MakeIconRect"
+      ],
+      "seg": "dialogs"
+    },
+    "never fades": {
+      "src": "never fades",
+      "zh": "",
+      "homes": [
+        "method:MaterialsPanel.LogShown"
+      ],
+      "seg": "dialogs"
+    },
+    "[Grab Materials] panel shown: \"": {
+      "src": "[Grab Materials] panel shown: \"",
+      "zh": "",
+      "homes": [
+        "method:MaterialsPanel.LogShown"
+      ],
+      "seg": "dialogs"
+    },
+    "Key to grab portal materials": {
+      "src": "Key to grab portal materials",
+      "zh": "抓取传送门材料的按键",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Key": {
+      "src": "Key",
+      "zh": "按键",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Items": {
+      "src": "Items",
+      "zh": "物品",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Grab Delta": {
+      "src": "Grab Delta",
+      "zh": "差额抓取",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Client config": {
+      "src": "Client config",
+      "zh": "客户端配置",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Highlight Duration": {
+      "src": "Highlight Duration",
+      "zh": "高亮时长",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Container Range": {
+      "src": "Container Range",
+      "zh": "容器范围",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Delta (default)": {
+      "src": "Grab Delta (default)",
+      "zh": "差额抓取（默认）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Delta Ledger Timeout (seconds)": {
+      "src": "Grab Delta Ledger Timeout (seconds)",
+      "zh": "差额账本超时（秒）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Panel UI": {
+      "src": "Panel UI",
+      "zh": "面板界面",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Idle Timeout (seconds)": {
+      "src": "Idle Timeout (seconds)",
+      "zh": "静置超时（秒）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Fade Duration (seconds)": {
+      "src": "Fade Duration (seconds)",
+      "zh": "淡出时长（秒）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show Item Icons": {
+      "src": "Show Item Icons",
+      "zh": "显示物品图标",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Pause While Inventory Panel Open": {
+      "src": "Pause While Inventory Panel Open",
+      "zh": "打开库存面板时暂停",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Icon Size": {
+      "src": "Icon Size",
+      "zh": "图标尺寸",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show Coordinates": {
+      "src": "Show Coordinates",
+      "zh": "显示坐标",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Offset X (px)": {
+      "src": "Offset X (px)",
+      "zh": "水平偏差（px）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Offset Y (px)": {
+      "src": "Offset Y (px)",
+      "zh": "垂直偏差（px）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show Pack HUD": {
+      "src": "Show Pack HUD",
+      "zh": "显示抓取包信息",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Toggle Key": {
+      "src": "Toggle Key",
+      "zh": "切换按键",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Anchor": {
+      "src": "Anchor",
+      "zh": "锚点",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Show Build Piece Key": {
+      "src": "Show Build Piece Key",
+      "zh": "显示部件抓取键",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Hide Undiscovered Packs": {
+      "src": "Hide Undiscovered Packs",
+      "zh": "隐藏未发现的抓取包",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 1": {
+      "src": "Grab Pack 1",
+      "zh": "抓取包 1",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Explore": {
+      "src": "Explore",
+      "zh": "探索",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 2": {
+      "src": "Grab Pack 2",
+      "zh": "抓取包 2",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 3": {
+      "src": "Grab Pack 3",
+      "zh": "抓取包 3",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 4": {
+      "src": "Grab Pack 4",
+      "zh": "抓取包 4",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 5": {
+      "src": "Grab Pack 5",
+      "zh": "抓取包 5",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 6": {
+      "src": "Grab Pack 6",
+      "zh": "抓取包 6",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Workbench,Stone Cutter,Stone Portal,Shield Generator,Bones:10": {
+      "src": "Workbench,Stone Cutter,Stone Portal,Shield Generator,Bones:10",
+      "zh": "Workbench,Stone Cutter,Stone Portal,Shield Generator,Bones:10",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 7": {
+      "src": "Grab Pack 7",
+      "zh": "抓取包 7",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 8": {
+      "src": "Grab Pack 8",
+      "zh": "抓取包 8",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 9": {
+      "src": "Grab Pack 9",
+      "zh": "抓取包 9",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Grab Pack 10": {
+      "src": "Grab Pack 10",
+      "zh": "抓取包 10",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "grab materials for named build piece, e.g. workbench or portal": {
+      "src": "grab materials for named build piece, e.g. workbench or portal",
+      "zh": "抓取指定建造部件的材料，例如工作台或传送门",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitCommands"
+      ],
+      "seg": "tips"
+    },
+    "Lists your configured grab packs.": {
+      "src": "Lists your configured grab packs.",
+      "zh": "列出你已配置的抓取包。",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitCommands"
+      ],
+      "seg": "tips"
+    },
+    "Clear the grab-delta ledger so the next delta grab considers only what's currently in your inventory.": {
+      "src": "Clear the grab-delta ledger so the next delta grab considers only what's currently in your inventory.",
+      "zh": "清空差额账本，使下一次差额抓取只按当前库存计算。",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitCommands"
+      ],
+      "seg": "tips"
+    },
+    "[search-text] - search for items matching this string in nearby containers": {
+      "src": "[search-text] - search for items matching this string in nearby containers",
+      "zh": "[搜索文本] - 在附近容器中搜索匹配的物品",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitCommands"
+      ],
+      "seg": "tips"
+    },
+    "s": {
+      "src": "s",
+      "zh": "秒",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitCommands",
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListLocalInventory"
+      ],
+      "seg": "tips"
+    },
+    "are both named \"": {
+      "src": "are both named \"",
+      "zh": "",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitButtons"
+      ],
+      "seg": "tips"
+    },
+    "empty": {
+      "src": "empty",
+      "zh": "空",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListLocalInventory"
+      ],
+      "seg": "tips"
+    },
+    "Nothing here you have not held before": {
+      "src": "Nothing here you have not held before",
+      "zh": "这里没有你未曾持有过的东西",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabUndiscoveredItems",
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListLocalInventory"
+      ],
+      "seg": "tips"
+    },
+    "No items in nearby containers, processors, stacks or piles": {
+      "src": "No items in nearby containers, processors, stacks or piles",
+      "zh": "附近容器、加工设施、堆垛或料堆中没有物品",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListLocalInventory"
+      ],
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "背包",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListLocalInventory"
+      ],
+      "seg": "tips"
+    },
+    "No empty containers nearby": {
+      "src": "No empty containers nearby",
+      "zh": "附近没有空容器",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListEmptyContainers"
+      ],
+      "seg": "tips"
+    },
+    "Off (default)": {
+      "src": "Off (default)",
+      "zh": "关（默认）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.FormatDelta"
+      ],
+      "seg": "tips"
+    },
+    "On (default)": {
+      "src": "On (default)",
+      "zh": "开（默认）",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.FormatDelta"
+      ],
+      "seg": "tips"
+    },
+    "No container you can open within range": {
+      "src": "No container you can open within range",
+      "zh": "范围内没有你能打开的容器",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.StoreItemsInNearbyContainers"
+      ],
+      "seg": "tips"
+    },
+    "No container would hand itself over": {
+      "src": "No container would hand itself over",
+      "zh": "没有容器愿意交出来",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.StoreItemsInContainers"
+      ],
+      "seg": "tips"
+    },
+    "Grab delta ledger cleared.": {
+      "src": "Grab delta ledger cleared.",
+      "zh": "差额账本已清空。",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod/<>c.<InitCommands>b__44_5"
+      ],
+      "seg": "tips"
+    },
+    "A pack needs a name; keeping \"": {
+      "src": "A pack needs a name; keeping \"",
+      "zh": "编组需要一个名字；沿用「",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod/<>c__DisplayClass60_0.<OpenPackEditor>b__0"
+      ],
+      "seg": "tips"
+    },
+    "Missing materials — run again to grab what's available": {
+      "src": "Missing materials — run again to grab what's available",
+      "zh": "材料不足 — 再执行一次以抓取现有材料",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabItemsFromContainers"
+      ],
+      "seg": "tips"
+    },
+    "Grabbed materials": {
+      "src": "Grabbed materials",
+      "zh": "已抓取材料",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabItemsFromContainers"
+      ],
+      "seg": "tips"
+    },
+    "in use": {
+      "src": "in use",
+      "zh": "正在使用中",
+      "homes": [
+        "method:GrabMaterials.ContainerAccess.CanOpen"
+      ],
+      "seg": "tips"
+    },
+    "it was granted but ownership never arrived": {
+      "src": "it was granted but ownership never arrived",
+      "zh": "已获授权，但始终没拿到所有权",
+      "homes": [
+        "method:GrabMaterials.ContainerAccess/<AwaitGrants>d__7.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "its owner refused (in use or not yours)": {
+      "src": "its owner refused (in use or not yours)",
+      "zh": "其归属者拒绝了（正在使用，或不属于你）",
+      "homes": [
+        "method:GrabMaterials.ContainerAccess/<AwaitGrants>d__7.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "its owner did not answer": {
+      "src": "its owner did not answer",
+      "zh": "其归属者没有回应",
+      "homes": [
+        "method:GrabMaterials.ContainerAccess/<AwaitGrants>d__7.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:GrabMaterials.ContainerLoadPatch",
+        "method:GrabMaterials.ContainerLoadPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "coins": {
+      "src": "coins",
+      "zh": "金币",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "wood": {
+      "src": "wood",
+      "zh": "木头",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "stone": {
+      "src": "stone",
+      "zh": "石头",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "coal": {
+      "src": "coal",
+      "zh": "木炭",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "iron": {
+      "src": "iron",
+      "zh": "铁",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "copper": {
+      "src": "copper",
+      "zh": "铜",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "tin": {
+      "src": "tin",
+      "zh": "锡",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "silver": {
+      "src": "silver",
+      "zh": "银",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:GrabMaterials.Menu_Update_EscapeClosesPanel"
+      ],
+      "seg": "tips"
+    },
+    "O\r\nK\r\nShift + K\r\nAlt + K\r\nL\r\nShift + L\r\nJ": {
+      "src": "O\r\nK\r\nShift + K\r\nAlt + K\r\nL\r\nShift + L\r\nJ",
+      "zh": "",
+      "seg": "tips"
+    },
+    "[item_smallparts_gold_uncooked]": {
+      "src": "[item_smallparts_gold_uncooked]",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "[item_pot_shard_red]": {
+      "src": "[item_pot_shard_red]",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "[item_trophy_deer_white]": {
+      "src": "[item_trophy_deer_white]",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "O": {
+      "src": "O",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "K": {
+      "src": "K",
+      "zh": "K",
+      "seg": "runtime",
+      "zhsrc": "reuse"
+    },
+    "Shift + K": {
+      "src": "Shift + K",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "Alt + K": {
+      "src": "Alt + K",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "L": {
+      "src": "L",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "Shift + L": {
+      "src": "Shift + L",
+      "zh": "",
+      "seg": "runtime"
+    },
+    "Cannot grab": {
+      "src": "Cannot grab",
+      "zh": " 无法拾取",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabItemsFromContainers"
+      ]
+    },
+    "Missing materials for": {
+      "src": "Missing materials for",
+      "zh": "缺少材料："
+    },
+    "— run again to grab what's available": {
+      "src": "— run again to grab what's available",
+      "zh": "— 再执行一次以抓取现有材料"
+    },
+    "Partial grab for": {
+      "src": "Partial grab for",
+      "zh": "部分抓取："
+    },
+    "Partial grab": {
+      "src": "Partial grab",
+      "zh": " 部分拾取",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabItemsFromContainers"
+      ]
+    },
+    "Grabbed materials for": {
+      "src": "Grabbed materials for",
+      "zh": "已抓取材料："
+    },
+    "Icon": {
+      "src": "Icon",
+      "zh": "图标",
+      "homes": [
+        "method:MaterialsPanel.MakeIconCell"
+      ],
+      "seg": "dialogs"
+    },
+    "No items in nearby containers": {
+      "src": "No items in nearby containers",
+      "zh": "附近容器里没有物品",
+      "seg": "tips"
+    },
+    "Key to grab materials for the currently selectede build piece": {
+      "src": "Key to grab materials for the currently selectede build piece",
+      "zh": "为当前选中建筑部件抓取材料的按键",
+      "from": "legacy"
+    },
+    "Duration in seconds to highlight containers when grabbing materials": {
+      "src": "Duration in seconds to highlight containers when grabbing materials",
+      "zh": "抓取材料时高亮容器的时长（秒）",
+      "from": "legacy"
+    },
+    "How far away (in meters) a container can be and still be used by every command in this mod: grabs, packs, the build-piece hotkey, /inventory, /search and /store. Set it to match your craft-from-containers and auto-store mods so one distance means 'in reach' everywhere.": {
+      "src": "How far away (in meters) a container can be and still be used by every command in this mod: grabs, packs, the build-piece hotkey, /inventory, /search and /store. Set it to match your craft-from-containers and auto-store mods so one distance means 'in reach' everywhere.",
+      "zh": "容器可被本模组所有命令使用的最远距离（米）：抓取、打包、建筑部件热键、/inventory、/search 和 /store。建议与你其他“从箱子制作”和“自动存放”模组的距离保持一致，让“够得着”在全游戏是同一个距离。",
+      "from": "legacy"
+    },
+    "If true, all grabs (packs, individual build pieces, /grab <piece>) only grab the shortfall between what you already have and what's needed. Per-pack settings can override this.": {
+      "src": "If true, all grabs (packs, individual build pieces, /grab <piece>) only grab the shortfall between what you already have and what's needed. Per-pack settings can override this.",
+      "zh": "若为 true，所有抓取（打包、单个建筑部件、/grab <piece>）只补足已有与所需之间的差额。各打包设置可覆盖此项。",
+      "from": "legacy"
+    },
+    "Back-to-back delta grabs share a ledger so the same inventory isn't credited toward two different builds (e.g. /g cart then /g explore won't both 'see' the same 10 wood). After this many seconds without a delta grab, the ledger clears so the next grab considers only what's currently in your inventory. Set to 0 to effectively disable cross-grab tracking.": {
+      "src": "Back-to-back delta grabs share a ledger so the same inventory isn't credited toward two different builds (e.g. /g cart then /g explore won't both 'see' the same 10 wood). After this many seconds without a delta grab, the ledger clears so the next grab considers only what's currently in your inventory. Set to 0 to effectively disable cross-grab tracking.",
+      "zh": "连续的差额抓取共享一个台账，避免同一批物品被计入两次不同建造（例如 /g cart 之后 /g explore 不会都“看到”同一批 10 木材）。超过该秒数没有差额抓取，台账即清空，下次抓取只考虑当前物品栏。设为 0 可视为关闭跨抓取跟踪。",
+      "from": "legacy"
+    },
+    "Seconds the grab-results panel stays fully visible before fading out automatically.": {
+      "src": "Seconds the grab-results panel stays fully visible before fading out automatically.",
+      "zh": "抓取结果面板自动淡出前完整显示的秒数。",
+      "from": "legacy"
+    },
+    "Seconds the grab-results panel takes to fade out.": {
+      "src": "Seconds the grab-results panel takes to fade out.",
+      "zh": "抓取结果面板淡出所需的秒数。",
+      "from": "legacy"
+    },
+    "Start fading the panel when the player begins moving, attacking, blocking, or jumping. If false, only the idle timeout dismisses the panel.": {
+      "src": "Start fading the panel when the player begins moving, attacking, blocking, or jumping. If false, only the idle timeout dismisses the panel.",
+      "zh": "玩家开始移动、攻击、格挡或跳跃时开始淡出面板。若为 false，则只有闲置超时才会收起面板。",
+      "from": "legacy"
+    },
+    "Display style for the /inventory panel. List = grouped by category, count + name per row (counts right-aligned). Table = flat 3-column table with Category / Item / Count headers.": {
+      "src": "Display style for the /inventory panel. List = grouped by category, count + name per row (counts right-aligned). Table = flat 3-column table with Category / Item / Count headers.",
+      "zh": "/inventory 面板的显示样式。列表 = 按类别分组，每行数量 + 名称（数量右对齐）。表格 = 三列平铺表格，表头为类别 / 物品 / 数量。",
+      "from": "legacy"
+    },
+    "In List mode, draw a thin orange line under each category name. Has no effect in Table mode.": {
+      "src": "In List mode, draw a thin orange line under each category name. Has no effect in Table mode.",
+      "zh": "列表模式下在每个类别名下画一条细橙线。表格模式下无效。",
+      "from": "legacy"
+    },
+    "Target shape for the inventory panel in List mode. The panel auto-picks the column count that produces the closest match. MaxHeight = always 1 column. MaxWidth = fan out as many columns as fit on the screen.": {
+      "src": "Target shape for the inventory panel in List mode. The panel auto-picks the column count that produces the closest match. MaxHeight = always 1 column. MaxWidth = fan out as many columns as fit on the screen.",
+      "zh": "列表模式下物品栏面板的目标形状。面板会自动选择最接近的列数。MaxHeight = 始终 1 列。MaxWidth = 按屏幕宽度尽量铺开多列。",
+      "from": "legacy"
+    },
+    "Show each item's icon next to its name in the inventory panel.": {
+      "src": "Show each item's icon next to its name in the inventory panel.",
+      "zh": "在物品栏面板中，物品名旁显示其图标。",
+      "from": "legacy"
+    },
+    "Mark items in the /inventory panel that this character has never held with a '(new)' tag. Handy in multiplayer, where a shared chest is often full of a friend's crafting you have never handled yourself.": {
+      "src": "Mark items in the /inventory panel that this character has never held with a '(new)' tag. Handy in multiplayer, where a shared chest is often full of a friend's crafting you have never handled yourself.",
+      "zh": "在 /inventory 面板中，为该角色从未持有过的物品加上“(新)”标记。联机时很实用——共享箱子常装满你从未经手的朋友制作物。",
+      "from": "legacy"
+    },
+    "Pause the game while the /inventory panel is up, the way the ESC menu does. Toggle it from the button in the panel's top-right corner. This works by itself when playing solo or hosting alone; on a dedicated server it takes the Pause My Server mod. The button shows whether the pause actually took effect.": {
+      "src": "Pause the game while the /inventory panel is up, the way the ESC menu does. Toggle it from the button in the panel's top-right corner. This works by itself when playing solo or hosting alone; on a dedicated server it takes the Pause My Server mod. The button shows whether the pause actually took effect.",
+      "zh": "显示 /inventory 面板时暂停游戏，如同 ESC 菜单。通过面板右上角按钮切换。单人或自己开主机时独立生效；专用服务器上需要 Pause My Server 模组。按钮会显示暂停是否真正生效。",
+      "from": "legacy"
+    },
+    "Width of the item-icon column in pixels. Icons are square and sized to fit. Beyond ~26 the row stays the same height so icons get visually capped by the row.": {
+      "src": "Width of the item-icon column in pixels. Icons are square and sized to fit. Beyond ~26 the row stays the same height so icons get visually capped by the row.",
+      "zh": "物品图标列的宽度（像素）。图标为正方形并自适应。超过约 26 后行高不变，图标会被行高视觉封顶。",
+      "from": "legacy"
+    },
+    "Show a small always-on widget displaying the player's horizontal distance from the world center.": {
+      "src": "Show a small always-on widget displaying the player's horizontal distance from the world center.",
+      "zh": "显示一个常驻小部件，显示玩家与世界中心的水平距离。",
+      "from": "legacy"
+    },
+    "Also include the player's (X, Z) coordinates in the distance widget.": {
+      "src": "Also include the player's (X, Z) coordinates in the distance widget.",
+      "zh": "在距离小部件中同时显示玩家的 (X, Z) 坐标。",
+      "from": "legacy"
+    },
+    "Horizontal offset from the upper-left corner of the screen.": {
+      "src": "Horizontal offset from the upper-left corner of the screen.",
+      "zh": "相对屏幕左上角的水平偏移。",
+      "from": "legacy"
+    },
+    "Vertical offset from the top of the screen.": {
+      "src": "Vertical offset from the top of the screen.",
+      "zh": "相对屏幕顶部的垂直偏移。",
+      "from": "legacy"
+    },
+    "Show a small on-screen list of your grab packs and their hotkeys, like the quick-slot labels in AzuExtendedPlayerInventory. Packs with no items are left out. The toggle key below flips this setting, so the state persists.": {
+      "src": "Show a small on-screen list of your grab packs and their hotkeys, like the quick-slot labels in AzuExtendedPlayerInventory. Packs with no items are left out. The toggle key below flips this setting, so the state persists.",
+      "zh": "在屏幕上显示抓取包及其热键的小列表，类似 AzuExtendedPlayerInventory 的快捷栏标签。空打包不显示。下方的切换键可翻转此设置，状态会保存。",
+      "from": "legacy"
+    },
+    "Key to show or hide the pack HUD.": {
+      "src": "Key to show or hide the pack HUD.",
+      "zh": "显示/隐藏打包HUD的按键。",
+      "from": "legacy"
+    },
+    "Which corner of the screen the pack HUD sits in. Offsets below are measured from that corner.": {
+      "src": "Which corner of the screen the pack HUD sits in. Offsets below are measured from that corner.",
+      "zh": "打包HUD停靠在屏幕哪个角。下方偏移量以该角为基准。",
+      "from": "legacy"
+    },
+    "Horizontal distance from the anchored corner.": {
+      "src": "Horizontal distance from the anchored corner.",
+      "zh": "距停靠角的水平距离。",
+      "from": "legacy"
+    },
+    "Vertical distance from the anchored corner. The default clears the health and stamina bars in the bottom-left.": {
+      "src": "Vertical distance from the anchored corner. The default clears the health and stamina bars in the bottom-left.",
+      "zh": "距停靠角的垂直距离。默认值避开左下角的生命值和耐力条。",
+      "from": "legacy"
+    },
+    "Also list the key that grabs materials for the build piece under the cursor.": {
+      "src": "Also list the key that grabs materials for the build piece under the cursor.",
+      "zh": "同时列出为光标所指建筑部件抓取材料的按键。",
+      "from": "legacy"
+    },
+    "Hide packs that need a material you have never held. A pack reappears once you have picked up every material it needs, so early-game clutter like Karve or Longship packs stays out of the way until nails and the like are in hand.": {
+      "src": "Hide packs that need a material you have never held. A pack reappears once you have picked up every material it needs, so early-game clutter like Karve or Longship packs stays out of the way until nails and the like are in hand.",
+      "zh": "隐藏需要你从未持有材料的打包。集齐所需材料后打包重新出现，这样早期像小船或维京长船这类打包就不会碍事，直到钉子等材料到手。",
+      "from": "legacy"
+    },
+    "Name of the grab pack": {
+      "src": "Name of the grab pack",
+      "zh": "抓取包的名称",
+      "from": "legacy"
+    },
+    "Key to grab materials for the grab pack": {
+      "src": "Key to grab materials for the grab pack",
+      "zh": "为该抓取包抓取材料的按键",
+      "from": "legacy"
+    },
+    "Items to grab for the grab pack": {
+      "src": "Items to grab for the grab pack",
+      "zh": "该抓取包要抓取的物品",
+      "from": "legacy"
+    },
+    "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.": {
+      "src": "UseGlobal = follow the 'Grab Delta (default)' setting; On = only grab the shortfall (e.g. if the pack needs 10 wood and you have 7, only 3 will be grabbed); Off = always grab the full amount.",
+      "zh": "UseGlobal = 跟随“抓取差额（默认）”设置；On = 只补差额（例如打包需要 10 木材而你有 7，则只抓 3）；Off = 始终抓取全量。",
+      "from": "legacy"
+    },
+    "No build piece selected or hovered": {
+      "src": "No build piece selected or hovered",
+      "zh": "未选中或未指向任何建造部件",
+      "from": "legacy"
+    },
+    "Workbench": {
+      "src": "Workbench",
+      "zh": "工作台",
+      "from": "legacy"
+    },
+    "Campfire": {
+      "src": "Campfire",
+      "zh": "营火",
+      "from": "legacy"
+    },
+    "Portal": {
+      "src": "Portal",
+      "zh": "传送门",
+      "from": "legacy"
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "箱子",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Edit: {0}",
+      "replacement": "编辑：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConfigEntry`1::get_Value"
+      ],
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.OpenPackEditor"
+      ]
+    },
+    {
+      "template": "A pack needs a name; keeping \"{0}\"",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConfigEntry`1::get_Value"
+      ],
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod/<>c__DisplayClass60_0.<OpenPackEditor>b__0"
+      ]
+    },
+    {
+      "template": "{0} of {1} {2}",
+      "replacement": "{0}/{1} {2}",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "field:ItemToGrab.Name"
+      ],
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabItemsFromContainers"
+      ]
+    },
+    {
+      "template": "World Center: {0:F0}m  ({1:F0}, {2:F0})",
+      "replacement": "世界中心：{0:F0}米（{1:F0}, {2:F0}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:GrabMaterials.DistanceHud.Tick"
+      ]
+    },
+    {
+      "template": "<color=#88ff88>✓ {0} {1}</color> <color=#aaaaaa>(already had)</color>",
+      "replacement": "<color=#88ff88>✓ {0} {1}</color> <color=#aaaaaa>（已有）</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box",
+        "op:Ldfld"
+      ],
+      "homes": [
+        "method:GrabMaterials.MaterialsPanel.Show"
+      ]
+    },
+    {
+      "template": "Grab Packs\n{0}\nBuild piece under cursor\n",
+      "replacement": "抓取材料包\n{0}\n建造光标下的部件\n",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:ConfigEntry`1::get_Value"
+      ],
+      "homes": [
+        "method:GrabMaterials.PackHud.Rebuild"
+      ]
+    },
+    {
+      "template": "{0} has no name. Its key {1} and '/g pack {2}' work, but '/g <name>' cannot reach it. Name it in the packs panel or set '{3} Name' in the config.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitButtons"
+      ]
+    },
+    {
+      "template": "{0} \"{1}\" has no key; '/g {2}' and '/g pack {3}' still work. Set '{4} Key' in the config to add one (takes effect after a restart).",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.InitButtons"
+      ]
+    },
+    {
+      "template": "Inventory style: {0}",
+      "replacement": "物品栏样式：{0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.SetInventoryStyle"
+      ]
+    },
+    {
+      "template": "searching {0} containers and {1} processors within {2} meters",
+      "replacement": "正在搜索 {2} 米内 {0} 个箱子和 {1} 个加工设备",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.ListLocalInventory"
+      ]
+    },
+    {
+      "template": "Storing items in {0} containers within {1} meters",
+      "replacement": "把物品存入 {1} 米内 {0} 个箱子",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.StoreItemsInContainers"
+      ]
+    },
+    {
+      "template": "storing {0} items in {1} containers within {2} meters",
+      "replacement": "把 {0} 件物品存入 {2} 米内 {1} 个箱子",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod.StoreItemsInContainers"
+      ]
+    },
+    {
+      "template": "Added container {0} ({1} {2}) to list",
+      "replacement": "已把箱子 {0}（{1} {2}）加入清单",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterials.Boxes.AddContainer"
+      ]
+    },
+    {
+      "template": "Removed container {0} ({1} {2}) from list",
+      "replacement": "已把箱子 {0}（{1} {2}）移出清单",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterials.Boxes.RemoveContainer"
+      ]
+    },
+    {
+      "template": "Added smelter {0} ({1} {2}) to list",
+      "replacement": "已把熔炉 {0}（{1} {2}）加入清单",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterials.Boxes.AddSmelter"
+      ]
+    },
+    {
+      "template": "Removed smelter {0} ({1} {2}) from list",
+      "replacement": "已把熔炉 {0}（{1} {2}）移出清单",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterials.Boxes.RemoveSmelter"
+      ]
+    },
+    {
+      "template": "Grabbing for {0}: {1} {2}",
+      "replacement": "为「{0}」取材：{1} {2}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabMaterialsForPiece"
+      ]
+    },
+    {
+      "template": "grabbing {0} {1} from {2} containers",
+      "replacement": "正在从 {2} 个箱子中取出 {0} 个 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabItemsFromContainers"
+      ]
+    },
+    {
+      "template": "World Center: {0:F0}m",
+      "replacement": "世界中心：{0:F0}米",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "api:Text.set_text"
+      ],
+      "faces": [
+        "api:Text.set_text"
+      ]
+    },
+    {
+      "template": "grabbing {0} of {1} {2} from {3} {4}",
+      "replacement": "从 {3} {4} 取 {0}/{1} {2}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterials.Extensions.GrabItemFromContainer"
+      ]
+    },
+    {
+      "template": "{0} <color={1}>({2} in {3})</color>",
+      "replacement": "{0} <color={1}>（{3} 处共 {2}）</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MaterialsPanel.ItemDisplayRich"
+      ]
+    },
+    {
+      "template": "{0} ({1} in {2})",
+      "replacement": "{0}（{2} 处共 {1}）",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MaterialsPanel.ItemDisplayPlain"
+      ]
+    },
+    {
+      "template": "<color=#88ff88>✓ {0} {1}</color> <color=#aaaaaa>(had {2}, grabbed {3})</color>",
+      "replacement": "<color=#88ff88>✓ {0} {1}</color> <color=#aaaaaa>（原有 {2}，拾取 {3}）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MaterialsPanel.FormatItemStatus"
+      ]
+    },
+    {
+      "template": "<color=#ff8888>✗ {0} of {1} {2}</color> <color=#aaaaaa>(had {3}, missing {4})</color>",
+      "replacement": "<color=#ff8888>✗ {0}/{1} {2}</color> <color=#aaaaaa>（已有 {3}，缺 {4}）</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MaterialsPanel.FormatItemStatus"
+      ]
+    },
+    {
+      "template": "<color=#ff8888>✗ {0} of {1} {2} (missing {3})</color>",
+      "replacement": "<color=#ff8888>✗ {0}/{1} {2}（缺 {3}）</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:MaterialsPanel.FormatItemStatus"
+      ]
+    },
+    {
+      "template": "fades after {0:0.#} s over {1:0.##} s",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:MaterialsPanel.LogShown"
+      ]
+    },
+    {
+      "template": "grabbing {0} {1} from {2} containers within {3} meters",
+      "replacement": "从 {3} 米内 {2} 个箱子抓取 {0} {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:GrabMaterials.ConsoleCommands.GrabItemsFromNearbyContainers"
+      ]
+    },
+    {
+      "template": "{0} Name",
+      "replacement": "{0} 名称",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod/GrabPackConfig..ctor"
+      ]
+    },
+    {
+      "template": "{0} Key",
+      "replacement": "{0} 按键",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod/GrabPackConfig..ctor"
+      ]
+    },
+    {
+      "template": "{0} Items",
+      "replacement": "{0} 物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod/GrabPackConfig..ctor"
+      ]
+    },
+    {
+      "template": "{0} Grab Delta",
+      "replacement": "{0} 抓取增量",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterialsMod.GrabMaterialsMod/GrabPackConfig..ctor"
+      ]
+    },
+    {
+      "template": "{0} <color=#7ec8ff>(new)</color>",
+      "replacement": "{0} <color=#7ec8ff>（新）</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterials.MaterialsPanel.ItemDisplayRich"
+      ]
+    },
+    {
+      "template": "{0} (new)",
+      "replacement": "{0}（新）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:GrabMaterials.MaterialsPanel.ItemDisplayPlain"
+      ]
+    },
+    {
+      "template": "{0} of {1} {2} (missing {3})",
+      "replacement": "{0}/{1} {2}（缺 {3}）"
+    },
+    {
+      "template": "Missing materials for {0} — run again to grab what's available",
+      "replacement": "「{0}」还缺材料——再按一次取走现有库存"
+    },
+    {
+      "template": "Partial grab for {0}",
+      "replacement": "为「{0}」部分取材"
+    },
+    {
+      "template": "Partial grab",
+      "replacement": "部分取材"
+    },
+    {
+      "template": "Already have everything for {0}",
+      "replacement": "「{0}」材料已齐"
+    },
+    {
+      "template": "Already have everything",
+      "replacement": "材料已齐"
+    },
+    {
+      "template": "Grabbed materials for {0}",
+      "replacement": "已为「{0}」取材"
+    },
+    {
+      "template": "Grabbed materials",
+      "replacement": "已完成取材"
+    },
+    {
+      "template": "{0}/{1} {2} (missing {3})",
+      "replacement": "{0}/{1} {2}（缺 {3}）"
+    },
+    {
+      "template": "✗ {0}/{1} {2} (missing {3})",
+      "replacement": "✗ {0}/{1} {2}（缺 {3}）"
+    }
+  ],
+  "tokens": {
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:GrabMaterials.ContainerLoadPatch",
+        "method:GrabMaterials.ContainerLoadPatch.Postfix"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:GrabMaterials.ContainerAwakePatch",
+        "method:GrabMaterials.ContainerAwakePatch.Postfix"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_i56_carto_tier_iron": {
+      "src": "iron",
+      "zh": "铁",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ]
+    },
+    "mp_i56_carto_tier_silver": {
+      "src": "silver",
+      "zh": "银",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ]
+    },
+    "mp_i56_carto_tier_bronze": {
+      "src": "bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:GrabMaterials.Extensions..cctor"
+      ]
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:GrabMaterials.MaterialsPanel.BuildColumnHeadersRow",
+        "method:GrabMaterials.MaterialsPanel.ComputeTablePanelWidth"
+      ]
+    },
+    "label_items": {
+      "src": "Items",
+      "zh": "物品",
+      "from": "backfill-20261016"
+    },
+    "mp_panel_value_empty": {
+      "src": "empty",
+      "zh": "空"
+    },
+    "vnei_hand_station": {
+      "src": "Inventory",
+      "zh": "物品栏"
+    },
+    "vnpc_roster_name": {
+      "src": "Name",
+      "zh": "昵称"
+    },
+    "mp_admin_cat_items": {
+      "src": "Items",
+      "zh": "物品"
+    },
+    "vnpc_coins": {
+      "src": "coins",
+      "zh": "金币"
+    },
+    "sls_cfg_button_save": {
+      "src": "Save",
+      "zh": "保存"
+    },
+    "mp_tabs_cancel": {
+      "src": "Cancel",
+      "zh": "取消"
+    },
+    "vnpc_book_keys": {
+      "src": "Keys",
+      "zh": "按键"
+    },
+    "smx_fuel": {
+      "src": "fuel",
+      "zh": "燃料"
+    }
+  }
+}

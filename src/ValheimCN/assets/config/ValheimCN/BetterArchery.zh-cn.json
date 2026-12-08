@@ -1,0 +1,1054 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "ishid4.mods.betterarchery",
+    "targetName": "BetterArchery",
+    "targetVersion": "2.0.5",
+    "displayName": "BetterArchery - 弓术增强",
+    "md5": "f11d0d4d55db87ae5eb4949f1c49acfa",
+    "size": 1286144
+  },
+  "objects": {
+    "config_section": {
+      "Quiver": "箭袋",
+      "Arrow Improvements": "箭矢改良",
+      "Bow Zoom": "拉弓变焦",
+      "Other": "其他",
+      "Retrievable Arrows": "可回收箭矢"
+    },
+    "config": {
+      "Quiver::Enable Quiver": {
+        "name": "启用箭袋",
+        "desc": {
+          "src": "Enable the quiver. Don't change this value while in the game. If you disable this while arrows are in the quiver, you will LOSE ALL OF THEM!",
+          "zh": "启用箭袋。请勿在游戏进行中修改此值。若在箭袋中存有箭矢时关闭此功能，你将丢失全部箭矢！"
+        }
+      },
+      "Quiver::Change location of inventory quiver slot": {
+        "name": "调整箭袋槽位置",
+        "desc": {
+          "src": "Change quiver slot inventory location. For 'More Slots' you can use this location, 'x:3.0, y:-167.0'.",
+          "zh": "更改箭袋槽位在物品栏中的位置。使用「更多槽位」时可将其设为 'x:3.0, y:-167.0'。"
+        }
+      },
+      "Quiver::Change location of inventory quiver slot when a chest opened": {
+        "name": "调整开箱时箭袋槽位置",
+        "desc": {
+          "src": "Change quiver slot inventory location when a chest opened.",
+          "zh": "更改打开宝箱时箭袋槽位在物品栏中的位置。"
+        }
+      },
+      "Quiver::Change Quiver Model Rotation": {
+        "name": "调整箭袋模型旋转",
+        "desc": {
+          "src": "Change the quiver model rotation. Default is 'x:270.0, y:90.0, z:-10.0'",
+          "zh": "更改箭袋模型的旋转。默认值为 'x:270.0, y:90.0, z:-10.0'"
+        }
+      },
+      "Quiver::Change Quiver Model Scale": {
+        "name": "调整箭袋模型大小",
+        "desc": {
+          "src": "Change the quiver model scale. Default is 'x:2.0, y:2.0, z:2.0'",
+          "zh": "更改箭袋模型的尺寸。默认值为 'x:2.0, y:2.0, z:2.0'"
+        }
+      },
+      "Quiver::Change Quiver Model Position": {
+        "name": "调整箭袋模型位置",
+        "desc": {
+          "src": "Change the quiver model position. Default is 'x:0.001, y:0.0, z:0.003'",
+          "zh": "更改箭袋模型的位置。默认值为 'x:0.001, y:0.0, z:0.003'"
+        }
+      },
+      "Quiver::Enable Quiver Hud": {
+        "name": "启用箭袋 HUD",
+        "desc": {
+          "src": "Enable the quiver's hotbar on the screen/hud. This doesn't affect inventory.",
+          "zh": "在屏幕/HUD 上显示箭袋快捷栏。不影响物品栏。"
+        }
+      },
+      "Quiver::Quiver Hud Scale": {
+        "name": "箭袋 HUD 大小",
+        "desc": {
+          "src": "Size of the quiver HUD slots.",
+          "zh": "箭袋 HUD 槽位的大小。"
+        }
+      },
+      "Quiver::Quiver Hud Position Offset": {
+        "name": "箭袋 HUD 位置偏移",
+        "desc": {
+          "src": "Change the quiver HUD position. Default is 'x:-5.0, y:180'",
+          "zh": "更改箭袋 HUD 的位置。默认值为 'x:-5.0, y:180'"
+        }
+      },
+      "Quiver::Quiver Hud Orientation": {
+        "name": "箭袋 HUD 排列方向",
+        "desc": {
+          "src": "Layout of the quiver HUD slots: a horizontal row or a vertical column.",
+          "zh": "箭袋 HUD 槽位的布局：横向排列或纵向排列。"
+        },
+        "value:Horizontal": "水平的",
+        "value:Vertical": "垂直的"
+      },
+      "Quiver::Quiver slot hotkey holding key": {
+        "name": "箭袋槽长按选择键",
+        "desc": {
+          "src": "Change holding key. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "更改按住键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html"
+        }
+      },
+      "Quiver::Quiver slot hotkey 1": {
+        "name": "箭袋槽快捷键 1",
+        "desc": {
+          "src": "Hotkey for Quiver Slot 1. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "箭袋槽位 1 的快捷键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html"
+        }
+      },
+      "Quiver::Quiver slot hotkey 2": {
+        "name": "箭袋槽快捷键 2",
+        "desc": {
+          "src": "Hotkey for Quiver Slot 2. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "箭袋槽位 2 的快捷键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html"
+        }
+      },
+      "Quiver::Quiver slot hotkey 3": {
+        "name": "箭袋槽快捷键 3",
+        "desc": {
+          "src": "Hotkey for Quiver Slot 3. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "箭袋槽位 3 的快捷键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html"
+        }
+      },
+      "Arrow Improvements::Enable Arrow Improvements": {
+        "name": "启用箭矢改良",
+        "desc": {
+          "src": "Arrow improvements including aim problems fixes, gravity changes.",
+          "zh": "箭矢改进，包含修复瞄准问题和重力调整。"
+        }
+      },
+      "Arrow Improvements::Set Arrow Velocity": {
+        "name": "设置箭矢速度",
+        "desc": {
+          "src": "Change the arrow's velocity. Vanilla is '60'.",
+          "zh": "更改箭矢速度。原版为 '60'。"
+        }
+      },
+      "Arrow Improvements::Set Arrow Gravity": {
+        "name": "设置箭矢重力",
+        "desc": {
+          "src": "Change the arrow's gravity. Vanilla is '5'.",
+          "zh": "更改箭矢重力。原版为 '5'。"
+        }
+      },
+      "Arrow Improvements::Set Arrow Accuracy": {
+        "name": "设置箭矢精准度",
+        "desc": {
+          "src": "Change the arrow's accuracy. Vanilla is '-1'.",
+          "zh": "更改箭矢精度。原版为 '-1'。"
+        }
+      },
+      "Arrow Improvements::Set Aim Direction": {
+        "name": "设置瞄准方向",
+        "desc": {
+          "src": "Change the aim direction. Vanilla is 'x:0.0, y:0.0, z: 0.0'.",
+          "zh": "更改瞄准方向。原版为 'x:0.0, y:0.0, z: 0.0'。"
+        }
+      },
+      "Bow Zoom::Enable Bow Zoom": {
+        "name": "启用拉弓变焦",
+        "desc": {
+          "src": "Enable the zooming with bow.",
+          "zh": "使用弓时可以拉近视野。"
+        }
+      },
+      "Bow Zoom::Automatic Bow Zoom": {
+        "name": "拉弓自动变焦",
+        "desc": {
+          "src": "Zoom while drawing bow automatically.",
+          "zh": "拉弓时自动拉近。"
+        }
+      },
+      "Bow Zoom::Enable Bow Zoom SFX": {
+        "name": "启用变焦音效",
+        "desc": {
+          "src": "Sound effects for zoom-in and zoom-out.",
+          "zh": "拉近时的音效。"
+        }
+      },
+      "Bow Zoom::Zoom Factor": {
+        "name": "变焦倍率",
+        "desc": {
+          "src": "Max zoom.",
+          "zh": "最大放大。"
+        }
+      },
+      "Bow Zoom::Bow Zoom Constant Time": {
+        "name": "变焦时间恒定",
+        "desc": {
+          "src": "Change this value to '-1' if you don't want constant time while zooming. '1' is recommended.",
+          "zh": "若不希望拉近使用恒定时间，请将此值改为 '-1'。推荐使用 '1'。"
+        }
+      },
+      "Bow Zoom::Bow Zoom Hotkey": {
+        "name": "变焦快捷键",
+        "desc": {
+          "src": "Mouse0: Left Click, Mouse1: Right Click, Mouse2: Middle Click. For the other inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "Mouse0：左键，Mouse1：右键，Mouse2：中键。其他按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html"
+        }
+      },
+      "Bow Zoom::Bow Draw Cancel Hotkey": {
+        "name": "取消拉弓快捷键",
+        "desc": {
+          "src": "Mouse0: Left Click, Mouse1: Right Click, Mouse2: Middle Click. For the other inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "Mouse0：左键，Mouse1：右键，Mouse2：中键。其他按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html"
+        }
+      },
+      "Bow Zoom::Enable Bow Draw Cancel": {
+        "name": "启用取消拉弓",
+        "desc": {
+          "src": "When enabled, the Bow Draw Cancel Hotkey cancels bow drawing. Disable to restore vanilla cancel behavior.",
+          "zh": "开启后，取消拉弓快捷键可取消拉弓；关闭则恢复原版的取消行为。"
+        }
+      },
+      "Bow Zoom::Bow Draw Cancel Gamepad Button": {
+        "name": "取消拉弓手柄按键",
+        "desc": {
+          "src": "Gamepad button that cancels bow drawing (ZInput button name). Empty to disable gamepad cancel. Requires 'Enable Bow Draw Cancel'.",
+          "zh": "用于取消拉弓的手柄按键（ZInput 按键名）。留空则禁用手柄取消。需先启用「启用取消拉弓」。"
+        },
+        "value": {
+          "src": "JoyBlock",
+          "zh": ""
+        }
+      },
+      "Bow Zoom::Stay In-Zoom Time": {
+        "name": "保持变焦时间",
+        "desc": {
+          "src": "Set the max time of staying on zoom while holding RMB after releasing an arrow.",
+          "zh": "设置射出箭矢后按住鼠标右键时，保持拉近的最长时间。"
+        }
+      },
+      "Other::Enable Crosshair": {
+        "name": "显示准星",
+        "desc": {
+          "src": "You can hide your crosshair.",
+          "zh": "可以隐藏准星。"
+        }
+      },
+      "Other::Enable Bow Crosshair": {
+        "name": "显示弓准星",
+        "desc": {
+          "src": "You can hide your circle bow crosshair.",
+          "zh": "可以隐藏圆环形的弓准星。"
+        }
+      },
+      "Other::Enable Sneak Damage Showing": {
+        "name": "显示潜行伤害",
+        "desc": {
+          "src": "Show sneak damage at top left.",
+          "zh": "在左上角显示潜行伤害。"
+        }
+      },
+      "Other::Enable Bow Draw Movement Speed Reduction": {
+        "name": "拉弓时降速",
+        "desc": {
+          "src": "Set walk speed while drawing bow.",
+          "zh": "设置拉弓时的行走速度。"
+        }
+      },
+      "Other::Enable Crouch Bow Draw": {
+        "name": "拉弓时保持蹲下",
+        "desc": {
+          "src": "Keep the character crouched while drawing a bow.",
+          "zh": "拉弓时保持角色蹲下。"
+        }
+      },
+      "Other::Enable Nocked Arrow": {
+        "name": "显示搭上的箭",
+        "desc": {
+          "src": "Show the selected arrow model nocked on the bow string while drawing.",
+          "zh": "拉弓时在弓弦上显示所选箭矢的模型。"
+        }
+      },
+      "Other::Enable Bow Kick": {
+        "name": "持弓时允许踢击",
+        "desc": {
+          "src": "Allow the unarmed kick as the secondary attack while a bow is equipped.",
+          "zh": "装备弓时，允许以徒手踢击作为备用攻击。"
+        }
+      },
+      "Other::Enable Crafting Wooden Arrow Everywhere": {
+        "name": "随处制作木箭",
+        "desc": {
+          "src": "Enable to crafting wooden arrows without a crafting table.",
+          "zh": "启用后，无需制作台即可制作木箭。"
+        }
+      },
+      "Retrievable Arrows::Enable Retrievable Arrows": {
+        "name": "启用可回收箭矢",
+        "desc": {
+          "src": "Enable the retrievable arrows.",
+          "zh": "启用可回收箭矢。"
+        }
+      },
+      "Retrievable Arrows::Arrow Disappear Time": {
+        "name": "箭矢消失时间",
+        "desc": {
+          "src": "Set arrow's disappear countdown time.",
+          "zh": "设置箭矢消失的倒计时时间。"
+        }
+      },
+      "Retrievable Arrows::Arrow Disappear On Hit": {
+        "name": "命中后箭矢消失",
+        "desc": {
+          "src": "Make non-retrievable arrows disappear on hit.",
+          "zh": "让不可回收的箭矢在命中后消失。"
+        }
+      },
+      "Retrievable Arrows::Retrievable Arrow Solid Collider": {
+        "name": "可回收箭矢可踩踏",
+        "desc": {
+          "src": "Let players stand on retrievable arrows stuck in the ground.",
+          "zh": "允许玩家站在卡在地里的可回收箭矢上。"
+        }
+      },
+      "Retrievable Arrows::Arrow Auto Pickup": {
+        "name": "箭矢自动拾取",
+        "desc": {
+          "src": "Automatically pick up near arrows when they are retrievable.",
+          "zh": "当附近的箭矢可回收时自动拾取。"
+        }
+      },
+      "Retrievable Arrows::Arrow Retrieve List": {
+        "name": "可回收弹药列表。格式：弹药预制体=几率>掉落预制体，条目用 ';' 分隔。'>掉落预制体' 部分可省略，默认为同一种弹药。示例：ArrowWood=0.2;ArrowPoison=0.7>ArrowObsidian",
+        "desc": {
+          "src": "Retrievable ammo list. Format: AmmoPrefab=chance>SpawnPrefab, entries separated by ';'. The '>SpawnPrefab' part is optional and defaults to the same ammo. Example: ArrowWood=0.2;ArrowPoison=0.7>ArrowObsidian",
+          "zh": "可回收弹药列表。格式：AmmoPrefab=几率>SpawnPrefab，各条目以 ';' 分隔。'>SpawnPrefab' 部分可省略，默认与原弹药相同。示例：ArrowWood=0.2;ArrowPoison=0.7>ArrowObsidian"
+        },
+        "value": {
+          "src": "ArrowWood=0.2;ArrowFlint=0.3;ArrowBronze=0.5;ArrowIron=0.7;ArrowObsidian=0.7;ArrowNeedle=0.1;ArrowFire=0;ArrowPoison=0.7>ArrowObsidian;ArrowSilver=0.5;ArrowFrost=0.7>ArrowObsidian;ArrowCarapace=0.7;ArrowCharred=0.7;BoltBone=0.3;BoltIron=0.5;BoltBlackmetal=0.7;BoltCarapace=0.7;BoltCharred=0.7",
+          "zh": ""
+        }
+      },
+      "Retrievable Arrows::Unlisted Ammo Retrieve Chance": {
+        "name": "未列出弹药回收率",
+        "desc": {
+          "src": "Retrieve chance (0-1) for ammo not in 'Arrow Retrieve List', e.g. arrows/bolts added by other mods. 0 disables.",
+          "zh": "未列入「箭矢回收列表」的弹药（如其他模组添加的箭/弩箭）的回收几率（0-1）。设为 0 表示禁用。"
+        }
+      },
+      "Other::Enable Welcome Message": {
+        "name": "显示欢迎消息",
+        "desc": {
+          "src": "Show the one-time welcome message the first time a character equips a bow.",
+          "zh": "角色首次装备弓时，显示一次性欢迎消息。"
+        }
+      },
+      "Other::NexusID": {
+        "name": "Nexus ID",
+        "desc": {
+          "src": "Nexus mod ID for updates.",
+          "zh": "用于检查更新的 Nexus 模组 ID。"
+        }
+      },
+      "Other::Set Debug Log Level": {
+        "name": "设置调试日志级别",
+        "desc": {
+          "src": "0: Nothing, 1: Only Errors, 2: Errors and Warnings, 3: Everything",
+          "zh": "0：无，1：仅错误，2：错误与警告，3：全部"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Better Archery": {
+      "src": "Better Archery",
+      "zh": "Better Archery",
+      "seg": "names"
+    },
+    "Quiver Hud Orientation": {
+      "src": "Quiver Hud Orientation",
+      "zh": "箭袋 HUD 排列方向",
+      "seg": "names"
+    },
+    "Arrow Improvements": {
+      "src": "Arrow Improvements",
+      "zh": "箭矢改进",
+      "seg": "names"
+    },
+    "Bow Zoom": {
+      "src": "Bow Zoom",
+      "zh": "弓的瞄准拉近",
+      "seg": "names"
+    },
+    "Stay In-Zoom Time": {
+      "src": "Stay In-Zoom Time",
+      "zh": "保持拉近时间",
+      "seg": "names"
+    },
+    "Retrievable Arrows": {
+      "src": "Retrievable Arrows",
+      "zh": "可回收箭矢",
+      "seg": "names"
+    },
+    "Arrow Disappear Time": {
+      "src": "Arrow Disappear Time",
+      "zh": "箭矢消失时间",
+      "seg": "names"
+    },
+    "Arrow Auto Pickup": {
+      "src": "Arrow Auto Pickup",
+      "zh": "箭矢自动拾取",
+      "seg": "names"
+    },
+    "Charge Staff Loop": {
+      "src": "Charge Staff Loop",
+      "zh": "法杖蓄力循环",
+      "seg": "names"
+    },
+    "Bow Aim Recoil": {
+      "src": "Bow Aim Recoil",
+      "zh": "弓瞄准后坐",
+      "seg": "names"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:QuiverHud.UpdateBindingLabels"
+      ],
+      "seg": "hud"
+    },
+    "Slots": {
+      "src": "Slots",
+      "zh": "槽位",
+      "homes": [
+        "method:QuiverHud.SetSlotsVisible",
+        "method:QuiverHud.BuildSlots"
+      ],
+      "seg": "hud"
+    },
+    "Syntax: ba [action]": {
+      "src": "Syntax: ba [action]",
+      "zh": "语法：ba [动作]",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Better Archery Reloaded.": {
+      "src": "Better Archery Reloaded.",
+      "zh": "更佳射术已重新加载。",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Quiver": {
+      "src": "Quiver",
+      "zh": "箭袋",
+      "seg": "tips"
+    },
+    "Enable Quiver": {
+      "src": "Enable Quiver",
+      "zh": "启用箭袋",
+      "seg": "tips"
+    },
+    "Enable the quiver. Don't change this value while in the game. If you disable this while arrows are in the quiver, you will LOSE ALL OF THEM!": {
+      "src": "Enable the quiver. Don't change this value while in the game. If you disable this while arrows are in the quiver, you will LOSE ALL OF THEM!",
+      "zh": "启用箭袋。请勿在游戏进行中修改此值。若在箭袋中存有箭矢时关闭此功能，你将丢失全部箭矢！",
+      "seg": "tips"
+    },
+    "Change location of inventory quiver slot": {
+      "src": "Change location of inventory quiver slot",
+      "zh": "更改物品栏箭袋槽位位置",
+      "seg": "tips"
+    },
+    "Change quiver slot inventory location. For 'More Slots' you can use this location, 'x:3.0, y:-167.0'.": {
+      "src": "Change quiver slot inventory location. For 'More Slots' you can use this location, 'x:3.0, y:-167.0'.",
+      "zh": "更改箭袋槽位在物品栏中的位置。使用「更多槽位」时可将其设为 'x:3.0, y:-167.0'。",
+      "seg": "tips"
+    },
+    "Change location of inventory quiver slot when a chest opened": {
+      "src": "Change location of inventory quiver slot when a chest opened",
+      "zh": "更改打开宝箱时物品栏箭袋槽位位置",
+      "seg": "tips"
+    },
+    "Change quiver slot inventory location when a chest opened.": {
+      "src": "Change quiver slot inventory location when a chest opened.",
+      "zh": "更改打开宝箱时箭袋槽位在物品栏中的位置。",
+      "seg": "tips"
+    },
+    "Change Quiver Model Rotation": {
+      "src": "Change Quiver Model Rotation",
+      "zh": "更改箭袋模型旋转",
+      "seg": "tips"
+    },
+    "Change Quiver Model Scale": {
+      "src": "Change Quiver Model Scale",
+      "zh": "更改箭袋模型尺寸",
+      "seg": "tips"
+    },
+    "Change Quiver Model Position": {
+      "src": "Change Quiver Model Position",
+      "zh": "更改箭袋模型位置",
+      "seg": "tips"
+    },
+    "Enable Quiver Hud": {
+      "src": "Enable Quiver Hud",
+      "zh": "启用箭袋 HUD",
+      "seg": "tips"
+    },
+    "Enable the quiver's hotbar on the screen/hud. This doesn't affect inventory.": {
+      "src": "Enable the quiver's hotbar on the screen/hud. This doesn't affect inventory.",
+      "zh": "在屏幕/HUD 上显示箭袋快捷栏。不影响物品栏。",
+      "seg": "tips"
+    },
+    "Quiver Hud Scale": {
+      "src": "Quiver Hud Scale",
+      "zh": "箭袋 HUD 尺寸",
+      "seg": "tips"
+    },
+    "Size of the quiver HUD slots.": {
+      "src": "Size of the quiver HUD slots.",
+      "zh": "箭袋 HUD 槽位的大小。",
+      "seg": "tips"
+    },
+    "Quiver Hud Position Offset": {
+      "src": "Quiver Hud Position Offset",
+      "zh": "箭袋 HUD 位置偏差",
+      "seg": "tips"
+    },
+    "Layout of the quiver HUD slots: a horizontal row or a vertical column.": {
+      "src": "Layout of the quiver HUD slots: a horizontal row or a vertical column.",
+      "zh": "箭袋 HUD 槽位的布局：横向排列或纵向排列。",
+      "seg": "tips"
+    },
+    "Quiver slot hotkey holding key": {
+      "src": "Quiver slot hotkey holding key",
+      "zh": "箭袋槽位快捷键的按住键",
+      "seg": "tips"
+    },
+    "Change holding key. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Change holding key. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "更改按住键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "seg": "tips"
+    },
+    "Quiver slot hotkey 1": {
+      "src": "Quiver slot hotkey 1",
+      "zh": "箭袋槽位快捷键 1",
+      "seg": "tips"
+    },
+    "Hotkey for Quiver Slot 1. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Hotkey for Quiver Slot 1. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "箭袋槽位 1 的快捷键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "seg": "tips"
+    },
+    "Quiver slot hotkey 2": {
+      "src": "Quiver slot hotkey 2",
+      "zh": "箭袋槽位快捷键 2",
+      "seg": "tips"
+    },
+    "Hotkey for Quiver Slot 2. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Hotkey for Quiver Slot 2. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "箭袋槽位 2 的快捷键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "seg": "tips"
+    },
+    "Quiver slot hotkey 3": {
+      "src": "Quiver slot hotkey 3",
+      "zh": "箭袋槽位快捷键 3",
+      "seg": "tips"
+    },
+    "Hotkey for Quiver Slot 3. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Hotkey for Quiver Slot 3. For the inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "箭袋槽位 3 的快捷键。可用按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "seg": "tips"
+    },
+    "Enable Arrow Improvements": {
+      "src": "Enable Arrow Improvements",
+      "zh": "启用箭矢改进",
+      "seg": "tips"
+    },
+    "Arrow improvements including aim problems fixes, gravity changes.": {
+      "src": "Arrow improvements including aim problems fixes, gravity changes.",
+      "zh": "箭矢改进，包含修复瞄准问题和重力调整。",
+      "seg": "tips"
+    },
+    "Set Arrow Velocity": {
+      "src": "Set Arrow Velocity",
+      "zh": "设置箭矢速度",
+      "seg": "tips"
+    },
+    "Change the arrow's velocity. Vanilla is '60'.": {
+      "src": "Change the arrow's velocity. Vanilla is '60'.",
+      "zh": "更改箭矢速度。原版为 '60'。",
+      "seg": "tips"
+    },
+    "Set Arrow Gravity": {
+      "src": "Set Arrow Gravity",
+      "zh": "设置箭矢重力",
+      "seg": "tips"
+    },
+    "Change the arrow's gravity. Vanilla is '5'.": {
+      "src": "Change the arrow's gravity. Vanilla is '5'.",
+      "zh": "更改箭矢重力。原版为 '5'。",
+      "seg": "tips"
+    },
+    "Set Arrow Accuracy": {
+      "src": "Set Arrow Accuracy",
+      "zh": "设置箭矢精度",
+      "seg": "tips"
+    },
+    "Change the arrow's accuracy. Vanilla is '-1'.": {
+      "src": "Change the arrow's accuracy. Vanilla is '-1'.",
+      "zh": "更改箭矢精度。原版为 '-1'。",
+      "seg": "tips"
+    },
+    "Set Aim Direction": {
+      "src": "Set Aim Direction",
+      "zh": "设置瞄准方向",
+      "seg": "tips"
+    },
+    "Change the aim direction. Vanilla is 'x:0.0, y:0.0, z: 0.0'.": {
+      "src": "Change the aim direction. Vanilla is 'x:0.0, y:0.0, z: 0.0'.",
+      "zh": "更改瞄准方向。原版为 'x:0.0, y:0.0, z: 0.0'。",
+      "seg": "tips"
+    },
+    "Enable Bow Zoom": {
+      "src": "Enable Bow Zoom",
+      "zh": "启用弓的瞄准拉近",
+      "seg": "tips"
+    },
+    "Enable the zooming with bow.": {
+      "src": "Enable the zooming with bow.",
+      "zh": "使用弓时可以拉近视野。",
+      "seg": "tips"
+    },
+    "Automatic Bow Zoom": {
+      "src": "Automatic Bow Zoom",
+      "zh": "弓自动拉近",
+      "seg": "tips"
+    },
+    "Zoom while drawing bow automatically.": {
+      "src": "Zoom while drawing bow automatically.",
+      "zh": "拉弓时自动拉近。",
+      "seg": "tips"
+    },
+    "Enable Bow Zoom SFX": {
+      "src": "Enable Bow Zoom SFX",
+      "zh": "启用弓拉近音效",
+      "seg": "tips"
+    },
+    "Sound effects for zoom-in and zoom-out.": {
+      "src": "Sound effects for zoom-in and zoom-out.",
+      "zh": "拉近时的音效。",
+      "seg": "tips"
+    },
+    "Zoom Factor": {
+      "src": "Zoom Factor",
+      "zh": "拉近倍率",
+      "seg": "tips"
+    },
+    "Max zoom.": {
+      "src": "Max zoom.",
+      "zh": "最大拉近倍数。",
+      "seg": "tips"
+    },
+    "Bow Zoom Constant Time": {
+      "src": "Bow Zoom Constant Time",
+      "zh": "弓拉近恒定时间",
+      "seg": "tips"
+    },
+    "Change this value to '-1' if you don't want constant time while zooming. '1' is recommended.": {
+      "src": "Change this value to '-1' if you don't want constant time while zooming. '1' is recommended.",
+      "zh": "若不希望拉近使用恒定时间，请将此值改为 '-1'。推荐使用 '1'。",
+      "seg": "tips"
+    },
+    "Bow Zoom Hotkey": {
+      "src": "Bow Zoom Hotkey",
+      "zh": "弓拉近快捷键",
+      "seg": "tips"
+    },
+    "Mouse0: Left Click, Mouse1: Right Click, Mouse2: Middle Click. For the other inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html": {
+      "src": "Mouse0: Left Click, Mouse1: Right Click, Mouse2: Middle Click. For the other inputs: https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "zh": "Mouse0：左键，Mouse1：右键，Mouse2：中键。其他按键见：https://docs.unity3d.com/ScriptReference/KeyCode.html",
+      "seg": "tips"
+    },
+    "Bow Draw Cancel Hotkey": {
+      "src": "Bow Draw Cancel Hotkey",
+      "zh": "取消拉弓快捷键",
+      "seg": "tips"
+    },
+    "Enable Bow Draw Cancel": {
+      "src": "Enable Bow Draw Cancel",
+      "zh": "启用取消拉弓",
+      "seg": "tips"
+    },
+    "When enabled, the Bow Draw Cancel Hotkey cancels bow drawing. Disable to restore vanilla cancel behavior.": {
+      "src": "When enabled, the Bow Draw Cancel Hotkey cancels bow drawing. Disable to restore vanilla cancel behavior.",
+      "zh": "开启后，取消拉弓快捷键可取消拉弓；关闭则恢复原版的取消行为。",
+      "seg": "tips"
+    },
+    "Bow Draw Cancel Gamepad Button": {
+      "src": "Bow Draw Cancel Gamepad Button",
+      "zh": "取消拉弓手柄按键",
+      "seg": "tips"
+    },
+    "Gamepad button that cancels bow drawing (ZInput button name). Empty to disable gamepad cancel. Requires 'Enable Bow Draw Cancel'.": {
+      "src": "Gamepad button that cancels bow drawing (ZInput button name). Empty to disable gamepad cancel. Requires 'Enable Bow Draw Cancel'.",
+      "zh": "用于取消拉弓的手柄按键（ZInput 按键名）。留空则禁用手柄取消。需先启用「启用取消拉弓」。",
+      "seg": "tips"
+    },
+    "Set the max time of staying on zoom while holding RMB after releasing an arrow.": {
+      "src": "Set the max time of staying on zoom while holding RMB after releasing an arrow.",
+      "zh": "设置射出箭矢后按住鼠标右键时，保持拉近的最长时间。",
+      "seg": "tips"
+    },
+    "Other": {
+      "src": "Other",
+      "zh": "其他",
+      "seg": "tips"
+    },
+    "Enable Crosshair": {
+      "src": "Enable Crosshair",
+      "zh": "启用准星",
+      "seg": "tips"
+    },
+    "You can hide your crosshair.": {
+      "src": "You can hide your crosshair.",
+      "zh": "可以隐藏准星。",
+      "seg": "tips"
+    },
+    "Enable Bow Crosshair": {
+      "src": "Enable Bow Crosshair",
+      "zh": "启用弓准星",
+      "seg": "tips"
+    },
+    "You can hide your circle bow crosshair.": {
+      "src": "You can hide your circle bow crosshair.",
+      "zh": "可以隐藏圆环形的弓准星。",
+      "seg": "tips"
+    },
+    "Enable Sneak Damage Showing": {
+      "src": "Enable Sneak Damage Showing",
+      "zh": "启用潜行伤害显示",
+      "seg": "tips"
+    },
+    "Show sneak damage at top left.": {
+      "src": "Show sneak damage at top left.",
+      "zh": "在左上角显示潜行伤害。",
+      "seg": "tips"
+    },
+    "Enable Bow Draw Movement Speed Reduction": {
+      "src": "Enable Bow Draw Movement Speed Reduction",
+      "zh": "启用拉弓减速",
+      "seg": "tips"
+    },
+    "Set walk speed while drawing bow.": {
+      "src": "Set walk speed while drawing bow.",
+      "zh": "设置拉弓时的行走速度。",
+      "seg": "tips"
+    },
+    "Enable Crouch Bow Draw": {
+      "src": "Enable Crouch Bow Draw",
+      "zh": "启用蹲姿拉弓",
+      "seg": "tips"
+    },
+    "Keep the character crouched while drawing a bow.": {
+      "src": "Keep the character crouched while drawing a bow.",
+      "zh": "拉弓时保持角色蹲下。",
+      "seg": "tips"
+    },
+    "Enable Nocked Arrow": {
+      "src": "Enable Nocked Arrow",
+      "zh": "启用搭箭",
+      "seg": "tips"
+    },
+    "Show the selected arrow model nocked on the bow string while drawing.": {
+      "src": "Show the selected arrow model nocked on the bow string while drawing.",
+      "zh": "拉弓时在弓弦上显示所选箭矢的模型。",
+      "seg": "tips"
+    },
+    "Enable Bow Kick": {
+      "src": "Enable Bow Kick",
+      "zh": "启用弓踢击",
+      "seg": "tips"
+    },
+    "Allow the unarmed kick as the secondary attack while a bow is equipped.": {
+      "src": "Allow the unarmed kick as the secondary attack while a bow is equipped.",
+      "zh": "装备弓时允许将徒手踢击作为备用攻击。",
+      "seg": "tips"
+    },
+    "Enable Crafting Wooden Arrow Everywhere": {
+      "src": "Enable Crafting Wooden Arrow Everywhere",
+      "zh": "启用随处制作木箭",
+      "seg": "tips"
+    },
+    "Enable to crafting wooden arrows without a crafting table.": {
+      "src": "Enable to crafting wooden arrows without a crafting table.",
+      "zh": "启用后，无需制作台即可制作木箭。",
+      "seg": "tips"
+    },
+    "Enable Retrievable Arrows": {
+      "src": "Enable Retrievable Arrows",
+      "zh": "启用可回收箭矢",
+      "seg": "tips"
+    },
+    "Enable the retrievable arrows.": {
+      "src": "Enable the retrievable arrows.",
+      "zh": "启用可回收箭矢。",
+      "seg": "tips"
+    },
+    "Set arrow's disappear countdown time.": {
+      "src": "Set arrow's disappear countdown time.",
+      "zh": "设置箭矢消失的倒计时时间。",
+      "seg": "tips"
+    },
+    "Arrow Disappear On Hit": {
+      "src": "Arrow Disappear On Hit",
+      "zh": "箭矢命中即消失",
+      "seg": "tips"
+    },
+    "Make non-retrievable arrows disappear on hit.": {
+      "src": "Make non-retrievable arrows disappear on hit.",
+      "zh": "让不可回收的箭矢在命中后消失。",
+      "seg": "tips"
+    },
+    "Retrievable Arrow Solid Collider": {
+      "src": "Retrievable Arrow Solid Collider",
+      "zh": "可回收箭矢实体碰撞体",
+      "seg": "tips"
+    },
+    "Let players stand on retrievable arrows stuck in the ground.": {
+      "src": "Let players stand on retrievable arrows stuck in the ground.",
+      "zh": "允许玩家站在卡在地里的可回收箭矢上。",
+      "seg": "tips"
+    },
+    "Automatically pick up near arrows when they are retrievable.": {
+      "src": "Automatically pick up near arrows when they are retrievable.",
+      "zh": "当附近的箭矢可回收时自动拾取。",
+      "seg": "tips"
+    },
+    "Arrow Retrieve List": {
+      "src": "Arrow Retrieve List",
+      "zh": "箭矢回收列表",
+      "seg": "tips"
+    },
+    "Retrievable ammo list. Format: AmmoPrefab=chance>SpawnPrefab, entries separated by ';'. The '>SpawnPrefab' part is optional and defaults to the same ammo. Example: ArrowWood=0.2;ArrowPoison=0.7>ArrowObsidian": {
+      "src": "Retrievable ammo list. Format: AmmoPrefab=chance>SpawnPrefab, entries separated by ';'. The '>SpawnPrefab' part is optional and defaults to the same ammo. Example: ArrowWood=0.2;ArrowPoison=0.7>ArrowObsidian",
+      "zh": "可回收弹药列表。格式：AmmoPrefab=几率>SpawnPrefab，各条目以 ';' 分隔。'>SpawnPrefab' 部分可省略，默认与原弹药相同。示例：ArrowWood=0.2;ArrowPoison=0.7>ArrowObsidian",
+      "seg": "tips"
+    },
+    "Unlisted Ammo Retrieve Chance": {
+      "src": "Unlisted Ammo Retrieve Chance",
+      "zh": "未列出弹药的回收几率",
+      "seg": "tips"
+    },
+    "Retrieve chance (0-1) for ammo not in 'Arrow Retrieve List', e.g. arrows/bolts added by other mods. 0 disables.": {
+      "src": "Retrieve chance (0-1) for ammo not in 'Arrow Retrieve List', e.g. arrows/bolts added by other mods. 0 disables.",
+      "zh": "不在“箭矢回收列表”中的弹药的回收几率（0-1），例如其他模组添加的箭矢/弩矢。0 为禁用。",
+      "seg": "tips"
+    },
+    "Enable Welcome Message": {
+      "src": "Enable Welcome Message",
+      "zh": "启用欢迎消息",
+      "seg": "tips"
+    },
+    "Show the one-time welcome message the first time a character equips a bow.": {
+      "src": "Show the one-time welcome message the first time a character equips a bow.",
+      "zh": "角色首次装备弓时显示一次性欢迎消息。",
+      "seg": "tips"
+    },
+    "Nexus mod ID for updates.": {
+      "src": "Nexus mod ID for updates.",
+      "zh": "用于检查更新的 Nexus 模组 ID。",
+      "seg": "tips"
+    },
+    "Set Debug Log Level": {
+      "src": "Set Debug Log Level",
+      "zh": "设置调试日志级别",
+      "seg": "tips"
+    },
+    "0: Nothing, 1: Only Errors, 2: Errors and Warnings, 3: Everything": {
+      "src": "0: Nothing, 1: Only Errors, 2: Errors and Warnings, 3: Everything",
+      "zh": "0：无，1：仅错误，2：错误与警告，3：全部",
+      "seg": "tips"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "tips"
+    },
+    "Bow Aim Idle 01": {
+      "src": "Bow Aim Idle 01",
+      "zh": "弓瞄准待机 01",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "quiver slot has no 'binding' text child, skipping label styling.": {
+      "src": "quiver slot has no 'binding' text child, skipping label styling.",
+      "zh": "箭袋槽位没有 'binding' 文本子对象，跳过标签样式设置。",
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "物品栏",
+      "seg": "tips"
+    },
+    "Container": {
+      "src": "Container",
+      "zh": "容器",
+      "seg": "tips"
+    },
+    "betterarchery": {
+      "src": "betterarchery",
+      "zh": "",
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Uninitialized JsonData": {
+      "src": "Uninitialized JsonData",
+      "zh": "未初始化的 JsonData",
+      "from": "legacy"
+    },
+    "JsonData array": {
+      "src": "JsonData array",
+      "zh": "JsonData 数组",
+      "from": "legacy"
+    },
+    "JsonData object": {
+      "src": "JsonData object",
+      "zh": "JsonData 对象",
+      "from": "legacy"
+    },
+    "Bow": {
+      "src": "Bow",
+      "zh": "弓",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Found {0} x {1} in invisible slots; attempting to drop.",
+      "replacement": "在不可见槽位中发现 {0} x {1}；正在尝试丢弃。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.TerminalAwake_Patch/<>c.<Postfix>b__0_0"
+      ]
+    },
+    {
+      "template": "Restored quiver rows: inventory is now {0}x{1} (quiver row {2}).",
+      "replacement": "已恢复箭袋行：背包现在为 {0}x{1}（箭袋行 {2}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.InventoryGrid_UpdateGui_Patch.EnsureQuiverRows"
+      ]
+    },
+    {
+      "template": "refusing to hide rows: quiver row {0} outside {1}x{2}.",
+      "replacement": "拒绝隐藏行：箭袋行 {0} 超出 {1}x{2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.InventoryGrid_UpdateGui_Patch.HideModRows"
+      ]
+    },
+    {
+      "template": "Inventory resized to {0}x{1} (base rows {2}), quiver row {3}.",
+      "replacement": "背包已调整为 {0}x{1}（基础行 {2}），箭袋行 {3}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.Player_SetInventorySize_Patch.Prefix"
+      ]
+    },
+    {
+      "template": "spawnChance: {0}, currentArrow.SpawnChance: {1}, spawned: {2}",
+      "replacement": "spawnChance: {0}, currentArrow.SpawnChance: {1}, spawned: {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.RetrieveArrows.Prefix"
+      ]
+    },
+    {
+      "template": "(Humanoid) - __instance.m_name: {0}, __instance.InAttack(): {1}, __instance.m_baseAI.IsAlerted(): {2}, __instance.m_baseAI.m_alerted: {3}",
+      "replacement": "(Humanoid) - __instance.m_name: {0}, __instance.InAttack(): {1}, __instance.m_baseAI.IsAlerted(): {2}, __instance.m_baseAI.m_alerted: {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.Humanoid_OnDamaged_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "(Humanoid) - GetTotalPhysicalDamage: {0}, GetTotalDamage: {1}",
+      "replacement": "(Humanoid) - GetTotalPhysicalDamage: {0}, GetTotalDamage: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.Humanoid_OnDamaged_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "<size=25>Sneak attack for {0}X ({1}) damage!</size>",
+      "replacement": "<size=25>潜行攻击造成 {0} 倍（{1}）伤害！</size>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:BetterArchery.Character_OnDamaged_Patch.Postfix",
+        "method:BetterArchery.Humanoid_OnDamaged_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "(Character) - __instance.m_name: {0}, __instance.InAttack(): {1}, __instance.m_baseAI.IsAlerted(): {2}, __instance.m_baseAI.m_alerted: {3}",
+      "replacement": "(Character) - __instance.m_name: {0}, __instance.InAttack(): {1}, __instance.m_baseAI.IsAlerted(): {2}, __instance.m_baseAI.m_alerted: {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.Character_OnDamaged_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "(Character) - GetTotalPhysicalDamage: {0}, GetTotalDamage: {1}",
+      "replacement": "(Character) - GetTotalPhysicalDamage: {0}, GetTotalDamage: {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:BetterArchery.Character_OnDamaged_Patch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "vnpc_ocat_other": {
+      "src": "Other",
+      "zh": "其他"
+    },
+    "vnei_hand_station": {
+      "src": "Inventory",
+      "zh": "物品栏"
+    }
+  }
+}

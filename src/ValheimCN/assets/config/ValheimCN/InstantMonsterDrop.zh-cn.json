@@ -1,0 +1,423 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "cjayride.InstantMonsterDrop",
+    "targetName": "InstantMonsterDrop",
+    "targetVersion": "0.8.3",
+    "displayName": "Instant Monster Drop - 怪物即时掉落",
+    "md5": "8d57fb75701ac893f013461a7f1b719a",
+    "size": 22016
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Notification": "通知"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable this mod",
+          "zh": "开启后启用本模组。"
+        }
+      },
+      "General::DropDelay": {
+        "name": "掉落延迟",
+        "desc": {
+          "src": "Delay before dropping loot",
+          "zh": "战利品掉落前的延迟"
+        }
+      },
+      "General::DestroyDelay": {
+        "name": "销毁延迟",
+        "desc": {
+          "src": "Seconds the ragdoll stays on the ground before it is destroyed",
+          "zh": "尸体留在地面多久后消失（秒）"
+        }
+      },
+      "General::AutoPickupDelay": {
+        "name": "自动拾取延迟",
+        "desc": {
+          "src": "Seconds before dropped monster loot can be auto-picked up. 0 is vanilla auto-pickup timing",
+          "zh": "掉落的怪物战利品多久后可被自动拾取。0 表示沿用原版的自动拾取时机"
+        }
+      },
+      "General::AutoPickupRange": {
+        "name": "自动拾取范围",
+        "desc": {
+          "src": "Auto-pickup radius in meters",
+          "zh": "自动拾取半径（米）"
+        }
+      },
+      "Notification::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Show the stacked loot window. Disable to restore vanilla one-at-a-time pickup messages",
+          "zh": "显示堆叠拾取物品窗口。禁用此项将恢复原版逐个拾取的提示信息。"
+        }
+      },
+      "Notification::Anchor": {
+        "name": "锚点",
+        "desc": {
+          "src": "Corner of the screen the window is offset from",
+          "zh": "窗口以屏幕的哪个角为基准"
+        },
+        "value:BottomRight": "右下",
+        "value:BottomLeft": "左下",
+        "value:TopRight": "右上",
+        "value:TopLeft": "左上"
+      },
+      "Notification::WindowX": {
+        "name": "窗口 X 坐标",
+        "desc": {
+          "src": "Horizontal offset from the chosen corner, in pixels",
+          "zh": "距所选角落的水平偏差（像素）"
+        }
+      },
+      "Notification::WindowY": {
+        "name": "窗口 Y 坐标",
+        "desc": {
+          "src": "Vertical offset from the chosen corner, in pixels",
+          "zh": "距所选角落的垂直偏差（像素）"
+        }
+      },
+      "Notification::WindowWidth": {
+        "name": "窗口宽度",
+        "desc": {
+          "src": "Loot window width in pixels",
+          "zh": "战利品窗口宽度（像素）"
+        }
+      },
+      "Notification::WindowHeight": {
+        "name": "窗口高度",
+        "desc": {
+          "src": "Loot window height in pixels",
+          "zh": "战利品窗口高度（像素）"
+        }
+      },
+      "Notification::Opacity": {
+        "name": "不透明度",
+        "desc": {
+          "src": "Window background opacity from 0 (invisible) to 1 (solid)",
+          "zh": "窗口背景不透明度：0 为全透明，1 为完全不透明"
+        }
+      },
+      "Notification::Linger": {
+        "name": "拾取记录停留时间",
+        "desc": {
+          "src": "Seconds each pickup line stays in the window",
+          "zh": "每条拾取提示在窗口中的停留时长（秒）"
+        }
+      },
+      "Notification::FontSize": {
+        "name": "字号",
+        "desc": {
+          "src": "Font size for pickup names and amounts",
+          "zh": "拾取物品名与数量的字号"
+        }
+      },
+      "Notification::ShowBorders": {
+        "name": "显示边框",
+        "desc": {
+          "src": "Draw the gold side bar and top line on the loot window",
+          "zh": "在战利品窗口上绘制金色侧边栏和顶部线条。"
+        }
+      },
+      "Notification::TextOutline": {
+        "name": "文字描边",
+        "desc": {
+          "src": "Draw a dark stroke around loot text so it stays readable",
+          "zh": "在战利品文本周围绘制深色描边，以确保其清晰易读。"
+        }
+      },
+      "Notification::TextColor": {
+        "name": "文字颜色",
+        "desc": {
+          "src": "Item name color",
+          "zh": "物品名颜色"
+        }
+      },
+      "Notification::AmountColor": {
+        "name": "数量颜色",
+        "desc": {
+          "src": "Item count color",
+          "zh": "物品数量颜色"
+        }
+      },
+      "Notification::OutlineColor": {
+        "name": "描边颜色",
+        "desc": {
+          "src": "Text outline color",
+          "zh": "文字描边颜色"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Instant Monster Drop": {
+      "src": "Instant Monster Drop",
+      "zh": "怪物立即掉落",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin"
+      ],
+      "seg": "names"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enable this mod": {
+      "src": "Enable this mod",
+      "zh": "启用本模组",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Delay before dropping loot": {
+      "src": "Delay before dropping loot",
+      "zh": "战利品掉落前的延迟",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Seconds the ragdoll stays on the ground before it is destroyed": {
+      "src": "Seconds the ragdoll stays on the ground before it is destroyed",
+      "zh": "尸体留在地面多久后消失（秒）",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Seconds before dropped monster loot can be auto-picked up. 0 is vanilla auto-pickup timing": {
+      "src": "Seconds before dropped monster loot can be auto-picked up. 0 is vanilla auto-pickup timing",
+      "zh": "掉落的怪物战利品多久后可被自动拾取。0 表示沿用原版的自动拾取时机",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Auto-pickup radius in meters": {
+      "src": "Auto-pickup radius in meters",
+      "zh": "自动拾取半径（米）",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Notification": {
+      "src": "Notification",
+      "zh": "拾取提示",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show the stacked loot window. Disable to restore vanilla one-at-a-time pickup messages": {
+      "src": "Show the stacked loot window. Disable to restore vanilla one-at-a-time pickup messages",
+      "zh": "显示堆叠拾取物品窗口。禁用此项将恢复原版逐个拾取的提示信息。",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Anchor": {
+      "src": "Anchor",
+      "zh": "锚点",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Corner of the screen the window is offset from": {
+      "src": "Corner of the screen the window is offset from",
+      "zh": "窗口以屏幕的哪个角为基准",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Horizontal offset from the chosen corner, in pixels": {
+      "src": "Horizontal offset from the chosen corner, in pixels",
+      "zh": "距所选角落的水平偏差（像素）",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Vertical offset from the chosen corner, in pixels": {
+      "src": "Vertical offset from the chosen corner, in pixels",
+      "zh": "距所选角落的垂直偏差（像素）",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Loot window width in pixels": {
+      "src": "Loot window width in pixels",
+      "zh": "战利品窗口宽度（像素）",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Loot window height in pixels": {
+      "src": "Loot window height in pixels",
+      "zh": "战利品窗口高度（像素）",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Opacity": {
+      "src": "Opacity",
+      "zh": "背景不透明度",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Window background opacity from 0 (invisible) to 1 (solid)": {
+      "src": "Window background opacity from 0 (invisible) to 1 (solid)",
+      "zh": "窗口背景不透明度：0 为全透明，1 为完全不透明",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Seconds each pickup line stays in the window": {
+      "src": "Seconds each pickup line stays in the window",
+      "zh": "每条拾取提示在窗口中的停留时长（秒）",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Font size for pickup names and amounts": {
+      "src": "Font size for pickup names and amounts",
+      "zh": "拾取物品名与数量的字号",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Draw the gold side bar and top line on the loot window": {
+      "src": "Draw the gold side bar and top line on the loot window",
+      "zh": "在战利品窗口上绘制金色侧边栏和顶部线条。",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Draw a dark stroke around loot text so it stays readable": {
+      "src": "Draw a dark stroke around loot text so it stays readable",
+      "zh": "在战利品文本周围绘制深色描边，以确保其清晰易读。",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Item name color": {
+      "src": "Item name color",
+      "zh": "物品名颜色",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Item count color": {
+      "src": "Item count color",
+      "zh": "物品数量颜色",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Text outline color": {
+      "src": "Text outline color",
+      "zh": "文字描边颜色",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Remove leftover InstantMonsterDrop ragdolls": {
+      "src": "Remove leftover InstantMonsterDrop ragdolls",
+      "zh": "移除残留的 InstantMonsterDrop 布娃娃模型",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin/Terminal_InitTerminal_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:InstantMonsterDrop.PickupFeed.Add"
+      ],
+      "seg": "tips"
+    },
+    "InstantMonsterDrop removed": {
+      "src": "InstantMonsterDrop removed",
+      "zh": "InstantMonsterDrop 已移除"
+    },
+    "leftover corpses": {
+      "src": "leftover corpses",
+      "zh": "残留尸体"
+    }
+  },
+  "tokens": {
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin/Ragdoll_Awake_Patch"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:InstantMonsterDrop.PickupFeed.Add"
+      ]
+    },
+    "fairy_fenring_ap_opacity": {
+      "src": "Opacity",
+      "zh": "背景不透明度"
+    }
+  },
+  "patterns": [
+    {
+      "template": "InstantMonsterDrop removed {0} ragdolls.",
+      "replacement": "InstantMonsterDrop 移除了 {0} 个布娃娃。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin/Terminal_InitTerminal_Patch/<>c.<Postfix>b__0_0"
+      ]
+    },
+    {
+      "template": "Removed {0} leftover corpses",
+      "replacement": "已移除 {0} 具遗留尸体",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:InstantMonsterDrop.BepInExPlugin/Terminal_InitTerminal_Patch/<>c.<Postfix>b__0_0"
+      ]
+    }
+  ]
+}

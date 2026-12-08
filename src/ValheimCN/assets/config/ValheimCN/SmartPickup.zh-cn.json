@@ -1,0 +1,147 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.b0n3.smartpickup",
+    "targetName": "SmartPickup",
+    "targetVersion": "1.0.11",
+    "displayName": "SmartPickup - 智能拾取",
+    "md5": "7b34bb9016271f7fa5578116c33afb35",
+    "size": 65024
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Server": "服务器"
+    },
+    "config": {
+      "General::DefaultMode": {
+        "name": "默认模式",
+        "desc": {
+          "src": "Default autopickup mode at startup. Changing it at runtime also applies it immediately.",
+          "zh": "启动时的默认自动拾取模式。在运行中改动也会立即生效。"
+        },
+        "value:Normal": "普通",
+        "value:Smart": "智能",
+        "value:Off": "关闭"
+      },
+      "General::PickupRange": {
+        "name": "拾取范围",
+        "desc": {
+          "src": "Pickup range for smart mode in whole game units. Valid values are 1 through 100.",
+          "zh": "智能模式的拾取范围，以整格游戏单位计。有效值为 1 到 100。"
+        }
+      },
+      "General::ApplyCustomRangeInNormalMode": {
+        "name": "普通模式也使用自定义范围",
+        "desc": {
+          "src": "When enabled, normal mode uses SmartPickup's configurable pull range instead of Valheim's default autopickup range.",
+          "zh": "开启后，普通模式会改用 SmartPickup 这里设置的拾取范围，而不再用原版默认的自动拾取范围。"
+        }
+      },
+      "General::PickUpUndiscoveredItems": {
+        "name": "拾取未发现过的物品",
+        "desc": {
+          "src": "When enabled, smart mode also picks up item types this character has never discovered, even if none are in the inventory. Uses Valheim's saved discovery history. Applies immediately and stays local to this client.",
+          "zh": "开启后，智能模式也会捡起这个角色从没发现过的物品品类，哪怕物品栏里一个都没有。依据的是游戏保存的发现记录。改动立刻生效，且只对本地客户端有效。"
+        }
+      },
+      "Server::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "When enabled on the server, only admins can change synchronized range settings. Autopickup mode stays local.",
+          "zh": "在服务器上开启后，只有管理员能改同步的范围设置。自动拾取模式仍然各人用各人的。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "When enabled, normal mode uses SmartPickup's configurable pull range instead of Valheim's default autopickup range.": {
+      "src": "When enabled, normal mode uses SmartPickup's configurable pull range instead of Valheim's default autopickup range.",
+      "zh": "开启后，普通模式会改用 SmartPickup 这里设置的拾取范围，而不再用原版默认的自动拾取范围。",
+      "seg": "tips"
+    },
+    "When enabled, smart mode also picks up item types this character has never discovered, even if none are in the inventory. Uses Valheim's saved discovery history. Applies immediately and stays local to this client.": {
+      "src": "When enabled, smart mode also picks up item types this character has never discovered, even if none are in the inventory. Uses Valheim's saved discovery history. Applies immediately and stays local to this client.",
+      "zh": "开启后，智能模式也会捡起这个角色从没发现过的物品品类，哪怕物品栏里一个都没有。依据的是游戏保存的发现记录。改动立刻生效，且只对本地客户端有效。",
+      "seg": "tips"
+    },
+    "Server": {
+      "src": "Server",
+      "zh": "服务器",
+      "seg": "tips"
+    },
+    "When enabled on the server, only admins can change synchronized range settings. Autopickup mode stays local.": {
+      "src": "When enabled on the server, only admins can change synchronized range settings. Autopickup mode stays local.",
+      "zh": "在服务器上开启后，只有管理员能改同步的范围设置。自动拾取模式仍然各人用各人的。",
+      "seg": "tips"
+    },
+    "PickupRange =": {
+      "src": "PickupRange =",
+      "zh": "拾取范围 =",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Message": {
+      "src": "Message",
+      "zh": "消息",
+      "seg": "tips"
+    },
+    "Default autopickup mode at startup. Changing it at runtime also applies it immediately.": {
+      "src": "Default autopickup mode at startup. Changing it at runtime also applies it immediately.",
+      "zh": "启动时的默认自动拾取模式。运行时更改也会立即生效。",
+      "from": "legacy"
+    },
+    "Pickup range for smart mode in whole game units. Valid values are 1 through 100.": {
+      "src": "Pickup range for smart mode in whole game units. Valid values are 1 through 100.",
+      "zh": "智能模式的拾取范围（整数值游戏单位）。有效值为 1 到 100。",
+      "from": "legacy"
+    }
+  },
+  "tokens": {
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_choice_server": {
+      "src": "Server",
+      "zh": "服务器"
+    }
+  },
+  "patterns": [
+    {
+      "template": "PickupRange = {0}",
+      "replacement": "拾取范围 = {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:SmartAutopickupMod.SmartAutopickup.NormalizePickupRangeConfigIfNeeded"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ]
+}

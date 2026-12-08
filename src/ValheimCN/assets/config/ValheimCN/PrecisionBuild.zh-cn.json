@@ -1,0 +1,684 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.awuushy.precisionbuild",
+    "targetName": "PrecisionBuild",
+    "targetVersion": "1.5.0",
+    "displayName": "PrecisionBuild - 精确建造",
+    "md5": "d8e553ba2d1fc96b1c9433d7810eb362",
+    "size": 50176
+  },
+  "objects": {
+    "config_section": {
+      "1. General": "1. 通用",
+      "2. Hotkeys": "2. 热键",
+      "3. Grid": "3. 网格",
+      "4. Visuals": "4. 视觉",
+      "5. Guide Rail (Add-on)": "5. 导向轨（附加）",
+      "6. Slope Alignment (Add-on)": "6. 斜面贴合（附加）",
+      "7. Rugs & Carpets (Add-on)": "7. 地毯与长毯（附加）"
+    },
+    "config": {
+      "1. General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch for PrecisionBuild mod.",
+          "zh": "PrecisionBuild 的总开关。"
+        }
+      },
+      "2. Hotkeys::ToggleGridKey": {
+        "name": "切换网格键",
+        "desc": {
+          "src": "Key to toggle building grid on/off. B is completely free in Valheim.",
+          "zh": "开关建造网格的按键。B 键在原版游戏里完全没有占用。"
+        }
+      },
+      "2. Hotkeys::CycleGridSizeKey": {
+        "name": "切换网格大小键",
+        "desc": {
+          "src": "Key to cycle through grid sizes (0.125m -> 0.25m -> 0.5m -> 1.0m).",
+          "zh": "循环切换网格尺寸的按键（0.125 米 → 0.25 米 → 0.5 米 → 1.0 米）。"
+        }
+      },
+      "2. Hotkeys::CycleRotationKey": {
+        "name": "切换旋转角度键",
+        "desc": {
+          "src": "Key to cycle rotation angle steps (90° -> 45° -> 22.5° -> 5°).",
+          "zh": "循环切换每次旋转的角度的按键（90° → 45° → 22.5° → 5°）。"
+        }
+      },
+      "2. Hotkeys::ToggleSnapTargetKey": {
+        "name": "切换吸附目标键",
+        "desc": {
+          "src": "Key to toggle grid snap target between Intersections (corners) and Cell Centers.",
+          "zh": "在交叉点（角）和格子中心之间切换网格吸附目标的按键。"
+        }
+      },
+      "3. Grid::DefaultGridSize": {
+        "name": "默认网格大小",
+        "desc": {
+          "src": "Default grid cell size in meters (0.125, 0.25, 0.5, 1.0).",
+          "zh": "默认网格单元格的大小，单位为米（0.125、0.25、0.5、1.0）。"
+        }
+      },
+      "3. Grid::SnapToCellCenters": {
+        "name": "吸附到格子中心",
+        "desc": {
+          "src": "Default snap target mode: false = Intersections (corners), true = Cell Centers.",
+          "zh": "默认吸附到哪种目标：false = 交叉点（角），true = 格子中心。"
+        }
+      },
+      "3. Grid::ShowVisualGrid": {
+        "name": "显示网格",
+        "desc": {
+          "src": "Whether to display the semi-transparent grid on the surface.",
+          "zh": "是否在地面上画出半透明网格。"
+        }
+      },
+      "3. Grid::ShowFootprint": {
+        "name": "显示占地轮廓",
+        "desc": {
+          "src": "Whether to display the rectangular footprint boundary of the object being placed (Default: false).",
+          "zh": "是否显示正在放置物件的矩形占地轮廓（默认：false）。"
+        }
+      },
+      "3. Grid::ShowKeyHints": {
+        "name": "显示按键提示",
+        "desc": {
+          "src": "Whether to display compact hotkey hints in the build mode HUD.",
+          "zh": "是否在建造模式的 HUD 上显示精简的快捷键提示。"
+        }
+      },
+      "3. Grid::SnapAllPieces": {
+        "name": "吸附所有建筑",
+        "desc": {
+          "src": "If true, grid snapping applies to ALL building pieces (walls, floors, roofs, pillars, beams, chests, furniture, etc.).",
+          "zh": "开启后，网格吸附对所有建筑部件都生效（墙壁、地板、屋顶、立柱、横梁、箱子、家具等）。"
+        }
+      },
+      "3. Grid::GridRadiusCells": {
+        "name": "网格半径(格)",
+        "desc": {
+          "src": "How many grid cells to draw in each direction around the cursor.",
+          "zh": "以光标为中心，向四周各画出多少个网格格子。"
+        }
+      },
+      "4. Visuals::GridColor": {
+        "name": "网格颜色",
+        "desc": {
+          "src": "Color of the surface grid in HEX with alpha. Major lines (every 1 m) use it as is, minor lines are drawn dimmer (Default: warm ivory #F5E6CC70).",
+          "zh": "地面网格的颜色，十六进制带透明度。主线（每 1 米）用原色，细线画得更淡（默认：暖象牙白 #F5E6CC70）。"
+        }
+      },
+      "4. Visuals::ActiveNodeColor": {
+        "name": "激活节点颜色",
+        "desc": {
+          "src": "Color of the active snap marker: a cross for grid corners, a ring for cell centers (Default: amber gold #FFC857FF).",
+          "zh": "吸附标记的颜色：网格角点显示为十字，格心显示为圆环（默认：琥珀金 #FFC857FF）。"
+        }
+      },
+      "4. Visuals::FootprintColor": {
+        "name": "占地轮廓颜色",
+        "desc": {
+          "src": "Color of the projected piece footprint outline (Default: warm ivory #F5E6CCA0).",
+          "zh": "构件预投影轮廓的颜色（默认：暖象牙白 #F5E6CCA0）。"
+        }
+      },
+      "4. Visuals::GridLineWidth": {
+        "name": "网格线宽度",
+        "desc": {
+          "src": "Thickness of major grid lines in meters (minor lines are 60% of it). Stays the same for every cell size.",
+          "zh": "主网格线的粗细（米），细线为它的 60%。每种格子大小都保持不变。"
+        }
+      },
+      "4. Visuals::HudKeyColor": {
+        "name": "按键颜色",
+        "desc": {
+          "src": "HUD hint bar and notifications: color of key labels and highlighted values (Default: amber gold #FFC857).",
+          "zh": "界面提示条与通知：按键名和高亮数值的颜色（默认：琥珀金 #FFC857）。"
+        }
+      },
+      "4. Visuals::HudTextColor": {
+        "name": "文字颜色",
+        "desc": {
+          "src": "HUD hint bar: color of enabled modes and current values (Default: warm ivory #F5E6CC).",
+          "zh": "界面提示条：已启用模式和当前值的颜色（默认：暖象牙白 #F5E6CC）。"
+        }
+      },
+      "4. Visuals::HudDimColor": {
+        "name": "暗色文字",
+        "desc": {
+          "src": "HUD hint bar and notifications: color of disabled modes and separators (Default: muted stone #8C8273).",
+          "zh": "界面提示条与通知：未启用模式和分隔符的颜色（默认：暗石色 #8C8273）。"
+        }
+      },
+      "5. Guide Rail (Add-on)::EnableGuideRail": {
+        "name": "启用导向轨",
+        "desc": {
+          "src": "Enable the Guide Rail module (smart axis lock for placing straight rows).",
+          "zh": "启用导向轨模块（摆成排构件时自动锁定轴向）。"
+        }
+      },
+      "5. Guide Rail (Add-on)::ToggleGuideRailKey": {
+        "name": "导向轨按键",
+        "desc": {
+          "src": "Key to toggle the guide rail on/off.",
+          "zh": "开关导向轨的按键。"
+        }
+      },
+      "5. Guide Rail (Add-on)::GuideRailColor": {
+        "name": "导向轨颜色",
+        "desc": {
+          "src": "Guide rail line and anchor color in HEX with alpha (Default: ember orange #FF8A4CFF).",
+          "zh": "导向轨线条与锚点的颜色，十六进制带透明度（默认：余烬橙 #FF8A4CFF）。"
+        }
+      },
+      "6. Slope Alignment (Add-on)::EnableSlopeSnapping": {
+        "name": "斜面吸附",
+        "desc": {
+          "src": "Align the grid and snapping to sloped surfaces (26°/45° roofs, ramps, rafters).",
+          "zh": "让网格和吸附跟随斜面（26°/45° 屋顶、坡道、椽木）。"
+        }
+      },
+      "7. Rugs & Carpets (Add-on)::EnableRugMode": {
+        "name": "启用地毯穿透",
+        "desc": {
+          "src": "Enable the rug pass-through module (placement ignores existing rugs and targets the floor beneath them).",
+          "zh": "启用地毯穿透模块（放置时忽略已有地毯，直接对准它下方的地板）。"
+        }
+      },
+      "7. Rugs & Carpets (Add-on)::ToggleRugModeKey": {
+        "name": "地毯穿透按键",
+        "desc": {
+          "src": "Key to toggle rug pass-through mode on/off.",
+          "zh": "开关地毯穿透模式的按键。"
+        }
+      },
+      "7. Rugs & Carpets (Add-on)::AutoRugMode": {
+        "name": "自动地毯穿透",
+        "desc": {
+          "src": "Automatically enable rug pass-through when a rug or carpet is selected in the build menu.",
+          "zh": "在建造菜单里选中地毯或长毯时，自动开启地毯穿透。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "1. General": {
+      "src": "1. General",
+      "zh": "1. 通用",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Master switch for PrecisionBuild mod.": {
+      "src": "Master switch for PrecisionBuild mod.",
+      "zh": "PrecisionBuild 的总开关。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "2. Hotkeys": {
+      "src": "2. Hotkeys",
+      "zh": "2. 快捷键",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle building grid on/off. B is completely free in Valheim.": {
+      "src": "Key to toggle building grid on/off. B is completely free in Valheim.",
+      "zh": "开关建造网格的按键。B 键在原版游戏里完全没有占用。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key to cycle through grid sizes (0.125m -> 0.25m -> 0.5m -> 1.0m).": {
+      "src": "Key to cycle through grid sizes (0.125m -> 0.25m -> 0.5m -> 1.0m).",
+      "zh": "循环切换网格尺寸的按键（0.125 米 → 0.25 米 → 0.5 米 → 1.0 米）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key to cycle rotation angle steps (90° -> 45° -> 22.5° -> 5°).": {
+      "src": "Key to cycle rotation angle steps (90° -> 45° -> 22.5° -> 5°).",
+      "zh": "循环切换每次旋转的角度的按键（90° → 45° → 22.5° → 5°）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle grid snap target between Intersections (corners) and Cell Centers.": {
+      "src": "Key to toggle grid snap target between Intersections (corners) and Cell Centers.",
+      "zh": "在交叉点（角）和格子中心之间切换网格吸附目标的按键。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "3. Grid": {
+      "src": "3. Grid",
+      "zh": "3. 网格",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Default grid cell size in meters (0.125, 0.25, 0.5, 1.0).": {
+      "src": "Default grid cell size in meters (0.125, 0.25, 0.5, 1.0).",
+      "zh": "默认网格单元格的大小，单位为米（0.125、0.25、0.5、1.0）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Default snap target mode: false = Intersections (corners), true = Cell Centers.": {
+      "src": "Default snap target mode: false = Intersections (corners), true = Cell Centers.",
+      "zh": "默认吸附到哪种目标：false = 交叉点（角），true = 格子中心。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Whether to display the semi-transparent grid on the surface.": {
+      "src": "Whether to display the semi-transparent grid on the surface.",
+      "zh": "是否在地面上画出半透明网格。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Whether to display the rectangular footprint boundary of the object being placed (Default: false).": {
+      "src": "Whether to display the rectangular footprint boundary of the object being placed (Default: false).",
+      "zh": "是否显示正在放置物件的矩形占地轮廓（默认：false）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Whether to display compact hotkey hints in the build mode HUD.": {
+      "src": "Whether to display compact hotkey hints in the build mode HUD.",
+      "zh": "是否在建造模式的 HUD 上显示精简的快捷键提示。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "If true, grid snapping applies to ALL building pieces (walls, floors, roofs, pillars, beams, chests, furniture, etc.).": {
+      "src": "If true, grid snapping applies to ALL building pieces (walls, floors, roofs, pillars, beams, chests, furniture, etc.).",
+      "zh": "开启后，网格吸附对所有建筑部件都生效（墙壁、地板、屋顶、立柱、横梁、箱子、家具等）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How many grid cells to draw in each direction around the cursor.": {
+      "src": "How many grid cells to draw in each direction around the cursor.",
+      "zh": "以光标为中心，向四周各画出多少个网格格子。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "4. Visuals": {
+      "src": "4. Visuals",
+      "zh": "4. 视觉",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Color of the surface grid in HEX with alpha. Major lines (every 1 m) use it as is, minor lines are drawn dimmer (Default: warm ivory #F5E6CC70).": {
+      "src": "Color of the surface grid in HEX with alpha. Major lines (every 1 m) use it as is, minor lines are drawn dimmer (Default: warm ivory #F5E6CC70).",
+      "zh": "地面网格的颜色，十六进制带透明度。主线（每 1 米）用原色，细线画得更淡（默认：暖象牙白 #F5E6CC70）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Color of the active snap marker: a cross for grid corners, a ring for cell centers (Default: amber gold #FFC857FF).": {
+      "src": "Color of the active snap marker: a cross for grid corners, a ring for cell centers (Default: amber gold #FFC857FF).",
+      "zh": "吸附标记的颜色：网格角点显示为十字，格心显示为圆环（默认：琥珀金 #FFC857FF）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Color of the projected piece footprint outline (Default: warm ivory #F5E6CCA0).": {
+      "src": "Color of the projected piece footprint outline (Default: warm ivory #F5E6CCA0).",
+      "zh": "构件预投影轮廓的颜色（默认：暖象牙白 #F5E6CCA0）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Thickness of major grid lines in meters (minor lines are 60% of it). Stays the same for every cell size.": {
+      "src": "Thickness of major grid lines in meters (minor lines are 60% of it). Stays the same for every cell size.",
+      "zh": "主网格线的粗细（米），细线为它的 60%。每种格子大小都保持不变。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "HUD hint bar and notifications: color of key labels and highlighted values (Default: amber gold #FFC857).": {
+      "src": "HUD hint bar and notifications: color of key labels and highlighted values (Default: amber gold #FFC857).",
+      "zh": "界面提示条与通知：按键名和高亮数值的颜色（默认：琥珀金 #FFC857）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "HUD hint bar: color of enabled modes and current values (Default: warm ivory #F5E6CC).": {
+      "src": "HUD hint bar: color of enabled modes and current values (Default: warm ivory #F5E6CC).",
+      "zh": "界面提示条：已启用模式和当前值的颜色（默认：暖象牙白 #F5E6CC）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "HUD hint bar and notifications: color of disabled modes and separators (Default: muted stone #8C8273).": {
+      "src": "HUD hint bar and notifications: color of disabled modes and separators (Default: muted stone #8C8273).",
+      "zh": "界面提示条与通知：未启用模式和分隔符的颜色（默认：暗石色 #8C8273）。",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.OnOff"
+      ],
+      "seg": "tips"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.OnOff"
+      ],
+      "seg": "tips"
+    },
+    "Enter": {
+      "src": "Enter",
+      "zh": "回车",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.KeyName"
+      ],
+      "seg": "tips"
+    },
+    "GUI/Text Shader": {
+      "src": "GUI/Text Shader",
+      "zh": "GUI/Text Shader",
+      "homes": [
+        "method:ValheimBuildGrid.GridRenderer.CreateMaterial"
+      ],
+      "seg": "tips"
+    },
+    "5. Guide Rail (Add-on)": {
+      "src": "5. Guide Rail (Add-on)",
+      "zh": "5. 导向轨（附加）",
+      "homes": [
+        "method:ValheimBuildGrid.GuideRailModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable the Guide Rail module (smart axis lock for placing straight rows).": {
+      "src": "Enable the Guide Rail module (smart axis lock for placing straight rows).",
+      "zh": "启用导向轨模块（摆成排构件时自动锁定轴向）。",
+      "homes": [
+        "method:ValheimBuildGrid.GuideRailModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle the guide rail on/off.": {
+      "src": "Key to toggle the guide rail on/off.",
+      "zh": "开关导向轨的按键。",
+      "homes": [
+        "method:ValheimBuildGrid.GuideRailModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Guide rail line and anchor color in HEX with alpha (Default: ember orange #FF8A4CFF).": {
+      "src": "Guide rail line and anchor color in HEX with alpha (Default: ember orange #FF8A4CFF).",
+      "zh": "导向轨线条与锚点的颜色，十六进制带透明度（默认：余烬橙 #FF8A4CFF）。",
+      "homes": [
+        "method:ValheimBuildGrid.GuideRailModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "6. Slope Alignment (Add-on)": {
+      "src": "6. Slope Alignment (Add-on)",
+      "zh": "6. 斜面贴合（附加）",
+      "homes": [
+        "method:ValheimBuildGrid.SlopeAlignmentModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Align the grid and snapping to sloped surfaces (26°/45° roofs, ramps, rafters).": {
+      "src": "Align the grid and snapping to sloped surfaces (26°/45° roofs, ramps, rafters).",
+      "zh": "让网格和吸附跟随斜面（26°/45° 屋顶、坡道、椽木）。",
+      "homes": [
+        "method:ValheimBuildGrid.SlopeAlignmentModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "7. Rugs & Carpets (Add-on)": {
+      "src": "7. Rugs & Carpets (Add-on)",
+      "zh": "7. 地毯与长毯（附加）",
+      "homes": [
+        "method:ValheimBuildGrid.RugPlacementModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Enable the rug pass-through module (placement ignores existing rugs and targets the floor beneath them).": {
+      "src": "Enable the rug pass-through module (placement ignores existing rugs and targets the floor beneath them).",
+      "zh": "启用地毯穿透模块（放置时忽略已有地毯，直接对准它下方的地板）。",
+      "homes": [
+        "method:ValheimBuildGrid.RugPlacementModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle rug pass-through mode on/off.": {
+      "src": "Key to toggle rug pass-through mode on/off.",
+      "zh": "开关地毯穿透模式的按键。",
+      "homes": [
+        "method:ValheimBuildGrid.RugPlacementModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Automatically enable rug pass-through when a rug or carpet is selected in the build menu.": {
+      "src": "Automatically enable rug pass-through when a rug or carpet is selected in the build menu.",
+      "zh": "在建造菜单里选中地毯或长毯时，自动开启地毯穿透。",
+      "homes": [
+        "method:ValheimBuildGrid.RugPlacementModule.InitConfig"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:ValheimBuildGrid.RugPlacementModule.PrePlacement"
+      ],
+      "seg": "tips"
+    },
+    "Grid step:": {
+      "src": "Grid step:",
+      "zh": "网格间距："
+    },
+    "Rotation step:": {
+      "src": "Rotation step:",
+      "zh": "旋转角度："
+    },
+    "grid corners": {
+      "src": "grid corners",
+      "zh": "网格角点",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.SnapTargetChanged"
+      ]
+    },
+    "cell centers": {
+      "src": "cell centers",
+      "zh": "格心",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.SnapTargetChanged"
+      ]
+    },
+    "Guide rail:": {
+      "src": "Guide rail:",
+      "zh": "导向轨："
+    },
+    "Rug pass-through:": {
+      "src": "Rug pass-through:",
+      "zh": "地毯穿透："
+    },
+    "·  onto the floor below": {
+      "src": "·  onto the floor below",
+      "zh": "·  落到下方地板"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Snap: {0}",
+      "replacement": "吸附：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:BuildGridLocalization::Accent"
+      ],
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.SnapTargetChanged"
+      ]
+    },
+    {
+      "template": "{0:0.###} m",
+      "replacement": "{0:0.###} 米",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.Meters"
+      ]
+    },
+    {
+      "template": "Rug Placement Mode toggled: {0}",
+      "replacement": "地毯放置模式已切换：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimBuildGrid.RugPlacementModule.HandleInput"
+      ]
+    },
+    {
+      "template": "Build Grid: <color=#00FFAA>ON</color> [{0:0.##}m]",
+      "replacement": "建造网格：<color=#00FFAA>开启</color> [{0:0.##}米]",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.GridToggleStatus"
+      ]
+    },
+    {
+      "template": "Grid Step: <color=#FFFFFF>{0:0.##}m</color>",
+      "replacement": "网格间距：<color=#FFFFFF>{0:0.##} 米</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.GridStepChanged"
+      ]
+    },
+    {
+      "template": "Rotation Step: <color=#FFFFFF>{0:0.#}°</color>",
+      "replacement": "旋转角度：<color=#FFFFFF>{0:0.#}°</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.RotationStepChanged"
+      ]
+    },
+    {
+      "template": "<color=#EAA623>[{0}]</color> Grid: <color=#888888>OFF</color>",
+      "replacement": "<color=#EAA623>[{0}]</color> 网格：<color=#888888>关</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "slotSrc": [
+        "op:Ldarg_0"
+      ],
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.CompactKeyHint"
+      ]
+    },
+    {
+      "template": "<color=#EAA623>[{0}]</color> Grid: <color=#00FFAA>ON</color>    <color=#EAA623>[{1}]</color> Step: <color=#FFFFFF>{2:0.##}m</color>    <color=#EAA623>[{3}]</color> Angle: <color=#FFFFFF>{4:0.#}°</color>    <color=#EAA623>[{5}]</color> <color=#00FFAA>Centers</color>",
+      "replacement": "<color=#EAA623>[{0}]</color> 网格：<color=#00FFAA>开启</color>    <color=#EAA623>[{1}]</color> 步长：<color=#FFFFFF>{2:0.##}米</color>    <color=#EAA623>[{3}]</color> 角度：<color=#FFFFFF>{4:0.#}°</color>    <color=#EAA623>[{5}]</color> <color=#00FFAA>居中</color>",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_0",
+        "op:Ldarg_1",
+        "op:Box",
+        "op:Ldarg_2",
+        "op:Box",
+        "op:Ldarg_3"
+      ],
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.CompactKeyHint"
+      ]
+    },
+    {
+      "template": "Build Grid: {0} [{1:0.##}m]",
+      "replacement": "建造网格：{0} [{1:0.##} 米]",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.GridToggleStatus"
+      ]
+    },
+    {
+      "template": "<color=#EAA623>[{0}]</color> Grid: <color=#00FFAA>ON</color>    <color=#EAA623>[{1}]</color> Step: <color=#FFFFFF>{2:0.##}m</color>    <color=#EAA623>[{3}]</color> Angle: <color=#FFFFFF>{4:0.#}°</color>    <color=#EAA623>[{5}]</color> <color=#00FFAA>{6}</color>",
+      "replacement": "<color=#EAA623>[{0}]</color> 网格：<color=#00FFAA>开</color>    <color=#EAA623>[{1}]</color> 间距：<color=#FFFFFF>{2:0.##} 米</color>    <color=#EAA623>[{3}]</color> 角度：<color=#FFFFFF>{4:0.#}°</color>    <color=#EAA623>[{5}]</color> <color=#00FFAA>{6}</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ValheimBuildGrid.BuildGridLocalization.CompactKeyHint"
+      ]
+    },
+    {
+      "pattern": "Snap Target: <color=#00FFAA>Intersections</color>",
+      "replacement": "吸附目标：<color=#00FFAA>交点</color>",
+      "chain": true
+    },
+    {
+      "pattern": "Snap Target: <color=#00FFAA>Cell Centers</color>",
+      "replacement": "吸附目标：<color=#00FFAA>格心</color>",
+      "chain": true
+    },
+    {
+      "template": "{0} v{1} loaded successfully! Hotkeys: Toggle=[{2}], Size=[{3}], Rotation=[{4}], Target=[{5}]",
+      "replacement": "{0} v{1} 加载成功！快捷键：开关=[{2}]，尺寸=[{3}]，旋转=[{4}]，目标=[{5}]",
+      "scope": "local"
+    }
+  ]
+}

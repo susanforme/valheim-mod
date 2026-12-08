@@ -1,0 +1,682 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "balrond.astafaraios.BalrondFurnitureReborn",
+    "targetName": "BalrondFurnitureReborn",
+    "targetVersion": "1.3.1",
+    "displayName": "Furniture Reborn - 家具重生",
+    "md5": "8455f33a221d8f5249f1dd78d6f1c824",
+    "size": 75052544
+  },
+  "objects": {
+    "config_section": {
+      "Diagnostics": "诊断"
+    },
+    "config": {
+      "Diagnostics::Enable detailed diagnostics": {
+        "name": "启用详细诊断",
+        "desc": {
+          "src": "Writes detailed BalrondFurnitureReborn diagnostic reports and enables debug-level lifecycle logging. Local-only; does not affect gameplay or save data.",
+          "zh": "输出详细的 BalrondFurnitureReborn 诊断报告，并开启调试级的生命周期日志。仅本地生效，不影响玩法与存档。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Master Mixer": {
+      "src": "Master Mixer",
+      "zh": "主混音器",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.IsGenericMasterName"
+      ],
+      "seg": "names"
+    },
+    "Particles/Standard Surface": {
+      "src": "Particles/Standard Surface",
+      "zh": "Particles/Standard Surface",
+      "homes": [
+        "method:BalrondFurnitureReborn.ShaderReplacment.GetTargetShaderCandidates"
+      ],
+      "seg": "names",
+      "zhsrc": "reuse"
+    },
+    "Particles/Standard Unlit": {
+      "src": "Particles/Standard Unlit",
+      "zh": "Particles/Standard Unlit",
+      "homes": [
+        "method:BalrondFurnitureReborn.ShaderReplacment.GetTargetShaderCandidates"
+      ],
+      "seg": "names",
+      "zhsrc": "reuse"
+    },
+    "Amber": {
+      "src": "Amber",
+      "zh": "琥珀",
+      "homes": [
+        "method:DatabaseAddMethods.IsObjectDbValid"
+      ],
+      "seg": "dialogs"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:BuildPieceTableService.SetupScene",
+        "method:BuildPieceTableService.SetupObjectDb",
+        "method:BuildPieceTableService..cctor",
+        "method:TableMapper.InitializeFromObjectDb"
+      ],
+      "seg": "dialogs"
+    },
+    "sfx_/vfx_/fx_ GameObject name": {
+      "src": "sfx_/vfx_/fx_ GameObject name",
+      "zh": "sfx_/vfx_/fx_ 游戏对象名称",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifySource"
+      ],
+      "seg": "tips"
+    },
+    "ZSFX context": {
+      "src": "ZSFX context",
+      "zh": "ZSFX 上下文",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifySource"
+      ],
+      "seg": "tips"
+    },
+    "default SFX fallback": {
+      "src": "default SFX fallback",
+      "zh": "默认音效回退",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifySource"
+      ],
+      "seg": "tips"
+    },
+    "effect": {
+      "src": "effect",
+      "zh": "效果",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ],
+      "seg": "tips"
+    },
+    "matching runtime mixer-group name": {
+      "src": "matching runtime mixer-group name",
+      "zh": "匹配的运行时混音组名称",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ClassifyOldMixerGroup"
+      ],
+      "seg": "tips"
+    },
+    "Master": {
+      "src": "Master",
+      "zh": "大师",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.IsGenericMasterName",
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ],
+      "seg": "tips"
+    },
+    "OK": {
+      "src": "OK",
+      "zh": "确定",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.ApplyBinding"
+      ],
+      "seg": "tips"
+    },
+    "Furniture audio routing has unresolved prefab sources. Inspect AudioRouting.txt.": {
+      "src": "Furniture audio routing has unresolved prefab sources. Inspect AudioRouting.txt.",
+      "zh": "",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.WriteRoutingDiagnostics"
+      ],
+      "seg": "tips"
+    },
+    "Music": {
+      "src": "Music",
+      "zh": "音乐",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Effects": {
+      "src": "Effects",
+      "zh": "效果",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ],
+      "seg": "tips"
+    },
+    "Runtime SFX mixer group was not found. Unresolved SFX routes will be left unchanged; Master is not an equivalent substitute.": {
+      "src": "Runtime SFX mixer group was not found. Unresolved SFX routes will be left unchanged; Master is not an equivalent substitute.",
+      "zh": "未找到运行时音效混音组。未解析的音效路由将保持不变；Master 不是等效替代。",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ],
+      "seg": "tips"
+    },
+    "Cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:BalrondFurnitureReborn.ModResourceLoader.AddPlantsToCultivator"
+      ],
+      "seg": "tips"
+    },
+    "Particles/Standard Surface2": {
+      "src": "Particles/Standard Surface2",
+      "zh": "Particles/Standard Surface2",
+      "homes": [
+        "method:BalrondFurnitureReborn.ShaderReplacment.GetTargetShaderCandidates"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "Particles/Standard Unlit2": {
+      "src": "Particles/Standard Unlit2",
+      "zh": "Particles/Standard Unlit2",
+      "homes": [
+        "method:BalrondFurnitureReborn.ShaderReplacment.GetTargetShaderCandidates"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "absent (standalone mode)": {
+      "src": "absent (standalone mode)",
+      "zh": "缺失（独立模式）",
+      "homes": [
+        "method:BalrondFurnitureReborn.BaoCompatibilityService.Describe"
+      ],
+      "seg": "tips"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Chain": {
+      "src": "Chain",
+      "zh": "锁链",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "homes": [
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece",
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.createReq",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService/<EnumerateCandidates>d__4.MoveNext",
+        "method:BalrondFurnitureReborn.Resource..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dandelion": {
+      "src": "Dandelion",
+      "zh": "蒲公英",
+      "homes": [
+        "method:BalrondFurnitureReborn.BalrondPlanter..cctor",
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Diagnostics": {
+      "src": "Diagnostics",
+      "zh": "诊断",
+      "homes": [
+        "method:BalrondFurnitureReborn.FurnitureConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enable detailed diagnostics": {
+      "src": "Enable detailed diagnostics",
+      "zh": "启用详细诊断",
+      "homes": [
+        "method:BalrondFurnitureReborn.FurnitureConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Writes detailed BalrondFurnitureReborn diagnostic reports and enables debug-level lifecycle logging. Local-only; does not affect gameplay or save data.": {
+      "src": "Writes detailed BalrondFurnitureReborn diagnostic reports and enables debug-level lifecycle logging. Local-only; does not affect gameplay or save data.",
+      "zh": "输出详细的 BalrondFurnitureReborn 诊断报告，并开启调试级的生命周期日志。仅本地生效，不影响玩法与存档。",
+      "homes": [
+        "method:BalrondFurnitureReborn.FurnitureConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Lantern": {
+      "src": "Lantern",
+      "zh": "矮人灯笼",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Thistle": {
+      "src": "Thistle",
+      "zh": "蓟草",
+      "homes": [
+        "method:BalrondFurnitureReborn.BalrondPlanter..cctor",
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Blackwood": {
+      "src": "Blackwood",
+      "zh": "灰烬之木",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Ruby": {
+      "src": "Ruby",
+      "zh": "红宝石",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Honey": {
+      "src": "Honey",
+      "zh": "蜂蜜",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Crystal": {
+      "src": "Crystal",
+      "zh": "水晶",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "Ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "冥雾",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ],
+      "seg": "tips"
+    },
+    "chest": {
+      "src": "chest",
+      "zh": "箱子",
+      "homes": [
+        "method:BalrondFurnitureReborn.PieceMetadataCompat.InferUsageTags"
+      ],
+      "seg": "tips"
+    },
+    "fire": {
+      "src": "fire",
+      "zh": "火焰",
+      "homes": [
+        "method:BalrondFurnitureReborn.PieceMetadataCompat.InferUsageTags"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:BalrondFurnitureReborn.TranslationRuntime.Apply"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ],
+      "seg": "tips"
+    },
+    "old mixer-group name:": {
+      "src": "old mixer-group name:",
+      "zh": ""
+    },
+    "as AudioMixer:": {
+      "src": "as AudioMixer:",
+      "zh": ""
+    },
+    "References inspected:": {
+      "src": "References inspected:",
+      "zh": "检查过的引用："
+    },
+    "References resolved:": {
+      "src": "References resolved:",
+      "zh": "解析成功的引用："
+    },
+    "Furniture initialization failed:": {
+      "src": "Furniture initialization failed:",
+      "zh": "家具初始化失败："
+    },
+    "[DUPLICATE ITEM]": {
+      "src": "[DUPLICATE ITEM]",
+      "zh": ""
+    },
+    "[no Piece]": {
+      "src": "[no Piece]",
+      "zh": "",
+      "homes": [
+        "method:BalrondFurnitureReborn.PieceMetadataCompat.Audit"
+      ]
+    }
+  },
+  "tokens": {
+    "mp_norse_m_meistari": {
+      "src": "Master",
+      "zh": "大师",
+      "homes": [
+        "method:Balrond.Shared.AudioRoutingService.IsGenericMasterName",
+        "method:Balrond.Shared.AudioRoutingService/RuntimeMixerCatalog.Rebuild"
+      ]
+    },
+    "mp_panel_cmd_cultivator": {
+      "src": "Cultivator",
+      "zh": "耕地钯",
+      "homes": [
+        "method:BalrondFurnitureReborn.ModResourceLoader.AddPlantsToCultivator"
+      ]
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor"
+      ]
+    },
+    "carturpins_raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "carturpins_cloudberry": {
+      "src": "Cloudberry",
+      "zh": "云莓",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "mp_choice_blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "mp_shipkit_row_lantern": {
+      "src": "Lantern",
+      "zh": "矮人灯笼",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "carturpins_copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "mp_choice_guck": {
+      "src": "Guck",
+      "zh": "树脓",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "vc_grimpybox_ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "冥雾",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "mp_goals_stat_BuildClusterFurniture": {
+      "src": "Furniture",
+      "zh": "家具",
+      "zhsrc": "reuse"
+    },
+    "ecr_recap_type_cart": {
+      "src": "cart",
+      "zh": "板车",
+      "homes": [
+        "method:BalrondFurnitureReborn.PieceMetadataCompat.InferUsageTags"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:BalrondFurnitureReborn.AudioManAwakePatch.TargetMethod",
+        "method:BalrondFurnitureReborn.ObjectDbAwakePatch.TargetMethod",
+        "method:BalrondFurnitureReborn.ZNetSceneAwakePatch.TargetMethod"
+      ],
+      "zhsrc": "reuse"
+    },
+    "carturpins_carrot": {
+      "src": "Carrot",
+      "zh": "胡萝卜",
+      "homes": [
+        "method:BalrondFurnitureReborn.BalrondPlanter..cctor"
+      ]
+    },
+    "carturpins_onion": {
+      "src": "Onion",
+      "zh": "洋葱",
+      "homes": [
+        "method:BalrondFurnitureReborn.BalrondPlanter..cctor"
+      ]
+    },
+    "tag_garlic_bal": {
+      "src": "Garlic",
+      "zh": "大蒜",
+      "homes": [
+        "method:BalrondFurnitureReborn.BalrondPlanter..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LitJson2.JsonData",
+        "method:LitJson2.JsonMapper.AddArrayMetadata",
+        "method:LitJson2.JsonMapper.AddObjectMetadata",
+        "method:LitJson2.JsonMapper.AddTypeProperties"
+      ]
+    },
+    "ecf_essence_stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece",
+        "method:BalrondFurnitureReborn.PrefabIdCompatibilityService..cctor"
+      ]
+    },
+    "enemy_root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:BalrondFurnitureReborn.BuildPieceBuilder.EditBuildPiece"
+      ]
+    },
+    "language_english": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:BalrondFurnitureReborn.TranslationRuntime.Apply"
+      ]
+    }
+  },
+  "tables": {
+    "BalrondFurnitureReborn.PrefabIdCompatibilityService": {
+      "BellMetal_bal": "Brass_bal",
+      "BellMetalScrap_bal": "BrassScrap_bal",
+      "BellMetalChain_bal": "BrassChain_bal",
+      "BlueBasalt_bal": "WhiteMarble_bal",
+      "Brass_bal": "Bronze",
+      "BrassScrap_bal": "CopperScrap",
+      "BrassChain_bal": "Chain",
+      "WhiteMarble_bal": "Grausten",
+      "DarksteelNails_bal": "IronNails",
+      "WoodNails_bal": "Wood",
+      "HardWood_bal": "FineWood",
+      "Clay_bal": "Stone",
+      "ClayBrick_bal": "Stone",
+      "Gabro_bal": "Stone",
+      "StrawThread_bal": "LinenThread",
+      "Straw_bal": "Wood",
+      "Moss_bal": "Dandelion",
+      "Cheese_bal": "CookedMeat"
+    },
+    "BalrondFurnitureReborn.TableMapper": {
+      "cauldron": "piece_cauldron",
+      "workbench": "piece_workbench",
+      "heavyWorkbench": "piece_heavy_workbench_bal",
+      "forge": "forge",
+      "ironworks": "piece_metalworks_bal",
+      "blackforge": "blackforge",
+      "stoneCutter": "piece_stonecutter",
+      "artisian": "piece_artisanstation",
+      "runeforge": "piece_runeforge_bal",
+      "magetable": "piece_magetable",
+      "fletcher": "piece_fletcher_bal",
+      "tannery": "piece_tannery_bal",
+      "grill": "piece_grill_bal",
+      "alchemylab": "piece_alchemylab_bal"
+    }
+  }
+}

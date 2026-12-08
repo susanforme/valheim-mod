@@ -1,0 +1,1050 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "potto007.OttoAura",
+    "targetName": "OttoAura",
+    "targetVersion": "1.5.4",
+    "displayName": "Otto Aura - 奥托光环",
+    "md5": "2a24d9628676aa454a7b4293b4f99e28",
+    "size": 172544
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Aura": "光环",
+      "CraftingStations": "制作台",
+      "AuraBoost": "光环加速",
+      "AuraMove": "光环搬运",
+      "AuraTrade": "光环交易",
+      "AuraDispel": "光环驱散"
+    },
+    "config": {
+      "General::LockConfiguration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Aura::HealPerSecond": {
+        "name": "每秒治疗量",
+        "desc": {
+          "src": "Health restored each second to a permitted player inside an active ward. 0 turns healing off. [Synced with Server]",
+          "zh": "激活的守护结界内每秒为获准玩家恢复的生命值。0 表示关闭治疗。 [与服务器同步]"
+        }
+      },
+      "Aura::RepairPercentPerTick": {
+        "name": "每节拍修理百分比",
+        "desc": {
+          "src": "Percent of an item's maximum durability restored each tick, for worn gear carried by a permitted player inside an active ward. 0 turns repair off. [Synced with Server]",
+          "zh": "激活的守护结界内，获准玩家穿戴装备每个节拍恢复的耐久百分比。0 表示关闭修理。 [与服务器同步]"
+        }
+      },
+      "Aura::CoinsPerItemTick": {
+        "name": "每件每节拍金币",
+        "desc": {
+          "src": "Coins charged to the OttoPay Merchant Bank balance for each item repaired in a tick. The player must turn AuraPay on in OttoPay. 0 makes repair free. [Synced with Server]",
+          "zh": "每个节拍每修理一件物品向 OttoPay 商人银行余额收取的金币。玩家需在 OttoPay 中开启 AuraPay。0 表示免费修理。 [与服务器同步]"
+        }
+      },
+      "Aura::TickSeconds": {
+        "name": "节拍间隔（秒）",
+        "desc": {
+          "src": "Seconds between aura ticks. [Synced with Server]",
+          "zh": "光环节拍之间的秒数。 [与服务器同步]"
+        }
+      },
+      "Aura::ShowHealText": {
+        "name": "显示治疗飘字",
+        "desc": {
+          "src": "If on, each heal tick shows a floating heal number. [Not Synced with Server]",
+          "zh": "开启后，每次治疗节拍显示飘字治疗数值。 [未与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "CraftingStations::PreventCraftingStationRepair": {
+        "name": "禁止工作台修理",
+        "desc": {
+          "src": "If on, players cannot repair items at crafting stations and must use a ward aura. [Synced with Server]",
+          "zh": "开启后，玩家无法在工作站修理物品，必须使用守护结界光环。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "AuraBoost::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "If on, Merchant Bank members with AuraPay on in OttoPay drain less stamina while running on roads and trails. [Synced with Server]",
+          "zh": "开启后，在 OttoPay 中开启了 AuraPay 的商人银行成员在道路和小径上奔跑时消耗更少耐力。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "AuraBoost::StaminaUsageTrail": {
+        "name": "小径耐力消耗",
+        "desc": {
+          "src": "Run stamina drain on dirt paths, wood and metal, as a fraction of vanilla. 1 is vanilla, 0 is no drain. [Synced with Server]",
+          "zh": "在土路、木质与金属路面上奔跑的耐力消耗（相对原版的比例）。1 为原版，0 为无消耗。 [与服务器同步]"
+        }
+      },
+      "AuraBoost::StaminaUsageRoad": {
+        "name": "道路耐力消耗",
+        "desc": {
+          "src": "Run stamina drain on paved roads and stone, as a fraction of vanilla. 1 is vanilla, 0 is no drain. [Synced with Server]",
+          "zh": "在铺装道路和石面上奔跑的耐力消耗（相对原版的比例）。1 为原版，0 为无消耗。 [与服务器同步]"
+        }
+      },
+      "AuraBoost::ShowStatusIcon": {
+        "name": "显示状态图标",
+        "desc": {
+          "src": "If on, the AuraBoost icon shows in the status bar while the effect is active. [Synced with Server]",
+          "zh": "开启后，效果激活时状态栏显示「光环加成」图标。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "AuraMove::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "If on, the Merchant Guild will move placed objects for a fee while AuraPay is active. [Synced with Server]",
+          "zh": "开启后，AuraPay 激活时商会会收费搬运已放置的物件。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "AuraMove::Coins": {
+        "name": "货币",
+        "desc": {
+          "src": "Coins charged to the Merchant Bank balance per completed move. 0 makes moving free, but AuraPay must still be on. [Synced with Server]",
+          "zh": "每次完成搬运向商人银行余额收取的金币。0 表示免费，但仍需开启 AuraPay。 [与服务器同步]"
+        }
+      },
+      "AuraMove::MaxMoveDistance": {
+        "name": "最大搬运距离",
+        "desc": {
+          "src": "How far in metres the destination may sit from where the object stands now. [Synced with Server]",
+          "zh": "目的地距物件当前位置允许的最大距离（米）。 [与服务器同步]"
+        }
+      },
+      "AuraMove::SupportIsImmovable": {
+        "name": "承重部件不可搬",
+        "desc": {
+          "src": "If on, non-furniture pieces that carry structural load cannot be moved. [Synced with Server]",
+          "zh": "开启后，承重的非家具部件无法搬运。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "AuraMove::AllowedPrefabs": {
+        "name": "允许的预制件",
+        "desc": {
+          "src": "Comma-separated prefab names that skip every eligibility restriction and can always be moved. [Synced with Server]",
+          "zh": "逗号分隔的预制件名，这些物件不受任何限制、始终可以搬运。 [与服务器同步]"
+        }
+      },
+      "AuraMove::DeniedPrefabs": {
+        "name": "禁止的预制件",
+        "desc": {
+          "src": "Comma-separated prefab names that can never be moved. [Synced with Server]",
+          "zh": "逗号分隔的预制件名，这些物件永远无法搬运。 [与服务器同步]"
+        }
+      },
+      "AuraMove::ShimmerSeconds": {
+        "name": "微光时长（秒）",
+        "desc": {
+          "src": "Total duration of the shrink and grow animation. 0 snaps and only plays the stage effects. [Synced with Server]",
+          "zh": "缩小与放回动画的总时长。0 表示瞬间完成，只播放各阶段特效。 [与服务器同步]"
+        }
+      },
+      "AuraMove::GrabEffects": {
+        "name": "抓取特效",
+        "desc": {
+          "src": "Comma-separated vanilla effect prefabs played for you alone when the Guild takes hold of an object. [Synced with Server]",
+          "zh": "商会拿起物件时仅为你播放的原版特效预制件（逗号分隔）。 [与服务器同步]"
+        }
+      },
+      "AuraMove::DepartEffects": {
+        "name": "离开特效",
+        "desc": {
+          "src": "Comma-separated vanilla effect prefabs played at the old spot as the object leaves it. [Synced with Server]",
+          "zh": "物件离开原位置时在原处播放的原版特效预制件（逗号分隔）。 [与服务器同步]"
+        },
+        "value": {
+          "src": "vfx_Potion_eitr_minor,sfx_OpenPortal",
+          "zh": ""
+        }
+      },
+      "AuraMove::TravelEffect": {
+        "name": "飞行特效",
+        "desc": {
+          "src": "One vanilla effect prefab flown along an arc from the old spot to the new one during the shimmer. Blank flies nothing. [Synced with Server]",
+          "zh": "微光阶段沿弧线从原位置飞往新位置的一个原版特效预制件。留空则不飞行。 [与服务器同步]"
+        }
+      },
+      "AuraMove::ArriveEffects": {
+        "name": "抵达特效",
+        "desc": {
+          "src": "Comma-separated vanilla effect prefabs played at the new spot as the object grows back in, alongside the piece's own place effect. [Synced with Server]",
+          "zh": "物件在新位置放回时，与其自带放置特效一同播放的原版特效预制件（逗号分隔）。 [与服务器同步]"
+        }
+      },
+      "AuraMove::FinishEffects": {
+        "name": "完成特效",
+        "desc": {
+          "src": "Comma-separated vanilla effect prefabs played at the new spot once the object is whole again. [Synced with Server]",
+          "zh": "物件在新位置完全复原后播放的原版特效预制件（逗号分隔）。 [与服务器同步]"
+        }
+      },
+      "AuraMove::MoveKey": {
+        "name": "搬运快捷键",
+        "desc": {
+          "src": "Keyboard shortcut that takes the hammer out and selects Guild Move, and puts it away again. [Not Synced with Server]",
+          "zh": "掏出锤子并选中「商会搬运」、用完再收回的键盘快捷键。 [未与服务器同步]"
+        }
+      },
+      "AuraTrade::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "If on, Merchant Bank members with AuraPay on can sell valuables to the Merchant Guild by dropping them on the Merchant Bank balance, or all at once at the ward, while inside a ward they may use. Needs OttoPay 1.6.0. [Synced with Server]",
+          "zh": "开启后，已开启 AuraPay 的商人银行成员可把贵重物丢到商人银行余额上出售给商会；若身处可用的守护结界内，也可在结界处一次性全部出售。需要 OttoPay 1.6.0。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "AuraTrade::FlatFee": {
+        "name": "固定抽成",
+        "desc": {
+          "src": "Coins the AuraPay network keeps from every trade, however large. Charged once per trade, so one big trade keeps more coins than several small ones. [Synced with Server]",
+          "zh": "AuraPay 网络从每笔交易中抽成的固定金币，不论金额大小。每笔交易只收一次，所以一笔大额交易比多笔小额交易更省。 [与服务器同步]"
+        }
+      },
+      "AuraTrade::PercentFee": {
+        "name": "百分比抽成",
+        "desc": {
+          "src": "Percent of a trade's gross worth the AuraPay network keeps on top of FlatFee, rounded up to whole coins. [Synced with Server]",
+          "zh": "除固定抽成外，AuraPay 网络再按交易总额百分比抽取的金币，向上取整。 [与服务器同步]"
+        }
+      },
+      "AuraTrade::DeniedItems": {
+        "name": "不收购物品",
+        "desc": {
+          "src": "Comma-separated item prefab names the Merchant Guild will not buy, for example Ruby,AmberPearl. Coins are never bought. [Synced with Server]",
+          "zh": "商会不收购的物品预制件名（逗号分隔），例如 Ruby,AmberPearl。金币永远不会被收购。 [与服务器同步]"
+        }
+      },
+      "AuraTrade::ShimmerSeconds": {
+        "name": "微光时长（秒）",
+        "desc": {
+          "src": "How long a sold valuable takes to shrink away into the ward. 0 plays only the effects. [Synced with Server]",
+          "zh": "售出的贵重物缩入结界所需的时长。0 表示只播放特效。 [与服务器同步]"
+        }
+      },
+      "AuraTrade::DepartEffects": {
+        "name": "离开特效",
+        "desc": {
+          "src": "Comma-separated vanilla effect prefabs played where the sold valuable appears in front of the seller. Every player nearby sees the sale. [Synced with Server]",
+          "zh": "售出的贵重物出现在卖家面前时播放的原版特效预制件（逗号分隔）。附近所有玩家都能看到交易。 [与服务器同步]"
+        },
+        "value": {
+          "src": "vfx_Potion_eitr_minor,sfx_OpenPortal",
+          "zh": ""
+        }
+      },
+      "AuraTrade::TravelEffect": {
+        "name": "飞行特效",
+        "desc": {
+          "src": "One vanilla effect prefab flown with the sold valuable into the ward. Blank flies nothing. [Synced with Server]",
+          "zh": "随售出的贵重物一起飞入结界的一个原版特效预制件。留空则不飞行。 [与服务器同步]"
+        }
+      },
+      "AuraTrade::ArriveEffects": {
+        "name": "抵达特效",
+        "desc": {
+          "src": "Comma-separated vanilla effect prefabs played at the ward as the sold valuable reaches it. [Synced with Server]",
+          "zh": "售出的贵重物抵达结界时在结界处播放的原版特效预制件（逗号分隔）。 [与服务器同步]"
+        }
+      },
+      "AuraDispel::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "If on, a lit Wisp Torch also clears the distance fog inside the radius where it clears the Mists. Free, and only changes what players see. [Synced with Server]",
+          "zh": "开启后，点亮的鬼火火炬在驱散迷雾的半径内同时驱散距离雾。免费，且只改变玩家的视野。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "AuraDispel::RadiusScale": {
+        "name": "范围倍率",
+        "desc": {
+          "src": "Size of the fog-free bubble, as a multiple of the radius where the torch clears the Mists. [Synced with Server]",
+          "zh": "无雾区域的大小（相对火炬驱散迷雾半径的倍数）。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Coins": {
+      "src": "Coins",
+      "zh": "货币",
+      "seg": "native"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "native"
+    },
+    "Guild Move": {
+      "src": "Guild Move",
+      "zh": "公会搬运",
+      "seg": "names"
+    },
+    "Merchant Guild": {
+      "src": "Merchant Guild",
+      "zh": "商人公会",
+      "seg": "names"
+    },
+    "is idle": {
+      "src": "is idle",
+      "zh": "处于待机",
+      "homes": [
+        "method:WardAura.HoverLine"
+      ],
+      "seg": "hover"
+    },
+    "heals you": {
+      "src": "heals you",
+      "zh": "为你治疗",
+      "homes": [
+        "method:WardAura.HoverLine"
+      ],
+      "seg": "hover"
+    },
+    "repairs your gear": {
+      "src": "repairs your gear",
+      "zh": "修理你的装备",
+      "homes": [
+        "method:WardAura.HoverLine"
+      ],
+      "seg": "hover"
+    },
+    "heals you and repairs your gear": {
+      "src": "heals you and repairs your gear",
+      "zh": "为你治疗并修理装备",
+      "homes": [
+        "method:WardAura.HoverLine"
+      ],
+      "seg": "hover"
+    },
+    "Skill gain factor": {
+      "src": "Skill gain factor",
+      "zh": "技能经验倍率",
+      "seg": "tips"
+    },
+    "The rate at which you gain experience for the skill.": {
+      "src": "The rate at which you gain experience for the skill.",
+      "zh": "你获取该技能经验的速度。",
+      "seg": "tips"
+    },
+    "Skill effect factor": {
+      "src": "Skill effect factor",
+      "zh": "技能效果倍率",
+      "seg": "tips"
+    },
+    "The power of the skill, based on the default power.": {
+      "src": "The power of the skill, based on the default power.",
+      "zh": "技能强度，以默认强度为基准。",
+      "seg": "tips"
+    },
+    "Skill loss": {
+      "src": "Skill loss",
+      "zh": "技能损失",
+      "seg": "tips"
+    },
+    "How much experience to lose on death.": {
+      "src": "How much experience to lose on death.",
+      "zh": "死亡时损失多少经验。",
+      "seg": "tips"
+    },
+    "Skill increased": {
+      "src": "Skill increased",
+      "zh": "技能提升",
+      "seg": "tips"
+    },
+    "Skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "alias": {
+      "src": "alias",
+      "zh": "别名",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": " 开启后，该配置将锁定，仅服务器管理员可更改。",
+      "seg": "tips"
+    },
+    "If on, each heal tick shows a floating heal number.": {
+      "src": "If on, each heal tick shows a floating heal number.",
+      "zh": "开启后，每次治疗跳动都会显示漂浮的治疗数字。",
+      "seg": "tips"
+    },
+    "If on, players cannot repair items at crafting stations and must use a ward aura.": {
+      "src": "If on, players cannot repair items at crafting stations and must use a ward aura.",
+      "zh": "开启后，玩家无法在工作台修理物品，必须使用结界灵气。",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "If on, Merchant Bank members with AuraPay on in OttoPay drain less stamina while running on roads and trails.": {
+      "src": "If on, Merchant Bank members with AuraPay on in OttoPay drain less stamina while running on roads and trails.",
+      "zh": "开启后，在 OttoPay 中开启 AuraPay 的商人银行成员在道路和小径上奔跑时消耗更少耐力。",
+      "seg": "tips"
+    },
+    "If on, the AuraBoost icon shows in the status bar while the effect is active.": {
+      "src": "If on, the AuraBoost icon shows in the status bar while the effect is active.",
+      "zh": "开启后，AuraBoost 生效期间状态栏会显示其图标。",
+      "seg": "tips"
+    },
+    "If on, the Merchant Guild will move placed objects for a fee while AuraPay is active.": {
+      "src": "If on, the Merchant Guild will move placed objects for a fee while AuraPay is active.",
+      "zh": "开启后，AuraPay 生效期间商人公会会收取费用搬运已放置的物件。",
+      "seg": "tips"
+    },
+    "If on, non-furniture pieces that carry structural load cannot be moved.": {
+      "src": "If on, non-furniture pieces that carry structural load cannot be moved.",
+      "zh": "开启后，承重的非家具部件无法被搬运。",
+      "seg": "tips"
+    },
+    "Comma-separated prefab names that skip every eligibility restriction and can always be moved.": {
+      "src": "Comma-separated prefab names that skip every eligibility restriction and can always be moved.",
+      "zh": "逗号分隔的 prefab 名单，这些物件不受任何限制，随时可以搬运。",
+      "seg": "tips"
+    },
+    "Comma-separated prefab names that can never be moved.": {
+      "src": "Comma-separated prefab names that can never be moved.",
+      "zh": "逗号分隔的 prefab 名单，这些物件永远无法被搬运。",
+      "seg": "tips"
+    },
+    "Comma-separated vanilla effect prefabs played for you alone when the Guild takes hold of an object.": {
+      "src": "Comma-separated vanilla effect prefabs played for you alone when the Guild takes hold of an object.",
+      "zh": "逗号分隔的原版特效 prefab，公会抓起物件时仅向你播放。",
+      "seg": "tips"
+    },
+    "Comma-separated vanilla effect prefabs played at the old spot as the object leaves it.": {
+      "src": "Comma-separated vanilla effect prefabs played at the old spot as the object leaves it.",
+      "zh": "逗号分隔的原版特效 prefab，物件离开原位时在原位播放。",
+      "seg": "tips"
+    },
+    "One vanilla effect prefab flown along an arc from the old spot to the new one during the shimmer. Blank flies nothing.": {
+      "src": "One vanilla effect prefab flown along an arc from the old spot to the new one during the shimmer. Blank flies nothing.",
+      "zh": "单个原版特效 prefab，微光期间沿弧线从原位飞向新位置。留空则不飞任何东西。",
+      "seg": "tips"
+    },
+    "Comma-separated vanilla effect prefabs played at the new spot as the object grows back in, alongside the piece's own place effect.": {
+      "src": "Comma-separated vanilla effect prefabs played at the new spot as the object grows back in, alongside the piece's own place effect.",
+      "zh": "逗号分隔的原版特效 prefab，物件在新位置生成时随部件自身的放置特效一同播放。",
+      "seg": "tips"
+    },
+    "Comma-separated vanilla effect prefabs played at the new spot once the object is whole again.": {
+      "src": "Comma-separated vanilla effect prefabs played at the new spot once the object is whole again.",
+      "zh": "逗号分隔的原版特效 prefab，物件在新位置完全成型时播放。",
+      "seg": "tips"
+    },
+    "Keyboard shortcut that takes the hammer out and selects Guild Move, and puts it away again.": {
+      "src": "Keyboard shortcut that takes the hammer out and selects Guild Move, and puts it away again.",
+      "zh": "键盘快捷键：掏出锤子并选中公会搬运，再按一次收回。",
+      "seg": "tips"
+    },
+    "If on, Merchant Bank members with AuraPay on can sell valuables to the Merchant Guild by dropping them on the Merchant Bank balance, or all at once at the ward, while inside a ward they may use. Needs OttoPay 1.6.0.": {
+      "src": "If on, Merchant Bank members with AuraPay on can sell valuables to the Merchant Guild by dropping them on the Merchant Bank balance, or all at once at the ward, while inside a ward they may use. Needs OttoPay 1.6.0.",
+      "zh": "开启后，开启 AuraPay 的商人银行成员可将珍宝卖给商人公会：把珍宝丢到商人银行余额上，或在可使用的结界内于结界处一次性全部出售。需要 OttoPay 1.6.0。",
+      "seg": "tips"
+    },
+    "Comma-separated item prefab names the Merchant Guild will not buy, for example Ruby,AmberPearl. Coins are never bought.": {
+      "src": "Comma-separated item prefab names the Merchant Guild will not buy, for example Ruby,AmberPearl. Coins are never bought.",
+      "zh": "逗号分隔的物品 prefab 名单，商人公会不收购这些物品，例如 Ruby,AmberPearl。金币永不收购。",
+      "seg": "tips"
+    },
+    "Comma-separated vanilla effect prefabs played where the sold valuable appears in front of the seller. Every player nearby sees the sale.": {
+      "src": "Comma-separated vanilla effect prefabs played where the sold valuable appears in front of the seller. Every player nearby sees the sale.",
+      "zh": "逗号分隔的原版特效 prefab，出售的珍宝出现在卖家面前时播放。附近所有玩家都能看到此次出售。",
+      "seg": "tips"
+    },
+    "One vanilla effect prefab flown with the sold valuable into the ward. Blank flies nothing.": {
+      "src": "One vanilla effect prefab flown with the sold valuable into the ward. Blank flies nothing.",
+      "zh": "单个原版特效 prefab，伴随出售的珍宝飞入结界。留空则不飞任何东西。",
+      "seg": "tips"
+    },
+    "Comma-separated vanilla effect prefabs played at the ward as the sold valuable reaches it.": {
+      "src": "Comma-separated vanilla effect prefabs played at the ward as the sold valuable reaches it.",
+      "zh": "逗号分隔的原版特效 prefab，出售的珍宝抵达结界时在结界处播放。",
+      "seg": "tips"
+    },
+    "If on, a lit Wisp Torch also clears the distance fog inside the radius where it clears the Mists. Free, and only changes what players see.": {
+      "src": "If on, a lit Wisp Torch also clears the distance fog inside the radius where it clears the Mists. Free, and only changes what players see.",
+      "zh": "开启后，点亮的鬼火火把在驱散迷雾的半径内还会驱散距离雾。免费，且只改变玩家所见。",
+      "seg": "tips"
+    },
+    "AuraBoost lightens your feet on roads and trails.": {
+      "src": "AuraBoost lightens your feet on roads and trails.",
+      "zh": "AuraBoost 让你在道路和小径上健步如飞。",
+      "seg": "tips"
+    },
+    "AuraDispel: a lit Wisp Torch dispels the fog around it, not just the Mists.": {
+      "src": "AuraDispel: a lit Wisp Torch dispels the fog around it, not just the Mists.",
+      "zh": "AuraDispel：点亮的鬼火火把会驱散周围的雾气，而不仅是迷雾。",
+      "seg": "tips"
+    },
+    "Blacksmithing": {
+      "src": "Blacksmithing",
+      "zh": "铸造",
+      "seg": "tips"
+    },
+    "Your Merchant Bank balance is empty. The aura cannot repair your gear.": {
+      "src": "Your Merchant Bank balance is empty. The aura cannot repair your gear.",
+      "zh": "你的商人银行余额为空。灵气无法修理你的装备。",
+      "seg": "tips"
+    },
+    "Sell to the Merchant Guild": {
+      "src": "Sell to the Merchant Guild",
+      "zh": "卖给商人公会",
+      "seg": "tips"
+    },
+    "You carry nothing the Merchant Guild will buy.": {
+      "src": "You carry nothing the Merchant Guild will buy.",
+      "zh": "你没有携带商人公会愿意收购的东西。",
+      "seg": "tips"
+    },
+    "1 valuable": {
+      "src": "1 valuable",
+      "zh": "1 件珍宝",
+      "seg": "tips"
+    },
+    "The Merchant Guild lost track of your valuables. Nothing was sold.": {
+      "src": "The Merchant Guild lost track of your valuables. Nothing was sold.",
+      "zh": "商人公会丢失了你的珍宝。什么都没有卖出。",
+      "seg": "tips"
+    },
+    "The Merchant Bank refused the deposit. Your valuables are back in your pack.": {
+      "src": "The Merchant Bank refused the deposit. Your valuables are back in your pack.",
+      "zh": "商人银行拒绝了这笔存入。你的珍宝已回到背包。",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "AuraTrade each": {
+      "src": "AuraTrade each",
+      "zh": "AuraTrade 每件",
+      "seg": "tips"
+    },
+    "The Guild will not carry it that far.": {
+      "src": "The Guild will not carry it that far.",
+      "zh": "公会不肯搬到那么远。",
+      "seg": "tips"
+    },
+    "The Merchant Guild lets go.": {
+      "src": "The Merchant Guild lets go.",
+      "zh": "商人公会松手了。",
+      "seg": "tips"
+    },
+    "Your Merchant Bank balance is empty. The Merchant Guild does not work for free.": {
+      "src": "Your Merchant Bank balance is empty. The Merchant Guild does not work for free.",
+      "zh": "你的商人银行余额为空。商人公会不免费干活。",
+      "seg": "tips"
+    },
+    "The Merchant Guild works through a hammer, and you have none.": {
+      "src": "The Merchant Guild works through a hammer, and you have none.",
+      "zh": "商人公会要借锤子干活，而你手上没有锤。",
+      "seg": "tips"
+    },
+    "The Guild only moves things a player put there.": {
+      "src": "The Guild only moves things a player put there.",
+      "zh": "公会只搬运玩家亲手放置的东西。",
+      "seg": "tips"
+    },
+    "The Guild does not move that.": {
+      "src": "The Guild does not move that.",
+      "zh": "公会不搬运那个。",
+      "seg": "tips"
+    },
+    "The Guild will not pull a building piece out of a building.": {
+      "src": "The Guild will not pull a building piece out of a building.",
+      "zh": "公会不会把建筑部件从建筑里拆出来。",
+      "seg": "tips"
+    },
+    "Another jarl's ward holds this in place.": {
+      "src": "Another jarl's ward holds this in place.",
+      "zh": "另一位雅尔的结界将其固定在原地。",
+      "seg": "tips"
+    },
+    "The Guild does not move vehicles.": {
+      "src": "The Guild does not move vehicles.",
+      "zh": "公会不搬运载具。",
+      "seg": "tips"
+    },
+    "Let the plant grow where it stands.": {
+      "src": "Let the plant grow where it stands.",
+      "zh": "让植物在原地生长吧。",
+      "seg": "tips"
+    },
+    "The Guild will not move a ward.": {
+      "src": "The Guild will not move a ward.",
+      "zh": "公会不搬运结界。",
+      "seg": "tips"
+    },
+    "Disarm the trap before the Guild will touch it.": {
+      "src": "Disarm the trap before the Guild will touch it.",
+      "zh": "先解除陷阱，公会才肯碰它。",
+      "seg": "tips"
+    },
+    "The shield generator cannot be moved while active.": {
+      "src": "The shield generator cannot be moved while active.",
+      "zh": "护盾发生器在启动期间无法搬运。",
+      "seg": "tips"
+    },
+    "The Guild will not move an armed stake.": {
+      "src": "The Guild will not move an armed stake.",
+      "zh": "公会不搬运已架设的木桩。",
+      "seg": "tips"
+    },
+    "That chest belongs to someone else.": {
+      "src": "That chest belongs to someone else.",
+      "zh": "那个箱子是别人的。",
+      "seg": "tips"
+    },
+    "Someone has it open.": {
+      "src": "Someone has it open.",
+      "zh": "有人正开着它。",
+      "seg": "tips"
+    },
+    "It is holding up the building.": {
+      "src": "It is holding up the building.",
+      "zh": "它正支撑着建筑。",
+      "seg": "tips"
+    },
+    "The magic of AuraPay makes you feel invigorated and lighter on your feet!": {
+      "src": "The magic of AuraPay makes you feel invigorated and lighter on your feet!",
+      "zh": "AuraPay 的魔法让你精神焕发、脚步轻盈！",
+      "seg": "tips"
+    },
+    "AuraBoost (Trail)": {
+      "src": "AuraBoost (Trail)",
+      "zh": "AuraBoost（小径）",
+      "seg": "tips"
+    },
+    "AuraBoost (Road)": {
+      "src": "AuraBoost (Road)",
+      "zh": "AuraBoost（道路）",
+      "seg": "tips"
+    },
+    "for free": {
+      "src": "for free",
+      "zh": " 免费"
+    },
+    "The Merchant Guild takes hold of the": {
+      "src": "The Merchant Guild takes hold of the",
+      "zh": "商会接管了"
+    },
+    "The Guild moves the": {
+      "src": "The Guild moves the",
+      "zh": "公会移动了"
+    },
+    "at no charge": {
+      "src": "at no charge",
+      "zh": " 不收取费用"
+    },
+    "The Merchant Guild has hold of the": {
+      "src": "The Merchant Guild has hold of the",
+      "zh": "商会掌控着"
+    },
+    "contents and state intact. Point at it and left click to take hold.": {
+      "src": "contents and state intact. Point at it and left click to take hold.",
+      "zh": " 内容与状态完好。指向它并按左键即可拿起。"
+    },
+    "Left click to set the": {
+      "src": "Left click to set the",
+      "zh": "左键放置"
+    },
+    "down, right click and the Guild lets go": {
+      "src": "down, right click and the Guild lets go",
+      "zh": "按住不放，右击后公会即会松手"
+    },
+    "Left click and the Guild will move this": {
+      "src": "Left click and the Guild will move this",
+      "zh": " 按左键，商会就会搬走这个"
+    },
+    "on paved roads and stone.": {
+      "src": "on paved roads and stone.",
+      "zh": "在铺砌道路和石头上。"
+    },
+    "Health restored each second to a permitted player inside an active ward. 0 turns healing off.": {
+      "src": "Health restored each second to a permitted player inside an active ward. 0 turns healing off.",
+      "zh": "守护石生效范围内为被许可玩家每秒恢复的生命值。0 为关闭治疗。",
+      "from": "legacy"
+    },
+    "Percent of an item's maximum durability restored each tick, for worn gear carried by a permitted player inside an active ward. 0 turns repair off.": {
+      "src": "Percent of an item's maximum durability restored each tick, for worn gear carried by a permitted player inside an active ward. 0 turns repair off.",
+      "zh": "守护石生效范围内，被许可玩家携带的已装备装备每跳恢复的耐久百分比。0 为关闭修复。",
+      "from": "legacy"
+    },
+    "Coins charged to the OttoPay Merchant Bank balance for each item repaired in a tick. The player must turn AuraPay on in OttoPay. 0 makes repair free.": {
+      "src": "Coins charged to the OttoPay Merchant Bank balance for each item repaired in a tick. The player must turn AuraPay on in OttoPay. 0 makes repair free.",
+      "zh": "每跳每修复一件物品，向 OttoPay 商人银行余额收取的货币。玩家需在 OttoPay 中开启 AuraPay。0 为免费修复。",
+      "from": "legacy"
+    },
+    "Seconds between aura ticks.": {
+      "src": "Seconds between aura ticks.",
+      "zh": "光环每跳之间的秒数。",
+      "from": "legacy"
+    },
+    "Run stamina drain on dirt paths, wood and metal, as a fraction of vanilla. 1 is vanilla, 0 is no drain.": {
+      "src": "Run stamina drain on dirt paths, wood and metal, as a fraction of vanilla. 1 is vanilla, 0 is no drain.",
+      "zh": "土路、木质和金属路面上奔跑的耐力消耗（原版的倍数）。1 为原版，0 为无消耗。",
+      "from": "legacy"
+    },
+    "Run stamina drain on paved roads and stone, as a fraction of vanilla. 1 is vanilla, 0 is no drain.": {
+      "src": "Run stamina drain on paved roads and stone, as a fraction of vanilla. 1 is vanilla, 0 is no drain.",
+      "zh": "铺装道路和石路面上奔跑的耐力消耗（原版的倍数）。1 为原版，0 为无消耗。",
+      "from": "legacy"
+    },
+    "Coins charged to the Merchant Bank balance per completed move. 0 makes moving free, but AuraPay must still be on.": {
+      "src": "Coins charged to the Merchant Bank balance per completed move. 0 makes moving free, but AuraPay must still be on.",
+      "zh": "每次完成搬移后向商人银行余额收取的货币。0 为免费搬移，但仍需开启 AuraPay。",
+      "from": "legacy"
+    },
+    "How far in metres the destination may sit from where the object stands now.": {
+      "src": "How far in metres the destination may sit from where the object stands now.",
+      "zh": "目标位置可距物体当前位置的最远距离（米）。",
+      "from": "legacy"
+    },
+    "Total duration of the shrink and grow animation. 0 snaps and only plays the stage effects.": {
+      "src": "Total duration of the shrink and grow animation. 0 snaps and only plays the stage effects.",
+      "zh": "缩小与放大动画的总时长。0 为瞬移，只播放阶段特效。",
+      "from": "legacy"
+    },
+    "Coins the AuraPay network keeps from every trade, however large. Charged once per trade, so one big trade keeps more coins than several small ones.": {
+      "src": "Coins the AuraPay network keeps from every trade, however large. Charged once per trade, so one big trade keeps more coins than several small ones.",
+      "zh": "AuraPay 网络从每笔交易中抽成的货币，无论金额大小。每笔交易收取一次，因此一笔大额交易比多笔小额抽成更多。",
+      "from": "legacy"
+    },
+    "Percent of a trade's gross worth the AuraPay network keeps on top of FlatFee, rounded up to whole coins.": {
+      "src": "Percent of a trade's gross worth the AuraPay network keeps on top of FlatFee, rounded up to whole coins.",
+      "zh": "AuraPay 网络在固定费用之外保留的交易总额百分比，向上取整到整币。",
+      "from": "legacy"
+    },
+    "How long a sold valuable takes to shrink away into the ward. 0 plays only the effects.": {
+      "src": "How long a sold valuable takes to shrink away into the ward. 0 plays only the effects.",
+      "zh": "出售的贵重物缩小没入守护石的时长。0 只播放特效。",
+      "from": "legacy"
+    },
+    "Size of the fog-free bubble, as a multiple of the radius where the torch clears the Mists.": {
+      "src": "Size of the fog-free bubble, as a multiple of the radius where the torch clears the Mists.",
+      "zh": "无雾气泡的尺寸，为火把驱散迷雾半径的倍数。",
+      "from": "legacy"
+    },
+    "[Not Synced with Server]": {
+      "src": "[Not Synced with Server]",
+      "zh": "[未与服务器同步]",
+      "from": "legacy-frag"
+    },
+    "[Synced with Server]": {
+      "src": "[Synced with Server]",
+      "zh": "[已与服务器同步]",
+      "from": "legacy-frag"
+    }
+  },
+  "patterns": [
+    {
+      "template": "for {0} coins",
+      "replacement": "花费 {0} 金币",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraMove.GuildMove.BuildDescription",
+        "method:OttoAura.OttoAuraPlugin/<>c.<Awake>b__12_1"
+      ]
+    },
+    {
+      "template": "AuraTrade: inside a ward you may use, drop a valuable on your Merchant Bank balance to sell it, or press {0} on the ward to sell every valuable you carry. AuraPay keeps {1} coins plus {2:0.##}% of each sale, so fewer, larger sales keep more.",
+      "replacement": "在你可用的结界内，把贵重物丢到商人银行余额上即可出售，或按 {0} 键对结界操作卖掉你携带的全部贵重物。AuraPay 会收取 {1} 金币外加每笔销售额的 {2:0.##}%，所以单次卖得越多，留得越多。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.OttoAuraPlugin/<>c.<Awake>b__12_2"
+      ]
+    },
+    {
+      "template": "<color=#8FD7FF>Aura {0} within {1:0} m{2}</color>",
+      "replacement": "<color=#8FD7FF>{1:0} 米内有 {0} 光环{2}</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:WardAura.HoverLine"
+      ]
+    },
+    {
+      "template": "Worth: {0} coins",
+      "replacement": "价值：{0} 金币",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.Describe"
+      ]
+    },
+    {
+      "template": "AuraPay fee: {0} coins",
+      "replacement": "光环付费费用：{0} 金币",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.Describe"
+      ]
+    },
+    {
+      "template": "To your balance: {0} coins",
+      "replacement": "计入你的余额：{0} 枚金币",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.Describe"
+      ]
+    },
+    {
+      "template": "The fee is {0} coins plus {1:0.##}% of each sale, so fewer, larger sales keep more.",
+      "replacement": "手续费为 {0} 金币外加每笔销售额的 {1:0.##}%，所以单次卖得越多，留得越多。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.Describe"
+      ]
+    },
+    {
+      "template": "{0} valuables",
+      "replacement": "{0} 件贵重物",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.SellAll"
+      ]
+    },
+    {
+      "template": "{0} Sell all valuables: the {1} coin fee would take all {2} they are worth",
+      "replacement": "{0} 出售全部贵重物：{1} 金币手续费会吃掉其全部价值 {2}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:AuraTradeController.HoverLine"
+      ]
+    },
+    {
+      "template": "{0} Sell all valuables: {1} worth, {2} fee, {3} to your balance",
+      "replacement": "{0} 出售全部贵重物：价值 {1}，手续费 {2}，入账 {3}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:AuraTradeController.HoverLine"
+      ]
+    },
+    {
+      "template": "The Merchant Guild bought {0} for {1} coins. AuraPay kept {2}, and {3} went to your balance.",
+      "replacement": "商会以 {1} 金币买下 {0}。AuraPay 抽取 {2}，{3} 进入你的余额。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.Complete"
+      ]
+    },
+    {
+      "template": "{0} is worth {1} coins, and the AuraPay fee of {2} would take all of it. Sell more at once.",
+      "replacement": "{0} 价值 {1} 金币，而 {2} 的 AuraPay 手续费会吃掉全部。请一次多卖些。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.RefusalFor"
+      ]
+    },
+    {
+      "template": "AuraTrade stack of {0}",
+      "replacement": "AuraTrade 堆叠 {0}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraTrade.TradeTooltip.Insert"
+      ]
+    },
+    {
+      "template": "{0}: <color=orange>{1}</color> worth, the <color=orange>{2}</color> fee takes it all",
+      "replacement": "{0}：价值 <color=orange>{1}</color>，<color=orange>{2}</color> 手续费会吃掉全部",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraTrade.TradeTooltip.AppendQuote"
+      ]
+    },
+    {
+      "template": "{0}: <color=orange>{1}</color> worth, <color=orange>{2}</color> fee, <color=orange>{3}</color> net",
+      "replacement": "{0}：价值 <color=orange>{1}</color>，手续费 <color=orange>{2}</color>，净得 <color=orange>{3}</color>",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraTrade.TradeTooltip.AppendQuote"
+      ]
+    },
+    {
+      "template": "The Guild moves the {0} for {1} coins.",
+      "replacement": "商会将以 {1} 金币搬运 {0}。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraMove.AuraMoveController.ChargeAndCommit"
+      ]
+    },
+    {
+      "template": "{0} metres {1}. Right click and the Guild lets go.",
+      "replacement": "{0} 米{1}。右键点击，商会即放手。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:OttoAura.AuraMove.GuildMove.BuildDescription"
+      ]
+    },
+    {
+      "template": "The Merchant Guild lifts a placed object and sets it down within {0} metres {1},",
+      "replacement": "商会将一个已放置的物体抬起，并在 {0} 米内{1}放下，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraMove.GuildMove.BuildDescription"
+      ]
+    },
+    {
+      "template": "Left click and the Guild will move this for {0} coins",
+      "replacement": "左键点击，商会将以 {0} 金币搬运此物",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Hud_UpdateCrosshair_Patch.Postfix"
+      ]
+    },
+    {
+      "template": "Skill increased {0}: {1}",
+      "replacement": "{0} 技能提升：{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatRaiseskill"
+      ]
+    },
+    {
+      "template": "Skill {0} = {1}",
+      "replacement": "技能 {0} = {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatRaiseskill"
+      ]
+    },
+    {
+      "template": "Skill {0} reset",
+      "replacement": "技能 {0} 已重置",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:SkillManager.Skill.Patch_Skills_CheatResetSkill"
+      ]
+    },
+    {
+      "template": "\n[<color=yellow><b>$KEY_AltPlace + $KEY_Use</b></color>] Sell all valuables: {0} worth, {1} fee, {2} to your balance",
+      "replacement": "\n[<color=yellow><b>$KEY_AltPlace + $KEY_Use</b></color>] 出售所有贵重物品：价值 {0}，手续费 {1}，{2} 计入你的余额",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraTrade.AuraTradeController.HoverLine"
+      ]
+    },
+    {
+      "template": "The Merchant Guild takes hold of the {0}.",
+      "replacement": "商会已抓住{0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraMove.AuraMoveController.TryGrab"
+      ]
+    },
+    {
+      "template": "The Merchant Guild has hold of the {0}. Set it down within {1} metres {2}. Right click and the Guild lets go.",
+      "replacement": "商会正拿着{0}。请在 {1} 米{2}内把它放下。右键点击，商会便会松手。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraMove.GuildMove.BuildDescription"
+      ]
+    },
+    {
+      "template": "The Merchant Guild lifts a placed object and sets it down within {0} metres {1}, contents and state intact. Point at it and left click to take hold.",
+      "replacement": "商会会抬起已放置的物体，并在 {0} 米{1}内放下，内容与状态保持不变。指向它并左键点击即可拿起。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:OttoAura.AuraMove.GuildMove.BuildDescription"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "from": "align-20261016"
+    },
+    "mp_smith_skill": {
+      "src": "Blacksmithing",
+      "zh": "铸造"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    }
+  }
+}

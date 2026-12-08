@@ -1,0 +1,2912 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "MidngightsFX.DvergerAutomation",
+    "targetName": "DvergerAutomation",
+    "targetVersion": "0.12.4",
+    "displayName": "DvergerAutomation - 矮人自动化",
+    "md5": "34d6a075982854ce8a374bc01ae26a87",
+    "size": 2927616
+  },
+  "objects": {
+    "config_section": {
+      "Client config": "客户端配置",
+      "Dverger AutoSorter": "矮人自动分拣器",
+      "Shared Chests": "共享箱子",
+      "Dverger Hopper": "矮人料斗",
+      "Dverger Seeking Table": "矮人寻物台",
+      "Dverger Grinder": "矮人研磨机",
+      "Dverger Lighter": "矮人点火器"
+    },
+    "config": {
+      "Client config::EnableDebugMode": {
+        "name": "启用调试模式",
+        "desc": {
+          "src": "Enables Debug logging.",
+          "zh": "启用调试日志记录。"
+        }
+      },
+      "Client config::Debug Storage Reply Delay": {
+        "name": "调试：存储回复延迟",
+        "desc": {
+          "src": "Debug mode only. Seconds this client waits before answering another player's request to take items out of, or put them into, a chest it owns. While the answer is held back the other player's chest panel can show a move twice.",
+          "zh": "仅调试模式。本客户端在回应其他玩家存取自己所属箱子的请求前等待的秒数。应答被拖延期间，对方的箱子界面可能把同一次搬动显示两次。"
+        }
+      },
+      "Client config::Debug Storage Drop Replies": {
+        "name": "调试：存储掉落回复",
+        "desc": {
+          "src": "Debug mode only. This client carries out other players' storage requests but never answers them, as if it had left mid-request. Destroys items by design: anything it takes out of a chest for another player is in the answer it does not send. Use on a test world.",
+          "zh": "仅调试模式。本客户端会执行其他玩家的储物请求，但从不回应，就像请求进行到一半时离线了一样。物品会因此被销毁（这是刻意设计）：它为别人从箱子里取出的物品，随那份没有发出的应答一起消失。请在测试存档中使用。"
+        }
+      },
+      "Client config::Show Storage Counts": {
+        "name": "显示库存数量",
+        "desc": {
+          "src": "Shows, after each ingredient's required amount in the crafting panel and build HUD, how many of it the AutoSorter's linked chests hold (as a green +N). Hover the ingredient for the full line.",
+          "zh": "在制作面板与建造界面的每种材料需求量之后，显示自动分拣器链接的箱子中存有多少个（绿色 +N）。将鼠标悬停在材料上可查看完整信息。"
+        }
+      },
+      "Client config::Craft From Storage": {
+        "name": "从关联箱子制作",
+        "desc": {
+          "src": "Whether crafting, upgrading, Hammer building and the Epic Loot enchanting table may spend materials out of the AutoSorter's linked chests. Off means only what you are carrying counts, as if no AutoSorter were in range. Toggled in-game with the button on the crafting panel.",
+          "zh": "决定制作、升级、用工具锤建造以及 Epic Loot 附魔台能否消耗自动分拣器链接的箱子中的材料。关闭后只计算你随身携带的材料，就像范围内没有自动分拣器一样。可在游戏内通过制作面板上的按钮切换。"
+        }
+      },
+      "Client config::Deposit All Keeps Food": {
+        "name": "全部存入时保留食物",
+        "desc": {
+          "src": "Leaves food in your pack when Deposit Selected runs at the AutoSorter (the Food icon in its [C] filter). Only actual food counts (anything that fills a food slot), and this is the only setting that decides it, whatever its item type. Meads and other potions follow the Consumable type in the list below.",
+          "zh": "在自动分拣器上执行「存入所选」时，把食物留在背包中（对应其 [C] 筛选里的食物图标）。只有真正的食物才算数（任何能填入食物槽的物品），且无论其物品种类如何，都只由这一项设置决定。蜜酒及其他药水则按下表中的「消耗品」类型处理。"
+        }
+      },
+      "Client config::Deposit All Ignored Types": {
+        "name": "全部存入时忽略的类型",
+        "desc": {
+          "src": "Item types Deposit Selected leaves in your pack at the AutoSorter, comma separated. Easiest set from the [C] filter beside the button, which groups them into categories; listing only some of a category's types here shows it half lit there. Defaults to gear and ammo. Valid names: None, Material, Consumable, OneHandedWeapon, Bow, Shield, Helmet, Chest, Ammo, Customization, Legs, Hands, Trophy, TwoHandedWeapon, Torch, Misc, Shoulder, Utility, Tool, Attach_Atgeir, Fish, TwoHandedWeaponLeft, AmmoNonEquipable, Trinket. Item types added by other mods count as Misc. Clear the entry to deposit every type.",
+          "zh": "「存入所选」在自动分拣器上会留在背包中的物品种类，用逗号分隔。最省事的设定方式是用按钮旁的 [C] 筛选，它已把这些种类归入各个分类；此处只列出某个分类中的部分种类时，该分类在那里会显示为半亮。默认保留装备与弹药。有效名称：None, Material, Consumable, OneHandedWeapon, Bow, Shield, Helmet, Chest, Ammo, Customization, Legs, Hands, Trophy, TwoHandedWeapon, Torch, Misc, Shoulder, Utility, Tool, Attach_Atgeir, Fish, TwoHandedWeaponLeft, AmmoNonEquipable, Trinket。其他 MOD 添加的物品种类按 Misc 处理。清空该项即可存入所有种类。"
+        },
+        "value": {
+          "src": "Helmet, Chest, Legs, Hands, Shoulder, Utility, Trinket, OneHandedWeapon, TwoHandedWeapon, TwoHandedWeaponLeft, Bow, Shield, Tool, Torch, Ammo, AmmoNonEquipable",
+          "zh": ""
+        }
+      },
+      "Client config::Deposit All Includes Hotbar": {
+        "name": "全部存入包含快捷栏",
+        "desc": {
+          "src": "Lets Deposit Selected take items from your hotbar (the top inventory row) at the AutoSorter, filtered like the rest of your pack. Equipped items always stay. Toggled in-game from the [C] filter.",
+          "zh": "让「存入所选」在自动分拣器上也能从快捷栏（物品栏最上面一行）取物，筛选规则与背包其余部分相同。已装备的物品始终保留。可在游戏内通过 [C] 筛选切换。"
+        }
+      },
+      "Client config::Deposit All Includes Quick Slots": {
+        "name": "全部存入包含快速槽",
+        "desc": {
+          "src": "Lets Deposit Selected take items from an inventory mod's quick slots at the AutoSorter, filtered like the rest of your pack: EquipmentAndQuickSlots and AzuExtendedPlayerInventory quick slots, and ExtraSlots quick, ammo, food and misc slots. Equipment slots and custom slots other mods add always stay. Does nothing without one of those mods. Toggled in-game from the [C] filter.",
+          "zh": "让「存入所选」在自动分拣器上也能从物品栏 MOD 的快捷槽取物，筛选规则与背包其余部分相同：包括 EquipmentAndQuickSlots 与 AzuExtendedPlayerInventory 的快捷槽，以及 ExtraSlots 的快捷、弹药、食物与杂项槽。装备槽以及其他 MOD 添加的自定义槽位始终保留。未安装上述任一 MOD 时此功能无效。可在游戏内通过 [C] 筛选切换。"
+        }
+      },
+      "Client config::Hopper Deposit Items": {
+        "name": "料斗存入物品",
+        "desc": {
+          "src": "Item prefabs the Hopper's deposit button moves into the Dverger Hopper, comma separated. Defaults to the wood a charcoal kiln burns and every ore a smelter or blast furnace melts. Add Coal to hand it fuel directly. Unlike the AutoSorter's button this does not spare your hotbar - only equipped items are left alone.",
+          "zh": "料斗的存入按钮会移入矮人料斗的物品预制体名称，用逗号分隔。默认为木炭窑所烧的木材，以及冶炼炉或高炉所熔炼的各种矿石。加入 Coal 可直接把燃料交给它。与自动分拣器的按钮不同，这里不会跳过快捷栏，只有已装备的物品会被保留。"
+        },
+        "value": {
+          "src": "Wood, FineWood, RoundLog, CopperOre, TinOre, IronOre, IronScrap, BronzeScrap, SilverOre, CopperScrap, FlametalOreNew, BlackMetalScrap",
+          "zh": ""
+        }
+      },
+      "Client config::Seeking Table Shows Retrieval Line": {
+        "name": "寻物台显示取物连线",
+        "desc": {
+          "src": "Draws a short line from a Dverger Seeking Table to each chest it takes an item out of, for anyone nearby to see.",
+          "zh": "从矮人寻物台向它取出物品的每个箱子画一条短连线，附近的人都能看到。"
+        }
+      },
+      "Client config::Seeking Table Line Seconds": {
+        "name": "取物连线持续秒数",
+        "desc": {
+          "src": "How long the Seeking Table's retrieval line stays up, in seconds.",
+          "zh": "寻物台取物连线持续显示的秒数。"
+        }
+      },
+      "Client config::Seeking Table Lists Ground Items": {
+        "name": "寻物台列出地面物品",
+        "desc": {
+          "src": "Also lists items lying on the ground within a Dverger Seeking Table's range, and lets you take them from where they lie. Toggled in-game with the Ground items switch beside the table's list.",
+          "zh": "也会列出矮人寻物台范围内掉在地上的物品，并让你就地取走。游戏内可用列表旁的「地面物品」开关切换。"
+        }
+      },
+      "Dverger AutoSorter::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables the Dverger AutoSorter: nearby accessible chests act as a shared material pool when crafting at linked stations or building with the Hammer near the sorter.",
+          "zh": "启用矮人自动分拣器：在链接的站点制作，或在其附近用工具锤建造时，附近可访问的箱子会作为共享材料池。"
+        }
+      },
+      "Dverger AutoSorter::Scan Interval": {
+        "name": "扫描间隔",
+        "desc": {
+          "src": "Seconds between scans for nearby crafting stations and storage chests.",
+          "zh": "扫描附近制作站点与储物箱的间隔秒数。"
+        }
+      },
+      "Dverger AutoSorter::Fast Initial Scan": {
+        "name": "快速初始扫描",
+        "desc": {
+          "src": "For the first minute after an AutoSorter loads - you arrive through a portal, log in, or walk back into range - it rescans every second while the base around it is still loading, instead of waiting out the Scan Interval. Lets a crafting station show everything in your chests as soon as you reach it. It only rescans when something new has loaded, so the cost is small once the base is in.",
+          "zh": "自动分拣器载入后的第一分钟——无论是传送抵达、重新登录还是走回范围内——它都会趁周围基地还在加载时每秒重新扫描一次，而不是干等扫描间隔。这样你一到制作站前，它就能立刻显示你箱子里的所有物品。只有新内容加载完成时才会重新扫描，基地成型后开销很小。"
+        }
+      },
+      "Dverger AutoSorter::Scan Radius": {
+        "name": "扫描半径",
+        "desc": {
+          "src": "Radius (meters) around the AutoSorter in which crafting stations and chests are linked.",
+          "zh": "自动分拣器周围链接制作站点与箱子的半径（米）。"
+        }
+      },
+      "Dverger AutoSorter::Range Per Core": {
+        "name": "每个核心增加的半径",
+        "desc": {
+          "src": "Extra link radius (meters) added per inserted Surtling Core.",
+          "zh": "每放入一个焰灵之核额外增加的链接半径（米）。"
+        }
+      },
+      "Dverger AutoSorter::Require Cores": {
+        "name": "需要核心",
+        "desc": {
+          "src": "When enabled, the AutoSorter only links stations/chests after at least one Surtling Core is inserted.",
+          "zh": "启用后，自动分拣器至少要放入一个焰灵之核才会链接站点与箱子。"
+        }
+      },
+      "Dverger AutoSorter::Craft From Boats": {
+        "name": "可从船上取用材料",
+        "desc": {
+          "src": "Links the storage of boats (Karve, Longship, Drakkar) within the AutoSorter's range, so their holds feed crafting and building like any linked chest, including while someone else is aboard. Boats never receive auto-stored items.",
+          "zh": "把自动分拣器范围内的船只（维京船、维京长船、灰烬长船）储物纳入链接，使其货舱像任何已链接的箱子一样供制作与建造使用，即使别人正在船上。船只永远不会被动存入物品。"
+        }
+      },
+      "Dverger AutoSorter::Craft From Carts": {
+        "name": "可从推车上取用材料",
+        "desc": {
+          "src": "Links carts within the AutoSorter's range, so their contents feed crafting and building like any linked chest, including while someone else is pulling or riding it. Carts never receive auto-stored items.",
+          "zh": "把自动分拣器范围内的手推车纳入链接，使其中的物品像任何已链接的箱子一样供制作与建造使用，即使别人正在拉动或乘坐它。手推车永远不会被动存入物品。"
+        }
+      },
+      "Dverger AutoSorter::Auto Store": {
+        "name": "自动存放",
+        "desc": {
+          "src": "Enables the AutoSorter's deposit box: closing it distributes what you left inside into linked chests that already hold the same item. Anything with no home stays in the box.",
+          "zh": "启用自动分拣器的存放箱：关闭时会把你留在里面的物品分发到已存有同类物品的链接箱子中。没有对应去处的物品会留在箱内。"
+        }
+      },
+      "Dverger AutoSorter::Sort Magic Items": {
+        "name": "分拣魔法物品",
+        "desc": {
+          "src": "When enabled, enchanted (Epic Loot) items are distributed like anything else. Off by default so a legendary is never filed away into a chest of ordinary gear.",
+          "zh": "启用后，附魔（Epic Loot）物品会与普通物品一样被分发。默认关闭，以免传说级物品被混进普通装备箱。"
+        }
+      },
+      "Dverger AutoSorter::Deposit Box Width": {
+        "name": "存放箱宽度",
+        "desc": {
+          "src": "Columns in the AutoSorter's deposit box. Capped at 8: the container panel does not scroll sideways, so wider grids spill off the screen.",
+          "zh": "自动分拣器存放箱的列数。上限为 8：容器面板不能横向滚动，更宽的网格会溢出屏幕。"
+        }
+      },
+      "Dverger AutoSorter::Deposit Box Height": {
+        "name": "存放箱高度",
+        "desc": {
+          "src": "Rows in the AutoSorter's deposit box. Rows beyond what the container panel shows scroll.",
+          "zh": "自动分拣器存放箱的行数。超出容器面板可见范围的行需要滚动查看。"
+        }
+      },
+      "Shared Chests::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Lets several players have the same chest, boat hold or cart open at once and move items in and out of it together. The first to open it works as normal; everyone after has their moves carried out by that player's game. Off means a chest someone has open reads as in use, as in vanilla. The AutoSorter's deposit box, the Hopper's storage, the Lighter's fuel tank and the Grinder's hopper and results chest are always one player at a time. Does nothing when MultiUserChest is installed, which takes over.",
+          "zh": "让多名玩家同时打开同一个箱子、船舱或推车，一起往里面放东西、取东西。第一个打开的人一切如常；之后每个人的操作都会由那位玩家的游戏代为执行。关闭时，别人打开着的箱子会显示为使用中，与原版一致。自动分拣器的存放箱、料斗的储物、点火器的燃料箱以及研磨机的料斗和产物箱始终只允许一名玩家操作。安装了 MultiUserChest 时本项无效，由它接管。"
+        }
+      },
+      "Dverger Hopper::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enables the Dverger Hopper: it feeds ore and fuel from its own inventory into nearby smelters, charcoal kilns and blast furnaces, and collects what they produce back into that same inventory. Other processing stations (windmills, spinning wheels, eitr refineries, modded ones) can be turned on per Hopper from the [C] button beside its deposit button.",
+          "zh": "启用矮人料斗：它会从自己的储物中把矿石与燃料送进附近的冶炼炉、木炭窑与高炉，并把它们的产出收回到同一储物中。其他加工站点（风车、纺车、埃达之能提炼器以及 MOD 添加的站点）可在每个料斗上用其存入按钮旁的 [C] 按钮单独开启。"
+        }
+      },
+      "Dverger Hopper::Tick Interval": {
+        "name": "运行间隔",
+        "desc": {
+          "src": "Seconds between service passes. Each pass collects finished product, queues ore, then adds the fuel that ore needs.",
+          "zh": "两次服务轮次之间的间隔秒数。每轮先收取成品、排队投料，再补上这些矿石所需的燃料。"
+        }
+      },
+      "Dverger Hopper::Scan Radius": {
+        "name": "扫描半径",
+        "desc": {
+          "src": "Base radius (meters) in which the Hopper services smelters, before any Surtling Core bonus.",
+          "zh": "料斗服务冶炼炉的基础半径（米），不含焰灵之核加成。"
+        }
+      },
+      "Dverger Hopper::Range Per Core": {
+        "name": "每个核心增加的半径",
+        "desc": {
+          "src": "Extra service radius (meters) added per inserted Surtling Core.",
+          "zh": "每放入一个焰灵之核额外增加的服务半径（米）。"
+        }
+      },
+      "Dverger Hopper::Require Cores": {
+        "name": "需要核心",
+        "desc": {
+          "src": "When enabled, the Hopper stays dormant until at least one Surtling Core is inserted.",
+          "zh": "启用后，料斗在放入至少一个焰灵之核之前不会工作。"
+        }
+      },
+      "Dverger Hopper::Speed Per Core": {
+        "name": "每个核心的速度加成",
+        "desc": {
+          "src": "Processing speed added per inserted Surtling Core, as a fraction. 0.15 means six cores run linked stations at 1.9x. Fuel cost per item produced is unchanged - only the wait shrinks.",
+          "zh": "每放入一个焰灵之核增加的处理速度，以比例表示。0.15 表示六个核心可让链接的站点以 1.9 倍速运行。每件产物的燃料消耗不变，只是等待时间缩短。"
+        }
+      },
+      "Dverger Hopper::Items Per Tick": {
+        "name": "每轮传送物品数",
+        "desc": {
+          "src": "Maximum items the Hopper moves into smelters per pass. Lower values feed more gradually.",
+          "zh": "料斗每轮送入冶炼炉的最大物品数。数值越小投料越平缓。"
+        }
+      },
+      "Dverger Hopper::Collect Output": {
+        "name": "收集产出",
+        "desc": {
+          "src": "Pulls finished product straight into the Hopper's inventory instead of letting it drop on the ground. When the Hopper is full, product drops normally.",
+          "zh": "把成品直接收进料斗的储物中，而不是让它掉落在地上。料斗满时，成品会照常掉落。"
+        }
+      },
+      "Dverger Hopper::Storage Rows": {
+        "name": "储物行数",
+        "desc": {
+          "src": "Rows in the Hopper's internal storage. The width is fixed at 8 (the player's own inventory width) because a narrower grid deletes items sitting in the columns it drops.",
+          "zh": "料斗内部储物所占的行数。宽度固定为 8（与玩家自身物品栏一致），因为更窄的网格会删除被裁掉的那些列中的物品。"
+        }
+      },
+      "Dverger Seeking Table::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "Enables the Dverger Seeking Table: using it lists everything in the chests around it that you could open yourself, and lets you search that list and take any of it.",
+          "zh": "启用矮人寻物台：使用它时会列出周围箱子里所有你本来能打开的东西，你可以搜索这份列表并取走其中任何物品。"
+        }
+      },
+      "Dverger Seeking Table::Scan Radius": {
+        "name": "扫描半径",
+        "desc": {
+          "src": "Radius (meters) around the Seeking Table whose chests it lists, before any Black Core bonus.",
+          "zh": "寻物台列出箱子的半径（米），不含任何黑暗之核加成。"
+        }
+      },
+      "Dverger Seeking Table::Range Per Core": {
+        "name": "每个核心增加的半径",
+        "desc": {
+          "src": "Extra radius (meters) added per inserted Black Core. The table only reaches chests that are loaded around you, which in vanilla is roughly 120 meters.",
+          "zh": "每放入一个黑暗之核增加的半径（米）。寻物台只能触及已在你周围加载的箱子，原版中约为 120 米。"
+        }
+      },
+      "Dverger Seeking Table::Require Cores": {
+        "name": "需要核心",
+        "desc": {
+          "src": "When enabled, the Seeking Table lists nothing until at least one Black Core is inserted.",
+          "zh": "启用后，寻物台至少要放入一个黑暗之核才会列出物品。"
+        }
+      },
+      "Dverger Seeking Table::Include Boats": {
+        "name": "包含船只",
+        "desc": {
+          "src": "Lists the holds of boats in range, and lets you take from them, including while someone else is aboard.",
+          "zh": "列出范围内船只的船舱，并允许你从中取物，即使船上还有别人。"
+        }
+      },
+      "Dverger Seeking Table::Include Carts": {
+        "name": "包含推车",
+        "desc": {
+          "src": "Lists carts in range, and lets you take from them, including while someone else is pulling or riding one.",
+          "zh": "列出范围内的推车，并允许你从中取物，即使有别人正在拉车或乘车。"
+        }
+      },
+      "Dverger Seeking Table::Include Hopper Storage": {
+        "name": "包含料斗储物",
+        "desc": {
+          "src": "Lists what is in the storage of Dverger Hoppers in range, so finished bars can be taken from the table.",
+          "zh": "列出范围内矮人料斗储物中的物品，这样炼好的金属锭可以直接从寻物台取走。"
+        }
+      },
+      "Dverger Seeking Table::Allow Ground Items": {
+        "name": "允许地面物品",
+        "desc": {
+          "src": "Lets players switch on listing the items lying on the ground within a Seeking Table's range, and take them from where they lie. Each player's switch is off until they turn it on. Off hides the switch.",
+          "zh": "允许玩家开启列出寻物台范围内地上物品的功能，并就地取走。每个玩家的开关默认关闭，直到他们自己打开。关闭本项时，游戏内不显示该开关。"
+        }
+      },
+      "Dverger Grinder::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "Enables the Dverger Grinder: items put in its hopper and sent in with its lever are broken down, one at a time, into part of what they cost to craft, which collects in its results chest.",
+          "zh": "启用矮人研磨机：放进料斗、再扳动拉杆送进去的物品会被逐件分解，返还一部分制作它所需的材料，产物收进产物箱。"
+        }
+      },
+      "Dverger Grinder::Base Yield Percent": {
+        "name": "基础返还率",
+        "desc": {
+          "src": "Percent of an item's crafting cost the Grinder returns with no Molten Cores in it. Upgrades count: a sword at quality 3 returns part of everything spent making and upgrading it. Fractions carry over between items, so nothing is lost to rounding.",
+          "zh": "研磨机在不放熔岩之核时返还的材料比例（占物品制作成本的百分比）。升级也计算在内：一把 3 品质的剑会返还制作与升级它所花材料的一部分。零头会在物品之间累积，不会因四舍五入而丢失。"
+        }
+      },
+      "Dverger Grinder::Yield Per Core Percent": {
+        "name": "每个核心增加的返还率",
+        "desc": {
+          "src": "Percent added to the Grinder's yield per inserted Molten Core. The total never goes above 100.",
+          "zh": "每放入一个熔岩之核为研磨机增加的返还比例。总比例永远不会超过 100。"
+        }
+      },
+      "Dverger Grinder::Speed Per Core": {
+        "name": "每个核心的速度加成",
+        "desc": {
+          "src": "Processing speed added per inserted Molten Core, as a fraction. 0.10 means ten cores grind at 2x.",
+          "zh": "每放入一个熔岩之核增加的处理速度，以比例表示。0.10 表示放入十个核后研磨速度翻倍。"
+        }
+      },
+      "Dverger Grinder::Seconds Per Item": {
+        "name": "每件物品秒数",
+        "desc": {
+          "src": "Seconds the Grinder takes over one item, before any Molten Core speed-up. A stack is ground one craft's worth at a time - 20 arrows, or one bronze bar.",
+          "zh": "未计入熔岩之核加速时，研磨机处理一件物品所需的秒数。每堆物品每次只研磨一份制作量——比如 20 支箭，或一块青铜锭。"
+        }
+      },
+      "Dverger Grinder::Hopper Rows": {
+        "name": "料斗行数",
+        "desc": {
+          "src": "Rows in the Grinder's hopper, where items are put before its lever sends them in to be ground. The width is fixed at 8, as for the results chest.",
+          "zh": "研磨机料斗的行数，物品在扳动拉杆送入研磨前放在这里。宽度固定为 8，与产物箱相同。"
+        }
+      },
+      "Dverger Grinder::Queue Size": {
+        "name": "队列大小",
+        "desc": {
+          "src": "Most stacks the Grinder holds in its processing queue. Pulling the lever moves the hopper's contents into the queue, as many stacks as there is room for; the rest stay in the hopper.",
+          "zh": "研磨机待处理队列最多容纳多少堆物品。扳动拉杆会把料斗里的物品移入队列，放得下多少堆就移多少堆，剩下的留在料斗里。"
+        }
+      },
+      "Dverger Grinder::Storage Rows": {
+        "name": "储物行数",
+        "desc": {
+          "src": "Rows in the Grinder's results chest. The width is fixed at 8 (the player's own inventory width) because a narrower grid deletes items sitting in the columns it drops.",
+          "zh": "研磨机产物箱的行数。宽度固定为 8（与玩家自身物品栏一致），因为更窄的网格会删除被裁掉的那些列中的物品。"
+        }
+      },
+      "Dverger Grinder::Enchanted Items Return Mundane Materials": {
+        "name": "附魔物品返还普通材料",
+        "desc": {
+          "src": "When enabled, the Grinder breaks down enchanted (Epic Loot) items like any other, returning its share of their ordinary crafting cost. With this and Enchanted Items Return Magic Materials both off, enchanted items come out in the results chest as they went in.",
+          "zh": "启用后，研磨机会像对待普通物品一样分解附魔（Epic Loot）物品，按比例返还其普通制作成本。本项与「附魔物品返还魔法材料」都关闭时，附魔物品会原样从产物箱出来。"
+        }
+      },
+      "Dverger Grinder::Enchanted Items Return Magic Materials": {
+        "name": "附魔物品返还魔法材料",
+        "desc": {
+          "src": "When enabled, enchanted (Epic Loot) items return the Grinder's share of what enchanting them to their rarity costs at the enchanting table - its runestone, dust and essence or reagent - on top of their crafting cost when Enchanted Items Return Mundane Materials is on too. Fractions carry over between items, as for any material.",
+          "zh": "启用后，附魔（Epic Loot）物品除了普通制作成本，还会按比例返还在附魔台将其附魔至对应稀有度所耗的材料——符文石、尘埃以及精华或试剂——前提是同时开启了「附魔物品返还普通材料」。零头会在物品之间累积，与其他材料一样。"
+        }
+      },
+      "Dverger Grinder::Blacklist": {
+        "name": "黑名单",
+        "desc": {
+          "src": "Comma-separated item prefab names the Grinder refuses, eg: 'BronzeNails,ArrowWood'. Items sold by a trader are always refused. Refused items come out in the results chest as they went in.",
+          "zh": "研磨机拒绝处理的物品预制体名称，用逗号分隔，例如：'BronzeNails,ArrowWood'。商人出售的物品一律拒绝。被拒绝的物品会原样从产物箱出来。"
+        }
+      },
+      "Dverger Grinder::Batches Per Tick": {
+        "name": "每轮处理批数",
+        "desc": {
+          "src": "Most items the Grinder finishes in one second. Only matters when it catches up on time spent unloaded.",
+          "zh": "研磨机在一秒内最多能完成多少件物品。只有它在补上停机期间落下的进度时才用得上。"
+        }
+      },
+      "Dverger Lighter::Enabled": {
+        "name": "已启用",
+        "desc": {
+          "src": "Enables the Dverger Lighter: it keeps the fires, torches, braziers, ovens and hot tubs around it topped up with fuel from its tank.",
+          "zh": "启用矮人点火器：它会用自己燃料箱里的燃料，持续为周围的营火、火把、火盆、石砌烤炉和浴缸补满燃料。"
+        }
+      },
+      "Dverger Lighter::Range": {
+        "name": "范围",
+        "desc": {
+          "src": "Radius (meters) around the Lighter in which it keeps pieces fuelled. It only reaches pieces that are loaded, which in vanilla is roughly 120 meters around a player.",
+          "zh": "点火器为建筑补充燃料的半径（米）。它只能触及已加载的建筑，原版中约为玩家周围 120 米。"
+        }
+      },
+      "Dverger Lighter::Tick Interval": {
+        "name": "运行间隔",
+        "desc": {
+          "src": "Seconds between refuelling passes. Each pass tops up everything in range that has room for a whole unit of fuel, the emptiest first.",
+          "zh": "两次补充燃料之间的间隔秒数。每轮会为范围内所有还装得下一整份燃料的目标补料，先补最空的。"
+        }
+      },
+      "Dverger Lighter::Storage Rows": {
+        "name": "储物行数",
+        "desc": {
+          "src": "Rows in the Lighter's fuel tank. The width is fixed at 8 (the player's own inventory width) because a narrower grid deletes items sitting in the columns it drops.",
+          "zh": "点火器燃料箱的行数。宽度固定为 8（与玩家自身物品栏一致），因为更窄的网格会删除被裁掉的那些列中的物品。"
+        }
+      },
+      "Dverger Lighter::Ignored Pieces": {
+        "name": "忽略的建筑",
+        "desc": {
+          "src": "Comma-separated piece prefab names the Lighter never fuels, eg: 'piece_oven,piece_bathtub'. Fires the world placed itself, and anything switched off, are always left alone.",
+          "zh": "点火器从不补充燃料的建筑预制体名称，用逗号分隔，例如：'piece_oven,piece_bathtub'。世界自带的营火以及任何已关闭的目标始终不受影响。"
+        }
+      },
+      "Dverger Lighter::Physical Smoke": {
+        "name": "烟雾效果",
+        "desc": {
+          "src": "While the Lighter is working, its centre column puffs out the same smoke a fire does. Like a fire's, it gathers under a roof, and with no way out it can choke nearby fires and smoke players out. Off leaves only the harmless wisps from its three pipes.",
+          "zh": "点火器工作时，其中间的柱子会冒出与营火相同的烟。和营火一样，烟会在屋顶下聚集；若没有出口，烟可能熏灭附近的营火，并把玩家呛得直咳嗽。关闭时只剩三根管子里冒出的无害青烟。"
+        }
+      },
+      "Dverger AutoSorter::Workbench": {
+        "name": "工作台",
+        "desc": {
+          "src": "The table required to allow building this piece, eg: 'forge', 'piece_workbench', 'blackforge', 'piece_artisanstation'.",
+          "zh": "允许建造该建筑所需的台面，例如：'forge'、'piece_workbench'、'blackforge'、'piece_artisanstation'。"
+        },
+        "value": {
+          "src": "forge",
+          "zh": ""
+        }
+      },
+      "Dverger AutoSorter::Piece Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Piece category for building.",
+          "zh": "该建筑的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:HeavyBuild": "大型建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "深北之地",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Mead": "蜜酒",
+        "value:All": "全部",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "Dverger AutoSorter::Building Cost": {
+        "name": "建造成本",
+        "desc": {
+          "src": "Cost to build. Find item ids: https://valheim.fandom.com/wiki/Item_IDs Format: resouce_id,amount,refund eg: Wood,8,true|LeatherScraps,4,false",
+          "zh": "建造成本。物品 ID 查询：https://valheim.fandom.com/wiki/Item_IDs 格式：资源ID,数量,是否退还 例如：Wood,8,true|LeatherScraps,4,false"
+        },
+        "value": {
+          "src": "Stone,20,True|Bronze,8,True|GreydwarfEye,20,True|Ectoplasm,4,True",
+          "zh": ""
+        }
+      },
+      "Dverger Hopper::Workbench": {
+        "name": "工作台",
+        "desc": {
+          "src": "The table required to allow building this piece, eg: 'forge', 'piece_workbench', 'blackforge', 'piece_artisanstation'.",
+          "zh": "允许建造该建筑所需的台面，例如：'forge'、'piece_workbench'、'blackforge'、'piece_artisanstation'。"
+        },
+        "value": {
+          "src": "forge",
+          "zh": ""
+        }
+      },
+      "Dverger Hopper::Piece Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Piece category for building.",
+          "zh": "该建筑的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:HeavyBuild": "大型建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "深北之地",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Mead": "蜜酒",
+        "value:All": "全部",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "Dverger Hopper::Building Cost": {
+        "name": "建造成本",
+        "desc": {
+          "src": "Cost to build. Find item ids: https://valheim.fandom.com/wiki/Item_IDs Format: resouce_id,amount,refund eg: Wood,8,true|LeatherScraps,4,false",
+          "zh": "建造成本。物品 ID 查询：https://valheim.fandom.com/wiki/Item_IDs 格式：资源ID,数量,是否退还 例如：Wood,8,true|LeatherScraps,4,false"
+        },
+        "value": {
+          "src": "Stone,30,True|Iron,12,True|Bronze,8,True|Coal,20,True",
+          "zh": ""
+        }
+      },
+      "Dverger Seeking Table::Workbench": {
+        "name": "工作台",
+        "desc": {
+          "src": "The table required to allow building this piece, eg: 'forge', 'piece_workbench', 'blackforge', 'piece_artisanstation'.",
+          "zh": "建造该建筑所需的工作台，例如：'forge'、'piece_workbench'、'blackforge'、'piece_artisanstation'。"
+        },
+        "value": {
+          "src": "blackforge",
+          "zh": ""
+        }
+      },
+      "Dverger Seeking Table::Piece Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Piece category for building.",
+          "zh": "该建筑的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:HeavyBuild": "大型建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "深北之地",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Mead": "蜜酒",
+        "value:All": "全部",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "Dverger Seeking Table::Building Cost": {
+        "name": "建造成本",
+        "desc": {
+          "src": "Cost to build. Find item ids: https://valheim.fandom.com/wiki/Item_IDs Format: resouce_id,amount,refund eg: Wood,8,true|LeatherScraps,4,false",
+          "zh": "建造成本。物品 ID 查询：https://valheim.fandom.com/wiki/Item_IDs 格式：资源 ID,数量,是否可退还 例如：Wood,8,true|LeatherScraps,4,false"
+        },
+        "value": {
+          "src": "BlackMarble,20,True|YggdrasilWood,10,True|Copper,10,True|Eitr,10,True",
+          "zh": ""
+        }
+      },
+      "Dverger Grinder::Workbench": {
+        "name": "工作台",
+        "desc": {
+          "src": "The table required to allow building this piece, eg: 'forge', 'piece_workbench', 'blackforge', 'piece_artisanstation'.",
+          "zh": "建造该建筑所需的工作台，例如：'forge'、'piece_workbench'、'blackforge'、'piece_artisanstation'。"
+        },
+        "value": {
+          "src": "blackforge",
+          "zh": ""
+        }
+      },
+      "Dverger Grinder::Piece Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Piece category for building.",
+          "zh": "该建筑的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:HeavyBuild": "大型建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "深北之地",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Mead": "蜜酒",
+        "value:All": "全部",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "Dverger Grinder::Building Cost": {
+        "name": "建造成本",
+        "desc": {
+          "src": "Cost to build. Find item ids: https://valheim.fandom.com/wiki/Item_IDs Format: resouce_id,amount,refund eg: Wood,8,true|LeatherScraps,4,false",
+          "zh": "建造成本。物品 ID 查询：https://valheim.fandom.com/wiki/Item_IDs 格式：资源 ID,数量,是否可退还 例如：Wood,8,true|LeatherScraps,4,false"
+        },
+        "value": {
+          "src": "Grausten,20,True|FlametalNew,10,True|Blackwood,10,True|CharredCogwheel,2,True",
+          "zh": ""
+        }
+      },
+      "Dverger Lighter::Workbench": {
+        "name": "工作台",
+        "desc": {
+          "src": "The table required to allow building this piece, eg: 'forge', 'piece_workbench', 'blackforge', 'piece_artisanstation'.",
+          "zh": "建造该建筑所需的工作台，例如：'forge'、'piece_workbench'、'blackforge'、'piece_artisanstation'。"
+        },
+        "value": {
+          "src": "forge",
+          "zh": ""
+        }
+      },
+      "Dverger Lighter::Piece Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Piece category for building.",
+          "zh": "该建筑的建造分类。"
+        },
+        "value:Misc": "杂项",
+        "value:Crafting": "制作",
+        "value:Building": "建造",
+        "value:HeavyBuild": "大型建造",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "深北之地",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Mead": "蜜酒",
+        "value:All": "全部",
+        "value": {
+          "src": "Crafting",
+          "zh": ""
+        }
+      },
+      "Dverger Lighter::Building Cost": {
+        "name": "建造成本",
+        "desc": {
+          "src": "Cost to build. Find item ids: https://valheim.fandom.com/wiki/Item_IDs Format: resouce_id,amount,refund eg: Wood,8,true|LeatherScraps,4,false",
+          "zh": "建造成本。物品 ID 查询：https://valheim.fandom.com/wiki/Item_IDs 格式：资源 ID,数量,是否可退还 例如：Wood,8,true|LeatherScraps,4,false"
+        },
+        "value": {
+          "src": "Silver,10,True|Wood,5,True|Coal,40,True|Iron,5,True",
+          "zh": ""
+        }
+      }
+    }
+  },
+  "strings": {
+    "Wishbone": {
+      "src": "Wishbone",
+      "zh": "愿望骨",
+      "seg": "native"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "seg": "native"
+    },
+    "Bronze": {
+      "src": "Bronze",
+      "zh": "青铜",
+      "seg": "native"
+    },
+    "Ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "灵质",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "native"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "seg": "native"
+    },
+    "Copper": {
+      "src": "Copper",
+      "zh": "铜",
+      "seg": "native"
+    },
+    "Eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能",
+      "seg": "native"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "seg": "native"
+    },
+    "Blackwood": {
+      "src": "Blackwood",
+      "zh": "灰烬之木",
+      "seg": "native"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "seg": "native"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木头",
+      "seg": "native"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "seg": "native"
+    },
+    "Root": {
+      "src": "Root",
+      "zh": "根",
+      "seg": "native"
+    },
+    "Dverger AutoSorter": {
+      "src": "Dverger AutoSorter",
+      "zh": "矮人自动分拣器",
+      "seg": "names"
+    },
+    "Fast Initial Scan": {
+      "src": "Fast Initial Scan",
+      "zh": "快速初始扫描",
+      "seg": "names"
+    },
+    "Shared Chests": {
+      "src": "Shared Chests",
+      "zh": "共享箱子",
+      "seg": "names"
+    },
+    "Dverger Hopper": {
+      "src": "Dverger Hopper",
+      "zh": "矮人料斗",
+      "seg": "names"
+    },
+    "Dverger Seeking Table": {
+      "src": "Dverger Seeking Table",
+      "zh": "矮人寻物台",
+      "seg": "names"
+    },
+    "Dverger Grinder": {
+      "src": "Dverger Grinder",
+      "zh": "矮人研磨机",
+      "seg": "names"
+    },
+    "Seconds Per Item": {
+      "src": "Seconds Per Item",
+      "zh": "每件物品秒数",
+      "seg": "names"
+    },
+    "Dverger Lighter": {
+      "src": "Dverger Lighter",
+      "zh": "矮人点火器",
+      "seg": "names"
+    },
+    "Ignored Pieces": {
+      "src": "Ignored Pieces",
+      "zh": "忽略的建筑",
+      "seg": "names"
+    },
+    "Physical Smoke": {
+      "src": "Physical Smoke",
+      "zh": "烟雾效果",
+      "seg": "names"
+    },
+    "Text": {
+      "src": "Text",
+      "zh": "文本",
+      "homes": [
+        "method:FilterPopupUI.Label"
+      ],
+      "seg": "dialogs"
+    },
+    "[Seeking Table] the build menu has no search box to copy; the table's list cannot be searched.": {
+      "src": "[Seeking Table] the build menu has no search box to copy; the table's list cannot be searched.",
+      "zh": "【寻物台】建造菜单里没有可复制的搜索框，寻物台的列表无法搜索。",
+      "homes": [
+        "method:SeekingTablePanel.CloneSearch"
+      ],
+      "seg": "dialogs"
+    },
+    "Weight": {
+      "src": "Weight",
+      "zh": "重量",
+      "homes": [
+        "method:SeekingTablePanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Register a status effect ability which activates on player input": {
+      "src": "Register a status effect ability which activates on player input",
+      "zh": "注册一个由玩家输入触发的状态效果能力",
+      "seg": "tips"
+    },
+    "Register a complex ability behavior using Proxy class": {
+      "src": "Register a complex ability behavior using Proxy class",
+      "zh": "使用 Proxy 类注册复杂的技能行为",
+      "seg": "tips"
+    },
+    "Type": {
+      "src": "Type",
+      "zh": "类型",
+      "seg": "tips"
+    },
+    "Functions are converted into delegates when registered to epic loot": {
+      "src": "Functions are converted into delegates when registered to epic loot",
+      "zh": "注册到 epic loot 时，函数会被转换为委托",
+      "seg": "tips"
+    },
+    "Send all your custom conversions, effects, item definitions, etc... to Epic Loot": {
+      "src": "Send all your custom conversions, effects, item definitions, etc... to Epic Loot",
+      "zh": "把你自定义的转换、效果、物品定义等全部发送给 Epic Loot",
+      "seg": "tips"
+    },
+    "Register asset into EpicLoot in order to target them in your definitions": {
+      "src": "Register asset into EpicLoot in order to target them in your definitions",
+      "zh": "将资源注册到 EpicLoot，以便在你的定义中引用它们",
+      "seg": "tips"
+    },
+    "Megingjord": {
+      "src": "Megingjord",
+      "zh": "梅金吉奧德腰带",
+      "seg": "tips"
+    },
+    "Andvaranaut": {
+      "src": "Andvaranaut",
+      "zh": "安德华拉诺特",
+      "seg": "tips"
+    },
+    "Indestructible": {
+      "src": "Indestructible",
+      "zh": "不灭",
+      "seg": "tips"
+    },
+    "Weightless": {
+      "src": "Weightless",
+      "zh": "无重",
+      "seg": "tips"
+    },
+    "Bloodlust": {
+      "src": "Bloodlust",
+      "zh": "嗜血",
+      "seg": "tips"
+    },
+    "Throwable": {
+      "src": "Throwable",
+      "zh": "可投掷",
+      "seg": "tips"
+    },
+    "Waterproof": {
+      "src": "Waterproof",
+      "zh": "防水",
+      "seg": "tips"
+    },
+    "Warmth": {
+      "src": "Warmth",
+      "zh": "温暖",
+      "seg": "tips"
+    },
+    "Paralyze": {
+      "src": "Paralyze",
+      "zh": "麻痹",
+      "seg": "tips"
+    },
+    "Comfortable": {
+      "src": "Comfortable",
+      "zh": "舒适度",
+      "seg": "tips"
+    },
+    "Glowing": {
+      "src": "Glowing",
+      "zh": "辉光",
+      "seg": "tips"
+    },
+    "Executioner": {
+      "src": "Executioner",
+      "zh": "处刑者",
+      "seg": "tips"
+    },
+    "Riches": {
+      "src": "Riches",
+      "zh": "财富",
+      "seg": "tips"
+    },
+    "Opportunist": {
+      "src": "Opportunist",
+      "zh": "投机者",
+      "seg": "tips"
+    },
+    "Duelist": {
+      "src": "Duelist",
+      "zh": "决斗者",
+      "seg": "tips"
+    },
+    "Immovable": {
+      "src": "Immovable",
+      "zh": "不动",
+      "seg": "tips"
+    },
+    "Luck": {
+      "src": "Luck",
+      "zh": "幸运",
+      "seg": "tips"
+    },
+    "Apportation": {
+      "src": "Apportation",
+      "zh": "摄物",
+      "seg": "tips"
+    },
+    "Bulwark": {
+      "src": "Bulwark",
+      "zh": "壁垒",
+      "seg": "tips"
+    },
+    "Undying": {
+      "src": "Undying",
+      "zh": "不朽",
+      "seg": "tips"
+    },
+    "Kindling": {
+      "src": "Kindling",
+      "zh": "引火",
+      "seg": "tips"
+    },
+    "Inspiration": {
+      "src": "Inspiration",
+      "zh": "鼓舞",
+      "seg": "tips"
+    },
+    "Warding": {
+      "src": "Warding",
+      "zh": "守护",
+      "seg": "tips"
+    },
+    "Bloodrage": {
+      "src": "Bloodrage",
+      "zh": "血怒",
+      "seg": "tips"
+    },
+    "Trailblazer": {
+      "src": "Trailblazer",
+      "zh": "开路先锋",
+      "seg": "tips"
+    },
+    "Conduit": {
+      "src": "Conduit",
+      "zh": "导管",
+      "seg": "tips"
+    },
+    "Everflow": {
+      "src": "Everflow",
+      "zh": "涌流",
+      "seg": "tips"
+    },
+    "Legendary": {
+      "src": "Legendary",
+      "zh": "传说",
+      "seg": "tips"
+    },
+    "Adds your new magic item definition to a list, use Register to send to epic loot": {
+      "src": "Adds your new magic item definition to a list, use Register to send to epic loot",
+      "zh": "把你的新魔法物品定义加入列表，用 Register 发送给 epic loot",
+      "seg": "tips"
+    },
+    "Creates a new material conversion definition.": {
+      "src": "Creates a new material conversion definition.",
+      "zh": "创建新的材料转换定义。",
+      "seg": "tips"
+    },
+    "serializes to json and sends to EpicLoot": {
+      "src": "serializes to json and sends to EpicLoot",
+      "zh": "序列化为 json 并发送给 EpicLoot",
+      "seg": "tips"
+    },
+    "Conditional, checks item needs to be magic": {
+      "src": "Conditional, checks item needs to be magic",
+      "zh": "条件项，检查物品是否必须为魔法物品",
+      "seg": "tips"
+    },
+    "Can be null": {
+      "src": "Can be null",
+      "zh": "可以为空",
+      "seg": "tips"
+    },
+    "Conditional, if empty, does not check if item is of correct type": {
+      "src": "Conditional, if empty, does not check if item is of correct type",
+      "zh": "条件项，若为空则不检查物品类型是否正确",
+      "seg": "tips"
+    },
+    "Conditional, if empty, does not check if item shared name is in list": {
+      "src": "Conditional, if empty, does not check if item shared name is in list",
+      "zh": "条件项，若为空则不检查物品的共享名称是否在列表中",
+      "seg": "tips"
+    },
+    "Disenchant product entry": {
+      "src": "Disenchant product entry",
+      "zh": "分解产物条目",
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "加载",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "seg": "tips"
+    },
+    "Client config": {
+      "src": "Client config",
+      "zh": "客户端设置",
+      "seg": "tips"
+    },
+    "Enables Debug logging.": {
+      "src": "Enables Debug logging.",
+      "zh": "启用调试日志记录。",
+      "seg": "tips"
+    },
+    "Debug Storage Reply Delay": {
+      "src": "Debug Storage Reply Delay",
+      "zh": "调试：储物应答延迟",
+      "seg": "tips"
+    },
+    "Debug mode only. Seconds this client waits before answering another player's request to take items out of, or put them into, a chest it owns. While the answer is held back the other player's chest panel can show a move twice.": {
+      "src": "Debug mode only. Seconds this client waits before answering another player's request to take items out of, or put them into, a chest it owns. While the answer is held back the other player's chest panel can show a move twice.",
+      "zh": "仅调试模式。本客户端在回应其他玩家存取自己所属箱子的请求前等待的秒数。应答被拖延期间，对方的箱子界面可能把同一次搬动显示两次。",
+      "seg": "tips"
+    },
+    "Debug Storage Drop Replies": {
+      "src": "Debug Storage Drop Replies",
+      "zh": "调试：丢弃储物应答",
+      "seg": "tips"
+    },
+    "Debug mode only. This client carries out other players' storage requests but never answers them, as if it had left mid-request. Destroys items by design: anything it takes out of a chest for another player is in the answer it does not send. Use on a test world.": {
+      "src": "Debug mode only. This client carries out other players' storage requests but never answers them, as if it had left mid-request. Destroys items by design: anything it takes out of a chest for another player is in the answer it does not send. Use on a test world.",
+      "zh": "仅调试模式。本客户端会执行其他玩家的储物请求，但从不回应，就像请求进行到一半时离线了一样。物品会因此被销毁（这是刻意设计）：它为别人从箱子里取出的物品，随那份没有发出的应答一起消失。请在测试存档中使用。",
+      "seg": "tips"
+    },
+    "Show Storage Counts": {
+      "src": "Show Storage Counts",
+      "zh": "显示储物数量",
+      "seg": "tips"
+    },
+    "Shows, after each ingredient's required amount in the crafting panel and build HUD, how many of it the AutoSorter's linked chests hold (as a green +N). Hover the ingredient for the full line.": {
+      "src": "Shows, after each ingredient's required amount in the crafting panel and build HUD, how many of it the AutoSorter's linked chests hold (as a green +N). Hover the ingredient for the full line.",
+      "zh": "在制作面板与建造界面的每种材料需求量之后，显示自动分拣器链接的箱子中存有多少个（绿色 +N）。将鼠标悬停在材料上可查看完整信息。",
+      "seg": "tips"
+    },
+    "Craft From Storage": {
+      "src": "Craft From Storage",
+      "zh": "从储物中制作",
+      "seg": "tips"
+    },
+    "Whether crafting, upgrading, Hammer building and the Epic Loot enchanting table may spend materials out of the AutoSorter's linked chests. Off means only what you are carrying counts, as if no AutoSorter were in range. Toggled in-game with the button on the crafting panel.": {
+      "src": "Whether crafting, upgrading, Hammer building and the Epic Loot enchanting table may spend materials out of the AutoSorter's linked chests. Off means only what you are carrying counts, as if no AutoSorter were in range. Toggled in-game with the button on the crafting panel.",
+      "zh": "决定制作、升级、用工具锤建造以及 Epic Loot 附魔台能否消耗自动分拣器链接的箱子中的材料。关闭后只计算你随身携带的材料，就像范围内没有自动分拣器一样。可在游戏内通过制作面板上的按钮切换。",
+      "seg": "tips"
+    },
+    "Deposit All Keeps Food": {
+      "src": "Deposit All Keeps Food",
+      "zh": "全部存入时保留食物",
+      "seg": "tips"
+    },
+    "Leaves food in your pack when Deposit Selected runs at the AutoSorter (the Food icon in its [C] filter). Only actual food counts (anything that fills a food slot), and this is the only setting that decides it, whatever its item type. Meads and other potions follow the Consumable type in the list below.": {
+      "src": "Leaves food in your pack when Deposit Selected runs at the AutoSorter (the Food icon in its [C] filter). Only actual food counts (anything that fills a food slot), and this is the only setting that decides it, whatever its item type. Meads and other potions follow the Consumable type in the list below.",
+      "zh": "在自动分拣器上执行「存入所选」时，把食物留在背包中（对应其 [C] 筛选里的食物图标）。只有真正的食物才算数（任何能填入食物槽的物品），且无论其物品种类如何，都只由这一项设置决定。蜜酒及其他药水则按下表中的「消耗品」类型处理。",
+      "seg": "tips"
+    },
+    "Deposit All Ignored Types": {
+      "src": "Deposit All Ignored Types",
+      "zh": "全部存入时忽略的种类",
+      "seg": "tips"
+    },
+    "Helmet, Chest, Legs, Hands, Shoulder, Utility, Trinket, OneHandedWeapon, TwoHandedWeapon, TwoHandedWeaponLeft, Bow, Shield, Tool, Torch, Ammo, AmmoNonEquipable": {
+      "src": "Helmet, Chest, Legs, Hands, Shoulder, Utility, Trinket, OneHandedWeapon, TwoHandedWeapon, TwoHandedWeaponLeft, Bow, Shield, Tool, Torch, Ammo, AmmoNonEquipable",
+      "zh": "头盔, 胸甲, 腿甲, 手甲, 披风, 护符, 护符, 单手武器, 双手武器, 双手武器（副手）, 弓, 盾, 工具, 火把, 弹药, 不可装备的弹药",
+      "seg": "tips"
+    },
+    "Item types Deposit Selected leaves in your pack at the AutoSorter, comma separated. Easiest set from the [C] filter beside the button, which groups them into categories; listing only some of a category's types here shows it half lit there. Defaults to gear and ammo. Valid names: None, Material, Consumable, OneHandedWeapon, Bow, Shield, Helmet, Chest, Ammo, Customization, Legs, Hands, Trophy, TwoHandedWeapon, Torch, Misc, Shoulder, Utility, Tool, Attach_Atgeir, Fish, TwoHandedWeaponLeft, AmmoNonEquipable, Trinket. Item types added by other mods count as Misc. Clear the entry to deposit every type.": {
+      "src": "Item types Deposit Selected leaves in your pack at the AutoSorter, comma separated. Easiest set from the [C] filter beside the button, which groups them into categories; listing only some of a category's types here shows it half lit there. Defaults to gear and ammo. Valid names: None, Material, Consumable, OneHandedWeapon, Bow, Shield, Helmet, Chest, Ammo, Customization, Legs, Hands, Trophy, TwoHandedWeapon, Torch, Misc, Shoulder, Utility, Tool, Attach_Atgeir, Fish, TwoHandedWeaponLeft, AmmoNonEquipable, Trinket. Item types added by other mods count as Misc. Clear the entry to deposit every type.",
+      "zh": "「存入所选」在自动分拣器上会留在背包中的物品种类，用逗号分隔。最省事的设定方式是用按钮旁的 [C] 筛选，它已把这些种类归入各个分类；此处只列出某个分类中的部分种类时，该分类在那里会显示为半亮。默认保留装备与弹药。有效名称：None, Material, Consumable, OneHandedWeapon, Bow, Shield, Helmet, Chest, Ammo, Customization, Legs, Hands, Trophy, TwoHandedWeapon, Torch, Misc, Shoulder, Utility, Tool, Attach_Atgeir, Fish, TwoHandedWeaponLeft, AmmoNonEquipable, Trinket。其他 MOD 添加的物品种类按 Misc 处理。清空该项即可存入所有种类。",
+      "seg": "tips"
+    },
+    "Deposit All Includes Hotbar": {
+      "src": "Deposit All Includes Hotbar",
+      "zh": "全部存入时包含快捷栏",
+      "seg": "tips"
+    },
+    "Lets Deposit Selected take items from your hotbar (the top inventory row) at the AutoSorter, filtered like the rest of your pack. Equipped items always stay. Toggled in-game from the [C] filter.": {
+      "src": "Lets Deposit Selected take items from your hotbar (the top inventory row) at the AutoSorter, filtered like the rest of your pack. Equipped items always stay. Toggled in-game from the [C] filter.",
+      "zh": "让「存入所选」在自动分拣器上也能从快捷栏（物品栏最上面一行）取物，筛选规则与背包其余部分相同。已装备的物品始终保留。可在游戏内通过 [C] 筛选切换。",
+      "seg": "tips"
+    },
+    "Deposit All Includes Quick Slots": {
+      "src": "Deposit All Includes Quick Slots",
+      "zh": "全部存入时包含快捷槽",
+      "seg": "tips"
+    },
+    "Lets Deposit Selected take items from an inventory mod's quick slots at the AutoSorter, filtered like the rest of your pack: EquipmentAndQuickSlots and AzuExtendedPlayerInventory quick slots, and ExtraSlots quick, ammo, food and misc slots. Equipment slots and custom slots other mods add always stay. Does nothing without one of those mods. Toggled in-game from the [C] filter.": {
+      "src": "Lets Deposit Selected take items from an inventory mod's quick slots at the AutoSorter, filtered like the rest of your pack: EquipmentAndQuickSlots and AzuExtendedPlayerInventory quick slots, and ExtraSlots quick, ammo, food and misc slots. Equipment slots and custom slots other mods add always stay. Does nothing without one of those mods. Toggled in-game from the [C] filter.",
+      "zh": "让「存入所选」在自动分拣器上也能从物品栏 MOD 的快捷槽取物，筛选规则与背包其余部分相同：包括 EquipmentAndQuickSlots 与 AzuExtendedPlayerInventory 的快捷槽，以及 ExtraSlots 的快捷、弹药、食物与杂项槽。装备槽以及其他 MOD 添加的自定义槽位始终保留。未安装上述任一 MOD 时此功能无效。可在游戏内通过 [C] 筛选切换。",
+      "seg": "tips"
+    },
+    "Hopper Deposit Items": {
+      "src": "Hopper Deposit Items",
+      "zh": "料斗存入的物品",
+      "seg": "tips"
+    },
+    "Wood, FineWood, RoundLog, CopperOre, TinOre, IronOre, IronScrap, BronzeScrap, SilverOre, CopperScrap, FlametalOreNew, BlackMetalScrap": {
+      "src": "Wood, FineWood, RoundLog, CopperOre, TinOre, IronOre, IronScrap, BronzeScrap, SilverOre, CopperScrap, FlametalOreNew, BlackMetalScrap",
+      "zh": "木材, 细木, 圆木, 铜矿, 锡矿, 铁矿, 铁碎屑, 青铜废料, 银矿, 铜碎屑, 焰金属矿, 黑金属碎片",
+      "seg": "tips"
+    },
+    "Item prefabs the Hopper's deposit button moves into the Dverger Hopper, comma separated. Defaults to the wood a charcoal kiln burns and every ore a smelter or blast furnace melts. Add Coal to hand it fuel directly. Unlike the AutoSorter's button this does not spare your hotbar - only equipped items are left alone.": {
+      "src": "Item prefabs the Hopper's deposit button moves into the Dverger Hopper, comma separated. Defaults to the wood a charcoal kiln burns and every ore a smelter or blast furnace melts. Add Coal to hand it fuel directly. Unlike the AutoSorter's button this does not spare your hotbar - only equipped items are left alone.",
+      "zh": "料斗的存入按钮会移入矮人料斗的物品预制体名称，用逗号分隔。默认为木炭窑所烧的木材，以及冶炼炉或高炉所熔炼的各种矿石。加入 Coal 可直接把燃料交给它。与自动分拣器的按钮不同，这里不会跳过快捷栏，只有已装备的物品会被保留。",
+      "seg": "tips"
+    },
+    "Seeking Table Shows Retrieval Line": {
+      "src": "Seeking Table Shows Retrieval Line",
+      "zh": "寻物台显示取物连线",
+      "seg": "tips"
+    },
+    "Draws a short line from a Dverger Seeking Table to each chest it takes an item out of, for anyone nearby to see.": {
+      "src": "Draws a short line from a Dverger Seeking Table to each chest it takes an item out of, for anyone nearby to see.",
+      "zh": "从矮人寻物台向它取出物品的每个箱子画一条短连线，附近的人都能看到。",
+      "seg": "tips"
+    },
+    "Seeking Table Line Seconds": {
+      "src": "Seeking Table Line Seconds",
+      "zh": "取物连线持续秒数",
+      "seg": "tips"
+    },
+    "Seeking Table Lists Ground Items": {
+      "src": "Seeking Table Lists Ground Items",
+      "zh": "寻物台列出地面物品",
+      "seg": "tips"
+    },
+    "Also lists items lying on the ground within a Dverger Seeking Table's range, and lets you take them from where they lie. Toggled in-game with the Ground items switch beside the table's list.": {
+      "src": "Also lists items lying on the ground within a Dverger Seeking Table's range, and lets you take them from where they lie. Toggled in-game with the Ground items switch beside the table's list.",
+      "zh": "也会列出矮人寻物台范围内掉在地上的物品，并让你就地取走。游戏内可用列表旁的「地面物品」开关切换。",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Enables the Dverger AutoSorter: nearby accessible chests act as a shared material pool when crafting at linked stations or building with the Hammer near the sorter.": {
+      "src": "Enables the Dverger AutoSorter: nearby accessible chests act as a shared material pool when crafting at linked stations or building with the Hammer near the sorter.",
+      "zh": "启用矮人自动分拣器：在链接的站点制作，或在其附近用工具锤建造时，附近可访问的箱子会作为共享材料池。",
+      "seg": "tips"
+    },
+    "Scan Interval": {
+      "src": "Scan Interval",
+      "zh": "扫描间隔",
+      "seg": "tips"
+    },
+    "Seconds between scans for nearby crafting stations and storage chests.": {
+      "src": "Seconds between scans for nearby crafting stations and storage chests.",
+      "zh": "扫描附近制作站点与储物箱的间隔秒数。",
+      "seg": "tips"
+    },
+    "For the first minute after an AutoSorter loads - you arrive through a portal, log in, or walk back into range - it rescans every second while the base around it is still loading, instead of waiting out the Scan Interval. Lets a crafting station show everything in your chests as soon as you reach it. It only rescans when something new has loaded, so the cost is small once the base is in.": {
+      "src": "For the first minute after an AutoSorter loads - you arrive through a portal, log in, or walk back into range - it rescans every second while the base around it is still loading, instead of waiting out the Scan Interval. Lets a crafting station show everything in your chests as soon as you reach it. It only rescans when something new has loaded, so the cost is small once the base is in.",
+      "zh": "自动分拣器载入后的第一分钟——无论是传送抵达、重新登录还是走回范围内——它都会趁周围基地还在加载时每秒重新扫描一次，而不是干等扫描间隔。这样你一到制作站前，它就能立刻显示你箱子里的所有物品。只有新内容加载完成时才会重新扫描，基地成型后开销很小。",
+      "seg": "tips"
+    },
+    "Scan Radius": {
+      "src": "Scan Radius",
+      "zh": "扫描半径",
+      "seg": "tips"
+    },
+    "Radius (meters) around the AutoSorter in which crafting stations and chests are linked.": {
+      "src": "Radius (meters) around the AutoSorter in which crafting stations and chests are linked.",
+      "zh": "自动分拣器周围链接制作站点与箱子的半径（米）。",
+      "seg": "tips"
+    },
+    "Range Per Core": {
+      "src": "Range Per Core",
+      "zh": "每个核心增加的半径",
+      "seg": "tips"
+    },
+    "Extra link radius (meters) added per inserted Surtling Core.": {
+      "src": "Extra link radius (meters) added per inserted Surtling Core.",
+      "zh": "每放入一个焰灵之核额外增加的链接半径（米）。",
+      "seg": "tips"
+    },
+    "Require Cores": {
+      "src": "Require Cores",
+      "zh": "需要核心",
+      "seg": "tips"
+    },
+    "When enabled, the AutoSorter only links stations/chests after at least one Surtling Core is inserted.": {
+      "src": "When enabled, the AutoSorter only links stations/chests after at least one Surtling Core is inserted.",
+      "zh": "启用后，自动分拣器至少要放入一个焰灵之核才会链接站点与箱子。",
+      "seg": "tips"
+    },
+    "Craft From Boats": {
+      "src": "Craft From Boats",
+      "zh": "可从船上取用材料",
+      "seg": "tips"
+    },
+    "Links the storage of boats (Karve, Longship, Drakkar) within the AutoSorter's range, so their holds feed crafting and building like any linked chest, including while someone else is aboard. Boats never receive auto-stored items.": {
+      "src": "Links the storage of boats (Karve, Longship, Drakkar) within the AutoSorter's range, so their holds feed crafting and building like any linked chest, including while someone else is aboard. Boats never receive auto-stored items.",
+      "zh": "把自动分拣器范围内的船只（维京船、维京长船、灰烬长船）储物纳入链接，使其货舱像任何已链接的箱子一样供制作与建造使用，即使别人正在船上。船只永远不会被动存入物品。",
+      "seg": "tips"
+    },
+    "Craft From Carts": {
+      "src": "Craft From Carts",
+      "zh": "可从推车上取用材料",
+      "seg": "tips"
+    },
+    "Links carts within the AutoSorter's range, so their contents feed crafting and building like any linked chest, including while someone else is pulling or riding it. Carts never receive auto-stored items.": {
+      "src": "Links carts within the AutoSorter's range, so their contents feed crafting and building like any linked chest, including while someone else is pulling or riding it. Carts never receive auto-stored items.",
+      "zh": "把自动分拣器范围内的手推车纳入链接，使其中的物品像任何已链接的箱子一样供制作与建造使用，即使别人正在拉动或乘坐它。手推车永远不会被动存入物品。",
+      "seg": "tips"
+    },
+    "Auto Store": {
+      "src": "Auto Store",
+      "zh": "自动存放",
+      "seg": "tips"
+    },
+    "Enables the AutoSorter's deposit box: closing it distributes what you left inside into linked chests that already hold the same item. Anything with no home stays in the box.": {
+      "src": "Enables the AutoSorter's deposit box: closing it distributes what you left inside into linked chests that already hold the same item. Anything with no home stays in the box.",
+      "zh": "启用自动分拣器的存放箱：关闭时会把你留在里面的物品分发到已存有同类物品的链接箱子中。没有对应去处的物品会留在箱内。",
+      "seg": "tips"
+    },
+    "Sort Magic Items": {
+      "src": "Sort Magic Items",
+      "zh": "分拣魔法物品",
+      "seg": "tips"
+    },
+    "When enabled, enchanted (Epic Loot) items are distributed like anything else. Off by default so a legendary is never filed away into a chest of ordinary gear.": {
+      "src": "When enabled, enchanted (Epic Loot) items are distributed like anything else. Off by default so a legendary is never filed away into a chest of ordinary gear.",
+      "zh": "启用后，附魔（Epic Loot）物品会与普通物品一样被分发。默认关闭，以免传说级物品被混进普通装备箱。",
+      "seg": "tips"
+    },
+    "Deposit Box Height": {
+      "src": "Deposit Box Height",
+      "zh": "存放箱高度",
+      "seg": "tips"
+    },
+    "Rows in the AutoSorter's deposit box. Rows beyond what the container panel shows scroll.": {
+      "src": "Rows in the AutoSorter's deposit box. Rows beyond what the container panel shows scroll.",
+      "zh": "自动分拣器存放箱的行数。超出容器面板可见范围的行需要滚动查看。",
+      "seg": "tips"
+    },
+    "Enables the Dverger Hopper: it feeds ore and fuel from its own inventory into nearby smelters, charcoal kilns and blast furnaces, and collects what they produce back into that same inventory. Other processing stations (windmills, spinning wheels, eitr refineries, modded ones) can be turned on per Hopper from the [C] button beside its deposit button.": {
+      "src": "Enables the Dverger Hopper: it feeds ore and fuel from its own inventory into nearby smelters, charcoal kilns and blast furnaces, and collects what they produce back into that same inventory. Other processing stations (windmills, spinning wheels, eitr refineries, modded ones) can be turned on per Hopper from the [C] button beside its deposit button.",
+      "zh": "启用矮人料斗：它会从自己的储物中把矿石与燃料送进附近的冶炼炉、木炭窑与高炉，并把它们的产出收回到同一储物中。其他加工站点（风车、纺车、埃达之能提炼器以及 MOD 添加的站点）可在每个料斗上用其存入按钮旁的 [C] 按钮单独开启。",
+      "seg": "tips"
+    },
+    "Tick Interval": {
+      "src": "Tick Interval",
+      "zh": "运行间隔",
+      "seg": "tips"
+    },
+    "Seconds between service passes. Each pass collects finished product, queues ore, then adds the fuel that ore needs.": {
+      "src": "Seconds between service passes. Each pass collects finished product, queues ore, then adds the fuel that ore needs.",
+      "zh": "两次服务轮次之间的间隔秒数。每轮先收取成品、排队投料，再补上这些矿石所需的燃料。",
+      "seg": "tips"
+    },
+    "Base radius (meters) in which the Hopper services smelters, before any Surtling Core bonus.": {
+      "src": "Base radius (meters) in which the Hopper services smelters, before any Surtling Core bonus.",
+      "zh": "料斗服务冶炼炉的基础半径（米），不含焰灵之核加成。",
+      "seg": "tips"
+    },
+    "Extra service radius (meters) added per inserted Surtling Core.": {
+      "src": "Extra service radius (meters) added per inserted Surtling Core.",
+      "zh": "每放入一个焰灵之核额外增加的服务半径（米）。",
+      "seg": "tips"
+    },
+    "When enabled, the Hopper stays dormant until at least one Surtling Core is inserted.": {
+      "src": "When enabled, the Hopper stays dormant until at least one Surtling Core is inserted.",
+      "zh": "启用后，料斗在放入至少一个焰灵之核之前不会工作。",
+      "seg": "tips"
+    },
+    "Speed Per Core": {
+      "src": "Speed Per Core",
+      "zh": "每个核心的速度加成",
+      "seg": "tips"
+    },
+    "Processing speed added per inserted Surtling Core, as a fraction. 0.15 means six cores run linked stations at 1.9x. Fuel cost per item produced is unchanged - only the wait shrinks.": {
+      "src": "Processing speed added per inserted Surtling Core, as a fraction. 0.15 means six cores run linked stations at 1.9x. Fuel cost per item produced is unchanged - only the wait shrinks.",
+      "zh": "每放入一个焰灵之核增加的处理速度，以比例表示。0.15 表示六个核心可让链接的站点以 1.9 倍速运行。每件产物的燃料消耗不变，只是等待时间缩短。",
+      "seg": "tips"
+    },
+    "Items Per Tick": {
+      "src": "Items Per Tick",
+      "zh": "每轮传送物品数",
+      "seg": "tips"
+    },
+    "Maximum items the Hopper moves into smelters per pass. Lower values feed more gradually.": {
+      "src": "Maximum items the Hopper moves into smelters per pass. Lower values feed more gradually.",
+      "zh": "料斗每轮送入冶炼炉的最大物品数。数值越小投料越平缓。",
+      "seg": "tips"
+    },
+    "Collect Output": {
+      "src": "Collect Output",
+      "zh": "收集产出",
+      "seg": "tips"
+    },
+    "Pulls finished product straight into the Hopper's inventory instead of letting it drop on the ground. When the Hopper is full, product drops normally.": {
+      "src": "Pulls finished product straight into the Hopper's inventory instead of letting it drop on the ground. When the Hopper is full, product drops normally.",
+      "zh": "把成品直接收进料斗的储物中，而不是让它掉落在地上。料斗满时，成品会照常掉落。",
+      "seg": "tips"
+    },
+    "Enables the Dverger Seeking Table: using it lists everything in the chests around it that you could open yourself, and lets you search that list and take any of it.": {
+      "src": "Enables the Dverger Seeking Table: using it lists everything in the chests around it that you could open yourself, and lets you search that list and take any of it.",
+      "zh": "启用矮人寻物台：使用它时会列出周围箱子里所有你本来能打开的东西，你可以搜索这份列表并取走其中任何物品。",
+      "seg": "tips"
+    },
+    "Radius (meters) around the Seeking Table whose chests it lists, before any Black Core bonus.": {
+      "src": "Radius (meters) around the Seeking Table whose chests it lists, before any Black Core bonus.",
+      "zh": "寻物台列出箱子的半径（米），不含任何黑暗之核加成。",
+      "seg": "tips"
+    },
+    "Extra radius (meters) added per inserted Black Core. The table only reaches chests that are loaded around you, which in vanilla is roughly 120 meters.": {
+      "src": "Extra radius (meters) added per inserted Black Core. The table only reaches chests that are loaded around you, which in vanilla is roughly 120 meters.",
+      "zh": "每放入一个黑暗之核增加的半径（米）。寻物台只能触及已在你周围加载的箱子，原版中约为 120 米。",
+      "seg": "tips"
+    },
+    "When enabled, the Seeking Table lists nothing until at least one Black Core is inserted.": {
+      "src": "When enabled, the Seeking Table lists nothing until at least one Black Core is inserted.",
+      "zh": "启用后，寻物台至少要放入一个黑暗之核才会列出物品。",
+      "seg": "tips"
+    },
+    "Include Boats": {
+      "src": "Include Boats",
+      "zh": "包含船只",
+      "seg": "tips"
+    },
+    "Lists the holds of boats in range, and lets you take from them, including while someone else is aboard.": {
+      "src": "Lists the holds of boats in range, and lets you take from them, including while someone else is aboard.",
+      "zh": "列出范围内船只的船舱，并允许你从中取物，即使船上还有别人。",
+      "seg": "tips"
+    },
+    "Include Carts": {
+      "src": "Include Carts",
+      "zh": "包含推车",
+      "seg": "tips"
+    },
+    "Lists carts in range, and lets you take from them, including while someone else is pulling or riding one.": {
+      "src": "Lists carts in range, and lets you take from them, including while someone else is pulling or riding one.",
+      "zh": "列出范围内的推车，并允许你从中取物，即使有别人正在拉车或乘车。",
+      "seg": "tips"
+    },
+    "Include Hopper Storage": {
+      "src": "Include Hopper Storage",
+      "zh": "包含料斗储物",
+      "seg": "tips"
+    },
+    "Lists what is in the storage of Dverger Hoppers in range, so finished bars can be taken from the table.": {
+      "src": "Lists what is in the storage of Dverger Hoppers in range, so finished bars can be taken from the table.",
+      "zh": "列出范围内矮人料斗储物中的物品，这样炼好的金属锭可以直接从寻物台取走。",
+      "seg": "tips"
+    },
+    "Allow Ground Items": {
+      "src": "Allow Ground Items",
+      "zh": "允许地面物品",
+      "seg": "tips"
+    },
+    "Lets players switch on listing the items lying on the ground within a Seeking Table's range, and take them from where they lie. Each player's switch is off until they turn it on. Off hides the switch.": {
+      "src": "Lets players switch on listing the items lying on the ground within a Seeking Table's range, and take them from where they lie. Each player's switch is off until they turn it on. Off hides the switch.",
+      "zh": "允许玩家开启列出寻物台范围内地上物品的功能，并就地取走。每个玩家的开关默认关闭，直到他们自己打开。关闭本项时，游戏内不显示该开关。",
+      "seg": "tips"
+    },
+    "Enables the Dverger Grinder: items put in its hopper and sent in with its lever are broken down, one at a time, into part of what they cost to craft, which collects in its results chest.": {
+      "src": "Enables the Dverger Grinder: items put in its hopper and sent in with its lever are broken down, one at a time, into part of what they cost to craft, which collects in its results chest.",
+      "zh": "启用矮人研磨机：放进料斗、再扳动拉杆送进去的物品会被逐件分解，返还一部分制作它所需的材料，产物收进产物箱。",
+      "seg": "tips"
+    },
+    "Base Yield Percent": {
+      "src": "Base Yield Percent",
+      "zh": "基础返还率",
+      "seg": "tips"
+    },
+    "Percent of an item's crafting cost the Grinder returns with no Molten Cores in it. Upgrades count: a sword at quality 3 returns part of everything spent making and upgrading it. Fractions carry over between items, so nothing is lost to rounding.": {
+      "src": "Percent of an item's crafting cost the Grinder returns with no Molten Cores in it. Upgrades count: a sword at quality 3 returns part of everything spent making and upgrading it. Fractions carry over between items, so nothing is lost to rounding.",
+      "zh": "研磨机在不放熔岩之核时返还的材料比例（占物品制作成本的百分比）。升级也计算在内：一把 3 品质的剑会返还制作与升级它所花材料的一部分。零头会在物品之间累积，不会因四舍五入而丢失。",
+      "seg": "tips"
+    },
+    "Yield Per Core Percent": {
+      "src": "Yield Per Core Percent",
+      "zh": "每个核心增加的返还率",
+      "seg": "tips"
+    },
+    "Percent added to the Grinder's yield per inserted Molten Core. The total never goes above 100.": {
+      "src": "Percent added to the Grinder's yield per inserted Molten Core. The total never goes above 100.",
+      "zh": "每放入一个熔岩之核为研磨机增加的返还比例。总比例永远不会超过 100。",
+      "seg": "tips"
+    },
+    "Processing speed added per inserted Molten Core, as a fraction. 0.10 means ten cores grind at 2x.": {
+      "src": "Processing speed added per inserted Molten Core, as a fraction. 0.10 means ten cores grind at 2x.",
+      "zh": "每放入一个熔岩之核增加的处理速度，以比例表示。0.10 表示放入十个核后研磨速度翻倍。",
+      "seg": "tips"
+    },
+    "Seconds the Grinder takes over one item, before any Molten Core speed-up. A stack is ground one craft's worth at a time - 20 arrows, or one bronze bar.": {
+      "src": "Seconds the Grinder takes over one item, before any Molten Core speed-up. A stack is ground one craft's worth at a time - 20 arrows, or one bronze bar.",
+      "zh": "未计入熔岩之核加速时，研磨机处理一件物品所需的秒数。每堆物品每次只研磨一份制作量——比如 20 支箭，或一块青铜锭。",
+      "seg": "tips"
+    },
+    "Queue Size": {
+      "src": "Queue Size",
+      "zh": "队列大小",
+      "seg": "tips"
+    },
+    "Most stacks the Grinder holds in its processing queue. Pulling the lever moves the hopper's contents into the queue, as many stacks as there is room for; the rest stay in the hopper.": {
+      "src": "Most stacks the Grinder holds in its processing queue. Pulling the lever moves the hopper's contents into the queue, as many stacks as there is room for; the rest stay in the hopper.",
+      "zh": "研磨机待处理队列最多容纳多少堆物品。扳动拉杆会把料斗里的物品移入队列，放得下多少堆就移多少堆，剩下的留在料斗里。",
+      "seg": "tips"
+    },
+    "Enchanted Items Return Mundane Materials": {
+      "src": "Enchanted Items Return Mundane Materials",
+      "zh": "附魔物品返还普通材料",
+      "seg": "tips"
+    },
+    "When enabled, the Grinder breaks down enchanted (Epic Loot) items like any other, returning its share of their ordinary crafting cost. With this and Enchanted Items Return Magic Materials both off, enchanted items come out in the results chest as they went in.": {
+      "src": "When enabled, the Grinder breaks down enchanted (Epic Loot) items like any other, returning its share of their ordinary crafting cost. With this and Enchanted Items Return Magic Materials both off, enchanted items come out in the results chest as they went in.",
+      "zh": "启用后，研磨机会像对待普通物品一样分解附魔（Epic Loot）物品，按比例返还其普通制作成本。本项与「附魔物品返还魔法材料」都关闭时，附魔物品会原样从产物箱出来。",
+      "seg": "tips"
+    },
+    "Enchanted Items Return Magic Materials": {
+      "src": "Enchanted Items Return Magic Materials",
+      "zh": "附魔物品返还魔法材料",
+      "seg": "tips"
+    },
+    "When enabled, enchanted (Epic Loot) items return the Grinder's share of what enchanting them to their rarity costs at the enchanting table - its runestone, dust and essence or reagent - on top of their crafting cost when Enchanted Items Return Mundane Materials is on too. Fractions carry over between items, as for any material.": {
+      "src": "When enabled, enchanted (Epic Loot) items return the Grinder's share of what enchanting them to their rarity costs at the enchanting table - its runestone, dust and essence or reagent - on top of their crafting cost when Enchanted Items Return Mundane Materials is on too. Fractions carry over between items, as for any material.",
+      "zh": "启用后，附魔（Epic Loot）物品除了普通制作成本，还会按比例返还在附魔台将其附魔至对应稀有度所耗的材料——符文石、尘埃以及精华或试剂——前提是同时开启了「附魔物品返还普通材料」。零头会在物品之间累积，与其他材料一样。",
+      "seg": "tips"
+    },
+    "Comma-separated item prefab names the Grinder refuses, eg: 'BronzeNails,ArrowWood'. Items sold by a trader are always refused. Refused items come out in the results chest as they went in.": {
+      "src": "Comma-separated item prefab names the Grinder refuses, eg: 'BronzeNails,ArrowWood'. Items sold by a trader are always refused. Refused items come out in the results chest as they went in.",
+      "zh": "研磨机拒绝处理的物品预制体名称，用逗号分隔，例如：'BronzeNails,ArrowWood'。商人出售的物品一律拒绝。被拒绝的物品会原样从产物箱出来。",
+      "seg": "tips"
+    },
+    "Batches Per Tick": {
+      "src": "Batches Per Tick",
+      "zh": "每轮处理批数",
+      "seg": "tips"
+    },
+    "Most items the Grinder finishes in one second. Only matters when it catches up on time spent unloaded.": {
+      "src": "Most items the Grinder finishes in one second. Only matters when it catches up on time spent unloaded.",
+      "zh": "研磨机在一秒内最多能完成多少件物品。只有它在补上停机期间落下的进度时才用得上。",
+      "seg": "tips"
+    },
+    "Enables the Dverger Lighter: it keeps the fires, torches, braziers, ovens and hot tubs around it topped up with fuel from its tank.": {
+      "src": "Enables the Dverger Lighter: it keeps the fires, torches, braziers, ovens and hot tubs around it topped up with fuel from its tank.",
+      "zh": "启用矮人点火器：它会用自己燃料箱里的燃料，持续为周围的营火、火把、火盆、石砌烤炉和浴缸补满燃料。",
+      "seg": "tips"
+    },
+    "Range": {
+      "src": "Range",
+      "zh": "范围",
+      "seg": "tips"
+    },
+    "Radius (meters) around the Lighter in which it keeps pieces fuelled. It only reaches pieces that are loaded, which in vanilla is roughly 120 meters around a player.": {
+      "src": "Radius (meters) around the Lighter in which it keeps pieces fuelled. It only reaches pieces that are loaded, which in vanilla is roughly 120 meters around a player.",
+      "zh": "点火器为建筑补充燃料的半径（米）。它只能触及已加载的建筑，原版中约为玩家周围 120 米。",
+      "seg": "tips"
+    },
+    "Seconds between refuelling passes. Each pass tops up everything in range that has room for a whole unit of fuel, the emptiest first.": {
+      "src": "Seconds between refuelling passes. Each pass tops up everything in range that has room for a whole unit of fuel, the emptiest first.",
+      "zh": "两次补充燃料之间的间隔秒数。每轮会为范围内所有还装得下一整份燃料的目标补料，先补最空的。",
+      "seg": "tips"
+    },
+    "Comma-separated piece prefab names the Lighter never fuels, eg: 'piece_oven,piece_bathtub'. Fires the world placed itself, and anything switched off, are always left alone.": {
+      "src": "Comma-separated piece prefab names the Lighter never fuels, eg: 'piece_oven,piece_bathtub'. Fires the world placed itself, and anything switched off, are always left alone.",
+      "zh": "点火器从不补充燃料的建筑预制体名称，用逗号分隔，例如：'piece_oven,piece_bathtub'。世界自带的营火以及任何已关闭的目标始终不受影响。",
+      "seg": "tips"
+    },
+    "While the Lighter is working, its centre column puffs out the same smoke a fire does. Like a fire's, it gathers under a roof, and with no way out it can choke nearby fires and smoke players out. Off leaves only the harmless wisps from its three pipes.": {
+      "src": "While the Lighter is working, its centre column puffs out the same smoke a fire does. Like a fire's, it gathers under a roof, and with no way out it can choke nearby fires and smoke players out. Off leaves only the harmless wisps from its three pipes.",
+      "zh": "点火器工作时，其中间的柱子会冒出与营火相同的烟。和营火一样，烟会在屋顶下聚集；若没有出口，烟可能熏灭附近的营火，并把玩家呛得直咳嗽。关闭时只剩三根管子里冒出的无害青烟。",
+      "seg": "tips"
+    },
+    "Crafting": {
+      "src": "Crafting",
+      "zh": "制作",
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "seg": "tips"
+    },
+    "(owned only)": {
+      "src": "(owned only)",
+      "zh": "（仅限自己拥有的）",
+      "seg": "tips"
+    },
+    "Glow": {
+      "src": "Glow",
+      "zh": "辉光",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Grinder": {
+      "src": "Grinder",
+      "zh": "研磨机",
+      "seg": "tips"
+    },
+    "a chest": {
+      "src": "a chest",
+      "zh": "一个箱子",
+      "seg": "tips"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成",
+      "seg": "tips"
+    },
+    "Workbench": {
+      "src": "Workbench",
+      "zh": "工作台",
+      "seg": "tips"
+    },
+    "The table required to allow building this piece, eg: 'forge', 'piece_workbench', 'blackforge', 'piece_artisanstation'.": {
+      "src": "The table required to allow building this piece, eg: 'forge', 'piece_workbench', 'blackforge', 'piece_artisanstation'.",
+      "zh": "允许建造该建筑所需的台面，例如：'forge'、'piece_workbench'、'blackforge'、'piece_artisanstation'。",
+      "seg": "tips"
+    },
+    "Piece Category": {
+      "src": "Piece Category",
+      "zh": "建造分类",
+      "seg": "tips"
+    },
+    "Piece category for building.": {
+      "src": "Piece category for building.",
+      "zh": "该建筑的建造分类。",
+      "seg": "tips"
+    },
+    "Building Cost": {
+      "src": "Building Cost",
+      "zh": "建造成本",
+      "seg": "tips"
+    },
+    "Cost to build. Find item ids: https://valheim.fandom.com/wiki/Item_IDs Format: resouce_id,amount,refund eg: Wood,8,true|LeatherScraps,4,false": {
+      "src": "Cost to build. Find item ids: https://valheim.fandom.com/wiki/Item_IDs Format: resouce_id,amount,refund eg: Wood,8,true|LeatherScraps,4,false",
+      "zh": "建造成本。物品 ID 查询：https://valheim.fandom.com/wiki/Item_IDs 格式：资源ID,数量,是否退还 例如：Wood,8,true|LeatherScraps,4,false",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Misc": {
+      "src": "Misc",
+      "zh": "其他",
+      "seg": "tips"
+    },
+    "Deposit Box Width": {
+      "src": "Deposit Box Width",
+      "zh": "存放箱宽度"
+    },
+    "Storage Rows": {
+      "src": "Storage Rows",
+      "zh": "储物行数"
+    },
+    "Hopper Rows": {
+      "src": "Hopper Rows",
+      "zh": "料斗行数"
+    },
+    "Enable/Disable the": {
+      "src": "Enable/Disable the",
+      "zh": "启用/禁用"
+    },
+    "Stored $1 items in $2 chests": {
+      "src": "Stored $1 items in $2 chests",
+      "zh": "已将 $1 个物品存入 $2 个箱子",
+      "from": "legacy"
+    },
+    "Dverger Autosorter": {
+      "src": "Dverger Autosorter",
+      "zh": "矮人自动分拣器",
+      "from": "legacy"
+    },
+    "Add Surtling Core": {
+      "src": "Add Surtling Core",
+      "zh": "放入焰灵之核",
+      "from": "legacy"
+    },
+    "Remove Surtling Core": {
+      "src": "Remove Surtling Core",
+      "zh": "取出焰灵之核",
+      "from": "legacy"
+    },
+    "You need a Surtling Core": {
+      "src": "You need a Surtling Core",
+      "zh": "需要焰灵之核",
+      "from": "legacy"
+    },
+    "Sorting Input": {
+      "src": "Sorting Input",
+      "zh": "分拣输入",
+      "from": "legacy"
+    },
+    "Stored $1 items in $2 chests, $3 left in the box": {
+      "src": "Stored $1 items in $2 chests, $3 left in the box",
+      "zh": "已将 $1 个物品存入 $2 个箱子，箱内还剩 $3 个",
+      "from": "legacy"
+    },
+    "No matching chests in range": {
+      "src": "No matching chests in range",
+      "zh": "范围内没有匹配的箱子",
+      "from": "legacy"
+    },
+    "Waiting on chests another player has - filing shortly": {
+      "src": "Waiting on chests another player has - filing shortly",
+      "zh": "有其他玩家正在使用箱子，稍后归位",
+      "from": "legacy"
+    },
+    "Some of the materials are in a chest another player has - try again in a moment": {
+      "src": "Some of the materials are in a chest another player has - try again in a moment",
+      "zh": "部分材料在其他玩家正在使用的箱子里，请稍后再试",
+      "from": "legacy"
+    },
+    "$1 in linked chests": {
+      "src": "$1 in linked chests",
+      "zh": "链接的箱子中共有 $1",
+      "from": "legacy"
+    },
+    "Someone else got to that first": {
+      "src": "Someone else got to that first",
+      "zh": "别人抢先一步了",
+      "from": "legacy"
+    },
+    "The chest did not respond - nothing was moved": {
+      "src": "The chest did not respond - nothing was moved",
+      "zh": "箱子没有响应 —— 什么也没有搬动",
+      "from": "legacy"
+    },
+    "$1 items did not fit in an open chest and were returned": {
+      "src": "$1 items did not fit in an open chest and were returned",
+      "zh": "$1 件物品未能放入已打开的箱子，已退还给你",
+      "from": "legacy"
+    },
+    "Craft from storage": {
+      "src": "Craft from storage",
+      "zh": "从储物中制作",
+      "from": "legacy"
+    },
+    "On. Crafting, upgrading, Hammer building and enchanting spend what you carry first, then draw the rest from the AutoSorter's linked chests.": {
+      "src": "On. Crafting, upgrading, Hammer building and enchanting spend what you carry first, then draw the rest from the AutoSorter's linked chests.",
+      "zh": "开启。制作、升级、用工具锤建造以及附魔时，会先消耗你随身携带的材料，再从自动分拣器链接的箱子中补足其余部分。",
+      "from": "legacy"
+    },
+    "Off. Only what you are carrying counts, as if no AutoSorter were in range.": {
+      "src": "Off. Only what you are carrying counts, as if no AutoSorter were in range.",
+      "zh": "关闭。只计算你随身携带的材料，就像范围内没有自动分拣器一样。",
+      "from": "legacy"
+    },
+    "Click to switch. This is your own setting - it changes nothing for anyone else.": {
+      "src": "Click to switch. This is your own setting - it changes nothing for anyone else.",
+      "zh": "点击切换。这是你自己的设置，不会影响其他任何人。",
+      "from": "legacy"
+    },
+    "Deposit Selected": {
+      "src": "Deposit Selected",
+      "zh": "存入所选",
+      "from": "legacy"
+    },
+    "Moves the item types selected under [C] into the Autosorter and files them away. Equipped gear always stays on you.": {
+      "src": "Moves the item types selected under [C] into the Autosorter and files them away. Equipped gear always stays on you.",
+      "zh": "把在 [C] 筛选里勾选的物品种类移入自动分拣器并归位。已装备的装备始终留在身上。",
+      "from": "legacy"
+    },
+    "Your hotbar stays on you.": {
+      "src": "Your hotbar stays on you.",
+      "zh": "快捷栏物品会留在身上。",
+      "from": "legacy"
+    },
+    "Your hotbar is deposited too.": {
+      "src": "Your hotbar is deposited too.",
+      "zh": "快捷栏物品也会一起存入。",
+      "from": "legacy"
+    },
+    "Your quick slots stay on you.": {
+      "src": "Your quick slots stay on you.",
+      "zh": "快捷槽物品会留在身上。",
+      "from": "legacy"
+    },
+    "Your quick slots are deposited too.": {
+      "src": "Your quick slots are deposited too.",
+      "zh": "快捷槽物品也会一起存入。",
+      "from": "legacy"
+    },
+    "C": {
+      "src": "C",
+      "zh": "C",
+      "from": "legacy"
+    },
+    "Deposit filter": {
+      "src": "Deposit filter",
+      "zh": "存入筛选",
+      "from": "legacy"
+    },
+    "Configure deposit": {
+      "src": "Configure deposit",
+      "zh": "配置存入范围",
+      "from": "legacy"
+    },
+    "Hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏",
+      "from": "legacy"
+    },
+    "Quick slots": {
+      "src": "Quick slots",
+      "zh": "快捷栏位",
+      "from": "legacy"
+    },
+    "Equipment slots and slots added by other mods always stay on you.": {
+      "src": "Equipment slots and slots added by other mods always stay on you.",
+      "zh": "装备槽以及其他 MOD 添加的槽位始终留在身上。",
+      "from": "legacy"
+    },
+    "Deposited by Deposit Selected.": {
+      "src": "Deposited by Deposit Selected.",
+      "zh": "会被「存入所选」存入。",
+      "from": "legacy"
+    },
+    "Kept in your pack.": {
+      "src": "Kept in your pack.",
+      "zh": "会留在背包中。",
+      "from": "legacy"
+    },
+    "Some of these are kept, as set in the config file.": {
+      "src": "Some of these are kept, as set in the config file.",
+      "zh": "其中一部分会按配置文件里的设置保留。",
+      "from": "legacy"
+    },
+    "Click to switch.": {
+      "src": "Click to switch.",
+      "zh": "点击切换。",
+      "from": "legacy"
+    },
+    "Armor": {
+      "src": "Armor",
+      "zh": "护甲",
+      "from": "legacy"
+    },
+    "Utility & trinkets": {
+      "src": "Utility & trinkets",
+      "zh": "护符与护符",
+      "from": "legacy"
+    },
+    "Shields": {
+      "src": "Shields",
+      "zh": "盾",
+      "from": "legacy"
+    },
+    "Weapons": {
+      "src": "Weapons",
+      "zh": "武器",
+      "from": "legacy"
+    },
+    "Ammo": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "from": "legacy"
+    },
+    "Tools & torches": {
+      "src": "Tools & torches",
+      "zh": "工具与火把",
+      "from": "legacy"
+    },
+    "Food": {
+      "src": "Food",
+      "zh": "食物",
+      "from": "legacy"
+    },
+    "Meads & potions": {
+      "src": "Meads & potions",
+      "zh": "蜜酒与药水",
+      "from": "legacy"
+    },
+    "Materials": {
+      "src": "Materials",
+      "zh": "材料",
+      "from": "legacy"
+    },
+    "Trophies": {
+      "src": "Trophies",
+      "zh": "战利品",
+      "from": "legacy"
+    },
+    "Fish": {
+      "src": "Fish",
+      "zh": "鱼",
+      "from": "legacy"
+    },
+    "Miscellaneous": {
+      "src": "Miscellaneous",
+      "zh": "其他",
+      "from": "legacy"
+    },
+    "Deposit Materials": {
+      "src": "Deposit Materials",
+      "zh": "存入材料",
+      "from": "legacy"
+    },
+    "Moves wood and ore from your pack into the Hopper, ready for its kilns and smelters. Equipped items stay on you.": {
+      "src": "Moves wood and ore from your pack into the Hopper, ready for its kilns and smelters. Equipped items stay on you.",
+      "zh": "把背包中的木材和矿石移入料斗，供其服务的木炭窑与冶炼炉取用。已装备的物品会留在身上。",
+      "from": "legacy"
+    },
+    "Nothing to deposit": {
+      "src": "Nothing to deposit",
+      "zh": "没有可存入的物品",
+      "from": "legacy"
+    },
+    "No room left in the deposit box": {
+      "src": "No room left in the deposit box",
+      "zh": "存放箱已满",
+      "from": "legacy"
+    },
+    "Deposited $1 items, $2 filed into $3 chests": {
+      "src": "Deposited $1 items, $2 filed into $3 chests",
+      "zh": "已存入 $1 个物品，其中 $2 个归入 $3 个箱子",
+      "from": "legacy"
+    },
+    "Deposited $1 items into the box": {
+      "src": "Deposited $1 items into the box",
+      "zh": "已将 $1 个物品存入存放箱",
+      "from": "legacy"
+    },
+    "$1 left in the box": {
+      "src": "$1 left in the box",
+      "zh": "箱内还剩 $1 个",
+      "from": "legacy"
+    },
+    "$1 would not fit": {
+      "src": "$1 would not fit",
+      "zh": "有 $1 个放不下",
+      "from": "legacy"
+    },
+    "No room left in the Hopper": {
+      "src": "No room left in the Hopper",
+      "zh": "料斗已满",
+      "from": "legacy"
+    },
+    "Deposited $1 items into the Hopper": {
+      "src": "Deposited $1 items into the Hopper",
+      "zh": "已将 $1 个物品存入料斗",
+      "from": "legacy"
+    },
+    "Hopper Storage": {
+      "src": "Hopper Storage",
+      "zh": "料斗储物",
+      "from": "legacy"
+    },
+    "Dverger Hopper ($1/$2 cores, $3m, +$4% speed)": {
+      "src": "Dverger Hopper ($1/$2 cores, $3m, +$4% speed)",
+      "zh": "矮人料斗（$1/$2 个焰灵之核，$3 米，+$4% 速度）",
+      "from": "legacy"
+    },
+    "Serviced stations": {
+      "src": "Serviced stations",
+      "zh": "提供服务的站点",
+      "from": "legacy"
+    },
+    "Configure Targets.": {
+      "src": "Configure Targets.",
+      "zh": "配置服务目标。",
+      "from": "legacy"
+    },
+    "Serviced by this Hopper.": {
+      "src": "Serviced by this Hopper.",
+      "zh": "由该料斗提供服务。",
+      "from": "legacy"
+    },
+    "Left alone by this Hopper.": {
+      "src": "Left alone by this Hopper.",
+      "zh": "该料斗不予处理。",
+      "from": "legacy"
+    },
+    "$1 in range.": {
+      "src": "$1 in range.",
+      "zh": "范围内 $1 个。",
+      "from": "legacy"
+    },
+    "No stations in range": {
+      "src": "No stations in range",
+      "zh": "范围内没有站点",
+      "from": "legacy"
+    },
+    "Nothing the Hopper can service is within $1m. Build a smelter, kiln or other processing station nearby, or add Surtling Cores to reach further.": {
+      "src": "Nothing the Hopper can service is within $1m. Build a smelter, kiln or other processing station nearby, or add Surtling Cores to reach further.",
+      "zh": "料斗可提供服务的站点都不在 $1 米范围内。请在附近建造冶炼炉、木炭窑或其他加工站点，或加入焰灵之核以扩大范围。",
+      "from": "legacy"
+    },
+    "Add Black Core": {
+      "src": "Add Black Core",
+      "zh": "放入黑暗之核",
+      "from": "legacy"
+    },
+    "Remove Black Core": {
+      "src": "Remove Black Core",
+      "zh": "取出黑暗之核",
+      "from": "legacy"
+    },
+    "You need a Black Core": {
+      "src": "You need a Black Core",
+      "zh": "需要黑暗之核",
+      "from": "legacy"
+    },
+    "Add Molten Core": {
+      "src": "Add Molten Core",
+      "zh": "放入熔岩之核",
+      "from": "legacy"
+    },
+    "Remove Molten Core": {
+      "src": "Remove Molten Core",
+      "zh": "取出熔岩之核",
+      "from": "legacy"
+    },
+    "You need a Molten Core": {
+      "src": "You need a Molten Core",
+      "zh": "需要熔岩之核",
+      "from": "legacy"
+    },
+    "Lists everything in the chests around it, to search through and take from. Black Cores in its pillars let it reach further.": {
+      "src": "Lists everything in the chests around it, to search through and take from. Black Cores in its pillars let it reach further.",
+      "zh": "列出周围箱子里的一切，供你搜索并取用。柱子里的黑暗之核能让它触及更远。",
+      "from": "legacy"
+    },
+    "Dverger Seeking Table ($1/$2 cores, $3m)": {
+      "src": "Dverger Seeking Table ($1/$2 cores, $3m)",
+      "zh": "矮人寻物台（$1/$2 个黑暗之核，$3 米）",
+      "from": "legacy"
+    },
+    "Search storage": {
+      "src": "Search storage",
+      "zh": "搜索储物",
+      "from": "legacy"
+    },
+    "Dormant - set a Black Core into one of its pillars": {
+      "src": "Dormant - set a Black Core into one of its pillars",
+      "zh": "沉睡中——往其中一根柱子里放入一颗黑暗之核",
+      "from": "legacy"
+    },
+    "The Seeking Table is turned off on this server": {
+      "src": "The Seeking Table is turned off on this server",
+      "zh": "此服务器已关闭寻物台",
+      "from": "legacy"
+    },
+    "Search": {
+      "src": "Search",
+      "zh": "搜索",
+      "from": "legacy"
+    },
+    "Search (@ for enchantments)": {
+      "src": "Search (@ for enchantments)",
+      "zh": "搜索（附魔用 @）",
+      "from": "legacy"
+    },
+    "$1 chests, $2m": {
+      "src": "$1 chests, $2m",
+      "zh": "$1 个箱子，$2 米",
+      "from": "legacy"
+    },
+    "In 1 chest": {
+      "src": "In 1 chest",
+      "zh": "在 1 个箱子中",
+      "from": "legacy"
+    },
+    "In $1 chests": {
+      "src": "In $1 chests",
+      "zh": "在 $1 个箱子中",
+      "from": "legacy"
+    },
+    "Too many to show - narrow the search": {
+      "src": "Too many to show - narrow the search",
+      "zh": "数量太多，显示不下——请缩小搜索范围",
+      "from": "legacy"
+    },
+    "Nothing matches": {
+      "src": "Nothing matches",
+      "zh": "没有匹配的物品",
+      "from": "legacy"
+    },
+    "All": {
+      "src": "All",
+      "zh": "全部",
+      "from": "legacy"
+    },
+    "Enchanted": {
+      "src": "Enchanted",
+      "zh": "附魔",
+      "from": "legacy"
+    },
+    "$1 kinds of item in range.": {
+      "src": "$1 kinds of item in range.",
+      "zh": "范围内有 $1 种物品。",
+      "from": "legacy"
+    },
+    "The chest did not answer - if it does, the items will still arrive": {
+      "src": "The chest did not answer - if it does, the items will still arrive",
+      "zh": "箱子没有响应——如果之后响应了，物品仍会送到。",
+      "from": "legacy"
+    },
+    "That chest would not hand it over": {
+      "src": "That chest would not hand it over",
+      "zh": "那个箱子不肯交出物品",
+      "from": "legacy"
+    },
+    "That chest is changing hands - try again in a moment": {
+      "src": "That chest is changing hands - try again in a moment",
+      "zh": "那个箱子正在被别人使用——请稍后再试",
+      "from": "legacy"
+    },
+    "Something came back that this game does not know - see the log": {
+      "src": "Something came back that this game does not know - see the log",
+      "zh": "返回了本游戏无法识别的数据——详情见日志",
+      "from": "legacy"
+    },
+    "Ground items": {
+      "src": "Ground items",
+      "zh": "地面物品",
+      "from": "legacy"
+    },
+    "On. Items lying on the ground within range are listed too, and taken from where they lie.": {
+      "src": "On. Items lying on the ground within range are listed too, and taken from where they lie.",
+      "zh": "开启。范围内地上的物品也会被列出，并就地取走。",
+      "from": "legacy"
+    },
+    "Off. Only chests, boats and carts are listed.": {
+      "src": "Off. Only chests, boats and carts are listed.",
+      "zh": "关闭。只列出箱子、船只和推车。",
+      "from": "legacy"
+    },
+    "$1 chests, $2 on the ground, $3m": {
+      "src": "$1 chests, $2 on the ground, $3m",
+      "zh": "$1 个箱子，地上 $2 个，$3 米",
+      "from": "legacy"
+    },
+    "On the ground ($1)": {
+      "src": "On the ground ($1)",
+      "zh": "在地上（$1）",
+      "from": "legacy"
+    },
+    "In 1 chest and on the ground ($1)": {
+      "src": "In 1 chest and on the ground ($1)",
+      "zh": "在 1 个箱子和地上（$1）",
+      "from": "legacy"
+    },
+    "In $1 chests and on the ground ($2)": {
+      "src": "In $1 chests and on the ground ($2)",
+      "zh": "在 $1 个箱子和地上（$2）",
+      "from": "legacy"
+    },
+    "Breaks crafted items back down into part of what they cost: fill its hopper and pull the lever. Molten Cores in its power panel make it faster and return more.": {
+      "src": "Breaks crafted items back down into part of what they cost: fill its hopper and pull the lever. Molten Cores in its power panel make it faster and return more.",
+      "zh": "把制作好的物品重新分解，返还一部分成本：把物品放进料斗，再扳动拉杆。动力面板里的熔岩之核能让它研磨更快、返还更多。",
+      "from": "legacy"
+    },
+    "Grinder Results": {
+      "src": "Grinder Results",
+      "zh": "研磨产物",
+      "from": "legacy"
+    },
+    "Grinder Hopper": {
+      "src": "Grinder Hopper",
+      "zh": "研磨机料斗",
+      "from": "legacy"
+    },
+    "Dverger Grinder ($1/$2 cores, $3% returned, +$4% speed)": {
+      "src": "Dverger Grinder ($1/$2 cores, $3% returned, +$4% speed)",
+      "zh": "矮人研磨机（$1/$2 个熔岩之核，返还 $3%，速度 +$4%）",
+      "from": "legacy"
+    },
+    "Grinding $1 ($2s)": {
+      "src": "Grinding $1 ($2s)",
+      "zh": "正在研磨 $1（$2 秒）",
+      "from": "legacy"
+    },
+    "Grinding $1 items... ($2s for the next)": {
+      "src": "Grinding $1 items... ($2s for the next)",
+      "zh": "正在研磨 $1 件物品……（下一件 $2 秒）",
+      "from": "legacy"
+    },
+    "The results chest is full - empty it to carry on": {
+      "src": "The results chest is full - empty it to carry on",
+      "zh": "产物箱已满——清空后才能继续",
+      "from": "legacy"
+    },
+    "Waiting - the results chest is open": {
+      "src": "Waiting - the results chest is open",
+      "zh": "等待中——产物箱正开着",
+      "from": "legacy"
+    },
+    "Put crafted items in the hopper and pull the lever to break them down": {
+      "src": "Put crafted items in the hopper and pull the lever to break them down",
+      "zh": "把制作好的物品放进料斗，扳动拉杆开始分解",
+      "from": "legacy"
+    },
+    "Pull the lever to grind what is in the hopper": {
+      "src": "Pull the lever to grind what is in the hopper",
+      "zh": "扳动拉杆，研磨料斗里的物品",
+      "from": "legacy"
+    },
+    "Loading the hopper - waiting for it to be closed": {
+      "src": "Loading the hopper - waiting for it to be closed",
+      "zh": "正在往料斗装料——等待它关闭",
+      "from": "legacy"
+    },
+    "What is queued was made by a mod this game no longer has": {
+      "src": "What is queued was made by a mod this game no longer has",
+      "zh": "队列中的物品由一个本游戏已没有的 MOD 制作",
+      "from": "legacy"
+    },
+    "Start grinding": {
+      "src": "Start grinding",
+      "zh": "开始研磨",
+      "from": "legacy"
+    },
+    "The hopper is empty": {
+      "src": "The hopper is empty",
+      "zh": "料斗是空的",
+      "from": "legacy"
+    },
+    "The Grinder's queue is full": {
+      "src": "The Grinder's queue is full",
+      "zh": "研磨机的队列已满",
+      "from": "legacy"
+    },
+    "The Grinder is turned off on this server": {
+      "src": "The Grinder is turned off on this server",
+      "zh": "此服务器已关闭研磨机",
+      "from": "legacy"
+    },
+    "Nothing to grind for - crafting is free in this world": {
+      "src": "Nothing to grind for - crafting is free in this world",
+      "zh": "没有可研磨的东西——这个世界制作不消耗材料",
+      "from": "legacy"
+    },
+    "Keeps the fires, torches, braziers, ovens and hot tubs around it fuelled from its tank.": {
+      "src": "Keeps the fires, torches, braziers, ovens and hot tubs around it fuelled from its tank.",
+      "zh": "用燃料箱里的燃料持续为周围的营火、火把、火盆、石砌烤炉和浴缸补充燃料。",
+      "from": "legacy"
+    },
+    "Lighter Fuel Tank": {
+      "src": "Lighter Fuel Tank",
+      "zh": "点火器燃料箱",
+      "from": "legacy"
+    },
+    "Tending $1 fires within $2m": {
+      "src": "Tending $1 fires within $2m",
+      "zh": "正在照看 $2 米内的 $1 处营火",
+      "from": "legacy"
+    },
+    "Nothing to tend within $1m": {
+      "src": "Nothing to tend within $1m",
+      "zh": "$1 米内没有可照看的目标",
+      "from": "legacy"
+    },
+    "Needs $1": {
+      "src": "Needs $1",
+      "zh": "需要 $1",
+      "from": "legacy"
+    },
+    "Add fuel": {
+      "src": "Add fuel",
+      "zh": "添加燃料",
+      "from": "legacy"
+    },
+    "The Lighter is turned off on this server": {
+      "src": "The Lighter is turned off on this server",
+      "zh": "此服务器已关闭点火器",
+      "from": "legacy"
+    },
+    "Container": {
+      "src": "Container",
+      "zh": "货箱",
+      "from": "legacy"
+    },
+    "Seconds between service passes. Each pass collects finished product, tops up fuel, then queues ore.": {
+      "src": "Seconds between service passes. Each pass collects finished product, tops up fuel, then queues ore.",
+      "zh": "两次服务之间的间隔秒数。每轮会先收取成品、补满燃料，再排队投料。",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Made magic item: {0}, {1}, {2}",
+      "replacement": "已制作魔法物品：{0}, {1}, {2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:EpicLootAPI.EpicLoot.TryMakeMagicItem"
+      ]
+    },
+    {
+      "template": "Columns in the AutoSorter's deposit box. Capped at {0}: the container panel does not scroll sideways, so wider grids spill off the screen.",
+      "replacement": "自动分拣机投物箱的列数。上限 {0}：容器面板不能横向滚动，更宽的网格会溢出屏幕。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:DvergerAutomation.ValConfig.CreateConfigValues"
+      ]
+    },
+    {
+      "template": "Rows in the Hopper's internal storage. The width is fixed at {0} (the player's own inventory width) because a narrower grid deletes items sitting in the columns it drops.",
+      "replacement": "料斗内部存储的行数。宽度固定为 {0}（玩家背包自身宽度），因为更窄的网格会删除落在其丢弃列中的物品。",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:DvergerAutomation.ValConfig.CreateConfigValues"
+      ]
+    },
+    {
+      "template": "Rows in the Grinder's hopper, where items are put before its lever sends them in to be ground. The width is fixed at {0}, as for the results chest.",
+      "replacement": "研磨机料斗的行数，物品在扳动拉杆送入研磨前放在这里。宽度固定为 {0}，与产物箱相同。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DvergerAutomation.ValConfig.CreateConfigValues"
+      ]
+    },
+    {
+      "template": "Rows in the Grinder's results chest. The width is fixed at {0} (the player's own inventory width) because a narrower grid deletes items sitting in the columns it drops.",
+      "replacement": "研磨机产物箱的行数。宽度固定为 {0}（与玩家自身物品栏一致），因为更窄的网格会删除被裁掉的那些列中的物品。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DvergerAutomation.ValConfig.CreateConfigValues"
+      ]
+    },
+    {
+      "template": "Rows in the Lighter's fuel tank. The width is fixed at {0} (the player's own inventory width) because a narrower grid deletes items sitting in the columns it drops.",
+      "replacement": "点火器燃料箱的行数。宽度固定为 {0}（与玩家自身物品栏一致），因为更窄的网格会删除被裁掉的那些列中的物品。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DvergerAutomation.ValConfig.CreateConfigValues"
+      ]
+    },
+    {
+      "template": "Checking entry {0} amount:{1} refund?:{2}",
+      "replacement": "正在检查条目 {0} amount:{1} refund?:{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DvergerAutomation.Common.JotunnPiece.ApplyRecipe"
+      ]
+    },
+    {
+      "template": "Enable/Disable the {0}.",
+      "replacement": "启用/停用 {0}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:DvergerAutomation.Common.JotunnPiece.InitialPieceSetup"
+      ]
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Add Surtling Core",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 放入焰灵之核"
+    },
+    {
+      "template": "[<color=yellow><b>{0}</b></color>] Remove Surtling Core",
+      "replacement": "[<color=yellow><b>{0}</b></color>] 取出焰灵之核"
+    },
+    {
+      "template": "Dverger Hopper ({0}/{1} cores, {2}m, +{3}% speed)",
+      "replacement": "矮人料斗（{0}/{1} 个焰灵之核，{2} 米，+{3}% 速度）"
+    }
+  ],
+  "tokens": {
+    "DA_hopper_name": {
+      "src": "Dverger Hopper",
+      "zh": "矮人料斗"
+    },
+    "DA_seek_name": {
+      "src": "Dverger Seeking Table",
+      "zh": "矮人寻物台"
+    },
+    "DA_grinder_name": {
+      "src": "Dverger Grinder",
+      "zh": "矮人研磨机"
+    },
+    "DA_lighter_name": {
+      "src": "Dverger Lighter",
+      "zh": "矮人点火器"
+    },
+    "rov_compendium_dvergar_weapon_hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "from": "align-20261016"
+    },
+    "DA_autosorter_name": {
+      "src": "Dverger Autosorter",
+      "zh": "矮人自动分拣器"
+    },
+    "DA_Add_Core": {
+      "src": "Add Surtling Core",
+      "zh": "放入焰灵之核"
+    },
+    "DA_Remove_Core": {
+      "src": "Remove Surtling Core",
+      "zh": "取出焰灵之核"
+    },
+    "DA_Need_Core": {
+      "src": "You need a Surtling Core",
+      "zh": "需要焰灵之核"
+    },
+    "DA_store_goods_name": {
+      "src": "Sorting Input",
+      "zh": "分拣输入"
+    },
+    "DA_Sorted_items": {
+      "src": "Stored $1 items in $2 chests",
+      "zh": "已将 $1 个物品存入 $2 个箱子"
+    },
+    "DA_Sorted_partial": {
+      "src": "Stored $1 items in $2 chests, $3 left in the box",
+      "zh": "已将 $1 个物品存入 $2 个箱子，箱内还剩 $3 个"
+    },
+    "DA_Sort_nothing": {
+      "src": "No matching chests in range",
+      "zh": "范围内没有匹配的箱子"
+    },
+    "DA_Sort_waiting": {
+      "src": "Waiting on chests another player has - filing shortly",
+      "zh": "有其他玩家正在使用箱子，稍后归位"
+    },
+    "DA_storage_waiting": {
+      "src": "Some of the materials are in a chest another player has - try again in a moment",
+      "zh": "部分材料在其他玩家正在使用的箱子里，请稍后再试"
+    },
+    "DA_storage_count": {
+      "src": "$1 in linked chests",
+      "zh": "链接的箱子中共有 $1"
+    },
+    "DA_craft_from_storage": {
+      "src": "Craft from storage",
+      "zh": "从储物中制作"
+    },
+    "DA_craft_from_storage_on": {
+      "src": "On. Crafting, upgrading, Hammer building and enchanting spend what you carry first, then draw the rest from the AutoSorter's linked chests.",
+      "zh": "开启。制作、升级、用工具锤建造以及附魔时，会先消耗你随身携带的材料，再从自动分拣器链接的箱子中补足其余部分。"
+    },
+    "DA_craft_from_storage_off": {
+      "src": "Off. Only what you are carrying counts, as if no AutoSorter were in range.",
+      "zh": "关闭。只计算你随身携带的材料，就像范围内没有自动分拣器一样。"
+    },
+    "DA_craft_from_storage_hint": {
+      "src": "Click to switch. This is your own setting - it changes nothing for anyone else.",
+      "zh": "点击切换。这是你自己的设置，不会影响其他任何人。"
+    },
+    "DA_deposit_selected": {
+      "src": "Deposit Selected",
+      "zh": "存入所选"
+    },
+    "DA_deposit_selected_desc": {
+      "src": "Moves the item types selected under [C] into the Autosorter and files them away. Equipped gear always stays on you.",
+      "zh": "把在 [C] 筛选里勾选的物品种类移入自动分拣器并归位。已装备的装备始终留在身上。"
+    },
+    "DA_deposit_hotbar_kept": {
+      "src": "Your hotbar stays on you.",
+      "zh": "快捷栏物品会留在身上。"
+    },
+    "DA_deposit_hotbar_in": {
+      "src": "Your hotbar is deposited too.",
+      "zh": "快捷栏物品也会一起存入。"
+    },
+    "DA_deposit_quickslots_kept": {
+      "src": "Your quick slots stay on you.",
+      "zh": "快捷槽物品会留在身上。"
+    },
+    "DA_deposit_quickslots_in": {
+      "src": "Your quick slots are deposited too.",
+      "zh": "快捷槽物品也会一起存入。"
+    },
+    "DA_deposit_filter_short": {
+      "src": "C",
+      "zh": "C"
+    },
+    "DA_deposit_filter": {
+      "src": "Deposit filter",
+      "zh": "存入筛选"
+    },
+    "DA_deposit_filter_desc": {
+      "src": "Configure deposit",
+      "zh": "配置存入范围"
+    },
+    "DA_filter_hotbar": {
+      "src": "Hotbar",
+      "zh": "快捷栏"
+    },
+    "DA_filter_quickslots": {
+      "src": "Quick slots",
+      "zh": "快捷栏位"
+    },
+    "DA_filter_quickslots_note": {
+      "src": "Equipment slots and slots added by other mods always stay on you.",
+      "zh": "装备槽以及其他 MOD 添加的槽位始终留在身上。"
+    },
+    "DA_filter_on": {
+      "src": "Deposited by Deposit Selected.",
+      "zh": "会被「存入所选」存入。"
+    },
+    "DA_filter_off": {
+      "src": "Kept in your pack.",
+      "zh": "会留在背包中。"
+    },
+    "DA_filter_partial": {
+      "src": "Some of these are kept, as set in the config file.",
+      "zh": "其中一部分会按配置文件里的设置保留。"
+    },
+    "DA_filter_click": {
+      "src": "Click to switch.",
+      "zh": "点击切换。"
+    },
+    "DA_cat_armor": {
+      "src": "Armor",
+      "zh": "护甲"
+    },
+    "DA_cat_utility": {
+      "src": "Utility & trinkets",
+      "zh": "护符与护符"
+    },
+    "DA_cat_shields": {
+      "src": "Shields",
+      "zh": "盾"
+    },
+    "DA_cat_weapons": {
+      "src": "Weapons",
+      "zh": "武器"
+    },
+    "DA_cat_ammo": {
+      "src": "Ammo",
+      "zh": "弹药"
+    },
+    "DA_cat_tools": {
+      "src": "Tools & torches",
+      "zh": "工具与火把"
+    },
+    "DA_cat_food": {
+      "src": "Food",
+      "zh": "食物"
+    },
+    "DA_cat_meads": {
+      "src": "Meads & potions",
+      "zh": "蜜酒与药水"
+    },
+    "DA_cat_materials": {
+      "src": "Materials",
+      "zh": "材料"
+    },
+    "DA_cat_trophies": {
+      "src": "Trophies",
+      "zh": "战利品"
+    },
+    "DA_cat_fish": {
+      "src": "Fish",
+      "zh": "鱼"
+    },
+    "DA_cat_misc": {
+      "src": "Miscellaneous",
+      "zh": "其他"
+    },
+    "DA_deposit_hopper": {
+      "src": "Deposit Materials",
+      "zh": "存入材料"
+    },
+    "DA_deposit_hopper_desc": {
+      "src": "Moves wood and ore from your pack into the Hopper, ready for its kilns and smelters. Equipped items stay on you.",
+      "zh": "把背包中的木材和矿石移入料斗，供其服务的木炭窑与冶炼炉取用。已装备的物品会留在身上。"
+    },
+    "DA_Deposit_none": {
+      "src": "Nothing to deposit",
+      "zh": "没有可存入的物品"
+    },
+    "DA_Deposit_box_full": {
+      "src": "No room left in the deposit box",
+      "zh": "存放箱已满"
+    },
+    "DA_Deposit_result": {
+      "src": "Deposited $1 items, $2 filed into $3 chests",
+      "zh": "已存入 $1 个物品，其中 $2 个归入 $3 个箱子"
+    },
+    "DA_Deposit_box": {
+      "src": "Deposited $1 items into the box",
+      "zh": "已将 $1 个物品存入存放箱"
+    },
+    "DA_Deposit_in_box": {
+      "src": "$1 left in the box",
+      "zh": "箱内还剩 $1 个"
+    },
+    "DA_Deposit_no_room": {
+      "src": "$1 would not fit",
+      "zh": "有 $1 个放不下"
+    },
+    "DA_Deposit_hopper_full": {
+      "src": "No room left in the Hopper",
+      "zh": "料斗已满"
+    },
+    "DA_Deposit_hopper_result": {
+      "src": "Deposited $1 items into the Hopper",
+      "zh": "已将 $1 个物品存入料斗"
+    },
+    "DA_hopper_store_name": {
+      "src": "Hopper Storage",
+      "zh": "料斗储物"
+    },
+    "DA_hopper_cores_status": {
+      "src": "Dverger Hopper ($1/$2 cores, $3m, +$4% speed)",
+      "zh": "矮人料斗（$1/$2 个焰灵之核，$3 米，+$4% 速度）"
+    },
+    "DA_hopper_targets_short": {
+      "src": "C",
+      "zh": "C"
+    },
+    "DA_hopper_targets": {
+      "src": "Serviced stations",
+      "zh": "提供服务的站点"
+    },
+    "DA_hopper_targets_desc": {
+      "src": "Configure Targets.",
+      "zh": "配置服务目标。"
+    },
+    "DA_hopper_target_on": {
+      "src": "Serviced by this Hopper.",
+      "zh": "由该料斗提供服务。"
+    },
+    "DA_hopper_target_off": {
+      "src": "Left alone by this Hopper.",
+      "zh": "该料斗不予处理。"
+    },
+    "DA_hopper_target_count": {
+      "src": "$1 in range.",
+      "zh": "范围内 $1 个。"
+    },
+    "DA_hopper_targets_none": {
+      "src": "No stations in range",
+      "zh": "范围内没有站点"
+    },
+    "DA_hopper_targets_none_desc": {
+      "src": "Nothing the Hopper can service is within $1m. Build a smelter, kiln or other processing station nearby, or add Surtling Cores to reach further.",
+      "zh": "料斗可提供服务的站点都不在 $1 米范围内。请在附近建造冶炼炉、木炭窑或其他加工站点，或加入焰灵之核以扩大范围。"
+    },
+    "DA_shared_changed": {
+      "src": "Someone else got to that first",
+      "zh": "有人抢先一步"
+    },
+    "DA_shared_failed": {
+      "src": "The chest did not respond - nothing was moved",
+      "zh": "箱子没有响应 - 未移动任何物品"
+    },
+    "DA_Sorted_returned": {
+      "src": "$1 items did not fit in an open chest and were returned",
+      "zh": "$1 件物品没能放进打开的箱子，已退回"
+    },
+    "DA_Add_BlackCore": {
+      "src": "Add Black Core",
+      "zh": "放入黑暗之核"
+    },
+    "DA_Remove_BlackCore": {
+      "src": "Remove Black Core",
+      "zh": "取出黑暗之核"
+    },
+    "DA_Need_BlackCore": {
+      "src": "You need a Black Core",
+      "zh": "需要黑暗之核"
+    },
+    "DA_Add_MoltenCore": {
+      "src": "Add Molten Core",
+      "zh": "放入熔岩之核"
+    },
+    "DA_Remove_MoltenCore": {
+      "src": "Remove Molten Core",
+      "zh": "取出熔岩之核"
+    },
+    "DA_Need_MoltenCore": {
+      "src": "You need a Molten Core",
+      "zh": "需要熔岩之核"
+    },
+    "DA_seek_desc": {
+      "src": "Lists everything in the chests around it, to search through and take from. Black Cores in its pillars let it reach further.",
+      "zh": "列出周围箱子里的一切，供你搜索并取用。柱子里的黑暗之核能让它触及更远。"
+    },
+    "DA_seek_status": {
+      "src": "Dverger Seeking Table ($1/$2 cores, $3m)",
+      "zh": "矮人寻物台（$1/$2 个黑暗之核，$3 米）"
+    },
+    "DA_seek_use": {
+      "src": "Search storage",
+      "zh": "搜索储物"
+    },
+    "DA_seek_dormant": {
+      "src": "Dormant - set a Black Core into one of its pillars",
+      "zh": "沉睡中——往其中一根柱子里放入一颗黑暗之核"
+    },
+    "DA_seek_disabled": {
+      "src": "The Seeking Table is turned off on this server",
+      "zh": "此服务器已关闭寻物台"
+    },
+    "DA_seek_search": {
+      "src": "Search",
+      "zh": "搜索"
+    },
+    "DA_seek_search_enchant": {
+      "src": "Search (@ for enchantments)",
+      "zh": "搜索（附魔用 @）"
+    },
+    "DA_seek_footer": {
+      "src": "$1 chests, $2m",
+      "zh": "$1 个箱子，$2 米"
+    },
+    "DA_seek_in_chest": {
+      "src": "In 1 chest",
+      "zh": "在 1 个箱子中"
+    },
+    "DA_seek_in_chests": {
+      "src": "In $1 chests",
+      "zh": "在 $1 个箱子中"
+    },
+    "DA_seek_capped": {
+      "src": "Too many to show - narrow the search",
+      "zh": "数量太多，显示不下——请缩小搜索范围"
+    },
+    "DA_seek_no_match": {
+      "src": "Nothing matches",
+      "zh": "没有匹配的物品"
+    },
+    "DA_seek_tab_all": {
+      "src": "All",
+      "zh": "全部"
+    },
+    "DA_seek_tab_enchanted": {
+      "src": "Enchanted",
+      "zh": "附魔"
+    },
+    "DA_seek_tab_count": {
+      "src": "$1 kinds of item in range.",
+      "zh": "范围内有 $1 种物品。"
+    },
+    "DA_seek_gone": {
+      "src": "Someone else got to that first",
+      "zh": "有人抢先一步"
+    },
+    "DA_seek_lost": {
+      "src": "The chest did not answer - if it does, the items will still arrive",
+      "zh": "箱子没有响应——如果之后响应了，物品仍会送到。"
+    },
+    "DA_seek_refused": {
+      "src": "That chest would not hand it over",
+      "zh": "那个箱子不肯交出物品"
+    },
+    "DA_seek_busy": {
+      "src": "That chest is changing hands - try again in a moment",
+      "zh": "那个箱子正在被别人使用——请稍后再试"
+    },
+    "DA_seek_unreadable": {
+      "src": "Something came back that this game does not know - see the log",
+      "zh": "返回了本游戏无法识别的数据——详情见日志"
+    },
+    "DA_seek_ground": {
+      "src": "Ground items",
+      "zh": "地面物品"
+    },
+    "DA_seek_ground_on": {
+      "src": "On. Items lying on the ground within range are listed too, and taken from where they lie.",
+      "zh": "开启。范围内地上的物品也会被列出，并就地取走。"
+    },
+    "DA_seek_ground_off": {
+      "src": "Off. Only chests, boats and carts are listed.",
+      "zh": "关闭。只列出箱子、船只和推车。"
+    },
+    "DA_seek_ground_click": {
+      "src": "Click to switch. This is your own setting - it changes nothing for anyone else.",
+      "zh": "点击切换。这是你自己的设置，不会影响其他任何人。"
+    },
+    "DA_seek_footer_ground": {
+      "src": "$1 chests, $2 on the ground, $3m",
+      "zh": "$1 个箱子，地上 $2 个，$3 米"
+    },
+    "DA_seek_on_ground": {
+      "src": "On the ground ($1)",
+      "zh": "在地上（$1）"
+    },
+    "DA_seek_in_chest_ground": {
+      "src": "In 1 chest and on the ground ($1)",
+      "zh": "在 1 个箱子和地上（$1）"
+    },
+    "DA_seek_in_chests_ground": {
+      "src": "In $1 chests and on the ground ($2)",
+      "zh": "在 $1 个箱子和地上（$2）"
+    },
+    "DA_grinder_desc": {
+      "src": "Breaks crafted items back down into part of what they cost: fill its hopper and pull the lever. Molten Cores in its power panel make it faster and return more.",
+      "zh": "把制作好的物品重新分解，返还一部分成本：把物品放进料斗，再扳动拉杆。动力面板里的熔岩之核能让它研磨更快、返还更多。"
+    },
+    "DA_grinder_store_name": {
+      "src": "Grinder Results",
+      "zh": "研磨产物"
+    },
+    "DA_grinder_feed_name": {
+      "src": "Grinder Hopper",
+      "zh": "研磨机料斗"
+    },
+    "DA_grinder_cores_status": {
+      "src": "Dverger Grinder ($1/$2 cores, $3% returned, +$4% speed)",
+      "zh": "矮人研磨机（$1/$2 个熔岩之核，返还 $3%，速度 +$4%）"
+    },
+    "DA_grinder_working": {
+      "src": "Grinding $1 ($2s)",
+      "zh": "正在研磨 $1（$2 秒）"
+    },
+    "DA_grinder_working_many": {
+      "src": "Grinding $1 items... ($2s for the next)",
+      "zh": "正在研磨 $1 件物品……（下一件 $2 秒）"
+    },
+    "DA_grinder_output_full": {
+      "src": "The results chest is full - empty it to carry on",
+      "zh": "产物箱已满——清空后才能继续"
+    },
+    "DA_grinder_waiting": {
+      "src": "Waiting - the results chest is open",
+      "zh": "等待中——产物箱正开着"
+    },
+    "DA_grinder_idle": {
+      "src": "Put crafted items in the hopper and pull the lever to break them down",
+      "zh": "把制作好的物品放进料斗，扳动拉杆开始分解"
+    },
+    "DA_grinder_pull_lever": {
+      "src": "Pull the lever to grind what is in the hopper",
+      "zh": "扳动拉杆，研磨料斗里的物品"
+    },
+    "DA_grinder_loading": {
+      "src": "Loading the hopper - waiting for it to be closed",
+      "zh": "正在往料斗装料——等待它关闭"
+    },
+    "DA_grinder_stuck": {
+      "src": "What is queued was made by a mod this game no longer has",
+      "zh": "队列中的物品由一个本游戏已没有的 MOD 制作"
+    },
+    "DA_grinder_lever_use": {
+      "src": "Start grinding",
+      "zh": "开始研磨"
+    },
+    "DA_grinder_hopper_empty": {
+      "src": "The hopper is empty",
+      "zh": "料斗是空的"
+    },
+    "DA_grinder_queue_full": {
+      "src": "The Grinder's queue is full",
+      "zh": "研磨机的队列已满"
+    },
+    "DA_grinder_disabled": {
+      "src": "The Grinder is turned off on this server",
+      "zh": "此服务器已关闭研磨机"
+    },
+    "DA_grinder_nocraftcost": {
+      "src": "Nothing to grind for - crafting is free in this world",
+      "zh": "没有可研磨的东西——这个世界制作不消耗材料"
+    },
+    "DA_lighter_desc": {
+      "src": "Keeps the fires, torches, braziers, ovens and hot tubs around it fuelled from its tank.",
+      "zh": "用燃料箱里的燃料持续为周围的营火、火把、火盆、石砌烤炉和浴缸补充燃料。"
+    },
+    "DA_lighter_store_name": {
+      "src": "Lighter Fuel Tank",
+      "zh": "点火器燃料箱"
+    },
+    "DA_lighter_status": {
+      "src": "Tending $1 fires within $2m",
+      "zh": "正在照看 $2 米内的 $1 处营火"
+    },
+    "DA_lighter_nothing": {
+      "src": "Nothing to tend within $1m",
+      "zh": "$1 米内没有可照看的目标"
+    },
+    "DA_lighter_needs": {
+      "src": "Needs $1",
+      "zh": "需要 $1"
+    },
+    "DA_lighter_open": {
+      "src": "Add fuel",
+      "zh": "添加燃料"
+    },
+    "DA_lighter_disabled": {
+      "src": "The Lighter is turned off on this server",
+      "zh": "此服务器已关闭点火器"
+    },
+    "mp_panel_cmd_megingjord": {
+      "src": "Megingjord",
+      "zh": "梅金吉奧德腰带"
+    },
+    "mp_panel_cmd_wishbone": {
+      "src": "Wishbone",
+      "zh": "愿望骨"
+    },
+    "mp_norse_m_odr": {
+      "src": "Inspiration",
+      "zh": "灵感"
+    },
+    "mp_rarity_tier_legendary": {
+      "src": "Legendary",
+      "zh": "传说"
+    },
+    "mp_choice_text": {
+      "src": "Text",
+      "zh": "文本"
+    },
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "加载"
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始"
+    },
+    "mp_choice_bronze": {
+      "src": "Bronze",
+      "zh": "青铜"
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭"
+    },
+    "mp_rumourbook_kind_chest": {
+      "src": "a chest",
+      "zh": "一个箱子"
+    },
+    "mp_panel_spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    },
+    "mp_panel_type_misc": {
+      "src": "Misc",
+      "zh": "其他"
+    },
+    "fairy_fenring_ap_glow": {
+      "src": "Glow",
+      "zh": "发光"
+    },
+    "fef_srd_ectoplasm": {
+      "src": "Ectoplasm",
+      "zh": "冥雾"
+    },
+    "mp_choice_silver": {
+      "src": "Silver",
+      "zh": "银"
+    },
+    "mp_hudlayout_eitr": {
+      "src": "Eitr",
+      "zh": "埃达之能"
+    },
+    "mp_lname_n_blunt_2": {
+      "src": "Hammer",
+      "zh": "工具锤"
+    },
+    "sls_cfg_raids_hide_spawns": {
+      "src": "Hide",
+      "zh": "隐藏"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    }
+  }
+}

@@ -1,0 +1,869 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "anwo.Ziplines",
+    "targetName": "Ziplines",
+    "targetVersion": "1.0.11",
+    "displayName": "Ziplines - 滑索",
+    "md5": "e064ccd2d817354ae18b53e122fd9814",
+    "size": 93184
+  },
+  "objects": {
+    "config_section": {
+      "1 - Rules": "1 - 规则",
+      "2 - Riding": "2 - 乘坐",
+      "3 - Look and feel": "3 - 外观与手感",
+      "4 - Controls": "4 - 操作"
+    },
+    "config": {
+      "1 - Rules::Max rope length": {
+        "name": "最长绳索长度",
+        "desc": {
+          "src": "Longest rope you can tie between two posts, in metres. Ropes over about 250 m may not show from the far end. Set by the host.",
+          "zh": "两根立柱之间能绑的最长绳索，单位为米。超过约 250 米的绳索，从远端可能看不到。由主机设定。"
+        }
+      },
+      "1 - Rules::Max slope": {
+        "name": "最大坡度",
+        "desc": {
+          "src": "Steepest rope allowed, in degrees from horizontal. Set by the host.",
+          "zh": "允许的最陡绳索角度，以与水平面的夹角计。由主机设定。"
+        }
+      },
+      "1 - Rules::Max ropes per post": {
+        "name": "每根立柱最多绳索数",
+        "desc": {
+          "src": "How many ropes one post can hold. Set by the host.",
+          "zh": "一根柱子能挂几条绳子。由主机设定。"
+        }
+      },
+      "1 - Rules::Require clearance": {
+        "name": "需要空旷空间",
+        "desc": {
+          "src": "Refuse ropes where a rider would scrape the ground, water, trees, rocks or buildings on the way. The check counts a rider's feet at least 2.3 m below the rope (more if the player tying it has a bigger Hang height), so a player with a short Hang height can't tie a rope that drags others along the ground. Set by the host.",
+          "zh": "在滑行者途中会蹭到地面、水面、树木、岩石或建筑的地方，禁止拉绳。判定时按滑行者双脚至少在绳索下方 2.3 米来算（拉绳玩家的「悬挂高度」更大时还会更多），所以悬挂高度设得短的玩家，没法拉出一条会让别人一路贴地拖行的绳索。由主机设定。"
+        }
+      },
+      "1 - Rules::Rope sag": {
+        "name": "绳索松弛度",
+        "desc": {
+          "src": "How much a new rope sags in the middle, as a share of its length (0.02 = 2 m on a 100 m rope). Ropes already tied keep the sag they were tied with, also when their post is moved. Set by the host.",
+          "zh": "新系的绳子在中间垂多少，按绳长的比例算（0.02 = 100 米绳子上垂 2 米）。已经系好的绳子会保持它系上时的垂度，柱子被移动时也一样。由主机设定。"
+        }
+      },
+      "1 - Rules::Post recipe": {
+        "name": "立柱配方",
+        "desc": {
+          "src": "Cost of one zipline post, as Item:Amount pairs separated by commas. Set by the host.",
+          "zh": "一根滑索立柱的花费，写成以逗号分隔的 物品:数量 对。由主机设定。"
+        },
+        "value": {
+          "src": "Wood:8,LeatherScraps:4,Iron:2",
+          "zh": ""
+        }
+      },
+      "2 - Riding::Max speed": {
+        "name": "最高速度",
+        "desc": {
+          "src": "Top speed on the rope, in metres per second (20 m/s = 72 km/h). Set by the host.",
+          "zh": "滑索上的最高速度，单位为米/秒（20 米/秒 = 72 千米/小时）。由主机设定。"
+        }
+      },
+      "2 - Riding::Gravity": {
+        "name": "重力",
+        "desc": {
+          "src": "How strongly a downhill rope speeds you up. 1 = real gravity. Set by the host.",
+          "zh": "下坡的绳子能把你加速到什么程度。1 = 真实重力。由主机设定。"
+        }
+      },
+      "2 - Riding::Crawl speed": {
+        "name": "爬行速度",
+        "desc": {
+          "src": "Minimum speed towards the far post, in m/s, so you arrive even without pulling. 0 = off: uphill you hold Forward to pull yourself up, and when you stop pulling you slide back down. Set by the host.",
+          "zh": "朝终点滑柱前进的最低速度（米／秒），这样即使不拉也能到达。0＝关闭：上坡时你得按住前进键把自己拉上去，一旦松手就会往回滑。由主机设定。"
+        }
+      },
+      "2 - Riding::Pull speed": {
+        "name": "牵引速度",
+        "desc": {
+          "src": "Speed, in m/s, when you hold Forward to pull yourself along the rope, hand over hand (also uphill). Set by the host.",
+          "zh": "按住前进、沿绳索双手交替拉动自己时的速度（米/秒），上坡同样适用。由主机设定。"
+        }
+      },
+      "2 - Riding::Pull stamina per second": {
+        "name": "每秒牵引耐力",
+        "desc": {
+          "src": "Stamina used per second while pulling yourself along. Set by the host.",
+          "zh": "拉动自己前进时每秒消耗的耐力。由主机设定。"
+        }
+      },
+      "2 - Riding::Brake strength": {
+        "name": "刹车力度",
+        "desc": {
+          "src": "How fast Backward (or Block) slows you down, in m/s per second. Set by the host.",
+          "zh": "按后退（或格挡）时速度下降得多快，每秒减少多少米/秒。由主机设定。"
+        }
+      },
+      "2 - Riding::Auto-brake at the end": {
+        "name": "终点自动刹车",
+        "desc": {
+          "src": "Slow down automatically before the far post so you don't slam into it. Set by the host.",
+          "zh": "在快到另一端的柱子前自动减速，免得一头撞上去。由主机设定。"
+        }
+      },
+      "2 - Riding::Arrival speed": {
+        "name": "到达速度",
+        "desc": {
+          "src": "Speed, in m/s, that the auto-brake slows you to before the far post. Only used while Auto-brake at the end is on. If Crawl speed is higher, you arrive at the crawl speed instead. Set by the host.",
+          "zh": "自动刹停会让你减速到多少米/秒（在到达另一端柱子前）。仅在开启「终点自动刹停」时生效。如果爬行速度更高，则以爬行速度抵达。由主机设定。"
+        }
+      },
+      "3 - Look and feel::Ride animation": {
+        "name": "滑行动画",
+        "desc": {
+          "src": "Body pose while riding. hang = hanging from the trolley's handle with both arms up, repell = the grappling hook's rappel pose, grappling = arms forward, attach_chair = sitting as on a chairlift, none = no pose. Each player's own setting.",
+          "zh": "骑乘时的身体姿势。hang = 双手举起吊在滑车扶手上，repell = 钩绳速降的姿势，grappling = 双臂前伸，attach_chair = 像坐缆车一样坐着，none = 不摆姿势。每名玩家各自设置。"
+        },
+        "value:hang": "悬挂",
+        "value:repell": "缓降",
+        "value:grappling": "抓钩",
+        "value:none": "无",
+        "value": {
+          "src": "hang",
+          "zh": ""
+        }
+      },
+      "3 - Look and feel::Hang height": {
+        "name": "悬挂高度",
+        "desc": {
+          "src": "Distance from the rope down to your feet while riding, in metres. The trolley's handle hangs where your hands reach. Each player's own setting.",
+          "zh": "乘坐时从绳索到你双脚的距离（米）。滑车把手就垂在你手够得着的位置。每位玩家各自的设置。"
+        }
+      },
+      "3 - Look and feel::Rope thickness": {
+        "name": "绳索粗细",
+        "desc": {
+          "src": "Thickness of the drawn rope, in metres. Each player's own setting.",
+          "zh": "所绘制绳索的粗细，单位为米。每位玩家各自的设置。"
+        }
+      },
+      "4 - Controls::Grab the rope in mid-air": {
+        "name": "空中抓住绳索",
+        "desc": {
+          "src": "Jump or fall into a zipline rope and you catch it and ride on in the direction you were going. Turn off to only get on at a post. Each player's own setting.",
+          "zh": "跳进或掉进滑索绳索时，你会自动抓住它，并顺着原本的方向滑行。关闭后，只能从立柱处上车。这是每个玩家各自独立的设置。"
+        }
+      },
+      "4 - Controls::Log back in on the ground": {
+        "name": "重新登录时落在地面上",
+        "desc": {
+          "src": "If you log out, quit or the game saves while you ride a zipline, the place you come back to on your next login is a spot on the ground by a post of that rope, not the point in the air where you hung, so you don't fall when you come back. Off: the game keeps the point where you hung, as before. Each player's own setting.",
+          "zh": "如果你在乘滑索时退出游戏、退出程序或游戏正好存档，下次登录回到的地方会是那根绳子某个柱子旁的地面，而不是你悬挂在半空的那个点，这样回来时就不会摔下去。关闭：游戏会像以前一样保留你悬挂的那个点。每名玩家各自设置。"
+        }
+      },
+      "3 - Look and feel::Messages": {
+        "name": "消息",
+        "desc": {
+          "src": "Short: a few words in the top-left corner, for what you did or what went wrong, and the controls on your first ride. All: the full help in the middle of the screen, and the controls each time you ride. Off: no messages. Each player's own setting.",
+          "zh": "简短：左上角显示几句话，说明你做了什么或出了什么差错，以及你初次滑行时的操作。全部：屏幕中央显示完整帮助，以及每次滑行时的操作。关闭：不显示任何提示。每位玩家各自的设置。"
+        },
+        "value:Short": "简短",
+        "value:All": "全部",
+        "value:Off": "关闭"
+      },
+      "3 - Look and feel::Ride sound": {
+        "name": "滑行音效",
+        "desc": {
+          "src": "Play the rope sound while riding. Each player's own setting.",
+          "zh": "滑行时播放绳索音效。每位玩家各自设置。"
+        }
+      },
+      "3 - Look and feel::Ride sound volume": {
+        "name": "滑行音量",
+        "desc": {
+          "src": "Volume of the ride sound. Changes apply while you ride. Each player's own setting.",
+          "zh": "滑行音效的音量。改动会在你滑行时即时生效。每位玩家各自设置。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "seg": "native"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "seg": "native"
+    },
+    "Legacy Shaders/Diffuse": {
+      "src": "Legacy Shaders/Diffuse",
+      "zh": "Legacy Shaders/Diffuse",
+      "seg": "names"
+    },
+    "Zipline post": {
+      "src": "Zipline post",
+      "zh": "滑索立柱",
+      "homes": [
+        "method:ZiplineAnchor.GetHoverName",
+        "method:ZiplineAnchor.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "m": {
+      "src": "m",
+      "zh": "m",
+      "homes": [
+        "method:ZiplineAnchor.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "<color=#c0c0c0>Rope": {
+      "src": "<color=#c0c0c0>Rope",
+      "zh": "<color=#c0c0c0>绳索",
+      "homes": [
+        "method:ZiplineAnchor.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "3 - Look and feel": {
+      "src": "3 - Look and feel",
+      "zh": "3 - 外观与手感",
+      "seg": "tips"
+    },
+    "Show hints": {
+      "src": "Show hints",
+      "zh": "显示提示",
+      "seg": "tips"
+    },
+    "Set by the host.": {
+      "src": "Set by the host.",
+      "zh": "由主机设定。",
+      "seg": "tips"
+    },
+    "1 - Rules": {
+      "src": "1 - Rules",
+      "zh": "1 - 规则",
+      "seg": "tips"
+    },
+    "Max rope length": {
+      "src": "Max rope length",
+      "zh": "最长绳索长度",
+      "seg": "tips"
+    },
+    "Longest rope you can tie between two posts, in metres. Ropes over about 250 m may not show from the far end.": {
+      "src": "Longest rope you can tie between two posts, in metres. Ropes over about 250 m may not show from the far end.",
+      "zh": "两根立柱之间能绑的最长绳索，单位为米。超过约 250 米的绳索，从远端可能看不到。",
+      "seg": "tips"
+    },
+    "Max slope": {
+      "src": "Max slope",
+      "zh": "最大坡度",
+      "seg": "tips"
+    },
+    "Steepest rope allowed, in degrees from horizontal.": {
+      "src": "Steepest rope allowed, in degrees from horizontal.",
+      "zh": "允许的最陡绳索角度，以与水平面的夹角计。",
+      "seg": "tips"
+    },
+    "Max ropes per post": {
+      "src": "Max ropes per post",
+      "zh": "每根立柱最多绳索数",
+      "seg": "tips"
+    },
+    "How many ropes one post can hold.": {
+      "src": "How many ropes one post can hold.",
+      "zh": "一根柱子能挂几条绳子。",
+      "seg": "tips"
+    },
+    "Require clearance": {
+      "src": "Require clearance",
+      "zh": "需要空旷空间",
+      "seg": "tips"
+    },
+    "Refuse ropes where a rider would scrape the ground, water, trees, rocks or buildings on the way. The check counts a rider's feet at least 2.3 m below the rope (more if the player tying it has a bigger Hang height), so a player with a short Hang height can't tie a rope that drags others along the ground.": {
+      "src": "Refuse ropes where a rider would scrape the ground, water, trees, rocks or buildings on the way. The check counts a rider's feet at least 2.3 m below the rope (more if the player tying it has a bigger Hang height), so a player with a short Hang height can't tie a rope that drags others along the ground.",
+      "zh": "在滑行者途中会蹭到地面、水面、树木、岩石或建筑的地方，禁止拉绳。判定时按滑行者双脚至少在绳索下方 2.3 米来算（拉绳玩家的「悬挂高度」更大时还会更多），所以悬挂高度设得短的玩家，没法拉出一条会让别人一路贴地拖行的绳索。",
+      "seg": "tips"
+    },
+    "Rope sag": {
+      "src": "Rope sag",
+      "zh": "绳索松弛度",
+      "seg": "tips"
+    },
+    "How much a new rope sags in the middle, as a share of its length (0.02 = 2 m on a 100 m rope). Ropes already tied keep the sag they were tied with, also when their post is moved.": {
+      "src": "How much a new rope sags in the middle, as a share of its length (0.02 = 2 m on a 100 m rope). Ropes already tied keep the sag they were tied with, also when their post is moved.",
+      "zh": "新系的绳子在中间垂多少，按绳长的比例算（0.02 = 100 米绳子上垂 2 米）。已经系好的绳子会保持它系上时的垂度，柱子被移动时也一样。",
+      "seg": "tips"
+    },
+    "Post recipe": {
+      "src": "Post recipe",
+      "zh": "立柱配方",
+      "seg": "tips"
+    },
+    "Cost of one zipline post, as Item:Amount pairs separated by commas.": {
+      "src": "Cost of one zipline post, as Item:Amount pairs separated by commas.",
+      "zh": "一根滑索立柱的花费，写成以逗号分隔的 物品:数量 对。",
+      "seg": "tips"
+    },
+    "2 - Riding": {
+      "src": "2 - Riding",
+      "zh": "2 - 乘坐",
+      "seg": "tips"
+    },
+    "Max speed": {
+      "src": "Max speed",
+      "zh": "最高速度",
+      "seg": "tips"
+    },
+    "Top speed on the rope, in metres per second (20 m/s = 72 km/h).": {
+      "src": "Top speed on the rope, in metres per second (20 m/s = 72 km/h).",
+      "zh": "滑索上的最高速度，单位为米/秒（20 米/秒 = 72 千米/小时）。",
+      "seg": "tips"
+    },
+    "How strongly a downhill rope speeds you up. 1 = real gravity.": {
+      "src": "How strongly a downhill rope speeds you up. 1 = real gravity.",
+      "zh": "下坡的绳子能把你加速到什么程度。1 = 真实重力。",
+      "seg": "tips"
+    },
+    "Crawl speed": {
+      "src": "Crawl speed",
+      "zh": "爬行速度",
+      "seg": "tips"
+    },
+    "Minimum speed towards the far post, in m/s, so you arrive even without pulling. 0 = off: uphill you hold Forward to pull yourself up, and when you stop pulling you slide back down.": {
+      "src": "Minimum speed towards the far post, in m/s, so you arrive even without pulling. 0 = off: uphill you hold Forward to pull yourself up, and when you stop pulling you slide back down.",
+      "zh": "朝终点滑柱前进的最低速度（米／秒），这样即使不拉也能到达。0＝关闭：上坡时你得按住前进键把自己拉上去，一旦松手就会往回滑。",
+      "seg": "tips"
+    },
+    "Pull speed": {
+      "src": "Pull speed",
+      "zh": "牵引速度",
+      "seg": "tips"
+    },
+    "Speed, in m/s, when you hold Forward to pull yourself along the rope, hand over hand (also uphill).": {
+      "src": "Speed, in m/s, when you hold Forward to pull yourself along the rope, hand over hand (also uphill).",
+      "zh": "按住前进、沿绳索双手交替拉动自己时的速度（米/秒），上坡同样适用。",
+      "seg": "tips"
+    },
+    "Pull stamina per second": {
+      "src": "Pull stamina per second",
+      "zh": "每秒牵引耐力",
+      "seg": "tips"
+    },
+    "Stamina used per second while pulling yourself along.": {
+      "src": "Stamina used per second while pulling yourself along.",
+      "zh": "拉动自己前进时每秒消耗的耐力。",
+      "seg": "tips"
+    },
+    "Brake strength": {
+      "src": "Brake strength",
+      "zh": "刹车力度",
+      "seg": "tips"
+    },
+    "How fast Backward (or Block) slows you down, in m/s per second.": {
+      "src": "How fast Backward (or Block) slows you down, in m/s per second.",
+      "zh": "按后退（或格挡）时速度下降得多快，每秒减少多少米/秒。",
+      "seg": "tips"
+    },
+    "Auto-brake at the end": {
+      "src": "Auto-brake at the end",
+      "zh": "终点自动刹车",
+      "seg": "tips"
+    },
+    "Slow down automatically before the far post so you don't slam into it.": {
+      "src": "Slow down automatically before the far post so you don't slam into it.",
+      "zh": "在快到另一端的柱子前自动减速，免得一头撞上去。",
+      "seg": "tips"
+    },
+    "Arrival speed": {
+      "src": "Arrival speed",
+      "zh": "到达速度",
+      "seg": "tips"
+    },
+    "Speed, in m/s, that the auto-brake slows you to before the far post. Only used while Auto-brake at the end is on. If Crawl speed is higher, you arrive at the crawl speed instead.": {
+      "src": "Speed, in m/s, that the auto-brake slows you to before the far post. Only used while Auto-brake at the end is on. If Crawl speed is higher, you arrive at the crawl speed instead.",
+      "zh": "自动刹停会让你减速到多少米/秒（在到达另一端柱子前）。仅在开启「终点自动刹停」时生效。如果爬行速度更高，则以爬行速度抵达。",
+      "seg": "tips"
+    },
+    "Ride animation": {
+      "src": "Ride animation",
+      "zh": "滑行动画",
+      "seg": "tips"
+    },
+    "Body pose while riding. hang = hanging from the trolley's handle with both arms up, repell = the grappling hook's rappel pose, grappling = arms forward, attach_chair = sitting as on a chairlift, none = no pose.": {
+      "src": "Body pose while riding. hang = hanging from the trolley's handle with both arms up, repell = the grappling hook's rappel pose, grappling = arms forward, attach_chair = sitting as on a chairlift, none = no pose.",
+      "zh": "骑乘时的身体姿势。hang = 双手举起吊在滑车扶手上，repell = 钩绳速降的姿势，grappling = 双臂前伸，attach_chair = 像坐缆车一样坐着，none = 不摆姿势。",
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Hang height": {
+      "src": "Hang height",
+      "zh": "悬挂高度",
+      "seg": "tips"
+    },
+    "Distance from the rope down to your feet while riding, in metres. The trolley's handle hangs where your hands reach.": {
+      "src": "Distance from the rope down to your feet while riding, in metres. The trolley's handle hangs where your hands reach.",
+      "zh": "乘坐时从绳索到你双脚的距离（米）。滑车把手就垂在你手够得着的位置。",
+      "seg": "tips"
+    },
+    "Rope thickness": {
+      "src": "Rope thickness",
+      "zh": "绳索粗细",
+      "seg": "tips"
+    },
+    "Thickness of the drawn rope, in metres.": {
+      "src": "Thickness of the drawn rope, in metres.",
+      "zh": "所绘制绳索的粗细，单位为米。",
+      "seg": "tips"
+    },
+    "4 - Controls": {
+      "src": "4 - Controls",
+      "zh": "4 - 操作",
+      "seg": "tips"
+    },
+    "Grab the rope in mid-air": {
+      "src": "Grab the rope in mid-air",
+      "zh": "空中抓住绳索",
+      "seg": "tips"
+    },
+    "Jump or fall into a zipline rope and you catch it and ride on in the direction you were going. Turn off to only get on at a post.": {
+      "src": "Jump or fall into a zipline rope and you catch it and ride on in the direction you were going. Turn off to only get on at a post.",
+      "zh": "跳进或掉进滑索绳索时，你会自动抓住它，并顺着原本的方向滑行。关闭后，只能从立柱处上车。",
+      "seg": "tips"
+    },
+    "Log back in on the ground": {
+      "src": "Log back in on the ground",
+      "zh": "重新登录时落在地面上",
+      "seg": "tips"
+    },
+    "If you log out, quit or the game saves while you ride a zipline, the place you come back to on your next login is a spot on the ground by a post of that rope, not the point in the air where you hung, so you don't fall when you come back. Off: the game keeps the point where you hung, as before.": {
+      "src": "If you log out, quit or the game saves while you ride a zipline, the place you come back to on your next login is a spot on the ground by a post of that rope, not the point in the air where you hung, so you don't fall when you come back. Off: the game keeps the point where you hung, as before.",
+      "zh": "如果你在乘滑索时退出游戏、退出程序或游戏正好存档，下次登录回到的地方会是那根绳子某个柱子旁的地面，而不是你悬挂在半空的那个点，这样回来时就不会摔下去。关闭：游戏会像以前一样保留你悬挂的那个点。",
+      "seg": "tips"
+    },
+    "Short: a few words in the top-left corner, for what you did or what went wrong, and the controls on your first ride. All: the full help in the middle of the screen, and the controls each time you ride. Off: no messages.": {
+      "src": "Short: a few words in the top-left corner, for what you did or what went wrong, and the controls on your first ride. All: the full help in the middle of the screen, and the controls each time you ride. Off: no messages.",
+      "zh": "简短：左上角显示几句话，说明你做了什么或出了什么差错，以及你初次滑行时的操作。全部：屏幕中央显示完整帮助，以及每次滑行时的操作。关闭：不显示任何提示。",
+      "seg": "tips"
+    },
+    "Ride sound": {
+      "src": "Ride sound",
+      "zh": "滑行音效",
+      "seg": "tips"
+    },
+    "Play the rope sound while riding.": {
+      "src": "Play the rope sound while riding.",
+      "zh": "滑行时播放绳索音效。",
+      "seg": "tips"
+    },
+    "Ride sound volume": {
+      "src": "Ride sound volume",
+      "zh": "滑行音量",
+      "seg": "tips"
+    },
+    "Volume of the ride sound. Changes apply while you ride.": {
+      "src": "Volume of the ride sound. Changes apply while you ride.",
+      "zh": "滑行音效的音量。改动会在你滑行时即时生效。",
+      "seg": "tips"
+    },
+    "A log post with an iron pulley. Shift+E takes a rope to another post, E rides it.": {
+      "src": "A log post with an iron pulley. Shift+E takes a rope to another post, E rides it.",
+      "zh": "一根带铁滑轮的圆木立柱。Shift+E 拉绳连到另一根立柱，E 乘坐滑索。",
+      "seg": "tips"
+    },
+    "Get up first: you need both hands free to take a rope": {
+      "src": "Get up first: you need both hands free to take a rope",
+      "zh": "先站起来：要抓绳子得双手腾空",
+      "seg": "tips"
+    },
+    "Get up first to take a rope": {
+      "src": "Get up first to take a rope",
+      "zh": "先站起来才能抓绳子",
+      "seg": "tips"
+    },
+    "This post is full": {
+      "src": "This post is full",
+      "zh": "这根柱子已满",
+      "seg": "tips"
+    },
+    "You put the rope back": {
+      "src": "You put the rope back",
+      "zh": "你把绳子放了回去",
+      "seg": "tips"
+    },
+    "Rope put back": {
+      "src": "Rope put back",
+      "zh": "绳索已放回",
+      "seg": "tips"
+    },
+    "The rope could not be tied (see the BepInEx log)": {
+      "src": "The rope could not be tied (see the BepInEx log)",
+      "zh": "绳子无法系上（详见 BepInEx 日志）",
+      "seg": "tips"
+    },
+    "The rope could not be tied": {
+      "src": "The rope could not be tied",
+      "zh": "绳子无法系上",
+      "seg": "tips"
+    },
+    "The post you took this rope from is gone": {
+      "src": "The post you took this rope from is gone",
+      "zh": "你取这根绳的那根柱子没了",
+      "seg": "tips"
+    },
+    "Too close to the other post": {
+      "src": "Too close to the other post",
+      "zh": "离另一根桩柱太近",
+      "seg": "tips"
+    },
+    "This post has no free rope slots": {
+      "src": "This post has no free rope slots",
+      "zh": "这根柱子没有空的绳索槽位",
+      "seg": "tips"
+    },
+    "The post you took this rope from has no free rope slots any more": {
+      "src": "The post you took this rope from has no free rope slots any more",
+      "zh": "你取这根绳的那根柱子已没有空的绳索槽位",
+      "seg": "tips"
+    },
+    "These posts are already connected": {
+      "src": "These posts are already connected",
+      "zh": "这些柱子已经相连",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "the ground": {
+      "src": "the ground",
+      "zh": "地面",
+      "seg": "tips"
+    },
+    "The rope slipped back (no ropes through portals)": {
+      "src": "The rope slipped back (no ropes through portals)",
+      "zh": "绳子滑了回去（绳索无法穿过传送门）",
+      "seg": "tips"
+    },
+    "Rope dropped: its post is gone": {
+      "src": "Rope dropped: its post is gone",
+      "zh": "绳索掉落：它的立柱没了",
+      "seg": "tips"
+    },
+    "Rope dropped: its post moved": {
+      "src": "Rope dropped: its post moved",
+      "zh": "绳索掉落：它的立柱移动了",
+      "seg": "tips"
+    },
+    "You can't take a rope through a portal, so it slipped back to the post": {
+      "src": "You can't take a rope through a portal, so it slipped back to the post",
+      "zh": "绳子没法穿过传送门，于是它自己滑回了立柱上",
+      "seg": "tips"
+    },
+    "The post you took the rope from is gone, so you dropped the rope": {
+      "src": "The post you took the rope from is gone, so you dropped the rope",
+      "zh": "你取绳的那根柱子没了，所以你松开了绳子",
+      "seg": "tips"
+    },
+    "You let go of the rope and it slipped back to the post": {
+      "src": "You let go of the rope and it slipped back to the post",
+      "zh": "你松开了绳子，它自己滑回了立柱上",
+      "seg": "tips"
+    },
+    "The post you took the rope from moved, so you dropped the rope": {
+      "src": "The post you took the rope from moved, so you dropped the rope",
+      "zh": "你取绳的那根柱子移动了，所以你松开了绳子",
+      "seg": "tips"
+    },
+    "dead check": {
+      "src": "dead check",
+      "zh": "死亡检测",
+      "seg": "tips"
+    },
+    "attach check": {
+      "src": "attach check",
+      "zh": "挂接检测",
+      "seg": "tips"
+    },
+    "let-go check": {
+      "src": "let-go check",
+      "zh": "松手检测",
+      "seg": "tips"
+    },
+    "post check": {
+      "src": "post check",
+      "zh": "桩位检测",
+      "seg": "tips"
+    },
+    "Use": {
+      "src": "Use",
+      "zh": "使用",
+      "seg": "tips"
+    },
+    "Something went wrong with the rope, so you dropped it": {
+      "src": "Something went wrong with the rope, so you dropped it",
+      "zh": "绳子出了点问题，你松手了",
+      "seg": "tips"
+    },
+    "Rope dropped (something went wrong)": {
+      "src": "Rope dropped (something went wrong)",
+      "zh": "绳索掉落（出了点问题）",
+      "seg": "tips"
+    },
+    "too close to the other post": {
+      "src": "too close to the other post",
+      "zh": "离另一根桩太近",
+      "seg": "tips"
+    },
+    "something is in the way": {
+      "src": "something is in the way",
+      "zh": "有东西挡路",
+      "seg": "tips"
+    },
+    "You are holding a rope from this post. Hold $KEY_AltPlace and press $KEY_Use to put it back.": {
+      "src": "You are holding a rope from this post. Hold $KEY_AltPlace and press $KEY_Use to put it back.",
+      "zh": "你正抓着这根立柱上的绳子。按住 $KEY_AltPlace 再按 $KEY_Use 把它放回去。",
+      "seg": "tips"
+    },
+    "$KEY_AltPlace + $KEY_Use puts the rope back": {
+      "src": "$KEY_AltPlace + $KEY_Use puts the rope back",
+      "zh": "$KEY_AltPlace + $KEY_Use 收回绳索",
+      "seg": "tips"
+    },
+    "Hold $KEY_AltPlace and press $KEY_Use to tie the rope here": {
+      "src": "Hold $KEY_AltPlace and press $KEY_Use to tie the rope here",
+      "zh": "按住 $KEY_AltPlace 并按 $KEY_Use，把绳子系在这里",
+      "seg": "tips"
+    },
+    "$KEY_AltPlace + $KEY_Use ties the rope here": {
+      "src": "$KEY_AltPlace + $KEY_Use ties the rope here",
+      "zh": "$KEY_AltPlace + $KEY_Use 在此系绳",
+      "seg": "tips"
+    },
+    "No rope on this post yet. Hold $KEY_AltPlace and press $KEY_Use to take one to another post.": {
+      "src": "No rope on this post yet. Hold $KEY_AltPlace and press $KEY_Use to take one to another post.",
+      "zh": "这根柱子上还没有绳索。按住 $KEY_AltPlace 并按 $KEY_Use，即可把绳子拿到另一根柱子上。",
+      "seg": "tips"
+    },
+    "No rope here yet": {
+      "src": "No rope here yet",
+      "zh": "这里还没有绳索",
+      "seg": "tips"
+    },
+    "You are already on a zipline": {
+      "src": "You are already on a zipline",
+      "zh": "你已经在滑索上了",
+      "seg": "tips"
+    },
+    "Put the rope in your hand back first": {
+      "src": "Put the rope in your hand back first",
+      "zh": "请先把手中的绳索收起",
+      "seg": "tips"
+    },
+    "You are already holding on to something": {
+      "src": "You are already holding on to something",
+      "zh": "你手上已经抓着东西了",
+      "seg": "tips"
+    },
+    "You can't reach the rope while swimming": {
+      "src": "You can't reach the rope while swimming",
+      "zh": "游泳时够不到绳子",
+      "seg": "tips"
+    },
+    "Let go of the cart first": {
+      "src": "Let go of the cart first",
+      "zh": "请先松开推车",
+      "seg": "tips"
+    },
+    "This rope is too short to ride": {
+      "src": "This rope is too short to ride",
+      "zh": "这根绳子太短，无法滑行",
+      "seg": "tips"
+    },
+    "This rope isn't tied to anything at the other end": {
+      "src": "This rope isn't tied to anything at the other end",
+      "zh": "这根绳子的另一端没有系在任何东西上",
+      "seg": "tips"
+    },
+    "You couldn't grab the rope": {
+      "src": "You couldn't grab the rope",
+      "zh": "你没抓住绳子",
+      "seg": "tips"
+    },
+    "Zipline: hold $KEY_Forward to pull yourself along and $KEY_Backward to brake; the mouse turns you. $KEY_Jump or $KEY_Use lets go.": {
+      "src": "Zipline: hold $KEY_Forward to pull yourself along and $KEY_Backward to brake; the mouse turns you. $KEY_Jump or $KEY_Use lets go.",
+      "zh": "滑索：按住 $KEY_Forward 拉着自己前进，按 $KEY_Backward 刹车；鼠标控制转向。$KEY_Jump 或 $KEY_Use 松手。",
+      "seg": "tips"
+    },
+    "$KEY_Forward pulls · $KEY_Backward brakes · $KEY_Jump lets go": {
+      "src": "$KEY_Forward pulls · $KEY_Backward brakes · $KEY_Jump lets go",
+      "zh": "$KEY_Forward 前行 · $KEY_Backward 刹车 · $KEY_Jump 松手",
+      "seg": "tips"
+    },
+    "You're carrying too much to pull yourself along": {
+      "src": "You're carrying too much to pull yourself along",
+      "zh": "你背得太重，拉不动自己前进",
+      "seg": "tips"
+    },
+    "Too heavy to pull yourself along": {
+      "src": "Too heavy to pull yourself along",
+      "zh": "太重了，没法拉着自己前进",
+      "seg": "tips"
+    },
+    "Out of stamina: keep holding $KEY_Forward to hang on and catch your breath, then you pull on. Let go of $KEY_Forward to slide back.": {
+      "src": "Out of stamina: keep holding $KEY_Forward to hang on and catch your breath, then you pull on. Let go of $KEY_Forward to slide back.",
+      "zh": "耐力耗尽：继续按住 $KEY_Forward 抓紧歇口气，然后就能继续往前拉。松开 $KEY_Forward 则会滑回去。",
+      "seg": "tips"
+    },
+    "Out of stamina: hold $KEY_Forward to hang on": {
+      "src": "Out of stamina: hold $KEY_Forward to hang on",
+      "zh": "耐力耗尽：按住 $KEY_Forward 抓紧别松",
+      "seg": "tips"
+    },
+    "The rope came down": {
+      "src": "The rope came down",
+      "zh": "绳子已放下",
+      "seg": "tips"
+    },
+    "m above the ground), so you don't fall when you come back.": {
+      "src": "m above the ground), so you don't fall when you come back.",
+      "zh": "m 高于地面），这样你回来时就不会摔下去。",
+      "seg": "tips"
+    },
+    "the ground by the post you were riding to": {
+      "src": "the ground by the post you were riding to",
+      "zh": "你前往那根桩旁边的地面",
+      "seg": "tips"
+    },
+    "the ground by the post you set off from": {
+      "src": "the ground by the post you set off from",
+      "zh": "你出发那根桩旁边的地面",
+      "seg": "tips"
+    },
+    "the ground under the rope (neither post is loaded)": {
+      "src": "the ground under the rope (neither post is loaded)",
+      "zh": "绳索下方的地面（两端桩子都没载入）",
+      "seg": "tips"
+    },
+    "NOT playing": {
+      "src": "NOT playing",
+      "zh": "未播放",
+      "seg": "tips"
+    },
+    "(the ride asks for volume x": {
+      "src": "(the ride asks for volume x",
+      "zh": "（滑索所需的音量为 x",
+      "seg": "tips"
+    },
+    "the sound itself": {
+      "src": "the sound itself",
+      "zh": "声音本身",
+      "seg": "tips"
+    },
+    "the game's sound script": {
+      "src": "the game's sound script",
+      "zh": "游戏自带的声音脚本",
+      "seg": "tips"
+    },
+    "Registering the zipline pieces failed:": {
+      "src": "Registering the zipline pieces failed:",
+      "zh": "注册滑索构件失败："
+    },
+    "Drawing riders failed (reported once):": {
+      "src": "Drawing riders failed (reported once):",
+      "zh": "绘制乘坐者失败（仅提示一次）："
+    },
+    "This post already holds": {
+      "src": "This post already holds",
+      "zh": "这根柱子已经挂着"
+    },
+    "a rope": {
+      "src": "a rope",
+      "zh": "一根绳子"
+    },
+    "Rope in hand. Walk to another zipline post (up to": {
+      "src": "Rope in hand. Walk to another zipline post (up to",
+      "zh": "绳索在手。走到另一处滑索立柱（最远"
+    },
+    "m away), hold $KEY_AltPlace and press $KEY_Use. Hold $KEY_Use while looking at nothing to drop it.": {
+      "src": "m away), hold $KEY_AltPlace and press $KEY_Use. Hold $KEY_Use while looking at nothing to drop it.",
+      "zh": "m 之外），按住 $KEY_AltPlace 再按 $KEY_Use。看着空处按住 $KEY_Use 可以丢掉它。"
+    },
+    "m) · hold $KEY_Use on nothing to drop": {
+      "src": "m) · hold $KEY_Use on nothing to drop",
+      "zh": "m）· 对着空处按住 $KEY_Use 丢掉"
+    },
+    "Zipline ready:": {
+      "src": "Zipline ready:",
+      "zh": "滑索就绪："
+    },
+    "m. Press $KEY_Use at either post to ride.": {
+      "src": "m. Press $KEY_Use at either post to ride.",
+      "zh": "m。在任意一端的桩上按 $KEY_Use 就能乘坐。"
+    },
+    "m long)": {
+      "src": "m long)",
+      "zh": "m 长）"
+    },
+    "Too low: a rider would hit the ground": {
+      "src": "Too low: a rider would hit the ground",
+      "zh": "太低：乘坐者会撞到地面"
+    },
+    "m along. Raise one end.": {
+      "src": "m along. Raise one end.",
+      "zh": "m 沿线。把一端抬高。"
+    },
+    "Too low: a rider would drag through the water": {
+      "src": "Too low: a rider would drag through the water",
+      "zh": "太低：乘坐者会一路拖过水面"
+    },
+    "m along": {
+      "src": "m along",
+      "zh": "m 沿线"
+    },
+    "m) and slipped back to the post": {
+      "src": "m) and slipped back to the post",
+      "zh": "m）然后滑回了桩边"
+    },
+    "failed (reported once):": {
+      "src": "failed (reported once):",
+      "zh": "失败（仅提示一次）："
+    },
+    "m left": {
+      "src": "m left",
+      "zh": "m 剩余"
+    },
+    "Drawing the carried rope failed (reported once):": {
+      "src": "Drawing the carried rope failed (reported once):",
+      "zh": "绘制携带的绳索失败（仅提示一次）："
+    },
+    "A rope from the moved post was taken down:": {
+      "src": "A rope from the moved post was taken down:",
+      "zh": "已从被移动的立柱上取下一根绳索："
+    },
+    "Rope taken down:": {
+      "src": "Rope taken down:",
+      "zh": "绳索已取下："
+    },
+    "All": {
+      "src": "All",
+      "zh": "全部"
+    },
+    "Zipline interaction failed:": {
+      "src": "Zipline interaction failed:",
+      "zh": "滑索交互失败："
+    },
+    "Zipline ride failed, letting go:": {
+      "src": "Zipline ride failed, letting go:",
+      "zh": "滑索乘坐失败，正在松手："
+    }
+  }
+}

@@ -1,0 +1,1792 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.rossdwest.itemdrawers",
+    "targetName": "ItemDrawers",
+    "targetVersion": "1.3.0",
+    "displayName": "Item Drawers - 物品抽屉",
+    "md5": "7924645791a83a521dd279b3a0c9348e",
+    "size": 119296
+  },
+  "objects": {
+    "config_section": {
+      "Capacity": "容量",
+      "Recipe": "配方",
+      "Pickup": "拾取",
+      "Controls": "控制",
+      "Display": "显示",
+      "General": "常规"
+    },
+    "config": {
+      "Capacity::Wood": {
+        "name": "木头",
+        "desc": {
+          "src": "How many items a wood drawer holds.",
+          "zh": "木头抽屉能装多少个物品。"
+        }
+      },
+      "Capacity::Stone": {
+        "name": "石头",
+        "desc": {
+          "src": "How many items a stone drawer holds.",
+          "zh": "石头抽屉能装多少个物品。"
+        }
+      },
+      "Capacity::BlackMarble": {
+        "name": "黑大理石",
+        "desc": {
+          "src": "How many items a black marble drawer holds.",
+          "zh": "黑大理石抽屉能装多少个物品。"
+        }
+      },
+      "Recipe::Wood": {
+        "name": "木材",
+        "desc": {
+          "src": "Build cost, as Item:Count separated by commas -- e.g. FineWood:5,Stone:10. Names are PREFAB names (FineWood, BlackMarble, RoundLog), not the names shown in game. An unparseable or unknown-item recipe is logged and the default is used instead. On a server, the server's value applies to everyone.",
+          "zh": "建造消耗，写成 Item:Count 并用逗号分隔 -- 例如 FineWood:5,Stone:10。填的是预制体名称（FineWood、BlackMarble、RoundLog），不是游戏里显示的名称。配方无法解析、或其中有未知物品时会记进日志，并改用默认值。重启后生效。"
+        },
+        "value": {
+          "src": "FineWood:10",
+          "zh": ""
+        }
+      },
+      "Recipe::Stone": {
+        "name": "石头",
+        "desc": {
+          "src": "Build cost, as Item:Count separated by commas -- e.g. FineWood:5,Stone:10. Names are PREFAB names (FineWood, BlackMarble, RoundLog), not the names shown in game. An unparseable or unknown-item recipe is logged and the default is used instead. On a server, the server's value applies to everyone.",
+          "zh": "建造消耗，写成 Item:Count 并用逗号分隔 -- 例如 FineWood:5,Stone:10。填的是预制体名称（FineWood、BlackMarble、RoundLog），不是游戏里显示的名称。配方无法解析、或其中有未知物品时会记进日志，并改用默认值。重启后生效。"
+        },
+        "value": {
+          "src": "FineWood:5,Stone:10",
+          "zh": ""
+        }
+      },
+      "Recipe::BlackMarble": {
+        "name": "黑大理石",
+        "desc": {
+          "src": "Build cost, as Item:Count separated by commas -- e.g. FineWood:5,Stone:10. Names are PREFAB names (FineWood, BlackMarble, RoundLog), not the names shown in game. An unparseable or unknown-item recipe is logged and the default is used instead. On a server, the server's value applies to everyone.",
+          "zh": "建造消耗，写成 Item:Count 并用逗号分隔 -- 例如 FineWood:5,Stone:10。填的是预制体名称（FineWood、BlackMarble、RoundLog），不是游戏里显示的名称。配方无法解析、或其中有未知物品时会记进日志，并改用默认值。重启后生效。"
+        },
+        "value": {
+          "src": "FineWood:5,BlackMarble:10",
+          "zh": ""
+        }
+      },
+      "Pickup::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Drawers absorb matching items dropped nearby.",
+          "zh": "抽屉会把掉在附近、与抽屉对应的物品直接吸进去。"
+        }
+      },
+      "Pickup::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "How far from a drawer a dropped item is absorbed, in metres.",
+          "zh": "掉在地上的物品离抽屉多少米之内会被吸进去。"
+        }
+      },
+      "Pickup::ScanRange": {
+        "name": "扫描范围",
+        "desc": {
+          "src": "How far around you dropped items are considered at all. One query covers every drawer, so this is cheap.",
+          "zh": "以你为中心，多大范围内的掉落物品才会被纳入检查。一次查询就能覆盖所有抽屉，所以这一项很省。"
+        }
+      },
+      "Pickup::Interval": {
+        "name": "间隔",
+        "desc": {
+          "src": "Seconds between pickup passes.",
+          "zh": "每轮拾取扫描之间隔多少秒。"
+        }
+      },
+      "Controls::TakeOneKey": {
+        "name": "取一个物品键",
+        "desc": {
+          "src": "Held with Interact to take a single item, or to unassign an empty drawer. A UnityEngine.KeyCode name, e.g. LeftControl, LeftAlt, C. None disables it.",
+          "zh": "按住 Interact 可取出一件物品，或取消空抽屉的物品指定。填 UnityEngine.KeyCode 名称，例如 LeftControl、LeftAlt、C。None 表示禁用。"
+        }
+      },
+      "Controls::DepositAllKey": {
+        "name": "全部存入键",
+        "desc": {
+          "src": "Held with Interact to deposit every matching item you carry. A UnityEngine.KeyCode name, e.g. LeftShift, LeftAlt, V. None disables it.",
+          "zh": "按住 Interact 可把身上所有对应物品一次性全部存进去。填 UnityEngine.KeyCode 名称，例如 LeftShift、LeftAlt、V。None 表示禁用。"
+        }
+      },
+      "Display::LabelDistance": {
+        "name": "标签显示距离",
+        "desc": {
+          "src": "Beyond this distance drawer icons and counts switch off. A wall of text nobody can read is wasted work.",
+          "zh": "超过这个距离后，抽屉图标和数量就不再显示。一堆没人看得清的字纯属白费功夫。"
+        }
+      },
+      "General::HotReload": {
+        "name": "热重载",
+        "desc": {
+          "src": "Apply edits to this file without a restart. On a server, any server-controlled settings changed this way are pushed to connected players. While connected to a server, local edits to server-controlled settings are ignored.",
+          "zh": "无需重启即把改动应用到本文件。在服务器上，以这种方式改动的服务器控制项会推送给已连接的玩家。连接到服务器时，对服务器控制项的本地修改会被忽略。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Stone Item Drawer": {
+      "src": "Stone Item Drawer",
+      "zh": "石头物品抽屉",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerTiers.DisplayName"
+      ],
+      "seg": "names"
+    },
+    "[<color=yellow><b>1-8</b></color>] Store an item": {
+      "src": "[<color=yellow><b>1-8</b></color>] Store an item",
+      "zh": "[<color=yellow><b>1-8</b></color>] 存入物品",
+      "homes": [
+        "method:DrawerComponent.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "[<color=yellow><b>E</b></color>] Take stack": {
+      "src": "[<color=yellow><b>E</b></color>] Take stack",
+      "zh": "[<color=yellow><b>E</b></color>] 取出整组",
+      "homes": [
+        "method:DrawerComponent.GetHoverText"
+      ],
+      "seg": "hover"
+    },
+    "Drawer prefab not found": {
+      "src": "Drawer prefab not found",
+      "zh": "未找到抽屉预制体",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "no local player": {
+      "src": "no local player",
+      "zh": "没有本地玩家",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "name  zdoAmount  owner  isOwner  viewCount": {
+      "src": "name  zdoAmount  owner  isOwner  viewCount",
+      "zh": "名称  ZDO 数量  所有者  是否所有者  查看次数",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:ItemDrawers.Game.ContainerBridge.get_ViewPatchesApplied",
+        "method:ItemDrawers.Game.ContainerBridge/SavePatch",
+        "method:ItemDrawers.Game.ContainerBridge/SavePatch.Prepare",
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:ItemDrawers.Game.ContainerBridge.get_ViewPatchesApplied",
+        "method:ItemDrawers.Game.ContainerBridge/LoadPatch",
+        "method:ItemDrawers.Game.ContainerBridge/LoadPatch.Prepare",
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor",
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor",
+        "method:ItemDrawers.Game.DrawerConfig.Bind",
+        "method:ItemDrawers.Game.DrawerTiers.Recipe"
+      ],
+      "seg": "tips"
+    },
+    "Coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Flint": {
+      "src": "Flint",
+      "zh": "燧石",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor"
+      ],
+      "seg": "tips"
+    },
+    "stone": {
+      "src": "stone",
+      "zh": "石头",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_0"
+      ],
+      "seg": "tips"
+    },
+    "black": {
+      "src": "black",
+      "zh": "黑色",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_0"
+      ],
+      "seg": "tips"
+    },
+    "0 (nobody)": {
+      "src": "0 (nobody)",
+      "zh": "0（无人）",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_2"
+      ],
+      "seg": "tips"
+    },
+    "no smelter/kiln loaded": {
+      "src": "no smelter/kiln loaded",
+      "zh": "没有已加载的冶炼炉/木炭窑",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ],
+      "seg": "tips"
+    },
+    "OttoFuel ContainerList: not found": {
+      "src": "OttoFuel ContainerList: not found",
+      "zh": "OttoFuel ContainerList: 未找到",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ],
+      "seg": "tips"
+    },
+    "Try again": {
+      "src": "Try again",
+      "zh": "请重试",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.DepositEverythingMatching",
+        "method:ItemDrawers.Game.DrawerComponent.RefuseWhileUnsettled",
+        "method:ItemDrawers.Game.DrawerComponent.RequestClear",
+        "method:ItemDrawers.Game.DrawerComponent.RequestDeposit",
+        "method:ItemDrawers.Game.DrawerComponent.RequestWithdraw",
+        "method:ItemDrawers.Game.DrawerComponent.UseItem",
+        "method:ItemDrawers.Game.DrawerManager.GiveUpDeposit",
+        "method:ItemDrawers.Game.DrawerManager.GiveUpWithdrawal",
+        "method:ItemDrawers.Game.DrawerManager.TickDeferredWithdraws"
+      ],
+      "seg": "tips"
+    },
+    "Drawers only hold stackable items": {
+      "src": "Drawers only hold stackable items",
+      "zh": "抽屉只能存放可叠放的物品",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.UseItem"
+      ],
+      "seg": "tips"
+    },
+    "Cannot identify this item": {
+      "src": "Cannot identify this item",
+      "zh": "认不出这是什么东西",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.BeginWithdraw",
+        "method:ItemDrawers.Game.DrawerComponent.UseItem"
+      ],
+      "seg": "tips"
+    },
+    "This drawer has not been assigned": {
+      "src": "This drawer has not been assigned",
+      "zh": "这个抽屉还没有指定物品",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.DepositEverythingMatching"
+      ],
+      "seg": "tips"
+    },
+    "You have none of those": {
+      "src": "You have none of those",
+      "zh": "你身上一个都没有",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.DepositEverythingMatching"
+      ],
+      "seg": "tips"
+    },
+    "no view": {
+      "src": "no view",
+      "zh": "没有视图数据",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.get_ViewDiag"
+      ],
+      "seg": "tips"
+    },
+    "Prefab": {
+      "src": "Prefab",
+      "zh": "预制体",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Capacity": {
+      "src": "Capacity",
+      "zh": "容量",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "How many items a wood drawer holds.": {
+      "src": "How many items a wood drawer holds.",
+      "zh": "木头抽屉能装多少个物品。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "How many items a stone drawer holds.": {
+      "src": "How many items a stone drawer holds.",
+      "zh": "石头抽屉能装多少个物品。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "How many items a black marble drawer holds.": {
+      "src": "How many items a black marble drawer holds.",
+      "zh": "黑大理石抽屉能装多少个物品。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Build cost, as Item:Count separated by commas -- e.g. FineWood:5,Stone:10. Names are PREFAB names (FineWood, BlackMarble, RoundLog), not the names shown in game. An unparseable or unknown-item recipe is logged and the default is used instead. On a server, the server's value applies to everyone.": {
+      "src": "Build cost, as Item:Count separated by commas -- e.g. FineWood:5,Stone:10. Names are PREFAB names (FineWood, BlackMarble, RoundLog), not the names shown in game. An unparseable or unknown-item recipe is logged and the default is used instead. On a server, the server's value applies to everyone.",
+      "zh": "建造消耗，写成 Item:Count 并用逗号分隔 -- 例如 FineWood:5,Stone:10。填的是预制体名称（FineWood、BlackMarble、RoundLog），不是游戏里显示的名称。配方无法解析、或其中有未知物品时会记进日志，并改用默认值。重启后生效。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "Pickup": {
+      "src": "Pickup",
+      "zh": "拾取",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Drawers absorb matching items dropped nearby.": {
+      "src": "Drawers absorb matching items dropped nearby.",
+      "zh": "抽屉会把掉在附近、与抽屉对应的物品直接吸进去。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Radius": {
+      "src": "Radius",
+      "zh": "半径",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "How far from a drawer a dropped item is absorbed, in metres.": {
+      "src": "How far from a drawer a dropped item is absorbed, in metres.",
+      "zh": "掉在地上的物品离抽屉多少米之内会被吸进去。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "How far around you dropped items are considered at all. One query covers every drawer, so this is cheap.": {
+      "src": "How far around you dropped items are considered at all. One query covers every drawer, so this is cheap.",
+      "zh": "以你为中心，多大范围内的掉落物品才会被纳入检查。一次查询就能覆盖所有抽屉，所以这一项很省。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Seconds between pickup passes.": {
+      "src": "Seconds between pickup passes.",
+      "zh": "每轮拾取扫描之间隔多少秒。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "控制",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Held with Interact to take a single item, or to unassign an empty drawer. A UnityEngine.KeyCode name, e.g. LeftControl, LeftAlt, C. None disables it.": {
+      "src": "Held with Interact to take a single item, or to unassign an empty drawer. A UnityEngine.KeyCode name, e.g. LeftControl, LeftAlt, C. None disables it.",
+      "zh": "按住 Interact 可取出一件物品，或取消空抽屉的物品指定。填 UnityEngine.KeyCode 名称，例如 LeftControl、LeftAlt、C。None 表示禁用。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Held with Interact to deposit every matching item you carry. A UnityEngine.KeyCode name, e.g. LeftShift, LeftAlt, V. None disables it.": {
+      "src": "Held with Interact to deposit every matching item you carry. A UnityEngine.KeyCode name, e.g. LeftShift, LeftAlt, V. None disables it.",
+      "zh": "按住 Interact 可把身上所有对应物品一次性全部存进去。填 UnityEngine.KeyCode 名称，例如 LeftShift、LeftAlt、V。None 表示禁用。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Display": {
+      "src": "Display",
+      "zh": "显示",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "Beyond this distance drawer icons and counts switch off. A wall of text nobody can read is wasted work.": {
+      "src": "Beyond this distance drawer icons and counts switch off. A wall of text nobody can read is wasted work.",
+      "zh": "超过这个距离后，抽屉图标和数量就不再显示。一堆没人看得清的字纯属白费功夫。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ],
+      "seg": "tips"
+    },
+    "this client": {
+      "src": "this client",
+      "zh": "本客户端",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerDiagnostics.LogRefusal"
+      ],
+      "seg": "tips"
+    },
+    "nobody": {
+      "src": "nobody",
+      "zh": "无人",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerDiagnostics.LogRefusal"
+      ],
+      "seg": "tips"
+    },
+    "normal": {
+      "src": "normal",
+      "zh": "普通",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerMaterialTextures.Get",
+        "method:ItemDrawers.Game.DrawerMaterialTextures._cache"
+      ],
+      "seg": "tips"
+    },
+    "Holds a great many of a single item.": {
+      "src": "Holds a great many of a single item.",
+      "zh": "能装下大量同一种物品。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab",
+        "method:ItemDrawers.Game.DrawerPieces.RegisterOne"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab",
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ],
+      "seg": "tips"
+    },
+    "NONE (shader has neither _MainTex nor _BumpMap)": {
+      "src": "NONE (shader has neither _MainTex nor _BumpMap)",
+      "zh": "无（shader 既没有 _MainTex 也没有 _BumpMap）",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ],
+      "seg": "tips"
+    },
+    "albedo only (shader has no _BumpMap)": {
+      "src": "albedo only (shader has no _BumpMap)",
+      "zh": "仅 albedo（shader 没有 _BumpMap）",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ],
+      "seg": "tips"
+    },
+    "n/a (headless server: no graphics device, so the shader exposes no properties)": {
+      "src": "n/a (headless server: no graphics device, so the shader exposes no properties)",
+      "zh": "不适用（无头服务器：没有图形设备，shader 不会暴露任何属性）",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ],
+      "seg": "tips"
+    },
+    "off": {
+      "src": "off",
+      "zh": "关",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ],
+      "seg": "tips"
+    },
+    "on": {
+      "src": "on",
+      "zh": "开",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces/<>c.<>9__8_0"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Apply edits to this file without a restart. On a server, any server-controlled settings changed this way are pushed to connected players. While connected to a server, local edits to server-controlled settings are ignored.": {
+      "src": "Apply edits to this file without a restart. On a server, any server-controlled settings changed this way are pushed to connected players. While connected to a server, local edits to server-controlled settings are ignored.",
+      "zh": "无需重启即把改动应用到本文件。在服务器上，以这种方式改动的服务器控制项会推送给已连接的玩家。连接到服务器时，对服务器控制项的本地修改会被忽略。",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "corpus"
+    },
+    "report ItemDrawers drawer piece state": {
+      "src": "report ItemDrawers drawer piece state",
+      "zh": "report ItemDrawers 抽屉部件状态",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin.RegisterDiagCommand"
+      ],
+      "seg": "tips"
+    },
+    "prefab or Piece MISSING": {
+      "src": "prefab or Piece MISSING",
+      "zh": "预制体或 Piece 缺失",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ],
+      "seg": "tips"
+    },
+    "player has no build table equipped": {
+      "src": "player has no build table equipped",
+      "zh": "玩家没有装备建造台",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ],
+      "seg": "tips"
+    },
+    "--- Container bridge (nearby drawers) ---": {
+      "src": "--- Container bridge (nearby drawers) ---",
+      "zh": "--- 容器桥接（附近的抽屉）---",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ],
+      "seg": "tips"
+    },
+    "no local player or DrawerManager -- cannot enumerate nearby drawers": {
+      "src": "no local player or DrawerManager -- cannot enumerate nearby drawers",
+      "zh": "没有本地玩家，也没有 DrawerManager -- 无法列出附近的抽屉",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ],
+      "seg": "tips"
+    },
+    "Item Drawer": {
+      "src": "Item Drawer",
+      "zh": "物品抽屉",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerTiers.DisplayName"
+      ],
+      "seg": "tips"
+    },
+    "Black Marble Item Drawer": {
+      "src": "Black Marble Item Drawer",
+      "zh": "黑大理石物品抽屉",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerTiers.DisplayName"
+      ],
+      "seg": "tips"
+    },
+    "Inventory": {
+      "src": "Inventory",
+      "zh": "背包",
+      "homes": [
+        "method:ItemDrawers.Game.InventoryAccess..cctor",
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Type": {
+      "src": "Type",
+      "zh": "类型",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat.Required"
+      ],
+      "seg": "tips"
+    },
+    "Container": {
+      "src": "Container",
+      "zh": "容器",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "patched with a skip-prefix so vanilla's body never runs on a drawer": {
+      "src": "patched with a skip-prefix so vanilla's body never runs on a drawer",
+      "zh": "已加跳过前缀的补丁，让原版主体逻辑根本不会在抽屉上执行",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "patched to return the drawer's container view (DrawerView)": {
+      "src": "patched to return the drawer's container view (DrawerView)",
+      "zh": "已打补丁，让它返回该抽屉的容器视图 (DrawerView)",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "patched to write the drawer's view to ViewSlots instead of vanilla's items field": {
+      "src": "patched to write the drawer's view to ViewSlots instead of vanilla's items field",
+      "zh": "已打补丁，把抽屉的视图写进 ViewSlots，而不是原版的 items 字段",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "patched to reload the drawer's view from ViewSlots": {
+      "src": "patched to reload the drawer's view from ViewSlots",
+      "zh": "已打补丁，从 ViewSlots 重新读入该抽屉的视图",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "the drawer view keeps it at the ZDO revision it loaded, so container mods do not read a drawer as never loaded": {
+      "src": "the drawer view keeps it at the ZDO revision it loaded, so container mods do not read a drawer as never loaded",
+      "zh": "抽屉视图将其保持为已加载时的 ZDO 版本，因此容器类模组不会把抽屉视为从未加载",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "the drawer view writes its slots directly, bypassing AddItem": {
+      "src": "the drawer view writes its slots directly, bypassing AddItem",
+      "zh": "抽屉视图直接写自己的槽位，绕过 AddItem",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "the drawer view resizes its grid to exactly its slot count": {
+      "src": "the drawer view resizes its grid to exactly its slot count",
+      "zh": "抽屉视图把网格尺寸调成正好等于槽位数量",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "the drawer view and stack guard fire it once per change, as vanilla does": {
+      "src": "the drawer view and stack guard fire it once per change, as vanilla does",
+      "zh": "抽屉视图与堆叠检查都和原版一样，每次变动只触发一次",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "the stack guard leaves trader inventories to vanilla": {
+      "src": "the stack guard leaves trader inventories to vanilla",
+      "zh": "堆叠检查不插手商人背包，交给原版处理",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "the stack guard places split stacks where vanilla would": {
+      "src": "the stack guard places split stacks where vanilla would",
+      "zh": "堆叠检查把拆出来的堆叠放在原版会放的位置",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "the stack guard refuses oversized drag-swaps that would orphan the remainder": {
+      "src": "the stack guard refuses oversized drag-swaps that would orphan the remainder",
+      "zh": "堆叠检查拒绝会让剩余部分无处安放的超大拖拽交换",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "patched so a drawer holding items can still be removed": {
+      "src": "patched so a drawer holding items can still be removed",
+      "zh": "已打补丁，让装着物品的抽屉也能被拆掉",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Take one": {
+      "src": "Take one",
+      "zh": "拿取一个",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.GetHoverText"
+      ]
+    },
+    "<-- BLOCKS IsKnown; build a workbench and stand near it": {
+      "src": "<-- BLOCKS IsKnown; build a workbench and stand near it",
+      "zh": "<-- 阻塞 IsKnown；建造一个工作台并站在附近"
+    },
+    "(whole type) --": {
+      "src": "(whole type) --",
+      "zh": "（整个类型） --"
+    },
+    "Build cost, as Item:Count separated by commas -- e.g. FineWood:5,Stone:10. Names are PREFAB names (FineWood, BlackMarble, RoundLog), not the names shown in game. An unparseable or unknown-item recipe is logged and the default is used instead. Takes effect on restart.": {
+      "src": "Build cost, as Item:Count separated by commas -- e.g. FineWood:5,Stone:10. Names are PREFAB names (FineWood, BlackMarble, RoundLog), not the names shown in game. An unparseable or unknown-item recipe is logged and the default is used instead. Takes effect on restart.",
+      "zh": "建造消耗，写成 Item:Count 并用逗号分隔 -- 例如 FineWood:5,Stone:10。填的是预制体名称（FineWood、BlackMarble、RoundLog），不是游戏里显示的名称。配方无法解析、或其中有未知物品时会记进日志，并改用默认值。重启后生效。",
+      "seg": "tips"
+    },
+    "+E</b></color>] Store all": {
+      "src": "+E</b></color>] Store all",
+      "zh": "+E</b></color>] 全部存放",
+      "from": "legacy"
+    },
+    "no ZDO": {
+      "src": "no ZDO",
+      "zh": "无 ZDO",
+      "from": "legacy"
+    },
+    "no player / no build table for category dump": {
+      "src": "no player / no build table for category dump",
+      "zh": "没有玩家 / 没有可供分类转储的建造表",
+      "from": "legacy"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Built {0} drawers ({1}x{2}, {3})",
+      "replacement": "已构建 {0} 个抽屉（{1}x{2}，{3}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_0"
+      ]
+    },
+    {
+      "template": "drawers loaded : {0}",
+      "replacement": "已加载抽屉 : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_1"
+      ]
+    },
+    {
+      "template": "assigned       : {0}",
+      "replacement": "已分配       : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_1"
+      ]
+    },
+    {
+      "template": "items held     : {0}",
+      "replacement": "持有物品     : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_1"
+      ]
+    },
+    {
+      "template": "atlas built    : {0}",
+      "replacement": "已构建图集    : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_1"
+      ]
+    },
+    {
+      "template": "my session id : {0}",
+      "replacement": "我的会话 id : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_2"
+      ]
+    },
+    {
+      "template": "{0}  {1}  0 (nobody)  {2}  {3} (item unresolved on this client)",
+      "replacement": "{0}  {1}  0（无人）  {2}  {3}（本客户端未解析物品）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:DrawerSnapshot.ItemName",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_2"
+      ]
+    },
+    {
+      "template": "-- {0} drawer(s) within {1}m, {2} with a view change not yet reconciled",
+      "replacement": "-- {0} 个抽屉在 {1}米内，{2} 个有尚未对账的视图变更",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_2"
+      ]
+    },
+    {
+      "template": "smelter {0} at {1:F1}m  isOwner={2}  maxOre={3} queue={4}  Game.m_worldLevel={5}",
+      "replacement": "冶炼炉 {0} 位于 {1:F1} 米  isOwner={2}  矿石上限={3} 队列={4}  Game.m_worldLevel={5}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "  conversion from {0} ({1})",
+      "replacement": "  从 {0} 转换（{1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name",
+        "field:SharedData.m_name"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "-- {0} at {1:F1}m from smelter",
+      "replacement": "-- {0} 距熔炉 {1:F1}米",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Object::get_name",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "   inOttoList=?  pieceInParent={0}  inventoryNull={1}  checkAccess={2}  inUse={3}  wardAccess={4}  zdoValid={5}  isOwner={6}",
+      "replacement": "   在Otte列表中=?  父级部件={0}  物品栏为空={1}  检查访问={2}  使用中={3}  守护石权限={4}  ZDO有效={5}  isOwner={6}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "   grid {0}x{1}  items={2}",
+      "replacement": "   网格 {0}x{1}  物品={2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "   GetAllItems({0}): stack={1} worldLevel={2} dropPrefab={3} quality={4}",
+      "replacement": "   GetAllItems({0})：堆叠={1} 世界等级={2} 掉落预制体={3} 品质={4}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:SharedData.m_name",
+        "op:Box",
+        "op:Box",
+        "call:Object::get_name",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "   item {0} stack={1} worldLevel={2} dropPrefab={3} pos={4}",
+      "replacement": "   物品 {0} 堆叠={1} 世界等级={2} 掉落预制体={3} 位置={4}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:SharedData.m_name",
+        "op:Box",
+        "op:Box",
+        "call:Object::get_name",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "refused (ownership unsettled) : {0}",
+      "replacement": "已拒绝（归属未确定） : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "ownership changes seen       : {0}",
+      "replacement": "观察到的归属变更       : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "claims made by this client   : {0}",
+      "replacement": "本客户端发起的认领   : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "unowned drawers claimed     : {0}",
+      "replacement": "已认领的无主抽屉     : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "withdrawals deferred        : {0}",
+      "replacement": "已推迟的取出        : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "claims held for the player  : {0}",
+      "replacement": "为玩家保留的认领  : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "withdraw requests sent       : {0}",
+      "replacement": "已发送的取出请求       : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "  of which retries           : {0}",
+      "replacement": "  其中重试           : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "  granted                    : {0}",
+      "replacement": "  已发放             : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "  gave up                    : {0}",
+      "replacement": "  已放弃             : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "  still outstanding          : {0}",
+      "replacement": "  仍在处理           : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "grant latency mean/max ms    : {0:F0} / {1:F0}",
+      "replacement": "授予延迟 均值/最大 毫秒    : {0:F0} / {1:F0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "deposit requests sent        : {0}",
+      "replacement": "已发送的存入请求        : {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "deposit latency mean/max ms  : {0:F0} / {1:F0}",
+      "replacement": "存入延迟 均值/最大 毫秒  : {0:F0} / {1:F0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_4"
+      ]
+    },
+    {
+      "template": "m_enabled={0}  m_category={1}  m_name='{2}'  m_icon=NULL",
+      "replacement": "m_enabled={0}  m_category={1}  m_name='{2}'  m_icon=NULL",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "field:Piece.m_name"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "m_usage={0}  (this is what 1.0's build-menu tabs filter on)",
+      "replacement": "m_usage={0}  （1.0 的建造菜单页签就是按此过滤的）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "   res=UNRESOLVED x{0}",
+      "replacement": "   资源=未解析 x{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "station '{0}': known={1} inRange={2}",
+      "replacement": "工作台 '{0}'：known={1} inRange={2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:CraftingStation.m_name",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "jotunnTable=null  playerTable=null  SAME INSTANCE={0}",
+      "replacement": "jotunnTable=null  playerTable=null  同一实例={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "[player table] in m_pieces={0}  in m_enabledPieces={1}  in m_availablePieces={2}",
+      "replacement": "[玩家表] 在 m_pieces={0}  在 m_enabledPieces={1}  在 m_availablePieces={2}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "[player table] bucket {0} ({1}) x{2}: {3}",
+      "replacement": "[玩家表] 分组 {0}（{1}）x{2}：{3}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        ""
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "drawers within 20m of player: {0}  (DrawerComponent.All total: {1})",
+      "replacement": "玩家 20米内的抽屉：{0}  （DrawerComponent.All 总计：{1}）",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "{0}#(no ZDO): {1}; view=({2}); ZDO=('{3}',{4}); m_persistent={5}; creator={6}; inAll={7}",
+      "replacement": "{0}#(无ZDO): {1}; 视野=({2}); ZDO=('{3}',{4}); m_persistent={5}; 创建者={6}; inAll={7}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Callvirt",
+        "local:25",
+        "call:DrawerComponent::get_ViewDiag",
+        "field:DrawerSnapshot.ItemName",
+        "op:Box",
+        "local:27",
+        "local:28",
+        "op:Box"
+      ],
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "{0} (me)",
+      "replacement": "{0}（我）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_2"
+      ]
+    },
+    {
+      "template": "{0} (item unresolved on this client)",
+      "replacement": "{0}（此客户端无法解析该物品）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "OttoFuel ContainerList: {0} entries",
+      "replacement": "OttoFuel ContainerList：{0} 个条目",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands/<>c.<Register>b__2_3"
+      ]
+    },
+    {
+      "template": "RPC_GrantWithdraw: reply for request {0} came from peer {1}, not the pinned target {2}.",
+      "replacement": "RPC_GrantWithdraw：请求 {0} 的回复来自对等端 {1}，而非锁定的目标 {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.RPC_GrantWithdraw"
+      ]
+    },
+    {
+      "template": "RPC_GrantWithdraw: request {0} asked for {1} but was granted {2}; clamped to {3}.",
+      "replacement": "RPC_GrantWithdraw：请求 {0} 要求 {1}，但实际授予 {2}；已限制为 {3}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.RPC_GrantWithdraw"
+      ]
+    },
+    {
+      "template": "RPC_GrantDeposit: reply for request {0} came from peer {1}, not the pinned target {2}.",
+      "replacement": "RPC_GrantDeposit：请求 {0} 的回复来自对等端 {1}，而非锁定的目标 {2}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.RPC_GrantDeposit"
+      ]
+    },
+    {
+      "template": "RPC_GrantDeposit: request {0} offered {1} but {2} was reported accepted; clamped to {3}.",
+      "replacement": "RPC_GrantDeposit：请求 {0} 提供 {1}，但报告接受的是 {2}；已限制为 {3}。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.RPC_GrantDeposit"
+      ]
+    },
+    {
+      "template": "Stored {0} {1}",
+      "replacement": "已存入 {0} {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.AnnounceDeposit"
+      ]
+    },
+    {
+      "template": "{0}: {1} of unidentifiable item '{2}' left in the drawer's view could not be returned.",
+      "replacement": "{0}：残留于抽屉视图中的 {1} 个无法识别的物品 '{2}' 无法归还。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.ReconcileView"
+      ]
+    },
+    {
+      "template": "{0}: {1} {2} were taken through the view beyond what the drawer held",
+      "replacement": "{0}：{1} {2} 经由视图被取走，超出了抽屉实际持有的量",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.ReconcileView"
+      ]
+    },
+    {
+      "template": "Recipe.{0} is not usable ({1}); using the default",
+      "replacement": "Recipe.{0} 不可用（{1}）；改用默认值",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.RecipeFor"
+      ]
+    },
+    {
+      "template": "Deposit waited {0:F0}ms for the owner to answer.",
+      "replacement": "存入等待 {0:F0}毫秒，等待所有者应答。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerDiagnostics.DepositGranted"
+      ]
+    },
+    {
+      "template": "Withdraw waited {0:F0}ms for the owner to answer.",
+      "replacement": "取出等待 {0:F0}毫秒，等待所有者应答。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerDiagnostics.GrantReceived"
+      ]
+    },
+    {
+      "template": "peer {0}",
+      "replacement": "对等端 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerDiagnostics.LogRefusal"
+      ]
+    },
+    {
+      "template": "Withdraw refused ({0} so far): ownership came from {1}",
+      "replacement": "取出被拒绝（迄今 {0} 次）：归属来自 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerDiagnostics.LogRefusal"
+      ]
+    },
+    {
+      "template": "{0:F2}s ago.",
+      "replacement": "{0:F2}秒前。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerDiagnostics.LogRefusal"
+      ]
+    },
+    {
+      "template": "Icon atlas built: {0} icons from {1} source sheet(s) in",
+      "replacement": "图标图集已生成：从 {1} 个源图集提取 {0} 个图标，用时",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerIconAtlas.BuildInternal"
+      ]
+    },
+    {
+      "template": "{0} item(s) have an icon variant outside their own icon array",
+      "replacement": "{0} 个物品的图标变体位于其自身图标数组之外",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerIconAtlas.BuildInternal"
+      ]
+    },
+    {
+      "template": "{0}: donor '{1}' unusable",
+      "replacement": "{0}：供体 '{1}' 不可用",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ]
+    },
+    {
+      "template": "No usable material donor for {0}. Tried:",
+      "replacement": "{0} 没有可用的材质供体。已尝试：",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ]
+    },
+    {
+      "template": "{0}: donor='{1}', shader='{2}',",
+      "replacement": "{0}: donor='{1}', shader='{2}',",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces.BuildPrefab"
+      ]
+    },
+    {
+      "template": "SAME INSTANCE={0}",
+      "replacement": "同一实例={0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "in m_enabledPieces={0}",
+      "replacement": "在 m_enabledPieces={0} 中",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "in m_availablePieces={0}",
+      "replacement": "在 m_availablePieces={0} 中",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "GetInventory()=non-null, {0} slot(s),",
+      "replacement": "GetInventory()=non-null，{0} 个槽位，",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "{0} stack(s), total={1}",
+      "replacement": "{0} 叠，总计={1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin/<>c.<RegisterDiagCommand>b__12_0"
+      ]
+    },
+    {
+      "template": "Unreadable drawer ViewSlots ({0} bytes); rebuilding it. {1}: {2}",
+      "replacement": "抽屉 ViewSlots 无法读取（{0} 字节）；正在重建。{1}：{2}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerView.TryDecode"
+      ]
+    },
+    {
+      "template": "Drawer {0}: dropping an item from its view with no m_dropPrefab",
+      "replacement": "抽屉 {0}：从其视图丢弃物品时没有 m_dropPrefab",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerView.ReadLive"
+      ]
+    },
+    {
+      "template": "Drawer {0}: \"{1}\" count {2} exceeds the persisted cap ({3}); clamped.",
+      "replacement": "抽屉 {0}：\"{1}\" 数量 {2} 超过持久化上限（{3}）；已限制。",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerView.ClampEntry"
+      ]
+    },
+    {
+      "template": "Drawer {0}: {1} foreign item type(s) dropped from its view",
+      "replacement": "抽屉 {0}：从其视图丢弃了 {1} 种外来物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerView.FinalizeForeign"
+      ]
+    },
+    {
+      "template": "Drawer {0}: view write of +{1} into empty stored slots exceeds",
+      "replacement": "抽屉 {0}：向空存储槽写入 +{1} 超出",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerView.ApplyDelta"
+      ]
+    },
+    {
+      "template": "Drawer {0}: view write of +{1} exceeds what its stored slots can",
+      "replacement": "抽屉 {0}：写入 +{1} 超出其存储槽所能容纳的量",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerView.ApplyDelta"
+      ]
+    },
+    {
+      "template": "Drawer {0}: view write reports removing {1} but the stored view only",
+      "replacement": "抽屉 {0}：视图写入报告移除 {1}，但存储视图仅",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerView.ApplyDelta"
+      ]
+    },
+    {
+      "template": "{0}#(no ZDO)",
+      "replacement": "{0}#（无 ZDO）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.get_DiagId"
+      ]
+    },
+    {
+      "template": "{0}\n[<color=yellow><b>1-8</b></color>] Store an item",
+      "replacement": "{0}\n[<color=yellow><b>1-8</b></color>] 存放一件物品",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.GetHoverText"
+      ]
+    },
+    {
+      "template": "[<color=yellow><b>{0}+E</b></color>] Store all",
+      "replacement": "[<color=yellow><b>{0}+E</b></color>] 全部存放",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent.GetHoverText"
+      ]
+    },
+    {
+      "template": "{0}=SKIPPED(Prepare() false or no target)",
+      "replacement": "{0}=已跳过（Prepare() 为 false 或无目标）",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPlugin.Awake"
+      ]
+    },
+    {
+      "template": "{0} (whole type) -- {1}",
+      "replacement": "{0}（整个类型） —— {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ItemDrawers.Game.ValheimCompat.Verify"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_admin_preset_load": {
+      "src": "Load",
+      "zh": "载入",
+      "homes": [
+        "method:ItemDrawers.Game.ContainerBridge.get_ViewPatchesApplied",
+        "method:ItemDrawers.Game.ContainerBridge/LoadPatch",
+        "method:ItemDrawers.Game.ContainerBridge/LoadPatch.Prepare",
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:ItemDrawers.Game.ContainerBridge/AwakePatch",
+        "method:ItemDrawers.Game.ContainerBridge/AwakePatch.Prepare",
+        "method:ItemDrawers.Game.ValheimCompat..cctor"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_choice_coal": {
+      "src": "Coal",
+      "zh": "木炭",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor"
+      ]
+    },
+    "mp_choice_resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:ItemDrawers.Game.DebugCommands..cctor"
+      ]
+    },
+    "mp_panel_stat_prefab": {
+      "src": "Prefab",
+      "zh": "预制体",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerComponent..cctor"
+      ]
+    },
+    "mp_unlocks_kind_recipe": {
+      "src": "Recipe",
+      "zh": "配方",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ]
+    },
+    "hc_radial_pickup": {
+      "src": "Pickup",
+      "zh": "拾取",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerConfig.Bind"
+      ]
+    },
+    "mp_panel_weather_normal": {
+      "src": "normal",
+      "zh": "普通",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerMaterialTextures.Get",
+        "method:ItemDrawers.Game.DrawerMaterialTextures._cache"
+      ]
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:ItemDrawers.Game.DrawerPieces/<>c.<>9__8_0"
+      ]
+    },
+    "label_capacity": {
+      "src": "Capacity",
+      "zh": "容量"
+    },
+    "mp_tamewin_unknown": {
+      "src": "unknown",
+      "zh": "未知"
+    },
+    "mp_compa_hair_black": {
+      "src": "black",
+      "zh": "黑色"
+    },
+    "mp_diplo_nobody": {
+      "src": "nobody",
+      "zh": "无人"
+    },
+    "piece_plateautem_radius": {
+      "src": "Radius",
+      "zh": "半径"
+    },
+    "sls_cfg_button_save": {
+      "src": "Save",
+      "zh": "保存"
+    },
+    "vnei_hand_station": {
+      "src": "Inventory",
+      "zh": "物品栏"
+    },
+    "vnpc_look_none": {
+      "src": "none",
+      "zh": "无"
+    }
+  }
+}

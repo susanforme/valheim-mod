@@ -1,0 +1,4347 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "aicho.buildgizmo",
+    "targetName": "Aicho_AdvancedBuilding",
+    "targetVersion": "0.1.0",
+    "displayName": "Aicho Advanced Building - 高级建造",
+    "md5": "a69a732c5e3ecc5027a0584af5ee16fd",
+    "size": 455168
+  },
+  "objects": {
+    "config_section": {
+      "Keys": "按键",
+      "UI": "界面",
+      "Move": "移动",
+      "Camara libre": "自由镜头",
+      "Reparacion": "修理",
+      "MoveLine": "移动指示线",
+      "Gizmo": "操控轴",
+      "Modes": "模式",
+      "Freeze": "冻结",
+      "Ignored": "已忽略",
+      "Debug": "调试",
+      "Panel": "面板"
+    },
+    "config": {
+      "Keys::XRotationKey": {
+        "name": "X 轴旋转按键",
+        "desc": {
+          "src": "Hold this key and use the mouse wheel to rotate on the X axis (red circle).",
+          "zh": "按住这个键并滚动滚轮，即可绕 X 轴旋转（红色圆圈）。"
+        }
+      },
+      "Keys::ZRotationKey": {
+        "name": "Z 轴旋转按键",
+        "desc": {
+          "src": "Hold this key and use the mouse wheel to rotate on the Z axis (blue circle). With no key held, the wheel rotates on Y (green circle).",
+          "zh": "按住这个键并滚动滚轮，即可绕 Z 轴旋转（蓝色圆圈）。不按任何键时，滚轮绕 Y 轴旋转（绿色圆圈）。"
+        }
+      },
+      "Keys::ResetRotationKey": {
+        "name": "重置旋转键",
+        "desc": {
+          "src": "Press this key to reset the selected axis to zero (the one of the key you are holding; Y if you hold none).",
+          "zh": "按这个键把当前选中的轴归零（也就是你正按着的那个键对应的轴；什么都没按就是 Y 轴）。"
+        }
+      },
+      "Keys::ResetAllRotationKey": {
+        "name": "重置全部旋转键",
+        "desc": {
+          "src": "Press this key to reset the rotation of all axes to zero.",
+          "zh": "按这个键把所有轴的旋转角度归零。"
+        }
+      },
+      "Keys::ToggleAxesKey": {
+        "name": "切换轴模式按键",
+        "desc": {
+          "src": "Switches the axes between global (aligned with the world) and local (aligned with the piece), like in Blender. The piece keeps its rotation.",
+          "zh": "在世界坐标（与整个世界对齐）和本地坐标（与建筑对齐）之间切换坐标轴，类似于 Blender。建筑本身保持原有朝向。"
+        }
+      },
+      "Keys::CopyPieceRotation": {
+        "name": "复制部件旋转",
+        "desc": {
+          "src": "Press this key to copy the rotation of the piece you are aiming at (without changing the piece you are about to build).",
+          "zh": "按这个键可以复制你正瞄准的构件的旋转角度（不会改变你即将建造的构件）。"
+        }
+      },
+      "Keys::FlipPieceKey": {
+        "name": "翻转构件按键",
+        "desc": {
+          "src": "Flips the piece: its back face ends up in front. It turns 180 degrees around the piece's own vertical axis, so it keeps its tilt (for example the X axis one). Only while advanced building is active. If it shares its key with CopyPieceRotation (T), holding Shift only flips.",
+          "zh": "翻转构件：让它转到背面朝前。它会绕构件自身的垂直轴旋转 180 度，因此会保留原有的倾斜（例如 X 轴上的倾斜）。仅在高级建造启用时有效。如果它与「复制构件旋转」(T) 共用按键，按住 Shift 时只执行翻转。"
+        }
+      },
+      "Keys::SelectTargetPieceKey": {
+        "name": "选择目标部件键",
+        "desc": {
+          "src": "Press this key to select the piece you are aiming at as the piece to build, with its rotation.",
+          "zh": "按这个键把你正瞄准的构件设为要建造的构件，并沿用它的旋转角度。"
+        }
+      },
+      "Keys::SnapDivisionsIncreaseKey": {
+        "name": "增加分割按键",
+        "desc": {
+          "src": "Doubles the current snap divisions.",
+          "zh": "将当前的吸附分格加倍。"
+        }
+      },
+      "Keys::SnapDivisionsDecreaseKey": {
+        "name": "减少分割按键",
+        "desc": {
+          "src": "Halves the current snap divisions.",
+          "zh": "将当前的吸附分格减半。"
+        }
+      },
+      "Keys::RotationModeKey": {
+        "name": "旋转模式键",
+        "desc": {
+          "src": "Turns the mod's free rotation on or off (gizmo, axes and rotation shortcuts). When off, rotation is Valheim's own. It does not holster or draw your weapon.",
+          "zh": "开启或关闭本模块的自由旋转（旋转手柄、坐标轴和旋转快捷键）。关闭时使用英灵神殿自带的旋转方式。它不会收起或拔出你的武器。"
+        }
+      },
+      "Keys::FreezeKey": {
+        "name": "冻结按键",
+        "desc": {
+          "src": "Freezes the piece position where it is (toggle). You can keep rotating it; it unfreezes when you place it.",
+          "zh": "把构件的位置就地固定住（可切换）。你仍可继续旋转它；放下时自动解除固定。"
+        }
+      },
+      "UI::ShowGizmo": {
+        "name": "显示旋转轴",
+        "desc": {
+          "src": "Shows the three rotation circles around the piece while building.",
+          "zh": "建造时显示构件周围的三个旋转圈。"
+        }
+      },
+      "UI::GlobalPivotAtCursor": {
+        "name": "以光标为旋转中心",
+        "desc": {
+          "src": "With global axes (F3) the gizmo and the center of rotation go to the point you are aiming at (the crosshair cursor; it does not move when the piece turns) and the piece orbits around it as it rotates; with local axes the gizmo returns to the piece and it rotates around itself. When off, the gizmo is always on the piece and it always rotates around itself.",
+          "zh": "用世界轴（F3）时，操作手柄和旋转中心会跑到你瞄准的那个点（准星位置；部件转动时它不会跟着动），部件旋转时就绕着它转；用局部轴时，手柄会回到部件上，部件绕自身旋转。关闭此项时，手柄永远在部件上，部件也永远绕自身旋转。"
+        }
+      },
+      "UI::LocalPivotAtCenter": {
+        "name": "轴心置于中心",
+        "desc": {
+          "src": "With local axes the gizmo and the rotation go to the center of the piece (the middle of its meshes) and it rotates around its center, even if its origin is at the base or at one end (walls, poles, beams). When off, the center is the piece's origin, like in the normal game.",
+          "zh": "用局部轴时，手柄和旋转中心会落到部件的中心（也就是它各个网格的中点），部件便绕自己的中心旋转，即使它的原点在底部或某一端（墙、立柱、横梁）也一样。关闭此项时，中心就是部件的原点，跟普通游戏里一样。"
+        }
+      },
+      "UI::GizmoIntro": {
+        "name": "操控轴入场动画",
+        "desc": {
+          "src": "When advanced building is turned on (Shift + R), the rotation circles appear spinning and smaller, and settle into place with the same motion they use to return after rotating an axis.",
+          "zh": "开启高级建造（Shift + R）时，旋转圆环会一边转一边缩小地出现，然后以它们转动某个轴之后归位时同样的动作稳定到位。"
+        }
+      },
+      "UI::GizmoIntroScale": {
+        "name": "操控轴入场大小",
+        "desc": {
+          "src": "Size at which the circles appear compared to their normal size (1 = no size change).",
+          "zh": "圆圈显示时相对于平时的大小（1 = 不改变大小）。"
+        }
+      },
+      "UI::GizmoIntroSeconds": {
+        "name": "操控轴入场时长",
+        "desc": {
+          "src": "How fast the circles settle when they appear, in seconds (higher = slower). The normal return after rotating an axis uses 0.1.",
+          "zh": "圆圈出现时归位得多快，单位为秒（数值越大越慢）。转动某个轴之后，正常的归位用的是 0.1。"
+        }
+      },
+      "UI::XGizmoColor": {
+        "name": "X 轴手柄颜色",
+        "desc": {
+          "src": "Color of the X axis circle.",
+          "zh": "X 轴圆圈的颜色。"
+        }
+      },
+      "UI::YGizmoColor": {
+        "name": "Y 轴手柄颜色",
+        "desc": {
+          "src": "Color of the Y axis circle.",
+          "zh": "Y 轴圆圈的颜色。"
+        }
+      },
+      "UI::ZGizmoColor": {
+        "name": "Z 轴手柄颜色",
+        "desc": {
+          "src": "Color of the Z axis circle.",
+          "zh": "Z 轴圆圈的颜色。"
+        }
+      },
+      "Move::MoveForwardKey": {
+        "name": "向前移动键",
+        "desc": {
+          "src": "Hold this key and turn the mouse wheel to move the piece forward / back. While the key is held, the wheel does not rotate the piece.",
+          "zh": "按住这个键并滚动滚轮，即可把部件前后移动。按住该键期间，滚轮不会旋转部件。"
+        }
+      },
+      "Move::MoveSidewaysKey": {
+        "name": "侧向移动键",
+        "desc": {
+          "src": "Hold this key and turn the mouse wheel to move the piece left / right.",
+          "zh": "按住这个键并滚动滚轮，即可把部件左右移动。"
+        }
+      },
+      "Move::MoveVerticalKey": {
+        "name": "垂直移动键",
+        "desc": {
+          "src": "Hold this key and turn the mouse wheel to move the piece up / down. If it is the same key as the reset-rotation one (V), a quick tap without using the wheel resets the rotation.",
+          "zh": "按住这个键并滚动滚轮，即可把部件上下移动。如果它和重置旋转的键（V）是同一个键，那么不滚轮只轻按一下就会重置旋转。"
+        }
+      },
+      "Move::MoveWheelLargeStepKey": {
+        "name": "滚轮大步键",
+        "desc": {
+          "src": "Hold this key together with a move key while turning the wheel to use the large step (MoveAmountLarge) instead of MoveAmount.",
+          "zh": "按住这个键，同时按住某个移动键并滚动滚轮，就会改用大移动幅度（MoveAmountLarge）而不是 MoveAmount。"
+        }
+      },
+      "Move::MoveWheelFineStepKey": {
+        "name": "滚轮微调键",
+        "desc": {
+          "src": "Hold this key together with a move key while turning the wheel to use the fine step (MoveAmountFine) instead of MoveAmount. If you also hold the large-step key, the fine step wins.",
+          "zh": "按住这个键，同时按住某个移动键并滚动滚轮，就会改用微调移动幅度（MoveAmountFine）而不是 MoveAmount。如果同时还按着大移动幅度键，以微调为准。"
+        }
+      },
+      "Move::ResetPositionKey": {
+        "name": "重置位置键",
+        "desc": {
+          "src": "Press this key to reset the piece position: removes the offset you made with the move keys. If it shares its key with a move key (V), with Ctrl it only resets.",
+          "zh": "按这个键重置构件位置：清除你用移动键做出的偏移。如果它和某个移动键共用同一个键（V），按住 Ctrl 时就只执行重置。"
+        }
+      },
+      "Move::MoveAmount": {
+        "name": "移动距离",
+        "desc": {
+          "src": "Meters the piece moves per step.",
+          "zh": "建筑每次移动的距离（米）。"
+        }
+      },
+      "Move::MoveAmountLarge": {
+        "name": "大步移动距离",
+        "desc": {
+          "src": "Meters the piece moves per step with the large-step key.",
+          "zh": "按大步键时，建筑每次移动的距离（米）。"
+        }
+      },
+      "Move::MoveAmountFine": {
+        "name": "微调移动距离",
+        "desc": {
+          "src": "Meters the piece moves per step with the fine-step key.",
+          "zh": "按微调键时，建筑每次移动的距离（米）。"
+        }
+      },
+      "Move::ResetOffsetOnPieceChange": {
+        "name": "换建筑时重置偏移",
+        "desc": {
+          "src": "Removes the offset when you pick a different piece or holster the hammer. Placing a piece does NOT remove it (use ResetOffsetOnPlace for that), so you can keep placing identical pieces in the same spot.",
+          "zh": "当你选择别的建筑、或收起锤子时清除偏移。放置建筑并不会清除（那要用 ResetOffsetOnPlace），这样你就能在同一位置连续放置相同的建筑。"
+        }
+      },
+      "Move::ResetOffsetOnPlace": {
+        "name": "放置时重置偏移",
+        "desc": {
+          "src": "Removes the offset after placing each piece.",
+          "zh": "每放置一块建筑后清除偏移。"
+        }
+      },
+      "Camara libre::FreeCamKey": {
+        "name": "自由镜头按键",
+        "desc": {
+          "src": "Turns the free camera on and off: the camera detaches from the character (who stays still) and moves freely so you can place pieces in spots you could not reach. Look with the mouse, W A S D move, Space goes up, Control goes down and Shift speeds up. It turns off when you press this key again, when you holster the hammer (or tool) or when you leave workbench range.",
+          "zh": "开启／关闭自由视角：视角会脱离角色（角色原地不动）并自由移动，这样你就能把部件放到原本够不着的位置。用鼠标看，W A S D 移动，空格上升，Control 下降，Shift 加速。再次按下此键、收起锤子（或工具）或离开工作台范围时，自由视角会关闭。"
+        }
+      },
+      "Camara libre::RequireWorkbench": {
+        "name": "需要工作台",
+        "desc": {
+          "src": "To turn on the free camera (and keep it on) there must be a workbench within StationRange of the character. If you leave that range, it turns off.",
+          "zh": "要开启自由视角（并让它保持开启），角色附近必须有工作台在其作用范围内。一旦离开这个范围，自由视角就会关闭。"
+        }
+      },
+      "Camara libre::StationName": {
+        "name": "制作台名称",
+        "desc": {
+          "src": "Name of the station that must be nearby ($piece_workbench = workbench). Its own range (StationRange) is used; the station's area of effect is not modified.",
+          "zh": "必须位于附近的设施名称（$piece_workbench＝工作台）。使用该设施自身的范围（StationRange）；不会修改设施的生效区域。"
+        },
+        "value": {
+          "src": "$piece_workbench",
+          "zh": ""
+        }
+      },
+      "Camara libre::StationRange": {
+        "name": "制作台范围",
+        "desc": {
+          "src": "Maximum distance, in meters, between the character and the workbench.",
+          "zh": "角色与工作台之间的最大距离（米）。"
+        }
+      },
+      "Camara libre::MaxDistance": {
+        "name": "最大距离",
+        "desc": {
+          "src": "Maximum distance, in meters, the camera can move away from the character.",
+          "zh": "镜头可以离开角色的最大距离（米）。"
+        }
+      },
+      "Camara libre::CircletLight": {
+        "name": "头环灯光",
+        "desc": {
+          "src": "The light of the equipped Dvergr circlet (also in slots added by other mods) follows the camera.",
+          "zh": "已装备的矮人头环（包括其它 MOD 添加的槽位）发出的光会跟随相机。"
+        }
+      },
+      "Camara libre::CircletLightRange": {
+        "name": "头环灯光范围",
+        "desc": {
+          "src": "Range of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own range.",
+          "zh": "光环的光跟随镜头时的照射范围。0 = 使用所装备光环自带的射程。"
+        }
+      },
+      "Camara libre::CircletLightIntensity": {
+        "name": "头环灯光强度",
+        "desc": {
+          "src": "Intensity of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own intensity.",
+          "zh": "头环之光跟随镜头时的亮度。0 = 沿用已装备头环的亮度。"
+        }
+      },
+      "Reparacion::AreaRepair": {
+        "name": "范围修复",
+        "desc": {
+          "src": "Area repair: when you repair a piece with the hammer, damaged pieces around it are repaired too (within AreaRadius). Always on; set it to false to turn it off.",
+          "zh": "范围修复：用锤子修好一个部件时，它周围（范围内）的损坏部件也会一并修好。默认开启，关掉即可。"
+        }
+      },
+      "Reparacion::AreaRadius": {
+        "name": "范围半径",
+        "desc": {
+          "src": "Meters around the repaired piece in which other damaged pieces are also repaired.",
+          "zh": "修复某块建筑后，其周围这个范围内受损的部件也会一并修复。"
+        }
+      },
+      "UI::HideUnselectedAxes": {
+        "name": "隐藏未选中的轴",
+        "desc": {
+          "src": "While you hold an axis key (X or Z), only that axis is shown and the others are hidden. With no keys, all three are shown.",
+          "zh": "按住某个轴键（X 或 Z）时，只显示那条轴，其余隐藏。没按键时，三条轴都显示。"
+        }
+      },
+      "UI::AxisFocusHold": {
+        "name": "轴心锁定保持",
+        "desc": {
+          "src": "Seconds that only the axis you just turned with the wheel stays visible (also Y, which has no key) before the others reappear. Low values = they reappear almost immediately. 0 = the axis is isolated only while you hold the X or Z key.",
+          "zh": "用滚轮刚转过的那个轴（也包括没有按键的 Y 轴）在其他轴重新出现前保持单独可见的秒数。数值越低 = 其他轴几乎立刻重现。0 = 仅在你按住 X 或 Z 键时单独显示该轴。"
+        }
+      },
+      "UI::RingsReturnToNormal": {
+        "name": "戒指恢复常态",
+        "desc": {
+          "src": "The circles spin with the piece while you rotate it and, when you stop, return to their normal shape (the piece stays rotated). When off, the circles keep the accumulated spin.",
+          "zh": "旋转建筑时，圆圈会随之一起转，停下后恢复原状（建筑仍保持旋转后的朝向）。关闭时，圆圈会保留累积的旋转。"
+        }
+      },
+      "UI::GizmoOpacity": {
+        "name": "操控轴不透明度",
+        "desc": {
+          "src": "Gizmo opacity (0 = invisible, 1 = opaque). Replaces the alpha channel of the colors. The active axis is shown more opaque.",
+          "zh": "操控轴的不透明度（0 = 看不见，1 = 完全不透明）。会替换颜色中的透明通道。当前激活的轴会显示得更不透明。"
+        }
+      },
+      "UI::GizmoSizeMultiplier": {
+        "name": "操控轴尺寸倍数",
+        "desc": {
+          "src": "Multiplier for the gizmo size relative to the piece size.",
+          "zh": "操作控件相对建筑大小的倍数。"
+        }
+      },
+      "MoveLine::Show": {
+        "name": "显示",
+        "desc": {
+          "src": "While you hold a move key (X, C or V) the rotation circles are hidden and you only see a line with heads, stem and dashes <-- - - - --> along the axis you are moving the piece on.",
+          "zh": "按住平移键（X、C 或 V）时，旋转圆环会隐藏，你只会看到一条带箭头的线，有主干也有短划 <-- - - - -->，沿着你正在平移这个部件的那条轴。"
+        }
+      },
+      "MoveLine::Color": {
+        "name": "颜色",
+        "desc": {
+          "src": "Color and opacity of the move line (yellow by default).",
+          "zh": "移动线的颜色和透明度（默认为黄色）。"
+        }
+      },
+      "MoveLine::Length": {
+        "name": "长度",
+        "desc": {
+          "src": "Length of the line relative to the piece size (1 = side to side of the gizmo). Measured from one head to the other.",
+          "zh": "线的长度相对部件大小的比例（1 = 与操作器两侧齐平）。从一个箭头量到另一个箭头。"
+        }
+      },
+      "MoveLine::OffsetX": {
+        "name": "X 轴位置",
+        "desc": {
+          "src": "Moves the whole line to the right (positive) or left (negative) of the piece, in meters.",
+          "zh": "把整条线从建筑向右（正数）或向左（负数）移动，单位为米。"
+        }
+      },
+      "MoveLine::OffsetY": {
+        "name": "Y 轴位置",
+        "desc": {
+          "src": "Moves the whole line up (positive) or down (negative) from the piece, in meters.",
+          "zh": "把整条线从建筑向上（正数）或向下（负数）移动，单位为米。"
+        }
+      },
+      "MoveLine::OffsetZ": {
+        "name": "Z 轴位置",
+        "desc": {
+          "src": "Moves the whole line forward (positive) or back (negative) from the piece, in meters.",
+          "zh": "把整条线从建筑向前（正数）或向后（负数）移动，单位为米。"
+        }
+      },
+      "UI::EmissionFactorX": {
+        "name": "X 环发光强度",
+        "desc": {
+          "src": "Emission (brightness) factor of the X circle.",
+          "zh": "X 圆环的发光（亮度）强度。"
+        }
+      },
+      "UI::EmissionFactorY": {
+        "name": "Y 环发光强度",
+        "desc": {
+          "src": "Emission (brightness) factor of the Y circle.",
+          "zh": "Y 圆环的发光（亮度）强度。"
+        }
+      },
+      "UI::EmissionFactorZ": {
+        "name": "Z 环发光强度",
+        "desc": {
+          "src": "Emission (brightness) factor of the Z circle.",
+          "zh": "Z 圆环的发光（亮度）强度。"
+        }
+      },
+      "Gizmo::SnapDivisions": {
+        "name": "吸附分割数",
+        "desc": {
+          "src": "Cantidad de angulos de snap por cada 180 grados. Vanilla usa 8.",
+          "zh": "每 180 度内的吸附角度数量。原版为 8。"
+        }
+      },
+      "Modes::DeactivateOnHammerUnequip": {
+        "name": "卸锤即关闭",
+        "desc": {
+          "src": "Al guardar el martillo se desactiva la construccion avanzada (la rotacion libre vuelve a su estado inicial) y se quitan los paneles.",
+          "zh": "收起锤子时会关闭高级建造（自由旋转恢复初始状态），并收起面板。"
+        }
+      },
+      "Modes::RotationModeStartsActive": {
+        "name": "旋转模式默认开启",
+        "desc": {
+          "src": "La rotacion libre del mod empieza activada al iniciar el juego.",
+          "zh": "模组的自由旋转在游戏启动时默认开启。"
+        }
+      },
+      "Modes::LocalFrameMode": {
+        "name": "本地坐标系模式",
+        "desc": {
+          "src": "Orientacion inicial de los ejes: false = globales (mundo), true = locales (pieza). Se alterna en juego con ToggleAxesKey.",
+          "zh": "坐标轴的初始朝向：false = 全局（世界），true = 局部（部件）。游戏中可用 ToggleAxesKey 切换。"
+        }
+      },
+      "Freeze::ReleaseOnPlace": {
+        "name": "放置后清除偏移",
+        "desc": {
+          "src": "Descongela la posicion automaticamente despues de colocar cada pieza. Desactivado: la posicion sigue congelada hasta que pulses F1 otra vez, guardes el martillo o salgas de la construccion avanzada.",
+          "zh": "每放置一个部件后自动解冻位置。关闭：位置会一直冻结，直到你再次按 F1、保存锤子或退出高级建造。"
+        }
+      },
+      "Freeze::ReleaseOnPieceChange": {
+        "name": "换构件时清除偏移",
+        "desc": {
+          "src": "Descongela la posicion al elegir una pieza distinta. Desactivado: sigue congelada al cambiar de pieza (guardar el martillo si la descongela siempre).",
+          "zh": "选择不同部件时解冻位置。关闭：切换部件时位置保持冻结（若锤子总能解冻位置，那就保存锤子再操作）。"
+        }
+      },
+      "Ignored::IgnoreTerrainOpPrefab": {
+        "name": "忽略地形操作预制体",
+        "desc": {
+          "src": "Si esta activo, la rotacion libre se ignora en las piezas que modifican el terreno (se usa la rotacion vanilla).",
+          "zh": "启用后，会改地形的地块上忽略自由旋转（改用原版旋转）。"
+        }
+      },
+      "Ignored::IgnorePrefabNameList": {
+        "name": "忽略的预制体名称列表",
+        "desc": {
+          "src": "Lista de prefabs (separados por comas) en los que se ignora la rotacion libre.",
+          "zh": "忽略自由旋转的预制体列表（用逗号分隔）。"
+        }
+      },
+      "UI::LocalGizmoPlacement": {
+        "name": "本地操作器位置",
+        "desc": {
+          "src": "Con los ejes locales la pieza se coloca con la logica del propio juego, como en ComfyGizmo: al girarla siempre se apoya en lo que apuntas y no atraviesa el suelo. Con los ejes globales no cambia nada. Desactivado: con los locales la pieza gira sobre su centro (puede atravesar el suelo).",
+          "zh": "用局部轴时，部件按游戏自身的逻辑放置，和 ComfyGizmo 一样：旋转时它总是贴住你瞄准的东西，不会穿进地面。用全局轴则不变。关闭：用局部轴时部件绕自身中心旋转（可能穿进地面）。"
+        }
+      },
+      "UI::GizmoIntroSpin": {
+        "name": "操控轴入场旋转",
+        "desc": {
+          "src": "Cuanto giran los circulos (en grados, cada uno sobre su propio eje) al aparecer antes de acomodarse. 0 = no giran.",
+          "zh": "出现时各个圆圈绕各自轴旋转的角度（度），随后才归位。0 = 不旋转。"
+        }
+      },
+      "Move::MoveEnabled": {
+        "name": "启用移动",
+        "desc": {
+          "src": "Permite desplazar la pieza con precision con el teclado (mismo sistema que Infinity Hammer). Si usas Infinity Hammer a la vez, desactiva sus teclas de mover para que no se sumen.",
+          "zh": "可以用键盘精确移动部件（与 Infinity Hammer 是同一套系统）。如果你同时使用 Infinity Hammer，请关掉它的移动按键，免得两套叠加。"
+        }
+      },
+      "Move::BlockedGameButtons": {
+        "name": "屏蔽的游戏按键",
+        "desc": {
+          "src": "Botones del juego (separados por comas) que se anulan mientras usas las teclas de mover, para que X, C o V no hagan sentar al personaje, cambiar andar/correr o recoger automaticamente, ni abrir los menus radiales (G, T). Vacio = no se anula ninguno.",
+          "zh": "使用移动按键时屏蔽的游戏按键（用逗号分隔），免得 X、C 或 V 顺手让角色坐下、切换走/跑或自动拾取，也不会打开轮盘菜单（G、T）。留空 = 不屏蔽任何按键。"
+        },
+        "value": {
+          "src": "Sit,ToggleWalk,AutoPickup,OpenRadial,OpenEmote",
+          "zh": ""
+        }
+      },
+      "Move::MoveWheelInvert": {
+        "name": "滚轮方向反转",
+        "desc": {
+          "src": "Invierte el sentido de la rueda al mover la pieza.",
+          "zh": "移动部件时反转滚轮方向。"
+        }
+      },
+      "Move::RespectPlaceDistance": {
+        "name": "遵守放置距离",
+        "desc": {
+          "src": "Juego normal: el desplazamiento y la posicion congelada no permiten colocar piezas mas lejos de la distancia normal de construccion.",
+          "zh": "普通玩法：位移和冻结位置不会让你把部件放到超出正常建造距离的地方。"
+        }
+      },
+      "Camara libre::MinComfort": {
+        "name": "最低舒适度",
+        "desc": {
+          "src": "Nivel minimo de comodidad (ambiente acogedor) del personaje para activar la camara libre. 0 = sin requisito.",
+          "zh": "激活自由镜头所需的角色最低舒适程度（舒适的居所）。0＝无要求。"
+        }
+      },
+      "Camara libre::RangeMultiplier": {
+        "name": "范围倍数",
+        "desc": {
+          "src": "Multiplicador del rango de la camara (MaxDistance x este valor).",
+          "zh": "视角范围倍数（MaxDistance × 该值）。"
+        }
+      },
+      "Camara libre::Speed": {
+        "name": "速度",
+        "desc": {
+          "src": "Velocidad de la camara en metros por segundo.",
+          "zh": "视角移动速度，单位为米/秒。"
+        }
+      },
+      "Camara libre::FastMultiplier": {
+        "name": "快速模式倍数",
+        "desc": {
+          "src": "Cuanto se acelera la camara al mantener la tecla rapida (Mayus).",
+          "zh": "按住加速键（Shift）时镜头加快的幅度。"
+        }
+      },
+      "Camara libre::UpKey": {
+        "name": "上升键",
+        "desc": {
+          "src": "Tecla para subir la camara.",
+          "zh": "升高相机高度的按键。"
+        }
+      },
+      "Camara libre::DownKey": {
+        "name": "下降按键",
+        "desc": {
+          "src": "Tecla para bajar la camara.",
+          "zh": "降低相机高度的按键。"
+        }
+      },
+      "Camara libre::FastKey": {
+        "name": "快速模式按键",
+        "desc": {
+          "src": "Mantenla pulsada para mover la camara mas rapido.",
+          "zh": "按住可让镜头移动更快。"
+        }
+      },
+      "Camara libre::Collide": {
+        "name": "碰撞",
+        "desc": {
+          "src": "La camara no atraviesa el terreno, las piezas ni las rocas.",
+          "zh": "镜头不会穿过地形、建筑部件或岩石。"
+        }
+      },
+      "Camara libre::CollisionRadius": {
+        "name": "碰撞半径",
+        "desc": {
+          "src": "Tamano de la camara para las colisiones, en metros.",
+          "zh": "用于碰撞检测的相机体积大小，单位为米。"
+        }
+      },
+      "Camara libre::AdvancedModeRequiresWorkbench": {
+        "name": "高级模式需工作台",
+        "desc": {
+          "src": "Si esta activo, la construccion avanzada (Shift + R) tambien pide un banco de trabajo cerca para activarse (con los mismos StationName y StationRange).",
+          "zh": "启用后，高级建造（Shift + R）也需要附近有工作台才能激活（使用相同的 StationName 与 StationRange）。"
+        }
+      },
+      "Debug::DebugLog": {
+        "name": "调试日志",
+        "desc": {
+          "src": "Escribe en el log (LogOutput.log) los cambios de seleccion de eje y de visibilidad del gizmo, para diagnosticar problemas.",
+          "zh": "把坐标轴选择与操控器显示状态的变化写进日志（LogOutput.log），用于排查问题。"
+        }
+      },
+      "UI::WheelFocusHold": {
+        "name": "滚轮聚焦保持",
+        "desc": {
+          "src": "Segundos que sigue visible solo el eje Y despues de girar con la rueda sola (sin teclas) antes de que los demas reaparezcan. Es mayor que AxisFocusHold para evitar parpadeos entre pasos de la rueda.",
+          "zh": "只用滚轮转动（不按键）之后，仅 Y 轴保持可见（在其他轴重新出现前）的秒数。它比 AxisFocusHold 更长，以避免滚轮分步之间出现闪烁。"
+        }
+      },
+      "UI::GizmoLineThickness": {
+        "name": "操控轴线条粗细",
+        "desc": {
+          "src": "Grosor de las lineas, flechas y nodos del gizmo.",
+          "zh": "操控轴中线条、箭头和节点的粗细。"
+        }
+      },
+      "UI::ArrowLengthDegrees": {
+        "name": "箭身长度角度",
+        "desc": {
+          "src": "Largo total de cada flecha doble <--->, en grados del anillo.",
+          "zh": "每个双向箭头 <---> 的总长度，单位为圆环的度数。"
+        }
+      },
+      "UI::ArrowHeadSize": {
+        "name": "箭头大小",
+        "desc": {
+          "src": "Tamano de las puntas de las flechas < y >.",
+          "zh": "箭头 < 和 > 尖端的大小。"
+        }
+      },
+      "UI::ArrowHeadLength": {
+        "name": "箭头长度",
+        "desc": {
+          "src": "Multiplicador extra del largo de las puntas < y > (se suma al efecto de ArrowHeadSize, que escala ancho y largo a la vez).",
+          "zh": "箭头 < 和 > 长度的额外倍数（会叠加到 ArrowHeadSize 的效果上，后者会同时缩放箭头宽度和长度）。"
+        }
+      },
+      "UI::ArrowShaftThickness": {
+        "name": "箭杆粗细",
+        "desc": {
+          "src": "Grosor de la linea que va dentro de las puntas ---.",
+          "zh": "两个箭尖之间那条线的粗细 ---。"
+        }
+      },
+      "UI::DashLengthDegrees": {
+        "name": "虚线段度数",
+        "desc": {
+          "src": "Largo de cada guion - , en grados del anillo.",
+          "zh": "每一段短划线（-）的长度，单位为圆环的度数。"
+        }
+      },
+      "UI::DashThickness": {
+        "name": "虚线粗细",
+        "desc": {
+          "src": "Grosor de cada guion -.",
+          "zh": "每个短横「-」的粗细。"
+        }
+      },
+      "MoveLine::Preview": {
+        "name": "预览",
+        "desc": {
+          "src": "VISTA PREVIA: mantiene visible la linea de movimiento (en lugar de los circulos de rotacion) mientras estas en modo construccion con una pieza elegida, para poder ajustar su aspecto desde el gestor de configuracion sin pulsar las teclas de mover. Desactivala al terminar.",
+          "zh": "预览视图：当你在建造模式下选好了部件时，保持显示移动轴线（而不是旋转圆环），这样你就能在不按移动键的情况下，从配置管理器中调整它的外观。用完后请关闭。"
+        }
+      },
+      "MoveLine::PreviewAxis": {
+        "name": "预览轴",
+        "desc": {
+          "src": "Que linea se ve en la vista previa: las tres a la vez o solo la de una direccion.",
+          "zh": "预览时显示哪几条线：三条同时显示，还是只显示某个方向的。"
+        }
+      },
+      "MoveLine::Brightness": {
+        "name": "亮度",
+        "desc": {
+          "src": "Brillo (emision) de la linea de movimiento.",
+          "zh": "移动参考线的亮度（自发光）。"
+        }
+      },
+      "MoveLine::Thickness": {
+        "name": "粗细",
+        "desc": {
+          "src": "Grosor de las lineas (tallo y guiones) a la vez. Se multiplica por StemWidth y DashWidth.",
+          "zh": "同时设定各条线（箭杆和短横）的粗细。会与 StemWidth、DashWidth 相乘。"
+        }
+      },
+      "MoveLine::HeadSize": {
+        "name": "箭尖大小",
+        "desc": {
+          "src": "Tamano de las puntas < y > (largo y ancho a la vez). Se multiplica por HeadLength y HeadWidth.",
+          "zh": "箭头 < 和 > 的尖端大小（同时决定长短与宽窄）。会与 HeadLength 和 HeadWidth 相乘。"
+        }
+      },
+      "MoveLine::HeadLength": {
+        "name": "箭尖长度",
+        "desc": {
+          "src": "Largo de las puntas (de la base a la punta).",
+          "zh": "箭头的长度（从底部到尖端）。"
+        }
+      },
+      "MoveLine::HeadWidth": {
+        "name": "箭尖宽度",
+        "desc": {
+          "src": "Ancho de las puntas.",
+          "zh": "箭尖的宽度。"
+        }
+      },
+      "MoveLine::HeadOffset": {
+        "name": "箭尖偏移",
+        "desc": {
+          "src": "Posicion de las puntas: mueve las dos hacia afuera (positivo) o hacia adentro (negativo) respecto al extremo de la linea, en unidades del tamano de la pieza.",
+          "zh": "尖端位置：让两端相对线段端点向外（正值）或向内（负值）移动，单位是构件的尺寸。"
+        }
+      },
+      "MoveLine::StemSize": {
+        "name": "杆粗",
+        "desc": {
+          "src": "Tamano de la linea pegada a cada punta (<-): largo y grosor a la vez. Se multiplica por StemLength y StemWidth.",
+          "zh": "粘贴在每一端（<-）上的那段线条大小：同时决定长度和粗细。会与 StemLength 和 StemWidth 相乘。"
+        }
+      },
+      "MoveLine::StemLength": {
+        "name": "杆长",
+        "desc": {
+          "src": "Largo de la linea pegada a cada punta (<-). 0 = sin esa linea; los guiones empiezan justo detras de la punta.",
+          "zh": "紧贴每个箭头（<-）的那条线的长度。0 = 不显示这条线；短划线会从箭头后方紧挨着开始。"
+        }
+      },
+      "MoveLine::StemWidth": {
+        "name": "杆宽",
+        "desc": {
+          "src": "Grosor de la linea pegada a cada punta.",
+          "zh": "贴在每个箭尖上的那条线的粗细。"
+        }
+      },
+      "MoveLine::Dashes": {
+        "name": "虚线数量",
+        "desc": {
+          "src": "Cantidad de guiones entre las dos lineas pegadas a las puntas.",
+          "zh": "两端连线之间的短横数量。"
+        }
+      },
+      "MoveLine::DashFill": {
+        "name": "虚线填充",
+        "desc": {
+          "src": "Largo de cada guion respecto a su hueco: 0.1 = guiones muy cortos y huecos largos, 0.95 = casi una linea continua.",
+          "zh": "每段短划线相对间隙的长度：0.1 = 短划线很短、间隙很长；0.95 = 几乎连成一条实线。"
+        }
+      },
+      "MoveLine::DashWidth": {
+        "name": "虚线宽度",
+        "desc": {
+          "src": "Grosor de cada guion.",
+          "zh": "每个短横的粗细。"
+        }
+      },
+      "Panel::ShowBuildPanel": {
+        "name": "显示建造面板",
+        "desc": {
+          "src": "Muestra los paneles de construccion avanzada mientras construyes.",
+          "zh": "建造时显示高级建造面板。"
+        }
+      },
+      "Panel::ShowRotationPanel": {
+        "name": "显示旋转面板",
+        "desc": {
+          "src": "Muestra los paneles de Freeze, rotacion, posicion y salir cuando la construccion avanzada esta activada.",
+          "zh": "启用高级建造时，显示冻结、旋转、位置和退出面板。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Aicho Advanced Building": {
+      "src": "Aicho Advanced Building",
+      "zh": "Aicho 高级建造",
+      "seg": "names"
+    },
+    "Adelante / Atras": {
+      "src": "Adelante / Atras",
+      "zh": "前进 / 后退",
+      "seg": "names"
+    },
+    "Arriba / Abajo": {
+      "src": "Arriba / Abajo",
+      "zh": "向上 / 向下",
+      "seg": "names"
+    },
+    "Advanced Building": {
+      "src": "Advanced Building",
+      "zh": "高级建造",
+      "seg": "names"
+    },
+    "Free Camera": {
+      "src": "Free Camera",
+      "zh": "自由镜头",
+      "seg": "names"
+    },
+    "Freeze Piece": {
+      "src": "Freeze Piece",
+      "zh": "冻结构件",
+      "seg": "names"
+    },
+    "Flip Piece": {
+      "src": "Flip Piece",
+      "zh": "翻转构件",
+      "seg": "names"
+    },
+    "Copy Rotation": {
+      "src": "Copy Rotation",
+      "zh": "复制旋转",
+      "seg": "names"
+    },
+    "Forward / Back": {
+      "src": "Forward / Back",
+      "zh": "前进 / 后退",
+      "seg": "names"
+    },
+    "Left / Right": {
+      "src": "Left / Right",
+      "zh": "左 / 右",
+      "seg": "names"
+    },
+    "Up / Down": {
+      "src": "Up / Down",
+      "zh": "上升 / 下降",
+      "seg": "names"
+    },
+    "Exit Advanced Building": {
+      "src": "Exit Advanced Building",
+      "zh": "退出高级建造",
+      "seg": "names"
+    },
+    "Workbench Required": {
+      "src": "Workbench Required",
+      "zh": "需要工作台",
+      "seg": "names"
+    },
+    "Panel": {
+      "src": "Panel",
+      "zh": "面板",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Muestra los paneles de construccion avanzada mientras construyes.": {
+      "src": "Muestra los paneles de construccion avanzada mientras construyes.",
+      "zh": "建造时显示高级建造面板。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Muestra los paneles de Freeze, rotacion, posicion y salir cuando la construccion avanzada esta activada.": {
+      "src": "Muestra los paneles de Freeze, rotacion, posicion y salir cuando la construccion avanzada esta activada.",
+      "zh": "启用高级建造时，显示冻结、旋转、位置和退出面板。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Negrita en el texto de los paneles (las fuentes que ya son negrita, como Norsebold, no se alteran).": {
+      "src": "Negrita en el texto de los paneles (las fuentes que ya son negrita, como Norsebold, no se alteran).",
+      "zh": "面板文字的粗体（本身就是粗体的字体，如 Norsebold，不会改变）。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Alinea el texto (Girar en Y, Izquierda / Derecha...) de los paneles de Rotacion y Posicion en la misma columna. Solo afecta a esos dos paneles.": {
+      "src": "Alinea el texto (Girar en Y, Izquierda / Derecha...) de los paneles de Rotacion y Posicion en la misma columna. Solo afecta a esos dos paneles.",
+      "zh": "把旋转和位置面板里的文字（绕 Y 轴旋转、左 / 右…）对齐到同一列。只影响这两个面板。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Textos Rotacion y Posicion": {
+      "src": "Textos Rotacion y Posicion",
+      "zh": "旋转与位置文本",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Iconos Rotacion y Posicion": {
+      "src": "Iconos Rotacion y Posicion",
+      "zh": "图标旋转与位置",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal": {
+      "src": "Panel Principal",
+      "zh": "主面板",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze": {
+      "src": "Panel Freeze",
+      "zh": "冻结面板",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion": {
+      "src": "Panel Rotacion",
+      "zh": "旋转面板",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion": {
+      "src": "Panel Posicion",
+      "zh": "位置面板",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir": {
+      "src": "Panel Salir",
+      "zh": "退出面板",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion del atajo.": {
+      "src": "Texto de la opcion del atajo.",
+      "zh": "快捷键选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de la camara libre.": {
+      "src": "Texto de la opcion de la camara libre.",
+      "zh": "自由相机选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de congelar la posicion.": {
+      "src": "Texto de la opcion de congelar la posicion.",
+      "zh": "冻结位置选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de dar la vuelta a la pieza (la cara de atras queda al frente).": {
+      "src": "Texto de la opcion de dar la vuelta a la pieza (la cara de atras queda al frente).",
+      "zh": "翻转建筑选项的文字（背面朝前）。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de girar en Y.": {
+      "src": "Texto de la opcion de girar en Y.",
+      "zh": "Y 轴旋转选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de girar en X.": {
+      "src": "Texto de la opcion de girar en X.",
+      "zh": "X 轴旋转选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de girar en Z.": {
+      "src": "Texto de la opcion de girar en Z.",
+      "zh": "Z 轴旋转选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de los ejes.": {
+      "src": "Texto de la opcion de los ejes.",
+      "zh": "坐标轴选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Valor mostrado cuando los ejes son los de la pieza.": {
+      "src": "Valor mostrado cuando los ejes son los de la pieza.",
+      "zh": "当坐标轴采用部件自身坐标轴时显示的数值。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Valor mostrado cuando los ejes son los del mundo.": {
+      "src": "Valor mostrado cuando los ejes son los del mundo.",
+      "zh": "当坐标轴采用世界坐标轴时显示的数值。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de reiniciar la rotacion.": {
+      "src": "Texto de la opcion de reiniciar la rotacion.",
+      "zh": "重置旋转选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de copiar la rotacion.": {
+      "src": "Texto de la opcion de copiar la rotacion.",
+      "zh": "复制旋转选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Precision": {
+      "src": "Precision",
+      "zh": "精度",
+      "homes": [
+        "method:BuildPanel.BindConfig",
+        "method:BuildPanel.RotationRows"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de la precision de rotacion.": {
+      "src": "Texto de la opcion de la precision de rotacion.",
+      "zh": "旋转精度选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion del paso grande.": {
+      "src": "Texto de la opcion del paso grande.",
+      "zh": "大移动幅度选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion del paso fino.": {
+      "src": "Texto de la opcion del paso fino.",
+      "zh": "精细移动幅度选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la fila de la rueda para mover adelante y atras.": {
+      "src": "Texto de la fila de la rueda para mover adelante y atras.",
+      "zh": "用于前后移动的滚轮行文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la fila de la rueda para mover a los lados.": {
+      "src": "Texto de la fila de la rueda para mover a los lados.",
+      "zh": "用于左右移动的滚轮行文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la fila de la rueda para subir y bajar.": {
+      "src": "Texto de la fila de la rueda para subir y bajar.",
+      "zh": "用于上下移动的滚轮行文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de reiniciar la posicion de la pieza.": {
+      "src": "Texto de la opcion de reiniciar la posicion de la pieza.",
+      "zh": "重置建筑位置选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto de la opcion de salir.": {
+      "src": "Texto de la opcion de salir.",
+      "zh": "退出选项的文字。",
+      "homes": [
+        "method:BuildPanel.BindConfig"
+      ],
+      "seg": "dialogs"
+    },
+    "(Norse not found; using the HUD font)": {
+      "src": "(Norse not found; using the HUD font)",
+      "zh": "（未找到 Norse 字体，改用 HUD 字体）",
+      "homes": [
+        "method:BuildPanel.ResolveFonts"
+      ],
+      "seg": "dialogs"
+    },
+    "Home": {
+      "src": "Home",
+      "zh": "归位",
+      "homes": [
+        "method:BuildPanel.KeyName"
+      ],
+      "seg": "dialogs"
+    },
+    "Segoe UI": {
+      "src": "Segoe UI",
+      "zh": "Segoe UI",
+      "homes": [
+        "method:BuildPanel..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Toggle": {
+      "src": "Toggle",
+      "zh": "切换",
+      "homes": [
+        "method:PanelView.ToggleAt"
+      ],
+      "seg": "dialogs"
+    },
+    "Right": {
+      "src": "Right",
+      "zh": "右",
+      "homes": [
+        "method:PanelView.Render",
+        "method:PanelView.RightAt",
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "数值",
+      "homes": [
+        "method:PanelView.ValueAt"
+      ],
+      "seg": "dialogs"
+    },
+    "Textos Rotacion y Posicion|DegreesTextScale": {
+      "src": "Textos Rotacion y Posicion|DegreesTextScale",
+      "zh": "旋转与位置文本|DegreesTextScale",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Textos Rotacion y Posicion|TextOffsetX": {
+      "src": "Textos Rotacion y Posicion|TextOffsetX",
+      "zh": "旋转与位置文本|TextOffsetX",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Textos Rotacion y Posicion|TextOffsetY": {
+      "src": "Textos Rotacion y Posicion|TextOffsetY",
+      "zh": "旋转与位置文本|TextOffsetY",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Textos Rotacion y Posicion|DegreesOffsetX": {
+      "src": "Textos Rotacion y Posicion|DegreesOffsetX",
+      "zh": "旋转与位置文本|DegreesOffsetX",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Textos Rotacion y Posicion|DegreesOffsetY": {
+      "src": "Textos Rotacion y Posicion|DegreesOffsetY",
+      "zh": "旋转与位置文本|DegreesOffsetY",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Iconos Rotacion y Posicion|IconScale": {
+      "src": "Iconos Rotacion y Posicion|IconScale",
+      "zh": "图标旋转与位置|图标大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Iconos Rotacion y Posicion|IconOffsetX": {
+      "src": "Iconos Rotacion y Posicion|IconOffsetX",
+      "zh": "图标旋转与位置|图标横向偏移",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Iconos Rotacion y Posicion|IconOffsetY": {
+      "src": "Iconos Rotacion y Posicion|IconOffsetY",
+      "zh": "图标旋转与位置|图标纵向偏移",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|BackgroundOpacity": {
+      "src": "Panel Principal|BackgroundOpacity",
+      "zh": "主面板|背景不透明度",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TextScale": {
+      "src": "Panel Principal|TextScale",
+      "zh": "主面板|文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|LabelFont": {
+      "src": "Panel Principal|LabelFont",
+      "zh": "主面板|标签字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|SeparatorFont": {
+      "src": "Panel Principal|SeparatorFont",
+      "zh": "主面板|分隔符字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|PanelOffsetX": {
+      "src": "Panel Principal|PanelOffsetX",
+      "zh": "主面板|面板横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|PanelOffsetY": {
+      "src": "Panel Principal|PanelOffsetY",
+      "zh": "主面板|面板纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|PaddingX": {
+      "src": "Panel Principal|PaddingX",
+      "zh": "主面板|横向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|PaddingY": {
+      "src": "Panel Principal|PaddingY",
+      "zh": "主面板|纵向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|RowSpacing": {
+      "src": "Panel Principal|RowSpacing",
+      "zh": "主面板|行间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|KeyLabelGap": {
+      "src": "Panel Principal|KeyLabelGap",
+      "zh": "主面板|按键与标签间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|KeyOffsetX": {
+      "src": "Panel Principal|KeyOffsetX",
+      "zh": "主面板|按键横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|KeyOffsetY": {
+      "src": "Panel Principal|KeyOffsetY",
+      "zh": "主面板|按键纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|LabelOffsetX": {
+      "src": "Panel Principal|LabelOffsetX",
+      "zh": "主面板|标签横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|LabelOffsetY": {
+      "src": "Panel Principal|LabelOffsetY",
+      "zh": "主面板|标签纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TextoTitulo": {
+      "src": "Panel Principal|TextoTitulo",
+      "zh": "主面板|标题",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TitleFont": {
+      "src": "Panel Principal|TitleFont",
+      "zh": "主面板|标题字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TitleScale": {
+      "src": "Panel Principal|TitleScale",
+      "zh": "主面板|标题大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TitleLetterSpacing": {
+      "src": "Panel Principal|TitleLetterSpacing",
+      "zh": "主面板|标题字距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TitleAlignment": {
+      "src": "Panel Principal|TitleAlignment",
+      "zh": "主面板|标题对齐",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TitleOffsetX": {
+      "src": "Panel Principal|TitleOffsetX",
+      "zh": "主面板|标题横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TitleOffsetY": {
+      "src": "Panel Principal|TitleOffsetY",
+      "zh": "主面板|标题纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|HeaderGap": {
+      "src": "Panel Principal|HeaderGap",
+      "zh": "主面板|标题间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|LineOffsetY": {
+      "src": "Panel Principal|LineOffsetY",
+      "zh": "主面板|分隔线纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|LineThickness": {
+      "src": "Panel Principal|LineThickness",
+      "zh": "主面板|分隔线粗细",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Principal|TextoAtajo": {
+      "src": "Panel Principal|TextoAtajo",
+      "zh": "主面板|快捷键",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|BackgroundOpacity": {
+      "src": "Panel Freeze|BackgroundOpacity",
+      "zh": "冻结面板|背景不透明度",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TextScale": {
+      "src": "Panel Freeze|TextScale",
+      "zh": "冻结面板|文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|LabelFont": {
+      "src": "Panel Freeze|LabelFont",
+      "zh": "冻结面板|标签字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|SeparatorFont": {
+      "src": "Panel Freeze|SeparatorFont",
+      "zh": "冻结面板|分隔符字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|PanelOffsetX": {
+      "src": "Panel Freeze|PanelOffsetX",
+      "zh": "冻结面板|面板横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|PanelOffsetY": {
+      "src": "Panel Freeze|PanelOffsetY",
+      "zh": "冻结面板|面板纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|PaddingX": {
+      "src": "Panel Freeze|PaddingX",
+      "zh": "冻结面板|横向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|PaddingY": {
+      "src": "Panel Freeze|PaddingY",
+      "zh": "冻结面板|纵向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|RowSpacing": {
+      "src": "Panel Freeze|RowSpacing",
+      "zh": "冻结面板|行间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|KeyLabelGap": {
+      "src": "Panel Freeze|KeyLabelGap",
+      "zh": "冻结面板|按键与标签间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|KeyOffsetX": {
+      "src": "Panel Freeze|KeyOffsetX",
+      "zh": "冻结面板|按键横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|KeyOffsetY": {
+      "src": "Panel Freeze|KeyOffsetY",
+      "zh": "冻结面板|按键纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|LabelOffsetX": {
+      "src": "Panel Freeze|LabelOffsetX",
+      "zh": "冻结面板|标签横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|LabelOffsetY": {
+      "src": "Panel Freeze|LabelOffsetY",
+      "zh": "冻结面板|标签纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TextoTitulo": {
+      "src": "Panel Freeze|TextoTitulo",
+      "zh": "冻结面板|标题",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TitleFont": {
+      "src": "Panel Freeze|TitleFont",
+      "zh": "冻结面板|标题字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TitleScale": {
+      "src": "Panel Freeze|TitleScale",
+      "zh": "冻结面板|标题大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TitleLetterSpacing": {
+      "src": "Panel Freeze|TitleLetterSpacing",
+      "zh": "冻结面板|标题字距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TitleAlignment": {
+      "src": "Panel Freeze|TitleAlignment",
+      "zh": "冻结面板|标题对齐",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TitleOffsetX": {
+      "src": "Panel Freeze|TitleOffsetX",
+      "zh": "冻结面板|标题横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TitleOffsetY": {
+      "src": "Panel Freeze|TitleOffsetY",
+      "zh": "冻结面板|标题纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|HeaderGap": {
+      "src": "Panel Freeze|HeaderGap",
+      "zh": "冻结面板|标题间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|LineOffsetY": {
+      "src": "Panel Freeze|LineOffsetY",
+      "zh": "冻结面板|分隔线纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|LineThickness": {
+      "src": "Panel Freeze|LineThickness",
+      "zh": "冻结面板|分隔线粗细",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TextoFreeze": {
+      "src": "Panel Freeze|TextoFreeze",
+      "zh": "冻结面板|冻结",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Freeze|TextoVoltear": {
+      "src": "Panel Freeze|TextoVoltear",
+      "zh": "冻结面板|翻转",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|BackgroundOpacity": {
+      "src": "Panel Rotacion|BackgroundOpacity",
+      "zh": "旋转面板|背景不透明度",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextScale": {
+      "src": "Panel Rotacion|TextScale",
+      "zh": "旋转面板|文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|LabelFont": {
+      "src": "Panel Rotacion|LabelFont",
+      "zh": "旋转面板|标签字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|SeparatorFont": {
+      "src": "Panel Rotacion|SeparatorFont",
+      "zh": "旋转面板|分隔符字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|PanelOffsetX": {
+      "src": "Panel Rotacion|PanelOffsetX",
+      "zh": "旋转面板|面板横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|PanelOffsetY": {
+      "src": "Panel Rotacion|PanelOffsetY",
+      "zh": "旋转面板|面板纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|PaddingX": {
+      "src": "Panel Rotacion|PaddingX",
+      "zh": "旋转面板|横向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|PaddingY": {
+      "src": "Panel Rotacion|PaddingY",
+      "zh": "旋转面板|纵向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|RowSpacing": {
+      "src": "Panel Rotacion|RowSpacing",
+      "zh": "旋转面板|行间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|KeyLabelGap": {
+      "src": "Panel Rotacion|KeyLabelGap",
+      "zh": "旋转面板|按键与标签间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|KeyOffsetX": {
+      "src": "Panel Rotacion|KeyOffsetX",
+      "zh": "旋转面板|按键横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|KeyOffsetY": {
+      "src": "Panel Rotacion|KeyOffsetY",
+      "zh": "旋转面板|按键纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|LabelOffsetX": {
+      "src": "Panel Rotacion|LabelOffsetX",
+      "zh": "旋转面板|标签横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|LabelOffsetY": {
+      "src": "Panel Rotacion|LabelOffsetY",
+      "zh": "旋转面板|标签纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoTitulo": {
+      "src": "Panel Rotacion|TextoTitulo",
+      "zh": "旋转面板|标题",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TitleFont": {
+      "src": "Panel Rotacion|TitleFont",
+      "zh": "旋转面板|标题字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TitleScale": {
+      "src": "Panel Rotacion|TitleScale",
+      "zh": "旋转面板|标题大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TitleLetterSpacing": {
+      "src": "Panel Rotacion|TitleLetterSpacing",
+      "zh": "旋转面板|标题字距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TitleAlignment": {
+      "src": "Panel Rotacion|TitleAlignment",
+      "zh": "旋转面板|标题对齐",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TitleOffsetX": {
+      "src": "Panel Rotacion|TitleOffsetX",
+      "zh": "旋转面板|标题横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TitleOffsetY": {
+      "src": "Panel Rotacion|TitleOffsetY",
+      "zh": "旋转面板|标题纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|HeaderGap": {
+      "src": "Panel Rotacion|HeaderGap",
+      "zh": "旋转面板|标题间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|LineOffsetY": {
+      "src": "Panel Rotacion|LineOffsetY",
+      "zh": "旋转面板|分隔线纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|LineThickness": {
+      "src": "Panel Rotacion|LineThickness",
+      "zh": "旋转面板|分隔线粗细",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|ValueFont": {
+      "src": "Panel Rotacion|ValueFont",
+      "zh": "旋转面板|数值字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|ValueTextScale": {
+      "src": "Panel Rotacion|ValueTextScale",
+      "zh": "旋转面板|数值文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|ValueOffsetX": {
+      "src": "Panel Rotacion|ValueOffsetX",
+      "zh": "旋转面板|数值横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|ValueOffsetY": {
+      "src": "Panel Rotacion|ValueOffsetY",
+      "zh": "旋转面板|数值纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|WheelIconScale": {
+      "src": "Panel Rotacion|WheelIconScale",
+      "zh": "旋转面板|滚轮图标大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|WheelIconScale": {
+      "src": "Panel Posicion|WheelIconScale",
+      "zh": "位置面板|滚轮图标大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|AxisIconScale": {
+      "src": "Panel Rotacion|AxisIconScale",
+      "zh": "旋转面板|坐标轴图标大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|AxisIconOffsetX": {
+      "src": "Panel Rotacion|AxisIconOffsetX",
+      "zh": "旋转面板|坐标轴图标横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|AxisIconOffsetY": {
+      "src": "Panel Rotacion|AxisIconOffsetY",
+      "zh": "旋转面板|坐标轴图标纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|AngleTextScale": {
+      "src": "Panel Rotacion|AngleTextScale",
+      "zh": "旋转面板|角度文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|AngleOffsetX": {
+      "src": "Panel Rotacion|AngleOffsetX",
+      "zh": "旋转面板|角度横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|AngleOffsetY": {
+      "src": "Panel Rotacion|AngleOffsetY",
+      "zh": "旋转面板|角度纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoGirarY": {
+      "src": "Panel Rotacion|TextoGirarY",
+      "zh": "旋转面板|绕 Y 轴旋转",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoGirarX": {
+      "src": "Panel Rotacion|TextoGirarX",
+      "zh": "旋转面板|绕 X 轴旋转",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoGirarZ": {
+      "src": "Panel Rotacion|TextoGirarZ",
+      "zh": "旋转面板|绕 Z 轴旋转",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoEjes": {
+      "src": "Panel Rotacion|TextoEjes",
+      "zh": "旋转面板|坐标轴",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoEjesLocal": {
+      "src": "Panel Rotacion|TextoEjesLocal",
+      "zh": "旋转面板|局部坐标轴",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoEjesGlobal": {
+      "src": "Panel Rotacion|TextoEjesGlobal",
+      "zh": "旋转面板|全局坐标轴",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoReiniciar": {
+      "src": "Panel Rotacion|TextoReiniciar",
+      "zh": "旋转面板|重置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoCopiar": {
+      "src": "Panel Rotacion|TextoCopiar",
+      "zh": "旋转面板|复制",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Rotacion|TextoPrecision": {
+      "src": "Panel Rotacion|TextoPrecision",
+      "zh": "旋转面板|精度",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|BackgroundOpacity": {
+      "src": "Panel Posicion|BackgroundOpacity",
+      "zh": "位置面板|背景不透明度",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextScale": {
+      "src": "Panel Posicion|TextScale",
+      "zh": "位置面板|文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|LabelFont": {
+      "src": "Panel Posicion|LabelFont",
+      "zh": "位置面板|标签字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|SeparatorFont": {
+      "src": "Panel Posicion|SeparatorFont",
+      "zh": "位置面板|分隔符字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|PanelOffsetX": {
+      "src": "Panel Posicion|PanelOffsetX",
+      "zh": "位置面板|面板横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|PanelOffsetY": {
+      "src": "Panel Posicion|PanelOffsetY",
+      "zh": "位置面板|面板纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|PaddingX": {
+      "src": "Panel Posicion|PaddingX",
+      "zh": "位置面板|横向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|PaddingY": {
+      "src": "Panel Posicion|PaddingY",
+      "zh": "位置面板|纵向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|RowSpacing": {
+      "src": "Panel Posicion|RowSpacing",
+      "zh": "位置面板|行间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|KeyLabelGap": {
+      "src": "Panel Posicion|KeyLabelGap",
+      "zh": "位置面板|按键与标签间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|KeyOffsetX": {
+      "src": "Panel Posicion|KeyOffsetX",
+      "zh": "位置面板|按键横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|KeyOffsetY": {
+      "src": "Panel Posicion|KeyOffsetY",
+      "zh": "位置面板|按键纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|LabelOffsetX": {
+      "src": "Panel Posicion|LabelOffsetX",
+      "zh": "位置面板|标签横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|LabelOffsetY": {
+      "src": "Panel Posicion|LabelOffsetY",
+      "zh": "位置面板|标签纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextoTitulo": {
+      "src": "Panel Posicion|TextoTitulo",
+      "zh": "位置面板|标题",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TitleFont": {
+      "src": "Panel Posicion|TitleFont",
+      "zh": "位置面板|标题字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TitleScale": {
+      "src": "Panel Posicion|TitleScale",
+      "zh": "位置面板|标题大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TitleLetterSpacing": {
+      "src": "Panel Posicion|TitleLetterSpacing",
+      "zh": "位置面板|标题字距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TitleAlignment": {
+      "src": "Panel Posicion|TitleAlignment",
+      "zh": "位置面板|标题对齐",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TitleOffsetX": {
+      "src": "Panel Posicion|TitleOffsetX",
+      "zh": "位置面板|标题横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TitleOffsetY": {
+      "src": "Panel Posicion|TitleOffsetY",
+      "zh": "位置面板|标题纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|HeaderGap": {
+      "src": "Panel Posicion|HeaderGap",
+      "zh": "位置面板|标题间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|LineOffsetY": {
+      "src": "Panel Posicion|LineOffsetY",
+      "zh": "位置面板|分隔线纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|LineThickness": {
+      "src": "Panel Posicion|LineThickness",
+      "zh": "位置面板|分隔线粗细",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|ValueFont": {
+      "src": "Panel Posicion|ValueFont",
+      "zh": "位置面板|数值字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|ValueTextScale": {
+      "src": "Panel Posicion|ValueTextScale",
+      "zh": "位置面板|数值文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|ValueOffsetX": {
+      "src": "Panel Posicion|ValueOffsetX",
+      "zh": "位置面板|数值横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|ValueOffsetY": {
+      "src": "Panel Posicion|ValueOffsetY",
+      "zh": "位置面板|数值纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|AxisIconScale": {
+      "src": "Panel Posicion|AxisIconScale",
+      "zh": "位置面板|坐标轴图标大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|AxisIconOffsetX": {
+      "src": "Panel Posicion|AxisIconOffsetX",
+      "zh": "位置面板|坐标轴图标横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|AxisIconOffsetY": {
+      "src": "Panel Posicion|AxisIconOffsetY",
+      "zh": "位置面板|坐标轴图标纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextoPasoGrande": {
+      "src": "Panel Posicion|TextoPasoGrande",
+      "zh": "位置面板|粗调",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextoPasoFino": {
+      "src": "Panel Posicion|TextoPasoFino",
+      "zh": "位置面板|细调",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextoRuedaAdelanteAtras": {
+      "src": "Panel Posicion|TextoRuedaAdelanteAtras",
+      "zh": "位置面板|滚轮前后",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextoRuedaIzquierdaDerecha": {
+      "src": "Panel Posicion|TextoRuedaIzquierdaDerecha",
+      "zh": "位置面板|滚轮左右",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextoRuedaSubirBajar": {
+      "src": "Panel Posicion|TextoRuedaSubirBajar",
+      "zh": "位置面板|滚轮上下",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Posicion|TextoReiniciarPosicion": {
+      "src": "Panel Posicion|TextoReiniciarPosicion",
+      "zh": "位置面板|重置位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|BackgroundOpacity": {
+      "src": "Panel Salir|BackgroundOpacity",
+      "zh": "退出面板|背景不透明度",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|TextScale": {
+      "src": "Panel Salir|TextScale",
+      "zh": "退出面板|文字大小",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|LabelFont": {
+      "src": "Panel Salir|LabelFont",
+      "zh": "退出面板|标签字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|SeparatorFont": {
+      "src": "Panel Salir|SeparatorFont",
+      "zh": "退出面板|分隔符字体",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|PanelOffsetX": {
+      "src": "Panel Salir|PanelOffsetX",
+      "zh": "退出面板|面板横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|PanelOffsetY": {
+      "src": "Panel Salir|PanelOffsetY",
+      "zh": "退出面板|面板纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|PaddingX": {
+      "src": "Panel Salir|PaddingX",
+      "zh": "退出面板|横向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|PaddingY": {
+      "src": "Panel Salir|PaddingY",
+      "zh": "退出面板|纵向留白",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|RowSpacing": {
+      "src": "Panel Salir|RowSpacing",
+      "zh": "退出面板|行间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|KeyLabelGap": {
+      "src": "Panel Salir|KeyLabelGap",
+      "zh": "退出面板|按键与标签间距",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|KeyOffsetX": {
+      "src": "Panel Salir|KeyOffsetX",
+      "zh": "退出面板|按键横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|KeyOffsetY": {
+      "src": "Panel Salir|KeyOffsetY",
+      "zh": "退出面板|按键纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|LabelOffsetX": {
+      "src": "Panel Salir|LabelOffsetX",
+      "zh": "退出面板|标签横向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|LabelOffsetY": {
+      "src": "Panel Salir|LabelOffsetY",
+      "zh": "退出面板|标签纵向位置",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Panel Salir|TextoSalir": {
+      "src": "Panel Salir|TextoSalir",
+      "zh": "退出面板|退出",
+      "homes": [
+        "method:PanelValues..cctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Texto del titulo del panel.": {
+      "src": "Texto del titulo del panel.",
+      "zh": "面板标题的文字。",
+      "homes": [
+        "method:PanelSettings..ctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Alineacion del titulo dentro del panel.": {
+      "src": "Alineacion del titulo dentro del panel.",
+      "zh": "面板内标题的对齐方式。",
+      "homes": [
+        "method:PanelSettings..ctor"
+      ],
+      "seg": "dialogs"
+    },
+    "Tamano con el que aparecen los circulos respecto a su tamano normal (1 = no cambian de tamano).": {
+      "src": "Tamano con el que aparecen los circulos respecto a su tamano normal (1 = no cambian de tamano).",
+      "zh": "圆圈显示大小相对其正常大小的比例（1 = 大小不变）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Rapidez con la que se acomodan los circulos al aparecer, en segundos (mas alto = mas lento). La vuelta normal tras girar un eje usa 0.1.": {
+      "src": "Rapidez con la que se acomodan los circulos al aparecer, en segundos (mas alto = mas lento). La vuelta normal tras girar un eje usa 0.1.",
+      "zh": "圆圈出现时归位的快慢，单位为秒（数值越大越慢）。转动某个轴之后的正常回位用的是 0.1。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Metros que se mueve la pieza por pulsacion.": {
+      "src": "Metros que se mueve la pieza por pulsacion.",
+      "zh": "建筑每次移动的距离（米）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Metros que se mueve la pieza por pulsacion con la tecla de paso grande.": {
+      "src": "Metros que se mueve la pieza por pulsacion con la tecla de paso grande.",
+      "zh": "按大步键时，建筑每次移动的距离（米）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Metros que se mueve la pieza por pulsacion con la tecla de paso fino.": {
+      "src": "Metros que se mueve la pieza por pulsacion con la tecla de paso fino.",
+      "zh": "按微调键时，建筑每次移动的距离（米）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Distancia maxima, en metros, entre el personaje y el banco de trabajo.": {
+      "src": "Distancia maxima, en metros, entre el personaje y el banco de trabajo.",
+      "zh": "角色与工作台之间的最大距离（米）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Distancia maxima, en metros, a la que la camara puede alejarse del personaje.": {
+      "src": "Distancia maxima, en metros, a la que la camara puede alejarse del personaje.",
+      "zh": "相机可以远离角色的最大距离（米）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Alcance de la luz de la diadema mientras sigue a la camara. 0 = conserva el de la diadema equipada.": {
+      "src": "Alcance de la luz de la diadema mientras sigue a la camara. 0 = conserva el de la diadema equipada.",
+      "zh": "头环之光跟随镜头时的照明范围。0 = 沿用已装备头环的照明范围。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Intensidad de la luz de la diadema mientras sigue a la camara. 0 = conserva la de la diadema equipada.": {
+      "src": "Intensidad de la luz de la diadema mientras sigue a la camara. 0 = conserva la de la diadema equipada.",
+      "zh": "头环之光跟随镜头时的亮度。0 = 沿用已装备头环的亮度。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Metros alrededor de la pieza reparada en los que tambien se reparan las demas piezas danadas.": {
+      "src": "Metros alrededor de la pieza reparada en los que tambien se reparan las demas piezas danadas.",
+      "zh": "修复某块建筑后，其周围这个范围内受损的部件也会一并修复。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Segundos que sigue visible solo el eje que acabas de girar con la rueda (tambien el Y, que no tiene tecla) antes de que los demas reaparezcan. Valores bajos = reaparecen casi de inmediato. 0 = solo se aisla mientras mantienes la tecla de X o Z.": {
+      "src": "Segundos que sigue visible solo el eje que acabas de girar con la rueda (tambien el Y, que no tiene tecla) antes de que los demas reaparezcan. Valores bajos = reaparecen casi de inmediato. 0 = solo se aisla mientras mantienes la tecla de X o Z.",
+      "zh": "用滚轮刚转过的那个轴（也包括没有按键的 Y 轴）在其他轴重新出现前保持单独可见的秒数。数值越低 = 其他轴几乎立刻重现。0 = 仅在你按住 X 或 Z 键时单独显示该轴。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Opacidad del gizmo (0 = invisible, 1 = opaco). Sustituye al canal alfa de los colores. El eje activo se muestra mas opaco.": {
+      "src": "Opacidad del gizmo (0 = invisible, 1 = opaco). Sustituye al canal alfa de los colores. El eje activo se muestra mas opaco.",
+      "zh": "操作手柄的不透明度（0 = 看不见，1 = 完全不透明）。它会取代颜色里的透明通道。当前正在用的那根轴会显示得更不透明。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Multiplicador del tamano del gizmo respecto al tamano de la pieza.": {
+      "src": "Multiplicador del tamano del gizmo respecto al tamano de la pieza.",
+      "zh": "操作控件相对建筑大小的倍数。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Largo de la linea respecto al tamano de la pieza (1 = de lado a lado del gizmo). Mide de una punta a la otra.": {
+      "src": "Largo de la linea respecto al tamano de la pieza (1 = de lado a lado del gizmo). Mide de una punta a la otra.",
+      "zh": "线的长度与部件大小的比例（1 = 与操作器两侧齐平）。从一个箭头量到另一个箭头。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve toda la linea a la derecha (positivo) o a la izquierda (negativo) de la pieza, en metros.": {
+      "src": "Mueve toda la linea a la derecha (positivo) o a la izquierda (negativo) de la pieza, en metros.",
+      "zh": "把整条线相对建筑向右（正数）或向左（负数）移动，单位为米。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve toda la linea hacia arriba (positivo) o abajo (negativo) de la pieza, en metros.": {
+      "src": "Mueve toda la linea hacia arriba (positivo) o abajo (negativo) de la pieza, en metros.",
+      "zh": "把整条线相对建筑向上（正数）或向下（负数）移动，单位为米。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve toda la linea hacia adelante (positivo) o atras (negativo) de la pieza, en metros.": {
+      "src": "Mueve toda la linea hacia adelante (positivo) o atras (negativo) de la pieza, en metros.",
+      "zh": "把整条线相对建筑向前（正数）或向后（负数）移动，单位为米。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Factor de emision (brillo) del circulo X.": {
+      "src": "Factor de emision (brillo) del circulo X.",
+      "zh": "圆圈 X 的自发光强度（亮度）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Factor de emision (brillo) del circulo Y.": {
+      "src": "Factor de emision (brillo) del circulo Y.",
+      "zh": "圆圈 Y 的自发光强度（亮度）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Factor de emision (brillo) del circulo Z.": {
+      "src": "Factor de emision (brillo) del circulo Z.",
+      "zh": "圆圈 Z 的自发光强度（亮度）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Radio de las esquinas de TODOS los paneles, en pixeles (0 = esquinas rectas, 40 = muy redondeadas).": {
+      "src": "Radio de las esquinas de TODOS los paneles, en pixeles (0 = esquinas rectas, 40 = muy redondeadas).",
+      "zh": "所有面板的圆角半径，单位为像素（0 = 直角，40 = 非常圆）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Espacio entre los paneles apilados, en pixeles.": {
+      "src": "Espacio entre los paneles apilados, en pixeles.",
+      "zh": "堆叠面板之间的间距（像素）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del texto de los grados (157.5°, 0°, 0°) del panel de Rotacion. Se multiplica por el AngleTextScale del panel.": {
+      "src": "Tamano del texto de los grados (157.5°, 0°, 0°) del panel de Rotacion. Se multiplica por el AngleTextScale del panel.",
+      "zh": "旋转面板中角度文字（157.5°、0°、0°）的大小。会与该面板的 AngleTextScale 相乘。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve en horizontal TODOS los textos (Girar en Y, Izquierda / Derecha...) de los paneles de Rotacion y Posicion a la vez, en pixeles (positivo = a la derecha). Se suma al LabelOffsetX de cada panel.": {
+      "src": "Mueve en horizontal TODOS los textos (Girar en Y, Izquierda / Derecha...) de los paneles de Rotacion y Posicion a la vez, en pixeles (positivo = a la derecha). Se suma al LabelOffsetX de cada panel.",
+      "zh": "一次性水平移动旋转和位置面板里的所有文字（绕 Y 轴旋转、左／右……），单位为像素（正数＝向右）。会叠加到各面板自己的 LabelOffsetX 上。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve en vertical todos esos textos, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve en vertical todos esos textos, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动所有这些文字，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve en horizontal los grados (157.5°, 0°, 0°) del panel de Rotacion, en pixeles (positivo = a la derecha). Se suma al AngleOffsetX del panel.": {
+      "src": "Mueve en horizontal los grados (157.5°, 0°, 0°) del panel de Rotacion, en pixeles (positivo = a la derecha). Se suma al AngleOffsetX del panel.",
+      "zh": "水平移动旋转面板里的角度值（157.5°、0°、0°），单位为像素（正数＝向右）。会叠加到该面板的 AngleOffsetX 上。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve en vertical los grados del panel de Rotacion, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve en vertical los grados del panel de Rotacion, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动旋转面板的角度值，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano de TODOS los iconos de las filas (ejes de giro y flechas de mover) de los paneles de Rotacion y Posicion a la vez. Se multiplica por el AxisIconScale de cada panel.": {
+      "src": "Tamano de TODOS los iconos de las filas (ejes de giro y flechas de mover) de los paneles de Rotacion y Posicion a la vez. Se multiplica por el AxisIconScale de cada panel.",
+      "zh": "同时调整旋转与位置面板中所有行图标（旋转轴与移动箭头）的大小。会与各面板自己的 AxisIconScale 相乘。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve en horizontal TODOS esos iconos a la vez, en pixeles (positivo = a la derecha). Ambos paneles usan la misma columna de iconos, asi que siempre quedan alineados entre si.": {
+      "src": "Mueve en horizontal TODOS esos iconos a la vez, en pixeles (positivo = a la derecha). Ambos paneles usan la misma columna de iconos, asi que siempre quedan alineados entre si.",
+      "zh": "一次性水平移动所有这些图标，单位为像素（正数＝向右）。两个面板共用同一列图标，所以它们始终互相对齐。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve en vertical TODOS esos iconos a la vez, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve en vertical TODOS esos iconos a la vez, en pixeles (positivo = hacia arriba).",
+      "zh": "一次性垂直移动所有这些图标，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Ancho minimo de los paneles, en pixeles (0 = el ancho necesario para el contenido). El ancho no cambia al cambiar los numeros; solo lo cambias tu con este ajuste.": {
+      "src": "Ancho minimo de los paneles, en pixeles (0 = el ancho necesario para el contenido). El ancho no cambia al cambiar los numeros; solo lo cambias tu con este ajuste.",
+      "zh": "面板的最小宽度，单位为像素（0 = 刚好容纳内容所需的宽度）。数字变化时宽度不会跟着变，只有这个设置能改它。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano de todos los paneles.": {
+      "src": "Tamano de todos los paneles.",
+      "zh": "所有面板的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Separacion del borde derecho de la pantalla.": {
+      "src": "Separacion del borde derecho de la pantalla.",
+      "zh": "距屏幕右边缘的间距。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Separacion del borde inferior de la pantalla (los avisos de teclas de Valheim ocupan la parte baja).": {
+      "src": "Separacion del borde inferior de la pantalla (los avisos de teclas de Valheim ocupan la parte baja).",
+      "zh": "距屏幕底边缘的间距（Valheim 的按键提示会占据下方区域）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Fuente de las letras de TODOS los botones.": {
+      "src": "Fuente de las letras de TODOS los botones.",
+      "zh": "所有按钮文字所用的字体。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del texto dentro de TODOS los botones (todos usan el mismo tamano).": {
+      "src": "Tamano del texto dentro de TODOS los botones (todos usan el mismo tamano).",
+      "zh": "所有按钮内文字的大小（所有按钮使用同一字号）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano de la caja de TODOS los botones (teclas e iconos del raton).": {
+      "src": "Tamano de la caja de TODOS los botones (teclas e iconos del raton).",
+      "zh": "所有按钮外框（键盘按键与鼠标图标）的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Opacidad de la caja blanca de TODOS los botones.": {
+      "src": "Opacidad de la caja blanca de TODOS los botones.",
+      "zh": "所有按钮白色底框的不透明度。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Redondez de TODOS los botones: 0 = cuadrados, 1 = totalmente redondeados.": {
+      "src": "Redondez de TODOS los botones: 0 = cuadrados, 1 = totalmente redondeados.",
+      "zh": "所有按钮的圆角程度：0 = 方形，1 = 全圆角。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Opacidad de la linea negra fina del borde de los botones (0 = sin linea).": {
+      "src": "Opacidad de la linea negra fina del borde de los botones (0 = sin linea).",
+      "zh": "按钮边框那条细黑线的不透明度（0 = 没有线）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Grosor de la linea negra del borde de los botones, en pixeles.": {
+      "src": "Grosor de la linea negra del borde de los botones, en pixeles.",
+      "zh": "按钮边缘黑色描边的粗细（像素）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del interruptor.": {
+      "src": "Tamano del interruptor.",
+      "zh": "开关的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Redondez del interruptor: 0 = cuadrado, 1 = totalmente redondeado.": {
+      "src": "Redondez del interruptor: 0 = cuadrado, 1 = totalmente redondeado.",
+      "zh": "开关的圆角程度：0 = 方形，1 = 全圆角。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Opacidad de la linea negra fina del borde del interruptor (0 = sin linea).": {
+      "src": "Opacidad de la linea negra fina del borde del interruptor (0 = sin linea).",
+      "zh": "开关边框那条细黑线的不透明度（0 = 没有线）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Grosor de la linea negra del borde del interruptor, en pixeles.": {
+      "src": "Grosor de la linea negra del borde del interruptor, en pixeles.",
+      "zh": "开关边缘黑色描边的粗细（像素）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el interruptor en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve el interruptor en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动开关，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el interruptor en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve el interruptor en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动开关，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Opacidad del velo oscuro de este panel.": {
+      "src": "Opacidad del velo oscuro de este panel.",
+      "zh": "这个面板深色遮罩的不透明度。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Fuente del titulo.": {
+      "src": "Fuente del titulo.",
+      "zh": "标题字体。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del titulo.": {
+      "src": "Tamano del titulo.",
+      "zh": "标题的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Separacion entre las letras del titulo (negativo = juntas, positivo = separadas).": {
+      "src": "Separacion entre las letras del titulo (negativo = juntas, positivo = separadas).",
+      "zh": "标题字符之间的间距（负值 = 靠拢，正值 = 分散）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el titulo en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve el titulo en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动标题，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el titulo en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve el titulo en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动标题，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del texto de las etiquetas y de los signos + y /.": {
+      "src": "Tamano del texto de las etiquetas y de los signos + y /.",
+      "zh": "标签文字以及 + 和 / 符号的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Fuente de las etiquetas.": {
+      "src": "Fuente de las etiquetas.",
+      "zh": "标签字体。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Fuente de los signos + y / entre los botones.": {
+      "src": "Fuente de los signos + y / entre los botones.",
+      "zh": "按钮之间 + 与 / 符号的字体。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Fuente del texto amarillento de los valores.": {
+      "src": "Fuente del texto amarillento de los valores.",
+      "zh": "数值黄色文字所用的字体。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del texto amarillento de los valores.": {
+      "src": "Tamano del texto amarillento de los valores.",
+      "zh": "黄色数值文字的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el texto de los valores en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve el texto de los valores en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动数值文字，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el texto de los valores en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve el texto de los valores en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动数值文字，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del icono de la rueda del raton.": {
+      "src": "Tamano del icono de la rueda del raton.",
+      "zh": "鼠标滚轮图标的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano de los iconos junto a las opciones de este panel (ejes de giro rojo/verde/azul, o flechas amarillas de mover).": {
+      "src": "Tamano de los iconos junto a las opciones de este panel (ejes de giro rojo/verde/azul, o flechas amarillas de mover).",
+      "zh": "本面板选项旁图标的大小（红/绿/蓝旋转轴，或黄色的移动箭头）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Tamano del texto del angulo actual que se muestra al final de cada fila de giro.": {
+      "src": "Tamano del texto del angulo actual que se muestra al final de cada fila de giro.",
+      "zh": "每行旋转末尾显示的当前角度文字的大小。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve todo el panel en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve todo el panel en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动整个面板，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve todo el panel en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve todo el panel en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动整个面板，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Margen interior izquierdo y derecho del panel, en pixeles.": {
+      "src": "Margen interior izquierdo y derecho del panel, en pixeles.",
+      "zh": "面板内部的左右边距，单位为像素。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Margen interior superior e inferior del panel, en pixeles.": {
+      "src": "Margen interior superior e inferior del panel, en pixeles.",
+      "zh": "面板内部的上下边距，单位为像素。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Espacio extra entre las filas, en pixeles (negativo = mas juntas).": {
+      "src": "Espacio extra entre las filas, en pixeles (negativo = mas juntas).",
+      "zh": "各行之间的额外间距（像素，负数 = 更紧凑）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Separacion entre los botones y el texto de la fila, en pixeles.": {
+      "src": "Separacion entre los botones y el texto de la fila, en pixeles.",
+      "zh": "按钮与行文本之间的间距，单位为像素。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve los botones de las filas en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve los botones de las filas en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动各行的按钮，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve los botones de las filas en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve los botones de las filas en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动各行的按钮，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el texto de las filas en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve el texto de las filas en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动各行的文字，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el texto de las filas en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve el texto de las filas en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动各行的文字，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Espacio entre la linea del titulo y la primera fila, en pixeles.": {
+      "src": "Espacio entre la linea del titulo y la primera fila, en pixeles.",
+      "zh": "标题行与第一行之间的间距（像素）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve la linea bajo el titulo en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve la linea bajo el titulo en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动标题下方的线条，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Grosor de la linea bajo el titulo, en pixeles (0 = sin linea).": {
+      "src": "Grosor de la linea bajo el titulo, en pixeles (0 = sin linea).",
+      "zh": "标题下方那条横线的粗细（像素，0 = 不画线）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve los iconos de la fila en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve los iconos de la fila en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动该行的图标，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve los iconos de la fila en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve los iconos de la fila en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动该行的图标，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el angulo del final de la fila en horizontal, en pixeles (positivo = a la derecha).": {
+      "src": "Mueve el angulo del final de la fila en horizontal, en pixeles (positivo = a la derecha).",
+      "zh": "水平移动行末角度文字，单位为像素（正数＝向右）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Mueve el angulo del final de la fila en vertical, en pixeles (positivo = hacia arriba).": {
+      "src": "Mueve el angulo del final de la fila en vertical, en pixeles (positivo = hacia arriba).",
+      "zh": "垂直移动行末角度文字，单位为像素（正数＝向上）。",
+      "homes": [
+        "api:ConfigDescription..ctor"
+      ],
+      "faces": [
+        "api:ConfigDescription..ctor"
+      ],
+      "seg": "cm"
+    },
+    "Gizmo": {
+      "src": "Gizmo",
+      "zh": "操控轴",
+      "seg": "tips"
+    },
+    "Keys": {
+      "src": "Keys",
+      "zh": "按键",
+      "seg": "tips"
+    },
+    "Manten esta tecla y usa la rueda para rotar en el eje X (circulo rojo).": {
+      "src": "Manten esta tecla y usa la rueda para rotar en el eje X (circulo rojo).",
+      "zh": "按住此键并滚动滚轮，可绕 X 轴旋转（红色圆环）。",
+      "seg": "tips"
+    },
+    "Manten esta tecla y usa la rueda para rotar en el eje Z (circulo azul). Sin ninguna tecla, la rueda rota en Y (circulo verde).": {
+      "src": "Manten esta tecla y usa la rueda para rotar en el eje Z (circulo azul). Sin ninguna tecla, la rueda rota en Y (circulo verde).",
+      "zh": "按住此键并滚动滚轮，可绕 Z 轴旋转（蓝色圆环）。不按任何键时，滚轮绕 Y 轴旋转（绿色圆环）。",
+      "seg": "tips"
+    },
+    "Pulsa esta tecla para devolver a cero el eje seleccionado (el de la tecla que mantengas; Y si no mantienes ninguna).": {
+      "src": "Pulsa esta tecla para devolver a cero el eje seleccionado (el de la tecla que mantengas; Y si no mantienes ninguna).",
+      "zh": "按这个键把当前选中的轴归零（也就是你正按着的那个键对应的轴；什么都没按就是 Y 轴）。",
+      "seg": "tips"
+    },
+    "Pulsa esta tecla para devolver a cero la rotacion de todos los ejes.": {
+      "src": "Pulsa esta tecla para devolver a cero la rotacion de todos los ejes.",
+      "zh": "按这个键把所有轴的旋转角度归零。",
+      "seg": "tips"
+    },
+    "Alterna los ejes entre globales (alineados con el mundo) y locales (alineados con la pieza), como en Blender. La pieza no cambia de rotacion.": {
+      "src": "Alterna los ejes entre globales (alineados con el mundo) y locales (alineados con la pieza), como en Blender. La pieza no cambia de rotacion.",
+      "zh": "在全局轴（与世界对齐）和局部轴（与部件对齐）之间切换，就像 Blender 里那样。部件本身的朝向不会改变。",
+      "seg": "tips"
+    },
+    "Pulsa esta tecla para copiar la rotacion de la pieza a la que apuntas (sin cambiar la pieza que vas a construir).": {
+      "src": "Pulsa esta tecla para copiar la rotacion de la pieza a la que apuntas (sin cambiar la pieza que vas a construir).",
+      "zh": "按这个键可以复制你正瞄准的构件的旋转角度（不会改变你即将建造的构件）。",
+      "seg": "tips"
+    },
+    "Da la vuelta a la pieza: la cara de atras queda al frente. Gira 180 grados sobre el eje vertical de la propia pieza, asi conserva su inclinacion (por ejemplo la del eje X). Solo con la construccion avanzada activada. Si usa la misma tecla que CopyPieceRotation (T), con Shift solo se voltea.": {
+      "src": "Da la vuelta a la pieza: la cara de atras queda al frente. Gira 180 grados sobre el eje vertical de la propia pieza, asi conserva su inclinacion (por ejemplo la del eje X). Solo con la construccion avanzada activada. Si usa la misma tecla que CopyPieceRotation (T), con Shift solo se voltea.",
+      "zh": "把部件翻个面：背面转到正面。绕部件自身的垂直轴旋转 180 度，因此保留它的倾角（比如 X 轴的倾角）。仅在开启高级建造时可用。若与 CopyPieceRotation 用同一个键（T），按住 Shift 时只翻转。",
+      "seg": "tips"
+    },
+    "Pulsa esta tecla para seleccionar la pieza a la que apuntas como la pieza a construir, con su rotacion.": {
+      "src": "Pulsa esta tecla para seleccionar la pieza a la que apuntas como la pieza a construir, con su rotacion.",
+      "zh": "按这个键把你正瞄准的构件设为要建造的构件，并沿用它的旋转角度。",
+      "seg": "tips"
+    },
+    "Duplica las divisiones de snap actuales.": {
+      "src": "Duplica las divisiones de snap actuales.",
+      "zh": "将当前的吸附分格加倍。",
+      "seg": "tips"
+    },
+    "Reduce a la mitad las divisiones de snap actuales.": {
+      "src": "Reduce a la mitad las divisiones de snap actuales.",
+      "zh": "把当前的吸附分段数减半。",
+      "seg": "tips"
+    },
+    "Activa o desactiva la rotacion libre del mod (gizmo, ejes y atajos de rotacion). Desactivada: la rotacion es la de Valheim. No guarda ni saca el arma.": {
+      "src": "Activa o desactiva la rotacion libre del mod (gizmo, ejes y atajos de rotacion). Desactivada: la rotacion es la de Valheim. No guarda ni saca el arma.",
+      "zh": "开启或关闭本 MOD 的自由旋转（旋转控件、轴和旋转快捷键）。关闭后，旋转方式与《英灵神殿》原版一致。不会收起或取出武器。",
+      "seg": "tips"
+    },
+    "Congela la posicion de la pieza donde esta (alterna). Puedes seguir rotandola; al colocarla se descongela.": {
+      "src": "Congela la posicion de la pieza donde esta (alterna). Puedes seguir rotandola; al colocarla se descongela.",
+      "zh": "把部件当前的位置冻结住（可切换）。你仍可继续旋转；放置时会解冻。",
+      "seg": "tips"
+    },
+    "Al guardar el martillo se desactiva la construccion avanzada (la rotacion libre vuelve a su estado inicial) y se quitan los paneles.": {
+      "src": "Al guardar el martillo se desactiva la construccion avanzada (la rotacion libre vuelve a su estado inicial) y se quitan los paneles.",
+      "zh": "收起锤子时会关闭高级建造（自由旋转恢复初始状态），并收起面板。",
+      "seg": "tips"
+    },
+    "La rotacion libre del mod empieza activada al iniciar el juego.": {
+      "src": "La rotacion libre del mod empieza activada al iniciar el juego.",
+      "zh": "模组的自由旋转在游戏启动时默认开启。",
+      "seg": "tips"
+    },
+    "Orientacion inicial de los ejes: false = globales (mundo), true = locales (pieza). Se alterna en juego con ToggleAxesKey.": {
+      "src": "Orientacion inicial de los ejes: false = globales (mundo), true = locales (pieza). Se alterna en juego con ToggleAxesKey.",
+      "zh": "坐标轴的初始朝向：false = 全局（世界），true = 局部（部件）。游戏中可用 ToggleAxesKey 切换。",
+      "seg": "tips"
+    },
+    "Descongela la posicion automaticamente despues de colocar cada pieza. Desactivado: la posicion sigue congelada hasta que pulses F1 otra vez, guardes el martillo o salgas de la construccion avanzada.": {
+      "src": "Descongela la posicion automaticamente despues de colocar cada pieza. Desactivado: la posicion sigue congelada hasta que pulses F1 otra vez, guardes el martillo o salgas de la construccion avanzada.",
+      "zh": "每放置一个部件后自动解冻位置。关闭：位置会一直冻结，直到你再次按 F1、保存锤子或退出高级建造。",
+      "seg": "tips"
+    },
+    "Descongela la posicion al elegir una pieza distinta. Desactivado: sigue congelada al cambiar de pieza (guardar el martillo si la descongela siempre).": {
+      "src": "Descongela la posicion al elegir una pieza distinta. Desactivado: sigue congelada al cambiar de pieza (guardar el martillo si la descongela siempre).",
+      "zh": "选择不同部件时解冻位置。关闭：切换部件时位置保持冻结（若锤子总能解冻位置，那就保存锤子再操作）。",
+      "seg": "tips"
+    },
+    "Si esta activo, la rotacion libre se ignora en las piezas que modifican el terreno (se usa la rotacion vanilla).": {
+      "src": "Si esta activo, la rotacion libre se ignora en las piezas que modifican el terreno (se usa la rotacion vanilla).",
+      "zh": "启用后，会改地形的地块上忽略自由旋转（改用原版旋转）。",
+      "seg": "tips"
+    },
+    "Lista de prefabs (separados por comas) en los que se ignora la rotacion libre.": {
+      "src": "Lista de prefabs (separados por comas) en los que se ignora la rotacion libre.",
+      "zh": "忽略自由旋转的预制体列表（用逗号分隔）。",
+      "seg": "tips"
+    },
+    "UI": {
+      "src": "UI",
+      "zh": "界面",
+      "seg": "tips"
+    },
+    "Muestra los tres circulos de rotacion alrededor de la pieza al construir.": {
+      "src": "Muestra los tres circulos de rotacion alrededor de la pieza al construir.",
+      "zh": "建造时在建筑周围显示三个旋转圆环。",
+      "seg": "tips"
+    },
+    "Con los ejes globales (F3) el gizmo y el centro del giro van al punto al que apuntas (el cursor de la mirilla; no se mueve al girar la pieza) y la pieza orbita alrededor de el al girarla; con los ejes locales el gizmo vuelve a la pieza y esta gira sobre si misma. Desactivado: el gizmo siempre esta en la pieza y esta siempre gira sobre si misma.": {
+      "src": "Con los ejes globales (F3) el gizmo y el centro del giro van al punto al que apuntas (el cursor de la mirilla; no se mueve al girar la pieza) y la pieza orbita alrededor de el al girarla; con los ejes locales el gizmo vuelve a la pieza y esta gira sobre si misma. Desactivado: el gizmo siempre esta en la pieza y esta siempre gira sobre si misma.",
+      "zh": "用全局轴（F3）时，手柄和旋转中心都落在你瞄准的点上（准星位置；旋转部件时它不动），部件绕它公转；用局部轴时手柄回到部件上，部件绕自身旋转。关闭：手柄始终在部件上，部件始终绕自身旋转。",
+      "seg": "tips"
+    },
+    "Con los ejes locales el gizmo y el giro van al centro de la pieza (el medio de sus mallas) y esta gira sobre su centro, aunque su origen este en la base o en un extremo (paredes, postes, vigas). Desactivado: el centro es el origen de la pieza, como en el juego normal.": {
+      "src": "Con los ejes locales el gizmo y el giro van al centro de la pieza (el medio de sus mallas) y esta gira sobre su centro, aunque su origen este en la base o en un extremo (paredes, postes, vigas). Desactivado: el centro es el origen de la pieza, como en el juego normal.",
+      "zh": "用局部轴时，手柄和旋转中心落在部件中心（其网格正中），部件绕中心旋转，即便它的原点在底部或某一端（墙、柱、梁）。关闭：中心就是部件的原点，和游戏原版一样。",
+      "seg": "tips"
+    },
+    "Con los ejes locales la pieza se coloca con la logica del propio juego, como en ComfyGizmo: al girarla siempre se apoya en lo que apuntas y no atraviesa el suelo. Con los ejes globales no cambia nada. Desactivado: con los locales la pieza gira sobre su centro (puede atravesar el suelo).": {
+      "src": "Con los ejes locales la pieza se coloca con la logica del propio juego, como en ComfyGizmo: al girarla siempre se apoya en lo que apuntas y no atraviesa el suelo. Con los ejes globales no cambia nada. Desactivado: con los locales la pieza gira sobre su centro (puede atravesar el suelo).",
+      "zh": "用局部轴时，部件按游戏自身的逻辑放置，和 ComfyGizmo 一样：旋转时它总是贴住你瞄准的东西，不会穿进地面。用全局轴则不变。关闭：用局部轴时部件绕自身中心旋转（可能穿进地面）。",
+      "seg": "tips"
+    },
+    "Al activar la construccion avanzada (Shift + R), los circulos de rotacion aparecen girando y mas pequenos, y se acomodan en su sitio con el mismo movimiento con el que vuelven despues de girar un eje.": {
+      "src": "Al activar la construccion avanzada (Shift + R), los circulos de rotacion aparecen girando y mas pequenos, y se acomodan en su sitio con el mismo movimiento con el que vuelven despues de girar un eje.",
+      "zh": "开启高级建造（Shift + R）时，旋转圆环会以旋转动画出现、尺寸更小，并用与转动某个轴之后归位时相同的动作落回原位。",
+      "seg": "tips"
+    },
+    "Color del circulo del eje X.": {
+      "src": "Color del circulo del eje X.",
+      "zh": "X 轴圆圈的颜色。",
+      "seg": "tips"
+    },
+    "Color del circulo del eje Y.": {
+      "src": "Color del circulo del eje Y.",
+      "zh": "Y 轴圆圈的颜色。",
+      "seg": "tips"
+    },
+    "Color del circulo del eje Z.": {
+      "src": "Color del circulo del eje Z.",
+      "zh": "Z 轴圆圈的颜色。",
+      "seg": "tips"
+    },
+    "Permite desplazar la pieza con precision con el teclado (mismo sistema que Infinity Hammer). Si usas Infinity Hammer a la vez, desactiva sus teclas de mover para que no se sumen.": {
+      "src": "Permite desplazar la pieza con precision con el teclado (mismo sistema que Infinity Hammer). Si usas Infinity Hammer a la vez, desactiva sus teclas de mover para que no se sumen.",
+      "zh": "可以用键盘精确移动部件（与 Infinity Hammer 是同一套系统）。如果你同时使用 Infinity Hammer，请关掉它的移动按键，免得两套叠加。",
+      "seg": "tips"
+    },
+    "Manten esta tecla y gira la rueda del raton para mover la pieza hacia adelante / atras. Con la tecla pulsada la rueda no gira la pieza.": {
+      "src": "Manten esta tecla y gira la rueda del raton para mover la pieza hacia adelante / atras. Con la tecla pulsada la rueda no gira la pieza.",
+      "zh": "按住此键并滚动鼠标滚轮，可把部件向前 / 向后移动。按住此键时，滚轮不会旋转部件。",
+      "seg": "tips"
+    },
+    "Manten esta tecla y gira la rueda del raton para mover la pieza a la izquierda / derecha.": {
+      "src": "Manten esta tecla y gira la rueda del raton para mover la pieza a la izquierda / derecha.",
+      "zh": "按住此键并滚动鼠标滚轮，可把部件向左 / 向右移动。",
+      "seg": "tips"
+    },
+    "Manten esta tecla y gira la rueda del raton para subir / bajar la pieza. Si es la misma que la de reiniciar la rotacion (V), un toque rapido sin usar la rueda reinicia la rotacion.": {
+      "src": "Manten esta tecla y gira la rueda del raton para subir / bajar la pieza. Si es la misma que la de reiniciar la rotacion (V), un toque rapido sin usar la rueda reinicia la rotacion.",
+      "zh": "按住此键并滚动鼠标滚轮，可把部件向上 / 向下移动。若此键与重置旋转的按键（V）相同，则不使用滚轮时快速轻按一下即可重置旋转。",
+      "seg": "tips"
+    },
+    "Manten esta tecla junto con la de mover mientras giras la rueda para usar el paso grande (MoveAmountLarge) en lugar de MoveAmount.": {
+      "src": "Manten esta tecla junto con la de mover mientras giras la rueda para usar el paso grande (MoveAmountLarge) en lugar de MoveAmount.",
+      "zh": "转动滚轮时按住此键并配合移动键，可用大移动幅度（MoveAmountLarge）代替 MoveAmount。",
+      "seg": "tips"
+    },
+    "Manten esta tecla junto con la de mover mientras giras la rueda para usar el paso fino (MoveAmountFine) en lugar de MoveAmount. Si tambien tienes pulsada la de paso grande, gana el paso fino.": {
+      "src": "Manten esta tecla junto con la de mover mientras giras la rueda para usar el paso fino (MoveAmountFine) en lugar de MoveAmount. Si tambien tienes pulsada la de paso grande, gana el paso fino.",
+      "zh": "转动滚轮时按住此键并配合移动键，可用精细移动幅度（MoveAmountFine）代替 MoveAmount。若同时按住大移动幅度键，以精细移动幅度为准。",
+      "seg": "tips"
+    },
+    "Botones del juego (separados por comas) que se anulan mientras usas las teclas de mover, para que X, C o V no hagan sentar al personaje, cambiar andar/correr o recoger automaticamente, ni abrir los menus radiales (G, T). Vacio = no se anula ninguno.": {
+      "src": "Botones del juego (separados por comas) que se anulan mientras usas las teclas de mover, para que X, C o V no hagan sentar al personaje, cambiar andar/correr o recoger automaticamente, ni abrir los menus radiales (G, T). Vacio = no se anula ninguno.",
+      "zh": "使用移动按键时屏蔽的游戏按键（用逗号分隔），免得 X、C 或 V 顺手让角色坐下、切换走/跑或自动拾取，也不会打开轮盘菜单（G、T）。留空 = 不屏蔽任何按键。",
+      "seg": "tips"
+    },
+    "Invierte el sentido de la rueda al mover la pieza.": {
+      "src": "Invierte el sentido de la rueda al mover la pieza.",
+      "zh": "移动部件时反转滚轮方向。",
+      "seg": "tips"
+    },
+    "Pulsa esta tecla para reiniciar la posicion de la pieza: quita el desplazamiento que hayas hecho con las teclas de mover. Si usa la misma tecla que una de mover (V), con Ctrl solo reinicia.": {
+      "src": "Pulsa esta tecla para reiniciar la posicion de la pieza: quita el desplazamiento que hayas hecho con las teclas de mover. Si usa la misma tecla que una de mover (V), con Ctrl solo reinicia.",
+      "zh": "按这个键重置构件位置：清除你用移动键做出的偏移。如果它和某个移动键共用同一个键（V），按住 Ctrl 时就只执行重置。",
+      "seg": "tips"
+    },
+    "Quita el desplazamiento al elegir una pieza distinta o guardar el martillo. Colocar una pieza NO lo quita (usa ResetOffsetOnPlace para eso), asi puedes seguir colocando piezas iguales en el mismo sitio.": {
+      "src": "Quita el desplazamiento al elegir una pieza distinta o guardar el martillo. Colocar una pieza NO lo quita (usa ResetOffsetOnPlace para eso), asi puedes seguir colocando piezas iguales en el mismo sitio.",
+      "zh": "在选择别的构件或收起锤子时清除偏移。放置构件并不会清除偏移（那要用 ResetOffsetOnPlace），这样你可以继续在同一个位置放同样的构件。",
+      "seg": "tips"
+    },
+    "Juego normal: el desplazamiento y la posicion congelada no permiten colocar piezas mas lejos de la distancia normal de construccion.": {
+      "src": "Juego normal: el desplazamiento y la posicion congelada no permiten colocar piezas mas lejos de la distancia normal de construccion.",
+      "zh": "普通玩法：位移和冻结位置不会让你把部件放到超出正常建造距离的地方。",
+      "seg": "tips"
+    },
+    "Quita el desplazamiento despues de colocar cada pieza.": {
+      "src": "Quita el desplazamiento despues de colocar cada pieza.",
+      "zh": "放置每个构件之后清除偏移。",
+      "seg": "tips"
+    },
+    "Camara libre": {
+      "src": "Camara libre",
+      "zh": "自由镜头",
+      "seg": "tips"
+    },
+    "Activa y desactiva la camara libre: la camara se despega del personaje (que se queda quieto) y se mueve libremente para colocar piezas en sitios a los que no llegarias. Se mira con el raton, W A S D mueven, Espacio sube, Control baja y Mayus acelera. Se apaga al volver a pulsar esta tecla, al guardar el martillo (o la herramienta) o al salir del rango del banco de trabajo.": {
+      "src": "Activa y desactiva la camara libre: la camara se despega del personaje (que se queda quieto) y se mueve libremente para colocar piezas en sitios a los que no llegarias. Se mira con el raton, W A S D mueven, Espacio sube, Control baja y Mayus acelera. Se apaga al volver a pulsar esta tecla, al guardar el martillo (o la herramienta) o al salir del rango del banco de trabajo.",
+      "zh": "开启或关闭自由镜头：镜头会脱离角色（角色原地不动）自由移动，方便把建筑部件放到平时够不着的地方。用鼠标转动视角，W A S D 移动，空格上升，Ctrl 下降，Shift 加速。再次按下该键、收起锤子（或工具），或走出工作台范围时自动关闭。",
+      "seg": "tips"
+    },
+    "Para activar la camara libre (y mantenerla) debe haber un banco de trabajo dentro de StationRange del personaje. Si sales de ese rango, se apaga.": {
+      "src": "Para activar la camara libre (y mantenerla) debe haber un banco de trabajo dentro de StationRange del personaje. Si sales de ese rango, se apaga.",
+      "zh": "要开启（并保持）自由镜头，角色周围必须有工作台落在 StationRange 之内。一旦离开这个范围，自由镜头就会关闭。",
+      "seg": "tips"
+    },
+    "Nombre de la estacion que hace falta cerca ($piece_workbench = banco de trabajo). Se usa su propio rango (StationRange); no se modifica el area de efecto de la estacion.": {
+      "src": "Nombre de la estacion que hace falta cerca ($piece_workbench = banco de trabajo). Se usa su propio rango (StationRange); no se modifica el area de efecto de la estacion.",
+      "zh": "必须位于附近的设施名称（$piece_workbench＝工作台）。使用该设施自身的范围（StationRange）；不会修改设施的生效区域。",
+      "seg": "tips"
+    },
+    "Speed": {
+      "src": "Speed",
+      "zh": "速度",
+      "seg": "tips"
+    },
+    "Tecla para subir la camara.": {
+      "src": "Tecla para subir la camara.",
+      "zh": "升高相机高度的按键。",
+      "seg": "tips"
+    },
+    "Tecla para bajar la camara.": {
+      "src": "Tecla para bajar la camara.",
+      "zh": "降低相机高度的按键。",
+      "seg": "tips"
+    },
+    "Mantenla pulsada para mover la camara mas rapido.": {
+      "src": "Mantenla pulsada para mover la camara mas rapido.",
+      "zh": "按住可让镜头移动更快。",
+      "seg": "tips"
+    },
+    "La camara no atraviesa el terreno, las piezas ni las rocas.": {
+      "src": "La camara no atraviesa el terreno, las piezas ni las rocas.",
+      "zh": "镜头不会穿过地形、建筑部件或岩石。",
+      "seg": "tips"
+    },
+    "La luz de la diadema Dvergr equipada (tambien en ranuras de otros mods) sigue a la camara.": {
+      "src": "La luz de la diadema Dvergr equipada (tambien en ranuras de otros mods) sigue a la camara.",
+      "zh": "装备中的矮人头灯（包括装在其他模组的槽位里）的光会跟随镜头。",
+      "seg": "tips"
+    },
+    "Si esta activo, la construccion avanzada (Shift + R) tambien pide un banco de trabajo cerca para activarse (con los mismos StationName y StationRange).": {
+      "src": "Si esta activo, la construccion avanzada (Shift + R) tambien pide un banco de trabajo cerca para activarse (con los mismos StationName y StationRange).",
+      "zh": "启用后，高级建造（Shift + R）也需要附近有工作台才能激活（使用相同的 StationName 与 StationRange）。",
+      "seg": "tips"
+    },
+    "Falta un banco de Trabajo": {
+      "src": "Falta un banco de Trabajo",
+      "zh": "缺少工作台",
+      "seg": "tips"
+    },
+    "Reparacion en area: al reparar una pieza con el martillo tambien se reparan las piezas danadas que haya a su alrededor (dentro de AreaRadius). Siempre activa; ponlo en false para desactivarla.": {
+      "src": "Reparacion en area: al reparar una pieza con el martillo tambien se reparan las piezas danadas que haya a su alrededor (dentro de AreaRadius). Siempre activa; ponlo en false para desactivarla.",
+      "zh": "范围修理：用锤子修理某块建筑时，顺带修好周围（AreaRadius 范围内）受损的建筑。始终启用；设为 false 可关闭。",
+      "seg": "tips"
+    },
+    "Debug": {
+      "src": "Debug",
+      "zh": "调试",
+      "seg": "tips"
+    },
+    "Escribe en el log (LogOutput.log) los cambios de seleccion de eje y de visibilidad del gizmo, para diagnosticar problemas.": {
+      "src": "Escribe en el log (LogOutput.log) los cambios de seleccion de eje y de visibilidad del gizmo, para diagnosticar problemas.",
+      "zh": "把坐标轴选择与操控器显示状态的变化写进日志（LogOutput.log），用于排查问题。",
+      "seg": "tips"
+    },
+    "Mientras mantienes la tecla de un eje (X o Z), solo se ve ese eje y se ocultan los demas. Sin teclas se ven los tres.": {
+      "src": "Mientras mantienes la tecla de un eje (X o Z), solo se ve ese eje y se ocultan los demas. Sin teclas se ven los tres.",
+      "zh": "按住某个轴（X 或 Z）的按键时，只会显示该轴，其余轴会隐藏。不按任何键时三个轴都显示。",
+      "seg": "tips"
+    },
+    "Los circulos giran con la pieza mientras la rotas y, al dejar de girar, vuelven a su forma normal (la pieza se queda girada). Desactivado: los circulos conservan el giro acumulado.": {
+      "src": "Los circulos giran con la pieza mientras la rotas y, al dejar de girar, vuelven a su forma normal (la pieza se queda girada). Desactivado: los circulos conservan el giro acumulado.",
+      "zh": "旋转部件时，圆环会跟着一起转，停手后又恢复原样（部件保持已旋转的角度）。关闭时：圆环会保留累积的旋转角度。",
+      "seg": "tips"
+    },
+    "Show": {
+      "src": "Show",
+      "zh": "显示",
+      "seg": "tips"
+    },
+    "Mientras mantienes una tecla de mover (X, C o V) se ocultan los circulos de rotacion y se ve solo una linea con puntas, tallo y guiones <-- - - - --> a lo largo del eje en que mueves la pieza.": {
+      "src": "Mientras mantienes una tecla de mover (X, C o V) se ocultan los circulos de rotacion y se ve solo una linea con puntas, tallo y guiones <-- - - - --> a lo largo del eje en que mueves la pieza.",
+      "zh": "按住移动键（X、C 或 V）时，旋转圆环会隐藏，只显示一条带箭头、轴线和短划的直线 <-- - - - -->，沿你移动建筑的那个轴延伸。",
+      "seg": "tips"
+    },
+    "Preview": {
+      "src": "Preview",
+      "zh": "预览",
+      "seg": "tips"
+    },
+    "VISTA PREVIA: mantiene visible la linea de movimiento (en lugar de los circulos de rotacion) mientras estas en modo construccion con una pieza elegida, para poder ajustar su aspecto desde el gestor de configuracion sin pulsar las teclas de mover. Desactivala al terminar.": {
+      "src": "VISTA PREVIA: mantiene visible la linea de movimiento (en lugar de los circulos de rotacion) mientras estas en modo construccion con una pieza elegida, para poder ajustar su aspecto desde el gestor de configuracion sin pulsar las teclas de mover. Desactivala al terminar.",
+      "zh": "预览视图：当你在建造模式下选好了部件时，保持显示移动轴线（而不是旋转圆环），这样你就能在不按移动键的情况下，从配置管理器中调整它的外观。用完后请关闭。",
+      "seg": "tips"
+    },
+    "Color": {
+      "src": "Color",
+      "zh": "颜色",
+      "seg": "tips"
+    },
+    "Color y opacidad de la linea de movimiento (amarillo por defecto).": {
+      "src": "Color y opacidad de la linea de movimiento (amarillo por defecto).",
+      "zh": "移动线的颜色和透明度（默认为黄色）。",
+      "seg": "tips"
+    },
+    "Brightness": {
+      "src": "Brightness",
+      "zh": "亮度",
+      "seg": "tips"
+    },
+    "Los tres": {
+      "src": "Los tres",
+      "zh": "三者全部",
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "seg": "tips"
+    },
+    "Apply": {
+      "src": "Apply",
+      "zh": "应用",
+      "seg": "tips"
+    },
+    "Ring": {
+      "src": "Ring",
+      "zh": "戒指",
+      "seg": "tips"
+    },
+    "Repair": {
+      "src": "Repair",
+      "zh": "修理",
+      "seg": "tips"
+    },
+    "[config]": {
+      "src": "[config]",
+      "zh": "[配置]",
+      "seg": "tips"
+    },
+    "Forward": {
+      "src": "Forward",
+      "zh": "前进",
+      "seg": "tips"
+    },
+    "Backward": {
+      "src": "Backward",
+      "zh": "后退",
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "seg": "tips"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "水",
+      "seg": "tips"
+    },
+    "circlet": {
+      "src": "circlet",
+      "zh": "头环",
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "seg": "tips"
+    },
+    "ADVANCED BUILDING": {
+      "src": "ADVANCED BUILDING",
+      "zh": "高级建造",
+      "seg": "tips"
+    },
+    "PIECE ROTATION": {
+      "src": "PIECE ROTATION",
+      "zh": "部件旋转",
+      "seg": "tips"
+    },
+    "PIECE POSITION": {
+      "src": "PIECE POSITION",
+      "zh": "部件位置",
+      "seg": "tips"
+    },
+    "Rotate on Y": {
+      "src": "Rotate on Y",
+      "zh": "绕 Y 轴旋转",
+      "seg": "tips"
+    },
+    "Rotate on X": {
+      "src": "Rotate on X",
+      "zh": "绕 X 轴旋转",
+      "seg": "tips"
+    },
+    "Rotate on Z": {
+      "src": "Rotate on Z",
+      "zh": "绕 Z 轴旋转",
+      "seg": "tips"
+    },
+    "Axes": {
+      "src": "Axes",
+      "zh": "斧类",
+      "seg": "tips"
+    },
+    "Reset Rotation": {
+      "src": "Reset Rotation",
+      "zh": "重置旋转",
+      "seg": "tips"
+    },
+    "Rotation Precision:": {
+      "src": "Rotation Precision:",
+      "zh": "旋转精度：",
+      "seg": "tips"
+    },
+    "Large Step:": {
+      "src": "Large Step:",
+      "zh": "大移动幅度：",
+      "seg": "tips"
+    },
+    "Fine Step:": {
+      "src": "Fine Step:",
+      "zh": "微调幅度：",
+      "seg": "tips"
+    },
+    "Reset Position": {
+      "src": "Reset Position",
+      "zh": "重置位置",
+      "seg": "tips"
+    },
+    "Hold this key and use the mouse wheel to rotate on the X axis (red circle).": {
+      "src": "Hold this key and use the mouse wheel to rotate on the X axis (red circle).",
+      "zh": "按住这个键并滚动滚轮，即可绕 X 轴旋转（红色圆圈）。",
+      "seg": "tips"
+    },
+    "Hold this key and use the mouse wheel to rotate on the Z axis (blue circle). With no key held, the wheel rotates on Y (green circle).": {
+      "src": "Hold this key and use the mouse wheel to rotate on the Z axis (blue circle). With no key held, the wheel rotates on Y (green circle).",
+      "zh": "按住这个键并滚动滚轮，即可绕 Z 轴旋转（蓝色圆圈）。不按任何键时，滚轮绕 Y 轴旋转（绿色圆圈）。",
+      "seg": "tips"
+    },
+    "Press this key to reset the selected axis to zero (the one of the key you are holding; Y if you hold none).": {
+      "src": "Press this key to reset the selected axis to zero (the one of the key you are holding; Y if you hold none).",
+      "zh": "按这个键把当前选中的轴归零（也就是你正按着的那个键对应的轴；什么都没按就是 Y 轴）。",
+      "seg": "tips"
+    },
+    "Press this key to reset the rotation of all axes to zero.": {
+      "src": "Press this key to reset the rotation of all axes to zero.",
+      "zh": "按这个键把所有轴的旋转角度归零。",
+      "seg": "tips"
+    },
+    "Switches the axes between global (aligned with the world) and local (aligned with the piece), like in Blender. The piece keeps its rotation.": {
+      "src": "Switches the axes between global (aligned with the world) and local (aligned with the piece), like in Blender. The piece keeps its rotation.",
+      "zh": "在世界坐标（与整个世界对齐）和本地坐标（与建筑对齐）之间切换坐标轴，类似于 Blender。建筑本身保持原有朝向。",
+      "seg": "tips"
+    },
+    "Press this key to copy the rotation of the piece you are aiming at (without changing the piece you are about to build).": {
+      "src": "Press this key to copy the rotation of the piece you are aiming at (without changing the piece you are about to build).",
+      "zh": "按这个键可以复制你正瞄准的构件的旋转角度（不会改变你即将建造的构件）。",
+      "seg": "tips"
+    },
+    "Flips the piece: its back face ends up in front. It turns 180 degrees around the piece's own vertical axis, so it keeps its tilt (for example the X axis one). Only while advanced building is active. If it shares its key with CopyPieceRotation (T), holding Shift only flips.": {
+      "src": "Flips the piece: its back face ends up in front. It turns 180 degrees around the piece's own vertical axis, so it keeps its tilt (for example the X axis one). Only while advanced building is active. If it shares its key with CopyPieceRotation (T), holding Shift only flips.",
+      "zh": "翻转构件：让它转到背面朝前。它会绕构件自身的垂直轴旋转 180 度，因此会保留原有的倾斜（例如 X 轴上的倾斜）。仅在高级建造启用时有效。如果它与「复制构件旋转」(T) 共用按键，按住 Shift 时只执行翻转。",
+      "seg": "tips"
+    },
+    "Press this key to select the piece you are aiming at as the piece to build, with its rotation.": {
+      "src": "Press this key to select the piece you are aiming at as the piece to build, with its rotation.",
+      "zh": "按这个键把你正瞄准的构件设为要建造的构件，并沿用它的旋转角度。",
+      "seg": "tips"
+    },
+    "Doubles the current snap divisions.": {
+      "src": "Doubles the current snap divisions.",
+      "zh": "将当前的吸附分格加倍。",
+      "seg": "tips"
+    },
+    "Halves the current snap divisions.": {
+      "src": "Halves the current snap divisions.",
+      "zh": "将当前的吸附分格减半。",
+      "seg": "tips"
+    },
+    "Turns the mod's free rotation on or off (gizmo, axes and rotation shortcuts). When off, rotation is Valheim's own. It does not holster or draw your weapon.": {
+      "src": "Turns the mod's free rotation on or off (gizmo, axes and rotation shortcuts). When off, rotation is Valheim's own. It does not holster or draw your weapon.",
+      "zh": "开启或关闭本模块的自由旋转（旋转手柄、坐标轴和旋转快捷键）。关闭时使用英灵神殿自带的旋转方式。它不会收起或拔出你的武器。",
+      "seg": "tips"
+    },
+    "Freezes the piece position where it is (toggle). You can keep rotating it; it unfreezes when you place it.": {
+      "src": "Freezes the piece position where it is (toggle). You can keep rotating it; it unfreezes when you place it.",
+      "zh": "把构件的位置就地固定住（可切换）。你仍可继续旋转它；放下时自动解除固定。",
+      "seg": "tips"
+    },
+    "Shows the three rotation circles around the piece while building.": {
+      "src": "Shows the three rotation circles around the piece while building.",
+      "zh": "建造时显示构件周围的三个旋转圈。",
+      "seg": "tips"
+    },
+    "With global axes (F3) the gizmo and the center of rotation go to the point you are aiming at (the crosshair cursor; it does not move when the piece turns) and the piece orbits around it as it rotates; with local axes the gizmo returns to the piece and it rotates around itself. When off, the gizmo is always on the piece and it always rotates around itself.": {
+      "src": "With global axes (F3) the gizmo and the center of rotation go to the point you are aiming at (the crosshair cursor; it does not move when the piece turns) and the piece orbits around it as it rotates; with local axes the gizmo returns to the piece and it rotates around itself. When off, the gizmo is always on the piece and it always rotates around itself.",
+      "zh": "用世界轴（F3）时，操作手柄和旋转中心会跑到你瞄准的那个点（准星位置；部件转动时它不会跟着动），部件旋转时就绕着它转；用局部轴时，手柄会回到部件上，部件绕自身旋转。关闭此项时，手柄永远在部件上，部件也永远绕自身旋转。",
+      "seg": "tips"
+    },
+    "With local axes the gizmo and the rotation go to the center of the piece (the middle of its meshes) and it rotates around its center, even if its origin is at the base or at one end (walls, poles, beams). When off, the center is the piece's origin, like in the normal game.": {
+      "src": "With local axes the gizmo and the rotation go to the center of the piece (the middle of its meshes) and it rotates around its center, even if its origin is at the base or at one end (walls, poles, beams). When off, the center is the piece's origin, like in the normal game.",
+      "zh": "用局部轴时，手柄和旋转中心会落到部件的中心（也就是它各个网格的中点），部件便绕自己的中心旋转，即使它的原点在底部或某一端（墙、立柱、横梁）也一样。关闭此项时，中心就是部件的原点，跟普通游戏里一样。",
+      "seg": "tips"
+    },
+    "When advanced building is turned on (Shift + R), the rotation circles appear spinning and smaller, and settle into place with the same motion they use to return after rotating an axis.": {
+      "src": "When advanced building is turned on (Shift + R), the rotation circles appear spinning and smaller, and settle into place with the same motion they use to return after rotating an axis.",
+      "zh": "开启高级建造（Shift + R）时，旋转圆环会一边转一边缩小地出现，然后以它们转动某个轴之后归位时同样的动作稳定到位。",
+      "seg": "tips"
+    },
+    "Size at which the circles appear compared to their normal size (1 = no size change).": {
+      "src": "Size at which the circles appear compared to their normal size (1 = no size change).",
+      "zh": "圆圈显示时相对于平时的大小（1 = 不改变大小）。",
+      "seg": "tips"
+    },
+    "How fast the circles settle when they appear, in seconds (higher = slower). The normal return after rotating an axis uses 0.1.": {
+      "src": "How fast the circles settle when they appear, in seconds (higher = slower). The normal return after rotating an axis uses 0.1.",
+      "zh": "圆圈出现时归位得多快，单位为秒（数值越大越慢）。转动某个轴之后，正常的归位用的是 0.1。",
+      "seg": "tips"
+    },
+    "Color of the X axis circle.": {
+      "src": "Color of the X axis circle.",
+      "zh": "X 轴圆圈的颜色。",
+      "seg": "tips"
+    },
+    "Color of the Y axis circle.": {
+      "src": "Color of the Y axis circle.",
+      "zh": "Y 轴圆圈的颜色。",
+      "seg": "tips"
+    },
+    "Color of the Z axis circle.": {
+      "src": "Color of the Z axis circle.",
+      "zh": "Z 轴圆圈的颜色。",
+      "seg": "tips"
+    },
+    "While you hold an axis key (X or Z), only that axis is shown and the others are hidden. With no keys, all three are shown.": {
+      "src": "While you hold an axis key (X or Z), only that axis is shown and the others are hidden. With no keys, all three are shown.",
+      "zh": "按住某个轴键（X 或 Z）时，只显示那条轴，其余隐藏。没按键时，三条轴都显示。",
+      "seg": "tips"
+    },
+    "Seconds that only the axis you just turned with the wheel stays visible (also Y, which has no key) before the others reappear. Low values = they reappear almost immediately. 0 = the axis is isolated only while you hold the X or Z key.": {
+      "src": "Seconds that only the axis you just turned with the wheel stays visible (also Y, which has no key) before the others reappear. Low values = they reappear almost immediately. 0 = the axis is isolated only while you hold the X or Z key.",
+      "zh": "用滚轮刚转过的那个轴（也包括没有按键的 Y 轴）在其他轴重新出现前保持单独可见的秒数。数值越低 = 其他轴几乎立刻重现。0 = 仅在你按住 X 或 Z 键时单独显示该轴。",
+      "seg": "tips"
+    },
+    "The circles spin with the piece while you rotate it and, when you stop, return to their normal shape (the piece stays rotated). When off, the circles keep the accumulated spin.": {
+      "src": "The circles spin with the piece while you rotate it and, when you stop, return to their normal shape (the piece stays rotated). When off, the circles keep the accumulated spin.",
+      "zh": "旋转建筑时，圆圈会随之一起转，停下后恢复原状（建筑仍保持旋转后的朝向）。关闭时，圆圈会保留累积的旋转。",
+      "seg": "tips"
+    },
+    "Gizmo opacity (0 = invisible, 1 = opaque). Replaces the alpha channel of the colors. The active axis is shown more opaque.": {
+      "src": "Gizmo opacity (0 = invisible, 1 = opaque). Replaces the alpha channel of the colors. The active axis is shown more opaque.",
+      "zh": "操控轴的不透明度（0 = 看不见，1 = 完全不透明）。会替换颜色中的透明通道。当前激活的轴会显示得更不透明。",
+      "seg": "tips"
+    },
+    "Multiplier for the gizmo size relative to the piece size.": {
+      "src": "Multiplier for the gizmo size relative to the piece size.",
+      "zh": "操作控件相对建筑大小的倍数。",
+      "seg": "tips"
+    },
+    "Emission (brightness) factor of the X circle.": {
+      "src": "Emission (brightness) factor of the X circle.",
+      "zh": "X 圆环的发光（亮度）强度。",
+      "seg": "tips"
+    },
+    "Emission (brightness) factor of the Y circle.": {
+      "src": "Emission (brightness) factor of the Y circle.",
+      "zh": "Y 圆环的发光（亮度）强度。",
+      "seg": "tips"
+    },
+    "Emission (brightness) factor of the Z circle.": {
+      "src": "Emission (brightness) factor of the Z circle.",
+      "zh": "Z 圆环的发光（亮度）强度。",
+      "seg": "tips"
+    },
+    "Hold this key and turn the mouse wheel to move the piece forward / back. While the key is held, the wheel does not rotate the piece.": {
+      "src": "Hold this key and turn the mouse wheel to move the piece forward / back. While the key is held, the wheel does not rotate the piece.",
+      "zh": "按住这个键并滚动滚轮，即可把部件前后移动。按住该键期间，滚轮不会旋转部件。",
+      "seg": "tips"
+    },
+    "Hold this key and turn the mouse wheel to move the piece left / right.": {
+      "src": "Hold this key and turn the mouse wheel to move the piece left / right.",
+      "zh": "按住这个键并滚动滚轮，即可把部件左右移动。",
+      "seg": "tips"
+    },
+    "Hold this key and turn the mouse wheel to move the piece up / down. If it is the same key as the reset-rotation one (V), a quick tap without using the wheel resets the rotation.": {
+      "src": "Hold this key and turn the mouse wheel to move the piece up / down. If it is the same key as the reset-rotation one (V), a quick tap without using the wheel resets the rotation.",
+      "zh": "按住这个键并滚动滚轮，即可把部件上下移动。如果它和重置旋转的键（V）是同一个键，那么不滚轮只轻按一下就会重置旋转。",
+      "seg": "tips"
+    },
+    "Hold this key together with a move key while turning the wheel to use the large step (MoveAmountLarge) instead of MoveAmount.": {
+      "src": "Hold this key together with a move key while turning the wheel to use the large step (MoveAmountLarge) instead of MoveAmount.",
+      "zh": "按住这个键，同时按住某个移动键并滚动滚轮，就会改用大移动幅度（MoveAmountLarge）而不是 MoveAmount。",
+      "seg": "tips"
+    },
+    "Hold this key together with a move key while turning the wheel to use the fine step (MoveAmountFine) instead of MoveAmount. If you also hold the large-step key, the fine step wins.": {
+      "src": "Hold this key together with a move key while turning the wheel to use the fine step (MoveAmountFine) instead of MoveAmount. If you also hold the large-step key, the fine step wins.",
+      "zh": "按住这个键，同时按住某个移动键并滚动滚轮，就会改用微调移动幅度（MoveAmountFine）而不是 MoveAmount。如果同时还按着大移动幅度键，以微调为准。",
+      "seg": "tips"
+    },
+    "Press this key to reset the piece position: removes the offset you made with the move keys. If it shares its key with a move key (V), with Ctrl it only resets.": {
+      "src": "Press this key to reset the piece position: removes the offset you made with the move keys. If it shares its key with a move key (V), with Ctrl it only resets.",
+      "zh": "按这个键重置构件位置：清除你用移动键做出的偏移。如果它和某个移动键共用同一个键（V），按住 Ctrl 时就只执行重置。",
+      "seg": "tips"
+    },
+    "Meters the piece moves per step.": {
+      "src": "Meters the piece moves per step.",
+      "zh": "建筑每次移动的距离（米）。",
+      "seg": "tips"
+    },
+    "Meters the piece moves per step with the large-step key.": {
+      "src": "Meters the piece moves per step with the large-step key.",
+      "zh": "按大步键时，建筑每次移动的距离（米）。",
+      "seg": "tips"
+    },
+    "Meters the piece moves per step with the fine-step key.": {
+      "src": "Meters the piece moves per step with the fine-step key.",
+      "zh": "按微调键时，建筑每次移动的距离（米）。",
+      "seg": "tips"
+    },
+    "Removes the offset when you pick a different piece or holster the hammer. Placing a piece does NOT remove it (use ResetOffsetOnPlace for that), so you can keep placing identical pieces in the same spot.": {
+      "src": "Removes the offset when you pick a different piece or holster the hammer. Placing a piece does NOT remove it (use ResetOffsetOnPlace for that), so you can keep placing identical pieces in the same spot.",
+      "zh": "当你选择别的建筑、或收起锤子时清除偏移。放置建筑并不会清除（那要用 ResetOffsetOnPlace），这样你就能在同一位置连续放置相同的建筑。",
+      "seg": "tips"
+    },
+    "Removes the offset after placing each piece.": {
+      "src": "Removes the offset after placing each piece.",
+      "zh": "每放置一块建筑后清除偏移。",
+      "seg": "tips"
+    },
+    "Camara libre|FreeCamKey": {
+      "src": "Camara libre|FreeCamKey",
+      "zh": "自由镜头|自由镜头按键",
+      "seg": "tips"
+    },
+    "Turns the free camera on and off: the camera detaches from the character (who stays still) and moves freely so you can place pieces in spots you could not reach. Look with the mouse, W A S D move, Space goes up, Control goes down and Shift speeds up. It turns off when you press this key again, when you holster the hammer (or tool) or when you leave workbench range.": {
+      "src": "Turns the free camera on and off: the camera detaches from the character (who stays still) and moves freely so you can place pieces in spots you could not reach. Look with the mouse, W A S D move, Space goes up, Control goes down and Shift speeds up. It turns off when you press this key again, when you holster the hammer (or tool) or when you leave workbench range.",
+      "zh": "开启／关闭自由视角：视角会脱离角色（角色原地不动）并自由移动，这样你就能把部件放到原本够不着的位置。用鼠标看，W A S D 移动，空格上升，Control 下降，Shift 加速。再次按下此键、收起锤子（或工具）或离开工作台范围时，自由视角会关闭。",
+      "seg": "tips"
+    },
+    "Camara libre|RequireWorkbench": {
+      "src": "Camara libre|RequireWorkbench",
+      "zh": "自由镜头|需要工作台",
+      "seg": "tips"
+    },
+    "To turn on the free camera (and keep it on) there must be a workbench within StationRange of the character. If you leave that range, it turns off.": {
+      "src": "To turn on the free camera (and keep it on) there must be a workbench within StationRange of the character. If you leave that range, it turns off.",
+      "zh": "要开启自由视角（并让它保持开启），角色附近必须有工作台在其作用范围内。一旦离开这个范围，自由视角就会关闭。",
+      "seg": "tips"
+    },
+    "Camara libre|StationName": {
+      "src": "Camara libre|StationName",
+      "zh": "自由镜头|工作台名称",
+      "seg": "tips"
+    },
+    "Name of the station that must be nearby ($piece_workbench = workbench). Its own range (StationRange) is used; the station's area of effect is not modified.": {
+      "src": "Name of the station that must be nearby ($piece_workbench = workbench). Its own range (StationRange) is used; the station's area of effect is not modified.",
+      "zh": "必须位于附近的设施名称（$piece_workbench＝工作台）。使用该设施自身的范围（StationRange）；不会修改设施的生效区域。",
+      "seg": "tips"
+    },
+    "Camara libre|StationRange": {
+      "src": "Camara libre|StationRange",
+      "zh": "自由镜头|工作台范围",
+      "seg": "tips"
+    },
+    "Maximum distance, in meters, between the character and the workbench.": {
+      "src": "Maximum distance, in meters, between the character and the workbench.",
+      "zh": "角色与工作台之间的最大距离（米）。",
+      "seg": "tips"
+    },
+    "Camara libre|MaxDistance": {
+      "src": "Camara libre|MaxDistance",
+      "zh": "自由镜头|最远距离",
+      "seg": "tips"
+    },
+    "Maximum distance, in meters, the camera can move away from the character.": {
+      "src": "Maximum distance, in meters, the camera can move away from the character.",
+      "zh": "镜头可以离开角色的最大距离（米）。",
+      "seg": "tips"
+    },
+    "Camara libre|CircletLight": {
+      "src": "Camara libre|CircletLight",
+      "zh": "自由镜头|头环灯光",
+      "seg": "tips"
+    },
+    "The light of the equipped Dvergr circlet (also in slots added by other mods) follows the camera.": {
+      "src": "The light of the equipped Dvergr circlet (also in slots added by other mods) follows the camera.",
+      "zh": "已装备的矮人头环（包括其它 MOD 添加的槽位）发出的光会跟随相机。",
+      "seg": "tips"
+    },
+    "Camara libre|CircletLightRange": {
+      "src": "Camara libre|CircletLightRange",
+      "zh": "自由镜头|头环灯光范围",
+      "seg": "tips"
+    },
+    "Range of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own range.": {
+      "src": "Range of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own range.",
+      "zh": "光环的光跟随镜头时的照射范围。0 = 使用所装备光环自带的射程。",
+      "seg": "tips"
+    },
+    "Camara libre|CircletLightIntensity": {
+      "src": "Camara libre|CircletLightIntensity",
+      "zh": "自由镜头|头环灯光强度",
+      "seg": "tips"
+    },
+    "Intensity of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own intensity.": {
+      "src": "Intensity of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own intensity.",
+      "zh": "头环之光跟随镜头时的亮度。0 = 沿用已装备头环的亮度。",
+      "seg": "tips"
+    },
+    "Area repair: when you repair a piece with the hammer, damaged pieces around it are repaired too (within AreaRadius). Always on; set it to false to turn it off.": {
+      "src": "Area repair: when you repair a piece with the hammer, damaged pieces around it are repaired too (within AreaRadius). Always on; set it to false to turn it off.",
+      "zh": "范围修复：用锤子修好一个部件时，它周围（范围内）的损坏部件也会一并修好。默认开启，关掉即可。",
+      "seg": "tips"
+    },
+    "Meters around the repaired piece in which other damaged pieces are also repaired.": {
+      "src": "Meters around the repaired piece in which other damaged pieces are also repaired.",
+      "zh": "修复某块建筑后，其周围这个范围内受损的部件也会一并修复。",
+      "seg": "tips"
+    },
+    "While you hold a move key (X, C or V) the rotation circles are hidden and you only see a line with heads, stem and dashes <-- - - - --> along the axis you are moving the piece on.": {
+      "src": "While you hold a move key (X, C or V) the rotation circles are hidden and you only see a line with heads, stem and dashes <-- - - - --> along the axis you are moving the piece on.",
+      "zh": "按住平移键（X、C 或 V）时，旋转圆环会隐藏，你只会看到一条带箭头的线，有主干也有短划 <-- - - - -->，沿着你正在平移这个部件的那条轴。",
+      "seg": "tips"
+    },
+    "Color and opacity of the move line (yellow by default).": {
+      "src": "Color and opacity of the move line (yellow by default).",
+      "zh": "移动线的颜色和透明度（默认为黄色）。",
+      "seg": "tips"
+    },
+    "Length of the line relative to the piece size (1 = side to side of the gizmo). Measured from one head to the other.": {
+      "src": "Length of the line relative to the piece size (1 = side to side of the gizmo). Measured from one head to the other.",
+      "zh": "线的长度相对部件大小的比例（1 = 与操作器两侧齐平）。从一个箭头量到另一个箭头。",
+      "seg": "tips"
+    },
+    "Moves the whole line to the right (positive) or left (negative) of the piece, in meters.": {
+      "src": "Moves the whole line to the right (positive) or left (negative) of the piece, in meters.",
+      "zh": "把整条线从建筑向右（正数）或向左（负数）移动，单位为米。",
+      "seg": "tips"
+    },
+    "Moves the whole line up (positive) or down (negative) from the piece, in meters.": {
+      "src": "Moves the whole line up (positive) or down (negative) from the piece, in meters.",
+      "zh": "把整条线从建筑向上（正数）或向下（负数）移动，单位为米。",
+      "seg": "tips"
+    },
+    "Moves the whole line forward (positive) or back (negative) from the piece, in meters.": {
+      "src": "Moves the whole line forward (positive) or back (negative) from the piece, in meters.",
+      "zh": "把整条线从建筑向前（正数）或向后（负数）移动，单位为米。",
+      "seg": "tips"
+    },
+    "m": {
+      "src": "m",
+      "zh": "m"
+    }
+  },
+  "tables": {
+    "AichoBuildGizmo.BuildPanel": {
+      "Arial": "Arial",
+      "SegoeUI": "Segoe UI",
+      "Verdana": "Verdana",
+      "Tahoma": "Tahoma",
+      "Calibri": "Calibri"
+    },
+    "AichoBuildGizmo.Loc": {
+      "CONSTRUCCIÓN AVANZADA": "ADVANCED BUILDING",
+      "ROTACIÓN DE PIEZAS": "PIECE ROTATION",
+      "POSICIÓN DE PIEZAS": "PIECE POSITION",
+      "Construcción Avanzada": "Advanced Building",
+      "Cámara libre": "Free Camera",
+      "Congelar Pieza": "Freeze Piece",
+      "Voltear pieza": "Flip Piece",
+      "Girar en Y": "Rotate on Y",
+      "Girar en X": "Rotate on X",
+      "Girar en Z": "Rotate on Z",
+      "Ejes": "Axes",
+      "Local": "Local",
+      "Global": "Global",
+      "Reiniciar rotación": "Reset Rotation",
+      "Copiar rotación": "Copy Rotation",
+      "Precisión de rotación:": "Rotation Precision:",
+      "Paso grande:": "Large Step:",
+      "Paso fino:": "Fine Step:",
+      "Adelante / Atrás": "Forward / Back",
+      "Izquierda / Derecha": "Left / Right",
+      "Subir / Bajar": "Up / Down",
+      "Reiniciar posición": "Reset Position",
+      "Salir de construcción avanzada": "Exit Advanced Building",
+      "Falta un banco de Trabajo": "Workbench Required"
+    },
+    "AichoBuildGizmo.LocConfig": {
+      "Keys|XRotationKey": "Hold this key and use the mouse wheel to rotate on the X axis (red circle).",
+      "Keys|ZRotationKey": "Hold this key and use the mouse wheel to rotate on the Z axis (blue circle). With no key held, the wheel rotates on Y (green circle).",
+      "Keys|ResetRotationKey": "Press this key to reset the selected axis to zero (the one of the key you are holding; Y if you hold none).",
+      "Keys|ResetAllRotationKey": "Press this key to reset the rotation of all axes to zero.",
+      "Keys|ToggleAxesKey": "Switches the axes between global (aligned with the world) and local (aligned with the piece), like in Blender. The piece keeps its rotation.",
+      "Keys|CopyPieceRotation": "Press this key to copy the rotation of the piece you are aiming at (without changing the piece you are about to build).",
+      "Keys|FlipPieceKey": "Flips the piece: its back face ends up in front. It turns 180 degrees around the piece's own vertical axis, so it keeps its tilt (for example the X axis one). Only while advanced building is active. If it shares its key with CopyPieceRotation (T), holding Shift only flips.",
+      "Keys|SelectTargetPieceKey": "Press this key to select the piece you are aiming at as the piece to build, with its rotation.",
+      "Keys|SnapDivisionsIncreaseKey": "Doubles the current snap divisions.",
+      "Keys|SnapDivisionsDecreaseKey": "Halves the current snap divisions.",
+      "Keys|RotationModeKey": "Turns the mod's free rotation on or off (gizmo, axes and rotation shortcuts). When off, rotation is Valheim's own. It does not holster or draw your weapon.",
+      "Keys|FreezeKey": "Freezes the piece position where it is (toggle). You can keep rotating it; it unfreezes when you place it.",
+      "UI|ShowGizmo": "Shows the three rotation circles around the piece while building.",
+      "UI|GlobalPivotAtCursor": "With global axes (F3) the gizmo and the center of rotation go to the point you are aiming at (the crosshair cursor; it does not move when the piece turns) and the piece orbits around it as it rotates; with local axes the gizmo returns to the piece and it rotates around itself. When off, the gizmo is always on the piece and it always rotates around itself.",
+      "UI|LocalPivotAtCenter": "With local axes the gizmo and the rotation go to the center of the piece (the middle of its meshes) and it rotates around its center, even if its origin is at the base or at one end (walls, poles, beams). When off, the center is the piece's origin, like in the normal game.",
+      "UI|GizmoIntro": "When advanced building is turned on (Shift + R), the rotation circles appear spinning and smaller, and settle into place with the same motion they use to return after rotating an axis.",
+      "UI|GizmoIntroScale": "Size at which the circles appear compared to their normal size (1 = no size change).",
+      "UI|GizmoIntroSeconds": "How fast the circles settle when they appear, in seconds (higher = slower). The normal return after rotating an axis uses 0.1.",
+      "UI|XGizmoColor": "Color of the X axis circle.",
+      "UI|YGizmoColor": "Color of the Y axis circle.",
+      "UI|ZGizmoColor": "Color of the Z axis circle.",
+      "UI|HideUnselectedAxes": "While you hold an axis key (X or Z), only that axis is shown and the others are hidden. With no keys, all three are shown.",
+      "UI|AxisFocusHold": "Seconds that only the axis you just turned with the wheel stays visible (also Y, which has no key) before the others reappear. Low values = they reappear almost immediately. 0 = the axis is isolated only while you hold the X or Z key.",
+      "UI|RingsReturnToNormal": "The circles spin with the piece while you rotate it and, when you stop, return to their normal shape (the piece stays rotated). When off, the circles keep the accumulated spin.",
+      "UI|GizmoOpacity": "Gizmo opacity (0 = invisible, 1 = opaque). Replaces the alpha channel of the colors. The active axis is shown more opaque.",
+      "UI|GizmoSizeMultiplier": "Multiplier for the gizmo size relative to the piece size.",
+      "UI|EmissionFactorX": "Emission (brightness) factor of the X circle.",
+      "UI|EmissionFactorY": "Emission (brightness) factor of the Y circle.",
+      "UI|EmissionFactorZ": "Emission (brightness) factor of the Z circle.",
+      "Move|MoveForwardKey": "Hold this key and turn the mouse wheel to move the piece forward / back. While the key is held, the wheel does not rotate the piece.",
+      "Move|MoveSidewaysKey": "Hold this key and turn the mouse wheel to move the piece left / right.",
+      "Move|MoveVerticalKey": "Hold this key and turn the mouse wheel to move the piece up / down. If it is the same key as the reset-rotation one (V), a quick tap without using the wheel resets the rotation.",
+      "Move|MoveWheelLargeStepKey": "Hold this key together with a move key while turning the wheel to use the large step (MoveAmountLarge) instead of MoveAmount.",
+      "Move|MoveWheelFineStepKey": "Hold this key together with a move key while turning the wheel to use the fine step (MoveAmountFine) instead of MoveAmount. If you also hold the large-step key, the fine step wins.",
+      "Move|ResetPositionKey": "Press this key to reset the piece position: removes the offset you made with the move keys. If it shares its key with a move key (V), with Ctrl it only resets.",
+      "Move|MoveAmount": "Meters the piece moves per step.",
+      "Move|MoveAmountLarge": "Meters the piece moves per step with the large-step key.",
+      "Move|MoveAmountFine": "Meters the piece moves per step with the fine-step key.",
+      "Move|ResetOffsetOnPieceChange": "Removes the offset when you pick a different piece or holster the hammer. Placing a piece does NOT remove it (use ResetOffsetOnPlace for that), so you can keep placing identical pieces in the same spot.",
+      "Move|ResetOffsetOnPlace": "Removes the offset after placing each piece.",
+      "Camara libre|FreeCamKey": "Turns the free camera on and off: the camera detaches from the character (who stays still) and moves freely so you can place pieces in spots you could not reach. Look with the mouse, W A S D move, Space goes up, Control goes down and Shift speeds up. It turns off when you press this key again, when you holster the hammer (or tool) or when you leave workbench range.",
+      "Camara libre|RequireWorkbench": "To turn on the free camera (and keep it on) there must be a workbench within StationRange of the character. If you leave that range, it turns off.",
+      "Camara libre|StationName": "Name of the station that must be nearby ($piece_workbench = workbench). Its own range (StationRange) is used; the station's area of effect is not modified.",
+      "Camara libre|StationRange": "Maximum distance, in meters, between the character and the workbench.",
+      "Camara libre|MaxDistance": "Maximum distance, in meters, the camera can move away from the character.",
+      "Camara libre|CircletLight": "The light of the equipped Dvergr circlet (also in slots added by other mods) follows the camera.",
+      "Camara libre|CircletLightRange": "Range of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own range.",
+      "Camara libre|CircletLightIntensity": "Intensity of the circlet light while it follows the camera. 0 = keeps the equipped circlet's own intensity.",
+      "Reparacion|AreaRepair": "Area repair: when you repair a piece with the hammer, damaged pieces around it are repaired too (within AreaRadius). Always on; set it to false to turn it off.",
+      "Reparacion|AreaRadius": "Meters around the repaired piece in which other damaged pieces are also repaired.",
+      "MoveLine|Show": "While you hold a move key (X, C or V) the rotation circles are hidden and you only see a line with heads, stem and dashes <-- - - - --> along the axis you are moving the piece on.",
+      "MoveLine|Color": "Color and opacity of the move line (yellow by default).",
+      "MoveLine|Length": "Length of the line relative to the piece size (1 = side to side of the gizmo). Measured from one head to the other.",
+      "MoveLine|OffsetX": "Moves the whole line to the right (positive) or left (negative) of the piece, in meters.",
+      "MoveLine|OffsetY": "Moves the whole line up (positive) or down (negative) from the piece, in meters.",
+      "MoveLine|OffsetZ": "Moves the whole line forward (positive) or back (negative) from the piece, in meters."
+    },
+    "AichoBuildGizmo.PanelValues": {
+      "Panel|FontBold": "true",
+      "Panel|PanelCornerRadius": "11.93427",
+      "Panel|AlignLabels": "true",
+      "Panel|PanelGap": "12",
+      "Panel|PanelWidth": "0",
+      "Panel|Scale": "0.5211267",
+      "Panel|MarginRight": "12.7324",
+      "Panel|MarginBottom": "99.29579",
+      "Botones|KeyFont": "Arial",
+      "Botones|KeyTextScale": "1.7",
+      "Botones|KeyBoxScale": "0.8356807",
+      "Botones|KeyBoxOpacity": "1",
+      "Botones|KeyRoundness": "0.5760563",
+      "Botones|KeyOutlineOpacity": "0.6",
+      "Botones|KeyOutlineThickness": "0.2723005",
+      "Interruptor|ToggleScale": "1.266197",
+      "Interruptor|ToggleRoundness": "1",
+      "Interruptor|ToggleOutlineOpacity": "0",
+      "Interruptor|ToggleOutlineThickness": "0.2",
+      "Interruptor|ToggleOffsetX": "136.6197",
+      "Interruptor|ToggleOffsetY": "-4.819452E-08",
+      "Textos Rotacion y Posicion|DegreesTextScale": "1.126761",
+      "Textos Rotacion y Posicion|TextOffsetX": "50.70423",
+      "Textos Rotacion y Posicion|TextOffsetY": "0",
+      "Textos Rotacion y Posicion|DegreesOffsetX": "-81.69014",
+      "Textos Rotacion y Posicion|DegreesOffsetY": "0",
+      "Iconos Rotacion y Posicion|IconScale": "1",
+      "Iconos Rotacion y Posicion|IconOffsetX": "2.816901",
+      "Iconos Rotacion y Posicion|IconOffsetY": "0",
+      "Panel Principal|BackgroundOpacity": "0.657277",
+      "Panel Principal|TextScale": "1.457747",
+      "Panel Principal|LabelFont": "Hud",
+      "Panel Principal|SeparatorFont": "Hud",
+      "Panel Principal|PanelOffsetX": "0",
+      "Panel Principal|PanelOffsetY": "0",
+      "Panel Principal|PaddingX": "24",
+      "Panel Principal|PaddingY": "24",
+      "Panel Principal|RowSpacing": "0",
+      "Panel Principal|KeyLabelGap": "18",
+      "Panel Principal|KeyOffsetX": "0",
+      "Panel Principal|KeyOffsetY": "0",
+      "Panel Principal|LabelOffsetX": "0",
+      "Panel Principal|LabelOffsetY": "0",
+      "Panel Principal|TextoTitulo": "CONSTRUCCIÓN AVANZADA",
+      "Panel Principal|TitleFont": "Hud",
+      "Panel Principal|TitleScale": "2.103286",
+      "Panel Principal|TitleLetterSpacing": "-5.920187",
+      "Panel Principal|TitleAlignment": "Left",
+      "Panel Principal|TitleOffsetX": "0",
+      "Panel Principal|TitleOffsetY": "0",
+      "Panel Principal|HeaderGap": "16",
+      "Panel Principal|LineOffsetY": "0",
+      "Panel Principal|LineThickness": "2",
+      "Panel Principal|TextoAtajo": "Construcción Avanzada",
+      "Panel Freeze|BackgroundOpacity": "0.657277",
+      "Panel Freeze|TextScale": "1.7",
+      "Panel Freeze|LabelFont": "Hud",
+      "Panel Freeze|SeparatorFont": "Hud",
+      "Panel Freeze|PanelOffsetX": "0",
+      "Panel Freeze|PanelOffsetY": "0",
+      "Panel Freeze|PaddingX": "24",
+      "Panel Freeze|PaddingY": "24",
+      "Panel Freeze|RowSpacing": "0",
+      "Panel Freeze|KeyLabelGap": "90.76995",
+      "Panel Freeze|KeyOffsetX": "0",
+      "Panel Freeze|KeyOffsetY": "0",
+      "Panel Freeze|LabelOffsetX": "0",
+      "Panel Freeze|LabelOffsetY": "0",
+      "Panel Freeze|TextoTitulo": "CONSTRUCCIÓN AVANZADA",
+      "Panel Freeze|TitleFont": "Hud",
+      "Panel Freeze|TitleScale": "2.103286",
+      "Panel Freeze|TitleLetterSpacing": "-5.920187",
+      "Panel Freeze|TitleAlignment": "Left",
+      "Panel Freeze|TitleOffsetX": "0",
+      "Panel Freeze|TitleOffsetY": "0",
+      "Panel Freeze|HeaderGap": "8.262911",
+      "Panel Freeze|LineOffsetY": "0",
+      "Panel Freeze|LineThickness": "2",
+      "Panel Freeze|TextoFreeze": "Congelar Pieza",
+      "Panel Freeze|TextoVoltear": "Voltear pieza",
+      "Panel Rotacion|BackgroundOpacity": "0.657277",
+      "Panel Rotacion|TextScale": "1.457747",
+      "Panel Rotacion|LabelFont": "Hud",
+      "Panel Rotacion|SeparatorFont": "Hud",
+      "Panel Rotacion|PanelOffsetX": "0",
+      "Panel Rotacion|PanelOffsetY": "0",
+      "Panel Rotacion|PaddingX": "24",
+      "Panel Rotacion|PaddingY": "6.159626",
+      "Panel Rotacion|RowSpacing": "1.877934",
+      "Panel Rotacion|KeyLabelGap": "18",
+      "Panel Rotacion|KeyOffsetX": "0",
+      "Panel Rotacion|KeyOffsetY": "0",
+      "Panel Rotacion|LabelOffsetX": "0",
+      "Panel Rotacion|LabelOffsetY": "0",
+      "Panel Rotacion|TextoTitulo": "ROTACIÓN DE PIEZAS",
+      "Panel Rotacion|TitleFont": "Hud",
+      "Panel Rotacion|TitleScale": "2.103286",
+      "Panel Rotacion|TitleLetterSpacing": "-2.164319",
+      "Panel Rotacion|TitleAlignment": "Left",
+      "Panel Rotacion|TitleOffsetX": "0",
+      "Panel Rotacion|TitleOffsetY": "0",
+      "Panel Rotacion|HeaderGap": "16",
+      "Panel Rotacion|LineOffsetY": "0",
+      "Panel Rotacion|LineThickness": "2",
+      "Panel Rotacion|ValueFont": "Hud",
+      "Panel Rotacion|ValueTextScale": "1.176056",
+      "Panel Rotacion|ValueOffsetX": "0",
+      "Panel Rotacion|ValueOffsetY": "-1.877934",
+      "Panel Rotacion|WheelIconScale": "1.367606",
+      "Panel Posicion|WheelIconScale": "1.367606",
+      "Panel Rotacion|AxisIconScale": "2.369015",
+      "Panel Rotacion|AxisIconOffsetX": "0",
+      "Panel Rotacion|AxisIconOffsetY": "0",
+      "Panel Rotacion|AngleTextScale": "1",
+      "Panel Rotacion|AngleOffsetX": "0",
+      "Panel Rotacion|AngleOffsetY": "0",
+      "Panel Rotacion|TextoGirarY": "Girar en Y",
+      "Panel Rotacion|TextoGirarX": "Girar en X",
+      "Panel Rotacion|TextoGirarZ": "Girar en Z",
+      "Panel Rotacion|TextoEjes": "Ejes",
+      "Panel Rotacion|TextoEjesLocal": "Local",
+      "Panel Rotacion|TextoEjesGlobal": "Global",
+      "Panel Rotacion|TextoReiniciar": "Reiniciar rotación",
+      "Panel Rotacion|TextoCopiar": "Copiar rotación",
+      "Panel Rotacion|TextoPrecision": "Precisión de rotación:",
+      "Panel Posicion|BackgroundOpacity": "0.657277",
+      "Panel Posicion|TextScale": "1.610329",
+      "Panel Posicion|LabelFont": "Hud",
+      "Panel Posicion|SeparatorFont": "Hud",
+      "Panel Posicion|PanelOffsetX": "0",
+      "Panel Posicion|PanelOffsetY": "0",
+      "Panel Posicion|PaddingX": "24",
+      "Panel Posicion|PaddingY": "24",
+      "Panel Posicion|RowSpacing": "0",
+      "Panel Posicion|KeyLabelGap": "18",
+      "Panel Posicion|KeyOffsetX": "0",
+      "Panel Posicion|KeyOffsetY": "0",
+      "Panel Posicion|LabelOffsetX": "0",
+      "Panel Posicion|LabelOffsetY": "0",
+      "Panel Posicion|TextoTitulo": "POSICIÓN DE PIEZAS",
+      "Panel Posicion|TitleFont": "Hud",
+      "Panel Posicion|TitleScale": "2.103286",
+      "Panel Posicion|TitleLetterSpacing": "-5.920187",
+      "Panel Posicion|TitleAlignment": "Left",
+      "Panel Posicion|TitleOffsetX": "0",
+      "Panel Posicion|TitleOffsetY": "0",
+      "Panel Posicion|HeaderGap": "16",
+      "Panel Posicion|LineOffsetY": "0",
+      "Panel Posicion|LineThickness": "2",
+      "Panel Posicion|ValueFont": "Hud",
+      "Panel Posicion|ValueTextScale": "1.176056",
+      "Panel Posicion|ValueOffsetX": "0",
+      "Panel Posicion|ValueOffsetY": "-1.877934",
+      "Panel Posicion|AxisIconScale": "2.559155",
+      "Panel Posicion|AxisIconOffsetX": "0",
+      "Panel Posicion|AxisIconOffsetY": "0",
+      "Panel Posicion|TextoPasoGrande": "Paso grande:",
+      "Panel Posicion|TextoPasoFino": "Paso fino:",
+      "Panel Posicion|TextoRuedaAdelanteAtras": "Adelante / Atrás",
+      "Panel Posicion|TextoRuedaIzquierdaDerecha": "Izquierda / Derecha",
+      "Panel Posicion|TextoRuedaSubirBajar": "Subir / Bajar",
+      "Panel Posicion|TextoReiniciarPosicion": "Reiniciar posición",
+      "Panel Salir|BackgroundOpacity": "0.657277",
+      "Panel Salir|TextScale": "1.575118",
+      "Panel Salir|LabelFont": "Hud",
+      "Panel Salir|SeparatorFont": "Hud",
+      "Panel Salir|PanelOffsetX": "0",
+      "Panel Salir|PanelOffsetY": "0",
+      "Panel Salir|PaddingX": "24",
+      "Panel Salir|PaddingY": "24",
+      "Panel Salir|RowSpacing": "0",
+      "Panel Salir|KeyLabelGap": "18",
+      "Panel Salir|KeyOffsetX": "0",
+      "Panel Salir|KeyOffsetY": "0",
+      "Panel Salir|LabelOffsetX": "36.61972",
+      "Panel Salir|LabelOffsetY": "0",
+      "Panel Salir|TextoSalir": "Salir de construcción avanzada"
+    }
+  }
+}

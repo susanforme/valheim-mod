@@ -1,0 +1,531 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.burks.autopins",
+    "targetName": "AutoPins",
+    "targetVersion": "1.1.0",
+    "displayName": "Auto Pins - 自动标记",
+    "md5": "01b4b84786853744940c5337dff62533",
+    "size": 25600
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Categories": "分类",
+      "Icons": "图标",
+      "Filters": "筛选"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Master switch.",
+          "zh": "总开关。"
+        }
+      },
+      "General::PinRadiusMeters": {
+        "name": "图钉半径（米）",
+        "desc": {
+          "src": "Things closer to you than this get pinned (30-100).",
+          "zh": "距离你比这个更近的东西才会被标上图钉（30–100）。"
+        }
+      },
+      "General::ScanIntervalSeconds": {
+        "name": "扫描间隔（秒）",
+        "desc": {
+          "src": "How often the area around you is checked.",
+          "zh": "检查你周围区域的频率。"
+        }
+      },
+      "General::ShowNames": {
+        "name": "显示名称",
+        "desc": {
+          "src": "Show a name under each pin on the big map.",
+          "zh": "在大地图上为每个图钉显示名称。"
+        }
+      },
+      "General::MaxPins": {
+        "name": "图钉上限",
+        "desc": {
+          "src": "Upper limit on stored pins per character per world. Oldest are dropped first.",
+          "zh": "每个角色在每个世界中可保存的图钉上限。超出时先丢弃最旧的。"
+        }
+      },
+      "Categories::OreDeposits": {
+        "name": "矿脉",
+        "desc": {
+          "src": "Copper, tin, silver, scrap piles, obsidian and any other rock that gives more than plain stone.",
+          "zh": "铜、锡、银、废料堆、黑曜石，以及其他产出不止普通石头的岩石。"
+        }
+      },
+      "Categories::Pickables": {
+        "name": "可采集物",
+        "desc": {
+          "src": "Berries, mushrooms, thistle and other things you pick by hand.",
+          "zh": "浆果、蘑菇、蓟草等可以徒手采摘的东西。"
+        }
+      },
+      "Categories::DungeonEntrances": {
+        "name": "地牢入口",
+        "desc": {
+          "src": "Burial chambers, troll caves, crypts, frost caves, mines and other entrances.",
+          "zh": "墓室、巨魔洞、墓穴、霜洞、矿井等入口。"
+        }
+      },
+      "Categories::Portals": {
+        "name": "传送门",
+        "desc": {
+          "src": "Portals, labelled with their tag.",
+          "zh": "传送门，按它们的标签命名。"
+        }
+      },
+      "Categories::Carts": {
+        "name": "板车",
+        "desc": {
+          "src": "Carts, at the last place you saw them.",
+          "zh": "板车，标在你最后一次看到它们的位置。"
+        }
+      },
+      "Categories::Ships": {
+        "name": "船只",
+        "desc": {
+          "src": "Rafts and ships, at the last place you saw them.",
+          "zh": "木筏与船只，标在你最后一次看到它们的位置。"
+        }
+      },
+      "Icons::OreDeposits": {
+        "name": "矿脉",
+        "desc": {
+          "src": "Map icon for deposits. Uses the game's own icons, numbered as they appear beside the map.",
+          "zh": "矿脉的地图图标。使用游戏自带的图标，编号与地图旁边的排列一致。"
+        },
+        "value:Icon1Fire": "图标 1·火焰",
+        "value:Icon2House": "图标 2·房屋",
+        "value:Icon3Hammer": "图标 3·锤子",
+        "value:Icon4Dot": "图标 4·圆点",
+        "value:Icon5Portal": "图标 5·传送门"
+      },
+      "Icons::Pickables": {
+        "name": "可采集物",
+        "desc": {
+          "src": "Map icon for pickables. Uses the game's own icons, numbered as they appear beside the map.",
+          "zh": "可采集物的地图图标。使用游戏自带的图标，编号与地图旁边的排列一致。"
+        },
+        "value:Icon1Fire": "图标 1·火焰",
+        "value:Icon2House": "图标 2·房屋",
+        "value:Icon3Hammer": "图标 3·锤子",
+        "value:Icon4Dot": "图标 4·圆点",
+        "value:Icon5Portal": "图标 5·传送门"
+      },
+      "Icons::DungeonEntrances": {
+        "name": "地牢入口",
+        "desc": {
+          "src": "Map icon for dungeon entrances. Uses the game's own icons, numbered as they appear beside the map.",
+          "zh": "地牢入口的地图图标。使用游戏自带的图标，编号与地图旁边的排列一致。"
+        },
+        "value:Icon1Fire": "图标 1·火焰",
+        "value:Icon2House": "图标 2·房屋",
+        "value:Icon3Hammer": "图标 3·锤子",
+        "value:Icon4Dot": "图标 4·圆点",
+        "value:Icon5Portal": "图标 5·传送门"
+      },
+      "Icons::Portals": {
+        "name": "传送门",
+        "desc": {
+          "src": "Map icon for portals. Uses the game's own icons, numbered as they appear beside the map.",
+          "zh": "传送门的地图图标。使用游戏自带的图标，编号与地图旁边的排列一致。"
+        },
+        "value:Icon1Fire": "图标 1·火焰",
+        "value:Icon2House": "图标 2·房屋",
+        "value:Icon3Hammer": "图标 3·锤子",
+        "value:Icon4Dot": "图标 4·圆点",
+        "value:Icon5Portal": "图标 5·传送门"
+      },
+      "Icons::Carts": {
+        "name": "板车",
+        "desc": {
+          "src": "Map icon for carts. Uses the game's own icons, numbered as they appear beside the map.",
+          "zh": "板车的地图图标。使用游戏自带的图标，编号与地图旁边的排列一致。"
+        },
+        "value:Icon1Fire": "图标 1·火焰",
+        "value:Icon2House": "图标 2·房屋",
+        "value:Icon3Hammer": "图标 3·锤子",
+        "value:Icon4Dot": "图标 4·圆点",
+        "value:Icon5Portal": "图标 5·传送门"
+      },
+      "Icons::Ships": {
+        "name": "船只",
+        "desc": {
+          "src": "Map icon for ships. Uses the game's own icons, numbered as they appear beside the map.",
+          "zh": "船只的地图图标。使用游戏自带的图标，编号与地图旁边的排列一致。"
+        },
+        "value:Icon1Fire": "图标 1·火焰",
+        "value:Icon2House": "图标 2·房屋",
+        "value:Icon3Hammer": "图标 3·锤子",
+        "value:Icon4Dot": "图标 4·圆点",
+        "value:Icon5Portal": "图标 5·传送门"
+      },
+      "Filters::IgnorePickables": {
+        "name": "忽略可采集物",
+        "desc": {
+          "src": "Item prefab names that are never pinned as pickables.",
+          "zh": "永远不会被标为可采集物的物品预制体名。"
+        },
+        "value": {
+          "src": "Stone,Wood,Flint,BoneFragments",
+          "zh": ""
+        }
+      },
+      "Filters::IgnoreOreDrops": {
+        "name": "忽略矿脉产出",
+        "desc": {
+          "src": "A rock is only pinned as a deposit if it drops something that is not on this list.",
+          "zh": "只有当岩石产出的东西不在此清单中时，它才会被标为矿脉。"
+        },
+        "value": {
+          "src": "Stone,Grausten,BlackMarble",
+          "zh": ""
+        }
+      },
+      "Filters::SkipCropsOnFarmland": {
+        "name": "跳过耕地作物",
+        "desc": {
+          "src": "Do not pin pickables growing on cultivated ground (your own crops).",
+          "zh": "不标记长在耕地上的可采集物（你自己种的作物）。"
+        }
+      },
+      "Filters::PickableGroupMeters": {
+        "name": "可采集物聚合距离（米）",
+        "desc": {
+          "src": "One pin per kind of pickable within roughly this distance, to keep berry patches to a single pin.",
+          "zh": "在此距离内，每种可采集物只打一个图钉，好让一片浆果丛只占一个钉。"
+        }
+      },
+      "Filters::OreGroupMeters": {
+        "name": "矿脉聚合距离（米）",
+        "desc": {
+          "src": "One pin per kind of deposit within roughly this distance.",
+          "zh": "在此距离内，每种矿脉只打一个图钉。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Auto Pins": {
+      "src": "Auto Pins",
+      "zh": "自动标记",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "启用",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Master switch.": {
+      "src": "Master switch.",
+      "zh": "总开关。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Things closer to you than this get pinned (30-100).": {
+      "src": "Things closer to you than this get pinned (30-100).",
+      "zh": "距离你比这个更近的东西才会被标上图钉（30–100）。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "How often the area around you is checked.": {
+      "src": "How often the area around you is checked.",
+      "zh": "检查你周围区域的频率。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Show a name under each pin on the big map.": {
+      "src": "Show a name under each pin on the big map.",
+      "zh": "在大地图上为每个图钉显示名称。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Upper limit on stored pins per character per world. Oldest are dropped first.": {
+      "src": "Upper limit on stored pins per character per world. Oldest are dropped first.",
+      "zh": "每个角色在每个世界中可保存的图钉上限。超出时先丢弃最旧的。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Copper, tin, silver, scrap piles, obsidian and any other rock that gives more than plain stone.": {
+      "src": "Copper, tin, silver, scrap piles, obsidian and any other rock that gives more than plain stone.",
+      "zh": "铜、锡、银、废料堆、黑曜石，以及其他产出不止普通石头的岩石。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Pickables": {
+      "src": "Pickables",
+      "zh": "可采集物",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Berries, mushrooms, thistle and other things you pick by hand.": {
+      "src": "Berries, mushrooms, thistle and other things you pick by hand.",
+      "zh": "浆果、蘑菇、蓟草等可以徒手采摘的东西。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Burial chambers, troll caves, crypts, frost caves, mines and other entrances.": {
+      "src": "Burial chambers, troll caves, crypts, frost caves, mines and other entrances.",
+      "zh": "墓室、巨魔洞、墓穴、霜洞、矿井等入口。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Portals": {
+      "src": "Portals",
+      "zh": "传送门",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Portals, labelled with their tag.": {
+      "src": "Portals, labelled with their tag.",
+      "zh": "传送门，按它们的标签命名。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Carts, at the last place you saw them.": {
+      "src": "Carts, at the last place you saw them.",
+      "zh": "板车，标在你最后一次看到它们的位置。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Rafts and ships, at the last place you saw them.": {
+      "src": "Rafts and ships, at the last place you saw them.",
+      "zh": "木筏与船只，标在你最后一次看到它们的位置。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Uses the game's own icons, numbered as they appear beside the map.": {
+      "src": "Uses the game's own icons, numbered as they appear beside the map.",
+      "zh": "使用游戏自带的图标，编号与地图旁边的排列一致。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Item prefab names that are never pinned as pickables.": {
+      "src": "Item prefab names that are never pinned as pickables.",
+      "zh": "永远不会被标为可采集物的物品预制体名。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "A rock is only pinned as a deposit if it drops something that is not on this list.": {
+      "src": "A rock is only pinned as a deposit if it drops something that is not on this list.",
+      "zh": "只有当岩石产出的东西不在此清单中时，它才会被标为矿脉。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Do not pin pickables growing on cultivated ground (your own crops).": {
+      "src": "Do not pin pickables growing on cultivated ground (your own crops).",
+      "zh": "不标记长在耕地上的可采集物（你自己种的作物）。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "One pin per kind of pickable within roughly this distance, to keep berry patches to a single pin.": {
+      "src": "One pin per kind of pickable within roughly this distance, to keep berry patches to a single pin.",
+      "zh": "在此距离内，每种可采集物只打一个图钉，好让一片浆果丛只占一个钉。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "One pin per kind of deposit within roughly this distance.": {
+      "src": "One pin per kind of deposit within roughly this distance.",
+      "zh": "在此距离内，每种矿脉只打一个图钉。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "large deposits": {
+      "src": "large deposits",
+      "zh": "大型矿脉",
+      "homes": [
+        "method:AutoPins.Scanner.Tick"
+      ],
+      "seg": "tips"
+    },
+    "small deposits": {
+      "src": "small deposits",
+      "zh": "小型矿脉",
+      "homes": [
+        "method:AutoPins.Scanner.Tick"
+      ],
+      "seg": "tips"
+    },
+    "dungeon entrances": {
+      "src": "dungeon entrances",
+      "zh": "地牢入口",
+      "homes": [
+        "method:AutoPins.Scanner.Tick"
+      ],
+      "seg": "tips"
+    },
+    "carts": {
+      "src": "carts",
+      "zh": "板车",
+      "homes": [
+        "method:AutoPins.Scanner.Tick"
+      ],
+      "seg": "tips"
+    },
+    "Portal": {
+      "src": "Portal",
+      "zh": "传送门",
+      "homes": [
+        "method:AutoPins.Scanner/<>c.<Tick>b__22_5"
+      ],
+      "seg": "tips"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "homes": [
+        "method:AutoPins.Scanner/<>c.<Tick>b__22_6"
+      ],
+      "seg": "tips"
+    },
+    "Ship": {
+      "src": "Ship",
+      "zh": "船只",
+      "homes": [
+        "method:AutoPins.Scanner/<>c.<Tick>b__22_7"
+      ],
+      "seg": "tips"
+    },
+    "clear [ore|pickables|dungeons|portals|carts|ships] - remove the pins Auto Pins made (all of them, or one kind)": {
+      "src": "clear [ore|pickables|dungeons|portals|carts|ships] - remove the pins Auto Pins made (all of them, or one kind)",
+      "zh": "clear [ore|pickables|dungeons|portals|carts|ships] —— 移除 Auto Pins 打的图钉（全部，或只移除某一类）",
+      "homes": [
+        "method:AutoPins.Commands.Register"
+      ],
+      "seg": "tips"
+    },
+    "Map icon for deposits.": {
+      "src": "Map icon for deposits.",
+      "zh": "矿脉的地图图标。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ]
+    },
+    "Map icon for pickables.": {
+      "src": "Map icon for pickables.",
+      "zh": "可采集物的地图图标。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ]
+    },
+    "Map icon for dungeon entrances.": {
+      "src": "Map icon for dungeon entrances.",
+      "zh": "地牢入口的地图图标。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ]
+    },
+    "Map icon for portals.": {
+      "src": "Map icon for portals.",
+      "zh": "传送门的地图图标。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ]
+    },
+    "Map icon for carts.": {
+      "src": "Map icon for carts.",
+      "zh": "板车的地图图标。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ]
+    },
+    "Map icon for ships.": {
+      "src": "Map icon for ships.",
+      "zh": "船只的地图图标。",
+      "homes": [
+        "method:AutoPins.AutoPinsPlugin.Awake"
+      ]
+    },
+    "after an error:": {
+      "src": "after an error:",
+      "zh": ""
+    }
+  },
+  "patterns": [
+    {
+      "template": "Auto Pins: removed {0} pin(s). Anything still nearby is pinned again on the next scan unless its category is switched off.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:Int32::ToString"
+      ],
+      "homes": [
+        "method:AutoPins.Commands.Run"
+      ]
+    }
+  ],
+  "tokens": {
+    "ecr_recap_type_cart": {
+      "src": "cart",
+      "zh": "板车",
+      "homes": [
+        "method:AutoPins.Commands.Run"
+      ]
+    },
+    "ecr_recap_type_ship": {
+      "src": "ship",
+      "zh": "船只",
+      "homes": [
+        "method:AutoPins.Commands.Run"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1789 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "TastyChickenLegs.AutomaticFuel",
+    "targetName": "AutomaticFuel",
+    "targetVersion": "1.6.1",
+    "displayName": "AutomaticFuell - 自动加燃料",
+    "md5": "bd6829134cdee698b8df84096e6ea597",
+    "size": 686592
+  },
+  "objects": {
+    "config_section": {
+      "Base Settings": "基础设置",
+      "Eternal Fuel Firepit": "常燃火坑",
+      "Eternal Fuel Torches": "常燃火把",
+      "Eternal Fuel Misc": "常燃杂项",
+      "Eternal Fuel Smelters": "常燃冶炼设备",
+      "Custom": "自定义",
+      "Timed Torches": "定时火把",
+      "Timer Settings": "定时设置",
+      "Smoke Settings": "烟雾设置",
+      "Smelters": "冶炼设施",
+      "Misc Settings": "杂项设置",
+      "Smelter Settings": "冶炼设置",
+      "General": "通用",
+      "Mill": "磨坊",
+      "Fireplace": "火源",
+      "Cooking Station": "烹饪台"
+    },
+    "config": {
+      "Base Settings::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only.[autofuel_synced]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。[autofuel_synced]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "Base Settings::Mod Enabled": {
+        "name": "启用 MOD",
+        "desc": {
+          "src": "Sets the mod to be enabled or not.[autofuel_synced]",
+          "zh": "设置是否启用本 MOD。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Firepit::Camp Fire Keep Lit": {
+        "name": "营火常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Campfire no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让营火永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Firepit::Bonfire Keep Lit": {
+        "name": "篝火常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Bonfire no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让篝火永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Firepit::Hearth Keep Lit": {
+        "name": "灶常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Hearth no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让灶永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::Wall Torch Keep Lit": {
+        "name": "壁灯常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Sconce no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让壁灯永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::Iron Torch Keep Lit": {
+        "name": "铁铸火炬常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Standing iron torch no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让铁铸火炬永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::Wood Torch Keep Lit": {
+        "name": "木制火炬常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Standing wood torch no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让木制火炬永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::Green Torch Keep Lit": {
+        "name": "绿光火炬常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Standing green-burning iron torch no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让铁铸绿光火炬永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::Blue Torch Keep Lit": {
+        "name": "蓝光火炬常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Standing blue-burning iron torch no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让铁铸蓝光火炬永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::Standing Brazier Keep Lit": {
+        "name": "立式火盆常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Standing brazier no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让立式火盆永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::Ceiling Brazier Keep Lit": {
+        "name": "吊火盆常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Hanging brazier no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让悬挂火盆永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Torches::JackOTurnip Keep Lit": {
+        "name": "芜菁鬼灯常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Jack-o-turnip[autofuel_synced]",
+          "zh": "让芜菁鬼灯永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Misc::Stone Oven Keep Fueled": {
+        "name": "石砌烤炉常供燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Stone oven[autofuel_synced]",
+          "zh": "让石砌烤炉永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Misc::HotTub Keep Fueled": {
+        "name": "浴缸常供燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Hot tub[autofuel_synced]",
+          "zh": "让浴缸永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Smelters::Smelter Keep Fueled": {
+        "name": "冶炼炉常供燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Smelter[autofuel_synced]",
+          "zh": "让冶炼炉永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Smelters::BlastFurnace Keep Fueled": {
+        "name": "高炉常供燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Blast furnace no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让高炉永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Smelters::EitrRefinery Keep Fueled": {
+        "name": "埃达之力提炼器常供燃料",
+        "desc": {
+          "src": "Allow eternal fuel for Eitr refinery no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让埃达之力提炼器永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Custom::Eternal Fuel Custom": {
+        "name": "自定义常燃物品",
+        "desc": {
+          "src": "Enable Fuel Eternal to manage fuel for custom items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" no resources needed to keep lit. Disable to use pulled fuel )[autofuel_synced]",
+          "zh": "让常燃机制接管其他 MOD 新增物品的燃料，用逗号分隔且不留空格（例如 \"rk_campfire,rk_hearth,rk_brazier\"），无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Base Settings::IsOn": {
+        "name": "当前状态"
+      },
+      "Timed Torches::Wall Torch on Timer": {
+        "name": "壁灯定时",
+        "desc": {
+          "src": "Allow timer fuel for Sconce[autofuel_synced]",
+          "zh": "让壁灯使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Timed Torches::Iron Torch On Timer": {
+        "name": "铁铸火炬定时",
+        "desc": {
+          "src": "Allow timer for Standing iron torch[autofuel_synced]",
+          "zh": "让铁铸火炬使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Timed Torches::Wood Torch on Timer": {
+        "name": "木制火炬定时",
+        "desc": {
+          "src": "Allow timer for Standing wood torch[autofuel_synced]",
+          "zh": "让木制火炬使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Timed Torches::Green Torch on Timer": {
+        "name": "绿光火炬定时",
+        "desc": {
+          "src": "Allow timer for Standing green-burning iron torch[autofuel_synced]",
+          "zh": "让铁铸绿光火炬使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Timed Torches::Blue Torch on Timer": {
+        "name": "蓝光火炬定时",
+        "desc": {
+          "src": "Allow timer for Standing blue-burning iron torch[autofuel_synced]",
+          "zh": "让铁铸蓝光火炬使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Timed Torches::Standing Brazier on Timer": {
+        "name": "立式火盆定时",
+        "desc": {
+          "src": "Allow timer for Standing brazier[autofuel_synced]",
+          "zh": "让立式火盆使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Timed Torches::Ceiling Brazier on Timer": {
+        "name": "吊火盆定时",
+        "desc": {
+          "src": "Allow timer for Hanging brazier[autofuel_synced]",
+          "zh": "让悬挂火盆使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Timed Torches::Jackoturnip on Timer": {
+        "name": "芜菁鬼灯定时",
+        "desc": {
+          "src": "Allow timer for Jack-o-turnip[autofuel_synced]",
+          "zh": "让芜菁鬼灯使用定时燃料。[autofuel_synced]"
+        }
+      },
+      "Custom::Custom Items on Timers": {
+        "name": "自定义物品定时",
+        "desc": {
+          "src": "Enable Timers for items added by other mods, comma-separated no spaces (e.g. \"rk_campfire,rk_hearth,rk_brazier\" )[autofuel_synced]",
+          "zh": "让其他 MOD 新增的物品也能用定时，用逗号分隔且不留空格（例如 \"rk_campfire,rk_hearth,rk_brazier\"）。[autofuel_synced]"
+        }
+      },
+      "Base Settings::Keep on when wet": {
+        "name": "淋湿也不灭"
+      },
+      "Timer Settings::Timer On Hours (Night Time)": {
+        "name": "开启时刻（小时，夜间）",
+        "desc": {
+          "src": "Time to Turn on at night in 24 hour time.  Example 7pm is 19 hours.[autofuel_synced]",
+          "zh": "夜间开启的时刻，24 小时制。例如晚上 7 点是 19 时。[autofuel_synced]"
+        }
+      },
+      "Timer Settings::Timer On Mins (Night Time)": {
+        "name": "开启时刻（分钟，夜间）",
+        "desc": {
+          "src": "Minutes in the hour.  This will be added to the hours above.[autofuel_synced]",
+          "zh": "小时中的分钟数。会加到上面的小时数上。[autofuel_synced]"
+        }
+      },
+      "Timer Settings::Timer Off Hours (Day Time)": {
+        "name": "关闭时刻（小时，白天）",
+        "desc": {
+          "src": "Time to Turn off the monring in 24 hour time.  Example 7pm is 19 hours.[autofuel_synced]",
+          "zh": "白天关闭的时刻，24 小时制。例如晚上 7 点是 19 时。[autofuel_synced]"
+        }
+      },
+      "Timer Settings::Timer Off Mins (Day Time)": {
+        "name": "关闭时刻（分钟，白天）",
+        "desc": {
+          "src": "Minutes in the hour.  This will be added to the hours above.[autofuel_synced]",
+          "zh": "小时中的分钟数。会加到上面的小时数上。[autofuel_synced]"
+        }
+      },
+      "Smoke Settings::Camp Fire Enable Smoke": {
+        "name": "营火冒烟",
+        "desc": {
+          "src": "Enable Smoke for Bonfire[autofuel_synced]",
+          "zh": "让篝火冒烟。[autofuel_synced]"
+        }
+      },
+      "Smoke Settings::Hearth Enable Smoke": {
+        "name": "灶冒烟",
+        "desc": {
+          "src": "Enable Smoke for Hearth[autofuel_synced]",
+          "zh": "让灶冒烟。[autofuel_synced]"
+        }
+      },
+      "Smoke Settings::Standing Brazier Enable Smoke": {
+        "name": "立式火盆冒烟",
+        "desc": {
+          "src": "Enable for Standing brazier[autofuel_synced]",
+          "zh": "让立式火盆冒烟。[autofuel_synced]"
+        }
+      },
+      "Smoke Settings::Ceiling Brazier Enable Smoke": {
+        "name": "吊火盆冒烟",
+        "desc": {
+          "src": "Enable timer for Hanging brazier[autofuel_synced]",
+          "zh": "让悬挂火盆冒烟。[autofuel_synced]"
+        }
+      },
+      "Smoke Settings::Smelter Enable Smoke": {
+        "name": "冶炼炉冒烟",
+        "desc": {
+          "src": "Enable Smoke for Smelter.  This disables Smelter Stacking[autofuel_synced]",
+          "zh": "让冶炼炉冒烟。开启后会停用冶炼炉堆叠。[autofuel_synced]"
+        }
+      },
+      "Smoke Settings::Oven Enable Smoke": {
+        "name": "烤炉冒烟",
+        "desc": {
+          "src": "Enable Smoke for Cooking Station.[autofuel_synced]",
+          "zh": "让烹饪台冒烟。[autofuel_synced]"
+        }
+      },
+      "Smoke Settings::Bonfire Enable Smoke": {
+        "name": "篝火冒烟",
+        "desc": {
+          "src": "Enable Smoke for Bonfire.[autofuel_synced]",
+          "zh": "让篝火冒烟。[autofuel_synced]"
+        }
+      },
+      "Base Settings::Always On In Dark Biomes": {
+        "name": "暗黑群系常亮",
+        "desc": {
+          "src": "If true, torches will always burn in areas that Valheim considers 'always dark'. E.g Mistlands or any biome during a storm[autofuel_synced]",
+          "zh": "开启后，火把在英灵神殿判定为「永夜」的区域会一直燃烧，例如迷雾之地，或任何群系中的暴风雨天气。[autofuel_synced]"
+        }
+      },
+      "Base Settings::StationToggleKey": {
+        "name": "站点切换键",
+        "desc": {
+          "src": "Key to cycle ON/OFF/TIMER on the torch you're looking at. Leave blank to disable.",
+          "zh": "切换所看火把 开启/关闭/定时 的按键。留空表示不启用。"
+        }
+      },
+      "Smelters::BlastFurnaceTakesAll": {
+        "name": "高炉接受全部矿石",
+        "desc": {
+          "src": "Allows the Blast Furnace to take all ore [Synced with Server]",
+          "zh": "允许高炉接受所有矿石。[与服务器同步]"
+        }
+      },
+      "Base Settings::Use Dropped Items for Fuel": {
+        "name": "用掉落的物品当燃料"
+      },
+      "Smelters::AllowStackSmelters": {
+        "name": "允许堆叠冶炼炉",
+        "desc": {
+          "src": "Allows smelters, kiln to be stacked.  Takes away the smoke and smoke blocked check [Synced with Server]",
+          "zh": "允许冶炼炉与木炭窑堆叠放置，并移除烟雾与「被烟阻塞」的检测。[与服务器同步]"
+        }
+      },
+      "Smelters::Turn Off Kiln": {
+        "name": "关闭木炭窑",
+        "desc": {
+          "src": "Turn off the Kiln [Synced with Server]",
+          "zh": "关闭木炭窑。[与服务器同步]"
+        }
+      },
+      "Misc Settings::Turn Off Windmills": {
+        "name": "关闭风车"
+      },
+      "Misc Settings::Turn Off SpinningWheel": {
+        "name": "关闭纺车"
+      },
+      "Base Settings::DropRange": {
+        "name": "拾取范围",
+        "desc": {
+          "src": "The maximum range to pull dropped fuel[autofuel_synced]",
+          "zh": "拾取掉落燃料的最大范围。[autofuel_synced]"
+        }
+      },
+      "Misc Settings::FireplaceRange": {
+        "name": "火源取料范围",
+        "desc": {
+          "src": "The maximum range to pull fuel from containers for fireplaces[autofuel_synced]",
+          "zh": "从容器为火源取燃料的最大范围。[autofuel_synced]"
+        }
+      },
+      "Smelter Settings::SmelterOreRange": {
+        "name": "冶炼炉取矿范围",
+        "desc": {
+          "src": "The maximum range to pull ore from containers for smelters[autofuel_synced]",
+          "zh": "从容器为冶炼炉取矿石的最大范围。[autofuel_synced]"
+        }
+      },
+      "Smelter Settings::SmelterFuelRange": {
+        "name": "冶炼炉取燃料范围",
+        "desc": {
+          "src": "The maximum range to pull fuel from containers for kilns and smelters[autofuel_synced]",
+          "zh": "从容器为炭窑和冶炼炉取燃料的最大范围。[autofuel_synced]"
+        }
+      },
+      "Smelter Settings::RestrictKilnOutputAmount": {
+        "name": "限制炭窑产出量",
+        "desc": {
+          "src": "Amount of coal to shut off kiln fueling max 1000[autofuel_synced]",
+          "zh": "木炭达到该数量后停止给炭窑加料，上限 1000。[autofuel_synced]"
+        }
+      },
+      "Smelter Settings::RestrictKilnOutput": {
+        "name": "限制木炭窑产量"
+      },
+      "Misc Settings::Faster Windmill": {
+        "name": "加快风车"
+      },
+      "Smelter Settings::FuelDisallowTypes": {
+        "name": "禁用燃料",
+        "value": {
+          "src": "RoundLog,FineWood",
+          "zh": ""
+        }
+      },
+      "Smelter Settings::OreDisallowTypes": {
+        "name": "禁用矿石类型",
+        "value": {
+          "src": "RoundLog,FineWood",
+          "zh": ""
+        }
+      },
+      "Smelter Settings::DistributedFueling": {
+        "name": "分次加料"
+      },
+      "Smelter Settings::LeaveLastItem": {
+        "name": "保留最后一件"
+      },
+      "Base Settings::Mod ToggleKey": {
+        "name": "MOD 开关按键",
+        "desc": {
+          "src": "Key to toggle mod on and off. Leave blank to disable the toggle key.",
+          "zh": "开关本 MOD 的按键。留空表示不启用该按键。"
+        }
+      },
+      "Smelters::AutoPopCookedFood": {
+        "name": "自动弹出做好的食物"
+      },
+      "Base Settings::KeepTallSize": {
+        "name": "保持高蜡烛",
+        "desc": {
+          "src": "Keep candles tall.  Disable to let them get small size[autofuel_synced]",
+          "zh": "让蜡烛保持高大外形。关闭后会随燃烧变矮。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Misc::Candle Keep Lit": {
+        "name": "蜡烛常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Candle no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让蜡烛永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Eternal Fuel Misc::Shield Generator Keep Lit": {
+        "name": "盾牌生成器常燃",
+        "desc": {
+          "src": "Allow eternal fuel for Shield Generator no resources needed to keep lit. Disable to use pulled fuel[autofuel_synced]",
+          "zh": "让盾牌生成器永久燃烧，无需消耗燃料。关闭后改为从容器取用燃料。[autofuel_synced]"
+        }
+      },
+      "Base Settings::Turn off Hud": {
+        "name": "关闭 HUD 显示",
+        "desc": {
+          "src": "[autofuel_cfg_turn_off_hud_desc][autofuel_synced]",
+          "zh": "[autofuel_cfg_turn_off_hud_desc][autofuel_synced]"
+        }
+      },
+      "Base Settings::[autofuel_cfg_turn_off_hud_name]": {
+        "name": "[autofuel_cfg_turn_off_hud_name]",
+        "desc": {
+          "src": "[autofuel_cfg_turn_off_hud_desc][autofuel_synced]",
+          "zh": "[autofuel_cfg_turn_off_hud_desc][autofuel_synced]"
+        }
+      },
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后配置将被锁定，仅服务器管理员可修改。 [与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "General::DropRange": {
+        "name": "拾取范围",
+        "desc": {
+          "src": "The maximum range to pull dropped fuel [Synced with Server]",
+          "zh": "从地上拾取掉落燃料的最大范围。[与服务器同步]"
+        }
+      },
+      "Smelters::SmelterOreRange": {
+        "name": "矿石补充范围",
+        "desc": {
+          "src": "The maximum range to pull ore from containers for smelters [Synced with Server]",
+          "zh": "冶炼炉从容器中取矿石的最大范围。[与服务器同步]"
+        }
+      },
+      "Smelters::SmelterFuelRange": {
+        "name": "燃料补充范围",
+        "desc": {
+          "src": "The maximum range to pull fuel from containers for kilns and smelters [Synced with Server]",
+          "zh": "木炭窑与冶炼炉从容器中取燃料的最大范围。[与服务器同步]"
+        }
+      },
+      "Smelters::RestrictKilnOutputAmount": {
+        "name": "木炭窑限量上限",
+        "desc": {
+          "src": "Amount of coal to shut off kiln fueling max 1000 [Synced with Server]",
+          "zh": "木炭数量达到该值后停止为木炭窑加料，最大 1000。[与服务器同步]"
+        }
+      },
+      "Smelters::FuelDisallowTypes": {
+        "name": "禁用燃料",
+        "desc": {
+          "src": "Types of item to disallow as fuel (i.e. anything that is consumed), comma-separated. [Synced with Server]",
+          "zh": "不能当燃料烧的物品类型（凡是被消耗的都算），用逗号分隔。[与服务器同步]"
+        },
+        "value": {
+          "src": "RoundLog,FineWood",
+          "zh": ""
+        }
+      },
+      "Smelters::OreDisallowTypes": {
+        "name": "禁用矿石类型",
+        "desc": {
+          "src": "Types of item to disallow as ore (i.e. anything that is transformed), comma-separated). [Synced with Server]",
+          "zh": "禁止当作矿石的物品类型（即会被转化的物品），以英文逗号分隔。[与服务器同步]"
+        },
+        "value": {
+          "src": "RoundLog,FineWood",
+          "zh": ""
+        }
+      },
+      "Mill::Faster Windmill": {
+        "name": "加快风车",
+        "desc": {
+          "src": "Not full speed but faster windmill [Synced with Server]",
+          "zh": "让风车转得更快，但不是全速。[与服务器同步]"
+        }
+      },
+      "General::Mod ToggleKey": {
+        "name": "模组切换键",
+        "desc": {
+          "src": "Key to toggle mod on and off. Leave blank to disable the toggle key. Use https://docs.unity3d.com/Manual/ConventionalGameInput.html",
+          "zh": "开关本 MOD 的按键。留空则不设快捷键。按键名参见 https://docs.unity3d.com/Manual/ConventionalGameInput.html"
+        }
+      },
+      "Mill::Turn Off Windmills": {
+        "name": "关闭风车",
+        "desc": {
+          "src": "Turn off the Windmills [Synced with Server]",
+          "zh": "关闭风车。[与服务器同步]"
+        }
+      },
+      "Mill::Turn Off SpinningWheel": {
+        "name": "关闭纺车",
+        "desc": {
+          "src": "Turn off the Spinnng Wheel [Synced with Server]",
+          "zh": "关闭纺车。[与服务器同步]"
+        }
+      },
+      "General::StationToggleKey": {
+        "name": "工作站切换键",
+        "desc": {
+          "src": "Key to toggle auto-fuel on/off for the station you're looking at. Leave blank to disable.",
+          "zh": "对着某个设施按下，即可开关它的自动加燃料。留空则不设快捷键。"
+        }
+      },
+      "Fireplace::DontManageFireplaces": {
+        "name": "不管壁炉",
+        "desc": {
+          "src": "Don't manage the fireplaces or torches.  All fireplace settings are disabled [Synced with Server]",
+          "zh": "不管理壁炉和火把。所有壁炉相关设置都会失效。[与服务器同步]"
+        }
+      },
+      "Fireplace::RefuelStandingTorches": {
+        "name": "为立式火把加燃料",
+        "desc": {
+          "src": "Refuel standing torches [Synced with Server]",
+          "zh": "为立式火把补充燃料。[与服务器同步]"
+        }
+      },
+      "Fireplace::RefuelBraziers": {
+        "name": "为火盆加燃料",
+        "desc": {
+          "src": "Refuel Braziers [Synced with Server]",
+          "zh": "为火盆补充燃料。[与服务器同步]"
+        }
+      },
+      "Fireplace::RefuelHotTub": {
+        "name": "为浴缸加燃料",
+        "desc": {
+          "src": "Refuel HotTub [Synced with Server]",
+          "zh": "为浴缸补充燃料。[与服务器同步]"
+        }
+      },
+      "Fireplace::RefuelWallTorches": {
+        "name": "为壁挂火把加燃料",
+        "desc": {
+          "src": "Refuel wall torches [Synced with Server]",
+          "zh": "为壁挂火把补充燃料。[与服务器同步]"
+        }
+      },
+      "Fireplace::RefuelFirePits": {
+        "name": "为火坑加燃料",
+        "desc": {
+          "src": "Refuel fire pits [Synced with Server]",
+          "zh": "为火坑补充燃料。[与服务器同步]"
+        }
+      },
+      "Fireplace::RefuelHearth": {
+        "name": "为灶加燃料",
+        "desc": {
+          "src": "Refuel Hearth [Synced with Server]",
+          "zh": "为灶补充燃料。[与服务器同步]"
+        }
+      },
+      "Fireplace::Keep on when wet": {
+        "name": "淋湿也不灭",
+        "desc": {
+          "src": "Keep fires lit even when raining and wet [Synced with Server]",
+          "zh": "下雨淋湿时火焰也不会熄灭。[与服务器同步]"
+        }
+      },
+      "Fireplace::NoSmoke": {
+        "name": "无烟",
+        "desc": {
+          "src": "Turn Off Smoke for Fireplaces [Synced with Server]",
+          "zh": "关闭壁炉烟雾。[与服务器同步]"
+        }
+      },
+      "General::Use Dropped Items for Fuel": {
+        "name": "用掉落的物品当燃料",
+        "desc": {
+          "src": "Use Dropped Items for Fuel [Synced with Server]",
+          "zh": "用掉落的物品当燃料。[与服务器同步]"
+        }
+      },
+      "Cooking Station::RefuelOvens": {
+        "name": "为烤炉加燃料",
+        "desc": {
+          "src": "Refuel the Oven [Synced with Server]",
+          "zh": "为石砌烤炉补充燃料。[与服务器同步]"
+        }
+      },
+      "Cooking Station::AutoPopCookedFood": {
+        "name": "自动弹出做好的食物",
+        "desc": {
+          "src": "Automatically pops finished food out of cooking stations [Synced with Server]",
+          "zh": "自动把做好的食物弹出烹饪台。[与服务器同步]"
+        }
+      },
+      "General::IsOn": {
+        "name": "当前状态",
+        "desc": {
+          "src": "Mod is current on or off [Synced with Server]",
+          "zh": "本 MOD 当前是开启还是关闭。[与服务器同步]"
+        }
+      },
+      "Smelters::DistributedFueling": {
+        "name": "分次加料",
+        "desc": {
+          "src": "If true, refilling will occur one piece of fuel or ore at a time, making filling take longer but be better distributed between objects. [Synced with Server]",
+          "zh": "若为 true，每次只补一份燃料或矿石，加料更慢，但能在多个设施之间分得更均匀。[与服务器同步]"
+        }
+      },
+      "Smelters::LeaveLastItem": {
+        "name": "保留最后一件",
+        "desc": {
+          "src": "Don't use last of item in chest [Synced with Server]",
+          "zh": "不使用宝箱里最后一件物品。[与服务器同步]"
+        }
+      },
+      "General::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable this mod [Synced with Server]",
+          "zh": "启用本 MOD。[与服务器同步]"
+        }
+      },
+      "Smelters::RestrictKilnOutput": {
+        "name": "限制木炭窑产量",
+        "desc": {
+          "src": "Restrict kiln output [Synced with Server]",
+          "zh": "限制木炭窑的产量。[与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Mod Enabled": {
+      "src": "Mod Enabled",
+      "zh": "启用 MOD",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin..cctor",
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names",
+      "zhsrc": "reuse"
+    },
+    "autofuel_cfg_turn_off_hud_desc": {
+      "src": "Turn off items added to the Hover menu by this mod.",
+      "zh": "关闭本模组加到悬停菜单中的物品。",
+      "seg": "tips"
+    },
+    "autofuel_cfg_turn_off_hud_name": {
+      "src": "Turn off Mod Hover Menu",
+      "zh": "关闭模组悬停菜单",
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": " 开启后，该配置将锁定，仅服务器管理员可更改。",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sets the mod to be enabled or not.": {
+      "src": "Sets the mod to be enabled or not.",
+      "zh": "设置是否启用本 MOD。",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips",
+      "zhsrc": "reuse"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fire": {
+      "src": "Fire",
+      "zh": "火焰",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.ToggleFireplaceMode"
+      ],
+      "seg": "tips"
+    },
+    "Station": {
+      "src": "Station",
+      "zh": "工位",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.ToggleStationOnOff"
+      ],
+      "seg": "tips"
+    },
+    "Container": {
+      "src": "Container",
+      "zh": "容器",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.AddContainer"
+      ],
+      "seg": "tips"
+    },
+    "Modified by Automatic Fuel": {
+      "src": "Modified by Automatic Fuel",
+      "zh": "已由自动加燃料修改",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.changeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Successfully modified the target mod's configuration!": {
+      "src": "Successfully modified the target mod's configuration!",
+      "zh": "已成功修改目标模组的配置！",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.changeConfig"
+      ],
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Fireplace_Patches/Fireplace_UpdateFireplace_Patch/<RefuelTorch>d__2.MoveNext",
+        "method:AutomaticFuel.Patches.Smelters/<RefuelSmelter>d__5.MoveNext",
+        "method:AutomaticFuel.Patches.Smelters/NonPublicCalls.PersistContainer",
+        "method:AutomaticFuel.Patches.Smelters/NonPublicCalls.SaveItemDrop",
+        "method:AutomaticFuel.TastyUtils..cctor"
+      ],
+      "seg": "tips"
+    },
+    "from ground": {
+      "src": "from ground",
+      "zh": "从地面",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Fireplace_Patches/Fireplace_UpdateFireplace_Patch/<RefuelTorch>d__2.MoveNext",
+        "method:AutomaticFuel.Patches.Sgenerator_Patches/<RefuelGen>d__2.MoveNext",
+        "method:AutomaticFuel.Patches.Smelters/<RefuelSmelter>d__5.MoveNext"
+      ],
+      "seg": "tips"
+    },
+    "Turn off Hud": {
+      "src": "Turn off Hud",
+      "zh": "关闭 HUD",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:AutomaticFuel.Patches.CookingStationPatch/CookingStation_Refuel_Patch"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:LocalizationManager.Localizer.LoadLocalization"
+      ],
+      "seg": "tips"
+    },
+    "auto adding fuel": {
+      "src": "auto adding fuel",
+      "zh": "自动加燃料"
+    },
+    "auto adding ore": {
+      "src": "auto adding ore",
+      "zh": "自动加矿"
+    },
+    "Faster Windmill": {
+      "src": "Faster Windmill",
+      "zh": "加快风车",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Mod ToggleKey": {
+      "src": "Mod ToggleKey",
+      "zh": "模组切换键",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Turn Off Windmills": {
+      "src": "Turn Off Windmills",
+      "zh": "关闭风车",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Turn Off SpinningWheel": {
+      "src": "Turn Off SpinningWheel",
+      "zh": "关闭纺车",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Turn Off Kiln": {
+      "src": "Turn Off Kiln",
+      "zh": "关闭木炭窑",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Refuel Braziers": {
+      "src": "Refuel Braziers",
+      "zh": "给火盆添燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Refuel HotTub": {
+      "src": "Refuel HotTub",
+      "zh": "给浴缸添燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Refuel Hearth": {
+      "src": "Refuel Hearth",
+      "zh": "给灶添燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Cooking Station": {
+      "src": "Cooking Station",
+      "zh": "烹饪台",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "names"
+    },
+    "Smelters": {
+      "src": "Smelters",
+      "zh": "冶炼设施",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Allows smelters, kiln to be stacked.  Takes away the smoke and smoke blocked check": {
+      "src": "Allows smelters, kiln to be stacked.  Takes away the smoke and smoke blocked check",
+      "zh": "允许冶炼炉、木炭窑重叠放置。会取消烟雾以及「被烟雾阻挡」的判定",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Types of item to disallow as fuel (i.e. anything that is consumed), comma-separated.": {
+      "src": "Types of item to disallow as fuel (i.e. anything that is consumed), comma-separated.",
+      "zh": " 禁止作为燃料使用的物品类型（即任何会被消耗的物品），逗号分隔。",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Types of item to disallow as ore (i.e. anything that is transformed), comma-separated).": {
+      "src": "Types of item to disallow as ore (i.e. anything that is transformed), comma-separated).",
+      "zh": " 禁止作为矿石处理的物品类型（即任何会被转化的物品），逗号分隔。",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Allows the Blast Furnace to take all ore": {
+      "src": "Allows the Blast Furnace to take all ore",
+      "zh": "允许高炉接受所有矿石",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Mill": {
+      "src": "Mill",
+      "zh": "磨坊",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Not full speed but faster windmill": {
+      "src": "Not full speed but faster windmill",
+      "zh": " 风车速度不满速，但快于默认",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle mod on and off. Leave blank to disable the toggle key. Use https://docs.unity3d.com/Manual/ConventionalGameInput.html": {
+      "src": "Key to toggle mod on and off. Leave blank to disable the toggle key. Use https://docs.unity3d.com/Manual/ConventionalGameInput.html",
+      "zh": " 开关本模组的按键。留空则禁用开关键。按键名参考 https://docs.unity3d.com/Manual/ConventionalGameInput.html",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Turn off the Windmills": {
+      "src": "Turn off the Windmills",
+      "zh": "关闭所有风车",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Turn off the Spinnng Wheel": {
+      "src": "Turn off the Spinnng Wheel",
+      "zh": "关闭纺车",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Turn off the Kiln": {
+      "src": "Turn off the Kiln",
+      "zh": "关闭木炭窑",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Key to toggle auto-fuel on/off for the station you're looking at. Leave blank to disable.": {
+      "src": "Key to toggle auto-fuel on/off for the station you're looking at. Leave blank to disable.",
+      "zh": "切换当前注视的工作站自动加燃料开/关的按键。留空则禁用。",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Fireplace": {
+      "src": "Fireplace",
+      "zh": "火源",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Don't manage the fireplaces or torches.  All fireplace settings are disabled": {
+      "src": "Don't manage the fireplaces or torches.  All fireplace settings are disabled",
+      "zh": "不管理壁炉和火把。所有壁炉相关设置都会失效",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Refuel standing torches": {
+      "src": "Refuel standing torches",
+      "zh": "给立式火把添燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Refuel wall torches": {
+      "src": "Refuel wall torches",
+      "zh": "给壁挂火把添燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Refuel fire pits": {
+      "src": "Refuel fire pits",
+      "zh": "给火坑添燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Keep on when wet": {
+      "src": "Keep on when wet",
+      "zh": "淋湿也不灭",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Keep fires lit even when raining and wet": {
+      "src": "Keep fires lit even when raining and wet",
+      "zh": "下雨淋湿时火焰也不会熄灭",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Turn Off Smoke for Fireplaces": {
+      "src": "Turn Off Smoke for Fireplaces",
+      "zh": "关闭壁炉烟雾",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Use Dropped Items for Fuel": {
+      "src": "Use Dropped Items for Fuel",
+      "zh": "用掉落的物品当燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Refuel the Oven": {
+      "src": "Refuel the Oven",
+      "zh": " 为烤炉加燃料",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Automatically pops finished food out of cooking stations": {
+      "src": "Automatically pops finished food out of cooking stations",
+      "zh": " 自动把烹饪台上做好的食物取出",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Mod is current on or off": {
+      "src": "Mod is current on or off",
+      "zh": " 模组当前开或关",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "If true, refilling will occur one piece of fuel or ore at a time, making filling take longer but be better distributed between objects.": {
+      "src": "If true, refilling will occur one piece of fuel or ore at a time, making filling take longer but be better distributed between objects.",
+      "zh": "开启后，添补会每次只加一件燃料或矿石，耗时更长，但在各设施之间分配得更均匀。",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Don't use last of item in chest": {
+      "src": "Don't use last of item in chest",
+      "zh": "不使用宝箱中某物品的最后一个",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Enable this mod": {
+      "src": "Enable this mod",
+      "zh": " 启用本模组",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Restrict kiln output": {
+      "src": "Restrict kiln output",
+      "zh": "限制木炭窑产量",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "No station to toggle": {
+      "src": "No station to toggle",
+      "zh": "没有可切换的工作站",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Update"
+      ],
+      "seg": "tips"
+    },
+    "Item Fuel: OFF": {
+      "src": "Item Fuel: OFF",
+      "zh": "物品燃料：关",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.ToggleStation"
+      ],
+      "seg": "tips"
+    },
+    "OFF": {
+      "src": "OFF",
+      "zh": "关",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Fireplace_Patches/Fireplace_GetHoverText_Patch.Postfix",
+        "method:AutomaticFuel.GameClasses.Smelters/Smelter_GetHoverTextFuel_Patch.Postfix",
+        "method:AutomaticFuel.GameClasses.Smelters/Smelter_GetHoverText_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "ON": {
+      "src": "ON",
+      "zh": "开",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Fireplace_Patches/Fireplace_GetHoverText_Patch.Postfix",
+        "method:AutomaticFuel.GameClasses.Smelters/Smelter_GetHoverTextFuel_Patch.Postfix",
+        "method:AutomaticFuel.GameClasses.Smelters/Smelter_GetHoverText_Patch.Postfix"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Checking {0} {1} {2} {3}",
+      "replacement": "正在检查 {0} {1} {2} {3}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.AddContainer"
+      ]
+    },
+    {
+      "template": "container at {0} has {1} {2}, taking one",
+      "replacement": "{0} 处的容器有 {1} {2}，取走一个",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Fireplace_Patches/Fireplace_UpdateFireplace_Patch/<RefuelTorch>d__2.MoveNext",
+        "method:AutomaticFuel.Patches.Sgenerator_Patches/<RefuelGen>d__2.MoveNext",
+        "method:AutomaticFuel.Patches.Smelters/<RefuelSmelter>d__5.MoveNext"
+      ]
+    },
+    {
+      "template": "Auto Fuel: {0}",
+      "replacement": "自动加燃料：{0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin..cctor"
+      ]
+    },
+    {
+      "template": "container at {0} has {1}",
+      "replacement": "{0} 处的容器有 {1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Smelters/BlastFurnacePatch/<RefuelSmelter>d__4.MoveNext"
+      ]
+    },
+    {
+      "template": "auto adding fuel {0} from ground",
+      "replacement": "自动从地面添加燃料 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Sgenerator_Patches/<RefuelGen>d__1.MoveNext"
+      ]
+    },
+    {
+      "template": "auto adding ore {0} from ground",
+      "replacement": "自动从地面添加矿石 {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:AutomaticFuel.GameClasses.Smelters/BlastFurnacePatch/<RefuelSmelter>d__4.MoveNext"
+      ]
+    },
+    {
+      "template": "{0} ConfigSync",
+      "replacement": "{0} 配置同步",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "autofuel_section_base_settings": {
+      "src": "Base Settings",
+      "zh": "基础设置",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin.Awake",
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "tag_nottired_bal": {
+      "src": "Awake",
+      "zh": "觉醒",
+      "homes": [
+        "method:AutomaticFuel.AutomaticFuelPlugin/ContainerAwakePatch",
+        "method:ServerSync.VersionCheck.PatchServerSync"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_unlocks_kind_station": {
+      "src": "Station",
+      "zh": "工位",
+      "homes": [
+        "method:AutomaticFuel.TastyUtils.ToggleStationOnOff"
+      ]
+    },
+    "autofuel_section_eternal_fuel_firepit": {
+      "src": "Eternal Fuel Firepit",
+      "zh": "无限燃料 - 营火设施",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_fire_pit_name": {
+      "src": "Camp Fire Keep Lit",
+      "zh": "保持篝火燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_bonfire_name": {
+      "src": "Bonfire Keep Lit",
+      "zh": "保持火堆燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_hearth_name": {
+      "src": "Hearth Keep Lit",
+      "zh": "保持壁炉燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_eternal_fuel_torches": {
+      "src": "Eternal Fuel Torches",
+      "zh": "无限燃料 - 火把",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_walltorch_name": {
+      "src": "Wall Torch Keep Lit",
+      "zh": "保持壁式火把燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_name": {
+      "src": "Iron Torch Keep Lit",
+      "zh": "保持铁制火把燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_wood_name": {
+      "src": "Wood Torch Keep Lit",
+      "zh": "保持木制火把燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_green_name": {
+      "src": "Green Torch Keep Lit",
+      "zh": "保持绿色火焰火把燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_blue_name": {
+      "src": "Blue Torch Keep Lit",
+      "zh": "保持蓝色火焰火把燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_brazierfloor01_name": {
+      "src": "Standing Brazier Keep Lit",
+      "zh": "保持立式火盆燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_brazierceiling01_name": {
+      "src": "Ceiling Brazier Keep Lit",
+      "zh": "保持悬挂火盆燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_jackoturnip_name": {
+      "src": "JackOTurnip Keep Lit",
+      "zh": "保持杰克萝卜灯燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_eternal_fuel_misc": {
+      "src": "Eternal Fuel Misc",
+      "zh": "无限燃料 - 其他",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_oven_name": {
+      "src": "Stone Oven Keep Fueled",
+      "zh": "保持石炉燃料充足",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_bathtub_name": {
+      "src": "HotTub Keep Fueled",
+      "zh": "保持热水浴缸燃料充足",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_eternal_fuel_smelters": {
+      "src": "Eternal Fuel Smelters",
+      "zh": "无限燃料 - 熔炉",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_smelter_name": {
+      "src": "Smelter Keep Fueled",
+      "zh": "保持熔炉燃料充足",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_blastfurnace_name": {
+      "src": "BlastFurnace Keep Fueled",
+      "zh": "保持高炉燃料充足",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_eitrrefinery_name": {
+      "src": "EitrRefinery Keep Fueled",
+      "zh": "保持 Eitr 精炼器燃料充足",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_custom_instance_name": {
+      "src": "Eternal Fuel Custom",
+      "zh": "无限燃料 - 自定义物品",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_isOn_name": {
+      "src": "IsOn",
+      "zh": "已启用",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_timed_torches": {
+      "src": "Timed Torches",
+      "zh": "定时火把",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_walltorch_timer_name": {
+      "src": "Wall Torch on Timer",
+      "zh": "壁式火把定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_timer_name": {
+      "src": "Iron Torch On Timer",
+      "zh": "铁制火把定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_wood_timer_name": {
+      "src": "Wood Torch on Timer",
+      "zh": "木制火把定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_green_timer_name": {
+      "src": "Green Torch on Timer",
+      "zh": "绿色火焰火把定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_groundtorch_blue_timer_name": {
+      "src": "Blue Torch on Timer",
+      "zh": "蓝色火焰火把定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_brazierfloor01_timer_name": {
+      "src": "Standing Brazier on Timer",
+      "zh": "立式火盆定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_brazierceiling01_timer_name": {
+      "src": "Ceiling Brazier on Timer",
+      "zh": "悬挂火盆定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_jackoturnip_timer_name": {
+      "src": "Jackoturnip on Timer",
+      "zh": "杰克萝卜灯定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_custom_instance_timer_name": {
+      "src": "Custom Items on Timers",
+      "zh": "自定义物品定时控制",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_keepOnInRain_name": {
+      "src": "Keep on when wet",
+      "zh": "受潮时保持燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_timer_settings": {
+      "src": "Timer Settings",
+      "zh": "定时器设置",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_timerOnHours_name": {
+      "src": "Timer On Hours (Night Time)",
+      "zh": "定时开启小时（夜间）",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_timerOnMinutes_name": {
+      "src": "Timer On Mins (Night Time)",
+      "zh": "定时开启分钟（夜间）",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_timerOffHours_name": {
+      "src": "Timer Off Hours (Day Time)",
+      "zh": "定时关闭小时（白天）",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_timerOffMinutes_name": {
+      "src": "Timer Off Mins (Day Time)",
+      "zh": "定时关闭分钟（白天）",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_smoke_settings": {
+      "src": "Smoke Settings",
+      "zh": "烟雾设置",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_fire_pit_smoke_name": {
+      "src": "Camp Fire Enable Smoke",
+      "zh": "启用篝火烟雾",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_hearth_smoke_name": {
+      "src": "Hearth Enable Smoke",
+      "zh": "启用壁炉烟雾",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_brazierfloor01_smoke_name": {
+      "src": "Standing Brazier Enable Smoke",
+      "zh": "启用立式火盆烟雾",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_brazierceiling01_smoke_name": {
+      "src": "Ceiling Brazier Enable Smoke",
+      "zh": "启用悬挂火盆烟雾",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_smelter_smoke_name": {
+      "src": "Smelter Enable Smoke",
+      "zh": "启用熔炉烟雾",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_oven_name": {
+      "src": "Oven Enable Smoke",
+      "zh": "启用石炉烟雾",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_bonfire_smoke_name": {
+      "src": "Bonfire Enable Smoke",
+      "zh": "启用火堆烟雾",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_configAlwaysOnInDarkBiomes_name": {
+      "src": "Always On In Dark Biomes",
+      "zh": "在黑暗生物群系中始终保持燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_stationToggleKey_name": {
+      "src": "StationToggleKey",
+      "zh": "状态切换键",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_smelters": {
+      "src": "Smelters",
+      "zh": "熔炉",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_configBlastFurnaceTakesAll_name": {
+      "src": "BlastFurnaceTakesAll",
+      "zh": "高炉接受所有矿石",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_configStackSmelters_name": {
+      "src": "AllowStackSmelters",
+      "zh": "允许堆叠熔炉",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_turnOffKiln_name": {
+      "src": "Turn Off Kiln",
+      "zh": "关闭炭窑",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_misc_settings": {
+      "src": "Misc Settings",
+      "zh": "其他设置",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_turnOffWindmills_name": {
+      "src": "Turn Off Windmills",
+      "zh": "关闭风车",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_turnOffSpinningWheel_name": {
+      "src": "Turn Off SpinningWheel",
+      "zh": "关闭纺车",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_dropRange_name": {
+      "src": "DropRange",
+      "zh": "掉落燃料获取范围",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fireplaceRange_name": {
+      "src": "FireplaceRange",
+      "zh": "火源设施燃料获取范围",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_section_smelter_settings": {
+      "src": "Smelter Settings",
+      "zh": "熔炉设置",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_smelterOreRange_name": {
+      "src": "SmelterOreRange",
+      "zh": "熔炉矿石获取范围",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_smelterFuelRange_name": {
+      "src": "SmelterFuelRange",
+      "zh": "熔炉燃料获取范围",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_restrictKilnOutputAmount_name": {
+      "src": "RestrictKilnOutputAmount",
+      "zh": "炭窑产量限制阈值",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_restrictKilnOutput_name": {
+      "src": "RestrictKilnOutput",
+      "zh": "限制炭窑产量",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_windMillFast_name": {
+      "src": "Faster Windmill",
+      "zh": "加快风车速度",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_distributedFilling_name": {
+      "src": "DistributedFueling",
+      "zh": "分配式自动补给",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_leaveLastItem_name": {
+      "src": "LeaveLastItem",
+      "zh": "保留最后一个物品",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_onoffToggle_name": {
+      "src": "Mod ToggleKey",
+      "zh": "模组开关快捷键",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_autoPopCookedFood_name": {
+      "src": "AutoPopCookedFood",
+      "zh": "自动取出已烹饪食物",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_keepTall_name": {
+      "src": "KeepTallSize",
+      "zh": "保持蜡烛高度",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_candle_name": {
+      "src": "Candle Keep Lit",
+      "zh": "保持蜡烛燃烧",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_cfg_fe_piece_shieldGenerator_name": {
+      "src": "Shield Generator Keep Lit",
+      "zh": "保持护盾发生器运行",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs.Generate"
+      ]
+    },
+    "autofuel_toggle_message": {
+      "src": "Automatic Fuel: {0}",
+      "zh": "自动补充燃料：{0}",
+      "homes": [
+        "method:AutomaticFuel.Patches.Configs..cctor"
+      ]
+    },
+    "mp_vault_source_server": {
+      "src": "the server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
+      ],
+      "zhsrc": "reuse"
+    },
+    "mp_panel_server_tag": {
+      "src": "server",
+      "zh": "服务器",
+      "homes": [
+        "method:ServerSync.VersionCheck.CheckVersion",
+        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
+      ],
+      "zhsrc": "reuse"
+    },
+    "gs_page_fishing_line": {
+      "src": "line",
+      "zh": "线",
+      "homes": [
+        "method:YamlDotNet.Core.<558598e6-46f3-430f-85a0-19a46eeaeba1>Mark..ctor",
+        "method:YamlDotNet.Core.Mark..ctor"
+      ]
+    },
+    "autofuel_cfg_turn_off_hud_desc": {
+      "src": "Turn off items added to the Hover menu by this mod.",
+      "zh": "关闭本模组加到悬停菜单中的物品。"
+    },
+    "autofuel_cfg_turn_off_hud_name": {
+      "src": "Turn off Mod Hover Menu",
+      "zh": "关闭模组悬停菜单"
+    }
+  }
+}

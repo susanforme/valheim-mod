@@ -1,0 +1,2817 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "ValheimLegends",
+    "targetName": "ValheimLegends",
+    "targetVersion": "0.7.13",
+    "displayName": "ValheimLegends - 英灵传奇",
+    "md5": "3cab11f25680ddecd2fa368a580813e1",
+    "size": 14008320
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Display": "显示",
+      "Keybinds": "按键绑定",
+      "Modifiers": "词缀",
+      "Class Modifiers": "职业修正"
+    },
+    "config": {
+      "General::chosenClass": {
+        "name": "已选职业",
+        "desc": {
+          "src": "Assigns a class to the player if no class is assigned.\nThis will not overwrite an existing class selection.\nA value of None will not attempt to assign any class.",
+          "zh": "若玩家还没有职业，就为其指定一个职业。\n不会覆盖已有的职业选择。\n值为 None 时不做任何指定。"
+        },
+        "value": {
+          "src": "None",
+          "zh": ""
+        }
+      },
+      "General::vl_svr_allowAltarClassChange": {
+        "name": "允许在祭坛更换职业",
+        "desc": {
+          "src": "Allows class changing at the altar; if disabled, the only way to change class will be via console or the mod configs.",
+          "zh": "允许在祭坛更换职业；关闭后只能通过控制台或模组配置更换。"
+        }
+      },
+      "General::vl_svr_enforceConfigClass": {
+        "name": "强制使用配置职业",
+        "desc": {
+          "src": "True - always sets the player class to this value when the player logs in. False - uses player profile to determine class\nDoes not apply if the chosen class is None.",
+          "zh": "True：玩家登录时总是把职业设成这个值。False：按玩家档案决定职业。\n所选职业为 None 时此项不生效。"
+        }
+      },
+      "General::vl_svr_aoeRequiresLoS": {
+        "name": "范围攻击需要视线",
+        "desc": {
+          "src": "True - all AoE attacks require Line of Sight to the impact point.\nFalse - uses default game behavior for AoE attacks.",
+          "zh": "True：所有范围攻击都需要到落点的视线。\nFalse：使用游戏默认的范围攻击行为。"
+        }
+      },
+      "Display::showAbilityIcons": {
+        "name": "显示技能图标",
+        "desc": {
+          "src": "Displays Icons on Hud for each ability",
+          "zh": "在 HUD 上为每个技能显示图标"
+        }
+      },
+      "Display::iconAlignment": {
+        "name": "图标排列方向",
+        "desc": {
+          "src": "Aligns icons horizontally or vertically off the guardian power icon; options are horizontal or vertical",
+          "zh": "图标相对守护者之力图标横向或纵向排列；可选 horizontal 或 vertical"
+        },
+        "value": {
+          "src": "horizontal",
+          "zh": ""
+        }
+      },
+      "Display::icon_X_Offset": {
+        "name": "图标横向偏移",
+        "desc": {
+          "src": "Offsets the icon bar horizontally. The icon bar is anchored to the Guardian power icon.",
+          "zh": "横向偏移图标栏。图标栏锚定在守护者之力图标上。"
+        }
+      },
+      "Display::icon_Y_Offset": {
+        "name": "图标纵向偏移",
+        "desc": {
+          "src": "Offsets the icon bar vertically. The icon bar is anchored to the Guardian power icon.",
+          "zh": "纵向偏移图标栏。图标栏锚定在守护者之力图标上。"
+        }
+      },
+      "Keybinds::Ability1_Hotkey": {
+        "name": "技能 1 快捷键",
+        "desc": {
+          "src": "Ability 1 Hotkey\nUse mouse # to bind an ability to a mouse button\nThe # represents the mouse button; mouse 0 is left click, mouse 1 right click, etc",
+          "zh": "技能 1 快捷键\n用鼠标编号把技能绑到鼠标键上\n编号即鼠标键位；鼠标 0 是左键，鼠标 1 是右键，以此类推"
+        },
+        "value": {
+          "src": "Z",
+          "zh": ""
+        }
+      },
+      "Keybinds::Ability1_Hotkey_Combo": {
+        "name": "技能 1 组合键",
+        "desc": {
+          "src": "Ability 1 Combination Key - entering a value will trigger the ability only when both the Hotkey and Hotkey_Combo buttons are pressed\nAllows input from a combination of keys when a value is entered for the combo key\nIf only one key is used, leave the combo key blank\nExamples: space, Q, left shift, left ctrl, right alt, right cmd",
+          "zh": "技能 1 组合键——填了值之后，只有快捷键与组合键同时按下才会触发\n允许使用组合键输入"
+        }
+      },
+      "Keybinds::Ability2_Hotkey": {
+        "name": "技能 2 快捷键",
+        "desc": {
+          "src": "Ability 2 Hotkey",
+          "zh": "技能 2 快捷键"
+        },
+        "value": {
+          "src": "X",
+          "zh": ""
+        }
+      },
+      "Keybinds::Ability2_Hotkey_Combo": {
+        "name": "技能 2 组合键",
+        "desc": {
+          "src": "Ability 2 Combination Key",
+          "zh": "技能 2 组合键"
+        }
+      },
+      "Keybinds::Ability3_Hotkey": {
+        "name": "技能 3 快捷键",
+        "desc": {
+          "src": "Ability 3 Hotkey",
+          "zh": "技能 3 快捷键"
+        },
+        "value": {
+          "src": "C",
+          "zh": ""
+        }
+      },
+      "Keybinds::Ability3_Hotkey_Combo": {
+        "name": "技能 3 组合键",
+        "desc": {
+          "src": "Ability 3 Combination Key",
+          "zh": "技能 3 组合键"
+        }
+      },
+      "Modifiers::vl_svr_energyCostMultiplier": {
+        "name": "能量消耗倍数",
+        "desc": {
+          "src": "Ability modifiers are always enforced by the server host\nThis value multiplied on overall ability use energy cost",
+          "zh": "技能修正始终由服务器主机强制执行\n此值乘在技能的总能量消耗上"
+        }
+      },
+      "Modifiers::vl_svr_cooldownMultiplier": {
+        "name": "冷却时间倍数",
+        "desc": {
+          "src": "This value multiplied on overall cooldown time of abilities",
+          "zh": "此值乘在技能的总冷却时间上"
+        }
+      },
+      "Modifiers::vl_svr_abilityDamageMultiplier": {
+        "name": "技能威力倍数",
+        "desc": {
+          "src": "This value multiplied on overall ability power",
+          "zh": "此值乘在技能的总威力上"
+        }
+      },
+      "Modifiers::vl_svr_skillGainMultiplier": {
+        "name": "技能经验倍数",
+        "desc": {
+          "src": "This value modifies the amount of skill experience gained after using an ability",
+          "zh": "此值调整使用技能后获得的技能经验量"
+        }
+      },
+      "Modifiers::vl_svr_unarmedDamageMultiplier": {
+        "name": "空手伤害倍数",
+        "desc": {
+          "src": "This value modifies unarmed damage increased by unarmed skill\nOnly use unarmed damage modifiers from a single mod",
+          "zh": "此值调整空手技能提升的空手伤害\n请只使用一个模组的空手伤害修正"
+        }
+      },
+      "Class Modifiers::vl_svr_berserkerDash": {
+        "name": "狂战士·冲刺",
+        "desc": {
+          "src": "Modifies the damage dealt by Dash",
+          "zh": "调整冲刺的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_berserkerBerserk": {
+        "name": "狂战士·狂暴",
+        "desc": {
+          "src": "Modifies the damage bonus from Berserk",
+          "zh": "调整狂暴的伤害加成"
+        }
+      },
+      "Class Modifiers::vl_svr_berserkerExecute": {
+        "name": "狂战士·处决",
+        "desc": {
+          "src": "Modifies the damage bonus from Execute",
+          "zh": "调整处决的伤害加成"
+        }
+      },
+      "Class Modifiers::vl_svr_berserkerBonusDamage": {
+        "name": "狂战士·伤害加成",
+        "desc": {
+          "src": "Modifies the damage Bonus gained from missing health",
+          "zh": "调整由已损失生命获得的伤害加成"
+        }
+      },
+      "Class Modifiers::vl_svr_berserkerBonus2h": {
+        "name": "狂战士·双手武器",
+        "desc": {
+          "src": "Decreases the stamina cost when using 2h weapons",
+          "zh": "降低使用双手武器时的体力消耗"
+        }
+      },
+      "Class Modifiers::vl_svr_berserkerItem": {
+        "name": "狂战士·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a berserker",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为狂战士"
+        }
+      },
+      "Class Modifiers::vl_svr_druidVines": {
+        "name": "德鲁伊·藤蔓",
+        "desc": {
+          "src": "Modifies the damage of Vines",
+          "zh": "调整藤蔓的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_druidRegen": {
+        "name": "德鲁伊·再生",
+        "desc": {
+          "src": "Modifies the amount healed by Regenerate",
+          "zh": "调整再生的治疗量"
+        }
+      },
+      "Class Modifiers::vl_svr_druidDefenders": {
+        "name": "德鲁伊·守护者",
+        "desc": {
+          "src": "Modifies the damage of summoned Defenders",
+          "zh": "调整召唤出的守护者的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_druidBonusSeeds": {
+        "name": "德鲁伊·种子加成",
+        "desc": {
+          "src": "Modifies the stamina regeneration from consuming seeds",
+          "zh": "调整食用种子带来的体力回复"
+        }
+      },
+      "Class Modifiers::vl_svr_druidItem": {
+        "name": "德鲁伊·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a druid",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为德鲁伊"
+        }
+      },
+      "Class Modifiers::vl_svr_duelistSeismicSlash": {
+        "name": "决斗家·震地斩",
+        "desc": {
+          "src": "Modifies the damage dealt by Seismic Slash",
+          "zh": "调整震地斩的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_duelistRiposte": {
+        "name": "决斗家·反击",
+        "desc": {
+          "src": "Modifies the damage dealt by Riposte",
+          "zh": "调整反击的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_duelistHipShot": {
+        "name": "决斗家·腰间快射",
+        "desc": {
+          "src": "Modifies the damage dealt by Hip Shot",
+          "zh": "调整腰间快射的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_duelistBonusParry": {
+        "name": "决斗家·招架加成",
+        "desc": {
+          "src": "Modifies the parry bonus",
+          "zh": "调整招架加成"
+        }
+      },
+      "Class Modifiers::vl_svr_duelistItem": {
+        "name": "决斗家·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a duelist",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为决斗家"
+        }
+      },
+      "Class Modifiers::vl_svr_enchanterWeaken": {
+        "name": "附魔师·削弱",
+        "desc": {
+          "src": "Modifies the power of Weaken",
+          "zh": "调整削弱的力量"
+        }
+      },
+      "Class Modifiers::vl_svr_enchanterCharm": {
+        "name": "附魔师·魅惑",
+        "desc": {
+          "src": "Modifies the duration of Charm",
+          "zh": "调整魅惑的持续时间"
+        }
+      },
+      "Class Modifiers::vl_svr_enchanterBiome": {
+        "name": "附魔师·生态增益",
+        "desc": {
+          "src": "Modifies the duration of Biome buffs",
+          "zh": "调整生态增益的持续时间"
+        }
+      },
+      "Class Modifiers::vl_svr_enchanterBiomeShock": {
+        "name": "附魔师·生态震击",
+        "desc": {
+          "src": "Modifies the damage dealt by Biome Shock",
+          "zh": "调整生态震击的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_enchanterBonusElementalBlock": {
+        "name": "附魔师·元素格挡加成",
+        "desc": {
+          "src": "Modifies the amount of stamina gained when blocking elemental damage",
+          "zh": "调整格挡元素伤害时获得的体力"
+        }
+      },
+      "Class Modifiers::vl_svr_enchanterBonusElementalTouch": {
+        "name": "附魔师·元素之触加成",
+        "desc": {
+          "src": "Modifies the damage of elemental attacks caused by elemental touch",
+          "zh": "调整元素之触造成的元素伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_enchanterItem": {
+        "name": "附魔师·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become an enchanter",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为附魔师"
+        }
+      },
+      "Class Modifiers::vl_svr_mageFireball": {
+        "name": "法师·火球",
+        "desc": {
+          "src": "Modifies the damage and speed of Fireball",
+          "zh": "调整火球的伤害与速度"
+        }
+      },
+      "Class Modifiers::vl_svr_mageFrostDagger": {
+        "name": "法师·霜匕",
+        "desc": {
+          "src": "Modifies the damage of Frost Daggers",
+          "zh": "调整霜匕的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_mageFrostNova": {
+        "name": "法师·冰霜新星",
+        "desc": {
+          "src": "Modifies the damage of Frost Nova",
+          "zh": "调整冰霜新星的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_mageInferno": {
+        "name": "法师·炼狱",
+        "desc": {
+          "src": "Modifies the damage of Inferno",
+          "zh": "调整炼狱的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_mageMeteor": {
+        "name": "法师·陨石",
+        "desc": {
+          "src": "Modifies the damage of Meteors",
+          "zh": "调整陨石的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_mageItem": {
+        "name": "法师·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a mage",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为法师"
+        }
+      },
+      "Class Modifiers::vl_svr_metavokerLight": {
+        "name": "元塑师·光",
+        "desc": {
+          "src": "Modifies the damage and force of Light",
+          "zh": "调整光的伤害与推力"
+        }
+      },
+      "Class Modifiers::vl_svr_metavokerReplica": {
+        "name": "元塑师·复制体",
+        "desc": {
+          "src": "Modifies the damage dealt by Replicas",
+          "zh": "调整复制体的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_metavokerWarpDamage": {
+        "name": "元塑师·跃迁伤害",
+        "desc": {
+          "src": "Modifies the damage dealt by excess Warp energy",
+          "zh": "调整多余跃迁能量的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_metavokerWarpDistance": {
+        "name": "元塑师·跃迁距离",
+        "desc": {
+          "src": "Modifies the distance travelled when warping\n**WARNING: excessive warp distance can cause unpredictable results",
+          "zh": "调整跃迁的移动距离\n**警告：跃迁距离过大可能造成不可预期的结果"
+        }
+      },
+      "Class Modifiers::vl_svr_metavokerBonusSafeFallCost": {
+        "name": "元塑师·安全落地消耗",
+        "desc": {
+          "src": "Modifies the stamina cost of safe fall",
+          "zh": "调整安全落地消耗的体力"
+        }
+      },
+      "Class Modifiers::vl_svr_metavokerBonusForceWave": {
+        "name": "元塑师·力墙",
+        "desc": {
+          "src": "Modifies the force and damage of Force Wall",
+          "zh": "调整力墙的推力与伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_metavokerItem": {
+        "name": "元塑师·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a metavoker",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为元塑师"
+        }
+      },
+      "Class Modifiers::vl_svr_monkChiPunch": {
+        "name": "僧侣·气拳",
+        "desc": {
+          "src": "Modifies the power of Chi Punch",
+          "zh": "调整气拳的威力"
+        }
+      },
+      "Class Modifiers::vl_svr_monkChiSlam": {
+        "name": "僧侣·气砸",
+        "desc": {
+          "src": "Modifies the power of Chi Slam",
+          "zh": "调整气砸的威力"
+        }
+      },
+      "Class Modifiers::vl_svr_monkChiBlast": {
+        "name": "僧侣·气爆",
+        "desc": {
+          "src": "Modifies the power of Chi Blast",
+          "zh": "调整气爆的威力"
+        }
+      },
+      "Class Modifiers::vl_svr_monkFlyingKick": {
+        "name": "僧侣·飞踢",
+        "desc": {
+          "src": "Modifies the power of Flying Kick",
+          "zh": "调整飞踢的威力"
+        }
+      },
+      "Class Modifiers::vl_svr_monkBonusBlock": {
+        "name": "僧侣·格挡加成",
+        "desc": {
+          "src": "Modifies the block bonus while unarmed",
+          "zh": "调整空手时的格挡加成"
+        }
+      },
+      "Class Modifiers::vl_svr_monkSurge": {
+        "name": "僧侣·气涌",
+        "desc": {
+          "src": "Modifies the health and stamina restored while Chi surging",
+          "zh": "调整气涌期间回复的生命与体力"
+        }
+      },
+      "Class Modifiers::vl_svr_monkChiDuration": {
+        "name": "僧侣·气持续时间",
+        "desc": {
+          "src": "Modifies how quickly chi decreases\nLower is faster",
+          "zh": "调整气消散的快慢\n越低越快"
+        }
+      },
+      "Class Modifiers::vl_svr_monkItem": {
+        "name": "僧侣·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a monk",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为僧侣"
+        }
+      },
+      "Class Modifiers::vl_svr_priestHeal": {
+        "name": "祭司·治疗",
+        "desc": {
+          "src": "Modifies the power of Heal",
+          "zh": "调整治疗的威力"
+        }
+      },
+      "Class Modifiers::vl_svr_priestPurgeHeal": {
+        "name": "祭司·净化治疗量",
+        "desc": {
+          "src": "Modifies the healing amount of Purge",
+          "zh": "调整净化的治疗量"
+        }
+      },
+      "Class Modifiers::vl_svr_priestPurgeDamage": {
+        "name": "祭司·净化伤害量",
+        "desc": {
+          "src": "Modifies the damage amount of Purge",
+          "zh": "调整净化的伤害量"
+        }
+      },
+      "Class Modifiers::vl_svr_priestSanctify": {
+        "name": "祭司·圣化",
+        "desc": {
+          "src": "Modifies the power of Sanctify",
+          "zh": "调整圣化的威力"
+        }
+      },
+      "Class Modifiers::vl_svr_priestBonusDyingLightCooldown": {
+        "name": "祭司·垂死之光冷却加成",
+        "desc": {
+          "src": "Modifies the cooldown of Dying Light",
+          "zh": "调整垂死之光的冷却"
+        }
+      },
+      "Class Modifiers::vl_svr_priestItem": {
+        "name": "祭司·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a priest",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为祭司"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerPowerShot": {
+        "name": "游侠·强力射击",
+        "desc": {
+          "src": "Modifies the damage bonus of Power Shot",
+          "zh": "调整强力射击的伤害加成"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerShadowWolf": {
+        "name": "游侠·暗影狼",
+        "desc": {
+          "src": "Modifies the damage of Shadow Wolves",
+          "zh": "调整暗影狼的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfBaseHealth": {
+        "name": "游侠·狼基础生命",
+        "desc": {
+          "src": "Base health of summoned Shadow Wolf",
+          "zh": "召唤出的暗影狼的基础生命"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfHealthPerLevel": {
+        "name": "游侠·狼每级生命",
+        "desc": {
+          "src": "Additional health per Conjuration skill level for Shadow Wolf",
+          "zh": "咒法技能每级为暗影狼增加的生命"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfDuration": {
+        "name": "游侠·狼持续时间",
+        "desc": {
+          "src": "Duration / lifetime of Shadow Wolf in seconds",
+          "zh": "暗影狼的持续／存活时间（秒）"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfCooldown": {
+        "name": "游侠·狼冷却",
+        "desc": {
+          "src": "Cooldown in seconds for Summon Wolf ability",
+          "zh": "召唤狼技能的冷却（秒）"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfStaminaCost": {
+        "name": "游侠·狼体力消耗",
+        "desc": {
+          "src": "Stamina cost to summon Shadow Wolf",
+          "zh": "召唤暗影狼消耗的体力"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfSpeed": {
+        "name": "游侠·狼移动速度",
+        "desc": {
+          "src": "Movement speed multiplier for Shadow Wolf",
+          "zh": "暗影狼的移动速度倍数"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfHealthRegen": {
+        "name": "游侠·狼生命回复",
+        "desc": {
+          "src": "Base health regeneration per second for Shadow Wolf",
+          "zh": "暗影狼每秒的基础生命回复"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfHealthRegenPerLevel": {
+        "name": "游侠·狼每级生命回复",
+        "desc": {
+          "src": "Health regeneration per second added per Conjuration skill level for Shadow Wolf",
+          "zh": "咒法技能每级为暗影狼增加的每秒生命回复"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerWolfDamageTaken": {
+        "name": "游侠·狼受伤倍率",
+        "desc": {
+          "src": "Damage taken percentage modifier for Shadow Wolf (100 = default scaling, lower values take less damage)",
+          "zh": "暗影狼受到伤害的百分比修正（100 = 默认缩放，越低受伤越少）"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerShadowStalk": {
+        "name": "游侠·暗影潜行",
+        "desc": {
+          "src": "Modifies the movement speed from Shadow Stalk",
+          "zh": "调整暗影潜行的移动速度"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerBonusPoisonResistance": {
+        "name": "游侠·抗毒加成",
+        "desc": {
+          "src": "Modifies the bonus from Poison Resitance",
+          "zh": "调整抗毒加成的效果"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerBonusRunCost": {
+        "name": "游侠·奔跑体力加成",
+        "desc": {
+          "src": "Modifies the bonus stamina reduction while running",
+          "zh": "调整奔跑时的额外体力节省"
+        }
+      },
+      "Class Modifiers::vl_svr_rangerItem": {
+        "name": "游侠·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a ranger",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为游侠"
+        }
+      },
+      "Class Modifiers::vl_svr_rogueBackstab": {
+        "name": "盗贼·背刺",
+        "desc": {
+          "src": "Modifies the damage of Backstab",
+          "zh": "调整背刺的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_rogueFadeCooldown": {
+        "name": "盗贼·潜隐冷却",
+        "desc": {
+          "src": "Modifies the cooldown of Fade",
+          "zh": "调整潜隐的冷却"
+        }
+      },
+      "Class Modifiers::vl_svr_roguePoisonBomb": {
+        "name": "盗贼·毒弹",
+        "desc": {
+          "src": "Modifies the damage dealt by Poison Bomb",
+          "zh": "调整毒弹的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_rogueBonusThrowingDagger": {
+        "name": "盗贼·飞刀加成",
+        "desc": {
+          "src": "Modifies the damage dealt by Throwing knives",
+          "zh": "调整飞刀的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_rogueTrickCharge": {
+        "name": "盗贼·诡计积累",
+        "desc": {
+          "src": "Modifies how quickly trick points increase",
+          "zh": "调整诡计点数的增长快慢"
+        }
+      },
+      "Class Modifiers::vl_svr_rogueItem": {
+        "name": "盗贼·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a rogue",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为盗贼"
+        }
+      },
+      "Class Modifiers::vl_svr_shamanSpiritShock": {
+        "name": "萨满·灵魂震击",
+        "desc": {
+          "src": "Modifies the power of Spirit Shock",
+          "zh": "调整灵魂震击的威力"
+        }
+      },
+      "Class Modifiers::vl_svr_shamanEnrage": {
+        "name": "萨满·激怒",
+        "desc": {
+          "src": "Modifies the stamina regeneration from Enrage",
+          "zh": "调整激怒带来的体力回复"
+        }
+      },
+      "Class Modifiers::vl_svr_shamanShell": {
+        "name": "萨满·护壳",
+        "desc": {
+          "src": "Modifies the elemental protection applied by Shell",
+          "zh": "调整护壳施加的元素防护"
+        }
+      },
+      "Class Modifiers::vl_svr_shamanBonusSpiritGuide": {
+        "name": "萨满·灵魂指引加成",
+        "desc": {
+          "src": "Modifies the amount of stamina gained from Spirit Guide",
+          "zh": "调整灵魂指引给予的体力"
+        }
+      },
+      "Class Modifiers::vl_svr_shamanBonusWaterGlideCost": {
+        "name": "萨满·踏水消耗加成",
+        "desc": {
+          "src": "Modifies the stamina cost to Water Glide",
+          "zh": "调整踏水的体力消耗"
+        }
+      },
+      "Class Modifiers::vl_svr_shamanItem": {
+        "name": "萨满·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a shaman",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为萨满"
+        }
+      },
+      "Class Modifiers::vl_svr_valkyrieLeap": {
+        "name": "女武神·跃击",
+        "desc": {
+          "src": "Modifies the damage of Leap",
+          "zh": "调整跃击的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_valkyrieStaggerCooldown": {
+        "name": "女武神·踉跄冷却",
+        "desc": {
+          "src": "Modifies the cooldown of Stagger",
+          "zh": "调整踉跄的冷却"
+        }
+      },
+      "Class Modifiers::vl_svr_valkyrieBulwark": {
+        "name": "女武神·壁垒",
+        "desc": {
+          "src": "Modifies the damage reduction of Bulwark",
+          "zh": "调整壁垒的减伤"
+        }
+      },
+      "Class Modifiers::vl_svr_valkyrieBonusChillWave": {
+        "name": "女武神·寒潮加成",
+        "desc": {
+          "src": "Modifies the damage from Chill Wave",
+          "zh": "调整寒潮的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_valkyrieBonusIceLance": {
+        "name": "女武神·冰枪加成",
+        "desc": {
+          "src": "Modifies the damage from Ice Lance",
+          "zh": "调整冰枪的伤害"
+        }
+      },
+      "Class Modifiers::vl_svr_valkyrieChargeDuration": {
+        "name": "女武神·冲刺持续时间",
+        "desc": {
+          "src": "Modifies how quickly ice charges decrease",
+          "zh": "调整冰能层数的消散快慢"
+        }
+      },
+      "Class Modifiers::vl_svr_valkyrieItem": {
+        "name": "女武神·信物",
+        "desc": {
+          "src": "Sacrifice this item at Eikthyr's altar to become a valkyrie",
+          "zh": "在赤血灵鹿祭坛献上此物品以成为女武神"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:ValheimLegends.Class_Druid.Process_Input"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Shadow Wolf": {
+      "src": "Shadow Wolf",
+      "zh": "暗影狼",
+      "homes": [
+        "method:ValheimLegends.Class_Ranger.Process_Input",
+        "method:ValheimLegends.ValheimLegends/ShadowWolfAttack_Patch.Prefix",
+        "method:ValheimLegends.ValheimLegends/VL_Damage_Patch.Prefix"
+      ],
+      "seg": "names"
+    },
+    "Biome Meadows Buff": {
+      "src": "Biome Meadows Buff",
+      "zh": "草原生态增益",
+      "homes": [
+        "method:ValheimLegends.SE_BiomeMeadows..ctor"
+      ],
+      "seg": "names"
+    },
+    "Dying Light": {
+      "src": "Dying Light",
+      "zh": "垂死之光",
+      "homes": [
+        "method:ValheimLegends.SE_DyingLight_CD..ctor"
+      ],
+      "seg": "names"
+    },
+    "Shooty McShootface": {
+      "src": "Shooty McShootface",
+      "zh": "神射手麦克",
+      "homes": [
+        "method:ValheimLegends.SE_Ranger..ctor"
+      ],
+      "seg": "names"
+    },
+    "Spirit Drain": {
+      "src": "Spirit Drain",
+      "zh": "灵魂汲取",
+      "homes": [
+        "method:ValheimLegends.SE_SpiritDrain..ctor"
+      ],
+      "seg": "names"
+    },
+    "Class Modifiers": {
+      "src": "Class Modifiers",
+      "zh": "职业修正",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "names"
+    },
+    "Legends Offerings": {
+      "src": "Legends Offerings",
+      "zh": "传奇献礼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Token Offering": {
+      "src": "Token Offering",
+      "zh": "印记献礼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Mage": {
+      "src": "Legend Mage",
+      "zh": "传奇法师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Berserker": {
+      "src": "Legend Berserker",
+      "zh": "传奇狂战士",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Druid": {
+      "src": "Legend Druid",
+      "zh": "传奇德鲁伊",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Metavoker": {
+      "src": "Legend Metavoker",
+      "zh": "传奇元塑师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Duelist": {
+      "src": "Legend Duelist",
+      "zh": "传奇决斗家",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Rogue": {
+      "src": "Legend Rogue",
+      "zh": "传奇盗贼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Priest": {
+      "src": "Legend Priest",
+      "zh": "传奇祭司",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Enchanter": {
+      "src": "Legend Enchanter",
+      "zh": "传奇附魔师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Monk": {
+      "src": "Legend Monk",
+      "zh": "传奇僧侣",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Shaman": {
+      "src": "Legend Shaman",
+      "zh": "传奇萨满",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Valkyrie": {
+      "src": "Legend Valkyrie",
+      "zh": "传奇女武神",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Legend Ranger": {
+      "src": "Legend Ranger",
+      "zh": "传奇游侠",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "names"
+    },
+    "Hip Shot": {
+      "src": "Hip Shot",
+      "zh": "腰间快射",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "names"
+    },
+    "Ch'i Strike": {
+      "src": "Ch'i Strike",
+      "zh": "气击",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "names"
+    },
+    "Ch'i Blast": {
+      "src": "Ch'i Blast",
+      "zh": "气爆",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "names"
+    },
+    "Demon Wolf": {
+      "src": "Demon Wolf",
+      "zh": "魔狼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/ShadowWolfAttack_Patch.Prefix"
+      ],
+      "seg": "names"
+    },
+    "Valheim Legends": {
+      "src": "Valheim Legends",
+      "zh": "英灵神殿传奇",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/PlayerMuninNotification_Patch.Postfix"
+      ],
+      "seg": "names"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:ValheimLegends.AnimationClipOverrides"
+      ],
+      "seg": "tips"
+    },
+    "Ability not ready": {
+      "src": "Ability not ready",
+      "zh": "技能尚未就绪",
+      "homes": [
+        "method:ValheimLegends.Class_Berserker.Process_Input",
+        "method:ValheimLegends.Class_Druid.Process_Input",
+        "method:ValheimLegends.Class_Duelist.Process_Input",
+        "method:ValheimLegends.Class_Enchanter.Process_Input",
+        "method:ValheimLegends.Class_Mage.Process_Input",
+        "method:ValheimLegends.Class_Metavoker.Process_Input",
+        "method:ValheimLegends.Class_Monk.Process_Input",
+        "method:ValheimLegends.Class_Priest.Process_Input",
+        "method:ValheimLegends.Class_Ranger.Process_Input",
+        "method:ValheimLegends.Class_Rogue.Process_Input",
+        "method:ValheimLegends.Class_Shaman.Process_Input",
+        "method:ValheimLegends.Class_Valkyrie.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:ValheimLegends.Class_Berserker..cctor",
+        "method:ValheimLegends.Class_Druid..cctor",
+        "method:ValheimLegends.Class_Duelist..cctor",
+        "method:ValheimLegends.Class_Enchanter..cctor",
+        "method:ValheimLegends.Class_Mage..cctor",
+        "method:ValheimLegends.Class_Metavoker..cctor",
+        "method:ValheimLegends.Class_Monk..cctor",
+        "method:ValheimLegends.Class_Priest..cctor",
+        "method:ValheimLegends.Class_Ranger..cctor",
+        "method:ValheimLegends.Class_Rogue..cctor",
+        "method:ValheimLegends.Class_Shaman..cctor",
+        "method:ValheimLegends.Class_Valkyrie..cctor",
+        "method:ValheimLegends.VL_Utility..cctor",
+        "method:ValheimLegends.ValheimLegends..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "沾水",
+      "homes": [
+        "method:ValheimLegends.Class_Enchanter..cctor",
+        "method:ValheimLegends.Class_Metavoker..cctor",
+        "method:ValheimLegends.Class_Monk..cctor",
+        "method:ValheimLegends.Class_Priest..cctor",
+        "method:ValheimLegends.Class_Rogue..cctor",
+        "method:ValheimLegends.Class_Valkyrie..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Meteor": {
+      "src": "Meteor",
+      "zh": "陨石",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Burning": {
+      "src": "Burning",
+      "zh": "燃烧",
+      "homes": [
+        "method:ValheimLegends.Class_Mage.Process_Input",
+        "method:ValheimLegends.Class_Priest.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:ValheimLegends.Class_Metavoker.Process_Input",
+        "method:ValheimLegends.Class_Rogue.Process_Input",
+        "method:ValheimLegends.Class_Valkyrie.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Jump": {
+      "src": "Jump",
+      "zh": "跳跃",
+      "homes": [
+        "method:ValheimLegends.Class_Metavoker.Process_Input",
+        "method:ValheimLegends.Class_Rogue.Process_Input",
+        "method:ValheimLegends.Class_Shaman.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Must be unarmed to use this ability": {
+      "src": "Must be unarmed to use this ability",
+      "zh": "必须空手才能使用此技能",
+      "homes": [
+        "method:ValheimLegends.Class_Monk.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Poison": {
+      "src": "Poison",
+      "zh": "中毒",
+      "homes": [
+        "method:ValheimLegends.Class_Priest.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Frost": {
+      "src": "Frost",
+      "zh": "冰霜",
+      "homes": [
+        "method:ValheimLegends.Class_Priest.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Wet": {
+      "src": "Wet",
+      "zh": "潮湿",
+      "homes": [
+        "method:ValheimLegends.Class_Priest.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Smoked": {
+      "src": "Smoked",
+      "zh": "烟熏",
+      "homes": [
+        "method:ValheimLegends.Class_Priest.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Invalid target": {
+      "src": "Invalid target",
+      "zh": "目标无效",
+      "homes": [
+        "method:ValheimLegends.Class_Rogue.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "No target": {
+      "src": "No target",
+      "zh": "没有目标",
+      "homes": [
+        "method:ValheimLegends.Class_Rogue.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Cannot fade at this distance.": {
+      "src": "Cannot fade at this distance.",
+      "zh": "这个距离上无法潜隐。",
+      "homes": [
+        "method:ValheimLegends.Class_Rogue.Process_Input"
+      ],
+      "seg": "tips"
+    },
+    "Cooldown": {
+      "src": "Cooldown",
+      "zh": "冷却",
+      "homes": [
+        "method:ValheimLegends.SE_Ability1_CD..ctor",
+        "method:ValheimLegends.SE_Ability2_CD..ctor",
+        "method:ValheimLegends.SE_Ability3_CD..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Bulwark": {
+      "src": "Bulwark",
+      "zh": "壁垒",
+      "homes": [
+        "method:ValheimLegends.SE_Bulwark..ctor",
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Charm": {
+      "src": "Charm",
+      "zh": "魅惑",
+      "homes": [
+        "method:ValheimLegends.SE_Charm..ctor",
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Companion": {
+      "src": "Companion",
+      "zh": "伙伴",
+      "homes": [
+        "method:ValheimLegends.SE_Companion..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Dying Light has prevented a killing blow. Dying Light will not trigger again until this cooldown expires.": {
+      "src": "Dying Light has prevented a killing blow. Dying Light will not trigger again until this cooldown expires.",
+      "zh": "垂死之光挡下了致命一击。冷却结束前它不会再触发。",
+      "homes": [
+        "method:ValheimLegends.SE_DyingLight_CD..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Execute": {
+      "src": "Execute",
+      "zh": "处决",
+      "homes": [
+        "method:ValheimLegends.SE_Execute..ctor",
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "You're a bit of a Tavern Brawler yourself.": {
+      "src": "You're a bit of a Tavern Brawler yourself.",
+      "zh": "你自己也算得上酒馆里的一把好手。",
+      "homes": [
+        "method:ValheimLegends.SE_Monk..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Regeneration": {
+      "src": "Regeneration",
+      "zh": "再生",
+      "homes": [
+        "method:ValheimLegends.SE_Regeneration..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Ready to Riposte an enemy attack": {
+      "src": "Ready to Riposte an enemy attack",
+      "zh": "已准备好反击敌人的攻击",
+      "homes": [
+        "method:ValheimLegends.SE_Riposte..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Riposte": {
+      "src": "Riposte",
+      "zh": "反击",
+      "homes": [
+        "method:ValheimLegends.SE_Riposte..ctor",
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Sneaky sneaky": {
+      "src": "Sneaky sneaky",
+      "zh": "偷偷摸摸",
+      "homes": [
+        "method:ValheimLegends.SE_Rogue..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Rogue": {
+      "src": "Rogue",
+      "zh": "盗贼",
+      "homes": [
+        "method:ValheimLegends.SE_Rogue..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Currently chewing on seeds": {
+      "src": "Currently chewing on seeds",
+      "zh": "正在嚼种子",
+      "homes": [
+        "method:ValheimLegends.SE_SeedRegeneration..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Fade into the shadows, moving faster and augmenting stealth": {
+      "src": "Fade into the shadows, moving faster and augmenting stealth",
+      "zh": "隐入阴影，移动更快、潜行更强",
+      "homes": [
+        "method:ValheimLegends.SE_ShadowStalk..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Shell": {
+      "src": "Shell",
+      "zh": "护壳",
+      "homes": [
+        "method:ValheimLegends.SE_Shell..ctor",
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Valkyrie": {
+      "src": "Valkyrie",
+      "zh": "女武神",
+      "homes": [
+        "method:ValheimLegends.SE_Valkyrie..ctor"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Assigns a class to the player if no class is assigned.\nThis will not overwrite an existing class selection.\nA value of None will not attempt to assign any class.": {
+      "src": "Assigns a class to the player if no class is assigned.\nThis will not overwrite an existing class selection.\nA value of None will not attempt to assign any class.",
+      "zh": "若玩家还没有职业，就为其指定一个职业。\n不会覆盖已有的职业选择。\n值为 None 时不做任何指定。",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Allows class changing at the altar; if disabled, the only way to change class will be via console or the mod configs.": {
+      "src": "Allows class changing at the altar; if disabled, the only way to change class will be via console or the mod configs.",
+      "zh": "允许在祭坛更换职业；关闭后只能通过控制台或模组配置更换。",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "True - always sets the player class to this value when the player logs in. False - uses player profile to determine class\nDoes not apply if the chosen class is None.": {
+      "src": "True - always sets the player class to this value when the player logs in. False - uses player profile to determine class\nDoes not apply if the chosen class is None.",
+      "zh": "True：玩家登录时总是把职业设成这个值。False：按玩家档案决定职业。\n所选职业为 None 时此项不生效。",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "True - all AoE attacks require Line of Sight to the impact point.\nFalse - uses default game behavior for AoE attacks.": {
+      "src": "True - all AoE attacks require Line of Sight to the impact point.\nFalse - uses default game behavior for AoE attacks.",
+      "zh": "True：所有范围攻击都需要到落点的视线。\nFalse：使用游戏默认的范围攻击行为。",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Display": {
+      "src": "Display",
+      "zh": "显示",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Displays Icons on Hud for each ability": {
+      "src": "Displays Icons on Hud for each ability",
+      "zh": "在 HUD 上为每个技能显示图标",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Aligns icons horizontally or vertically off the guardian power icon; options are horizontal or vertical": {
+      "src": "Aligns icons horizontally or vertically off the guardian power icon; options are horizontal or vertical",
+      "zh": "图标相对守护者之力图标横向或纵向排列；可选 horizontal 或 vertical",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Offsets the icon bar horizontally. The icon bar is anchored to the Guardian power icon.": {
+      "src": "Offsets the icon bar horizontally. The icon bar is anchored to the Guardian power icon.",
+      "zh": "横向偏移图标栏。图标栏锚定在守护者之力图标上。",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Offsets the icon bar vertically. The icon bar is anchored to the Guardian power icon.": {
+      "src": "Offsets the icon bar vertically. The icon bar is anchored to the Guardian power icon.",
+      "zh": "纵向偏移图标栏。图标栏锚定在守护者之力图标上。",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Keybinds": {
+      "src": "Keybinds",
+      "zh": "按键绑定",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability 1 Hotkey\nUse mouse # to bind an ability to a mouse button\nThe # represents the mouse button; mouse 0 is left click, mouse 1 right click, etc": {
+      "src": "Ability 1 Hotkey\nUse mouse # to bind an ability to a mouse button\nThe # represents the mouse button; mouse 0 is left click, mouse 1 right click, etc",
+      "zh": "技能 1 快捷键\n用鼠标编号把技能绑到鼠标键上\n编号即鼠标键位；鼠标 0 是左键，鼠标 1 是右键，以此类推",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability 1 Combination Key - entering a value will trigger the ability only when both the Hotkey and Hotkey_Combo buttons are pressed\nAllows input from a combination of keys when a value is entered for the combo key\nIf only one key is used, leave the combo key blank\nExamples: space, Q, left shift, left ctrl, right alt, right cmd": {
+      "src": "Ability 1 Combination Key - entering a value will trigger the ability only when both the Hotkey and Hotkey_Combo buttons are pressed\nAllows input from a combination of keys when a value is entered for the combo key\nIf only one key is used, leave the combo key blank\nExamples: space, Q, left shift, left ctrl, right alt, right cmd",
+      "zh": "技能 1 组合键——填了值之后，只有快捷键与组合键同时按下才会触发\n允许使用组合键输入",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability 2 Hotkey": {
+      "src": "Ability 2 Hotkey",
+      "zh": "技能 2 快捷键",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability 2 Combination Key": {
+      "src": "Ability 2 Combination Key",
+      "zh": "技能 2 组合键",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "C": {
+      "src": "C",
+      "zh": "C",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability 3 Hotkey": {
+      "src": "Ability 3 Hotkey",
+      "zh": "技能 3 快捷键",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability 3 Combination Key": {
+      "src": "Ability 3 Combination Key",
+      "zh": "技能 3 组合键",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifiers": {
+      "src": "Modifiers",
+      "zh": "修正",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability modifiers are always enforced by the server host\nThis value multiplied on overall ability use energy cost": {
+      "src": "Ability modifiers are always enforced by the server host\nThis value multiplied on overall ability use energy cost",
+      "zh": "技能修正始终由服务器主机强制执行\n此值乘在技能的总能量消耗上",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "This value multiplied on overall cooldown time of abilities": {
+      "src": "This value multiplied on overall cooldown time of abilities",
+      "zh": "此值乘在技能的总冷却时间上",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "This value multiplied on overall ability power": {
+      "src": "This value multiplied on overall ability power",
+      "zh": "此值乘在技能的总威力上",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "This value modifies the amount of skill experience gained after using an ability": {
+      "src": "This value modifies the amount of skill experience gained after using an ability",
+      "zh": "此值调整使用技能后获得的技能经验量",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "This value modifies unarmed damage increased by unarmed skill\nOnly use unarmed damage modifiers from a single mod": {
+      "src": "This value modifies unarmed damage increased by unarmed skill\nOnly use unarmed damage modifiers from a single mod",
+      "zh": "此值调整空手技能提升的空手伤害\n请只使用一个模组的空手伤害修正",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Dash": {
+      "src": "Modifies the damage dealt by Dash",
+      "zh": "调整冲刺的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage bonus from Berserk": {
+      "src": "Modifies the damage bonus from Berserk",
+      "zh": "调整狂暴的伤害加成",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage bonus from Execute": {
+      "src": "Modifies the damage bonus from Execute",
+      "zh": "调整处决的伤害加成",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage Bonus gained from missing health": {
+      "src": "Modifies the damage Bonus gained from missing health",
+      "zh": "调整由已损失生命获得的伤害加成",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Decreases the stamina cost when using 2h weapons": {
+      "src": "Decreases the stamina cost when using 2h weapons",
+      "zh": "降低使用双手武器时的体力消耗",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a berserker": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a berserker",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为狂战士",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Vines": {
+      "src": "Modifies the damage of Vines",
+      "zh": "调整藤蔓的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the amount healed by Regenerate": {
+      "src": "Modifies the amount healed by Regenerate",
+      "zh": "调整再生的治疗量",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of summoned Defenders": {
+      "src": "Modifies the damage of summoned Defenders",
+      "zh": "调整召唤出的守护者的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the stamina regeneration from consuming seeds": {
+      "src": "Modifies the stamina regeneration from consuming seeds",
+      "zh": "调整食用种子带来的体力回复",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a druid": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a druid",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为德鲁伊",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Seismic Slash": {
+      "src": "Modifies the damage dealt by Seismic Slash",
+      "zh": "调整震地斩的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Riposte": {
+      "src": "Modifies the damage dealt by Riposte",
+      "zh": "调整反击的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Hip Shot": {
+      "src": "Modifies the damage dealt by Hip Shot",
+      "zh": "调整腰间快射的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the parry bonus": {
+      "src": "Modifies the parry bonus",
+      "zh": "调整招架加成",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a duelist": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a duelist",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为决斗家",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Weaken": {
+      "src": "Modifies the power of Weaken",
+      "zh": "调整削弱的力量",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the duration of Charm": {
+      "src": "Modifies the duration of Charm",
+      "zh": "调整魅惑的持续时间",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the duration of Biome buffs": {
+      "src": "Modifies the duration of Biome buffs",
+      "zh": "调整生态增益的持续时间",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Biome Shock": {
+      "src": "Modifies the damage dealt by Biome Shock",
+      "zh": "调整生态震击的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the amount of stamina gained when blocking elemental damage": {
+      "src": "Modifies the amount of stamina gained when blocking elemental damage",
+      "zh": "调整格挡元素伤害时获得的体力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of elemental attacks caused by elemental touch": {
+      "src": "Modifies the damage of elemental attacks caused by elemental touch",
+      "zh": "调整元素之触造成的元素伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become an enchanter": {
+      "src": "Sacrifice this item at Eikthyr's altar to become an enchanter",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为附魔师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage and speed of Fireball": {
+      "src": "Modifies the damage and speed of Fireball",
+      "zh": "调整火球的伤害与速度",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Frost Daggers": {
+      "src": "Modifies the damage of Frost Daggers",
+      "zh": "调整霜匕的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Frost Nova": {
+      "src": "Modifies the damage of Frost Nova",
+      "zh": "调整冰霜新星的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Inferno": {
+      "src": "Modifies the damage of Inferno",
+      "zh": "调整炼狱的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Meteors": {
+      "src": "Modifies the damage of Meteors",
+      "zh": "调整陨石的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a mage": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a mage",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为法师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage and force of Light": {
+      "src": "Modifies the damage and force of Light",
+      "zh": "调整光的伤害与推力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Replicas": {
+      "src": "Modifies the damage dealt by Replicas",
+      "zh": "调整复制体的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by excess Warp energy": {
+      "src": "Modifies the damage dealt by excess Warp energy",
+      "zh": "调整多余跃迁能量的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the distance travelled when warping\n**WARNING: excessive warp distance can cause unpredictable results": {
+      "src": "Modifies the distance travelled when warping\n**WARNING: excessive warp distance can cause unpredictable results",
+      "zh": "调整跃迁的移动距离\n**警告：跃迁距离过大可能造成不可预期的结果",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the stamina cost of safe fall": {
+      "src": "Modifies the stamina cost of safe fall",
+      "zh": "调整安全落地消耗的体力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the force and damage of Force Wall": {
+      "src": "Modifies the force and damage of Force Wall",
+      "zh": "调整力墙的推力与伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a metavoker": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a metavoker",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为元塑师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Chi Punch": {
+      "src": "Modifies the power of Chi Punch",
+      "zh": "调整气拳的威力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Chi Slam": {
+      "src": "Modifies the power of Chi Slam",
+      "zh": "调整气砸的威力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Chi Blast": {
+      "src": "Modifies the power of Chi Blast",
+      "zh": "调整气爆的威力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Flying Kick": {
+      "src": "Modifies the power of Flying Kick",
+      "zh": "调整飞踢的威力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the block bonus while unarmed": {
+      "src": "Modifies the block bonus while unarmed",
+      "zh": "调整空手时的格挡加成",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the health and stamina restored while Chi surging": {
+      "src": "Modifies the health and stamina restored while Chi surging",
+      "zh": "调整气涌期间回复的生命与体力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies how quickly chi decreases\nLower is faster": {
+      "src": "Modifies how quickly chi decreases\nLower is faster",
+      "zh": "调整气消散的快慢\n越低越快",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a monk": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a monk",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为僧侣",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Heal": {
+      "src": "Modifies the power of Heal",
+      "zh": "调整治疗的威力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the healing amount of Purge": {
+      "src": "Modifies the healing amount of Purge",
+      "zh": "调整净化的治疗量",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage amount of Purge": {
+      "src": "Modifies the damage amount of Purge",
+      "zh": "调整净化的伤害量",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Sanctify": {
+      "src": "Modifies the power of Sanctify",
+      "zh": "调整圣化的威力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the cooldown of Dying Light": {
+      "src": "Modifies the cooldown of Dying Light",
+      "zh": "调整垂死之光的冷却",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a priest": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a priest",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为祭司",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage bonus of Power Shot": {
+      "src": "Modifies the damage bonus of Power Shot",
+      "zh": "调整强力射击的伤害加成",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Shadow Wolves": {
+      "src": "Modifies the damage of Shadow Wolves",
+      "zh": "调整暗影狼的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Base health of summoned Shadow Wolf": {
+      "src": "Base health of summoned Shadow Wolf",
+      "zh": "召唤出的暗影狼的基础生命",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Additional health per Conjuration skill level for Shadow Wolf": {
+      "src": "Additional health per Conjuration skill level for Shadow Wolf",
+      "zh": "咒法技能每级为暗影狼增加的生命",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Duration / lifetime of Shadow Wolf in seconds": {
+      "src": "Duration / lifetime of Shadow Wolf in seconds",
+      "zh": "暗影狼的持续／存活时间（秒）",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Cooldown in seconds for Summon Wolf ability": {
+      "src": "Cooldown in seconds for Summon Wolf ability",
+      "zh": "召唤狼技能的冷却（秒）",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Stamina cost to summon Shadow Wolf": {
+      "src": "Stamina cost to summon Shadow Wolf",
+      "zh": "召唤暗影狼消耗的体力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Movement speed multiplier for Shadow Wolf": {
+      "src": "Movement speed multiplier for Shadow Wolf",
+      "zh": "暗影狼的移动速度倍数",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Base health regeneration per second for Shadow Wolf": {
+      "src": "Base health regeneration per second for Shadow Wolf",
+      "zh": "暗影狼每秒的基础生命回复",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Health regeneration per second added per Conjuration skill level for Shadow Wolf": {
+      "src": "Health regeneration per second added per Conjuration skill level for Shadow Wolf",
+      "zh": "咒法技能每级为暗影狼增加的每秒生命回复",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Damage taken percentage modifier for Shadow Wolf (100 = default scaling, lower values take less damage)": {
+      "src": "Damage taken percentage modifier for Shadow Wolf (100 = default scaling, lower values take less damage)",
+      "zh": "暗影狼受到伤害的百分比修正（100 = 默认缩放，越低受伤越少）",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the movement speed from Shadow Stalk": {
+      "src": "Modifies the movement speed from Shadow Stalk",
+      "zh": "调整暗影潜行的移动速度",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the bonus from Poison Resitance": {
+      "src": "Modifies the bonus from Poison Resitance",
+      "zh": "调整抗毒加成的效果",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the bonus stamina reduction while running": {
+      "src": "Modifies the bonus stamina reduction while running",
+      "zh": "调整奔跑时的额外体力节省",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a ranger": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a ranger",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为游侠",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Backstab": {
+      "src": "Modifies the damage of Backstab",
+      "zh": "调整背刺的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the cooldown of Fade": {
+      "src": "Modifies the cooldown of Fade",
+      "zh": "调整潜隐的冷却",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Poison Bomb": {
+      "src": "Modifies the damage dealt by Poison Bomb",
+      "zh": "调整毒弹的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage dealt by Throwing knives": {
+      "src": "Modifies the damage dealt by Throwing knives",
+      "zh": "调整飞刀的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies how quickly trick points increase": {
+      "src": "Modifies how quickly trick points increase",
+      "zh": "调整诡计点数的增长快慢",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a rogue": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a rogue",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为盗贼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the power of Spirit Shock": {
+      "src": "Modifies the power of Spirit Shock",
+      "zh": "调整灵魂震击的威力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the stamina regeneration from Enrage": {
+      "src": "Modifies the stamina regeneration from Enrage",
+      "zh": "调整激怒带来的体力回复",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the elemental protection applied by Shell": {
+      "src": "Modifies the elemental protection applied by Shell",
+      "zh": "调整护壳施加的元素防护",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the amount of stamina gained from Spirit Guide": {
+      "src": "Modifies the amount of stamina gained from Spirit Guide",
+      "zh": "调整灵魂指引给予的体力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the stamina cost to Water Glide": {
+      "src": "Modifies the stamina cost to Water Glide",
+      "zh": "调整踏水的体力消耗",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a shaman": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a shaman",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为萨满",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage of Leap": {
+      "src": "Modifies the damage of Leap",
+      "zh": "调整跃击的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the cooldown of Stagger": {
+      "src": "Modifies the cooldown of Stagger",
+      "zh": "调整踉跄的冷却",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage reduction of Bulwark": {
+      "src": "Modifies the damage reduction of Bulwark",
+      "zh": "调整壁垒的减伤",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage from Chill Wave": {
+      "src": "Modifies the damage from Chill Wave",
+      "zh": "调整寒潮的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies the damage from Ice Lance": {
+      "src": "Modifies the damage from Ice Lance",
+      "zh": "调整冰枪的伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Modifies how quickly ice charges decrease": {
+      "src": "Modifies how quickly ice charges decrease",
+      "zh": "调整冰能层数的消散快慢",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Sacrifice this item at Eikthyr's altar to become a valkyrie": {
+      "src": "Sacrifice this item at Eikthyr's altar to become a valkyrie",
+      "zh": "在赤血灵鹿祭坛献上此物品以成为女武神",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Skill in creating protective spells and wards": {
+      "src": "Skill in creating protective spells and wards",
+      "zh": "创造防护法术与守护的技艺",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Skill in temporarily enhancing or modifying attributes": {
+      "src": "Skill in temporarily enhancing or modifying attributes",
+      "zh": "临时强化或改变属性的技艺",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Skill in temporarily manifesting reality by molding objects and energy": {
+      "src": "Skill in temporarily manifesting reality by molding objects and energy",
+      "zh": "以塑造物体与能量暂时改写现实的技艺",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Ability to perform or resist phenomenal feats through strength of body and mind": {
+      "src": "Ability to perform or resist phenomenal feats through strength of body and mind",
+      "zh": "凭身心之力完成或抵挡非凡壮举的能力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Skill in creating and manipulating energy": {
+      "src": "Skill in creating and manipulating energy",
+      "zh": "创造与操控能量的技艺",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Skill in creating convincing illusions": {
+      "src": "Skill in creating convincing illusions",
+      "zh": "制造足以乱真的幻象的技艺",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ],
+      "seg": "tips"
+    },
+    "none": {
+      "src": "none",
+      "zh": "无",
+      "homes": [
+        "method:ValheimLegends.VL_Console.CheatChangeClass",
+        "method:ValheimLegends.ValheimLegends.SetVLPlayer"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Mage": {
+      "src": "Legend: Mage",
+      "zh": "传奇：法师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Berserker": {
+      "src": "Legend: Berserker",
+      "zh": "传奇：狂战士",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Execute: empower the next several physical attacks to deal extra damage.\n Damage: +": {
+      "src": "Execute: empower the next several physical attacks to deal extra damage.\n Damage: +",
+      "zh": "处决：让接下来的数次近战攻击附带额外伤害。\n 伤害：+",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "%*Discipline\n Stagger: +": {
+      "src": "%*Discipline\n Stagger: +",
+      "zh": "%*戒律\n  踉跄：+",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Druid": {
+      "src": "Legend: Druid",
+      "zh": "传奇：德鲁伊",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Metavoker": {
+      "src": "Legend: Metavoker",
+      "zh": "传奇：元塑师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Duelist": {
+      "src": "Legend: Duelist",
+      "zh": "传奇：决斗家",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Rogue": {
+      "src": "Legend: Rogue",
+      "zh": "传奇：盗贼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Priest": {
+      "src": "Legend: Priest",
+      "zh": "传奇：祭司",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Enchanter": {
+      "src": "Legend: Enchanter",
+      "zh": "传奇：附魔师",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Monk": {
+      "src": "Legend: Monk",
+      "zh": "传奇：僧侣",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Shaman": {
+      "src": "Legend: Shaman",
+      "zh": "传奇：萨满",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Valkyrie": {
+      "src": "Legend: Valkyrie",
+      "zh": "传奇：女武神",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "Legend: Ranger": {
+      "src": "Legend: Ranger",
+      "zh": "传奇：游侠",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.CompendiumUpdates"
+      ],
+      "seg": "tips"
+    },
+    "F. Nova": {
+      "src": "F. Nova",
+      "zh": "冰霜新星",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Regen": {
+      "src": "Regen",
+      "zh": "回复",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Living Def.": {
+      "src": "Living Def.",
+      "zh": "活体防御",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Vines": {
+      "src": "Vines",
+      "zh": "藤蔓",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "S. Shock": {
+      "src": "S. Shock",
+      "zh": "灵魂震击",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Shadow": {
+      "src": "Shadow",
+      "zh": "暗影",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "P. Shot": {
+      "src": "P. Shot",
+      "zh": "强力射击",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Stagger": {
+      "src": "Stagger",
+      "zh": "踉跄",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns",
+        "method:ValheimLegends.ValheimLegends/VL_StaggerPrevention_Patch"
+      ],
+      "seg": "tips"
+    },
+    "Light": {
+      "src": "Light",
+      "zh": "光",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "S. Slash": {
+      "src": "S. Slash",
+      "zh": "震地斩",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Heal": {
+      "src": "Heal",
+      "zh": "治疗",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "P. Bomb": {
+      "src": "P. Bomb",
+      "zh": "毒弹",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Backstab": {
+      "src": "Backstab",
+      "zh": "背刺",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "F. Kick": {
+      "src": "F. Kick",
+      "zh": "飞踢",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Z. Charge": {
+      "src": "Z. Charge",
+      "zh": "冲刺",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ],
+      "seg": "tips"
+    },
+    "Skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/CheatRaiseSkill_VL_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "raised": {
+      "src": "raised",
+      "zh": "已提升",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/CheatRaiseSkill_VL_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Unarmed": {
+      "src": "Unarmed",
+      "zh": "徒手",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/BaseBlockPower_Bulwark_Patch.Postfix",
+        "method:ValheimLegends.ValheimLegends/UnarmedDamage.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/ShadowWolfAttack_Patch"
+      ],
+      "seg": "tips"
+    },
+    "Damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/VL_Damage_Patch"
+      ],
+      "seg": "tips"
+    },
+    "Update": {
+      "src": "Update",
+      "zh": "更新",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/AbilityInput_Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Shaman": {
+      "src": "Acquired the powers of a Shaman",
+      "zh": "已获得萨满之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Ranger": {
+      "src": "Acquired the powers of a Ranger",
+      "zh": "已获得游侠之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Mage": {
+      "src": "Acquired the powers of a Mage",
+      "zh": "已获得法师之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Valkyrie": {
+      "src": "Acquired the powers of a Valkyrie",
+      "zh": "已获得女武神之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Druid": {
+      "src": "Acquired the powers of a Druid",
+      "zh": "已获得德鲁伊之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Berserker": {
+      "src": "Acquired the powers of a Berserker",
+      "zh": "已获得狂战士之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Metavoker": {
+      "src": "Acquired the powers of a Metavoker",
+      "zh": "已获得元塑师之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Priest": {
+      "src": "Acquired the powers of a Priest",
+      "zh": "已获得祭司之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Monk": {
+      "src": "Acquired the powers of a Monk",
+      "zh": "已获得僧侣之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Duelist": {
+      "src": "Acquired the powers of a Duelist",
+      "zh": "已获得决斗家之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Enchanter": {
+      "src": "Acquired the powers of a Enchanter",
+      "zh": "已获得附魔师之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "Acquired the powers of a Rogue": {
+      "src": "Acquired the powers of a Rogue",
+      "zh": "已获得盗贼之力",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/OfferingForClass_Patch.Prefix"
+      ],
+      "seg": "tips"
+    },
+    "The Allfather has granted you a spark of power as a reward for your past deeds - you need only sacrifice a minor token at a Eikthyr's altar to awaken your power.\n\nGo to the altar and activate the nearby glowing tablet - I will explain more there!\nFjolner is watching over you.": {
+      "src": "The Allfather has granted you a spark of power as a reward for your past deeds - you need only sacrifice a minor token at a Eikthyr's altar to awaken your power.\n\nGo to the altar and activate the nearby glowing tablet - I will explain more there!\nFjolner is watching over you.",
+      "zh": "众神之父因你过往的功业赐予你一点力量火花——只需在赤血灵鹿祭坛献上一件小小的印记，就能唤醒你的力量。\n  \n前往祭坛",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/PlayerMuninNotification_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Become a Legend!": {
+      "src": "Become a Legend!",
+      "zh": "成为传奇！",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/PlayerMuninNotification_Patch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Valkyrie -": {
+      "src": "Valkyrie -",
+      "zh": "女武神 -"
+    },
+    "The story of a mage centers around one key element - raw power. A mage focuses on harnessing raw, destructive energy.\n\nSkills: Evocation\nSacrifice:": {
+      "src": "The story of a mage centers around one key element - raw power. A mage focuses on harnessing raw, destructive energy.\n\nSkills: Evocation\nSacrifice:",
+      "zh": "法师的故事围绕一个核心：纯粹的力量。法师专注于驾驭原始、毁灭性的能量。\n  \n技能：塑能\n献祭："
+    },
+    "Druid's are the embodiment of nature's resilience, cunning, and fury and act as a conduit of its will.\n\nSkills: Conjuration and Alteration\nSacrifice:": {
+      "src": "Druid's are the embodiment of nature's resilience, cunning, and fury and act as a conduit of its will.\n\nSkills: Conjuration and Alteration\nSacrifice:",
+      "zh": "德鲁伊是自然之坚韧、机巧与狂怒的化身，是自然意志的通道。\n  \n技能：咒法 与 变化\n献祭："
+    },
+    "Metavoker's manipulate energy in a manner that affects light, space, and potential\n\nSkills: Illusion and Evocation\nSacrifice:": {
+      "src": "Metavoker's manipulate energy in a manner that affects light, space, and potential\n\nSkills: Illusion and Evocation\nSacrifice:",
+      "zh": "元塑师以影响光、空间与潜能的方式操控能量。\n  \n技能：幻术 与 塑能\n献祭："
+    },
+    "Duelist's specialize in offensive combat techniques that exploit openings in an opponent's defense.\n\nSkills: Discipline\nSacrifice:": {
+      "src": "Duelist's specialize in offensive combat techniques that exploit openings in an opponent's defense.\n\nSkills: Discipline\nSacrifice:",
+      "zh": "决斗家专精于利用对手防御破绽的进攻战技。\n  \n技能：戒律\n献祭："
+    },
+    "Rogue's are infamous for their dirty fighting and ruthless cunning.\n\nSkills: Discipline and Alteration\nSacrifice:": {
+      "src": "Rogue's are infamous for their dirty fighting and ruthless cunning.\n\nSkills: Discipline and Alteration\nSacrifice:",
+      "zh": "盗贼以肮脏的打法和冷酷的机巧闻名。\n  \n技能：戒律 与 变化\n献祭："
+    },
+    "Priest's command a balanced set of offensive and healing abilities that makes them a formidable ally, or foe.\n\nSkills: Alteration and Evocation\nSacrifice:": {
+      "src": "Priest's command a balanced set of offensive and healing abilities that makes them a formidable ally, or foe.\n\nSkills: Alteration and Evocation\nSacrifice:",
+      "zh": "祭司掌握一套攻守兼备的能力，既是强力的盟友，也是可怕的对手。\n  \n技能：变化 与 塑能\n献祭："
+    },
+    "Enchanters use a variety of indirect abilities to shape the situation in their favor.\n\nSkills: Alteration and Abjuration\nSacrifice:": {
+      "src": "Enchanters use a variety of indirect abilities to shape the situation in their favor.\n\nSkills: Alteration and Abjuration\nSacrifice:",
+      "zh": "附魔师用各种间接能力把局面导向对自己有利。\n  \n技能：变化 与 防护\n献祭："
+    },
+    "Monks are masters of unarmed combat, turning their body into a living weapon.\n\nSkills: Discipline\nSacrifice:": {
+      "src": "Monks are masters of unarmed combat, turning their body into a living weapon.\n\nSkills: Discipline\nSacrifice:",
+      "zh": "僧侣是徒手格斗的大师，把自己的身体练成一件活兵器。\n  \n技能：戒律\n献祭："
+    },
+    "Shaman's are known and respected for their ability to inspire their allies to greatness.\n\nSkills: Abjuration, Alteration and Evocation\nSacrifice:": {
+      "src": "Shaman's are known and respected for their ability to inspire their allies to greatness.\n\nSkills: Abjuration, Alteration and Evocation\nSacrifice:",
+      "zh": "萨满以激励同伴成就伟业的能力为人称道。\n  \n技能：防护、变化 与 塑能\n献祭："
+    },
+    "Valkyrie's are a versatile class focused on defense and movement.\nSacrifice:": {
+      "src": "Valkyrie's are a versatile class focused on defense and movement.\nSacrifice:",
+      "zh": "女武神是多面手职业，专注防御与机动。\n献祭："
+    },
+    "The Ranger fearless warriors with peerless survival techniques\n\nSkills: Discipline and Conjuration\nSacrifice:": {
+      "src": "The Ranger fearless warriors with peerless survival techniques\n\nSkills: Discipline and Conjuration\nSacrifice:",
+      "zh": "游侠是无畏的战士，拥有无人能及的生存技巧。\n  \n技能：戒律 与 咒法\n献祭："
+    }
+  },
+  "patterns": [
+    {
+      "template": "Class changed to {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldarg_0"
+      ],
+      "homes": [
+        "method:ValheimLegends.VL_Console.CheatChangeClass"
+      ]
+    },
+    {
+      "template": "Drains hp per second to boost damage by {0}%, speed by {1}%.\n*Additionally absorbs {2}% of damage dealt as stamina",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.Class_Berserker.Process_Input",
+        "method:ValheimLegends.SE_Berserk..ctor"
+      ]
+    },
+    {
+      "template": "Increases damage of next {0} hits by {1}%",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.Class_Berserker.Process_Input",
+        "method:ValheimLegends.SE_Execute..ctor"
+      ]
+    },
+    {
+      "template": "Regenerating {0} hp every second",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.Class_Druid.Process_Input",
+        "method:ValheimLegends.SE_Regeneration..ctor"
+      ]
+    },
+    {
+      "template": "Ready to riposte an enemy attack. Parrying an enemy will automatically return {0}% of the damage blocked while following up with the equipped weapon",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.Class_Duelist.Process_Input"
+      ]
+    },
+    {
+      "template": "Increases damage of next {0} projectiles by {1}%",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.Class_Ranger.Process_Input",
+        "method:ValheimLegends.SE_PowerShot..ctor"
+      ]
+    },
+    {
+      "template": "Reduces elemental damage taken by {0}%, while adding {1} Spirit damage to your attacks",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.Class_Shaman.Process_Input",
+        "method:ValheimLegends.SE_Shell..ctor"
+      ]
+    },
+    {
+      "template": "Enraged by a shaman, regenerating {0} stamina per second and moving {1}% faster",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.Class_Shaman.Process_Input",
+        "method:ValheimLegends.SE_Enrage..ctor",
+        "method:ValheimLegends.SE_Enrage.UpdateStatusEffect"
+      ]
+    },
+    {
+      "template": "Reduces damage taken by {0}% + .05%*Abjuration",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.SE_Bulwark..ctor"
+      ]
+    },
+    {
+      "template": "Reduces elemental damage taken by {0}%, while adding {1}% Spirit damage",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:ValheimLegends.SE_Shell.UpdateStatusEffect"
+      ]
+    }
+  ],
+  "tokens": {
+    "skill_781": {
+      "src": "Discipline",
+      "zh": "自律"
+    },
+    "skill_791": {
+      "src": "Abjuration",
+      "zh": "防护"
+    },
+    "skill_792": {
+      "src": "Alteration",
+      "zh": "变化"
+    },
+    "skill_793": {
+      "src": "Conjuration",
+      "zh": "咒法"
+    },
+    "skill_794": {
+      "src": "Evocation",
+      "zh": "塑能"
+    },
+    "skill_795": {
+      "src": "Illusion",
+      "zh": "幻术"
+    },
+    "enemy_root": {
+      "src": "Root",
+      "zh": "邪煞之根",
+      "homes": [
+        "method:ValheimLegends.Class_Druid.Process_Input"
+      ]
+    },
+    "ecr_book_col_attack": {
+      "src": "Attack",
+      "zh": "攻击",
+      "homes": [
+        "method:ValheimLegends.Class_Metavoker.Process_Input",
+        "method:ValheimLegends.Class_Rogue.Process_Input",
+        "method:ValheimLegends.Class_Valkyrie.Process_Input"
+      ]
+    },
+    "ecr_altar_none": {
+      "src": "None",
+      "zh": "无",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.Awake"
+      ]
+    },
+    "carturpins_wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends.NameCooldowns"
+      ]
+    },
+    "ecr_book_col_damage": {
+      "src": "Damage",
+      "zh": "伤害",
+      "homes": [
+        "method:ValheimLegends.ValheimLegends/VL_Damage_Patch"
+      ]
+    }
+  }
+}

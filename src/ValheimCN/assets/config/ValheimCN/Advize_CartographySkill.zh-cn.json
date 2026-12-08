@@ -1,0 +1,250 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "advize.CartographySkill",
+    "targetName": "Advize_CartographySkill",
+    "targetVersion": "3.2.0",
+    "displayName": "CartographySkill - 制图技能",
+    "md5": "11201920bca430e601df9671789eb66b",
+    "size": 64000
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Progression": "成长进度",
+      "Troubleshooting": "疑难排查"
+    },
+    "config": {
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only.",
+          "zh": "开启后配置被锁定，只有服务器管理员能修改。"
+        }
+      },
+      "General::RadiusIncreasePerLevel": {
+        "name": "每级半径提升",
+        "desc": {
+          "src": "Amount to increase base explore radius by per skill level.",
+          "zh": "每级技能增加的基础探索半径。"
+        }
+      },
+      "General::BaseExploreRadius": {
+        "name": "基础探索半径",
+        "desc": {
+          "src": "BaseExploreRadius (Vanilla value is 100).",
+          "zh": "基础探索半径（原版数值为 100）。"
+        }
+      },
+      "Progression::EnableSkill": {
+        "name": "启用技能",
+        "desc": {
+          "src": "Enables the cartography skill. Disable if you only want to increase base explore radius. !!Warning!! This will reset skill level to 0.",
+          "zh": "启用制图技能。若只想提高基础探索半径，请关闭此项。！！警告！！关闭会把技能等级重置为 0。"
+        }
+      },
+      "Progression::SkillName": {
+        "name": "技能名称",
+        "desc": {
+          "src": "Sets the name of the skill in the skill window (requires world reload or language change to take effect).",
+          "zh": "设置技能窗口中显示的技能名（需重新进入世界或切换语言才生效）。"
+        },
+        "value": {
+          "src": "Cartography",
+          "zh": "制图"
+        }
+      },
+      "Progression::SkillDescription": {
+        "name": "技能描述",
+        "desc": {
+          "src": "Sets the description of the skill in the skill window (requires world reload or language change to take effect).",
+          "zh": "设置技能窗口中显示的技能说明（需重新进入世界或切换语言才生效）。"
+        },
+        "value": {
+          "src": "Increases map explore radius.",
+          "zh": "提高地图探索半径。"
+        }
+      },
+      "Progression::LevelingIncrement": {
+        "name": "升级增量",
+        "desc": {
+          "src": "Experience gain when cartography skill XP is awarded.",
+          "zh": "制图技能获得经验时的经验量。"
+        }
+      },
+      "Progression::TileDiscoveryRequirement": {
+        "name": "地块探索要求",
+        "desc": {
+          "src": "Amount of map tiles that need to be discovered before XP is awarded (influences BetterUI xp gain spam).",
+          "zh": "获得经验前需要探索的地图格数（会影响 BetterUI 的经验提示频率）。"
+        }
+      },
+      "Troubleshooting::EnableDebugMessages": {
+        "name": "启用调试信息",
+        "desc": {
+          "src": "Enable mod debug messages in console.",
+          "zh": "在控制台输出本 MOD 的调试信息。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Lock Configuration": {
+      "src": "Lock Configuration",
+      "zh": "锁定配置",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "names"
+    },
+    "Explore": {
+      "src": "Explore",
+      "zh": "探索",
+      "homes": [
+        "method:Advize_CartographySkill.CartographySkill/MinimapExplore"
+      ],
+      "seg": "tips"
+    },
+    "Skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "homes": [
+        "method:Advize_CartographySkill.CartographySkill/SkillPatches.CheatResetSkillPrefix"
+      ],
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "If on, the configuration is locked and can be changed by server admins only.": {
+      "src": "If on, the configuration is locked and can be changed by server admins only.",
+      "zh": "开启后配置被锁定，只有服务器管理员能修改。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Amount to increase base explore radius by per skill level.": {
+      "src": "Amount to increase base explore radius by per skill level.",
+      "zh": "每级技能增加的基础探索半径。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "BaseExploreRadius (Vanilla value is 100).": {
+      "src": "BaseExploreRadius (Vanilla value is 100).",
+      "zh": "基础探索半径（原版数值为 100）。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Progression": {
+      "src": "Progression",
+      "zh": "成长",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enables the cartography skill. Disable if you only want to increase base explore radius. !!Warning!! This will reset skill level to 0.": {
+      "src": "Enables the cartography skill. Disable if you only want to increase base explore radius. !!Warning!! This will reset skill level to 0.",
+      "zh": "启用制图技能。若只想提高基础探索半径，请关闭此项。！！警告！！关闭会把技能等级重置为 0。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the name of the skill in the skill window (requires world reload or language change to take effect).": {
+      "src": "Sets the name of the skill in the skill window (requires world reload or language change to take effect).",
+      "zh": "设置技能窗口中显示的技能名（需重新进入世界或切换语言才生效）。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Increases map explore radius.": {
+      "src": "Increases map explore radius.",
+      "zh": "提高地图探索半径。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Sets the description of the skill in the skill window (requires world reload or language change to take effect).": {
+      "src": "Sets the description of the skill in the skill window (requires world reload or language change to take effect).",
+      "zh": "设置技能窗口中显示的技能说明（需重新进入世界或切换语言才生效）。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Experience gain when cartography skill XP is awarded.": {
+      "src": "Experience gain when cartography skill XP is awarded.",
+      "zh": "制图技能获得经验时的经验量。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Amount of map tiles that need to be discovered before XP is awarded (influences BetterUI xp gain spam).": {
+      "src": "Amount of map tiles that need to be discovered before XP is awarded (influences BetterUI xp gain spam).",
+      "zh": "获得经验前需要探索的地图格数（会影响 BetterUI 的经验提示频率）。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Troubleshooting": {
+      "src": "Troubleshooting",
+      "zh": "疑难排查",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    },
+    "Enable mod debug messages in console.": {
+      "src": "Enable mod debug messages in console.",
+      "zh": "在控制台输出本 MOD 的调试信息。",
+      "homes": [
+        "method:Advize_CartographySkill.ModConfig..ctor"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Previous explore radius was: {0} new radius is: {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:Advize_CartographySkill.CartographySkill.UpdateExploreRadius"
+      ]
+    },
+    {
+      "template": "Skill increased {0}: {1}",
+      "replacement": "技能提升 {0}：{1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Advize_CartographySkill.CartographySkill/SkillPatches.CheatRaiseSkillPrefix"
+      ]
+    },
+    {
+      "template": "Skill {0} = {1}",
+      "replacement": "技能 {0} = {1}",
+      "scope": "local",
+      "evidence": "corpus",
+      "homes": [
+        "method:Advize_CartographySkill.CartographySkill/SkillPatches.CheatRaiseSkillPrefix"
+      ]
+    }
+  ]
+}

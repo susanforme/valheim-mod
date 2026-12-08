@@ -1,0 +1,181 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "dev.crystal.magical",
+    "targetName": "Magical",
+    "targetVersion": "1.2.3.0",
+    "displayName": "Magical - 魔法",
+    "md5": "64b585f20b1afe770b96072b740c9192",
+    "size": 19968
+  },
+  "objects": {
+    "config_section": {
+      "Base": "基础",
+      "Regen": "回复",
+      "Skill": "技能"
+    },
+    "config": {
+      "Base::BaseStamina": {
+        "name": "基础耐力",
+        "desc": {
+          "src": "Maximum stamina before any food modifiers are applied. Game default 50. [The value will be enforced on a server.]",
+          "zh": "应用任何食物加成前的耐力上限。游戏默认 50。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Base::BaseEitr": {
+        "name": "基础埃达之能",
+        "desc": {
+          "src": "Maximum eitr before any food modifiers are applied. Game default 0. [The value will be enforced on a server.]",
+          "zh": "应用任何食物加成前的埃达之能上限。游戏默认 0。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Base::BaseHealth": {
+        "name": "基础生命值",
+        "desc": {
+          "src": "Maximum health before any food modifiers are applied. Game default 25. [The value will be enforced on a server.]",
+          "zh": "应用任何食物加成前的生命上限。游戏默认 25。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Regen::BaseStaminaRegen": {
+        "name": "基础耐力回复速度",
+        "desc": {
+          "src": "The base rate of stamina regen per second, before any modifiers are applied. Game default 6. [The value will be enforced on a server.]",
+          "zh": "应用任何加成前，每秒的基础耐力回复速度。游戏默认 6。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Regen::BaseEitrRegen": {
+        "name": "基础埃达之能回复速度",
+        "desc": {
+          "src": "The base rate of eitr regen per second, before any modifiers are applied. Game default 2. [The value will be enforced on a server.]",
+          "zh": "应用任何加成前，每秒的基础埃达之能回复速度。游戏默认 2。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Regen::BaseHealthRegen": {
+        "name": "基础生命回复速度",
+        "desc": {
+          "src": "The base rate of health regen per health regen tick, before any modifiers are applied. Game default 0. [The value will be enforced on a server.]",
+          "zh": "应用任何加成前，每次生命回复结算的基础回复量。游戏默认 0。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Regen::StaminaRegenDelay": {
+        "name": "耐力回复延迟",
+        "desc": {
+          "src": "The number of seconds after using stamina before it starts to regenerate. Game default 1. [The value will be enforced on a server.]",
+          "zh": "消耗耐力后，经过多少秒才开始回复。游戏默认 1。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Regen::EitrRegenDelay": {
+        "name": "埃达之能回复延迟",
+        "desc": {
+          "src": "The number of seconds after using eitr before it starts to regenerate. Game default 1. [The value will be enforced on a server.]",
+          "zh": "消耗埃达之能后，经过多少秒才开始回复。游戏默认 1。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Regen::HealthRegenTickRate": {
+        "name": "生命回复间隔",
+        "desc": {
+          "src": "The number of seconds between ticks of health regeneration. Game default 10. [The value will be enforced on a server.]",
+          "zh": "生命回复两次结算之间的间隔秒数。游戏默认 10。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Skill::SkillStaminaReduction": {
+        "name": "技能耐力消耗减免",
+        "desc": {
+          "src": "Stamina cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]",
+          "zh": "依据玩家技能计算的动作耐力消耗减免倍率。该值表示技能 100 时的减免比例，技能等级越低减免越少。游戏默认 0.33。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Skill::SkillEitrReduction": {
+        "name": "技能埃达之能消耗减免",
+        "desc": {
+          "src": "Eitr cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]",
+          "zh": "依据玩家技能计算的动作埃达之能消耗减免倍率。该值表示技能 100 时的减免比例，技能等级越低减免越少。游戏默认 0.33。 [该值将在服务器上强制执行。]"
+        }
+      },
+      "Skill::SkillHealthReduction": {
+        "name": "技能生命消耗减免",
+        "desc": {
+          "src": "Health cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]",
+          "zh": "依据玩家技能计算的动作生命消耗减免倍率。该值表示技能 100 时的减免比例，技能等级越低减免越少。游戏默认 0.33。 [该值将在服务器上强制执行。]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Base": {
+      "src": "Base",
+      "zh": "基础",
+      "seg": "tips"
+    },
+    "Maximum stamina before any food modifiers are applied. Game default 50. [The value will be enforced on a server.]": {
+      "src": "Maximum stamina before any food modifiers are applied. Game default 50. [The value will be enforced on a server.]",
+      "zh": "应用任何食物加成前的耐力上限。游戏默认 50。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "Maximum eitr before any food modifiers are applied. Game default 0. [The value will be enforced on a server.]": {
+      "src": "Maximum eitr before any food modifiers are applied. Game default 0. [The value will be enforced on a server.]",
+      "zh": "应用任何食物加成前的埃达之能上限。游戏默认 0。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "Maximum health before any food modifiers are applied. Game default 25. [The value will be enforced on a server.]": {
+      "src": "Maximum health before any food modifiers are applied. Game default 25. [The value will be enforced on a server.]",
+      "zh": "应用任何食物加成前的生命上限。游戏默认 25。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "Regen": {
+      "src": "Regen",
+      "zh": "回复",
+      "seg": "tips"
+    },
+    "The base rate of stamina regen per second, before any modifiers are applied. Game default 6. [The value will be enforced on a server.]": {
+      "src": "The base rate of stamina regen per second, before any modifiers are applied. Game default 6. [The value will be enforced on a server.]",
+      "zh": "应用任何加成前，每秒的基础耐力回复速度。游戏默认 6。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "The base rate of eitr regen per second, before any modifiers are applied. Game default 2. [The value will be enforced on a server.]": {
+      "src": "The base rate of eitr regen per second, before any modifiers are applied. Game default 2. [The value will be enforced on a server.]",
+      "zh": "应用任何加成前，每秒的基础埃达之能回复速度。游戏默认 2。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "The base rate of health regen per health regen tick, before any modifiers are applied. Game default 0. [The value will be enforced on a server.]": {
+      "src": "The base rate of health regen per health regen tick, before any modifiers are applied. Game default 0. [The value will be enforced on a server.]",
+      "zh": "应用任何加成前，每次生命回复结算的基础回复量。游戏默认 0。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "The number of seconds after using stamina before it starts to regenerate. Game default 1. [The value will be enforced on a server.]": {
+      "src": "The number of seconds after using stamina before it starts to regenerate. Game default 1. [The value will be enforced on a server.]",
+      "zh": "消耗耐力后，经过多少秒才开始回复。游戏默认 1。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "The number of seconds after using eitr before it starts to regenerate. Game default 1. [The value will be enforced on a server.]": {
+      "src": "The number of seconds after using eitr before it starts to regenerate. Game default 1. [The value will be enforced on a server.]",
+      "zh": "消耗埃达之能后，经过多少秒才开始回复。游戏默认 1。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "The number of seconds between ticks of health regeneration. Game default 10. [The value will be enforced on a server.]": {
+      "src": "The number of seconds between ticks of health regeneration. Game default 10. [The value will be enforced on a server.]",
+      "zh": "生命回复两次结算之间的间隔秒数。游戏默认 10。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "Skill": {
+      "src": "Skill",
+      "zh": "技能",
+      "seg": "tips"
+    },
+    "Stamina cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]": {
+      "src": "Stamina cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]",
+      "zh": "依据玩家技能计算的动作耐力消耗减免倍率。该值表示技能 100 时的减免比例，技能等级越低减免越少。游戏默认 0.33。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "Eitr cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]": {
+      "src": "Eitr cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]",
+      "zh": "依据玩家技能计算的动作埃达之能消耗减免倍率。该值表示技能 100 时的减免比例，技能等级越低减免越少。游戏默认 0.33。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    },
+    "Health cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]": {
+      "src": "Health cost reduction multiplier for actions based on player skill. Value represents reduction with 100 skill and will scale down at lower skill levels. Game default 0.33. [The value will be enforced on a server.]",
+      "zh": "依据玩家技能计算的动作生命消耗减免倍率。该值表示技能 100 时的减免比例，技能等级越低减免越少。游戏默认 0.33。 [该值将在服务器上强制执行。]",
+      "seg": "tips"
+    }
+  }
+}

@@ -1,0 +1,1630 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.Azura.feedingtrough",
+    "targetName": "FeedingTrough",
+    "targetVersion": "1.2.4",
+    "displayName": "FeedingTrough - 饲喂槽",
+    "md5": "6f6ca34d30bc4b1cd153e316426456a6",
+    "size": 121856
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用"
+    },
+    "config": {
+      "General::SearchRange": {
+        "name": "搜索范围",
+        "desc": {
+          "src": "How far (meters) hungry animals look for a feeding trough.\nDistance (en mètres) à laquelle les animaux affamés cherchent une mangeoire.",
+          "zh": "饿了的动物寻找饲料槽的最远距离（米）。"
+        }
+      },
+      "General::FeedWildAnimals": {
+        "name": "喂食野生动物",
+        "desc": {
+          "src": "true = wild (not yet tamed) animals also eat from troughs, which tames them over time like food on the ground.\ntrue = les animaux sauvages (pas encore apprivoisés) mangent aussi dans les mangeoires, ce qui les apprivoise peu à peu comme la nourriture au sol.",
+          "zh": "开启后，野生（尚未驯服）的动物也会从饲料槽进食，久了照样会被驯服，就像地上的食物一样。"
+        }
+      },
+      "General::ReachThroughWalls": {
+        "name": "隔墙进食厚度",
+        "desc": {
+          "src": "Animals that cannot walk all the way to a trough (a wall or a fence is in the way) still eat from it if the obstacle is at most this thick, in meters. 0 = only troughs they can walk to.\nLes animaux qui ne peuvent pas aller jusqu'à une mangeoire (un mur, une barrière les en empêche) y mangent quand même si l'obstacle ne dépasse pas cette épaisseur, en mètres. 0 = seulement les mangeoires qu'ils peuvent atteindre.",
+          "zh": "走不到饲料槽的动物（被墙或栅栏挡住），只要障碍物不超过这个厚度（米）就仍能进食。0 = 只吃走得到的饲料槽。"
+        }
+      },
+      "General::LogMeals": {
+        "name": "记录进食",
+        "desc": {
+          "src": "Log every meal taken from a trough (debugging).\nNote chaque repas pris à une mangeoire dans le journal (dépannage).",
+          "zh": "把每一次从饲料槽进食都记进日志（用于排查问题）。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "homes": [
+        "method:FeedingTrough.Icone..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Blueberries": {
+      "src": "Blueberries",
+      "zh": "蓝莓",
+      "homes": [
+        "method:FeedingTrough.Icone..cctor"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "stone": {
+      "src": "stone",
+      "zh": "石头",
+      "homes": [
+        "method:FeedingTrough.Modeles..cctor",
+        "method:FeedingTrough.Modeles.Construire",
+        "method:FeedingTrough.Plugin.Couts",
+        "method:FeedingTrough.Plugin.CreerPiece"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Hammer": {
+      "src": "Hammer",
+      "zh": "工具锤",
+      "homes": [
+        "method:FeedingTrough.Plugin.AjouterAuMarteau"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:FeedingTrough.Plugin.AjouterAuMarteau",
+        "method:FeedingTrough.Plugin.Couts",
+        "method:FeedingTrough.Plugin.CreerPiece"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Resin": {
+      "src": "Resin",
+      "zh": "树脂",
+      "homes": [
+        "method:FeedingTrough.Plugin.Couts"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "homes": [
+        "method:FeedingTrough.Plugin.Couts"
+      ],
+      "zhsrc": "bridge",
+      "seg": "native"
+    },
+    "Bereifter Futterbottich": {
+      "src": "Bereifter Futterbottich",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "names"
+    },
+    "Steinerner Futtertrog": {
+      "src": "Steinerner Futtertrog",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "names"
+    },
+    "General": {
+      "src": "General",
+      "zh": "通用",
+      "homes": [
+        "method:FeedingTrough.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "true = wild (not yet tamed) animals also eat from troughs, which tames them over time like food on the ground.\ntrue = les animaux sauvages (pas encore apprivoisés) mangent aussi dans les mangeoires, ce qui les apprivoise peu à peu comme la nourriture au sol.": {
+      "src": "true = wild (not yet tamed) animals also eat from troughs, which tames them over time like food on the ground.\ntrue = les animaux sauvages (pas encore apprivoisés) mangent aussi dans les mangeoires, ce qui les apprivoise peu à peu comme la nourriture au sol.",
+      "zh": "开启后，野生（尚未驯服）的动物也会从饲料槽进食，久了照样会被驯服，就像地上的食物一样。",
+      "homes": [
+        "method:FeedingTrough.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Log every meal taken from a trough (debugging).\nNote chaque repas pris à une mangeoire dans le journal (dépannage).": {
+      "src": "Log every meal taken from a trough (debugging).\nNote chaque repas pris à une mangeoire dans le journal (dépannage).",
+      "zh": "把每一次从饲料槽进食都记进日志（用于排查问题）。",
+      "homes": [
+        "method:FeedingTrough.Plugin.Awake"
+      ],
+      "seg": "tips"
+    },
+    "Water": {
+      "src": "Water",
+      "zh": "水",
+      "homes": [
+        "method:FeedingTrough.Plugin.CreerPiece"
+      ],
+      "seg": "tips"
+    },
+    "Key": {
+      "src": "Key",
+      "zh": "键",
+      "homes": [
+        "method:FeedingTrough.Plugin/<>c.<>9__18_0"
+      ],
+      "seg": "tips"
+    },
+    "Value": {
+      "src": "Value",
+      "zh": "值",
+      "homes": [
+        "method:FeedingTrough.Plugin/<>c.<>9__18_0"
+      ],
+      "seg": "tips"
+    },
+    "Default": {
+      "src": "Default",
+      "zh": "默认",
+      "homes": [
+        "method:FeedingTrough.Repas.Obstacles"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor",
+        "method:FeedingTrough.Traductions.get_LangueDuJeu"
+      ],
+      "seg": "tips"
+    },
+    "Plank feeding trough": {
+      "src": "Plank feeding trough",
+      "zh": "木板饲料槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Foderho av plankor": {
+      "src": "Foderho av plankor",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mangeoire en planches": {
+      "src": "Mangeoire en planches",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mangiatoia di assi": {
+      "src": "Mangiatoia di assi",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Futtertrog aus Brettern": {
+      "src": "Futtertrog aus Brettern",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comedero de tablones": {
+      "src": "Comedero de tablones",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hrănitoare din scânduri": {
+      "src": "Hrănitoare din scânduri",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Lankkuinen ruokintakaukalo": {
+      "src": "Lankkuinen ruokintakaukalo",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fodertrug af planker": {
+      "src": "Fodertrug af planker",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fôrtrau av planker": {
+      "src": "Fôrtrau av planker",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fóðurtrog úr plönkum": {
+      "src": "Fóðurtrog úr plönkum",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tahta yemlik": {
+      "src": "Tahta yemlik",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Lentinis lovys": {
+      "src": "Lentinis lovys",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Koryto z prken": {
+      "src": "Koryto z prken",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Deszka etetővályú": {
+      "src": "Deszka etetővályú",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kŕmidlo z dosiek": {
+      "src": "Kŕmidlo z dosiek",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Koryto z desek": {
+      "src": "Koryto z desek",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Voerbak van planken": {
+      "src": "Voerbak van planken",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comedouro de tábuas": {
+      "src": "Comedouro de tábuas",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cocho de tábuas": {
+      "src": "Cocho de tábuas",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hranilica od dasaka": {
+      "src": "Hranilica od dasaka",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dēļu barotava": {
+      "src": "Dēļu barotava",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hollowed log trough": {
+      "src": "Hollowed log trough",
+      "zh": "挖空原木槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Urholkad stockho": {
+      "src": "Urholkad stockho",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Auge en tronc creusé": {
+      "src": "Auge en tronc creusé",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Truogolo di tronco scavato": {
+      "src": "Truogolo di tronco scavato",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ausgehöhlter Stammtrog": {
+      "src": "Ausgehöhlter Stammtrog",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comedero de tronco vaciado": {
+      "src": "Comedero de tronco vaciado",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Jgheab din buștean scobit": {
+      "src": "Jgheab din buștean scobit",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Koverrettu tukkikaukalo": {
+      "src": "Koverrettu tukkikaukalo",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Udhulet stammetrug": {
+      "src": "Udhulet stammetrug",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Uthult stokktrau": {
+      "src": "Uthult stokktrau",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Útholað drumbstrog": {
+      "src": "Útholað drumbstrog",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Oyulmuş kütük yemlik": {
+      "src": "Oyulmuş kütük yemlik",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Išskaptuoto rąsto lovys": {
+      "src": "Išskaptuoto rąsto lovys",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Koryto z vydlabaného kmene": {
+      "src": "Koryto z vydlabaného kmene",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kivájt rönkvályú": {
+      "src": "Kivájt rönkvályú",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Koryto z vydlabaného kmeňa": {
+      "src": "Koryto z vydlabaného kmeňa",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Koryto z wydrążonej kłody": {
+      "src": "Koryto z wydrążonej kłody",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Uitgeholde stamtrog": {
+      "src": "Uitgeholde stamtrog",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cocho de tronco escavado": {
+      "src": "Cocho de tronco escavado",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Korito od izdubljenog balvana": {
+      "src": "Korito od izdubljenog balvana",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Izdobta baļķa sile": {
+      "src": "Izdobta baļķa sile",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hooped feeding tub": {
+      "src": "Hooped feeding tub",
+      "zh": "箍圈饲料盆",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bandat foderkar": {
+      "src": "Bandat foderkar",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Baquet cerclé": {
+      "src": "Baquet cerclé",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mastello cerchiato": {
+      "src": "Mastello cerchiato",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tina con aros": {
+      "src": "Tina con aros",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ciubăr cu cercuri": {
+      "src": "Ciubăr cu cercuri",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Vanteellinen ruokintasaavi": {
+      "src": "Vanteellinen ruokintasaavi",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Foderbalje med bånd": {
+      "src": "Foderbalje med bånd",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Bøylebundet fôrstamp": {
+      "src": "Bøylebundet fôrstamp",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Gjarðabundinn fóðurbali": {
+      "src": "Gjarðabundinn fóðurbali",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Çemberli yem teknesi": {
+      "src": "Çemberli yem teknesi",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Apkaustytas ėdalo kubilas": {
+      "src": "Apkaustytas ėdalo kubilas",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Okovaná krmná káď": {
+      "src": "Okovaná krmná káď",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Abroncsos etetődézsa": {
+      "src": "Abroncsos etetődézsa",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Obručová kŕmna kaďa": {
+      "src": "Obručová kŕmna kaďa",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Okuta balia na paszę": {
+      "src": "Okuta balia na paszę",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Voerkuip met hoepels": {
+      "src": "Voerkuip met hoepels",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tina com aros": {
+      "src": "Tina com aros",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Okovana kaca za hranu": {
+      "src": "Okovana kaca za hranu",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stīpots barības kubls": {
+      "src": "Stīpots barības kubls",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Feed and water trough": {
+      "src": "Feed and water trough",
+      "zh": "饲料与饮水槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Foder- och vattenho": {
+      "src": "Foder- och vattenho",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mangeoire et abreuvoir": {
+      "src": "Mangeoire et abreuvoir",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mangiatoia e abbeveratoio": {
+      "src": "Mangiatoia e abbeveratoio",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Futter- und Wassertrog": {
+      "src": "Futter- und Wassertrog",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comedero y bebedero": {
+      "src": "Comedero y bebedero",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hrănitoare și adăpătoare": {
+      "src": "Hrănitoare și adăpătoare",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ruoka- ja vesikaukalo": {
+      "src": "Ruoka- ja vesikaukalo",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Foder- og vandtrug": {
+      "src": "Foder- og vandtrug",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fôr- og vanntrau": {
+      "src": "Fôr- og vanntrau",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fóður- og vatnstrog": {
+      "src": "Fóður- og vatnstrog",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Yemlik ve suluk": {
+      "src": "Yemlik ve suluk",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ėdalo ir vandens lovys": {
+      "src": "Ėdalo ir vandens lovys",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Krmné a napájecí koryto": {
+      "src": "Krmné a napájecí koryto",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Etető- és itatóvályú": {
+      "src": "Etető- és itatóvályú",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kŕmidlo a napájadlo": {
+      "src": "Kŕmidlo a napájadlo",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Paśnik z poidłem": {
+      "src": "Paśnik z poidłem",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Voer- en drinkbak": {
+      "src": "Voer- en drinkbak",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comedouro e bebedouro": {
+      "src": "Comedouro e bebedouro",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cocho e bebedouro": {
+      "src": "Cocho e bebedouro",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hranilica i pojilica": {
+      "src": "Hranilica i pojilica",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Barības un ūdens sile": {
+      "src": "Barības un ūdens sile",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stone feeding trough": {
+      "src": "Stone feeding trough",
+      "zh": "石制饲料槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Foderho av sten": {
+      "src": "Foderho av sten",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Auge en pierre": {
+      "src": "Auge en pierre",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mangiatoia di pietra": {
+      "src": "Mangiatoia di pietra",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comedero de piedra": {
+      "src": "Comedero de piedra",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Hrănitoare din piatră": {
+      "src": "Hrănitoare din piatră",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kivinen ruokintakaukalo": {
+      "src": "Kivinen ruokintakaukalo",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fodertrug af sten": {
+      "src": "Fodertrug af sten",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fôrtrau av stein": {
+      "src": "Fôrtrau av stein",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Fóðurtrog úr steini": {
+      "src": "Fóðurtrog úr steini",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Taş yemlik": {
+      "src": "Taş yemlik",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Akmeninis lovys": {
+      "src": "Akmeninis lovys",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kamenné koryto": {
+      "src": "Kamenné koryto",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kő etetővályú": {
+      "src": "Kő etetővályú",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kamenné kŕmidlo": {
+      "src": "Kamenné kŕmidlo",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kamienne koryto": {
+      "src": "Kamienne koryto",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stenen voerbak": {
+      "src": "Stenen voerbak",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Comedouro de pedra": {
+      "src": "Comedouro de pedra",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Cocho de pedra": {
+      "src": "Cocho de pedra",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Kamena hranilica": {
+      "src": "Kamena hranilica",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Akmens barotava": {
+      "src": "Akmens barotava",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Put food in it: hungry tamed animals nearby come and eat from it on their own, just like food lying on the ground, but nothing gets picked up by passers-by.\nBoars: carrots, turnips, berries, mushrooms. Hens: seeds, barley, dandelions. Wolves: raw meat and fish. Lox: barley, cloudberries, flax.": {
+      "src": "Put food in it: hungry tamed animals nearby come and eat from it on their own, just like food lying on the ground, but nothing gets picked up by passers-by.\nBoars: carrots, turnips, berries, mushrooms. Hens: seeds, barley, dandelions. Wolves: raw meat and fish. Lox: barley, cloudberries, flax.",
+      "zh": "放入食物，附近饿了的已驯服动物会自己过来吃，就像地上的食物一样，但路过的东西不会把食物捡走。\n鬓猪：胡萝卜、芜菁、浆果、蘑菇。母鸡：种子、大麦、蒲公英。狼：生肉和鱼。平原牦牛：大麦、云莓、亚麻。",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Lägg mat i den: hungriga tama djur i närheten kommer och äter ur den av sig själva, precis som av mat som ligger på marken, men ingen som går förbi plockar upp något.\nVildsvin: morötter, rovor, bär, svampar. Hönor: frön, korn, maskrosor. Vargar: rått kött och fisk. Oxödlor: korn, hjortron, lin.": {
+      "src": "Lägg mat i den: hungriga tama djur i närheten kommer och äter ur den av sig själva, precis som av mat som ligger på marken, men ingen som går förbi plockar upp något.\nVildsvin: morötter, rovor, bär, svampar. Hönor: frön, korn, maskrosor. Vargar: rått kött och fisk. Oxödlor: korn, hjortron, lin.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mets-y de la nourriture : les animaux apprivoisés qui ont faim viennent y manger d'eux-mêmes, comme de la nourriture posée au sol, mais rien n'est ramassé par ceux qui passent.\nSangliers : carottes, navets, baies, champignons. Poules : graines, orge, pissenlits. Loups : viande crue et poisson. Lox : orge, mûres des nuages, lin.": {
+      "src": "Mets-y de la nourriture : les animaux apprivoisés qui ont faim viennent y manger d'eux-mêmes, comme de la nourriture posée au sol, mais rien n'est ramassé par ceux qui passent.\nSangliers : carottes, navets, baies, champignons. Poules : graines, orge, pissenlits. Loups : viande crue et poisson. Lox : orge, mûres des nuages, lin.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mettici del cibo: gli animali addomesticati affamati nei dintorni vengono a mangiarne da soli, proprio come il cibo lasciato a terra, ma nessuno di passaggio raccoglie nulla.\nCinghiali: carote, rape, bacche, funghi. Galline: semi, orzo, denti di leone. Lupi: carne cruda e pesce. Lox: orzo, camemori, lino.": {
+      "src": "Mettici del cibo: gli animali addomesticati affamati nei dintorni vengono a mangiarne da soli, proprio come il cibo lasciato a terra, ma nessuno di passaggio raccoglie nulla.\nCinghiali: carote, rape, bacche, funghi. Galline: semi, orzo, denti di leone. Lupi: carne cruda e pesce. Lox: orzo, camemori, lino.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Leg Futter hinein: Hungrige gezähmte Tiere in der Nähe kommen von selbst und fressen daraus, genau wie Futter, das auf dem Boden liegt, aber wer vorbeigeht, hebt nichts auf.\nWildschweine: Karotten, Rüben, Beeren, Pilze. Hennen: Samen, Gerste, Löwenzahn. Wölfe: rohes Fleisch und Fisch. Lox: Gerste, Moltebeeren, Flachs.": {
+      "src": "Leg Futter hinein: Hungrige gezähmte Tiere in der Nähe kommen von selbst und fressen daraus, genau wie Futter, das auf dem Boden liegt, aber wer vorbeigeht, hebt nichts auf.\nWildschweine: Karotten, Rüben, Beeren, Pilze. Hennen: Samen, Gerste, Löwenzahn. Wölfe: rohes Fleisch und Fisch. Lox: Gerste, Moltebeeren, Flachs.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pon comida dentro: los animales domesticados hambrientos de los alrededores vienen a comer solos, igual que la comida tirada en el suelo, pero nadie que pase recoge nada.\nJabalíes: zanahorias, nabos, bayas, setas. Gallinas: semillas, cebada, dientes de león. Lobos: carne cruda y pescado. Lueys: cebada, moras de los pantanos, lino.": {
+      "src": "Pon comida dentro: los animales domesticados hambrientos de los alrededores vienen a comer solos, igual que la comida tirada en el suelo, pero nadie que pase recoge nada.\nJabalíes: zanahorias, nabos, bayas, setas. Gallinas: semillas, cebada, dientes de león. Lobos: carne cruda y pescado. Lueys: cebada, moras de los pantanos, lino.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pune mâncare în ea: animalele îmblânzite flămânde din apropiere vin singure să mănânce din ea, exact ca din mâncarea lăsată pe jos, dar nimeni care trece pe acolo nu ridică nimic.\nMistreți: morcovi, napi, fructe de pădure, ciuperci. Găini: semințe, orz, păpădii. Lupi: carne crudă și pește. Lox: orz, mure, in.": {
+      "src": "Pune mâncare în ea: animalele îmblânzite flămânde din apropiere vin singure să mănânce din ea, exact ca din mâncarea lăsată pe jos, dar nimeni care trece pe acolo nu ridică nimic.\nMistreți: morcovi, napi, fructe de pădure, ciuperci. Găini: semințe, orz, păpădii. Lupi: carne crudă și pește. Lox: orz, mure, in.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Laita siihen ruokaa: lähistön nälkäiset kesyt eläimet tulevat itse syömään siitä, aivan kuin maassa olevaa ruokaa, mutta ohikulkijat eivät poimi mitään.\nVillisiat: porkkanat, nauriit, marjat, sienet. Kanat: siemenet, ohra, voikukat. Sudet: raaka liha ja kala. Myskiliskot: ohra, lakat, pellava.": {
+      "src": "Laita siihen ruokaa: lähistön nälkäiset kesyt eläimet tulevat itse syömään siitä, aivan kuin maassa olevaa ruokaa, mutta ohikulkijat eivät poimi mitään.\nVillisiat: porkkanat, nauriit, marjat, sienet. Kanat: siemenet, ohra, voikukat. Sudet: raaka liha ja kala. Myskiliskot: ohra, lakat, pellava.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Læg foder i det: sultne tamme dyr i nærheden kommer selv og spiser af det, ligesom af mad, der ligger på jorden, men forbipasserende samler intet op.\nVildsvin: gulerødder, majroer, bær, svampe. Høner: frø, byg, mælkebøtter. Ulve: råt kød og fisk. Lox: byg, multebær, hør.": {
+      "src": "Læg foder i det: sultne tamme dyr i nærheden kommer selv og spiser af det, ligesom af mad, der ligger på jorden, men forbipasserende samler intet op.\nVildsvin: gulerødder, majroer, bær, svampe. Høner: frø, byg, mælkebøtter. Ulve: råt kød og fisk. Lox: byg, multebær, hør.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Legg mat i det: sultne temmede dyr i nærheten kommer og spiser av det på egen hånd, akkurat som av mat som ligger på bakken, men ingen som går forbi plukker opp noe.\nVillsvin: gulrøtter, neper, bær, sopp. Høner: frø, bygg, løvetann. Ulver: rått kjøtt og fisk. Lox: bygg, moltebær, lin.": {
+      "src": "Legg mat i det: sultne temmede dyr i nærheten kommer og spiser av det på egen hånd, akkurat som av mat som ligger på bakken, men ingen som går forbi plukker opp noe.\nVillsvin: gulrøtter, neper, bær, sopp. Høner: frø, bygg, løvetann. Ulver: rått kjøtt og fisk. Lox: bygg, moltebær, lin.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Settu mat í það: svöng tamin dýr í grenndinni koma sjálf og éta úr því, rétt eins og mat sem liggur á jörðinni, en enginn sem gengur hjá tekur neitt upp.\nVillisvín: gulrætur, næpur, ber, sveppir. Hænur: fræ, bygg, túnfíflar. Úlfar: hrátt kjöt og fiskur. Luxar: bygg, múltuber, hör.": {
+      "src": "Settu mat í það: svöng tamin dýr í grenndinni koma sjálf og éta úr því, rétt eins og mat sem liggur á jörðinni, en enginn sem gengur hjá tekur neitt upp.\nVillisvín: gulrætur, næpur, ber, sveppir. Hænur: fræ, bygg, túnfíflar. Úlfar: hrátt kjöt og fiskur. Luxar: bygg, múltuber, hör.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "İçine yiyecek koy: yakındaki aç evcil hayvanlar, tıpkı yerde duran yiyecekler gibi gelip kendiliğinden ondan yer, ama yoldan geçenler hiçbir şey almaz.\nYaban domuzları: havuç, şalgam, meyveler, mantar. Tavuklar: tohum, arpa, karahindiba. Kurtlar: çiğ et ve balık. Lox'lar: arpa, Norveç böğürtleni, keten.": {
+      "src": "İçine yiyecek koy: yakındaki aç evcil hayvanlar, tıpkı yerde duran yiyecekler gibi gelip kendiliğinden ondan yer, ama yoldan geçenler hiçbir şey almaz.\nYaban domuzları: havuç, şalgam, meyveler, mantar. Tavuklar: tohum, arpa, karahindiba. Kurtlar: çiğ et ve balık. Lox'lar: arpa, Norveç böğürtleni, keten.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Įdėk į jį maisto: alkani prijaukinti gyvūnai netoliese patys ateina iš jo ėsti, kaip ir maisto, gulinčio ant žemės, bet praeiviai nieko nepaima.\nŠernai: morkos, ropės, uogos, grybai. Vištos: sėklos, miežiai, kiaulpienės. Vilkai: žalia mėsa ir žuvis. Loksai: miežiai, tekšės, linai.": {
+      "src": "Įdėk į jį maisto: alkani prijaukinti gyvūnai netoliese patys ateina iš jo ėsti, kaip ir maisto, gulinčio ant žemės, bet praeiviai nieko nepaima.\nŠernai: morkos, ropės, uogos, grybai. Vištos: sėklos, miežiai, kiaulpienės. Vilkai: žalia mėsa ir žuvis. Loksai: miežiai, tekšės, linai.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dej do něj jídlo: hladová ochočená zvířata v okolí sama přicházejí a žerou z něj, stejně jako jídlo ležící na zemi, ale nikdo, kdo jde kolem, nic nesebere.\nKanci: mrkev, tuřín, bobule, houby. Slepice: semena, ječmen, pampelišky. Vlci: syrové maso a ryby. Loxové: ječmen, morušky, len.": {
+      "src": "Dej do něj jídlo: hladová ochočená zvířata v okolí sama přicházejí a žerou z něj, stejně jako jídlo ležící na zemi, ale nikdo, kdo jde kolem, nic nesebere.\nKanci: mrkev, tuřín, bobule, houby. Slepice: semena, ječmen, pampelišky. Vlci: syrové maso a ryby. Loxové: ječmen, morušky, len.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tegyél bele ételt: a közeli éhes, megszelídített állatok maguktól odajönnek enni belőle, akárcsak a földön heverő ételből, de az arra járók semmit sem vesznek fel.\nVaddisznók: répa, fehérrépa, bogyók, gomba. Tyúkok: magvak, árpa, pitypang. Farkasok: nyers hús és hal. Loxok: árpa, törpemálna, len.": {
+      "src": "Tegyél bele ételt: a közeli éhes, megszelídített állatok maguktól odajönnek enni belőle, akárcsak a földön heverő ételből, de az arra járók semmit sem vesznek fel.\nVaddisznók: répa, fehérrépa, bogyók, gomba. Tyúkok: magvak, árpa, pitypang. Farkasok: nyers hús és hal. Loxok: árpa, törpemálna, len.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Daj doň jedlo: hladné skrotené zvieratá v okolí si samy prídu z neho žrať, rovnako ako jedlo ležiace na zemi, ale okoloidúci nič nezoberú.\nDiviaky: mrkva, repa, bobule, huby. Sliepky: semená, jačmeň, púpavy. Vlky: surové mäso a ryby. Loxy: jačmeň, morušky, ľan.": {
+      "src": "Daj doň jedlo: hladné skrotené zvieratá v okolí si samy prídu z neho žrať, rovnako ako jedlo ležiace na zemi, ale okoloidúci nič nezoberú.\nDiviaky: mrkva, repa, bobule, huby. Sliepky: semená, jačmeň, púpavy. Vlky: surové mäso a ryby. Loxy: jačmeň, morušky, ľan.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Włóż do niego jedzenie: głodne oswojone zwierzęta w pobliżu same przychodzą z niego jeść, tak jak z jedzenia leżącego na ziemi, ale przechodnie niczego nie podnoszą.\nDziki: marchew, rzepa, jagody, grzyby. Kury: nasiona, jęczmień, mniszek. Wilki: surowe mięso i ryby. Loxy: jęczmień, nordyckie maliny, len.": {
+      "src": "Włóż do niego jedzenie: głodne oswojone zwierzęta w pobliżu same przychodzą z niego jeść, tak jak z jedzenia leżącego na ziemi, ale przechodnie niczego nie podnoszą.\nDziki: marchew, rzepa, jagody, grzyby. Kury: nasiona, jęczmień, mniszek. Wilki: surowe mięso i ryby. Loxy: jęczmień, nordyckie maliny, len.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Leg er voer in: hongerige tamme dieren in de buurt komen er uit zichzelf van eten, net als van voer dat op de grond ligt, maar voorbijgangers pakken niets op.\nEverzwijnen: wortels, rapen, bessen, paddenstoelen. Hennen: zaden, gerst, paardenbloemen. Wolven: rauw vlees en vis. Lox: gerst, veenbramen, vlas.": {
+      "src": "Leg er voer in: hongerige tamme dieren in de buurt komen er uit zichzelf van eten, net als van voer dat op de grond ligt, maar voorbijgangers pakken niets op.\nEverzwijnen: wortels, rapen, bessen, paddenstoelen. Hennen: zaden, gerst, paardenbloemen. Wolven: rauw vlees en vis. Lox: gerst, veenbramen, vlas.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Põe comida lá dentro: os animais domesticados com fome que estejam por perto vêm comer sozinhos, tal como a comida deixada no chão, mas ninguém que passe apanha nada.\nJavalis: cenouras, nabos, bagas, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras-brancas, linho.": {
+      "src": "Põe comida lá dentro: os animais domesticados com fome que estejam por perto vêm comer sozinhos, tal como a comida deixada no chão, mas ninguém que passe apanha nada.\nJavalis: cenouras, nabos, bagas, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras-brancas, linho.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Coloque comida nele: os animais domesticados famintos por perto vêm comer sozinhos, como se fosse comida no chão, mas ninguém que passa pega nada.\nJavalis: cenouras, nabos, frutas silvestres, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras do Ártico, linho.": {
+      "src": "Coloque comida nele: os animais domesticados famintos por perto vêm comer sozinhos, como se fosse comida no chão, mas ninguém que passa pega nada.\nJavalis: cenouras, nabos, frutas silvestres, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras do Ártico, linho.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stavi hranu u nju: gladne pripitomljene životinje u blizini same dolaze jesti iz nje, baš kao hranu koja leži na tlu, ali prolaznici ništa ne podižu.\nDivlje svinje: mrkve, repe, bobice, gljive. Kokoši: sjemenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loxi: ječam, maline, lan.": {
+      "src": "Stavi hranu u nju: gladne pripitomljene životinje u blizini same dolaze jesti iz nje, baš kao hranu koja leži na tlu, ali prolaznici ništa ne podižu.\nDivlje svinje: mrkve, repe, bobice, gljive. Kokoši: sjemenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loxi: ječam, maline, lan.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stavi hranu u nju: gladne pripitomljene životinje u blizini same dolaze da jedu iz nje, baš kao hranu koja leži na zemlji, ali prolaznici ništa ne podižu.\nDivlje svinje: šargarepe, repe, bobice, pečurke. Kokoške: semenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loksi: ječam, maline, lan.": {
+      "src": "Stavi hranu u nju: gladne pripitomljene životinje u blizini same dolaze da jedu iz nje, baš kao hranu koja leži na zemlji, ali prolaznici ništa ne podižu.\nDivlje svinje: šargarepe, repe, bobice, pečurke. Kokoške: semenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loksi: ječam, maline, lan.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ieliec tajā barību: tuvumā esošie izsalkušie pieradinātie dzīvnieki paši nāk un ēd no tās, gluži kā barību, kas guļ uz zemes, bet garāmgājēji neko nepaceļ.\nMežacūkas: burkāni, rāceņi, ogas, sēnes. Vistas: sēklas, mieži, pienenes. Vilki: jēla gaļa un zivis. Loksi: mieži, lācenes, lini.": {
+      "src": "Ieliec tajā barību: tuvumā esošie izsalkušie pieradinātie dzīvnieki paši nāk un ēd no tās, gluži kā barību, kas guļ uz zemes, bet garāmgājēji neko nepaceļ.\nMežacūkas: burkāni, rāceņi, ogas, sēnes. Vistas: sēklas, mieži, pienenes. Vilki: jēla gaļa un zivis. Loksi: mieži, lācenes, lini.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Put food in it: hungry animals nearby, tamed or still wild, come and eat from it on their own, just like food lying on the ground (wild ones get tamed little by little), but nothing gets picked up by passers-by.\nBoars: carrots, turnips, berries, mushrooms. Hens: seeds, barley, dandelions. Wolves: raw meat and fish. Lox: barley, cloudberries, flax.": {
+      "src": "Put food in it: hungry animals nearby, tamed or still wild, come and eat from it on their own, just like food lying on the ground (wild ones get tamed little by little), but nothing gets picked up by passers-by.\nBoars: carrots, turnips, berries, mushrooms. Hens: seeds, barley, dandelions. Wolves: raw meat and fish. Lox: barley, cloudberries, flax.",
+      "zh": "放入食物，附近饿了的动物——无论已驯服还是仍野生——都会自己过来吃，就像地上的食物一样（野生的会被一点点驯服），但路过的东西不会把食物捡走。\n鬓猪：胡萝卜、芜菁、浆果、蘑菇。母鸡：种子、大麦、蒲公英。狼：生肉和鱼。平原牦牛：大麦、云莓、亚麻。",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Lägg mat i den: hungriga djur i närheten, tama eller ännu vilda, kommer och äter ur den av sig själva, precis som av mat som ligger på marken (de vilda tämjs lite i taget), men ingen som går förbi plockar upp något.\nVildsvin: morötter, rovor, bär, svampar. Hönor: frön, korn, maskrosor. Vargar: rått kött och fisk. Oxödlor: korn, hjortron, lin.": {
+      "src": "Lägg mat i den: hungriga djur i närheten, tama eller ännu vilda, kommer och äter ur den av sig själva, precis som av mat som ligger på marken (de vilda tämjs lite i taget), men ingen som går förbi plockar upp något.\nVildsvin: morötter, rovor, bär, svampar. Hönor: frön, korn, maskrosor. Vargar: rått kött och fisk. Oxödlor: korn, hjortron, lin.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mets-y de la nourriture : les animaux qui ont faim, apprivoisés ou encore sauvages, viennent y manger d'eux-mêmes, comme de la nourriture posée au sol (les sauvages s'apprivoisent peu à peu), mais rien n'est ramassé par ceux qui passent.\nSangliers : carottes, navets, baies, champignons. Poules : graines, orge, pissenlits. Loups : viande crue et poisson. Lox : orge, mûres des nuages, lin.": {
+      "src": "Mets-y de la nourriture : les animaux qui ont faim, apprivoisés ou encore sauvages, viennent y manger d'eux-mêmes, comme de la nourriture posée au sol (les sauvages s'apprivoisent peu à peu), mais rien n'est ramassé par ceux qui passent.\nSangliers : carottes, navets, baies, champignons. Poules : graines, orge, pissenlits. Loups : viande crue et poisson. Lox : orge, mûres des nuages, lin.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mettici del cibo: gli animali affamati nei dintorni, addomesticati o ancora selvatici, vengono a mangiarne da soli, proprio come il cibo lasciato a terra (quelli selvatici si addomesticano a poco a poco), ma nessuno di passaggio raccoglie nulla.\nCinghiali: carote, rape, bacche, funghi. Galline: semi, orzo, denti di leone. Lupi: carne cruda e pesce. Lox: orzo, camemori, lino.": {
+      "src": "Mettici del cibo: gli animali affamati nei dintorni, addomesticati o ancora selvatici, vengono a mangiarne da soli, proprio come il cibo lasciato a terra (quelli selvatici si addomesticano a poco a poco), ma nessuno di passaggio raccoglie nulla.\nCinghiali: carote, rape, bacche, funghi. Galline: semi, orzo, denti di leone. Lupi: carne cruda e pesce. Lox: orzo, camemori, lino.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Leg Futter hinein: Hungrige Tiere in der Nähe, gezähmt oder noch wild, kommen von selbst und fressen daraus, genau wie Futter, das auf dem Boden liegt (wilde werden nach und nach gezähmt), aber wer vorbeigeht, hebt nichts auf.\nWildschweine: Karotten, Rüben, Beeren, Pilze. Hennen: Samen, Gerste, Löwenzahn. Wölfe: rohes Fleisch und Fisch. Lox: Gerste, Moltebeeren, Flachs.": {
+      "src": "Leg Futter hinein: Hungrige Tiere in der Nähe, gezähmt oder noch wild, kommen von selbst und fressen daraus, genau wie Futter, das auf dem Boden liegt (wilde werden nach und nach gezähmt), aber wer vorbeigeht, hebt nichts auf.\nWildschweine: Karotten, Rüben, Beeren, Pilze. Hennen: Samen, Gerste, Löwenzahn. Wölfe: rohes Fleisch und Fisch. Lox: Gerste, Moltebeeren, Flachs.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pon comida dentro: los animales hambrientos de los alrededores, domesticados o aún salvajes, vienen a comer solos, igual que la comida tirada en el suelo (los salvajes se van domesticando poco a poco), pero nadie que pase recoge nada.\nJabalíes: zanahorias, nabos, bayas, setas. Gallinas: semillas, cebada, dientes de león. Lobos: carne cruda y pescado. Lueys: cebada, moras de los pantanos, lino.": {
+      "src": "Pon comida dentro: los animales hambrientos de los alrededores, domesticados o aún salvajes, vienen a comer solos, igual que la comida tirada en el suelo (los salvajes se van domesticando poco a poco), pero nadie que pase recoge nada.\nJabalíes: zanahorias, nabos, bayas, setas. Gallinas: semillas, cebada, dientes de león. Lobos: carne cruda y pescado. Lueys: cebada, moras de los pantanos, lino.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Pune mâncare în ea: animalele flămânde din apropiere, îmblânzite sau încă sălbatice, vin singure să mănânce din ea, exact ca din mâncarea lăsată pe jos (cele sălbatice se îmblânzesc treptat), dar nimeni care trece pe acolo nu ridică nimic.\nMistreți: morcovi, napi, fructe de pădure, ciuperci. Găini: semințe, orz, păpădii. Lupi: carne crudă și pește. Lox: orz, mure, in.": {
+      "src": "Pune mâncare în ea: animalele flămânde din apropiere, îmblânzite sau încă sălbatice, vin singure să mănânce din ea, exact ca din mâncarea lăsată pe jos (cele sălbatice se îmblânzesc treptat), dar nimeni care trece pe acolo nu ridică nimic.\nMistreți: morcovi, napi, fructe de pădure, ciuperci. Găini: semințe, orz, păpădii. Lupi: carne crudă și pește. Lox: orz, mure, in.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Laita siihen ruokaa: lähistön nälkäiset eläimet, kesyt tai vielä villit, tulevat itse syömään siitä, aivan kuin maassa olevaa ruokaa (villit kesyyntyvät vähitellen), mutta ohikulkijat eivät poimi mitään.\nVillisiat: porkkanat, nauriit, marjat, sienet. Kanat: siemenet, ohra, voikukat. Sudet: raaka liha ja kala. Myskiliskot: ohra, lakat, pellava.": {
+      "src": "Laita siihen ruokaa: lähistön nälkäiset eläimet, kesyt tai vielä villit, tulevat itse syömään siitä, aivan kuin maassa olevaa ruokaa (villit kesyyntyvät vähitellen), mutta ohikulkijat eivät poimi mitään.\nVillisiat: porkkanat, nauriit, marjat, sienet. Kanat: siemenet, ohra, voikukat. Sudet: raaka liha ja kala. Myskiliskot: ohra, lakat, pellava.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Læg foder i det: sultne dyr i nærheden, tamme eller stadig vilde, kommer selv og spiser af det, ligesom af mad, der ligger på jorden (de vilde bliver tæmmet lidt efter lidt), men forbipasserende samler intet op.\nVildsvin: gulerødder, majroer, bær, svampe. Høner: frø, byg, mælkebøtter. Ulve: råt kød og fisk. Lox: byg, multebær, hør.": {
+      "src": "Læg foder i det: sultne dyr i nærheden, tamme eller stadig vilde, kommer selv og spiser af det, ligesom af mad, der ligger på jorden (de vilde bliver tæmmet lidt efter lidt), men forbipasserende samler intet op.\nVildsvin: gulerødder, majroer, bær, svampe. Høner: frø, byg, mælkebøtter. Ulve: råt kød og fisk. Lox: byg, multebær, hør.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Legg mat i det: sultne dyr i nærheten, temmede eller fortsatt ville, kommer og spiser av det på egen hånd, akkurat som av mat som ligger på bakken (de ville blir temmet litt etter litt), men ingen som går forbi plukker opp noe.\nVillsvin: gulrøtter, neper, bær, sopp. Høner: frø, bygg, løvetann. Ulver: rått kjøtt og fisk. Lox: bygg, moltebær, lin.": {
+      "src": "Legg mat i det: sultne dyr i nærheten, temmede eller fortsatt ville, kommer og spiser av det på egen hånd, akkurat som av mat som ligger på bakken (de ville blir temmet litt etter litt), men ingen som går forbi plukker opp noe.\nVillsvin: gulrøtter, neper, bær, sopp. Høner: frø, bygg, løvetann. Ulver: rått kjøtt og fisk. Lox: bygg, moltebær, lin.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Settu mat í það: svöng dýr í grenndinni, tamin eða enn villt, koma sjálf og éta úr því, rétt eins og mat sem liggur á jörðinni (villtu dýrin temjast smám saman), en enginn sem gengur hjá tekur neitt upp.\nVillisvín: gulrætur, næpur, ber, sveppir. Hænur: fræ, bygg, túnfíflar. Úlfar: hrátt kjöt og fiskur. Luxar: bygg, múltuber, hör.": {
+      "src": "Settu mat í það: svöng dýr í grenndinni, tamin eða enn villt, koma sjálf og éta úr því, rétt eins og mat sem liggur á jörðinni (villtu dýrin temjast smám saman), en enginn sem gengur hjá tekur neitt upp.\nVillisvín: gulrætur, næpur, ber, sveppir. Hænur: fræ, bygg, túnfíflar. Úlfar: hrátt kjöt og fiskur. Luxar: bygg, múltuber, hör.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "İçine yiyecek koy: yakındaki aç hayvanlar, evcil ya da hâlâ yabani, tıpkı yerde duran yiyecekler gibi gelip kendiliğinden ondan yer (yabaniler yavaş yavaş evcilleşir), ama yoldan geçenler hiçbir şey almaz.\nYaban domuzları: havuç, şalgam, meyveler, mantar. Tavuklar: tohum, arpa, karahindiba. Kurtlar: çiğ et ve balık. Lox'lar: arpa, Norveç böğürtleni, keten.": {
+      "src": "İçine yiyecek koy: yakındaki aç hayvanlar, evcil ya da hâlâ yabani, tıpkı yerde duran yiyecekler gibi gelip kendiliğinden ondan yer (yabaniler yavaş yavaş evcilleşir), ama yoldan geçenler hiçbir şey almaz.\nYaban domuzları: havuç, şalgam, meyveler, mantar. Tavuklar: tohum, arpa, karahindiba. Kurtlar: çiğ et ve balık. Lox'lar: arpa, Norveç böğürtleni, keten.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Įdėk į jį maisto: alkani gyvūnai netoliese, prijaukinti ar dar laukiniai, patys ateina iš jo ėsti, kaip ir maisto, gulinčio ant žemės (laukiniai po truputį prisijaukina), bet praeiviai nieko nepaima.\nŠernai: morkos, ropės, uogos, grybai. Vištos: sėklos, miežiai, kiaulpienės. Vilkai: žalia mėsa ir žuvis. Loksai: miežiai, tekšės, linai.": {
+      "src": "Įdėk į jį maisto: alkani gyvūnai netoliese, prijaukinti ar dar laukiniai, patys ateina iš jo ėsti, kaip ir maisto, gulinčio ant žemės (laukiniai po truputį prisijaukina), bet praeiviai nieko nepaima.\nŠernai: morkos, ropės, uogos, grybai. Vištos: sėklos, miežiai, kiaulpienės. Vilkai: žalia mėsa ir žuvis. Loksai: miežiai, tekšės, linai.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Dej do něj jídlo: hladová zvířata v okolí, ochočená i ještě divoká, sama přicházejí a žerou z něj, stejně jako jídlo ležící na zemi (divoká se postupně ochočují), ale nikdo, kdo jde kolem, nic nesebere.\nKanci: mrkev, tuřín, bobule, houby. Slepice: semena, ječmen, pampelišky. Vlci: syrové maso a ryby. Loxové: ječmen, morušky, len.": {
+      "src": "Dej do něj jídlo: hladová zvířata v okolí, ochočená i ještě divoká, sama přicházejí a žerou z něj, stejně jako jídlo ležící na zemi (divoká se postupně ochočují), ale nikdo, kdo jde kolem, nic nesebere.\nKanci: mrkev, tuřín, bobule, houby. Slepice: semena, ječmen, pampelišky. Vlci: syrové maso a ryby. Loxové: ječmen, morušky, len.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Tegyél bele ételt: a közeli éhes állatok, akár megszelídítettek, akár még vadak, maguktól odajönnek enni belőle, akárcsak a földön heverő ételből (a vadak lassanként megszelídülnek), de az arra járók semmit sem vesznek fel.\nVaddisznók: répa, fehérrépa, bogyók, gomba. Tyúkok: magvak, árpa, pitypang. Farkasok: nyers hús és hal. Loxok: árpa, törpemálna, len.": {
+      "src": "Tegyél bele ételt: a közeli éhes állatok, akár megszelídítettek, akár még vadak, maguktól odajönnek enni belőle, akárcsak a földön heverő ételből (a vadak lassanként megszelídülnek), de az arra járók semmit sem vesznek fel.\nVaddisznók: répa, fehérrépa, bogyók, gomba. Tyúkok: magvak, árpa, pitypang. Farkasok: nyers hús és hal. Loxok: árpa, törpemálna, len.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Daj doň jedlo: hladné zvieratá v okolí, skrotené aj ešte divoké, si samy prídu z neho žrať, rovnako ako jedlo ležiace na zemi (divoké sa postupne skrotia), ale okoloidúci nič nezoberú.\nDiviaky: mrkva, repa, bobule, huby. Sliepky: semená, jačmeň, púpavy. Vlky: surové mäso a ryby. Loxy: jačmeň, morušky, ľan.": {
+      "src": "Daj doň jedlo: hladné zvieratá v okolí, skrotené aj ešte divoké, si samy prídu z neho žrať, rovnako ako jedlo ležiace na zemi (divoké sa postupne skrotia), ale okoloidúci nič nezoberú.\nDiviaky: mrkva, repa, bobule, huby. Sliepky: semená, jačmeň, púpavy. Vlky: surové mäso a ryby. Loxy: jačmeň, morušky, ľan.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Włóż do niego jedzenie: głodne zwierzęta w pobliżu, oswojone lub jeszcze dzikie, same przychodzą z niego jeść, tak jak z jedzenia leżącego na ziemi (dzikie stopniowo się oswajają), ale przechodnie niczego nie podnoszą.\nDziki: marchew, rzepa, jagody, grzyby. Kury: nasiona, jęczmień, mniszek. Wilki: surowe mięso i ryby. Loxy: jęczmień, nordyckie maliny, len.": {
+      "src": "Włóż do niego jedzenie: głodne zwierzęta w pobliżu, oswojone lub jeszcze dzikie, same przychodzą z niego jeść, tak jak z jedzenia leżącego na ziemi (dzikie stopniowo się oswajają), ale przechodnie niczego nie podnoszą.\nDziki: marchew, rzepa, jagody, grzyby. Kury: nasiona, jęczmień, mniszek. Wilki: surowe mięso i ryby. Loxy: jęczmień, nordyckie maliny, len.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Leg er voer in: hongerige dieren in de buurt, tam of nog wild, komen er uit zichzelf van eten, net als van voer dat op de grond ligt (wilde dieren worden beetje bij beetje tam), maar voorbijgangers pakken niets op.\nEverzwijnen: wortels, rapen, bessen, paddenstoelen. Hennen: zaden, gerst, paardenbloemen. Wolven: rauw vlees en vis. Lox: gerst, veenbramen, vlas.": {
+      "src": "Leg er voer in: hongerige dieren in de buurt, tam of nog wild, komen er uit zichzelf van eten, net als van voer dat op de grond ligt (wilde dieren worden beetje bij beetje tam), maar voorbijgangers pakken niets op.\nEverzwijnen: wortels, rapen, bessen, paddenstoelen. Hennen: zaden, gerst, paardenbloemen. Wolven: rauw vlees en vis. Lox: gerst, veenbramen, vlas.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Põe comida lá dentro: os animais com fome que estejam por perto, domesticados ou ainda selvagens, vêm comer sozinhos, tal como a comida deixada no chão (os selvagens vão sendo domesticados aos poucos), mas ninguém que passe apanha nada.\nJavalis: cenouras, nabos, bagas, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras-brancas, linho.": {
+      "src": "Põe comida lá dentro: os animais com fome que estejam por perto, domesticados ou ainda selvagens, vêm comer sozinhos, tal como a comida deixada no chão (os selvagens vão sendo domesticados aos poucos), mas ninguém que passe apanha nada.\nJavalis: cenouras, nabos, bagas, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras-brancas, linho.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Coloque comida nele: os animais famintos por perto, domesticados ou ainda selvagens, vêm comer sozinhos, como se fosse comida no chão (os selvagens vão sendo domesticados aos poucos), mas ninguém que passa pega nada.\nJavalis: cenouras, nabos, frutas silvestres, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras do Ártico, linho.": {
+      "src": "Coloque comida nele: os animais famintos por perto, domesticados ou ainda selvagens, vêm comer sozinhos, como se fosse comida no chão (os selvagens vão sendo domesticados aos poucos), mas ninguém que passa pega nada.\nJavalis: cenouras, nabos, frutas silvestres, cogumelos. Galinhas: sementes, cevada, dentes-de-leão. Lobos: carne crua e peixe. Lox: cevada, amoras do Ártico, linho.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stavi hranu u nju: gladne životinje u blizini, pripitomljene ili još divlje, same dolaze jesti iz nje, baš kao hranu koja leži na tlu (divlje se malo-pomalo pripitomljuju), ali prolaznici ništa ne podižu.\nDivlje svinje: mrkve, repe, bobice, gljive. Kokoši: sjemenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loxi: ječam, maline, lan.": {
+      "src": "Stavi hranu u nju: gladne životinje u blizini, pripitomljene ili još divlje, same dolaze jesti iz nje, baš kao hranu koja leži na tlu (divlje se malo-pomalo pripitomljuju), ali prolaznici ništa ne podižu.\nDivlje svinje: mrkve, repe, bobice, gljive. Kokoši: sjemenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loxi: ječam, maline, lan.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Stavi hranu u nju: gladne životinje u blizini, pripitomljene ili još divlje, same dolaze da jedu iz nje, baš kao hranu koja leži na zemlji (divlje se malo-pomalo pripitomljavaju), ali prolaznici ništa ne podižu.\nDivlje svinje: šargarepe, repe, bobice, pečurke. Kokoške: semenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loksi: ječam, maline, lan.": {
+      "src": "Stavi hranu u nju: gladne životinje u blizini, pripitomljene ili još divlje, same dolaze da jedu iz nje, baš kao hranu koja leži na zemlji (divlje se malo-pomalo pripitomljavaju), ali prolaznici ništa ne podižu.\nDivlje svinje: šargarepe, repe, bobice, pečurke. Kokoške: semenke, ječam, maslačci. Vukovi: sirovo meso i riba. Loksi: ječam, maline, lan.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Ieliec tajā barību: tuvumā esošie izsalkušie dzīvnieki, pieradināti vai vēl savvaļas, paši nāk un ēd no tās, gluži kā barību, kas guļ uz zemes (savvaļas dzīvnieki pamazām pieradinās), bet garāmgājēji neko nepaceļ.\nMežacūkas: burkāni, rāceņi, ogas, sēnes. Vistas: sēklas, mieži, pienenes. Vilki: jēla gaļa un zivis. Loksi: mieži, lācenes, lini.": {
+      "src": "Ieliec tajā barību: tuvumā esošie izsalkušie dzīvnieki, pieradināti vai vēl savvaļas, paši nāk un ēd no tās, gluži kā barību, kas guļ uz zemes (savvaļas dzīvnieki pamazām pieradinās), bet garāmgājēji neko nepaceļ.\nMežacūkas: burkāni, rāceņi, ogas, sēnes. Vistas: sēklas, mieži, pienenes. Vilki: jēla gaļa un zivis. Loksi: mieži, lācenes, lini.",
+      "zh": "",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "{0} v{1} loaded.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "{0} v{1} chargé.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "{0} ate {1} from a trough",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "{0} a mangé {1} à la mangeoire",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Impossible de créer la mangeoire « {0} » : {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Game materials not found (plank={0}, wood={1}, log={2}, straw={3}; game pieces: {4}): troughs are not added yet, they will be tried again at the next world load.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Matériaux du jeu introuvables (planche={0}, bois={1}, rondin={2}, paille={3} ; pièces du jeu : {4}) : mangeoires pas encore ajoutées, nouvel essai au prochain chargement d'un monde.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Some game materials were changed by another mod, the troughs use the current ones: {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Des matériaux du jeu ont été changés par un autre mod, les mangeoires prennent ceux d'à présent : {0}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Game materials not found (plank={0}, wood={1}, log={2}, straw={3}; game pieces: {4}). Another mod probably changed these pieces: the troughs use simplified shapes and colours, so they stay buildable and the ones already built are kept.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Matériaux du jeu introuvables (planche={0}, bois={1}, rondin={2}, paille={3} ; pièces du jeu : {4}). Un autre mod a sans doute changé ces pièces : les mangeoires prennent des formes et des couleurs simplifiées, pour rester constructibles et garder celles déjà construites.",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Impossible de montrer {0} dans la mangeoire : {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Icon of {0} is empty ({1} pixels).",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Icône de {0} vide ({1} pixels).",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    {
+      "template": "Impossible de dessiner l'icône de {0} : {1}",
+      "replacement": "",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    }
+  ],
+  "tokens": {
+    "laivy_auge_planks_nom": {
+      "src": "Plank feeding trough",
+      "zh": "木板饲料槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    "laivy_auge_log_nom": {
+      "src": "Hollowed log trough",
+      "zh": "挖空原木槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    "laivy_auge_tub_nom": {
+      "src": "Hooped feeding tub",
+      "zh": "箍圈饲料盆",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    "laivy_auge_feedwater_nom": {
+      "src": "Feed and water trough",
+      "zh": "饲料与饮水槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    "laivy_auge_stone_nom": {
+      "src": "Stone feeding trough",
+      "zh": "石制饲料槽",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    "laivy_auge_desc": {
+      "src": "Put food in it: hungry tamed animals nearby come and eat from it on their own, just like food lying on the ground, but nothing gets picked up by passers-by.\nBoars: carrots, turnips, berries, mushrooms. Hens: seeds, barley, dandelions. Wolves: raw meat and fish. Lox: barley, cloudberries, flax.",
+      "zh": "放入食物，附近饿了的已驯服动物会自己过来吃，就像地上的食物一样，但路过的东西不会把食物捡走。\n鬓猪：胡萝卜、芜菁、浆果、蘑菇。母鸡：种子、大麦、蒲公英。狼：生肉和鱼。平原牦牛：大麦、云莓、亚麻。",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    "laivy_auge_desc_sauvages": {
+      "src": "Put food in it: hungry animals nearby, tamed or still wild, come and eat from it on their own, just like food lying on the ground (wild ones get tamed little by little), but nothing gets picked up by passers-by.\nBoars: carrots, turnips, berries, mushrooms. Hens: seeds, barley, dandelions. Wolves: raw meat and fish. Lox: barley, cloudberries, flax.",
+      "zh": "放入食物，附近饿了的动物——无论已驯服还是仍野生——都会自己过来吃，就像地上的食物一样（野生的会被一点点驯服），但路过的东西不会把食物捡走。\n鬓猪：胡萝卜、芜菁、浆果、蘑菇。母鸡：种子、大麦、蒲公英。狼：生肉和鱼。平原牦牛：大麦、云莓、亚麻。",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor"
+      ]
+    },
+    "carturpins_carrot": {
+      "src": "Carrot",
+      "zh": "胡萝卜",
+      "homes": [
+        "method:FeedingTrough.Icone..cctor"
+      ]
+    },
+    "carturpins_raspberry": {
+      "src": "Raspberry",
+      "zh": "覆盆子",
+      "homes": [
+        "method:FeedingTrough.Icone..cctor"
+      ]
+    },
+    "carturpins_turnip": {
+      "src": "Turnip",
+      "zh": "芜菁",
+      "homes": [
+        "method:FeedingTrough.Icone..cctor"
+      ]
+    },
+    "language_english": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:FeedingTrough.Traductions..cctor",
+        "method:FeedingTrough.Traductions.get_LangueDuJeu"
+      ]
+    }
+  }
+}

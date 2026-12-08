@@ -1,0 +1,861 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "de.evabs.valheim.leashme",
+    "targetName": "LeashMe",
+    "targetVersion": "1.3.9",
+    "displayName": "LeashMe - 牵引绳",
+    "md5": "91ad08fa0ecc029ee00c1ad8e9cf922b",
+    "size": 1060864
+  },
+  "objects": {
+    "config_section": {},
+    "config": {}
+  },
+  "strings": {
+    "Weak Hitching Post": {
+      "src": "Weak Hitching Post",
+      "zh": "简易拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "names"
+    },
+    "Hitching Post": {
+      "src": "Hitching Post",
+      "zh": "拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "names"
+    },
+    "Strong Hitching Post": {
+      "src": "Strong Hitching Post",
+      "zh": "坚固系畜桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "names"
+    },
+    "Schwacher Anbindepfosten": {
+      "src": "Schwacher Anbindepfosten",
+      "zh": "脆弱的拴系柱",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "names"
+    },
+    "Starker Anbindepfosten": {
+      "src": "Starker Anbindepfosten",
+      "zh": "更结实的拴系柱",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "names"
+    },
+    "Wolf Cubs": {
+      "src": "Wolf Cubs",
+      "zh": "狼宝宝",
+      "homes": [
+        "method:LeashMe.TamePinNames..cctor"
+      ],
+      "seg": "names"
+    },
+    "Lox Calves": {
+      "src": "Lox Calves",
+      "zh": "平原牦牛幼崽",
+      "homes": [
+        "method:LeashMe.TamePinNames..cctor"
+      ],
+      "seg": "names"
+    },
+    "Asksvin Hatchlings": {
+      "src": "Asksvin Hatchlings",
+      "zh": "灰烬刚鬣幼崽",
+      "homes": [
+        "method:LeashMe.TamePinNames..cctor"
+      ],
+      "seg": "names"
+    },
+    "Moose Calves": {
+      "src": "Moose Calves",
+      "zh": "小驼鹿",
+      "homes": [
+        "method:LeashMe.TamePinNames..cctor"
+      ],
+      "seg": "names"
+    },
+    "Prefab": {
+      "src": "Prefab",
+      "zh": "预制体",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece.Pieces"
+      ],
+      "seg": "tips"
+    },
+    "Name": {
+      "src": "Name",
+      "zh": "名称",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece.Pieces"
+      ],
+      "seg": "tips"
+    },
+    "Level": {
+      "src": "Level",
+      "zh": "等级",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece.Pieces"
+      ],
+      "seg": "tips"
+    },
+    "Health": {
+      "src": "Health",
+      "zh": "生命值",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece.Pieces"
+      ],
+      "seg": "tips"
+    },
+    "Item": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece.Pieces"
+      ],
+      "seg": "tips"
+    },
+    "Silver": {
+      "src": "Silver",
+      "zh": "银",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece..cctor"
+      ],
+      "seg": "tips"
+    },
+    "BlackMetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece..cctor",
+        "method:LeashMe.PackSaddleItem..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Boar": {
+      "src": "Boar",
+      "zh": "鬓猪",
+      "homes": [
+        "method:LeashMe.LeashItem..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wolf": {
+      "src": "Wolf",
+      "zh": "狼",
+      "homes": [
+        "method:LeashMe.LeashItem..cctor"
+      ],
+      "seg": "tips"
+    },
+    "English": {
+      "src": "English",
+      "zh": "英语",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations",
+        "method:LeashMe.TamePinNames.GroupLabel"
+      ],
+      "seg": "tips"
+    },
+    "Equip in the off-hand to lead tamed animals.": {
+      "src": "Equip in the off-hand to lead tamed animals.",
+      "zh": "装备在副手即可牵引已驯服的动物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Unleash": {
+      "src": "Unleash",
+      "zh": "解开牵引",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "This animal needs a stronger leash": {
+      "src": "This animal needs a stronger leash",
+      "zh": "这只动物需要更结实的牵绳",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "You can't lead more than 5 animals.": {
+      "src": "You can't lead more than 5 animals.",
+      "zh": "你最多只能牵引 5 只动物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 is no longer leashed.": {
+      "src": "$1 is no longer leashed.",
+      "zh": "$1 已不再被拴住。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 animals are no longer leashed.": {
+      "src": "$1 animals are no longer leashed.",
+      "zh": "$1 只动物已不再被拴住。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "This portal is too small for one of your leashed animals.": {
+      "src": "This portal is too small for one of your leashed animals.",
+      "zh": "这个传送门太小了，你牵着的一只动物过不去。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Pack saddle": {
+      "src": "Pack saddle",
+      "zh": "驮鞍",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Use on a Lox to transport cargo. The cargo can only be accessed by the person who put the saddle on.": {
+      "src": "Use on a Lox to transport cargo. The cargo can only be accessed by the person who put the saddle on.",
+      "zh": "用在平原牦牛身上可运送货物。只有给它装上鞍的人才能取用货物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "is ready to carry cargo.": {
+      "src": "is ready to carry cargo.",
+      "zh": "已准备好运送货物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Tie up leashed animals here.": {
+      "src": "Tie up leashed animals here.",
+      "zh": "在这里拴住已系上牵绳的动物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Tie up": {
+      "src": "Tie up",
+      "zh": "拴住",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Untie all": {
+      "src": "Untie all",
+      "zh": "全部解开",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 needs a stronger hitching post": {
+      "src": "$1 needs a stronger hitching post",
+      "zh": "$1 需要更结实的拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 animals need a stronger hitching post": {
+      "src": "$1 animals need a stronger hitching post",
+      "zh": "$1 只动物需要更结实的拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 is too far away to be hitched to the post": {
+      "src": "$1 is too far away to be hitched to the post",
+      "zh": "$1 离得太远，无法拴到柱子上",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 animals are too far away to be hitched to the post": {
+      "src": "$1 animals are too far away to be hitched to the post",
+      "zh": "$1 只动物离得太远，无法拴到柱子上",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "There was no room for 1 animal": {
+      "src": "There was no room for 1 animal",
+      "zh": "没有空间容纳 1 只动物",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "There was no room for $1 animals": {
+      "src": "There was no room for $1 animals",
+      "zh": "没有空间容纳 $1 只动物",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 ist nicht mehr angeleint.": {
+      "src": "$1 ist nicht mehr angeleint.",
+      "zh": "$1 已不再被拴住。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 Tiere sind nicht mehr angeleint.": {
+      "src": "$1 Tiere sind nicht mehr angeleint.",
+      "zh": "$1 只动物已不再被拴住。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Auf einen Lox anwenden, um Fracht zu transportieren. Nur wer den Sattel angelegt hat, kommt an die Fracht.": {
+      "src": "Auf einen Lox anwenden, um Fracht zu transportieren. Nur wer den Sattel angelegt hat, kommt an die Fracht.",
+      "zh": "对一头平原犛使用即可运送货物。只有装上鞍的人才能取用货物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "ist bereit, Fracht zu tragen.": {
+      "src": "ist bereit, Fracht zu tragen.",
+      "zh": "已准备好运送货物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Hier angeleinte Tiere anbinden.": {
+      "src": "Hier angeleinte Tiere anbinden.",
+      "zh": "在此拴住已牵引的动物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Alle losmachen": {
+      "src": "Alle losmachen",
+      "zh": "全部解开",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 ist zu weit weg, um am Pfosten angebunden zu werden": {
+      "src": "$1 ist zu weit weg, um am Pfosten angebunden zu werden",
+      "zh": "$1 离得太远，无法拴到柱子上",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "$1 Tiere sind zu weit weg, um am Pfosten angebunden zu werden": {
+      "src": "$1 Tiere sind zu weit weg, um am Pfosten angebunden zu werden",
+      "zh": "$1 只动物离得太远，无法拴到柱子上",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ],
+      "seg": "tips"
+    },
+    "Hide": {
+      "src": "Hide",
+      "zh": "隐藏",
+      "homes": [
+        "method:LeashMe.LeashPatches/HumanoidHideHandItems.IsManualHideInput"
+      ],
+      "seg": "tips"
+    },
+    "Dodge": {
+      "src": "Dodge",
+      "zh": "闪避",
+      "homes": [
+        "method:LeashMe.LeashPatches/PlayerDodge"
+      ],
+      "seg": "tips"
+    },
+    "Teleport": {
+      "src": "Teleport",
+      "zh": "传送",
+      "homes": [
+        "method:LeashMe.LeashPatches/TeleportWorldTeleport"
+      ],
+      "seg": "tips"
+    },
+    "Start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:LeashMe.LeashPatches/MinimapStart"
+      ],
+      "seg": "tips"
+    },
+    "Follow": {
+      "src": "Follow",
+      "zh": "跟随",
+      "homes": [
+        "method:LeashMe.LeashPatches/BaseAIFollow"
+      ],
+      "seg": "tips"
+    },
+    "Moose": {
+      "src": "Moose",
+      "zh": "驼鹿",
+      "homes": [
+        "method:LeashMe.LeashPortal..cctor",
+        "method:LeashMe.TamePinNames..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Mount": {
+      "src": "Mount",
+      "zh": "骑乘",
+      "homes": [
+        "method:LeashMe.PackSaddle/<>c.<GetSaddleBone>b__51_0"
+      ],
+      "seg": "tips"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "homes": [
+        "method:LeashMe.PackSaddleItem..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Boars": {
+      "src": "Boars",
+      "zh": "鬓猪",
+      "homes": [
+        "method:LeashMe.TamePinNames..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Wolves": {
+      "src": "Wolves",
+      "zh": "狼群",
+      "homes": [
+        "method:LeashMe.TamePinNames..cctor"
+      ],
+      "seg": "tips"
+    },
+    "Material": {
+      "src": "Material",
+      "zh": "材料",
+      "homes": [
+        "method:LeashMe.VanillaMaterials.Replacements"
+      ],
+      "seg": "tips"
+    },
+    "Color": {
+      "src": "Color",
+      "zh": "颜色",
+      "homes": [
+        "method:LeashMe.VanillaMaterials.Linens"
+      ],
+      "seg": "tips"
+    },
+    "Cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "homes": [
+        "method:LeashMe.VanillaMaterials..cctor"
+      ],
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Placeholders: , {0}",
+      "replacement": "占位符：, {0}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "field:MaterialTestCommand.Placeholders"
+      ],
+      "homes": [
+        "method:LeashMe.MaterialTestCommand.Run"
+      ]
+    },
+    {
+      "template": "find {0}: {1} materials, see BepInEx log.",
+      "replacement": "查找 {0}：{1} 个材质，详见 BepInEx 日志。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LeashMe.MaterialTestCommand.Run"
+      ]
+    },
+    {
+      "template": "{0}: {1} = {2} ({3} materials, property known: {4}).",
+      "replacement": "{0}：{1} = {2}（{3} 个材质，属性已知：{4}）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "op:Ldelem_Ref",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LeashMe.MaterialTestCommand.Run"
+      ]
+    },
+    {
+      "template": "{0}: _Color = {1} {2} {3} ({4} materials).",
+      "replacement": "{0}：_Color = {1} {2} {3}（{4} 个材质）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LeashMe.MaterialTestCommand.Run"
+      ]
+    },
+    {
+      "template": "{0}: reset ({1} materials).",
+      "replacement": "{0}：已重置（{1} 个材质）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LeashMe.MaterialTestCommand.Run"
+      ]
+    },
+    {
+      "template": "{0}: {1}/{2} [{3}] ({4} materials).",
+      "replacement": "{0}：{1}/{2} [{3}]（{4} 个材质）。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "op:Ldelem_Ref",
+        "op:Ldelem_Ref",
+        "call:Object::get_name",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LeashMe.MaterialTestCommand.Run"
+      ]
+    },
+    {
+      "template": "{0}{0} {1}: pos {2:F3} {3:F3} {4:F3}, rot {5:F0} {6:F0} {7:F0}, scale {8:F2}, stretch {9:F2} {10:F2} {11:F2}{1}{2}{3}{4}{5}{6}{7}{8}{9}{10}{11}{12}",
+      "replacement": "{0}{0} {1}：位置 {2:F3} {3:F3} {4:F3}，旋转 {5:F0} {6:F0} {7:F0}，大小 {8:F2}，拉伸 {9:F2} {10:F2} {11:F2}{1}{2}{3}{4}{5}{6}{7}{8}{9}{10}{11}{12}",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "call:CultureInfo::get_InvariantCulture",
+        "op:Ldelem_Ref",
+        "op:Ldelem_Ref",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LeashMe.StandPoseCommand.Run"
+      ]
+    },
+    {
+      "template": "{0} {1}: {2} leash stands.",
+      "replacement": "{0} {1}：{2} 个拴绳桩。",
+      "scope": "local",
+      "evidence": "scan",
+      "slotSrc": [
+        "op:Ldelem_Ref",
+        "op:Ldelem_Ref",
+        "op:Box"
+      ],
+      "homes": [
+        "method:LeashMe.StandPoseCommand.Run"
+      ]
+    },
+    {
+      "template": "{0} x{1}",
+      "replacement": "{0} x{1}",
+      "scope": "local",
+      "evidence": "scan",
+      "homes": [
+        "method:LeashMe.MaterialTestCommand/<>c.<Run>b__7_8"
+      ]
+    }
+  ],
+  "tokens": {
+    "mp_panel_stat_prefab": {
+      "src": "Prefab",
+      "zh": "预制体",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece.Pieces"
+      ]
+    },
+    "mp_hall_type_misc": {
+      "src": "Item",
+      "zh": "物品",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece.Pieces"
+      ]
+    },
+    "mp_choice_blackmetal": {
+      "src": "BlackMetal",
+      "zh": "黑金属",
+      "homes": [
+        "method:LeashMe.HitchingPostPiece..cctor",
+        "method:LeashMe.PackSaddleItem..cctor"
+      ]
+    },
+    "leashme_leash_desc": {
+      "src": "Equip in the off-hand to lead tamed animals.",
+      "zh": "装备在副手即可牵引已驯服的动物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_detach": {
+      "src": "Unleash",
+      "zh": "解开牵引",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_too_weak": {
+      "src": "This animal needs a stronger leash",
+      "zh": "这只动物需要更结实的牵绳",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_limit": {
+      "src": "You can't lead more than 5 animals.",
+      "zh": "你最多只能牵引 5 只动物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_lost": {
+      "src": "$1 is no longer leashed.",
+      "zh": "$1 已不再被拴住。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_lost_many": {
+      "src": "$1 animals are no longer leashed.",
+      "zh": "$1 只动物已不再被拴住。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_portal_too_big": {
+      "src": "This portal is too small for one of your leashed animals.",
+      "zh": "这个传送门太小了，你牵着的一只动物过不去。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_packsaddle": {
+      "src": "Pack saddle",
+      "zh": "驮鞍",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_packsaddle_desc": {
+      "src": "Use on a Lox to transport cargo. The cargo can only be accessed by the person who put the saddle on.",
+      "zh": "用在平原牦牛身上可运送货物。只有给它装上鞍的人才能取用货物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_packsaddle_ready": {
+      "src": "is ready to carry cargo.",
+      "zh": "已准备好运送货物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post": {
+      "src": "Weak Hitching Post",
+      "zh": "简易拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_silver": {
+      "src": "Hitching Post",
+      "zh": "拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_blackmetal": {
+      "src": "Strong Hitching Post",
+      "zh": "坚固系畜桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_desc": {
+      "src": "Tie up leashed animals here.",
+      "zh": "在这里拴住已系上牵绳的动物。",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_tie": {
+      "src": "Tie up",
+      "zh": "拴住",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_untie": {
+      "src": "Untie all",
+      "zh": "全部解开",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_too_weak": {
+      "src": "$1 needs a stronger hitching post",
+      "zh": "$1 需要更结实的拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_too_weak_many": {
+      "src": "$1 animals need a stronger hitching post",
+      "zh": "$1 只动物需要更结实的拴兽桩",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_too_far": {
+      "src": "$1 is too far away to be hitched to the post",
+      "zh": "$1 离得太远，无法拴到柱子上",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_too_far_many": {
+      "src": "$1 animals are too far away to be hitched to the post",
+      "zh": "$1 只动物离得太远，无法拴到柱子上",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_no_room": {
+      "src": "There was no room for 1 animal",
+      "zh": "没有空间容纳 1 只动物",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_post_no_room_many": {
+      "src": "There was no room for $1 animals",
+      "zh": "没有空间容纳 $1 只动物",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "mp_siege_board_start": {
+      "src": "Start",
+      "zh": "开始",
+      "homes": [
+        "method:LeashMe.LeashPatches/MinimapStart"
+      ]
+    },
+    "mp_panel_cmd_cart": {
+      "src": "Cart",
+      "zh": "板车",
+      "homes": [
+        "method:LeashMe.VanillaMaterials..cctor"
+      ]
+    },
+    "leashme_leash": {
+      "src": "Leash",
+      "zh": "牵绳",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    },
+    "leashme_attach": {
+      "src": "Leash",
+      "zh": "牵绳",
+      "homes": [
+        "method:LeashMe.LeashMe.AddTranslations"
+      ]
+    }
+  },
+  "tables": {
+    "LeashMe.LeashMe": {
+      "leashme_leash": "Leash",
+      "leashme_leash_desc": "Equip in the off-hand to lead tamed animals.",
+      "leashme_attach": "Leash",
+      "leashme_detach": "Unleash",
+      "leashme_too_weak": "This animal needs a stronger leash",
+      "leashme_limit": "You can't lead more than 5 animals.",
+      "leashme_lost": "$1 is no longer leashed.",
+      "leashme_lost_many": "$1 animals are no longer leashed.",
+      "leashme_portal_too_big": "This portal is too small for one of your leashed animals.",
+      "leashme_packsaddle": "Pack saddle",
+      "leashme_packsaddle_desc": "Use on a Lox to transport cargo. The cargo can only be accessed by the person who put the saddle on.",
+      "leashme_packsaddle_ready": "is ready to carry cargo.",
+      "leashme_post": "Weak Hitching Post",
+      "leashme_post_silver": "Hitching Post",
+      "leashme_post_blackmetal": "Strong Hitching Post",
+      "leashme_post_desc": "Tie up leashed animals here.",
+      "leashme_tie": "Tie up",
+      "leashme_untie": "Untie all",
+      "leashme_post_too_weak": "$1 needs a stronger hitching post",
+      "leashme_post_too_weak_many": "$1 animals need a stronger hitching post",
+      "leashme_post_too_far": "$1 is too far away to be hitched to the post",
+      "leashme_post_too_far_many": "$1 animals are too far away to be hitched to the post",
+      "leashme_post_no_room": "There was no room for 1 animal",
+      "leashme_post_no_room_many": "There was no room for $1 animals"
+    }
+  }
+}
