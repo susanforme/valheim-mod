@@ -390,7 +390,7 @@
     },
     "ID": {
       "src": "ID",
-      "zh": "",
+      "zh": "蓝图 ID",
       "homes": [
         "api:Text.set_text"
       ],
@@ -1129,6 +1129,46 @@
       "zh": "地表",
       "from": "legacy"
     },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Dirt": {
+      "src": "Dirt",
+      "zh": "泥土",
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Cultivate": {
+      "src": "Cultivate",
+      "zh": "耕地",
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Paved": {
+      "src": "Paved",
+      "zh": "铺石",
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "seg": "ui"
+    },
     "Cancel": {
       "src": "Cancel",
       "zh": "取消",
@@ -1539,6 +1579,41 @@
       "homes": [
         "method:PlanBuild.Plans.PlanPiece.GetHoverName"
       ]
+    },
+    {
+      "pattern": "^(\\[<color=yellow><b>[^<>\\r\\n]+</b></color>\\]) Toggle grid$",
+      "replacement": "$1 切换网格",
+      "scope": "global"
+    },
+    {
+      "pattern": "^\\+ (.+?) and scroll for rectangle width$",
+      "replacement": "+ $1 并滚轮以调整矩形宽度",
+      "scope": "global"
+    },
+    {
+      "pattern": "^\\+ (.+?) and scroll for rectangle depth$",
+      "replacement": "+ $1 并滚轮以调整矩形深度",
+      "scope": "global"
+    },
+    {
+      "pattern": "^\\+ (.+?) and scroll to tilt the marker for a slope$",
+      "replacement": "+ $1 并滚轮以倾斜标记形成斜坡",
+      "scope": "global"
+    },
+    {
+      "pattern": "^(保存|转移|传输|删除) Local 蓝图 (.+)$",
+      "replacement": "$1本地蓝图 $2",
+      "scope": "global"
+    },
+    {
+      "pattern": "^(保存|转移|传输|删除) Temporary 蓝图 (.+)$",
+      "replacement": "$1剪贴板蓝图 $2",
+      "scope": "global"
+    },
+    {
+      "pattern": "^(保存|转移|传输|删除) Server 蓝图 (.+)$",
+      "replacement": "$1服务器蓝图 $2",
+      "scope": "global"
     }
   ],
   "tokens": {

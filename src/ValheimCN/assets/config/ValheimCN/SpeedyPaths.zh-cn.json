@@ -1,0 +1,604 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "nex.SpeedyPaths",
+    "targetName": "Speedy Paths Mod",
+    "targetVersion": "1.0.9",
+    "displayName": "Speedy Paths - 道路加速",
+    "md5": "b9f0c29200f9925360da51aa0914881c",
+    "size": 38400
+  },
+  "objects": {
+    "config_section": {
+      "ServerAuthoritativeConfig": "服务器配置同步",
+      "Hud": "状态显示",
+      "Performance": "性能",
+      "SpeedModifiers": "移动速度倍率",
+      "SpeedModifiers_Biomes": "生物群系移动速度倍率",
+      "StaminaModifiers": "冲刺耐力消耗倍率",
+      "StaminaModifiers_Biomes": "生物群系冲刺耐力消耗倍率",
+      "Strings": "状态名称"
+    },
+    "config": {
+      "ServerAuthoritativeConfig::ServerIsAuthoritative": {
+        "name": "以服务器配置为准",
+        "desc": {
+          "src": "<Server Only> Forces Clients to use Server defined configs.",
+          "zh": "仅限服务器。启用后，客户端必须使用服务器指定的配置。"
+        }
+      },
+      "Hud::EnableDynamicStatusText": {
+        "name": "按地面类型显示状态名称",
+        "desc": {
+          "src": "Show surface type text as status effect name",
+          "zh": "将当前地面类型显示为状态效果的名称。"
+        }
+      },
+      "Hud::ShowStatusEffectPercent": {
+        "name": "显示移动速度变化百分比",
+        "desc": {
+          "src": "Show the status effect buff/debuff %",
+          "zh": "显示状态效果使移动速度提高或降低的百分比。"
+        }
+      },
+      "Hud::ShowStatusIcon": {
+        "name": "显示状态图标",
+        "desc": {
+          "src": "Show the speedypaths status icon in the hud",
+          "zh": "在屏幕上显示道路加速的状态图标。"
+        }
+      },
+      "Hud::StatusText": {
+        "name": "固定状态名称",
+        "desc": {
+          "src": "Text shown above the status icon",
+          "zh": "关闭动态状态名称后，显示在状态图标上方的文字。"
+        }
+      },
+      "Hud::BuffIcon +1": {
+        "name": "1 级增益图标阈值",
+        "desc": {
+          "src": "Speed buff threshold to show lvl 1 buff icon",
+          "zh": "显示 1 级增益图标的移动速度倍率阈值。"
+        }
+      },
+      "Hud::BuffIcon +2": {
+        "name": "2 级增益图标阈值",
+        "desc": {
+          "src": "Speed buff threshold to show lvl 2 buff icon",
+          "zh": "显示 2 级增益图标的移动速度倍率阈值。"
+        }
+      },
+      "Hud::DebuffIcon -1": {
+        "name": "1 级减益图标阈值",
+        "desc": {
+          "src": "Speed buff threshold to show lvl 1 debuff icon",
+          "zh": "显示 1 级减益图标的移动速度倍率阈值。"
+        }
+      },
+      "Hud::DebuffIcon -2": {
+        "name": "2 级减益图标阈值",
+        "desc": {
+          "src": "Speed buff threshold to show lvl 2 debuff icon",
+          "zh": "显示 2 级减益图标的移动速度倍率阈值。"
+        }
+      },
+      "Performance::Ground Sensor Interval": {
+        "name": "地面检测间隔",
+        "desc": {
+          "src": "Interval between in seconds between ground type checks. Lower number, more accute ground detection.",
+          "zh": "检测地面类型的间隔，单位为秒。数值越小，地面类型更新越及时。"
+        }
+      },
+      "Performance::Ground Sensor Radius": {
+        "name": "地面采样半径",
+        "desc": {
+          "src": "Radius of ground pixels to sample when checking under the player",
+          "zh": "检测玩家脚下的地面类型时，以地形像素计的采样半径。"
+        }
+      },
+      "SpeedModifiers::DirtPathSpeed": {
+        "name": "土路移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on dirt paths",
+          "zh": "在土路上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::StonePathSpeed": {
+        "name": "石板路移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on stone paths",
+          "zh": "在石板路上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::CultivatedSpeed": {
+        "name": "耕地移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on Cultivated land",
+          "zh": "在耕地上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::StructureWoodSpeed": {
+        "name": "木结构移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on wood structures",
+          "zh": "在木结构上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::StructureHardWoodSpeed": {
+        "name": "圆木结构移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on core wood structures",
+          "zh": "在圆木结构上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::StructureStoneSpeed": {
+        "name": "石结构移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on stone structures",
+          "zh": "在石结构上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::StructureIronSpeed": {
+        "name": "木铁建筑移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on ironwood structures",
+          "zh": "在木铁建筑上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::StructureMarbleSpeed": {
+        "name": "黑大理石结构移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on black marble structures",
+          "zh": "在黑大理石结构上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers::StructureGraustenSpeed": {
+        "name": "灰石结构移动速度倍率",
+        "desc": {
+          "src": "Modifier for speed while on grausten structures",
+          "zh": "在灰石结构上的移动速度倍率。"
+        }
+      },
+      "StaminaModifiers::DirtPathStamina": {
+        "name": "土路冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on dirt paths",
+          "zh": "在土路上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::StonePathStamina": {
+        "name": "石板路冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on stone paths",
+          "zh": "在石板路上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::CultivatedStamina": {
+        "name": "耕地冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on Cultivated land",
+          "zh": "在耕地上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::StructureWoodStamina": {
+        "name": "木结构冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on wood structures",
+          "zh": "在木结构上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::StructureHardWoodStamina": {
+        "name": "圆木结构冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on core wood structures",
+          "zh": "在圆木结构上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::StructureStoneStamina": {
+        "name": "石结构冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on stone structures",
+          "zh": "在石结构上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::StructureIronStamina": {
+        "name": "木铁建筑冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on ironwood structures",
+          "zh": "在木铁建筑上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::StructureMarbleStamina": {
+        "name": "黑大理石结构冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on black marble structures",
+          "zh": "在黑大理石结构上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers::StructureGraustenStamina": {
+        "name": "灰石结构冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Modifier for stamina while on grausten structures",
+          "zh": "在灰石结构上的冲刺耐力消耗倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_None_Speed": {
+        "name": "无指定生物群系 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in None Biomes",
+          "zh": "无指定生物群系的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_Meadows_Speed": {
+        "name": "青青草原 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in Meadows Biomes",
+          "zh": "青青草原的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_Swamp_Speed": {
+        "name": "泥泞沼泽 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in Swamp Biomes",
+          "zh": "泥泞沼泽的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_Mountain_Speed": {
+        "name": "凛冽雪山 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in Mountain Biomes",
+          "zh": "凛冽雪山的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_BlackForest_Speed": {
+        "name": "黑暗林山 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in BlackForest Biomes",
+          "zh": "黑暗林山的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_Plains_Speed": {
+        "name": "北境平原 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in Plains Biomes",
+          "zh": "北境平原的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_AshLands_Speed": {
+        "name": "灰烬之地 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in AshLands Biomes",
+          "zh": "灰烬之地的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_DeepNorth_Speed": {
+        "name": "极北深境 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in DeepNorth Biomes",
+          "zh": "极北深境的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_Ocean_Speed": {
+        "name": "无尽之海 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in Ocean Biomes",
+          "zh": "无尽之海的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_Mistlands_Speed": {
+        "name": "迷雾之地 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in Mistlands Biomes",
+          "zh": "迷雾之地的未整治地面上的移动速度倍率。"
+        }
+      },
+      "SpeedModifiers_Biomes::Untamed_All_Speed": {
+        "name": "全部生物群系 · 移动速度倍率",
+        "desc": {
+          "src": "Speed modifier for uncleared ground in All Biomes",
+          "zh": "全部生物群系的未整治地面上的移动速度倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_None_Stamina": {
+        "name": "无指定生物群系 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in None Biomes",
+          "zh": "无指定生物群系的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_Meadows_Stamina": {
+        "name": "青青草原 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in Meadows Biomes",
+          "zh": "青青草原的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_Swamp_Stamina": {
+        "name": "泥泞沼泽 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in Swamp Biomes",
+          "zh": "泥泞沼泽的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_Mountain_Stamina": {
+        "name": "凛冽雪山 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in Mountain Biomes",
+          "zh": "凛冽雪山的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_BlackForest_Stamina": {
+        "name": "黑暗林山 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in BlackForest Biomes",
+          "zh": "黑暗林山的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_Plains_Stamina": {
+        "name": "北境平原 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in Plains Biomes",
+          "zh": "北境平原的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_AshLands_Stamina": {
+        "name": "灰烬之地 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in AshLands Biomes",
+          "zh": "灰烬之地的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_DeepNorth_Stamina": {
+        "name": "极北深境 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in DeepNorth Biomes",
+          "zh": "极北深境的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_Ocean_Stamina": {
+        "name": "无尽之海 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in Ocean Biomes",
+          "zh": "无尽之海的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_Mistlands_Stamina": {
+        "name": "迷雾之地 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in Mistlands Biomes",
+          "zh": "迷雾之地的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "StaminaModifiers_Biomes::Untamed_All_Stamina": {
+        "name": "全部生物群系 · 冲刺耐力消耗倍率",
+        "desc": {
+          "src": "Stamina modifier for uncleared ground in All Biomes",
+          "zh": "全部生物群系的未整治地面上的冲刺耐力消耗倍率。"
+        }
+      },
+      "Strings::Biome_None": {
+        "name": "无指定生物群系状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for None groundcover. 'default' uses localized biome name.",
+          "zh": "在无指定生物群系的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_Meadows": {
+        "name": "青青草原状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for Meadows groundcover. 'default' uses localized biome name.",
+          "zh": "在青青草原的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_Swamp": {
+        "name": "泥泞沼泽状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for Swamp groundcover. 'default' uses localized biome name.",
+          "zh": "在泥泞沼泽的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_Mountain": {
+        "name": "凛冽雪山状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for Mountain groundcover. 'default' uses localized biome name.",
+          "zh": "在凛冽雪山的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_BlackForest": {
+        "name": "黑暗林山状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for BlackForest groundcover. 'default' uses localized biome name.",
+          "zh": "在黑暗林山的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_Plains": {
+        "name": "北境平原状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for Plains groundcover. 'default' uses localized biome name.",
+          "zh": "在北境平原的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_AshLands": {
+        "name": "灰烬之地状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for AshLands groundcover. 'default' uses localized biome name.",
+          "zh": "在灰烬之地的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_DeepNorth": {
+        "name": "极北深境状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for DeepNorth groundcover. 'default' uses localized biome name.",
+          "zh": "在极北深境的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_Ocean": {
+        "name": "无尽之海状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for Ocean groundcover. 'default' uses localized biome name.",
+          "zh": "在无尽之海的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_Mistlands": {
+        "name": "迷雾之地状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for Mistlands groundcover. 'default' uses localized biome name.",
+          "zh": "在迷雾之地的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::Biome_All": {
+        "name": "全部生物群系状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for All groundcover. 'default' uses localized biome name.",
+          "zh": "在全部生物群系的未整治地面上显示的动态状态名称。保留 default 时使用游戏的生物群系译名。"
+        }
+      },
+      "Strings::PathDirt": {
+        "name": "土路状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for dirt paths",
+          "zh": "在土路上显示的动态状态名称。"
+        }
+      },
+      "Strings::PathStone": {
+        "name": "石板路状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for stone paths",
+          "zh": "在石板路上显示的动态状态名称。"
+        }
+      },
+      "Strings::Cultivated": {
+        "name": "耕地状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for Cultivated land",
+          "zh": "在耕地上显示的动态状态名称。"
+        }
+      },
+      "Strings::StructureWood": {
+        "name": "木结构状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for wood structures",
+          "zh": "在木结构上显示的动态状态名称。"
+        }
+      },
+      "Strings::StructureHardWood": {
+        "name": "圆木结构状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for core wood structures",
+          "zh": "在圆木结构上显示的动态状态名称。"
+        }
+      },
+      "Strings::StructureStone": {
+        "name": "石结构状态名称",
+        "desc": {
+          "src": "MDynamic status mapping for stone structures",
+          "zh": "在石结构上显示的动态状态名称。"
+        }
+      },
+      "Strings::StructureIron": {
+        "name": "木铁建筑状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for ironwood structures",
+          "zh": "在木铁建筑上显示的动态状态名称。"
+        }
+      },
+      "Strings::StructureMarble": {
+        "name": "黑大理石结构状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for black marble structures",
+          "zh": "在黑大理石结构上显示的动态状态名称。"
+        }
+      },
+      "Strings::StructureGrausten": {
+        "name": "灰石结构状态名称",
+        "desc": {
+          "src": "Dynamic status mapping for grausten structures",
+          "zh": "在灰石结构上显示的动态状态名称。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Speedy Path": {
+      "src": "Speedy Path",
+      "zh": "道路加速",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Dirt Path": {
+      "src": "Dirt Path",
+      "zh": "泥土小径",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Stone Path": {
+      "src": "Stone Path",
+      "zh": "石板路",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Cultivated": {
+      "src": "Cultivated",
+      "zh": "耕地",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Wood": {
+      "src": "Wood",
+      "zh": "木材",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Hardwood": {
+      "src": "Hardwood",
+      "zh": "圆木",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Stone": {
+      "src": "Stone",
+      "zh": "石头",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Iron": {
+      "src": "Iron",
+      "zh": "铁",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Marble": {
+      "src": "Marble",
+      "zh": "大理石",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    },
+    "Grausten": {
+      "src": "Grausten",
+      "zh": "灰石",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "seg": "ui"
+    }
+  }
+}

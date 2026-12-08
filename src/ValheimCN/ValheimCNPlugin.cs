@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace ValheimCN;
 
-[BepInPlugin("Catnip.ValheimCN", "ValheimCN - 英灵汉化", "1.0.0")]
+[BepInPlugin(ValheimCNPlugin.GUID, ValheimCNPlugin.NAME, ValheimCNPlugin.VERSION)]
 [BepInDependency("Marsarah.MarsarahUI", BepInDependency.DependencyFlags.SoftDependency)]
 public class ValheimCNPlugin : BaseUnityPlugin
 {
@@ -14,7 +14,7 @@ public class ValheimCNPlugin : BaseUnityPlugin
 
 	public const string NAME = "ValheimCN - 英灵汉化";
 
-	public const string VERSION = "1.0.0";
+	public const string VERSION = "1.3.6";
 
 	internal static ValheimCNPlugin Instance;
 

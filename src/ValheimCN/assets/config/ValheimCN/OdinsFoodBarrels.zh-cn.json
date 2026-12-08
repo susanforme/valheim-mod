@@ -1,0 +1,816 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "gravebear.odinsfoodbarrels",
+    "targetName": "OdinsFoodBarrels",
+    "targetVersion": "1.4.2",
+    "displayName": "OdinsFoodBarrels - 奥丁食材储藏",
+    "md5": "eba7c526b2cb9a8bc0e14b009d23515b",
+    "size": 5410304
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "OdinsSeedBag": "奥丁的种子袋",
+      "OdinsMeatFreezer": "奥丁的肉类冰柜",
+      "OdinsSpiceShelf": "奥丁的香料架",
+      "Debugging": "调试",
+      "Container Sizes": "容器容量",
+      "Barley Barrel": "大麦木桶",
+      "Barley Flour Sack": "大麦面粉袋",
+      "Blue Mushrooms Basket": "蓝蘑菇篮子",
+      "Blueberry Barrel": "蓝莓木桶",
+      "Bukeperries Barrel": "呕吐莓木桶",
+      "Bzerker Mushroom Basket": "狂战菇篮子",
+      "Carrot Barrel": "胡萝卜木桶",
+      "Cloudberry Barrel": "云莓木桶",
+      "Dandelion Basket": "蒲公英篮子",
+      "Egg Basket": "鸡蛋篮子",
+      "Fiddlehead Basket": "蕨菜篮子",
+      "Fish Barrel": "鱼木桶",
+      "Flax Barrel": "亚麻木桶",
+      "Guck Barrel": "粘液木桶",
+      "Honey Barrel": "蜂蜜木桶",
+      "Jotunpuff Basket": "巨人菇篮子",
+      "Kale Basket": "羽衣甘蓝篮子",
+      "Lingonberry Barrel": "越橘木桶",
+      "Magecap Basket": "法师菇篮子",
+      "Odins Meat Freezer": "奥丁的肉类冰柜",
+      "Oats Sack": "燕麦麻袋",
+      "Onion Barrel": "洋葱木桶",
+      "Ooze Barrel": "污泥木桶",
+      "Poteitr Crate": "波泰特板条箱",
+      "Raspberry Barrel": "树莓木桶",
+      "Red Mushroom Basket": "红蘑菇篮子",
+      "Royal Jelly Barrel": "蜂王浆木桶",
+      "Sap Barrel": "树液木桶",
+      "Odins Seed Bag": "奥丁的种子袋",
+      "Smoke Puff Basket": "烟雾菇篮子",
+      "Odins Spice Shelf": "奥丁的香料架",
+      "Thistle Basket": "蓟篮子",
+      "Turnip Barrel": "芜菁木桶",
+      "Vineberry Barrel": "藤莓木桶",
+      "Volture Egg Basket": "秃鹫蛋篮子",
+      "Yellow Mushroom Basket": "黄蘑菇篮子"
+    },
+    "config": {
+      "General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only.",
+          "zh": "开启后锁定配置，仅服务器管理员可以修改。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "OdinsSeedBag::Allowed Items": {
+        "name": "允许存放的物品",
+        "desc": {
+          "src": "Comma-separated list of item prefab names allowed in the seed bag. Add or remove items as needed. Supports custom mod seeds.",
+          "zh": "可放进种子袋的物品预制体名称，用逗号分隔。可按需增删，支持其他 MOD 的种子。"
+        }
+      },
+      "OdinsMeatFreezer::Allowed Items": {
+        "name": "允许存放的物品",
+        "desc": {
+          "src": "Comma-separated list of item prefab names allowed in the meat freezer (default: all vanilla raw meats, Meadows through Deep North). Add or remove items as needed. Supports custom mod meats.",
+          "zh": "可放进肉类冰柜的物品预制体名称，用逗号分隔。默认收纳从青青草原到极北深境的所有原版生肉。可按需增删，支持其他 MOD 的肉类。"
+        }
+      },
+      "OdinsSpiceShelf::Allowed Items": {
+        "name": "允许存放的物品",
+        "desc": {
+          "src": "Comma-separated list of item prefab names allowed in the spice shelf (default: the Bog Witch spices and ingredients). Add or remove items as needed. Supports custom mod spices.",
+          "zh": "可放上香料架的物品预制体名称，用逗号分隔。默认收纳沼泽女巫的香料及相关配料。可按需增删，支持其他 MOD 的香料。"
+        }
+      },
+      "Debugging::Enable Debug Logging": {
+        "name": "启用调试日志",
+        "desc": {
+          "src": "Logs verbose container/inventory debug info to the console. Leave this off unless you're troubleshooting this mod specifically.",
+          "zh": "在控制台输出容器和物品栏的详细调试信息。排查此 MOD 的问题时再开启。"
+        }
+      },
+      "Container Sizes::Barley - Columns": {
+        "name": "大麦木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Barley storage.",
+          "zh": "大麦木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Barley - Rows": {
+        "name": "大麦木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Barley storage.",
+          "zh": "大麦木桶的行数。"
+        }
+      },
+      "Container Sizes::BarleyFlour - Columns": {
+        "name": "大麦面粉袋 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the BarleyFlour storage.",
+          "zh": "大麦面粉袋的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::BarleyFlour - Rows": {
+        "name": "大麦面粉袋 - 行数",
+        "desc": {
+          "src": "Number of rows in the BarleyFlour storage.",
+          "zh": "大麦面粉袋的行数。"
+        }
+      },
+      "Container Sizes::Blue Mushrooms - Columns": {
+        "name": "蓝蘑菇篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Blue Mushrooms storage.",
+          "zh": "蓝蘑菇篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Blue Mushrooms - Rows": {
+        "name": "蓝蘑菇篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Blue Mushrooms storage.",
+          "zh": "蓝蘑菇篮子的行数。"
+        }
+      },
+      "Container Sizes::Blueberries - Columns": {
+        "name": "蓝莓木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Blueberries storage.",
+          "zh": "蓝莓木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Blueberries - Rows": {
+        "name": "蓝莓木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Blueberries storage.",
+          "zh": "蓝莓木桶的行数。"
+        }
+      },
+      "Container Sizes::Bukeberries - Columns": {
+        "name": "呕吐莓木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Bukeberries storage.",
+          "zh": "呕吐莓木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Bukeberries - Rows": {
+        "name": "呕吐莓木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Bukeberries storage.",
+          "zh": "呕吐莓木桶的行数。"
+        }
+      },
+      "Container Sizes::Bzerker Mushrooms - Columns": {
+        "name": "狂战菇篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Bzerker Mushrooms storage.",
+          "zh": "狂战菇篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Bzerker Mushrooms - Rows": {
+        "name": "狂战菇篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Bzerker Mushrooms storage.",
+          "zh": "狂战菇篮子的行数。"
+        }
+      },
+      "Container Sizes::Carrots - Columns": {
+        "name": "胡萝卜木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Carrots storage.",
+          "zh": "胡萝卜木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Carrots - Rows": {
+        "name": "胡萝卜木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Carrots storage.",
+          "zh": "胡萝卜木桶的行数。"
+        }
+      },
+      "Container Sizes::CloudBerries - Columns": {
+        "name": "云莓木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the CloudBerries storage.",
+          "zh": "云莓木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::CloudBerries - Rows": {
+        "name": "云莓木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the CloudBerries storage.",
+          "zh": "云莓木桶的行数。"
+        }
+      },
+      "Container Sizes::Dandelion - Columns": {
+        "name": "蒲公英篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Dandelion storage.",
+          "zh": "蒲公英篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Dandelion - Rows": {
+        "name": "蒲公英篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Dandelion storage.",
+          "zh": "蒲公英篮子的行数。"
+        }
+      },
+      "Container Sizes::Egg Basket - Columns": {
+        "name": "鸡蛋篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Egg Basket storage.",
+          "zh": "鸡蛋篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Egg Basket - Rows": {
+        "name": "鸡蛋篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Egg Basket storage.",
+          "zh": "鸡蛋篮子的行数。"
+        }
+      },
+      "Container Sizes::Fiddlehead Basket - Columns": {
+        "name": "蕨菜篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Fiddlehead Basket storage.",
+          "zh": "蕨菜篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Fiddlehead Basket - Rows": {
+        "name": "蕨菜篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Fiddlehead Basket storage.",
+          "zh": "蕨菜篮子的行数。"
+        }
+      },
+      "Container Sizes::Fish - Columns": {
+        "name": "鱼木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Fish storage.",
+          "zh": "鱼木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Fish - Rows": {
+        "name": "鱼木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Fish storage.",
+          "zh": "鱼木桶的行数。"
+        }
+      },
+      "Container Sizes::Flax - Columns": {
+        "name": "亚麻木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Flax storage.",
+          "zh": "亚麻木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Flax - Rows": {
+        "name": "亚麻木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Flax storage.",
+          "zh": "亚麻木桶的行数。"
+        }
+      },
+      "Container Sizes::Guck Barrel - Columns": {
+        "name": "粘液木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Guck Barrel storage.",
+          "zh": "粘液木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Guck Barrel - Rows": {
+        "name": "粘液木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Guck Barrel storage.",
+          "zh": "粘液木桶的行数。"
+        }
+      },
+      "Container Sizes::Honey - Columns": {
+        "name": "蜂蜜木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Honey storage.",
+          "zh": "蜂蜜木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Honey - Rows": {
+        "name": "蜂蜜木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Honey storage.",
+          "zh": "蜂蜜木桶的行数。"
+        }
+      },
+      "Container Sizes::JotunPuffs Basket - Columns": {
+        "name": "巨人菇篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the JotunPuffs Basket storage.",
+          "zh": "巨人菇篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::JotunPuffs Basket - Rows": {
+        "name": "巨人菇篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the JotunPuffs Basket storage.",
+          "zh": "巨人菇篮子的行数。"
+        }
+      },
+      "Container Sizes::Kale - Columns": {
+        "name": "羽衣甘蓝篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Kale storage.",
+          "zh": "羽衣甘蓝篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Kale - Rows": {
+        "name": "羽衣甘蓝篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Kale storage.",
+          "zh": "羽衣甘蓝篮子的行数。"
+        }
+      },
+      "Container Sizes::LingonBerries - Columns": {
+        "name": "越橘木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the LingonBerries storage.",
+          "zh": "越橘木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::LingonBerries - Rows": {
+        "name": "越橘木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the LingonBerries storage.",
+          "zh": "越橘木桶的行数。"
+        }
+      },
+      "Container Sizes::Magecap - Columns": {
+        "name": "法师菇篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Magecap storage.",
+          "zh": "法师菇篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Magecap - Rows": {
+        "name": "法师菇篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Magecap storage.",
+          "zh": "法师菇篮子的行数。"
+        }
+      },
+      "Container Sizes::Meat Freezer - Columns": {
+        "name": "奥丁的肉类冰柜 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Meat Freezer storage.",
+          "zh": "奥丁的肉类冰柜的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Meat Freezer - Rows": {
+        "name": "奥丁的肉类冰柜 - 行数",
+        "desc": {
+          "src": "Number of rows in the Meat Freezer storage.",
+          "zh": "奥丁的肉类冰柜的行数。"
+        }
+      },
+      "Container Sizes::Oats - Columns": {
+        "name": "燕麦麻袋 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Oats storage.",
+          "zh": "燕麦麻袋的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Oats - Rows": {
+        "name": "燕麦麻袋 - 行数",
+        "desc": {
+          "src": "Number of rows in the Oats storage.",
+          "zh": "燕麦麻袋的行数。"
+        }
+      },
+      "Container Sizes::Onions - Columns": {
+        "name": "洋葱木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Onions storage.",
+          "zh": "洋葱木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Onions - Rows": {
+        "name": "洋葱木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Onions storage.",
+          "zh": "洋葱木桶的行数。"
+        }
+      },
+      "Container Sizes::Ooze Barrel - Columns": {
+        "name": "污泥木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Ooze Barrel storage.",
+          "zh": "污泥木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Ooze Barrel - Rows": {
+        "name": "污泥木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Ooze Barrel storage.",
+          "zh": "污泥木桶的行数。"
+        }
+      },
+      "Container Sizes::Poteitr - Columns": {
+        "name": "波泰特板条箱 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Poteitr storage.",
+          "zh": "波泰特板条箱的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Poteitr - Rows": {
+        "name": "波泰特板条箱 - 行数",
+        "desc": {
+          "src": "Number of rows in the Poteitr storage.",
+          "zh": "波泰特板条箱的行数。"
+        }
+      },
+      "Container Sizes::Raspberries - Columns": {
+        "name": "树莓木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Raspberries storage.",
+          "zh": "树莓木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Raspberries - Rows": {
+        "name": "树莓木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Raspberries storage.",
+          "zh": "树莓木桶的行数。"
+        }
+      },
+      "Container Sizes::Red Mushrooms - Columns": {
+        "name": "红蘑菇篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Red Mushrooms storage.",
+          "zh": "红蘑菇篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Red Mushrooms - Rows": {
+        "name": "红蘑菇篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Red Mushrooms storage.",
+          "zh": "红蘑菇篮子的行数。"
+        }
+      },
+      "Container Sizes::RoyalJelly - Columns": {
+        "name": "蜂王浆木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the RoyalJelly storage.",
+          "zh": "蜂王浆木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::RoyalJelly - Rows": {
+        "name": "蜂王浆木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the RoyalJelly storage.",
+          "zh": "蜂王浆木桶的行数。"
+        }
+      },
+      "Container Sizes::Sap Barrel - Columns": {
+        "name": "树液木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Sap Barrel storage.",
+          "zh": "树液木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Sap Barrel - Rows": {
+        "name": "树液木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Sap Barrel storage.",
+          "zh": "树液木桶的行数。"
+        }
+      },
+      "Container Sizes::Seedbag - Columns": {
+        "name": "奥丁的种子袋 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Seedbag storage.",
+          "zh": "奥丁的种子袋的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Seedbag - Rows": {
+        "name": "奥丁的种子袋 - 行数",
+        "desc": {
+          "src": "Number of rows in the Seedbag storage.",
+          "zh": "奥丁的种子袋的行数。"
+        }
+      },
+      "Container Sizes::SmokePuffs Basket - Columns": {
+        "name": "烟雾菇篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the SmokePuffs Basket storage.",
+          "zh": "烟雾菇篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::SmokePuffs Basket - Rows": {
+        "name": "烟雾菇篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the SmokePuffs Basket storage.",
+          "zh": "烟雾菇篮子的行数。"
+        }
+      },
+      "Container Sizes::Spice Shelf - Columns": {
+        "name": "奥丁的香料架 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Spice Shelf storage.",
+          "zh": "奥丁的香料架的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Spice Shelf - Rows": {
+        "name": "奥丁的香料架 - 行数",
+        "desc": {
+          "src": "Number of rows in the Spice Shelf storage.",
+          "zh": "奥丁的香料架的行数。"
+        }
+      },
+      "Container Sizes::Thistle - Columns": {
+        "name": "蓟篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Thistle storage.",
+          "zh": "蓟篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Thistle - Rows": {
+        "name": "蓟篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Thistle storage.",
+          "zh": "蓟篮子的行数。"
+        }
+      },
+      "Container Sizes::Turnips - Columns": {
+        "name": "芜菁木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Turnips storage.",
+          "zh": "芜菁木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Turnips - Rows": {
+        "name": "芜菁木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Turnips storage.",
+          "zh": "芜菁木桶的行数。"
+        }
+      },
+      "Container Sizes::Vineberries - Columns": {
+        "name": "藤莓木桶 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Vineberries storage.",
+          "zh": "藤莓木桶的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Vineberries - Rows": {
+        "name": "藤莓木桶 - 行数",
+        "desc": {
+          "src": "Number of rows in the Vineberries storage.",
+          "zh": "藤莓木桶的行数。"
+        }
+      },
+      "Container Sizes::Volture Eggs - Columns": {
+        "name": "秃鹫蛋篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Volture Eggs storage.",
+          "zh": "秃鹫蛋篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Volture Eggs - Rows": {
+        "name": "秃鹫蛋篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Volture Eggs storage.",
+          "zh": "秃鹫蛋篮子的行数。"
+        }
+      },
+      "Container Sizes::Yellow Mushrooms - Columns": {
+        "name": "黄蘑菇篮子 - 列数",
+        "desc": {
+          "src": "Number of columns (slots per row) in the Yellow Mushrooms storage.",
+          "zh": "黄蘑菇篮子的列数（每行的格数）。"
+        }
+      },
+      "Container Sizes::Yellow Mushrooms - Rows": {
+        "name": "黄蘑菇篮子 - 行数",
+        "desc": {
+          "src": "Number of rows in the Yellow Mushrooms storage.",
+          "zh": "黄蘑菇篮子的行数。"
+        }
+      },
+      "Raspberry Barrel::Build Table Category": {
+        "name": "建造分类",
+        "value:Misc": "其他",
+        "value:Crafting": "制作",
+        "value:BuildingWorkbench": "建筑（工作台）",
+        "value:BuildingStonecutter": "建筑（切石机）",
+        "value:Furniture": "家具",
+        "value:DeepNorth": "极北深境",
+        "value:Feasts": "盛宴",
+        "value:Food": "食物",
+        "value:Meads": "蜜酒",
+        "value:Custom": "自定义",
+        "value:All": "全部"
+      }
+    }
+  },
+  "strings": {
+    "Custom Build Category": {
+      "src": "Custom Build Category",
+      "zh": "自定义建造分类"
+    },
+    "Build Menu Tags": {
+      "src": "Build Menu Tags",
+      "zh": "建造菜单标签"
+    },
+    "Tools": {
+      "src": "Tools",
+      "zh": "工具"
+    },
+    "Crafting Costs": {
+      "src": "Crafting Costs",
+      "zh": "建造消耗"
+    },
+    "Barley Barrel": {
+      "src": "Barley Barrel",
+      "zh": "大麦木桶"
+    },
+    "Barley Flour Sack": {
+      "src": "Barley Flour Sack",
+      "zh": "大麦面粉袋"
+    },
+    "Blue Mushrooms Basket": {
+      "src": "Blue Mushrooms Basket",
+      "zh": "蓝蘑菇篮子"
+    },
+    "Blueberry Barrel": {
+      "src": "Blueberry Barrel",
+      "zh": "蓝莓木桶"
+    },
+    "Bukeperries Barrel": {
+      "src": "Bukeperries Barrel",
+      "zh": "呕吐莓木桶"
+    },
+    "Bzerker Mushroom Basket": {
+      "src": "Bzerker Mushroom Basket",
+      "zh": "狂战菇篮子"
+    },
+    "Carrot Barrel": {
+      "src": "Carrot Barrel",
+      "zh": "胡萝卜木桶"
+    },
+    "Cloudberry Barrel": {
+      "src": "Cloudberry Barrel",
+      "zh": "云莓木桶"
+    },
+    "Dandelion Basket": {
+      "src": "Dandelion Basket",
+      "zh": "蒲公英篮子"
+    },
+    "Egg Basket": {
+      "src": "Egg Basket",
+      "zh": "鸡蛋篮子"
+    },
+    "Fiddlehead Basket": {
+      "src": "Fiddlehead Basket",
+      "zh": "蕨菜篮子"
+    },
+    "Fish Barrel": {
+      "src": "Fish Barrel",
+      "zh": "鱼木桶"
+    },
+    "Flax Barrel": {
+      "src": "Flax Barrel",
+      "zh": "亚麻木桶"
+    },
+    "Guck Barrel": {
+      "src": "Guck Barrel",
+      "zh": "粘液木桶"
+    },
+    "Honey Barrel": {
+      "src": "Honey Barrel",
+      "zh": "蜂蜜木桶"
+    },
+    "Jotunpuff Basket": {
+      "src": "Jotunpuff Basket",
+      "zh": "巨人菇篮子"
+    },
+    "Kale Basket": {
+      "src": "Kale Basket",
+      "zh": "羽衣甘蓝篮子"
+    },
+    "Lingonberry Barrel": {
+      "src": "Lingonberry Barrel",
+      "zh": "越橘木桶"
+    },
+    "Magecap Basket": {
+      "src": "Magecap Basket",
+      "zh": "法师菇篮子"
+    },
+    "Odins Meat Freezer": {
+      "src": "Odins Meat Freezer",
+      "zh": "奥丁的肉类冰柜"
+    },
+    "Oats Sack": {
+      "src": "Oats Sack",
+      "zh": "燕麦麻袋"
+    },
+    "Onion Barrel": {
+      "src": "Onion Barrel",
+      "zh": "洋葱木桶"
+    },
+    "Ooze Barrel": {
+      "src": "Ooze Barrel",
+      "zh": "污泥木桶"
+    },
+    "Poteitr Crate": {
+      "src": "Poteitr Crate",
+      "zh": "波泰特板条箱"
+    },
+    "Raspberry Barrel": {
+      "src": "Raspberry Barrel",
+      "zh": "树莓木桶"
+    },
+    "Red Mushroom Basket": {
+      "src": "Red Mushroom Basket",
+      "zh": "红蘑菇篮子"
+    },
+    "Royal Jelly Barrel": {
+      "src": "Royal Jelly Barrel",
+      "zh": "蜂王浆木桶"
+    },
+    "Sap Barrel": {
+      "src": "Sap Barrel",
+      "zh": "树液木桶"
+    },
+    "Odins Seed Bag": {
+      "src": "Odins Seed Bag",
+      "zh": "奥丁的种子袋"
+    },
+    "Smoke Puff Basket": {
+      "src": "Smoke Puff Basket",
+      "zh": "烟雾菇篮子"
+    },
+    "Odins Spice Shelf": {
+      "src": "Odins Spice Shelf",
+      "zh": "奥丁的香料架"
+    },
+    "Thistle Basket": {
+      "src": "Thistle Basket",
+      "zh": "蓟篮子"
+    },
+    "Turnip Barrel": {
+      "src": "Turnip Barrel",
+      "zh": "芜菁木桶"
+    },
+    "Vineberry Barrel": {
+      "src": "Vineberry Barrel",
+      "zh": "藤莓木桶"
+    },
+    "Volture Egg Basket": {
+      "src": "Volture Egg Basket",
+      "zh": "秃鹫蛋篮子"
+    },
+    "Yellow Mushroom Basket": {
+      "src": "Yellow Mushroom Basket",
+      "zh": "黄蘑菇篮子"
+    }
+  },
+  "patterns": [
+    {
+      "template": "Build Category where {0} is available.",
+      "replacement": "{0}所属的建造分类。"
+    },
+    {
+      "template": "Tags {0} is listed under in the build menu.",
+      "replacement": "{0}在建造菜单中的标签。"
+    },
+    {
+      "template": "Comma separated list of tools where {0} is available.",
+      "replacement": "可建造{0}的工具列表，用逗号分隔。"
+    },
+    {
+      "template": "Item costs to craft {0}",
+      "replacement": "建造{0}所需的材料。"
+    },
+    {
+      "pattern": "^Recover$",
+      "replacement": "拆除返还",
+      "scope": "local",
+      "homes": [
+        "method:PieceManager.BuildPiece.DrawConfigTable"
+      ]
+    },
+    {
+      "template": "{0} cannot be placed in {1}",
+      "replacement": "{0} 无法放入 {1}",
+      "scope": "local",
+      "homes": [
+        "method:OdinsFoodBarrels.RestrictContainers.CanAddItem"
+      ]
+    }
+  ],
+  "tokens": {
+    "piecemanager_cat_foodbarrels": {
+      "src": "Food Barrels",
+      "zh": "食材储藏"
+    }
+  }
+}

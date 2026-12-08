@@ -5,8 +5,8 @@ using System.Runtime.Versioning;
 
 [assembly: AssemblyCompany("ValheimCN")]
 [assembly: AssemblyConfiguration("Release")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyFileVersion(ValheimCN.ValheimCNPlugin.VERSION + ".0")]
+[assembly: AssemblyInformationalVersion(ValheimCN.ValheimCNPlugin.VERSION)]
 [assembly: AssemblyProduct("ValheimCN")]
 [assembly: AssemblyTitle("ValheimCN")]
 [assembly: AssemblyVersion("1.0.0.0")]

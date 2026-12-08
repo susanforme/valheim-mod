@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "Raelaziel.OdinArchitect",
     "targetName": "OdinArchitect",
-    "targetVersion": "1.9.4",
+    "targetVersion": "1.9.6",
     "displayName": "OdinArchitect - 奥丁建筑师",
-    "md5": "158a80abebedf52eacf9d3b4299fd2e1",
-    "size": 21328896
+    "md5": "aae777818e4c61e99ece86856079b9eb",
+    "size": 21382656
   },
   "objects": {
     "config_section": {
@@ -337,7 +337,8 @@
       "Woodwall 1x1": "木墙 1x1",
       "Wooden hardwood floor 1x1": "硬木地板 1x1",
       "Wooden chevron floor 1x1": "人字木地板 1x1",
-      "Dvergr floor 1x1": "矮人地板 1x1"
+      "Dvergr floor 1x1": "矮人地板 1x1",
+      "Darkwood beam 1m": "深色木梁 1 米"
     },
     "config": {
       "Planters::Remove Plants When Destroyed": {
@@ -14352,6 +14353,40 @@
           "src": "Dvergr",
           "zh": ""
         }
+      },
+      "Darkwood beam 1m::Enabled": {
+        "name": "启用",
+        "desc": {
+          "src": "If off, this piece is hidden from the build menu. Pieces already built stay.",
+          "zh": "关闭后，该部件会从建造菜单中隐藏；已经建好的部件仍然保留。"
+        }
+      },
+      "Darkwood beam 1m::Crafting Station": {
+        "name": "制作站",
+        "desc": {
+          "src": "Crafting station needed nearby to build this piece, by prefab name (piece_workbench, forge, piece_stonecutter, piece_artisanstation, blackforge, ...). Leave empty for none.",
+          "zh": "建造该部件时，附近需要的制作站（按预制体名称填写，如 piece_workbench、forge、piece_stonecutter、piece_artisanstation、blackforge 等）。留空表示无需制作站。"
+        }
+      },
+      "Darkwood beam 1m::Crafting Costs": {
+        "name": "制作材料",
+        "desc": {
+          "src": "Item costs to build this piece, as Item:Amount:Recover separated by commas (e.g. Wood:4:True,Stone:2:True).",
+          "zh": "建造该部件所需物品，格式为 物品:数量:是否返还，用逗号分隔（例：Wood:4:True,Stone:2:True）。"
+        }
+      },
+      "Darkwood beam 1m::Build Category": {
+        "name": "建造分类",
+        "desc": {
+          "src": "Hammer menu tab this piece is listed under. Needs a restart to change.",
+          "zh": "该部件在锤子建造菜单里所属的页签。改动后需重启。"
+        },
+        "value:Misc": "杂项",
+        "value:Pieces": "建筑件",
+        "value:Doors": "门",
+        "value:Decors": "装饰",
+        "value:Big": "大",
+        "value:Dvergr": "矮人"
       }
     }
   },
@@ -17417,6 +17452,14 @@
     "rae_darkwood_arch_1_desc": {
       "src": "Alternative DarkWood arch",
       "zh": "备选深色木拱"
+    },
+    "rae_darkwood_beam_1": {
+      "src": "Darkwood beam 1m",
+      "zh": "深色木梁 1 米"
+    },
+    "rae_darkwood_beam_1_desc": {
+      "src": "A short darkwood beam.",
+      "zh": "一根短深色木梁。"
     },
     "rae_wood_ramp_26": {
       "src": "Wooden ramp 26°",
