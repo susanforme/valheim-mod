@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "randyknapp.mods.epicloot",
     "targetName": "EpicLoot",
-    "targetVersion": "0.15.4",
+    "targetVersion": "0.16.1",
     "displayName": "Epic Loot - 史诗战利品",
-    "md5": "8ab39a6669f2254533a51a78daa5d5a9",
-    "size": 52359168
+    "md5": "9f6a2592a460905be06afaa0a1e8f06c",
+    "size": 55516160
   },
   "objects": {
     "config_section": {
@@ -159,14 +159,15 @@
       "2 - Balance::Item Drop Limits": {
         "name": "物品掉落限制",
         "desc": {
-          "src": "Sets how the drop system limits what item types can drop. Unlimited: no limits, exactly what's in the loot table will drop.\nBossKillUnlocksCurrentBiomeItems: items will drop for the current biome if the that biome's boss has been killed (Leather gear will drop once Eikthyr is killed).\nBossKillUnlocksNextBiomeItems: items will only drop for the current biome if the previous biome's boss is killed (Bronze gear will drop once Eikthyr is killed).\nPlayerMustKnowRecipe: (local world only) the item can drop if the player can craft it.\nPlayerMustHaveCraftedItem: (local world only) the item can drop if the player has already crafted it or otherwise picked it up. If an item type cannot drop, it will downgrade to an item of the same type and skill that the player has unlocked (i.e. swords will stay swords) according to iteminfo.json. [Synced with Server]",
-          "zh": "设置掉落系统如何限制可掉落的物品类型。Unlimited：不限制，掉落表里有什么就掉什么。\nBossKillUnlocksCurrentBiomeItems：击败当前生物群系的首领后，该群系的物品才会掉落（击败赤血灵鹿后即可掉落皮革装备）。\nBossKillUnlocksNextBiomeItems：击败上一生物群系的首领后，当前群系的物品才会掉落（击败赤血灵鹿后即可掉落青铜装备）。\nPlayerMustKnowRecipe：（仅本地世界）玩家会制作该物品时才会掉落。\nPlayerMustHaveCraftedItem：（仅本地世界）玩家已制作或曾拾取过该物品时才会掉落。若某物品类型无法掉落，会根据 iteminfo.json 降级为玩家已解锁的同类型、同技能物品（即剑仍为剑）。 [与服务器同步]"
+          "src": "Sets how the drop system limits what item types can drop. Unlimited: no limits, exactly what's in the loot table will drop.\nBossKillUnlocksCurrentBiomeItems: items will drop for the current biome if the that biome's boss has been killed (Leather gear will drop once Eikthyr is killed).\nBossKillUnlocksNextBiomeItems: items will only drop for the current biome if the previous biome's boss is killed (Bronze gear will drop once Eikthyr is killed).\nPlayerMustKnowRecipe: (local world only) the item can drop if the player can craft it.\nPlayerMustHaveCraftedItem: (local world only) the item can drop if the player has already crafted it or otherwise picked it up.\nCurrentBiomeGradualUnlock: as BossKillUnlocksCurrentBiomeItems, but once the boss is dead a biome's gear drops with a chance that grows with the player's kills in that biome, reaching 100% at the biome's UnlockKills in biomedata.json (Meadows 200 up to Deep North 1200). Kills count for every player who hit the creature, only while this mode is set, and are kept per world. A miss drops the same item type from the biome below. Bosses always drop their own biome's gear, and the merchant only sells biomes at 100%. In multiplayer the kills that count are those of the player whose game rolls the drop, usually the one nearest the creature.\nIf an item type cannot drop, it will downgrade to an item of the same type and skill that the player has unlocked (i.e. swords will stay swords) according to iteminfo.json. [Synced with Server]",
+          "zh": "设置掉落系统如何限制可掉落的物品类型。Unlimited：不限制，掉落表里有什么就掉什么。\nBossKillUnlocksCurrentBiomeItems：击败当前生物群系的首领后，该群系的物品才会掉落（击败赤血灵鹿后即可掉落皮革装备）。\nBossKillUnlocksNextBiomeItems：击败上一生物群系的首领后，当前群系的物品才会掉落（击败赤血灵鹿后即可掉落青铜装备）。\nPlayerMustKnowRecipe：（仅本地世界）玩家会制作该物品时才会掉落。\nPlayerMustHaveCraftedItem：（仅本地世界）玩家已制作或曾拾取过该物品时才会掉落。\nCurrentBiomeGradualUnlock：先击败当前生物群系的首领。随后装备掉率随玩家在该群系中的击杀数上升。达到 biomedata.json 中的 UnlockKills 后变为 100%，青青草原需要 200 次，极北深境需要 1200 次。开关启用时，所有命中过该生物的玩家都会计入击杀，并按世界保存。概率判定未通过时改掉上一群系的同类型物品。首领始终掉落自己群系的装备，商人只出售已达 100% 的群系装备。联机时按负责判定该掉落的玩家的击杀数计算，此人通常离生物最近。\n若某物品类型无法掉落，会根据 iteminfo.json 降级为玩家已解锁的同类型、同技能物品（即剑仍为剑）。 [与服务器同步]"
         },
         "value:Unlimited": "无限制的",
         "value:BossKillUnlocksCurrentBiomeItems": "击杀首领解锁当前群系物品",
         "value:BossKillUnlocksNextBiomeItems": "击杀首领解锁下一群系物品",
         "value:PlayerMustKnowRecipe": "玩家须已知配方",
-        "value:PlayerMustHaveCraftedItem": "玩家须已制作该物品"
+        "value:PlayerMustHaveCraftedItem": "玩家须已制作该物品",
+        "value:CurrentBiomeGradualUnlock": "随击杀数逐步解锁当前群系"
       },
       "2 - Balance::Gated Freebuild Mode": {
         "name": "自由建造解锁模式",
@@ -223,8 +224,8 @@
       "2 - Balance::Set Item Drop Chance": {
         "name": "套装物品掉落概率",
         "desc": {
-          "src": "The percent chance that an item of a rarity with item sets enabled (Legendary, Mythic and Ancient by default, see each set's Rarities in legendaries.json) is dropped, enchanted or identified as a set item. If no set piece fits the item it rolls a regular unique instead.\nMin = 0, Max = 1 [Synced with Server]",
-          "zh": "传说级或神话级特殊物品被掉落、附魔，或鉴定为传说配置文件中套装物品的概率百分比。\n最小 = 0，最大 = 1 [与服务器同步]"
+          "src": "The percent chance that an item of a rarity with item sets enabled (Legendary, Mythic and Ancient by default, see each set's Rarities in legendaries.json) is dropped, enchanted or identified as a set item. If no set piece fits the item it rolls for a regular unique instead.\nMin = 0, Max = 1 [Synced with Server]",
+          "zh": "如果该稀有度允许套装（默认是传说、神话和远古，见 legendaries.json 中各套装的 Rarities），此概率决定物品在掉落、附魔或鉴定时是否成为套装部件。若无合适的套装部件，会改为抽取普通独特物品。\n最小值为 0，最大值为 1。"
         }
       },
       "2 - Balance::Health Critical Enchantments": {
@@ -580,8 +581,8 @@
       "3 - Shardstones & Runes::Shard Slot Panel Offset": {
         "name": "碎片插槽面板偏移",
         "desc": {
-          "src": "Where the shard slot panel sits: the distance from the bottom-right corner of the inventory panel to the panel's own top-left corner, in interface units, x to the right and y downwards (negative). The default puts it beside the chest panel, below where Equipment and Quick Slots places its equipment panel. Takes effect while the panel is open. [Not Synced with Server]",
-          "zh": "碎片插槽面板的位置：从物品栏面板右下角到该面板自身左上角的距离，单位为界面单位，x 向右、y 向下（取负）。默认把它放在箱子面板旁边，即「装备与快捷栏」放置装备面板的位置下方。面板打开时生效。[不与服务器同步]"
+          "src": "Where the shard slot panel sits when Shard Slot Panel Placement is Manual: the distance from the bottom-right corner of the inventory panel to the panel's own top-left corner, in interface units, x to the right and y downwards (negative). Dragging the panel by its frame sets it. The panel is always kept on screen. Takes effect while the panel is open. [Not Synced with Server]",
+          "zh": "在手动位置模式下，设置碎片插槽面板左上角相对于物品栏右下角的偏移，以界面单位计。X 向右为正，Y 向下为负。拖动面板边框也可调整偏移。面板会保持在屏幕内，打开时生效。"
         }
       },
       "4 - Enchanting Table::Upgrades Active": {
@@ -610,8 +611,8 @@
       "4 - Enchanting Table::Auto Deposit Materials": {
         "name": "自动存入材料",
         "desc": {
-          "src": "Opening an enchanting table with its Storage feature unlocked first moves every enchanting material, blank runestone, shardstone, chisel and bounty token from your inventory into the table's storage. [Not Synced with Server]",
-          "zh": "在解锁了储物功能的附魔台上打开界面时，先把物品栏里的所有附魔材料、空白符文石、碎片石、凿子和赏金凭证移入该台的储物中。[不与服务器同步]"
+          "src": "Opening an enchanting table with its Storage feature unlocked first moves every enchanting material, blank runestone, shardstone, chisel, bounty token and unidentified item from your inventory into the table's storage. [Not Synced with Server]",
+          "zh": "打开解锁了储物功能的附魔台时，自动把物品栏里的所有附魔材料、空白符文石、碎片石、凿子、赏金凭证和未鉴定物品存入附魔台。"
         }
       },
       "4 - Enchanting Table::Temper Base Chance": {
@@ -735,8 +736,8 @@
       "6 - Interface::ShowEquippedAndHotbarItemsInSacrificeTab": {
         "name": "献祭页显示已装备与快捷栏物品",
         "desc": {
-          "src": "If set to false, hides the items that are equipped or on your hotbar in the Sacrifice items list. [Not Synced with Server]",
-          "zh": "设为 false 时，在献祭物品列表中隐藏已装备或位于快捷栏的物品。 [未与服务器同步]"
+          "src": "If set to false, hides the items that are equipped, on your hotbar or in the quick slots of Equipment and Quick Slots in the Sacrifice items list. [Not Synced with Server]",
+          "zh": "关闭后，献祭列表会隐藏已装备的物品、快捷栏物品和 Equipment and Quick Slots 的快捷槽内物品。"
         }
       },
       "6 - Interface::Show Storage Counts": {
@@ -1519,6 +1520,50 @@
         "desc": {
           "src": "Sets whether or not the welcome message is displayed on startup, this is automatically set to false once the player has viewed the message. [Not Synced with Server]",
           "zh": "设置启动时是否显示欢迎信息；玩家查看过该信息后会自动设为 false。 [未与服务器同步]"
+        }
+      },
+      "2 - Balance::Unique Item Drop Chance": {
+        "name": "独特物品概率",
+        "desc": {
+          "src": "The percent chance that an item of a rarity with uniques enabled (Legendary by default, see each unique's Rarities in legendaries.json) that did not become a set item is dropped, enchanted or identified as a unique. Which unique is picked by SelectionWeight among those that fit the item.\nMin = 0, Max = 1 [Synced with Server]",
+          "zh": "如果该稀有度允许生成独特物品（默认是传说，见 legendaries.json 中各物品的 Rarities），且该物品未成为套装物品，则此概率决定它在掉落、附魔或鉴定时是否成为独特物品。候选独特物品须与该物品匹配，再按 SelectionWeight 权重抽取。\n最小值为 0，最大值为 1。"
+        }
+      },
+      "3 - Shardstones & Runes::Shard Slot Panel Placement": {
+        "name": "碎片插槽面板位置模式",
+        "desc": {
+          "src": "Automatic puts the shard slot panel in the free spot nearest the bottom-right corner of the inventory panel, clear of the chest panel and of the panels other mods add beside the inventory (such as Equipment and Quick Slots' equipment and quick slots), and moves it if one of them later covers it. Manual puts it at Shard Slot Panel Offset. Dragging the panel by its frame sets the offset and switches this to Manual; set it back to Automatic to undo that. [Not Synced with Server]",
+          "zh": "自动模式会将碎片插槽面板放在最靠近物品栏右下角的空位，避开箱子和其他 MOD 的侧栏。如果之后被遮挡，它会自动移位。手动模式使用「碎片插槽面板偏移」。拖动面板边框会记录偏移并切换到手动模式，重新选择自动模式即可恢复。"
+        },
+        "value:Automatic": "自动",
+        "value:Manual": "手动"
+      },
+      "5 - Adventure::Bounty Tracker Range": {
+        "name": "赏金追踪范围",
+        "desc": {
+          "src": "Sets the range at which Skuld's Thread draws its line to a bounty target or one of its minions. The line thins out with distance, so near the edge of the range only a few sparks show. [Not Synced with Server]",
+          "zh": "斯库尔德之线指向赏金目标或其随从的距离范围。距离越远，指引线越细。靠近范围边界时，只会显示少量火花。"
+        }
+      },
+      "6 - Interface::Unique Item Embers": {
+        "name": "独特物品余烬效果",
+        "desc": {
+          "src": "If set to true, the inventory cell of a unique item (a named item from legendaries.json that is not a set piece) gets a border, the rune breathes and embers drift up the cell, in the Unique Item Color. If set to false, unique items show the rune marker only. [Not Synced with Server]",
+          "zh": "启用后，独特物品（legendaries.json 中有专名且不属于套装的物品）的物品格会显示边框、明暗变化的符文与上飘的余烬，颜色采用「独特物品颜色」。关闭后只显示符文标记。"
+        }
+      },
+      "6 - Interface::Loot Beam Limit": {
+        "name": "掉落物光效数量上限",
+        "desc": {
+          "src": "How many dropped magic items and enchanting materials show their glow at once; the ones nearest the camera do. Each glow costs a little every frame, so with hundreds of drops on the ground a lower limit keeps the game smooth. 0 shows none. [Not Synced with Server]",
+          "zh": "限制同时显示光效的掉落魔法物品和附魔材料数量，优先显示靠近镜头的物品。每个光效都会消耗少量性能，满地都有掉落时降低上限可减轻卡顿。设为 0 则关闭所有光效。"
+        }
+      },
+      "7 - Item Colors::Unique Item Color": {
+        "name": "独特物品颜色",
+        "desc": {
+          "src": "The color of the unique item label, icon and cell effects. Use a hex color, default is gold [Not Synced with Server]",
+          "zh": "独特物品标签、图标和物品格特效的颜色。使用十六进制颜色，默认金色。"
         }
       }
     },
@@ -2907,7 +2952,7 @@
       ]
     },
     "el_welcome_content_pt1": {
-      "src": "We hope you enjoy Epic loot! Epic loot is maintained by a community of modders and dedicated players, thank you to everyone that has contributed!",
+      "src": "We hope you enjoy Epic Loot! Epic Loot is maintained by a community of modders and dedicated players. Thank you to everyone who has contributed!",
       "zh": "我们希望您喜欢史诗战利品！史诗战利品由一群模组作者和热心玩家共同维护，感谢所有为此做出贡献的人！",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -2931,7 +2976,7 @@
       "seg": "tips"
     },
     "el_join_discord_button": {
-      "src": "Join the discord!",
+      "src": "Join the Discord!",
       "zh": "加入Discord！",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -4547,7 +4592,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_closequarter_name": {
-      "src": "Close Quarter",
+      "src": "Close Quarters",
       "zh": "近身缠斗",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -4730,7 +4775,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_forestsaid_name": {
-      "src": "Forests Aid",
+      "src": "Forest's Aid",
       "zh": "森林之助",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -4868,7 +4913,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_increaseminingdrop_name": {
-      "src": "Increase Mining Drop",
+      "src": "Ore Yield",
       "zh": "提升采矿产出",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -4886,7 +4931,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_increasetreedrop_name": {
-      "src": "Increase Tree Drop",
+      "src": "Wood Yield",
       "zh": "提升伐木产出",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -5073,7 +5118,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_offsetattack_name": {
-      "src": "Off Set Attack",
+      "src": "Offset Attack",
       "zh": "抵消攻击",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6095,14 +6140,14 @@
       "seg": "tips"
     },
     "mod_epicloot_me_conduit_display": {
-      "src": "Conduit: Restore {0} Eitr per {1} Lightning Damage Dealt",
-      "zh": "导体：每造成 {1} 点闪电伤害回复 {0} 点埃达",
+      "src": "Conduit: Restore {0} Eitr per {1} Lightning Damage Dealt (Pool {2:0})",
+      "zh": "导体：每造成 {1} 点闪电伤害回复 {0} 点埃达（储备 {2:0}）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_conduit_desc": {
-      "src": "Restore {0} eitr for every {1} lightning damage you deal.",
-      "zh": "每造成 {1} 点闪电伤害回复 {0} 点埃达。",
+      "src": "Restore {0} eitr for every {1} lightning damage you deal, drawn from a pool of {2:0} that refills at your normal eitr regen rate, even in combat.",
+      "zh": "每造成 {1} 点闪电伤害，从 {2:0} 点的储备中回复 {0} 点埃达。储备按正常埃达回复速度恢复，战斗中也会恢复。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -6437,7 +6482,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_phystofireonblock_desc": {
-      "src": "Move {0}% of incoming physical damage to fire before resistances on block",
+      "src": "Move {0}% of incoming physical damage to fire before resistances on block.",
       "zh": "格挡时，在结算抗性前将 {0}% 所受物理伤害转移为火焰伤害",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6485,7 +6530,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_lifegainonblock_desc": {
-      "src": "Heal {0} health on block",
+      "src": "Heal {0} health on block.",
       "zh": "格挡时回复 {0} 点生命值",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6521,7 +6566,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_staggeronblock_desc": {
-      "src": "{0}% chance to stagger enemy on block",
+      "src": "{0}% chance to stagger the enemy on block.",
       "zh": "格挡时有 {0}% 的几率使敌人踉跄",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6533,7 +6578,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_dayblocker_desc": {
-      "src": "Gain {0}% increased block experience during Daytime.",
+      "src": "Gain {0}% increased block experience during the day.",
       "zh": "白天获得的格挡经验提升 {0}%。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6545,7 +6590,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_nightblocker_desc": {
-      "src": "Gain {0}% increased block experience during Nighttime.",
+      "src": "Gain {0}% increased block experience during the night.",
       "zh": "夜晚获得的格挡经验提升 {0}%。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6923,7 +6968,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_blockasdodgeasblock_desc": {
-      "src": "Adds +{0}% of blocking skill as dodge skill and +{0}% of dodge skill as blocking skill. This bonus is rounded down to whole values",
+      "src": "Adds +{0}% of blocking skill as dodge skill and +{0}% of dodge skill as blocking skill. This bonus is rounded down to whole values.",
       "zh": "将格挡技能的 +{0}% 追加为闪避技能，并将闪避技能的 +{0}% 追加为格挡技能。此加成向下取整为整数",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6935,7 +6980,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_burdenedblock_desc": {
-      "src": "Adds +{0} base block per 50 Pack Weight over 300",
+      "src": "Adds +{0} base block per 50 Pack Weight over 300.",
       "zh": "背包负重超过 300 后，每多 50 点提供 +{0} 基础格挡",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6947,7 +6992,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_warding_desc": {
-      "src": "Allows for {0}% of maximum stamina to be used on block to mitigate any physical (pierce, blunt, slash) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes stamina equal to damage mitigated",
+      "src": "Allows for {0}% of maximum stamina to be used on block to mitigate any physical (pierce, blunt, slash) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes stamina equal to damage mitigated.",
       "zh": "格挡时可动用至多 {0}% 的最大耐力，以减免被格挡攻击造成的全部物理伤害（穿刺、钝击与斩击）。该减免在格挡之后、抗性与护甲结算之前生效，并按所减免的量消耗耐力",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6959,7 +7004,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_elementalwarding_desc": {
-      "src": "Allows for {0}% of maximum eitr to be used on block to mitigate any elemental (fire, frost, lightning) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes eitr equal to damage mitigated",
+      "src": "Allows for {0}% of maximum eitr to be used on block to mitigate any elemental (fire, frost, lightning) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes eitr equal to damage mitigated.",
       "zh": "格挡时可动用至多 {0}% 的最大埃达，以减免被格挡攻击造成的全部元素伤害（火焰、冰霜与闪电）。该减免在格挡之后、抗性与护甲结算之前生效，并按所减免的量消耗埃达",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6971,7 +7016,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_bloodstaggerblock_desc": {
-      "src": "Consumes 5% of max HP to block. Reduce stagger damage from blocked hits by {0}%. This effect is active for the entire duration of any block",
+      "src": "Consumes 5% of max HP to block. Reduce stagger damage from blocked hits by {0}%. This effect is active for the entire duration of any block.",
       "zh": "格挡消耗 5% 的最大生命值。被格挡攻击造成的踉跄伤害降低 {0}%。此效果在格挡期间持续生效",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -6995,7 +7040,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_blockaswoodcuttingandpickaxes_desc": {
-      "src": "Adds +{0}% of woodcutting and pickaxes skills after all modifiers as block skill. This bonus is rounded down to whole values",
+      "src": "Adds +{0}% of woodcutting and pickaxes skills after all modifiers as block skill. This bonus is rounded down to whole values.",
       "zh": "在所有修正生效后，将伐木与镐类技能的 +{0}% 追加为格挡技能。此加成向下取整为整数",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -7043,8 +7088,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_chancetocritonhit_desc": {
-      "src": "{0}% chance for a hit to critically strike for double damage.",
-      "zh": "有 {0}% 的几率使命中成为暴击，造成双倍伤害。",
+      "src": "{0}% chance for a hit to critically strike for {1}x damage.",
+      "zh": "有 {0}% 的几率使命中成为暴击，造成 {1} 倍伤害。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -7382,7 +7427,7 @@
       ]
     },
     "mod_epicloot_assets_andvaranaut_introduce": {
-      "src": "A dwarven-crafted ring in the shape of a dragon. Supposedly,it will guide any who wear it to sources of gold, but this one seems to be cursed to only find Haldor's treasure chests.",
+      "src": "A dwarven-crafted ring in the shape of a dragon. Supposedly, it will guide any who wear it to sources of gold, but this one seems to be cursed to only find Haldor's treasure chests.",
       "zh": "矮人打造的龙形戒指。据说能指引佩戴者找到黄金之源，但这枚戒指似乎受到诅咒，只能找到哈尔多的宝箱。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -7406,7 +7451,7 @@
       "seg": "tips"
     },
     "mod_epicloot_assets_augmenter_introduce": {
-      "src": "A mystical piece of ancient augmentation technology. Scholars say it's powers are no more!",
+      "src": "A mystical piece of ancient augmentation technology. Scholars say its powers are no more!",
       "zh": "一件神秘的古代强化技术遗物。学者们说它的力量早已不复存在！",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -7446,7 +7491,7 @@
       "seg": "tips"
     },
     "mod_epicloot_assets_goldbountytoken_introduce": {
-      "src": "Only the greatest monster-slayers of Valheim carry these heavy.",
+      "src": "Only the greatest monster-slayers of Valheim carry these heavy tokens.",
       "zh": "只有瓦尔海姆的最伟大的怪物杀手才能携带这些沉重的代币。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -7501,7 +7546,7 @@
       "seg": "tips"
     },
     "mod_epicloot_unidentified_BlackForest": {
-      "src": "Unidentified Blackforest Gear",
+      "src": "Unidentified Black Forest Gear",
       "zh": "未鉴定的黑暗林山装备",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -7549,7 +7594,7 @@
       "seg": "tips"
     },
     "mod_epicloot_unidentified_DeepNorth": {
-      "src": "Unidentified DeepNorth Gear",
+      "src": "Unidentified Deep North Gear",
       "zh": "未鉴定的极北深境装备",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -7570,7 +7615,7 @@
       "seg": "tips"
     },
     "mod_epicloot_unidentified_introduce": {
-      "src": "This item is unidentified, it could be anything or it could just be ground up into dust! Go to the enchanting table to identify it.",
+      "src": "This item is unidentified. It could be anything, or it could just be ground into dust! Go to the enchanting table to identify it.",
       "zh": "这件物品尚未鉴定，可能是任何东西，也可能只是一堆尘土！拿去附魔台鉴定它。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -9119,7 +9164,7 @@
       ]
     },
     "mod_epicloot_se_undying_tooltip": {
-      "src": "Heimdall saves you from certain death! Gain immunity from damage for 3 seconds.",
+      "src": "Heimdall saves you from certain death! Gain immunity to damage for 3 seconds.",
       "zh": "海姆达尔拯救你免于必死！获得3秒无敌。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -10171,7 +10216,7 @@
       "seg": "tips"
     },
     "mod_epicloot_bounties_suffix_siezefrenzy": {
-      "src": "Siezefrenzy",
+      "src": "Seizefrenzy",
       "zh": "围攻狂",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11372,7 +11417,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_modifyparry_desc": {
-      "src": "Increase the parry block armor, parry force, and parry bonus of the magic by +<b><color=yellow>X</color></b>%.",
+      "src": "Increase the parry block armor, parry force, and parry bonus of the magic item by +<b><color=yellow>X</color></b>%.",
       "zh": "将魔法物品的招架护甲、招架力量和招架奖励提高 +<b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11462,14 +11507,14 @@
       "seg": "tips"
     },
     "mod_epicloot_me_increaseminingdrop_display": {
-      "src": "Mining Drop +{0:0}",
-      "zh": "挖矿掉落 +{0:0}",
+      "src": "Ore Yield +{0:0.##}%",
+      "zh": "采矿产出 +{0:0.##}%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_increaseminingdrop_desc": {
-      "src": "Increase total amount of drops from ore and stone mining by <b><color=yellow>X</color></b>.",
-      "zh": "增加矿石和石头挖掘的总掉落数量 <b><color=yellow>X</color></b>",
+      "src": "Mined resources drop <b><color=yellow>X</color></b>% more. Stone only gets the bonus in rocks with nothing better.",
+      "zh": "采矿资源掉落增加 <b><color=yellow>X</color></b>%。石头只有在不含更好资源的岩石中才会享受加成。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -11486,14 +11531,14 @@
       "seg": "tips"
     },
     "mod_epicloot_me_increasetreedrop_display": {
-      "src": "Lumberjacking Drop +{0:0}",
-      "zh": "伐木掉落 +{0:0}",
+      "src": "Wood Yield +{0:0.##}%",
+      "zh": "伐木产出 +{0:0.##}%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_increasetreedrop_desc": {
-      "src": "Increase total amount of drops from trees and logs by <b><color=yellow>X</color></b>.",
-      "zh": "增加树木和木材的总掉落数量 <b><color=yellow>X</color></b>",
+      "src": "Trees and logs drop <b><color=yellow>X</color></b>% more. Plain wood only gets the bonus when there is no better wood.",
+      "zh": "树木和原木掉落增加 <b><color=yellow>X</color></b>%。只有在不产出更好木材时，普通木材才会享受加成。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -11626,7 +11671,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_decreaseforsakencooldown_desc": {
-      "src": "Reduce the cooldown of players Forsaken Power by <b><color=yellow>X</color></b>%.",
+      "src": "Reduce the cooldown of the player's Forsaken Power by <b><color=yellow>X</color></b>%.",
       "zh": "将玩家的放逐之力冷却时间减少 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11669,13 +11714,13 @@
     },
     "mod_epicloot_me_modifylowhealth_display": {
       "src": "Health Critical Threshold +{0:0.#}% (now {1:0.#}%)",
-      "zh": "生命值危急阈值 +{0:0.#}%",
+      "zh": "生命值危急阈值 +{0:0.#}%（当前 {1:0.#}%）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifylowhealth_desc": {
       "src": "Increase the threshold for health critical effects by <b><color=yellow>X</color></b>%. Additive, not multiplicative.",
-      "zh": "将生命值危急类效果的触发阈值提高 <b><color=yellow>X</color></b>%。累加，非乘法。",
+      "zh": "生命值危急效果的触发阈值提高 <b><color=yellow>X</color></b> 个百分点，多个加成直接相加。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -11818,7 +11863,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_modifynoise_desc": {
-      "src": "Reduce the distance player noise travels +<b><color=yellow>X</color></b>%.",
+      "src": "Reduce the distance the player's noise travels by <b><color=yellow>X</color></b>%.",
       "zh": "将玩家噪音的传播距离减少 +<b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11842,7 +11887,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_modifybuilddistance_desc": {
-      "src": "Increase the distance player can build by +<b><color=yellow>X</color></b>%.",
+      "src": "Increase the player's build distance by +<b><color=yellow>X</color></b>%.",
       "zh": "增加玩家建筑距离 +<b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11908,13 +11953,13 @@
       "seg": "tips"
     },
     "mod_epicloot_me_decreasemeadcooldown_display": {
-      "src": "Meads Cooldown -{0:0.#}%",
+      "src": "Mead Cooldown -{0:0.#}%",
       "zh": "蜜酒冷却 -{0:0.#}%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_decreasemeadcooldown_desc": {
-      "src": "Decrease mead cooldowns by <b><color=yellow>X</color></b>%. ",
+      "src": "Decrease mead cooldowns by <b><color=yellow>X</color></b>%.",
       "zh": "将蜜酒的冷却时间减少 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11933,12 +11978,12 @@
     },
     "mod_epicloot_me_instantmead_display": {
       "src": "Instant Mead (below {1:0.#}% health)",
-      "zh": "即时蜜酒（生命值危急）",
+      "zh": "蜜酒立即生效（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_instantmead_desc": {
-      "src": "Meads that restore health, stamina, or eitr apply their effects instantly when health critical",
+      "src": "Meads that restore health, stamina, or eitr apply their effects instantly when health is critical.",
       "zh": "当生命值危急时，恢复生命值、耐力或埃达的蜜酒会立即生效。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11957,12 +12002,12 @@
     },
     "mod_epicloot_me_automead_display": {
       "src": "Automatic Mead Consumption (below {1:0.#}% health)",
-      "zh": "自动饮用蜜酒（生命值危急）",
+      "zh": "自动饮用蜜酒（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_automead_desc": {
-      "src": "Meads that restore health are automatically consumed when health critical or when hit by attack which will cause health critical",
+      "src": "Meads that restore health are consumed automatically when health is critical, or when a hit would bring health to critical.",
       "zh": "当生命值危急，或受到会导致生命值危急的攻击时，恢复生命值的蜜酒会自动饮用。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -11986,7 +12031,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_modifyeitrregen_desc": {
-      "src": "Increase Eitr Regen by {0:0.#}%",
+      "src": "Increase Eitr Regen by {0:0.#}%.",
       "zh": "将埃达再生提高 {0:0.#}%",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -12010,8 +12055,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addbluntdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as blunt damage to attacks made by the magic weapon.",
-      "zh": "将此武器未附魔伤害总额的<b><color=yellow>X</color></b>%作为钝击伤害添加到魔法武器造成的攻击中。",
+      "src": "Increase this weapon's blunt damage by <b><color=yellow>X</color></b>%. Only rolls on weapons that deal blunt damage.",
+      "zh": "此武器的钝击伤害提高 <b><color=yellow>X</color></b>%。此词条仅会出现在可造成钝击伤害的武器上。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -12034,8 +12079,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addslashingdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as slash damage to attacks made by the magic weapon. If the weapon is an axe, add the same amount of chop damage.",
-      "zh": "将此武器未附魔伤害总额的<b><color=yellow>X</color></b>%作为斩击伤害添加到魔法武器的攻击中。若武器是斧头，则附加等量的劈砍伤害。",
+      "src": "Increase this weapon's slash damage by <b><color=yellow>X</color></b>%, and an axe's chop damage by the same percentage. Only rolls on weapons that deal slash damage.",
+      "zh": "此武器的斩击伤害提高 <b><color=yellow>X</color></b>%，斧头的劈砍伤害也提高相同比例。此词条仅会出现在可造成斩击伤害的武器上。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -12070,8 +12115,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addpiercingdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as pierce damage to attacks made by the magic weapon. If the item is a pickaxe, add the same amount of pickaxe damage.",
-      "zh": "将此武器未附魔伤害总额的<b><color=yellow>X</color></b>%作为穿刺伤害添加到魔法武器造成的攻击中。如果物品是镐，同样增加相同数量的镐击伤害。",
+      "src": "Increase this weapon's pierce damage by <b><color=yellow>X</color></b>%, and a pickaxe's mining damage by the same percentage. Only rolls on weapons that deal pierce damage.",
+      "zh": "此武器的穿刺伤害提高 <b><color=yellow>X</color></b>%，镐击伤害也提高相同比例。此词条仅会出现在可造成穿刺伤害的武器上。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -12148,8 +12193,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addlightningdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as lightning damage to attacks made by the magic weapon.",
-      "zh": "将这把武器未附魔的总伤害的<b><color=yellow>X</color></b>%作为闪电伤害添加到魔法武器的攻击中。",
+      "src": "Add lightning damage to attacks made by the magic weapon, on average <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon. Each hit rolls anywhere from none to twice that.",
+      "zh": "魔法武器附加的闪电伤害平均为该武器未附魔总伤害的 <b><color=yellow>X</color></b>%。每次命中时，附加伤害会在零到该平均值的两倍之间随机。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -12175,8 +12220,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addpoisondamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as poison damage to attacks made by the magic weapon",
-      "zh": "将这把武器未附魔的总伤害的<b><color=yellow>X</color></b>%作为毒素伤害添加到魔法武器的攻击中",
+      "src": "Add poison damage equal to <b><color=yellow>X</color></b>% of this weapon's unenchanted physical damage, counting pierce three times, slash twice and blunt once. Elemental damage does not count.",
+      "zh": "附加相当于未附魔物理伤害 <b><color=yellow>X</color></b>% 的毒素伤害。计算时，穿刺伤害按三倍计，斩击按两倍计，钝击按原值计，元素伤害不计入。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -12199,8 +12244,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addspiritdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as spirit damage to attacks made by the magic weapon.",
-      "zh": "将这把武器未附魔的总伤害的<b><color=yellow>X</color></b>%作为灵魂伤害添加到魔法武器的攻击中。",
+      "src": "Add spirit damage equal to <b><color=yellow>X</color></b>% of this weapon's fire, frost, lightning and poison damage, including what other imbues add.",
+      "zh": "附加灵魂伤害，数值相当于此武器火焰、冰霜、闪电和毒素伤害总和的 <b><color=yellow>X</color></b>%，包括其他灌注附加的伤害。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -12832,7 +12877,7 @@
     },
     "mod_epicloot_me_coinhoarder_desc": {
       "src": "Increases all weapon damage the more coins you carry, with strongly diminishing returns on large hoards. A higher value raises the bonus. The bracketed figure is the bonus at the coins you carry now.",
-      "zh": "背包中每 999 枚金币，使武器的各类型伤害提高 +<b><color=yellow>X</color></b>%。超过 2k 金币后收益急剧递减。",
+      "zh": "携带的金币越多，所有武器的伤害越高。大量囤积时，收益会明显递减。此词条数值越高，加成越大。括号内是按当前携带金币计算的加成。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -13123,7 +13168,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_doublejump_suffix1": {
-      "src": "of the Wind",
+      "src": "the Wind",
       "zh": "之风",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -13153,13 +13198,13 @@
       "seg": "tips"
     },
     "mod_epicloot_me_waterwalk_suffix1": {
-      "src": "of Water Walking",
+      "src": "Water Walking",
       "zh": "水上行走",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_waterwalk_suffix2": {
-      "src": "of Njord's Smooth Sea",
+      "src": "Njord's Smooth Sea",
       "zh": "耐约德平静之海",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -13435,7 +13480,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addbloodmagicskill_desc": {
-      "src": "Increases the player's blood magic skill levels by +<b><color=yellow>X</color></b>. This may cause the skills' level to increase above 100.",
+      "src": "Increases the player's blood magic skill level by +<b><color=yellow>X</color></b>. This may cause the skill level to increase above 100.",
       "zh": "通过 +<b><color=yellow>X</color></b> 增加玩家的血法技能等级。这可能会导致技能等级超过100。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -13513,13 +13558,13 @@
       "seg": "tips"
     },
     "mod_epicloot_me_addelementalmagicskill_prefix1": {
-      "src": "Sorceror's",
+      "src": "Sorcerer's",
       "zh": "巫师的",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_addelementalmagicskill_suffix1": {
-      "src": "the Sorceror",
+      "src": "the Sorcerer",
       "zh": "巫师",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -13790,7 +13835,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_reflectdamage_desc": {
-      "src": "Reflect <b><color=yellow>X</color></b>% of damage back to attacker",
+      "src": "Reflect <b><color=yellow>X</color></b>% of damage back to the attacker.",
       "zh": "将<b><color=yellow>X</color></b>%的伤害反射给攻击者。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -13980,13 +14025,13 @@
     },
     "mod_epicloot_me_modifymovementspeedlowhealth_display": {
       "src": "Movement Speed +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "移动速度 +{0:0.#}%（生命值危急）",
+      "zh": "移动速度 +{0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifymovementspeedlowhealth_desc": {
       "src": "The player's movement speed is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的移动速度提高 <b><color=yellow>X</color></b>%。",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的移动速度提高 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14004,13 +14049,13 @@
     },
     "mod_epicloot_me_modifyhealthregenlowhealth_display": {
       "src": "Health Regen +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "生命值再生 +{0:0.#}%（生命值危急）",
+      "zh": "生命值回复 +{0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifyhealthregenlowhealth_desc": {
-      "src": "The player's health regene is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的生命值回复速度增加 <b><color=yellow>X</color></b>%。",
+      "src": "The player's health regen is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的生命值回复速度增加 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14028,13 +14073,13 @@
     },
     "mod_epicloot_me_modifystaminaregenlowhealth_display": {
       "src": "Stamina Regen +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "耐力再生 +{0:0.#}%（生命值危急）",
+      "zh": "耐力恢复 +{0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifystaminaregenlowhealth_desc": {
       "src": "The player's stamina regen is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的耐力回复速度增加 <b><color=yellow>X</color></b>%。",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的耐力回复速度增加 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14052,13 +14097,13 @@
     },
     "mod_epicloot_me_modifyeitrregenlowhealth_display": {
       "src": "Eitr Regen +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "埃达再生 +{0:0.#}%（生命值危急）",
+      "zh": "埃达恢复 +{0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifyeitrregenlowhealth_desc": {
       "src": "The player's eitr regen is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于 30% 时，玩家的埃达再生提高 <b><color=yellow>X</color></b>%。",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的埃达回复速度增加 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14076,13 +14121,13 @@
     },
     "mod_epicloot_me_modifyarmorlowhealth_display": {
       "src": "Armor +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "护甲 +{0:0.#}%（生命值危急）",
+      "zh": "护甲 +{0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifyarmorlowhealth_desc": {
       "src": "The player's total armor is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的总护甲值增加 <b><color=yellow>X</color></b>%。",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的总护甲值增加 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14106,13 +14151,13 @@
     },
     "mod_epicloot_me_modifydamagelowhealth_display": {
       "src": "Damage +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "伤害 +{0:0.#}%（生命值危急）",
+      "zh": "伤害 +{0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifydamagelowhealth_desc": {
       "src": "The player's total damage is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的总伤害值增加 <b><color=yellow>X</color></b>%。",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的总伤害值增加 <b><color=yellow>X</color></b>%。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14130,13 +14175,13 @@
     },
     "mod_epicloot_me_modifyblockpowerlowhealth_display": {
       "src": "Block +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "格挡 +{0:0.#}%（生命值危急）",
+      "zh": "格挡 +{0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifyblockpowerlowhealth_desc": {
       "src": "The player's block armor is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的格挡护甲增加 <b><color=yellow>X</color></b>%",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的格挡护甲增加 <b><color=yellow>X</color></b>%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14166,13 +14211,13 @@
     },
     "mod_epicloot_me_modifyparrylowhealth_display": {
       "src": "Parry {0:0.#}% (below {1:0.#}% health)",
-      "zh": "招架 {0:0.#}%（生命值危急）",
+      "zh": "招架 {0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifyparrylowhealth_desc": {
       "src": "The player's parry block armor, parry force, and parry bonus are increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的招架护甲、招架力量和招架加成增加 <b><color=yellow>X</color></b>%",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的招架护甲、招架力量和招架加成增加 <b><color=yellow>X</color></b>%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14196,13 +14241,13 @@
     },
     "mod_epicloot_me_modifyattackspeedlowhealth_display": {
       "src": "Attack Speed {0:0.#}% (below {1:0.#}% health)",
-      "zh": "攻击速度 {0:0.#}%（生命值危急）",
+      "zh": "攻击速度 {0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_modifyattackspeedlowhealth_desc": {
       "src": "The player's attack speed is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的攻击速度增加 <b><color=yellow>X</color></b>%",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的攻击速度增加 <b><color=yellow>X</color></b>%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14220,13 +14265,13 @@
     },
     "mod_epicloot_me_avoiddamagetakenlowhealth_display": {
       "src": "Feint Increased by {0:0.#}% (below {1:0.#}% health)",
-      "zh": "闪避 {0:0.#}%（生命值危急）",
+      "zh": "闪避提高 {0:0.#}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_avoiddamagetakenlowhealth_desc": {
       "src": "The player's chance to avoid incoming attacks is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家避免受到攻击的机会增加 <b><color=yellow>X</color></b>%",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家避免受到攻击的机会增加 <b><color=yellow>X</color></b>%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14244,13 +14289,13 @@
     },
     "mod_epicloot_me_lifesteallowhealth_display": {
       "src": "Lifesteal {0:0.0}% (below {1:0.#}% health)",
-      "zh": "吸血 {0:0.0}%（生命值危急）",
+      "zh": "吸血 {0:0.0}%（生命值低于 {1:0.#}% 时）",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_lifesteallowhealth_desc": {
       "src": "The player heals for <b><color=yellow>X</color></b>% of attack damage when below {1:0.#}% health.",
-      "zh": "当生命值低于 30% 时，玩家会恢复相当于攻击伤害 <b><color=yellow>X</color></b>% 的生命值。",
+      "zh": "当生命值低于 {1:0.#}% 时，回复相当于攻击伤害 <b><color=yellow>X</color></b>% 的生命值。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14379,7 +14424,7 @@
     },
     "mod_epicloot_me_duelist_desc": {
       "src": "When using the magic weapon without anything in the player's off hand, its block armor is increased by +<b><color=yellow>X</color></b>% of the weapon's attack power, and its parry force is increased by +<b><color=yellow>X/2</color></b>% of the weapon's attack power.",
-      "zh": "当使用魔法武器且没有任何东西在玩家的副手时，武器的格挡护甲会增加武器攻击力的<b><color=yellow>X</color></b>%，招架力会增加武器攻击力的一半。",
+      "zh": "使用这把魔法武器且副手为空时，格挡护甲增加相当于武器攻击力 <b><color=yellow>X</color></b>% 的数值，招架力增加相当于武器攻击力 <b><color=yellow>X/2</color></b>% 的数值。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14589,7 +14634,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_doublemagicshot_desc": {
-      "src": "Elemental Magic attacks fire twice and use twice the amount of eitr",
+      "src": "Elemental Magic attacks fire twice and use twice the amount of eitr.",
       "zh": "元素魔法攻击会发射两次，并消耗两倍的埃达。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14601,7 +14646,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_doublemagicshot_suffix1": {
-      "src": "of Elemental Doubling",
+      "src": "Elemental Doubling",
       "zh": "元素加倍",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14613,8 +14658,8 @@
       "seg": "tips"
     },
     "mod_epicloot_me_triplebowshot_desc": {
-      "src": "Bow attacks fire 3x ammo, instead of one.",
-      "zh": "弓箭攻击每次射出 3 发弹药，而非 1 发。",
+      "src": "Bow attacks always fire three projectiles, each dealing <b><color=yellow>X</color></b>% of the shot's damage. Higher values also keep the arrows closer together.",
+      "zh": "弓箭攻击时同时射出三支箭，每支造成该次射击伤害的 <b><color=yellow>X</color></b>%。词条数值越高，三支箭的弹道越集中。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14625,7 +14670,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_triplebowshot_suffix1": {
-      "src": "of Tripling",
+      "src": "Tripling",
       "zh": "的三重",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14637,7 +14682,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_spellsword_desc": {
-      "src": "Converts a 50% of usage cost to eitr, increases damage by +<b><color=yellow>X%</color></b>.",
+      "src": "Converts 50% of the attack's cost to eitr and increases damage by +<b><color=yellow>X%</color></b>.",
       "zh": "将 50% 的使用消耗转化为埃达，并使伤害提高 +<b><color=yellow>X%</color></b>。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14673,20 +14718,20 @@
       "seg": "tips"
     },
     "mod_epicloot_me_bulkup_suffix1": {
-      "src": "of Bulking",
+      "src": "Bulking",
       "zh": "的强壮",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_eitrweave_display": {
-      "src": "Eitr Weaving +{0}",
-      "zh": "埃达编织 +{0}",
+      "src": "Eitr Weaving +{0:0.#}%",
+      "zh": "埃达编织 +{0:0.#}%",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_eitrweave_desc": {
-      "src": "Performing a parry restores +<b><color=yellow>X</color></b> Eitr.",
-      "zh": "招架可恢复 +<b><color=yellow>X</color></b> 埃达。",
+      "src": "Performing a parry restores <b><color=yellow>{0:0.#}%</color></b> of your max Eitr.",
+      "zh": "招架时回复最大埃达的 <b><color=yellow>{0:0.#}%</color></b>。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -14697,7 +14742,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_eitrweave_suffix1": {
-      "src": "of Weaving",
+      "src": "Weaving",
       "zh": "的编织",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14721,7 +14766,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_dartingthoughts_suffix1": {
-      "src": "of Darting Thoughts",
+      "src": "Darting Thoughts",
       "zh": "的闪烁思绪",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14760,13 +14805,13 @@
       ]
     },
     "mod_epicloot_me_dodgebuff_suffix1": {
-      "src": "of Dodging",
+      "src": "Dodging",
       "zh": "的闪避",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_dodgebuff_desc": {
-      "src": "Dodging an enemy melee attack grants a buff increasing damage for 10 seconds. Can not be refreshed until the buff expires or is removed.",
+      "src": "Dodging an enemy melee attack grants a buff increasing damage for 10 seconds. Cannot be refreshed until the buff expires or is removed.",
       "zh": "闪避敌人的近战攻击后获得一个提高伤害的增益，持续 10 秒。在增益消失或被移除前无法刷新。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14778,13 +14823,13 @@
       "seg": "tips"
     },
     "mod_epicloot_me_offsetattack_prefix1": {
-      "src": "OffSet",
+      "src": "Offset",
       "zh": "偏差",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_offsetattack_suffix1": {
-      "src": "of OffSetting",
+      "src": "Offsetting",
       "zh": "的偏差",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14796,7 +14841,7 @@
       "seg": "tips"
     },
     "mod_epicloot_me_offsetattack_display": {
-      "src": "OffSet Attack +{0}%",
+      "src": "Offset Attack +{0}%",
       "zh": "偏差攻击 +{0}%",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14808,19 +14853,19 @@
       "seg": "tips"
     },
     "mod_epicloot_me_chainlightning_prefix1": {
-      "src": "Chain Lightning ",
+      "src": "Chain Lightning",
       "zh": "连锁闪电 ",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_chainlightning_suffix1": {
-      "src": "of Chain Lightning",
+      "src": "Chain Lightning",
       "zh": "的连锁闪电",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_chainlightning_desc": {
-      "src": "Spawns ChainLightning at +15% chance on hit. Deals +{0}% damage.",
+      "src": "15% chance on hit to spawn chain lightning that deals +{0}% damage.",
       "zh": "命中时有 15% 几率触发连锁闪电，造成 +{0}% 伤害。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14832,13 +14877,13 @@
       "seg": "tips"
     },
     "mod_epicloot_me_apportation_prefix1": {
-      "src": "Aportating",
+      "src": "Apporting",
       "zh": "传送",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_me_apportation_suffix1": {
-      "src": "of Apportation",
+      "src": "Apportation",
       "zh": "的传送",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -14905,13 +14950,13 @@
     },
     "mod_epicloot_set_me_frostdamageaoe_display": {
       "src": "Frost Cone: +{0:0.#}% weapon damage",
-      "zh": "造成冰霜伤害的近战攻击在攻击者正前方形成锥形范围，额外造成武器伤害的50%作为冰霜伤害。",
+      "zh": "冰霜锥：+{0:0.#}% 武器伤害",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_set_me_frostdamageaoe_desc": {
       "src": "Melee attacks that deal frost damage deal an additional {0:0.#}% of weapon damage as frost in a cone in front of the attacker.",
-      "zh": "造成冰霜伤害的近战攻击在攻击者正前方形成锥形范围，额外造成武器伤害的50%作为冰霜伤害。",
+      "zh": "造成冰霜伤害的近战攻击会在攻击者前方的锥形区域内额外造成冰霜伤害，数值相当于武器伤害的 {0:0.#}%。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -15317,8 +15362,8 @@
       "seg": "tips"
     },
     "mod_epicloot_set_me_hexen_desc": {
-      "src": "Hexen: You wear the body of a Jotun Witch for as long as you wear the set. Your attacks become her magic blast and lightning bolt, and block or sneak with jump blinks you the way you move. Jump to take flight, holding jump or crouch to rise or sink. Flight drains {0:0.#} Eitr per second, needs {1:0} to take off, and when your Eitr runs dry you sink to the ground.",
-      "zh": "女巫：只要你穿着这套，你就是尤顿女巫的躯体。你的攻击变成她的魔法冲击与闪电箭，格挡或潜行加跳跃会像她的移动方式一样让你瞬闪。跳跃即起飞，按住跳跃或蹲伏可上升或下沉。飞行每秒消耗 {0:0.#} 点埃达，起飞需要 {1:0} 点；埃达耗尽便沉回地面。",
+      "src": "Hexen: You wear the body of a Jotun Witch for as long as you wear the set. Your attacks become her magic blast and lightning bolt, and block or sneak with jump blinks you the way you move. They deal {2:0}% to {3:0}% of her damage, more the harder your weapon hits per cast. Each blast or bolt costs {5:0} stamina and about {4:0} Eitr, more with a stronger weapon and less with a weaker one. Jump to take flight, holding jump or crouch to rise or sink. Flight drains {0:0.#} Eitr per second, less with Attack Eitr Use reductions, needs {1:0} to take off, and when your Eitr runs dry you sink to the ground.",
+      "zh": "女巫化身：穿着套装时，你将化身尤顿女巫。攻击改为她的魔法冲击和闪电，格挡或潜行时按跳跃键可朝移动方向闪现。武器单次施法伤害越高，攻击造成的伤害越高，可达到女巫原本伤害的 {2:0}% 至 {3:0}%。每次魔法冲击或闪电消耗 {5:0} 点耐力和约 {4:0} 点埃达，武器越强则消耗越多。按跳跃键起飞，按住跳跃键或蹲伏键可上升或下降。飞行每秒消耗 {0:0.#} 点埃达，降低攻击埃达消耗的效果也会降低飞行消耗。起飞需要 {1:0} 点埃达，耗尽后就会降落。",
       "seg": "tips"
     },
     "mod_epicloot_basicmagicnameformat": {
@@ -16546,7 +16591,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_dyrnwyn_desc": {
-      "src": "Sword of King Ryhdderch Hael the Generous. When drawn by a worthy soul, the entire blade blazes with fire.",
+      "src": "Sword of King Rhydderch Hael the Generous. When drawn by a worthy soul, the entire blade blazes with fire.",
       "zh": "慷慨的雷德赫·哈尔国王之剑。若有配得上它的英魂拔剑出鞘，整柄剑刃便会燃起熊熊烈焰。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16558,7 +16603,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_sleipnirshoof_desc": {
-      "src": "A gnarled and mummified horse's foreleg. The hoof is incredibly hard and sharp. Those who weild it feel the urge to gallop.",
+      "src": "A gnarled and mummified horse's foreleg. The hoof is incredibly hard and sharp. Those who wield it feel the urge to gallop.",
       "zh": "一条扭曲而干瘪的马的前腿。蹄部非常坚硬而锋利。那些持有它的人会感到狂奔的冲动。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16582,7 +16627,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_mjolnir_desc": {
-      "src": "\"Mjolnir hurled forth towards the savage crew, and slew all the mountain-giants, who with Hyimir had him pursued.\" -Hymiskvida, Poetic Edda",
+      "src": "\"Mjolnir hurled forth towards the savage crew, and slew all the mountain-giants, who with Hymir had him pursued.\" -Hymiskvida, Poetic Edda",
       "zh": "“姆约尔尼尔向那蛮族之众飞掷而去，诛杀了所有与希米尔一同追击他的山巨人。”——《诗体埃达》·《希米尔之歌》",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16630,7 +16675,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_gram_desc": {
-      "src": "The blade pulled from the tree, broken by Odin and reforged by dwarves, the slayer of Fafnir- it is the legendary blade itself!",
+      "src": "The blade pulled from the tree, broken by Odin and reforged by dwarves, the slayer of Fafnir - it is the legendary blade itself!",
       "zh": "从树中拔出的利刃，被奥丁折断、由矮人重铸，曾斩杀法夫尼尔——它就是传说之剑本尊！",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16654,13 +16699,13 @@
       "seg": "tips"
     },
     "mod_epicloot_l_shard_desc": {
-      "src": "Forged from shards harvested from the shattered edges of reality iself, from when Valheim was sundered from the realms.",
+      "src": "Forged from shards harvested from the shattered edges of reality itself, from when Valheim was sundered from the realms.",
       "zh": "以现实崩碎边缘处采集的碎片锻造而成——那是在英灵神殿被从诸界割裂之时。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
     "mod_epicloot_l_gunnar": {
-      "src": "Atgier of Sagas",
+      "src": "Atgeir of Sagas",
       "zh": "萨迦战戟",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16678,7 +16723,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_skadi_desc": {
-      "src": "The favored weapon of the goddess of the hunt, it's weilder is imbued with the swiftness of her legendary skis.",
+      "src": "The favored weapon of the goddess of the hunt, its wielder is imbued with the swiftness of her legendary skis.",
       "zh": "狩猎女神最钟爱的武器，持有者能获得她那双传奇雪板般的迅捷。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16714,7 +16759,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_spite_desc": {
-      "src": "In the aftermath of a epic, primordial battle, an illusive Celestial Being forged this weapon to spite the Black Sun.",
+      "src": "In the aftermath of an epic, primordial battle, an elusive Celestial Being forged this weapon to spite the Black Sun.",
       "zh": "一场史诗般的洪荒大战之后，一位缥缈的天界存在为向黑太阳泄愤，锻造了这件武器。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16726,7 +16771,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_lind_desc": {
-      "src": "Let all those who think they are safe and forever protected know- Odin's war is coming.",
+      "src": "Let all those who think they are safe and forever protected know - Odin's war is coming.",
       "zh": "让所有自以为安全、自认永受庇护的人都明白——奥丁的战争即将到来。",
       "zhsrc": "official-token",
       "seg": "tips"
@@ -16949,7 +16994,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_lokiknife_desc": {
-      "src": "Loki, always known for his tricks and sly words. Has more than mere tricks when it matters most.",
+      "src": "Loki, always known for his tricks and sly words, has more than mere tricks when it matters most.",
       "zh": "洛基，素以诡计与油滑言辞著称。最要紧的时候，他有的不止是诡计。",
       "seg": "tips"
     },
@@ -17089,7 +17134,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_giantsbloodhelm_desc": {
-      "src": "The helmet seems too large to fit on your head squarely. Perhaps it'll fit anyways? As you don the helm you see a bountiful harvest beneath your gaze.",
+      "src": "The helmet seems too large to fit on your head squarely. Perhaps it'll fit anyway? As you don the helm you see a bountiful harvest beneath your gaze.",
       "zh": "这顶头盔看起来大得无法端端正正扣在你头上。或许还是能戴？戴上时，你看见视线之下是一片丰饶的收成。",
       "seg": "tips"
     },
@@ -17124,7 +17169,7 @@
       "seg": "tips"
     },
     "mod_epicloot_set_me_giantsblood_desc": {
-      "src": "Jotunn's Blood courses through your veins. Gain +{0:0.#}% Increased Size, +{1:0.#}% Carry Weight, +{2:0.#}% Health Regen, +{3:0.#}% Physical Damage Dealt.",
+      "src": "Jotunn's Blood courses through your veins. Gain +{0:0.#}% Size, +{1:0.#}% Carry Weight, +{2:0.#}% Health Regen, +{3:0.#}% Physical Damage Dealt.",
       "zh": "尤顿之血在你血管中奔流。获得 +{0:0.#}% 体型增大、+{1:0.#}% 负重上限、+{2:0.#}% 生命回复、+{3:0.#}% 物理伤害。",
       "seg": "tips"
     },
@@ -17154,7 +17199,7 @@
       "seg": "tips"
     },
     "mod_epicloot_l_egilcloak_desc": {
-      "src": "Egil fasten a cloud of feathers to fly over the ice and snow.",
+      "src": "Egil fastened a cloud of feathers to fly over the ice and snow.",
       "zh": "埃吉尔绑上一团羽毛，飞越冰雪。",
       "seg": "tips"
     },
@@ -17314,8 +17359,8 @@
       "seg": "tips"
     },
     "mod_epicloot_l_bolthornhelm_desc": {
-      "src": "The old jötunn sired the mother of Odin's mother. Some of that blood still looks out from under it.",
-      "zh": "老尤顿是奥丁外祖母的父亲。那股血至今仍从它下面望出来。",
+      "src": "The old jötunn sired Odin's mother. Some of that blood still looks out from under it.",
+      "zh": "老尤顿是奥丁母亲的父亲。他的一部分血脉至今还从这顶头盔下凝望着外界。",
       "seg": "tips"
     },
     "mod_epicloot_l_bolthornchest": {
@@ -18351,13 +18396,13 @@
       "seg": "tips"
     },
     "mod_epicloot_cfg_balance_note": {
-      "src": "A preset sets the balance template and the drop mix beside it. On Save it rewrites magiceffects.json from the template and resets the Effect Tuning page.",
-      "zh": "预设会设定平衡模板与其旁的掉落构成。保存时会按该模板重写 magiceffects.json，并重置「效果微调」页。",
+      "src": "A preset sets the balance template and the drop mix beside it. On Save it rewrites the template's config files and resets the Effect Tuning page.",
+      "zh": "预设会设定平衡模板及其掉落组合。保存时会按模板重写相关配置文件，并重置「效果微调」页。",
       "seg": "tips"
     },
     "mod_epicloot_cfg_effecttuning_note": {
-      "src": "Applying a Balance preset rewrites this file from the template and resets these values.",
-      "zh": "套用平衡预设会按模板重写本文件，并重置这些数值。",
+      "src": "Applying a Balance preset rewrites magiceffects.json, shardstones.json and legendaries.json from the template and resets these values.",
+      "zh": "套用平衡预设会按模板重写 magiceffects.json、shardstones.json 和 legendaries.json，并重置这些数值。",
       "seg": "tips"
     },
     "mod_epicloot_cfg_picker_search": {
@@ -18396,18 +18441,18 @@
       ]
     },
     "mod_epicloot_cfg_preset_resets_effects": {
-      "src": "Preset staged. Saving rewrites magiceffects.json from the template and reloads the Effect Tuning rows from it; any Effect Tuning edits were dropped.",
-      "zh": "预设已暂存。保存会按模板重写 magiceffects.json 并据此重新载入「效果微调」各行；此前对效果微调的改动已丢弃。",
+      "src": "Preset staged. Saving rewrites the template's config files and reloads the Effect Tuning rows from them; any Effect Tuning edits were dropped.",
+      "zh": "预设已暂存。保存时会按模板重写相关配置文件，并重新载入「效果微调」各行。此前对效果的微调已被丢弃。",
       "seg": "tips"
     },
     "mod_epicloot_cfg_backup_confirm_title": {
-      "src": "Replace magiceffects.json?",
-      "zh": "替换 magiceffects.json？",
+      "src": "Replace edited config files?",
+      "zh": "替换已编辑的配置文件？",
       "seg": "tips"
     },
     "mod_epicloot_cfg_backup_confirm_body": {
-      "src": "magiceffects.json has been edited by hand. Applying the preset replaces it with the template. The current file is backed up to baseconfig-backup first.",
-      "zh": "magiceffects.json 已被手工编辑过。套用预设会用模板替换它。当前文件会先备份到 baseconfig-backup。",
+      "src": "magiceffects.json, shardstones.json or legendaries.json has been edited by hand. Applying the preset replaces them with the template. The edited files are backed up to baseconfig-backup first.",
+      "zh": "magiceffects.json、shardstones.json 或 legendaries.json 已被手动编辑过。套用预设会按模板替换这些文件。更改过的文件会先备份到 baseconfig-backup。",
       "seg": "tips"
     },
     "mod_epicloot_cfg_backup_continue": {
@@ -27301,13 +27346,6 @@
         "method:EpicLoot.TooltipBoxPatches.EnsureShimmer"
       ]
     },
-    "mp_admin_preset_load": {
-      "src": "Load",
-      "zh": "载入",
-      "homes": [
-        "method:EpicLoot.Inventory_Load_Patch"
-      ]
-    },
     "mp_siege_board_stop": {
       "src": "Stop",
       "zh": "停止",
@@ -28388,7 +28426,7 @@
     },
     "mod_epicloot_set_me_frostdamageaoe_desc": {
       "src": "Melee attacks that deal frost damage deal an additional {0:0.#}% of weapon damage as frost in a cone in front of the attacker.",
-      "zh": "造成冰霜伤害的近战攻击在攻击者正前方形成锥形范围，额外造成武器伤害的50%作为冰霜伤害。"
+      "zh": "造成冰霜伤害的近战攻击会在攻击者前方的锥形区域内额外造成冰霜伤害，数值相当于武器伤害的 {0:0.#}%。"
     },
     "mod_epicloot_set_me_overwhelminglaunch": {
       "src": "Overwhelming Launch [Activated]: Weapon throw +{0}%",
@@ -28699,8 +28737,8 @@
       "zh": "女巫：尤顿女巫形态，飞行 {0:0.#} 埃达/秒"
     },
     "mod_epicloot_set_me_hexen_desc": {
-      "src": "Hexen: You wear the body of a Jotun Witch for as long as you wear the set. Your attacks become her magic blast and lightning bolt, and block or sneak with jump blinks you the way you move. Jump to take flight, holding jump or crouch to rise or sink. Flight drains {0:0.#} Eitr per second, needs {1:0} to take off, and when your Eitr runs dry you sink to the ground.",
-      "zh": "女巫：只要你穿着这套，你就是尤顿女巫的躯体。你的攻击变成她的魔法冲击与闪电箭，格挡或潜行加跳跃会像她的移动方式一样让你瞬闪。跳跃即起飞，按住跳跃或蹲伏可上升或下沉。飞行每秒消耗 {0:0.#} 点埃达，起飞需要 {1:0} 点；埃达耗尽便沉回地面。"
+      "src": "Hexen: You wear the body of a Jotun Witch for as long as you wear the set. Your attacks become her magic blast and lightning bolt, and block or sneak with jump blinks you the way you move. They deal {2:0}% to {3:0}% of her damage, more the harder your weapon hits per cast. Each blast or bolt costs {5:0} stamina and about {4:0} Eitr, more with a stronger weapon and less with a weaker one. Jump to take flight, holding jump or crouch to rise or sink. Flight drains {0:0.#} Eitr per second, less with Attack Eitr Use reductions, needs {1:0} to take off, and when your Eitr runs dry you sink to the ground.",
+      "zh": "女巫化身：穿着套装时，你将化身尤顿女巫。攻击改为她的魔法冲击和闪电，格挡或潜行时按跳跃键可朝移动方向闪现。武器单次施法伤害越高，攻击造成的伤害越高，可达到女巫原本伤害的 {2:0}% 至 {3:0}%。每次魔法冲击或闪电消耗 {5:0} 点耐力和约 {4:0} 点埃达，武器越强则消耗越多。按跳跃键起飞，按住跳跃键或蹲伏键可上升或下降。飞行每秒消耗 {0:0.#} 点埃达，降低攻击埃达消耗的效果也会降低飞行消耗。起飞需要 {1:0} 点埃达，耗尽后就会降落。"
     },
     "mod_epicloot_l_thormaul": {
       "src": "Thrudhammer",
@@ -28771,7 +28809,7 @@
       "zh": "银舌"
     },
     "mod_epicloot_l_lokiknife_desc": {
-      "src": "Loki, always known for his tricks and sly words. Has more than mere tricks when it matters most.",
+      "src": "Loki, always known for his tricks and sly words, has more than mere tricks when it matters most.",
       "zh": "洛基，素以诡计与油滑言辞著称。最要紧的时候，他有的不止是诡计。"
     },
     "mod_epicloot_l_lokihood": {
@@ -28883,7 +28921,7 @@
       "zh": "尤顿之盔"
     },
     "mod_epicloot_l_giantsbloodhelm_desc": {
-      "src": "The helmet seems too large to fit on your head squarely. Perhaps it'll fit anyways? As you don the helm you see a bountiful harvest beneath your gaze.",
+      "src": "The helmet seems too large to fit on your head squarely. Perhaps it'll fit anyway? As you don the helm you see a bountiful harvest beneath your gaze.",
       "zh": "这顶头盔看起来大得无法端端正正扣在你头上。或许还是能戴？戴上时，你看见视线之下是一片丰饶的收成。"
     },
     "mod_epicloot_l_giantsbloodchest": {
@@ -28911,7 +28949,7 @@
       "zh": "尤顿之血 +{0:0.#}%"
     },
     "mod_epicloot_set_me_giantsblood_desc": {
-      "src": "Jotunn's Blood courses through your veins. Gain +{0:0.#}% Increased Size, +{1:0.#}% Carry Weight, +{2:0.#}% Health Regen, +{3:0.#}% Physical Damage Dealt.",
+      "src": "Jotunn's Blood courses through your veins. Gain +{0:0.#}% Size, +{1:0.#}% Carry Weight, +{2:0.#}% Health Regen, +{3:0.#}% Physical Damage Dealt.",
       "zh": "尤顿之血在你血管中奔流。获得 +{0:0.#}% 体型增大、+{1:0.#}% 负重上限、+{2:0.#}% 生命回复、+{3:0.#}% 物理伤害。"
     },
     "mod_epicloot_l_egilbow": {
@@ -28935,7 +28973,7 @@
       "zh": "羽衣"
     },
     "mod_epicloot_l_egilcloak_desc": {
-      "src": "Egil fasten a cloud of feathers to fly over the ice and snow.",
+      "src": "Egil fastened a cloud of feathers to fly over the ice and snow.",
       "zh": "埃吉尔绑上一团羽毛，飞越冰雪。"
     },
     "mod_epicloot_l_egillegs": {
@@ -29063,8 +29101,8 @@
       "zh": "巴尔索恩之眉"
     },
     "mod_epicloot_l_bolthornhelm_desc": {
-      "src": "The old jötunn sired the mother of Odin's mother. Some of that blood still looks out from under it.",
-      "zh": "老尤顿是奥丁外祖母的父亲。那股血至今仍从它下面望出来。"
+      "src": "The old jötunn sired Odin's mother. Some of that blood still looks out from under it.",
+      "zh": "老尤顿是奥丁母亲的父亲。他的一部分血脉至今还从这顶头盔下凝望着外界。"
     },
     "mod_epicloot_l_bolthornchest": {
       "src": "Thornward Harness",
@@ -29680,12 +29718,12 @@
       "zh": "查看更新说明"
     },
     "mod_epicloot_cfg_balance_note": {
-      "src": "A preset sets the balance template and the drop mix beside it. On Save it rewrites magiceffects.json from the template and resets the Effect Tuning page.",
-      "zh": "预设会设定平衡模板与其旁的掉落构成。保存时会按该模板重写 magiceffects.json，并重置「效果微调」页。"
+      "src": "A preset sets the balance template and the drop mix beside it. On Save it rewrites the template's config files and resets the Effect Tuning page.",
+      "zh": "预设会设定平衡模板及其掉落组合。保存时会按模板重写相关配置文件，并重置「效果微调」页。"
     },
     "mod_epicloot_cfg_effecttuning_note": {
-      "src": "Applying a Balance preset rewrites this file from the template and resets these values.",
-      "zh": "套用平衡预设会按模板重写本文件，并重置这些数值。"
+      "src": "Applying a Balance preset rewrites magiceffects.json, shardstones.json and legendaries.json from the template and resets these values.",
+      "zh": "套用平衡预设会按模板重写 magiceffects.json、shardstones.json 和 legendaries.json，并重置这些数值。"
     },
     "mod_epicloot_cfg_picker_search": {
       "src": "Type to filter...",
@@ -29701,16 +29739,16 @@
       ]
     },
     "mod_epicloot_cfg_preset_resets_effects": {
-      "src": "Preset staged. Saving rewrites magiceffects.json from the template and reloads the Effect Tuning rows from it; any Effect Tuning edits were dropped.",
-      "zh": "预设已暂存。保存会按模板重写 magiceffects.json 并据此重新载入「效果微调」各行；此前对效果微调的改动已丢弃。"
+      "src": "Preset staged. Saving rewrites the template's config files and reloads the Effect Tuning rows from them; any Effect Tuning edits were dropped.",
+      "zh": "预设已暂存。保存时会按模板重写相关配置文件，并重新载入「效果微调」各行。此前对效果的微调已被丢弃。"
     },
     "mod_epicloot_cfg_backup_confirm_title": {
-      "src": "Replace magiceffects.json?",
-      "zh": "替换 magiceffects.json？"
+      "src": "Replace edited config files?",
+      "zh": "替换已编辑的配置文件？"
     },
     "mod_epicloot_cfg_backup_confirm_body": {
-      "src": "magiceffects.json has been edited by hand. Applying the preset replaces it with the template. The current file is backed up to baseconfig-backup first.",
-      "zh": "magiceffects.json 已被手工编辑过。套用预设会用模板替换它。当前文件会先备份到 baseconfig-backup。"
+      "src": "magiceffects.json, shardstones.json or legendaries.json has been edited by hand. Applying the preset replaces them with the template. The edited files are backed up to baseconfig-backup first.",
+      "zh": "magiceffects.json、shardstones.json 或 legendaries.json 已被手动编辑过。套用预设会按模板替换这些文件。更改过的文件会先备份到 baseconfig-backup。"
     },
     "mod_epicloot_cfg_backup_continue": {
       "src": "Back up & replace",
@@ -29725,7 +29763,7 @@
       "zh": "感谢您的参与"
     },
     "el_welcome_content_pt1": {
-      "src": "We hope you enjoy Epic loot! Epic loot is maintained by a community of modders and dedicated players, thank you to everyone that has contributed!",
+      "src": "We hope you enjoy Epic Loot! Epic Loot is maintained by a community of modders and dedicated players. Thank you to everyone who has contributed!",
       "zh": "我们希望您喜欢史诗战利品！史诗战利品由一群模组作者和热心玩家共同维护，感谢所有为此做出贡献的人！"
     },
     "el_welcome_content_pt2": {
@@ -29741,7 +29779,7 @@
       "zh": "为了获得更好的体验，建议你现在就选择一套重制配置（默认为均衡）。每套配置提供不同的强度和不同的掉落构成。每一项旁边列出了你可以期待的伤害和生命加成：\n - 极简    生命 +(1 - 10)，伤害 +(1-6)% \n - 均衡    生命 +(1-18)，伤害 +(1-12)% \n - 传奇    生命 +(1-28)，伤害 +(1-20)%\n以上都可以稍后在设置中更改。"
     },
     "el_join_discord_button": {
-      "src": "Join the discord!",
+      "src": "Join the Discord!",
       "zh": "加入Discord！"
     },
     "el_patch_notes_button": {
@@ -30640,7 +30678,7 @@
       "zh": "双倍伤害几率"
     },
     "mod_epicloot_me_closequarter_name": {
-      "src": "Close Quarter",
+      "src": "Close Quarters",
       "zh": "近身缠斗"
     },
     "mod_epicloot_me_comfortable_name": {
@@ -30765,7 +30803,7 @@
       "zh": "每 X 点埃达提升耐力"
     },
     "mod_epicloot_me_forestsaid_name": {
-      "src": "Forests Aid",
+      "src": "Forest's Aid",
       "zh": "森林之助"
     },
     "mod_epicloot_me_gainadrenalinefromharvesting_name": {
@@ -30857,7 +30895,7 @@
       "zh": "提升近战技能"
     },
     "mod_epicloot_me_increaseminingdrop_name": {
-      "src": "Increase Mining Drop",
+      "src": "Ore Yield",
       "zh": "提升采矿产出"
     },
     "mod_epicloot_me_increaserangedskills_name": {
@@ -30869,7 +30907,7 @@
       "zh": "提升耐力"
     },
     "mod_epicloot_me_increasetreedrop_name": {
-      "src": "Increase Tree Drop",
+      "src": "Wood Yield",
       "zh": "提升伐木产出"
     },
     "mod_epicloot_me_increasexpgainfrommovementpenalty_name": {
@@ -30990,7 +31028,7 @@
       "zh": "夜间耐力回复提升"
     },
     "mod_epicloot_me_offsetattack_name": {
-      "src": "Off Set Attack",
+      "src": "Offset Attack",
       "zh": "抵消攻击"
     },
     "mod_epicloot_me_percenteitr_name": {
@@ -31691,12 +31729,12 @@
       "zh": "命中时有 {0}% 的几率召来一道闪电劈向目标。"
     },
     "mod_epicloot_me_conduit_display": {
-      "src": "Conduit: Restore {0} Eitr per {1} Lightning Damage Dealt",
-      "zh": "导体：每造成 {1} 点闪电伤害回复 {0} 点埃达"
+      "src": "Conduit: Restore {0} Eitr per {1} Lightning Damage Dealt (Pool {2:0})",
+      "zh": "导体：每造成 {1} 点闪电伤害回复 {0} 点埃达（储备 {2:0}）"
     },
     "mod_epicloot_me_conduit_desc": {
-      "src": "Restore {0} eitr for every {1} lightning damage you deal.",
-      "zh": "每造成 {1} 点闪电伤害回复 {0} 点埃达。"
+      "src": "Restore {0} eitr for every {1} lightning damage you deal, drawn from a pool of {2:0} that refills at your normal eitr regen rate, even in combat.",
+      "zh": "每造成 {1} 点闪电伤害，从 {2:0} 点的储备中回复 {0} 点埃达。储备按正常埃达回复速度恢复，战斗中也会恢复。"
     },
     "mod_epicloot_me_restinghealthregen_display": {
       "src": "+{0}% Health Regen While Resting",
@@ -31919,7 +31957,7 @@
       "zh": "格挡时 {0}% 所受物理伤害转化为火焰"
     },
     "mod_epicloot_me_phystofireonblock_desc": {
-      "src": "Move {0}% of incoming physical damage to fire before resistances on block",
+      "src": "Move {0}% of incoming physical damage to fire before resistances on block.",
       "zh": "格挡时，在结算抗性前将 {0}% 所受物理伤害转移为火焰伤害"
     },
     "mod_epicloot_me_phystofrostonblock_display": {
@@ -31951,7 +31989,7 @@
       "zh": "格挡回复 {0} 点生命值"
     },
     "mod_epicloot_me_lifegainonblock_desc": {
-      "src": "Heal {0} health on block",
+      "src": "Heal {0} health on block.",
       "zh": "格挡时回复 {0} 点生命值"
     },
     "mod_epicloot_me_staminagainonblock_display": {
@@ -31975,7 +32013,7 @@
       "zh": "格挡时有 {0}% 几率使敌人踉跄"
     },
     "mod_epicloot_me_staggeronblock_desc": {
-      "src": "{0}% chance to stagger enemy on block",
+      "src": "{0}% chance to stagger the enemy on block.",
       "zh": "格挡时有 {0}% 的几率使敌人踉跄"
     },
     "mod_epicloot_me_dayblocker_display": {
@@ -31983,7 +32021,7 @@
       "zh": "白天格挡经验 +{0}%"
     },
     "mod_epicloot_me_dayblocker_desc": {
-      "src": "Gain {0}% increased block experience during Daytime.",
+      "src": "Gain {0}% increased block experience during the day.",
       "zh": "白天获得的格挡经验提升 {0}%。"
     },
     "mod_epicloot_me_nightblocker_display": {
@@ -31991,7 +32029,7 @@
       "zh": "夜晚格挡经验 +{0}%"
     },
     "mod_epicloot_me_nightblocker_desc": {
-      "src": "Gain {0}% increased block experience during Nighttime.",
+      "src": "Gain {0}% increased block experience during the night.",
       "zh": "夜晚获得的格挡经验提升 {0}%。"
     },
     "mod_epicloot_me_convertphysicaldamagetolightning_display": {
@@ -32243,7 +32281,7 @@
       "zh": "额外获得 +{1} 格挡技能与 +{2} 闪避技能"
     },
     "mod_epicloot_me_blockasdodgeasblock_desc": {
-      "src": "Adds +{0}% of blocking skill as dodge skill and +{0}% of dodge skill as blocking skill. This bonus is rounded down to whole values",
+      "src": "Adds +{0}% of blocking skill as dodge skill and +{0}% of dodge skill as blocking skill. This bonus is rounded down to whole values.",
       "zh": "将格挡技能的 +{0}% 追加为闪避技能，并将闪避技能的 +{0}% 追加为格挡技能。此加成向下取整为整数"
     },
     "mod_epicloot_me_burdenedblock_display": {
@@ -32251,7 +32289,7 @@
       "zh": "背包负重超过 300 后，每多 50 点提供 +{0} 基础格挡"
     },
     "mod_epicloot_me_burdenedblock_desc": {
-      "src": "Adds +{0} base block per 50 Pack Weight over 300",
+      "src": "Adds +{0} base block per 50 Pack Weight over 300.",
       "zh": "背包负重超过 300 后，每多 50 点提供 +{0} 基础格挡"
     },
     "mod_epicloot_me_warding_display": {
@@ -32259,7 +32297,7 @@
       "zh": "格挡：以耐力吸收物理伤害，最多为最大值的 {0}%"
     },
     "mod_epicloot_me_warding_desc": {
-      "src": "Allows for {0}% of maximum stamina to be used on block to mitigate any physical (pierce, blunt, slash) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes stamina equal to damage mitigated",
+      "src": "Allows for {0}% of maximum stamina to be used on block to mitigate any physical (pierce, blunt, slash) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes stamina equal to damage mitigated.",
       "zh": "格挡时可动用至多 {0}% 的最大耐力，以减免被格挡攻击造成的全部物理伤害（穿刺、钝击与斩击）。该减免在格挡之后、抗性与护甲结算之前生效，并按所减免的量消耗耐力"
     },
     "mod_epicloot_me_elementalwarding_display": {
@@ -32267,7 +32305,7 @@
       "zh": "格挡：以埃达吸收元素伤害，最多为最大值的 {0}%"
     },
     "mod_epicloot_me_elementalwarding_desc": {
-      "src": "Allows for {0}% of maximum eitr to be used on block to mitigate any elemental (fire, frost, lightning) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes eitr equal to damage mitigated",
+      "src": "Allows for {0}% of maximum eitr to be used on block to mitigate any elemental (fire, frost, lightning) damage taken from blocked attacks. This mitigation is calculated after the block and before resistances and armor calculations take place. Consumes eitr equal to damage mitigated.",
       "zh": "格挡时可动用至多 {0}% 的最大埃达，以减免被格挡攻击造成的全部元素伤害（火焰、冰霜与闪电）。该减免在格挡之后、抗性与护甲结算之前生效，并按所减免的量消耗埃达"
     },
     "mod_epicloot_me_bloodstaggerblock_display": {
@@ -32275,7 +32313,7 @@
       "zh": "格挡消耗 5% 最大生命值。被格挡攻击的踉跄伤害降低 {0}%"
     },
     "mod_epicloot_me_bloodstaggerblock_desc": {
-      "src": "Consumes 5% of max HP to block. Reduce stagger damage from blocked hits by {0}%. This effect is active for the entire duration of any block",
+      "src": "Consumes 5% of max HP to block. Reduce stagger damage from blocked hits by {0}%. This effect is active for the entire duration of any block.",
       "zh": "格挡消耗 5% 的最大生命值。被格挡攻击造成的踉跄伤害降低 {0}%。此效果在格挡期间持续生效"
     },
     "mod_epicloot_me_bloodbaseblock_display": {
@@ -32291,7 +32329,7 @@
       "zh": "额外获得 +{1} 格挡技能"
     },
     "mod_epicloot_me_blockaswoodcuttingandpickaxes_desc": {
-      "src": "Adds +{0}% of woodcutting and pickaxes skills after all modifiers as block skill. This bonus is rounded down to whole values",
+      "src": "Adds +{0}% of woodcutting and pickaxes skills after all modifiers as block skill. This bonus is rounded down to whole values.",
       "zh": "在所有修正生效后，将伐木与镐类技能的 +{0}% 追加为格挡技能。此加成向下取整为整数"
     },
     "mod_epicloot_me_increaseallpoisondamagedone_display": {
@@ -32323,8 +32361,8 @@
       "zh": "{0}% 几率暴击，造成 {1} 倍伤害"
     },
     "mod_epicloot_me_chancetocritonhit_desc": {
-      "src": "{0}% chance for a hit to critically strike for double damage.",
-      "zh": "有 {0}% 的几率使命中成为暴击，造成双倍伤害。"
+      "src": "{0}% chance for a hit to critically strike for {1}x damage.",
+      "zh": "有 {0}% 的几率使命中成为暴击，造成 {1} 倍伤害。"
     },
     "mod_epicloot_me_bloodrage_display": {
       "src": "Bloodrage: +{0}% Damage per Stack (max {1})",
@@ -32558,7 +32596,7 @@
       ]
     },
     "mod_epicloot_assets_andvaranaut_introduce": {
-      "src": "A dwarven-crafted ring in the shape of a dragon. Supposedly,it will guide any who wear it to sources of gold, but this one seems to be cursed to only find Haldor's treasure chests.",
+      "src": "A dwarven-crafted ring in the shape of a dragon. Supposedly, it will guide any who wear it to sources of gold, but this one seems to be cursed to only find Haldor's treasure chests.",
       "zh": "矮人打造的龙形戒指。据说能指引佩戴者找到黄金之源，但这枚戒指似乎受到诅咒，只能找到哈尔多的宝箱。"
     },
     "mod_epicloot_assets_enchanter": {
@@ -32574,7 +32612,7 @@
       "zh": "强化者遗物"
     },
     "mod_epicloot_assets_augmenter_introduce": {
-      "src": "A mystical piece of ancient augmentation technology. Scholars say it's powers are no more!",
+      "src": "A mystical piece of ancient augmentation technology. Scholars say its powers are no more!",
       "zh": "一件神秘的古代强化技术遗物。学者们说它的力量早已不复存在！"
     },
     "mod_epicloot_assets_enchantingtable": {
@@ -32602,7 +32640,7 @@
       "zh": "黄金赏金代币"
     },
     "mod_epicloot_assets_goldbountytoken_introduce": {
-      "src": "Only the greatest monster-slayers of Valheim carry these heavy.",
+      "src": "Only the greatest monster-slayers of Valheim carry these heavy tokens.",
       "zh": "只有瓦尔海姆的最伟大的怪物杀手才能携带这些沉重的代币。"
     },
     "mod_epicloot_assets_ironbountytoken": {
@@ -32637,7 +32675,7 @@
       "zh": "未鉴定物品"
     },
     "mod_epicloot_unidentified_BlackForest": {
-      "src": "Unidentified Blackforest Gear",
+      "src": "Unidentified Black Forest Gear",
       "zh": "未鉴定的黑暗林山装备"
     },
     "mod_epicloot_unidentified_AshLands": {
@@ -32669,7 +32707,7 @@
       "zh": "未鉴定的无尽之海装备"
     },
     "mod_epicloot_unidentified_DeepNorth": {
-      "src": "Unidentified DeepNorth Gear",
+      "src": "Unidentified Deep North Gear",
       "zh": "未鉴定的极北深境装备"
     },
     "mod_epicloot_unidentified_prefix": {
@@ -32684,7 +32722,7 @@
       "zh": "装备"
     },
     "mod_epicloot_unidentified_introduce": {
-      "src": "This item is unidentified, it could be anything or it could just be ground up into dust! Go to the enchanting table to identify it.",
+      "src": "This item is unidentified. It could be anything, or it could just be ground into dust! Go to the enchanting table to identify it.",
       "zh": "这件物品尚未鉴定，可能是任何东西，也可能只是一堆尘土！拿去附魔台鉴定它。"
     },
     "mod_epicloot_tab_sacrifice": {
@@ -33444,7 +33482,7 @@
       ]
     },
     "mod_epicloot_se_undying_tooltip": {
-      "src": "Heimdall saves you from certain death! Gain immunity from damage for 3 seconds.",
+      "src": "Heimdall saves you from certain death! Gain immunity to damage for 3 seconds.",
       "zh": "海姆达尔拯救你免于必死！获得3秒无敌。"
     },
     "mod_epicloot_se_undying_startmessage": {
@@ -34458,7 +34496,7 @@
       "zh": "镰刀"
     },
     "mod_epicloot_bounties_suffix_siezefrenzy": {
-      "src": "Siezefrenzy",
+      "src": "Seizefrenzy",
       "zh": "围攻狂"
     },
     "mod_epicloot_bounties_suffix_skullcrusher": {
@@ -35277,7 +35315,7 @@
       "zh": "招架 +{0:0.#}%"
     },
     "mod_epicloot_me_modifyparry_desc": {
-      "src": "Increase the parry block armor, parry force, and parry bonus of the magic by +<b><color=yellow>X</color></b>%.",
+      "src": "Increase the parry block armor, parry force, and parry bonus of the magic item by +<b><color=yellow>X</color></b>%.",
       "zh": "将魔法物品的招架护甲、招架力量和招架奖励提高 +<b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifyparry_prefix1": {
@@ -35337,12 +35375,12 @@
       "zh": "隐秘"
     },
     "mod_epicloot_me_increaseminingdrop_display": {
-      "src": "Mining Drop +{0:0}",
-      "zh": "挖矿掉落 +{0:0}"
+      "src": "Ore Yield +{0:0.##}%",
+      "zh": "采矿产出 +{0:0.##}%"
     },
     "mod_epicloot_me_increaseminingdrop_desc": {
-      "src": "Increase total amount of drops from ore and stone mining by <b><color=yellow>X</color></b>.",
-      "zh": "增加矿石和石头挖掘的总掉落数量 <b><color=yellow>X</color></b>"
+      "src": "Mined resources drop <b><color=yellow>X</color></b>% more. Stone only gets the bonus in rocks with nothing better.",
+      "zh": "采矿资源掉落增加 <b><color=yellow>X</color></b>%。石头只有在不含更好资源的岩石中才会享受加成。"
     },
     "mod_epicloot_me_increaseminingdrop_prefix1": {
       "src": "Miner's",
@@ -35353,12 +35391,12 @@
       "zh": "挖矿"
     },
     "mod_epicloot_me_increasetreedrop_display": {
-      "src": "Lumberjacking Drop +{0:0}",
-      "zh": "伐木掉落 +{0:0}"
+      "src": "Wood Yield +{0:0.##}%",
+      "zh": "伐木产出 +{0:0.##}%"
     },
     "mod_epicloot_me_increasetreedrop_desc": {
-      "src": "Increase total amount of drops from trees and logs by <b><color=yellow>X</color></b>.",
-      "zh": "增加树木和木材的总掉落数量 <b><color=yellow>X</color></b>"
+      "src": "Trees and logs drop <b><color=yellow>X</color></b>% more. Plain wood only gets the bonus when there is no better wood.",
+      "zh": "树木和原木掉落增加 <b><color=yellow>X</color></b>%。只有在不产出更好木材时，普通木材才会享受加成。"
     },
     "mod_epicloot_me_increasetreedrop_prefix1": {
       "src": "Lumberjack's",
@@ -35451,7 +35489,7 @@
       "zh": "放逐之力冷却 -{0:0.#}%"
     },
     "mod_epicloot_me_decreaseforsakencooldown_desc": {
-      "src": "Reduce the cooldown of players Forsaken Power by <b><color=yellow>X</color></b>%.",
+      "src": "Reduce the cooldown of the player's Forsaken Power by <b><color=yellow>X</color></b>%.",
       "zh": "将玩家的放逐之力冷却时间减少 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_decreaseforsakencooldown_prefix1": {
@@ -35480,11 +35518,11 @@
     },
     "mod_epicloot_me_modifylowhealth_display": {
       "src": "Health Critical Threshold +{0:0.#}% (now {1:0.#}%)",
-      "zh": "生命值危急阈值 +{0:0.#}%"
+      "zh": "生命值危急阈值 +{0:0.#}%（当前 {1:0.#}%）"
     },
     "mod_epicloot_me_modifylowhealth_desc": {
       "src": "Increase the threshold for health critical effects by <b><color=yellow>X</color></b>%. Additive, not multiplicative.",
-      "zh": "将生命值危急类效果的触发阈值提高 <b><color=yellow>X</color></b>%。累加，非乘法。"
+      "zh": "生命值危急效果的触发阈值提高 <b><color=yellow>X</color></b> 个百分点，多个加成直接相加。"
     },
     "mod_epicloot_me_modifylowhealth_prefix1": {
       "src": "Desperate",
@@ -35579,7 +35617,7 @@
       "zh": "噪音 -{0:0.#}%"
     },
     "mod_epicloot_me_modifynoise_desc": {
-      "src": "Reduce the distance player noise travels +<b><color=yellow>X</color></b>%.",
+      "src": "Reduce the distance the player's noise travels by <b><color=yellow>X</color></b>%.",
       "zh": "将玩家噪音的传播距离减少 +<b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifynoise_prefix1": {
@@ -35595,7 +35633,7 @@
       "zh": "建造距离 +{0:0.#}%"
     },
     "mod_epicloot_me_modifybuilddistance_desc": {
-      "src": "Increase the distance player can build by +<b><color=yellow>X</color></b>%.",
+      "src": "Increase the player's build distance by +<b><color=yellow>X</color></b>%.",
       "zh": "增加玩家建筑距离 +<b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifybuilddistance_prefix1": {
@@ -35639,11 +35677,11 @@
       "zh": "收集"
     },
     "mod_epicloot_me_decreasemeadcooldown_display": {
-      "src": "Meads Cooldown -{0:0.#}%",
+      "src": "Mead Cooldown -{0:0.#}%",
       "zh": "蜜酒冷却 -{0:0.#}%"
     },
     "mod_epicloot_me_decreasemeadcooldown_desc": {
-      "src": "Decrease mead cooldowns by <b><color=yellow>X</color></b>%. ",
+      "src": "Decrease mead cooldowns by <b><color=yellow>X</color></b>%.",
       "zh": "将蜜酒的冷却时间减少 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_decreasemeadcooldown_prefix1": {
@@ -35656,10 +35694,10 @@
     },
     "mod_epicloot_me_instantmead_display": {
       "src": "Instant Mead (below {1:0.#}% health)",
-      "zh": "即时蜜酒（生命值危急）"
+      "zh": "蜜酒立即生效（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_instantmead_desc": {
-      "src": "Meads that restore health, stamina, or eitr apply their effects instantly when health critical",
+      "src": "Meads that restore health, stamina, or eitr apply their effects instantly when health is critical.",
       "zh": "当生命值危急时，恢复生命值、耐力或埃达的蜜酒会立即生效。"
     },
     "mod_epicloot_me_instantmead_prefix1": {
@@ -35672,10 +35710,10 @@
     },
     "mod_epicloot_me_automead_display": {
       "src": "Automatic Mead Consumption (below {1:0.#}% health)",
-      "zh": "自动饮用蜜酒（生命值危急）"
+      "zh": "自动饮用蜜酒（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_automead_desc": {
-      "src": "Meads that restore health are automatically consumed when health critical or when hit by attack which will cause health critical",
+      "src": "Meads that restore health are consumed automatically when health is critical, or when a hit would bring health to critical.",
       "zh": "当生命值危急，或受到会导致生命值危急的攻击时，恢复生命值的蜜酒会自动饮用。"
     },
     "mod_epicloot_me_automead_prefix1": {
@@ -35691,7 +35729,7 @@
       "zh": "埃达再生 +{0:0.#}%"
     },
     "mod_epicloot_me_modifyeitrregen_desc": {
-      "src": "Increase Eitr Regen by {0:0.#}%",
+      "src": "Increase Eitr Regen by {0:0.#}%.",
       "zh": "将埃达再生提高 {0:0.#}%"
     },
     "mod_epicloot_me_modifyeitrregen_prefix1": {
@@ -35707,8 +35745,8 @@
       "zh": "钝击伤害 +{0:0.#}%"
     },
     "mod_epicloot_me_addbluntdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as blunt damage to attacks made by the magic weapon.",
-      "zh": "将此武器未附魔伤害总额的<b><color=yellow>X</color></b>%作为钝击伤害添加到魔法武器造成的攻击中。"
+      "src": "Increase this weapon's blunt damage by <b><color=yellow>X</color></b>%. Only rolls on weapons that deal blunt damage.",
+      "zh": "此武器的钝击伤害提高 <b><color=yellow>X</color></b>%。此词条仅会出现在可造成钝击伤害的武器上。"
     },
     "mod_epicloot_me_addbluntdamage_prefix1": {
       "src": "Brute",
@@ -35723,8 +35761,8 @@
       "zh": "斩击伤害 +{0:0.#}%"
     },
     "mod_epicloot_me_addslashingdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as slash damage to attacks made by the magic weapon. If the weapon is an axe, add the same amount of chop damage.",
-      "zh": "将此武器未附魔伤害总额的<b><color=yellow>X</color></b>%作为斩击伤害添加到魔法武器的攻击中。若武器是斧头，则附加等量的劈砍伤害。"
+      "src": "Increase this weapon's slash damage by <b><color=yellow>X</color></b>%, and an axe's chop damage by the same percentage. Only rolls on weapons that deal slash damage.",
+      "zh": "此武器的斩击伤害提高 <b><color=yellow>X</color></b>%，斧头的劈砍伤害也提高相同比例。此词条仅会出现在可造成斩击伤害的武器上。"
     },
     "mod_epicloot_me_addslashingdamage_prefix1": {
       "src": "Sharp",
@@ -35747,8 +35785,8 @@
       "zh": "穿刺伤害 +{0:0.#}%"
     },
     "mod_epicloot_me_addpiercingdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as pierce damage to attacks made by the magic weapon. If the item is a pickaxe, add the same amount of pickaxe damage.",
-      "zh": "将此武器未附魔伤害总额的<b><color=yellow>X</color></b>%作为穿刺伤害添加到魔法武器造成的攻击中。如果物品是镐，同样增加相同数量的镐击伤害。"
+      "src": "Increase this weapon's pierce damage by <b><color=yellow>X</color></b>%, and a pickaxe's mining damage by the same percentage. Only rolls on weapons that deal pierce damage.",
+      "zh": "此武器的穿刺伤害提高 <b><color=yellow>X</color></b>%，镐击伤害也提高相同比例。此词条仅会出现在可造成穿刺伤害的武器上。"
     },
     "mod_epicloot_me_addpiercingdamage_prefix1": {
       "src": "Spiked",
@@ -35799,8 +35837,8 @@
       "zh": "灌注闪电伤害 {0:0.#}%"
     },
     "mod_epicloot_me_addlightningdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as lightning damage to attacks made by the magic weapon.",
-      "zh": "将这把武器未附魔的总伤害的<b><color=yellow>X</color></b>%作为闪电伤害添加到魔法武器的攻击中。"
+      "src": "Add lightning damage to attacks made by the magic weapon, on average <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon. Each hit rolls anywhere from none to twice that.",
+      "zh": "魔法武器附加的闪电伤害平均为该武器未附魔总伤害的 <b><color=yellow>X</color></b>%。每次命中时，附加伤害会在零到该平均值的两倍之间随机。"
     },
     "mod_epicloot_me_addlightningdamage_prefix1": {
       "src": "Shocking",
@@ -35818,8 +35856,8 @@
       "zh": "灌注毒素伤害 {0:0.#}%"
     },
     "mod_epicloot_me_addpoisondamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as poison damage to attacks made by the magic weapon",
-      "zh": "将这把武器未附魔的总伤害的<b><color=yellow>X</color></b>%作为毒素伤害添加到魔法武器的攻击中"
+      "src": "Add poison damage equal to <b><color=yellow>X</color></b>% of this weapon's unenchanted physical damage, counting pierce three times, slash twice and blunt once. Elemental damage does not count.",
+      "zh": "附加相当于未附魔物理伤害 <b><color=yellow>X</color></b>% 的毒素伤害。计算时，穿刺伤害按三倍计，斩击按两倍计，钝击按原值计，元素伤害不计入。"
     },
     "mod_epicloot_me_addpoisondamage_prefix1": {
       "src": "Infected",
@@ -35834,8 +35872,8 @@
       "zh": "灌注灵魂伤害 {0:0.#}%"
     },
     "mod_epicloot_me_addspiritdamage_desc": {
-      "src": "Add <b><color=yellow>X</color></b>% of the total unenchanted damage of this weapon as spirit damage to attacks made by the magic weapon.",
-      "zh": "将这把武器未附魔的总伤害的<b><color=yellow>X</color></b>%作为灵魂伤害添加到魔法武器的攻击中。"
+      "src": "Add spirit damage equal to <b><color=yellow>X</color></b>% of this weapon's fire, frost, lightning and poison damage, including what other imbues add.",
+      "zh": "附加灵魂伤害，数值相当于此武器火焰、冰霜、闪电和毒素伤害总和的 <b><color=yellow>X</color></b>%，包括其他灌注附加的伤害。"
     },
     "mod_epicloot_me_addspiritdamage_prefix1": {
       "src": "Spirit",
@@ -36241,7 +36279,7 @@
     },
     "mod_epicloot_me_coinhoarder_desc": {
       "src": "Increases all weapon damage the more coins you carry, with strongly diminishing returns on large hoards. A higher value raises the bonus. The bracketed figure is the bonus at the coins you carry now.",
-      "zh": "背包中每 999 枚金币，使武器的各类型伤害提高 +<b><color=yellow>X</color></b>%。超过 2k 金币后收益急剧递减。"
+      "zh": "携带的金币越多，所有武器的伤害越高。大量囤积时，收益会明显递减。此词条数值越高，加成越大。括号内是按当前携带金币计算的加成。"
     },
     "mod_epicloot_me_coinhoarder_prefix1": {
       "src": "Tyrant's",
@@ -36427,7 +36465,7 @@
       "zh": "提尔之"
     },
     "mod_epicloot_me_doublejump_suffix1": {
-      "src": "of the Wind",
+      "src": "the Wind",
       "zh": "之风"
     },
     "mod_epicloot_me_waterwalk_display": {
@@ -36447,11 +36485,11 @@
       "zh": "水上行走"
     },
     "mod_epicloot_me_waterwalk_suffix1": {
-      "src": "of Water Walking",
+      "src": "Water Walking",
       "zh": "水上行走"
     },
     "mod_epicloot_me_waterwalk_suffix2": {
-      "src": "of Njord's Smooth Sea",
+      "src": "Njord's Smooth Sea",
       "zh": "耐约德平静之海"
     },
     "mod_epicloot_me_explosivearrows_display": {
@@ -36635,7 +36673,7 @@
       "zh": "血法技能 +{0}"
     },
     "mod_epicloot_me_addbloodmagicskill_desc": {
-      "src": "Increases the player's blood magic skill levels by +<b><color=yellow>X</color></b>. This may cause the skills' level to increase above 100.",
+      "src": "Increases the player's blood magic skill level by +<b><color=yellow>X</color></b>. This may cause the skill level to increase above 100.",
       "zh": "通过 +<b><color=yellow>X</color></b> 增加玩家的血法技能等级。这可能会导致技能等级超过100。"
     },
     "mod_epicloot_me_addbloodmagicskill_prefix1": {
@@ -36687,11 +36725,11 @@
       "zh": "通过 +<b><color=yellow>X</color></b> 增加玩家的元素魔法技能等级。这可能会导致技能等级超过100。"
     },
     "mod_epicloot_me_addelementalmagicskill_prefix1": {
-      "src": "Sorceror's",
+      "src": "Sorcerer's",
       "zh": "巫师的"
     },
     "mod_epicloot_me_addelementalmagicskill_suffix1": {
-      "src": "the Sorceror",
+      "src": "the Sorcerer",
       "zh": "巫师"
     },
     "mod_epicloot_me_addunarmedskill_display": {
@@ -36850,7 +36888,7 @@
       "zh": "荆棘伤害 +{0:0.#}%"
     },
     "mod_epicloot_me_reflectdamage_desc": {
-      "src": "Reflect <b><color=yellow>X</color></b>% of damage back to attacker",
+      "src": "Reflect <b><color=yellow>X</color></b>% of damage back to the attacker.",
       "zh": "将<b><color=yellow>X</color></b>%的伤害反射给攻击者。"
     },
     "mod_epicloot_me_reflectdamage_prefix1": {
@@ -36978,11 +37016,11 @@
     },
     "mod_epicloot_me_modifymovementspeedlowhealth_display": {
       "src": "Movement Speed +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "移动速度 +{0:0.#}%（生命值危急）"
+      "zh": "移动速度 +{0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifymovementspeedlowhealth_desc": {
       "src": "The player's movement speed is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的移动速度提高 <b><color=yellow>X</color></b>%。"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的移动速度提高 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifymovementspeedlowhealth_prefix1": {
       "src": "Quick",
@@ -36994,11 +37032,11 @@
     },
     "mod_epicloot_me_modifyhealthregenlowhealth_display": {
       "src": "Health Regen +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "生命值再生 +{0:0.#}%（生命值危急）"
+      "zh": "生命值回复 +{0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifyhealthregenlowhealth_desc": {
-      "src": "The player's health regene is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的生命值回复速度增加 <b><color=yellow>X</color></b>%。"
+      "src": "The player's health regen is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的生命值回复速度增加 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifyhealthregenlowhealth_prefix1": {
       "src": "Vigorous",
@@ -37010,11 +37048,11 @@
     },
     "mod_epicloot_me_modifystaminaregenlowhealth_display": {
       "src": "Stamina Regen +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "耐力再生 +{0:0.#}%（生命值危急）"
+      "zh": "耐力恢复 +{0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifystaminaregenlowhealth_desc": {
       "src": "The player's stamina regen is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的耐力回复速度增加 <b><color=yellow>X</color></b>%。"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的耐力回复速度增加 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifystaminaregenlowhealth_prefix1": {
       "src": "Recovering",
@@ -37026,11 +37064,11 @@
     },
     "mod_epicloot_me_modifyeitrregenlowhealth_display": {
       "src": "Eitr Regen +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "埃达再生 +{0:0.#}%（生命值危急）"
+      "zh": "埃达恢复 +{0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifyeitrregenlowhealth_desc": {
       "src": "The player's eitr regen is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于 30% 时，玩家的埃达再生提高 <b><color=yellow>X</color></b>%。"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的埃达回复速度增加 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifyeitrregenlowhealth_prefix1": {
       "src": "Focusing",
@@ -37042,11 +37080,11 @@
     },
     "mod_epicloot_me_modifyarmorlowhealth_display": {
       "src": "Armor +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "护甲 +{0:0.#}%（生命值危急）"
+      "zh": "护甲 +{0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifyarmorlowhealth_desc": {
       "src": "The player's total armor is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的总护甲值增加 <b><color=yellow>X</color></b>%。"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的总护甲值增加 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifyarmorlowhealth_prefix1": {
       "src": "Heavy",
@@ -37062,11 +37100,11 @@
     },
     "mod_epicloot_me_modifydamagelowhealth_display": {
       "src": "Damage +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "伤害 +{0:0.#}%（生命值危急）"
+      "zh": "伤害 +{0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifydamagelowhealth_desc": {
       "src": "The player's total damage is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的总伤害值增加 <b><color=yellow>X</color></b>%。"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的总伤害值增加 <b><color=yellow>X</color></b>%。"
     },
     "mod_epicloot_me_modifydamagelowhealth_prefix1": {
       "src": "Berserker's",
@@ -37078,11 +37116,11 @@
     },
     "mod_epicloot_me_modifyblockpowerlowhealth_display": {
       "src": "Block +{0:0.#}% (below {1:0.#}% health)",
-      "zh": "格挡 +{0:0.#}%（生命值危急）"
+      "zh": "格挡 +{0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifyblockpowerlowhealth_desc": {
       "src": "The player's block armor is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的格挡护甲增加 <b><color=yellow>X</color></b>%"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的格挡护甲增加 <b><color=yellow>X</color></b>%"
     },
     "mod_epicloot_me_modifyblockpowerlowhealth_prefix1": {
       "src": "Stopping",
@@ -37102,11 +37140,11 @@
     },
     "mod_epicloot_me_modifyparrylowhealth_display": {
       "src": "Parry {0:0.#}% (below {1:0.#}% health)",
-      "zh": "招架 {0:0.#}%（生命值危急）"
+      "zh": "招架 {0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifyparrylowhealth_desc": {
       "src": "The player's parry block armor, parry force, and parry bonus are increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的招架护甲、招架力量和招架加成增加 <b><color=yellow>X</color></b>%"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的招架护甲、招架力量和招架加成增加 <b><color=yellow>X</color></b>%"
     },
     "mod_epicloot_me_modifyparrylowhealth_prefix1": {
       "src": "Elusive",
@@ -37122,11 +37160,11 @@
     },
     "mod_epicloot_me_modifyattackspeedlowhealth_display": {
       "src": "Attack Speed {0:0.#}% (below {1:0.#}% health)",
-      "zh": "攻击速度 {0:0.#}%（生命值危急）"
+      "zh": "攻击速度 {0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_modifyattackspeedlowhealth_desc": {
       "src": "The player's attack speed is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家的攻击速度增加 <b><color=yellow>X</color></b>%"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家的攻击速度增加 <b><color=yellow>X</color></b>%"
     },
     "mod_epicloot_me_modifyattackspeedlowhealth_prefix1": {
       "src": "Striker's",
@@ -37138,11 +37176,11 @@
     },
     "mod_epicloot_me_avoiddamagetakenlowhealth_display": {
       "src": "Feint Increased by {0:0.#}% (below {1:0.#}% health)",
-      "zh": "闪避 {0:0.#}%（生命值危急）"
+      "zh": "闪避提高 {0:0.#}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_avoiddamagetakenlowhealth_desc": {
       "src": "The player's chance to avoid incoming attacks is increased by <b><color=yellow>X</color></b>% when below {1:0.#}% health.",
-      "zh": "当生命值低于30%时，玩家避免受到攻击的机会增加 <b><color=yellow>X</color></b>%"
+      "zh": "当生命值低于 {1:0.#}% 时，玩家避免受到攻击的机会增加 <b><color=yellow>X</color></b>%"
     },
     "mod_epicloot_me_avoiddamagetakenlowhealth_prefix1": {
       "src": "Artful Dodger's",
@@ -37154,11 +37192,11 @@
     },
     "mod_epicloot_me_lifesteallowhealth_display": {
       "src": "Lifesteal {0:0.0}% (below {1:0.#}% health)",
-      "zh": "吸血 {0:0.0}%（生命值危急）"
+      "zh": "吸血 {0:0.0}%（生命值低于 {1:0.#}% 时）"
     },
     "mod_epicloot_me_lifesteallowhealth_desc": {
       "src": "The player heals for <b><color=yellow>X</color></b>% of attack damage when below {1:0.#}% health.",
-      "zh": "当生命值低于 30% 时，玩家会恢复相当于攻击伤害 <b><color=yellow>X</color></b>% 的生命值。"
+      "zh": "当生命值低于 {1:0.#}% 时，回复相当于攻击伤害 <b><color=yellow>X</color></b>% 的生命值。"
     },
     "mod_epicloot_me_lifesteallowhealth_prefix1": {
       "src": "Valravn's",
@@ -37247,7 +37285,7 @@
     },
     "mod_epicloot_me_duelist_desc": {
       "src": "When using the magic weapon without anything in the player's off hand, its block armor is increased by +<b><color=yellow>X</color></b>% of the weapon's attack power, and its parry force is increased by +<b><color=yellow>X/2</color></b>% of the weapon's attack power.",
-      "zh": "当使用魔法武器且没有任何东西在玩家的副手时，武器的格挡护甲会增加武器攻击力的<b><color=yellow>X</color></b>%，招架力会增加武器攻击力的一半。"
+      "zh": "使用这把魔法武器且副手为空时，格挡护甲增加相当于武器攻击力 <b><color=yellow>X</color></b>% 的数值，招架力增加相当于武器攻击力 <b><color=yellow>X/2</color></b>% 的数值。"
     },
     "mod_epicloot_me_duelist_prefix1": {
       "src": "Duelist's",
@@ -37383,7 +37421,7 @@
       "zh": "双重魔法射击"
     },
     "mod_epicloot_me_doublemagicshot_desc": {
-      "src": "Elemental Magic attacks fire twice and use twice the amount of eitr",
+      "src": "Elemental Magic attacks fire twice and use twice the amount of eitr.",
       "zh": "元素魔法攻击会发射两次，并消耗两倍的埃达。"
     },
     "mod_epicloot_me_doublemagicshot_prefix1": {
@@ -37391,7 +37429,7 @@
       "zh": "元素加倍"
     },
     "mod_epicloot_me_doublemagicshot_suffix1": {
-      "src": "of Elemental Doubling",
+      "src": "Elemental Doubling",
       "zh": "元素加倍"
     },
     "mod_epicloot_me_triplebowshot": {
@@ -37399,15 +37437,15 @@
       "zh": "三重射击"
     },
     "mod_epicloot_me_triplebowshot_desc": {
-      "src": "Bow attacks fire 3x ammo, instead of one.",
-      "zh": "弓箭攻击每次射出 3 发弹药，而非 1 发。"
+      "src": "Bow attacks always fire three projectiles, each dealing <b><color=yellow>X</color></b>% of the shot's damage. Higher values also keep the arrows closer together.",
+      "zh": "弓箭攻击时同时射出三支箭，每支造成该次射击伤害的 <b><color=yellow>X</color></b>%。词条数值越高，三支箭的弹道越集中。"
     },
     "mod_epicloot_me_triplebowshot_prefix1": {
       "src": "Tripling",
       "zh": "三重"
     },
     "mod_epicloot_me_triplebowshot_suffix1": {
-      "src": "of Tripling",
+      "src": "Tripling",
       "zh": "的三重"
     },
     "mod_epicloot_me_spellsword_display": {
@@ -37415,7 +37453,7 @@
       "zh": "法术之刃 +{0}"
     },
     "mod_epicloot_me_spellsword_desc": {
-      "src": "Converts a 50% of usage cost to eitr, increases damage by +<b><color=yellow>X%</color></b>.",
+      "src": "Converts 50% of the attack's cost to eitr and increases damage by +<b><color=yellow>X%</color></b>.",
       "zh": "将 50% 的使用消耗转化为埃达，并使伤害提高 +<b><color=yellow>X%</color></b>。"
     },
     "mod_epicloot_me_spellsword_prefix1": {
@@ -37439,23 +37477,23 @@
       "zh": "强壮"
     },
     "mod_epicloot_me_bulkup_suffix1": {
-      "src": "of Bulking",
+      "src": "Bulking",
       "zh": "的强壮"
     },
     "mod_epicloot_me_eitrweave_display": {
-      "src": "Eitr Weaving +{0}",
-      "zh": "埃达编织 +{0}"
+      "src": "Eitr Weaving +{0:0.#}%",
+      "zh": "埃达编织 +{0:0.#}%"
     },
     "mod_epicloot_me_eitrweave_desc": {
-      "src": "Performing a parry restores +<b><color=yellow>X</color></b> Eitr.",
-      "zh": "招架可恢复 +<b><color=yellow>X</color></b> 埃达。"
+      "src": "Performing a parry restores <b><color=yellow>{0:0.#}%</color></b> of your max Eitr.",
+      "zh": "招架时回复最大埃达的 <b><color=yellow>{0:0.#}%</color></b>。"
     },
     "mod_epicloot_me_eitrweave_prefix1": {
       "src": "Weaving",
       "zh": "编织"
     },
     "mod_epicloot_me_eitrweave_suffix1": {
-      "src": "of Weaving",
+      "src": "Weaving",
       "zh": "的编织"
     },
     "mod_epicloot_me_dartingthoughts_display": {
@@ -37471,7 +37509,7 @@
       "zh": "流动性"
     },
     "mod_epicloot_me_dartingthoughts_suffix1": {
-      "src": "of Darting Thoughts",
+      "src": "Darting Thoughts",
       "zh": "的闪烁思绪"
     },
     "mod_epicloot_me_headhunter_display": {
@@ -37498,11 +37536,11 @@
       ]
     },
     "mod_epicloot_me_dodgebuff_suffix1": {
-      "src": "of Dodging",
+      "src": "Dodging",
       "zh": "的闪避"
     },
     "mod_epicloot_me_dodgebuff_desc": {
-      "src": "Dodging an enemy melee attack grants a buff increasing damage for 10 seconds. Can not be refreshed until the buff expires or is removed.",
+      "src": "Dodging an enemy melee attack grants a buff increasing damage for 10 seconds. Cannot be refreshed until the buff expires or is removed.",
       "zh": "闪避敌人的近战攻击后获得一个提高伤害的增益，持续 10 秒。在增益消失或被移除前无法刷新。"
     },
     "mod_epicloot_me_dodgebuff_display": {
@@ -37510,11 +37548,11 @@
       "zh": "闪避增益 +{0}%"
     },
     "mod_epicloot_me_offsetattack_prefix1": {
-      "src": "OffSet",
+      "src": "Offset",
       "zh": "偏差"
     },
     "mod_epicloot_me_offsetattack_suffix1": {
-      "src": "of OffSetting",
+      "src": "Offsetting",
       "zh": "的偏差"
     },
     "mod_epicloot_me_offsetattack_desc": {
@@ -37522,7 +37560,7 @@
       "zh": "攻击连段中的第三段若能卡准敌人近战攻击的时机，则提供摇晃免疫与减伤。"
     },
     "mod_epicloot_me_offsetattack_display": {
-      "src": "OffSet Attack +{0}%",
+      "src": "Offset Attack +{0}%",
       "zh": "偏差攻击 +{0}%"
     },
     "mod_epicloot_me_chainlightning": {
@@ -37530,15 +37568,15 @@
       "zh": "连锁闪电 +{0}%"
     },
     "mod_epicloot_me_chainlightning_prefix1": {
-      "src": "Chain Lightning ",
+      "src": "Chain Lightning",
       "zh": "连锁闪电 "
     },
     "mod_epicloot_me_chainlightning_suffix1": {
-      "src": "of Chain Lightning",
+      "src": "Chain Lightning",
       "zh": "的连锁闪电"
     },
     "mod_epicloot_me_chainlightning_desc": {
-      "src": "Spawns ChainLightning at +15% chance on hit. Deals +{0}% damage.",
+      "src": "15% chance on hit to spawn chain lightning that deals +{0}% damage.",
       "zh": "命中时有 15% 几率触发连锁闪电，造成 +{0}% 伤害。"
     },
     "mod_epicloot_me_chainlightning_display": {
@@ -37546,11 +37584,11 @@
       "zh": "连锁闪电 +{0}%"
     },
     "mod_epicloot_me_apportation_prefix1": {
-      "src": "Aportating",
+      "src": "Apporting",
       "zh": "传送"
     },
     "mod_epicloot_me_apportation_suffix1": {
-      "src": "of Apportation",
+      "src": "Apportation",
       "zh": "的传送"
     },
     "mod_epicloot_me_apportation": {
@@ -37597,7 +37635,7 @@
     },
     "mod_epicloot_set_me_frostdamageaoe_display": {
       "src": "Frost Cone: +{0:0.#}% weapon damage",
-      "zh": "造成冰霜伤害的近战攻击在攻击者正前方形成锥形范围，额外造成武器伤害的50%作为冰霜伤害。"
+      "zh": "冰霜锥：+{0:0.#}% 武器伤害"
     },
     "mod_epicloot_set_me_berserker": {
       "src": "Berserker [Activated]: Up to +200% damage",
@@ -38449,7 +38487,7 @@
       "zh": "白柄火龙剑"
     },
     "mod_epicloot_l_dyrnwyn_desc": {
-      "src": "Sword of King Ryhdderch Hael the Generous. When drawn by a worthy soul, the entire blade blazes with fire.",
+      "src": "Sword of King Rhydderch Hael the Generous. When drawn by a worthy soul, the entire blade blazes with fire.",
       "zh": "慷慨的雷德赫·哈尔国王之剑。若有配得上它的英魂拔剑出鞘，整柄剑刃便会燃起熊熊烈焰。"
     },
     "mod_epicloot_l_sleipnirshoof": {
@@ -38457,7 +38495,7 @@
       "zh": "斯莱普尼尔的蹄"
     },
     "mod_epicloot_l_sleipnirshoof_desc": {
-      "src": "A gnarled and mummified horse's foreleg. The hoof is incredibly hard and sharp. Those who weild it feel the urge to gallop.",
+      "src": "A gnarled and mummified horse's foreleg. The hoof is incredibly hard and sharp. Those who wield it feel the urge to gallop.",
       "zh": "一条扭曲而干瘪的马的前腿。蹄部非常坚硬而锋利。那些持有它的人会感到狂奔的冲动。"
     },
     "mod_epicloot_l_gungnir": {
@@ -38473,7 +38511,7 @@
       "zh": "姆约尔尼尔，索尔之锤"
     },
     "mod_epicloot_l_mjolnir_desc": {
-      "src": "\"Mjolnir hurled forth towards the savage crew, and slew all the mountain-giants, who with Hyimir had him pursued.\" -Hymiskvida, Poetic Edda",
+      "src": "\"Mjolnir hurled forth towards the savage crew, and slew all the mountain-giants, who with Hymir had him pursued.\" -Hymiskvida, Poetic Edda",
       "zh": "“姆约尔尼尔向那蛮族之众飞掷而去，诛杀了所有与希米尔一同追击他的山巨人。”——《诗体埃达》·《希米尔之歌》"
     },
     "mod_epicloot_l_lokis": {
@@ -38505,7 +38543,7 @@
       "zh": "格拉姆"
     },
     "mod_epicloot_l_gram_desc": {
-      "src": "The blade pulled from the tree, broken by Odin and reforged by dwarves, the slayer of Fafnir- it is the legendary blade itself!",
+      "src": "The blade pulled from the tree, broken by Odin and reforged by dwarves, the slayer of Fafnir - it is the legendary blade itself!",
       "zh": "从树中拔出的利刃，被奥丁折断、由矮人重铸，曾斩杀法夫尼尔——它就是传说之剑本尊！"
     },
     "mod_epicloot_l_angurvadal": {
@@ -38521,11 +38559,11 @@
       "zh": "破碎之物"
     },
     "mod_epicloot_l_shard_desc": {
-      "src": "Forged from shards harvested from the shattered edges of reality iself, from when Valheim was sundered from the realms.",
+      "src": "Forged from shards harvested from the shattered edges of reality itself, from when Valheim was sundered from the realms.",
       "zh": "以现实崩碎边缘处采集的碎片锻造而成——那是在英灵神殿被从诸界割裂之时。"
     },
     "mod_epicloot_l_gunnar": {
-      "src": "Atgier of Sagas",
+      "src": "Atgeir of Sagas",
       "zh": "萨迦战戟"
     },
     "mod_epicloot_l_gunnar_desc": {
@@ -38537,7 +38575,7 @@
       "zh": "斯卡迪的狩猎"
     },
     "mod_epicloot_l_skadi_desc": {
-      "src": "The favored weapon of the goddess of the hunt, it's weilder is imbued with the swiftness of her legendary skis.",
+      "src": "The favored weapon of the goddess of the hunt, its wielder is imbued with the swiftness of her legendary skis.",
       "zh": "狩猎女神最钟爱的武器，持有者能获得她那双传奇雪板般的迅捷。"
     },
     "mod_epicloot_l_ullr": {
@@ -38561,7 +38599,7 @@
       "zh": "黑太阳的怨恨"
     },
     "mod_epicloot_l_spite_desc": {
-      "src": "In the aftermath of a epic, primordial battle, an illusive Celestial Being forged this weapon to spite the Black Sun.",
+      "src": "In the aftermath of an epic, primordial battle, an elusive Celestial Being forged this weapon to spite the Black Sun.",
       "zh": "一场史诗般的洪荒大战之后，一位缥缈的天界存在为向黑太阳泄愤，锻造了这件武器。"
     },
     "mod_epicloot_l_lind": {
@@ -38569,7 +38607,7 @@
       "zh": "林迪斯法恩的信息"
     },
     "mod_epicloot_l_lind_desc": {
-      "src": "Let all those who think they are safe and forever protected know- Odin's war is coming.",
+      "src": "Let all those who think they are safe and forever protected know - Odin's war is coming.",
       "zh": "让所有自以为安全、自认永受庇护的人都明白——奥丁的战争即将到来。"
     },
     "mod_epicloot_l_hofund": {

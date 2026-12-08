@@ -1,4 +1,4 @@
-{
+﻿{
   "meta": {
     "schema": 4,
     "targetGuid": "shudnal.Seasons",
@@ -1588,5 +1588,92 @@
         }
       }
     }
-  }
+  },
+  "strings": {
+    "Rebuild Seasons texture cache": {
+      "src": "Rebuild Seasons texture cache",
+      "zh": "重建四季纹理缓存",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "resetseasonscache - Rebuild Seasons texture cache": {
+      "src": "resetseasonscache - Rebuild Seasons texture cache",
+      "zh": "resetseasonscache - 重建四季纹理缓存",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Start the game before rebuilding cache": {
+      "src": "Start the game before rebuilding cache",
+      "zh": "请进入世界后再重建缓存",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Texture cache rebuilding process started": {
+      "src": "Texture cache rebuilding process started",
+      "zh": "开始重建纹理缓存",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Show the local seasonal ice sliding state without changing gameplay.": {
+      "src": "Show the local seasonal ice sliding state without changing gameplay.",
+      "zh": "查看本地冰面滑行状态。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "seasons_sliding - Show the local seasonal ice sliding state without changing gameplay.": {
+      "src": "seasons_sliding - Show the local seasonal ice sliding state without changing gameplay.",
+      "zh": "seasons_sliding - 查看本地冰面滑行状态。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^state=(vanilla|inactive)$",
+      "replacement": "滑行状态=$1",
+      "scope": "local",
+      "chain": true,
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^滑行状态=vanilla$",
+      "replacement": "滑行状态：原版",
+      "scope": "local",
+      "chain": true,
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^滑行状态=inactive$",
+      "replacement": "滑行状态：未激活",
+      "scope": "local",
+      "chain": true,
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "replacement": "状态=${1} 在冰面上=${2} 速度=${3} 奔跑速度=${4} 速度比例=${5}% 稳定助跑=${6}/${7} 蓄力=${8}/${9} 就绪=${10} 滑行=${11}/${12} 动画=${13} 状态切换=${14} 原因=${15} 视野偏移=${16} 脚步频率挂钩=${17} 视野挂钩=${18} 已滑行=${19}",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "pattern": "^state=(\\S+?) grounded=(\\S+?) speed=(\\S+?) runSpeed=(\\S+?) ratio=(\\S+?)% steady=(\\S+?)/(\\S+?) charge=(\\S+?)/(\\S+?) ready=(\\S+?) glide=(\\S+?)/(\\S+?) animation=(\\S+?) transitions=(\\S+?) reason=(\\S+?) fovOffset=(\\S+?) cadenceHook=(\\S+?) fovHook=(\\S+?) glideElapsed=(\\S+?)$"
+    }
+  ]
 }

@@ -2,10 +2,10 @@
   "meta": {
     "schema": 4,
     "targetGuid": "_shudnal.ConfigurationManager",
-    "targetName": "ConfigurationManager",
-    "targetVersion": "1.1.27",
+    "targetName": "Valheim Configuration Manager",
+    "targetVersion": "1.1.28",
     "displayName": "ConfigurationManager - 配置管理器",
-    "md5": "d7d9193e9c3f941fdebba1d7608329c6",
+    "md5": "7609572a0076b453b220d62715e21d44",
     "size": 189952
   },
   "objects": {
@@ -37,7 +37,7 @@
         "name": "隐藏单一分类标题",
         "desc": {
           "src": "Show section title for plugins with only one section",
-          "zh": "为只有单个分类的插件显示分类标题"
+          "zh": "启用后，只有一个分类的插件会隐藏该分类的标题。"
         }
       },
       "General::Logging enabled": {
@@ -107,11 +107,11 @@
         "name": "快捷键显示格式",
         "desc": {
           "src": "How keyboard shortcuts are displayed in Configuration Manager. BepInEx: main key first; ModifiersFirst: held keys first; Descriptive: Hold ..., press ... . Does not affect bindings or saved values.",
-          "zh": "配置管理器里快捷键的显示方式。BepInEx 为主键在前；ModifiersFirst 为按住键在前；Descriptive 显示成「按住……，按下……」。不影响实际绑定与已保存的值。"
+          "zh": "配置管理器里快捷键的显示方式。BepInEx 将主键放在前面；「修饰键在前」先列出需要按住的键；「文字说明」显示成「按住……，再按……」。仅影响显示，实际绑定和保存值沿用原设置。"
         },
-        "value:BepInEx": "",
-        "value:ModifiersFirst": "修饰在前",
-        "value:Descriptive": "描述型"
+        "value:BepInEx": "BepInEx（主键在前）",
+        "value:ModifiersFirst": "修饰键在前",
+        "value:Descriptive": "文字说明"
       },
       "General - Window::Split View": {
         "name": "分栏视图",
@@ -2234,7 +2234,7 @@
     },
     "Show section title for plugins with only one section": {
       "src": "Show section title for plugins with only one section",
-      "zh": "为只有单个分类的插件显示分类标题",
+      "zh": "启用后，只有一个分类的插件会隐藏该分类的标题。",
       "homes": [
         "method:ConfigurationManager.ConfigurationManager.Awake"
       ],
@@ -2338,7 +2338,7 @@
     },
     "Hotkey display format": {
       "src": "Hotkey display format",
-      "zh": "热键显示格式",
+      "zh": "快捷键显示格式",
       "homes": [
         "method:ConfigurationManager.ConfigurationManager.Awake"
       ],
@@ -2346,7 +2346,7 @@
     },
     "How keyboard shortcuts are displayed in Configuration Manager. BepInEx: main key first; ModifiersFirst: held keys first; Descriptive: Hold ..., press ... . Does not affect bindings or saved values.": {
       "src": "How keyboard shortcuts are displayed in Configuration Manager. BepInEx: main key first; ModifiersFirst: held keys first; Descriptive: Hold ..., press ... . Does not affect bindings or saved values.",
-      "zh": "配置管理器里快捷键的显示方式。BepInEx 为主键在前；ModifiersFirst 为按住键在前；Descriptive 显示成「按住……，按下……」。不影响实际绑定与已保存的值。",
+      "zh": "配置管理器里快捷键的显示方式。BepInEx 将主键放在前面；「修饰键在前」先列出需要按住的键；「文字说明」显示成「按住……，再按……」。仅影响显示，实际绑定和保存值沿用原设置。",
       "homes": [
         "method:ConfigurationManager.ConfigurationManager.Awake"
       ],
@@ -10360,7 +10360,7 @@
     },
     "Mode: AlwaysServerControlled": {
       "src": "Mode: AlwaysServerControlled",
-      "zh": "模式：始终由服务器受控",
+      "zh": "模式：始终由服务器控制",
       "seg": "tips"
     },
     "00 - Server": {
@@ -17405,6 +17405,46 @@
       "src": "Valheim Configuration Manager",
       "zh": "英灵神殿配置管理器",
       "from": "legacy"
+    },
+    "Server-controlled setting": {
+      "src": "Server-controlled setting",
+      "zh": "由服务器控制的设置"
+    },
+    "Client-controlled setting": {
+      "src": "Client-controlled setting",
+      "zh": "由客户端控制的设置"
+    },
+    "Synchronization provider: Conditional Config Sync": {
+      "src": "Synchronization provider: Conditional Config Sync",
+      "zh": "同步提供方：条件配置同步"
+    },
+    "Mode: AlwaysClientControlled": {
+      "src": "Mode: AlwaysClientControlled",
+      "zh": "模式：始终由客户端控制"
+    },
+    "Mod default: Server-controlled": {
+      "src": "Mod default: Server-controlled",
+      "zh": "MOD 默认：服务器控制"
+    },
+    "Mod default: Client-controlled": {
+      "src": "Mod default: Client-controlled",
+      "zh": "MOD 默认：客户端控制"
+    },
+    "Click to switch policy to Server-controlled": {
+      "src": "Click to switch policy to Server-controlled",
+      "zh": "点击切换为服务器控制"
+    },
+    "Click to switch policy to Client-controlled": {
+      "src": "Click to switch policy to Client-controlled",
+      "zh": "点击切换为客户端控制"
+    },
+    "Server policy override: ForceServerControlled": {
+      "src": "Server policy override: ForceServerControlled",
+      "zh": "服务器策略覆盖：强制由服务器控制"
+    },
+    "Server policy override: ForceClientControlled": {
+      "src": "Server policy override: ForceClientControlled",
+      "zh": "服务器策略覆盖：强制由客户端控制"
     }
   },
   "patterns": [
@@ -17445,15 +17485,6 @@
       ]
     },
     {
-      "template": "{0} setting\nSynchronization provider: Conditional Config Sync\nMode: {1}\nMod default: {2}\nServer policy override: {3}\nServer policy: No override; using mod default\nClick to switch policy to {4}\nPolicy control: Requires administrator access\nPolicy control: Requires a compatible active server session\nPolicy control: Fixed by the mod\nPolicy control: Fixed by the mod",
-      "replacement": "{0} 设置\n同步提供方：服务器配置同步\n模式：{1}\n模组默认值：{2}\n服务器策略覆盖：{3}\n服务器策略：无覆盖；使用模组默认值\n点击将策略切换为 {4}\n策略控制：需要管理员权限\n策略控制：需要兼容的活动服务器会话\n策略控制：由模组固定\n策略控制：由模组固定",
-      "scope": "local",
-      "evidence": "scan",
-      "homes": [
-        "method:ConfigurationManager.ConfigSynchronizationInfo/ConditionalConfigSynchronizationInfo.GetState"
-      ]
-    },
-    {
       "template": "Server-controlled setting\nSynchronization provider: {0}\nPolicy control: Fixed by the synchronization provider",
       "replacement": "服务器控制的设置\n同步提供方：{0}\n策略控制：由同步提供方固定",
       "scope": "local",
@@ -17461,352 +17492,22 @@
       "homes": [
         "method:ConfigurationManager.ConfigSynchronizationInfo/ReflectedBooleanSynchronizationInfo.CreateServerControlledState"
       ]
+    },
+    {
+      "template": "Hold {0}, press {1}",
+      "replacement": "按住 {0}，再按 {1}",
+      "scope": "local",
+      "homes": [
+        "method:ConfigurationManager.ConfigurationManager.FormatKeyboardShortcut"
+      ]
+    },
+    {
+      "template": "Error:\n{0}",
+      "replacement": "错误：\n{0}",
+      "scope": "local",
+      "homes": [
+        "method:ConfigurationManager.SettingEditWindow.DrawSettingValue"
+      ]
     }
-  ],
-  "tokens": {
-    "ecf_rarity_normal": {
-      "src": "Normal",
-      "zh": "普通",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "hs_common_edit": {
-      "src": "Edit",
-      "zh": "编辑",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "hs_common_save": {
-      "src": "Save",
-      "zh": "保存",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "ironbound_ui_section_qualityoflife_delete_title": {
-      "src": "Delete",
-      "zh": "删除",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "hs_common_list": {
-      "src": "List",
-      "zh": "列表",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "valheim_vehicles_shared_keys_reset": {
-      "src": "Reset",
-      "zh": "重置",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "hs_common_clear": {
-      "src": "Clear",
-      "zh": "清除",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "ecr_altar_none": {
-      "src": "None",
-      "zh": "无"
-    },
-    "ironbound_ui_section_hud_crafting_title": {
-      "src": "Crafting",
-      "zh": "制作"
-    },
-    "ironbound_ui_section_gameplay_charcoalkiln_title": {
-      "src": "Charcoal Kiln",
-      "zh": "木炭窑"
-    },
-    "ironbound_ui_section_gameplay_fermenter_title": {
-      "src": "Fermenter",
-      "zh": "发酵桶"
-    },
-    "ecr_book_col_speed": {
-      "src": "Speed",
-      "zh": "速度"
-    },
-    "ecf_class_greatsword": {
-      "src": "Greatswords",
-      "zh": "巨剑"
-    },
-    "ecf_class_battleaxe": {
-      "src": "Battleaxes",
-      "zh": "战斧"
-    },
-    "ecf_class_sledge": {
-      "src": "Sledges",
-      "zh": "大锤"
-    },
-    "ecf_class_atgeir": {
-      "src": "Atgeirs",
-      "zh": "长柄斧"
-    },
-    "ironbound_ui_enum_bottomleft": {
-      "src": "Bottom Left",
-      "zh": "左下"
-    },
-    "ecr_book_col_chance": {
-      "src": "Chance",
-      "zh": "几率"
-    },
-    "ecf_table_level_6": {
-      "src": "Mistlands",
-      "zh": "迷雾之地"
-    },
-    "ironbound_ui_enum_vanilla": {
-      "src": "Vanilla",
-      "zh": "原版"
-    },
-    "ironbound_ui_control_unbound": {
-      "src": "Not set",
-      "zh": "未设置"
-    },
-    "mp_choice_short": {
-      "src": "Short",
-      "zh": "短胡须1",
-      "homes": [
-        "method:ConfigurationManager.SettingEditWindow..cctor"
-      ]
-    },
-    "mp_norse_m_hljod": {
-      "src": "Hidden",
-      "zh": "隐藏",
-      "homes": [
-        "method:ConfigurationManager.SettingEntryBase.SetFromAttributes"
-      ]
-    },
-    "mod_epicloot_cfg_page_advanced": {
-      "src": "Advanced",
-      "zh": "高级",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake",
-        "method:ConfigurationManager.SettingEntryBase.SetFromAttributes"
-      ]
-    },
-    "ok_recipe_view_compact": {
-      "src": "Compact list",
-      "zh": "紧凑列表",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "mp_hall_edit": {
-      "src": "Edit",
-      "zh": "编辑",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "ok_recipe_search": {
-      "src": "Search",
-      "zh": "搜索",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "ok_bp_newfolder": {
-      "src": "New folder",
-      "zh": "新建文件夹",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "mp_armpaint_apply": {
-      "src": "Apply",
-      "zh": "应用",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "mp_choice_text": {
-      "src": "Text",
-      "zh": "文本",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "ok_recipe_view_list": {
-      "src": "List",
-      "zh": "列表",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager.Awake"
-      ]
-    },
-    "mp_siege_board_start": {
-      "src": "Start",
-      "zh": "开始",
-      "homes": [
-        "method:ConfigurationManager.ConfigurationManager/FejdStartup_Start_MenuButton"
-      ]
-    },
-    "mp_stchoice_kind_fermenter": {
-      "src": "Fermenter",
-      "zh": "发酵桶"
-    },
-    "mp_admin_faction_animalsveg": {
-      "src": "Animals",
-      "zh": "动物"
-    },
-    "mod_epicloot_bounties_prefix_rage": {
-      "src": "Rage",
-      "zh": "怒气"
-    },
-    "mp_norse_m_modr": {
-      "src": "Focus",
-      "zh": "专注"
-    },
-    "autofuel_cfg_isOn_name": {
-      "src": "IsOn",
-      "zh": "已开启"
-    },
-    "brc_skin_color": {
-      "src": "Skin Color",
-      "zh": "肤色"
-    },
-    "mp_hall_key_move": {
-      "src": "Move",
-      "zh": "移动"
-    },
-    "mp_fish_biome_ocean": {
-      "src": "Ocean",
-      "zh": "无尽之海"
-    },
-    "ok_bench_share": {
-      "src": "Share",
-      "zh": "共享",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletonaxeman": {
-      "src": "Skeleton Axeman",
-      "zh": "骷髅斧手",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletonbonebreaker": {
-      "src": "Skeleton Bonebreaker",
-      "zh": "骷髅碎骨者",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletonbowman": {
-      "src": "Skeleton Bowman",
-      "zh": "骷髅弓手",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletoncrossbowman": {
-      "src": "Skeleton Crossbowman",
-      "zh": "骷髅弩手",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletoncutthroat": {
-      "src": "Skeleton Cutthroat",
-      "zh": "骷髅刺客",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletonhalberdier": {
-      "src": "Skeleton Halberdier",
-      "zh": "骷髅长戟兵",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletonspearman": {
-      "src": "Skeleton Spearman",
-      "zh": "骷髅矛手",
-      "zhsrc": "reuse"
-    },
-    "enemy_ecp_skeletonswordsman": {
-      "src": "Skeleton Swordsman",
-      "zh": "骷髅剑士",
-      "zhsrc": "reuse"
-    },
-    "mp_choice_coal": {
-      "src": "Coal",
-      "zh": "木炭",
-      "zhsrc": "reuse"
-    },
-    "tag_resistance_resistant_bal": {
-      "src": "Resistant",
-      "zh": "抗性",
-      "zhsrc": "reuse"
-    },
-    "mp_tamewin_traits": {
-      "src": "Traits",
-      "zh": "特质",
-      "zhsrc": "reuse"
-    },
-    "mp_qol_weather_mist": {
-      "src": "Mist",
-      "zh": "迷雾"
-    },
-    "DA_seek_search": {
-      "src": "Search",
-      "zh": "搜索",
-      "from": "backfill-20261016"
-    },
-    "mp_lname_n_bow_2": {
-      "src": "String",
-      "zh": "弦"
-    },
-    "mp_choice_normal": {
-      "src": "Normal",
-      "zh": "普通"
-    },
-    "mp_panel_reset": {
-      "src": "Reset",
-      "zh": "重置"
-    },
-    "fairy_fenring_ap_cancel": {
-      "src": "Cancel",
-      "zh": "取消"
-    },
-    "mp_admin_clear": {
-      "src": "Clear",
-      "zh": "清除"
-    },
-    "mp_admin_delete": {
-      "src": "Delete",
-      "zh": "删除"
-    },
-    "mp_audit_filter_settings": {
-      "src": "Settings",
-      "zh": "设置"
-    },
-    "mp_choice_green": {
-      "src": "Green",
-      "zh": "绿色"
-    },
-    "mp_tabs_cancel": {
-      "src": "Cancel",
-      "zh": "取消"
-    },
-    "sls_cfg_button_save": {
-      "src": "Save",
-      "zh": "保存"
-    },
-    "vnpc_book_traits": {
-      "src": "Character",
-      "zh": "角色"
-    },
-    "vnpc_opt_rename": {
-      "src": "Rename",
-      "zh": "重命名"
-    },
-    "vnpc_rain_normal": {
-      "src": "Normal",
-      "zh": "正常"
-    },
-    "vnpc_resource_search": {
-      "src": "Search",
-      "zh": "搜索"
-    },
-    "vnpc_trade_close": {
-      "src": "Close",
-      "zh": "关闭"
-    }
-  }
+  ]
 }

@@ -64,11 +64,7 @@
         }
       },
       "1. General::Kill destroys spawners": {
-        "name": "清除命令销毁生成器",
-        "desc": {
-          "src": "Destroys spawners when using kill commands",
-          "zh": "使用 kill 类命令时销毁生成器"
-        }
+        "name": "默认允许清除生成器（旧选项）"
       },
       "1. General::Automatic fly mode": {
         "name": "自动飞行模式",
@@ -1923,7 +1919,7 @@
     },
     "Kill destroys spawners": {
       "src": "Kill destroys spawners",
-      "zh": "清除命令销毁生成器",
+      "zh": "默认允许清除生成器（旧选项）",
       "homes": [
         "method:ServerDevcommands.Settings.Init"
       ],
@@ -4596,7 +4592,7 @@
     },
     {
       "template": "{0} set to {1}.",
-      "replacement": "",
+      "replacement": "已将 {0} 设为 {1}。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -4874,56 +4870,38 @@
       "faces": [
         "api:Terminal.AddString"
       ]
-    }
-  ],
-  "tokens": {
-    "hs_common_hide": {
-      "src": "Hide",
-      "zh": "隐藏",
-      "homes": [
-        "method:Service.TextInput_OnCancel_Patch"
+    },
+    {
+      "pattern": "^Killed (\\d+) monsters\\.$",
+      "replacement": "已击杀 $1 只怪物。",
+      "scope": "local",
+      "faces": [
+        "api:MessageHud.ShowMessage"
       ]
     },
-    "ecr_recap_type_self": {
-      "src": "self",
-      "zh": "自身\tD",
-      "homes": [
-        "method:Service.PlayerInfo..ctor"
+    {
+      "pattern": "^Killed (\\d+) monsters & (\\d+) spawners\\.$",
+      "replacement": "已击杀 $1 只怪物并摧毁 $2 个生成器。",
+      "scope": "local",
+      "faces": [
+        "api:MessageHud.ShowMessage"
       ]
     },
-    "caption_player": {
-      "src": "Player",
-      "zh": "玩家",
-      "homes": [
-        "method:ServerDevcommands.ResetDungeonCommand..cctor",
-        "method:Service.Selector..cctor",
-        "method:Service.Selector.GetHovered",
-        "method:Service.Selector/<>c.<GetSafePrefabs>b__16_0"
+    {
+      "pattern": "^([0-9.,eE+\\-]+) damage applied to: (.*)$",
+      "replacement": "已对 $2 造成 $1 点伤害。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
       ]
     },
-    "hs_store_amount": {
-      "src": "Amount",
-      "zh": "数量",
-      "homes": [
-        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_0",
-        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_14",
-        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_16",
-        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_2",
-        "method:ServerDevcommands.DefaultAutoComplete/<>c.<Register>b__0_21",
-        "method:ServerDevcommands.InventoryCommand/<>c.<.ctor>b__5_1"
-      ]
-    },
-    "caption_healing": {
-      "src": "healing",
-      "zh": "治疗"
-    },
-    "ironbound_ui_section_gameplay_server_title": {
-      "src": "Server",
-      "zh": "服务器",
-      "homes": [
-        "method:ServerDevcommands.ServerChat.GetServerUserId",
-        "method:ServerDevcommands.Settings.Init"
+    {
+      "pattern": "^([0-9.,eE+\\-]+) healing applied to: (.*)$",
+      "replacement": "已为 $2 恢复 $1 点生命值。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
       ]
     }
-  }
+  ]
 }

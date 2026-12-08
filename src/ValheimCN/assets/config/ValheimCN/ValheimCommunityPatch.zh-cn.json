@@ -46,23 +46,23 @@
         "value:True": "开启"
       },
       "Fixes - Terrain::Fix Swamp Plains Shore Seams": {
-        "name": "修复沼泽与平原交界的海岸接缝",
+        "name": "修复泥泞沼泽与北境平原的海岸接缝",
         "desc": {
           "src": "(client) Stops shores where swamp blends into plains from showing the Ashlands shoreline in hard straight lines along the zone grid, by bridging the two with a strip of other ground (see Swamp Plains Bridge Ground).",
-          "zh": "（客户端）在泥泞沼泽与北境平原之间加入过渡地面，避免交界海岸沿区块边界出现灰烬之地的笔直接缝。材质由「沼泽与平原间的过渡地面」决定。"
+          "zh": "（客户端）在泥泞沼泽与北境平原之间加入过渡地面，避免交界海岸沿区块边界出现灰烬之地的笔直接缝。材质由「泥泞沼泽与北境平原的过渡地面」决定。"
         },
         "value:False": "关闭",
         "value:True": "开启"
       },
       "Fixes - Terrain::Swamp Plains Blend Sharpness": {
-        "name": "沼泽与平原过渡锐度",
+        "name": "泥泞沼泽与北境平原过渡锐度",
         "desc": {
           "src": "How narrow the strip where swamp meets plains is: 1 blends across the whole 64m tile, higher narrows it (about 11m at 3, 9m at 4). A black forest strip stays at least about 5m wide.",
           "zh": "控制泥泞沼泽与北境平原之间的过渡宽度。设为 1 会跨整块 64 米地形混合，数值越大越窄，3 约为 11 米，4 约为 9 米。黑暗林山材质的过渡带至少约 5 米宽。"
         }
       },
       "Fixes - Terrain::Swamp Plains Bridge Ground": {
-        "name": "沼泽与平原间的过渡地面",
+        "name": "泥泞沼泽与北境平原的过渡地面",
         "desc": {
           "src": "The ground drawn in the strip where swamp meets plains. BlackForest keeps the Ashlands look out entirely; Ashlands is closer to the game's look, with the shoreline following the crossover instead of the zone grid.",
           "zh": "指定交界处的地面材质。黑暗林山材质可完全遮住灰烬之地外观，灰烬之地材质更接近原版，海岸线会随交界地势变化。"
@@ -107,19 +107,19 @@
         "value:True": "开启"
       },
       "Fixes - Terrain::Fix Plains Border Shine": {
-        "name": "修复平原边缘反光",
+        "name": "修复北境平原边缘反光",
         "desc": {
           "src": "(client) Stops ground where black forest blends into plains being drawn as glossy as wet Mistlands ground, putting a narrow meadows strip between them (see Black Forest Plains Blend Sharpness).",
-          "zh": "（客户端）在黑暗林山和北境平原间加入窄条青青草原地面，消除交界处如湿润迷雾之地般的反光。可调「黑暗林山与平原过渡锐度」。"
+          "zh": "（客户端）在黑暗林山和北境平原间加入窄条青青草原地面，消除交界处如湿润迷雾之地般的反光。可调「黑暗林山与北境平原过渡锐度」。"
         },
         "value:False": "关闭",
         "value:True": "开启"
       },
       "Fixes - Terrain::Black Forest Plains Blend Sharpness": {
-        "name": "黑暗林山与平原过渡锐度",
+        "name": "黑暗林山与北境平原过渡锐度",
         "desc": {
           "src": "How quickly black forest and plains ground give way to each other with Fix Plains Border Shine on: 1 blends across the whole 64 m tile around a wide meadows strip, higher narrows the strip.",
-          "zh": "修复平原边缘反光启用时，用于控制地面材质的过渡宽度。1 会跨整块 64 米地形混合，留下较宽的青青草原过渡带。数值越大越窄。"
+          "zh": "启用「修复北境平原边缘反光」后，用于控制地面材质的过渡宽度。1 会跨整块 64 米地形混合，留下较宽的青青草原过渡带。数值越大越窄。"
         }
       },
       "Fixes - Terrain::Fix Terrain Seams": {
@@ -572,7 +572,7 @@
         }
       },
       "Fixes - Correctness::Fix Anti-Sting Concoction": {
-        "name": "修复防蚊合剂",
+        "name": "修复防叮特调",
         "desc": {
           "src": "(both) Makes Deathsquitos flee a player under the Anti-Sting Concoction whichever game runs their AI; the player who drank it and the player running the Deathsquito both need the mod.",
           "zh": "（客户端与服务端）让杀人蜂避开喝过防叮特调的玩家，不受其 AI 由谁运行影响。喝药的玩家和运行杀人蜂 AI 的玩家都需安装本 MOD。"
@@ -654,7 +654,7 @@
         "name": "修复布料防风遮蔽报错",
         "desc": {
           "src": "(both) Stops the 'MagicaCloth component not found' error a Root Crown logs each time one is created; the messages still show with EnableDebugMode on.",
-          "zh": "（客户端与服务端）不再在每次创建根须头盔时输出找不到 MagicaCloth 组件的错误。开启调试日志时仍会显示。"
+          "zh": "（客户端与服务端）不再在每次创建树根面罩时输出找不到 MagicaCloth 组件的错误。开启调试日志时仍会显示。"
         },
         "value:False": "关闭",
         "value:True": "开启"
@@ -735,7 +735,7 @@
         "name": "修复燃料和矿石丢失",
         "desc": {
           "src": "(client) Takes ownership of a smelter, kiln or fireplace before adding fuel or ore, so the item is not lost when the owning player lags or disconnects.",
-          "zh": "（客户端）向熔炉、炭窑或壁炉添加燃料和矿石前接管其联网对象，避免原拥有者延迟或掉线导致投入物丢失。"
+          "zh": "（客户端）向冶炼炉、炭窑或壁炉添加燃料和矿石前接管其联网对象，避免原拥有者延迟或掉线导致投入物丢失。"
         },
         "value:False": "关闭",
         "value:True": "开启"
@@ -820,10 +820,10 @@
         "value:True": "开启"
       },
       "Fixes - Correctness::Fix Love Potion Spawns": {
-        "name": "修复爱情药水刷怪",
+        "name": "修复爱之药刷怪",
         "desc": {
           "src": "(client) Makes the Love Potion attract trolls again: more of them, with at least one star, in the zone you stand in.",
-          "zh": "（客户端）让爱情药水重新在玩家所在区块吸引更多巨魔，并保证至少一只带星。"
+          "zh": "（客户端）让爱之药重新在玩家所在区块吸引更多巨魔，并保证至少一只带星。"
         },
         "value:False": "关闭",
         "value:True": "开启"
@@ -841,7 +841,7 @@
         "name": "关闭地图的 Boss 范围",
         "desc": {
           "src": "How close, in metres, a boss must be for a world key change to close your map as vanilla does. The default is the boss health bar's range; 0 never closes it.",
-          "zh": "触发世界标记变化并自动关闭地图时，玩家与 Boss 的最大距离，单位为米。默认与原版相同，0 表示不限距离。"
+          "zh": "世界标记变化时，自动关闭地图所允许的玩家与 Boss 最大距离，单位为米。默认与 Boss 生命值条的显示距离相同，设为 0 会禁用自动关闭。"
         }
       },
       "Fixes - Correctness::Fix Missing Prefab Log Spam": {
@@ -974,7 +974,7 @@
         "name": "修复镰刀收割",
         "desc": {
           "src": "(client) Lets the scythe cut every plant the game marks as harvestable, such as Magecaps, Jotun Puffs, mushrooms, dandelions and thistles; turning it on needs a game restart.",
-          "zh": "（客户端）让镰刀能够收割所有游戏标记为可收获的植物，如法师菇、巨人泡泡、蘑菇、蒲公英和蓟。需重启游戏。"
+          "zh": "（客户端）让镰刀能够收割所有游戏标记为可收获的植物，如法师帽菇、巨人泡泡、蘑菇、蒲公英和蓟草。需重启游戏。"
         },
         "value:False": "关闭",
         "value:True": "开启"
@@ -992,7 +992,7 @@
         "name": "修复护盾技能经验归属",
         "desc": {
           "src": "(both) Gives the Blood Magic a broken Staff of Protection shield earns to the player who cast it instead of whoever wore it; the caster and the shielded player both need the mod.",
-          "zh": "（客户端与服务端）防护法杖的护盾破裂时，将嗜血魔法经验交给施法者。施法者和被保护者均需安装本 MOD。"
+          "zh": "（客户端与服务端）佑护之杖的护盾破裂时，将嗜血魔法经验交给施法者。施法者和被保护者均需安装本 MOD。"
         },
         "value:False": "关闭",
         "value:True": "开启"
@@ -1001,7 +1001,7 @@
         "name": "修复护盾承受工具伤害",
         "desc": {
           "src": "(both) Stops a shield, such as the Staff of Protection's or a Fuling shaman's, using up its strength on chop and pickaxe damage that cannot hurt its wearer.",
-          "zh": "（客户端与服务端）防止防护法杖或丑地精萨满的护盾因无法伤到佩戴者的劈砍或镐击而损失强度。"
+          "zh": "（客户端与服务端）劈砍和镐击伤害本来就无法伤到护盾佩戴者，也不再消耗佑护之杖或丑地精萨满施加的护盾强度。"
         },
         "value:False": "关闭",
         "value:True": "开启"
@@ -1037,7 +1037,7 @@
         "name": "退回制作站拒收的物品",
         "desc": {
           "src": "(both) Drops an item back at the player when a smelter, kiln, fireplace, cooking station or fermenter rejects it on arrival, instead of destroying it; inactive with AutomaticFuel or Eternal Fire older than 1.1.6.",
-          "zh": "（客户端与服务端）当熔炉、炭窑、壁炉、烹饪台或发酵桶在物品抵达时拒收，将物品掉回玩家身旁。与 AutomaticFuel 或低于 1.1.6 的 Eternal Fire 同用时停用。"
+          "zh": "（客户端与服务端）当冶炼炉、炭窑、壁炉、烹饪台或发酵桶在物品抵达时拒收，将物品掉回玩家身旁。与 AutomaticFuel 或低于 1.1.6 的 Eternal Fire 同用时停用。"
         },
         "value:False": "关闭",
         "value:True": "开启"
@@ -1148,6 +1148,12 @@
         "value:False": "关闭",
         "value:True": "开启"
       }
+    }
+  },
+  "strings": {
+    "Prints the sizes of the server's ZDO bookkeeping (Valheim Community Patch).": {
+      "src": "Prints the sizes of the server's ZDO bookkeeping (Valheim Community Patch).",
+      "zh": "输出服务器 ZDO 记录的大小（Valheim 社区修复补丁）。"
     }
   }
 }

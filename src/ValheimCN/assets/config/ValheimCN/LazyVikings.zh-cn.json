@@ -25,7 +25,9 @@
       "13- Spinning Wheel": "13- 纺车",
       "14- Stone Oven": "14- 石炉",
       "15- Windmill": "15- 风车",
-      "16- Fireplace": "16- 火炉"
+      "16- Fireplace": "16- 火炉",
+      "17- Steel Kiln": "17- 钢制窑",
+      "18- Steel Slack Tub": "18- 钢制淬火槽"
     },
     "config": {
       "01- ServerSync::Lock Configuration": {
@@ -508,6 +510,76 @@
         "desc": {
           "src": "If On, ignores private area check for fire pits, torches and other lights. [Synced with Server]",
           "zh": "开启后，火坑、火把和其他照明将忽略私人区域检测。[与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "17- Steel Kiln::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables steel kiln automation. [Synced with Server]",
+          "zh": "开启/关闭钢制窑自动化。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "17- Steel Kiln::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "17- Steel Kiln::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Steel Kiln container detection range. [Synced with Server]",
+          "zh": "钢制窑的容器检测范围。"
+        }
+      },
+      "17- Steel Kiln::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for steel kiln. [Synced with Server]",
+          "zh": "开启后，钢制窑将忽略私人区域检测。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "18- Steel Slack Tub::Enable": {
+        "name": "启用",
+        "desc": {
+          "src": "Enable/Disables steel slack tub automation. [Synced with Server]",
+          "zh": "开启/关闭钢制淬火槽自动化。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启"
+      },
+      "18- Steel Slack Tub::Automation": {
+        "name": "自动化",
+        "desc": {
+          "src": "Choose what to automate. [Synced with Server]",
+          "zh": "选择要自动化的内容。"
+        },
+        "value:Deposit": "存入",
+        "value:Fuel": "燃料",
+        "value:Both": "两者"
+      },
+      "18- Steel Slack Tub::Radius": {
+        "name": "半径",
+        "desc": {
+          "src": "Steel slack tub container detection range. [Synced with Server]",
+          "zh": "钢制淬火槽的容器检测范围。"
+        }
+      },
+      "18- Steel Slack Tub::Ignore Private Area Check": {
+        "name": "忽略私人区域检测",
+        "desc": {
+          "src": "If On, ignores private area check for steel slack tub. [Synced with Server]",
+          "zh": "开启后，钢制淬火槽将忽略私人区域检测。"
         },
         "value:Off": "关闭",
         "value:On": "开启"
@@ -1102,49 +1174,5 @@
         "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
       ]
     }
-  ],
-  "tokens": {
-    "tag_nottired_bal": {
-      "src": "Awake",
-      "zh": "觉醒",
-      "homes": [
-        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix",
-        "method:ServerSync.VersionCheck.PatchServerSync"
-      ],
-      "zhsrc": "reuse"
-    },
-    "mp_panel_spawn": {
-      "src": "Spawn",
-      "zh": "生成",
-      "homes": [
-        "method:LazyVikings.Patches.SmelterPatch.Spawn_Prefix"
-      ]
-    },
-    "carturpins_copper": {
-      "src": "Copper",
-      "zh": "铜",
-      "homes": [
-        "method:LazyVikings.Patches.SmelterPatch.Awake_Prefix"
-      ]
-    },
-    "mp_vault_source_server": {
-      "src": "the server",
-      "zh": "服务器",
-      "homes": [
-        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
-      ]
-    },
-    "mp_panel_server_tag": {
-      "src": "server",
-      "zh": "服务器",
-      "homes": [
-        "method:ServerSync.VersionCheck.CheckVersion",
-        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
-      ]
-    },
-    "mp_tamewin_unknown": {
-      "src": "unknown",
-      "zh": "未知"
-    }
-  }
+  ]
 }

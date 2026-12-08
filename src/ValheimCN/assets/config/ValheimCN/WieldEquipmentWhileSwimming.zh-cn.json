@@ -120,24 +120,6 @@
       "from": "legacy"
     }
   },
-  "tokens": {
-    "mp_choice_custom": {
-      "src": "Custom",
-      "zh": "自定义"
-    },
-    "mp_vault_source_server": {
-      "src": "the server",
-      "zh": "服务器"
-    },
-    "mp_tamewin_unknown": {
-      "src": "unknown",
-      "zh": "未知"
-    },
-    "mp_panel_server_tag": {
-      "src": "server",
-      "zh": "服务器"
-    }
-  },
   "patterns": [
     {
       "template": "{0} ConfigSync",
@@ -146,6 +128,38 @@
       "evidence": "scan",
       "homes": [
         "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?WieldEquipmentWhileSwimming is not installed on the server\\.$",
+      "replacement": "$1服务器未安装游泳装备 MOD。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?WieldEquipmentWhileSwimming may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.$",
+      "replacement": "$1服务器要求游泳装备 MOD 不高于 $2 版，你的版本是 $3。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?WieldEquipmentWhileSwimming needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.$",
+      "replacement": "$1服务器要求游泳装备 MOD 至少为 $2 版，你的版本是 $3。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Server expects you to have WieldEquipmentWhileSwimming \\(Version: ([^\\r\\n]+)\\) installed\\.$",
+      "replacement": "$1服务器要求安装游泳装备 MOD（版本：$2）。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
       ]
     }
   ]

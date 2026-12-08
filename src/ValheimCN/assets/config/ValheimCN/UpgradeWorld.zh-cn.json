@@ -1457,6 +1457,27 @@
       "faces": [
         "api:Terminal.AddString"
       ]
+    },
+    "If you don't want to automatically reset outer areas, use <color=yellow>stop</color> and then <color=yellow>world_gen mistlands</color> commands.": {
+      "src": "If you don't want to automatically reset outer areas, use <color=yellow>stop</color> and then <color=yellow>world_gen mistlands</color> commands.",
+      "zh": "若想保留外围区域，请先运行 <color=yellow>stop</color>，再运行 <color=yellow>world_gen mistlands</color>。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "To reset outer areas, use <color=yellow>world_reset minDistance=5900</color> command.": {
+      "src": "To reset outer areas, use <color=yellow>world_reset minDistance=5900</color> command.",
+      "zh": "若要重置外围区域，请运行 <color=yellow>world_reset minDistance=5900</color>。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Printing boss stone positions.": {
+      "src": "Printing boss stone positions.",
+      "zh": "正在显示首领石碑的位置。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
     }
   },
   "patterns": [
@@ -1899,6 +1920,102 @@
       "faces": [
         "api:Terminal.AddString",
         "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
+      "pattern": "^Reset locations at zones\\. Player base detection \\((\\d+)x(\\d+) safe zones\\)\\. (\\d+) zones\\.$",
+      "replacement": "在区域中重置地点（共 $3 个区域）。检测玩家基地（保护范围 $1×$2 个区域）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Reset locations at zones\\. No player base detection\\. (\\d+) zones\\.$",
+      "replacement": "在区域中重置地点（共 $1 个区域）。已关闭玩家基地检测。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Reset locations at explored zones\\. Player base detection \\((\\d+)x(\\d+) safe zones\\)\\. (\\d+) zones\\.$",
+      "replacement": "在已探索区域中重置地点（共 $3 个区域）。检测玩家基地（保护范围 $1×$2 个区域）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Reset locations at explored zones\\. No player base detection\\. (\\d+) zones\\.$",
+      "replacement": "在已探索区域中重置地点（共 $1 个区域）。已关闭玩家基地检测。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Reset locations at unexplored zones\\. Player base detection \\((\\d+)x(\\d+) safe zones\\)\\. (\\d+) zones\\.$",
+      "replacement": "在未探索区域中重置地点（共 $3 个区域）。检测玩家基地（保护范围 $1×$2 个区域）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Reset locations at unexplored zones\\. No player base detection\\. (\\d+) zones\\.$",
+      "replacement": "在未探索区域中重置地点（共 $1 个区域）。已关闭玩家基地检测。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Spawn missing locations to zones\\. Player base detection \\((\\d+)x(\\d+) safe zones\\)\\. (\\d+) zones\\.$",
+      "replacement": "在区域中补充缺失地点（共 $3 个区域）。检测玩家基地（保护范围 $1×$2 个区域）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Spawn missing locations to zones\\. No player base detection\\. (\\d+) zones\\.$",
+      "replacement": "在区域中补充缺失地点（共 $1 个区域）。已关闭玩家基地检测。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Spawn missing locations to explored zones\\. Player base detection \\((\\d+)x(\\d+) safe zones\\)\\. (\\d+) zones\\.$",
+      "replacement": "在已探索区域中补充缺失地点（共 $3 个区域）。检测玩家基地（保护范围 $1×$2 个区域）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Spawn missing locations to explored zones\\. No player base detection\\. (\\d+) zones\\.$",
+      "replacement": "在已探索区域中补充缺失地点（共 $1 个区域）。已关闭玩家基地检测。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Spawn missing locations to unexplored zones\\. Player base detection \\((\\d+)x(\\d+) safe zones\\)\\. (\\d+) zones\\.$",
+      "replacement": "在未探索区域中补充缺失地点（共 $3 个区域）。检测玩家基地（保护范围 $1×$2 个区域）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Spawn missing locations to unexplored zones\\. No player base detection\\. (\\d+) zones\\.$",
+      "replacement": "在未探索区域中补充缺失地点（共 $1 个区域）。已关闭玩家基地检测。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
       ]
     }
   ]

@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "vapok.mods.adventurebackpacks",
     "targetName": "AdventureBackpacks",
-    "targetVersion": "2.4.6",
+    "targetVersion": "2.4.11",
     "displayName": "Adventure Backpacks - 冒险背包",
-    "md5": "15ae4d1de7ccfbdcae21e1a281eca912",
-    "size": 12646912
+    "md5": "79b7f9f34e40ac06dacbb4894daff1f8",
+    "size": 12652544
   },
   "objects": {
     "config_section": {
@@ -4424,6 +4424,14 @@
       "homes": [
         "method:Vapok.Common.Managers.Splash.SplashModalComponent/<FetchPrivacyPolicyCoroutine>d__82.MoveNext"
       ]
+    },
+    {
+      "pattern": "^Skill increased (.+): (\\d+)$",
+      "replacement": "技能提升：$1 $2",
+      "scope": "local",
+      "faces": [
+        "api:MessageHud.ShowMessage"
+      ]
     }
   ],
   "tokens": {
@@ -4439,15 +4447,6 @@
       "zh": "后退",
       "homes": [
         "method:AdventureBackpacks.AdventureBackpacks.Update"
-      ]
-    },
-    "mp_admin_preset_load": {
-      "src": "Load",
-      "zh": "载货",
-      "homes": [
-        "method:APIManager.Patcher/AssemblyLoadInterceptor.TargetMethod",
-        "method:AdventureBackpacks.Patches.ContainerPatches/ContainerLoadPatch",
-        "method:Vapok.Common.Managers.ItemInfo..cctor"
       ]
     },
     "mp_siege_board_start": {

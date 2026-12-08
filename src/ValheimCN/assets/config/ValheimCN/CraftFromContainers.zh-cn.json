@@ -3,9 +3,9 @@
     "schema": 4,
     "targetGuid": "aedenthorn.CraftFromContainers",
     "targetName": "CraftFromContainers",
-    "targetVersion": "4.0.7",
+    "targetVersion": "4.1.0",
     "displayName": "CraftFromContainers - 从容器制作",
-    "md5": "720f89d4c24f2c1f213a016e0f06b980",
+    "md5": "ad016a82f20b35c9a62beff7a79bb198",
     "size": 44032
   },
   "objects": {
@@ -31,7 +31,7 @@
         }
       },
       "General::NexusID": {
-        "name": "Nexus ID",
+        "name": "Nexus 模组 ID",
         "desc": {
           "src": "Nexus mod ID for updates",
           "zh": "用于更新的 Nexus 模组 ID"
@@ -619,16 +619,15 @@
       "homes": [
         "method:CraftFromContainers.BepInExPlugin/<AddContainer>d__50.MoveNext"
       ]
-    }
-  ],
-  "tokens": {
-    "sls_cfg_button_save": {
-      "src": "Save",
-      "zh": "保存"
     },
-    "smx_fuel": {
-      "src": "fuel",
-      "zh": "燃料"
+    {
+      "scope": "local",
+      "pattern": "^(\\r?\\n?\\[<color=yellow><b>[^\\r\\n]+</b></color>\\] [^\\r\\n]+) max$",
+      "replacement": "$1（加满）",
+      "homes": [
+        "method:CraftFromContainers.BepInExPlugin/Smelter_OnHoverAddFuel_Patch.Postfix",
+        "method:CraftFromContainers.BepInExPlugin/Smelter_OnHoverAddOre_Patch.Postfix"
+      ]
     }
-  }
+  ]
 }

@@ -50,6 +50,14 @@
       "template": "Server expects you to have {0} (Version: {1}) installed.",
       "replacement": "服务器要求安装 {0}（版本 {1}）。",
       "scope": "local"
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?AzuAreaRepair Installed: ([^\\r\\n]+)\\r?\\n Needed: ([^\\r\\n]+)$",
+      "replacement": "$1AzuAreaRepair 已安装版本：$2\n所需版本：$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAreaRepair.ShowConnectionError.Postfix"
+      ]
     }
   ]
 }

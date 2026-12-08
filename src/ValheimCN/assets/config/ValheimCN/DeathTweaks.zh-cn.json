@@ -22,11 +22,15 @@
         "name": "配置优先级",
         "desc": {
           "src": "Server only, and off by default. Turn it on in the configuration of a dedicated server, or of the player hosting the session, to have every client that also has the mod run on the settings marked [synced] below instead of its own. The clients' own config files are never touched: their settings come back the moment they disconnect. This never makes the mod required on either side - players without it are unaffected, and a player with it can still join a server that does not have it.",
-          "zh": "仅服务器端，默认关闭。在专用服务器或主持游戏的玩家的配置中开启它，可让所有同样装有本模组的客户端按下方标有 [synced] 的设置运行，而不是各自的设置。客户端自己的配置文件绝不会被改动：它们一断开连接，设置就会恢复。这绝不会使本模组在任何一方成为必需——没装它的玩家不受影响，装了它的玩家也仍可加入没有它的服务器。"
+          "zh": "仅服务器端，默认关闭。在专用服务器或主持游戏的玩家的配置中开启它，可让所有同样装有本模组的客户端按下方标有 [已同步] 的设置运行，而不是各自的设置。客户端自己的配置文件绝不会被改动：它们一断开连接，设置就会恢复。这绝不会使本模组在任何一方成为必需——没装它的玩家不受影响，装了它的玩家也仍可加入没有它的服务器。"
         }
       },
       "General::Enabled": {
-        "name": "启用"
+        "name": "启用",
+        "desc": {
+          "src": "[synced] Enable this mod.",
+          "zh": "[已同步] 启用此模组。"
+        }
       },
       "General::IsDebug": {
         "name": "调试模式",
@@ -36,67 +40,151 @@
         }
       },
       "ItemLists::KeepItemTypes": {
-        "name": "保留物品类型"
+        "name": "保留物品类型",
+        "desc": {
+          "src": "[synced] Item types to keep (comma-separated). Valid types: None, Material, Consumable, OneHandedWeapon, Bow, Shield, Helmet, Chest, Ammo, Customization, Legs, Hands, Trophy, TwoHandedWeapon, Torch, Misc, Shoulder, Utility, Tool, Attach_Atgeir, Fish, TwoHandedWeaponLeft, AmmoNonEquipable, Trinket",
+          "zh": "[已同步] 要保留的物品类型（用逗号分隔）。可用类型： None, Material, Consumable, OneHandedWeapon, Bow, Shield, Helmet, Chest, Ammo, Customization, Legs, Hands, Trophy, TwoHandedWeapon, Torch, Misc, Shoulder, Utility, Tool, Attach_Atgeir, Fish, TwoHandedWeaponLeft, AmmoNonEquipable, Trinket"
+        }
       },
       "ItemLists::DropItemTypes": {
-        "name": "掉落物品类型"
+        "name": "掉落物品类型",
+        "desc": {
+          "src": "[synced] Item types to drop even when KeepTeleportableItems would keep them (comma-separated).",
+          "zh": "[已同步] 即使「保留可传送物品」会保留，也要丢弃的物品类型（用逗号分隔）。"
+        }
       },
       "ItemLists::DestroyItemTypes": {
-        "name": "摧毁物品类型"
+        "name": "摧毁物品类型",
+        "desc": {
+          "src": "[synced] Item types to destroy (comma-separated). Overrides the keep and drop lists.",
+          "zh": "[已同步] 要销毁的物品类型（用逗号分隔）。会覆盖保留列表和丢弃列表。"
+        }
       },
       "ItemLists::KeepItems": {
-        "name": "保留物品"
+        "name": "保留物品",
+        "desc": {
+          "src": "[synced] Items to keep (comma-separated). Use prefab names, for example: Iron,IronScrap,CopperOre",
+          "zh": "[已同步] 要保留的物品（用逗号分隔）。请用预制体名，例如：Iron,IronScrap,CopperOre"
+        }
       },
       "ItemLists::DropItems": {
-        "name": "掉落物品"
+        "name": "掉落物品",
+        "desc": {
+          "src": "[synced] Items to drop even when KeepTeleportableItems would keep them (comma-separated prefab names).",
+          "zh": "[已同步] 即使「保留可传送物品」会保留，也要丢弃的物品（预制体名，用逗号分隔）。"
+        }
       },
       "ItemLists::DestroyItems": {
-        "name": "摧毁物品"
+        "name": "摧毁物品",
+        "desc": {
+          "src": "[synced] Items to destroy (comma-separated prefab names). Overrides the keep and drop lists.",
+          "zh": "[已同步] 要销毁的物品（预制体名，用逗号分隔）。会覆盖保留列表和丢弃列表。"
+        }
       },
       "Toggles::KeepAllItems": {
-        "name": "保留所有物品"
+        "name": "保留所有物品",
+        "desc": {
+          "src": "[synced] Keep everything. Overrides all other item options.",
+          "zh": "[已同步] 保留一切。会覆盖其他所有物品选项。"
+        }
       },
       "Toggles::DestroyAllItems": {
-        "name": "摧毁所有物品"
+        "name": "摧毁所有物品",
+        "desc": {
+          "src": "[synced] Destroy everything except quest items. Overrides all other item options except KeepAllItems.",
+          "zh": "[已同步] 摧毁除任务物品外的所有物品。会覆盖除「保留所有物品」外的所有其他物品选项。"
+        }
       },
       "Toggles::KeepEquippedItems": {
-        "name": "保留已装备物品"
+        "name": "保留已装备物品",
+        "desc": {
+          "src": "[synced] Keep equipped items. Overrides the item lists.",
+          "zh": "[已同步] 保留已装备的物品。会覆盖物品列表。"
+        }
       },
       "Toggles::KeepTeleportableItems": {
-        "name": "保留可传送物品"
+        "name": "保留可传送物品",
+        "desc": {
+          "src": "[synced] Keep items that can go through portals. Does not override the item lists.",
+          "zh": "[已同步] 保留能穿过传送门的物品。不会覆盖物品列表。"
+        }
       },
       "Toggles::KeepHotbarItems": {
-        "name": "保留快捷栏物品"
+        "name": "保留快捷栏物品",
+        "desc": {
+          "src": "[synced] Keep items in the first inventory row. Overrides the item lists.",
+          "zh": "[已同步] 保留物品栏第一行里的物品。会覆盖物品列表。"
+        }
       },
       "Toggles::KeepQuickSlotItems": {
-        "name": "保留快捷槽物品"
+        "name": "保留快捷槽物品",
+        "desc": {
+          "src": "[synced] Keep items in quick slots. Overrides the item lists. EquipmentAndQuickSlots 3.x: quick slots. Extra Slots: quick, food, ammo and misc slots.",
+          "zh": "[已同步] 保留快捷槽里的物品。会覆盖物品列表。EquipmentAndQuickSlots 3.x：快捷槽。Extra Slots：快捷、食物、弹药和杂项槽。"
+        }
       },
       "Toggles::UseTombStone": {
-        "name": "使用墓碑"
+        "name": "使用墓碑",
+        "desc": {
+          "src": "[synced] Put dropped items in a tombstone. When false they are scattered on the ground.",
+          "zh": "[已同步] 把掉落的物品集中到墓碑里。关闭时，物品会散落在地上。"
+        }
       },
       "Toggles::CreateDeathEffects": {
-        "name": "生成死亡表现"
+        "name": "生成死亡表现",
+        "desc": {
+          "src": "[synced] Create the death effects (ragdoll and particles).",
+          "zh": "[已同步] 生成死亡表现（尸体瘫倒与特效）。"
+        }
       },
       "Toggles::KeepFoodLevels": {
-        "name": "保留食物效果"
+        "name": "保留食物效果",
+        "desc": {
+          "src": "[synced] Keep active food after respawn.",
+          "zh": "[已同步] 重生后保留生效中的食物。"
+        }
       },
       "Spawn::UseFixedSpawnCoordinates": {
-        "name": "使用固定重生坐标"
+        "name": "使用固定重生坐标",
+        "desc": {
+          "src": "[synced] Respawn at FixedSpawnCoordinates after death.",
+          "zh": "[已同步] 死亡后在固定重生坐标处重生。"
+        }
       },
       "Spawn::SpawnAtStart": {
-        "name": "开局即生成"
+        "name": "在初始出生点重生",
+        "desc": {
+          "src": "[synced] Respawn at the start location after death. Takes precedence over UseFixedSpawnCoordinates.",
+          "zh": "[已同步] 死亡后在出生点重生。优先于「使用固定重生坐标」。"
+        }
       },
       "Spawn::FixedSpawnCoordinates": {
-        "name": "固定出生坐标"
+        "name": "固定出生坐标",
+        "desc": {
+          "src": "[synced] World coordinates used when UseFixedSpawnCoordinates is on.",
+          "zh": "[已同步] 开启「使用固定重生坐标」时使用的世界坐标。"
+        }
       },
       "Skills::NoSkillProtection": {
-        "name": "技能不降保护"
+        "name": "关闭死亡后的技能保护",
+        "desc": {
+          "src": "[synced] Disable the skill-loss protection that normally follows a recent death.",
+          "zh": "[已同步] 关闭通常紧接死亡之后的技能保护。"
+        }
       },
       "Skills::ReduceSkills": {
-        "name": "技能损失"
+        "name": "技能损失",
+        "desc": {
+          "src": "[synced] Lower skills on death. When false, skills are never lowered or reset, whatever the world modifiers say.",
+          "zh": "[已同步] 死亡时降低技能。关闭后，无论世界修正项怎么设置，技能都不会被降低或重置。"
+        }
       },
       "Skills::SkillReduceFactor": {
-        "name": "技能损失倍数"
+        "name": "死亡技能损失比例",
+        "desc": {
+          "src": "[synced] Fraction of each skill lost on a hard death (vanilla: 0.25). Multiplied by the SkillReductionRate world modifier.",
+          "zh": "[已同步] 在没有死亡技能保护时，每项技能损失的比例（原版为 0.25）。实际比例还要乘以世界设置中的技能损失率。"
+        }
       }
     }
   },
@@ -119,7 +207,7 @@
     },
     "Fraction of each skill lost on a hard death (vanilla: 0.25). Multiplied by the SkillReductionRate world modifier.": {
       "src": "Fraction of each skill lost on a hard death (vanilla: 0.25). Multiplied by the SkillReductionRate world modifier.",
-      "zh": "硬核死亡时每种技能损失的比例（原版：0.25）。会乘以世界修正「技能损失率」。",
+      "zh": "在没有死亡技能保护时，每项技能损失的比例（原版为 0.25）。实际比例还要乘以世界设置中的技能损失率。",
       "homes": [
         "api:ConfigDescription..ctor"
       ],
@@ -306,7 +394,10 @@
     "deathtweaks [reload|status] - reload the Death Tweaks config or show the active item rules": {
       "src": "deathtweaks [reload|status] - reload the Death Tweaks config or show the active item rules",
       "zh": "deathtweaks [reload|status] - 重新载入「死亡调整」的配置，或显示当前生效的物品规则",
-      "seg": "tips"
+      "seg": "tips",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
     },
     "EquipmentAndQuickSlots 3.x, Extra Slots": {
       "src": "EquipmentAndQuickSlots 3.x, Extra Slots",
@@ -357,23 +448,16 @@
     "Item types to keep (comma-separated). Valid types:": {
       "src": "Item types to keep (comma-separated). Valid types:",
       "zh": "要保留的物品类型（用逗号分隔）。可用类型："
+    },
+    "Usage: deathtweaks [reload|status]": {
+      "src": "Usage: deathtweaks [reload|status]",
+      "zh": "用法：deathtweaks [reload|status]",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
     }
   },
   "patterns": [
-    {
-      "template": "settings from the server ({0} {1}, {2} values)",
-      "replacement": "",
-      "scope": "local",
-      "evidence": "scan",
-      "slotSrc": [
-        "call:ConfigSync::get_ModName",
-        "call:ConfigSync::get_ServerVersion",
-        "op:Box"
-      ],
-      "homes": [
-        "method:Muindor.ServerConfig.ConfigSync.Describe"
-      ]
-    },
     {
       "template": "{0}: unknown item type '{1}' ignored. Valid types: , {2}",
       "replacement": "",
@@ -386,57 +470,6 @@
       ],
       "homes": [
         "method:DeathTweaks.Rules.DeathRules.ParseTypes"
-      ]
-    },
-    {
-      "template": "Death Tweaks: config reloaded, {0}",
-      "replacement": "",
-      "scope": "local",
-      "evidence": "scan",
-      "slotSrc": [
-        "call:ConfigSync::Describe"
-      ],
-      "homes": [
-        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
-      ]
-    },
-    {
-      "template": "Death Tweaks 1.1.0: enabled, {0}",
-      "replacement": "",
-      "scope": "local",
-      "evidence": "scan",
-      "slotSrc": [
-        "call:ConfigSync::Describe"
-      ],
-      "homes": [
-        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
-      ]
-    },
-    {
-      "template": "Item rules: {0}",
-      "replacement": "",
-      "scope": "local",
-      "evidence": "scan",
-      "slotSrc": [
-        "call:DeathRules::Describe"
-      ],
-      "homes": [
-        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
-      ]
-    },
-    {
-      "template": "Tombstone: {0}, keep food: {1}, reduce skills: {2} (factor {3})",
-      "replacement": "",
-      "scope": "local",
-      "evidence": "scan",
-      "slotSrc": [
-        "op:Box",
-        "op:Box",
-        "op:Box",
-        "op:Box"
-      ],
-      "homes": [
-        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
       ]
     },
     {
@@ -537,6 +570,122 @@
       "homes": [
         "method:DeathTweaks.Patches.Game_FindSpawnPoint_Patch.TryResolveSpawnPoint"
       ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Death Tweaks 1\\.1\\.0: enabled, (.+)$",
+      "replacement": "死亡调整 1.1.0：启用，$1",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "chain": true
+    },
+    {
+      "scope": "local",
+      "pattern": "^Death Tweaks 1\\.1\\.0: disabled, (.+)$",
+      "replacement": "死亡调整 1.1.0：停用，$1",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "chain": true
+    },
+    {
+      "scope": "local",
+      "pattern": "^Death Tweaks: config reloaded, (.+)$",
+      "replacement": "死亡调整：已重新载入配置，$1",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "chain": true
+    },
+    {
+      "scope": "local",
+      "pattern": "^(死亡调整[^\\r\\n]*，)local settings$",
+      "replacement": "$1使用本地设置",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(死亡调整[^\\r\\n]*，)settings from the server \\((.+) (\\S+), (\\d+) values\\)$",
+      "replacement": "$1使用服务器设置（$2 $3，$4 项）",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Item rules: no item rules active \\(everything is dropped\\)$",
+      "replacement": "物品规则：无生效规则（所有物品都会掉落）",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Item rules: (.+)$",
+      "replacement": "物品规则：$1",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Tombstone: (True|False), keep food: (True|False), reduce skills: (True|False) \\(factor ([^)]+)\\)$",
+      "replacement": "使用墓碑：$1，保留食物效果：$2，死亡时降低技能：$3（比例 $4）",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "chain": true
+    },
+    {
+      "scope": "local",
+      "pattern": "((?:使用墓碑|保留食物效果|死亡时降低技能)：)True",
+      "replacement": "$1开启",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "chain": true
+    },
+    {
+      "scope": "local",
+      "pattern": "((?:使用墓碑|保留食物效果|死亡时降低技能)：)False",
+      "replacement": "$1关闭",
+      "homes": [
+        "method:DeathTweaks.Patches.Terminal_InitTerminal_Patch.Execute"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "chain": true
     }
   ]
 }

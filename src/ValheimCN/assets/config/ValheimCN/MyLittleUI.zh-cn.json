@@ -3,9 +3,9 @@
     "schema": 4,
     "targetGuid": "shudnal.MyLittleUI",
     "targetName": "MyLittleUI",
-    "targetVersion": "1.2.33",
+    "targetVersion": "1.2.35",
     "displayName": "My Little UI - 我的小界面",
-    "md5": "da8f692016345f97d52939132d0a6894",
+    "md5": "6a4d1fd58d2093982d7606b4a736de36",
     "size": 319488
   },
   "objects": {
@@ -1127,7 +1127,7 @@
         "name": "悬停时屏蔽默认环形菜单",
         "desc": {
           "src": "Prevent the standard radial menu from opening while hover text is visible, even when no contextual radial menu was opened.",
-          "zh": "悬停时抑制默认径向菜单"
+          "zh": "显示悬停提示时，即使上下文环形菜单尚未打开，也会屏蔽游戏的默认环形菜单。"
         }
       },
       "Radial Menu::Fermenter item selection": {
@@ -4151,7 +4151,7 @@
     },
     "Prevent the standard radial menu from opening while hover text is visible, even when no contextual radial menu was opened.": {
       "src": "Prevent the standard radial menu from opening while hover text is visible, even when no contextual radial menu was opened.",
-      "zh": "悬停提示可见时阻止标准轮盘菜单打开，即使当时并未打开情境轮盘菜单。",
+      "zh": "显示悬停提示时，即使上下文环形菜单尚未打开，也会屏蔽游戏的默认环形菜单。",
       "homes": [
         "method:MyLittleUI.MyLittleUI.ConfigInit"
       ],
@@ -5299,201 +5299,9 @@
     }
   ],
   "tokens": {
-    "sighsorry_portalrules_quantity": {
-      "src": "x{0}",
-      "zh": "x{0}",
-      "zhsrc": "reuse"
-    },
-    "tag_nottired_bal": {
-      "src": "Awake",
-      "zh": "觉醒",
-      "homes": [
-        "method:MyLittleUI.ChatItemLinks/Talker_Awake_RegisterItemLinkRpc",
-        "method:MyLittleUI.RadialMenuItemReceiver/<>c.<GetTargetInitializationMethods>b__10_0"
-      ],
-      "zhsrc": "reuse"
-    },
-    "mp_siege_board_start": {
-      "src": "Start",
-      "zh": "开始",
-      "homes": [
-        "method:MyLittleUI.RadialMenuItemReceiver/<>c.<GetTargetInitializationMethods>b__10_0"
-      ]
-    },
-    "mp_panel_type_armor": {
-      "src": "Armor",
-      "zh": "护甲",
-      "homes": [
-        "method:MyLittleUI.CraftSort.InitArmorCategory"
-      ]
-    },
-    "mp_panel_cmd_demister": {
-      "src": "Demister",
-      "zh": "除雾器",
-      "homes": [
-        "method:MyLittleUI.CraftSort.InitArmorCategory"
-      ]
-    },
-    "hc_radial_melee": {
-      "src": "Melee",
-      "zh": "近战",
-      "homes": [
-        "method:MyLittleUI.CraftSort.<InitSkillsCategory>g__AddMelee|16_0",
-        "method:MyLittleUI.CraftSort.InitSkillsCategory"
-      ]
-    },
-    "ecf_class_crossbow": {
-      "src": "Crossbows",
-      "zh": "弩",
-      "homes": [
-        "method:MyLittleUI.CraftSort.InitCrossbowsCategory"
-      ]
-    },
-    "mp_choice_bronze": {
-      "src": "Bronze",
-      "zh": "青铜",
-      "homes": [
-        "method:MyLittleUI.CraftSort.InitToolsCategory"
-      ]
-    },
-    "mp_choice_text": {
-      "src": "Text",
-      "zh": "文本",
-      "homes": [
-        "method:MyLittleUI.MyLittleUI.ConfigInit"
-      ]
-    },
-    "mp_forge_slot_padding": {
-      "src": "Padding",
-      "zh": "衬垫",
-      "homes": [
-        "method:MyLittleUI.MyLittleUI.ConfigInit"
-      ]
-    },
-    "ecr_book_col_size": {
-      "src": "Size",
-      "zh": "尺寸",
-      "homes": [
-        "method:MyLittleUI.MyLittleUI.ConfigInit"
-      ]
-    },
-    "mp_spell_thunder": {
-      "src": "Thunder",
-      "zh": "雷暴",
-      "homes": [
-        "method:MyLittleUI.MyLittleUI.ConfigInit"
-      ]
-    },
-    "mp_qol_weather_mist": {
-      "src": "Mist",
-      "zh": "雾",
-      "homes": [
-        "method:MyLittleUI.MyLittleUI.ConfigInit"
-      ]
-    },
-    "weather_ash_rain": {
-      "src": "Ash Rain",
-      "zh": "灰烬雨",
-      "homes": [
-        "method:MyLittleUI.MyLittleUI.ConfigInit"
-      ]
-    },
-    "mp_tabs_direction": {
-      "src": "Direction",
-      "zh": "排列方向",
-      "homes": [
-        "method:MyLittleUI.MyLittleUI.ConfigInit"
-      ]
-    },
-    "mp_admin_preset_load": {
-      "src": "Load",
-      "zh": "加载",
-      "homes": [
-        "method:MyLittleUI.Crafting.CraftNew/Player_Load_FillRequiredItems"
-      ]
-    },
-    "mp_hall_type_misc": {
-      "src": "Item",
-      "zh": "物品",
-      "homes": [
-        "method:ExtraSlotsAPI.Extensions/<>c__DisplayClass0_0.<ToExtraSlot>b__3"
-      ]
-    },
-    "mp_book_tab_skills": {
-      "src": "Skills",
-      "zh": "技能"
-    },
-    "mp_rarity_tier_magic": {
-      "src": "Magic",
-      "zh": "魔法"
-    },
-    "sls_cfg_raids_hide_spawns": {
-      "src": "Hide",
-      "zh": "隐藏"
-    },
     "settings_open_radial": {
       "src": "settings_open_radial",
       "zh": "打开环形菜单"
-    },
-    "vnpc_opt_npc_chat": {
-      "src": "Chat",
-      "zh": "聊天"
-    },
-    "vnpc_stat_block": {
-      "src": "Block",
-      "zh": "格挡"
-    },
-    "vnpc_reason_console": {
-      "src": "Console",
-      "zh": "主机"
-    },
-    "vnei_hand_station": {
-      "src": "Inventory",
-      "zh": "物品栏"
-    },
-    "vnpc_slevel_food": {
-      "src": "food",
-      "zh": "食物"
-    },
-    "vnpc_crole_melee": {
-      "src": "Melee",
-      "zh": "近战"
-    },
-    "piece_plateautem_tools": {
-      "src": "Tools",
-      "zh": "工具"
-    },
-    "mp_fgrp_clock": {
-      "src": "Clock",
-      "zh": "时钟"
-    },
-    "vnpc_roster_name": {
-      "src": "Name",
-      "zh": "名称"
-    },
-    "mp_qol_weather_rain": {
-      "src": "Rain",
-      "zh": "雨"
-    },
-    "mp_qol_weather_snow": {
-      "src": "Snow",
-      "zh": "雪"
-    },
-    "fairy_fenring_ap_color": {
-      "src": "Color",
-      "zh": "颜色"
-    },
-    "mp_panel_col_kills": {
-      "src": "Kills",
-      "zh": "击杀"
-    },
-    "mp_craftsort_weight": {
-      "src": "Weight",
-      "zh": "重量"
-    },
-    "mp_choice_vanilla": {
-      "src": "Vanilla",
-      "zh": "原版"
     }
   }
 }

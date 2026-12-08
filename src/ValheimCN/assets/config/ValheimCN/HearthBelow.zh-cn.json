@@ -289,16 +289,16 @@
         "name": "显示挖掘预览轮廓",
         "desc": {
           "src": "Outline the dig. With the Footprint fill this is traced from the painted patch itself, so it follows the real edge on any surface. The other fills fall back to a flat ring pressed against the surface you aim at, which does not know your swing angle. [Not Synced with Server]",
-          "zh": "描出挖掘范围。足迹填充模式会沿着着色区域的真实边缘描线，贴合各种表面。其他填充方式会在瞄准的表面放置平面轮廓环，不会考虑挥镐角度。 [未与服务器同步]"
+          "zh": "沿预览边缘显示贴合地形表面的轮廓线。关闭预览填充后仍可显示轮廓。 [未与服务器同步]"
         },
         "value:On": "开启",
         "value:Off": "关闭"
       },
       "4 - Dig Controls::Dig Preview Color": {
-        "name": "挖掘预览轮廓颜色",
+        "name": "挖掘预览填充颜色",
         "desc": {
           "src": "Colour of the dig preview outline. It brightens while you hold the dig controls modifier. [Not Synced with Server]",
-          "zh": "设置预览轮廓的颜色。按住挖掘操作修饰键时会变亮。 [未与服务器同步]"
+          "zh": "设置挖掘预览的填充色。按住挖掘操作修饰键时会提高填充色的不透明度。 [未与服务器同步]"
         }
       },
       "4 - Dig Controls::Dig Preview Line Width": {
@@ -366,6 +366,16 @@
   "patterns": [
     {
       "scope": "local",
+      "pattern": "(\\d+(?:[.,]\\d+)?) x (\\d+(?:[.,]\\d+)?) m(?=, |   <color=#8C8880>\\|</color>|$)",
+      "replacement": "$1 × $2 米",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Digging.DigHud.RefreshBar",
+        "method:HearthBelow.Digging.DigHud.RefreshStatus"
+      ]
+    },
+    {
+      "scope": "local",
       "pattern": "(\\d+(?:[.,]\\d+)?) m across(?=, |   <color=#8C8880>\\|</color>|$)",
       "replacement": "直径 $1 米",
       "chain": true,
@@ -395,10 +405,399 @@
     },
     {
       "scope": "local",
-      "pattern": "HearthBelow Installed: ([^\\r\\n]+)\\r?\\n Needed: ([^\\r\\n]+)$",
-      "replacement": "HearthBelow 已安装版本：$1\n所需版本：$2",
+      "pattern": "(?s)^(.*\\n)?HearthBelow Installed: ([^\\r\\n]+)\\r?\\n Needed: ([^\\r\\n]+)$",
+      "replacement": "$1HearthBelow 已安装版本：$2\n所需版本：$3",
       "homes": [
         "method:HearthBelow.ShowConnectionError.Postfix"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Requires\\ a\\ local\\ player\\.$",
+      "replacement": "此命令需要本地玩家。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Zone\\ not\\ voxelized\\.$",
+      "replacement": "当前区域尚未转换为体素地形。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Remesh"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Rebuilt\\ all\\ chunk\\ meshes\\ for\\ this\\ zone\\.$",
+      "replacement": "已重建当前区域内各区块的地形网格。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Remesh"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^No\\ heightmap\\ here\\.$",
+      "replacement": "此处没有地形高度图。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^usage:\\ hearthbelow\\ show\\ \\[all\\|voxel\\|vanilla\\|lod\\]$",
+      "replacement": "用法：hearthbelow show [all|voxel|vanilla|lod]",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Show"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Restored\\ normal\\ rendering\\.$",
+      "replacement": "已恢复正常渲染。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Show"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Requested\\ restore\\ of\\ this\\ whole\\ zone\\ \\(removes\\ all\\ carves\\)\\.$",
+      "replacement": "已请求还原整个区域，将移除其中的全部挖掘改动。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Restore"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^No\\ camera\\.$",
+      "replacement": "找不到游戏摄像机。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.EditTerrain"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Not\\ in\\ a\\ world\\.$",
+      "replacement": "当前未进入任何世界。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Admin"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^'hearthbelow (carve|fill|raise|flatten|smooth|restore)' can only be used by server admins \\(adminlist\\.txt\\)\\. Run 'hearthbelow admin' to see why\\.$",
+      "replacement": "只有服务器管理员（adminlist.txt）可以使用 hearthbelow $1。运行 hearthbelow admin 查看原因。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(carve|fill|raise|flatten|smooth) r=([-+\\d.,]+) at (.+)$",
+      "replacement": "已在 $3 执行 $1，半径 $2 米。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.EditTerrain"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(carve|fill|raise|flatten|smooth) had no effect \\(ward, no-build, or depth limit\\?\\)$",
+      "replacement": "$1 未改变地形。请检查守护石、禁建区和挖掘深度限制。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.EditTerrain"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^No terrain under the crosshair within (\\d+)m\\.$",
+      "replacement": "准星前方 $1 米内没有地形。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.EditTerrain"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Showing ONLY the (voxel|vanilla|lod) mesh within 300m\\. Run 'hearthbelow show all' to restore\\.$",
+      "replacement": "当前仅显示 300 米内的 $1 网格。运行 hearthbelow show all 恢复。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Show"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Filled in (\\d+) dig\\(s\\) within ([-+\\d.,]+)m of (.+)\\.$",
+      "replacement": "已回填 $3 周围 $2 米内的 $1 处挖掘。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Restore"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^No digs centred within ([-+\\d.,]+)m of (.+)\\.$",
+      "replacement": "$2 周围 $1 米内没有可回填的挖掘。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Restore"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^No heightmap at this position\\.$",
+      "replacement": "当前位置没有地形高度图。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Zone not voxelized\\. (?=\\d+ zone\\(s\\) voxelized)",
+      "replacement": "当前区域尚未转换为体素地形。",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Zone voxelized \\(STILL SHOWING VANILLA, (\\d+) chunk\\(s\\) queued\\): (\\d+) carve op\\(s\\), grid (\\d+)x(\\d+)x(\\d+)\\. (?=\\d+ zone)",
+      "replacement": "当前区域已转换为体素地形（仍显示原版地形，$1 个区块排队中）：$2 次挖掘，网格 $3 × $4 × $5。",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Zone voxelized: (\\d+) carve op\\(s\\), grid (\\d+)x(\\d+)x(\\d+)\\. (?=\\d+ zone)",
+      "replacement": "当前区域已转换为体素地形：$1 次挖掘，网格 $2 × $3 × $4。",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(\\d+) zone\\(s\\) voxelized in total, (\\d+) still showing vanilla \\((\\d+) chunk\\(s\\) queued\\)\\.$",
+      "replacement": "共 $1 个区域已转换为体素地形，其中 $2 个仍显示原版地形（$3 个区块排队中）。",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^shelter enabled=(\\w+) \\(digging=(\\w+)\\)$",
+      "replacement": "洞穴遮蔽启用=$1（挖掘设置=$2）",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^no local player$",
+      "replacement": "当前没有本地玩家",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^pos=(.+) carvedZone=(\\w+) surface=(\\S+) depth=(\\S+)m$",
+      "replacement": "位置=$1，已开挖区域=$2，地表高度=$3，深度=$4 米",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^ceiling=NONE \\(open sky above\\)$",
+      "replacement": "上方没有洞顶，可直接看见天空",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^ceiling=(\\S+)m '([^']+)' layer=(.*)$",
+      "replacement": "洞顶距离=$1 米，碰撞体=「$2」，图层=$3",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^cover=(\\S+) \\(need (\\S+)\\) underRoof=(\\w+)$",
+      "replacement": "遮蔽比例=$1（要求 $2），有顶=$3",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^=> IsInCaveAt=(\\w+) sheltered=(\\w+) InShelter\\(\\)=(\\w+)$",
+      "replacement": "判定结果：在洞穴中=$1，洞穴遮蔽=$2，游戏遮蔽=$3",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^no EnvMan$",
+      "replacement": "天气管理器 EnvMan 不可用",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^me: '([^']*)' \\(bare '([^']*)'\\) on local/host$",
+      "replacement": "当前用户「$1」（用户 ID「$2」），在本机或房主端",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Admin"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^me: '([^']*)' \\(bare '([^']*)'\\) on a remote server$",
+      "replacement": "当前用户「$1」（用户 ID「$2」），在远程服务器",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Admin"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^verdict: HearthBelow=(\\w+) ServerSync=(\\w+) vanilla=(\\w+)$",
+      "replacement": "管理员权限判定：HearthBelow=$1，ServerSync=$2，原版=$3",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Admin"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^adminlist: null \\(never received from the server\\)$",
+      "replacement": "尚未从服务器收到管理员名单。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Admin"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^adminlist as this client received it at login: (\\d+) entry\\(s\\)$",
+      "replacement": "本客户端登录时收到的管理员名单：共 $1 项",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Admin"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^  '([^']*)'   <- me$",
+      "replacement": "  「$1」   ← 当前用户",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Admin"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
       ]
     }
   ],
@@ -470,6 +869,19 @@
     "hearthbelow_spot_nothing": {
       "src": "No digs reach this spot",
       "zh": "此处没有挖掘痕迹"
+    }
+  },
+  "strings": {
+    "hearthbelow - hearthbelow [carve|fill|raise|flatten|smooth|restore|remesh|meshinfo|holes|show|weather|admin|preview|compat|info] - voxel cave digging commands": {
+      "src": "hearthbelow - hearthbelow [carve|fill|raise|flatten|smooth|restore|remesh|meshinfo|holes|show|weather|admin|preview|compat|info] - voxel cave digging commands",
+      "zh": "hearthbelow - hearthbelow [carve|fill|raise|flatten|smooth|restore|remesh|meshinfo|holes|show|weather|admin|preview|compat|info] - 地下家园挖掘命令",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
     }
   }
 }

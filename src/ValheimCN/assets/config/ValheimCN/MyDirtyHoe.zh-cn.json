@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "MagicMike.MyDirtyHoe",
     "targetName": "MyDirtyHoe",
-    "targetVersion": "2.3.3",
+    "targetVersion": "2.4.7",
     "displayName": "MyDirtyHoe - 地形锄头",
-    "md5": "85fdf286eed5a585dc32399fcf54bc91",
-    "size": 12755968
+    "md5": "7c94c3a6ad14cc34770c48e169d33319",
+    "size": 19626496
   },
   "objects": {
     "config_section": {
@@ -25,7 +25,21 @@
       "6 - Farm Grid Settings": "6 - 农田网格设置",
       "7 - Heightmap Settings": "7 - 高度图设置",
       "8 - Command Settings": "8 - 命令设置",
-      "9 - Misc Settings": "9 - 杂项设置"
+      "9 - Misc Settings": "9 - 杂项设置",
+      "General Settings": "通用设置",
+      "Hoe Radius Settings": "锄头半径设置",
+      "Terrain Reset Settings": "地形重置设置",
+      "Ramp Settings": "坡道设置",
+      "Road Settings": "道路设置",
+      "River Settings": "河流设置",
+      "Landscaping Scale Settings": "地形整修缩放设置",
+      "Farm Grid Settings": "农田网格设置",
+      "Heightmap Settings": "高度图设置",
+      "Command Settings": "命令设置",
+      "Misc Settings": "杂项设置",
+      "Wall Settings": "土墙设置",
+      "Moat Settings": "壕沟设置",
+      "Water Life Settings": "水生动植物设置"
     },
     "config": {
       "1 - General Settings::Enable Plugin": {
@@ -53,7 +67,7 @@
         "name": "启用种植分类",
         "desc": {
           "src": "Adds a Planting category to the Dirty Hoe with the cultivator's seeds and saplings, including ones other mods add to the cultivator.\nPlanting with the hoe raises the Farming skill, like the cultivator.\nTakes effect the next time the hoe is equipped.\n [Synced with Server]",
-          "zh": "给脏锄头添加一个种植分类，包含耕耘器的种子和树苗，也包括其他 MOD 加到耕耘器里的那些。用锄头种植会像耕耘器一样提升耕作技能。下次装备锄头时生效。[与服务器同步]"
+          "zh": "给脏锄头添加一个种植分类，包含耕地钯的种子和树苗，也包括其他 MOD 加到耕地钯里的那些。用锄头种植会像耕地钯一样提升耕作技能。下次装备锄头时生效。[与服务器同步]"
         }
       },
       "1 - General Settings::Enable Scaling": {
@@ -191,7 +205,8 @@
         "value:None": "无",
         "value:Dirt": "泥土",
         "value:Paved": "已铺路",
-        "value:Grass": "草"
+        "value:Grass": "草",
+        "value:Snow": "积雪"
       },
       "4 - Ramp Settings::Step Back Key": {
         "name": "后撤键",
@@ -223,7 +238,8 @@
         "value:None": "无",
         "value:Dirt": "泥土",
         "value:Paved": "铺装",
-        "value:Grass": "草地"
+        "value:Grass": "草地",
+        "value:Snow": "积雪"
       },
       "5 - Road Settings::Road Paint Modifier": {
         "name": "道路涂装修正",
@@ -415,10 +431,10 @@
         }
       },
       "10 - Misc Settings::Workbench Requirement": {
-        "name": "需要石匠台",
+        "name": "需要切石机",
         "desc": {
           "src": "Enable requirement of stone-cutter workbench for paving terrain and placing Landscaping stones and rocks.\n [Synced with Server]",
-          "zh": "铺设地面和放置地形整修石材需要石匠台。\n [与服务器同步]"
+          "zh": "铺设地面和放置地形整修石材需要切石机。\n [与服务器同步]"
         }
       },
       "10 - Misc Settings::Flatten Tool Shape": {
@@ -694,10 +710,10 @@
         }
       },
       "9 - Misc Settings::Workbench Requirement": {
-        "name": "需要石匠台",
+        "name": "需要切石机",
         "desc": {
           "src": "Enable requirement of stone-cutter workbench for paving terrain and placing Landscaping stones and rocks.\n [Synced with Server]",
-          "zh": "铺设地面和放置地形整修石材需要石匠台。\n [与服务器同步]"
+          "zh": "铺设地面和放置地形整修石材需要切石机。\n [与服务器同步]"
         }
       },
       "9 - Misc Settings::Flatten Tool Shape": {
@@ -774,6 +790,682 @@
         "desc": {
           "src": "How loud the Frog in the Landscaping category croaks.\n1 is its normal volume, 0 is silent.\n [Not Synced with Server]",
           "zh": "「地形整修」分类里的青蛙叫声有多响。\n1 为正常音量，0 为静音。\n [未与服务器同步]"
+        }
+      },
+      "General Settings::Enable Plugin": {
+        "name": "启用插件",
+        "desc": {
+          "src": "Enable this plugin.\n [Not Synced with Server]",
+          "zh": "启用本插件。\n [未与服务器同步]"
+        }
+      },
+      "General Settings::Enable Status Effect": {
+        "name": "启用状态效果",
+        "desc": {
+          "src": "Enable the status effect while using the hoe.\n(Restart required).\n [Synced with Server]",
+          "zh": "使用锄头时启用状态效果。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "General Settings::Enable Clear Forestry Tool": {
+        "name": "启用清除林木工具",
+        "desc": {
+          "src": "Adds the Clear Forestry piece to the Paint category, after Clear Clutter.\nIt removes trees, stumps, shrubs, rocks, small pebbles and pickables inside the brush circle, like the remove_forestry console command. Nothing is dropped.\nTakes effect the next time a world is loaded.\n [Synced with Server]",
+          "zh": "在「涂刷」分类的「清理杂物」之后添加「清理林业」部件。\n它会移除刷圈内的树木、树桩、灌木、岩石、小石块和可采集物，效果类似 remove_forestry 控制台命令。不掉落任何东西。\n下次加载世界时生效。\n [与服务器同步]"
+        }
+      },
+      "General Settings::Enable Planting Category": {
+        "name": "启用种植分类",
+        "desc": {
+          "src": "Adds a Planting category to the Dirty Hoe with the cultivator's seeds and saplings, including ones other mods add to the cultivator.\nPlanting with the hoe raises the Farming skill, like the cultivator.\nTakes effect the next time the hoe is equipped.\n [Synced with Server]",
+          "zh": "给脏锄头添加一个种植分类，包含耕地钯的种子和树苗，也包括其他 MOD 加到耕地钯里的那些。用锄头种植会像耕地钯一样提升耕作技能。下次装备锄头时生效。[与服务器同步]"
+        }
+      },
+      "General Settings::Enable Scaling": {
+        "name": "启用调整",
+        "desc": {
+          "src": "Let the size of Landscaping pieces be changed while placing them with the Dirty Hoe.\nPieces already placed keep their size either way.\n [Synced with Server]",
+          "zh": "允许用脏锄头放置地形整修部件时改变其尺寸。\n已放置的部件无论如何都保持原尺寸。\n [与服务器同步]"
+        }
+      },
+      "General Settings::Show Hotkeys In Tool Descriptions": {
+        "name": "在工具说明中显示快捷键",
+        "desc": {
+          "src": "Show the hotkeys that work with each Dirty Hoe tool, as they are set in this config, in a panel beside the selected piece's info.\n [Not Synced with Server]",
+          "zh": "在所选部件信息旁的面板中显示每个 Dirty Hoe 工具的快捷键（按本配置中的设置）。\n [不与服务器同步]"
+        }
+      },
+      "Hoe Radius Settings::Use Scroll Wheel": {
+        "name": "使用滚轮",
+        "desc": {
+          "src": "Use scroll wheel to modify radius.\n [Not Synced with Server]",
+          "zh": "使用滚轮调整半径。\n [未与服务器同步]"
+        }
+      },
+      "Hoe Radius Settings::Scroll Wheel Scale": {
+        "name": "滚轮每格的调整量",
+        "desc": {
+          "src": "Scroll wheel change scale.\n [Not Synced with Server]",
+          "zh": "滚轮每次调整的调整量。\n [未与服务器同步]"
+        }
+      },
+      "Hoe Radius Settings::Scroll ModKey": {
+        "name": "滚轮修饰键",
+        "desc": {
+          "src": "Modifer key to allow scroll wheel change.\n [Not Synced with Server]",
+          "zh": "允许使用滚轮调整所需的修饰键。\n [未与服务器同步]"
+        }
+      },
+      "Hoe Radius Settings::Increase HotKey": {
+        "name": "增大快捷键",
+        "desc": {
+          "src": "Hotkey to increase radius.\n [Not Synced with Server]",
+          "zh": "增大半径的快捷键。\n [未与服务器同步]"
+        }
+      },
+      "Hoe Radius Settings::Decrease HotKey": {
+        "name": "减小快捷键",
+        "desc": {
+          "src": "Hotkey to decrease radius.\n [Not Synced with Server]",
+          "zh": "减小半径的快捷键。\n [未与服务器同步]"
+        }
+      },
+      "Hoe Radius Settings::Hotkey Scale": {
+        "name": "快捷键每次调整量",
+        "desc": {
+          "src": "Hotkey change scale.\n [Not Synced with Server]",
+          "zh": "快捷键每次调整的调整量。\n [未与服务器同步]"
+        }
+      },
+      "Terrain Reset Settings::Reset Radius": {
+        "name": "重置半径",
+        "desc": {
+          "src": "Reset radius for hotkey command.\n [Synced with Server]",
+          "zh": "快捷键命令的重置半径。\n [与服务器同步]"
+        }
+      },
+      "Terrain Reset Settings::Tool Reset Radius": {
+        "name": "工具重置半径",
+        "desc": {
+          "src": "Reset radius for tool. Set to 0 to use the tool's actual radius.\n [Synced with Server]",
+          "zh": "工具的重置半径。填 0 则使用工具本身的实际半径。\n [与服务器同步]"
+        }
+      },
+      "Terrain Reset Settings::Reset Hotkey": {
+        "name": "重置快捷键",
+        "desc": {
+          "src": "Hotkey to reset terrain.\nUse one key, or join keys with +, for example LeftControl + F6. Set to None to turn it off.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "重置地形的快捷键。\n可设单个按键，或用 + 组合，例如 LeftControl + F6。设为 None 关闭。\n请务必谨慎使用！\n [未与服务器同步]"
+        }
+      },
+      "Terrain Reset Settings::Reset ModKey": {
+        "name": "重置修饰键",
+        "desc": {
+          "src": "Modifier key to reset terrain when using tools.\n [Not Synced with Server]",
+          "zh": "使用工具时按住即可重置地形的修饰键。\n [未与服务器同步]"
+        }
+      },
+      "Ramp Settings::Enable Ramp Tool": {
+        "name": "启用坡道工具",
+        "desc": {
+          "src": "Enable the terrain ramp tool.\n [Synced with Server]",
+          "zh": "启用地形坡道工具。\n [与服务器同步]"
+        }
+      },
+      "Ramp Settings::Max Slope": {
+        "name": "最大坡度",
+        "desc": {
+          "src": "Steepest ramp or road (in degrees) the ramp and road tools will build. For a road it is the steepest stretch between two of its points.\n [Not Synced with Server]",
+          "zh": "坡道和道路工具可以建造的最大坡度（度）。对道路来说，指任意相邻两点之间允许的最大坡度。\n [未与服务器同步]"
+        }
+      },
+      "Ramp Settings::Min Width": {
+        "name": "最小宽度",
+        "desc": {
+          "src": "Narrowest ramp or road (in metres) the ramp and road tools will build.\n [Not Synced with Server]",
+          "zh": "坡道和道路工具可以建造的最小宽度（米）。\n [未与服务器同步]"
+        }
+      },
+      "Ramp Settings::Max Width": {
+        "name": "最大宽度",
+        "desc": {
+          "src": "Widest ramp or road (in metres) the ramp and road tools will build.\n [Synced with Server]",
+          "zh": "坡道和道路工具可以建造的最大宽度（米）。\n [与服务器同步]"
+        }
+      },
+      "Ramp Settings::Shoulder Width": {
+        "name": "过渡带宽度",
+        "desc": {
+          "src": "Distance (in metres) around a ramp or road over which the terrain is blended back into the surrounding ground.\n [Not Synced with Server]",
+          "zh": "坡道或道路周围地形过渡回原地面的距离（米）。\n [未与服务器同步]"
+        }
+      },
+      "Ramp Settings::Max Vertices": {
+        "name": "最大顶点数",
+        "desc": {
+          "src": "Largest number of terrain points a single ramp or road may change.\n [Synced with Server]",
+          "zh": "一条坡道或道路可改变的地形点数上限。\n [与服务器同步]"
+        }
+      },
+      "Ramp Settings::Ramp Paint": {
+        "name": "坡道涂装",
+        "desc": {
+          "src": "Paint applied to the ramp surface. Takes effect immediately.\nScroll the mouse wheel while the ramp tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "应用到坡道表面的涂刷。立即生效。\n选中坡道工具后滚动滚轮即可更换。\n [未与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Dirt": "泥土",
+        "value:Paved": "已铺路",
+        "value:Grass": "草",
+        "value:Snow": "积雪"
+      },
+      "Ramp Settings::Step Back Key": {
+        "name": "后撤键",
+        "desc": {
+          "src": "Key to step back one point while placing a ramp or road.\nWith a Planting piece selected, it removes the last plant placed with the hoe and gives back its seeds.\n [Not Synced with Server]",
+          "zh": "放置坡道或道路时按此键可回退一个点。\n选中种植部件时，可移除用锄头放置的最后一株植物并返还其种子。\n [不与服务器同步]"
+        }
+      },
+      "Road Settings::Enable Road Tool": {
+        "name": "启用道路工具",
+        "desc": {
+          "src": "Enable the terrain road tool: click points along the way, then click the last one again to carve a road that curves smoothly through them all.\nIt uses the Max Slope, Min Width, Max Width, Shoulder Width and Max Vertices from the Ramp Settings.\n(Restart required).\n [Synced with Server]",
+          "zh": "启用地形道路工具：沿路依次点击各个点，最后再点一次收尾，就能在它们之间平滑地开出一条路。\n它使用坡度设置中的「最大坡度」「最小宽度」「最大宽度」「路肩宽度」与「最大顶点数」。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "Road Settings::Road Width": {
+        "name": "道路宽度",
+        "desc": {
+          "src": "Width of the road (in metres). Kept between the ramp's Min Width and Max Width.\nScroll the mouse wheel while the road tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "道路的宽度（单位：米），会被限制在坡道的「最小宽度」与「最大宽度」之间。\n选中道路工具时滚动鼠标滚轮即可调整。\n [不与服务器同步]"
+        }
+      },
+      "Road Settings::Road Paint": {
+        "name": "道路铺面",
+        "desc": {
+          "src": "Paint applied to the road surface.\nHold the Road Paint Modifier and scroll the mouse wheel while the road tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "铺在道路表面的材质。\n选中道路工具时，按住「道路铺面」修饰键并滚动鼠标滚轮即可调整。\n [不与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Dirt": "泥土",
+        "value:Paved": "铺装",
+        "value:Grass": "草地",
+        "value:Snow": "积雪"
+      },
+      "Road Settings::Road Paint Modifier": {
+        "name": "道路涂装修正",
+        "desc": {
+          "src": "Hold this key and scroll the mouse wheel to change the road paint instead of the road width.\n [Not Synced with Server]",
+          "zh": "按住此键并滚动鼠标滚轮，可改为调整道路铺面，而不是道路宽度。\n [不与服务器同步]"
+        }
+      },
+      "River Settings::Enable River Tool": {
+        "name": "启用河流工具",
+        "desc": {
+          "src": "Enable the river tool: click points from the river's source to its mouth, then click the last one again to dig a river through them all and fill it with water.\nThe water only ever runs downhill from the first point. It uses the Shoulder Width (for the banks) and Max Vertices from the Ramp Settings.\n(Restart required).\n [Synced with Server]",
+          "zh": "从源头到河口依次点击各点，再点最后一点即可挖出河道并注水。水只会从起点向下游流动。河岸宽度和最大地形点数沿用坡道设置。需重启游戏。 [与服务器同步]"
+        }
+      },
+      "River Settings::River Width": {
+        "name": "河床宽度",
+        "desc": {
+          "src": "Width of the river bed (in metres); the water reaches a little further, up the banks.\nScroll the mouse wheel while the river tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "河床宽度（米）。水会漫到两侧河岸。选中河流工具后滚动鼠标滚轮可调整。 [未与服务器同步]"
+        }
+      },
+      "River Settings::River Depth": {
+        "name": "河水深度",
+        "desc": {
+          "src": "Depth of the water (in metres). Players swim in 2 m of water or more.\nHold the River Depth Modifier and scroll the mouse wheel while the river tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "水深（米）。水深达到 2 米时玩家会开始游泳。选中河流工具后按住河深修饰键并滚动鼠标滚轮可调整。 [未与服务器同步]"
+        }
+      },
+      "River Settings::Max Slope": {
+        "name": "河流最大坡度",
+        "desc": {
+          "src": "Steepest stretch (in degrees) between two of a river's points that flows as a sloping river. A steeper stretch that falls at least 1 m becomes a waterfall.\n [Synced with Server]",
+          "zh": "河流两点之间仍按斜坡水流处理的最大坡度（度）。更陡且落差至少 1 米的河段会形成瀑布。 [与服务器同步]"
+        }
+      },
+      "River Settings::Max Waterfall Height": {
+        "name": "瀑布最大落差",
+        "desc": {
+          "src": "Highest waterfall (in metres) the river tool will build.\n [Synced with Server]",
+          "zh": "河流工具允许建造的最大瀑布落差（米）。 [与服务器同步]"
+        }
+      },
+      "River Settings::Waterfall Pool Foam": {
+        "name": "瀑布水潭泡沫",
+        "desc": {
+          "src": "How solid the foam on the pool at the foot of a waterfall is (0 - 1). 0 turns it off. Changes show at once.\n [Not Synced with Server]",
+          "zh": "瀑布底部水潭泡沫的浓度（0–1）。0 表示关闭，调整后立即生效。 [未与服务器同步]"
+        }
+      },
+      "River Settings::River Paint": {
+        "name": "河床和河岸材质",
+        "desc": {
+          "src": "Paint applied to the river bed and banks. Snow is not available for rivers and is treated as Dirt.\n [Not Synced with Server]",
+          "zh": "铺在河床和河岸上的材质。河流不支持积雪材质，选中积雪时会使用泥土。 [未与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Dirt": "泥土",
+        "value:Paved": "已铺路",
+        "value:Grass": "草"
+      },
+      "River Settings::River Depth Modifier": {
+        "name": "河深调节修饰键",
+        "desc": {
+          "src": "Hold this key and scroll the mouse wheel to change the river depth instead of its width.\n [Not Synced with Server]",
+          "zh": "按住此键并滚动鼠标滚轮可调节河水深度，松开后滚轮调节河宽。 [未与服务器同步]"
+        }
+      },
+      "River Settings::Remove River Key": {
+        "name": "移除河流快捷键",
+        "desc": {
+          "src": "With the river tool selected, aim at a river's water and press this key twice to remove the whole river and put back the ground it changed.\n [Not Synced with Server]",
+          "zh": "选中河流工具，对准河面后按两次此键，可移除整条河流并恢复改动过的地形。 [未与服务器同步]"
+        }
+      },
+      "River Settings::River Current": {
+        "name": "河流流速",
+        "desc": {
+          "src": "Speed (in metres a second) at which a river's current carries boats, swimmers and floating items downstream on level water. Sloping stretches flow faster (up to three times), and the water is slower near the banks. 0 turns the current off.\n [Synced with Server]",
+          "zh": "平缓河段的水流携带船只、游泳者和漂浮物的速度（米/秒）。斜坡河段流速最多提高至三倍，河岸附近水流更慢。0 表示关闭水流。 [与服务器同步]"
+        }
+      },
+      "River Settings::River Sound Volume": {
+        "name": "河流水声音量",
+        "desc": {
+          "src": "How loud the sound of running water is near a river (0 - 1). It follows you along the river, from the nearest place on it. 0 turns it off. The game's ambient volume also applies.\n [Not Synced with Server]",
+          "zh": "河流附近流水声的音量（0–1）。声源会随玩家移动到最近的河段。0 表示静音，实际音量也受游戏环境音量影响。 [未与服务器同步]"
+        }
+      },
+      "Road Settings::Dirt Road Bonus": {
+        "name": "土路加成",
+        "desc": {
+          "src": "Percent faster sprinting, and percent less sprint stamina, on dirt: roads, ramps, paths and any other dirt-painted ground. 0 turns it off.\n [Synced with Server]",
+          "zh": "在土质地面（道路、坡道、小径以及其他铺过土的表面）上冲刺的速度提升百分比，以及冲刺耐力消耗的降低百分比。0 表示关闭。\n [与服务器同步]"
+        }
+      },
+      "Road Settings::Paved Road Bonus": {
+        "name": "铺装道路加成",
+        "desc": {
+          "src": "Percent faster sprinting, and percent less sprint stamina, on paved ground. 0 turns it off.\n [Synced with Server]",
+          "zh": "在铺装地面上冲刺的速度提升百分比，以及冲刺耐力消耗的降低百分比。0 表示关闭。\n [与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Scale Up Key": {
+        "name": "放大快捷键",
+        "desc": {
+          "src": "Make the Landscaping piece being placed bigger.\nAlone it scales all axes; hold an axis modifier to scale one axis. Hold the key to keep scaling.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件变大。\n单独按调整全部轴；按住轴修饰键只调整一个轴。长按键可持续调整。\n [未与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Scale Down Key": {
+        "name": "缩小快捷键",
+        "desc": {
+          "src": "Make the Landscaping piece being placed smaller.\nAlone it scales all axes; hold an axis modifier to scale one axis. Hold the key to keep scaling.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件变小。\n单独按调整全部轴；按住轴修饰键只调整一个轴。长按键可持续调整。\n [未与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Scale Reset Key": {
+        "name": "重置尺寸快捷键",
+        "desc": {
+          "src": "Reset the Landscaping piece being placed to its normal size.\n [Not Synced with Server]",
+          "zh": "把正在放置的地形整修部件恢复为正常尺寸。\n [未与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::X Axis Modifier": {
+        "name": "X 轴修饰键",
+        "desc": {
+          "src": "Hold with the scale keys to change only X (width).\nHold both axis modifiers to change only Z (depth). Either side of the keyboard works.\n [Not Synced with Server]",
+          "zh": "与大小键同按，只改变 X（宽度）。\n同时按住两个轴修饰键只改变 Z（深度）。键盘两侧均可。\n [未与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Y Axis Modifier": {
+        "name": "Y 轴修饰键",
+        "desc": {
+          "src": "Hold with the scale keys to change only Y (height).\nHold both axis modifiers to change only Z (depth). Either side of the keyboard works.\n [Not Synced with Server]",
+          "zh": "与大小键同按，只改变 Y（高度）。\n同时按住两个轴修饰键只改变 Z（深度）。键盘两侧均可。\n [未与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Scale Step": {
+        "name": "每次大小量",
+        "desc": {
+          "src": "How much each step changes the size, as a fraction of the current size (0.1 = 10%).\n [Not Synced with Server]",
+          "zh": "每步改变的尺寸比例（相对当前尺寸）（0.1 = 10%）。\n [未与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Min Scale": {
+        "name": "最小尺寸",
+        "desc": {
+          "src": "Smallest size allowed on any axis, as a multiple of the normal size.\n [Synced with Server]",
+          "zh": "任意轴允许的最小尺寸（相对正常尺寸的倍率）。\n [与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Max Scale": {
+        "name": "最大尺寸",
+        "desc": {
+          "src": "Largest size allowed on any axis, as a multiple of the normal size.\nVery large pieces can end up beyond the Remove button's reach.\n [Synced with Server]",
+          "zh": "任意轴允许的最大尺寸（相对正常尺寸的倍率）。\n过大的部件可能超出「移除」按钮的作用范围。\n [与服务器同步]"
+        }
+      },
+      "Landscaping Scale Settings::Cost Per Size Step": {
+        "name": "每步尺寸消耗",
+        "desc": {
+          "src": "How many more items a Landscaping piece costs for each step bigger, and how many fewer for each step smaller. 0 keeps the normal cost at every size.\nA step that changes only one axis counts as a third of a step. A piece that costs something never costs less than 1.\nOnly applies when Enable Resource Costs is on.\n [Synced with Server]",
+          "zh": "每放大一步，地形整修部件多消耗的材料数；每缩小一步则少消耗同等数量。0 表示任何尺寸都按正常消耗。\n只改变一个轴的一步按三分之一步计。有消耗的部件永远不会低于 1。\n仅在启用「启用材料消耗」时生效。\n [与服务器同步]"
+        }
+      },
+      "Farm Grid Settings::Enable Farm Grid": {
+        "name": "启用农田网格",
+        "desc": {
+          "src": "Snap the Dirty Hoe's Planting pieces to a grid around nearby plants, spaced so each one has room to grow, and stop a plant being placed where it would crowd another.\nTurned off automatically when FarmGrid, Farm Grid Remake, Farming Grid or Plant Easily is installed, as they do this themselves.\n [Not Synced with Server]",
+          "zh": "把脏锄头的种植部件吸附到附近作物周围的网格上，间距刚好让每株都有生长空间，并阻止把作物种在会挤到另一株的位置。安装 FarmGrid、Farm Grid Remake、Farming Grid 或 Plant Easily 时会自动关闭，因为这些 MOD 自己就会做这件事。[未与服务器同步]"
+        }
+      },
+      "Farm Grid Settings::Snap Angles": {
+        "name": "吸附角度",
+        "desc": {
+          "src": "How many directions a new grid can start in around the first plant. The game uses 16 for build pieces; 0 lets it start at any angle.\n [Not Synced with Server]",
+          "zh": "新网格围绕第一株作物可以起始的方向数。游戏建造部件用 16；0 表示任意角度都可起始。[未与服务器同步]"
+        }
+      },
+      "Farm Grid Settings::Extra Plant Spacing": {
+        "name": "额外种植间距",
+        "desc": {
+          "src": "Extra space (in metres) added between plants, on top of the room each plant needs to grow.\n [Not Synced with Server]",
+          "zh": "在每株作物所需生长空间之外，额外加在作物之间的间距（单位为米）。[未与服务器同步]"
+        }
+      },
+      "Farm Grid Settings::Grid Size": {
+        "name": "网格大小",
+        "desc": {
+          "src": "How many grid squares to draw out from the centre in each direction.\n [Not Synced with Server]",
+          "zh": "网格从中心向每个方向画出多少格。[未与服务器同步]"
+        }
+      },
+      "Farm Grid Settings::Grid Height": {
+        "name": "网格高度",
+        "desc": {
+          "src": "How far above the ground (in metres) the grid lines are drawn.\n [Not Synced with Server]",
+          "zh": "网格线画在地面上方多高（单位为米）。[未与服务器同步]"
+        }
+      },
+      "Farm Grid Settings::Custom Plants": {
+        "name": "自定义植物",
+        "desc": {
+          "src": "Spacing for prefabs that aren't plants, or to override a plant's own spacing, as Prefab:radius pairs separated by commas.\nFor example: RaspberryBush:0.5, BlueberryBush:0.5\n [Not Synced with Server]",
+          "zh": "为非作物的预制体设定间距，或覆盖某种作物自身的间距，写成用逗号分隔的 预制体:半径 对。例如：RaspberryBush:0.5, BlueberryBush:0.5 [未与服务器同步]"
+        }
+      },
+      "Heightmap Settings::Enable Heightmap Settings": {
+        "name": "启用高度图设置",
+        "desc": {
+          "src": "Enable the heightmap settings.\nPlease be very careful with this!\nIf you change the Heightmap and uninstall this plugin all terrain edits will be erased and bases could end up being destroyed!\n [Synced with Server]",
+          "zh": "启用高度图设置。\n请务必谨慎使用！\n如果你修改了高度图后卸载本插件，所有地形修改都会被抹除，基地可能因此被毁！\n [与服务器同步]"
+        }
+      },
+      "Heightmap Settings::Max Height": {
+        "name": "最大高度",
+        "desc": {
+          "src": "How high you can stack up relative to the heightmap's original position.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "相对高度图原位最多可以堆多高。\n请务必小心使用！\n [未与服务器同步]"
+        }
+      },
+      "Heightmap Settings::Min Height": {
+        "name": "最小深度",
+        "desc": {
+          "src": "How far you can dig down relative to the heightmap's original position.\nPlease be very careful with this!\n [Not Synced with Server]",
+          "zh": "相对高度图原位最多可以挖多深。\n请务必小心使用！\n [未与服务器同步]"
+        }
+      },
+      "Command Settings::Enable Console Commands": {
+        "name": "启用控制台命令",
+        "desc": {
+          "src": "Enable the console commands.\n(Restart required).\n [Synced with Server]",
+          "zh": "启用控制台命令。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "Command Settings::Forest Remove Radius": {
+        "name": "林木清除半径",
+        "desc": {
+          "src": "Radius to set when using the remove_forestry console command.\nPlease be very careful with this!\n [Synced with Server]",
+          "zh": "使用 remove_forestry 控制台命令时采用的半径。\n请务必小心使用！\n [与服务器同步]"
+        }
+      },
+      "Command Settings::Piece Remove Radius": {
+        "name": "建筑件清除半径",
+        "desc": {
+          "src": "Radius to set when using the remove_pieces console command.\nPlease be very careful with this!\n [Synced with Server]",
+          "zh": "使用 remove_pieces 控制台命令时采用的半径。\n请务必小心使用！\n [与服务器同步]"
+        }
+      },
+      "Misc Settings::Enable Durability Drain": {
+        "name": "启用耐久消耗",
+        "desc": {
+          "src": "Enable durability drain for the hoe.\n [Synced with Server]",
+          "zh": "启用锄头的耐久消耗。\n [与服务器同步]"
+        }
+      },
+      "Misc Settings::Enable Stamina Usage": {
+        "name": "启用耐力消耗",
+        "desc": {
+          "src": "Enable stamina usage for the hoe.\n [Synced with Server]",
+          "zh": "启用锄头的耐力消耗。\n [与服务器同步]"
+        }
+      },
+      "Misc Settings::Enable Resource Costs": {
+        "name": "启用资源消耗",
+        "desc": {
+          "src": "Enable resource costs for the hoe.\nApplies to raising terrain, paving terrain, placed stones and rocks, the ramp and the road.\n(Restart required).\n [Synced with Server]",
+          "zh": "为锄头启用资源消耗。\n作用于抬高地形、铺装地形、放置石头与岩石、坡道以及道路。\n（需重启游戏）。\n [与服务器同步]"
+        }
+      },
+      "Misc Settings::Workbench Requirement": {
+        "name": "需要切石机",
+        "desc": {
+          "src": "Enable requirement of stone-cutter workbench for paving terrain and placing Landscaping stones and rocks.\n [Synced with Server]",
+          "zh": "铺设地面和放置地形整修石材需要切石机。\n [与服务器同步]"
+        }
+      },
+      "Misc Settings::Flatten Tool Shape": {
+        "name": "压平工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape when flattening terrain.\n [Not Synced with Server]",
+          "zh": "压平地形时使用圆形或方形。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "Misc Settings::Raise Tool Shape": {
+        "name": "提升工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape when raising terrain.\nCircle rises highest in the middle and slopes off to the edge; Square raises the whole area.\n [Not Synced with Server]",
+          "zh": "抬升地形时使用圆形或方形。\n圆形中间隆起最高、向边缘渐缓；方形整体抬升。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "Misc Settings::Reset Tool Shape": {
+        "name": "重置工具形状",
+        "desc": {
+          "src": "Use the Circle or Square shape for the Reset Terrain piece and the Reset Hotkey.\nSquare shows a grid like the square flatten tool.\n [Not Synced with Server]",
+          "zh": "「重置地形」部件与重置快捷键使用圆形或方形。\n方形会像方形平整工具一样显示网格。\n [未与服务器同步]"
+        },
+        "value:Circle": "圆形",
+        "value:Square": "方形"
+      },
+      "Misc Settings::Shape Toggle Hotkey": {
+        "name": "形状切换快捷键",
+        "desc": {
+          "src": "Hotkey to switch the Flatten, Raise, and Reset tool shapes between Circle and Square while holding the hoe.\nAll three switch together.\nUse one key, or join keys with +, for example LeftControl + G. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "持有锄头时，切换平整、抬升与重置工具形状（圆形/方形）的快捷键。\n三者一起切换。\n可设单个按键，或用 + 组合，例如 LeftControl + G。设为 None 关闭。\n [未与服务器同步]"
+        }
+      },
+      "Misc Settings::Clutter Brush Density": {
+        "name": "植被笔刷密度",
+        "desc": {
+          "src": "How thickly the clutter brushes in the Paint category paint.\n1 is the game's normal clutter density, higher is denser.\nOnly applies to clutter painted after the change.\n [Synced with Server]",
+          "zh": "「涂刷」分类中杂物刷的涂刷密度。\n1 为游戏默认杂物密度，越高越密。\n只对修改后涂刷的杂物生效。\n [与服务器同步]"
+        }
+      },
+      "Misc Settings::HD Textures": {
+        "name": "高清材质",
+        "desc": {
+          "src": "Use the mod's high resolution textures for the clutter brushes in the Paint category and the rocks in the Landscaping category, where it has one.\nOnly what you paint or place changes; the world's own grass and rocks keep the game's textures.\n [Not Synced with Server]",
+          "zh": "「涂刷」分类的杂物刷与「地形整修」分类的岩石在模组有高清材质时使用高清材质。\n只改变你涂刷或放置的部分；世界自带的草与岩石保持游戏原材质。\n [未与服务器同步]"
+        }
+      },
+      "Misc Settings::HD Textures Hotkey": {
+        "name": "高清材质快捷键",
+        "desc": {
+          "src": "Hotkey to turn HD Textures on or off while holding the hoe.\nUse one key, or join keys with +, for example LeftAlt + H. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "持有锄头时开关高清材质的快捷键。\n可设单个按键，或用 + 组合，例如 LeftAlt + H。设为 None 关闭。\n [未与服务器同步]"
+        }
+      },
+      "Misc Settings::Undo Hotkey": {
+        "name": "撤销快捷键",
+        "desc": {
+          "src": "Hotkey to undo the last terrain change made with the Dirty Hoe while holding it.\nCovers the terrain tools, the ramp, the Reset Terrain piece and the Reset Hotkey. Resources and durability are not given back.\nUse one key, or join keys with +, for example LeftAlt + C. Set to None to turn it off.\n [Not Synced with Server]",
+          "zh": "手持脏锄头时，撤销上一次地形改动的快捷键。\n涵盖地形工具、坡道、「重置地形」建筑件与重置快捷键。资源与耐久不会返还。\n用单个按键，或用 + 连接多个键，例如 LeftAlt + C。设为 None 可关闭。\n [不与服务器同步]"
+        }
+      },
+      "Misc Settings::Undo Steps": {
+        "name": "撤销步数",
+        "desc": {
+          "src": "How many terrain changes are remembered for the Undo Hotkey, and how many plants for the Step Back Key.\nThe history is cleared when you leave the world.\n [Not Synced with Server]",
+          "zh": "撤销快捷键会记住多少次地形改动，以及回退键会记住多少株作物。离开世界时历史会被清空。[未与服务器同步]"
+        }
+      },
+      "Misc Settings::Frog Volume": {
+        "name": "青蛙音量",
+        "desc": {
+          "src": "How loud the Frog in the Landscaping category croaks.\n1 is its normal volume, 0 is silent.\n [Not Synced with Server]",
+          "zh": "「地形整修」分类里的青蛙叫声有多响。\n1 为正常音量，0 为静音。\n [未与服务器同步]"
+        }
+      },
+      "Wall Settings::Enable Wall Tool": {
+        "name": "启用土墙工具",
+        "desc": {
+          "src": "Enable the earthen wall tool: click points along the way, then click the last one again to raise a wall of earth through them all, or click the first one to close it into a ring.\nIt uses the Max Vertices from the Ramp Settings.\n(Restart required).\n [Synced with Server]",
+          "zh": "沿途依次点击各点，再点最后一点即可筑起土墙；点击起点可围成一圈。最大地形点数沿用坡道设置。需重启游戏。 [与服务器同步]"
+        }
+      },
+      "Wall Settings::Wall Height": {
+        "name": "土墙高度",
+        "desc": {
+          "src": "Height of the wall's crest above the ground beneath it (in metres). The ground can't be raised more than the terrain height limit (8 m unless changed in the Heightmap Settings) above how the world made it.\nHold the Wall Height Modifier and scroll the mouse wheel while the wall tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "墙顶高出原地面的高度（米）。堆高时受地形高度限制，默认上限为原始地形上方 8 米，可在高度图设置中调整。选中土墙工具后，按住墙高修饰键并滚动鼠标滚轮可调节。 [未与服务器同步]"
+        }
+      },
+      "Wall Settings::Crest Width": {
+        "name": "墙顶宽度",
+        "desc": {
+          "src": "Width of the flat top of the wall (in metres).\nScroll the mouse wheel while the wall tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "土墙顶部平坦部分的宽度（米）。选中土墙工具后滚动鼠标滚轮可调整。 [未与服务器同步]"
+        }
+      },
+      "Wall Settings::Face Slope": {
+        "name": "墙面坡度",
+        "desc": {
+          "src": "How steep the wall's sides are (in degrees). Steeper sides make a narrower wall that is harder to climb.\n [Not Synced with Server]",
+          "zh": "土墙侧面的坡度（度）。坡度越大，土墙越窄也越难攀爬。 [未与服务器同步]"
+        }
+      },
+      "Wall Settings::Level Crest": {
+        "name": "保持墙顶水平",
+        "desc": {
+          "src": "Off: the crest follows the ground, evened out over a few metres. On: the crest is level all the way, Wall Height above the highest ground along the wall, so the wall is taller where the ground is lower.\n [Not Synced with Server]",
+          "zh": "关闭时，墙顶随地形起伏，并在几米范围内平缓过渡。开启时，墙顶按沿线最高地面加墙高计算，保持同一高度，因此地势越低处墙越高。 [未与服务器同步]"
+        }
+      },
+      "Wall Settings::Wall Paint": {
+        "name": "土墙表面材质",
+        "desc": {
+          "src": "Paint applied to the wall.\n [Not Synced with Server]",
+          "zh": "铺在土墙表面的材质。 [未与服务器同步]"
+        },
+        "value:None": "无",
+        "value:Dirt": "泥土",
+        "value:Paved": "已铺路",
+        "value:Grass": "草",
+        "value:Snow": "积雪"
+      },
+      "Wall Settings::Wall Height Modifier": {
+        "name": "墙高调节修饰键",
+        "desc": {
+          "src": "Hold this key and scroll the mouse wheel to change the wall height instead of the crest width.\n [Not Synced with Server]",
+          "zh": "按住此键并滚动鼠标滚轮可调节墙高，松开后滚轮调节墙顶宽度。 [未与服务器同步]"
+        }
+      },
+      "Moat Settings::Enable Moat Tool": {
+        "name": "启用壕沟工具",
+        "desc": {
+          "src": "Enable the moat tool: click points along the way, then click the last one again to dig a moat through them all and fill it with still water, or click the first one to close it into a ring.\nThe water is level all the way, at the lowest clicked ground. It uses the River Paint, River Depth Modifier and Remove River Key from the River Settings, and the Shoulder Width (for the banks) and Max Vertices from the Ramp Settings.\n(Restart required).\n [Synced with Server]",
+          "zh": "沿途依次点击各点，再点最后一点即可开挖壕沟并注入静水；点击起点可围成一圈。水面与所选各点中最低的地面齐平。沿用河流设置中的材质、河深修饰键和移除河流快捷键，以及坡道设置中的河岸宽度和最大地形点数。需重启游戏。 [与服务器同步]"
+        }
+      },
+      "Moat Settings::Moat Width": {
+        "name": "壕沟底宽",
+        "desc": {
+          "src": "Width of the moat's bed (in metres); the water reaches a little further, up the banks.\nScroll the mouse wheel while the moat tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "壕沟底的宽度（米）。水会漫到两侧沟岸。选中壕沟工具后滚动鼠标滚轮可调整。 [未与服务器同步]"
+        }
+      },
+      "Ramp Settings::Enable Terrace Tool": {
+        "name": "启用阶梯平台工具",
+        "desc": {
+          "src": "Enable the terrace tool: like the ramp, click a start point, an end point and set the width, and the slope between is cut into flat steps.\nIt uses the Min Width, Max Width, Shoulder Width, Max Vertices and Ramp Paint from the Ramp Settings.\n(Restart required).\n [Synced with Server]",
+          "zh": "像建坡道一样选起点、终点并设置宽度，把两点间的斜坡修成一层层平坦台阶。最小宽度、最大宽度、路肩宽度、最大地形点数和表面材质沿用坡道设置。需重启游戏。 [与服务器同步]"
+        }
+      },
+      "Ramp Settings::Terrace Step Height": {
+        "name": "平台台阶高度",
+        "desc": {
+          "src": "Height of each terrace step (in metres). The steps between the two points are made as close to this as fits.\nScroll the mouse wheel while the terrace tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "每层平台的高度（米）。工具会尽量按此高度划分两点间的坡面。选中阶梯平台工具后滚动鼠标滚轮可调整。 [未与服务器同步]"
+        }
+      },
+      "Misc Settings::Height Lock Key": {
+        "name": "锁定平整高度的快捷键",
+        "desc": {
+          "src": "With a level tool selected (Flatten, Cultivate Flat, Paved Flat), aim at a spot and press this key to level to that spot's height wherever you use the tool, instead of to the ground under your feet. Press it again to go back.\n [Not Synced with Server]",
+          "zh": "选中平整、平地耕作或平地铺路等工具，对准一处后按此键，之后用工具会按照该点高度平整地面。再次按键即可恢复为按脚下高度平整。 [未与服务器同步]"
+        }
+      },
+      "Water Life Settings::River Fish": {
+        "name": "河流和壕沟生成鱼",
+        "desc": {
+          "src": "Fish live in rivers and moats 1.5 m deep or more: the fish of the biome the water runs through, a few in each stretch, caught with the usual rod and bait.\n [Synced with Server]",
+          "zh": "河流和壕沟深度达到 1.5 米时，会在各段生成少量对应生物群系的鱼，可用常规鱼竿和鱼饵钓起。 [与服务器同步]"
+        }
+      },
+      "Water Life Settings::Bank Plants": {
+        "name": "生成岸边植物",
+        "desc": {
+          "src": "Plant reeds at the water's edge and ferns or grass up the banks of a newly built river or moat, picked for the biome, and water lilies on a moat. They go when the river or moat is removed or undone. Rivers and moats built before are not changed.\n [Not Synced with Server]",
+          "zh": "在新建河流或壕沟的水边种植芦苇，岸坡根据生物群系生成蕨类或草，壕沟还会生成睡莲。移除或撤销河流、壕沟时，这些植物会一同移除。已建成的河流和壕沟保持原样。 [未与服务器同步]"
+        }
+      },
+      "Moat Settings::Moat Depth": {
+        "name": "壕沟水深",
+        "desc": {
+          "src": "Depth of the water (in metres). Players swim in 2 m of water or more.\nHold the River Depth Modifier and scroll the mouse wheel while the moat tool is selected to change it.\n [Not Synced with Server]",
+          "zh": "水深（米）。水深达到 2 米时玩家会开始游泳。选中壕沟工具后按住河深修饰键并滚动鼠标滚轮可调整。 [未与服务器同步]"
+        }
+      },
+      "Misc Settings::Deep North Snow Depth": {
+        "name": "极北深境积雪深度",
+        "desc": {
+          "src": "How deep the snow is that Paint Snow, and ramps or roads painted with Snow, lay in the Deep North (0 - 1).\nPlayers sink into it: below 0.12 is ordinary snow, from 0.12 deep snow, from 0.6 very deep snow, up to about 2 m at 1. 0 paints bare ground.\nWith Deep North Snow Regrowth on, snow out in the open grows back over time to the depth the world gives it. Mountain snow has no depth, so this does not change it.\n [Synced with Server]",
+          "zh": "控制在极北深境涂刷积雪或铺设积雪坡道、道路时的雪深（0–1）。低于 0.12 为普通积雪，0.12 起为深雪，0.6 起为极深积雪，设为 1 时约深 2 米，设为 0 则露出地面。启用「极北深境积雪再生」后，露天地面的积雪会慢慢恢复到世界原有的深度。凛冽雪山的积雪无深度，此设置对其无效。 [与服务器同步]"
+        }
+      },
+      "Misc Settings::Deep North Snow Regrowth": {
+        "name": "极北深境积雪再生",
+        "desc": {
+          "src": "On: as in the game, snow out in the open in the Deep North slowly grows back to the depth the world gives it, over painted, dug or cleared ground alike.\nOff: changed ground keeps the snow depth it was left with. Applies to all changed ground in the Deep North, not only where snow was painted.\n [Synced with Server]",
+          "zh": "开启后，极北深境的露天积雪会像原版一样缓慢恢复到世界原有的深度，包括涂刷、挖掘或清理过的地面。关闭后，改动过的地面会维持最后的雪深。此项适用于极北深境所有改动过的地面。 [与服务器同步]"
         }
       }
     }
@@ -1221,7 +1913,7 @@
     },
     "Workbench Requirement": {
       "src": "Workbench Requirement",
-      "zh": "需要石匠台",
+      "zh": "需要切石机",
       "homes": [
         "method:MyDirtyHoe.MainConfig.InitConfigs"
       ],
@@ -3085,27 +3777,6 @@
     }
   ],
   "tokens": {
-    "mp_panel_server_tag": {
-      "src": "server",
-      "zh": "服务器",
-      "homes": [
-        "method:MagicMike.ModSettings.SettingRow.Refresh"
-      ]
-    },
-    "mp_choice_text": {
-      "src": "Text",
-      "zh": "文本",
-      "homes": [
-        "method:MagicMike.ModSettings.Widgets.Label"
-      ]
-    },
-    "mp_house_mood_content": {
-      "src": "Content",
-      "zh": "内容",
-      "homes": [
-        "method:MagicMike.ModSettings.Widgets.ScrollView"
-      ]
-    },
     "item_dirty_hoe": {
       "src": "Dirty Hoe",
       "zh": "泥锄",
@@ -3318,14 +3989,14 @@
     },
     "piece_hoe_road": {
       "src": "Terrain Road",
-      "zh": "",
+      "zh": "地形道路",
       "homes": [
         "method:MyDirtyHoe.LocalisedText..cctor"
       ]
     },
     "piece_hoe_road_desc": {
-      "src": "Click points along the way, then click the last point again to build. The road curves smoothly through the points, and its height changes evenly from one point to the next.",
-      "zh": "沿途依次点击各点，再次点击最后一个点即可修建。道路会平滑地穿过这些点，高度逐点均匀过渡。",
+      "src": "Click points along the way, then click the last point again to build, or the first point to make a ring road. The road curves smoothly through the points, and its height changes evenly from one point to the next.",
+      "zh": "沿途依次点击各点，再点最后一点即可修建道路；点击起点可建成环路。道路会平滑地穿过各点，高度逐点均匀过渡。",
       "homes": [
         "method:MyDirtyHoe.LocalisedText..cctor"
       ]
@@ -3527,8 +4198,8 @@
       ]
     },
     "hoe_key_road_build": {
-      "src": "Click the last point again to build the road",
-      "zh": "再次点击最后一个点即可修建道路",
+      "src": "Click the last point again to build the road, or the first to close a loop",
+      "zh": "再次点击最后一点修建道路，或点击起点围成一圈",
       "homes": [
         "method:MyDirtyHoe.LocalisedText..cctor"
       ]
@@ -3584,7 +4255,7 @@
     },
     "road_built": {
       "src": "Road built",
-      "zh": "",
+      "zh": "道路已建成",
       "homes": [
         "method:MyDirtyHoe.LocalisedText..cctor"
       ]
@@ -3995,20 +4666,6 @@
         "method:MyDirtyHoe.LocalisedText..cctor"
       ]
     },
-    "mp_panel_cmd_cultivator": {
-      "src": "Cultivator",
-      "zh": "耕地钯",
-      "homes": [
-        "method:MyDirtyHoe.PlantingCategory.CultivatorTable"
-      ]
-    },
-    "mp_siege_board_start": {
-      "src": "Start",
-      "zh": "开始",
-      "homes": [
-        "method:MyDirtyHoe.PondWater/Game_Start_Patch"
-      ]
-    },
     "jotunn_cat_terrain": {
       "src": "Terrain",
       "zh": "地形",
@@ -4036,11 +4693,6 @@
         "method:MyDirtyHoe.AddPrefabs.AddPaintGrass",
         "method:MyDirtyHoe.AddPrefabs.AddPaintPaved"
       ]
-    },
-    "mp_slots_band_carried": {
-      "src": "Carried",
-      "zh": "携带中",
-      "zhsrc": "reuse"
     },
     "hoe_shape_circle": {
       "src": "Circle",
@@ -4303,6 +4955,102 @@
     "moat_label": {
       "src": "{0} m long, {1} m wide, {2} m deep\nDug up to {3} m",
       "zh": "长 {0} 米，宽 {1} 米，深 {2} 米\n最深开挖 {3} 米"
+    },
+    "piece_hoe_paint_snow": {
+      "src": "Paint Snow",
+      "zh": "涂刷积雪"
+    },
+    "piece_hoe_paint_snow_desc": {
+      "src": "Covers the ground with snow without changing its height.",
+      "zh": "在地面覆盖积雪，保持地面高度。"
+    },
+    "snow_wrong_biome": {
+      "src": "Snow can only be painted in the Mountain and Deep North biomes",
+      "zh": "只可在凛冽雪山和极北深境涂刷积雪"
+    },
+    "piece_hoe_river": {
+      "src": "River",
+      "zh": "河流"
+    },
+    "piece_hoe_river_desc": {
+      "src": "Click points from the river's source to its mouth, then click the last point again to build. The river is dug through the points and filled with water that only ever runs downhill from the first point. Banks are built up wherever the ground is too low to hold the water in.",
+      "zh": "从源头到河口依次点击各点，再点最后一点开挖河道。水只会从起点向下游流动。地势过低、挡不住水的地方会自动筑起河岸。"
+    },
+    "hoe_key_river_build": {
+      "src": "Click the last point again to build the river",
+      "zh": "再次点击最后一点开挖河道"
+    },
+    "hoe_key_river_width": {
+      "src": "Change the river width",
+      "zh": "调整河床宽度"
+    },
+    "hoe_key_river_depth": {
+      "src": "Change the river depth",
+      "zh": "调整河水深度"
+    },
+    "river_point_set": {
+      "src": "River point {0} set",
+      "zh": "已设置河流点 {0}"
+    },
+    "river_point_removed": {
+      "src": "River point removed ({0} left)",
+      "zh": "已移除河流点（剩余 {0} 个）"
+    },
+    "river_err_size": {
+      "src": "River is too big to build in one go",
+      "zh": "河流太大，无法一次建成"
+    },
+    "river_err_far": {
+      "src": "Part of the river is too far away. Walk closer to it.",
+      "zh": "河流的一部分距离太远，请走近一些。"
+    },
+    "hoe_key_river_remove": {
+      "src": "Remove the river you aim at (press twice)",
+      "zh": "移除准星所指的河流（按两次）"
+    },
+    "river_remove_confirm": {
+      "src": "Press {0} again to remove this river and put its ground back",
+      "zh": "再次按 {0} 移除这条河流并恢复地形"
+    },
+    "river_removed": {
+      "src": "River removed",
+      "zh": "已移除河流"
+    },
+    "river_err_aim": {
+      "src": "Aim at a river's water to remove it",
+      "zh": "请对准河面以移除河流"
+    },
+    "river_label_waterfall": {
+      "src": "Waterfall: {0} m",
+      "zh": "瀑布落差：{0} 米"
+    },
+    "river_err_fall_high": {
+      "src": "Waterfall too high: {0} m (max {1} m)",
+      "zh": "瀑布落差过大：{0} 米（最大 {1} 米）"
+    },
+    "river_built": {
+      "src": "River built",
+      "zh": "河流已建成"
+    },
+    "river_width_changed": {
+      "src": "River width: {0} m",
+      "zh": "河床宽度：{0} 米"
+    },
+    "river_depth_changed": {
+      "src": "River depth: {0} m",
+      "zh": "河水深度：{0} 米"
+    },
+    "river_label": {
+      "src": "{0} m long, {1} m wide, {2} m deep",
+      "zh": "长 {0} 米，宽 {1} 米，深 {2} 米"
+    },
+    "river_label_fall": {
+      "src": "Water falls {0} m",
+      "zh": "水流下降 {0} 米"
+    },
+    "ramp_paint_snow": {
+      "src": "Snow",
+      "zh": "积雪"
     }
   },
   "tables": {

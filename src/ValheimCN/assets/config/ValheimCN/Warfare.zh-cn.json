@@ -302,7 +302,7 @@
         "name": "锁定配置",
         "desc": {
           "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
-          "zh": ""
+          "zh": "锁定后，只有服务器管理员可以修改配置。"
         },
         "value:Off": "关闭",
         "value:On": "开启"
@@ -21606,17 +21606,35 @@
     "Warfare Installed: 1.9.6\n Needed:": {
       "src": "Warfare Installed: 1.9.6\n Needed:",
       "zh": ""
+    },
+    "Trader Selling": {
+      "src": "Trader Selling",
+      "zh": "出售此物品的商人"
+    },
+    "Drops from": {
+      "src": "Drops from",
+      "zh": "掉落来源"
     }
   },
   "patterns": [
     {
       "template": "Upgrade level {0}:",
-      "replacement": "",
+      "replacement": "升级至等级 {0}：",
       "scope": "local",
       "evidence": "corpus",
       "homes": [
         "method:ItemManager.Item/<>c__DisplayClass80_0.<drawRequirementsConfigTable>b__0"
       ]
+    },
+    {
+      "template": "Which traders sell {0}.",
+      "replacement": "设置哪些商人出售 {0}。",
+      "scope": "local"
+    },
+    {
+      "template": "{0} drops from this creature.",
+      "replacement": "此生物可以掉落 {0}。",
+      "scope": "local"
     }
   ],
   "tokens": {
@@ -32960,7 +32978,7 @@
     },
     "battleaxe_dvergr_description_TW": {
       "src": "A dwarven battleaxe infused with eitr. Used to chop and shock your enemies or a tree with.",
-      "zh": "注入了艾达之能的矮人战斧，用于砍伐树木和电击敌人."
+      "zh": "注入埃达的矮人战斧，可砍树并电击敌人。"
     },
     "battleaxecrystal_emerald_description_TW": {
       "src": "A emerald gem set in a deadly, blackmetal battleaxe. Used to chop and poke your enemies or a tree with.",
@@ -32968,7 +32986,7 @@
     },
     "battleaxecrystal_amethyst_description_TW": {
       "src": "A amethyst gem set in a deadly, eitr-infused battleaxe. Used to chop and shock your enemies or a tree with.",
-      "zh": "紫水晶镶嵌在注入了艾达之能的致命战斧上，用于砍伐树木和电击敌."
+      "zh": "嵌有紫水晶的埃达战斧，可砍树并电击敌人。"
     },
     "battlehammer_iron_description_TW": {
       "src": "A solid iron battlehammer used to bash your enemies with.",
@@ -32984,7 +33002,7 @@
     },
     "battlehammer_dvergr_description_TW": {
       "src": "A dwarven battlehammer infused with eitr. Used to bash and shock your enemies with.",
-      "zh": "注入了艾达之能的矮人战锤，用来猛击和震慑敌人."
+      "zh": "注入埃达的矮人战锤，可猛击并电击敌人。"
     },
     "fist_flint_description_TW": {
       "src": "Sharp flint stone claws to slash and stab your enemies in the face with.",
@@ -33012,7 +33030,7 @@
     },
     "fist_dvergr_description_TW": {
       "src": "Deadly dwarven fist weapons infused with eitr. Used to bash and shock your enemies with.",
-      "zh": "致命的矮人拳套，注入了艾达之能，用来猛击和震慑敌人."
+      "zh": "注入埃达的致命矮人拳套，可猛击并电击敌人。"
     },
     "knife_bronze_description_TW": {
       "src": "A sharp bronze knife used to stab your enemies with.",
@@ -33045,6 +33063,42 @@
     "sapphire_warfare_TW": {
       "src": "Sapphire",
       "zh": "蓝宝石"
+    },
+    "piece_blackforge_ext3_TW": {
+      "src": "Eitr-infused sharpening stone",
+      "zh": "注入埃达的磨刀石"
+    },
+    "axe_dvergr_description_TW": {
+      "src": "A dwarven axe infused with eitr. Used to chop and shock your enemies with.",
+      "zh": "注入埃达的矮人斧，可劈砍并电击敌人。"
+    },
+    "greatbow_dvergr_description_TW": {
+      "src": "A heavy pulled greatbow infused with Eitr that can shoot arrows with additional lightning damage at large distances.",
+      "zh": "注入埃达的重型大弓，可射出附带额外闪电伤害的箭矢。"
+    },
+    "bastard_dvergr_description_TW": {
+      "src": "A dwarven sword infused with eitr. Used to shock and decapitate your enemies with.",
+      "zh": "注入埃达的矮人重剑，可电击并斩首敌人。"
+    },
+    "claymore_dvergr_description_TW": {
+      "src": "A dwarven claymore infused with eitr. Used to slash and shock your enemies in half with.",
+      "zh": "注入埃达的矮人巨剑，可电击敌人并将其劈成两半。"
+    },
+    "mace_dvergr_description_TW": {
+      "src": "A dwarven mallet infused with eitr. Used to smash and shock your enemies with.",
+      "zh": "注入埃达的矮人锤，可击碎并电击敌人。"
+    },
+    "warpike_dvergr_description_TW": {
+      "src": "A thrustworthy pike infused with eitr. Used to shock and pierce your enemies or jumping into battle with.",
+      "zh": "注入埃达的战矛，可穿刺并电击敌人，也能用来跃入战场。"
+    },
+    "SE_Adrenaline_description_TW": {
+      "src": "Fueled by combat, restores a percentage of your stamina on 5th hit.",
+      "zh": "每第 5 次命中回复一定比例的耐力。"
+    },
+    "SE_AdrenalineShred_description_TW": {
+      "src": "Fueled by combat, lowers your enemies blunt resistance and restores a percentage of your stamina on 6th hit.",
+      "zh": "战斗中降低敌人的钝击抗性，并在第 6 次命中时回复一定比例的耐力。"
     }
   },
   "officialKeys": [

@@ -71,6 +71,22 @@
       "pattern": "^Craft \\+(\\d+)$",
       "replacement": "制作数量 +$1",
       "scope": "local"
+    },
+    {
+      "pattern": "^Craft \\+(\\d+)( <mspace=0\\.6em> .+</mspace>)$",
+      "replacement": "制作数量 +$1$2",
+      "scope": "local",
+      "homes": [
+        "method:MultiCraft.MultiCraft_KeyHints.SetText"
+      ]
+    },
+    {
+      "pattern": "^Craft max( <mspace=0\\.6em> .+</mspace>)$",
+      "replacement": "制作最大数量$1",
+      "scope": "local",
+      "homes": [
+        "method:MultiCraft.MultiCraft_KeyHints.SetText"
+      ]
     }
   ]
 }

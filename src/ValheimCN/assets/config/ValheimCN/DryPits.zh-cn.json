@@ -37,5 +37,274 @@
         }
       }
     }
-  }
+  },
+  "strings": {
+    "drypits - Dry Pits: water state at the player (also written to the BepInEx log)": {
+      "src": "drypits - Dry Pits: water state at the player (also written to the BepInEx log)",
+      "zh": "drypits - 查看玩家所在位置的水流状态（也会写入 BepInEx 日志）",
+      "homes": [
+        "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    }
+  },
+  "patterns": [
+    {
+      "scope": "local",
+      "pattern": "^Dry Pits (\\d+(?:\\.\\d+)+): enabled=(\\w+), world ok=(\\w+), zones=(\\d+), zones with local water=(\\d+), records=(\\d+), fill speed=([^\\r\\n]+?), simulated samples=(\\d+) \\(flowing\\)$",
+      "replacement": "Dry Pits $1：启用=$2，支持当前世界=$3，区块=$4，含局部水位的区块=$5，水位记录=$6，进水速度倍率=$7，模拟采样点=$8（流动中）",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Dry Pits (\\d+(?:\\.\\d+)+): enabled=(\\w+), world ok=(\\w+), zones=(\\d+), zones with local water=(\\d+), records=(\\d+), fill speed=([^\\r\\n]+?), simulated samples=(\\d+) \\(still\\)$",
+      "replacement": "Dry Pits $1：启用=$2，支持当前世界=$3，区块=$4，含局部水位的区块=$5，水位记录=$6，进水速度倍率=$7，模拟采样点=$8（静止）",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^dungeons in the world \\(not in the sky\\): room volumes=(\\d+), zones where they reach sea level=(\\d+)$",
+      "replacement": "在世界地形中生成的地下城：房间检测区域=$1，延伸至海平面的区块=$2",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^no local player$",
+      "replacement": "当前没有本地玩家",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^player is inside a dungeon room: always dry here$",
+      "replacement": "玩家位于地下城房间内，此处始终保持干燥",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^zone (-?\\d+,-?\\d+): not tracked$",
+      "replacement": "区块 $1：尚未追踪",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^zone (-?\\d+,-?\\d+): local water=(\\w+), simulated here=(\\w+), record=(none|mine|remote), mesh shown=(\\w+), water triangles=(\\d+)$",
+      "replacement": "区块 $1：局部水位=$2，在本端模拟=$3，记录归属=$4，显示网格=$5，水面三角面=$6",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^samples: sea=(\\d+) dry pit=(\\d+) flooded pit=(\\d+) reclaimed=(\\d+), water in pits=([^\\r\\n]+) m3$",
+      "replacement": "采样点：海水=$1，干坑=$2，积水坑=$3，填海区域=$4，坑内水量=$5 立方米",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^nearest sample (-?\\d+,-?\\d+): ([a-z ]+), ground ([-+\\d.,]+), original ([-+\\d.,]+), water depth ([-+\\d.,]+)$",
+      "replacement": "最近采样点 $1：$2，地面高度 $3，原始高度 $4，水深 $5",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^nearest sample (-?\\d+,-?\\d+): ([a-z ]+), ground ([-+\\d.,]+), original ([-+\\d.,]+)$",
+      "replacement": "最近采样点 $1：$2，地面高度 $3，原始高度 $4",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^player y ([-+\\d.,]+): local water=water at ([-+\\d.,]+), liquid level seen by the game=([-+\\d.,]+)$",
+      "replacement": "玩家高度 $1：局部水面高度 $2，游戏检测到的水位=$3",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^player y ([-+\\d.,]+): local water=dry, liquid level seen by the game=([-+\\d.,]+)$",
+      "replacement": "玩家高度 $1：当前位置干燥，游戏检测到的水位=$2",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^player y ([-+\\d.,]+): local water=vanilla, liquid level seen by the game=([-+\\d.,]+)$",
+      "replacement": "玩家高度 $1：使用原版水位，游戏检测到的水位=$2",
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(最近采样点 -?\\d+,-?\\d+：)raised sea floor(?=，地面高度)",
+      "replacement": "$1抬高的海床",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(最近采样点 -?\\d+,-?\\d+：)sea(?=，地面高度)",
+      "replacement": "$1海水",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(最近采样点 -?\\d+,-?\\d+：)dry pit(?=，地面高度)",
+      "replacement": "$1干坑",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(最近采样点 -?\\d+,-?\\d+：)flooded pit(?=，地面高度)",
+      "replacement": "$1积水坑",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(最近采样点 -?\\d+,-?\\d+：)land(?=，地面高度)",
+      "replacement": "$1陆地",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(最近采样点 -?\\d+,-?\\d+：)reclaimed land(?=，地面高度)",
+      "replacement": "$1填海区域",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(，记录归属=)none(?=，显示网格=)",
+      "replacement": "$1无",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(，记录归属=)mine(?=，显示网格=)",
+      "replacement": "$1本端",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(，记录归属=)remote(?=，显示网格=)",
+      "replacement": "$1远端",
+      "chain": true,
+      "homes": [
+        "method:DryPits.DryPitsSystem/<>c.<RegisterCommand>b__36_0"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    }
+  ]
 }

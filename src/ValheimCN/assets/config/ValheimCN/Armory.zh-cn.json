@@ -17537,10 +17537,6 @@
         "method:PieceManager.PiecePrefabManager.RepositionCategories"
       ],
       "seg": "tips"
-    },
-    "Armory Installed: 1.4.3\n Needed:": {
-      "src": "Armory Installed: 1.4.3\n Needed:",
-      "zh": "已安装军械库版本：1.4.3\n所需版本："
     }
   },
   "patterns": [
@@ -17551,6 +17547,14 @@
       "evidence": "corpus",
       "homes": [
         "method:ItemManager.Item/<>c__DisplayClass80_0.<drawRequirementsConfigTable>b__0"
+      ]
+    },
+    {
+      "template": "Armory Installed: {0}\n Needed: {1}",
+      "replacement": "已安装军械库版本：{0}\n所需版本：{1}",
+      "scope": "local",
+      "homes": [
+        "method:Armory.ShowConnectionError.Postfix"
       ]
     }
   ],
@@ -17602,14 +17606,14 @@
     },
     "carturpins_haldor": {
       "src": "Haldor",
-      "zh": "",
+      "zh": "霍尔德",
       "homes": [
         "method:ItemManager.Item.Patch_TraderGetAvailableItems"
       ]
     },
     "carturpins_hildir": {
       "src": "Hildir",
-      "zh": "",
+      "zh": "希尔德",
       "homes": [
         "method:ItemManager.Item.Patch_TraderGetAvailableItems"
       ]

@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "Raelaziel.OdinHorse",
     "targetName": "OdinHorse",
-    "targetVersion": "1.9.3",
+    "targetVersion": "1.9.5",
     "displayName": "Odin Horse - 奥丁之马",
-    "md5": "793a365263cb3a032ecffd1debdde360",
-    "size": 15684608
+    "md5": "efea08dc5f62681480930499b2d37780",
+    "size": 15693312
   },
   "objects": {
     "config_section": {
@@ -6387,15 +6387,15 @@
       "Horse::Heal On Eat": {
         "name": "进食即时回血",
         "desc": {
-          "src": "Health a tamed horse gets back straight away each time it eats. 0 = vanilla (eating doesn't heal; it only lets the horse regenerate while fed).",
-          "zh": "驯养的马每次进食时立即恢复的生命值。设为 0 则沿用原版行为，进食不立即回血，饱食期间仍会自然恢复。"
+          "src": "Health a tamed horse gets back straight away each time it eats. 0 = vanilla (eating doesn't heal; it only lets the horse regenerate while fed). [Synced with Server]",
+          "zh": "驯养的马每次进食时立即恢复的生命值。设为 0 则沿用原版行为，进食不立即回血，饱食期间仍会自然恢复。 [与服务器同步]"
         }
       },
       "Horse::Full Regen Time": {
         "name": "生命值回满时间",
         "desc": {
-          "src": "Seconds a horse takes to regenerate from empty to full health. A tamed horse only regenerates while it's fed. 3600 = vanilla.",
-          "zh": "马匹从生命值耗尽到回满所需的秒数。驯养的马只在饱食时自然回血。3600 为原版设置。"
+          "src": "Seconds a horse takes to regenerate from empty to full health. A tamed horse only regenerates while it's fed. 3600 = vanilla. [Synced with Server]",
+          "zh": "马匹从生命值耗尽到回满所需的秒数。驯养的马只在饱食时自然回血。3600 为原版设置。 [与服务器同步]"
         }
       }
     }
@@ -9867,409 +9867,32 @@
       "homes": [
         "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
       ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?OdinHorse\\ is\\ not\\ installed\\ on\\ the\\ server\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}服务器未安装 OdinHorse。${2}"
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?OdinHorse\\ needs\\ to\\ be\\ at\\ least\\ version\\ ([^\\r\\n]+?)\\.\\ You\\ have\\ version\\ ([^\\r\\n]+?)\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}OdinHorse 至少需要版本 ${2}。你当前的版本为 ${3}。${4}"
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?OdinHorse\\ may\\ not\\ be\\ higher\\ than\\ version\\ ([^\\r\\n]+?)\\.\\ You\\ have\\ version\\ ([^\\r\\n]+?)\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}OdinHorse 版本不能高于 ${2}。你当前的版本为 ${3}。${4}"
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?Server\\ expects\\ you\\ to\\ have\\ OdinHorse\\ \\(Version:\\ ([^\\r\\n]+?)\\)\\ installed\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}服务器要求安装 OdinHorse（版本 ${2}）。${3}"
     }
   ],
   "tokens": {
-    "tag_nottired_bal": {
-      "src": "Awake",
-      "zh": "觉醒",
-      "homes": [
-        "method:CreatureManager.PrefabManager..cctor",
-        "method:ItemManager.PrefabManager..cctor",
-        "method:PieceManager.PiecePrefabManager..cctor",
-        "method:ServerSync.VersionCheck.PatchServerSync",
-        "method:SoundMixManager.SoundMixMan.AudioMan_Awake_Postfix"
-      ],
-      "zhsrc": "reuse"
-    },
-    "ecf_class_knife": {
-      "src": "Knives",
-      "zh": "刀",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_dual_axe": {
-      "src": "Dual Axes",
-      "zh": "双持斧",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_greatsword": {
-      "src": "Greatswords",
-      "zh": "巨剑",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ],
-      "zhsrc": "reuse"
-    },
-    "ecf_class_battleaxe": {
-      "src": "Battleaxes",
-      "zh": "战斧",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ],
-      "zhsrc": "reuse"
-    },
-    "ecf_class_sledge": {
-      "src": "Sledges",
-      "zh": "大锤",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ],
-      "zhsrc": "reuse"
-    },
-    "ecf_class_atgeir": {
-      "src": "Atgeirs",
-      "zh": "长柄斧",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ],
-      "zhsrc": "reuse"
-    },
-    "mp_goals_mod_Unarmed": {
-      "src": "unarmed",
-      "zh": "徒手",
-      "homes": [
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_pickaxe": {
-      "src": "Pickaxes",
-      "zh": "镐",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_staff_blood": {
-      "src": "Blood Magic Staffs",
-      "zh": "嗜血魔法法杖",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_staff_elemental": {
-      "src": "Elemental Staffs",
-      "zh": "元素法杖",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_crossbow": {
-      "src": "Crossbows",
-      "zh": "弩",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_spear": {
-      "src": "Spears",
-      "zh": "长矛",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_sword_1h": {
-      "src": "Swords",
-      "zh": "剑",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "ecf_class_axe_1h": {
-      "src": "Axes",
-      "zh": "斧",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor",
-        "method:OdinHorse.MountedAttacks.FamilyOf"
-      ]
-    },
-    "caption_blocking": {
-      "src": "blocking",
-      "zh": "",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor"
-      ]
-    },
-    "caption_atgeir": {
-      "src": "Atgeir",
-      "zh": "戟",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor"
-      ]
-    },
-    "mp_lname_n_staff_0": {
-      "src": "Staff",
-      "zh": "法杖",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor"
-      ]
-    },
-    "gs_page_farming_scythe": {
-      "src": "Scythe",
-      "zh": "镰刀",
-      "homes": [
-        "method:OdinHorse.MountedAttacks..cctor"
-      ]
-    },
-    "ecf_table_pill_prefix": {
-      "src": "Prefix",
-      "zh": "前缀",
-      "homes": [
-        "method:OdinHorse.MountedAttacks/BetterRidingRestrictAttackPatch.get_Target"
-      ],
-      "zhsrc": "reuse"
-    },
-    "mp_siege_board_start": {
-      "src": "Start",
-      "zh": "开始",
-      "homes": [
-        "method:LocalizationManager.Localizer..cctor",
-        "method:OdinHorse.MountedAttacks/AttackStartPatch"
-      ]
-    },
-    "mp_panel_cmd_cart": {
-      "src": "Cart",
-      "zh": "板车",
-      "homes": [
-        "method:OdinHorse.OdinHorse.Awake"
-      ]
-    },
-    "mp_choice_bronze": {
-      "src": "Bronze",
-      "zh": "青铜",
-      "homes": [
-        "method:OdinHorse.OdinHorse.Awake"
-      ]
-    },
-    "mp_choice_coal": {
-      "src": "Coal",
-      "zh": "木炭",
-      "homes": [
-        "method:OdinHorse.OdinHorse.Awake"
-      ]
-    },
-    "carturpins_carrot": {
-      "src": "Carrot",
-      "zh": "胡萝卜",
-      "homes": [
-        "method:OdinHorse.OdinHorse.Awake"
-      ]
-    },
-    "carturpins_mushroom": {
-      "src": "Mushroom",
-      "zh": "蘑菇",
-      "homes": [
-        "method:OdinHorse.OdinHorse.Awake"
-      ]
-    },
-    "carturpins_obsidian": {
-      "src": "Obsidian",
-      "zh": "黑曜石",
-      "homes": [
-        "method:OdinHorse.OdinHorse.Awake"
-      ]
-    },
-    "mp_choice_blackmetal": {
-      "src": "BlackMetal",
-      "zh": "黑金属",
-      "homes": [
-        "method:OdinHorse.OdinHorse.Awake"
-      ]
-    },
-    "mp_admin_preset_load": {
-      "src": "Load",
-      "zh": "加载",
-      "homes": [
-        "method:OdinHorse.OdinHorse/CartStorageLoadPatch"
-      ]
-    },
-    "mp_panel_type_armor": {
-      "src": "Armor",
-      "zh": "护甲",
-      "homes": [
-        "method:ItemManager.Item.Patch_FejdStartup"
-      ],
-      "zhsrc": "reuse"
-    },
-    "tag_perfect_meal_duration_bal": {
-      "src": "Duration",
-      "zh": "持续时间",
-      "homes": [
-        "method:ItemManager.Item.Patch_FejdStartup"
-      ]
-    },
-    "mp_panel_spawn": {
-      "src": "Spawn",
-      "zh": "生成",
-      "homes": [
-        "method:CreatureManager.Creature.Patch_FejdStartup"
-      ]
-    },
-    "ecr_book_col_biome": {
-      "src": "Biome",
-      "zh": "群系",
-      "homes": [
-        "method:CreatureManager.Creature.Patch_FejdStartup"
-      ]
-    },
-    "mp_hall_type_misc": {
-      "src": "Item",
-      "zh": "物品",
-      "homes": [
-        "method:CreatureManager.Creature/DropList"
-      ]
-    },
-    "mp_vault_source_server": {
-      "src": "the server",
-      "zh": "服务器",
-      "homes": [
-        "method:ServerSync.ConfigSync.HandleConfigSyncRPC"
-      ]
-    },
-    "mp_panel_server_tag": {
-      "src": "server",
-      "zh": "服务器",
-      "homes": [
-        "method:ServerSync.VersionCheck.CheckVersion",
-        "method:ServerSync.VersionCheck.RegisterAndCheckVersion"
-      ]
-    },
-    "gs_page_fishing_line": {
-      "src": "line",
-      "zh": "线",
-      "homes": [
-        "method:YamlDotNet.Core.Mark..ctor"
-      ]
-    },
-    "rov_compendium_dvergar_weapon_crossbow": {
-      "src": "Crossbow",
-      "zh": "弩"
-    },
-    "mp_hudlayout_stamina": {
-      "src": "Stamina",
-      "zh": "耐力"
-    },
-    "mp_lname_n_spear_2": {
-      "src": "Reach",
-      "zh": "触及"
-    },
-    "mp_norse_vs_gull": {
-      "src": "Gold",
-      "zh": "金币"
-    },
-    "mp_fgrp_knockback": {
-      "src": "Knockback",
-      "zh": "击退"
-    },
-    "mp_choice_slash": {
-      "src": "Slash",
-      "zh": "斩击"
-    },
-    "mp_choice_pierce": {
-      "src": "Pierce",
-      "zh": "穿刺"
-    },
-    "mp_choice_blunt": {
-      "src": "Blunt",
-      "zh": "钝击"
-    },
-    "mp_choice_chop": {
-      "src": "Chop",
-      "zh": "劈砍"
-    },
-    "mp_choice_pickaxe": {
-      "src": "Pickaxe",
-      "zh": "镐"
-    },
-    "mp_choice_fire": {
-      "src": "Fire",
-      "zh": "火焰"
-    },
-    "mp_choice_poison": {
-      "src": "Poison",
-      "zh": "毒素"
-    },
-    "mp_choice_lightning": {
-      "src": "Lightning",
-      "zh": "闪电"
-    },
-    "mp_choice_light": {
-      "src": "Light",
-      "zh": "光辉"
-    },
-    "mp_tamewin_unknown": {
-      "src": "unknown",
-      "zh": "未知"
-    },
-    "mp_choice_white": {
-      "src": "White",
-      "zh": "白色"
-    },
-    "mod_epicloot_bounties_prefix_spirit": {
-      "src": "Spirit",
-      "zh": "灵魂"
-    },
-    "mp_armpaint_slot_shield": {
-      "src": "Shield",
-      "zh": "盾牌"
-    },
-    "mp_choice_default": {
-      "src": "Default",
-      "zh": "默认"
-    },
-    "vnpc_roster_hp": {
-      "src": "Health",
-      "zh": "生命值"
-    },
-    "vnpc_look_height": {
-      "src": "Height",
-      "zh": "高度"
-    },
-    "mp_lname_n_blunt_2": {
-      "src": "Hammer",
-      "zh": "工具锤"
-    },
-    "piece_plateautem_tools": {
-      "src": "Tools",
-      "zh": "工具"
-    },
-    "mp_craftsort_weight": {
-      "src": "Weight",
-      "zh": "负重"
-    },
-    "fairy_spell_d_resistance_name": {
-      "src": "Resistance",
-      "zh": "抗性"
-    },
-    "mod_epicloot_me_increaseeitr_prefix1": {
-      "src": "Eitr",
-      "zh": "埃达"
-    },
-    "vnpc_order_chop": {
-      "src": "Chop",
-      "zh": "劈砍"
-    },
-    "smx_capacity": {
-      "src": "capacity",
-      "zh": "容量"
-    },
-    "vnpc_stat_block": {
-      "src": "Block",
-      "zh": "格挡"
+    "horseaker": {
+      "src": "Horseaker",
+      "zh": "马头战斧"
     }
   },
   "officialKeys": [

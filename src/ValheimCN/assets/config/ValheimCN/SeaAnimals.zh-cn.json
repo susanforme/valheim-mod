@@ -6658,104 +6658,212 @@
       "homes": [
         "method:ServerSync.ConfigSync/RegisterRPCPatch.Postfix"
       ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?SeaAnimals\\ is\\ not\\ installed\\ on\\ the\\ server\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}服务器未安装 SeaAnimals。${2}"
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?SeaAnimals\\ needs\\ to\\ be\\ at\\ least\\ version\\ ([^\\r\\n]+?)\\.\\ You\\ have\\ version\\ ([^\\r\\n]+?)\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}SeaAnimals 至少需要版本 ${2}。你当前的版本为 ${3}。${4}"
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?SeaAnimals\\ may\\ not\\ be\\ higher\\ than\\ version\\ ([^\\r\\n]+?)\\.\\ You\\ have\\ version\\ ([^\\r\\n]+?)\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}SeaAnimals 版本不能高于 ${2}。你当前的版本为 ${3}。${4}"
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)\\A(.*\\n)?Server\\ expects\\ you\\ to\\ have\\ SeaAnimals\\ \\(Version:\\ ([^\\r\\n]+?)\\)\\ installed\\.(\\r?\\n.*)?\\z",
+      "replacement": "${1}服务器要求安装 SeaAnimals（版本 ${2}）。${3}"
     }
   ],
   "tokens": {
-    "mp_siege_board_start": {
-      "src": "Start",
-      "zh": "开始"
+    "enemy_orca": {
+      "src": "Orca",
+      "zh": "虎鲸"
     },
-    "mp_panel_spawn": {
-      "src": "Spawn",
-      "zh": "生成"
+    "enemy_dolphin": {
+      "src": "Dolphin",
+      "zh": "海豚"
     },
-    "mp_hudlayout_stamina": {
-      "src": "Stamina",
-      "zh": "耐力"
+    "enemy_crocodile": {
+      "src": "Crocodile",
+      "zh": "鳄鱼"
     },
-    "mp_fgrp_knockback": {
-      "src": "Knockback",
-      "zh": "击退"
+    "enemy_whiteshark": {
+      "src": "White Shark",
+      "zh": "大白鲨"
     },
-    "mp_choice_slash": {
-      "src": "Slash",
-      "zh": "斩击"
+    "enemy_ml_whiteshark": {
+      "src": "White Shark",
+      "zh": "大白鲨"
     },
-    "mp_choice_pierce": {
-      "src": "Pierce",
-      "zh": "穿刺"
+    "enemy_HumboldtSquid": {
+      "src": "Humboldt Squid",
+      "zh": "洪堡鱿鱼"
     },
-    "mp_choice_blunt": {
-      "src": "Blunt",
-      "zh": "钝击"
+    "enemy_ml_leatherbackseaturtle": {
+      "src": "Leatherback SeaTurtle",
+      "zh": "棱皮海龟"
     },
-    "mp_choice_chop": {
-      "src": "Chop",
-      "zh": "劈砍"
+    "enemy_ml_rightwhale": {
+      "src": "Right Whale",
+      "zh": "露脊鲸"
     },
-    "mp_choice_pickaxe": {
-      "src": "Pickaxe",
-      "zh": "镐"
+    "enemy_ml_whaleshark": {
+      "src": "Whale Shark",
+      "zh": "鲸鲨"
     },
-    "mp_choice_fire": {
-      "src": "Fire",
-      "zh": "火焰"
+    "enemy_blueshark": {
+      "src": "Blue Shark",
+      "zh": "蓝鲨"
     },
-    "mp_choice_poison": {
-      "src": "Poison",
-      "zh": "毒素"
+    "enemy_ml_hammerheadshark": {
+      "src": "HammerHead Shark",
+      "zh": "锤头鲨"
     },
-    "mp_choice_lightning": {
-      "src": "Lightning",
-      "zh": "闪电"
+    "enemy_ml_tigershark": {
+      "src": "Tiger Shark",
+      "zh": "虎鲨"
     },
-    "mp_choice_light": {
-      "src": "Light",
-      "zh": "光辉"
+    "enemy_blueturtle": {
+      "src": "Blue Turtle",
+      "zh": "蓝龟"
     },
-    "mp_vault_source_server": {
-      "src": "the server",
-      "zh": "服务器"
+    "enemy_greenturtle": {
+      "src": "Green Turtle",
+      "zh": "绿龟"
     },
-    "mp_tamewin_unknown": {
-      "src": "unknown",
-      "zh": "未知"
+    "enemy_redturtle": {
+      "src": "Red Turtle",
+      "zh": "红龟"
     },
-    "mp_panel_server_tag": {
-      "src": "server",
-      "zh": "服务器"
+    "enemy_yellowturtle": {
+      "src": "Yellow Turtle",
+      "zh": "黄龟"
     },
-    "mp_lname_n_blunt_2": {
-      "src": "Hammer",
-      "zh": "工具锤"
+    "item_bluesharkmeat": {
+      "src": "Blue Shark Meat",
+      "zh": "蓝鲨肉"
     },
-    "piece_plateautem_tools": {
-      "src": "Tools",
-      "zh": "工具"
+    "item_bluesharkmeat_description": {
+      "src": "Raw Blue Shark meat.",
+      "zh": "生的蓝鲨肉。"
     },
-    "vnpc_roster_hp": {
-      "src": "Health",
-      "zh": "生命值"
+    "item_roastbluesharkmeat": {
+      "src": "Roasted Blue Shark Meat",
+      "zh": "烤蓝鲨肉"
     },
-    "mp_craftsort_weight": {
-      "src": "Weight",
-      "zh": "重量"
+    "item_roastbluesharkmeat_description": {
+      "src": "Roasted Blue Shark meat.",
+      "zh": "烤蓝鲨肉。"
     },
-    "fairy_spell_d_resistance_name": {
-      "src": "Resistance",
-      "zh": "抗性"
+    "item_crocomeat": {
+      "src": "Crocodile Meat",
+      "zh": "鳄鱼肉"
     },
-    "mod_epicloot_me_increaseeitr_prefix1": {
-      "src": "Eitr",
-      "zh": "埃达"
+    "item_crocomeat_description": {
+      "src": "Raw Crocodile meat.",
+      "zh": "生的鳄鱼肉。"
     },
-    "vnpc_order_chop": {
-      "src": "Chop",
-      "zh": "劈砍"
+    "item_crocomeatcooked": {
+      "src": "Roasted Crocodile Meat",
+      "zh": "烤鳄鱼肉"
     },
-    "mod_epicloot_bounties_prefix_spirit": {
-      "src": "Spirit",
-      "zh": "灵魂"
+    "item_crocomeatcooked_description": {
+      "src": "Roasted Crocodile meat.",
+      "zh": "烤鳄鱼肉。"
+    },
+    "item_humboldmeat": {
+      "src": "Humboldt Squid Meat",
+      "zh": "洪堡鱿鱼肉"
+    },
+    "item_humboldmeat_description": {
+      "src": "Raw Humboldt Squid meat.",
+      "zh": "生的洪堡鱿鱼肉。"
+    },
+    "item_humboldmeatcooked": {
+      "src": "Roasted Humboldt Squid Meat",
+      "zh": "烤洪堡鱿鱼肉"
+    },
+    "item_humboldmeatcooked_description": {
+      "src": "Roasted Humboldt Squid meat.",
+      "zh": "烤洪堡鱿鱼肉。"
+    },
+    "item_whalemeat": {
+      "src": "Whale Meat",
+      "zh": "鲸鱼肉"
+    },
+    "item_whalemeat_description": {
+      "src": "Raw Whale meat.",
+      "zh": "生的鲸鱼肉。"
+    },
+    "item_roastwhalemeat": {
+      "src": "Roasted Whale Meat",
+      "zh": "烤鲸鱼肉"
+    },
+    "item_roastwhalemeat_description": {
+      "src": "Roasted Whale meat.",
+      "zh": "烤鲸鱼肉。"
+    },
+    "item_seaturtlemeat": {
+      "src": "Sea Turtle Meat",
+      "zh": "海龟肉"
+    },
+    "item_seaturtlemeat_description": {
+      "src": "Raw Sea Turtle meat.",
+      "zh": "生的海龟肉。"
+    },
+    "item_seaturtlemeatcooked": {
+      "src": "Roasted Sea Turtle Meat",
+      "zh": "烤海龟肉"
+    },
+    "item_seaturtlemeatcooked_description": {
+      "src": "Roasted Sea Turtle meat.",
+      "zh": "烤海龟肉。"
+    },
+    "item_sharkmeat": {
+      "src": "Shark Meat",
+      "zh": "鲨鱼肉"
+    },
+    "item_sharkmeat_description": {
+      "src": "Raw Shark meat.",
+      "zh": "生的鲨鱼肉。"
+    },
+    "item_roastsharkmeat": {
+      "src": "Roasted Shark Meat",
+      "zh": "烤鲨鱼肉"
+    },
+    "item_roastsharkmeat_description": {
+      "src": "Roasted Shark meat.",
+      "zh": "烤鲨鱼肉。"
+    },
+    "item_turtlemeat": {
+      "src": "Turtle Meat",
+      "zh": "龟肉"
+    },
+    "item_turtlemeat_description": {
+      "src": "Raw Turtle meat.",
+      "zh": "生的龟肉。"
+    },
+    "item_turtlemeatcooked": {
+      "src": "Roasted Turtle Meat",
+      "zh": "烤龟肉"
+    },
+    "item_turtlemeatcooked_description": {
+      "src": "Roasted Turtle meat.",
+      "zh": "烤龟肉。"
+    },
+    "item_sadle_seaanimals": {
+      "src": "Maritime Saddle",
+      "zh": "海上鞍座"
+    },
+    "item_sadle_seaanimals_description": {
+      "src": "Maritime Saddle used for riding in Orca, Dolphin, Crocodile and White Shark.",
+      "zh": "海上鞍座，可用于骑乘虎鲸、海豚、鳄鱼和大白鲨。"
     }
   }
 }

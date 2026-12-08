@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "MidnightsFX.ImpactfulSkills",
     "targetName": "ImpactfulSkills",
-    "targetVersion": "0.26.0",
+    "targetVersion": "0.27.0",
     "displayName": "Impactful Skills - 强力技能",
-    "md5": "89bda450eefabe6a5a06dd4dc008eb2f",
-    "size": 823808
+    "md5": "d2fb4232c3c9747ef61dfad5c9b4654e",
+    "size": 825856
   },
   "objects": {
     "config_section": {
@@ -2399,6 +2399,13 @@
       },
       "SkillRates::1472076157SkillGainRate": {
         "name": "1472076157技能经验获取速度"
+      },
+      "Forging::CapRefinedBreakRefund": {
+        "name": "限制超上限精炼破碎的返还量",
+        "desc": {
+          "src": "An item refined past its max level that breaks at the Forge of Potential returns only the materials of the levels up to that max. While disabled it returns the game's own amount, which grows with every level the item has. [Synced with Server]",
+          "zh": "已超过精炼等级上限的物品在潜能熔炉破碎时，只返还上限以内各级消耗的材料。关闭后按原版规则返还，物品每多一级都会增加返还量。 [与服务器同步]"
+        }
       }
     }
   },
@@ -6137,57 +6144,6 @@
     }
   ],
   "tokens": {
-    "mp_book_tab_fishing": {
-      "src": "Fishing",
-      "zh": "钓鱼",
-      "homes": [
-        "method:ImpactfulSkills.ValConfig.CreateConfigValues"
-      ]
-    },
-    "mp_rest_skill_mining": {
-      "src": "Mining",
-      "zh": "挖矿",
-      "homes": [
-        "method:ImpactfulSkills.ValConfig.CreateConfigValues"
-      ]
-    },
-    "mp_house_ride": {
-      "src": "Ride",
-      "zh": "骑乘",
-      "homes": [
-        "method:ImpactfulSkills.ValConfig.CreateConfigValues"
-      ],
-      "zhsrc": "reuse"
-    },
-    "mp_siege_board_start": {
-      "src": "Start",
-      "zh": "开始",
-      "homes": [
-        "method:ImpactfulSkills.patches.AnimalBonusStar/RegisterBonusStarRPCs"
-      ]
-    },
-    "mp_choice_tame": {
-      "src": "Tame",
-      "zh": "驯服",
-      "homes": [
-        "method:ImpactfulSkills.patches.AnimalBonusStar/BonusStarOnTame"
-      ]
-    },
-    "mp_shipkit_row_lantern": {
-      "src": "Lantern",
-      "zh": "矮人灯笼",
-      "homes": [
-        "method:ImpactfulSkills.patches.Gathering..cctor"
-      ]
-    },
-    "mp_armpaint_apply": {
-      "src": "Apply",
-      "zh": "应用",
-      "homes": [
-        "method:ImpactfulSkills.patches.WeaponSkill/ModifyEquipSpeed_Off.Transpiler",
-        "method:ImpactfulSkills.patches.WeaponSkill/ModifyEquipSpeed_On.Transpiler"
-      ]
-    },
     "skill_AnimalHandling": {
       "src": "Animal Handling",
       "zh": "驯养",
@@ -6835,13 +6791,6 @@
     "unlock_elemental_accuracy_description": {
       "src": "Projectiles from elemental magic weapons spread less.",
       "zh": "元素魔法武器的投射物散布更小。"
-    },
-    "hoe_shape_circle": {
-      "src": "Circle",
-      "zh": "圆点",
-      "homes": [
-        "method:ImpactfulSkills.patches.Voyaging/VoyagerCuttingHudPatch.TryCreateShades"
-      ]
     }
   },
   "officialKeys": [

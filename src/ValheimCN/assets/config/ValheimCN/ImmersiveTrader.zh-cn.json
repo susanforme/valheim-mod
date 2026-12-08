@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "p0kahontazz.immersivetrader",
     "targetName": "ImmersiveTrader",
-    "targetVersion": "1.2.6",
+    "targetVersion": "1.6.9",
     "displayName": "ImmersiveTrader - 沉浸式商人",
-    "md5": "7c7fd6b81cae6e16f7efdbb544fbb831",
-    "size": 47955968
+    "md5": "8158f8a9cfd808bbc0c4e64f9d68160a",
+    "size": 233774080
   },
   "objects": {
     "config_section": {
@@ -14,14 +14,27 @@
       "Midka": "米德卡",
       "Progression": "进度",
       "Quests": "任务",
-      "LegendaryMieteg": "传奇米耶特",
+      "LegendaryMieteg": "传奇米特格",
       "TraderStock": "商人库存",
       "Compatibility": "兼容性",
       "TrainingDummy": "训练假人",
       "Quests: Brinewyrm": "任务：盐水蛟龙",
       "General Settings": "通用设置",
       "Settings - PathOfValheim EXP": "Path of Valheim 经验设置",
-      "Visual": "画面设置"
+      "Visual": "画面设置",
+      "Settings - Hunting tasks": "狩猎任务设置",
+      "Settings - Cargo": "货运设置",
+      "Settings - Dungeon": "地下城设置",
+      "Settings - Contracts": "海上契约设置",
+      "Settings - RootAndRemedies": "园艺与草药设置",
+      "Settings - Sea Content": "海洋内容设置",
+      "Settings - Hunting tasks - Tasks Meadows": "青青草原狩猎任务",
+      "Settings - Hunting tasks - Tasks Black Forest": "黑暗林山狩猎任务",
+      "Settings - Hunting tasks - Tasks Swamp": "泥泞沼泽狩猎任务",
+      "Settings - Hunting tasks - Tasks Mountains": "凛冽雪山狩猎任务",
+      "Settings - Hunting tasks - Tasks Plains": "北境平原狩猎任务",
+      "Settings - Hunting tasks - Tasks Mistlands": "迷雾之地狩猎任务",
+      "Settings - Hunting tasks - Tasks Ashlands": "灰烬之地狩猎任务"
     },
     "config": {
       "Treasures::Weight": {
@@ -225,14 +238,14 @@
         "name": "传奇商人停留天数",
         "desc": {
           "src": "World days the Legendary Trader (Mieteg) stays.",
-          "zh": "传奇商人米耶特停留的游戏内天数。"
+          "zh": "传奇商人米特格停留的游戏内天数。"
         }
       },
       "General Settings::LegendaryTrader RevealDistance": {
         "name": "传奇商人可发现距离",
         "desc": {
           "src": "Distance in metres at which the Legendary Trader (Mieteg) can be discovered.",
-          "zh": "靠近到此距离内即可发现传奇商人米耶特，单位为米。"
+          "zh": "靠近到此距离内即可发现传奇商人米特格，单位为米。"
         }
       },
       "Settings - PathOfValheim EXP::Tasks": {
@@ -363,6 +376,562 @@
         "desc": {
           "src": "How much faster a skill rises on the training dummy than in a normal fight (1.5 = 50% more).",
           "zh": "对训练假人练习时，技能提升速度相对于正常战斗的倍率。1.5 表示快 50%。"
+        }
+      },
+      "Settings - Hunting tasks::Duration (world days)": {
+        "name": "时限（世界天数）",
+        "desc": {
+          "src": "World days to finish a hunting task, counted from the moment it is taken.",
+          "zh": "从接取时起计算，完成狩猎任务的世界天数。"
+        }
+      },
+      "Settings - Hunting tasks::Cooldown (world days)": {
+        "name": "冷却（世界天数）",
+        "desc": {
+          "src": "World days before the same task can be taken from this trader again. 0 = no wait.",
+          "zh": "再次向同一商人接取相同狩猎任务需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "Settings - Hunting tasks::Max carried per trader": {
+        "name": "每位商人的任务持有上限",
+        "desc": {
+          "src": "How many unfinished hunting tasks of one trader you can hold at once.",
+          "zh": "同时可以持有同一商人多少项尚未完成的狩猎任务。"
+        }
+      },
+      "Settings - Cargo::Duration (world days)": {
+        "name": "配送时限（世界天数）",
+        "desc": {
+          "src": "World days to deliver a cargo, counted from the moment it is taken; then it is gone. 0 = no limit.",
+          "zh": "从接取时起计算，送达货物的世界天数。到期后货物失效。0 表示不限时。"
+        }
+      },
+      "Settings - Cargo::Cooldown (world days)": {
+        "name": "冷却（世界天数）",
+        "desc": {
+          "src": "World days before the same cargo can be taken from this trader again. 0 = no wait.",
+          "zh": "再次向同一商人接取相同货物需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "Settings - Cargo::Max carried per trader": {
+        "name": "每位商人的货物持有上限",
+        "desc": {
+          "src": "How many undelivered cargoes of one trader you can hold at once.",
+          "zh": "同时可以持有同一商人多少件尚未送达的货物。"
+        }
+      },
+      "Settings - Dungeon::Meadows Dungeon CD": {
+        "name": "青青草原地下城冷却",
+        "desc": {
+          "src": "World days between visits to The Forgotten Crypt, at each trader. 0 = no wait.",
+          "zh": "同一商人的被遗忘的墓穴两次访问之间需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "Settings - Dungeon::BF Dungeon CD": {
+        "name": "黑暗林山地下城冷却",
+        "desc": {
+          "src": "World days between visits to The Molten Chasm, at each trader. 0 = no wait.",
+          "zh": "同一商人的熔融深渊两次访问之间需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "Settings - Dungeon::Swamp Dungeon CD": {
+        "name": "泥泞沼泽地下城冷却",
+        "desc": {
+          "src": "World days between visits to The Drowned Crypt, at each trader. 0 = no wait.",
+          "zh": "同一商人的沉没的墓穴两次访问之间需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "Settings - Dungeon::Mountain Dungeon CD": {
+        "name": "凛冽雪山地下城冷却",
+        "desc": {
+          "src": "World days between visits to The Rimeguard's Caves, at each trader. 0 = no wait.",
+          "zh": "同一商人的霜卫洞窟两次访问之间需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "Settings - Contracts::Duration (world days)": {
+        "name": "时限（世界天数）",
+        "desc": {
+          "src": "World days to finish a sea contract, counted from the moment it is taken.",
+          "zh": "从接取时起计算，完成海上契约的世界天数。"
+        }
+      },
+      "Settings - Contracts::Cooldown (world days)": {
+        "name": "冷却（世界天数）",
+        "desc": {
+          "src": "World days before the same sea contract can be taken from this trader again. 0 = no wait.",
+          "zh": "再次向同一商人接取相同海上契约需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "General Settings::Scroll purchase cooldown (world days)": {
+        "name": "卷轴购买冷却（世界天数）",
+        "desc": {
+          "src": "World days before the same scroll or ward can be bought from this trader again. 0 = no wait.",
+          "zh": "再次向同一商人购买相同卷轴或防护符需要等待的世界天数。0 表示无须等待。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Meadows::Boar": {
+        "name": "鬓猪",
+        "desc": {
+          "src": "Kills needed for a new Boar task, before the reputation discount.",
+          "zh": "新任务需要击杀的鬓猪数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Meadows::Neck": {
+        "name": "蜥蜴精",
+        "desc": {
+          "src": "Kills needed for a new Neck task, before the reputation discount.",
+          "zh": "新任务需要击杀的蜥蜴精数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Meadows::Greyling": {
+        "name": "灰精灵",
+        "desc": {
+          "src": "Kills needed for a new Greyling task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰精灵数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Meadows::Deer": {
+        "name": "鹿",
+        "desc": {
+          "src": "Kills needed for a new Deer task, before the reputation discount.",
+          "zh": "新任务需要击杀的鹿数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Black Forest::Troll": {
+        "name": "巨魔",
+        "desc": {
+          "src": "Kills needed for a new Troll task, before the reputation discount.",
+          "zh": "新任务需要击杀的巨魔数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Black Forest::Bjorn": {
+        "name": "巨熊",
+        "desc": {
+          "src": "Kills needed for a new Bjorn task, before the reputation discount.",
+          "zh": "新任务需要击杀的巨熊数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Black Forest::Greydwarf_Shaman": {
+        "name": "灰矮人萨满",
+        "desc": {
+          "src": "Kills needed for a new Greydwarf_Shaman task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰矮人萨满数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Black Forest::Greydwarf_Elite": {
+        "name": "灰矮人暴徒",
+        "desc": {
+          "src": "Kills needed for a new Greydwarf_Elite task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰矮人暴徒数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Black Forest::Greydwarf": {
+        "name": "灰矮人",
+        "desc": {
+          "src": "Kills needed for a new Greydwarf task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰矮人数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Black Forest::Skeleton": {
+        "name": "骷髅怪",
+        "desc": {
+          "src": "Kills needed for a new Skeleton task, before the reputation discount.",
+          "zh": "新任务需要击杀的骷髅怪数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Swamp::Wraith": {
+        "name": "鬼魅",
+        "desc": {
+          "src": "Kills needed for a new Wraith task, before the reputation discount.",
+          "zh": "新任务需要击杀的鬼魅数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Swamp::Abomination": {
+        "name": "邪煞之树",
+        "desc": {
+          "src": "Kills needed for a new Abomination task, before the reputation discount.",
+          "zh": "新任务需要击杀的邪煞之树数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Swamp::Surtling": {
+        "name": "焰灵",
+        "desc": {
+          "src": "Kills needed for a new Surtling task, before the reputation discount.",
+          "zh": "新任务需要击杀的焰灵数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Swamp::Blob": {
+        "name": "软泥怪",
+        "desc": {
+          "src": "Kills needed for a new Blob task, before the reputation discount.",
+          "zh": "新任务需要击杀的软泥怪数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Swamp::Leech": {
+        "name": "蚂蟥",
+        "desc": {
+          "src": "Kills needed for a new Leech task, before the reputation discount.",
+          "zh": "新任务需要击杀的蚂蟥数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Swamp::Draugr": {
+        "name": "尸鬼",
+        "desc": {
+          "src": "Kills needed for a new Draugr task, before the reputation discount.",
+          "zh": "新任务需要击杀的尸鬼数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Swamp::Skeleton_Swamps": {
+        "name": "沼泽骷髅怪",
+        "desc": {
+          "src": "Kills needed for a new Skeleton_Swamps task, before the reputation discount.",
+          "zh": "新任务需要击杀的沼泽骷髅怪数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mountains::Fenring": {
+        "name": "芬里",
+        "desc": {
+          "src": "Kills needed for a new Fenring task, before the reputation discount.",
+          "zh": "新任务需要击杀的芬里数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mountains::Hatchling": {
+        "name": "霜龙",
+        "desc": {
+          "src": "Kills needed for a new Hatchling task, before the reputation discount.",
+          "zh": "新任务需要击杀的霜龙数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mountains::StoneGolem": {
+        "name": "石魔哥伦",
+        "desc": {
+          "src": "Kills needed for a new StoneGolem task, before the reputation discount.",
+          "zh": "新任务需要击杀的石魔哥伦数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mountains::Wolf": {
+        "name": "狼",
+        "desc": {
+          "src": "Kills needed for a new Wolf task, before the reputation discount.",
+          "zh": "新任务需要击杀的狼数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mountains::Skeleton_Mountains": {
+        "name": "雪山骷髅怪",
+        "desc": {
+          "src": "Kills needed for a new Skeleton_Mountains task, before the reputation discount.",
+          "zh": "新任务需要击杀的雪山骷髅怪数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mountains::Ulv": {
+        "name": "巨狼",
+        "desc": {
+          "src": "Kills needed for a new Ulv task, before the reputation discount.",
+          "zh": "新任务需要击杀的巨狼数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Plains::Deathsquito": {
+        "name": "杀人蜂",
+        "desc": {
+          "src": "Kills needed for a new Deathsquito task, before the reputation discount.",
+          "zh": "新任务需要击杀的杀人蜂数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Plains::GoblinBrute": {
+        "name": "丑地精狂战士",
+        "desc": {
+          "src": "Kills needed for a new GoblinBrute task, before the reputation discount.",
+          "zh": "新任务需要击杀的丑地精狂战士数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Plains::Lox": {
+        "name": "平原牦牛",
+        "desc": {
+          "src": "Kills needed for a new Lox task, before the reputation discount.",
+          "zh": "新任务需要击杀的平原牦牛数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Plains::BlobTar": {
+        "name": "焦油怪",
+        "desc": {
+          "src": "Kills needed for a new BlobTar task, before the reputation discount.",
+          "zh": "新任务需要击杀的焦油怪数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Plains::GoblinShaman": {
+        "name": "丑地精萨满",
+        "desc": {
+          "src": "Kills needed for a new GoblinShaman task, before the reputation discount.",
+          "zh": "新任务需要击杀的丑地精萨满数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Plains::Goblin": {
+        "name": "丑地精",
+        "desc": {
+          "src": "Kills needed for a new Goblin task, before the reputation discount.",
+          "zh": "新任务需要击杀的丑地精数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mistlands::Seeker": {
+        "name": "邪蛛探索者",
+        "desc": {
+          "src": "Kills needed for a new Seeker task, before the reputation discount.",
+          "zh": "新任务需要击杀的邪蛛探索者数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mistlands::SeekerBrute": {
+        "name": "邪蛛侦察兵",
+        "desc": {
+          "src": "Kills needed for a new SeekerBrute task, before the reputation discount.",
+          "zh": "新任务需要击杀的邪蛛侦察兵数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mistlands::Gjall": {
+        "name": "壁虱后",
+        "desc": {
+          "src": "Kills needed for a new Gjall task, before the reputation discount.",
+          "zh": "新任务需要击杀的壁虱后数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Mistlands::Tick": {
+        "name": "壁虱幼虫",
+        "desc": {
+          "src": "Kills needed for a new Tick task, before the reputation discount.",
+          "zh": "新任务需要击杀的壁虱幼虫数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Ashlands::FallenValkyrie": {
+        "name": "坠落女武神",
+        "desc": {
+          "src": "Kills needed for a new FallenValkyrie task, before the reputation discount.",
+          "zh": "新任务需要击杀的坠落女武神数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Ashlands::Morgen": {
+        "name": "摩根",
+        "desc": {
+          "src": "Kills needed for a new Morgen task, before the reputation discount.",
+          "zh": "新任务需要击杀的摩根数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Ashlands::Charred_Melee": {
+        "name": "灰烬战士",
+        "desc": {
+          "src": "Kills needed for a new Charred_Melee task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰烬战士数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Ashlands::Charred_Archer": {
+        "name": "灰烬射手",
+        "desc": {
+          "src": "Kills needed for a new Charred_Archer task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰烬射手数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Ashlands::BlobLava": {
+        "name": "岩浆软泥怪",
+        "desc": {
+          "src": "Kills needed for a new BlobLava task, before the reputation discount.",
+          "zh": "新任务需要击杀的岩浆软泥怪数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Ashlands::Volture": {
+        "name": "灰烬之鹫",
+        "desc": {
+          "src": "Kills needed for a new Volture task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰烬之鹫数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - Hunting tasks - Tasks Ashlands::Charred_Mage": {
+        "name": "灰烬术士",
+        "desc": {
+          "src": "Kills needed for a new Charred_Mage task, before the reputation discount.",
+          "zh": "新任务需要击杀的灰烬术士数量，尚未计入声望折扣。"
+        }
+      },
+      "Settings - RootAndRemedies::Items - ItemSource": {
+        "name": "园艺物品来源",
+        "desc": {
+          "src": "Where the garden items (clay, seeds, mosquito net ...) come from. Quests: from the quests. World: rare seeds in the world and items in chests. Both: both ways. Applies to newly explored areas and chests.",
+          "zh": "黏土、种子、蚊帐等园艺物品的来源。Quests 为任务奖励，World 为世界中稀有刷新的种子及箱内物品，Both 为两种途径。适用于新探索区域和箱子。"
+        },
+        "value:Quests": "任务",
+        "value:World": "世界掉落",
+        "value:Both": "两种途径"
+      },
+      "Settings - RootAndRemedies::MosquitoTrapSpacing": {
+        "name": "捕蚊器最小间距",
+        "desc": {
+          "src": "Minimum distance in metres between mosquito traps.",
+          "zh": "捕蚊器之间至少间隔多少米。"
+        }
+      },
+      "Settings - RootAndRemedies::FlytrapSpacing": {
+        "name": "捕蝇草种植器最小间距",
+        "desc": {
+          "src": "Minimum distance in metres between flytrap planters.",
+          "zh": "捕蝇草种植器之间至少间隔多少米。"
+        }
+      },
+      "Settings - RootAndRemedies::SmokehouseMinutes": {
+        "name": "熏制时间（分钟）",
+        "desc": {
+          "src": "Minutes the smokehouse needs for one food (30 = one game day). The wood one food uses stays the same.",
+          "zh": "烟熏房加工一份食物所需的分钟数，30 分钟等于一个游戏日。每份食物消耗的木材不变。"
+        }
+      },
+      "Settings - RootAndRemedies::DryingRackMinutes": {
+        "name": "晾晒时间（分钟）",
+        "desc": {
+          "src": "Minutes the drying rack needs for one food (30 = one game day). The wood one food uses stays the same.",
+          "zh": "晾晒架加工一份食物所需的分钟数，30 分钟等于一个游戏日。每份食物消耗的木材不变。"
+        }
+      },
+      "Settings - RootAndRemedies::Open world - Sunflower": {
+        "name": "向日葵自然生成概率",
+        "desc": {
+          "src": "Chance (%) that one Sunflower spawns in each newly generated 64x64 m zone of its biome (also with 'it world force'). 0 = never.",
+          "zh": "对应生物群系每个新生成的 64×64 米区块中出现一个向日葵的概率（%）。执行 it world force 时也适用。0 表示从不生成。"
+        }
+      },
+      "Settings - RootAndRemedies::Open world - Mugwort": {
+        "name": "艾草自然生成概率",
+        "desc": {
+          "src": "Chance (%) that one Mugwort spawns in each newly generated 64x64 m zone of its biome (also with 'it world force'). 0 = never.",
+          "zh": "对应生物群系每个新生成的 64×64 米区块中出现一个艾草的概率（%）。执行 it world force 时也适用。0 表示从不生成。"
+        }
+      },
+      "Settings - RootAndRemedies::Open world - Foxglove": {
+        "name": "毛地黄自然生成概率",
+        "desc": {
+          "src": "Chance (%) that one Foxglove spawns in each newly generated 64x64 m zone of its biome (also with 'it world force'). 0 = never.",
+          "zh": "对应生物群系每个新生成的 64×64 米区块中出现一个毛地黄的概率（%）。执行 it world force 时也适用。0 表示从不生成。"
+        }
+      },
+      "Settings - RootAndRemedies::Open world - Lavender": {
+        "name": "薰衣草自然生成概率",
+        "desc": {
+          "src": "Chance (%) that one Lavender spawns in each newly generated 64x64 m zone of its biome (also with 'it world force'). 0 = never.",
+          "zh": "对应生物群系每个新生成的 64×64 米区块中出现一个薰衣草的概率（%）。执行 it world force 时也适用。0 表示从不生成。"
+        }
+      },
+      "Settings - RootAndRemedies::Open world - Rowan": {
+        "name": "花楸自然生成概率",
+        "desc": {
+          "src": "Chance (%) that one Rowan spawns in each newly generated 64x64 m zone of its biome (also with 'it world force'). 0 = never.",
+          "zh": "对应生物群系每个新生成的 64×64 米区块中出现一个花楸的概率（%）。执行 it world force 时也适用。0 表示从不生成。"
+        }
+      },
+      "Settings - RootAndRemedies::Open world - Blue mushroom": {
+        "name": "蓝蘑菇自然生成概率",
+        "desc": {
+          "src": "Chance (%) that one Blue mushroom spawns in each newly generated 64x64 m zone of its biome (also with 'it world force'). 0 = never.",
+          "zh": "对应生物群系每个新生成的 64×64 米区块中出现一个蓝蘑菇的概率（%）。执行 it world force 时也适用。0 表示从不生成。"
+        }
+      },
+      "Settings - RootAndRemedies::Open world - Green mushroom": {
+        "name": "绿蘑菇自然生成概率",
+        "desc": {
+          "src": "Chance (%) that one Green mushroom pair spawns in each newly generated 64x64 m zone of its biome (also with 'it world force'). 0 = never.",
+          "zh": "对应生物群系每个新生成的 64×64 米区块中出现一对绿蘑菇的概率（%）。执行 it world force 时也适用。0 表示从不生成。"
+        }
+      },
+      "Settings - Sea Content::PiratesWithCargo": {
+        "name": "货船海盗事件",
+        "desc": {
+          "src": "Pirates among the water events of a ship with cargo.",
+          "zh": "允许载货船只触发海盗事件。"
+        }
+      },
+      "Settings - Sea Content::PiratesWithCargoFrequency": {
+        "name": "货船海盗事件频率",
+        "desc": {
+          "src": "How often pirates come to a ship with cargo, in percent of the usual. Other water events stay as they are.",
+          "zh": "载货船只遇到海盗的频率，按普通频率的百分比计。其他海上事件不受影响。"
+        }
+      },
+      "Settings - Sea Content::PiratesWithoutCargo": {
+        "name": "空船海盗事件",
+        "desc": {
+          "src": "Pirates among the water events of a ship with no cargo.",
+          "zh": "允许未载货船只触发海盗事件。"
+        }
+      },
+      "Settings - Sea Content::PiratesWithoutCargoFrequency": {
+        "name": "空船海盗事件频率",
+        "desc": {
+          "src": "How often pirates come to a ship with no cargo, in percent of the usual. Other water events stay as they are.",
+          "zh": "未载货船只遇到海盗的频率，按普通频率的百分比计。其他海上事件不受影响。"
+        }
+      },
+      "Settings - Sea Content::PirateRelease": {
+        "name": "海盗船移除距离",
+        "desc": {
+          "src": "A pirate ship farther than this from every player is let go (removed).",
+          "zh": "海盗船与所有玩家的距离均超过此值时，移除此海盗船。"
+        }
+      },
+      "Settings - Sea Content::PirateSpeed": {
+        "name": "海盗船速度倍率",
+        "desc": {
+          "src": "Pirate ship speed multiplier.",
+          "zh": "海盗船行驶速度的倍率。"
+        }
+      },
+      "Settings - Sea Content::PirateHullDamage": {
+        "name": "海盗船对船体的伤害倍率",
+        "desc": {
+          "src": "Multiplier of the damage a pirate ship does to another ship (rams and arrows).",
+          "zh": "海盗船用撞击和箭矢对其他船只造成伤害的倍率。"
+        }
+      },
+      "Settings - Sea Content::CargoPrefixes": {
+        "name": "额外货物前缀",
+        "desc": {
+          "src": "Extra cargo for water events: items whose prefab name starts with one of these (comma separated). The trade cargo of Immersive Trader always counts.",
+          "zh": "用于海上事件的额外货物。预制件名以任一指定前缀开头的物品都算货物，多个前缀用逗号隔开。沉浸式商人的贸易货物始终计入。"
+        }
+      },
+      "Settings - Sea Content::Islands": {
+        "name": "海上营地与岛屿",
+        "desc": {
+          "src": "The corsair camps and the monster islands on the open sea.",
+          "zh": "启用外海上的私掠船营地和怪物岛屿。"
+        }
+      },
+      "Settings - Sea Content::RealTerrain": {
+        "name": "要塞岛屿使用真实地形",
+        "desc": {
+          "src": "The island of the meadow stronghold is real terrain of the world (changes the world generator at its place; needed on the server and on every client).",
+          "zh": "草原要塞的岛屿使用世界真实地形，会更改该位置的世界生成。服务器和所有客户端均需启用。"
+        }
+      },
+      "Settings - Sea Content::RestockDays": {
+        "name": "营地补货间隔（游戏天数）",
+        "desc": {
+          "src": "Game days after which an emptied camp or nest is filled again.",
+          "zh": "被清空的营地或巢穴需要经过多少游戏天才会重新填充。"
+        }
+      },
+      "Settings - Sea Content::Storms": {
+        "name": "风暴事件",
+        "desc": {
+          "src": "Storms among the water events.",
+          "zh": "允许海上事件出现风暴。"
+        }
+      },
+      "Settings - Sea Content::StormDamagePercent": {
+        "name": "风暴船体伤害",
+        "desc": {
+          "src": "Hull damage of a ship inside a storm, percent of its health per second.",
+          "zh": "船只位于风暴内时，每秒承受的伤害占船体生命值的百分比。"
+        }
+      },
+      "Settings - Sea Content::Shoals": {
+        "name": "鱼群事件",
+        "desc": {
+          "src": "Shoals of fish among the water events, with a wreck or the fisherman's raft.",
+          "zh": "允许海上事件出现鱼群，伴随沉船残骸或渔夫的筏子。"
         }
       }
     }
@@ -635,7 +1204,7 @@
     },
     "Legendary Mieteg": {
       "src": "Legendary Mieteg",
-      "zh": "传奇米耶特",
+      "zh": "传奇米特格",
       "homes": [
         "method:ImmersiveTrader.LegendaryMietegSchedule.UpdateDiscoveryPin",
         "method:ImmersiveTrader.TraderRegistry..cctor"
@@ -3194,7 +3763,7 @@
     },
     "No generated Mieteg sites.": {
       "src": "No generated Mieteg sites.",
-      "zh": "没有已生成的米耶特地点。",
+      "zh": "没有已生成的米特格地点。",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -3777,7 +4346,7 @@
     },
     "it mieteg [status|sites|next|goto]  - Legendary Mieteg schedule (sites and next are answered by the server)": {
       "src": "it mieteg [status|sites|next|goto]  - Legendary Mieteg schedule (sites and next are answered by the server)",
-      "zh": "it mieteg [status|sites|next|goto]  - 传奇米耶特的行程（sites 与 next 由服务器应答）",
+      "zh": "it mieteg [status|sites|next|goto]  - 传奇米特格的行程（sites 与 next 由服务器应答）",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -3854,7 +4423,7 @@
     },
     "it camps generate   - add complete missing camps and Mieteg sites to an existing world (unexplored zones only)": {
       "src": "it camps generate   - add complete missing camps and Mieteg sites to an existing world (unexplored zones only)",
-      "zh": "it camps generate   - 向已有世界补齐缺失的营地与米耶特地点（仅限未探索区域）",
+      "zh": "it camps generate   - 向已有世界补齐缺失的营地与米特格地点（仅限未探索区域）",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -3865,7 +4434,7 @@
     },
     "it camps force      - place every remaining camp (always all 14; Mieteg sites: at least 10) in build-free zones, levelling rough ground; requires a restart/zone reload": {
       "src": "it camps force      - place every remaining camp (always all 14; Mieteg sites: at least 10) in build-free zones, levelling rough ground; requires a restart/zone reload",
-      "zh": "it camps force      - 把剩余的所有营地（固定全部 14 处；米耶特地点：至少 10 处）放置到禁建区之外，并平整崎岖地面；需要重启/区块重载",
+      "zh": "it camps force      - 把剩余的所有营地（固定全部 14 处；米特格地点：至少 10 处）放置到禁建区之外，并平整崎岖地面；需要重启/区块重载",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -4206,7 +4775,7 @@
     },
     "Mieteg moves between sites: use 'it mieteg sites' or 'it mieteg goto'.": {
       "src": "Mieteg moves between sites: use 'it mieteg sites' or 'it mieteg goto'.",
-      "zh": "米耶特在多个地点之间移动：请使用 'it mieteg sites' 或 'it mieteg goto'。",
+      "zh": "米特格在多个地点之间移动：请使用 'it mieteg sites' 或 'it mieteg goto'。",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -4217,7 +4786,7 @@
     },
     "Mieteg moves between sites: use 'it mieteg goto'.": {
       "src": "Mieteg moves between sites: use 'it mieteg goto'.",
-      "zh": "米耶特在多个地点之间移动：请使用 'it mieteg goto'。",
+      "zh": "米特格在多个地点之间移动：请使用 'it mieteg goto'。",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -4261,7 +4830,7 @@
     },
     "Legendary Mieteg: rotating sites, not counted above - 'it mieteg sites' lists them.": {
       "src": "Legendary Mieteg: rotating sites, not counted above - 'it mieteg sites' lists them.",
-      "zh": "传奇米耶特：轮换地点，未计入上方数字——'it mieteg sites' 可列出这些地点。",
+      "zh": "传奇米特格：轮换地点，未计入上方数字——'it mieteg sites' 可列出这些地点。",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -4448,7 +5017,7 @@
     },
     "Mieteg moved.": {
       "src": "Mieteg moved.",
-      "zh": "米耶特已移动。",
+      "zh": "米特格已移动。",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -4459,7 +5028,7 @@
     },
     "Mieteg is nowhere right now.": {
       "src": "Mieteg is nowhere right now.",
-      "zh": "米耶特目前不在任何地方。",
+      "zh": "米特格目前不在任何地方。",
       "homes": [
         "api:Terminal.AddString"
       ],
@@ -5767,7 +6336,7 @@
     },
     "LegendaryMieteg": {
       "src": "LegendaryMieteg",
-      "zh": "传奇米耶特",
+      "zh": "传奇米特格",
       "homes": [
         "method:ImmersiveTrader.Plugin.Awake"
       ],
@@ -6929,7 +7498,7 @@
     },
     "All ImmersiveTrader camps and Mieteg sites already exist in this save. Nothing changed.": {
       "src": "All ImmersiveTrader camps and Mieteg sites already exist in this save. Nothing changed.",
-      "zh": "本存档中所有 ImmersiveTrader 营地与米耶特地点均已存在。未做任何改动。",
+      "zh": "本存档中所有 ImmersiveTrader 营地与米特格地点均已存在。未做任何改动。",
       "homes": [
         "method:ImmersiveTrader.ExistingWorldCampGeneration.Start"
       ],
@@ -7035,7 +7604,7 @@
     },
     "You sense Legendary Mieteg nearby...": {
       "src": "You sense Legendary Mieteg nearby...",
-      "zh": "你感觉到传奇米耶特就在附近……",
+      "zh": "你感觉到传奇米特格就在附近……",
       "homes": [
         "method:ImmersiveTrader.LegendaryMietegSchedule.UpdateDiscoveryPin"
       ],
@@ -8836,7 +9405,7 @@
     },
     "Defeat 10 Dvergr rogues, 10 Dvergr mages and 10 Dvergr support mages. Mieteg will not ask why.": {
       "src": "Defeat 10 Dvergr rogues, 10 Dvergr mages and 10 Dvergr support mages. Mieteg will not ask why.",
-      "zh": "击杀 10 个矮人游侠、10 个矮人法师和 10 个矮人辅助法师。米耶特不会问为什么。",
+      "zh": "击杀 10 个矮人游侠、10 个矮人法师和 10 个矮人辅助法师。米特格不会问为什么。",
       "homes": [
         "method:ImmersiveTrader.TraderActivityRegistry..cctor"
       ],
@@ -25871,21 +26440,6 @@
         "method:ImmersiveTrader.Quests.QuestDungeon.Troll"
       ]
     },
-    "mp_admin_preset_load": {
-      "src": "Load",
-      "zh": "载入",
-      "homes": [
-        "method:ImmersiveTrader.Components.GroundContractExpiry.ReportLost",
-        "method:ImmersiveTrader.Patches.ContractPickupLimitPatch.Prefix"
-      ]
-    },
-    "ecr_book_col_biome": {
-      "src": "Biome",
-      "zh": "生物群系",
-      "homes": [
-        "method:ImmersiveTrader.Patches.TraderCampSpacingPatch.Camps"
-      ]
-    },
     "ecf_ui_slot_head": {
       "src": "Head",
       "zh": "头部",
@@ -26065,13 +26619,6 @@
         "method:ImmersiveTrader.BlueprintLibrary.Templates",
         "method:ImmersiveTrader.CargoPresentation..cctor",
         "method:ImmersiveTrader.TraderShopRegistry.Build"
-      ]
-    },
-    "ecf_rarity_normal": {
-      "src": "Normal",
-      "zh": "正常模式",
-      "homes": [
-        "method:ImmersiveTrader.ContractMetadata.Stamp"
       ]
     },
     "ecf_rarity_rare": {

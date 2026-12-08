@@ -23,71 +23,71 @@
       "Controls::EnableModKey": {
         "name": "模组开关按键",
         "desc": {
-          "src": "Key to toggle on/off all mod features.",
-          "zh": "一键开关本 MOD 全部功能的按键。"
+          "src": "Key to toggle on/off all mod features. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "一键开关本 MOD 全部功能的按键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::EnableSnappingKey": {
         "name": "吸附开关按键",
         "desc": {
-          "src": "Key to toggle on/off piece snapping functionality.",
-          "zh": "开关部件吸附功能的按键。"
+          "src": "Key to toggle on/off piece snapping functionality. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "开关部件吸附功能的按键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::ToggleAutoReplantKey": {
         "name": "自动补种开关按键",
         "desc": {
-          "src": "Key to toggle on/off the [Harvesting]ReplantOnHarvest setting.",
-          "zh": "开关 [Harvesting]ReplantOnHarvest 设置的按键。"
+          "src": "Key to toggle on/off the [Harvesting]ReplantOnHarvest setting. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "开关 [Harvesting]ReplantOnHarvest 设置的按键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::IncreaseXKey": {
         "name": "增加列数按键",
         "desc": {
-          "src": "Key to increase number of grid columns.",
-          "zh": "增加网格列数的按键。"
+          "src": "Key to increase number of grid columns. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "增加网格列数的按键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::IncreaseYKey": {
         "name": "增加行数按键",
         "desc": {
-          "src": "Key to increase number of grid rows.",
-          "zh": "增加网格行数的按键。"
+          "src": "Key to increase number of grid rows. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "增加网格行数的按键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::DecreaseXKey": {
         "name": "减少列数按键",
         "desc": {
-          "src": "Key to decrease number of grid columns.",
-          "zh": "减少网格列数的按键。"
+          "src": "Key to decrease number of grid columns. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "减少网格列数的按键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::DecreaseYKey": {
         "name": "减少行数按键",
         "desc": {
-          "src": "Key to decrease number of grid rows.",
-          "zh": "减少网格行数的按键。"
+          "src": "Key to decrease number of grid rows. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "减少网格行数的按键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::KeyboardModifierKey": {
         "name": "键盘修饰键",
         "desc": {
-          "src": "Modifier key when using keyboard controls.",
-          "zh": "使用键盘操作时的修饰键。"
+          "src": "Modifier key when using keyboard controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "使用键盘操作时的修饰键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::GamepadModifierKey": {
         "name": "手柄修饰键",
         "desc": {
-          "src": "Modifier key when using gamepad controls.",
-          "zh": "使用手柄操作时的修饰键。"
+          "src": "Modifier key when using gamepad controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "使用手柄操作时的修饰键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Controls::KeyboardHarvestModifierKey": {
         "name": "键盘批量收割修饰键",
         "desc": {
-          "src": "Modifier key to enable bulk harvest when using keyboard controls.",
-          "zh": "使用键盘操作时，启用批量收割的修饰键。"
+          "src": "Modifier key to enable bulk harvest when using keyboard controls. See https://docs.unity3d.com/ScriptReference/KeyCode.html",
+          "zh": "使用键盘操作时，启用批量收割的修饰键。按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。"
         }
       },
       "Difficulty::PreventPartialPlanting": {
@@ -1178,8 +1178,8 @@
   },
   "patterns": [
     {
-      "template": "Resize Grid {0} + ",
-      "replacement": "调整网格大小 {0} + ",
+      "template": "Resize Grid {0} + {1}",
+      "replacement": "调整网格大小 {0} + {1}",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -1292,42 +1292,5 @@
       "pattern": "Replant as: ",
       "replacement": "补种为："
     }
-  ],
-  "tokens": {
-    "mp_siege_board_start": {
-      "src": "Start",
-      "zh": "开始",
-      "homes": [
-        "method:Advize_PlantEasily.KeyHintPatches.Start"
-      ]
-    },
-    "tag_nottired_bal": {
-      "src": "Awake",
-      "zh": "觉醒",
-      "homes": [
-        "method:Advize_PlantEasily.ModInitPatches"
-      ],
-      "zhsrc": "reuse"
-    },
-    "sighsorry_portalrules_quantity": {
-      "src": "x{0}",
-      "zh": "x{0}",
-      "homes": [
-        "method:Advize_PlantEasily.UIPatches.Postfix"
-      ],
-      "zhsrc": "reuse"
-    },
-    "mp_hb_a_perf_title": {
-      "src": "Performance",
-      "zh": "性能"
-    },
-    "mp_choice_default": {
-      "src": "Default",
-      "zh": "默认"
-    },
-    "mp_panel_copy": {
-      "src": "Copy",
-      "zh": "复制"
-    }
-  }
+  ]
 }
