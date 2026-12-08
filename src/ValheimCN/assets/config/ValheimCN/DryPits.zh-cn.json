@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "local.valheim.drypits",
+    "targetName": "Dry Pits",
+    "targetVersion": "0.3.0",
+    "displayName": "Dry Pits - 低洼地水流",
+    "md5": "3cb89b4dd88c99453aa7352d3bc370b1",
+    "size": 42496
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Water": "水流",
+      "Debug": "调试"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用低洼地水流",
+        "desc": {
+          "src": "Ground dug below sea level away from the sea stays dry. Turning it off restores vanilla water at once.",
+          "zh": "水只能沿相通的地形流入低洼处。封闭的坑即使低于海平面也能保持干燥。关闭后立即恢复原版水面。"
+        }
+      },
+      "Water::FillSpeedMultiplier": {
+        "name": "进水速度倍率",
+        "desc": {
+          "src": "How fast connected pits fill: 1 = normal, 2 = twice as fast, 0 = paused. The final level stays the same. In multiplayer each zone runs at its owner's setting.",
+          "zh": "控制已连通区域的进水速度。1 为正常速度，2 为两倍速度，0 暂停进水。调整速度不会改变最终水位。联机时，各区块使用当前负责同步该区块的玩家的设置。"
+        }
+      },
+      "Debug::VerboseLog": {
+        "name": "详细调试日志",
+        "desc": {
+          "src": "Log every zone that switches between vanilla and local water, and every new water record.",
+          "zh": "在 BepInEx 日志中记录各区块在原版水位与局部水位间的切换，以及新增的水位记录。"
+        }
+      }
+    }
+  }
+}
