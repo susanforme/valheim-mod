@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.HearthBelow",
+    "targetName": "HearthBelow",
+    "targetVersion": "0.7.1",
+    "displayName": "HearthBelow - 地下家园",
+    "md5": "9533dd056edd8f27190d902d09447ad7",
+    "size": 556544
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Digging": "2 - 挖掘",
+      "3 - Underground": "3 - 地下环境",
+      "4 - Dig Controls": "4 - 挖掘操作"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后，仅服务器管理员可以修改已同步的设置。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Digging::Voxel Digging": {
+        "name": "体素挖掘",
+        "desc": {
+          "src": "Master switch. If on, pickaxes carve real holes and tunnels into the terrain - dig sideways into a hillside, hollow out a mountain. If off, digging works like vanilla. [Synced with Server]",
+          "zh": "总开关。开启后，镐可以真的在地形上挖洞和隧道，包括横着挖进山坡、掏空山体。关闭后恢复原版挖掘方式。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Digging::Dig Mode": {
+        "name": "挖掘模式",
+        "desc": {
+          "src": "Gradual takes a shallow bite in the direction you swing, so repeated hits dig in predictably like vanilla terrain edits do. Blast removes the full Carve Radius in a single hit. [Synced with Server]",
+          "zh": "渐进模式沿挥镐方向浅挖，每次挥镐逐步向前，类似原版地形改造。爆破模式一次挖掉整个挖掘半径内的岩土。 [与服务器同步]"
+        },
+        "value:Gradual": "渐进",
+        "value:Blast": "爆破"
+      },
+      "2 - Digging::Dig Depth Per Hit": {
+        "name": "单镐挖掘深度",
+        "desc": {
+          "src": "Gradual mode only. How many meters a single pickaxe hit bites into the surface. [Synced with Server]",
+          "zh": "仅适用于渐进模式。设置挥镐一次挖入表面多少米。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Carve Radius": {
+        "name": "挖掘半径",
+        "desc": {
+          "src": "How wide the hole from one pickaxe hit is, in meters. The terrain is sampled every meter, so radii under 1 can miss every sample and report that the ground is too hard. [Synced with Server]",
+          "zh": "每次挥镐挖出的洞的半径，单位为米。地形每隔 1 米取样，半径小于 1 米时可能错过所有采样点，导致游戏提示地面太硬。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Dig Shape": {
+        "name": "挖掘形状",
+        "desc": {
+          "src": "Cube digs flat floors, walls and ceilings, which is great for building. Sphere digs round, organic looking caves. [Synced with Server]",
+          "zh": "立方体可挖出平整的地面、墙壁和洞顶，方便建造。球体可挖出圆润的天然洞穴。 [与服务器同步]"
+        },
+        "value:Cube": "立方体",
+        "value:Sphere": "球体"
+      },
+      "2 - Digging::Max Cave Depth": {
+        "name": "洞穴最大深度",
+        "desc": {
+          "src": "How many meters below the original terrain surface you can dig, no matter the tool. Keep this at or above the deepest Tool Tier Depth Limit (default 128 = blackmetal) or the top tiers get silently cut short. Higher values use more memory per dug-out zone. Avoid changing this on a world that already has deep caves. [Synced with Server]",
+          "zh": "从原始地表向下可挖掘的最大深度（米），适用于所有工具。此值应不低于镐等级深度上限的最大值（默认黑金属镐为 128 米），否则高等级镐的可挖深度会被截短。数值越高，每个已开挖区域占用的内存越多。已有深洞的世界请避免修改此项。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Tool Depth Limits": {
+        "name": "按镐等级限制深度",
+        "desc": {
+          "src": "If on, better pickaxes dig deeper (see Tool Tier Depth Limits). Digging at a tool's limit leaves a flat, even floor - swapping to a lower tier pickaxe on purpose is a handy way to line up floors for building. If off, every pickaxe digs to Max Cave Depth. [Synced with Server]",
+          "zh": "开启后，高等级镐可以挖得更深，具体见「各等级镐的深度上限」。到达镐的深度上限时会留下平整地面，因此也可以换用低等级镐给建筑找平。关闭后，所有镐都可挖至洞穴最大深度。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Digging::Tool Tier Depth Limits": {
+        "name": "各等级镐的深度上限",
+        "desc": {
+          "src": "Tier:meters pairs, comma separated. Tier is the pickaxe's tool tier - the same stat that decides which ores it can mine - so modded pickaxes fit in automatically. Vanilla: 0 = antler/stone, 1 = bronze, 2 = iron, 3 = blackmetal. The defaults are tuned around two anchors: 8m is vanilla's own dig limit (so antler/stone feel vanilla), and 16m is where the cave ambience kicks in - bronze digs to the edge of the dark, iron is the first pickaxe that takes you properly into it, and blackmetal reaches the digging floor. Tiers not listed here follow Extend Tool Tier Limits. [Synced with Server]",
+          "zh": "以逗号分隔「等级:米数」。等级是决定镐能挖哪些矿石的工具属性，MOD 的镐也按此判断。原版中 0 为鹿角镐或石镐、1 为青铜镐、2 为铁镐、3 为黑金属镐。默认的 8 米沿用原版挖深，16 米是洞穴氛围开始的深度。青铜镐挖到黑暗边缘，铁镐开始真正深入洞穴，黑金属镐可挖至最底层。未列出的等级遵循「推算未列出等级的上限」。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Tool Tier Size Limits": {
+        "name": "各等级镐的挖掘宽度上限",
+        "desc": {
+          "src": "The partner to Tool Tier Depth Limits, for how wide a hole a pickaxe can make. Tier:meters pairs, comma separated, measured across - diameter for a sphere, edge length for a cube - so \"0:3,1:4,2:5,3:6\" walks antler up to blackmetal. Leave this empty and only Max Player Carve Radius limits size. [Synced with Server]",
+          "zh": "以逗号分隔「等级:米数」。球体按直径计算，立方体按边长计算。例如 0:3,1:4,2:5,3:6 会依次限制鹿角镐至黑金属镐。留空时，宽度只由「玩家最大挖掘半径」限制。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Extend Tool Tier Limits": {
+        "name": "推算未列出等级的上限",
+        "desc": {
+          "src": "What happens to a pickaxe whose tool tier is not in the two lists above - a modded flametal pick at tier 4, say. If on, its limit is worked out from the tiers that are listed, following the same step they already climb by, so tier 4 on the default depth list reaches 208m. If off, an unlisted tier digs with no tool limit at all. [Synced with Server]",
+          "zh": "控制如何处理上述两项中未列出的镐等级，例如某个 MOD 的 4 级焰金属镐。开启后沿用已列等级的增幅推算上限，例如按默认深度表计算，4 级镐可挖至 208 米。关闭后，未列出的等级不受工具等级上限限制。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Digging::Max Carves Per Zone": {
+        "name": "单区域挖掘记录上限",
+        "desc": {
+          "src": "Safety cap on how many dig operations a single 64x64m zone can store. Normal play won't get anywhere near this. [Synced with Server]",
+          "zh": "每个 64 × 64 米区域可保存的挖掘操作次数上限。正常游玩很难达到。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Allow Dig Customization": {
+        "name": "允许玩家调整挖掘方式",
+        "desc": {
+          "src": "If on, players can change their own carve radius, dig shape and dig mode on the fly with the dig controls, within the limit set below. If off, everyone digs with the Carve Radius, Dig Shape and Dig Mode set here and the controls do nothing. [Synced with Server]",
+          "zh": "开启后，玩家可在下方限制内随时调整自己的挖掘半径、形状和模式。关闭后，所有人都使用此处设定的挖掘半径、形状和模式，相关操作键将失效。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Digging::Radius Cost Scaling": {
+        "name": "挖掘消耗倍率指数",
+        "desc": {
+          "src": "How much harder a bigger dig is on you. A swing's stamina and tool wear are scaled by how much more rock it takes than a default swing, so a wide blast costs several times a narrow scoop and a small dig costs less. 3 makes the cost track the removed volume exactly, 1 is gentle, 0 turns it off and every swing costs the vanilla amount no matter the radius. The scaling tops out at 100x a default swing. Vanilla's own skill discount, equipment modifiers and status effects still apply on top. [Synced with Server]",
+          "zh": "根据每镐挖走的岩土量相对于默认挥镐的大小，调整耐力消耗和工具损耗。设为 3 时消耗与移除的体积成正比，设为 1 时变化较缓，设为 0 时始终按原版消耗计算。消耗最高为默认挥镐的 100 倍。原版技能减免、装备修正与状态效果仍然生效。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Dig Yield Scaling": {
+        "name": "挖掘产量倍率指数",
+        "desc": {
+          "src": "How much a bigger dig pays out. A swing's stone and ore drops are scaled by how much more rock it took out than a default swing, the same way Radius Cost Scaling scales what it costs you. 3 makes the drop track the removed volume exactly, so the yield per cubic meter is the same whatever size you dig at, 1 is gentle, 0 turns it off and every swing drops the vanilla amount no matter the radius. A dig smaller than the Carve Radius still drops what vanilla would - this only ever scales a payout up. The scaling tops out at 100x a default swing. [Synced with Server]",
+          "zh": "按每镐移除的岩土量调节石头和矿石掉落，与挖掘消耗倍率的计算方式相同。设为 3 时产量与移除体积成正比，设为 1 时增幅较缓，设为 0 时每镐掉落始终沿用原版。小于默认挖掘半径的挖掘仍沿用原版掉落，最低不会减产，最高为默认挥镐的 100 倍。 [与服务器同步]"
+        }
+      },
+      "2 - Digging::Remove Terrain Modifications Clears Caves": {
+        "name": "还原地形时一并清除洞穴",
+        "desc": {
+          "src": "If another terrain mod offers a \"remove terrain modifications\" tool (Searica's AdvancedTerrainModifiers has one), using it also clears this zone's caves, the same as the 'hearthbelow restore' command. Without this the tool resets the heightmap but the cave stays, because a dug zone is not drawn from that heightmap. Careful either way: restoring a zone entombs anything built in its caves. [Synced with Server]",
+          "zh": "其他地形 MOD 若有「移除地形改动」工具（例如 Searica 的 AdvancedTerrainModifiers），开启后使用该工具时会一并清除此区域的洞穴，效果同 hearthbelow restore。关闭后工具只还原高度图，已挖出的洞穴会保留。还原区域会埋掉洞内建筑，请谨慎操作。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Digging::Drop Unsupported Terrain": {
+        "name": "无支撑岩土坍落",
+        "desc": {
+          "src": "Carving has no idea what holds a mountain up, so slicing a chunk out from under an overhang leaves it hanging in mid air. On, a swing also drops any lump of rock it just cut free, along with whatever ore vein was resting on it. Only looks 12m around the hit, so a genuinely huge slab is left where it is - it might be your roof. [Synced with Server]",
+          "zh": "开启后，挥镐挖断支撑时，刚被切断的岩块会和其上的矿脉一起坍落。只检查落点周围 12 米，特别大的岩层会保留在原处，可能正是你的洞顶。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Digging::Max Player Carve Radius": {
+        "name": "玩家最大挖掘半径",
+        "desc": {
+          "src": "The widest carve radius a player is allowed to pick with the dig controls, in meters. This is the admin cap - it is enforced again on the zone's owner, so a client cannot talk its way past it. Raising it lets people scoop out big rooms fast, which is handy for base builders and much less vanilla; every extra meter also costs more remeshing per swing. [Synced with Server]",
+          "zh": "玩家通过挖掘操作可选的最大半径（米）。该上限由管理员设定，掌管该区域的联机实例也会校验。调大后可以更快挖出大房间，但每镐要重新生成的地形网格也更多。 [与服务器同步]"
+        }
+      },
+      "3 - Underground::Underground Environment": {
+        "name": "地下环境",
+        "desc": {
+          "src": "Ambience/weather while you are deep inside a cave, applied the same way vanilla dungeons do it (fades in and out like a weather change). Configuration Manager lists the environments available to the vanilla env command and still accepts typed modded environment names. Not case sensitive. Leave empty to keep the outside weather underground. [Not Synced with Server]",
+          "zh": "进入深洞后应用的氛围和天气，过渡方式与原版地下城天气一样。配置管理器会列出原版 env 命令可用的环境，也可以手动填写 MOD 环境名。不区分大小写。留空可在地下继续使用外界天气。 [未与服务器同步]"
+        },
+        "value:(Outside weather)": "（外界天气）"
+      },
+      "3 - Underground::Underground Environment Depth": {
+        "name": "地下环境生效深度",
+        "desc": {
+          "src": "How many meters below the original surface you must be before the cave ambience starts. Keeps shallow dugouts and walk-in basements feeling like the outdoors. The default 16 lines up with the bronze pickaxe's depth limit, so darkness arrives with iron-tier digging. [Not Synced with Server]",
+          "zh": "从原始地表向下多少米后才应用洞穴氛围，浅洞和可直接走入的地下室仍像室外。默认 16 米恰好是青铜镐的深度上限，开始用铁镐深挖才会进入黑暗。 [未与服务器同步]"
+        }
+      },
+      "3 - Underground::Underground Painting": {
+        "name": "允许铺设地下地面",
+        "desc": {
+          "src": "Let hoe paths/paving paint cave floors. Heads up: the game stores terrain paint top-down with no depth, so a painted cave floor also shows on the ground directly above the cave. Turn off if clean surfaces matter more to you than paintable cave floors. [Synced with Server]",
+          "zh": "允许用锄头在洞穴地面铺路或铺石。原版地表纹理从上方投影、不区分深度，洞穴内铺设的纹理也会出现在正上方的地表。需要保持地表干净时可关闭。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Underground::Cave Weather Shelter Cover": {
+        "name": "阻挡天气所需遮蔽比例",
+        "desc": {
+          "src": "How enclosed a spot has to be before rain and snow stop reaching you, as a fraction of vanilla's 17 cover rays that must hit rock (vanilla asks 0.8 for a roofed house). Lower it if weather still reaches too far into your caves, raise it if it cuts out too soon after you step inside. [Not Synced with Server]",
+          "zh": "原版会发射 17 条射线检测遮蔽。达到此比例的射线被岩石挡住后，雨雪就无法到达该处。原版房屋要求 0.8。若雨雪深入洞内，可调低此值；若刚进洞口就完全挡住天气，可调高。 [未与服务器同步]"
+        }
+      },
+      "3 - Underground::Cave Weather Particles": {
+        "name": "洞穴内屏蔽的天气粒子",
+        "desc": {
+          "src": "Which of an environment's particle effects rock overhead switches off, matched as comma separated pieces of their names. An environment ships one list holding everything it shows - Rain's is Rain, GroundMist, FogClouds and OceanMist - so this is what separates weather falling out of the sky from ambient effects a cave is meant to keep. Add a name here if another mod's weather still follows you underground. [Not Synced with Server]",
+          "zh": "填写要被头顶岩石阻挡的天气粒子名称片段，以逗号分隔。例如 Rain 环境包含 Rain、GroundMist、FogClouds 和 OceanMist，可借此只阻挡从天而降的雨，保留洞穴内的环境雾效。如果其他 MOD 的天气仍会进入地下，可在这里追加对应名称。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Preview": {
+        "name": "显示挖掘预览",
+        "desc": {
+          "src": "Show a projected outline on the ground where your next pickaxe swing will bite, sized and shaped to your current dig settings. [Not Synced with Server]",
+          "zh": "在地面上投影下一镐的挖掘范围，大小和形状取当前设置。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Dig Controls::Hide Preview While Running": {
+        "name": "奔跑时隐藏预览",
+        "desc": {
+          "src": "Drop the overlay while you are running, so the paint is not sliding around under you as you travel. It comes straight back when you stop. [Not Synced with Server]",
+          "zh": "奔跑时隐藏覆盖层，避免它随移动在脚下滑动；停下后立即恢复。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Dig Controls::Dig Readout Timeout": {
+        "name": "挖掘读数显示时长",
+        "desc": {
+          "src": "Seconds the line of text under the overlay stays up after something changes, before it fades out. The overlay itself is unaffected. 0 keeps the text up the whole time a pickaxe is out. [Not Synced with Server]",
+          "zh": "设置发生变化后，预览下方的文字保留多少秒再淡出。此项不影响预览本身。设为 0 时，持镐期间始终显示。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Readout Tool Name": {
+        "name": "在读数中显示镐名",
+        "desc": {
+          "src": "Include the pickaxe's name in that line. Off by default - you know what you are holding. [Not Synced with Server]",
+          "zh": "在挖掘读数中显示当前镐的名称，默认关闭。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Dig Controls::Toggle Dig Preview": {
+        "name": "切换挖掘预览",
+        "desc": {
+          "src": "Turns the overlay off and on while you play, without opening the config. Works whether it is currently showing or not, and is remembered between sessions. [Not Synced with Server]",
+          "zh": "用此快捷键在游戏中开关预览。即使预览已关闭，此键也有效。开关状态会保存到下次游戏。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Preview Fill": {
+        "name": "填充挖掘预览区域",
+        "desc": {
+          "src": "Wash the ground inside the ring, so the dig reads as an area rather than a hairline. [Not Synced with Server]",
+          "zh": "给轮廓内的地面铺一层半透明颜色，使挖掘范围更容易辨认。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Dig Controls::Dig Preview Outline Color": {
+        "name": "预览轮廓和落点颜色",
+        "desc": {
+          "src": "Colour of the ring and the impact mark. These carry the read, so keep them brighter than the fill. [Not Synced with Server]",
+          "zh": "控制轮廓和落点标记的颜色。建议比填充色更亮，以便辨认。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Preview Fill Center Alpha": {
+        "name": "预览中心填充不透明度",
+        "desc": {
+          "src": "How opaque the wash is at the middle of the dig, as a fraction of the fill colour's own alpha. [Not Synced with Server]",
+          "zh": "相对于填充色自身的 Alpha 值，预览区域中心的不透明比例。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Preview Fill Edge Alpha": {
+        "name": "预览边缘填充不透明度",
+        "desc": {
+          "src": "The same at the rim. Higher than the centre gives the vanilla-ish look of a ring that fades inward. [Not Synced with Server]",
+          "zh": "相对于填充色自身的 Alpha 值，预览区域边缘的不透明比例。高于中心时会呈现类似原版轮廓环的内淡外浓效果。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Preview Impact Marker": {
+        "name": "显示预览落点标记",
+        "desc": {
+          "src": "Mark the exact spot the pickaxe head would connect with the terrain, worked out before you swing rather than after. Within about 0.15m of where the hit actually lands. [Not Synced with Server]",
+          "zh": "挥镐前标出镐头预计击中地形的位置，与实际落点的误差约在 0.15 米内。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Dig Controls::Dig Preview Impact Marker Size": {
+        "name": "预览落点标记大小",
+        "desc": {
+          "src": "Radius of that mark, in meters. [Not Synced with Server]",
+          "zh": "设置落点标记的半径，单位为米。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Preview Outline": {
+        "name": "显示挖掘预览轮廓",
+        "desc": {
+          "src": "Outline the dig. With the Footprint fill this is traced from the painted patch itself, so it follows the real edge on any surface. The other fills fall back to a flat ring pressed against the surface you aim at, which does not know your swing angle. [Not Synced with Server]",
+          "zh": "描出挖掘范围。足迹填充模式会沿着着色区域的真实边缘描线，贴合各种表面。其他填充方式会在瞄准的表面放置平面轮廓环，不会考虑挥镐角度。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Dig Controls::Dig Preview Color": {
+        "name": "挖掘预览轮廓颜色",
+        "desc": {
+          "src": "Colour of the dig preview outline. It brightens while you hold the dig controls modifier. [Not Synced with Server]",
+          "zh": "设置预览轮廓的颜色。按住挖掘操作修饰键时会变亮。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Preview Line Width": {
+        "name": "挖掘预览线宽",
+        "desc": {
+          "src": "Thickness of the preview outline in meters. [Not Synced with Server]",
+          "zh": "设置预览轮廓线的粗细，单位为米。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Controls Modifier": {
+        "name": "挖掘操作修饰键",
+        "desc": {
+          "src": "Hold this to open the dig mode bar. While it is held, the mouse wheel resizes your dig and the two keys below switch shape and mode. Keyboard and mouse only - gamepad is not wired up yet. [Not Synced with Server]",
+          "zh": "按住此键打开挖掘模式栏。按住期间，滚轮可调整范围，下列两个快捷键可切换形状和模式。目前仅支持键盘和鼠标。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Cycle Dig Shape": {
+        "name": "切换挖掘形状",
+        "desc": {
+          "src": "Switches between sphere and cube digging. Only fires while the modifier is held, so it will not fight whatever else this key does. [Not Synced with Server]",
+          "zh": "在球体和立方体之间切换挖掘形状。只在按住挖掘操作修饰键时生效。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Cycle Dig Mode": {
+        "name": "切换挖掘模式",
+        "desc": {
+          "src": "Switches between gradual and blast digging. Only fires while the modifier is held. [Not Synced with Server]",
+          "zh": "在渐进和爆破模式之间切换。只在按住挖掘操作修饰键时生效。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Dig Size Step": {
+        "name": "挖掘大小调整步长",
+        "desc": {
+          "src": "How many meters across one notch of the mouse wheel changes your dig by - the same measure the bar and the readout show, so a step of 0.2 walks 2.0m, 2.2m, 2.4m. [Not Synced with Server]",
+          "zh": "滚轮每滚一格调整的宽度，单位为米，与模式栏和读数显示的宽度一致。例如步长 0.2 会把 2.0 米依次调到 2.2、2.4 米。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Saved Dig Radius": {
+        "name": "已保存的挖掘半径",
+        "desc": {
+          "src": "Your current carve radius, remembered between sessions. 0 means you have not changed it yet and the server's Carve Radius is used. [Not Synced with Server]",
+          "zh": "记录当前挖掘半径，下次游戏继续使用。0 表示尚未修改，将使用服务器设置的挖掘半径。 [未与服务器同步]"
+        }
+      },
+      "4 - Dig Controls::Saved Dig Shape": {
+        "name": "已保存的挖掘形状",
+        "desc": {
+          "src": "Your current dig shape, remembered between sessions. [Not Synced with Server]",
+          "zh": "记录当前挖掘形状，下次游戏继续使用。 [未与服务器同步]"
+        },
+        "value:Cube": "立方体",
+        "value:Sphere": "球体"
+      },
+      "4 - Dig Controls::Saved Dig Mode": {
+        "name": "已保存的挖掘模式",
+        "desc": {
+          "src": "Your current dig mode, remembered between sessions. [Not Synced with Server]",
+          "zh": "记录当前挖掘模式，下次游戏继续使用。 [未与服务器同步]"
+        },
+        "value:Gradual": "渐进",
+        "value:Blast": "爆破"
+      }
+    }
+  },
+  "patterns": [
+    {
+      "scope": "local",
+      "pattern": "(\\d+(?:[.,]\\d+)?) m across(?=, |   <color=#8C8880>\\|</color>|$)",
+      "replacement": "直径 $1 米",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Digging.DigHud.RefreshBar",
+        "method:HearthBelow.Digging.DigHud.RefreshStatus"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": ", (\\d+(?:[.,]\\d+)?) m deep(?=   <color=#8C8880>\\|</color>|$)",
+      "replacement": "，深 $1 米",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Digging.DigHud.RefreshBar",
+        "method:HearthBelow.Digging.DigHud.RefreshStatus"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(<color=#(?:8C8880|D46A6A)>\\|</color>   )~(\\d+) stamina$",
+      "replacement": "$1约 $2 耐力",
+      "chain": true,
+      "homes": [
+        "method:HearthBelow.Digging.DigHud.RefreshStatus"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "HearthBelow Installed: ([^\\r\\n]+)\\r?\\n Needed: ([^\\r\\n]+)$",
+      "replacement": "HearthBelow 已安装版本：$1\n所需版本：$2",
+      "homes": [
+        "method:HearthBelow.ShowConnectionError.Postfix"
+      ]
+    }
+  ],
+  "tokens": {
+    "hearthbelow_pickaxe_depth_limit": {
+      "src": "This pickaxe can't dig any deeper",
+      "zh": "这把镐无法挖得更深了"
+    },
+    "hearthbelow_ground_too_hard": {
+      "src": "The ground here is too hard to dig",
+      "zh": "这里的地面太硬，挖不动"
+    },
+    "hearthbelow_nothing_to_dig": {
+      "src": "There is nothing left to dig here",
+      "zh": "这里已经没有可挖的岩土"
+    },
+    "hearthbelow_shape_sphere": {
+      "src": "Sphere",
+      "zh": "球体"
+    },
+    "hearthbelow_shape_cube": {
+      "src": "Cube",
+      "zh": "立方体"
+    },
+    "hearthbelow_mode_gradual": {
+      "src": "Gradual",
+      "zh": "渐进"
+    },
+    "hearthbelow_mode_blast": {
+      "src": "Blast",
+      "zh": "爆破"
+    },
+    "hearthbelow_dig_diameter": {
+      "src": "Diameter",
+      "zh": "直径"
+    },
+    "hearthbelow_dig_edge": {
+      "src": "Edge length",
+      "zh": "边长"
+    },
+    "hearthbelow_dig_hint": {
+      "src": "[Scroll] $2     [$0] Shape     [$1] Mode",
+      "zh": "[滚轮] $2     [$0] 形状     [$1] 模式"
+    },
+    "hearthbelow_dig_hold": {
+      "src": "[$0] Dig options     [$1] Hide",
+      "zh": "[$0] 挖掘设置     [$1] 隐藏"
+    },
+    "hearthbelow_dig_locked": {
+      "src": "The server locks dig settings",
+      "zh": "服务器已锁定挖掘设置"
+    },
+    "hearthbelow_dig_tool_capped": {
+      "src": "This pickaxe can't dig any wider",
+      "zh": "这把镐无法挖得更宽了"
+    },
+    "hearthbelow_preview_on": {
+      "src": "Dig preview on",
+      "zh": "已开启挖掘预览"
+    },
+    "hearthbelow_preview_off": {
+      "src": "Dig preview off",
+      "zh": "已关闭挖掘预览"
+    },
+    "hearthbelow_tool_too_worn": {
+      "src": "This tool is too worn for a dig that wide",
+      "zh": "这把工具磨损过重，无法挖这么宽"
+    },
+    "hearthbelow_spot_nothing": {
+      "src": "No digs reach this spot",
+      "zh": "此处没有挖掘痕迹"
+    }
+  }
+}
