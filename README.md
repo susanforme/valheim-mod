@@ -1,8 +1,12 @@
 # Valheim 一键整合包
 
-在 GitHub 仓库的 **Actions → 构建 Valheim 中文安装包 → Run workflow** 中，选择分支并填写仓库内的配置路径，例如 `profiles/valheim.json` 或 `profiles/朋友联机.r2z`。工作流首次使用前需出现在默认分支。
+在 GitHub 仓库的 **Actions → 构建 Valheim 中文安装包 → Run workflow** 中选择分支，再在 `profile` 填写以下任一内容。工作流首次使用前需出现在默认分支。
 
-构建通过安装和卸载验证后，会按清单版本自动创建 **Releases**，例如 `v1.0.0`，并附上 `Valheim-Modpack-Setup.exe` 和 `manifest.json`。发布新版前，更新输入 JSON 的版本，或在使用 `.r2z` 时更新 `version.json`。
+- 仓库内的 `.r2z` 或 `.json` 路径，例如 `profiles/valheim.json`。
+- 可直接下载文件的 HTTPS 链接。链接可以带查询参数或跳转，GitHub runner 需要能无需登录地读取文件。
+- r2modman 或 Gale 导出的分享码，可带连字符或使用 32 位十六进制写法。Workflow 会先查 Thunderstore，再查 Hexium。
+
+构建通过安装和卸载验证后，会按版本自动创建 **Releases**，例如 `v1.0.1`，并附上 `Valheim-Modpack-Setup.exe` 和 `manifest.json`。可直接在 Workflow 的 `version` 填新版本，省去为每次发布修改仓库文件的步骤。留空时使用输入 JSON 的版本或仓库的 `version.json`。
 
 ## MOD 清单
 
@@ -24,7 +28,7 @@
 }
 ```
 
-这是 `local-mods.json` 的示例。直接使用项目 JSON 时，把同一条目加到该 JSON 的 `mods` 数组即可。构建产物的 manifest 用来对比发布版本，包含 MOD 来源、版本、文件 SHA-256 和构建的 Git 提交。将每次发布的 manifest 随对应安装包留档。
+这是 `local-mods.json` 的示例。使用下载链接或分享码时，从仓库里的 `local-mods.json` 加入 Local MOD。使用仓库里的项目 JSON 时，可以直接把同一条目加到该 JSON 的 `mods` 数组。构建产物的 manifest 用来对比发布版本，包含 MOD 来源、版本、文件 SHA-256 和构建的 Git 提交。对下载链接或分享码，manifest 记录下载文件的 SHA-256，原始链接和分享码留在 Workflow 输入中。
 
 ## 安装与卸载
 

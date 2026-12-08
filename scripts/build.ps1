@@ -4,6 +4,7 @@ param(
     [ValidateSet('Build', 'Detect', 'Install', 'Uninstall', 'Rollback')]
     [string]$Mode = 'Build',
     [string]$Profile = 'profiles/valheim.json',
+    [string]$ReleaseVersion,
     [string]$Compiler,
     [switch]$StageOnly,
     [string]$GameDirectory,
@@ -70,6 +71,17 @@ function Get-ZipText($Zip, [string]$Name) {
     try { $reader.ReadToEnd() } finally { $reader.Dispose() }
 }
 
+function Write-ZipEntry($Entry, [string]$Destination, [switch]$Overwrite) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Destination))
+    $mode = if ($Overwrite) { [IO.FileMode]::Create } else { [IO.FileMode]::CreateNew }
+    # Create files with normal permissions even if an upstream ZIP stores unreadable entries.
+    $source = $Entry.Open()
+    try {
+        $output = [IO.File]::Open($Destination, $mode, [IO.FileAccess]::Write)
+        try { $source.CopyTo($output) } finally { $output.Dispose() }
+    } finally { $source.Dispose() }
+}
+
 function Get-InstallPath([string]$Name, [string]$Relative) {
     $parts = $Relative.Replace('\', '/').Split('/')
     $leaf = $parts[-1]
@@ -117,12 +129,11 @@ function Add-Package([string]$Path, [string]$Name, [string]$Payload) {
             $target = Get-InstallPath $Name $relative
             if (!$target) { continue }
             $destination = Get-SafePath $Payload $target
-            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
             if ([IO.File]::Exists($destination)) {
                 throw "Package file collision at $target (package $Name)."
             }
-            if ($directory) { [IO.File]::Copy($file.FullName, $destination) }
-            else { [IO.Compression.ZipFileExtensions]::ExtractToFile($file, $destination) }
+            if ($directory) { Copy-PackFile $file.FullName $destination }
+            else { Write-ZipEntry $file $destination }
             $count++
         }
         if (!$count) { throw "No installable files found for $Name." }
@@ -143,21 +154,79 @@ function Add-ProfileConfig($Zip, [string]$Payload) {
         if ($seen.ContainsKey($relative)) { throw "Duplicate profile configuration: $relative" }
         $seen[$relative] = $true
         $destination = Get-SafePath $Payload $relative
-        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
-        [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destination, $true)
+        Write-ZipEntry $entry $destination -Overwrite
     }
+}
+
+function Save-SharedProfile([guid]$Code, [string]$Path) {
+    $response = "$Path.txt"
+    foreach ($provider in @('thunderstore.io', 'hexium.gg')) {
+        try {
+            Invoke-WebRequest -Uri "https://$provider/api/experimental/legacyprofile/get/$Code/" -OutFile $response -TimeoutSec 60
+        } catch {
+            if ($_.Exception.Response.StatusCode -eq 404) { continue }
+            throw "Could not download the profile share code from $provider."
+        }
+        $header, $encoded = [IO.File]::ReadAllText($response) -split '\r?\n', 2
+        if ($header -cne '#r2modman' -or !$encoded) { throw 'Invalid response for the profile share code.' }
+        try {
+            $archive = [Convert]::FromBase64String($encoded)
+        } catch {
+            throw 'The profile share code returned an invalid archive.'
+        }
+        [IO.File]::WriteAllBytes($Path, $archive)
+        return
+    }
+    throw 'Profile share code not found on Thunderstore or Hexium.'
 }
 
 function Build-Modpack {
     if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Build requires PowerShell 7.' }
     $repo = Split-Path $PSScriptRoot
-    $inputPath = Get-SafePath $repo $Profile
+    $fromUrl = $Profile -match '^[a-z][a-z0-9+.-]*://'
+    $shareCode = [guid]::Empty
+    $fromCode = [guid]::TryParseExact($Profile, 'D', [ref]$shareCode) -or
+        [guid]::TryParseExact($Profile, 'N', [ref]$shareCode)
+    $fromRemote = $fromCode -or $fromUrl
     $stage = Join-Path ([IO.Path]::GetTempPath()) ("valheim-build-" + [guid]::NewGuid())
     $payload = Join-Path $stage 'payload'
     [void][IO.Directory]::CreateDirectory($payload)
     $zip = $null
     try {
-        switch ([IO.Path]::GetExtension($inputPath)) {
+        if ($fromCode) {
+            $inputPath = Join-Path $stage 'shared.r2z'
+            Save-SharedProfile $shareCode $inputPath
+            $extension = '.r2z'
+            $profileLabel = 'shared.r2z'
+        } elseif ($fromUrl) {
+            $uri = $null
+            if (![uri]::TryCreate($Profile, [UriKind]::Absolute, [ref]$uri) -or
+                $uri.Scheme -ne 'https' -or $uri.UserInfo) {
+                throw 'Use a direct HTTPS download link without embedded username or password.'
+            }
+            $inputPath = Join-Path $stage 'downloaded-profile'
+            try {
+                Invoke-WebRequest -Uri $uri -OutFile $inputPath -TimeoutSec 60
+            } catch {
+                throw 'Could not download the profile. Check that the HTTPS link is accessible from the runner.'
+            }
+            # Inspect the downloaded bytes so redirects and query strings do not determine the format.
+            $extension = '.json'
+            $stream = [IO.File]::OpenRead($inputPath)
+            try {
+                if ($stream.ReadByte() -eq 0x50 -and $stream.ReadByte() -eq 0x4B -and
+                    $stream.ReadByte() -eq 0x03 -and $stream.ReadByte() -eq 0x04) {
+                    $extension = '.r2z'
+                }
+            } finally { $stream.Dispose() }
+            $profileLabel = "downloaded$extension"
+        } else {
+            $inputPath = Get-SafePath $repo $Profile
+            $extension = [IO.Path]::GetExtension($inputPath)
+            $profileLabel = $Profile.Replace('\', '/')
+        }
+
+        switch ($extension) {
             '.r2z' {
                 if (!(Get-Module -ListAvailable -Name powershell-yaml | Where-Object Version -eq '0.4.12')) {
                     Install-Module powershell-yaml -RequiredVersion 0.4.12 -Repository PSGallery -Scope CurrentUser -Force
@@ -167,17 +236,14 @@ function Build-Modpack {
                 $spec = ConvertFrom-Yaml (Get-ZipText $zip 'export.r2x')
                 if ($spec.community -and $spec.community -ne 'valheim') { throw 'Profile is not for Valheim.' }
                 $entries = @($spec.mods | Where-Object { $null -ne $_ })
-                $localPath = Get-SafePath $repo 'local-mods.json'
-                if (Test-Path -LiteralPath $localPath -PathType Leaf) {
-                    $local = Read-Json $localPath
-                    foreach ($mod in $local.mods) {
-                        if ($mod.source -ne 'Local') { throw 'local-mods.json accepts only Local entries.' }
-                        $entries += $mod
-                    }
-                }
             }
             '.json' {
-                $spec = Read-Json $inputPath
+                try {
+                    $spec = Read-Json $inputPath
+                } catch {
+                    if ($fromUrl) { throw 'The download did not return a Valheim .r2z archive or valid JSON.' }
+                    throw
+                }
                 $entries = @($spec.mods | Where-Object { $null -ne $_ })
                 foreach ($dependency in $spec.dependencies) {
                     if ($dependency -notmatch "^($packagePattern)-($versionPattern)$") {
@@ -186,10 +252,24 @@ function Build-Modpack {
                     $entries += @{ name = $Matches[1]; version = $Matches[2]; source = 'Thunderstore' }
                 }
             }
-            default { throw 'Select a repository-relative .r2z or .json file.' }
+            default { throw 'Use a repository-relative .r2z or .json path, HTTPS download link, or r2modman share code.' }
         }
 
-        $packVersion = $spec.version
+        if ($fromRemote -and ($entries | Where-Object { $_.source -eq 'Local' })) {
+            throw 'Declare Local MODs in the repository local-mods.json when using a download link or share code.'
+        }
+        if ($extension -eq '.r2z' -or $fromRemote) {
+            $localPath = Get-SafePath $repo 'local-mods.json'
+            if (Test-Path -LiteralPath $localPath -PathType Leaf) {
+                foreach ($mod in (Read-Json $localPath).mods) {
+                    if ($mod.source -ne 'Local') { throw 'local-mods.json accepts only Local entries.' }
+                    $entries += $mod
+                }
+            }
+        }
+
+        $packVersion = $ReleaseVersion
+        if (!$packVersion) { $packVersion = $spec.version }
         if (!$packVersion) { $packVersion = $spec.version_number }
         if (!$packVersion) { $packVersion = (Read-Json (Join-Path $repo 'version.json')).version }
         if ($packVersion -notmatch "^$versionPattern$") { throw "Invalid modpack version: $packVersion" }
@@ -274,11 +354,12 @@ function Build-Modpack {
         $size = ($files | Measure-Object -Property { $_.size } -Sum).Sum
         $manifest = [ordered]@{
             version = $packVersion
-            profile = $Profile.Replace('\', '/')
+            profile = $profileLabel
             commit = $commit
             mods = @($mods.Values | Sort-Object { $_.name })
             files = $files
         }
+        if ($fromRemote) { $manifest.profileSha256 = Get-Hash $inputPath }
         $manifestPath = Join-Path $payload 'manifest.json'
         Save-Json $manifestPath $manifest
         $payloadZip = Join-Path $stage 'valheim-payload.zip'

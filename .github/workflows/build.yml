@@ -4,9 +4,13 @@ name: 构建 Valheim 中文安装包
   workflow_dispatch:
     inputs:
       profile:
-        description: 仓库内的 .r2z 或 .json 路径
+        description: 仓库内 .r2z / .json 路径、HTTPS 下载链接或 r2modman 分享码
         default: profiles/valheim.json
         required: true
+        type: string
+      version:
+        description: 发布版本（例如 1.0.1），留空则使用配置中的版本
+        required: false
         type: string
 
 permissions:
@@ -23,8 +27,9 @@ jobs:
         shell: pwsh
         env:
           MODPACK_PROFILE: ${{ inputs.profile }}
+          MODPACK_VERSION: ${{ inputs.version }}
         run: |
-          ./scripts/build.ps1 -Profile $env:MODPACK_PROFILE
+          ./scripts/build.ps1 -Profile $env:MODPACK_PROFILE -ReleaseVersion $env:MODPACK_VERSION
       - name: 验证安装和卸载
         shell: pwsh
         run: |
