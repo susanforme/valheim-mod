@@ -70,6 +70,20 @@ jobs:
           $manualZip = 'dist/Valheim-Modpack-Manual.zip'
           $manualName = Split-Path $manualZip -Leaf
           $baseTag = "v$($manifest.version)"
+          [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+          $commitMessage = (git show -s --encoding=UTF-8 --format=%B $env:GITHUB_SHA) -join "`n"
+          if ($LASTEXITCODE -ne 0) { throw "读取构建提交 $env:GITHUB_SHA 失败。" }
+          $commitUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
+          $notesPath = Join-Path $env:RUNNER_TEMP 'valheim-release-notes.md'
+          @(
+            '可双击 EXE 安装，或将 ZIP 中的文件直接解压到包含 valheim.exe 的目录。手动更新前请备份原有 MOD 和配置。manifest.json 记录 MOD 版本。'
+            ''
+            '## 构建提交'
+            "[$($env:GITHUB_SHA.Substring(0, 7))]($commitUrl)"
+            ''
+            $commitMessage.TrimEnd()
+          ) | Set-Content -LiteralPath $notesPath -Encoding utf8
+
           foreach ($tag in @($baseTag, "$baseTag+$($hash.Substring(0, 12))")) {
             $release = Get-PackRelease $tag
             if (!$release) {
@@ -79,7 +93,7 @@ jobs:
                 '--repo', $env:GITHUB_REPOSITORY,
                 '--target', $env:GITHUB_SHA,
                 '--title', "Valheim 整合包 $tag",
-                '--notes', '可双击 EXE 安装，或将 ZIP 中的文件直接解压到包含 valheim.exe 的目录。手动更新前请备份原有 MOD 和配置。manifest.json 记录 MOD 版本。'
+                '--notes-file', $notesPath
               )
               if ($manifest.version.Contains('-')) { $releaseArgs += '--prerelease' }
               gh @releaseArgs
