@@ -6,7 +6,6 @@ using System.Text.RegularExpressions;
 using BepInEx.Bootstrap;
 using HarmonyLib;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace ValheimWorldTools;
@@ -20,6 +19,8 @@ public sealed partial class BackupPlugin
     private const string OreMinesLocations = "BOM_FlintMine01,BOM_FlintMine02,BOM_CopperMine01,BOM_CopperMine02," +
         "BOM_TinMine01,BOM_TinMine02,BOM_CoalMine01,BOM_CoalMine02,BOM_IronMine01,BOM_IronMine02," +
         "BOM_SilverMine01,BOM_SilverMine02,BOM_BlackMetalMine01,BOM_BlackMetalMine02,BOM_FlametalMine01,BOM_FlametalMine02";
+    private const string TraderPlugin = "p0kahontazz.immersivetrader";
+    private const string UpgradeWorldPlugin = "upgrade_world";
 
     private static readonly (string Name, string Command)[] LocationScopes =
     {
@@ -34,7 +35,7 @@ public sealed partial class BackupPlugin
         ("世界地点", "warpalicious.More_World_Locations_AIO", "mwl_allbiomes"),
         ("小 Boss 祭坛", "Therzie.Monstrum", "locations_add " + MonstrumLocations + " start"),
         ("魔法蘑菇", "Therzie.Wizardry", "vegetation_add " + WizardryPlants + " start"),
-        ("商人营地与资源", "p0kahontazz.immersivetrader", "it world force"),
+        ("商人营地与资源", TraderPlugin, "it world force"),
         ("矿洞", "blacks7ar.OreMines", "locations_add " + OreMinesLocations + " start")
     };
 
@@ -43,28 +44,29 @@ public sealed partial class BackupPlugin
     private readonly Button[] scopeButtons = new Button[LocationScopes.Length];
     private Text worldDescription;
     private Text worldOutput;
+    private Text worldStatus;
     private Button worldRunButton;
+    private Button worldBackupAndRunButton;
     private Button worldBackupButton;
     private Button traderStatusButton;
     private int worldAction;
     private int locationScope;
-    private bool worldToolsPanel;
     private bool worldOperationRunning;
     private bool captureCommandOutput;
     private bool commandReportedError;
     private bool traderRefreshStarted;
     private string worldOperationStatus;
     private ZNet maintenanceWorld;
-    private FieldInfo locationsGenerated;
+    private MethodInfo locationsGenerated;
     private FieldInfo terminalCommands;
 
     private void InitializeWorldTools()
     {
-        locationsGenerated = AccessTools.Field(typeof(ZoneSystem), "m_locationsGenerated");
+        locationsGenerated = AccessTools.PropertyGetter(typeof(ZoneSystem), "LocationsGenerated");
         terminalCommands = AccessTools.Field(typeof(Terminal), "commands");
-        var menuUpdate = AccessTools.Method(typeof(Menu), "Update");
-        if (menuUpdate != null)
-            harmony.Patch(menuUpdate, prefix: new HarmonyMethod(typeof(BackupPlugin), nameof(AllowPauseMenuInput)));
+        var settingsAwake = AccessTools.Method(typeof(Settings), "Awake");
+        if (settingsAwake != null)
+            harmony.Patch(settingsAwake, postfix: new HarmonyMethod(typeof(BackupPlugin), nameof(AddWorldSettingsTab)));
         var addString = AccessTools.Method(typeof(Terminal), nameof(Terminal.AddString), new[] { typeof(string) });
         if (addString != null)
             harmony.Patch(addString,
@@ -72,26 +74,13 @@ public sealed partial class BackupPlugin
                 postfix: new HarmonyMethod(typeof(BackupPlugin), nameof(CaptureConsoleOutput)));
     }
 
-    private static bool AllowPauseMenuInput() => instance == null || !instance.worldToolsPanel;
-
     private static bool CanMaintainWorld() => SessionBackup.CanBackup() && ZNet.instance.IsServer();
 
-    private void OpenWorldTools()
+    private void BuildWorldTools(RectTransform panel)
     {
-        if (overlay != null || !SessionBackup.CanBackup())
-            return;
-
-        if (maintenanceWorld != ZNet.instance && !worldOperationRunning)
-        {
-            maintenanceWorld = ZNet.instance;
-            commandOutput.Clear();
-            worldOperationStatus = null;
-        }
-
-        worldToolsPanel = true;
-        var panel = CreatePanel("世界维护 · 快捷命令");
+        EnsurePanelFont();
         worldDescription = MakeText(panel, "", 18, TextAnchor.MiddleLeft);
-        Position(worldDescription.rectTransform, 0, 1, 1, 1, 24, -173, -24, -110);
+        Position(worldDescription.rectTransform, 0, 1, 1, 1, 12, -102, -12, -48);
         for (int i = 0; i < worldActionButtons.Length; i++)
         {
             int action = i;
@@ -101,7 +90,7 @@ public sealed partial class BackupPlugin
                 worldOperationStatus = null;
                 RefreshWorldTools();
             }, out _);
-            PlaceWorldButton(worldActionButtons[i], i, worldActionButtons.Length, -110, -68);
+            PlaceWorldButton(worldActionButtons[i], i, worldActionButtons.Length, -46, -8);
         }
 
         for (int i = 0; i < scopeButtons.Length; i++)
@@ -113,39 +102,40 @@ public sealed partial class BackupPlugin
                 worldOperationStatus = null;
                 RefreshWorldTools();
             }, out _);
-            int top = -178 - 41 * (i / 4);
+            int top = -108 - 41 * (i / 4);
             PlaceWorldButton(scopeButtons[i], i % 4, 4, top - 36, top);
         }
 
         worldOutput = MakeText(panel, "", 17, TextAnchor.LowerLeft);
-        Position(worldOutput.rectTransform, 0, 0, 1, 1, 24, 109, -24, -263);
-        status = MakeText(panel, "", 17, TextAnchor.MiddleLeft);
-        Position(status.rectTransform, 0, 0, 1, 0, 24, 64, -24, 106);
+        Position(worldOutput.rectTransform, 0, 0, 1, 1, 12, 92, -12, -187);
+        worldStatus = MakeText(panel, "", 17, TextAnchor.MiddleLeft);
+        Position(worldStatus.rectTransform, 0, 0, 1, 0, 12, 48, -12, 89);
         worldBackupButton = MakeButton(panel, "立即备份", () => StartSessionBackup(false), out _);
-        worldRunButton = MakeButton(panel, "备份并执行", StartWorldOperation, out _);
+        worldBackupAndRunButton = MakeButton(panel, "备份并执行", () => StartWorldOperation(true), out _);
+        worldRunButton = MakeButton(panel, "直接执行", () => StartWorldOperation(false), out _);
         traderStatusButton = MakeButton(panel, "查看商人状态", ShowTraderStatus, out _);
-        Position((RectTransform)worldBackupButton.transform, 0, 0, 0, 0, 24, 15, 188, 59);
-        Position((RectTransform)traderStatusButton.transform, 0, 0, 0, 0, 200, 15, 398, 59);
-        Position((RectTransform)worldRunButton.transform, 1, 0, 1, 0, -228, 15, -24, 59);
-        RefreshWorldTools();
-        EventSystem.current?.SetSelectedGameObject(closeButton.gameObject);
+        Position((RectTransform)worldBackupButton.transform, 0, 0, 0.25f, 0, 12, 4, -4, 44);
+        Position((RectTransform)traderStatusButton.transform, 0.25f, 0, 0.5f, 0, 4, 4, -4, 44);
+        Position((RectTransform)worldBackupAndRunButton.transform, 0.5f, 0, 0.75f, 0, 4, 4, -4, 44);
+        Position((RectTransform)worldRunButton.transform, 0.75f, 0, 1, 0, 4, 4, -12, 44);
     }
 
     private static void PlaceWorldButton(Button button, int column, int columns, int bottom, int top)
     {
         Position((RectTransform)button.transform, (float)column / columns, 1, (float)(column + 1) / columns, 1,
-            column == 0 ? 24 : 4, bottom, column == columns - 1 ? -24 : -4, top);
+            column == 0 ? 12 : 4, bottom, column == columns - 1 ? -12 : -4, top);
     }
 
     private void RefreshWorldTools()
     {
-        if (!worldToolsPanel || overlay == null)
+        if (worldSettingsPage == null || !worldSettingsPage.gameObject.activeInHierarchy)
             return;
 
+        SyncWorldToolsSession();
         bool busy = sessionBackupRunning || worldOperationRunning;
         string unavailable = GetCommandUnavailable(SelectedWorldCommand());
-        closeButton.interactable = !sessionBackupRunning;
-        worldBackupButton.interactable = !busy;
+        worldBackupButton.interactable = !busy && SessionBackup.CanBackup();
+        worldBackupAndRunButton.interactable = !busy && unavailable == null;
         worldRunButton.interactable = !busy && unavailable == null;
         traderStatusButton.gameObject.SetActive(worldAction == 3);
         traderStatusButton.interactable = !busy && worldAction == 3 && GetCommandUnavailable("it status") == null;
@@ -171,7 +161,17 @@ public sealed partial class BackupPlugin
         };
         worldDescription.text = $"当前世界  {ZNet.instance?.GetWorldName()}\n{detail}";
         worldOutput.text = string.Join("\n", commandOutput);
-        ShowStatus(worldOperationStatus ?? unavailable ?? "选择一项，备份当前世界后执行。");
+        worldStatus.text = worldOperationStatus ?? unavailable ?? "选择要执行的维护项目。";
+    }
+
+    private void SyncWorldToolsSession()
+    {
+        if (maintenanceWorld == ZNet.instance || worldOperationRunning || sessionBackupRunning)
+            return;
+
+        maintenanceWorld = ZNet.instance;
+        commandOutput.Clear();
+        worldOperationStatus = null;
     }
 
     private string SelectedWorldCommand() => worldAction == 0 ? LocationScopes[locationScope].Command : WorldActions[worldAction].Command;
@@ -182,7 +182,7 @@ public sealed partial class BackupPlugin
             return "世界维护命令仅限房主。你可以备份自己的角色。";
         if (!Chainloader.PluginInfos.ContainsKey(WorldActions[worldAction].Plugin))
             return "当前整合包未加载对应 MOD。";
-        if (worldAction != 3 && !Chainloader.PluginInfos.ContainsKey("upgrade_world"))
+        if (worldAction != 3 && !Chainloader.PluginInfos.ContainsKey(UpgradeWorldPlugin))
             return "当前整合包未加载 Upgrade World。";
         if (global::Console.instance == null || FindConsoleCommand(command) == null ||
             (worldAction == 0 && FindConsoleCommand("locations_add") == null))
@@ -197,16 +197,10 @@ public sealed partial class BackupPlugin
         return terminalCommands?.GetValue(null) is IDictionary commands ? commands[name] as Terminal.ConsoleCommand : null;
     }
 
-    private void StartWorldOperation()
+    private void StartWorldOperation(bool backup)
     {
         if (!CanMaintainWorld() || sessionBackupRunning || worldOperationRunning)
             return;
-        if (ZoneSystem.instance == null || locationsGenerated?.GetValue(ZoneSystem.instance) is not true)
-        {
-            worldOperationStatus = "世界正在加载，请稍后再试。";
-            RefreshWorldTools();
-            return;
-        }
 
         int action = worldAction;
         string command = SelectedWorldCommand();
@@ -218,34 +212,27 @@ public sealed partial class BackupPlugin
             return;
         }
 
-        var operationsGetter = AccessTools.Method("UpgradeWorld.Executor:GetOperations");
-        var campsRunning = AccessTools.Field("ImmersiveTrader.ExistingWorldCampGeneration:_running");
-        if ((action == 3 ? campsRunning == null : operationsGetter == null) || ExternalGenerationBusy(operationsGetter, campsRunning))
-        {
-            worldOperationStatus = "已有补生成任务，或当前 MOD 版本无法确认任务状态。";
-            RefreshWorldTools();
-            return;
-        }
-
         maintenanceWorld = ZNet.instance;
         worldOperationRunning = true;
-        sessionBackupRunning = true;
+        sessionBackupRunning = backup;
         commandOutput.Clear();
-        worldOperationStatus = "正在保存并备份当前世界…";
-        RefreshPauseBackupButton();
+        worldOperationStatus = backup ? "正在保存并备份当前世界…" : "正在执行…";
         RefreshWorldTools();
-        StartCoroutine(RunWorldOperation(command, action == 3, operationsGetter, campsRunning));
+        StartCoroutine(RunWorldOperation(command, action == 3, backup));
     }
+
+    private static Type GetPluginType(string guid, string name) => Chainloader.PluginInfos.TryGetValue(guid, out var plugin)
+        && plugin.Instance != null ? plugin.Instance.GetType().Assembly.GetType(name) : null;
 
     private static bool ExternalGenerationBusy(MethodInfo operationsGetter, FieldInfo campsRunning) =>
         (operationsGetter?.Invoke(null, null) as IList)?.Count > 0 || campsRunning?.GetValue(null) is true;
 
-    private IEnumerator RunWorldOperation(string command, bool trader, MethodInfo operationsGetter, FieldInfo campsRunning)
+    private IEnumerator RunWorldOperation(string command, bool trader, bool backup)
     {
         ZNet network = maintenanceWorld;
         try
         {
-            using var routine = BackupAndGenerate(network, command, trader, operationsGetter, campsRunning);
+            using var routine = GenerateWorldContent(network, command, trader, backup);
             while (true)
             {
                 bool moved;
@@ -269,41 +256,58 @@ public sealed partial class BackupPlugin
             captureCommandOutput = false;
             sessionBackupRunning = false;
             worldOperationRunning = false;
-            if (network == ZNet.instance && worldToolsPanel && Menu.IsActive())
+            if (network == ZNet.instance && CanMaintainWorld() && Menu.IsActive())
                 Game.Pause();
             RefreshWorldTools();
-            RefreshPauseBackupButton();
         }
     }
 
-    private IEnumerator<object> BackupAndGenerate(ZNet network, string command, bool trader, MethodInfo operationsGetter,
-        FieldInfo campsRunning)
+    private IEnumerator<object> GenerateWorldContent(ZNet network, string command, bool trader, bool backup)
     {
-        long worldId = network.GetWorldUID();
-        bool saved = false;
-        string backupMessage = null;
-        yield return SessionBackup.Run(false, (message, success) => { backupMessage = message; saved = success; });
-        sessionBackupRunning = false;
-        if (!saved)
+        if (ZoneSystem.instance == null || locationsGenerated?.Invoke(ZoneSystem.instance, null) is not true)
         {
-            worldOperationStatus = backupMessage ?? "备份未完成。";
-            yield break;
-        }
-        if (!CanMaintainWorld() || network != ZNet.instance || worldId != network.GetWorldUID() ||
-            ExternalGenerationBusy(operationsGetter, campsRunning))
-        {
-            worldOperationStatus = "已备份。当前世界或任务状态已变化，请重新选择。";
+            worldOperationStatus = "世界正在加载，请稍后再试。";
             yield break;
         }
 
-        worldOperationStatus = "已备份，正在执行…";
-        RefreshWorldTools();
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+        var operationsGetter = GetPluginType(UpgradeWorldPlugin, "UpgradeWorld.Executor")?.GetMethod(
+            "GetOperations", flags, null, Type.EmptyTypes, null);
+        var campsRunning = GetPluginType(TraderPlugin, "ImmersiveTrader.ExistingWorldCampGeneration")?.GetField("_running", flags);
+        if ((trader ? campsRunning == null : operationsGetter == null) || ExternalGenerationBusy(operationsGetter, campsRunning))
+        {
+            worldOperationStatus = "已有补生成任务，或当前 MOD 版本无法确认任务状态。";
+            yield break;
+        }
+
+        long worldId = network.GetWorldUID();
+        if (backup)
+        {
+            bool saved = false;
+            string backupMessage = null;
+            yield return SessionBackup.Run(false, (message, success) => { backupMessage = message; saved = success; });
+            sessionBackupRunning = false;
+            if (!saved)
+            {
+                worldOperationStatus = backupMessage ?? "备份未完成。";
+                yield break;
+            }
+            if (!CanMaintainWorld() || network != ZNet.instance || worldId != network.GetWorldUID() ||
+                ExternalGenerationBusy(operationsGetter, campsRunning))
+            {
+                worldOperationStatus = "已备份。当前世界或任务状态已变化，请重新选择。";
+                yield break;
+            }
+
+            worldOperationStatus = "已备份，正在执行…";
+            RefreshWorldTools();
+        }
         Game.Unpause();
         commandReportedError = false;
         traderRefreshStarted = false;
         if (!RunConsoleCommand(command))
         {
-            worldOperationStatus = "已备份，但当前会话无法执行该命令。请查看游戏日志。";
+            worldOperationStatus = (backup ? "已备份。" : "") + "当前会话无法执行该命令，请查看游戏日志。";
             yield break;
         }
 
@@ -325,7 +329,7 @@ public sealed partial class BackupPlugin
             worldOperationStatus = "已离开世界，本次任务结果未确认。";
         else if (commandReportedError || operations.Exists(operation =>
             AccessTools.Property(operation.GetType(), "ExecutionFailed")?.GetValue(operation) is true))
-            worldOperationStatus = "执行中出现错误。请查看输出，执行前的备份可用于恢复。";
+            worldOperationStatus = backup ? "执行中出现错误。请查看输出，执行前的备份可用于恢复。" : "执行中出现错误，请查看输出。";
         else
             worldOperationStatus = trader ? "更新已登记，区域会在玩家接近时更新。" : "生成队列已结束，请查看实际放置结果。";
     }
@@ -394,7 +398,7 @@ public sealed partial class BackupPlugin
         if (plugin.commandOutput.Count == 4)
             plugin.commandOutput.RemoveAt(0);
         plugin.commandOutput.Add(line.Length <= 145 ? line : line.Substring(0, 144) + "…");
-        if (plugin.worldToolsPanel)
+        if (plugin.worldOutput != null && plugin.worldOutput.gameObject.activeInHierarchy)
             plugin.worldOutput.text = string.Join("\n", plugin.commandOutput);
     }
 }

@@ -11,10 +11,11 @@ using UnityEngine.UI;
 
 namespace ValheimWorldTools;
 
-[BepInPlugin(PluginId, "Valheim World Tools", "1.2.4")]
+[BepInPlugin(PluginId, "Valheim World Tools", "1.2.5")]
 public sealed partial class BackupPlugin : BaseUnityPlugin
 {
     private enum SaveSourceFilter { All, Local, SteamCloud }
+    private enum SaveConfirmation { None, Restore, Delete }
 
     private const string PluginId = "Anonymous.ValheimWorldTools";
     private const string MenuButtonName = "ValheimWorldTools_Button";
@@ -37,6 +38,8 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
     private Button liveTab;
     private Button actionButton;
     private Text actionText;
+    private Button deleteButton;
+    private Text deleteText;
     private Text status;
     private Text entriesCount;
     private readonly Button[] filterButtons = new Button[FilterTitles.Length];
@@ -51,7 +54,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
     private bool showBackups;
     private bool showWorlds;
     private SaveSourceFilter sourceFilter;
-    private bool confirmRestore;
+    private SaveConfirmation confirmation;
     private bool restoreQueued;
     private bool entriesReady;
 
@@ -70,14 +73,13 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
             if (target != null)
                 harmony.Patch(target, prefix: new HarmonyMethod(typeof(BackupPlugin), nameof(AllowGameMenuInput)));
         }
-        InitializePauseBackup();
+        InitializeAutomaticBackup();
         InitializeWorldTools();
     }
 
     private void OnDestroy()
     {
         ClosePanel();
-        RemovePauseBackupButton();
         if (menuButton != null)
             Destroy(menuButton.gameObject);
         if (font != null)
@@ -133,9 +135,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
     {
         UpdateAutomaticBackup();
 
-        if (overlay != null && (worldToolsPanel
-            ? !SessionBackup.CanBackup() || !Menu.IsActive()
-            : menuList == null || !menuList.activeInHierarchy))
+        if (overlay != null && (menuList == null || !menuList.activeInHierarchy))
             ClosePanel();
 
         if (job?.IsCompleted == true)
@@ -169,7 +169,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
 
     private void LateUpdate()
     {
-        if (overlay == null || worldToolsPanel || !entriesReady || scroll == null)
+        if (overlay == null || !entriesReady || scroll == null)
             return;
 
         float extraHeight = rows.rect.height - scroll.viewport.rect.height;
@@ -216,9 +216,11 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         CreateSaveList(panel.transform);
 
         status = MakeText(panel.transform, "", 17, TextAnchor.MiddleLeft);
-        Position(status.rectTransform, 0, 0, 1, 0, 24, 14, -238, 115);
+        Position(status.rectTransform, 0, 0, 1, 0, 24, 14, -382, 115);
         actionButton = MakeButton(panel.transform, "选择恢复", ActivateSelection, out actionText);
-        Position((RectTransform)actionButton.transform, 1, 0, 1, 0, -222, 22, -24, 69);
+        Position((RectTransform)actionButton.transform, 1, 0, 1, 0, -190, 22, -24, 69);
+        deleteButton = MakeButton(panel.transform, "删除整份备份", DeleteSelection, out deleteText);
+        Position((RectTransform)deleteButton.transform, 1, 0, 1, 0, -368, 22, -202, 69);
 
         EventSystem.current?.SetSelectedGameObject(closeButton.gameObject);
         LoadEntries(true);
@@ -259,9 +261,12 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
     }
 
+    private void EnsurePanelFont() =>
+        font ??= Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Arial" }, 20);
+
     private RectTransform CreatePanel(string heading)
     {
-        font ??= Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Arial" }, 20);
+        EnsurePanelFont();
         overlay = new GameObject("ValheimWorldTools_Canvas", typeof(RectTransform), typeof(Canvas),
             typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = overlay.GetComponent<Canvas>();
@@ -290,15 +295,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
             return;
         Destroy(overlay);
         overlay = null;
-        if (worldToolsPanel)
-        {
-            worldToolsPanel = false;
-            if (worldOperationRunning && pauseMenu != null && Menu.IsActive())
-                pauseMenu.Hide();
-            else if (pauseBackupButton != null && pauseBackupButton.gameObject.activeInHierarchy)
-                EventSystem.current?.SetSelectedGameObject(pauseBackupButton.gameObject);
-        }
-        else if (menuButton != null && menuButton.gameObject.activeInHierarchy)
+        if (menuButton != null && menuButton.gameObject.activeInHierarchy)
             EventSystem.current?.SetSelectedGameObject(menuButton.gameObject);
     }
 
@@ -307,7 +304,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         showBackups = backups;
         selected = null;
         selectedRow = null;
-        confirmRestore = false;
+        confirmation = SaveConfirmation.None;
         entriesReady = false;
         loadedEntries = Array.Empty<SaveEntry>();
         FillRows();
@@ -319,7 +316,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
             FillRows();
             string restoreStatus = RestoreLauncher.Status();
             ShowStatus(message ?? (string.IsNullOrWhiteSpace(restoreStatus)
-                ? backups ? "选择一份备份查看或恢复。" : "选择要备份的角色或世界。"
+                ? backups ? "选择要恢复或删除的备份。" : "选择要备份的角色或世界。"
                 : restoreStatus));
         });
     }
@@ -336,10 +333,10 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
 
         selected = null;
         selectedRow = null;
-        confirmRestore = false;
+        confirmation = SaveConfirmation.None;
         FillRows();
         if (!restoreQueued)
-            ShowStatus(showBackups ? "选择一份备份查看或恢复。" : "选择要备份的角色或世界。");
+            ShowStatus(showBackups ? "选择要恢复或删除的备份。" : "选择要备份的角色或世界。");
         UpdateButtons();
     }
 
@@ -423,7 +420,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         selected = entry;
         selectedRow = row;
         selectedRow.color = RowColor(entry, true);
-        confirmRestore = false;
+        confirmation = SaveConfirmation.None;
         ShowStatus($"已选中 {entry.Kind} {entry.Name}\n{entry.Source}    {entry.Timestamp:yyyy-MM-dd HH:mm}");
         UpdateButtons();
     }
@@ -442,9 +439,9 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
             return;
         }
 
-        if (!confirmRestore)
+        if (confirmation != SaveConfirmation.Restore)
         {
-            confirmRestore = true;
+            confirmation = SaveConfirmation.Restore;
             ShowStatus($"将恢复 {entry.Kind} {entry.Name}（{entry.Timestamp:yyyy-MM-dd HH:mm}）到本地。"
                 + "\n游戏完全退出后开始，先备份当前存档。");
             UpdateButtons();
@@ -455,16 +452,46 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         RunJob(() => RestoreLauncher.Queue(entry), _ =>
         {
             restoreQueued = true;
-            confirmRestore = false;
+            confirmation = SaveConfirmation.None;
             ShowStatus("已排队。请正常退出游戏，恢复将在退出后执行。再次打开本面板可查看结果。");
         });
     }
 
-    private void RunJob<T>(Func<T> work, Action<T> finish)
+    private void DeleteSelection()
+    {
+        if (!showBackups || selected == null || job != null || restoreQueued)
+            return;
+
+        SaveEntry entry = selected;
+        string name = BackupStore.SnapshotName(entry);
+        if (confirmation != SaveConfirmation.Delete)
+        {
+            confirmation = SaveConfirmation.Delete;
+            ShowStatus($"将永久删除整份备份 {name}\n包括其中的所有角色、世界及安装备份文件。当前存档不受影响。");
+            UpdateButtons();
+            return;
+        }
+
+        confirmation = SaveConfirmation.None;
+        ShowStatus($"正在删除备份 {name}…");
+        RunJob(() => RestoreLauncher.DeleteSnapshot(entry), deleted => LoadEntries(true, "已删除备份：" + deleted), ex =>
+        {
+            Logger.LogError(ex);
+            LoadEntries(true, ex.Message);
+        });
+    }
+
+    private void RunJob<T>(Func<T> work, Action<T> finish, Action<Exception> fail = null)
     {
         Task<T> task = Task.Run(work);
         job = task;
-        finishJob = () => finish(task.GetAwaiter().GetResult());
+        finishJob = () =>
+        {
+            if (fail != null && task.IsFaulted)
+                fail(task.Exception.GetBaseException());
+            else
+                finish(task.GetAwaiter().GetResult());
+        };
         UpdateButtons();
     }
 
@@ -476,7 +503,7 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
 
     private void UpdateButtons()
     {
-        if (overlay == null || worldToolsPanel)
+        if (overlay == null)
             return;
         bool idle = job == null;
         closeButton.interactable = idle;
@@ -485,7 +512,10 @@ public sealed partial class BackupPlugin : BaseUnityPlugin
         foreach (Button button in filterButtons)
             button.interactable = idle && entriesReady;
         actionButton.interactable = idle && selected != null && !restoreQueued;
-        actionText.text = showBackups ? confirmRestore ? "确认恢复" : "选择恢复" : "备份所选存档";
+        actionText.text = showBackups ? confirmation == SaveConfirmation.Restore ? "确认恢复" : "选择恢复" : "备份所选存档";
+        deleteButton.gameObject.SetActive(showBackups);
+        deleteButton.interactable = idle && selected != null && !restoreQueued;
+        deleteText.text = confirmation == SaveConfirmation.Delete ? "确认永久删除" : "删除整份备份";
     }
 
     private Button MakeButton(Transform parent, string title, Action onClick, out Text text)

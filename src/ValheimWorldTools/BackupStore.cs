@@ -102,6 +102,50 @@ internal static class BackupStore
         return CreateSnapshot(SaveItems(selected), selected.RelativeFolder, "", selected);
     }
 
+    internal static string SnapshotName(SaveEntry entry)
+    {
+        string prefix = Path.GetFullPath(Root) + Path.DirectorySeparatorChar;
+        string path = Path.GetFullPath(entry.Id);
+        if (!path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            throw new IOException("无法识别选中的备份目录。");
+        int separator = path.IndexOf(Path.DirectorySeparatorChar, prefix.Length);
+        if (separator <= prefix.Length || path[prefix.Length] == '.')
+            throw new IOException("无法识别选中的备份目录。");
+        return path.Substring(prefix.Length, separator - prefix.Length);
+    }
+
+    internal static string DeleteSnapshot(SaveEntry entry)
+    {
+        using var guard = AcquireMaintenance();
+        var selected = ListBackups().FirstOrDefault(item => Paths.Equals(item.Id, entry.Id))
+            ?? throw new IOException("备份已不存在，请重新选择。");
+        string name = SnapshotName(selected);
+        string snapshot = Path.Combine(Root, name);
+        ReadSafeTree(snapshot, out _, out _);
+
+        string deleting = Path.Combine(Root, ".deleting-" + name + "-" + Guid.NewGuid().ToString("N"));
+        Directory.Move(snapshot, deleting);
+        try
+        {
+            ReadSafeTree(deleting, out var directories, out var files);
+            foreach (string file in files)
+            {
+                RequireSafePath(file);
+                File.Delete(file);
+            }
+            for (int i = directories.Count - 1; i >= 0; i--)
+            {
+                RequireSafePath(directories[i]);
+                Directory.Delete(directories[i]);
+            }
+        }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+        {
+            throw new IOException("备份已移出列表，仍有文件未删除：" + deleting, ex);
+        }
+        return name;
+    }
+
     internal static string CreateSessionBackup(string characterFileName, bool? characterCloud,
         string worldFileName, bool? worldCloud, bool automatic,
         DateTime? characterWrittenUtc = null, DateTime? worldWrittenUtc = null)
@@ -220,7 +264,7 @@ internal static class BackupStore
     {
         if (!IsAutomaticSnapshot(path))
             throw new IOException("无法确认要轮换的定时备份：" + path);
-        ReadAutomaticTree(path, out _, out _);
+        ReadSafeTree(path, out _, out _);
         Directory.Move(path, Path.Combine(Root, RetiredPrefix + Path.GetFileName(path)));
     }
 
@@ -239,7 +283,7 @@ internal static class BackupStore
         }
     }
 
-    private static void ReadAutomaticTree(string path, out List<string> directories, out List<string> files)
+    private static void ReadSafeTree(string path, out List<string> directories, out List<string> files)
     {
         // Enumerate before deleting anything and never recurse through a junction.
         directories = new List<string> { path };
@@ -262,7 +306,7 @@ internal static class BackupStore
     {
         if (!IsAutomaticSnapshot(path, retired: true))
             throw new IOException("无法确认已轮换的定时备份：" + path);
-        ReadAutomaticTree(path, out var directories, out var files);
+        ReadSafeTree(path, out var directories, out var files);
         string marker = Path.Combine(path, AutomaticMarker);
         foreach (string file in files.Where(file => !Paths.Equals(file, marker)))
         {

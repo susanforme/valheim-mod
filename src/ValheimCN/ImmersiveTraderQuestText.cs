@@ -87,8 +87,12 @@ internal static class ImmersiveTraderQuestText
 
         getQuestRoot = (Func<RectTransform>)rootGetter.CreateDelegate(typeof(Func<RectTransform>));
         harmony.Patch(refresh, prefix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(RememberQuestWindow)));
+        harmony.Patch(AccessTools.PropertySetter(typeof(Text), nameof(Text.text)), postfix:
+            new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(UseQuestChineseFont)));
         harmony.Patch(AccessTools.PropertyGetter(typeof(Text), nameof(Text.pixelsPerUnit)), postfix:
             new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(MatchQuestTextDensity)));
+        harmony.Patch(AccessTools.Method(typeof(Graphic), nameof(Graphic.PixelAdjustPoint)), postfix:
+            new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(AlignQuestText)));
         harmony.Patch(AccessTools.Method(typeof(Graphic), nameof(Graphic.GetPixelAdjustedRect)), postfix:
             new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(AlignQuestImage)));
     }
@@ -101,12 +105,30 @@ internal static class ImmersiveTraderQuestText
 
         questRoot = root;
         questContent = questRoot != null ? questRoot.Find("Content") : null;
+        if (questContent != null)
+            foreach (var label in questContent.GetComponentsInChildren<Text>(true))
+                UseQuestChineseFont(label);
+    }
+
+    private static bool IsQuestContent(Transform transform) => questContent != null &&
+        questContent.gameObject.activeInHierarchy && transform.IsChildOf(questContent);
+
+    private static void UseQuestChineseFont(Text __instance)
+    {
+        if (!IsQuestContent(__instance.transform) || !LocalizeCapture.ContainsCJK(__instance.text))
+            return;
+
+        // The native quest font is selected by testing Latin letters only.
+        if (__instance.font != null && __instance.font.HasCharacter('任'))
+            return;
+        var font = UICore.GetFont();
+        if (font != null && font.HasCharacter('任'))
+            __instance.font = font;
     }
 
     private static void MatchQuestTextDensity(Text __instance, ref float __result)
     {
-        if (questContent == null || !questContent.gameObject.activeInHierarchy ||
-            !__instance.transform.IsChildOf(questContent) || __instance.font == null || !__instance.font.dynamic)
+        if (!IsQuestContent(__instance.transform) || __instance.font == null || !__instance.font.dynamic)
             return;
 
         var canvas = __instance.canvas;
@@ -116,10 +138,20 @@ internal static class ImmersiveTraderQuestText
         float canvasScale = Mathf.Abs(canvas.transform.lossyScale.y);
         if (canvasScale > 0.001f)
         {
-            // Legacy Text samples at the canvas density even when the quest panel is enlarged.
+            // QuestWindow scales its panel to match the inventory canvas at 0.5–4 times the host canvas.
             float relativeScale = Mathf.Abs(__instance.transform.lossyScale.y) / canvasScale;
-            __result *= Mathf.Clamp(relativeScale, 1f, 4f);
+            __result *= Mathf.Clamp(relativeScale, 0.5f, 4f);
         }
+    }
+
+    private static void AlignQuestText(Graphic __instance, Vector2 __0, ref Vector2 __result)
+    {
+        if (__instance is not Text || !IsQuestContent(__instance.transform))
+            return;
+
+        var canvas = __instance.canvas;
+        if (canvas != null && canvas.renderMode != RenderMode.WorldSpace && !canvas.pixelPerfect && canvas.scaleFactor > 0f)
+            __result = RectTransformUtility.PixelAdjustPoint(__0, __instance.transform, canvas);
     }
 
     private static void AlignQuestImage(Graphic __instance, ref Rect __result)

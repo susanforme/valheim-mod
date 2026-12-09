@@ -27,9 +27,7 @@ internal static class RestoreLauncher
 
         using (AcquireGate(TimeSpan.Zero))
         {
-            RestoreRequest previous = ReadRequest();
-            if (previous != null && IsProcessRunning(previous.WorkerId, previous.WorkerStarted))
-                throw new InvalidOperationException("已有恢复任务正在等待或执行。");
+            RequireRestoreIdle();
 
             string executable = Path.Combine(WorkDirectory, WorkerResource);
             using (Stream resource = typeof(RestoreLauncher).Assembly.GetManifestResourceStream(WorkerResource))
@@ -69,6 +67,20 @@ internal static class RestoreLauncher
 
             return StatusPath;
         }
+    }
+
+    internal static string DeleteSnapshot(SaveEntry entry)
+    {
+        using var gate = AcquireGate(TimeSpan.Zero);
+        RequireRestoreIdle();
+        return BackupStore.DeleteSnapshot(entry);
+    }
+
+    private static void RequireRestoreIdle()
+    {
+        RestoreRequest previous = ReadRequest();
+        if (previous != null && IsProcessRunning(previous.WorkerId, previous.WorkerStarted))
+            throw new InvalidOperationException("已有恢复任务正在等待或执行。");
     }
 
     internal static string Status()
