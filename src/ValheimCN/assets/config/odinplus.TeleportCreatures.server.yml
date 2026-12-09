@@ -1,0 +1,108 @@
+# 服务器规则。此文件将同步到客户端。
+# 筛选条件支持 all 或 *、none、精确的预制体名称以及 * 和 ? 通配符。禁止列表始终优先。
+# 传送门规则按 Priority 从小到大匹配，1 为最高优先级，留空按 100 处理。
+# 优先级相同时按 YAML 中的顺序匹配。Tags 指传送门连接标签，Prefabs 指传送门预制体名称。
+# 规则中的 Allow 只能进一步限制服务器允许随行的生物范围。
+SchemaVersion: 2
+
+Allies:
+  # 设为 false 可为所有玩家关闭友方生物传送。
+  Enabled: true
+  # 玩家本机 SearchRadius 和 SearchHeightRadius 的上限。
+  MaximumSearchRadius: 20
+  MaximumSearchHeightRadius: 8
+  # 服务器对可随行生物的限制。这些筛选条件先于传送门规则生效。
+  Allow: ["all"]
+  Deny: []
+
+  Teleport:
+    Portals:
+      # 设为 false 可关闭所有普通传送门的生物传送。
+      Enabled: true
+      Rules:
+        # 默认规则允许服务器准许的所有友方生物通过木传送门和石传送门。
+        # 如需覆盖默认规则，请为指定来源传送门添加 Priority 为 1 至 99 的规则。
+        - Id: "wood-portals"
+          Source:
+            Prefabs: ["portal_wood"]
+          Allow: ["all"]
+          Deny: []
+
+        - Id: "stone-portals"
+          Source:
+            Prefabs: ["portal_stone"]
+          Allow: ["all"]
+          Deny: []
+
+    Dungeons:
+      # 适用于地牢入口和出口。
+      Enabled: true
+    Basements:
+      # 需要服务器安装 Basements。
+      Enabled: true
+  Placement:
+    # 通过普通传送门时搜索友方生物落点的半径。
+    Radius: 10
+    MaximumHeightDifference: 3
+    DistanceFromPlayer: 3
+    Spacing: 2.5
+    Water: Allow
+    Dungeons:
+      Radius: 12
+      RequireNaturalGroundOnExit: true
+    Basements:
+      Radius: 8
+      RequireClearance: true
+
+Enemies:
+  # 敌人传送默认关闭，由该服务器规则控制。
+  Enabled: false
+  MaximumSearchRadius: 20
+  MaximumSearchHeightRadius: 8
+  Allow: ["all"]
+  Deny: []
+  Teleport:
+    Portals:
+      Enabled: true
+      Rules:
+        # 默认规则允许服务器准许的所有敌人通过木传送门和石传送门。
+        - Id: "wood-enemy-portals"
+          Source:
+            Prefabs: ["portal_wood"]
+          Allow: ["all"]
+          Deny: []
+        - Id: "stone-enemy-portals"
+          Source:
+            Prefabs: ["portal_stone"]
+          Allow: ["all"]
+          Deny: []
+    Dungeons:
+      Enabled: true
+    Basements:
+      Enabled: false
+
+  Placement:
+    Radius: 12
+    MaximumHeightDifference: 3
+    DistanceFromPlayer: 6
+    Spacing: 2.5
+    Water: Allow
+    Dungeons:
+      Radius: 12
+      RequireNaturalGroundOnExit: true
+    Basements:
+      Radius: 8
+      RequireClearance: true
+
+Mounts:
+  # 传送时带上你正在骑乘的已驯服生物，并在抵达后重新骑上。
+  Enabled: true
+  Allow: ["all"]
+  Deny: []
+  Teleport:
+    Portals:
+      Enabled: true
+    Dungeons:
+      Enabled: true
+    Basements:
+      Enabled: true

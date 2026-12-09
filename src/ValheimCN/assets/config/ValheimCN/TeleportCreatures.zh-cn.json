@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "odinplus.TeleportCreatures",
+    "targetName": "TeleportCreatures",
+    "targetVersion": "0.4.0.0",
+    "displayName": "TeleportCreatures - 生物传送",
+    "md5": "214c28d4378bf7f75ccc4654145e34c0",
+    "size": 807424
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "Allies Display": "友方生物提示",
+      "Enemies Display": "敌人提示",
+      "Controls": "操作",
+      "Advanced Configuration": "高级设置",
+      "Diagnostics": "诊断"
+    },
+    "config": {
+      "General::Force Server Config": {
+        "name": "强制使用服务器设置",
+        "desc": {
+          "src": "When On, the server's synchronized TeleportCreatures settings are enforced for connected clients. [Server synchronized]",
+          "zh": "开启后，已连接的客户端将遵守服务器同步的 TeleportCreatures 设置。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "General::Enable Mod": {
+        "name": "启用 MOD",
+        "desc": {
+          "src": "Master switch for TeleportCreatures portal transport. [Server synchronized]",
+          "zh": "友方与敌方生物传送总开关。[与服务器同步]"
+        }
+      },
+      "Allies Display::Portal Message Mode": {
+        "name": "传送门提示模式",
+        "desc": {
+          "src": "Shows a local live count of eligible allies while you stand in an active portal. No messages hides it.",
+          "zh": "在启用的传送门内显示附近符合条件的友方生物数量。选择「不显示消息」可隐藏此提示。"
+        },
+        "value:No messages": "不显示消息",
+        "value:Top left": "左上角",
+        "value:Top center": "顶部居中",
+        "value:Center": "屏幕正中"
+      },
+      "Enemies Display::Transport Message Mode": {
+        "name": "传送提示模式",
+        "desc": {
+          "src": "Local-only layout for the live enemy preview and completion message. Top left places the preview below the allies counter; the completion result uses the Valheim queue.",
+          "zh": "在本机显示敌人预览和传送完成提示。选择「左上角」时，预览将显示在友方生物计数下方，完成提示将进入游戏消息队列。"
+        },
+        "value:No messages": "不显示消息",
+        "value:Top left": "左上角",
+        "value:Top center": "顶部居中",
+        "value:Center": "屏幕正中"
+      },
+      "Controls::Previous Allies Mode Hotkey": {
+        "name": "上一个友方随行模式快捷键",
+        "desc": {
+          "src": "Hotkey to cycle to the previous allies mode. [Local only]",
+          "zh": "切换到上一个友方生物随行模式的快捷键。[仅本机]"
+        }
+      },
+      "Controls::Next Allies Mode Hotkey": {
+        "name": "下一个友方随行模式快捷键",
+        "desc": {
+          "src": "Hotkey to cycle to the next allies mode. [Local only]",
+          "zh": "切换到下一个友方生物随行模式的快捷键。[仅本机]"
+        }
+      },
+      "Advanced Configuration::Teleport Rules": {
+        "name": "传送规则",
+        "desc": {
+          "src": "Open the in-game YAML editor with syntax highlighting.",
+          "zh": "打开游戏内支持语法高亮的 YAML 编辑器。"
+        }
+      },
+      "Diagnostics::Enable Creature Teleport Diagnostics": {
+        "name": "启用生物传送诊断",
+        "desc": {
+          "src": "Writes capture, arrival, and per-animal placement details to this machine's log.",
+          "zh": "将生物选取、抵达及逐只动物的落点详情写入本机日志。"
+        }
+      },
+      "Diagnostics::Log Skipped Animals": {
+        "name": "记录未传送的动物",
+        "desc": {
+          "src": "When diagnostics are enabled, writes an individual reason for each animal not transported.",
+          "zh": "启用诊断后，为每只未传送的动物记录具体原因。"
+        }
+      },
+      "Diagnostics::Profile Creature Transport": {
+        "name": "统计生物传送性能",
+        "desc": {
+          "src": "When diagnostics are enabled, writes one timing and work-count summary for each creature transport.",
+          "zh": "启用诊断后，为每次生物传送记录耗时及处理数量摘要。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "TeleportCreatures": {
+      "src": "TeleportCreatures",
+      "zh": "生物传送",
+      "seg": "names"
+    },
+    "Open YAML Configuration Editor": {
+      "src": "Open YAML Configuration Editor",
+      "zh": "打开 YAML 配置编辑器",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Discard": {
+      "src": "Discard",
+      "zh": "放弃改动",
+      "seg": "tips"
+    },
+    "Configuration syntax is valid.": {
+      "src": "Configuration syntax is valid.",
+      "zh": "配置语法有效。",
+      "seg": "tips"
+    },
+    "Windowed": {
+      "src": "Windowed",
+      "zh": "窗口模式",
+      "seg": "tips"
+    },
+    "Full screen": {
+      "src": "Full screen",
+      "zh": "全屏",
+      "seg": "tips"
+    },
+    "Theme: Config Manager": {
+      "src": "Theme: Config Manager",
+      "zh": "主题：配置管理器",
+      "seg": "tips"
+    },
+    "Theme: Default": {
+      "src": "Theme: Default",
+      "zh": "主题：默认",
+      "seg": "tips"
+    },
+    "Saving to server...": {
+      "src": "Saving to server...",
+      "zh": "正在保存到服务器…",
+      "seg": "tips"
+    },
+    "Copy any changes you need, then Discard and reopen the editor to load the server's current file.": {
+      "src": "Copy any changes you need, then Discard and reopen the editor to load the server's current file.",
+      "zh": "请先复制需要保留的改动，再选择「放弃改动」并重新打开编辑器，以读取服务器当前保存的文件。",
+      "seg": "tips"
+    },
+    "READ-ONLY  This file is read-only here.": {
+      "src": "READ-ONLY  This file is read-only here.",
+      "zh": "只读 · 这里的文件仅供查看。",
+      "seg": "tips"
+    },
+    "READ-ONLY  only the server host can edit the server policy": {
+      "src": "READ-ONLY  only the server host can edit the server policy",
+      "zh": "只读 · 只有服务器主机玩家可以编辑规则。",
+      "seg": "tips"
+    },
+    "READ-ONLY  only the server host or an admin can edit the server policy": {
+      "src": "READ-ONLY  only the server host or an admin can edit the server policy",
+      "zh": "只读 · 只有服务器主机玩家或管理员可以编辑规则。",
+      "seg": "tips"
+    },
+    "READ-ONLY  loading the server file...": {
+      "src": "READ-ONLY  loading the server file...",
+      "zh": "只读 · 正在加载服务器文件…",
+      "seg": "tips"
+    },
+    "TeleportCreatures YAML Editor": {
+      "src": "TeleportCreatures YAML Editor",
+      "zh": "生物传送 YAML 编辑器",
+      "seg": "tips"
+    },
+    "Allies Transport:": {
+      "src": "Allies Transport:",
+      "zh": "友方生物随行：",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "All tamed": {
+      "src": "All tamed",
+      "zh": "全部已驯服",
+      "seg": "tips"
+    },
+    "Following me": {
+      "src": "Following me",
+      "zh": "跟随我",
+      "seg": "tips"
+    },
+    "Named": {
+      "src": "Named",
+      "zh": "已命名",
+      "seg": "tips"
+    },
+    "Nameless": {
+      "src": "Nameless",
+      "zh": "未命名",
+      "seg": "tips"
+    },
+    "Your mount is waiting beside you.": {
+      "src": "Your mount is waiting beside you.",
+      "zh": "你的坐骑正在身旁等你。",
+      "seg": "tips"
+    },
+    "Your mount could not travel with you.": {
+      "src": "Your mount could not travel with you.",
+      "zh": "你的坐骑无法随行。",
+      "seg": "tips"
+    }
+  },
+  "tokens": {},
+  "patterns": [
+    {
+      "pattern": "\\AText size ([0-9]+)\\z",
+      "replacement": "字号 ${1}",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\AOpacity ([0-9]+)%\\z",
+      "replacement": "不透明度 ${1}%",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\A([►▼]) Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\)\\z",
+      "replacement": "${1} 服务器规则（${2}）",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\A([►▼]) Player preferences \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.yml)\\)\\z",
+      "replacement": "${1} 玩家偏好（${2}）",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)\\ASaving Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\) to the server failed \\((.*?)\\): (.*)\\z",
+      "replacement": "保存服务器规则（${1}）失败（${2}）：${3}",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)\\ACould not load Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\) from the server: (.*)\\z",
+      "replacement": "无法从服务器读取规则（${1}）：${2}",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)\\AThere are errors in (Server policy|Player preferences) \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)(?:\\.server)?\\.yml)\\):\\n(.*)\\z",
+      "replacement": "配置文件（${2}）有错误：\n${3}",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?TeleportCreatures is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装 TeleportCreatures。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?TeleportCreatures may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 TeleportCreatures 不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?TeleportCreatures needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 TeleportCreatures 至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)\\A(.*\\n)?Server expects you to have (TeleportCreatures|odinplus\\.TeleportCreatures) \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?\\z",
+      "replacement": "$1服务器要求安装 $2（版本 $3）。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "\\ATeleportCreatures: (odinplus\\.TeleportCreatures\\.yml) has an error; default settings are active\\. See LogOutput\\.log\\.\\z",
+      "replacement": "生物传送：${1} 有错误，已启用默认设置。详情请查看 LogOutput.log。",
+      "scope": "local",
+      "homes": [
+        "method:TeleportCreatures.TeleportCreaturesPlugin.TryShowPlayerYamlWarning"
+      ]
+    }
+  ]
+}

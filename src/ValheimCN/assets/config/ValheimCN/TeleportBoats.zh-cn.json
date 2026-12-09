@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "odinplus.TeleportBoats",
+    "targetName": "TeleportBoats",
+    "targetVersion": "0.1.8.0",
+    "displayName": "TeleportBoats - 船只传送",
+    "md5": "5e32f9f0797a9645ef0298899613ba62",
+    "size": 782848
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "Controls": "操作",
+      "Advanced Configuration": "高级设置",
+      "Diagnostics": "诊断"
+    },
+    "config": {
+      "General::Force Server Config": {
+        "name": "强制使用服务器设置",
+        "desc": {
+          "src": "When On, the server's synchronized TeleportBoats settings are enforced for connected clients. [Server synchronized]",
+          "zh": "开启后，已连接的客户端将遵守服务器同步的 TeleportBoats 设置。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "General::Enable Mod": {
+        "name": "启用 MOD",
+        "desc": {
+          "src": "Master switch for TeleportBoats boat transport. [Server synchronized]",
+          "zh": "船只传送总开关。[与服务器同步]"
+        }
+      },
+      "Controls::Teleport Boat Hotkey": {
+        "name": "船只传送快捷键",
+        "desc": {
+          "src": "Hotkey to teleport the nearest unoccupied boat when hovering over a portal or dungeon entrance with water at the destination. [Local only]",
+          "zh": "指向传送门或地牢入口时，按此快捷键传送最近的无人船只。目的地必须有水。[仅本机]"
+        }
+      },
+      "Advanced Configuration::Teleport Rules": {
+        "name": "传送规则",
+        "desc": {
+          "src": "Open the in-game YAML editor with syntax highlighting.",
+          "zh": "打开游戏内支持语法高亮的 YAML 编辑器。"
+        }
+      },
+      "Diagnostics::Enable Boat Teleport Diagnostics": {
+        "name": "启用船只传送诊断",
+        "desc": {
+          "src": "Writes transition capture, water, and landing details to this machine's bepinex log.",
+          "zh": "将传送检测、水域和落点详情写入本机 BepInEx 日志。"
+        }
+      },
+      "Diagnostics::Log Boat Teleport Destination": {
+        "name": "记录船只传送目的地",
+        "desc": {
+          "src": "Writes one concise line with the boat prefab and landing coordinates when the destination is observed after teleport. [Local only]",
+          "zh": "传送后确认落点时，记录船只预制体和落点坐标。[仅本机]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "TeleportBoats": {
+      "src": "TeleportBoats",
+      "zh": "船只传送",
+      "seg": "names"
+    },
+    "Open YAML Configuration Editor": {
+      "src": "Open YAML Configuration Editor",
+      "zh": "打开 YAML 配置编辑器",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Discard": {
+      "src": "Discard",
+      "zh": "放弃改动",
+      "seg": "tips"
+    },
+    "Configuration syntax is valid.": {
+      "src": "Configuration syntax is valid.",
+      "zh": "配置语法有效。",
+      "seg": "tips"
+    },
+    "Windowed": {
+      "src": "Windowed",
+      "zh": "窗口模式",
+      "seg": "tips"
+    },
+    "Full screen": {
+      "src": "Full screen",
+      "zh": "全屏",
+      "seg": "tips"
+    },
+    "Theme: Config Manager": {
+      "src": "Theme: Config Manager",
+      "zh": "主题：配置管理器",
+      "seg": "tips"
+    },
+    "Theme: Default": {
+      "src": "Theme: Default",
+      "zh": "主题：默认",
+      "seg": "tips"
+    },
+    "Saving to server...": {
+      "src": "Saving to server...",
+      "zh": "正在保存到服务器…",
+      "seg": "tips"
+    },
+    "Copy any changes you need, then Discard and reopen the editor to load the server's current file.": {
+      "src": "Copy any changes you need, then Discard and reopen the editor to load the server's current file.",
+      "zh": "请先复制需要保留的改动，再选择「放弃改动」并重新打开编辑器，以读取服务器当前保存的文件。",
+      "seg": "tips"
+    },
+    "READ-ONLY  This file is read-only here.": {
+      "src": "READ-ONLY  This file is read-only here.",
+      "zh": "只读 · 这里的文件仅供查看。",
+      "seg": "tips"
+    },
+    "READ-ONLY  only the server host can edit the server policy": {
+      "src": "READ-ONLY  only the server host can edit the server policy",
+      "zh": "只读 · 只有服务器主机玩家可以编辑规则。",
+      "seg": "tips"
+    },
+    "READ-ONLY  only the server host or an admin can edit the server policy": {
+      "src": "READ-ONLY  only the server host or an admin can edit the server policy",
+      "zh": "只读 · 只有服务器主机玩家或管理员可以编辑规则。",
+      "seg": "tips"
+    },
+    "READ-ONLY  loading the server file...": {
+      "src": "READ-ONLY  loading the server file...",
+      "zh": "只读 · 正在加载服务器文件…",
+      "seg": "tips"
+    },
+    "TeleportBoats YAML Editor": {
+      "src": "TeleportBoats YAML Editor",
+      "zh": "船只传送 YAML 编辑器",
+      "seg": "tips"
+    },
+    "Transported your boat.": {
+      "src": "Transported your boat.",
+      "zh": "已传送你的船只。",
+      "seg": "tips"
+    },
+    "The world settings do not allow teleporting with boats.": {
+      "src": "The world settings do not allow teleporting with boats.",
+      "zh": "当前世界设置不允许传送船只。",
+      "seg": "tips"
+    },
+    "The destination has no water for your boat.": {
+      "src": "The destination has no water for your boat.",
+      "zh": "目的地没有可供船只停泊的水域。",
+      "seg": "tips"
+    },
+    "Teleport with nearest boat": {
+      "src": "Teleport with nearest boat",
+      "zh": "携带最近的船只传送",
+      "seg": "tips"
+    },
+    "No water": {
+      "src": "No water",
+      "zh": "没有水域",
+      "seg": "tips"
+    },
+    "No space": {
+      "src": "No space",
+      "zh": "空间不足",
+      "seg": "tips"
+    },
+    "Boat occupied": {
+      "src": "Boat occupied",
+      "zh": "船上有人",
+      "seg": "tips"
+    },
+    "Boat unavailable": {
+      "src": "Boat unavailable",
+      "zh": "船只不可用",
+      "seg": "tips"
+    }
+  },
+  "tokens": {},
+  "patterns": [
+    {
+      "pattern": "\\AText size ([0-9]+)\\z",
+      "replacement": "字号 ${1}",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\AOpacity ([0-9]+)%\\z",
+      "replacement": "不透明度 ${1}%",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\A([►▼]) Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\)\\z",
+      "replacement": "${1} 服务器规则（${2}）",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\A([►▼]) Player preferences \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.yml)\\)\\z",
+      "replacement": "${1} 玩家偏好（${2}）",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)\\ASaving Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\) to the server failed \\((.*?)\\): (.*)\\z",
+      "replacement": "保存服务器规则（${1}）失败（${2}）：${3}",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)\\ACould not load Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\) from the server: (.*)\\z",
+      "replacement": "无法从服务器读取规则（${1}）：${2}",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)\\AThere are errors in (Server policy|Player preferences) \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)(?:\\.server)?\\.yml)\\):\\n(.*)\\z",
+      "replacement": "配置文件（${2}）有错误：\n${3}",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?TeleportBoats is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装 TeleportBoats。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?TeleportBoats may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 TeleportBoats 不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?TeleportBoats needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 TeleportBoats 至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)\\A(.*\\n)?Server expects you to have (TeleportBoats|odinplus\\.TeleportBoats) \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?\\z",
+      "replacement": "$1服务器要求安装 $2（版本 $3）。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}

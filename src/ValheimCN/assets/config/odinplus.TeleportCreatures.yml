@@ -1,0 +1,43 @@
+# 你的个人偏好。此文件只保存在本机，可进一步限制服务器允许的功能。
+# true 表示服务器允许时携带生物，false 表示让它们留在原地。
+# SearchRadius 受服务器上限限制。玩家的传送门规则也必须遵守服务器规则。
+# 筛选条件支持 all 或 *、none、精确的预制体名称以及 * 和 ? 通配符。禁止列表始终优先。
+SchemaVersion: 1
+
+Allies:
+  # 友方生物随行总开关。设为 false 会关闭本节的所有功能。
+  Enabled: true
+  # 可选值：None（无）、AllTamed（全部已驯服）、OnlyFollow（跟随我）、OnlyNamed（已命名）或 AllTamedExceptNamed（未命名）。
+  Mode: AllTamed
+  # 个人搜索范围，受服务器设置的上限限制。
+  SearchRadius: 10
+  SearchHeightRadius: 3
+  # 在服务器筛选条件的基础上应用的个人限制。
+  Allow: ["all"]
+  Deny: []
+
+  Teleport:
+    Portals:
+      # 携带友方生物通过传送门。
+      Enabled: true
+      # 可选的个人传送门规则，只能在服务器规则基础上进一步限制。
+      Rules: []
+    Dungeons:
+      # 出入地牢时携带友方生物。
+      Enabled: true
+    Basements:
+      # 出入地下室时携带友方生物。
+      Enabled: true
+
+Mounts:
+  # 带上正在骑乘的生物。设为 false 会关闭本节的所有功能。
+  Enabled: true
+  Allow: ["all"]
+  Deny: []
+  Teleport:
+    Portals:
+      Enabled: true
+    Dungeons:
+      Enabled: true
+    Basements:
+      Enabled: true

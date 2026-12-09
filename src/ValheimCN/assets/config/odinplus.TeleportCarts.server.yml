@@ -1,0 +1,34 @@
+# 服务器规则。此文件将同步到客户端。
+# 由服务器决定能否传送以及落点数值，玩家文件只能进一步限制。
+# 板车上的货物始终受原版矿石传送规则限制。
+SchemaVersion: 1
+
+Carts:
+  # 设为 false 可为所有玩家关闭板车传送。
+  Enabled: true
+  # 以正在传送的玩家为中心，检测已连接板车的半径。
+  SearchRadius: 10
+
+  # 适用于由 TeleportCreatures 传送的生物拉动的板车。生物随行时，其板车才能一起传送。
+  PulledByCreatures:
+    # 你正在骑乘的坐骑所拉动的板车会随行，并在抵达后重新连接。
+    Mounts: true
+    # 随行友方生物拉动的板车也会传送，并在抵达后重新连接。
+    Allies: true
+
+  Teleport:
+    Portals:
+      # 设为 false 可关闭普通传送门和石传送门的板车传送。
+      Enabled: true
+    Dungeons:
+      # 适用于地牢入口和出口。
+      Enabled: true
+    Basements:
+      # 需要服务器安装 Basements。
+      Enabled: true
+
+Placement:
+  # 板车在玩家抵达点前方的放置距离。
+  ForwardOffset: 0.8
+  # 仅当板车与已抵达的玩家之间的距离不超过此值时才重新连接。
+  ReattachRadius: 15

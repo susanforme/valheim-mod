@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.Recycle_N_Reclaim",
+    "targetName": "Recycle_N_Reclaim",
+    "targetVersion": "1.4.5",
+    "displayName": "Recycle N Reclaim - 物品回收",
+    "md5": "a0571671d7282e4e982dcc064cd2f60f",
+    "size": 674816
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 常规",
+      "2 - Inventory Recycle": "2 - 物品栏回收",
+      "3 - Reclaiming": "3 - 拆解回收",
+      "4 - UI": "4 - 界面",
+      "zDebug": "调试"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后仅服务器管理员可以修改配置。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::Apply Crafted By": {
+        "name": "标注制作者",
+        "desc": {
+          "src": "If on, the player will be the 'crafter' of each recycled item. If off, these values are empty [Synced with Server]",
+          "zh": "开启后，获得的回收产物会将执行回收的玩家标记为制作者。关闭后不标记制作者。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Inventory Recycle::Enabled": {
+        "name": "启用物品栏回收",
+        "desc": {
+          "src": "If on, you'll be able to discard things inside of the player inventory. [Synced with Server]",
+          "zh": "开启后可以直接从玩家物品栏丢弃或回收物品。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Inventory Recycle::Lock to Admin": {
+        "name": "仅管理员可用",
+        "desc": {
+          "src": "If on, only admin's can use this feature. [Synced with Server]",
+          "zh": "开启后仅管理员可以使用物品栏回收功能。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Inventory Recycle::DiscardHotkey(s)": {
+        "name": "丢弃或回收快捷键",
+        "desc": {
+          "src": "The hotkey to discard an item or regain resources. Must be enabled [Not Synced with Server]",
+          "zh": "设置丢弃物品或取回材料的快捷键。需要启用物品栏回收功能。"
+        }
+      },
+      "2 - Inventory Recycle::ReturnUnknownResources": {
+        "name": "返还未知配方的材料",
+        "desc": {
+          "src": "If on, discarding an item in the inventory will return resources if recipe is unknown [Synced with Server]",
+          "zh": "开启后，从物品栏丢弃尚未掌握配方的物品时也会返还材料。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Inventory Recycle::ReturnEnchantedResources": {
+        "name": "返还附魔材料和宝石",
+        "desc": {
+          "src": "If on and Epic Loot or Jewelcrafting is installed, discarding an item in the inventory will return resources for Epic Loot enchantments or Jewelcrafting gems [Synced with Server]",
+          "zh": "开启后，若已安装 Epic Loot 或 Jewelcrafting，从物品栏丢弃物品时会返还 Epic Loot 的附魔材料或 Jewelcrafting 的宝石。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Inventory Recycle::ReturnResources": {
+        "name": "材料返还比例",
+        "desc": {
+          "src": "Fraction of resources to return (0.0 - 1.0). This setting is forced to be between 0 and 1. Any higher or lower values will be set to 0 or 1 respectively. [Synced with Server]",
+          "zh": "设置材料的返还比例，取值为 0.0 至 1.0。低于 0 的值按 0 处理，高于 1 的值按 1 处理。"
+        }
+      },
+      "2 - Inventory Recycle::BorderColorTrashedItem": {
+        "name": "待丢弃物品栏位边框颜色",
+        "desc": {
+          "src": "Color of the border for slots containing Trashed items. [Not Synced with Server]",
+          "zh": "设置待丢弃物品所在栏位的边框颜色。"
+        }
+      },
+      "2 - Inventory Recycle::DisplayTooltipHint": {
+        "name": "显示待丢弃提示",
+        "desc": {
+          "src": "Whether to add additional info the item tooltip of a Trashed or trash flagged item. [Not Synced with Server]",
+          "zh": "在待丢弃物品的提示框中显示额外信息。"
+        }
+      },
+      "2 - Inventory Recycle::ShowRecycleYieldInTooltip": {
+        "name": "在提示中显示回收产物",
+        "desc": {
+          "src": "If on, hovering an item will show what it would yield if recycled. [Not Synced with Server]",
+          "zh": "开启后，将鼠标悬停在物品上可以预览回收该物品会获得哪些材料。"
+        }
+      },
+      "2 - Inventory Recycle::TrashingKeybind": {
+        "name": "批量丢弃快捷键",
+        "desc": {
+          "src": "Key(s) that when pressed while holding your modifier key will trash all items marked as trash. Default setting is middle mouse click [Not Synced with Server]",
+          "zh": "按住丢弃修饰键时，按下此键即可批量处理所有待丢弃物品。默认为鼠标中键。"
+        }
+      },
+      "2 - Inventory Recycle::TrashingModifierKeybind1": {
+        "name": "标记待丢弃的修饰键",
+        "desc": {
+          "src": "While this & right click are held, hovering over items marks them for trashing. Releasing this will cancel trashing for all items.. [Not Synced with Server]",
+          "zh": "按住此键，用鼠标左键单击物品可切换待丢弃标记。松开此键会清除所有待丢弃标记。"
+        }
+      },
+      "2 - Inventory Recycle::TrashedSlotTooltip": {
+        "name": "待丢弃栏位提示文字",
+        "desc": {
+          "src": " [Not Synced with Server]",
+          "zh": "设置已标记的物品在悬停时显示的提示。"
+        }
+      },
+      "3 - Reclaiming::RecyclingRate": {
+        "name": "拆解回收比例",
+        "desc": {
+          "src": "Rate at which the resources are recycled. Value must be between 0 and 1.\nThe mod always rolls *down*, so if you were supposed to get 2.5 items, you would only receive 2. If the recycling rate is 0.5 (50%), the player will receive half of the resources they would usually need to craft the item, assuming a single item in a stack and the item is of quality level 1. If the item is of higher quality, the resulting yield would be higher as well. [Synced with Server]",
+          "zh": "设置拆解时返还材料的比例，取值为 0 至 1。\n返还数量向下取整，例如计算结果为 2.5 时只返还 2 个。按 0.5（50%）回收单件品质为 1 的物品时，会返还制作该物品所需材料的一半。物品品质越高，返还的材料越多。"
+        }
+      },
+      "3 - Reclaiming::UnstackableItemsAlwaysReturnAtLeastOneResource": {
+        "name": "不可堆叠物品至少返还一份材料",
+        "desc": {
+          "src": "If enabled and recycling a specific _unstackable_ item would yield 0 of a material,\ninstead you will receive 1. If disabled, you get nothing. [Synced with Server]",
+          "zh": "开启后，拆解不可堆叠物品时，若某种所需制作材料算出的返还数量为 0，则改为返还 1 个。关闭后按通常规则计算。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Reclaiming::RequireExactCraftingStationForRecycling": {
+        "name": "要求对应类型和等级的制作站",
+        "desc": {
+          "src": "If enabled, recycling will also check for the required crafting station type and level.\nIf disabled, will ignore all crafting station requirements altogether.\nEnabled by default, to keep things close to how Valheim operates. [Synced with Server]",
+          "zh": "开启后，拆解回收会检查所需制作站的类型和等级。关闭后忽略制作站要求。默认开启，以贴近原版规则。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Reclaiming::ReturnEnchantedResources": {
+        "name": "返还附魔材料和宝石",
+        "desc": {
+          "src": "If on and Epic Loot or Jewelcrafting is installed, discarding an item in the inventory will return resources for Epic Loot enchantments or Jewelcrafting gems [Synced with Server]",
+          "zh": "开启后，若已安装 Epic Loot 或 Jewelcrafting，拆解时会返还 Epic Loot 的附魔材料或 Jewelcrafting 的宝石。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Reclaiming::PreventZeroResourceYields": {
+        "name": "阻止零材料返还的回收",
+        "desc": {
+          "src": "If enabled and recycling an item that would yield 0 of any material,\ninstead you will receive 1. If disabled, you get nothing. [Synced with Server]",
+          "zh": "开启后，如果计算得出某种制作材料的返还数量为 0，将阻止整件物品的回收。关闭后仍可回收并获得其他材料。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Reclaiming::AllowRecyclingUnknownRecipes": {
+        "name": "允许拆解未知配方的物品",
+        "desc": {
+          "src": "If enabled, it will allow you to recycle items that you do not know the recipe for yet.\nDisabled by default as this can be cheaty, but sometimes required due to people losing progress. [Synced with Server]",
+          "zh": "开启后，可以拆解尚未掌握配方的物品。默认关闭。丢失进度时可按需开启。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Reclaiming::UndoRecycleKeybind": {
+        "name": "撤销回收快捷键",
+        "desc": {
+          "src": "Keybind to undo the last reclaim from the Reclaim tab. Only works within the grace period. [Not Synced with Server]",
+          "zh": "设置撤销回收标签页最近一次拆解的快捷键。仅在撤销时限内有效。"
+        }
+      },
+      "3 - Reclaiming::UndoRecycleGracePeriodSeconds": {
+        "name": "允许撤销的时限（秒）",
+        "desc": {
+          "src": "Number of seconds after a reclaim during which it can be undone. Set to 0 to disable undo entirely. [Synced with Server]",
+          "zh": "设置拆解后允许撤销的秒数。设为 0 可关闭撤销功能。"
+        }
+      },
+      "4 - UI::ContainerButtonPosition": {
+        "name": "容器回收按钮位置",
+        "desc": {
+          "src": "The last saved recycling button position stored in JSON [Synced with Server]",
+          "zh": "以 JSON 格式保存上次设定的容器回收按钮位置。"
+        }
+      },
+      "4 - UI::ContainerRecyclingEnabled": {
+        "name": "显示容器回收按钮",
+        "desc": {
+          "src": "If enabled, the mod will display the container recycling button [Synced with Server]",
+          "zh": "开启后显示容器回收按钮。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - UI::NotifyOnSalvagingImpediments": {
+        "name": "显示回收受阻提示",
+        "desc": {
+          "src": "If enabled and recycling a specific item runs into any issues, the mod will print a message\nin the center of the screen (native Valheim notification). At the time of implementation,\nthis happens in the following cases:\n - not enough free slots in the inventory to place the resulting resources\n - player does not know the recipe for the item\n - if enabled, cases when `PreventZeroResourceYields` kicks in and prevent the crafting [Synced with Server]",
+          "zh": "开启后，如果回收受阻，会在屏幕中央显示游戏提示。\n例如物品栏没有足够空位接收材料、玩家尚未掌握对应配方，或「阻止零材料返还的回收」选项生效。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - UI::EnableExperimentalCraftingTabUI": {
+        "name": "启用实验性制作标签页界面",
+        "desc": {
+          "src": "If enabled, will display the experimental work in progress crafting tab UI\nEnabled by default. [Synced with Server]",
+          "zh": "开启后显示仍在开发中的实验性制作标签页界面。默认开启。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - UI::HideRecipesForEquippedItems": {
+        "name": "隐藏已装备物品",
+        "desc": {
+          "src": "If enabled, it will hide equipped items in the crafting tab.\nThis does not make the item recyclable and only influences whether or not it's shown.\nEnabled by default. [Synced with Server]",
+          "zh": "开启后，制作界面将隐藏已装备的物品。此选项只影响显示。默认开启。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - UI::IgnoreItemsOnHotbar": {
+        "name": "隐藏快捷栏物品",
+        "desc": {
+          "src": "If enabled, it will hide hotbar items in the crafting tab.\nEnabled by default. [Synced with Server]",
+          "zh": "开启后，制作界面将隐藏快捷栏中的物品。默认开启。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - UI::RecipeListScrollSpeedMultiplier": {
+        "name": "配方列表滚轮速度倍率",
+        "desc": {
+          "src": "Multiplies how far the mouse wheel scrolls the crafting/reclaim recipe list.\nNewer Unity reports much smaller wheel deltas, which turned vanilla's 40 into a crawl.\n10 is the default. Set it to 1 for vanilla speed, or up to 20 if it still crawls (Linux\nand Proton are the worst for this). [Not Synced with Server]",
+          "zh": "调整鼠标滚轮在制作和回收配方列表中的滚动距离。\n新版 Unity 的滚轮增量偏小，原版列表滚动会很慢。默认为 10，设为 1 恢复原版速度。如果 Linux 或 Proton 下仍然太慢，可调至 20。"
+        }
+      },
+      "4 - UI::StationFilterEnabled": {
+        "name": "按制作站筛选",
+        "desc": {
+          "src": "If enabled, will filter all recycling recipes based on the crafting station\nused to produce said item. Main purpose of this is to prevent showing food\nas a recyclable item, but can be extended further if needed.\nEnabled by default [Synced with Server]",
+          "zh": "开启后，根据物品原本的制作站筛选回收列表。可用来隐藏食物等不希望列出的物品。默认开启。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - UI::StationFilterList": {
+        "name": "要筛除的制作站",
+        "desc": {
+          "src": "Comma separated list of crafting stations (by their \"prefab name\")\nrecipes from which should be ignored in regards to recycling.\nMain purpose of this is to prevent showing food as a recyclable item,\nbut can be extended further if needed.\n\nFull list of stations used in recipes as of 0.216.9:\n- identifier: `forge` in game name: Forge\n- identifier: `blackforge` in game name: Black Forge\n- identifier: `piece_workbench` in game name: Workbench\n- identifier: `piece_cauldron` in game name: Cauldron\n- identifier: `piece_stonecutter` in game name: Stonecutter\n- identifier: `piece_artisanstation` in game name: Artisan table\n- identifier: `piece_magetable` in game name: Galdr table\n [Synced with Server]",
+          "zh": "填写需要从回收列表中排除的制作站预制体名称，用逗号分隔。可用来隐藏食物等不希望列出的物品。\n\n游戏 0.216.9 版配方所用的制作站如下。\n- `forge`（熔炉）\n- `blackforge`（黑熔炉）\n- `piece_workbench`（工作台）\n- `piece_cauldron`（铸铁锅）\n- `piece_stonecutter`（切石机）\n- `piece_artisanstation`（工匠台）\n- `piece_magetable`（古咒法台）"
+        }
+      },
+      "zDebug::DebugAlwaysDumpAnalysisContext": {
+        "name": "始终输出详细回收报告",
+        "desc": {
+          "src": "If enabled will dump a complete detailed recycling report every time. This is taxing in terms\nof performance and should only be used when debugging issues.  [Synced with Server]",
+          "zh": "开启后每次分析回收物品都会输出完整报告。该功能会消耗性能，仅在排查问题时使用。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "zDebug::DebugAllowSpammyLogs": {
+        "name": "输出高频调试日志",
+        "desc": {
+          "src": "If enabled, will spam recycling checks to the console.\nVERY. VERY. SPAMMY. Influences performance.  [Synced with Server]",
+          "zh": "开启后会在控制台大量输出回收检查日志，影响性能。"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      }
+    }
+  },
+  "strings": {
+    "Slot is Trashed and will be a part of the bulk delete": "此物品已标记为待丢弃，将随其他标记物品一并处理。"
+  },
+  "patterns": [
+    {
+      "scope": "local",
+      "pattern": "^([^\\r\\n]+) is blocked via ExcludeLists\\.yml file \\[inventory excludes\\]$",
+      "replacement": "$1 已被 ExcludeLists.yml 的物品栏排除列表禁止回收。"
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)^(.*\\n)?Recycle_N_Reclaim Installed: ([^\\r\\n]+)(\\r?\\n) Needed: ([^\\r\\n]+)(\\r?\\n.*)?$",
+      "replacement": "$1Recycle_N_Reclaim 已安装版本：$2$3所需版本：$4$5",
+      "homes": [
+        "method:Recycle_N_Reclaim.GamePatches.ShowConnectionError.Postfix"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)^(.*\\n)?Recycle_N_Reclaim may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 Recycle_N_Reclaim 不高于 $2 版。你当前使用的是 $3 版。$4",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "(?s)^(.*\\n)?Recycle_N_Reclaim needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 Recycle_N_Reclaim 至少为 $2 版。你当前使用的是 $3 版。$4",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}

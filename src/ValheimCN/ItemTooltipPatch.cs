@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using HarmonyLib;
 
 namespace ValheimCN;
@@ -10,7 +11,13 @@ namespace ValheimCN;
 [HarmonyPatch]
 internal static class ItemTooltipPatch
 {
+	private const string RecycleReclaimGuid = "Azumatt.Recycle_N_Reclaim";
+	private const string RecycleTrashHint = "Slot is Trashed and will be a part of the bulk delete";
+
 	private static readonly ConditionalWeakTable<string, ItemDrop.ItemData> Sources = new();
+	private static readonly Regex RecycleTrashLine = new(
+		@"(?<=\n<color=#[0-9a-fA-F]{6}>)" + RecycleTrashHint + @"(?=</color>)",
+		RegexOptions.Compiled);
 
 	[HarmonyTargetMethods]
 	private static IEnumerable<MethodBase> TargetMethods()
@@ -21,12 +28,16 @@ internal static class ItemTooltipPatch
 	}
 
 	[HarmonyPostfix]
-	[HarmonyAfter("randyknapp.mods.epicloot")]
+	[HarmonyAfter("randyknapp.mods.epicloot", RecycleReclaimGuid)]
 	private static void RememberSource(ItemDrop.ItemData __0, string __result)
 	{
-		string description = __0?.m_shared?.m_description;
-		if (!string.IsNullOrEmpty(__result) && !string.IsNullOrEmpty(description) && description[0] != '$' &&
-			StartsWithDescription(__result, description))
+		if (__0 == null || string.IsNullOrEmpty(__result))
+		{
+			return;
+		}
+		string description = __0.m_shared?.m_description;
+		if ((!string.IsNullOrEmpty(description) && description[0] != '$' && StartsWithDescription(__result, description)) ||
+			__result.IndexOf(RecycleTrashHint, StringComparison.Ordinal) >= 0)
 		{
 			// VNEI caches this string, so leave it in its source language until it is drawn.
 			Sources.GetValue(__result, _ => __0);
@@ -40,17 +51,25 @@ internal static class ItemTooltipPatch
 			return text;
 		}
 		string description = item.m_shared?.m_description;
-		if (string.IsNullOrEmpty(description) || !StartsWithDescription(text, description))
+		if (!string.IsNullOrEmpty(description) && description[0] != '$' && StartsWithDescription(text, description))
 		{
-			return text;
+			ModDictionary dictionary = FindDictionary(item);
+			if (dictionary is { Active: true } &&
+				dictionary.GlobalExact.TryGetValue(description, out var translated) && !string.IsNullOrEmpty(translated))
+			{
+				text = LocEngine.SanitizeOutput(description, translated) + text.Substring(description.Length);
+			}
 		}
-		ModDictionary dictionary = FindDictionary(item);
-		if (dictionary == null || !dictionary.Active || !dictionary.GlobalExact.TryGetValue(description, out var translated) ||
-			string.IsNullOrEmpty(translated))
+
+		// Recycle N Reclaim appends this line to the vanilla tooltip before it is drawn.
+		if (text.IndexOf(RecycleTrashHint, StringComparison.Ordinal) >= 0 &&
+			LocEngine.Get(RecycleReclaimGuid) is { Active: true } recycle &&
+			recycle.GlobalExact.TryGetValue(RecycleTrashHint, out var hint) && !string.IsNullOrEmpty(hint))
 		{
-			return text;
+			string translatedHint = LocEngine.SanitizeOutput(RecycleTrashHint, hint);
+			text = RecycleTrashLine.Replace(text, _ => translatedHint);
 		}
-		return LocEngine.SanitizeOutput(description, translated) + text.Substring(description.Length);
+		return text;
 	}
 
 	private static ModDictionary FindDictionary(ItemDrop.ItemData item)

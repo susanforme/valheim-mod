@@ -1,0 +1,789 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.AzuAntiArthriticCrafting",
+    "targetName": "AzuAntiArthriticCrafting",
+    "targetVersion": "2.1.12",
+    "displayName": "AAA Crafting - 批量制作",
+    "md5": "c9ffeb71cb15425932290fb05713a4a4",
+    "size": 2545152
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 常规",
+      "1 - Crafting Tweaks": "1 - 制作调整",
+      "2 - Game": "2 - 游戏",
+      "3 - Input Tweaks": "3 - 输入框",
+      "4 - Keys": "4 - 快捷键",
+      "5 - Recipe Tracker (Position)": "5 - 材料追踪（位置）",
+      "5 - Recipe Tracker (Color)": "5 - 材料追踪（颜色）",
+      "5 - Recipe Tracker (Sizes)": "5 - 材料追踪（尺寸）"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后仅服务器管理员可以修改配置。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::Vanilla-Like": {
+        "name": "原版制作布局",
+        "desc": {
+          "src": " [Not Synced with Server]",
+          "zh": "使用接近原版的配方列表布局。 [不同步到服务器]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::Grid Size": {
+        "name": "配方网格大小",
+        "desc": {
+          "src": "Controls recipe icon size, grid cell size, columns, and items-per-page. Only takes effect when Vanilla-Like is Off. [Not Synced with Server]",
+          "zh": "设置配方图标和网格单元的大小、列数以及每页显示的配方数量。关闭“原版制作布局”后生效。 [不同步到服务器]"
+        },
+        "value:Default": "默认",
+        "value:Medium": "中",
+        "value:Large": "大"
+      },
+      "1 - Crafting Tweaks::Reset Crafting Value": {
+        "name": "重置制作数量",
+        "desc": {
+          "src": "If enabled, the crafting amount will be reset when the recipe is changed and when crafting completes. If disabled, the crafting amount will not be reset and will keep your previous amount [Synced with Server]",
+          "zh": "开启后，切换配方或完成制作时重置数量。关闭后保留上一次的数量。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - Crafting Tweaks::Paginator": {
+        "name": "配方搜索与分页",
+        "desc": {
+          "src": "If enabled, the paginator will be enabled. If disabled, the paginator will be disabled [Not Synced with Server]",
+          "zh": "开启制作界面上的搜索栏及翻页按钮。 [不同步到服务器]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - Crafting Tweaks::Favorting System": {
+        "name": "配方收藏",
+        "desc": {
+          "src": "If enabled, the favorite toggle buttons and stars will be enabled allowing you to filter by favorites. If disabled, the favorite toggle button and stars will be disabled. Requires restart (or logout!) [Not Synced with Server]",
+          "zh": "显示收藏星标和收藏筛选按钮。修改后需重启游戏或重新进入世界。 [不同步到服务器]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - Crafting Tweaks::Incremental Amount": {
+        "name": "批量调整步长",
+        "desc": {
+          "src": "The amount to increase by when your Incremental Modifier key is held down. [Not Synced with Server]",
+          "zh": "按住批量调整键时，每次调整的制作数量。 [不同步到服务器]"
+        }
+      },
+      "1 - Crafting Tweaks::Show Max Craft Amount": {
+        "name": "显示最大制作数量",
+        "desc": {
+          "src": "Toggle the display of the max craft amount text in the crafting UI. [Not Synced with Server]",
+          "zh": "在制作界面显示当前最多可制作的数量。 [不同步到服务器]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - Crafting Tweaks::Limit recipes to station with nocost mode": {
+        "name": "无消耗模式按制作站筛选",
+        "desc": {
+          "src": "When nocost mode is active, only show recipes craftable at your current crafting station. [Synced with Server]",
+          "zh": "开启无消耗模式时，只显示可以在当前制作站制作的配方。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - Crafting Tweaks::Respect station level with nocost mode": {
+        "name": "无消耗模式检查制作站等级",
+        "desc": {
+          "src": "When limiting recipes to station, also require the station's upgrade level. [Synced with Server]",
+          "zh": "按制作站筛选配方时，同时检查制作站是否达到所需等级。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Game::Override Crafting Speed": {
+        "name": "覆盖制作耗时",
+        "desc": {
+          "src": "If enabled, the crafting speed will be overridden by the value set in Crafting Speed. If disabled, the crafting speed will be vanilla and multiplied by the amounts you wish to craft. Default is off. [Synced with Server]",
+          "zh": "开启后使用“制作耗时”中的设置。关闭后按原版单次制作耗时乘以制作数量。默认关闭。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Game::Crafting Speed": {
+        "name": "制作耗时",
+        "desc": {
+          "src": "Change the speed at which it takes to craft items. Override Crafting Speed option must be on for this to take effect. This value is in seconds. To craft faster, make this value smaller. To craft slower, make this value larger. Default is 2 seconds. [Synced with Server]",
+          "zh": "启用“覆盖制作耗时”后生效，单位为秒。数值越小，制作越快。默认 2 秒。 [与服务器同步]"
+        }
+      },
+      "3 - Input Tweaks::Input Text Color": {
+        "name": "输入文字颜色",
+        "desc": {
+          "src": "Change the placeholder text for the input field. Default is \"Enter Amount...\" [Not Synced with Server]",
+          "zh": "设置制作数量输入框内的文字颜色。 [不同步到服务器]"
+        }
+      },
+      "4 - Keys::Show Minus Button": {
+        "name": "显示减号快捷键",
+        "desc": {
+          "src": "The key to hold down to show the minus button instead of the plus when hovering recipe icons in the crafting menu. [Default: LeftControl] [Not Synced with Server]",
+          "zh": "指向配方图标时按住此键，将添加到追踪的加号切换为移除用的减号。默认左 Ctrl。 [不同步到服务器]"
+        }
+      },
+      "4 - Keys::Toggle RecipeUI": {
+        "name": "切换材料追踪面板",
+        "desc": {
+          "src": "The key to toggle the RecipeUI. [Default: LeftShift + PageUp] [Not Synced with Server]",
+          "zh": "显示或隐藏材料追踪面板。默认左 Shift + Page Up。 [不同步到服务器]"
+        }
+      },
+      "4 - Keys::Max Craft Modifier": {
+        "name": "调到制作上限的辅助键",
+        "desc": {
+          "src": "The key that, when held down and using the scrollwheel over the input box, will make it jump to the max amount you can craft [Not Synced with Server]",
+          "zh": "将鼠标指向数量输入框，按住此键并滚动滚轮可直接调到当前可制作的最大数量。 [不同步到服务器]"
+        }
+      },
+      "4 - Keys::Incremental Modifier": {
+        "name": "批量调整辅助键",
+        "desc": {
+          "src": "The key that, when held down and using the scrollwheel over the input box, will make it increase by your defined amount [Default: 10] in the Incremental Amount configuration option. [Not Synced with Server]",
+          "zh": "将鼠标指向数量输入框，按住此键并滚动滚轮，按“批量调整步长”设置的数量调整。默认每次 10。 [不同步到服务器]"
+        }
+      },
+      "4 - Keys::Favorite Toggle": {
+        "name": "切换收藏筛选快捷键",
+        "desc": {
+          "src": "Key to toggle the favorite filter (star button) on and off. [Default: F] [Not Synced with Server]",
+          "zh": "开启或关闭收藏筛选（星标按钮）。默认 F。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Position)::Recipe Tracker Position": {
+        "name": "材料追踪面板位置",
+        "desc": {
+          "src": "Change the anchored position of the recipe tracker panel. Default is 816, 184. [Not Synced with Server]",
+          "zh": "设置材料追踪面板锚点的位置。默认坐标为（783，265）。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Header Glow Color": {
+        "name": "标题辉光颜色",
+        "desc": {
+          "src": "Change the color of the header glow. Default is dark red. [Not Synced with Server]",
+          "zh": "设置标题辉光颜色，默认为深红色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Header Braid Color": {
+        "name": "标题编带颜色",
+        "desc": {
+          "src": "Change the color of the header braid (decoration). Default is mustard yellow. [Not Synced with Server]",
+          "zh": "设置标题编带装饰的颜色，默认为芥末黄。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Recipe Container Background Color": {
+        "name": "配方列表背景颜色",
+        "desc": {
+          "src": "Change the color of the recipe container background. Default is semi-transparent black. [Not Synced with Server]",
+          "zh": "设置配方列表背景颜色，默认为半透明黑色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Item Name Color (Color)": {
+        "name": "配方物品名称颜色",
+        "desc": {
+          "src": "Change the color of the item name. Default is yellow. [Not Synced with Server]",
+          "zh": "设置被追踪配方的物品名称颜色，默认为黄色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Recipe Complete Name Color": {
+        "name": "材料充足名称颜色",
+        "desc": {
+          "src": "Change the color of the item name. Default is yellow. [Not Synced with Server]",
+          "zh": "设置材料数量满足需求时的名称颜色，默认为白色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Recipe Incomplete Name Color": {
+        "name": "材料不足名称颜色",
+        "desc": {
+          "src": "Change the color of the item name. Default is yellow. [Not Synced with Server]",
+          "zh": "设置材料数量不足时的名称颜色，默认为半透明白色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Recipe Complete Color": {
+        "name": "材料充足数量颜色",
+        "desc": {
+          "src": "Change the color of the text when the requirement is met. Default is green. [Not Synced with Server]",
+          "zh": "设置材料数量满足需求时的数量颜色，默认为绿色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Recipe Incomplete Right Color": {
+        "name": "材料不足时需求量颜色",
+        "desc": {
+          "src": "Change the color of the text when the requirement is not met. Default is red. [Not Synced with Server]",
+          "zh": "设置材料不足时右侧需求量的颜色，默认为橙红色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Color)::Recipe Incomplete Left Color": {
+        "name": "材料不足时持有量颜色",
+        "desc": {
+          "src": "Change the color of the text when the requirement is not met. Default is red. [Not Synced with Server]",
+          "zh": "设置材料不足时左侧持有量的颜色，默认为白色。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Sizes)::Recipe Tracker Panel Scale": {
+        "name": "材料追踪面板缩放",
+        "desc": {
+          "src": "Change the scale of the recipe tracker panel. Default is 1.0f. [Not Synced with Server]",
+          "zh": "设置材料追踪面板在横向和纵向的缩放倍率，默认均为 0.75。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Sizes)::Recipe Tracker Item Name Min": {
+        "name": "配方名称最小字号",
+        "desc": {
+          "src": "Change the minimum size of the recipe tracker item name. Default is 12. [Not Synced with Server]",
+          "zh": "设置材料追踪面板中配方物品名称的最小字号，默认为 12。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Sizes)::Recipe Tracker Item Name Max": {
+        "name": "配方名称最大字号",
+        "desc": {
+          "src": "Change the maximum size of the recipe tracker item name. Default is 20. [Not Synced with Server]",
+          "zh": "设置材料追踪面板中配方物品名称的最大字号，默认为 20。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Sizes)::Recipe Tracker Req Name Min": {
+        "name": "材料名称最小字号",
+        "desc": {
+          "src": "Change the minimum size of the recipe tracker requirement name. Default is 12. [Not Synced with Server]",
+          "zh": "设置材料追踪面板中所需材料名称的最小字号，默认为 12。 [不同步到服务器]"
+        }
+      },
+      "5 - Recipe Tracker (Sizes)::Recipe Tracker Req Name Max": {
+        "name": "材料名称最大字号",
+        "desc": {
+          "src": "Change the maximum size of the recipe tracker requirement name. Default is 20. [Not Synced with Server]",
+          "zh": "设置材料追踪面板中所需材料名称的最大字号，默认为 20。 [不同步到服务器]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Search...": {
+      "src": "Search...",
+      "zh": "搜索...",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Utilities.Utilities.CreatePaginator"
+      ]
+    },
+    "Craft Amount...": {
+      "src": "Craft Amount...",
+      "zh": "制作数量...",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Utilities.Utilities.CreatePaginator"
+      ]
+    },
+    "Space": {
+      "src": "Space",
+      "zh": "空格",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.InventoryGuiPatches.CreateKeyButton"
+      ]
+    },
+    "Backspace": {
+      "src": "Backspace",
+      "zh": "退格",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.InventoryGuiPatches.CreateKeyButton"
+      ]
+    },
+    "Required Station": {
+      "src": "Required Station",
+      "zh": "所需制作站",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Handlers.RecipeHoverTooltip.UpdateTextElements"
+      ]
+    },
+    "$recipe_tracker": {
+      "src": "$recipe_tracker",
+      "zh": "材料追踪"
+    },
+    "Recipe Name Here (You shouldn't be seeing this)": {
+      "src": "Recipe Name Here (You shouldn't be seeing this)",
+      "zh": "配方名称"
+    },
+    "Recipe Requirement 1 (Or this, something is wrong bro)": {
+      "src": "Recipe Requirement 1 (Or this, something is wrong bro)",
+      "zh": "材料需求"
+    },
+    "$aaa_btn_prev": {
+      "src": "$aaa_btn_prev",
+      "zh": "上一步"
+    },
+    "$aaa_btn_next": {
+      "src": "$aaa_btn_next",
+      "zh": "下一步"
+    },
+    "$aaa_btn_skip": {
+      "src": "$aaa_btn_skip",
+      "zh": "关闭"
+    },
+    "$aaa_reset_button": {
+      "src": "$aaa_reset_button",
+      "zh": "重置"
+    },
+    "$aaa_confirm_button": {
+      "src": "$aaa_confirm_button",
+      "zh": "确认"
+    },
+    "$aaa_any_button": {
+      "src": "$aaa_any_button",
+      "zh": "不限"
+    },
+    "$aaa_button_sort_highlow": {
+      "src": "$aaa_button_sort_highlow",
+      "zh": "从高到低"
+    },
+    "$aaa_button_sort_lowhigh": {
+      "src": "$aaa_button_sort_lowhigh",
+      "zh": "从低到高"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无类别",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Material": {
+      "src": "Material",
+      "zh": "材料",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Consumable": {
+      "src": "Consumable",
+      "zh": "消耗品",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "OneHandedWeapon": {
+      "src": "OneHandedWeapon",
+      "zh": "单手武器",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Bow": {
+      "src": "Bow",
+      "zh": "弓",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Shield": {
+      "src": "Shield",
+      "zh": "盾牌",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Helmet": {
+      "src": "Helmet",
+      "zh": "头盔",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Chest": {
+      "src": "Chest",
+      "zh": "胸甲",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Ammo": {
+      "src": "Ammo",
+      "zh": "弹药",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Customization": {
+      "src": "Customization",
+      "zh": "外观自定义",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Legs": {
+      "src": "Legs",
+      "zh": "腿甲",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Hands": {
+      "src": "Hands",
+      "zh": "手部装备",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Trophy": {
+      "src": "Trophy",
+      "zh": "战利品",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "TwoHandedWeapon": {
+      "src": "TwoHandedWeapon",
+      "zh": "双手武器",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Torch": {
+      "src": "Torch",
+      "zh": "火把",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Misc": {
+      "src": "Misc",
+      "zh": "杂项",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Shoulder": {
+      "src": "Shoulder",
+      "zh": "肩部装备",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Utility": {
+      "src": "Utility",
+      "zh": "功能装备",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Tool": {
+      "src": "Tool",
+      "zh": "工具",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Attach_Atgeir": {
+      "src": "Attach_Atgeir",
+      "zh": "戟挂件",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Fish": {
+      "src": "Fish",
+      "zh": "鱼",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "TwoHandedWeaponLeft": {
+      "src": "TwoHandedWeaponLeft",
+      "zh": "双手武器（左手）",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "AmmoNonEquipable": {
+      "src": "AmmoNonEquipable",
+      "zh": "不可装备弹药",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    },
+    "Trinket": {
+      "src": "Trinket",
+      "zh": "护符",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.MakeRow"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^Page (\\d+/\\d+)$",
+      "replacement": "页码 $1",
+      "scope": "local"
+    },
+    {
+      "pattern": "^(?:Upgrade|升级) to (\\d+) \\[[^\\]\\r\\n]+\\]$",
+      "replacement": "升至 $1 级［最高品质］",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.FasterCrafting.Postfix"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)None(</color>)$",
+      "replacement": "物品类型：$2无类别$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Material(</color>)$",
+      "replacement": "物品类型：$2材料$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Consumable(</color>)$",
+      "replacement": "物品类型：$2消耗品$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)OneHandedWeapon(</color>)$",
+      "replacement": "物品类型：$2单手武器$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Bow(</color>)$",
+      "replacement": "物品类型：$2弓$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Shield(</color>)$",
+      "replacement": "物品类型：$2盾牌$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Helmet(</color>)$",
+      "replacement": "物品类型：$2头盔$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Chest(</color>)$",
+      "replacement": "物品类型：$2胸甲$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Ammo(</color>)$",
+      "replacement": "物品类型：$2弹药$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Customization(</color>)$",
+      "replacement": "物品类型：$2外观自定义$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Legs(</color>)$",
+      "replacement": "物品类型：$2腿甲$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Hands(</color>)$",
+      "replacement": "物品类型：$2手部装备$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Trophy(</color>)$",
+      "replacement": "物品类型：$2战利品$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)TwoHandedWeapon(</color>)$",
+      "replacement": "物品类型：$2双手武器$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Torch(</color>)$",
+      "replacement": "物品类型：$2火把$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Misc(</color>)$",
+      "replacement": "物品类型：$2杂项$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Shoulder(</color>)$",
+      "replacement": "物品类型：$2肩部装备$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Utility(</color>)$",
+      "replacement": "物品类型：$2功能装备$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Tool(</color>)$",
+      "replacement": "物品类型：$2工具$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Attach_Atgeir(</color>)$",
+      "replacement": "物品类型：$2戟挂件$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Fish(</color>)$",
+      "replacement": "物品类型：$2鱼$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)TwoHandedWeaponLeft(</color>)$",
+      "replacement": "物品类型：$2双手武器（左手）$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)AmmoNonEquipable(</color>)$",
+      "replacement": "物品类型：$2不可装备弹药$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "pattern": "^(物品类型|Item Type): (<color=#d3d3d3>)Trinket(</color>)$",
+      "replacement": "物品类型：$2护符$3",
+      "scope": "local",
+      "homes": [
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.BuildGroups",
+        "method:AzuAntiArthriticCrafting.Patches.Filtering.AdvancedFiltersOverlay.RefreshHeaderLabels"
+      ]
+    },
+    {
+      "template": "AzuAntiArthriticCrafting is not installed on the server.",
+      "replacement": "服务器尚未安装 AAA Crafting。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "template": "AzuAntiArthriticCrafting may not be higher than version {0}. You have version {1}.",
+      "replacement": "服务器要求 AAA Crafting 版本不高于 {0}，你当前安装的是 {1}。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "template": "AzuAntiArthriticCrafting needs to be at least version {0}. You have version {1}.",
+      "replacement": "服务器要求 AAA Crafting 版本至少为 {0}，你当前安装的是 {1}。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "template": "Server expects you to have {0} (Version: {1}) installed.",
+      "replacement": "服务器要求安装 {0}（版本 {1}）。",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}

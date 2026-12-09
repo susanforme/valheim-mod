@@ -1,0 +1,24 @@
+# 服务器规则。此文件将同步到客户端。
+# 由服务器决定能否传送以及落点数值，玩家文件只能进一步限制。
+# 船只只会传送至有水的目的地。
+SchemaVersion: 1
+
+Boats:
+  # 设为 false 可为所有玩家关闭船只传送。
+  Enabled: true
+  # 以正在传送的玩家为中心，检测船只的半径。
+  SearchRadius: 40
+
+  Teleport:
+    Portals:
+      # 设为 false 可关闭普通传送门和石传送门的船只传送。
+      Enabled: true
+    Dungeons:
+      # 适用于地牢入口和出口。目的地仍须有可供船只停泊的水域。
+      Enabled: true
+
+Placement:
+  # 从玩家抵达点向前检测水域的距离。
+  ForwardOffset: 5
+  # 玩家抵达点与船只候选落点之间的最大距离。
+  Radius: 30

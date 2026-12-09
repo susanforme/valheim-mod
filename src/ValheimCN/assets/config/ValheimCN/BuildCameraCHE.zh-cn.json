@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.BuildCameraCHE",
+    "targetName": "BuildCameraCHE",
+    "targetVersion": "1.3.4",
+    "displayName": "Build Camera Custom Hammers Edition - 建造相机",
+    "md5": "c35884a9d3621dfca05f01b9d31a5e82",
+    "size": 92672
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "General": "通用",
+      "Hotkeys": "快捷键",
+      "Mist": "迷雾",
+      "Helmet Light": "头盔照明",
+      "HUD": "屏幕提示",
+      "Controls": "操作"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后锁定配置，仅服务器管理员可以修改。 [已与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "General::Distance Can Build From Avatar": {
+        "name": "距角色的建造范围",
+        "desc": {
+          "src": "Distance from your avatar that you can build or repair. (Valheim default is 8) [Synced with Server]",
+          "zh": "在距角色多远的范围内可以建造或修理。原版默认为 8 米。 [已与服务器同步]"
+        }
+      },
+      "General::Distance Can Build From Workbench": {
+        "name": "距制作站的相机距离",
+        "desc": {
+          "src": "Maximum distance between the build camera and its workbench/stonecutter/etc. This does not change the station's actual build or player-base radius. [Synced with Server]",
+          "zh": "建造相机与工作台、切石机等制作站之间的最大距离。此设置不会改变制作站实际的建造范围或玩家基地半径。 [已与服务器同步]"
+        }
+      },
+      "General::Resource Pickup Range": {
+        "name": "物品拾取范围",
+        "desc": {
+          "src": "Distance from which you can pick up resources on the ground while in build mode. (Valheim default is 2) [Synced with Server]",
+          "zh": "建造模式下可以从地面拾取物品的距离。原版默认为 2 米。 [已与服务器同步]"
+        }
+      },
+      "General::Camera Range Multiplier": {
+        "name": "相机活动范围倍率",
+        "desc": {
+          "src": "Changes maximum range camera can move away from the build station. 1 means the build station's range, 2 means twice the build station range, etc. [Synced with Server]",
+          "zh": "调整相机可离开制作站的最远距离。1 为制作站的范围，2 为其两倍，以此类推。 [已与服务器同步]"
+        }
+      },
+      "General::Camera Move Speed Multiplier": {
+        "name": "相机移动速度倍率",
+        "desc": {
+          "src": "Multiplies the speed at which the build camera pans (i.e. moves around). [Synced with Server]",
+          "zh": "调整建造相机的移动速度。 [已与服务器同步]"
+        }
+      },
+      "General::Camera Terrain Clearance": {
+        "name": "相机碰撞半径",
+        "desc": {
+          "src": "Radius kept clear around the detached camera so it cannot cross terrain or a HearthBelow cave wall. [Synced with Server]",
+          "zh": "在自由相机周围保留此半径的碰撞空间，防止相机穿过地形或 HearthBelow 的洞穴墙壁。 [已与服务器同步]"
+        }
+      },
+      "General::Restriction Mode": {
+        "name": "舒适度限制模式",
+        "desc": {
+          "src": "Off: no cozy restriction. CameraNeedsCoziness: cozy is required to enter and stay in camera mode. CameraPickUpNeedsCoziness: camera entry is allowed, but camera pickup requires cozy. [Synced with Server]",
+          "zh": "「关闭」不要求舒适状态。「仅限制相机使用」要求在舒适状态下进入和继续使用建造相机。「仅限制相机拾取」允许进入建造相机，但需处于舒适状态才能拾取。 [已与服务器同步]"
+        },
+        "value:Off": "关闭",
+        "value:CameraNeedsCoziness": "仅限制相机使用",
+        "value:CameraPickUpNeedsCoziness": "仅限制相机拾取"
+      },
+      "General::Minimum Comfort Level": {
+        "name": "最低舒适度",
+        "desc": {
+          "src": "Minimum comfort required by the selected restriction mode. [Synced with Server]",
+          "zh": "当前限制模式要求的最低舒适度。 [已与服务器同步]"
+        }
+      },
+      "General::Move With Respect To World": {
+        "name": "按世界方向移动",
+        "desc": {
+          "src": "When true, camera panning input (e.g. pressing WASD) moves the camera with respect to the world coordinates. This means that turning the camera has no effect on the direction of movement. For example, pressing W will always move the camera toward the world's 'North', as opposed to the direction the camera is currently facing. [Synced with Server]",
+          "zh": "开启后，WASD 等移动输入按照世界坐标移动相机。转动视角时，移动方向保持不变。例如按 W 始终朝世界北方移动。 [已与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Hotkeys::Toggle build mode": {
+        "name": "切换建造相机",
+        "desc": {
+          "src": "See https://docs.unity3d.com/ScriptReference/KeyCode.html for the names of all key codes. To add one or more modifier keys, separate them with +, like so: Toggle build mode = B + LeftControl [Not Synced with Server]",
+          "zh": "所有按键名称见 https://docs.unity3d.com/ScriptReference/KeyCode.html。用 + 连接修饰键，例如 Toggle build mode = B + LeftControl。 [未与服务器同步]"
+        }
+      },
+      "General::Verbose Logging": {
+        "name": "详细日志",
+        "desc": {
+          "src": "When true, increases verbosity of logging. Enable this if you're wondering why you're unable to enable the Build Camera. [Not Synced with Server]",
+          "zh": "开启后记录更多日志，并在无法启用建造相机时显示原因。 [未与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Mist::Demister Follow Camera": {
+        "name": "冥火之光跟随相机",
+        "desc": {
+          "src": "When enabled and you have the Demister status effect (Wisplight), the demister ball will follow the build camera instead of your character while in build mode. [Synced with Server]",
+          "zh": "开启后，如果角色拥有冥火之光的驱雾效果，随身冥火会在建造模式下跟随相机。 [已与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Mist::Demister Range Multiplier": {
+        "name": "驱雾范围倍率",
+        "desc": {
+          "src": "Multiplier for the demister's mist-clearing range while in build mode. Higher values clear more mist. (Default: 2.5x, Vanilla: 1.0x) [Synced with Server]",
+          "zh": "建造模式下冥火之光的驱雾范围倍率。数值越大，驱散范围越广。默认 2.5 倍，原版为 1.0 倍。 [已与服务器同步]"
+        }
+      },
+      "Helmet Light::Follow Dvergr Circlet Light": {
+        "name": "矮人光环照明跟随相机",
+        "desc": {
+          "src": "Moves the equipped Dvergr circlet light to the detached camera. Also supports CircletExtended and RaziCirclet custom slots when installed. [Synced with Server]",
+          "zh": "将已装备的矮人光环照明移至自由相机。安装 CircletExtended 或 RaziCirclet 后，也支持其自定义装备栏位。 [已与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Helmet Light::Camera Light Forward/Back Offset": {
+        "name": "相机照明前后偏移",
+        "desc": {
+          "src": "Circlet light offset on the camera's forward axis. [Not Synced with Server]",
+          "zh": "光环照明沿相机前后方向的偏移。 [未与服务器同步]"
+        }
+      },
+      "Helmet Light::Camera Light Up/Down Offset": {
+        "name": "相机照明上下偏移",
+        "desc": {
+          "src": "Circlet light offset on the camera's up axis. [Not Synced with Server]",
+          "zh": "光环照明沿相机上下方向的偏移。 [未与服务器同步]"
+        }
+      },
+      "Helmet Light::Camera Light Left/Right Offset": {
+        "name": "相机照明左右偏移",
+        "desc": {
+          "src": "Circlet light offset on the camera's right axis. Negative values move it left. [Not Synced with Server]",
+          "zh": "光环照明沿相机左右方向的偏移。负值向左移动。 [未与服务器同步]"
+        }
+      },
+      "Helmet Light::Camera Light Intensity Multiplier": {
+        "name": "相机照明亮度倍率",
+        "desc": {
+          "src": "Multiplies the equipped circlet light's current intensity. [Synced with Server]",
+          "zh": "调整已装备光环的照明亮度。 [已与服务器同步]"
+        }
+      },
+      "Helmet Light::Camera Light Range Multiplier": {
+        "name": "相机照明范围倍率",
+        "desc": {
+          "src": "Multiplies the equipped circlet light's current range. [Synced with Server]",
+          "zh": "调整已装备光环的照明范围。 [已与服务器同步]"
+        }
+      },
+      "Helmet Light::Camera Light Color": {
+        "name": "相机照明颜色",
+        "desc": {
+          "src": "Original uses the equipped circlet light color. Otherwise use a hex color such as FFD27F or FFD27FFF. [Synced with Server]",
+          "zh": "填 Original 时沿用已装备光环的灯光颜色，也可以输入 FFD27F 或 FFD27FFF 等十六进制颜色值。 [已与服务器同步]"
+        }
+      },
+      "Helmet Light::Camera Light Shadows": {
+        "name": "相机照明阴影",
+        "desc": {
+          "src": "Original uses the equipped circlet light's shadow mode. Off, Hard, and Soft override it. [Synced with Server]",
+          "zh": "「沿用装备」保留已装备光环的阴影模式，也可设为关闭、硬阴影或软阴影。 [已与服务器同步]"
+        },
+        "value:Original": "沿用装备",
+        "value:Off": "关闭",
+        "value:Hard": "硬阴影",
+        "value:Soft": "软阴影"
+      },
+      "HUD::Pickup Blocked HUD X": {
+        "name": "拾取受限提示横向位置",
+        "desc": {
+          "src": "Horizontal pickup-blocked message position as a screen ratio. [Not Synced with Server]",
+          "zh": "按屏幕宽度的比例设置拾取受限提示的横向位置。 [未与服务器同步]"
+        }
+      },
+      "HUD::Pickup Blocked HUD Y": {
+        "name": "拾取受限提示纵向位置",
+        "desc": {
+          "src": "Vertical pickup-blocked message position (1 = top, 0 = bottom). [Not Synced with Server]",
+          "zh": "设置拾取受限提示的纵向位置，1 为顶部，0 为底部。 [未与服务器同步]"
+        }
+      },
+      "HUD::Pickup Blocked HUD Font Size": {
+        "name": "拾取受限提示字号",
+        "desc": {
+          "src": "Pickup-blocked message body size. The font and panel styling come from Valheim's HUD. [Not Synced with Server]",
+          "zh": "设置拾取受限提示的正文字号。字体和面板样式沿用游戏 HUD。 [未与服务器同步]"
+        }
+      },
+      "Controls::Invert Controller Look Horizontal": {
+        "name": "反转手柄水平视角",
+        "desc": {
+          "src": "Inverts the horizontal (left/right) look axis for the controller right stick while in build camera mode. [Not Synced with Server]",
+          "zh": "在建造相机模式下反转手柄右摇杆的左右视角操作。 [未与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Controls::Invert Controller Look Vertical": {
+        "name": "反转手柄垂直视角",
+        "desc": {
+          "src": "Inverts the vertical (up/down) look axis for the controller right stick while in build camera mode. [Not Synced with Server]",
+          "zh": "在建造相机模式下反转手柄右摇杆的上下视角操作。 [未与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Controls::Invert Mouse Look Horizontal": {
+        "name": "反转鼠标水平视角",
+        "desc": {
+          "src": "Inverts the horizontal (left/right) look axis for the mouse while in build camera mode. [Not Synced with Server]",
+          "zh": "在建造相机模式下反转鼠标的左右视角操作。 [未与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      },
+      "Controls::Invert Mouse Look Vertical": {
+        "name": "反转鼠标垂直视角",
+        "desc": {
+          "src": "Inverts the vertical (up/down) look axis for the mouse while in build camera mode. This is separate from the game's built-in mouse invert setting. [Not Synced with Server]",
+          "zh": "在建造相机模式下反转鼠标的上下视角操作。此项独立于游戏内置的鼠标反转设置。 [未与服务器同步]"
+        },
+        "value:Off": "关",
+        "value:On": "开"
+      }
+    }
+  },
+  "strings": {
+    "buildcamera_needs_cozy": {
+      "src": "Be cozy to use Build Camera (requires comfort $1).",
+      "zh": "要处于舒适状态才能使用建造相机（需要舒适度 $1）。",
+      "seg": "tips"
+    },
+    "buildcamera_pickup_blocked_title": {
+      "src": "Build Camera Pickup",
+      "zh": "建造相机拾取",
+      "seg": "tips"
+    },
+    "buildcamera_pickup_blocked": {
+      "src": "Get cozy before collecting items through the build camera.\nRequired comfort: $1",
+      "zh": "要处于舒适状态才能用建造相机拾取物品。\n所需舒适度：$1",
+      "seg": "tips"
+    },
+    "Entering Build Mode.": {
+      "src": "Entering Build Mode.",
+      "zh": "已进入建造相机模式。",
+      "seg": "tips"
+    },
+    "Build Mode not enabled because chat, console, menu, inventory, map, or similar is open.": {
+      "src": "Build Mode not enabled because chat, console, menu, inventory, map, or similar is open.",
+      "zh": "无法启用建造相机，聊天、控制台、菜单、物品栏、地图或其他界面仍处于打开状态。",
+      "seg": "tips"
+    },
+    "Build Mode not enabled because hammer is not equipped.": {
+      "src": "Build Mode not enabled because hammer is not equipped.",
+      "zh": "无法启用建造相机，尚未装备工具锤。",
+      "seg": "tips"
+    },
+    "Build Mode not enabled because no build station (e.g. workbench) is in range.": {
+      "src": "Build Mode not enabled because no build station (e.g. workbench) is in range.",
+      "zh": "无法启用建造相机，附近没有工作台等制作站。",
+      "seg": "tips"
+    },
+    "Build Mode not enabled because the cozy and comfort requirement is not met.": {
+      "src": "Build Mode not enabled because the cozy and comfort requirement is not met.",
+      "zh": "无法启用建造相机，未处于舒适状态或舒适度未达标。",
+      "seg": "tips"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "(?s)^(.*\\n)?BuildCameraCHE may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求建造相机不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?BuildCameraCHE needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求建造相机至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}

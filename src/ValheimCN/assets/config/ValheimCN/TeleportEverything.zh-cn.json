@@ -1,0 +1,2859 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "odinplus.TeleportEverything",
+    "targetName": "TeleportEverything",
+    "targetVersion": "3.0.19.0",
+    "displayName": "TeleportEverything - 全能传送",
+    "md5": "b0bc95ce20c29199e67ddd0e43a4782b",
+    "size": 1127424
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "UI": "界面",
+      "Portal": "传送门",
+      "Dungeon": "地牢",
+      "Diagnostics": "诊断"
+    },
+    "config": {
+      "General::Enable Mod": {
+        "name": "启用 MOD",
+        "desc": {
+          "src": "Enables the TeleportEverything configuration panel and its local portal and dungeon adjustments on this client. Turning this off does not disable TeleportCreatures, TeleportCarts, TeleportBoats, QuickTeleport, or other installed modules; those modules have their own enable controls.",
+          "zh": "控制本机的全能传送配置面板、传送门和地牢调整。其他模块各有独立开关。"
+        }
+      },
+      "UI::Open Configuration Hotkey": {
+        "name": "打开配置快捷键",
+        "desc": {
+          "src": "Opens the configuration panel with this hotkey. This setting applies to this client only.",
+          "zh": "按此快捷键打开配置面板。仅本机生效。"
+        }
+      },
+      "UI::Panel Scale": {
+        "name": "面板缩放",
+        "desc": {
+          "src": "Changes the panel size on this client only. Allowed range: 0.7 to 1.1.",
+          "zh": "调整本机面板大小。范围为 0.7–1.1。"
+        }
+      },
+      "UI::Compact Settings": {
+        "name": "紧凑设置行",
+        "desc": {
+          "src": "Shows settings in compact rows. Hover a setting to read its explanation. This setting applies to this client only.",
+          "zh": "以紧凑的行显示设置。将鼠标移到设置上可查看说明。仅本机生效。"
+        }
+      },
+      "UI::Show Welcome Message": {
+        "name": "显示欢迎消息",
+        "desc": {
+          "src": "Shows the welcome message once per world session. Opening settings with the configured hotkey from the welcome also disables future welcome messages. This setting applies to this client only.",
+          "zh": "每次进入世界时显示一次欢迎消息。从欢迎消息中按配置的快捷键打开设置后，欢迎消息将不再出现。仅本机生效。"
+        }
+      },
+      "Portal::Portal Activation Distance": {
+        "name": "传送门激活距离",
+        "desc": {
+          "src": "Sets how far from the portal you can be to activate its target-found signal. Default: 5 m. Range: 0 to 10 m. Applies on this client only.",
+          "zh": "设置玩家距离传送门多远时触发已找到目标的信号。默认 5 米，范围 0–10 米。仅本机生效。"
+        }
+      },
+      "Portal::Sound Volume": {
+        "name": "音量",
+        "desc": {
+          "src": "Local portal sound volume relative to Valheim's original per-effect volume. 100 percent is the game default; applies on this client only.",
+          "zh": "相对原版传送门音效的音量。100% 为游戏默认音量，0% 为静音。仅本机生效。"
+        }
+      },
+      "Portal::Increase interaction hover distance by": {
+        "name": "增加交互距离",
+        "desc": {
+          "src": "Adds the selected amount, up to 2 m, to Valheim's normal portal interaction reach. Applies on this client only.",
+          "zh": "在原版传送门交互距离上增加所选数值，最多增加 2 米。仅本机生效。"
+        }
+      },
+      "Dungeon::Increase interaction hover distance by": {
+        "name": "增加交互距离",
+        "desc": {
+          "src": "Adds the selected amount, up to 2 m, to Valheim's normal dungeon entrance interaction reach. Applies on this client only.",
+          "zh": "在原版地牢入口交互距离上增加所选数值，最多增加 2 米。仅本机生效。"
+        }
+      },
+      "UI::Open Configuration": {
+        "name": "打开配置",
+        "desc": {
+          "src": "Opens the panel when you are in a loaded game world. Unavailable on dedicated servers.",
+          "zh": "在已加载的游戏世界内打开面板。专用服务器不可用。"
+        }
+      },
+      "Diagnostics::Enable Diagnostics": {
+        "name": "启用诊断",
+        "desc": {
+          "src": "Writes TeleportEverything configuration-panel diagnostics to the BepInEx log. This setting applies to this client only.",
+          "zh": "将全能传送配置面板的诊断信息写入 BepInEx 日志。仅本机生效。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "TeleportEverything": {
+      "src": "TeleportEverything",
+      "zh": "全能传送",
+      "seg": "names"
+    },
+    "Close": {
+      "src": "Close",
+      "zh": "关闭",
+      "seg": "tips"
+    },
+    "Configuration Panel": {
+      "src": "Configuration Panel",
+      "zh": "配置面板",
+      "seg": "tips"
+    },
+    "My Settings": {
+      "src": "My Settings",
+      "zh": "我的设置",
+      "seg": "tips"
+    },
+    "Server Settings": {
+      "src": "Server Settings",
+      "zh": "服务器设置",
+      "seg": "tips"
+    },
+    "Overview": {
+      "src": "Overview",
+      "zh": "概览",
+      "seg": "tips"
+    },
+    "Creatures": {
+      "src": "Creatures",
+      "zh": "生物",
+      "seg": "tips"
+    },
+    "Carts": {
+      "src": "Carts",
+      "zh": "板车",
+      "seg": "tips"
+    },
+    "QuickTeleport": {
+      "src": "QuickTeleport",
+      "zh": "快速传送",
+      "seg": "tips"
+    },
+    "Items": {
+      "src": "Items",
+      "zh": "物品",
+      "seg": "tips"
+    },
+    "Boats": {
+      "src": "Boats",
+      "zh": "船只",
+      "seg": "tips"
+    },
+    "Allies": {
+      "src": "Allies",
+      "zh": "友方生物",
+      "seg": "tips"
+    },
+    "Enemies": {
+      "src": "Enemies",
+      "zh": "敌人",
+      "seg": "tips"
+    },
+    "Save module": {
+      "src": "Save module",
+      "zh": "保存模块",
+      "seg": "tips"
+    },
+    "Save All": {
+      "src": "Save All",
+      "zh": "全部保存",
+      "seg": "tips"
+    },
+    "Save all drafts": {
+      "src": "Save all drafts",
+      "zh": "保存所有草稿",
+      "seg": "tips"
+    },
+    "Preflight every changed module in this scope, then save them one at a time. Successful saves stay saved; remaining drafts are kept if one fails.": {
+      "src": "Preflight every changed module in this scope, then save them one at a time. Successful saves stay saved; remaining drafts are kept if one fails.",
+      "zh": "先检查当前范围内各个有改动的模块，再逐个保存。若某个模块保存失败，已保存的模块继续生效，其余草稿也会保留。",
+      "seg": "tips"
+    },
+    "Applies the full draft for this module in the selected scope.": {
+      "src": "Applies the full draft for this module in the selected scope.",
+      "zh": "保存并应用所选范围内本模块的全部草稿。",
+      "seg": "tips"
+    },
+    "Stages this module’s default values in the selected scope. It does not save; use Save module or Save All to apply them.": {
+      "src": "Stages this module’s default values in the selected scope. It does not save; use Save module or Save All to apply them.",
+      "zh": "将所选范围内本模块的默认值填入草稿。选择「保存模块」或「全部保存」后生效。",
+      "seg": "tips"
+    },
+    "TeleportEverything and every mod in this pack are completely free.\nIf you’d like to support maintenance and speed up development, you can leave an optional tip on Ko-fi.": {
+      "src": "TeleportEverything and every mod in this pack are completely free.\nIf you’d like to support maintenance and speed up development, you can leave an optional tip on Ko-fi.",
+      "zh": "TeleportEverything 及包内所有模块均可免费使用。\n你可以在 Ko-fi 自愿捐助，支持维护并加快开发。",
+      "seg": "tips"
+    },
+    "Reload saved": {
+      "src": "Reload saved",
+      "zh": "重新读取已保存的设置",
+      "seg": "tips"
+    },
+    "Defaults…": {
+      "src": "Defaults…",
+      "zh": "默认设置…",
+      "seg": "tips"
+    },
+    "Cancel": {
+      "src": "Cancel",
+      "zh": "取消",
+      "seg": "tips"
+    },
+    "Done": {
+      "src": "Done",
+      "zh": "完成",
+      "seg": "tips"
+    },
+    "Enabled": {
+      "src": "Enabled",
+      "zh": "已启用",
+      "seg": "tips"
+    },
+    "Disabled": {
+      "src": "Disabled",
+      "zh": "已禁用",
+      "seg": "tips"
+    },
+    "Check save status": {
+      "src": "Check save status",
+      "zh": "查看保存状态",
+      "seg": "tips"
+    },
+    "My Settings • Your choices can only narrow the server's rules. Save module or Save All to keep your changes.": {
+      "src": "My Settings • Your choices can only narrow the server's rules. Save module or Save All to keep your changes.",
+      "zh": "我的设置 · 个人设置可在服务器规则的基础上进一步限制传送。选择「保存模块」或「全部保存」以保留更改。",
+      "seg": "tips"
+    },
+    "Server Settings • Everyone can view these rules. Only the host or server admin can save them; the module verifies permission.": {
+      "src": "Server Settings • Everyone can view these rules. Only the host or server admin can save them; the module verifies permission.",
+      "zh": "服务器设置 · 所有人均可查看规则。只有主机玩家或服务器管理员可以保存，模块会检查权限。",
+      "seg": "tips"
+    },
+    "Save module saves this whole module draft in the current scope, including both Creatures pages. Reload saved replaces the draft with saved values; Defaults stages values only. Save All saves changed modules in this scope one at a time.": {
+      "src": "Save module saves this whole module draft in the current scope, including both Creatures pages. Reload saved replaces the draft with saved values; Defaults stages values only. Save All saves changed modules in this scope one at a time.",
+      "zh": "「保存模块」保存当前范围内本模块的全部草稿，包含生物模块的两个页面。「重新读取已保存的设置」会用已保存的值替换草稿。「默认设置」只更新草稿。「全部保存」会逐个保存当前范围内有改动的模块。",
+      "seg": "tips"
+    },
+    "Save All checks every changed module in the current scope before writing, then saves modules one at a time. Earlier saves stay saved if a later module fails; remaining drafts are kept.": {
+      "src": "Save All checks every changed module in the current scope before writing, then saves modules one at a time. Earlier saves stay saved if a later module fails; remaining drafts are kept.",
+      "zh": "「全部保存」先检查当前范围内各个有改动的模块，再逐个保存。若后续模块失败，已保存的设置仍会生效，其余草稿也会保留。",
+      "seg": "tips"
+    },
+    "Defaults replace the whole module draft in the current scope, including both Creatures pages. Nothing is saved until you choose Save module or Save All.": {
+      "src": "Defaults replace the whole module draft in the current scope, including both Creatures pages. Nothing is saved until you choose Save module or Save All.",
+      "zh": "默认值会替换当前范围内本模块的全部草稿，包括生物模块的两个页面。选择「保存模块」或「全部保存」后生效。",
+      "seg": "tips"
+    },
+    "Check the original receipt first. If it is unavailable after reconnecting, read and compare the owner's saved values before any retry. The panel never retries an uncertain save automatically.": {
+      "src": "Check the original receipt first. If it is unavailable after reconnecting, read and compare the owner's saved values before any retry. The panel never retries an uncertain save automatically.",
+      "zh": "先检查原始保存回执。如果重新连接后找不到回执，请读取并比较已保存的设置后再重试。保存结果不明确时，面板会等待你确认。",
+      "seg": "tips"
+    },
+    "No choices are available for this setting.": {
+      "src": "No choices are available for this setting.",
+      "zh": "此设置暂无可选项。",
+      "seg": "tips"
+    },
+    "No matching prefabs. Change the search or add the text as a custom pattern.": {
+      "src": "No matching prefabs. Change the search or add the text as a custom pattern.",
+      "zh": "没有匹配的预制体。请修改搜索文本，或将它添加为自定义匹配模式。",
+      "seg": "tips"
+    },
+    "Lower priority wins; ties preserve order. Tags and prefabs must both match when selected. Choose at least one source selector. Priority: 1–100 or omitted. An inherited Allow follows base creature rules; an Allow with no selected creatures blocks them all.": {
+      "src": "Lower priority wins; ties preserve order. Tags and prefabs must both match when selected. Choose at least one source selector. Priority: 1–100 or omitted. An inherited Allow follows base creature rules; an Allow with no selected creatures blocks them all.",
+      "zh": "优先级数字越小越先匹配，相同时按列表顺序。标签和预制体同时选定时必须都匹配。至少选择一项来源条件。优先级可填 1–100，也可留空。继承的允许列表沿用生物基础规则；允许列表为空时，所有生物都无法通过。",
+      "seg": "tips"
+    },
+    "Use base creature rules": {
+      "src": "Use base creature rules",
+      "zh": "使用生物基础规则",
+      "seg": "tips"
+    },
+    "Any portal tag": {
+      "src": "Any portal tag",
+      "zh": "任意传送门标签",
+      "seg": "tips"
+    },
+    "Any portal prefab": {
+      "src": "Any portal prefab",
+      "zh": "任意传送门预制体",
+      "seg": "tips"
+    },
+    "No creatures pass": {
+      "src": "No creatures pass",
+      "zh": "无生物可通过",
+      "seg": "tips"
+    },
+    "No creatures denied": {
+      "src": "No creatures denied",
+      "zh": "无拒绝通过的生物",
+      "seg": "tips"
+    },
+    "No creatures allowed": {
+      "src": "No creatures allowed",
+      "zh": "无允许通过的生物",
+      "seg": "tips"
+    },
+    "No creatures blocked": {
+      "src": "No creatures blocked",
+      "zh": "无已屏蔽生物",
+      "seg": "tips"
+    },
+    "Custom IDs and * / ? patterns are kept. No selected creatures pass this rule. Use the inherited Allow list to follow the base creature rules.": {
+      "src": "Custom IDs and * / ? patterns are kept. No selected creatures pass this rule. Use the inherited Allow list to follow the base creature rules.",
+      "zh": "会保留自定义 ID 和 * / ? 通配符。没有选中生物时，此规则禁止所有生物通过。选择继承允许列表可沿用生物基础规则。",
+      "seg": "tips"
+    },
+    "Choose one or more portal link tags. Leave all unchecked to match any tag.": {
+      "src": "Choose one or more portal link tags. Leave all unchecked to match any tag.",
+      "zh": "选择一个或多个传送门连接标签。全部留空时匹配任意标签。",
+      "seg": "tips"
+    },
+    "Custom prefab IDs and * / ? patterns are kept. Leave all unchecked to match any portal prefab.": {
+      "src": "Custom prefab IDs and * / ? patterns are kept. Leave all unchecked to match any portal prefab.",
+      "zh": "会保留自定义预制体 ID 和 * / ? 通配符。全部留空时匹配任意传送门预制体。",
+      "seg": "tips"
+    },
+    "Custom IDs and * / ? patterns are kept. Denied creatures stay blocked when this rule matches.": {
+      "src": "Custom IDs and * / ? patterns are kept. Denied creatures stay blocked when this rule matches.",
+      "zh": "会保留自定义 ID 和 * / ? 通配符。规则命中时，拒绝名单中的生物无法通过。",
+      "seg": "tips"
+    },
+    "Follow project updates on Ko-fi for development news.": {
+      "src": "Follow project updates on Ko-fi for development news.",
+      "zh": "在 Ko-fi 关注项目进展。",
+      "seg": "tips"
+    },
+    "QuickTeleport status": {
+      "src": "QuickTeleport status",
+      "zh": "快速传送状态",
+      "seg": "tips"
+    },
+    "QuickTeleport settings are available in this panel when its adapter is installed. Older versions can still be configured through ConfigurationManager or elg.QuickTeleport.cfg.": {
+      "src": "QuickTeleport settings are available in this panel when its adapter is installed. Older versions can still be configured through ConfigurationManager or elg.QuickTeleport.cfg.",
+      "zh": "已安装兼容的适配器时，可在此面板配置 QuickTeleport。旧版仍可通过 ConfigurationManager 或 elg.QuickTeleport.cfg 配置。",
+      "seg": "tips"
+    },
+    "Installed": {
+      "src": "Installed",
+      "zh": "已安装",
+      "seg": "tips"
+    },
+    "Not installed": {
+      "src": "Not installed",
+      "zh": "未安装",
+      "seg": "tips"
+    },
+    "Install a compatible module version to edit these settings. The panel cannot open settings that the module does not expose.": {
+      "src": "Install a compatible module version to edit these settings. The panel cannot open settings that the module does not expose.",
+      "zh": "请安装兼容版本后编辑设置。面板仅能编辑模块公开的设置。",
+      "seg": "tips"
+    },
+    "Reset defaults": {
+      "src": "Reset defaults",
+      "zh": "恢复默认设置",
+      "seg": "tips"
+    },
+    "Save module saves the complete module draft in this scope, including both Creatures pages. Reset defaults stages this module's defaults; Save All saves changed modules in this scope one at a time.": {
+      "src": "Save module saves the complete module draft in this scope, including both Creatures pages. Reset defaults stages this module's defaults; Save All saves changed modules in this scope one at a time.",
+      "zh": "「保存模块」保存当前范围内本模块的全部草稿，包括生物模块的两个页面。「恢复默认设置」用默认值更新本模块草稿。「全部保存」会逐个保存当前范围内有改动的模块。",
+      "seg": "tips"
+    },
+    "Unsaved changes": {
+      "src": "Unsaved changes",
+      "zh": "有未保存的改动",
+      "seg": "tips"
+    },
+    "You have unsaved changes. Keep them for later or discard them before closing.": {
+      "src": "You have unsaved changes. Keep them for later or discard them before closing.",
+      "zh": "当前还有未保存的改动。关闭前请选择保留草稿或放弃改动。",
+      "seg": "tips"
+    },
+    "Keep changes": {
+      "src": "Keep changes",
+      "zh": "保留改动",
+      "seg": "tips"
+    },
+    "Discard changes": {
+      "src": "Discard changes",
+      "zh": "放弃改动",
+      "seg": "tips"
+    },
+    "Teleport Everything settings": {
+      "src": "Teleport Everything settings",
+      "zh": "全能传送设置",
+      "seg": "tips"
+    },
+    "Choose a module to view its settings. Your edits stay as drafts until you save them.": {
+      "src": "Choose a module to view its settings. Your edits stay as drafts until you save them.",
+      "zh": "选择模块查看设置。改动将保留为草稿，保存后生效。",
+      "seg": "tips"
+    },
+    "This module is still in development. Its settings are not available yet.": {
+      "src": "This module is still in development. Its settings are not available yet.",
+      "zh": "该模块仍在开发，设置尚未开放。",
+      "seg": "tips"
+    },
+    "Development status": {
+      "src": "Development status",
+      "zh": "开发状态",
+      "seg": "tips"
+    },
+    "Item transport is being developed. Settings are not available yet.": {
+      "src": "Item transport is being developed. Settings are not available yet.",
+      "zh": "物品传送仍在开发，设置尚未开放。",
+      "seg": "tips"
+    },
+    "Boat transport is being developed. Settings are not available yet.": {
+      "src": "Boat transport is being developed. Settings are not available yet.",
+      "zh": "船只传送仍在开发，设置尚未开放。",
+      "seg": "tips"
+    },
+    "QuickTeleport settings are unavailable because the installed version does not expose panel settings. Press F1 with ConfigurationManager installed, or edit elg.QuickTeleport.cfg.": {
+      "src": "QuickTeleport settings are unavailable because the installed version does not expose panel settings. Press F1 with ConfigurationManager installed, or edit elg.QuickTeleport.cfg.",
+      "zh": "当前 QuickTeleport 版本尚未提供面板设置。装有 ConfigurationManager 时可按 F1，或直接编辑 elg.QuickTeleport.cfg。",
+      "seg": "tips"
+    },
+    "QuickTeleport is not installed. Install it to use these settings; once installed, configure through ConfigurationManager or elg.QuickTeleport.cfg unless its panel adapter is available.": {
+      "src": "QuickTeleport is not installed. Install it to use these settings; once installed, configure through ConfigurationManager or elg.QuickTeleport.cfg unless its panel adapter is available.",
+      "zh": "安装 QuickTeleport 后可调整相关设置。版本未提供面板适配器时，请使用 ConfigurationManager 或编辑 elg.QuickTeleport.cfg。",
+      "seg": "tips"
+    },
+    "My Settings • Adjust local fade times, loading delays, arrival safety and diagnostics. Save module or Save All to apply.": {
+      "src": "My Settings • Adjust local fade times, loading delays, arrival safety and diagnostics. Save module or Save All to apply.",
+      "zh": "我的设置 · 可调整本机的画面渐变时间、加载延迟、抵达安全和诊断。选择「保存模块」或「全部保存」后生效。",
+      "seg": "tips"
+    },
+    "Server Settings • Control QuickTeleport, faster portals and faster dungeons for everyone. Only the host or server admin can save changes.": {
+      "src": "Server Settings • Control QuickTeleport, faster portals and faster dungeons for everyone. Only the host or server admin can save changes.",
+      "zh": "服务器设置 · 为所有玩家配置快速传送、传送门加速和地牢出入加速。只有主机玩家或服务器管理员可以保存改动。",
+      "seg": "tips"
+    },
+    "Loading saved settings…": {
+      "src": "Loading saved settings…",
+      "zh": "正在读取已保存的设置…",
+      "seg": "tips"
+    },
+    "No matching creatures or portals. Try another search, or add a custom ID or pattern.": {
+      "src": "No matching creatures or portals. Try another search, or add a custom ID or pattern.",
+      "zh": "无匹配的生物或传送门。请更换搜索词，或添加自定义 ID 或匹配模式。",
+      "seg": "tips"
+    },
+    "Custom IDs and * / ? patterns are kept. An empty allowed list transports no creatures.": {
+      "src": "Custom IDs and * / ? patterns are kept. An empty allowed list transports no creatures.",
+      "zh": "会保留自定义 ID 和 * / ? 通配符。允许列表为空时，所有生物都无法随行。",
+      "seg": "tips"
+    },
+    "Allowed Allies only controls which tamed allies can travel. It does not make creatures tameable. To tame more vanilla creatures, install a taming mod.": {
+      "src": "Allowed Allies only controls which tamed allies can travel. It does not make creatures tameable. To tame more vanilla creatures, install a taming mod.",
+      "zh": "「允许随行的友方生物」只控制已驯服生物的随行资格。需要驯服更多原版生物时，请安装驯服 MOD。",
+      "seg": "tips"
+    },
+    "The server controls which enemies can travel, where they can go, and where they arrive. You can change how enemy messages appear below.": {
+      "src": "The server controls which enemies can travel, where they can go, and where they arrive. You can change how enemy messages appear below.",
+      "zh": "服务器决定哪些敌人可以随行、允许通过哪些地点以及抵达后的落点。你可以在下方更改敌人提示的显示方式。",
+      "seg": "tips"
+    },
+    "Reset this module's draft?": {
+      "src": "Reset this module's draft?",
+      "zh": "重置本模块的草稿？",
+      "seg": "tips"
+    },
+    "Resetting replaces this module's draft in the current scope, including both Creatures pages. It does not save. Choose Save module or Save All to apply the defaults.": {
+      "src": "Resetting replaces this module's draft in the current scope, including both Creatures pages. It does not save. Choose Save module or Save All to apply the defaults.",
+      "zh": "重置会替换当前范围内本模块的草稿，包括生物模块的两个页面。选择「保存模块」或「全部保存」后应用默认值。",
+      "seg": "tips"
+    },
+    "Reset draft": {
+      "src": "Reset draft",
+      "zh": "重置草稿",
+      "seg": "tips"
+    },
+    "Check whether settings were saved": {
+      "src": "Check whether settings were saved",
+      "zh": "检查设置是否已保存",
+      "seg": "tips"
+    },
+    "The save result is unclear. First check whether the original save reached the server. If it cannot be confirmed, compare saved settings with your draft before trying again. The panel never repeats an uncertain save automatically.": {
+      "src": "The save result is unclear. First check whether the original save reached the server. If it cannot be confirmed, compare saved settings with your draft before trying again. The panel never repeats an uncertain save automatically.",
+      "zh": "当前无法确认保存结果。请先检查上次保存请求是否到达服务器。如果仍无法确认，请比较服务器上已保存的设置和草稿再重试。面板会等待你确认。",
+      "seg": "tips"
+    },
+    "Check original save": {
+      "src": "Check original save",
+      "zh": "检查上次保存",
+      "seg": "tips"
+    },
+    "Compare saved settings with your draft": {
+      "src": "Compare saved settings with your draft",
+      "zh": "比较已保存的设置与草稿",
+      "seg": "tips"
+    },
+    "Confirm comparison and keep drafts": {
+      "src": "Confirm comparison and keep drafts",
+      "zh": "确认比较并保留草稿",
+      "seg": "tips"
+    },
+    "Allowed creatures": {
+      "src": "Allowed creatures",
+      "zh": "允许的生物",
+      "seg": "tips"
+    },
+    "Blocked creatures": {
+      "src": "Blocked creatures",
+      "zh": "禁止的生物",
+      "seg": "tips"
+    },
+    "Portal tags": {
+      "src": "Portal tags",
+      "zh": "传送门标签",
+      "seg": "tips"
+    },
+    "Portal types": {
+      "src": "Portal types",
+      "zh": "传送门类型",
+      "seg": "tips"
+    },
+    "Portal rules": {
+      "src": "Portal rules",
+      "zh": "传送门规则",
+      "seg": "tips"
+    },
+    "Rules with lower priority numbers run first; ties follow list order. A rule's selected portal tags and portal types must all match. Select at least one. An inherited allowed-creatures list uses the base list; an empty list allows none.": {
+      "src": "Rules with lower priority numbers run first; ties follow list order. A rule's selected portal tags and portal types must all match. Select at least one. An inherited allowed-creatures list uses the base list; an empty list allows none.",
+      "zh": "优先级数字越小越先匹配，相同时按列表顺序。每条规则至少选择一个传送门标签或类型，两者同时选定时必须都匹配。继承的允许列表沿用生物基础规则；空列表不允许任何生物通过。",
+      "seg": "tips"
+    },
+    "Select a rule": {
+      "src": "Select a rule",
+      "zh": "选择规则",
+      "seg": "tips"
+    },
+    "Rule name": {
+      "src": "Rule name",
+      "zh": "规则名称",
+      "seg": "tips"
+    },
+    "Priority (1 is highest)": {
+      "src": "Priority (1 is highest)",
+      "zh": "优先级（1 为最高）",
+      "seg": "tips"
+    },
+    "No portal-specific rules. The base creature filters apply.": {
+      "src": "No portal-specific rules. The base creature filters apply.",
+      "zh": "没有专门的传送门规则。将使用基础生物筛选条件。",
+      "seg": "tips"
+    },
+    "Edit portal rules": {
+      "src": "Edit portal rules",
+      "zh": "编辑传送门规则",
+      "seg": "tips"
+    },
+    "Rule": {
+      "src": "Rule",
+      "zh": "规则",
+      "seg": "tips"
+    },
+    "Take Them With You": {
+      "src": "Take Them With You",
+      "zh": "带着敌人一起传送",
+      "seg": "tips"
+    },
+    "Vikings Don't Run": {
+      "src": "Vikings Don't Run",
+      "zh": "维京人绝不逃跑",
+      "seg": "tips"
+    },
+    "All Tamed": {
+      "src": "All Tamed",
+      "zh": "所有已驯服生物",
+      "seg": "tips"
+    },
+    "Animals Following Me": {
+      "src": "Animals Following Me",
+      "zh": "正在跟随我的生物",
+      "seg": "tips"
+    },
+    "Animals With Custom Names": {
+      "src": "Animals With Custom Names",
+      "zh": "自定义命名的生物",
+      "seg": "tips"
+    },
+    "All Tamed Except Custom-Named Animals": {
+      "src": "All Tamed Except Custom-Named Animals",
+      "zh": "未自定义命名的已驯服生物",
+      "seg": "tips"
+    },
+    "Avoid Water": {
+      "src": "Avoid Water",
+      "zh": "避开水域",
+      "seg": "tips"
+    },
+    "Allow Water": {
+      "src": "Allow Water",
+      "zh": "允许落在水中",
+      "seg": "tips"
+    },
+    "Require Water": {
+      "src": "Require Water",
+      "zh": "必须落在水中",
+      "seg": "tips"
+    },
+    "Current settings changed while this draft was closed. Your draft is kept until you compare changes.": {
+      "src": "Current settings changed while this draft was closed. Your draft is kept until you compare changes.",
+      "zh": "草稿关闭期间，当前设置发生了变化。草稿已保留，请比较改动。",
+      "seg": "tips"
+    },
+    "Could not check current settings after reopening. Your draft is safe; compare changes before saving.": {
+      "src": "Could not check current settings after reopening. Your draft is safe; compare changes before saving.",
+      "zh": "重新打开后未能检查当前设置。草稿已保留，请比较改动后保存。",
+      "seg": "tips"
+    },
+    "Compare changes": {
+      "src": "Compare changes",
+      "zh": "比较改动",
+      "seg": "tips"
+    },
+    "Checking current settings…": {
+      "src": "Checking current settings…",
+      "zh": "正在检查当前设置…",
+      "seg": "tips"
+    },
+    "Current settings checked. Your draft is kept.": {
+      "src": "Current settings checked. Your draft is kept.",
+      "zh": "已检查当前设置，并保留草稿。",
+      "seg": "tips"
+    },
+    "Review changed settings": {
+      "src": "Review changed settings",
+      "zh": "查看设置改动",
+      "seg": "tips"
+    },
+    "Review the current settings and your draft. Choose Keep my draft to continue; saving still requires Save module or Save All.": {
+      "src": "Review the current settings and your draft. Choose Keep my draft to continue; saving still requires Save module or Save All.",
+      "zh": "查看当前设置和草稿。选择「保留我的草稿」继续，之后可通过「保存模块」或「全部保存」应用草稿。",
+      "seg": "tips"
+    },
+    "Keep my draft": {
+      "src": "Keep my draft",
+      "zh": "保留我的草稿",
+      "seg": "tips"
+    },
+    "Current settings reviewed. Your draft is kept; choose Save module or Save All to apply it.": {
+      "src": "Current settings reviewed. Your draft is kept; choose Save module or Save All to apply it.",
+      "zh": "当前设置已检查，草稿已保留。选择「保存模块」或「全部保存」应用草稿。",
+      "seg": "tips"
+    },
+    "Some current settings could not be compared. Keep the draft blocked and try Compare changes again.": {
+      "src": "Some current settings could not be compared. Keep the draft blocked and try Compare changes again.",
+      "zh": "部分当前设置无法比较。草稿暂时无法保存，请再次选择「比较改动」。",
+      "seg": "tips"
+    },
+    "Compare changes before saving this draft.": {
+      "src": "Compare changes before saving this draft.",
+      "zh": "请先比较改动，再保存草稿。",
+      "seg": "tips"
+    },
+    "Welcome to TeleportEverything": {
+      "src": "Welcome to TeleportEverything",
+      "zh": "欢迎使用全能传送",
+      "seg": "tips"
+    },
+    "Configure your teleport settings while you play. Open Configuration Hotkey is currently set to:": {
+      "src": "Configure your teleport settings while you play. Open Configuration Hotkey is currently set to:",
+      "zh": "你可以在游戏中调整传送设置。打开配置的快捷键当前为：",
+      "seg": "tips"
+    },
+    "You can also open settings from ConfigurationManager. If the hotkey is unbound, use that button to open settings.": {
+      "src": "You can also open settings from ConfigurationManager. If the hotkey is unbound, use that button to open settings.",
+      "zh": "也可以从 ConfigurationManager 打开设置。未绑定快捷键时，请使用其中的按钮。",
+      "seg": "tips"
+    },
+    "OK": {
+      "src": "OK",
+      "zh": "确定",
+      "seg": "tips"
+    },
+    "Don't show again": {
+      "src": "Don't show again",
+      "zh": "不再显示",
+      "seg": "tips"
+    },
+    "Open": {
+      "src": "Open",
+      "zh": "打开",
+      "seg": "tips"
+    },
+    "Development progress": {
+      "src": "Development progress",
+      "zh": "开发进度",
+      "seg": "tips"
+    },
+    "Download QuickTeleport from the stores:": {
+      "src": "Download QuickTeleport from the stores:",
+      "zh": "在下列平台下载 QuickTeleport：",
+      "seg": "tips"
+    },
+    "Configuration available": {
+      "src": "Configuration available",
+      "zh": "可配置",
+      "seg": "tips"
+    },
+    "Installed version does not expose panel settings": {
+      "src": "Installed version does not expose panel settings",
+      "zh": "已安装版本未提供面板设置",
+      "seg": "tips"
+    },
+    "Optional module; install QuickTeleport to use its settings": {
+      "src": "Optional module; install QuickTeleport to use its settings",
+      "zh": "可选模块，安装 QuickTeleport 后即可调整相关设置",
+      "seg": "tips"
+    },
+    "In development": {
+      "src": "In development",
+      "zh": "开发中",
+      "seg": "tips"
+    },
+    "Conflicts": {
+      "src": "Conflicts",
+      "zh": "冲突",
+      "seg": "tips"
+    },
+    "Optional Ko-fi tip": {
+      "src": "Optional Ko-fi tip",
+      "zh": "自愿捐助 Ko-fi",
+      "seg": "tips"
+    },
+    "View project updates": {
+      "src": "View project updates",
+      "zh": "查看项目动态",
+      "seg": "tips"
+    },
+    "Optional support": {
+      "src": "Optional support",
+      "zh": "自愿支持",
+      "seg": "tips"
+    },
+    "Support development": {
+      "src": "Support development",
+      "zh": "支持开发",
+      "seg": "tips"
+    },
+    "Configuration unavailable": {
+      "src": "Configuration unavailable",
+      "zh": "暂无可用设置",
+      "seg": "tips"
+    },
+    "Installed; configuration adapter unavailable": {
+      "src": "Installed; configuration adapter unavailable",
+      "zh": "已安装，但配置适配器不可用",
+      "seg": "tips"
+    },
+    "Add search text": {
+      "src": "Add search text",
+      "zh": "添加搜索文本",
+      "seg": "tips"
+    },
+    "Add": {
+      "src": "Add",
+      "zh": "添加",
+      "seg": "tips"
+    },
+    "Remove": {
+      "src": "Remove",
+      "zh": "移除",
+      "seg": "tips"
+    },
+    "Move up": {
+      "src": "Move up",
+      "zh": "上移",
+      "seg": "tips"
+    },
+    "Move down": {
+      "src": "Move down",
+      "zh": "下移",
+      "seg": "tips"
+    },
+    "Stage rules": {
+      "src": "Stage rules",
+      "zh": "保留规则草稿",
+      "seg": "tips"
+    },
+    "Correct the invalid priority before staging.": {
+      "src": "Correct the invalid priority before staging.",
+      "zh": "请修正无效的优先级，再保留规则草稿。",
+      "seg": "tips"
+    },
+    "Rule priority": {
+      "src": "Rule priority",
+      "zh": "规则优先级",
+      "seg": "tips"
+    },
+    "Reset": {
+      "src": "Reset",
+      "zh": "重置",
+      "seg": "tips"
+    },
+    "Set key": {
+      "src": "Set key",
+      "zh": "设置按键",
+      "seg": "tips"
+    },
+    "Clear": {
+      "src": "Clear",
+      "zh": "清除",
+      "seg": "tips"
+    },
+    "Listening…": {
+      "src": "Listening…",
+      "zh": "正在等待输入…",
+      "seg": "tips"
+    },
+    "Press a key…": {
+      "src": "Press a key…",
+      "zh": "请按下按键…",
+      "seg": "tips"
+    },
+    "Unbound": {
+      "src": "Unbound",
+      "zh": "未绑定",
+      "seg": "tips"
+    },
+    "Search": {
+      "src": "Search",
+      "zh": "搜索",
+      "seg": "tips"
+    },
+    "Search prefabs or add a custom pattern": {
+      "src": "Search prefabs or add a custom pattern",
+      "zh": "搜索预制体或添加自定义匹配模式",
+      "seg": "tips"
+    },
+    "Server connection changed. Reconcile or compare saved settings before retrying.": {
+      "src": "Server connection changed. Reconcile or compare saved settings before retrying.",
+      "zh": "服务器连接已更改。重试前请检查上次保存结果，或比较已保存的设置。",
+      "seg": "tips"
+    },
+    "Save is pending. The result will continue to be checked while the panel is closed.": {
+      "src": "Save is pending. The result will continue to be checked while the panel is closed.",
+      "zh": "正在保存。关闭面板后仍会继续检查结果。",
+      "seg": "tips"
+    },
+    "Draft updated. Save to apply.": {
+      "src": "Draft updated. Save to apply.",
+      "zh": "草稿已更新，保存后生效。",
+      "seg": "tips"
+    },
+    "This value could not be staged. Check its format.": {
+      "src": "This value could not be staged. Check its format.",
+      "zh": "无法将此值加入草稿，请检查格式。",
+      "seg": "tips"
+    },
+    "Enter a finite number using a decimal point.": {
+      "src": "Enter a finite number using a decimal point.",
+      "zh": "请输入有限数值，小数请使用英文句点。",
+      "seg": "tips"
+    },
+    "Hotkey capture cancelled.": {
+      "src": "Hotkey capture cancelled.",
+      "zh": "已取消快捷键录入。",
+      "seg": "tips"
+    },
+    "Press a keyboard key. Escape cancels.": {
+      "src": "Press a keyboard key. Escape cancels.",
+      "zh": "按任意键录入，按 Esc 取消。",
+      "seg": "tips"
+    },
+    "Defaults staged. Save to apply.": {
+      "src": "Defaults staged. Save to apply.",
+      "zh": "草稿已填入默认值，保存后生效。",
+      "seg": "tips"
+    },
+    "Could not load supported configuration. Check that client and server modules have matching versions.": {
+      "src": "Could not load supported configuration. Check that client and server modules have matching versions.",
+      "zh": "无法加载支持的配置。请确认客户端和服务器安装了相同版本的模块。",
+      "seg": "tips"
+    },
+    "Settings are still loading.": {
+      "src": "Settings are still loading.",
+      "zh": "设置仍在加载。",
+      "seg": "tips"
+    },
+    "Comparison is ready. Reopen the panel and select Check save status to compare again.": {
+      "src": "Comparison is ready. Reopen the panel and select Check save status to compare again.",
+      "zh": "可以比较设置了。重新打开面板并选择「查看保存状态」。",
+      "seg": "tips"
+    },
+    "Comparison complete. Drafts that differ from saved settings are kept; nothing was retried.": {
+      "src": "Comparison complete. Drafts that differ from saved settings are kept; nothing was retried.",
+      "zh": "比较完成。已保留与已保存设置不同的草稿，尚未重试保存。",
+      "seg": "tips"
+    },
+    "A dirty tab is loading or read-only. No settings were saved.": {
+      "src": "A dirty tab is loading or read-only. No settings were saved.",
+      "zh": "有未保存的标签页正在加载或处于只读状态。保存未执行。",
+      "seg": "tips"
+    },
+    "The draft is too large or has an unsupported value. Nothing was saved.": {
+      "src": "The draft is too large or has an unsupported value. Nothing was saved.",
+      "zh": "草稿过大或包含不支持的值。保存未执行。",
+      "seg": "tips"
+    },
+    "Priority must be a whole number or empty.": {
+      "src": "Priority must be a whole number or empty.",
+      "zh": "优先级必须为整数或留空。",
+      "seg": "tips"
+    },
+    "Open TeleportEverything Configuration": {
+      "src": "Open TeleportEverything Configuration",
+      "zh": "打开全能传送配置",
+      "seg": "tips"
+    },
+    "Completed": {
+      "src": "Completed",
+      "zh": "已完成",
+      "seg": "tips"
+    },
+    "Preflight": {
+      "src": "Preflight",
+      "zh": "保存前检查",
+      "seg": "tips"
+    },
+    "Applying": {
+      "src": "Applying",
+      "zh": "正在应用",
+      "seg": "tips"
+    },
+    "Reconciling": {
+      "src": "Reconciling",
+      "zh": "正在核对",
+      "seg": "tips"
+    },
+    "Reconciled": {
+      "src": "Reconciled",
+      "zh": "已核对",
+      "seg": "tips"
+    },
+    "ReconciledFailure": {
+      "src": "ReconciledFailure",
+      "zh": "核对失败",
+      "seg": "tips"
+    },
+    "PreflightFailed": {
+      "src": "PreflightFailed",
+      "zh": "保存前检查失败",
+      "seg": "tips"
+    },
+    "PartialFailure": {
+      "src": "PartialFailure",
+      "zh": "部分保存失败",
+      "seg": "tips"
+    },
+    "Failed": {
+      "src": "Failed",
+      "zh": "失败",
+      "seg": "tips"
+    },
+    "NeedsReconciliation": {
+      "src": "NeedsReconciliation",
+      "zh": "待核对",
+      "seg": "tips"
+    },
+    "Pending": {
+      "src": "Pending",
+      "zh": "等待中",
+      "seg": "tips"
+    },
+    "Applied": {
+      "src": "Applied",
+      "zh": "已应用",
+      "seg": "tips"
+    },
+    "NotAttempted": {
+      "src": "NotAttempted",
+      "zh": "未尝试",
+      "seg": "tips"
+    },
+    "Allow Ally Transport": {
+      "src": "Allow Ally Transport",
+      "zh": "允许友方生物随行",
+      "seg": "tips"
+    },
+    "The server setting that allows or blocks ally transport.": {
+      "src": "The server setting that allows or blocks ally transport.",
+      "zh": "由服务器统一控制友方生物能否随行。",
+      "seg": "tips"
+    },
+    "Allow Ally Transport Through Portals": {
+      "src": "Allow Ally Transport Through Portals",
+      "zh": "允许友方生物通过传送门",
+      "seg": "tips"
+    },
+    "Controls ally transport through portals.": {
+      "src": "Controls ally transport through portals.",
+      "zh": "控制友方生物能否随玩家穿过传送门。",
+      "seg": "tips"
+    },
+    "Teleport": {
+      "src": "Teleport",
+      "zh": "传送",
+      "seg": "tips"
+    },
+    "Portals": {
+      "src": "Portals",
+      "zh": "传送门",
+      "seg": "tips"
+    },
+    "Ally Portal Rules": {
+      "src": "Ally Portal Rules",
+      "zh": "友方生物传送门规则",
+      "seg": "tips"
+    },
+    "Rules for which allies can use matching portals. Lower priority numbers win; ties follow list order. Add at least one portal tag or type. Set priority from 1 to 100, or leave it blank (100).": {
+      "src": "Rules for which allies can use matching portals. Lower priority numbers win; ties follow list order. Add at least one portal tag or type. Set priority from 1 to 100, or leave it blank (100).",
+      "zh": "规定哪些友方生物可以通过相符的传送门。优先级数字越小越先匹配，相同时按列表顺序。至少添加一个传送门标签或类型。优先级可设为 1–100，留空时按 100 处理。",
+      "seg": "tips"
+    },
+    "Allow Ally Transport Through Dungeons": {
+      "src": "Allow Ally Transport Through Dungeons",
+      "zh": "允许友方生物出入地牢",
+      "seg": "tips"
+    },
+    "Controls transport through dungeon entrances and exits.": {
+      "src": "Controls transport through dungeon entrances and exits.",
+      "zh": "控制友方生物能否随玩家出入地牢。",
+      "seg": "tips"
+    },
+    "Dungeons": {
+      "src": "Dungeons",
+      "zh": "地牢",
+      "seg": "tips"
+    },
+    "Allow Ally Transport Through Basements": {
+      "src": "Allow Ally Transport Through Basements",
+      "zh": "允许友方生物出入地下室",
+      "seg": "tips"
+    },
+    "Controls transport when entering or leaving a supported basement.": {
+      "src": "Controls transport when entering or leaving a supported basement.",
+      "zh": "控制友方生物能否随玩家出入支持的地下室。",
+      "seg": "tips"
+    },
+    "Basements": {
+      "src": "Basements",
+      "zh": "地下室",
+      "seg": "tips"
+    },
+    "Maximum Ally Search Distance": {
+      "src": "Maximum Ally Search Distance",
+      "zh": "友方生物最大搜索距离",
+      "seg": "tips"
+    },
+    "Server limit for how far from you allies can be found. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Server limit for how far from you allies can be found. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "服务器允许的最大友方生物搜索距离，以玩家为中心。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Maximum Ally Search Height": {
+      "src": "Maximum Ally Search Height",
+      "zh": "友方生物最大搜索高度",
+      "seg": "tips"
+    },
+    "Server limit for the vertical distance used to find allies. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Server limit for the vertical distance used to find allies. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "服务器允许的最大友方生物垂直搜索距离。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Allowed Allies": {
+      "src": "Allowed Allies",
+      "zh": "允许随行的友方生物",
+      "seg": "tips"
+    },
+    "Choose matching creature prefabs. Use all or * for all. A creature on the blocked list cannot be transported, even if it matches this list.": {
+      "src": "Choose matching creature prefabs. Use all or * for all. A creature on the blocked list cannot be transported, even if it matches this list.",
+      "zh": "选择匹配的生物预制体。使用 all 或 * 匹配全部。禁止列表中的生物不可随行，即使也匹配此列表。",
+      "seg": "tips"
+    },
+    "Blocked Allies": {
+      "src": "Blocked Allies",
+      "zh": "禁止随行的友方生物",
+      "seg": "tips"
+    },
+    "Matching creatures are never transported, even if they also match the allowed list.": {
+      "src": "Matching creatures are never transported, even if they also match the allowed list.",
+      "zh": "符合此处条件的生物禁止传送，即使也匹配允许列表。",
+      "seg": "tips"
+    },
+    "Ally Landing Radius": {
+      "src": "Ally Landing Radius",
+      "zh": "友方生物落点半径",
+      "seg": "tips"
+    },
+    "Maximum distance from the arrival point used to find a safe landing spot for allies. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Maximum distance from the arrival point used to find a safe landing spot for allies. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "从抵达点为友方生物寻找安全落点的最大距离。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Placement": {
+      "src": "Placement",
+      "zh": "落点",
+      "seg": "tips"
+    },
+    "Maximum Ally Landing Height Difference": {
+      "src": "Maximum Ally Landing Height Difference",
+      "zh": "友方生物落点最大高度差",
+      "seg": "tips"
+    },
+    "Maximum allowed height difference between the arrival point and landing spot. Enter zero or greater.": {
+      "src": "Maximum allowed height difference between the arrival point and landing spot. Enter zero or greater.",
+      "zh": "抵达点与落点允许的最大高度差。请输入 0 或更大的数值。",
+      "seg": "tips"
+    },
+    "Ally Landing Distance from Player": {
+      "src": "Ally Landing Distance from Player",
+      "zh": "友方生物落点距玩家的距离",
+      "seg": "tips"
+    },
+    "Minimum distance between you and a creature's landing spot. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Minimum distance between you and a creature's landing spot. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "玩家与生物落点之间的最小距离。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Spacing Between Allies": {
+      "src": "Spacing Between Allies",
+      "zh": "友方生物之间的间距",
+      "seg": "tips"
+    },
+    "Minimum distance between creatures placed after arrival. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Minimum distance between creatures placed after arrival. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "抵达后放置生物时的最小间距。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Water Policy for Allies": {
+      "src": "Water Policy for Allies",
+      "zh": "友方生物水域规则",
+      "seg": "tips"
+    },
+    "Choose whether landing spots may be in water, must be in water, or avoid water.": {
+      "src": "Choose whether landing spots may be in water, must be in water, or avoid water.",
+      "zh": "选择落点能否在水中、是否必须在水中，或是否避开水域。",
+      "seg": "tips"
+    },
+    "Avoid": {
+      "src": "Avoid",
+      "zh": "避开",
+      "seg": "tips"
+    },
+    "Allow": {
+      "src": "Allow",
+      "zh": "允许",
+      "seg": "tips"
+    },
+    "Require": {
+      "src": "Require",
+      "zh": "必须",
+      "seg": "tips"
+    },
+    "Dungeon Ally Landing Radius": {
+      "src": "Dungeon Ally Landing Radius",
+      "zh": "地牢友方生物落点半径",
+      "seg": "tips"
+    },
+    "Maximum distance from the dungeon exit used to find a safe landing spot for allies. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Maximum distance from the dungeon exit used to find a safe landing spot for allies. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "从地牢出口为友方生物寻找安全落点的最大距离。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Require Natural Ground on Dungeon Exit": {
+      "src": "Require Natural Ground on Dungeon Exit",
+      "zh": "离开地牢时要求天然地面",
+      "seg": "tips"
+    },
+    "Only place creatures on natural ground when leaving a dungeon.": {
+      "src": "Only place creatures on natural ground when leaving a dungeon.",
+      "zh": "离开地牢时，仅在天然地面放置生物。",
+      "seg": "tips"
+    },
+    "Basement Ally Landing Radius": {
+      "src": "Basement Ally Landing Radius",
+      "zh": "地下室友方生物落点半径",
+      "seg": "tips"
+    },
+    "Maximum distance from the arrival point used to find a safe landing spot for allies in basements. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Maximum distance from the arrival point used to find a safe landing spot for allies in basements. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "从抵达点为地下室内友方生物寻找安全落点的最大距离。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Require Clear Space in Basements": {
+      "src": "Require Clear Space in Basements",
+      "zh": "地下室要求空旷落点",
+      "seg": "tips"
+    },
+    "Only place creatures where there is enough clear space.": {
+      "src": "Only place creatures where there is enough clear space.",
+      "zh": "仅在有足够净空的地方放置生物。",
+      "seg": "tips"
+    },
+    "Allow Enemy Transport": {
+      "src": "Allow Enemy Transport",
+      "zh": "允许敌人随行",
+      "seg": "tips"
+    },
+    "Controls whether the server transports eligible enemies.": {
+      "src": "Controls whether the server transports eligible enemies.",
+      "zh": "控制服务器是否传送符合条件的敌人。",
+      "seg": "tips"
+    },
+    "Enemy Portal Behavior": {
+      "src": "Enemy Portal Behavior",
+      "zh": "敌人在传送门附近的行为",
+      "seg": "tips"
+    },
+    "Choose whether eligible enemies travel with you or block portal use. This setting applies only when enemy transport is enabled.": {
+      "src": "Choose whether eligible enemies travel with you or block portal use. This setting applies only when enemy transport is enabled.",
+      "zh": "选择符合条件的敌人是随你一起传送，还是阻止你使用传送门。此设置仅在启用敌人传送时生效。",
+      "seg": "tips"
+    },
+    "VikingsDontRun": {
+      "src": "VikingsDontRun",
+      "zh": "维京人绝不逃跑",
+      "seg": "tips"
+    },
+    "TakeThemWithYou": {
+      "src": "TakeThemWithYou",
+      "zh": "带着敌人一起传送",
+      "seg": "tips"
+    },
+    "Allow Enemy Transport Through Portals": {
+      "src": "Allow Enemy Transport Through Portals",
+      "zh": "允许敌人通过传送门",
+      "seg": "tips"
+    },
+    "Controls enemy transport through portals.": {
+      "src": "Controls enemy transport through portals.",
+      "zh": "控制敌人能否通过传送门。",
+      "seg": "tips"
+    },
+    "Enemy Portal Rules": {
+      "src": "Enemy Portal Rules",
+      "zh": "敌人传送门规则",
+      "seg": "tips"
+    },
+    "Rules for which enemies can use matching portals. Lower priority numbers win; ties follow list order. Add at least one portal tag or type. Set priority from 1 to 100, or leave it blank (100).": {
+      "src": "Rules for which enemies can use matching portals. Lower priority numbers win; ties follow list order. Add at least one portal tag or type. Set priority from 1 to 100, or leave it blank (100).",
+      "zh": "规定哪些敌人可以通过相符的传送门。优先级数字越小越先匹配，相同时按列表顺序。至少添加一个传送门标签或类型。优先级可设为 1–100，留空时按 100 处理。",
+      "seg": "tips"
+    },
+    "Allow Enemy Transport Through Dungeons": {
+      "src": "Allow Enemy Transport Through Dungeons",
+      "zh": "允许敌人出入地牢",
+      "seg": "tips"
+    },
+    "Allow Enemy Transport Through Basements": {
+      "src": "Allow Enemy Transport Through Basements",
+      "zh": "允许敌人出入地下室",
+      "seg": "tips"
+    },
+    "Maximum Enemy Search Distance": {
+      "src": "Maximum Enemy Search Distance",
+      "zh": "敌人最大搜索距离",
+      "seg": "tips"
+    },
+    "Maximum distance from you for eligible enemies to be found. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Maximum distance from you for eligible enemies to be found. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "搜索符合条件的敌人时允许的最大距离，以玩家为中心。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Maximum Enemy Search Height": {
+      "src": "Maximum Enemy Search Height",
+      "zh": "敌人最大搜索高度",
+      "seg": "tips"
+    },
+    "Maximum vertical distance used to find eligible enemies. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Maximum vertical distance used to find eligible enemies. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "搜索符合条件的敌人时允许的最大垂直距离。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Allowed Enemies": {
+      "src": "Allowed Enemies",
+      "zh": "允许随行的敌人",
+      "seg": "tips"
+    },
+    "Blocked Enemies": {
+      "src": "Blocked Enemies",
+      "zh": "禁止随行的敌人",
+      "seg": "tips"
+    },
+    "Enemy Landing Radius": {
+      "src": "Enemy Landing Radius",
+      "zh": "敌人落点半径",
+      "seg": "tips"
+    },
+    "Maximum distance from the arrival point used to find a safe landing spot. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Maximum distance from the arrival point used to find a safe landing spot. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "从抵达点为敌人寻找安全落点的最大距离。请输入大于 0 的数值，上限不限。",
+      "seg": "tips"
+    },
+    "Maximum Enemy Landing Height Difference": {
+      "src": "Maximum Enemy Landing Height Difference",
+      "zh": "敌人落点最大高度差",
+      "seg": "tips"
+    },
+    "Enemy Landing Distance from Player": {
+      "src": "Enemy Landing Distance from Player",
+      "zh": "敌人落点距玩家的距离",
+      "seg": "tips"
+    },
+    "Spacing Between Enemies": {
+      "src": "Spacing Between Enemies",
+      "zh": "敌人之间的间距",
+      "seg": "tips"
+    },
+    "Water Policy for Enemies": {
+      "src": "Water Policy for Enemies",
+      "zh": "敌人水域规则",
+      "seg": "tips"
+    },
+    "Transport Allies": {
+      "src": "Transport Allies",
+      "zh": "携带友方生物",
+      "seg": "tips"
+    },
+    "Your preference can turn ally transport off, but cannot override the server's rules.": {
+      "src": "Your preference can turn ally transport off, but cannot override the server's rules.",
+      "zh": "可在个人设置中关闭友方生物传送。传送仍受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Ally Transport Mode": {
+      "src": "Ally Transport Mode",
+      "zh": "友方生物随行模式",
+      "seg": "tips"
+    },
+    "Choose which tamed allies may travel with you. Animals must also meet the server's rules.": {
+      "src": "Choose which tamed allies may travel with you. Animals must also meet the server's rules.",
+      "zh": "选择可以随你传送的已驯服生物。生物仍须符合服务器规则。",
+      "seg": "tips"
+    },
+    "All tamed": {
+      "src": "All tamed",
+      "zh": "全部已驯服",
+      "seg": "tips"
+    },
+    "Following me": {
+      "src": "Following me",
+      "zh": "跟随我",
+      "seg": "tips"
+    },
+    "Named": {
+      "src": "Named",
+      "zh": "已命名",
+      "seg": "tips"
+    },
+    "Nameless": {
+      "src": "Nameless",
+      "zh": "未命名",
+      "seg": "tips"
+    },
+    "None": {
+      "src": "None",
+      "zh": "无",
+      "seg": "tips"
+    },
+    "Transport Allies Through Portals": {
+      "src": "Transport Allies Through Portals",
+      "zh": "携带友方生物通过传送门",
+      "seg": "tips"
+    },
+    "Your preference for taking allies through portals, subject to server rules.": {
+      "src": "Your preference for taking allies through portals, subject to server rules.",
+      "zh": "设置是否携带友方生物通过传送门，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Transport Allies Through Dungeons": {
+      "src": "Transport Allies Through Dungeons",
+      "zh": "携带友方生物出入地牢",
+      "seg": "tips"
+    },
+    "Your preference for taking allies through dungeon entrances, subject to server rules.": {
+      "src": "Your preference for taking allies through dungeon entrances, subject to server rules.",
+      "zh": "设置是否携带友方生物出入地牢，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Transport Allies Through Basements": {
+      "src": "Transport Allies Through Basements",
+      "zh": "携带友方生物出入地下室",
+      "seg": "tips"
+    },
+    "Your preference for taking allies through supported basements, subject to server rules.": {
+      "src": "Your preference for taking allies through supported basements, subject to server rules.",
+      "zh": "设置是否携带友方生物出入受支持的地下室，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Ally Search Distance": {
+      "src": "Ally Search Distance",
+      "zh": "友方生物搜索距离",
+      "seg": "tips"
+    },
+    "How far from you to look for allies, up to the server's maximum. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "How far from you to look for allies, up to the server's maximum. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "以你为中心搜索友方生物的距离，受服务器上限限制。请输入大于 0 的数值。",
+      "seg": "tips"
+    },
+    "Ally Search Height": {
+      "src": "Ally Search Height",
+      "zh": "友方生物搜索高度",
+      "seg": "tips"
+    },
+    "Vertical distance for finding allies, up to the server's maximum. Enter a number greater than zero. There is no fixed upper limit.": {
+      "src": "Vertical distance for finding allies, up to the server's maximum. Enter a number greater than zero. There is no fixed upper limit.",
+      "zh": "搜索友方生物的垂直距离，受服务器上限限制。请输入大于 0 的数值。",
+      "seg": "tips"
+    },
+    "Allow Cart Transport": {
+      "src": "Allow Cart Transport",
+      "zh": "允许板车传送",
+      "seg": "tips"
+    },
+    "The server-wide setting for cart transport. Player preferences can only restrict it.": {
+      "src": "The server-wide setting for cart transport. Player preferences can only restrict it.",
+      "zh": "服务器范围的板车传送设置。玩家偏好仅能进一步限制此设置。",
+      "seg": "tips"
+    },
+    "Allow Cart Transport Through Portals": {
+      "src": "Allow Cart Transport Through Portals",
+      "zh": "允许板车通过传送门",
+      "seg": "tips"
+    },
+    "Allows carts to travel through portals, subject to world rules.": {
+      "src": "Allows carts to travel through portals, subject to world rules.",
+      "zh": "允许板车通过传送门，受世界规则限制。",
+      "seg": "tips"
+    },
+    "Allow Cart Transport Through Dungeons": {
+      "src": "Allow Cart Transport Through Dungeons",
+      "zh": "允许板车出入地牢",
+      "seg": "tips"
+    },
+    "Allows carts to travel through dungeon entrances, subject to world rules.": {
+      "src": "Allows carts to travel through dungeon entrances, subject to world rules.",
+      "zh": "允许板车出入地牢，受世界规则限制。",
+      "seg": "tips"
+    },
+    "Allow Cart Transport Through Basements": {
+      "src": "Allow Cart Transport Through Basements",
+      "zh": "允许板车出入地下室",
+      "seg": "tips"
+    },
+    "Allows carts to travel through supported basements, subject to world rules.": {
+      "src": "Allows carts to travel through supported basements, subject to world rules.",
+      "zh": "允许板车出入受支持的地下室，受世界规则限制。",
+      "seg": "tips"
+    },
+    "Cart Search Distance": {
+      "src": "Cart Search Distance",
+      "zh": "板车搜索距离",
+      "seg": "tips"
+    },
+    "Maximum distance from you to find a cart. Enter a number greater than zero; maximum 100.": {
+      "src": "Maximum distance from you to find a cart. Enter a number greater than zero; maximum 100.",
+      "zh": "以你为中心搜索板车的最大距离。请输入大于 0 且不超过 100 的数值。",
+      "seg": "tips"
+    },
+    "Forward Offset": {
+      "src": "Forward Offset",
+      "zh": "向前偏移",
+      "seg": "tips"
+    },
+    "Enter a number greater than zero; maximum 20.": {
+      "src": "Enter a number greater than zero; maximum 20.",
+      "zh": "请输入大于 0 且不超过 20 的数值。",
+      "seg": "tips"
+    },
+    "Reattach Radius": {
+      "src": "Reattach Radius",
+      "zh": "重新连接半径",
+      "seg": "tips"
+    },
+    "Enter a number greater than zero; maximum 100.": {
+      "src": "Enter a number greater than zero; maximum 100.",
+      "zh": "请输入大于 0 且不超过 100 的数值。",
+      "seg": "tips"
+    },
+    "Cart Transport": {
+      "src": "Cart Transport",
+      "zh": "板车传送",
+      "seg": "tips"
+    },
+    "Your preference can turn cart transport off, but cannot override the server's rules.": {
+      "src": "Your preference can turn cart transport off, but cannot override the server's rules.",
+      "zh": "可在个人设置中关闭板车传送。传送仍受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Cart Transport Through Portals": {
+      "src": "Cart Transport Through Portals",
+      "zh": "板车通过传送门",
+      "seg": "tips"
+    },
+    "Your preference for taking carts through portals, subject to server rules.": {
+      "src": "Your preference for taking carts through portals, subject to server rules.",
+      "zh": "设置是否携带板车通过传送门，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Cart Transport Through Dungeons": {
+      "src": "Cart Transport Through Dungeons",
+      "zh": "板车出入地牢",
+      "seg": "tips"
+    },
+    "Your preference for taking carts through dungeon entrances, subject to server rules.": {
+      "src": "Your preference for taking carts through dungeon entrances, subject to server rules.",
+      "zh": "设置是否携带板车出入地牢，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Cart Transport Through Basements": {
+      "src": "Cart Transport Through Basements",
+      "zh": "板车出入地下室",
+      "seg": "tips"
+    },
+    "Your preference for taking carts through supported basements, subject to server rules.": {
+      "src": "Your preference for taking carts through supported basements, subject to server rules.",
+      "zh": "设置是否携带板车出入受支持的地下室，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Allow Boat Transport": {
+      "src": "Allow Boat Transport",
+      "zh": "允许船只传送",
+      "seg": "tips"
+    },
+    "The server-wide setting for boat transport. Player preferences can only restrict it.": {
+      "src": "The server-wide setting for boat transport. Player preferences can only restrict it.",
+      "zh": "服务器范围的船只传送设置。玩家偏好仅能进一步限制此设置。",
+      "seg": "tips"
+    },
+    "Allow Boat Transport Through Portals": {
+      "src": "Allow Boat Transport Through Portals",
+      "zh": "允许船只通过传送门",
+      "seg": "tips"
+    },
+    "Allows boats to travel through portals, subject to world rules.": {
+      "src": "Allows boats to travel through portals, subject to world rules.",
+      "zh": "允许船只通过传送门，受世界规则限制。",
+      "seg": "tips"
+    },
+    "Allow Boat Transport Through Dungeons": {
+      "src": "Allow Boat Transport Through Dungeons",
+      "zh": "允许船只出入地牢",
+      "seg": "tips"
+    },
+    "Allows boats to travel through dungeon entrances and exits, subject to world rules.": {
+      "src": "Allows boats to travel through dungeon entrances and exits, subject to world rules.",
+      "zh": "允许船只出入地牢，受世界规则限制。",
+      "seg": "tips"
+    },
+    "Boat Search Distance": {
+      "src": "Boat Search Distance",
+      "zh": "船只搜索距离",
+      "seg": "tips"
+    },
+    "Maximum distance from you to find a boat. Enter a number greater than zero and at most 500.": {
+      "src": "Maximum distance from you to find a boat. Enter a number greater than zero and at most 500.",
+      "zh": "以你为中心搜索船只的最大距离。请输入大于 0 且不超过 500 的数值。",
+      "seg": "tips"
+    },
+    "Boat Landing Forward Offset": {
+      "src": "Boat Landing Forward Offset",
+      "zh": "船只落点向前偏移",
+      "seg": "tips"
+    },
+    "Minimum distance ahead of your arrival point for boat placement. Enter a number greater than zero and at most 100; it cannot exceed the placement radius.": {
+      "src": "Minimum distance ahead of your arrival point for boat placement. Enter a number greater than zero and at most 100; it cannot exceed the placement radius.",
+      "zh": "船只落点在抵达点前方的最小距离。请输入大于 0 且不超过 100 的数值，同时不得超过落点半径。",
+      "seg": "tips"
+    },
+    "Maximum Boat Landing Distance": {
+      "src": "Maximum Boat Landing Distance",
+      "zh": "船只最大落点距离",
+      "seg": "tips"
+    },
+    "Maximum distance from your arrival point to a boat landing candidate. Enter a number greater than zero and at most 100.": {
+      "src": "Maximum distance from your arrival point to a boat landing candidate. Enter a number greater than zero and at most 100.",
+      "zh": "从抵达点寻找船只落点的最大距离。请输入大于 0 且不超过 100 的数值。",
+      "seg": "tips"
+    },
+    "Boat Transport": {
+      "src": "Boat Transport",
+      "zh": "船只传送",
+      "seg": "tips"
+    },
+    "Your preference can turn boat transport off, subject to server rules.": {
+      "src": "Your preference can turn boat transport off, subject to server rules.",
+      "zh": "可在个人设置中关闭船只传送。传送仍受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Boat Transport Through Portals": {
+      "src": "Boat Transport Through Portals",
+      "zh": "船只通过传送门",
+      "seg": "tips"
+    },
+    "Your preference for taking boats through portals, subject to server rules.": {
+      "src": "Your preference for taking boats through portals, subject to server rules.",
+      "zh": "设置是否携带船只通过传送门，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Boat Transport Through Dungeons": {
+      "src": "Boat Transport Through Dungeons",
+      "zh": "船只出入地牢",
+      "seg": "tips"
+    },
+    "Your preference for taking boats through dungeon entrances, subject to server rules.": {
+      "src": "Your preference for taking boats through dungeon entrances, subject to server rules.",
+      "zh": "设置是否携带船只出入地牢，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Force Server Config": {
+      "src": "Force Server Config",
+      "zh": "强制使用服务器设置",
+      "seg": "tips"
+    },
+    "When On, the server's gameplay settings are enforced for connected clients.": {
+      "src": "When On, the server's gameplay settings are enforced for connected clients.",
+      "zh": "开启后，已连接的客户端将遵守服务器的玩法设置。",
+      "seg": "tips"
+    },
+    "General": {
+      "src": "General",
+      "zh": "常规",
+      "seg": "tips"
+    },
+    "Off": {
+      "src": "Off",
+      "zh": "关闭",
+      "seg": "tips"
+    },
+    "On": {
+      "src": "On",
+      "zh": "开启",
+      "seg": "tips"
+    },
+    "Enable Quick Teleport": {
+      "src": "Enable Quick Teleport",
+      "zh": "启用快速传送",
+      "seg": "tips"
+    },
+    "Master switch for all QuickTeleport behavior.": {
+      "src": "Master switch for all QuickTeleport behavior.",
+      "zh": "快速传送功能的总开关。",
+      "seg": "tips"
+    },
+    "Enable Faster Portals": {
+      "src": "Enable Faster Portals",
+      "zh": "启用传送门加速",
+      "seg": "tips"
+    },
+    "Uses the portal profile below. Turn this Off to keep vanilla portal timing.": {
+      "src": "Uses the portal profile below. Turn this Off to keep vanilla portal timing.",
+      "zh": "开启后使用下方配置。关闭后使用原版传送门耗时。",
+      "seg": "tips"
+    },
+    "Enable Faster Dungeons": {
+      "src": "Enable Faster Dungeons",
+      "zh": "启用地牢出入加速",
+      "seg": "tips"
+    },
+    "Uses the dungeon profile below. Turn this Off to keep vanilla dungeon timing.": {
+      "src": "Uses the dungeon profile below. Turn this Off to keep vanilla dungeon timing.",
+      "zh": "开启后使用下方配置。关闭后使用原版地牢出入耗时。",
+      "seg": "tips"
+    },
+    "Portal Fade Time": {
+      "src": "Portal Fade Time",
+      "zh": "传送门画面渐变时间",
+      "seg": "tips"
+    },
+    "Seconds used for the portal fade in and fade out.": {
+      "src": "Seconds used for the portal fade in and fade out.",
+      "zh": "通过传送门时画面淡入、淡出的时间（秒）。",
+      "seg": "tips"
+    },
+    "Portal Load Safety Delay": {
+      "src": "Portal Load Safety Delay",
+      "zh": "传送门加载安全延迟",
+      "seg": "tips"
+    },
+    "Extra time to wait after the destination has loaded before revealing a portal.": {
+      "src": "Extra time to wait after the destination has loaded before revealing a portal.",
+      "zh": "目的地加载完成后，到画面重新显示前的额外等待时间。",
+      "seg": "tips"
+    },
+    "Dungeon Fade Time": {
+      "src": "Dungeon Fade Time",
+      "zh": "地牢画面渐变时间",
+      "seg": "tips"
+    },
+    "Seconds used for the dungeon fade in and fade out.": {
+      "src": "Seconds used for the dungeon fade in and fade out.",
+      "zh": "出入地牢时画面淡入、淡出的时间（秒）。",
+      "seg": "tips"
+    },
+    "Dungeon Load Safety Delay": {
+      "src": "Dungeon Load Safety Delay",
+      "zh": "地牢加载安全延迟",
+      "seg": "tips"
+    },
+    "Extra time to wait after a dungeon has loaded.": {
+      "src": "Extra time to wait after a dungeon has loaded.",
+      "zh": "地牢加载完成后的额外等待时间。",
+      "seg": "tips"
+    },
+    "Arrival Safety": {
+      "src": "Arrival Safety",
+      "zh": "抵达安全",
+      "seg": "tips"
+    },
+    "Controls how much of the destination must load before you appear. FullWorld (safest): waits for the ground, buildings and objects. TerrainOnly: waits for the ground only; buildings may appear just after you arrive. Immediate (fastest): arrives right away; you may briefly see the area loading.": {
+      "src": "Controls how much of the destination must load before you appear. FullWorld (safest): waits for the ground, buildings and objects. TerrainOnly: waits for the ground only; buildings may appear just after you arrive. Immediate (fastest): arrives right away; you may briefly see the area loading.",
+      "zh": "控制抵达前需要加载的内容。「完整场景」（最安全）会等待地面、建筑和物体加载。「仅地形」只等待地面加载，建筑可能在抵达后才出现。「立即抵达」（最快）直接抵达，可能看到场景仍在加载。",
+      "seg": "tips"
+    },
+    "Safety": {
+      "src": "Safety",
+      "zh": "安全",
+      "seg": "tips"
+    },
+    "FullWorld": {
+      "src": "FullWorld",
+      "zh": "完整场景",
+      "seg": "tips"
+    },
+    "TerrainOnly": {
+      "src": "TerrainOnly",
+      "zh": "仅地形",
+      "seg": "tips"
+    },
+    "Immediate": {
+      "src": "Immediate",
+      "zh": "立即抵达",
+      "seg": "tips"
+    },
+    "Enable Teleport Diagnostics": {
+      "src": "Enable Teleport Diagnostics",
+      "zh": "启用传送诊断",
+      "seg": "tips"
+    },
+    "Writes one summary for each completed teleport. Intended for troubleshooting only.": {
+      "src": "Writes one summary for each completed teleport. Intended for troubleshooting only.",
+      "zh": "每次传送完成后写入一条摘要，用于故障排查。",
+      "seg": "tips"
+    },
+    "Diagnostics": {
+      "src": "Diagnostics",
+      "zh": "诊断",
+      "seg": "tips"
+    },
+    "When On, the server's synchronized TeleportCreatures settings are enforced for connected clients. [Server synchronized]": {
+      "src": "When On, the server's synchronized TeleportCreatures settings are enforced for connected clients. [Server synchronized]",
+      "zh": "开启后，已连接的客户端将遵守服务器同步的 TeleportCreatures 设置。[与服务器同步]",
+      "seg": "tips"
+    },
+    "Enable Mod": {
+      "src": "Enable Mod",
+      "zh": "启用 MOD",
+      "seg": "tips"
+    },
+    "Master switch for TeleportCreatures portal transport. [Server synchronized]": {
+      "src": "Master switch for TeleportCreatures portal transport. [Server synchronized]",
+      "zh": "友方与敌方生物传送总开关。[与服务器同步]",
+      "seg": "tips"
+    },
+    "Allies Display": {
+      "src": "Allies Display",
+      "zh": "友方生物提示",
+      "seg": "tips"
+    },
+    "Portal Message Mode": {
+      "src": "Portal Message Mode",
+      "zh": "传送门提示模式",
+      "seg": "tips"
+    },
+    "Shows a local live count of eligible allies while you stand in an active portal. No messages hides it.": {
+      "src": "Shows a local live count of eligible allies while you stand in an active portal. No messages hides it.",
+      "zh": "在启用的传送门内显示附近符合条件的友方生物数量。选择「不显示消息」可隐藏此提示。",
+      "seg": "tips"
+    },
+    "Enemies Display": {
+      "src": "Enemies Display",
+      "zh": "敌人提示",
+      "seg": "tips"
+    },
+    "Transport Message Mode": {
+      "src": "Transport Message Mode",
+      "zh": "传送提示模式",
+      "seg": "tips"
+    },
+    "Local-only layout for the live enemy preview and completion message. Top left places the preview below the allies counter; the completion result uses the Valheim queue.": {
+      "src": "Local-only layout for the live enemy preview and completion message. Top left places the preview below the allies counter; the completion result uses the Valheim queue.",
+      "zh": "在本机显示敌人预览和传送完成提示。选择「左上角」时，预览将显示在友方生物计数下方，完成提示将进入游戏消息队列。",
+      "seg": "tips"
+    },
+    "Controls": {
+      "src": "Controls",
+      "zh": "操作",
+      "seg": "tips"
+    },
+    "Previous Allies Mode Hotkey": {
+      "src": "Previous Allies Mode Hotkey",
+      "zh": "上一个友方随行模式快捷键",
+      "seg": "tips"
+    },
+    "Hotkey to cycle to the previous allies mode. [Local only]": {
+      "src": "Hotkey to cycle to the previous allies mode. [Local only]",
+      "zh": "切换到上一个友方生物随行模式的快捷键。[仅本机]",
+      "seg": "tips"
+    },
+    "Next Allies Mode Hotkey": {
+      "src": "Next Allies Mode Hotkey",
+      "zh": "下一个友方随行模式快捷键",
+      "seg": "tips"
+    },
+    "Hotkey to cycle to the next allies mode. [Local only]": {
+      "src": "Hotkey to cycle to the next allies mode. [Local only]",
+      "zh": "切换到下一个友方生物随行模式的快捷键。[仅本机]",
+      "seg": "tips"
+    },
+    "Enable Creature Teleport Diagnostics": {
+      "src": "Enable Creature Teleport Diagnostics",
+      "zh": "启用生物传送诊断",
+      "seg": "tips"
+    },
+    "Writes capture, arrival, and per-animal placement details to this machine's log.": {
+      "src": "Writes capture, arrival, and per-animal placement details to this machine's log.",
+      "zh": "将生物选取、抵达及逐只动物的落点详情写入本机日志。",
+      "seg": "tips"
+    },
+    "Log Skipped Animals": {
+      "src": "Log Skipped Animals",
+      "zh": "记录未传送的动物",
+      "seg": "tips"
+    },
+    "When diagnostics are enabled, writes an individual reason for each animal not transported.": {
+      "src": "When diagnostics are enabled, writes an individual reason for each animal not transported.",
+      "zh": "启用诊断后，为每只未传送的动物记录具体原因。",
+      "seg": "tips"
+    },
+    "Profile Creature Transport": {
+      "src": "Profile Creature Transport",
+      "zh": "统计生物传送性能",
+      "seg": "tips"
+    },
+    "When diagnostics are enabled, writes one timing and work-count summary for each creature transport.": {
+      "src": "When diagnostics are enabled, writes one timing and work-count summary for each creature transport.",
+      "zh": "启用诊断后，为每次生物传送记录耗时及处理数量摘要。",
+      "seg": "tips"
+    },
+    "When On (default), the server's synchronized TeleportCarts settings are enforced for connected clients. [Server synchronized]": {
+      "src": "When On (default), the server's synchronized TeleportCarts settings are enforced for connected clients. [Server synchronized]",
+      "zh": "开启后（默认），已连接的客户端将遵守服务器同步的 TeleportCarts 设置。[与服务器同步]",
+      "seg": "tips"
+    },
+    "Master switch for TeleportCarts cart transport. [Server synchronized]": {
+      "src": "Master switch for TeleportCarts cart transport. [Server synchronized]",
+      "zh": "板车传送总开关。[与服务器同步]",
+      "seg": "tips"
+    },
+    "Teleport Nearest Cart Hotkey": {
+      "src": "Teleport Nearest Cart Hotkey",
+      "zh": "传送最近板车的快捷键",
+      "seg": "tips"
+    },
+    "Hotkey to teleport the nearest unattached cart when hovering over a portal or dungeon entrance. [Local only]": {
+      "src": "Hotkey to teleport the nearest unattached cart when hovering over a portal or dungeon entrance. [Local only]",
+      "zh": "指向传送门或地牢入口时，按此快捷键传送最近的未连接板车。[仅本机]",
+      "seg": "tips"
+    },
+    "Enable Cart Teleport Diagnostics": {
+      "src": "Enable Cart Teleport Diagnostics",
+      "zh": "启用板车传送诊断",
+      "seg": "tips"
+    },
+    "Writes transition capture, landing position, and reattach details to this machine's log.": {
+      "src": "Writes transition capture, landing position, and reattach details to this machine's log.",
+      "zh": "将传送检测、落点和重新连接详情写入本机日志。",
+      "seg": "tips"
+    },
+    "When On, the server's synchronized TeleportBoats settings are enforced for connected clients. [Server synchronized]": {
+      "src": "When On, the server's synchronized TeleportBoats settings are enforced for connected clients. [Server synchronized]",
+      "zh": "开启后，已连接的客户端将遵守服务器同步的 TeleportBoats 设置。[与服务器同步]",
+      "seg": "tips"
+    },
+    "Master switch for TeleportBoats boat transport. [Server synchronized]": {
+      "src": "Master switch for TeleportBoats boat transport. [Server synchronized]",
+      "zh": "船只传送总开关。[与服务器同步]",
+      "seg": "tips"
+    },
+    "Teleport Boat Hotkey": {
+      "src": "Teleport Boat Hotkey",
+      "zh": "船只传送快捷键",
+      "seg": "tips"
+    },
+    "Hotkey to teleport the nearest unoccupied boat when hovering over a portal or dungeon entrance with water at the destination. [Local only]": {
+      "src": "Hotkey to teleport the nearest unoccupied boat when hovering over a portal or dungeon entrance with water at the destination. [Local only]",
+      "zh": "指向传送门或地牢入口时，按此快捷键传送最近的无人船只。目的地必须有水。[仅本机]",
+      "seg": "tips"
+    },
+    "Enable Boat Teleport Diagnostics": {
+      "src": "Enable Boat Teleport Diagnostics",
+      "zh": "启用船只传送诊断",
+      "seg": "tips"
+    },
+    "Writes transition capture, water, and landing details to this machine's bepinex log.": {
+      "src": "Writes transition capture, water, and landing details to this machine's bepinex log.",
+      "zh": "将传送检测、水域和落点详情写入本机 BepInEx 日志。",
+      "seg": "tips"
+    },
+    "Log Boat Teleport Destination": {
+      "src": "Log Boat Teleport Destination",
+      "zh": "记录船只传送目的地",
+      "seg": "tips"
+    },
+    "Writes one concise line with the boat prefab and landing coordinates when the destination is observed after teleport. [Local only]": {
+      "src": "Writes one concise line with the boat prefab and landing coordinates when the destination is observed after teleport. [Local only]",
+      "zh": "传送后确认落点时，记录船只预制体和落点坐标。[仅本机]",
+      "seg": "tips"
+    },
+    "Enforce Server Settings": {
+      "src": "Enforce Server Settings",
+      "zh": "强制使用服务器设置",
+      "seg": "tips"
+    },
+    "Log Creature Transport Details": {
+      "src": "Log Creature Transport Details",
+      "zh": "记录生物传送详情",
+      "seg": "tips"
+    },
+    "Log Cart Transport Details": {
+      "src": "Log Cart Transport Details",
+      "zh": "记录板车传送详情",
+      "seg": "tips"
+    },
+    "Log Skipped Creatures": {
+      "src": "Log Skipped Creatures",
+      "zh": "记录未传送的生物",
+      "seg": "tips"
+    },
+    "Ally Preview Position": {
+      "src": "Ally Preview Position",
+      "zh": "友方生物预览位置",
+      "seg": "tips"
+    },
+    "Enemy Preview and Completion Messages": {
+      "src": "Enemy Preview and Completion Messages",
+      "zh": "敌人预览和完成提示",
+      "seg": "tips"
+    },
+    "Previous Ally Mode Hotkey": {
+      "src": "Previous Ally Mode Hotkey",
+      "zh": "上一个友方随行模式快捷键",
+      "seg": "tips"
+    },
+    "Next Ally Mode Hotkey": {
+      "src": "Next Ally Mode Hotkey",
+      "zh": "下一个友方随行模式快捷键",
+      "seg": "tips"
+    },
+    "Turns this module's transport features on or off. [Server synchronized]": {
+      "src": "Turns this module's transport features on or off. [Server synchronized]",
+      "zh": "开启或关闭此模块的传送功能。[与服务器同步]",
+      "seg": "tips"
+    },
+    "Turns QuickTeleport on or off for everyone. [Server synchronized]": {
+      "src": "Turns QuickTeleport on or off for everyone. [Server synchronized]",
+      "zh": "为所有玩家开启或关闭快速传送。[与服务器同步]",
+      "seg": "tips"
+    },
+    " (server disabled)": {
+      "src": " (server disabled)",
+      "zh": "（服务器已禁用）",
+      "seg": "tips"
+    },
+    "Competes with QuickTeleport timing and loading.": {
+      "src": "Competes with QuickTeleport timing and loading.",
+      "zh": "与快速传送的计时和加载功能冲突。",
+      "seg": "tips"
+    },
+    "Remove the overlapping mod or disable its overlapping features, then restart.": {
+      "src": "Remove the overlapping mod or disable its overlapping features, then restart.",
+      "zh": "请移除冲突的 MOD，或关闭其中重叠的功能，然后重启。",
+      "seg": "tips"
+    },
+    "Overlapping transport rules.": {
+      "src": "Overlapping transport rules.",
+      "zh": "传送规则重叠。",
+      "seg": "tips"
+    },
+    "Remove it or disable overlapping features, then restart.": {
+      "src": "Remove it or disable overlapping features, then restart.",
+      "zh": "请移除此 MOD，或关闭其中重叠的功能，然后重启。",
+      "seg": "tips"
+    },
+    "Warning": {
+      "src": "Warning",
+      "zh": "警告",
+      "seg": "tips"
+    },
+    "Error": {
+      "src": "Error",
+      "zh": "错误",
+      "seg": "tips"
+    },
+    "Buildings and other objects may appear after arrival.": {
+      "src": "Buildings and other objects may appear after arrival.",
+      "zh": "建筑及其他物体可能在抵达后才出现。",
+      "seg": "tips"
+    },
+    "The destination may not be loaded when you arrive. You could fall through unloaded terrain.": {
+      "src": "The destination may not be loaded when you arrive. You could fall through unloaded terrain.",
+      "zh": "抵达时，目的地可能尚未加载。你可能从未加载的地形中掉落。",
+      "seg": "tips"
+    },
+    "No extra wait after loading. Buildings and objects may still appear late. Set this to 0.5 seconds if that happens.": {
+      "src": "No extra wait after loading. Buildings and objects may still appear late. Set this to 0.5 seconds if that happens.",
+      "zh": "加载后不再额外等待。建筑和物体可能稍晚出现，遇到这种情况可设为 0.5 秒。",
+      "seg": "tips"
+    },
+    "Basements is not installed. Basement preferences are retained for future use.": {
+      "src": "Basements is not installed. Basement preferences are retained for future use.",
+      "zh": "未安装 Basements。地下室偏好已保留，安装后可用。",
+      "seg": "tips"
+    },
+    "The creature module is off. Saved preferences are retained.": {
+      "src": "The creature module is off. Saved preferences are retained.",
+      "zh": "生物模块已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Ally transport is off. Saved preferences are retained.": {
+      "src": "Ally transport is off. Saved preferences are retained.",
+      "zh": "友方生物传送已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Portal ally transport is off. Saved preferences are retained.": {
+      "src": "Portal ally transport is off. Saved preferences are retained.",
+      "zh": "友方生物通过传送门已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Dungeon ally transport is off. Saved preferences are retained.": {
+      "src": "Dungeon ally transport is off. Saved preferences are retained.",
+      "zh": "友方生物出入地牢已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Basement ally transport is off. Saved preferences are retained.": {
+      "src": "Basement ally transport is off. Saved preferences are retained.",
+      "zh": "友方生物出入地下室已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Enemy transport is off. Saved preferences are retained.": {
+      "src": "Enemy transport is off. Saved preferences are retained.",
+      "zh": "敌人传送已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "The cart module is off. Saved preferences are retained.": {
+      "src": "The cart module is off. Saved preferences are retained.",
+      "zh": "板车模块已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Cart transport is off. Saved preferences are retained.": {
+      "src": "Cart transport is off. Saved preferences are retained.",
+      "zh": "板车传送已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Portal cart transport is off. Saved preferences are retained.": {
+      "src": "Portal cart transport is off. Saved preferences are retained.",
+      "zh": "板车通过传送门已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Dungeon cart transport is off. Saved preferences are retained.": {
+      "src": "Dungeon cart transport is off. Saved preferences are retained.",
+      "zh": "板车出入地牢已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Basement cart transport is off. Saved preferences are retained.": {
+      "src": "Basement cart transport is off. Saved preferences are retained.",
+      "zh": "板车出入地下室已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "The boat module is off. Saved preferences are retained.": {
+      "src": "The boat module is off. Saved preferences are retained.",
+      "zh": "船只模块已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Boat transport is off. Saved preferences are retained.": {
+      "src": "Boat transport is off. Saved preferences are retained.",
+      "zh": "船只传送已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Portal boat transport is off. Saved preferences are retained.": {
+      "src": "Portal boat transport is off. Saved preferences are retained.",
+      "zh": "船只通过传送门已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Dungeon boat transport is off. Saved preferences are retained.": {
+      "src": "Dungeon boat transport is off. Saved preferences are retained.",
+      "zh": "船只出入地牢已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Player filters only restrict server policy. Placement and enemy transport remain server-owned; Deny wins.": {
+      "src": "Player filters only restrict server policy. Placement and enemy transport remain server-owned; Deny wins.",
+      "zh": "玩家筛选条件只能在服务器规则上进一步限制。落点与敌人传送由服务器控制，拒绝规则优先。",
+      "seg": "tips"
+    },
+    "Server Portal Behavior": {
+      "src": "Server Portal Behavior",
+      "zh": "服务器传送门行为",
+      "seg": "tips"
+    },
+    "View Server Settings": {
+      "src": "View Server Settings",
+      "zh": "查看服务器设置",
+      "seg": "tips"
+    },
+    "Unknown": {
+      "src": "Unknown",
+      "zh": "未知",
+      "seg": "tips"
+    },
+    "No messages": {
+      "src": "No messages",
+      "zh": "不显示消息",
+      "seg": "tips"
+    },
+    "Top left": {
+      "src": "Top left",
+      "zh": "左上角",
+      "seg": "tips"
+    },
+    "Top center": {
+      "src": "Top center",
+      "zh": "顶部居中",
+      "seg": "tips"
+    },
+    "Center": {
+      "src": "Center",
+      "zh": "屏幕正中",
+      "seg": "tips"
+    },
+    "Only the host or a native server admin can edit server settings.": {
+      "src": "Only the host or a native server admin can edit server settings.",
+      "zh": "只有主机玩家或游戏原生服务器管理员才能编辑服务器设置。",
+      "seg": "tips"
+    },
+    "Invalid": {
+      "src": "Invalid",
+      "zh": "无效",
+      "seg": "tips"
+    },
+    "Denied": {
+      "src": "Denied",
+      "zh": "已拒绝",
+      "seg": "tips"
+    },
+    "Conflict": {
+      "src": "Conflict",
+      "zh": "冲突",
+      "seg": "tips"
+    },
+    "Unknown request": {
+      "src": "Unknown request",
+      "zh": "未知请求",
+      "seg": "tips"
+    },
+    "Busy": {
+      "src": "Busy",
+      "zh": "忙碌",
+      "seg": "tips"
+    },
+    "Only the host or a server administrator can change this policy.": {
+      "src": "Only the host or a server administrator can change this policy.",
+      "zh": "只有主机玩家或服务器管理员才能更改此规则。",
+      "seg": "tips"
+    },
+    "Portal settings": {
+      "src": "Portal settings",
+      "zh": "传送门设置",
+      "seg": "tips"
+    },
+    "Portal detection": {
+      "src": "Portal detection",
+      "zh": "传送门感应",
+      "seg": "tips"
+    },
+    "Portal sound": {
+      "src": "Portal sound",
+      "zh": "传送门音效",
+      "seg": "tips"
+    },
+    "Portal interaction reach": {
+      "src": "Portal interaction reach",
+      "zh": "传送门交互距离",
+      "seg": "tips"
+    },
+    "Dungeon entrances": {
+      "src": "Dungeon entrances",
+      "zh": "地牢入口",
+      "seg": "tips"
+    },
+    "Portal Activation Distance": {
+      "src": "Portal Activation Distance",
+      "zh": "传送门激活距离",
+      "seg": "tips"
+    },
+    "Portal sound volume": {
+      "src": "Portal sound volume",
+      "zh": "传送门音量",
+      "seg": "tips"
+    },
+    "Increase interaction hover distance by": {
+      "src": "Increase interaction hover distance by",
+      "zh": "增加交互距离",
+      "seg": "tips"
+    },
+    "Sets how far from the portal you can be to activate its target-found signal. Default: 5 m. Range: 0 to 10 m.": {
+      "src": "Sets how far from the portal you can be to activate its target-found signal. Default: 5 m. Range: 0 to 10 m.",
+      "zh": "设置玩家距离传送门多远时触发已找到目标的信号。默认 5 米，范围 0–10 米。",
+      "seg": "tips"
+    },
+    "Volume relative to Valheim's original portal sound: 100% is the game default and 0% is muted.": {
+      "src": "Volume relative to Valheim's original portal sound: 100% is the game default and 0% is muted.",
+      "zh": "相对原版传送门音效的音量。100% 为游戏默认音量，0% 为静音。",
+      "seg": "tips"
+    },
+    "Adds the selected amount, up to 2 m, to Valheim's normal portal interaction reach.": {
+      "src": "Adds the selected amount, up to 2 m, to Valheim's normal portal interaction reach.",
+      "zh": "在原版传送门交互距离上增加所选数值，最多增加 2 米。",
+      "seg": "tips"
+    },
+    "Adds the selected amount, up to 2 m, to Valheim's normal dungeon entrance interaction reach.": {
+      "src": "Adds the selected amount, up to 2 m, to Valheim's normal dungeon entrance interaction reach.",
+      "zh": "在原版地牢入口交互距离上增加所选数值，最多增加 2 米。",
+      "seg": "tips"
+    },
+    "These controls affect only this client. Portal and dungeon destinations, teleport timing, and arrival behavior stay unchanged.": {
+      "src": "These controls affect only this client. Portal and dungeon destinations, teleport timing, and arrival behavior stay unchanged.",
+      "zh": "这些设置仅影响本机的交互距离、传送门感应和音量。",
+      "seg": "tips"
+    },
+    "Changes apply immediately and save automatically to this client.": {
+      "src": "Changes apply immediately and save automatically to this client.",
+      "zh": "改动立即生效，并自动保存在本机。",
+      "seg": "tips"
+    },
+    "Compact": {
+      "src": "Compact",
+      "zh": "紧凑",
+      "seg": "tips"
+    },
+    "Expanded": {
+      "src": "Expanded",
+      "zh": "展开",
+      "seg": "tips"
+    },
+    "Bring Carts Your Allies Pull": {
+      "src": "Bring Carts Your Allies Pull",
+      "zh": "携带友方生物拉动的板车",
+      "seg": "tips"
+    },
+    "Bring the Cart Your Mount Pulls": {
+      "src": "Bring the Cart Your Mount Pulls",
+      "zh": "携带当前坐骑拉动的板车",
+      "seg": "tips"
+    },
+    "Allow Carts Pulled by Traveling Allies": {
+      "src": "Allow Carts Pulled by Traveling Allies",
+      "zh": "允许随行友方生物拉动的板车一起传送",
+      "seg": "tips"
+    },
+    "Allow the Cart Pulled by a Ridden Mount": {
+      "src": "Allow the Cart Pulled by a Ridden Mount",
+      "zh": "允许当前坐骑拉动的板车一起传送",
+      "seg": "tips"
+    },
+    "Your preference for taking the cart your mount pulls, subject to server rules.": {
+      "src": "Your preference for taking the cart your mount pulls, subject to server rules.",
+      "zh": "设置是否携带你的坐骑拉动的板车，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Allows a cart pulled by the mount a player rides to travel with that player.": {
+      "src": "Allows a cart pulled by the mount a player rides to travel with that player.",
+      "zh": "允许玩家当前坐骑拉动的板车与玩家一起传送。",
+      "seg": "tips"
+    },
+    "Your preference for taking carts that your traveling allies pull, subject to server rules.": {
+      "src": "Your preference for taking carts that your traveling allies pull, subject to server rules.",
+      "zh": "设置是否携带随行友方生物拉动的板车，受服务器规则限制。",
+      "seg": "tips"
+    },
+    "Allows a cart pulled by an ally that travels with a player to travel with that player.": {
+      "src": "Allows a cart pulled by an ally that travels with a player to travel with that player.",
+      "zh": "允许随玩家传送的友方生物拉动的板车一同传送。",
+      "seg": "tips"
+    },
+    "Reset portal settings?": {
+      "src": "Reset portal settings?",
+      "zh": "重置传送门设置？",
+      "seg": "tips"
+    },
+    "Restores this client's portal and dungeon settings to their defaults. This applies immediately.": {
+      "src": "Restores this client's portal and dungeon settings to their defaults. This applies immediately.",
+      "zh": "将本机的传送门和地牢设置恢复为默认值，立即生效。",
+      "seg": "tips"
+    },
+    "Reset settings": {
+      "src": "Reset settings",
+      "zh": "重置设置",
+      "seg": "tips"
+    },
+    "Resetting replaces this module's draft in the current scope. It does not save. Choose Save module or Save All to apply the defaults.": {
+      "src": "Resetting replaces this module's draft in the current scope. It does not save. Choose Save module or Save All to apply the defaults.",
+      "zh": "重置会替换当前范围内本模块的草稿。选择「保存模块」或「全部保存」后生效。",
+      "seg": "tips"
+    },
+    "Player filters": {
+      "src": "Player filters",
+      "zh": "玩家筛选条件",
+      "seg": "tips"
+    },
+    "Config": {
+      "src": "Config",
+      "zh": "设置",
+      "seg": "tips"
+    },
+    "TeleportEverything settings": {
+      "src": "TeleportEverything settings",
+      "zh": "全能传送设置",
+      "seg": "tips"
+    },
+    "Layout": {
+      "src": "Layout",
+      "zh": "布局",
+      "seg": "tips"
+    },
+    "Save": {
+      "src": "Save",
+      "zh": "保存",
+      "seg": "tips"
+    },
+    "Changes on this tab are saved automatically.": {
+      "src": "Changes on this tab are saved automatically.",
+      "zh": "此标签页的改动会自动保存。",
+      "seg": "tips"
+    },
+    "OdinsUndercroft is not installed. Its dungeon preferences are retained for future use.": {
+      "src": "OdinsUndercroft is not installed. Its dungeon preferences are retained for future use.",
+      "zh": "未安装 OdinsUndercroft。其地牢偏好已保留，安装后可用。",
+      "seg": "tips"
+    },
+    "Pulled by Creatures": {
+      "src": "Pulled by Creatures",
+      "zh": "生物拉车",
+      "seg": "tips"
+    },
+    "Creatures pulling carts": {
+      "src": "Creatures pulling carts",
+      "zh": "拉动板车的生物",
+      "seg": "tips"
+    },
+    "OdinHorse and BeastsOfBurdenNeo let creatures pull carts; one of them is enough. Without such a mod these settings have no effect and are kept for later.": {
+      "src": "OdinHorse and BeastsOfBurdenNeo let creatures pull carts; one of them is enough. Without such a mod these settings have no effect and are kept for later.",
+      "zh": "安装 OdinHorse 或 BeastsOfBurdenNeo 任意一个即可让生物拉车。这些设置会保留，安装任一 MOD 后生效。",
+      "seg": "tips"
+    },
+    "Teleport Everything": {
+      "src": "Teleport Everything",
+      "zh": "全能传送",
+      "seg": "tips"
+    },
+    "Read and compare": {
+      "src": "Read and compare",
+      "zh": "读取并比较",
+      "seg": "tips"
+    },
+    "Local only • Changes apply immediately and save automatically to this client.": {
+      "src": "Local only • Changes apply immediately and save automatically to this client.",
+      "zh": "仅本机 · 改动立即生效并自动保存。",
+      "seg": "tips"
+    },
+    "Allowed Creatures": {
+      "src": "Allowed Creatures",
+      "zh": "允许的生物",
+      "seg": "tips"
+    },
+    "Blocked Creatures": {
+      "src": "Blocked Creatures",
+      "zh": "禁止的生物",
+      "seg": "tips"
+    },
+    "Portal Tags": {
+      "src": "Portal Tags",
+      "zh": "传送门标签",
+      "seg": "tips"
+    },
+    "Portal Types": {
+      "src": "Portal Types",
+      "zh": "传送门类型",
+      "seg": "tips"
+    },
+    "Mounts": {
+      "src": "Mounts",
+      "zh": "坐骑",
+      "seg": "tips"
+    },
+    "Transport Your Mount": {
+      "src": "Transport Your Mount",
+      "zh": "携带你的坐骑",
+      "seg": "tips"
+    },
+    "Allow Mount Transport": {
+      "src": "Allow Mount Transport",
+      "zh": "允许坐骑随行",
+      "seg": "tips"
+    },
+    "Allowed Mounts": {
+      "src": "Allowed Mounts",
+      "zh": "允许随行的坐骑",
+      "seg": "tips"
+    },
+    "Blocked Mounts": {
+      "src": "Blocked Mounts",
+      "zh": "禁止随行的坐骑",
+      "seg": "tips"
+    },
+    "Transport Mount Transport Through Portals": {
+      "src": "Transport Mount Transport Through Portals",
+      "zh": "携带坐骑通过传送门",
+      "seg": "tips"
+    },
+    "Allow Mount Transport Through Portals": {
+      "src": "Allow Mount Transport Through Portals",
+      "zh": "允许坐骑通过传送门",
+      "seg": "tips"
+    },
+    "Transport Mount Transport Through Dungeons": {
+      "src": "Transport Mount Transport Through Dungeons",
+      "zh": "携带坐骑出入地牢",
+      "seg": "tips"
+    },
+    "Allow Mount Transport Through Dungeons": {
+      "src": "Allow Mount Transport Through Dungeons",
+      "zh": "允许坐骑出入地牢",
+      "seg": "tips"
+    },
+    "Transport Mount Transport Through Basements": {
+      "src": "Transport Mount Transport Through Basements",
+      "zh": "携带坐骑出入地下室",
+      "seg": "tips"
+    },
+    "Allow Mount Transport Through Basements": {
+      "src": "Allow Mount Transport Through Basements",
+      "zh": "允许坐骑出入地下室",
+      "seg": "tips"
+    },
+    "Keep riding through portals and dungeon entrances. Your preference can turn this off, but cannot override the server's rules.": {
+      "src": "Keep riding through portals and dungeon entrances. Your preference can turn this off, but cannot override the server's rules.",
+      "zh": "骑乘时可通过传送门及地牢入口。可在个人设置中关闭此功能，传送仍受服务器规则限制。",
+      "seg": "tips"
+    },
+    "The server setting that lets riders keep their tamed mount through teleports.": {
+      "src": "The server setting that lets riders keep their tamed mount through teleports.",
+      "zh": "由服务器统一控制玩家传送时能否继续骑乘已驯服的坐骑。",
+      "seg": "tips"
+    },
+    "Choose matching creature prefabs. Use all or * for all. A mount on the blocked list cannot be transported, even if it matches this list.": {
+      "src": "Choose matching creature prefabs. Use all or * for all. A mount on the blocked list cannot be transported, even if it matches this list.",
+      "zh": "选择匹配的生物预制体。使用 all 或 * 匹配全部。禁止列表中的坐骑不可随行，即使也匹配此列表。",
+      "seg": "tips"
+    },
+    "Matching mounts never travel with you; you are dismounted so the teleport still works.": {
+      "src": "Matching mounts never travel with you; you are dismounted so the teleport still works.",
+      "zh": "匹配此列表的坐骑不会随行。你会先下马，再继续传送。",
+      "seg": "tips"
+    },
+    "Controls riding through portals.": {
+      "src": "Controls riding through portals.",
+      "zh": "控制能否骑乘坐骑通过传送门。",
+      "seg": "tips"
+    },
+    "Controls riding through dungeon entrances and exits.": {
+      "src": "Controls riding through dungeon entrances and exits.",
+      "zh": "控制能否骑乘坐骑出入地牢。",
+      "seg": "tips"
+    },
+    "Controls riding into or out of a supported basement.": {
+      "src": "Controls riding into or out of a supported basement.",
+      "zh": "控制能否骑乘坐骑出入受支持的地下室。",
+      "seg": "tips"
+    },
+    "Mount transport is off. Saved preferences are retained.": {
+      "src": "Mount transport is off. Saved preferences are retained.",
+      "zh": "坐骑传送已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Portal mount transport is off. Saved preferences are retained.": {
+      "src": "Portal mount transport is off. Saved preferences are retained.",
+      "zh": "坐骑通过传送门已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Dungeon mount transport is off. Saved preferences are retained.": {
+      "src": "Dungeon mount transport is off. Saved preferences are retained.",
+      "zh": "坐骑出入地牢已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Basement mount transport is off. Saved preferences are retained.": {
+      "src": "Basement mount transport is off. Saved preferences are retained.",
+      "zh": "坐骑出入地下室已关闭。已保存的偏好会保留。",
+      "seg": "tips"
+    },
+    "Search prefabs or add custom IDs / * and ? patterns. Deny takes precedence.": {
+      "src": "Search prefabs or add custom IDs / * and ? patterns. Deny takes precedence.",
+      "zh": "搜索预制体，或添加自定义 ID 及 *、? 通配符。拒绝规则优先。",
+      "seg": "tips"
+    },
+    "Lower priority wins; ties use list order. Tags and prefabs both match. Null Allow inherits; an empty Allow denies all.": {
+      "src": "Lower priority wins; ties use list order. Tags and prefabs both match. Null Allow inherits; an empty Allow denies all.",
+      "zh": "优先级数字越小越先匹配，相同时按列表顺序。标签和预制体必须同时匹配。允许列表为 null 时继承基础规则，为空列表时拒绝全部。",
+      "seg": "tips"
+    },
+    "Server limit for how far from you allies can be found.": {
+      "src": "Server limit for how far from you allies can be found.",
+      "zh": "服务器允许的最大友方生物搜索距离，以玩家为中心。",
+      "seg": "tips"
+    },
+    "Maximum distance from you for eligible enemies to be found.": {
+      "src": "Maximum distance from you for eligible enemies to be found.",
+      "zh": "搜索符合条件的敌人时允许的最大距离，以玩家为中心。",
+      "seg": "tips"
+    },
+    "Server limit for the vertical distance used to find allies.": {
+      "src": "Server limit for the vertical distance used to find allies.",
+      "zh": "服务器允许的最大友方生物垂直搜索距离。",
+      "seg": "tips"
+    },
+    "Maximum vertical distance used to find eligible enemies.": {
+      "src": "Maximum vertical distance used to find eligible enemies.",
+      "zh": "搜索符合条件的敌人时允许的最大垂直距离。",
+      "seg": "tips"
+    },
+    "How far from you to look for allies, up to the server's maximum.": {
+      "src": "How far from you to look for allies, up to the server's maximum.",
+      "zh": "以你为中心搜索友方生物的距离，受服务器上限限制。",
+      "seg": "tips"
+    },
+    "Vertical distance for finding allies, up to the server's maximum.": {
+      "src": "Vertical distance for finding allies, up to the server's maximum.",
+      "zh": "搜索友方生物的垂直距离，受服务器上限限制。",
+      "seg": "tips"
+    },
+    "Rules for which allies can use matching portals. Lower priority numbers win; ties follow list order.": {
+      "src": "Rules for which allies can use matching portals. Lower priority numbers win; ties follow list order.",
+      "zh": "规定哪些友方生物可以通过相符的传送门。优先级数字越小越先匹配，相同时按列表顺序。",
+      "seg": "tips"
+    },
+    "Rules for which enemies can use matching portals. Lower priority numbers win; ties follow list order.": {
+      "src": "Rules for which enemies can use matching portals. Lower priority numbers win; ties follow list order.",
+      "zh": "规定哪些敌人可以通过相符的传送门。优先级数字越小越先匹配，相同时按列表顺序。",
+      "seg": "tips"
+    },
+    "Maximum distance from the dungeon exit used to find a safe landing spot for allies.": {
+      "src": "Maximum distance from the dungeon exit used to find a safe landing spot for allies.",
+      "zh": "从地牢出口为友方生物寻找安全落点的最大距离。",
+      "seg": "tips"
+    },
+    "Maximum distance from the arrival point used to find a safe landing spot for allies in basements.": {
+      "src": "Maximum distance from the arrival point used to find a safe landing spot for allies in basements.",
+      "zh": "从抵达点为地下室内友方生物寻找安全落点的最大距离。",
+      "seg": "tips"
+    },
+    "Maximum distance from the arrival point used to find a safe landing spot for allies.": {
+      "src": "Maximum distance from the arrival point used to find a safe landing spot for allies.",
+      "zh": "从抵达点为友方生物寻找安全落点的最大距离。",
+      "seg": "tips"
+    },
+    "Maximum distance from the arrival point used to find a safe landing spot.": {
+      "src": "Maximum distance from the arrival point used to find a safe landing spot.",
+      "zh": "从抵达点寻找安全落点的最大距离。",
+      "seg": "tips"
+    },
+    "Maximum distance from the arrival point used to find a safe enemy landing spot.": {
+      "src": "Maximum distance from the arrival point used to find a safe enemy landing spot.",
+      "zh": "从抵达点为敌人寻找安全落点的最大距离。",
+      "seg": "tips"
+    },
+    "Maximum allowed height difference between the arrival point and landing spot.": {
+      "src": "Maximum allowed height difference between the arrival point and landing spot.",
+      "zh": "抵达点与落点允许的最大高度差。",
+      "seg": "tips"
+    },
+    "Minimum distance between you and a creature's landing spot.": {
+      "src": "Minimum distance between you and a creature's landing spot.",
+      "zh": "玩家与生物落点之间的最小距离。",
+      "seg": "tips"
+    },
+    "Minimum distance between creatures placed after arrival.": {
+      "src": "Minimum distance between creatures placed after arrival.",
+      "zh": "抵达后放置生物时的最小间距。",
+      "seg": "tips"
+    },
+    "Maximum distance from you to find a cart.": {
+      "src": "Maximum distance from you to find a cart.",
+      "zh": "以你为中心搜索板车的最大距离。",
+      "seg": "tips"
+    },
+    "Cart and Player Forward Offset": {
+      "src": "Cart and Player Forward Offset",
+      "zh": "板车与玩家向前偏移距离",
+      "seg": "tips"
+    },
+    "Sets how far ahead to place a detached cart and how far forward you move when an attached cart arrives. Must be greater than 0 and at most 20.": {
+      "src": "Sets how far ahead to place a detached cart and how far forward you move when an attached cart arrives. Must be greater than 0 and at most 20.",
+      "zh": "设置未连接板车在前方的放置距离，以及已连接板车抵达时玩家前移的距离。必须大于 0 且不超过 20。",
+      "seg": "tips"
+    },
+    "Distance to Reattach Cart": {
+      "src": "Distance to Reattach Cart",
+      "zh": "重新连接板车的距离",
+      "seg": "tips"
+    },
+    "Maximum distance used to find the cart for reattachment. Must be greater than 0 and at most 100.": {
+      "src": "Maximum distance used to find the cart for reattachment. Must be greater than 0 and at most 100.",
+      "zh": "寻找可重新连接板车的最大距离。必须大于 0 且不超过 100。",
+      "seg": "tips"
+    },
+    "Configuration applied.": {
+      "src": "Configuration applied.",
+      "zh": "配置已应用。",
+      "seg": "tips"
+    },
+    "Configuration files changed before the save. Reload before applying.": {
+      "src": "Configuration files changed before the save. Reload before applying.",
+      "zh": "保存前配置文件已被修改。请重新读取后再应用。",
+      "seg": "tips"
+    },
+    "The apply result is unknown. Reconcile with the module before retrying.": {
+      "src": "The apply result is unknown. Reconcile with the module before retrying.",
+      "zh": "暂时无法确认应用结果。请先与模块核对设置，再重试。",
+      "seg": "tips"
+    },
+    "The module rejected the candidate as invalid.": {
+      "src": "The module rejected the candidate as invalid.",
+      "zh": "模块拒绝了无效的草稿。",
+      "seg": "tips"
+    },
+    "The module denied this request.": {
+      "src": "The module denied this request.",
+      "zh": "模块拒绝了此请求。",
+      "seg": "tips"
+    },
+    "The module configuration changed; reload before applying.": {
+      "src": "The module configuration changed; reload before applying.",
+      "zh": "模块配置已发生变化。请重新读取后再应用。",
+      "seg": "tips"
+    },
+    "The module is busy; try again after refreshing its state.": {
+      "src": "The module is busy; try again after refreshing its state.",
+      "zh": "模块忙碌。请刷新其状态后重试。",
+      "seg": "tips"
+    },
+    "The module has not confirmed this request.": {
+      "src": "The module has not confirmed this request.",
+      "zh": "模块尚未确认此请求。",
+      "seg": "tips"
+    },
+    "Waiting for the module response.": {
+      "src": "Waiting for the module response.",
+      "zh": "正在等待模块响应。",
+      "seg": "tips"
+    },
+    "The module could not complete this request.": {
+      "src": "The module could not complete this request.",
+      "zh": "模块无法完成此请求。",
+      "seg": "tips"
+    },
+    "Configuration response request ID did not match.": {
+      "src": "Configuration response request ID did not match.",
+      "zh": "配置响应的请求 ID 不匹配。",
+      "seg": "tips"
+    },
+    "Maximum distance from you to find a boat.": {
+      "src": "Maximum distance from you to find a boat.",
+      "zh": "以你为中心搜索船只的最大距离。",
+      "seg": "tips"
+    },
+    "Minimum distance ahead of your arrival point for boat placement.": {
+      "src": "Minimum distance ahead of your arrival point for boat placement.",
+      "zh": "船只落点在抵达点前方的最小距离。",
+      "seg": "tips"
+    },
+    "Maximum distance from your arrival point to a boat landing candidate.": {
+      "src": "Maximum distance from your arrival point to a boat landing candidate.",
+      "zh": "从抵达点寻找船只落点的最大距离。",
+      "seg": "tips"
+    },
+    "Not Installed": {
+      "src": "Not Installed",
+      "zh": "未安装",
+      "seg": "tips"
+    },
+    "The module is disabled. Your values are retained.": {
+      "src": "The module is disabled. Your values are retained.",
+      "zh": "模块已禁用。已设置的值会保留。",
+      "seg": "tips"
+    },
+    "Advanced Configuration": {
+      "src": "Advanced Configuration",
+      "zh": "高级设置",
+      "seg": "tips"
+    },
+    "Allies / Teleport": {
+      "src": "Allies / Teleport",
+      "zh": "友方生物 / 传送",
+      "seg": "tips"
+    },
+    "Allies / Teleport / Portals": {
+      "src": "Allies / Teleport / Portals",
+      "zh": "友方生物 / 传送 / 传送门",
+      "seg": "tips"
+    },
+    "Allies / Teleport / Dungeons": {
+      "src": "Allies / Teleport / Dungeons",
+      "zh": "友方生物 / 传送 / 地牢",
+      "seg": "tips"
+    },
+    "Allies / Teleport / Basements": {
+      "src": "Allies / Teleport / Basements",
+      "zh": "友方生物 / 传送 / 地下室",
+      "seg": "tips"
+    },
+    "Enemies / Teleport": {
+      "src": "Enemies / Teleport",
+      "zh": "敌人 / 传送",
+      "seg": "tips"
+    },
+    "Enemies / Teleport / Portals": {
+      "src": "Enemies / Teleport / Portals",
+      "zh": "敌人 / 传送 / 传送门",
+      "seg": "tips"
+    },
+    "Enemies / Teleport / Dungeons": {
+      "src": "Enemies / Teleport / Dungeons",
+      "zh": "敌人 / 传送 / 地牢",
+      "seg": "tips"
+    },
+    "Enemies / Teleport / Basements": {
+      "src": "Enemies / Teleport / Basements",
+      "zh": "敌人 / 传送 / 地下室",
+      "seg": "tips"
+    },
+    "Mounts / Teleport": {
+      "src": "Mounts / Teleport",
+      "zh": "坐骑 / 传送",
+      "seg": "tips"
+    },
+    "Mounts / Teleport / Portals": {
+      "src": "Mounts / Teleport / Portals",
+      "zh": "坐骑 / 传送 / 传送门",
+      "seg": "tips"
+    },
+    "Mounts / Teleport / Dungeons": {
+      "src": "Mounts / Teleport / Dungeons",
+      "zh": "坐骑 / 传送 / 地牢",
+      "seg": "tips"
+    },
+    "Mounts / Teleport / Basements": {
+      "src": "Mounts / Teleport / Basements",
+      "zh": "坐骑 / 传送 / 地下室",
+      "seg": "tips"
+    },
+    "Carts / Teleport": {
+      "src": "Carts / Teleport",
+      "zh": "板车 / 传送",
+      "seg": "tips"
+    },
+    "Carts / Teleport / Portals": {
+      "src": "Carts / Teleport / Portals",
+      "zh": "板车 / 传送 / 传送门",
+      "seg": "tips"
+    },
+    "Carts / Teleport / Dungeons": {
+      "src": "Carts / Teleport / Dungeons",
+      "zh": "板车 / 传送 / 地牢",
+      "seg": "tips"
+    },
+    "Carts / Teleport / Basements": {
+      "src": "Carts / Teleport / Basements",
+      "zh": "板车 / 传送 / 地下室",
+      "seg": "tips"
+    },
+    "Carts / PulledByCreatures": {
+      "src": "Carts / PulledByCreatures",
+      "zh": "板车 / 生物拉车",
+      "seg": "tips"
+    },
+    "Boats / Teleport": {
+      "src": "Boats / Teleport",
+      "zh": "船只 / 传送",
+      "seg": "tips"
+    },
+    "Boats / Teleport / Portals": {
+      "src": "Boats / Teleport / Portals",
+      "zh": "船只 / 传送 / 传送门",
+      "seg": "tips"
+    },
+    "Boats / Teleport / Dungeons": {
+      "src": "Boats / Teleport / Dungeons",
+      "zh": "船只 / 传送 / 地牢",
+      "seg": "tips"
+    },
+    "Placement / Portals": {
+      "src": "Placement / Portals",
+      "zh": "落点 / 传送门",
+      "seg": "tips"
+    },
+    "Placement / Dungeons": {
+      "src": "Placement / Dungeons",
+      "zh": "落点 / 地牢",
+      "seg": "tips"
+    },
+    "Placement / Basements": {
+      "src": "Placement / Basements",
+      "zh": "落点 / 地下室",
+      "seg": "tips"
+    }
+  },
+  "tokens": {},
+  "patterns": [
+    {
+      "pattern": "\\AAllow Mount Transport(?: \\(server disabled\\)|（服务器已禁用）)\\z",
+      "replacement": "允许坐骑随行（服务器已禁用）",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\ATransport Your Mount(?: \\(server disabled\\)|（服务器已禁用）)\\z",
+      "replacement": "携带你的坐骑（服务器已禁用）",
+      "scope": "local"
+    },
+    {
+      "pattern": "\\AThe server could not process this request: (.+)\\z",
+      "replacement": "服务器无法处理此请求：${1}",
+      "scope": "local"
+    }
+  ]
+}

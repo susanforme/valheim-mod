@@ -1,0 +1,830 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.Hooked",
+    "targetName": "Hooked",
+    "targetVersion": "1.1.3",
+    "displayName": "Hooked - 鱼儿上钩",
+    "md5": "77c16537c0b369f8aef2f2fe8e7edb51",
+    "size": 474112
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 通用",
+      "2 - Minigame": "2 - 钓鱼小游戏",
+      "3 - Fish": "3 - 鱼类",
+      "3 - Fish / Bait": "3 - 鱼类 / 鱼饵",
+      "4 - Rewards": "4 - 奖励",
+      "4 - Rewards / Lunkers": "4 - 奖励 / 巨型鱼",
+      "4 - Rewards / Depth": "4 - 奖励 / 水深",
+      "4 - Rewards / Fresh Catch": "4 - 奖励 / 新鲜渔获",
+      "5 - Treasure": "5 - 宝藏",
+      "5 - Treasure / Biome": "5 - 宝藏 / 生物群系",
+      "6 - Stamina": "6 - 耐力",
+      "7 - Interface": "7 - 界面"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "Only server admins can change synced settings. [Synced with Server]",
+          "zh": "只有服务器管理员可以修改同步设置。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Minigame::Enabled": {
+        "name": "启用钓鱼小游戏",
+        "desc": {
+          "src": "Runs the bobber-bar fight. Off uses vanilla line pulling. [Synced with Server]",
+          "zh": "通过移动绿色控制条来钓鱼。关闭后恢复原版收线方式。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Minigame::Difficulty": {
+        "name": "难度预设",
+        "desc": {
+          "src": "Fight preset. Normal leaves the settings below alone. [Synced with Server]",
+          "zh": "选择钓鱼难度预设。「普通」会沿用下方设置。[与服务器同步]"
+        },
+        "value:Relaxed": "轻松",
+        "value:Casual": "休闲",
+        "value:Normal": "普通",
+        "value:Challenging": "挑战",
+        "value:Brutal": "严酷"
+      },
+      "2 - Minigame::Bite Proximity Bonus": {
+        "name": "近距离咬钩加成",
+        "desc": {
+          "src": "Extra bite chance at point-blank range. 0 keeps vanilla odds. [Synced with Server]",
+          "zh": "鱼紧靠浮标时额外增加的咬钩概率。设为 0 时沿用原版概率。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Auto Hook": {
+        "name": "自动上钩",
+        "desc": {
+          "src": "Hooks fish as soon as they bite. [Synced with Server]",
+          "zh": "鱼一咬饵就自动提竿，让鱼上钩。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Minigame::Bar Height": {
+        "name": "控制条高度",
+        "desc": {
+          "src": "Green bar height at Fishing 0. [Synced with Server]",
+          "zh": "钓鱼技能为 0 级时，绿色控制条的高度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Bar Height Per Level": {
+        "name": "每 10 级增加的高度",
+        "desc": {
+          "src": "Bar height gained per 10 Fishing. [Synced with Server]",
+          "zh": "钓鱼技能每提升 10 级，控制条增加的高度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Starting Progress": {
+        "name": "初始捕获进度",
+        "desc": {
+          "src": "Catch meter at the start of each fight. [Synced with Server]",
+          "zh": "每次开始拉鱼时的捕获进度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::First Catch Progress": {
+        "name": "首次捕获初始进度",
+        "desc": {
+          "src": "Catch meter for this character's first fish. Match Starting Progress to disable. [Synced with Server]",
+          "zh": "此角色第一次钓鱼时的初始捕获进度。设为与「初始捕获进度」相同可取消此特殊设置。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Fill Rate": {
+        "name": "捕获进度增长速度",
+        "desc": {
+          "src": "Catch meter gained per 1/60s inside the bar. [Synced with Server]",
+          "zh": "鱼位于控制条内时，每 1/60 秒增加的捕获进度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Drain Rate": {
+        "name": "捕获进度衰减速度",
+        "desc": {
+          "src": "Catch meter lost per 1/60s outside the bar. [Synced with Server]",
+          "zh": "鱼位于控制条外时，每 1/60 秒减少的捕获进度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Bar Gravity": {
+        "name": "控制条重力",
+        "desc": {
+          "src": "Strength of the bar's rise and fall. [Synced with Server]",
+          "zh": "控制条上升和下落的力度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Skill Fill Bonus": {
+        "name": "技能进度增长加成",
+        "desc": {
+          "src": "Fill rate multiplier at Fishing 100. [Synced with Server]",
+          "zh": "钓鱼技能为 100 级时，捕获进度增长速度的倍率。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::In Bar Gravity Scale": {
+        "name": "鱼在条内时的重力倍率",
+        "desc": {
+          "src": "Bar gravity while the fish is inside. Lower is steadier. [Synced with Server]",
+          "zh": "鱼位于控制条内时，控制条的重力倍率。数值越小，控制条越稳定。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Difficulty Scale": {
+        "name": "难度倍率",
+        "desc": {
+          "src": "Scales derived fish difficulty. Overrides ignore it. [Synced with Server]",
+          "zh": "鱼类基础难度的倍率。手动覆盖的难度不受此项影响。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Escape Difficulty Bonus": {
+        "name": "挣扎难度加成",
+        "desc": {
+          "src": "Difficulty added while the fish thrashes. [Synced with Server]",
+          "zh": "鱼挣扎时额外增加的难度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Reel In From": {
+        "name": "开始收线的捕获进度",
+        "desc": {
+          "src": "Catch meter where the float starts coming in. [Synced with Server]",
+          "zh": "浮标开始朝你移动时所需的捕获进度。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Minimum Line Length": {
+        "name": "最短鱼线长度",
+        "desc": {
+          "src": "Closest the float comes before the catch, in meters. [Synced with Server]",
+          "zh": "捕获前浮标能接近你的最短距离，单位为米。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Bite Range Bonus": {
+        "name": "咬钩范围加成",
+        "desc": {
+          "src": "Hook range added at Fishing 100, in meters. [Synced with Server]",
+          "zh": "钓鱼技能为 100 级时，浮标吸引鱼咬钩的范围额外增加的米数。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Line Breaks": {
+        "name": "鱼线断裂",
+        "desc": {
+          "src": "Breaks the line past the rod's maximum range. [Synced with Server]",
+          "zh": "鱼超出鱼竿最大距离时，鱼线会断裂。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Minigame::Beginner Assist": {
+        "name": "新手辅助",
+        "desc": {
+          "src": "Enables the early bar and drain help. [Synced with Server]",
+          "zh": "启用低等级时的控制条和捕获进度衰减辅助。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Minigame::Beginner Skill Level": {
+        "name": "新手技能等级上限",
+        "desc": {
+          "src": "Fishing level where beginner help and tutorial stop. [Synced with Server]",
+          "zh": "达到此钓鱼等级后，停止提供新手辅助和新手教程。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Beginner Difficulty Scale": {
+        "name": "新手难度倍率",
+        "desc": {
+          "src": "Difficulty multiplier at Fishing 0. 1 disables it. [Synced with Server]",
+          "zh": "钓鱼技能为 0 级时的难度倍率。设为 1 时无此加成。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Beginner Drain Scale": {
+        "name": "新手进度衰减倍率",
+        "desc": {
+          "src": "Drain multiplier at Fishing 0. [Synced with Server]",
+          "zh": "钓鱼技能为 0 级时，捕获进度衰减速度的倍率。[与服务器同步]"
+        }
+      },
+      "2 - Minigame::Beginner Bar Bonus": {
+        "name": "新手控制条高度加成",
+        "desc": {
+          "src": "Bar height added at Fishing 0. [Synced with Server]",
+          "zh": "钓鱼技能为 0 级时，控制条额外增加的高度。[与服务器同步]"
+        }
+      },
+      "3 - Fish::Overrides": {
+        "name": "鱼类难度和游动方式覆盖",
+        "desc": {
+          "src": "Fish1=60:Dart, Fish3=85. Patterns: Mixed, Dart, Smooth, Sinker, Floater. [Synced with Server]",
+          "zh": "示例：Fish1=60:Dart, Fish3=85。游动方式可填 Mixed（混合）、Dart（急冲）、Smooth（平缓）、Sinker（下沉）或 Floater（上浮）。[与服务器同步]"
+        }
+      },
+      "3 - Fish / Bait::Flexible Bait": {
+        "name": "灵活使用鱼饵",
+        "desc": {
+          "src": "After you discover the required bait, any fishing bait can hook that fish. The equipped bait is still spent. [Synced with Server]",
+          "zh": "发现某种鱼原本需要的鱼饵后，即可用任意鱼饵钓起这种鱼。仍会消耗当前使用的鱼饵。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Fish / Bait::Bait Benefits": {
+        "name": "鱼饵效果",
+        "desc": {
+          "src": "Trophy-crafted bait gives its fixed fishing benefit. [Synced with Server]",
+          "zh": "使用生物战利品制作的鱼饵会提供对应的固定钓鱼增益。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards::Size From Skill": {
+        "name": "技能与水深提高品质",
+        "desc": {
+          "src": "Fishing skill and deep water can add one or two quality levels. [Synced with Server]",
+          "zh": "钓鱼技能和深水可使鱼的品质提高一到两级。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards::Misses Lower Quality": {
+        "name": "脱离控制条降低品质",
+        "desc": {
+          "src": "Time outside the bar can lower fish quality. [Synced with Server]",
+          "zh": "鱼在控制条外停留太久时，品质可能降低。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards::Quality Loss Steps": {
+        "name": "降低一级所需脱离次数",
+        "desc": {
+          "src": "Number of 0.8s misses that remove one quality level. [Synced with Server]",
+          "zh": "鱼每脱离控制条 0.8 秒计一次。累计达到设定次数后，品质降低一级。[与服务器同步]"
+        }
+      },
+      "4 - Rewards::Perfect Upgrades Quality": {
+        "name": "完美捕获提升品质",
+        "desc": {
+          "src": "Perfect catches gain one quality level. [Synced with Server]",
+          "zh": "完美捕获的鱼品质提高一级。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards::Skill Gain Scale": {
+        "name": "钓鱼经验倍率",
+        "desc": {
+          "src": "Fishing XP multiplier. [Synced with Server]",
+          "zh": "获得钓鱼技能经验的倍率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards::Skill Gain On Loss": {
+        "name": "鱼逃脱时的经验比例",
+        "desc": {
+          "src": "XP share paid on escape, scaled by peak meter. [Synced with Server]",
+          "zh": "鱼逃脱时可获得的经验比例。实际经验取决于本次捕获进度的峰值。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Enabled": {
+        "name": "启用巨型鱼",
+        "desc": {
+          "src": "Enables rare, harder fish with better rewards. [Synced with Server]",
+          "zh": "启用稀有的巨型鱼。巨型鱼更难捕获，奖励也更丰厚。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards / Lunkers::Chance": {
+        "name": "巨型鱼概率",
+        "desc": {
+          "src": "Base chance per hooked fish. [Synced with Server]",
+          "zh": "每次鱼上钩时出现巨型鱼的基础概率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Skill Bonus": {
+        "name": "钓鱼技能概率加成",
+        "desc": {
+          "src": "Chance added at Fishing 100. [Synced with Server]",
+          "zh": "钓鱼技能为 100 级时额外增加的巨型鱼概率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Tier Bonus": {
+        "name": "高难度鱼种概率加成",
+        "desc": {
+          "src": "Chance added for the hardest fish. [Synced with Server]",
+          "zh": "最难捕获的鱼种额外增加的巨型鱼概率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Difficulty Bonus": {
+        "name": "巨型鱼难度加成",
+        "desc": {
+          "src": "Difficulty added to lunkers. [Synced with Server]",
+          "zh": "巨型鱼额外增加的捕获难度。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Wander Scale": {
+        "name": "巨型鱼转向频率倍率",
+        "desc": {
+          "src": "Lunker target-change rate. 1 leaves it alone. [Synced with Server]",
+          "zh": "巨型鱼更换游动目标的频率倍率。设为 1 时沿用原频率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Skill Scale": {
+        "name": "巨型鱼经验倍率",
+        "desc": {
+          "src": "Lunker XP multiplier. [Synced with Server]",
+          "zh": "捕获巨型鱼时获得钓鱼经验的倍率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Quality Bonus": {
+        "name": "巨型鱼品质加成",
+        "desc": {
+          "src": "Quality levels added to lunkers. [Synced with Server]",
+          "zh": "巨型鱼额外增加的品质等级。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Lunkers::Guaranteed Treasure": {
+        "name": "巨型鱼必带宝藏",
+        "desc": {
+          "src": "Lunkers always carry treasure. [Synced with Server]",
+          "zh": "巨型鱼必定携带宝藏。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards / Lunkers::Treasure Rolls": {
+        "name": "额外宝藏抽取次数",
+        "desc": {
+          "src": "Extra loot rolls in a lunker chest. [Synced with Server]",
+          "zh": "巨型鱼随身宝藏的额外战利品抽取次数。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Depth::Enabled": {
+        "name": "启用深水奖励",
+        "desc": {
+          "src": "Enables rewards for deeper water. [Synced with Server]",
+          "zh": "启用在较深水域钓鱼的奖励。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards / Depth::Shallow Depth": {
+        "name": "奖励起始水深",
+        "desc": {
+          "src": "Water depth where bonuses start, in meters. [Synced with Server]",
+          "zh": "深水加成开始生效的水深，单位为米。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Depth::Full Depth": {
+        "name": "奖励上限水深",
+        "desc": {
+          "src": "Water depth where bonuses max out, in meters. [Synced with Server]",
+          "zh": "深水加成达到上限的水深，单位为米。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Depth::Treasure Bonus": {
+        "name": "宝藏概率加成",
+        "desc": {
+          "src": "Treasure chance added at full depth. [Synced with Server]",
+          "zh": "水深达到奖励上限时额外增加的宝藏概率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Depth::Size Bonus": {
+        "name": "品质提升概率加成",
+        "desc": {
+          "src": "Quality-roll chance added at full depth. [Synced with Server]",
+          "zh": "水深达到奖励上限时额外增加的品质提升概率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Depth::Skill Bonus": {
+        "name": "钓鱼经验加成",
+        "desc": {
+          "src": "XP bonus at full depth. 0.25 means 25%. [Synced with Server]",
+          "zh": "水深达到奖励上限时的经验加成。0.25 表示增加 25%。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Depth::Lunker Bonus": {
+        "name": "巨型鱼概率加成",
+        "desc": {
+          "src": "Lunker chance added at full depth. [Synced with Server]",
+          "zh": "水深达到奖励上限时额外增加的巨型鱼概率。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Fresh Catch::Enabled": {
+        "name": "启用新鲜渔获",
+        "desc": {
+          "src": "Enables the Fresh Catch buff. [Synced with Server]",
+          "zh": "启用「新鲜渔获」增益。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards / Fresh Catch::Requires Perfect": {
+        "name": "需要完美捕获",
+        "desc": {
+          "src": "Requires a Perfect catch or lunker. [Synced with Server]",
+          "zh": "需要达成完美捕获或钓到巨型鱼。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Rewards / Fresh Catch::Duration": {
+        "name": "增益持续时间",
+        "desc": {
+          "src": "Buff duration in seconds. Lunkers double it. [Synced with Server]",
+          "zh": "增益持续时间，单位为秒。捕获巨型鱼时持续时间翻倍。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Fresh Catch::Carry Weight": {
+        "name": "负重上限加成",
+        "desc": {
+          "src": "Carry weight added by the buff. [Synced with Server]",
+          "zh": "增益额外增加的负重上限。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Fresh Catch::Stamina Regen": {
+        "name": "耐力恢复倍率",
+        "desc": {
+          "src": "Stamina regeneration multiplier. 1.1 means 10% faster. [Synced with Server]",
+          "zh": "耐力恢复速度的倍率。1.1 表示恢复速度提高 10%。[与服务器同步]"
+        }
+      },
+      "4 - Rewards / Fresh Catch::Eitr Regen": {
+        "name": "埃达恢复倍率",
+        "desc": {
+          "src": "Eitr regeneration multiplier. 1 leaves it alone. [Synced with Server]",
+          "zh": "埃达恢复速度的倍率。设为 1 时沿用原速度。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Enabled": {
+        "name": "启用钓鱼宝藏",
+        "desc": {
+          "src": "Enables treasure in the bobber bar. [Synced with Server]",
+          "zh": "钓鱼小游戏中有机会出现宝箱。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "5 - Treasure::Chance": {
+        "name": "宝藏出现概率",
+        "desc": {
+          "src": "Base chance per hooked fish. [Synced with Server]",
+          "zh": "每次鱼上钩时出现宝藏的基础概率。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Skill Bonus": {
+        "name": "钓鱼技能概率加成",
+        "desc": {
+          "src": "Chance added at Fishing 100. [Synced with Server]",
+          "zh": "钓鱼技能为 100 级时额外增加的宝藏概率。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Tier Bonus": {
+        "name": "高难度鱼种概率加成",
+        "desc": {
+          "src": "Chance added for the hardest fish. [Synced with Server]",
+          "zh": "最难捕获的鱼种额外增加的宝藏概率。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Fill Rate": {
+        "name": "宝藏进度增长速度",
+        "desc": {
+          "src": "Treasure meter gained per 1/60s inside the bar. [Synced with Server]",
+          "zh": "宝箱位于控制条内时，每 1/60 秒增加的宝藏进度。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Drain Rate": {
+        "name": "宝藏进度衰减速度",
+        "desc": {
+          "src": "Treasure meter lost per 1/60s outside the bar. [Synced with Server]",
+          "zh": "宝箱位于控制条外时，每 1/60 秒减少的宝藏进度。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Rolls Min": {
+        "name": "最少抽取次数",
+        "desc": {
+          "src": "Minimum loot rolls per chest. [Synced with Server]",
+          "zh": "每个宝箱抽取战利品的最少次数。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Rolls Max": {
+        "name": "最多抽取次数",
+        "desc": {
+          "src": "Maximum loot rolls per chest. [Synced with Server]",
+          "zh": "每个宝箱抽取战利品的最多次数。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Loot": {
+        "name": "基础战利品",
+        "desc": {
+          "src": "Prefab:min:max:weight, comma separated. [Synced with Server]",
+          "zh": "按「预制件名:最少数量:最多数量:权重」填写，条目之间用英文逗号分隔。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Block Progression Items": {
+        "name": "屏蔽流程关键物品",
+        "desc": {
+          "src": "Blocks non-teleportable items and trophies. [Synced with Server]",
+          "zh": "宝藏奖励不会发放禁止通过传送门的物品和生物战利品。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "5 - Treasure::Blocklist": {
+        "name": "额外屏蔽列表",
+        "desc": {
+          "src": "Extra blocked prefab names, comma separated. [Synced with Server]",
+          "zh": "填写要额外屏蔽的预制件名，用英文逗号分隔。[与服务器同步]"
+        }
+      },
+      "5 - Treasure::Known Items Only": {
+        "name": "仅限已发现物品",
+        "desc": {
+          "src": "Limits loot to items this character knows. Falls back to base loot if none qualify. [Synced with Server]",
+          "zh": "宝藏仅掉落当前角色已发现的物品。若没有符合条件的物品，则改用基础战利品。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "5 - Treasure / Biome::Biome Tables": {
+        "name": "使用生物群系战利品表",
+        "desc": {
+          "src": "Uses a loot table for the float's biome. [Synced with Server]",
+          "zh": "根据浮标所在的生物群系选用战利品表。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "5 - Treasure / Biome::Adds To Base": {
+        "name": "与基础表合并",
+        "desc": {
+          "src": "Adds biome loot to base loot. Off replaces it. [Synced with Server]",
+          "zh": "把群系战利品加入基础表。关闭时，用群系表替换基础表。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "6 - Stamina::Hooked Drain Scale": {
+        "name": "上钩后耐力消耗倍率",
+        "desc": {
+          "src": "Rod stamina drain while a fish is hooked. [Synced with Server]",
+          "zh": "鱼上钩后，鱼竿消耗耐力的倍率。[与服务器同步]"
+        }
+      },
+      "6 - Stamina::Reel Drain Scale": {
+        "name": "收线耐力消耗倍率",
+        "desc": {
+          "src": "Rod pull cost while reeling. [Synced with Server]",
+          "zh": "收线时，拉动鱼竿消耗耐力的倍率。[与服务器同步]"
+        }
+      },
+      "7 - Interface::Fish Finder": {
+        "name": "鱼群探测",
+        "desc": {
+          "src": "Shows nearby fish that can take the equipped bait. [Not Synced with Server]",
+          "zh": "显示附近会咬当前鱼饵的鱼。[不与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - Interface::Reel Clip": {
+        "name": "收线音效",
+        "desc": {
+          "src": "Reel audio clip names, comma separated. Blank uses defaults. [Not Synced with Server]",
+          "zh": "填写收线音效片段名称，用英文逗号分隔。留空使用默认音效。[不与服务器同步]"
+        }
+      },
+      "7 - Interface::Tutorial": {
+        "name": "操作教程",
+        "desc": {
+          "src": "Control hint beside the bar. Beginner stops at Beginner Skill Level. [Not Synced with Server]",
+          "zh": "在控制条旁显示操作提示。设为「仅新手」时，达到「新手技能等级上限」便停止显示。[不与服务器同步]"
+        },
+        "value:Always": "始终显示",
+        "value:Beginner": "仅新手",
+        "value:Never": "从不显示"
+      },
+      "7 - Interface::Sound": {
+        "name": "启用音效",
+        "desc": {
+          "src": "Enables Hooked's reel, bounce and result sounds. [Not Synced with Server]",
+          "zh": "播放 Hooked 的收线、控制条反弹和捕获结果音效。[不与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - Interface::Sound Volume": {
+        "name": "音量",
+        "desc": {
+          "src": "Hooked sound volume. [Not Synced with Server]",
+          "zh": "Hooked 音效的音量。[不与服务器同步]"
+        }
+      },
+      "7 - Interface::Shake Strength": {
+        "name": "屏幕震动幅度",
+        "desc": {
+          "src": "Screen shake in pixels. 0 disables it. [Not Synced with Server]",
+          "zh": "屏幕震动的像素幅度。设为 0 时关闭震动。[不与服务器同步]"
+        }
+      },
+      "7 - Interface::Scale": {
+        "name": "界面缩放",
+        "desc": {
+          "src": "Bobber-bar UI scale. [Not Synced with Server]",
+          "zh": "钓鱼小游戏界面的缩放倍率。[不与服务器同步]"
+        }
+      },
+      "7 - Interface::Fish Icon Scale": {
+        "name": "鱼图标缩放",
+        "desc": {
+          "src": "Fish icon scale. [Not Synced with Server]",
+          "zh": "鱼图标的缩放倍率。[不与服务器同步]"
+        }
+      },
+      "7 - Interface::Anchor": {
+        "name": "界面侧边",
+        "desc": {
+          "src": "Side of the player used by the bar. [Not Synced with Server]",
+          "zh": "设置控制条显示在玩家的哪一侧。[不与服务器同步]"
+        },
+        "value:Left": "左侧",
+        "value:Right": "右侧"
+      },
+      "7 - Interface::Offset X": {
+        "name": "横向偏移",
+        "desc": {
+          "src": "Horizontal offset in pixels. [Not Synced with Server]",
+          "zh": "横向偏移的像素数。[不与服务器同步]"
+        }
+      },
+      "7 - Interface::Offset Y": {
+        "name": "纵向偏移",
+        "desc": {
+          "src": "Vertical offset in pixels. [Not Synced with Server]",
+          "zh": "纵向偏移的像素数。[不与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::Meadows": {
+        "name": "青青草原",
+        "desc": {
+          "src": "Prefab:min:max:weight for Meadows. Blank uses base loot. [Synced with Server]",
+          "zh": "青青草原的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::BlackForest": {
+        "name": "黑暗林山",
+        "desc": {
+          "src": "Prefab:min:max:weight for BlackForest. Blank uses base loot. [Synced with Server]",
+          "zh": "黑暗林山的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::Swamp": {
+        "name": "泥泞沼泽",
+        "desc": {
+          "src": "Prefab:min:max:weight for Swamp. Blank uses base loot. [Synced with Server]",
+          "zh": "泥泞沼泽的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::Mountain": {
+        "name": "凛冽雪山",
+        "desc": {
+          "src": "Prefab:min:max:weight for Mountain. Blank uses base loot. [Synced with Server]",
+          "zh": "凛冽雪山的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::Plains": {
+        "name": "北境平原",
+        "desc": {
+          "src": "Prefab:min:max:weight for Plains. Blank uses base loot. [Synced with Server]",
+          "zh": "北境平原的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::Mistlands": {
+        "name": "迷雾之地",
+        "desc": {
+          "src": "Prefab:min:max:weight for Mistlands. Blank uses base loot. [Synced with Server]",
+          "zh": "迷雾之地的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::AshLands": {
+        "name": "灰烬之地",
+        "desc": {
+          "src": "Prefab:min:max:weight for AshLands. Blank uses base loot. [Synced with Server]",
+          "zh": "灰烬之地的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::DeepNorth": {
+        "name": "极北深境",
+        "desc": {
+          "src": "Prefab:min:max:weight for DeepNorth. Blank uses base loot. [Synced with Server]",
+          "zh": "极北深境的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      },
+      "5 - Treasure / Biome::Ocean": {
+        "name": "无尽之海",
+        "desc": {
+          "src": "Prefab:min:max:weight for Ocean. Blank uses base loot. [Synced with Server]",
+          "zh": "无尽之海的战利品条目，格式为「预制件名:最少数量:最多数量:权重」。留空时使用基础战利品。[与服务器同步]"
+        }
+      }
+    }
+  },
+  "strings": {
+    "hooked_perfect": {
+      "src": "Perfect!",
+      "zh": "完美捕获！"
+    },
+    "hooked_tut_raise": {
+      "src": "to raise the bar",
+      "zh": "按住可抬高控制条"
+    },
+    "hooked_tut_lower": {
+      "src": "Release to lower it",
+      "zh": "松开即可降低控制条"
+    },
+    "hooked_tut_keep": {
+      "src": "Keep the bar behind the fish",
+      "zh": "让控制条始终盖住鱼"
+    },
+    "hooked_tut_perfect": {
+      "src": "Never let it out for a perfect catch",
+      "zh": "鱼始终留在控制条内即可达成完美捕获"
+    },
+    "hooked_lunker": {
+      "src": "Lunker!",
+      "zh": "巨型鱼！"
+    },
+    "hooked_lunker_hooked": {
+      "src": "Something big is on the line",
+      "zh": "有条大鱼上钩了"
+    },
+    "hooked_freshcatch": {
+      "src": "Fresh Catch",
+      "zh": "新鲜渔获"
+    },
+    "hooked_freshcatch_start": {
+      "src": "Fresh Catch",
+      "zh": "新鲜渔获"
+    },
+    "hooked_freshcatch_tooltip": {
+      "src": "Still smells of the sea. You carry more and tire slower.",
+      "zh": "还带着一股海水味。你可以携带更多物品，也不容易疲劳。"
+    },
+    "hooked_finder_nearby": {
+      "src": "$1 fish nearby, closest $2m",
+      "zh": "附近有 $1 条鱼，最近的距离为 $2 米"
+    },
+    "hooked_finder_wrongbait": {
+      "src": "$1 fish here, none want this bait",
+      "zh": "这里有 $1 条鱼，但它们对当前鱼饵没兴趣"
+    },
+    "hooked_finder_empty": {
+      "src": "Nothing in range",
+      "zh": "范围内没有鱼"
+    },
+    "hooked_finder_incoming": {
+      "src": "Something's coming for it",
+      "zh": "有鱼正朝浮标游来"
+    },
+    "hooked_finder_shallow": {
+      "src": "Too shallow for what swims here",
+      "zh": "这里的水太浅，鱼无法靠近"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "(?s)^(.*\\n)?Hooked is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装 Hooked。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Hooked may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 Hooked 不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Hooked needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 Hooked 至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Server expects you to have (?:Azumatt\\.)?Hooked \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求安装 Hooked $2 版。$3",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}

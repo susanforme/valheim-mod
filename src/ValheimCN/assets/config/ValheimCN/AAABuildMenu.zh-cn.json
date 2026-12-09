@@ -1,0 +1,579 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.AAABuildMenu",
+    "targetName": "AAABuildMenu",
+    "targetVersion": "1.0.6",
+    "displayName": "AAABuildMenu - 增强建造菜单",
+    "md5": "e3f2c226e55e36513a345c655202a753",
+    "size": 450048
+  },
+  "objects": {
+    "config_section": {
+      "1 - Enable Enhanced Build Menu": "1 - 启用增强建造菜单",
+      "2 - Enhanced Build Menu": "2 - 增强建造菜单",
+      "3 - Build Menu Data": "3 - 建造菜单数据",
+      "4 - Pin Indicator": "4 - 固定标记",
+      "5 - Pin Tracker": "5 - 材料追踪面板",
+      "6 - Reset Actions": "6 - 重置操作",
+      "7 - 1.0 Build Menu": "7 - 1.0 建造菜单"
+    },
+    "config": {
+      "1 - Enable Enhanced Build Menu::Use Classic Build Menu": {
+        "name": "使用经典建造菜单",
+        "desc": {
+          "src": "Bring back the pre-1.0 build menu (category tabs over an icon grid) instead of the one Valheim 1.0 ships. Section 2 only applies to the classic menu, section 7 only to the 1.0 menu. [Not Synced with Server]",
+          "zh": "恢复 1.0 之前的建造菜单，分类标签位于部件网格上方。第 2 节设置主要适用于经典菜单，第 7 节适用于 1.0 菜单。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - Enable Enhanced Build Menu::Enable Enhanced Menu": {
+        "name": "启用增强菜单",
+        "desc": {
+          "src": "Master switch for everything this mod adds, in either menu. Off leaves the build menu vanilla (the classic revert still works). [Not Synced with Server]",
+          "zh": "两种菜单增强功能的总开关。关闭后保留原版菜单功能，仍可切换回经典布局。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Enable Search": {
+        "name": "启用搜索",
+        "desc": {
+          "src": "Enable search bar in build menu [Not Synced with Server]",
+          "zh": "在建造菜单中启用搜索框。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Enable Filters": {
+        "name": "启用筛选",
+        "desc": {
+          "src": "Enable filter buttons (Can Craft, Missing Materials, etc.) [Not Synced with Server]",
+          "zh": "显示“可建造”“不可建造”等筛选按钮。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Enable Recipe Pinning": {
+        "name": "启用配方固定",
+        "desc": {
+          "src": "Enable pinning build pieces to an on-screen material tracker (hold the Quick Pin Modifier and click a piece). Works in both menus. [Not Synced with Server]",
+          "zh": "按住“快速固定组合键”并点击建造部件，可将其固定到屏幕上的材料追踪面板。此设置适用于两种菜单。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Enable Recent Filter": {
+        "name": "启用最近放置筛选",
+        "desc": {
+          "src": "Show a 'Recent' filter button for recently placed pieces [Not Synced with Server]",
+          "zh": "显示“最近放置”筛选按钮，查看近期放置过的部件。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Enable Resize Handle": {
+        "name": "启用调整大小的拖拽柄",
+        "desc": {
+          "src": "Show a drag handle at the bottom-right of the build menu to resize it [Not Synced with Server]",
+          "zh": "在建造菜单右下角显示拖拽柄，用于调整菜单大小。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Clear Search On Category Change": {
+        "name": "切换分类时清空搜索",
+        "desc": {
+          "src": "Picking a category tab (click, Q/E or the wheel) clears the search box and shows that category. Off keeps the search applied across tab changes. [Not Synced with Server]",
+          "zh": "点击分类标签或使用 Q/E 键、鼠标滚轮切换分类时，清空搜索框并显示选中的分类。关闭后切换分类仍会保留搜索条件。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Search All Categories": {
+        "name": "搜索所有分类",
+        "desc": {
+          "src": "When searching or filtering, aggregate matches from every category into one grid (global search) [Not Synced with Server]",
+          "zh": "搜索或筛选时，将各分类中匹配的部件汇总至同一网格。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Show Match Count": {
+        "name": "显示匹配数量",
+        "desc": {
+          "src": "Show the number of pieces matching the current search/filter [Not Synced with Server]",
+          "zh": "显示符合当前搜索或筛选条件的部件数量。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Show Key Hints": {
+        "name": "显示按键提示",
+        "desc": {
+          "src": "Add Favorite / Pin / Search key hints to the build hint bar while the build menu is open [Not Synced with Server]",
+          "zh": "打开建造菜单时，在建造提示栏显示收藏、固定配方和聚焦搜索框的按键提示。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Show Common Materials": {
+        "name": "显示常用材料",
+        "desc": {
+          "src": "Surface the most-used materials in a 'Common' section at the top of the Materials dropdown (adapts to your modpack) [Not Synced with Server]",
+          "zh": "根据当前整合包中的材料使用情况，在“材料”下拉菜单顶部的“常用”分组列出最常使用的材料。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Common Material Count": {
+        "name": "常用材料数量",
+        "desc": {
+          "src": "How many materials to list under 'Common' [Not Synced with Server]",
+          "zh": "“常用”分组中显示的材料种类数。 [未与服务器同步]"
+        }
+      },
+      "2 - Enhanced Build Menu::Icon Scale": {
+        "name": "图标缩放",
+        "desc": {
+          "src": "Size multiplier for piece icons in the grid (1.0 = vanilla) [Not Synced with Server]",
+          "zh": "设置网格中的部件图标大小倍率，1.0 为原版大小。 [未与服务器同步]"
+        }
+      },
+      "2 - Enhanced Build Menu::Favorite Border Color": {
+        "name": "收藏边框颜色",
+        "desc": {
+          "src": "Border drawn around favorited pieces (at-a-glance marker) [Not Synced with Server]",
+          "zh": "已收藏部件的边框颜色。 [未与服务器同步]"
+        }
+      },
+      "2 - Enhanced Build Menu::Pinned Border Color": {
+        "name": "固定边框颜色",
+        "desc": {
+          "src": "Border drawn around pinned pieces (at-a-glance marker) [Not Synced with Server]",
+          "zh": "已固定部件的边框颜色。 [未与服务器同步]"
+        }
+      },
+      "2 - Enhanced Build Menu::Show Favorite Star": {
+        "name": "显示收藏星标",
+        "desc": {
+          "src": "Show a clickable star on hovered pieces to toggle favorite. Off by default — the favorite border already marks the state (Shift+click a piece to favorite) [Not Synced with Server]",
+          "zh": "指向部件时显示可点击的收藏星标。默认关闭，收藏状态会显示在边框上。也可以按住 Shift 并点击部件来收藏。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Default Sort Mode": {
+        "name": "默认排序方式",
+        "desc": {
+          "src": "Default sorting mode for pieces (Vanilla, Alphabetical, Cost, UsageFrequency). Also applies to the 1.0 menu's By Usage and By Material lists. [Not Synced with Server]",
+          "zh": "设置部件的默认排序方式，包括原版顺序、字母顺序、材料用量和放置频率。也适用于 1.0 菜单的“按用途”和“按材料”列表。 [未与服务器同步]"
+        },
+        "value:Vanilla": "原版顺序",
+        "value:Alphabetical": "字母顺序",
+        "value:Cost": "材料用量",
+        "value:UsageFrequency": "放置频率"
+      },
+      "2 - Enhanced Build Menu::Favorites Per Character": {
+        "name": "按角色保存收藏",
+        "desc": {
+          "src": "Store favorites per character instead of globally [Not Synced with Server]",
+          "zh": "开启后每个角色独立保存收藏，关闭后所有角色共享收藏。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "2 - Enhanced Build Menu::Max Recent Items": {
+        "name": "最多记录的最近放置部件数",
+        "desc": {
+          "src": "Maximum number of recent items to track per character [Not Synced with Server]",
+          "zh": "每个角色最多记录多少种最近放置过的部件。 [未与服务器同步]"
+        }
+      },
+      "2 - Enhanced Build Menu::Focus Search Hotkey": {
+        "name": "聚焦搜索框快捷键",
+        "desc": {
+          "src": "Hotkey to focus the search box while the build menu is open [Not Synced with Server]",
+          "zh": "打开建造菜单时按下此键，将输入焦点移到搜索框。 [未与服务器同步]"
+        }
+      },
+      "2 - Enhanced Build Menu::Quick Favorite Modifier": {
+        "name": "快速收藏组合键",
+        "desc": {
+          "src": "Hold this while clicking a piece in the build menu to favorite/unfavorite it instead of selecting it (easier than clicking the small star) [Not Synced with Server]",
+          "zh": "在建造菜单中按住此键并点击部件，可以直接收藏或取消收藏该部件。 [未与服务器同步]"
+        }
+      },
+      "2 - Enhanced Build Menu::Quick Pin Modifier": {
+        "name": "快速固定组合键",
+        "desc": {
+          "src": "Hold this while clicking a piece to pin/unpin it instead of selecting it [Not Synced with Server]",
+          "zh": "按住此键并点击部件，可以固定或取消固定该部件。 [未与服务器同步]"
+        }
+      },
+      "7 - 1.0 Build Menu::Custom Category Tags": {
+        "name": "显示自定义分类标签",
+        "desc": {
+          "src": "Give custom build categories from Jotunn mods (and PieceManager older than 1.3) their own tag in the 1.0 menu. Without it their pieces only show under All. [Not Synced with Server]",
+          "zh": "在 1.0 菜单中，为使用 Jotunn 或低于 1.3 版 PieceManager 的 MOD 所添加的建造分类生成独立标签。关闭后，这些部件只显示在“全部”中。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - 1.0 Build Menu::Can Build Tab": {
+        "name": "显示“可建造”标签页",
+        "desc": {
+          "src": "Adds a Can Build tab: By Usage, but only pieces you have the materials and station for right now. Needs a relog. [Not Synced with Server]",
+          "zh": "添加“可建造”标签页，按用途分类，只列出当前拥有所需材料和制作站的部件。重新进入世界后生效。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - 1.0 Build Menu::Most Used Tab": {
+        "name": "显示“最常用”标签页",
+        "desc": {
+          "src": "Adds a Most Used tab, ranked by how often you've placed each piece. Needs a relog. [Not Synced with Server]",
+          "zh": "添加“最常用”标签页，按各部件的实际放置次数排序。重新进入世界后生效。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - 1.0 Build Menu::Pinned Tab": {
+        "name": "显示“已固定”标签页",
+        "desc": {
+          "src": "Adds a Pinned tab listing your pinned pieces. Needs a relog. [Not Synced with Server]",
+          "zh": "添加“已固定”标签页，列出已固定的建造部件。重新进入世界后生效。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - 1.0 Build Menu::Show Material Counts": {
+        "name": "显示材料数量",
+        "desc": {
+          "src": "Show how many of each material you're carrying on the By Material tags. [Not Synced with Server]",
+          "zh": "在“按材料”分类的标签上显示随身携带的各类材料数量。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - 1.0 Build Menu::Icon Size": {
+        "name": "图标大小",
+        "desc": {
+          "src": "Size of the piece icons in the 1.0 menu. Vanilla is 64. [Not Synced with Server]",
+          "zh": "1.0 菜单中的部件图标大小，原版值为 64。 [未与服务器同步]"
+        }
+      },
+      "7 - 1.0 Build Menu::Resizable Window": {
+        "name": "可调整大小的窗口",
+        "desc": {
+          "src": "Drag the grips at the bottom corners to resize and move the 1.0 build menu. Off puts it back to the vanilla size and spot. [Not Synced with Server]",
+          "zh": "拖拽 1.0 建造菜单底部两角的拖拽柄，可调整窗口大小和位置。关闭后恢复原版大小和位置。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "7 - 1.0 Build Menu::Window Size Offset": {
+        "name": "窗口大小偏移",
+        "desc": {
+          "src": "Saved size of the 1.0 build menu (set by dragging) [Not Synced with Server]",
+          "zh": "拖拽调整后保存的 1.0 建造菜单大小。 [未与服务器同步]"
+        }
+      },
+      "7 - 1.0 Build Menu::Window Position Offset": {
+        "name": "窗口位置偏移",
+        "desc": {
+          "src": "Saved position of the 1.0 build menu (set by dragging) [Not Synced with Server]",
+          "zh": "拖拽移动后保存的 1.0 建造菜单位置。 [未与服务器同步]"
+        }
+      },
+      "3 - Build Menu Data::Window Size Offset": {
+        "name": "窗口大小偏移",
+        "desc": {
+          "src": "Saved build-menu size adjustment (set by dragging the resize handle) [Not Synced with Server]",
+          "zh": "拖拽调整大小后保存的建造菜单尺寸偏移量。 [未与服务器同步]"
+        }
+      },
+      "3 - Build Menu Data::Window Position Offset": {
+        "name": "窗口位置偏移",
+        "desc": {
+          "src": "Saved build-menu position adjustment (set by dragging the move handle) [Not Synced with Server]",
+          "zh": "拖拽移动后保存的建造菜单位置偏移量。 [未与服务器同步]"
+        }
+      },
+      "4 - Pin Indicator::Show Pin Indicator": {
+        "name": "显示固定标记",
+        "desc": {
+          "src": "Show a marker/clickable pin on pieces inside the build menu. Off by default — the pin border already marks the state (Alt+click a piece to pin) [Not Synced with Server]",
+          "zh": "在建造菜单内的部件上显示可点击的固定标记。默认关闭，固定状态会显示在边框上。也可以按住 Alt 并点击部件来固定。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "4 - Pin Indicator::Symbol": {
+        "name": "标记符号",
+        "desc": {
+          "src": "Text/glyph drawn as the pin marker. Use a character your game font supports [Not Synced with Server]",
+          "zh": "用作固定标记的文字或符号。请选用游戏字体支持的字符。 [未与服务器同步]"
+        }
+      },
+      "4 - Pin Indicator::Color": {
+        "name": "标记颜色",
+        "desc": {
+          "src": "Color of the pin marker [Not Synced with Server]",
+          "zh": "固定标记的颜色。 [未与服务器同步]"
+        }
+      },
+      "4 - Pin Indicator::Font Size": {
+        "name": "标记字号",
+        "desc": {
+          "src": "Font size of the pin marker [Not Synced with Server]",
+          "zh": "固定标记的字号。 [未与服务器同步]"
+        }
+      },
+      "4 - Pin Indicator::Corner": {
+        "name": "标记所在角落",
+        "desc": {
+          "src": "Which corner of the icon the pin marker sits in [Not Synced with Server]",
+          "zh": "设置固定标记出现在部件图标的哪个角落。 [未与服务器同步]"
+        },
+        "value:TopLeft": "左上",
+        "value:TopRight": "右上",
+        "value:BottomLeft": "左下",
+        "value:BottomRight": "右下"
+      },
+      "5 - Pin Tracker::Screen Position": {
+        "name": "屏幕位置",
+        "desc": {
+          "src": "Preset screen position for the pinned-builds tracker panel [Not Synced with Server]",
+          "zh": "选择材料追踪面板在屏幕上的预设位置。 [未与服务器同步]"
+        },
+        "value:TopLeft": "左上",
+        "value:TopRight": "右上",
+        "value:BottomLeft": "左下",
+        "value:BottomRight": "右下",
+        "value:MiddleLeft": "左侧居中",
+        "value:MiddleRight": "右侧居中",
+        "value:TopCenter": "顶部居中",
+        "value:BottomCenter": "底部居中"
+      },
+      "5 - Pin Tracker::Position Offset": {
+        "name": "位置偏移",
+        "desc": {
+          "src": "Fine-tune offset from the preset position (set by dragging the panel) [Not Synced with Server]",
+          "zh": "材料追踪面板相对于预设位置的偏移量，由拖拽面板时的位置决定。 [未与服务器同步]"
+        }
+      },
+      "5 - Pin Tracker::Format": {
+        "name": "显示格式",
+        "desc": {
+          "src": "Detailed: one resource per line. Compact: resources inline after the name [Not Synced with Server]",
+          "zh": "详细模式每行显示一种材料，紧凑模式将所需材料排列在部件名称后。 [未与服务器同步]"
+        },
+        "value:Detailed": "详细",
+        "value:Compact": "紧凑"
+      },
+      "5 - Pin Tracker::Scale": {
+        "name": "面板文字缩放",
+        "desc": {
+          "src": "Size multiplier for the tracker panel text [Not Synced with Server]",
+          "zh": "设置材料追踪面板文字的大小倍率。 [未与服务器同步]"
+        }
+      },
+      "5 - Pin Tracker::Only Show With Build Menu": {
+        "name": "仅在建造菜单打开时显示",
+        "desc": {
+          "src": "Only show the pinned-builds tracker while the build menu is open [Not Synced with Server]",
+          "zh": "只在打开建造菜单时显示材料追踪面板。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "6 - Reset Actions::Clear All Favorites": {
+        "name": "清除所有收藏",
+        "desc": {
+          "src": "Toggle on to clear ALL favorited pieces [Not Synced with Server]",
+          "zh": "开启后清除所有已收藏的部件。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "6 - Reset Actions::Clear All Pinned": {
+        "name": "清除所有固定配方",
+        "desc": {
+          "src": "Toggle on to clear ALL pinned recipes [Not Synced with Server]",
+          "zh": "开启后清除所有已固定的配方。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "6 - Reset Actions::Reset Size & Position": {
+        "name": "重置大小与位置",
+        "desc": {
+          "src": "Toggle on to reset the build menu size and position to default [Not Synced with Server]",
+          "zh": "开启后将建造菜单的大小和位置恢复为默认值。 [未与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "3 - Build Menu Data::Favorites Data": {
+        "name": "收藏数据",
+        "desc": {
+          "src": "Internal storage for favorites (do not edit manually) [Not Synced with Server]",
+          "zh": "用于保存收藏数据，请勿手动编辑。 [未与服务器同步]"
+        }
+      },
+      "3 - Build Menu Data::Usage Statistics": {
+        "name": "放置次数统计",
+        "desc": {
+          "src": "Internal storage for usage statistics (do not edit manually) [Not Synced with Server]",
+          "zh": "用于保存放置次数统计，请勿手动编辑。 [未与服务器同步]"
+        }
+      },
+      "3 - Build Menu Data::Pinned Data": {
+        "name": "固定配方数据",
+        "desc": {
+          "src": "Internal storage for pinned pieces (do not edit manually) [Not Synced with Server]",
+          "zh": "用于保存已固定的部件，请勿手动编辑。 [未与服务器同步]"
+        }
+      },
+      "3 - Build Menu Data::Recent Data": {
+        "name": "最近放置数据",
+        "desc": {
+          "src": "Internal storage for recent pieces (do not edit manually) [Not Synced with Server]",
+          "zh": "用于保存最近放置过的部件，请勿手动编辑。 [未与服务器同步]"
+        }
+      }
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "^Sort$",
+      "replacement": "排序",
+      "scope": "local",
+      "homes": [
+        "method:ModernBuildMenu.RefreshSortButton"
+      ]
+    },
+    {
+      "pattern": "^A-Z$",
+      "replacement": "字母",
+      "scope": "local",
+      "homes": [
+        "method:ModernBuildMenu.RefreshSortButton"
+      ]
+    },
+    {
+      "pattern": "^Cost$",
+      "replacement": "用料",
+      "scope": "local",
+      "homes": [
+        "method:ModernBuildMenu.RefreshSortButton"
+      ]
+    },
+    {
+      "pattern": "^Used$",
+      "replacement": "常用",
+      "scope": "local",
+      "homes": [
+        "method:ModernBuildMenu.RefreshSortButton"
+      ]
+    },
+    {
+      "pattern": "^Mouse-1$",
+      "replacement": "鼠标左键",
+      "scope": "local",
+      "homes": [
+        "method:BuildMenuKeyHints.CreateClickRow"
+      ]
+    },
+    {
+      "pattern": "^Category (-?\\d+)( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "分类 $1$2",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ModernBuildMenu.CategoryLabel"
+      ]
+    },
+    {
+      "pattern": "^Misc( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "杂项$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Crafting( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "制作$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Building( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "建造$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Building ?Workbench( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "工作台建造$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Building ?Stonecutter( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "切石机建造$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Furniture( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "家具$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Feasts( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "盛宴$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Food( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "食物$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^Meads( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "蜜酒$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    },
+    {
+      "pattern": "^(?:Deep North|DEEPNORTH)( \\[<color=yellow>\\d+</color>\\])?$",
+      "replacement": "极北深境$1",
+      "scope": "local",
+      "homes": [
+        "method:AAABuildMenu.ClassicBuildMenu.TabLabel"
+      ]
+    }
+  ]
+}

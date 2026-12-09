@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "elg.QuickTeleport",
+    "targetName": "QuickTeleport",
+    "targetVersion": "2.0.9.0",
+    "displayName": "QuickTeleport - 快速传送",
+    "md5": "c17924f61835675feb6f9b4ec3ab738b",
+    "size": 431104
+  },
+  "objects": {
+    "config_section": {
+      "General": "常规",
+      "Portals": "传送门",
+      "Dungeons": "地牢",
+      "Safety": "安全"
+    },
+    "config": {
+      "General::Force Server Config": {
+        "name": "强制使用服务器设置",
+        "desc": {
+          "src": "When On, the server's gameplay settings are enforced for connected clients. [Server synchronized]",
+          "zh": "开启后，已连接的客户端将遵守服务器的玩法设置。[与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "General::Enable Quick Teleport": {
+        "name": "启用快速传送",
+        "desc": {
+          "src": "Master switch for all QuickTeleport behavior. [Server synchronized]",
+          "zh": "快速传送功能的总开关。[与服务器同步]"
+        }
+      },
+      "General::Enable Teleport Diagnostics": {
+        "name": "启用传送诊断",
+        "desc": {
+          "src": "Writes one summary for each completed teleport. Intended for troubleshooting only. [Local only]",
+          "zh": "每次传送完成后写入一条摘要，用于故障排查。[仅本机]"
+        }
+      },
+      "Portals::Enable Faster Portals": {
+        "name": "启用传送门加速",
+        "desc": {
+          "src": "Uses the portal profile below. Turn this Off to keep vanilla portal timing. [Server synchronized]",
+          "zh": "开启后使用下方配置。关闭后使用原版传送门耗时。[与服务器同步]"
+        }
+      },
+      "Portals::Portal Fade Time": {
+        "name": "传送门画面渐变时间",
+        "desc": {
+          "src": "Seconds used for the portal fade in and fade out. [Local only]",
+          "zh": "通过传送门时画面淡入、淡出的时间（秒）。[仅本机]"
+        }
+      },
+      "Portals::Portal Load Safety Delay": {
+        "name": "传送门加载安全延迟",
+        "desc": {
+          "src": "Extra time to wait after the destination has loaded before revealing a portal. Leave at 0.50 unless remote bases still appear late. [Local only]",
+          "zh": "目的地加载完成后，到画面重新显示前的额外等待时间。若远处据点显示正常，建议保持为 0.50 秒。[仅本机]"
+        }
+      },
+      "Dungeons::Enable Faster Dungeons": {
+        "name": "启用地牢出入加速",
+        "desc": {
+          "src": "Uses the dungeon profile below. Turn this Off to keep vanilla dungeon timing. [Server synchronized]",
+          "zh": "开启后使用下方配置。关闭后使用原版地牢出入耗时。[与服务器同步]"
+        }
+      },
+      "Dungeons::Dungeon Fade Time": {
+        "name": "地牢画面渐变时间",
+        "desc": {
+          "src": "Seconds used for the dungeon fade in and fade out. [Local only]",
+          "zh": "出入地牢时画面淡入、淡出的时间（秒）。[仅本机]"
+        }
+      },
+      "Dungeons::Dungeon Load Safety Delay": {
+        "name": "地牢加载安全延迟",
+        "desc": {
+          "src": "Extra time to wait after a dungeon has loaded. Leave at 0 for the fastest normal dungeon transition. [Local only]",
+          "zh": "地牢加载完成后的额外等待时间。设为 0 可实现最快的常规地牢出入。[仅本机]"
+        }
+      },
+      "Safety::Arrival Safety": {
+        "name": "抵达安全",
+        "desc": {
+          "src": "Choose what must load before arrival: FullWorld (recommended; terrain and objects), TerrainOnly (faster; objects may appear late), or Immediate (fastest; world may still load). [Local only]",
+          "zh": "选择抵达前要加载的内容。FullWorld（推荐）等待地形和物体；TerrainOnly（较快）只等待地形；Immediate（最快）直接抵达，场景可能仍在加载。[仅本机]"
+        },
+        "value:FullWorld": "完整场景",
+        "value:TerrainOnly": "仅地形",
+        "value:Immediate": "立即抵达"
+      }
+    }
+  },
+  "strings": {
+    "QuickTeleport": {
+      "src": "QuickTeleport",
+      "zh": "快速传送",
+      "seg": "names"
+    }
+  },
+  "tokens": {},
+  "patterns": [
+    {
+      "pattern": "(?s)^(.*\\n)?QuickTeleport is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装 QuickTeleport。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?QuickTeleport may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 QuickTeleport 不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?QuickTeleport needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 QuickTeleport 至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)\\A(.*\\n)?Server expects you to have (QuickTeleport|elg\\.QuickTeleport) \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?\\z",
+      "replacement": "$1服务器要求安装 $2（版本 $3）。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "Azumatt.PetPantry",
+    "targetName": "PetPantry",
+    "targetVersion": "1.0.7",
+    "displayName": "PetPantry - 动物自动喂食",
+    "md5": "799afb6b04c78e90b0012c946a64945e",
+    "size": 61440
+  },
+  "objects": {
+    "config_section": {
+      "1 - General": "1 - 常规",
+      "2 - Feeding": "2 - 喂食"
+    },
+    "config": {
+      "1 - General::Lock Configuration": {
+        "name": "锁定配置",
+        "desc": {
+          "src": "If on, the configuration is locked and can be changed by server admins only. [Synced with Server]",
+          "zh": "开启后仅服务器管理员可以修改配置。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::ContainerRange": {
+        "name": "容器搜索半径",
+        "desc": {
+          "src": "Defines the range in meters within which containers are checked for food items. [Synced with Server]",
+          "zh": "以动物为中心查找食物时，搜索容器的半径（米）。 [与服务器同步]"
+        }
+      },
+      "1 - General::Require Only Food": {
+        "name": "仅使用纯食物容器",
+        "desc": {
+          "src": "Ensures only containers with acceptable food items are considered for feeding. [Synced with Server]",
+          "zh": "开启后，仅从全部物品都可供该动物食用的容器中取食。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "1 - General::FeedCheckCooldown": {
+        "name": "喂食检查间隔",
+        "desc": {
+          "src": "Cooldown in seconds between feed checks. Checks only occur when the pet is hungry. [Synced with Server]",
+          "zh": "两次食物检查之间至少间隔的秒数。只在动物饥饿时检查。 [与服务器同步]"
+        }
+      },
+      "2 - Feeding::Disable Feeding": {
+        "name": "禁用自动喂食",
+        "desc": {
+          "src": "Disable feeding when the pet is hungry. Global toggle, disables for everyone (essentially disables the mod features) [Synced with Server]",
+          "zh": "开启后，饥饿的动物不会自动取食。此开关对所有玩家生效。 [与服务器同步]"
+        },
+        "value:On": "开启",
+        "value:Off": "关闭"
+      }
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "(?s)^(.*\\n)?PetPantry is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装 PetPantry。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?PetPantry may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 PetPantry 不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?PetPantry needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 PetPantry 至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Server expects you to have (?:Azumatt\\.)?PetPantry \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求安装 PetPantry $2 版。$3",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}
