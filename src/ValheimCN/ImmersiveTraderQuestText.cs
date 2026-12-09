@@ -16,6 +16,9 @@ internal static class ImmersiveTraderQuestText
     private const string PluginGuid = "p0kahontazz.immersivetrader";
     private const string QuestNamespace = "ImmersiveTrader.Quests.";
     private static Func<string, string> nativeTranslation;
+    private static Func<RectTransform> getQuestRoot;
+    private static RectTransform questRoot;
+    private static Transform questContent;
     private static bool installAttempted;
 
     internal static void TryLateInstall()
@@ -66,11 +69,68 @@ internal static class ImmersiveTraderQuestText
                 harmony.Patch(nameOf, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateName)));
             if (hud != null && AccessTools.DeclaredMethod(hud, "ShowGiver") is { } showGiver)
                 harmony.Patch(showGiver, transpiler: patch);
+            if (window != null)
+                InstallQuestRendering(harmony, window);
         }
         catch (Exception ex)
         {
             ValheimCNPlugin.Warn("未能启用沉浸式商人界面汉化：" + ex.Message);
         }
+    }
+
+    private static void InstallQuestRendering(Harmony harmony, Type window)
+    {
+        var rootGetter = AccessTools.PropertyGetter(window, "Root");
+        if (rootGetter == null || rootGetter.ReturnType != typeof(RectTransform) ||
+            AccessTools.DeclaredMethod(window, "Refresh") is not { } refresh)
+            return;
+
+        getQuestRoot = (Func<RectTransform>)rootGetter.CreateDelegate(typeof(Func<RectTransform>));
+        harmony.Patch(refresh, prefix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(RememberQuestWindow)));
+        harmony.Patch(AccessTools.PropertyGetter(typeof(Text), nameof(Text.pixelsPerUnit)), postfix:
+            new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(MatchQuestTextDensity)));
+        harmony.Patch(AccessTools.Method(typeof(Graphic), nameof(Graphic.GetPixelAdjustedRect)), postfix:
+            new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(AlignQuestImage)));
+    }
+
+    private static void RememberQuestWindow()
+    {
+        var root = getQuestRoot();
+        if (questRoot == root)
+            return;
+
+        questRoot = root;
+        questContent = questRoot != null ? questRoot.Find("Content") : null;
+    }
+
+    private static void MatchQuestTextDensity(Text __instance, ref float __result)
+    {
+        if (questContent == null || !questContent.gameObject.activeInHierarchy ||
+            !__instance.transform.IsChildOf(questContent) || __instance.font == null || !__instance.font.dynamic)
+            return;
+
+        var canvas = __instance.canvas;
+        if (canvas == null || canvas.renderMode == RenderMode.WorldSpace)
+            return;
+
+        float canvasScale = Mathf.Abs(canvas.transform.lossyScale.y);
+        if (canvasScale > 0.001f)
+        {
+            // Legacy Text samples at the canvas density even when the quest panel is enlarged.
+            float relativeScale = Mathf.Abs(__instance.transform.lossyScale.y) / canvasScale;
+            __result *= Mathf.Clamp(relativeScale, 1f, 4f);
+        }
+    }
+
+    private static void AlignQuestImage(Graphic __instance, ref Rect __result)
+    {
+        if (questContent == null || !questContent.gameObject.activeInHierarchy || __instance is not Image ||
+            (__instance.transform != questRoot && !__instance.transform.IsChildOf(questContent)))
+            return;
+
+        var canvas = __instance.canvas;
+        if (canvas != null && canvas.renderMode != RenderMode.WorldSpace && !canvas.pixelPerfect && canvas.scaleFactor > 0f)
+            __result = RectTransformUtility.PixelAdjustRect(__instance.rectTransform, canvas);
     }
 
     private static IEnumerable<CodeInstruction> TranslateDisplayText(IEnumerable<CodeInstruction> instructions)

@@ -20,7 +20,6 @@ OutputDir={#StageDir}
 OutputBaseFilename=Valheim-Modpack-Setup
 Compression=lzma2
 SolidCompression=no
-ExtraDiskSpaceRequired={#PayloadBytes}
 
 [Languages]
 Name: "zh"; MessagesFile: "{#ChineseMessages}"
@@ -31,7 +30,8 @@ zh.SelectDirLabel3=请选择包含 valheim.exe 的文件夹。
 zh.FinishedLabelNoIcons=整合包已安装。现在可以通过 Steam 启动 Valheim。
 
 [Tasks]
-Name: overwriteconfigs; Description: "备份后，用整合包配置覆盖已有同名配置"; GroupDescription: "MOD 配置"; Flags: unchecked
+Name: overwriteconfigs; Description: "用整合包配置覆盖已有同名配置"; GroupDescription: "MOD 配置"; Flags: unchecked
+Name: skipbackup; Description: "跳过本次安装的存档和旧 MOD 备份"; GroupDescription: "安装备份"; Flags: unchecked
 
 [Files]
 Source: "{#StageDir}\manage.ps1"; Flags: dontcopy
@@ -59,7 +59,7 @@ type
   end;
 
 var
-  Deployed, Completed, InstallingPack: Boolean;
+  Deployed, Completed, InstallingPack, AlreadyCurrent: Boolean;
   InstallPage: TOutputProgressWizardPage;
 
 function ShellExecuteProcess(var Info: TShellExecuteInfo): Boolean;
@@ -99,8 +99,11 @@ begin
   else if Parts[0] = 'extract' then Status := '正在解压并校验需要安装的文件…'
   else if Parts[0] = 'backup' then Status := '正在备份存档和 MOD'
   else if Parts[0] = 'backup-large' then Status := '正在备份大型文件'
+  else if Parts[0] = 'rollback' then Status := '正在准备临时回滚文件…'
   else if Parts[0] = 'deploy' then Status := '正在安装 MOD 并校验写入'
   else if Parts[0] = 'finish' then Status := '正在完成安装…'
+  else if Parts[0] = 'rotate' then Status := '正在清理较早的安装备份…'
+  else if Parts[0] = 'current' then Status := '已是当前版本'
   else Exit;
   Position := StrToIntDef(Parts[1], -1);
   if (Position >= Percent) and (Position <= 100) then
@@ -174,6 +177,8 @@ begin
     Args := Args + ' -SetupFile "' + ExpandConstant('{srcexe}') + '"';
     if WizardIsTaskSelected('overwriteconfigs') then
       Args := Args + ' -OverwriteConfigs';
+    if WizardIsTaskSelected('skipbackup') then
+      Args := Args + ' -SkipBackup';
   end;
   Executable := ExpandConstant('{sysnative}\WindowsPowerShell\v1.0\powershell.exe');
   ExitCode := -1;
@@ -224,6 +229,8 @@ begin
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  RollbackDir: String;
 begin
   if CurStep = ssInstall then begin
     InstallingPack := True;
@@ -232,6 +239,7 @@ begin
         ExtractTemporaryFile('manage.ps1');
       ExtractTemporaryFile('manifest.json');
       Deployed := RunScript('Install', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}'));
+      AlreadyCurrent := Deployed and (ScriptResult = '已是当前版本');
     finally
       InstallingPack := False;
     end;
@@ -240,13 +248,23 @@ begin
       Abort;
     end;
   end;
-  if CurStep = ssDone then
+  if CurStep = ssDone then begin
     Completed := True;
+    RollbackDir := ExpandConstant('{localappdata}\Valheim-Modpack\.rollback-') + ExtractFileName(ExpandConstant('{tmp}'));
+    if DirExists(RollbackDir) and not DelTree(RollbackDir, True, True, True) then
+      Log('无法清理临时回滚文件：' + RollbackDir);
+  end;
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if (CurPageID = wpFinished) and AlreadyCurrent then
+    WizardForm.FinishedLabel.Caption := '已是当前版本。可以通过 Steam 启动 Valheim。';
 end;
 
 procedure DeinitializeSetup;
 begin
-  if Deployed and not Completed then
+  if Deployed and not Completed and FileExists(ExpandConstant('{tmp}\transaction.json')) then
     if not RunScript('Rollback', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}')) then
       ShowMaintenanceError;
 end;

@@ -9,6 +9,7 @@ param(
     [string]$Compiler,
     [switch]$StageOnly,
     [switch]$OverwriteConfigs,
+    [switch]$SkipBackup,
     [switch]$ReportProgress,
     [string]$GameDirectory,
     [string]$WorkDirectory,
@@ -26,6 +27,7 @@ $versionPattern = '[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?
 $packagePattern = '[A-Za-z0-9_]+-[A-Za-z0-9_]+'
 $utf8 = New-Object Text.UTF8Encoding($true)
 $setupPayloadMarker = [Text.Encoding]::ASCII.GetBytes('ValheimPayloadV1')
+$installerBackupLimit = 3
 
 function Get-SafePath([string]$Root, [string]$Relative) {
     $path = $Root
@@ -116,14 +118,30 @@ function Get-ZipText($Zip, [string]$Name) {
     try { $reader.ReadToEnd() } finally { $reader.Dispose() }
 }
 
-function Write-ZipEntry($Entry, [string]$Destination, [switch]$Overwrite) {
+function Write-ZipEntry($Entry, [string]$Destination, [switch]$Overwrite, [string]$ExpectedHash) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Destination))
     $mode = if ($Overwrite) { [IO.FileMode]::Create } else { [IO.FileMode]::CreateNew }
     # Create files with normal permissions even if an upstream ZIP stores unreadable entries.
     $source = $Entry.Open()
     try {
         $output = [IO.File]::Open($Destination, $mode, [IO.FileAccess]::Write)
-        try { $source.CopyTo($output) } finally { $output.Dispose() }
+        try {
+            if (!$ExpectedHash) {
+                $source.CopyTo($output)
+                return
+            }
+            $sha256 = [Security.Cryptography.SHA256]::Create()
+            try {
+                $stream = [Security.Cryptography.CryptoStream]::new($output, $sha256, 'Write')
+                try {
+                    $source.CopyTo($stream)
+                    $stream.FlushFinalBlock()
+                    if ([BitConverter]::ToString($sha256.Hash).Replace('-', '') -ne $ExpectedHash) {
+                        throw "安装文件校验失败：$($Entry.FullName)"
+                    }
+                } finally { $stream.Dispose() }
+            } finally { $sha256.Dispose() }
+        } finally { $output.Dispose() }
     } finally { $source.Dispose() }
 }
 
@@ -599,7 +617,6 @@ function Build-Modpack {
                 size = $_.Length
             }
         })
-        $size = ($files | Measure-Object -Property { $_.size } -Sum).Sum
         $manifest = [ordered]@{
             version = $packVersion
             profile = $profileLabel
@@ -630,7 +647,7 @@ function Build-Modpack {
                 Invoke-WebRequest 'https://raw.githubusercontent.com/jrsoftware/issrc/fa7ef7b755340281c0052f780239d94d4d26438b/Files/Languages/ChineseSimplified.isl' -OutFile $language
             }
             [IO.File]::WriteAllText((Join-Path $stage 'manage.ps1'), [IO.File]::ReadAllText($PSCommandPath), $utf8)
-            & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" "/DPayloadBytes=$([long]$size)" (Join-Path $repo 'installer.iss')
+            & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" (Join-Path $repo 'installer.iss')
             if ($LASTEXITCODE -ne 0) { throw "Inno Setup exited with code $LASTEXITCODE." }
             $setup = Join-Path $stage 'Valheim-Modpack-Setup.exe'
             Add-SetupPayload $setup $payloadZip
@@ -705,7 +722,50 @@ function Get-BackupFiles([string]$Root, [string]$Prefix) {
     }
 }
 
+function Remove-InstallSnapshot([string]$Path, [string]$Data) {
+    try {
+        if (![IO.Directory]::Exists($Path)) { return }
+        if ((Get-Item -LiteralPath $Path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw "Symbolic link or junction: $Path"
+        }
+        Get-TreeFiles $Path | Out-Null
+        Remove-Item -LiteralPath $Path -Recurse -Force
+    } catch {
+        Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -ErrorAction SilentlyContinue -Value (
+            "Backup cleanup failed: $Path. $($_.Exception.Message)")
+    }
+}
+
+function Limit-InstallerBackups([string]$Root, [string]$Current, [string]$Data) {
+    $log = Join-Path $Data 'install.log'
+    try {
+        # Older installers used the same folder names as manual in-game backups.
+        $legacy = @{}
+        foreach ($line in [IO.File]::ReadLines($log)) {
+            if ($line.StartsWith('Backup: ')) {
+                try { $legacy[[IO.Path]::GetFullPath($line.Substring(8))] = $true } catch { continue }
+            }
+        }
+        $previous = Get-ChildItem -LiteralPath $Root -Directory -Force | Where-Object {
+            $_.FullName -ne $Current -and !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and
+                ($_.Name -match '^\d{8}-\d{6}-[0-9a-f]{8}-installer$' -or
+                    ($_.Name -match '^\d{8}-\d{6}-[0-9a-f]{8}$' -and $legacy.ContainsKey($_.FullName)))
+        } | Sort-Object { $_.Name.Substring(0, 15) }, LastWriteTimeUtc, Name -Descending
+        $expired = @($previous | Select-Object -Skip ($installerBackupLimit - 1))
+        if ($expired.Count) { Write-InstallProgress 'rotate' }
+        foreach ($snapshot in $expired) {
+            Remove-InstallSnapshot $snapshot.FullName $Data
+        }
+    } catch {
+        Add-Content -LiteralPath $log -Encoding UTF8 -ErrorAction SilentlyContinue -Value (
+            "Backup rotation failed: $($_.Exception.Message)")
+    }
+}
+
 function Restore-Modpack([string]$Game, $Transaction) {
+    if (![IO.Directory]::Exists($Transaction.backup)) {
+        throw "找不到回滚所需的文件：$($Transaction.backup)"
+    }
     $failures = @()
     foreach ($relative in $Transaction.paths) {
         try {
@@ -725,12 +785,18 @@ function Restore-Modpack([string]$Game, $Transaction) {
     if ($failures.Count) {
         throw ("部分文件恢复失败。备份位于 $($Transaction.backup)：" + ($failures -join '；'))
     }
+    if ($Transaction.temporary) { Remove-InstallSnapshot $Transaction.backup (Split-Path $Transaction.backup) }
 }
 
 function Write-InstallProgress([string]$Stage, [int]$Percent = -1, [string]$Detail = '') {
     if (!$ReportProgress) { return }
     try { [IO.File]::WriteAllText((Join-Path $WorkDirectory 'progress.txt'), "$Stage|$Percent|$Detail") }
     catch [IO.IOException] { } # Progress output must not interrupt a backup or transaction.
+}
+
+function Write-CurrentVersion([string]$Work) {
+    [IO.File]::WriteAllText((Join-Path $Work 'result.txt'), '已是当前版本', $utf8)
+    Write-InstallProgress 'current' 100
 }
 
 function Open-SetupPayload([string]$Setup) {
@@ -770,6 +836,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     Assert-GameClosed
 
     $manifestPath = Get-SafePath $Game $installedManifest
+    $old = $null
     $previous = @{}
     $previousConfigs = @{}
     if ([IO.File]::Exists($manifestPath)) {
@@ -814,8 +881,14 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
                 $seen[$file.path] = $true
                 if ($file.path -match $configPathPattern) {
                     if ([IO.Directory]::Exists($dest)) { continue }
-                    if (!$OverwriteConfigs -and [IO.File]::Exists($dest) -and
-                        (Get-Hash $dest) -ne $previousConfigs[$file.path]) { continue }
+                    if ([IO.File]::Exists($dest)) {
+                        $currentHash = Get-Hash $dest
+                        if (!$OverwriteConfigs -and $currentHash -ne $previousConfigs[$file.path]) { continue }
+                        if ($currentHash -eq $file.sha256) {
+                            if ($previousConfigs.ContainsKey($file.path)) { $retained[$file.path] = $true }
+                            continue
+                        }
+                    }
                 } else {
                     if ([IO.Directory]::Exists($dest)) { throw "文件路径被已有目录占用：$($file.path)" }
                     if ([IO.File]::Exists($dest)) {
@@ -833,7 +906,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
                 $size += $file.size
             }
 
-            Assert-Space $Work ($size + 16MB)
+            if ($pending.Count) { Assert-Space $Work ($size + 16MB) }
             [long]$stagedBytes = 0
             $stagedFiles = 0
             $reportedPercent = 0
@@ -842,8 +915,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
                 $file = $pending[$entry.FullName]
                 if (!$file) { continue }
                 $src = Get-PayloadPath $payload $file.path
-                Write-ZipEntry $entry $src
-                if ((Get-Hash $src) -ne $file.sha256) { throw "安装文件校验失败：$($file.path)" }
+                Write-ZipEntry $entry $src -ExpectedHash $file.sha256
                 $stagedFiles++
                 $stagedBytes += $file.size
                 $part = if ($size -gt 0) { $stagedBytes / $size } else { $stagedFiles / $pending.Count }
@@ -858,24 +930,45 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         } finally { $zip.Dispose() }
     }
 
+    $removed = @($previous.Keys | Where-Object {
+        !$pending.ContainsKey($_) -and !$retained.ContainsKey($_) -and [IO.File]::Exists($previous[$_])
+    })
+    $alreadyCurrent = !$Uninstall -and !$pending.Count -and !$removed.Count
+    if ($alreadyCurrent -and $old) {
+        $old.PSObject.Properties.Remove('owned')
+        if ((ConvertTo-Json $old -Depth 15 -Compress) -ceq (ConvertTo-Json $manifest -Depth 15 -Compress)) {
+            Write-CurrentVersion $Work
+            return
+        }
+    }
+
+    $affected = $removed + @($pending.Keys | Where-Object { $_ -notmatch $configPathPattern }) + @($installedManifest)
+    $temporaryOnly = !$Uninstall -and ($SkipBackup -or $alreadyCurrent)
     Write-InstallProgress 'scan' 20
     $backupFiles = @(
-        Get-BackupFiles (Get-SafePath $Game 'BepInEx') 'game/BepInEx'
-        foreach ($relative in ($loaderFiles + $installedManifest)) {
+        if ($temporaryOnly) {
+            $pathsToSave = $affected + @($pending.Keys | Where-Object { $_ -match $configPathPattern })
+        } else {
+            $pathsToSave = $loaderFiles + $installedManifest
+        }
+        foreach ($relative in $pathsToSave) {
             $path = Get-SafePath $Game $relative
             if ([IO.File]::Exists($path)) {
                 [pscustomobject]@{ from = $path; path = "game/$relative"; size = (Get-Item -LiteralPath $path -Force).Length }
             }
         }
-        $localSaves = Join-Path (Split-Path $Data -Parent) '../LocalLow/IronGate/Valheim'
-        Get-BackupFiles ([IO.Path]::GetFullPath($localSaves)) 'saves/local'
-        $steam = Get-SteamRoot
-        if ($steam) {
-            $userdata = Join-Path $steam 'userdata'
-            if ([IO.Directory]::Exists($userdata)) {
-                foreach ($user in (Get-ChildItem -LiteralPath $userdata -Directory)) {
-                    if ($user.Name -match '^\d+$') {
-                        Get-BackupFiles (Get-SafePath $userdata "$($user.Name)/892970/remote") "saves/steam/$($user.Name)"
+        if (!$temporaryOnly) {
+            Get-BackupFiles (Get-SafePath $Game 'BepInEx') 'game/BepInEx'
+            $localSaves = Join-Path (Split-Path $Data -Parent) '../LocalLow/IronGate/Valheim'
+            Get-BackupFiles ([IO.Path]::GetFullPath($localSaves)) 'saves/local'
+            $steam = Get-SteamRoot
+            if ($steam) {
+                $userdata = Join-Path $steam 'userdata'
+                if ([IO.Directory]::Exists($userdata)) {
+                    foreach ($user in (Get-ChildItem -LiteralPath $userdata -Directory)) {
+                        if ($user.Name -match '^\d+$') {
+                            Get-BackupFiles (Get-SafePath $userdata "$($user.Name)/892970/remote") "saves/steam/$($user.Name)"
+                        }
                     }
                 }
             }
@@ -889,37 +982,58 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         Assert-Space $Data ($backupSize + 16MB)
     }
 
-    $backup = Join-Path $Data ("Backups/" + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
-    [void][IO.Directory]::CreateDirectory($backup)
+    if ($temporaryOnly) {
+        $backup = Get-SafePath $Data ('.rollback-' + [IO.Path]::GetFileName($Work))
+        $staging = $backup
+    } else {
+        $backupRoot = Get-SafePath $Data 'Backups'
+        $name = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8) + '-installer'
+        $backup = Get-SafePath $backupRoot $name
+        $staging = Get-SafePath $backupRoot ('.pending-' + $name)
+    }
     $backupCount = $backupFiles.Count
     $reportedPercent = 20
     $copiedFiles = 0
     [long]$copiedBytes = 0
-    Write-InstallProgress 'backup' $reportedPercent "0 / $backupCount"
-    foreach ($file in $backupFiles) {
-        $largeFile = $ReportProgress -and $file.size -ge 64MB
-        if ($largeFile) { Write-InstallProgress 'backup-large' -1 "$copiedFiles / $backupCount" }
-        Copy-PackFile $file.from (Get-SafePath $backup $file.path)
-        if ($ReportProgress) {
-            $copiedFiles++
-            $copiedBytes += $file.size
-            $part = if ($backupSize -gt 0) { $copiedBytes / $backupSize } else { $copiedFiles / $backupCount }
-            $percent = 20 + [int][Math]::Floor(60 * $part)
-            if ($largeFile -or $percent -gt $reportedPercent -or $copiedFiles -eq $backupCount) {
-                Write-InstallProgress 'backup' $percent "$copiedFiles / $backupCount"
-                $reportedPercent = $percent
+    $backupStage = if ($temporaryOnly) { 'rollback' } else { 'backup' }
+    try {
+        [void][IO.Directory]::CreateDirectory($staging)
+        if (!$alreadyCurrent) { Write-InstallProgress $backupStage $reportedPercent "0 / $backupCount" }
+        foreach ($file in $backupFiles) {
+            $largeFile = $ReportProgress -and $file.size -ge 64MB
+            if ($largeFile -and !$temporaryOnly) { Write-InstallProgress 'backup-large' -1 "$copiedFiles / $backupCount" }
+            Copy-PackFile $file.from (Get-SafePath $staging $file.path)
+            if ($ReportProgress -and !$alreadyCurrent) {
+                $copiedFiles++
+                $copiedBytes += $file.size
+                $part = if ($backupSize -gt 0) { $copiedBytes / $backupSize } else { $copiedFiles / $backupCount }
+                $percent = 20 + [int][Math]::Floor(60 * $part)
+                if ($largeFile -or $percent -gt $reportedPercent -or $copiedFiles -eq $backupCount) {
+                    Write-InstallProgress $backupStage $percent "$copiedFiles / $backupCount"
+                    $reportedPercent = $percent
+                }
             }
         }
+        Assert-GameClosed
+        if (!$temporaryOnly) {
+            [IO.Directory]::Move($staging, $backup)
+            Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -ErrorAction SilentlyContinue -Value "Backup: $backup"
+            Limit-InstallerBackups $backupRoot $backup $Data
+            Assert-GameClosed
+        }
+    } catch {
+        Remove-InstallSnapshot $staging $Data
+        throw
     }
-    Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -Value "Backup: $backup"
 
-    Assert-GameClosed
-    $removed = @($previous.Keys | Where-Object { !$pending.ContainsKey($_) -and !$retained.ContainsKey($_) })
-    $affected = $removed + @($pending.Keys | Where-Object { $_ -notmatch $configPathPattern }) + @($installedManifest)
-    $transaction = [ordered]@{ backup = $backup; paths = @($affected | Sort-Object -Unique) }
+    $transaction = [ordered]@{ backup = $backup; paths = @($affected | Sort-Object -Unique); temporary = $temporaryOnly }
     $transactionPath = Join-Path $Work 'transaction.json'
     $recordedCount = $transaction.paths.Count
-    Save-Json $transactionPath $transaction
+    try { Save-Json $transactionPath $transaction }
+    catch {
+        if ($temporaryOnly) { Remove-InstallSnapshot $backup $Data }
+        throw
+    }
     $owned = New-Object 'System.Collections.Generic.List[string]'
     foreach ($relative in $retained.Keys) { $owned.Add($relative) }
     try {
@@ -970,11 +1084,12 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             $manifest | Add-Member -NotePropertyName owned -NotePropertyValue @($owned | Sort-Object)
             Save-Json $manifestPath $manifest
         }
-        Write-InstallProgress 'finish' 100
+        if ($alreadyCurrent) { Write-CurrentVersion $Work }
     } catch {
         Restore-Modpack $Game $transaction
         throw
     }
+    if (!$alreadyCurrent) { Write-InstallProgress 'finish' 100 }
 }
 
 if ($Mode -eq 'Build') {
@@ -983,11 +1098,11 @@ if ($Mode -eq 'Build') {
     Build-ModArchive $Project
 } else {
     $result = Join-Path $WorkDirectory 'result.txt'
-    $data = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Valheim-Modpack'
     try {
         if ($Mode -eq 'Detect') {
             [IO.File]::WriteAllText($result, [string](Find-Valheim), $utf8)
         } else {
+            $data = Get-SafePath ([Environment]::GetFolderPath('LocalApplicationData')) 'Valheim-Modpack'
             [void][IO.Directory]::CreateDirectory($data)
             $log = Join-Path $data 'install.log'
             Add-Content -LiteralPath $log -Encoding UTF8 -Value "$(Get-Date -Format o) $Mode $GameDirectory"

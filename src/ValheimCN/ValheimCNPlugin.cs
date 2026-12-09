@@ -15,7 +15,7 @@ public class ValheimCNPlugin : BaseUnityPlugin
 
 	public const string NAME = "ValheimCN - 英灵汉化";
 
-	public const string VERSION = "1.3.15";
+	public const string VERSION = "1.3.16";
 
 	internal static ValheimCNPlugin Instance;
 

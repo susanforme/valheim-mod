@@ -88,11 +88,11 @@ pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 
 ## 使用安装包安装与卸载
 
-关闭 Valheim，双击安装包。向导会扫描 Steam 的库目录，也可手动选择包含 `valheim.exe` 的目录。安装、更新和卸载之前，脚本会备份存档和原有 BepInEx 文件。
+关闭 Valheim，双击安装包。向导会扫描 Steam 的库目录，也可手动选择包含 `valheim.exe` 的目录。没有 MOD 或配置需要更改时，向导显示「已是当前版本」并跳过备份。修复缺失文件、更新和卸载时，默认先备份存档和原有 BepInEx 文件。
 
-安装会补齐 `BepInEx/config` 中缺少的配置，更新时可以替换安装器写入且内容未修改的配置。勾选「备份后，用整合包配置覆盖已有同名配置」，可在本次安装中用包里的版本替换已有同名配置。其他整合包文件按清单更新和卸载，卸载会保留配置文件。
+安装会补齐 `BepInEx/config` 中缺少的配置，更新时可以替换安装器写入且内容未修改的配置。勾选「用整合包配置覆盖已有同名配置」，可在本次安装中用包里的版本替换已有同名配置。勾选「跳过本次安装的存档和旧 MOD 备份」后，只暂存回滚所需的文件。两个选项默认都不勾选。卸载会保留配置文件。
 
-通过 Windows「已安装的应用」卸载。备份在 `%LOCALAPPDATA%\Valheim-Modpack\Backups`，维护日志在同级的 `install.log`，向导本身的日志也会记录在系统临时目录。安装完可从 Steam 正常启动。
+通过 Windows「已安装的应用」卸载。安装器备份在 `%LOCALAPPDATA%\Valheim-Modpack\Backups`，最多保留最近 3 份。游戏内创建的备份按各自的规则保留。维护日志在同级的 `install.log`，向导本身的日志也会记录在系统临时目录。安装完可从 Steam 正常启动。
 
 本机也可以使用 Windows 上的 PowerShell 7 和 Inno Setup 6.5+ 构建。
 
