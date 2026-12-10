@@ -78,7 +78,7 @@ internal static class CmStaticLocalizer
 		{
 			if (_settledEpoch != LocEngine.CfgEpoch)
 			{
-				IsSettled(null);
+				IsSettled(entry);
 			}
 			Settled.Add(entry);
 		}
@@ -172,6 +172,7 @@ internal static class CmStaticLocalizer
 					}
 					catch (Exception)
 					{
+						Settled.Remove(item);
 					}
 				}
 			}
@@ -214,8 +215,10 @@ internal static class CmStaticLocalizer
 				}
 			}
 		}
+		// Read the original description before the getter fallback translates it.
+		MarkSettled(entry);
 		string text5 = _getDescription.Invoke(entry, null) as string;
-		if (!string.IsNullOrEmpty(text5) && ContainsAsciiLetter(text5))
+		if (!string.IsNullOrEmpty(text5))
 		{
 			string text6 = null;
 			if (!string.IsNullOrEmpty(text2))
@@ -233,7 +236,6 @@ internal static class CmStaticLocalizer
 				}
 			}
 		}
-		MarkSettled(entry);
 	}
 
 	private static void TrySwap(object entry, MethodInfo getter, MethodInfo setter, string guid, Func<string, string, string> translate)

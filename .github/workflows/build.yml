@@ -9,7 +9,7 @@ name: 构建 Valheim 中文安装包
         required: true
         type: string
       version:
-        description: 发布版本（例如 1.0.1），留空则使用配置中的版本
+        description: 可选发布版本，留空则读取所选 profile 的 version
         required: false
         type: string
 
@@ -29,7 +29,11 @@ jobs:
           MODPACK_PROFILE: ${{ inputs.profile }}
           MODPACK_VERSION: ${{ inputs.version }}
         run: |
-          ./scripts/build.ps1 -Profile $env:MODPACK_PROFILE -ReleaseVersion $env:MODPACK_VERSION
+          $buildArgs = @{ Profile = $env:MODPACK_PROFILE }
+          if (![string]::IsNullOrWhiteSpace($env:MODPACK_VERSION)) {
+            $buildArgs.ReleaseVersion = $env:MODPACK_VERSION.Trim()
+          }
+          ./scripts/build.ps1 @buildArgs
       - name: 验证安装和卸载
         shell: pwsh
         run: |

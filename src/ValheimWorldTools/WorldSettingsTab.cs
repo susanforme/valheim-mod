@@ -13,6 +13,8 @@ public sealed partial class BackupPlugin
 {
     private const string WorldTabTitle = "世界维护";
     private RectTransform worldSettingsPage;
+    private Button worldSettingsBack;
+    private Button worldSettingsOk;
 
     private static void AddWorldSettingsTab(Settings __instance)
     {
@@ -72,11 +74,13 @@ public sealed partial class BackupPlugin
             .Max(tab => tab.m_page.GetSiblingIndex()) + 1);
         page.gameObject.SetActive(false);
         plugin.worldSettingsPage = page;
-        plugin.BuildWorldTools(page);
-
-        var tab = new TabHandler.Tab { m_button = button, m_page = page, m_onClick = new UnityEvent() };
         var backButton = AccessTools.Field(typeof(Settings), "m_backButton")?.GetValue(__instance) as Button;
         var okButton = AccessTools.Field(typeof(Settings), "m_okButton")?.GetValue(__instance) as Button;
+        plugin.worldSettingsBack = backButton;
+        plugin.worldSettingsOk = okButton;
+        plugin.BuildWorldTools(page, template.m_button.GetComponentInChildren<TMP_Text>(true), okButton ?? backButton);
+
+        var tab = new TabHandler.Tab { m_button = button, m_page = page, m_onClick = new UnityEvent() };
         tabs.m_tabs.Add(tab);
         tabs.ActiveTabChanged -= nativeOpen;
         tabs.ActiveTabChanged += index =>
@@ -84,8 +88,6 @@ public sealed partial class BackupPlugin
             if (ReferenceEquals(tabs.m_tabs[index], tab))
             {
                 plugin.RefreshWorldTools();
-                LinkSettingsButton(backButton, plugin.worldBackupButton);
-                LinkSettingsButton(okButton, plugin.worldRunButton);
                 if (ZInput.IsGamepadActive())
                 {
                     var target = plugin.worldActionButtons[plugin.worldAction];
@@ -103,7 +105,7 @@ public sealed partial class BackupPlugin
             return;
 
         var navigation = button.navigation;
-        navigation.selectOnUp = target;
+        navigation.selectOnUp = target != null && target.interactable ? target : null;
         button.navigation = navigation;
     }
 

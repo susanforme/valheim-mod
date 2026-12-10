@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "com.skarif.fastswap",
+    "targetName": "FastSwap",
+    "targetVersion": "1.0.13",
+    "displayName": "FastSwap - 快速切换装备",
+    "md5": "5d17d415fe55a356d43c7bc815c036db",
+    "size": 19968
+  },
+  "objects": {
+    "config_section": {
+      "General": "通用",
+      "Balance": "平衡",
+      "Features": "功能"
+    },
+    "config": {
+      "General::Enabled": {
+        "name": "启用快速切换装备",
+        "desc": {
+          "src": "Включить/выключить мод.",
+          "zh": "开启或关闭 FastSwap。"
+        }
+      },
+      "Balance::SprintStaminaCost": {
+        "name": "冲刺时的额外耐力消耗",
+        "desc": {
+          "src": "Затраты выносливости на убирание, доставание и смену оружия на бегу. / Stamina cost for sheathing, drawing and switching weapons while sprinting.",
+          "zh": "冲刺时收起、取出或切换武器所需的额外耐力。设为 0 时，这些动作无需额外消耗耐力。"
+        }
+      },
+      "Features::AllowAttackCancel": {
+        "name": "允许攻击打断武器切换",
+        "desc": {
+          "src": "Разрешить прерывать анимации доставания и смены оружия ударом или началом натяжения лука. / Allow attacks or starting a bow draw to interrupt weapon drawing and switching animations.",
+          "zh": "允许用攻击或开始拉弓打断取出和切换武器的动画。"
+        }
+      },
+      "Features::AllowWeaponSwitchWhileRunning": {
+        "name": "允许冲刺时切换武器",
+        "desc": {
+          "src": "Разрешить смену оружия во время бега. Инструменты (молоток, мотыга, культиватор, поднос и предметы с меню строительства) сохраняют поведение игры независимо от настройки. Убирание и доставание со спины не затрагиваются. / Allow switching weapons while sprinting. Tools (hammer, hoe, cultivator, serving tray and items with a build menu) keep vanilla behavior regardless of this setting. Sheathing/drawing from the back are unaffected.",
+          "zh": "开启后可在冲刺时切换武器。锤子、锄头、耕地钯、托盘及带建造菜单的物品始终沿用原版规则，武器收至背后或从背后取出的操作也照常进行。"
+        }
+      },
+      "Features::LimitSlowdownRemovalToEquipmentAndConsumables": {
+        "name": "仅对装备和消耗品取消减速",
+        "desc": {
+          "src": "Убирать Slow Walk только при убирании/доставании оружия, смене экипировки и употреблении еды/зелий. Двери, сбор растений и другие взаимодействия сохраняют стандартное замедление. false возвращает прежнее снятие замедления со всех вспомогательных действий. / Remove Slow Walk only for sheathing/drawing, changing equipment and consuming food/potions. Doors, harvesting and other interactions retain vanilla slowdown. false restores the previous removal for all minor actions.",
+          "zh": "开启后，仅在收起或取出武器、更换装备、食用食物或喝药剂时取消移动减速。开门、采集等交互沿用原版减速。关闭后，所有这类辅助动作的减速都会取消。"
+        }
+      }
+    }
+  }
+}

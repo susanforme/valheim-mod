@@ -6,7 +6,6 @@ using System.Text.RegularExpressions;
 using BepInEx.Bootstrap;
 using HarmonyLib;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace ValheimWorldTools;
 
@@ -30,25 +29,21 @@ public sealed partial class BackupPlugin
         ("迷雾之地", "mwl_mistlands"), ("灰烬之地", "mwl_ashlands")
     };
 
-    private static readonly (string Name, string Plugin, string Command)[] WorldActions =
+    private static readonly (string Name, string Detail, string Plugin, string Command)[] WorldActions =
     {
-        ("世界地点", "warpalicious.More_World_Locations_AIO", "mwl_allbiomes"),
-        ("小 Boss 祭坛", "Therzie.Monstrum", "locations_add " + MonstrumLocations + " start"),
-        ("魔法蘑菇", "Therzie.Wizardry", "vegetation_add " + WizardryPlants + " start"),
-        ("商人营地与资源", TraderPlugin, "it world force"),
-        ("矿洞", "blacks7ar.OreMines", "locations_add " + OreMinesLocations + " start")
+        ("世界地点", "补生成所选生态区的遗迹等地点。选择全部时也会补生成港口、地牢和商人。",
+            "warpalicious.More_World_Locations_AIO", "mwl_allbiomes"),
+        ("小 Boss 祭坛", "补生成三个小 Boss 的祭坛和指路石，沿用 Upgrade World 的基地保护。",
+            "Therzie.Monstrum", "locations_add " + MonstrumLocations + " start"),
+        ("魔法蘑菇", "给已生成的区域补四种野生魔法蘑菇。",
+            "Therzie.Wizardry", "vegetation_add " + WizardryPlants + " start"),
+        ("商人营地与资源", "补缺失的商人地点。已探索区域会在玩家接近时更新植被与未取走的箱子内容。",
+            TraderPlugin, "it world force"),
+        ("矿洞", "在旧世界补生成 OreMines 的矿洞，沿用 Upgrade World 的基地保护。",
+            "blacks7ar.OreMines", "locations_add " + OreMinesLocations + " start")
     };
 
     private readonly List<string> commandOutput = new List<string>();
-    private readonly Button[] worldActionButtons = new Button[WorldActions.Length];
-    private readonly Button[] scopeButtons = new Button[LocationScopes.Length];
-    private Text worldDescription;
-    private Text worldOutput;
-    private Text worldStatus;
-    private Button worldRunButton;
-    private Button worldBackupAndRunButton;
-    private Button worldBackupButton;
-    private Button traderStatusButton;
     private int worldAction;
     private int locationScope;
     private bool worldOperationRunning;
@@ -75,94 +70,6 @@ public sealed partial class BackupPlugin
     }
 
     private static bool CanMaintainWorld() => SessionBackup.CanBackup() && ZNet.instance.IsServer();
-
-    private void BuildWorldTools(RectTransform panel)
-    {
-        EnsurePanelFont();
-        worldDescription = MakeText(panel, "", 18, TextAnchor.MiddleLeft);
-        Position(worldDescription.rectTransform, 0, 1, 1, 1, 12, -102, -12, -48);
-        for (int i = 0; i < worldActionButtons.Length; i++)
-        {
-            int action = i;
-            worldActionButtons[i] = MakeButton(panel, WorldActions[i].Name, () =>
-            {
-                worldAction = action;
-                worldOperationStatus = null;
-                RefreshWorldTools();
-            }, out _);
-            PlaceWorldButton(worldActionButtons[i], i, worldActionButtons.Length, -46, -8);
-        }
-
-        for (int i = 0; i < scopeButtons.Length; i++)
-        {
-            int scope = i;
-            scopeButtons[i] = MakeButton(panel, LocationScopes[i].Name, () =>
-            {
-                locationScope = scope;
-                worldOperationStatus = null;
-                RefreshWorldTools();
-            }, out _);
-            int top = -108 - 41 * (i / 4);
-            PlaceWorldButton(scopeButtons[i], i % 4, 4, top - 36, top);
-        }
-
-        worldOutput = MakeText(panel, "", 17, TextAnchor.LowerLeft);
-        Position(worldOutput.rectTransform, 0, 0, 1, 1, 12, 92, -12, -187);
-        worldStatus = MakeText(panel, "", 17, TextAnchor.MiddleLeft);
-        Position(worldStatus.rectTransform, 0, 0, 1, 0, 12, 48, -12, 89);
-        worldBackupButton = MakeButton(panel, "立即备份", () => StartSessionBackup(false), out _);
-        worldBackupAndRunButton = MakeButton(panel, "备份并执行", () => StartWorldOperation(true), out _);
-        worldRunButton = MakeButton(panel, "直接执行", () => StartWorldOperation(false), out _);
-        traderStatusButton = MakeButton(panel, "查看商人状态", ShowTraderStatus, out _);
-        Position((RectTransform)worldBackupButton.transform, 0, 0, 0.25f, 0, 12, 4, -4, 44);
-        Position((RectTransform)traderStatusButton.transform, 0.25f, 0, 0.5f, 0, 4, 4, -4, 44);
-        Position((RectTransform)worldBackupAndRunButton.transform, 0.5f, 0, 0.75f, 0, 4, 4, -4, 44);
-        Position((RectTransform)worldRunButton.transform, 0.75f, 0, 1, 0, 4, 4, -12, 44);
-    }
-
-    private static void PlaceWorldButton(Button button, int column, int columns, int bottom, int top)
-    {
-        Position((RectTransform)button.transform, (float)column / columns, 1, (float)(column + 1) / columns, 1,
-            column == 0 ? 12 : 4, bottom, column == columns - 1 ? -12 : -4, top);
-    }
-
-    private void RefreshWorldTools()
-    {
-        if (worldSettingsPage == null || !worldSettingsPage.gameObject.activeInHierarchy)
-            return;
-
-        SyncWorldToolsSession();
-        bool busy = sessionBackupRunning || worldOperationRunning;
-        string unavailable = GetCommandUnavailable(SelectedWorldCommand());
-        worldBackupButton.interactable = !busy && SessionBackup.CanBackup();
-        worldBackupAndRunButton.interactable = !busy && unavailable == null;
-        worldRunButton.interactable = !busy && unavailable == null;
-        traderStatusButton.gameObject.SetActive(worldAction == 3);
-        traderStatusButton.interactable = !busy && worldAction == 3 && GetCommandUnavailable("it status") == null;
-        for (int i = 0; i < worldActionButtons.Length; i++)
-        {
-            worldActionButtons[i].interactable = !busy;
-            worldActionButtons[i].targetGraphic.color = i == worldAction ? SelectedColor : ButtonColor;
-        }
-        for (int i = 0; i < scopeButtons.Length; i++)
-        {
-            scopeButtons[i].gameObject.SetActive(worldAction == 0);
-            scopeButtons[i].interactable = !busy;
-            scopeButtons[i].targetGraphic.color = i == locationScope ? SelectedColor : ButtonColor;
-        }
-
-        string detail = worldAction switch
-        {
-            0 => "补生成所选生态区的遗迹等地点。全部也包含港口、地牢和商人。",
-            1 => "补生成三个小 Boss 的祭坛和指路石，沿用 Upgrade World 的基地保护。",
-            2 => "给已生成的区域补四种野生魔法蘑菇。",
-            3 => "补缺失的商人地点，已探索区域会在玩家接近时更新植被与未取走的箱子内容。",
-            _ => "在旧世界补生成 OreMines 的矿洞，沿用 Upgrade World 的基地保护。"
-        };
-        worldDescription.text = $"当前世界  {ZNet.instance?.GetWorldName()}\n{detail}";
-        worldOutput.text = string.Join("\n", commandOutput);
-        worldStatus.text = worldOperationStatus ?? unavailable ?? "选择要执行的维护项目。";
-    }
 
     private void SyncWorldToolsSession()
     {
@@ -397,8 +304,7 @@ public sealed partial class BackupPlugin
             return;
         if (plugin.commandOutput.Count == 4)
             plugin.commandOutput.RemoveAt(0);
-        plugin.commandOutput.Add(line.Length <= 145 ? line : line.Substring(0, 144) + "…");
-        if (plugin.worldOutput != null && plugin.worldOutput.gameObject.activeInHierarchy)
-            plugin.worldOutput.text = string.Join("\n", plugin.commandOutput);
+        plugin.commandOutput.Add(line);
+        plugin.RefreshWorldOutput();
     }
 }
