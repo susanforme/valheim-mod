@@ -48,12 +48,25 @@ jobs:
             throw "Installer test failed (exit $($setup.ExitCode))."
           }
 
+          $installed = Get-Content "$game/.valheim-modpack/manifest.json" -Raw | ConvertFrom-Json
+          $customConfig = $installed.owned | Where-Object { $_ -match '^BepInEx/config/.+\.cfg$' } | Select-Object -First 1
+          if ($customConfig) {
+            Add-Content -LiteralPath (Join-Path $game $customConfig) '# player customization'
+            $customHash = (Get-FileHash -LiteralPath (Join-Path $game $customConfig)).Hash
+          }
           $uninstaller = Get-ChildItem "$game/.valheim-modpack/unins*.exe" | Select-Object -First 1
           $uninstall = Start-Process $uninstaller.FullName "$silentOptions /LOG=uninstall-test.log" -Wait -PassThru
-          if ($uninstall.ExitCode -ne 0 -or (Test-Path "$game/winhttp.dll") -or
+          $remaining = @($installed.owned | Where-Object {
+            $_ -ne $customConfig -and (Test-Path -LiteralPath (Join-Path $game $_))
+          })
+          if ($uninstall.ExitCode -ne 0 -or $remaining.Count -or (Test-Path "$game/BepInEx/core") -or
+              (Test-Path "$game/.valheim-modpack/manifest.json") -or
               !(Test-Path "$game/valheim.exe") -or !(Test-Path "$game/BepInEx/plugins/player-mod.txt")) {
             Get-Content uninstall-test.log -ErrorAction SilentlyContinue
-            throw "Uninstaller test failed (exit $($uninstall.ExitCode))."
+            throw "Uninstaller test failed (exit $($uninstall.ExitCode)). Managed files remaining: $($remaining -join ', ')"
+          }
+          if ($customConfig -and (Get-FileHash -LiteralPath (Join-Path $game $customConfig)).Hash -ne $customHash) {
+            throw "Uninstaller changed player configuration: $customConfig"
           }
       - name: 发布到 GitHub Releases
         shell: pwsh

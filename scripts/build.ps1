@@ -788,6 +788,27 @@ function Restore-Modpack([string]$Game, $Transaction) {
     if ($Transaction.temporary) { Remove-InstallSnapshot $Transaction.backup (Split-Path $Transaction.backup) }
 }
 
+function Remove-EmptyPackDirectories([string]$Game, [string[]]$Removed, [string]$Data) {
+    $directories = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($relative in $Removed) {
+        $parent = [IO.Path]::GetDirectoryName($relative)
+        while ($parent -and $directories.Add($parent)) {
+            $parent = [IO.Path]::GetDirectoryName($parent)
+        }
+    }
+    foreach ($relative in ($directories | Sort-Object Length -Descending)) {
+        try {
+            $directory = Get-SafePath $Game $relative
+            if ([IO.Directory]::Exists($directory) -and ![IO.Directory]::GetFileSystemEntries($directory).Length) {
+                [IO.Directory]::Delete($directory)
+            }
+        } catch {
+            Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -ErrorAction SilentlyContinue -Value (
+                "Uninstall could not remove directory: $relative. $($_.Exception.Message)")
+        }
+    }
+}
+
 function Write-InstallProgress([string]$Stage, [int]$Percent = -1, [string]$Detail = '') {
     if (!$ReportProgress) { return }
     try { [IO.File]::WriteAllText((Join-Path $WorkDirectory 'progress.txt'), "$Stage|$Percent|$Detail") }
@@ -839,6 +860,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     $old = $null
     $previous = @{}
     $previousConfigs = @{}
+    if ($Uninstall) { Write-InstallProgress 'scan' 0 }
     if ([IO.File]::Exists($manifestPath)) {
         $old = Read-Json $manifestPath
         if (!$old.PSObject.Properties['owned']) { throw '已安装的整合包文件清单不完整。' }
@@ -850,6 +872,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         foreach ($file in $old.files) {
             if ($file.path -and $previousConfigs.ContainsKey($file.path) -and $file.sha256 -match '^[a-fA-F0-9]{64}$') {
                 $previousConfigs[$file.path] = $file.sha256
+                if ($Uninstall) { $previous[$file.path] = Get-PayloadPath $Game $file.path }
             }
         }
     } elseif ($Uninstall) {
@@ -1035,6 +1058,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         throw
     }
     $owned = New-Object 'System.Collections.Generic.List[string]'
+    $deleted = New-Object 'System.Collections.Generic.List[string]'
     foreach ($relative in $retained.Keys) { $owned.Add($relative) }
     try {
         $reportedPercent = 80
@@ -1075,19 +1099,47 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             if ((Get-Hash $dest) -ne $file.sha256) { throw "写入后校验失败：$relative" }
             $owned.Add($relative)
         }
-        Write-InstallProgress 'finish' 98
-        foreach ($relative in $removed) { [IO.File]::Delete($previous[$relative]) }
         if ($Uninstall) {
+            $checked = 0
+            Write-InstallProgress 'remove' 80 "0 / $($removed.Count)"
+            foreach ($relative in $removed) {
+                $checked++
+                $percent = 80 + [int][Math]::Floor(18 * $checked / $removed.Count)
+                if ($percent -gt $reportedPercent) {
+                    Write-InstallProgress 'remove' $percent "$checked / $($removed.Count)"
+                    $reportedPercent = $percent
+                }
+                $path = Get-PayloadPath $Game $relative
+                if (![IO.File]::Exists($path)) { continue }
+                if ($previousConfigs.ContainsKey($relative)) {
+                    $expected = $previousConfigs[$relative]
+                    $saved = Get-SafePath $backup "game/$relative"
+                    if (![IO.File]::Exists($saved) -or (Get-Hash $saved) -ne $expected -or (Get-Hash $path) -ne $expected) {
+                        Add-Content -LiteralPath (Join-Path $Data 'install.log') -Encoding UTF8 -ErrorAction SilentlyContinue -Value (
+                            "Uninstall kept modified configuration: $relative")
+                        continue
+                    }
+                }
+                [IO.File]::Delete($path)
+                $deleted.Add($relative)
+            }
             [IO.File]::Delete($manifestPath)
         } else {
+            Write-InstallProgress 'finish' 98
+            foreach ($relative in $removed) { [IO.File]::Delete($previous[$relative]) }
             if ($transaction.paths.Count -gt $recordedCount) { Save-Json $transactionPath $transaction }
             $manifest | Add-Member -NotePropertyName owned -NotePropertyValue @($owned | Sort-Object)
             Save-Json $manifestPath $manifest
         }
         if ($alreadyCurrent) { Write-CurrentVersion $Work }
     } catch {
+        if ($Uninstall) { $transaction.paths = $deleted.ToArray() }
         Restore-Modpack $Game $transaction
         throw
+    }
+    if ($Uninstall) {
+        Write-InstallProgress 'finish' 98
+        Remove-EmptyPackDirectories $Game $deleted.ToArray() $Data
     }
     if (!$alreadyCurrent) { Write-InstallProgress 'finish' 100 }
 }

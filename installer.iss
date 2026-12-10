@@ -44,6 +44,8 @@ const
   WaitTimeout = $00000102;
   KeepProcessHandle = $00000040;
   NoShellErrorDialog = $00000400;
+  RemoveMessage = $0001;
+  QuitMessage = $0012;
 
 type
   TShellExecuteInfo = record
@@ -56,6 +58,14 @@ type
     ClassKey: THandle;
     HotKey: LongWord;
     IconOrMonitor, Process: THandle;
+  end;
+  TWindowMessage = record
+    Window: HWND;
+    MessageId: LongWord;
+    WParam, LParam: LongInt;
+    Time: LongWord;
+    X, Y: LongInt;
+    PrivateData: LongWord;
   end;
 
 var
@@ -74,6 +84,18 @@ function GetExitCodeProcess(Handle: THandle; var ExitCode: Integer): Boolean;
 function CloseHandle(Handle: THandle): Boolean;
   external 'CloseHandle@kernel32.dll stdcall';
 
+function PeekMessage(var Msg: TWindowMessage; Window: HWND; First, Last, Flags: LongWord): Boolean;
+  external 'PeekMessageW@user32.dll stdcall';
+
+function TranslateMessage(var Msg: TWindowMessage): Boolean;
+  external 'TranslateMessage@user32.dll stdcall';
+
+function DispatchMessage(var Msg: TWindowMessage): LongInt;
+  external 'DispatchMessageW@user32.dll stdcall';
+
+procedure PostQuitMessage(ExitCode: Integer);
+  external 'PostQuitMessage@user32.dll stdcall';
+
 procedure InitializeWizard;
 begin
   InstallPage := CreateOutputProgressPage('正在安装整合包', '请等待安装和校验完成。');
@@ -85,7 +107,7 @@ begin
     Cancel := False;
 end;
 
-procedure UpdateInstallProgress(const Line: String; var Percent: Integer);
+procedure UpdateWorkerProgress(const Line: String; Uninstall: Boolean; var Percent: Integer);
 var
   Parts: TArrayOfString;
   Status: String;
@@ -101,17 +123,43 @@ begin
   else if Parts[0] = 'backup-large' then Status := '正在备份大型文件'
   else if Parts[0] = 'rollback' then Status := '正在准备临时回滚文件…'
   else if Parts[0] = 'deploy' then Status := '正在安装 MOD 并校验写入'
-  else if Parts[0] = 'finish' then Status := '正在完成安装…'
+  else if Parts[0] = 'remove' then Status := '正在删除整合包文件'
+  else if Parts[0] = 'finish' then begin
+    if Uninstall then Status := '正在完成卸载…'
+    else Status := '正在完成安装…';
+  end
   else if Parts[0] = 'rotate' then Status := '正在清理较早的安装备份…'
   else if Parts[0] = 'current' then Status := '已是当前版本'
   else Exit;
   Position := StrToIntDef(Parts[1], -1);
   if (Position >= Percent) and (Position <= 100) then
     Percent := Position;
-  InstallPage.SetText(Status, Parts[2]);
+  if Uninstall then begin
+    if Parts[2] <> '' then
+      Status := Status + '  ' + Parts[2];
+    UninstallProgressForm.StatusLabel.Caption := Status;
+  end else
+    InstallPage.SetText(Status, Parts[2]);
 end;
 
-function RunInstallWorker(const Executable, Args, Work: String; var ExitCode: Integer): Boolean;
+procedure PumpUninstallMessages;
+var
+  Msg: TWindowMessage;
+  Count: Integer;
+begin
+  for Count := 1 to 32 do begin
+    if not PeekMessage(Msg, 0, 0, 0, RemoveMessage) then
+      Exit;
+    if Msg.MessageId = QuitMessage then begin
+      PostQuitMessage(Integer(Msg.WParam));
+      Exit;
+    end;
+    TranslateMessage(Msg);
+    DispatchMessage(Msg);
+  end;
+end;
+
+function RunMaintenanceWorker(const Executable, Args, Work: String; Uninstall: Boolean; var ExitCode: Integer): Boolean;
 var
   Info: TShellExecuteInfo;
   WaitResult: LongWord;
@@ -124,13 +172,21 @@ begin
   Poll := 0;
   ProgressPath := Work + '\progress.txt';
   DeleteFile(ProgressPath);
-  InstallPage.SetText('正在启动安装…', '');
-  InstallPage.Show;
-  InstallPage.SetProgress(0, 100);
+  if Uninstall then begin
+    UninstallProgressForm.StatusLabel.Caption := '正在启动卸载…';
+    UninstallProgressForm.CancelButton.Enabled := False;
+    UninstallProgressForm.ProgressBar.Position := 0;
+    UninstallProgressForm.Update;
+  end else begin
+    InstallPage.SetText('正在启动安装…', '');
+    InstallPage.Show;
+    InstallPage.SetProgress(0, 100);
+  end;
   try
     Info.Size := SizeOf(Info);
     Info.Mask := KeepProcessHandle or NoShellErrorDialog;
-    Info.Owner := WizardForm.Handle;
+    if Uninstall then Info.Owner := UninstallProgressForm.Handle
+    else Info.Owner := WizardForm.Handle;
     Info.FileName := Executable;
     Info.Parameters := Args + ' -ReportProgress';
     Info.Directory := Work;
@@ -144,13 +200,16 @@ begin
           if LoadStringFromFile(ProgressPath, Data) then begin
             Line := String(Data);
             if Line <> Previous then begin
-              UpdateInstallProgress(Line, Percent);
+              UpdateWorkerProgress(Line, Uninstall, Percent);
               Previous := Line;
             end;
           end;
         Poll := Poll + 1;
-        // SetProgress also pumps the wizard's messages while the worker is still starting.
-        InstallPage.SetProgress(Percent, 100);
+        if Uninstall then begin
+          UninstallProgressForm.ProgressBar.Position := Percent * UninstallProgressForm.ProgressBar.Max div 100;
+          PumpUninstallMessages;
+        end else
+          InstallPage.SetProgress(Percent, 100);
       until WaitResult <> WaitTimeout;
       if WaitResult = WaitObject then
         Result := GetExitCodeProcess(Info.Process, ExitCode) and (ExitCode = 0);
@@ -158,7 +217,8 @@ begin
       CloseHandle(Info.Process);
     end;
   finally
-    InstallPage.Hide;
+    if not Uninstall then
+      InstallPage.Hide;
   end;
 end;
 
@@ -182,8 +242,10 @@ begin
   end;
   Executable := ExpandConstant('{sysnative}\WindowsPowerShell\v1.0\powershell.exe');
   ExitCode := -1;
-  if (Mode = 'Install') and not WizardSilent then
-    Result := RunInstallWorker(Executable, Args, Work, ExitCode)
+  if Mode = 'Uninstall' then
+    Result := RunMaintenanceWorker(Executable, Args, Work, True, ExitCode)
+  else if (Mode = 'Install') and not WizardSilent then
+    Result := RunMaintenanceWorker(Executable, Args, Work, False, ExitCode)
   else
     Result := Exec(Executable, Args, Work, SW_HIDE, ewWaitUntilTerminated, ExitCode) and (ExitCode = 0);
   Log('Valheim ' + Mode + ' exit code: ' + IntToStr(ExitCode));
