@@ -206,6 +206,13 @@
     }
   },
   "strings": {
+    "Plant": {
+      "src": "Plant",
+      "zh": "桦树苗",
+      "homes": [
+        "method:MonsterLabZ.ML_PlantGrow.GetHoverName"
+      ]
+    },
     "Can be tamed": {
       "src": "Can be tamed",
       "zh": "可驯服"
@@ -376,5 +383,15 @@
         "api:GUILayout.Label"
       ]
     }
-  }
+  },
+  "patterns": [
+    {
+      "pattern": "^Plant \\(\\s*([^\\r\\n]+?)\\s*\\)$",
+      "replacement": "桦树苗（$1）",
+      "scope": "local",
+      "homes": [
+        "method:MonsterLabZ.ML_PlantGrow.GetHoverText"
+      ]
+    }
+  ]
 }

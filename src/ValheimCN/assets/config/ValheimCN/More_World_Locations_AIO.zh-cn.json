@@ -433,6 +433,21 @@
       "zh": "腐疫矿区",
       "seg": "names"
     },
+    "Marks a Sunken Crypt on map": {
+      "src": "Marks a Sunken Crypt on map",
+      "zh": "在地图上标记一座地下圣堂",
+      "seg": "hover"
+    },
+    "Marks a Frost Cave on map": {
+      "src": "Marks a Frost Cave on map",
+      "zh": "在地图上标记一处冰霜洞穴",
+      "seg": "hover"
+    },
+    "Marks a Infested Mine on map": {
+      "src": "Marks a Infested Mine on map",
+      "zh": "在地图上标记一处腐疫矿区",
+      "seg": "hover"
+    },
     "Odin's Waystone": {
       "src": "Odin's Waystone",
       "zh": "奥丁的路石",
@@ -3300,6 +3315,38 @@
     }
   },
   "patterns": [
+    {
+      "pattern": "(?s)^(.*\\n)?More_World_Locations_AIO Installed: ([^\\r\\n]+)\\r?\\n Needed: ([^\\r\\n]+)(\\r?\\n.*)?$",
+      "replacement": "$1更多世界地点已安装版本：$2\n所需版本：$3$4",
+      "scope": "local",
+      "homes": [
+        "method:More_World_Locations_AIO.ShowConnectionError.Postfix"
+      ]
+    },
+    {
+      "pattern": "^\\[<color=yellow><b>([^\\r\\n]+)</b></color>\\] Use Waystone$",
+      "replacement": "[<color=yellow><b>$1</b></color>] 使用路石",
+      "scope": "local",
+      "homes": [
+        "method:More_World_Locations_AIO.Waystones.Waystone.GetHoverText"
+      ]
+    },
+    {
+      "pattern": "^Reveal a radius of (\\d+) on map$",
+      "replacement": "揭示半径 $1 米内的地图",
+      "scope": "local",
+      "homes": [
+        "method:More_World_Locations_AIO.Waystones.Waystone.GetHoverText"
+      ]
+    },
+    {
+      "pattern": "^(\\$skill_\\w+) increased to (\\d+)$",
+      "replacement": "$1 已提升至 $2 级",
+      "scope": "local",
+      "homes": [
+        "method:More_World_Locations_AIO.Traders.SkillBook_SE.ApplySkillBook"
+      ]
+    },
     {
       "template": "<color=orange>{0}</color> ({1}m)",
       "replacement": "<color=orange>{0}</color>（{1} 米）",

@@ -18,6 +18,7 @@
       "TraderStock": "商人库存",
       "Compatibility": "兼容性",
       "TrainingDummy": "训练假人",
+      "Juki": "驮兽",
       "Quests: Brinewyrm": "任务：盐水蛟龙",
       "General Settings": "通用设置",
       "Settings - PathOfValheim EXP": "Path of Valheim 经验设置",
@@ -56,6 +57,41 @@
         "desc": {
           "src": "Legacy configuration value. Midka's native shop always sells Minor Healing Mead for 70 coins.",
           "zh": "旧版配置值。Midka 的原生商店始终以 70 货币出售初级治疗蜜酒。"
+        }
+      },
+      "Juki::KeyReturn": {
+        "name": "收回快捷键",
+        "desc": {
+          "src": "The key of the pack animal bar's 'Return' button (empty: no key; the button can be clicked while the inventory is open).",
+          "zh": "驮兽栏中“收回”按钮的快捷键。留空表示不设置快捷键，打开物品栏后仍可点击按钮。"
+        }
+      },
+      "Juki::KeyCall": {
+        "name": "跟随快捷键",
+        "desc": {
+          "src": "The key of the pack animal bar's 'Follow' button (empty: no key; the button can be clicked while the inventory is open).",
+          "zh": "驮兽栏中“跟随”按钮的快捷键。留空表示不设置快捷键，打开物品栏后仍可点击按钮。"
+        }
+      },
+      "Juki::KeyStop": {
+        "name": "停下快捷键",
+        "desc": {
+          "src": "The key of the pack animal bar's 'Stop' button (empty: no key; the button can be clicked while the inventory is open).",
+          "zh": "驮兽栏中“停下”按钮的快捷键。留空表示不设置快捷键，打开物品栏后仍可点击按钮。"
+        }
+      },
+      "Juki::KeyBags": {
+        "name": "打开装备快捷键",
+        "desc": {
+          "src": "The key of the pack animal bar's 'Equipment' button (empty: no key; the button can be clicked while the inventory is open).",
+          "zh": "驮兽栏中“装备”按钮的快捷键。留空表示不设置快捷键，打开物品栏后仍可点击按钮。"
+        }
+      },
+      "Juki::KeyMount": {
+        "name": "骑乘快捷键",
+        "desc": {
+          "src": "The key of the pack animal bar's 'Mount' button (empty: no key; the button can be clicked while the inventory is open).",
+          "zh": "驮兽栏中“骑乘”按钮的快捷键。留空表示不设置快捷键，打开物品栏后仍可点击按钮。"
         }
       },
       "Progression::Enabled": {
@@ -753,7 +789,7 @@
         "name": "园艺物品来源",
         "desc": {
           "src": "Where the garden items (clay, seeds, mosquito net ...) come from. Quests: from the quests. World: rare seeds in the world and items in chests. Both: both ways. Applies to newly explored areas and chests.",
-          "zh": "黏土、种子、蚊帐等园艺物品的来源。Quests 为任务奖励，World 为世界中稀有刷新的种子及箱内物品，Both 为两种途径。适用于新探索区域和箱子。"
+          "zh": "黏土、种子、蚊帐等园艺物品的来源。“任务”表示通过任务获得，“世界掉落”表示在野外找到稀有种子或从箱子中获得物品，“两种途径”同时启用两者。适用于新探索区域和箱子。"
         },
         "value:Quests": "任务",
         "value:World": "世界掉落",
@@ -1659,6 +1695,9 @@
     "Takes effect after a restart. (Set by the server: only its administrator can change it.)": "重启游戏后生效。（由服务器控制，仅服务器管理员可修改。）",
     "On": "开启",
     "Off": "关闭",
+    "Greyling": "灰精灵",
+    "Greydwarf": "灰矮人",
+    "Lox": "平原牦牛",
     "Rowan Bush": "花楸灌木",
     "midka": "米德卡",
     "Troldad": "特罗尔达德",
@@ -1685,6 +1724,15 @@
       "faces": [
         "api:TMP_Text.set_text",
         "api:UITooltip.Set"
+      ]
+    },
+    "Ash Warlord": {
+      "src": "Ash Warlord",
+      "zh": "灰烬军阀",
+      "homes": [
+        "method:HypnoCode.Sea.SeaCorsairs.DefineKits",
+        "method:HypnoCode.Sea.SeaCorsairs.BuildFallback",
+        "method:HypnoCode.Sea.SeaCorsairs.Configure"
       ]
     },
     "Rowan Bunch": {
@@ -26359,6 +26407,34 @@
     }
   ],
   "tokens": {
+    "td_juki_saddled": "已装鞍",
+    "td_juki_speed": "速度",
+    "td_juki_carry": "负重上限",
+    "td_juki_slots": "储物格",
+    "td_juki_summonhint": "右键点击召唤",
+    "td_juki_return": "收回",
+    "td_juki_follow": "跟随",
+    "td_juki_stop": "停下",
+    "td_juki_equipment": "装备",
+    "td_juki_mount": "骑乘",
+    "td_juki_unmount": "下坐骑",
+    "td_juki_dismount": "请先下坐骑",
+    "td_juki_emptyfirst": "请先清空驮袋",
+    "td_juki_panic": "驮兽正处于惊慌状态",
+    "td_juki_bagsopen": "驮袋仍处于打开状态",
+    "td_juki_alreadyout": "这只驮兽已召唤",
+    "td_juki_another": "你已经召唤了一只驮兽",
+    "td_juki_nowhere": "无法在此处召唤",
+    "td_juki_tooheavy": "驮兽超重",
+    "td_juki_locked": "无法移动已召唤的驮兽道具",
+    "td_juki_died": "你的驮兽已经死亡",
+    "td_juki_noroom": "背包空间不足。",
+    "td_juki_life": "剩余寿命：{0} 天 {1} 小时",
+    "td_juki_wait": "还需等待 {0} 秒",
+    "td_juki_closer": "请再靠近一些（{0} 米）",
+    "td_juki_noitem": "缺少物品 {0}（详见日志中的 [juki]）。",
+    "td_juki_added": "已添加 {0}。在背包中右键点击即可召唤。",
+    "td_juki_usage": "用法：{0}",
     "mp_staff_role_solo": {
       "src": "single player",
       "zh": "单人游戏",

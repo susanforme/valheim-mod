@@ -1154,6 +1154,31 @@
     "Prints the sizes of the server's ZDO bookkeeping (Valheim Community Patch).": {
       "src": "Prints the sizes of the server's ZDO bookkeeping (Valheim Community Patch).",
       "zh": "输出服务器 ZDO 记录的大小（Valheim 社区修复补丁）。"
+    },
+    "ZDO memory stats: no world loaded.": {
+      "src": "ZDO memory stats: no world loaded.",
+      "zh": "ZDO 内存统计：尚未加载世界。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
     }
-  }
+  },
+  "patterns": [
+    {
+      "pattern": "^ZDO memory stats: peers (.+?) \\| peer tables: sum (.+?), max (.+?), ~(.+?) MB, force-send (.+?), invalidated (.+?) \\| dead records (.+?) \\| zdos (.+?), zdo pool free (.+?) \\| field tables f/v/q/i/l/s/b (.+?) \\| field table pools (.+?) \\| fixes: evicted (.+?) \\((.+?) pending\\), dropped tables (.+?) \\| managed heap ([^A-Za-z]+) MB$",
+      "replacement": "ZDO 内存统计：连接数 $1 | 每连接记录：合计 $2，最多 $3，约 $4 MB，强制发送 $5，失效 $6 | 已销毁记录 $7 | ZDO $8，对象池空闲 $9 | 字段表 f/v/q/i/l/s/b $10 | 字段表对象池 $11 | 修复已清理 $12（待处理 $13），已释放表 $14 | 托管堆 $15 MB",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^ZDO memory stats: peers (.+?) \\| peer tables: sum (.+?), max (.+?), ~(.+?) MB, force-send (.+?), invalidated (.+?) \\| dead records (.+?) \\| zdos (.+?), zdo pool free (.+?) \\| field tables f/v/q/i/l/s/b (.+?) \\| field table pools (.+?) \\| fixes: evicted (.+?) \\((.+?) pending\\), dropped tables (.+?) \\| managed heap (.+?) MB, mono (.+?) of (.+?) MB$",
+      "replacement": "ZDO 内存统计：连接数 $1 | 每连接记录：合计 $2，最多 $3，约 $4 MB，强制发送 $5，失效 $6 | 已销毁记录 $7 | ZDO $8，对象池空闲 $9 | 字段表 f/v/q/i/l/s/b $10 | 字段表对象池 $11 | 修复已清理 $12（待处理 $13），已释放表 $14 | 托管堆 $15 MB，Mono 已用 $16 / $17 MB",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    }
+  ]
 }

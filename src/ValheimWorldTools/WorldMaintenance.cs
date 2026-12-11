@@ -304,7 +304,7 @@ public sealed partial class BackupPlugin
             return;
         if (plugin.commandOutput.Count == 4)
             plugin.commandOutput.RemoveAt(0);
-        plugin.commandOutput.Add(line);
+        plugin.commandOutput.Add(LocalizeWorldOutput(line));
         plugin.RefreshWorldOutput();
     }
 }

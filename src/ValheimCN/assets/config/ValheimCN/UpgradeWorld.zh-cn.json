@@ -1482,6 +1482,142 @@
   },
   "patterns": [
     {
+      "pattern": "^(\\d+) border zones reseted\\.$",
+      "replacement": "已重置 $1 个边缘区块。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Cleared (\\d+) health values? from creatures\\.$",
+      "replacement": "已清除 $1 条生物生命值数据。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Cleared (\\d+) health values? from structure\\.$",
+      "replacement": "已清除 $1 条建筑生命值数据。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Cleared (\\d+) spawn data from (\\d+) zone controls?\\.$",
+      "replacement": "已从 $2 个区块控制对象清除 $1 条生成数据。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Optimized dungeon at (.+)\\.$",
+      "replacement": "已优化 $1 处的地牢。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) missing objects? from armor stands\\.$",
+      "replacement": "已从盔甲架移除 $1 个不再存在的对象。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) missing objects? from chests\\.$",
+      "replacement": "已从箱子移除 $1 个不再存在的对象。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) missing objects? from item stands\\.$",
+      "replacement": "已从物品展示架移除 $1 个不再存在的对象。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) persistent events? \\((\\d+) objects?\\)\\.$",
+      "replacement": "已移除 $1 个持久事件（涉及 $2 个对象）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed (\\d+) persistent events? from non-generated zones \\((\\d+) objects?\\)\\.$",
+      "replacement": "已从未生成区块移除 $1 个持久事件（涉及 $2 个对象）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed duplicate object (.+) at (.+)\\.$",
+      "replacement": "已移除 $2 处的重复对象 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed missing object (.+) at (.+)\\.$",
+      "replacement": "已移除 $2 处不再存在的对象 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed object (.+) at (.+) from a non-generated zone\\.$",
+      "replacement": "已从未生成区块移除 $2 处的对象 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Restored locations( .*?)?: (\\d+) added, (\\d+) moved, (\\d+) replaced other locations, (\\d+) removed\\.$",
+      "replacement": "地点恢复完成$1：新增 $2 个，移动 $3 个，替换其他地点 $4 个，移除 $5 个。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Setting time to (-?\\d+)s , Day: (-?\\d+)\\.$",
+      "replacement": "世界时间设为 $1 秒（第 $2 天）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Skipping a chest: Extra item (.+)\\.$",
+      "replacement": "已跳过一只箱子，其中含有额外物品 $1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Updated (\\d+) spawn zones in (\\d+) of zones\\.$",
+      "replacement": "已更新 $1 个生成区（共 $2 个区块）。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
       "pattern": "^Operation failed: (.+)\\. Remaining queued operations will be cancelled\\. Changes already made are not rolled back\\.$",
       "replacement": "操作失败：$1。剩余排队操作将被取消，已经完成的改动会保留。",
       "scope": "local",

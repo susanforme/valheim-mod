@@ -3057,21 +3057,43 @@
       ]
     },
     {
-      "template": "{0:D2}h {1:D2}m {2:D2}s",
-      "replacement": "{0:D2}小时{1:D2}分{2:D2}秒",
+      "pattern": "^\\((?:Ready in|成熟还需) (<color=#[A-Fa-f0-9]{6}>)([0-9]{2})h ([0-9]{2})m ([0-9]{2})s</color>\\)$",
+      "replacement": "（成熟还需 $1$2小时$3分$4秒</color>）",
       "scope": "local",
-      "evidence": "scan",
       "homes": [
         "method:Advize_PlantEverything.HoverTextPatches.FormatTime"
       ]
     },
     {
-      "template": "{0:D2}m {1:D2}s",
-      "replacement": "{0:D2}分{1:D2}秒",
+      "pattern": "^\\((?:Ready in|成熟还需) (<color=#[A-Fa-f0-9]{6}>)([0-9]{2})m ([0-9]{2})s</color>\\)$",
+      "replacement": "（成熟还需 $1$2分$3秒</color>）",
       "scope": "local",
-      "evidence": "scan",
       "homes": [
         "method:Advize_PlantEverything.HoverTextPatches.FormatTime"
+      ]
+    },
+    {
+      "pattern": "^\\((?:Ready in|成熟还需) (<color=#[A-Fa-f0-9]{6}>)([0-9]{2})s</color>\\)$",
+      "replacement": "（成熟还需 $1$2秒</color>）",
+      "scope": "local",
+      "homes": [
+        "method:Advize_PlantEverything.HoverTextPatches.FormatTime"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?PlantEverything may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求万物种植不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?PlantEverything needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求万物种植至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
       ]
     },
     {

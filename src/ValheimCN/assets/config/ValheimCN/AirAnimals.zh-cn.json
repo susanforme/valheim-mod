@@ -6658,6 +6658,38 @@
   },
   "patterns": [
     {
+      "pattern": "(?s)^(.*\\n)?AirAnimals is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装空中生物（AirAnimals）。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?AirAnimals may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求空中生物（AirAnimals）不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?AirAnimals needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求空中生物（AirAnimals）至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Server expects you to have AirAnimals \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求安装空中生物（AirAnimals） $2 版。$3",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
       "template": "Upgrade level {0}:",
       "replacement": "升级等级 {0}：",
       "scope": "local",

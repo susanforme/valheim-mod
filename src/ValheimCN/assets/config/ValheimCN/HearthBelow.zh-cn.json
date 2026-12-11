@@ -365,6 +365,30 @@
   },
   "patterns": [
     {
+      "pattern": "(?s)^(.*\\n)?HearthBelow is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装地下家园。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?HearthBelow needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求地下家园至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?HearthBelow may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求地下家园不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
       "scope": "local",
       "pattern": "(\\d+(?:[.,]\\d+)?) x (\\d+(?:[.,]\\d+)?) m(?=, |   <color=#8C8880>\\|</color>|$)",
       "replacement": "$1 × $2 米",

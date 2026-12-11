@@ -10,7 +10,8 @@ internal static class LocalizationLocalizePatch
 	{
 		try
 		{
-			text = LocEngine.ReplaceDeclaredTokens(ItemTooltipPatch.TranslateDescription(text));
+			text = ItemTooltipPatch.TranslateDescription(text);
+			text = LocEngine.ReplaceDeclaredTokens(ImmersiveTraderGameplayText.TranslateHoverName(text));
 		}
 		catch
 		{

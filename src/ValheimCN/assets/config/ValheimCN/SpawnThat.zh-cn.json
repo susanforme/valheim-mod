@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "asharppen.valheim.spawn_that",
+    "targetName": "Spawn That!",
+    "targetVersion": "1.2.20",
+    "displayName": "Spawn That! - 自定义生物生成",
+    "md5": "a1797f3d4151963bc226f4dd3d390040",
+    "size": 719360
+  },
+  "strings": {
+    "Cannot execute command due to local player object missing.": {
+      "src": "Cannot execute command due to local player object missing.",
+      "zh": "无法执行命令，因为本地玩家尚未载入。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Must specify a world spawn id.": {
+      "src": "Must specify a world spawn id.",
+      "zh": "请指定世界生成规则的 ID。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Must specify a world spawn id used in Spawn That files": {
+      "src": "Must specify a world spawn id used in Spawn That files",
+      "zh": "请指定 Spawn That 配置文件中的世界生成规则 ID。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Must specify a world spawn id used in Spawn That files.": {
+      "src": "Must specify a world spawn id used in Spawn That files.",
+      "zh": "请指定 Spawn That 配置文件中的世界生成规则 ID。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Unknown id. Must be a number, eg., 1, 5322 or 1000123.": {
+      "src": "Unknown id. Must be a number, eg., 1, 5322 or 1000123.",
+      "zh": "无法识别该 ID。请输入数字，例如 1、5322 或 1000123。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Player object missing and no position specified.": {
+      "src": "Player object missing and no position specified.",
+      "zh": "本地玩家尚未载入，且未指定坐标。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Not in a room": {
+      "src": "Not in a room",
+      "zh": "当前不在地牢房间内。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "template": "World spawn '{0}', in area '{1}', rolled chance '{2}'.",
+      "replacement": "世界生成规则“{0}”在区域“{1}”的抽取概率为 {2}%。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Printing heatmap map of templates area rolls to: {0}",
+      "replacement": "区域概率热力图已输出到：{0}",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Unable to find world spawn '{0}'. Must use a world spawn id used in Spawn That files",
+      "replacement": "找不到世界生成规则“{0}”。请使用 Spawn That 配置文件中的规则 ID。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "template": "Printing map of spawn areas to: {0}",
+      "replacement": "生成区域地图已输出到：{0}",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    }
+  ]
+}

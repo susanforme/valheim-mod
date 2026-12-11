@@ -15,7 +15,10 @@ internal static class ImmersiveTraderQuestText
 {
     private const string PluginGuid = "p0kahontazz.immersivetrader";
     private const string QuestNamespace = "ImmersiveTrader.Quests.";
+    private const string TraderDefinitionType = "ImmersiveTrader.Models.TraderDefinition";
+    private const string ActivityDefinitionType = "ImmersiveTrader.Models.TraderActivityDefinition";
     private static Func<string, string> nativeTranslation;
+    private static Func<string, string> translateFormattedText;
     private static Func<RectTransform> getQuestRoot;
     private static RectTransform questRoot;
     private static Transform questContent;
@@ -35,6 +38,9 @@ internal static class ImmersiveTraderQuestText
                 return;
 
             nativeTranslation = (Func<string, string>)translate.CreateDelegate(typeof(Func<string, string>));
+            var received = AccessTools.DeclaredMethod(translate.DeclaringType, "Received");
+            if (received != null)
+                translateFormattedText = (Func<string, string>)received.CreateDelegate(typeof(Func<string, string>));
             var window = assembly.GetType(QuestNamespace + "QuestWindow");
             var hud = assembly.GetType(QuestNamespace + "QuestHud");
             var patch = new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateDisplayText));
@@ -50,17 +56,20 @@ internal static class ImmersiveTraderQuestText
                 var displayValue = new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateName));
                 if (AccessTools.DeclaredMethod(page, "KeyName") is { } keyName)
                     harmony.Patch(keyName, postfix: displayValue);
+                var stepValue = new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateHubStepValue));
                 foreach (var nested in page.GetNestedTypes(BindingFlags.NonPublic))
                 {
                     foreach (var method in AccessTools.GetDeclaredMethods(nested))
                     {
-                        if (method.Name.StartsWith("<Steps>g__Shown|", StringComparison.Ordinal))
-                            harmony.Patch(method, postfix: displayValue);
+                        if (method.Name.StartsWith("<Steps>g__Shown|", StringComparison.Ordinal) &&
+                            AccessTools.DeclaredField(nested, "entry")?.FieldType == typeof(ConfigEntryBase))
+                            harmony.Patch(method, postfix: stepValue);
                     }
                 }
             }
             harmony.Patch(translate, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateNativeFallback)));
-            foreach (string name in new[] { "AddRow", "ShowDetails", "ShowStrip", "ShowSteps", "ShowStory", "StoryPages" })
+            foreach (string name in new[] { "AddRow", "ShowDetails", "ShowStrip", "ShowSteps", "ShowStory", "StoryPages",
+                "RefreshPage", "RefreshDungeons", "ShowLog", "RefreshContracts", "AddContractRow", "ContractCancel" })
             {
                 if (window != null && AccessTools.DeclaredMethod(window, name) is { } method)
                     harmony.Patch(method, transpiler: patch);
@@ -69,6 +78,25 @@ internal static class ImmersiveTraderQuestText
                 harmony.Patch(nameOf, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateName)));
             if (hud != null && AccessTools.DeclaredMethod(hud, "ShowGiver") is { } showGiver)
                 harmony.Patch(showGiver, transpiler: patch);
+            if (hud != null && AccessTools.DeclaredMethod(hud, "AppendQuest") is { } appendQuest)
+                harmony.Patch(appendQuest, transpiler: patch);
+            if (hud != null && AccessTools.DeclaredMethod(hud, "TaskEntries") is { } taskEntries)
+                harmony.Patch(taskEntries, transpiler: patch);
+            if (assembly.GetType(QuestNamespace + "QuestObjectives") is { } objectives &&
+                AccessTools.DeclaredMethod(objectives, "TextOf") is { } textOf)
+                harmony.Patch(textOf, transpiler: patch, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateName)));
+            if (assembly.GetType("ImmersiveTrader.ContractTargetNames") is { } targets &&
+                AccessTools.DeclaredMethod(targets, "DisplayName") is { } displayName)
+                harmony.Patch(displayName, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateName)));
+            foreach (string component in new[] { "TraderNpc", "TraderNoticeBoard", "TraderCaravan" })
+            {
+                if (assembly.GetType("ImmersiveTrader.Components." + component) is not { } hoverable)
+                    continue;
+                if (AccessTools.DeclaredMethod(hoverable, "GetHoverText") is { } hoverText)
+                    harmony.Patch(hoverText, transpiler: patch);
+                if (component == "TraderNpc" && AccessTools.DeclaredMethod(hoverable, "GetHoverName") is { } hoverName)
+                    harmony.Patch(hoverName, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateName)));
+            }
             if (window != null)
                 InstallQuestRendering(harmony, window);
         }
@@ -170,6 +198,7 @@ internal static class ImmersiveTraderQuestText
         var textSetter = AccessTools.PropertySetter(typeof(Text), nameof(Text.text));
         var translatedSetter = AccessTools.Method(typeof(ImmersiveTraderQuestText), nameof(SetText));
         var translate = AccessTools.Method(typeof(ImmersiveTraderQuestText), nameof(Translate));
+        var translateActivity = AccessTools.Method(typeof(ImmersiveTraderQuestText), nameof(TranslateActivityTitle));
         foreach (var instruction in instructions)
         {
             if (instruction.Calls(textSetter))
@@ -180,14 +209,23 @@ internal static class ImmersiveTraderQuestText
             yield return instruction;
 
             // Translate catalog text before the window joins it with status, formatting and progress.
-            if (instruction.opcode == OpCodes.Ldfld && instruction.operand is FieldInfo field &&
-                field.FieldType == typeof(string) &&
-                (field.DeclaringType?.FullName == QuestNamespace + "QuestDef" ||
-                 field.DeclaringType?.FullName == QuestNamespace + "ObjectiveDef") &&
-                field.Name is ("Title" or "Description" or "LockedText" or "ProgressText" or "CompleteText" or
-                    "IntroVariant" or "LostText" or "LostEndText" or "Text" or "ReadTitle" or "ReadText" or
-                    "Dialogue" or "Shout"))
+            if (instruction.operand is FieldInfo field && field.FieldType == typeof(string) &&
+                ((instruction.opcode == OpCodes.Ldfld &&
+                  (field.DeclaringType?.FullName == QuestNamespace + "QuestDef" ||
+                   field.DeclaringType?.FullName == QuestNamespace + "ObjectiveDef") &&
+                  field.Name is ("Title" or "Description" or "LockedText" or "ProgressText" or "CompleteText" or
+                      "IntroVariant" or "LostText" or "LostEndText" or "Text" or "ReadTitle" or "ReadText" or
+                      "Dialogue" or "Shout")) ||
+                 (instruction.opcode == OpCodes.Ldsfld && field.DeclaringType?.FullName == QuestNamespace + "QuestWindow" &&
+                  field.Name == "traderName")))
                 yield return new CodeInstruction(OpCodes.Call, translate);
+            if (instruction.operand is MethodInfo getter && (instruction.opcode == OpCodes.Call || instruction.opcode == OpCodes.Callvirt))
+            {
+                if (getter.DeclaringType?.FullName == TraderDefinitionType && getter.Name == "get_Name")
+                    yield return new CodeInstruction(OpCodes.Call, translate);
+                if (getter.DeclaringType?.FullName == ActivityDefinitionType && getter.Name == "get_Title")
+                    yield return new CodeInstruction(OpCodes.Call, translateActivity);
+            }
         }
     }
 
@@ -195,10 +233,29 @@ internal static class ImmersiveTraderQuestText
 
     private static void TranslateName(ref string __result) => __result = Translate(__result);
 
+    private static string TranslateActivityTitle(string title)
+    {
+        title = Translate(title);
+        // Native hunting titles can be cached with their English format before translation is available.
+        return LocEngine.ShouldTranslate() && !string.IsNullOrEmpty(title) && !LocalizeCapture.ContainsCJK(title)
+            ? translateFormattedText?.Invoke(title) ?? title
+            : title;
+    }
+
     private static void TranslateHubText(ref string __1)
     {
         if (LocEngine.ShouldTranslate() && !string.IsNullOrEmpty(__1))
             __1 = LocEngine.ConfigSection(PluginGuid, __1) ?? Translate(__1);
+    }
+
+    private static void TranslateHubStepValue(ConfigEntryBase ___entry, ref string __result)
+    {
+        if (!LocEngine.ShouldTranslate() || string.IsNullOrEmpty(__result))
+            return;
+
+        var definition = ___entry.Definition;
+        __result = LocEngine.ConfigValueAtPath(PluginGuid, definition.Section, definition.Key, __result)
+            ?? Translate(__result);
     }
 
     private static void TranslateHubRow(RectTransform __0, ConfigEntryBase __1, object[] __2)

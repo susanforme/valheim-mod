@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
+using System.Text;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -11,6 +13,7 @@ namespace ValheimCN;
 internal static class TextApiPatches
 {
 	private static Action<Localization, TMP_Text> removeTooltipTextFromCache;
+	private static readonly ConditionalWeakTable<string, string> ConsoleDisplayLines = new();
 
 	internal static int Apply(Harmony harmony)
 	{
@@ -18,6 +21,7 @@ internal static class TextApiPatches
 		num += PatchTextMesh(harmony);
 		num += PatchGameUi(harmony);
 		num += PatchTooltipLabels(harmony);
+		num += PatchConsoleOutput(harmony);
 		ValheimCNPlugin.Log("读端 hook 补全（world3d + game_ui）：新增 " + num + " 个拦截点。");
 		return num;
 	}
@@ -66,6 +70,64 @@ internal static class TextApiPatches
 	private static int PatchGameUi(Harmony harmony)
 	{
 		return 0 + PatchAllOverloads(harmony, "MessageHud", "ShowMessage") + PatchAllOverloads(harmony, "MessageHud", "MessageAll") + PatchAllOverloads(harmony, "MessageHud", "QueueUnlockMsg") + PatchAllOverloads(harmony, "MessageHud", "ShowBiomeFoundMsg") + PatchAllOverloads(harmony, "UITooltip", "Set");
+	}
+
+	private static int PatchConsoleOutput(Harmony harmony)
+	{
+		var addString = AccessTools.DeclaredMethod(typeof(Terminal), nameof(Terminal.AddString), new[] { typeof(string) });
+		var updateChat = AccessTools.DeclaredMethod(typeof(Terminal), "UpdateChat");
+		if (addString == null || updateChat == null)
+			return 0;
+		try
+		{
+			harmony.Patch(updateChat, transpiler: new HarmonyMethod(typeof(TextApiPatches), nameof(UseTranslatedConsoleLines)));
+			harmony.Patch(addString, prefix: new HarmonyMethod(typeof(TextApiPatches), nameof(CacheConsoleLine)));
+			return 2;
+		}
+		catch (Exception ex)
+		{
+			ValheimCNPlugin.Warn("游戏控制台输出汉化未启用：" + ex.Message);
+			return 0;
+		}
+	}
+
+	private static IEnumerable<CodeInstruction> UseTranslatedConsoleLines(IEnumerable<CodeInstruction> instructions)
+	{
+		var append = AccessTools.Method(typeof(StringBuilder), nameof(StringBuilder.Append), new[] { typeof(string) });
+		var display = AccessTools.DeclaredMethod(typeof(TextApiPatches), nameof(DisplayConsoleLine));
+		foreach (var instruction in instructions)
+		{
+			if (instruction.Calls(append))
+			{
+				// World operations remove progress lines from the buffer by their original text.
+				yield return new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(instruction).MoveBlocksFrom(instruction);
+				yield return new CodeInstruction(OpCodes.Call, display);
+			}
+			yield return instruction;
+		}
+	}
+
+	private static void CacheConsoleLine(Terminal __instance, string __0)
+	{
+		if (__instance is not global::Console || string.IsNullOrEmpty(__0))
+			return;
+		try
+		{
+			if (ConsoleDisplayLines.TryGetValue(__0, out _))
+				return;
+			string display = LocEngine.SanitizeOutput(__0, LocEngine.TranslateViaFace(__0, __instance, "api:Terminal.AddString"));
+			if (display != __0)
+				ConsoleDisplayLines.Add(__0, display);
+		}
+		catch
+		{
+		}
+	}
+
+	private static string DisplayConsoleLine(string text, Terminal terminal)
+	{
+		return terminal is global::Console && text != null && ConsoleDisplayLines.TryGetValue(text, out var display) &&
+			LocEngine.ShouldTranslate() ? display : text;
 	}
 
 	private static int PatchTooltipLabels(Harmony harmony)

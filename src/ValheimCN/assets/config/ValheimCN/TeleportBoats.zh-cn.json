@@ -187,6 +187,16 @@
   "tokens": {},
   "patterns": [
     {
+      "pattern": "\\ASaving Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\) to the server failed \\(Conflict\\): Server file changed since you opened it; reopen the editor\\.\\nCopy any changes you need, then Discard and reopen the editor to load the server's current file\\.(\\n?)\\z",
+      "replacement": "保存服务器规则（${1}）失败，服务器文件已更改。\n请先复制需要保留的改动，再选择「放弃改动」并重新打开编辑器，以读取服务器当前保存的文件。${2}",
+      "scope": "local"
+    },
+    {
+      "pattern": "(?s)\\AThere are errors in Server policy \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.server\\.yml)\\):\\n(.*?)\\nThere are errors in Player preferences \\((odinplus\\.Teleport(?:Creatures|Carts|Boats)\\.yml)\\):\\n(.*)\\z",
+      "replacement": "配置文件（${1}）有错误：\n${2}\n配置文件（${3}）有错误：\n${4}",
+      "scope": "local"
+    },
+    {
       "pattern": "\\AText size ([0-9]+)\\z",
       "replacement": "字号 ${1}",
       "scope": "local"

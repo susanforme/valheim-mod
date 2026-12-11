@@ -663,6 +663,13 @@
       ],
       "seg": "console"
     },
+    "Binds:": {
+      "src": "Binds:",
+      "zh": "按键绑定：",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
     "Wheel binds:": {
       "src": "Wheel binds:",
       "zh": "滚轮绑定：",
@@ -4363,6 +4370,15 @@
       ]
     },
     {
+      "pattern": "^(\\d+) spots unexplored\\.$",
+      "replacement": "已将 $1 处地点设为未探索。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    {
       "template": "{0} pins removed.",
       "replacement": "已移除 {0} 个地图标记。",
       "scope": "local",
@@ -4421,6 +4437,15 @@
       ],
       "homes": [
         "method:ServerDevcommands.PermissionsCommand.HandlePlayerEdit"
+      ]
+    },
+    {
+      "pattern": "^Map enabled for the (client and server|client|server)\\.$",
+      "replacement": "已在 $1 启用地图。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
       ]
     },
     {
@@ -4792,6 +4817,30 @@
       ],
       "faces": [
         "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^(\\d+) results? for (.+)\\.$",
+      "replacement": "“$2”找到 $1 条结果。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Reading location prefabs, (\\d+)/(\\d+) remaining, the result follows\\.$",
+      "replacement": "正在读取地点预制体，剩余 $1/$2。完成后将显示结果。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^Removed item drops: (\\d+)$",
+      "replacement": "已移除 $1 件掉落物。",
+      "scope": "local",
+      "faces": [
+        "api:MessageHud.ShowMessage"
       ]
     },
     {

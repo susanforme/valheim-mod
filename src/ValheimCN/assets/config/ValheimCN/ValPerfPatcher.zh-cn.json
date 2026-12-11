@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "valheimmods.ValPerfPatcher",
+    "targetName": "ValPerfPatcher",
+    "targetVersion": "1.0.32",
+    "displayName": "ValPerfPatcher - 性能修复",
+    "md5": "90bfe8c4d455047af446dee2bce1cc17",
+    "size": 238592
+  },
+  "objects": {
+    "config_section": {
+      "Fixes": "修复选项",
+      "Creature Level & Loot Control": "生物等级与战利品控制",
+      "Base game": "原版",
+      "Snow": "积雪",
+      "Seasonality": "Seasonality"
+    },
+    "config": {
+      "Fixes::HearthBelow: skip idle zone sorting": {
+        "name": "HearthBelow：跳过空闲地形区域排序",
+        "desc": {
+          "src": "HearthBelow sorts all of its terrain zones every frame, even when none has work queued (~1 KB of garbage per frame). Skip the sort and the empty zone loop on those frames; its distant-terrain and visibility updates still run every frame.",
+          "zh": "没有待处理地形区域时跳过排序和空区域循环，避免每帧约 1 KB 的临时内存分配。远处地形与可见性仍每帧更新。"
+        }
+      },
+      "Fixes::AzuExtendedPlayerInventory: cache backpack check": {
+        "name": "AzuExtendedPlayerInventory：缓存背包检查",
+        "desc": {
+          "src": "AzuEPI's Adventure Backpacks compatibility asks 'is this item a backpack?' several times per frame, and each answer allocates (~2.5 KB of garbage per frame). Remember the answer per item type.",
+          "zh": "按物品类型缓存 Adventure Backpacks 兼容检查结果，减少每帧约 2.5 KB 的临时内存分配。"
+        }
+      },
+      "Fixes::AzuExtendedPlayerInventory: refresh the character preview only for your own gear": {
+        "name": "AzuExtendedPlayerInventory：仅在自身装备变化时刷新角色预览",
+        "desc": {
+          "src": "AzuEPI re-renders its character preview (~1.1 ms) whenever any creature equips or unequips something, e.g. every monster that spawns with a weapon. Refresh it only when your own character does.",
+          "zh": "原本任何生物穿脱装备都会重绘角色预览，耗时约 1.1 毫秒。开启后，仅本地角色穿脱装备时重绘。"
+        }
+      },
+      "Fixes::AzuExtendedPlayerInventory: keep the vanity item lists from growing": {
+        "name": "AzuExtendedPlayerInventory：限制外观物品缓存",
+        "desc": {
+          "src": "AzuEPI's vanity code remembers every item type it has looked at. MultiUserChest and AzuAutoStore give each item they move its own copy of its type, so the list grew by tens of thousands of entries while farming and never shrank. Empty the list when it passes 2,048 entries; anything still needed is worked out again.",
+          "zh": "外观缓存超过 2,048 项时清空。MultiUserChest 和 AzuAutoStore 搬运物品产生的物品类型副本不会使缓存无限增长，需要的结果会重新计算。"
+        }
+      },
+      "Fixes::Jotunn: reuse gamepad button names": {
+        "name": "Jotunn：复用手柄按键名称",
+        "desc": {
+          "src": "Jotunn builds the string \"Joy!\" + button name on every input check (~80 per frame, ~2.4 KB of garbage per frame). Reuse one cached string per button.",
+          "zh": "每种手柄按键只构建一次带 Joy! 前缀的名称，避免反复分配字符串。"
+        }
+      },
+      "Fixes::HearthBelow: reuse dig preview fit": {
+        "name": "HearthBelow：复用挖掘预览的地形拟合",
+        "desc": {
+          "src": "While a digging tool is held, HearthBelow's dig preview fits its rings to the ground every frame (up to 240 raycasts). While the aim stays put, reuse the last fit for up to 0.2 s. The preview looks and works the same; its settings are untouched.",
+          "zh": "瞄准位置不变时，最多复用上次拟合结果 0.2 秒，减少预览圆环原本每帧最多 240 次的射线检测。保留预览外观、操作和设置。"
+        }
+      },
+      "Fixes::Server Devcommands: reuse permission section name": {
+        "name": "Server Devcommands：复用权限分组名称",
+        "desc": {
+          "src": "Every permission check (several per frame) lowercases the same section name into a new string. Lowercase it once and reuse it.",
+          "zh": "权限分组名称只转换一次小写，后续权限检查复用该字符串。"
+        }
+      },
+      "Fixes::Adventure Backpacks: backpack check without garbage": {
+        "name": "冒险背包：缓存对象的背包判定",
+        "desc": {
+          "src": "Adventure Backpacks checks every object's name on every ownership check (hundreds per frame), making garbage each time. This remembers the answer per object instead.",
+          "zh": "按对象缓存归属检查中的背包判定，减少反复读取对象名产生的临时内存分配。"
+        }
+      },
+      "Fixes::Adventure Backpacks: item backpack check without garbage": {
+        "name": "冒险背包：缓存装备的背包判定",
+        "desc": {
+          "src": "Adventure Backpacks asks whether each equipped item is a backpack many times per frame, making about 2 KB of garbage per frame with a full set of gear. This remembers the answer per item type and skips the extra list (Adventure Backpacks 2.4.6 and later skip that list themselves).",
+          "zh": "按物品类型缓存装备是否为背包，并跳过多余的中间列表。Adventure Backpacks 2.4.6 及更高版本已自行跳过该列表。"
+        }
+      },
+      "Creature Level & Loot Control::Minimap level refresh seconds": {
+        "name": "小地图等级刷新间隔（秒）",
+        "desc": {
+          "src": "How often the minimap's area level text is rebuilt (the mod does it every frame). 0 = every frame.",
+          "zh": "设置小地图区域等级文本的刷新间隔。0 表示沿用模组的每帧刷新。"
+        }
+      },
+      "Fixes::Creature Level & Loot Control: minimap level text a few times per second": {
+        "name": "生物等级与战利品控制：降低小地图等级文本刷新频率",
+        "desc": {
+          "src": "The mod rebuilds the minimap's area level text every frame, making garbage each time. This rebuilds it at most every 'Minimap level refresh seconds'.",
+          "zh": "避免每帧重建小地图的区域等级文本。刷新间隔由“小地图等级刷新间隔（秒）”控制。"
+        }
+      },
+      "Fixes::Creature Level & Loot Control: copy the map only when its level circles are shown": {
+        "name": "生物等级与战利品控制：仅在显示等级范围圈时复制地图",
+        "desc": {
+          "src": "On every world load the mod keeps three copies of the whole map (192 MB, for the session) and redraws the map, even when its distance circles are off. Make the copies and the redraw only when the circles are shown.",
+          "zh": "原本每次载入世界时会保留三份地图副本，总计约 192 MB。开启后，仅在显示距离圈时复制并重绘地图。"
+        }
+      },
+      "Fixes::Creature Level & Loot Control: ask the server for the time less often": {
+        "name": "生物等级与战利品控制：降低服务器时间查询频率",
+        "desc": {
+          "src": "Every inventory teleport check (portals check every 0.5 s nearby, backpacks on every save and load) makes the mod ask the server for its time over the network, up to 100 times a second. The mod keeps that time moving forward itself, so ask at most every 10 seconds.",
+          "zh": "传送和背包存取检查可每秒查询服务器时间多达 100 次。改为本地推算时间，最多每 10 秒向服务器校准一次。"
+        }
+      },
+      "Fixes::BetterMap: name trader pins only when the map updates them": {
+        "name": "BetterMap：仅在地图更新时设置商人标记名称",
+        "desc": {
+          "src": "BetterMap looks up every location on the map on every frame to name the trader pins, although the game only adds or removes those pins every 5 seconds (~0.1 ms and ~0.8 KB of garbage per frame). Do it only on the frames where the game updated them.",
+          "zh": "地图约每 5 秒更新一次地点。商人标记的地点查找只在地图更新的帧执行，避免每帧重复查找。"
+        }
+      },
+      "Fixes::BetterMap: forget map boats when leaving a world": {
+        "name": "BetterMap：离开世界时清除旧的船只和推车标记",
+        "desc": {
+          "src": "BetterMap keeps the boats and carts it shows on the map in a list that survives logging out. The game renumbers its objects for every world session, so after logging out and back in without restarting, BetterMap fails to find an old boat and logs an error on every frame. Empty that list when a world starts; BetterMap adds the boats again on its next update.",
+          "zh": "开始新的世界会话时清空旧标记列表，避免继续查找前次会话的对象。BetterMap 会在下一次更新重新添加当前标记。"
+        }
+      },
+      "Fixes::AutomaticFuel: count smelters without searching everything": {
+        "name": "AutomaticFuel：缓存冶炼设施的数量",
+        "desc": {
+          "src": "Every time a smelter, kiln or furnace is created (entering a base, loading an area, the hammer's placement preview) AutomaticFuel searches every object Unity has loaded to count the smelters, about 35 ms with a big mod list. Search once per world and keep that list up to date as smelters are created and removed. Same count. AutomaticFuel 1.5.7 and later no longer searches; with it, this one steps aside.",
+          "zh": "每个世界只完整搜索一次冶炼炉、窑炉和熔炉，然后在设施增减时维护记录。AutomaticFuel 1.5.7 及以上版本不再执行该搜索，此项自动跳过。"
+        }
+      },
+      "Fixes::AutomaticFuel: anyone can switch a torch": {
+        "name": "AutomaticFuel：允许非所有者开关火把",
+        "desc": {
+          "src": "AutomaticFuel's torch switch key only works for the player the game counts as the fire's owner; everyone else gets 'Cannot toggle (not owner)'. Take ownership of the fire first, as the mod already does for smelters.",
+          "zh": "切换火把前先取得对象所有权，让其他玩家也可使用火把开关。机制与该模组操作冶炼设施时一致。"
+        }
+      },
+      "Fixes::Seasonality: helpers added once after a relog": {
+        "name": "Seasonality：重进世界时保留已有季节组件",
+        "desc": {
+          "src": "On every world load Seasonality adds another fall-colour helper to each tree prefab and another frozen-water helper to the area template, so after each logout and login every tree and water area carries one more (each tree repeats the same colour work, each water area gets another collider and material copy; about 12,700 more objects per relog). Add them only when the prefab has none yet, as on the first world load.",
+          "zh": "树木变色与结冰处理组件只在缺失时添加，避免每次重进世界都复制一套组件和物理对象。"
+        }
+      },
+      "Fixes::Creature Level & Loot Control: item data added once after a relog": {
+        "name": "生物等级与战利品控制：重进世界时复用原始物品数据",
+        "desc": {
+          "src": "On every world load the mod adds another copy of its original-item-values record to every item (about 12,500 more objects per relog); it only ever reads the first one. Add it only when the item has none yet, as on the first world load.",
+          "zh": "每种物品只保留一份原始属性记录，避免重进世界时重复分配约 12,500 份不会被读取的副本。"
+        }
+      },
+      "Fixes::MultiUserChest: forget old inventories when a world starts": {
+        "name": "多人储物箱：进入世界时清理旧容器记录",
+        "desc": {
+          "src": "MultiUserChest keeps a slot-block record for every inventory it has seen and never removes one, so every chest it has touched stays in memory with all its items, even after the chest unloads or you change worlds. Empty that list when a world starts, and while playing drop the records with nothing blocked once there are more than 64; the mod makes a fresh record whenever it needs one.",
+          "zh": "进入世界时清空旧的物品栏记录。游戏中记录超过 64 条时移除未阻挡任何格子的记录，下次使用时会重建。"
+        }
+      },
+      "Fixes::Quick Stack: forget unloaded containers": {
+        "name": "快速堆叠：清理已经卸载的容器",
+        "desc": {
+          "src": "Quick Stack keeps every container it has seen in a list and only removes one when it is broken, so containers in areas you left (and in earlier world sessions) stay in the list for good and every quick stack or restock walks past them. Remove the unloaded ones just before each search. Same containers found.",
+          "zh": "每次堆叠或补货搜索前清除已卸载的容器记录，保留当前可用的容器。"
+        }
+      },
+      "Fixes::Base game: read the translation table once": {
+        "name": "原版：每张语言表只读取一次",
+        "desc": {
+          "src": "Startup creates many English translation objects, and each one re-reads all 13 of the game's translation files (every language). Keep the words each file gives per language after the first read and add those instead. Mods' own translation hooks still run.",
+          "zh": "缓存 13 张原版翻译表中各语言的内容，避免创建翻译对象时反复读取。模组自己的翻译钩子照常执行。"
+        }
+      },
+      "Fixes::LocalizationManager mods: reuse loaded text": {
+        "name": "LocalizationManager 模组：复用已读取的译文",
+        "desc": {
+          "src": "Mods that bundle LocalizationManager (Warfare, Monstrum, Wizardry, HearthBelow, AzuEPI, Comfort Tweaks and others) search the whole BepInEx folder and re-read their translation files every time any translation object is set up (some once per game translation file). Reuse each mod's already loaded text after the first time.",
+          "zh": "缓存每个模组读过的译文，避免重复搜索 BepInEx 目录和读取语言文件。"
+        }
+      },
+      "Fixes::Mod asset bundles: keep a fast-loading copy": {
+        "name": "模组资源包：保留快速加载副本",
+        "desc": {
+          "src": "Many mods ship LZMA-compressed asset bundles that Unity unpacks completely every time they load (RtD Ocean, More World Locations, Bestiary, Valheim Armory, OdinShip: about 8 s at every startup; More World Locations' location files whenever those locations load). For any mod, the first load converts a copy to LZ4 in the background (in BepInEx\\cache\\ValPerfPatcher, a few hundred MB); later loads use that copy, which is much faster. Same assets. Copies unused for 30 days are deleted.",
+          "zh": "首次加载 LZMA 资源包后在 BepInEx/cache/ValPerfPatcher 后台生成 LZ4 副本，之后优先使用较快的副本。资源不变，30 天未使用的副本会删除。"
+        }
+      },
+      "Fixes::Mod config saves: write each file once at startup": {
+        "name": "模组配置：合并启动时的文件写入",
+        "desc": {
+          "src": "BepInEx rewrites a mod's whole config file after every new setting it adds, so a mod adding hundreds of settings while it starts writes its file hundreds of times (RtD Ocean: about 8.5 s at every startup); some do it on a world load (Comfort Tweaks: about 260 saves, 1.5 s). Until the main menu has started, and while a world loads until your character appears or your game connects to a server, hold those saves and write each file once. Same files; saves while playing are not held.",
+          "zh": "在启动和加载世界的特定阶段合并重复的配置写入，等待主菜单、角色出现或连上服务器后统一保存。正常游玩时仍立即保存。"
+        }
+      },
+      "Fixes::Base game: distance check without garbage": {
+        "name": "原版：距离检查减少临时内存分配",
+        "desc": {
+          "src": "The game's 'is this near the player?' distance check builds a small throwaway array on every call (about 50 bytes), and it runs thousands of times: about 600 KB every 2 seconds in the object ownership pass alone, plus building pieces, rocks, spawners and object loading. Same result, no array.",
+          "zh": "去掉每次玩家距离检查都会创建的临时数组。距离判断结果和所有权检查不变。"
+        }
+      },
+      "Base game::Static object ground check interval": {
+        "name": "静止物体地面检查间隔（秒）",
+        "desc": {
+          "src": "Valheim re-checks every rock, stump and similar object for ground underneath about every 0.3 s, forever. After a check that leaves an object where it is, wait this many seconds (with a little jitter) before checking it again. An object can take up to this long to start falling after the ground under it is dug away. 0 = game default.",
+          "zh": "岩石、树桩等未移动的物体在检查后等待设定时间再查地面，会加入少量随机间隔。挖空下方后，物体最多可能延迟这么久才下落。0 表示沿用原版间隔。"
+        }
+      },
+      "Fixes::Base game: free unused path-finding tiles sooner near the link limit": {
+        "name": "原版：接近寻路连接上限时提前回收闲置区块",
+        "desc": {
+          "src": "Path-finding joins its area tiles with links, and Unity allows only 65,535. Travelling fast past coasts full of creatures (sailing, portals) can keep enough tiles loaded to reach that, after which every new link fails and the game logs an error each time. Once more than 45,000 links are in use, and until they are back under 40,000, tiles nobody has used for 10 s are dropped instead of after the game's 60 s. Tiles in use are never dropped; otherwise nothing changes. ValheimCommunityPatch 0.37 and later has the same fix ('Fix Pathfinding Link Limit'); while that is on, this one steps aside.",
+          "zh": "连接数超过 45,000 时启用，低于 40,000 时恢复常规规则。将闲置区块的回收等待由 60 秒缩短到 10 秒，从而避免达到 65,535 的上限。使用中的区块不受影响。ValheimCommunityPatch 0.37 及以上版本启用同类修复时，此项自动跳过。"
+        }
+      },
+      "Fixes::Base game: throttle static object ground checks": {
+        "name": "原版：降低静止物体的地面检查频率",
+        "desc": {
+          "src": "Fewer ground checks for objects that are already resting on the ground; see 'Static object ground check interval' under Base game.",
+          "zh": "对已静置于地面的物体降低检查频率，间隔由“静止物体地面检查间隔（秒）”控制。"
+        }
+      },
+      "Fixes::Base game: no log flood when standing still on ice": {
+        "name": "原版：避免站在冰面不动时反复写日志",
+        "desc": {
+          "src": "A character standing still on slippery ground is turned towards where it has been sliding. Right after moving straight up or down (a teleport into a new area, a fall) that slide can be exactly zero, and then the game writes 'Look rotation viewing vector is zero' to the log every physics step (about 50 a second) until it moves, and slowly turns it towards north. Common with Seasonality's frozen water, where everyone slips: the player standing still on the ice is enough. With no slide the character just keeps facing the way it does; anything else is unchanged.",
+          "zh": "滑动速度为零时让角色保持朝向，避免传送或坠落后的零向量触发每秒约 50 条日志。"
+        }
+      },
+      "Fixes::Base game: character save without the map freeze": {
+        "name": "原版：异步处理定时角色存档的地图",
+        "desc": {
+          "src": "Every character save packs the whole explored map one pixel at a time and compresses it, freezing the game for about a tenth of a second. A server makes every player save on its 30-minute world save, and each game also saves on its own 30-minute timer. For those two saves the map is copied in about a millisecond and packed on another CPU thread into exactly the same data, and the save finishes a moment later; if the map hasn't changed since the last save, the last data is used again. Logging out, quitting, sleeping and the save command save the game's way, as before. Only the character file is involved, never the world.",
+          "zh": "个人或服务器的 30 分钟定时保存会快速复制地图，然后在另一条 CPU 线程压缩成相同的数据。地图未变时复用上次数据。退出、睡觉和手动保存仍沿用原版方式，世界存档不受影响。"
+        }
+      },
+      "Fixes::Base game: world save without the full copy": {
+        "name": "原版：保存世界时只复制有变更的对象",
+        "desc": {
+          "src": "Before every world save (every 30 minutes on a server, and on a host's game) the game copies the data of every object in the world, though it only writes the areas that changed since the last save (often none). With a million objects that froze a server for a quarter to two thirds of a second each time, for every player. Copy only the objects that are about to be written: the same data goes into the same files. Mostly matters on a server or when hosting.",
+          "zh": "原本服务器或房主保存世界前会复制所有对象。开启后只复制本次实际写入的对象，减少卡顿，存档内容一致。"
+        }
+      },
+      "Fixes::World: keep data of missing mods": {
+        "name": "世界：保留暂时缺失的模组数据",
+        "desc": {
+          "src": "When a mod that adds locations or objects is missing or fails to load (removed, or broken by a game update), the game deletes its data from the world for good: location records not visited yet are dropped on the next save, and its objects are deleted as soon as a player comes near. Keep both, untouched, until the mod is back. Matters on a server or when hosting. Turn off for one session only if you removed a mod for good and want the game to clean up what it left.",
+          "zh": "缺失或加载失败的模组所添加的地点与对象会保留到模组恢复。只有确定永久移除该模组并希望清理遗留内容时，才应关闭此项。"
+        }
+      },
+      "Base game::Floating object sync step cm": {
+        "name": "漂浮物同步移动阈值（厘米）",
+        "desc": {
+          "src": "How far a floating crate, log or dropped item you own must move from where it was last sent before it is sent again. 0 = every change, as the game does.",
+          "zh": "设置自己拥有的漂浮箱子、圆木和掉落物离上次同步位置至少移动多远才再次同步。0 表示沿用原版每次变动即同步。"
+        }
+      },
+      "Fixes::Base game: floating objects sent less often": {
+        "name": "原版：降低漂浮物的同步频率",
+        "desc": {
+          "src": "Crates, logs and dropped items floating in water move a little on every frame, and the game sends each one to the server again every time (20-26 times a second each; a dozen floating crates near a base were about 60 KB/s of upload for one player). Send one again only once it has moved 'Floating object sync step cm' (under Base game), turned 2 degrees or changed speed by 0.1 m/s from what was last sent. Creatures, ships, carts and fish are not affected.",
+          "zh": "箱子、圆木和掉落物达到漂浮物同步移动阈值，或旋转 2 度，或速度变化达到每秒 0.1 米时才重发。生物、船、推车和鱼不受影响。"
+        }
+      },
+      "Fixes::Base game: creature walk and turn speeds sent less often": {
+        "name": "原版：降低生物移动和转向速度的同步频率",
+        "desc": {
+          "src": "Every creature you are near sends its walking, sideways and turning speed for its animation whenever it wobbles even slightly, so a creature is sent to the server again about 10 times a second even while it stands around (Skeletons and Draugr: three quarters of what they send). Send those speeds again only once they have changed by 0.1 from what was last sent; a speed that close to zero is sent as zero. Players are not affected; on your own screen nothing changes.",
+          "zh": "速度变化达到 0.1 时才把行走、侧移及转向速度发给服务器。接近零的速度按零发送，玩家及自己看到的动画不受影响。"
+        }
+      },
+      "Fixes::Base game: hide fish stuck in the air": {
+        "name": "原版：隐藏卡在空中的鱼",
+        "desc": {
+          "src": "With other players around, fish can hang in the air above the water: a fish nobody was near stays where it was (often mid-jump), and when players come back it is handed to one of them, whose game may take a while to load it, while everyone else's game already shows it. Common when sailing together. On your game, a fish another player's game owns that has not moved for 3 seconds and is clearly above the water, not lying on anything, is not drawn until it moves again. Your own fish, moving or jumping fish, and fish lying on the shore or a deck always show. Only what you see changes.",
+          "zh": "隐藏归其他客户端所有、超过 3 秒未移动且明显悬空的鱼，直到它动起来。自己的鱼、正在移动或跳跃的鱼、落在岸边或甲板上的鱼始终显示。"
+        }
+      },
+      "Fixes::Base game: hide sea creatures stuck above the water": {
+        "name": "原版：隐藏卡在水面上方的海洋生物",
+        "desc": {
+          "src": "The same as for fish, for sea creatures (serpents, sharks, dolphins, whales, squid... from the game or any mod): one nobody was near stays where it was, often on a wave or mid-jump, and when players come back the game handed it to may take a while to load it, while everyone else's game already shows it floating above the water. Common in the distance with a large simulation distance. On your game, a sea creature another player's game owns that has not moved for 3 seconds and is clearly higher than it swims is not drawn until it moves again. Your own creatures, moving ones and ones at their swimming depth always show. Only what you see changes.",
+          "zh": "隐藏归其他客户端所有、超过 3 秒未移动且明显高于正常游动深度的海洋生物，直到它动起来。自己的或正常移动的生物不受影响。"
+        }
+      },
+      "Fixes::Base game: no breeding error for creatures that cannot be tamed": {
+        "name": "原版：避免不可驯服生物触发繁殖错误",
+        "desc": {
+          "src": "Every few seconds the game checks each creature that can breed, starting with whether it is tamed. Some mod creatures (Bestiary's fox) can breed but cannot be tamed, so that check fails with an error, every 30 s for every such creature near you. Only tamed creatures breed, so these are skipped instead. Same result, no errors.",
+          "zh": "跳过不可驯服生物的繁殖检查，避免反复报错。只有驯服后的个体才能繁殖的规则照常生效。"
+        }
+      },
+      "Snow::Snow cap percent": {
+        "name": "积雪高度上限（%）",
+        "desc": {
+          "src": "How tall snow on capped pieces may get, as a share of the game's full snow height. 100 = no cap, 0 = no snow on capped pieces. Only what you see changes; the snow saved on each piece is untouched.",
+          "zh": "受上限约束的部件最多保留原版完整积雪高度的指定百分比。100 表示不限制，0 表示不显示积雪。只影响显示，部件存储的积雪数据不变。"
+        }
+      },
+      "Snow::Cap Deep North too": {
+        "name": "同时限制极北深境的积雪",
+        "desc": {
+          "src": "Off: Deep North snow stays as the game draws it and only other biomes are capped (where Seasonality adds winter snow). On: cap it everywhere.",
+          "zh": "关闭时极北深境照常显示，只限制其他群系的积雪。开启时各处均应用上限。"
+        }
+      },
+      "Snow::Cap applies to": {
+        "name": "积雪限制范围",
+        "desc": {
+          "src": "Objects: crafting stations (smelters, kilns, beehives, workbenches), furniture, chests, and resource stacks and piles, plus the 'Capped pieces'; walls, floors, roofs, beams, fences and other building parts keep the game's snow. ListedPieces: only the 'Capped pieces'. AllPieces: every piece.",
+          "zh": "“物件”包括制作站、家具、箱子、资源堆以及额外列出的部件，墙、地板、屋顶等维持原样。“仅指定部件”只处理列表，“所有部件”处理全部部件。"
+        },
+        "value:Objects": "物件",
+        "value:ListedPieces": "仅指定部件",
+        "value:AllPieces": "所有部件"
+      },
+      "Snow::Capped pieces": {
+        "name": "额外限制积雪的部件",
+        "desc": {
+          "src": "Extra pieces to cap (prefab names, comma separated), e.g. a building part whose snow grows too tall. With 'Cap applies to' ListedPieces, only these.",
+          "zh": "以逗号分隔的预制体名称。选择“仅指定部件”时，仅限制这一列表中的部件。"
+        }
+      },
+      "Fixes::Base game: snow cap on objects": {
+        "name": "原版：限制物件上的积雪高度",
+        "desc": {
+          "src": "The game's snow on pieces can grow about 1.3 m tall. On roofs and walls that looks right, but on small objects (beehives, smelters, kilns) it becomes a tall pillar, and Seasonality's 'Add Snow' brings every unroofed piece to full in winter. Draw snow on objects at most 'Snow cap percent' tall (settings under Snow); building parts keep the game's snow, and the Deep North is left as the game draws it unless 'Cap Deep North too' is on. Only what you see changes.",
+          "zh": "让蜂箱、冶炼炉等物件上的雪最多达到“积雪高度上限”，避免形成雪柱。建筑部件及极北深境由其他积雪设置决定。只影响外观。"
+        }
+      },
+      "Fixes::Riverheim: start building the world early": {
+        "name": "Riverheim：提前开始生成世界",
+        "desc": {
+          "src": "Riverheim (through Worldhalla, which also runs other world generators) builds its whole world map (about 5.5 s) only after the game has paused and loaded the scene. Start the same build in the background as soon as a world is started from the menu or a dedicated server starts, so it runs during that wait. When joining a server, start the world that server had last time as soon as Join is pressed; it is only used if the server sends the same world, generator and settings. Same world.",
+          "zh": "开始世界会话时在后台提前生成 Worldhalla 的地图。加入服务器时可提前生成上次的地图，但只有服务器确认世界、生成器与设置均一致时才使用。"
+        }
+      },
+      "Fixes::CreatureManager mods: reuse spawn entries": {
+        "name": "CreatureManager 模组：复用生物生成条目",
+        "desc": {
+          "src": "Mods that bundle CreatureManager (Bestiary, Air Animals, Land Animals and others) rebuild all their creature spawn entries from config every time an area loads (reflection per creature, about 0.35 ms per area with Bestiary). Build them once and reuse them until one of that mod's settings changes.",
+          "zh": "生成条目首次构建后复用，直至对应模组的生成设置变化，减少载入区域时的反射调用。"
+        }
+      },
+      "Fixes::Inventory borders: mod slot lookups without garbage": {
+        "name": "物品栏边框：复用模组的格子图标",
+        "desc": {
+          "src": "Mods that draw on inventory slots (AzuAutoStore's favourite borders, Recycle_N_Reclaim's trash borders and others) look their picture up again on every slot each frame while the inventory is open, with a search that makes garbage (about 35 KB and 13 KB per frame for those two), which leads to garbage collection freezes. Remember which child was found under each slot instead; the search still runs when a slot is new or rebuilt. Same results.",
+          "zh": "缓存收藏和丢弃等模组边框查找结果。格子新建或重建时重新查找，显示结果不变。"
+        }
+      },
+      "Fixes::Inventory: shared favourites": {
+        "name": "物品栏：跨模组共享收藏标记",
+        "desc": {
+          "src": "Quick Stack - Store - Sort - Trash - Restock, AzuAutoStore, AzuExtendedPlayerInventory and other mods with the same favouriting code each read the favourites only at login and then keep their own copy, so starring or unstarring an item through one is not seen by the others until the next login: borders seem stuck, and AzuAutoStore stores a newly starred item. Make all of them use the same favourites, combining what each had. Trash marks stay separate. Not a performance fix.",
+          "zh": "合并 Quick Stack、AzuExtendedPlayerInventory 及采用相同机制的模组的收藏记录，让各模组及时看到收藏变更。丢弃标记仍独立。"
+        }
+      },
+      "Fixes::Vegetation: no stacked copies in new areas": {
+        "name": "植被：新区域去除同一位置的重复植株",
+        "desc": {
+          "src": "Some vegetation asks for groups of plants but gives them no spread, so the extra plants of a group land exactly on the first one: invisible copies that cost as much as real ones and stay in the world (RtD Ocean's seaweed, ocean bushes, ocean rocks and land plants: about half of them). In newly generated areas, place one per group instead. Areas already generated are not changed.",
+          "zh": "群生植被缺少分散距离时，只在同一位置生成一株。旧区域保持不变。"
+        }
+      },
+      "Fixes::Base game: biome map on all CPU cores": {
+        "name": "原版：并行生成生物群系地图",
+        "desc": {
+          "src": "Every world load the game looks up the biome and height of 4 million map points one by one (about 2.8 s on a normal world, about 5 s with Riverheim). These lookups are safe to run side by side (the game already does so for terrain), so split them across CPU cores. Same map. Only while no other mod hooks those lookups (Worldhalla, which Riverheim runs on, is fine).",
+          "zh": "生成世界时，把约 400 万个地图采样点分给多个 CPU 核心，地图结果一致。其他模组挂钩该步骤时跳过，Worldhalla 除外。"
+        }
+      },
+      "Fixes::World: remove stacked mod plants": {
+        "name": "世界：清理已有的重叠模组植株",
+        "desc": {
+          "src": "Off by default: changes the world. Mod vegetation that asks for groups with no spread (RtD Ocean's seaweed and others) left invisible copies exactly on top of plants in areas generated before 'Vegetation: no stacked copies in new areas' (or generated on a server without it), about a third of the seaweed near coasts. When on, the extra copy on a spot is deleted from the world once your game owns that area, one plant stays. Never the game's own plants, pickable plants or anything built.",
+          "zh": "默认关闭。开启后，清理旧区域中叠在同一位置的重复模组植株，每处保留一株。原版植物、可采摘植物和建筑不受影响。此选项会修改世界。"
+        }
+      },
+      "Fixes::Seasonality with ValheimCommunityPatch: water keeps moving after a season change": {
+        "name": "Seasonality 与 ValheimCommunityPatch：季节变化后保持水面动画",
+        "desc": {
+          "src": "ValheimCommunityPatch remembers each water area's surface look and only animates that. When Seasonality freezes or thaws the water it swaps that look, and the water you see stops moving while the waves go on: boats and fish seem to float above or sink into it until you relog. Let ValheimCommunityPatch pick up the new look right after Seasonality swaps it. ValheimCommunityPatch 0.37 and later does this itself (better: it also redoes the water's depth and wind setup); with it, this one steps aside.",
+          "zh": "结冰或解冻后刷新水面动画所引用的材质。ValheimCommunityPatch 0.37 及以上版本已处理此问题，此项自动跳过。"
+        }
+      },
+      "Seasonality::Creatures left alone by the ice fix": {
+        "name": "结冰修复排除的生物",
+        "desc": {
+          "src": "Creatures (prefab names, comma separated) that 'Seasonality: fish and sea creatures stay under the ice' never moves under the ice: amphibious ones that also live on shore, which may walk on the ice.",
+          "zh": "以逗号分隔的预制体名称。这里列出的两栖生物允许走上冰面，不会被移入冰下。"
+        }
+      },
+      "Fixes::Seasonality: fish and sea creatures stay under the ice": {
+        "name": "Seasonality：鱼和海洋生物留在冰下",
+        "desc": {
+          "src": "In winter Seasonality freezes the water into a solid floor, but fish keep jumping and swimming just under the surface, and sea creatures (serpents, sharks, dolphins, whales, from the game or any mod) swim with their backs out of the water, so they end up on top of the ice. While the water is frozen, fish don't jump and swim at least a metre under the ice, sea creatures swim just deep enough to stay fully under it (fins included, with no ripples showing on the ice), and any found on the ice (except fish a player put down there) are put back under (where the water is deep enough). Tamed or ridden creatures are left alone, and so are Necks, seals and other shore creatures (the list 'Creatures left alone by the ice fix' under Seasonality). When the water thaws, everything swims as normal.",
+          "zh": "结冰水域的鱼停止跃出水面，海洋生物在水面下游动。发现卡在冰上的个体时，将其移回冰下。驯服、骑乘、排除名单及玩家放置的鱼不受相应移动影响。解冻后恢复正常。"
+        }
+      },
+      "Fixes::Seasonality: icebergs do not fly around when they appear": {
+        "name": "Seasonality：阻止冰山生成时飞散",
+        "desc": {
+          "src": "In winter Seasonality places icebergs and shore ice at the water line, which with 'Water Freezes' on is also its solid ice floor, so pieces with physics start inside that floor and get flung around as they appear. Let Seasonality's ice pieces pass through its ice floor, and push them gently out of anything else they appear inside. They still float, drift and can be rammed. They only exist in winter, so nothing else changes.",
+          "zh": "让新生成的冰山和岸冰暂时穿过冰层，并缓缓推出重叠区域。仍保留漂浮、移动和被撞击的行为，仅影响冬季。"
+        }
+      },
+      "Fixes::Seasonality: only players slide on the ice": {
+        "name": "Seasonality：冰面仅让玩家滑行",
+        "desc": {
+          "src": "Seasonality makes every character on its frozen water slip, creatures included. Slipping creatures keep speeding up, can barely steer, and hits can send them far across the ice; one standing still also makes the game write a warning to the log every physics step. Keep the sliding for players (skating) and let creatures and enemies walk on the ice normally.",
+          "zh": "保留玩家的滑冰效果，动物与敌人照常行走，避免它们在冰上加速滑出很远。"
+        }
+      },
+      "Fixes::Seasonality: season change finishes": {
+        "name": "Seasonality：避免季节切换中途失败",
+        "desc": {
+          "src": "Seasonality never takes broken shore-ice pieces off its list when they are mined or their area unloads, so the next season change fails on a piece that is gone and stops halfway: the world already looks like the new season, but the season name on the screen keeps the old one, and winter ice can keep being added to new areas. Remove the gone pieces from that list just before the season change goes through it. Seasonality 3.8.5 and later no longer fail on them, but the list still keeps growing; this keeps it short.",
+          "zh": "在切换前从列表移除已损坏或卸载的岸冰。Seasonality 3.8.5 及以上版本已避免切换失败，此项仍会防止列表不断变长。"
+        }
+      },
+      "Fixes::Seasonality: winter snow on every unroofed piece": {
+        "name": "Seasonality：未被屋顶遮挡的部件都可积雪",
+        "desc": {
+          "src": "Seasonality clears the winter snow from any piece the game thinks has a roof. The game's roof check looks straight up from the piece, but also counts the floor the piece stands on when the piece sits slightly sunk into it, so identical pieces side by side (kilns on a stone floor) get snow or none by chance. For winter snow, only count what is really above the piece, checked every few seconds instead of every second. The game's own roof check (rain wear, Deep North snow) is unchanged.",
+          "zh": "积雪检查只计算部件上方的真正屋顶，不把脚下与部件重叠的地板算作屋顶。原版的雨水损耗与极北深境积雪规则不变。"
+        }
+      },
+      "Fixes::Farming: no error for the planting preview": {
+        "name": "Farming：消除种植预览报错",
+        "desc": {
+          "src": "Every seed you plant makes the game rebuild the see-through planting preview, and Farming's plant hook then tries to save your farming skill on that preview, which can't hold it: one error with a full stack trace in the log per seed (473 in one 2.5 h session), a small stutter each time. Skip Farming's hook for the preview only; real plants get your skill as before.",
+          "zh": "预览模型无法储存种植技能，所以只跳过预览模型的技能保存。实际种下的植物仍按原规则记录技能。"
+        }
+      },
+      "Fixes::Longship Upgrades: ship check without garbage": {
+        "name": "Longship Upgrades：减少长船类型检查的内存分配",
+        "desc": {
+          "src": "Longship Upgrades checks every ship on every physics step (50 times a second) to see whether it is a longship with its mast removed, and works that out from the ship's name, making garbage each time (about 5 KB a second per ship nearby). Use the ship's saved type number instead. Same result.",
+          "zh": "用已保存的船只类型编号判断是否为拆桅长船，不必每个物理帧分析船名。判定结果一致。"
+        }
+      },
+      "Fixes::Map: other players on top": {
+        "name": "地图：将其他玩家标记置顶",
+        "desc": {
+          "src": "The map draws icons in the order they were made, so other players' icons often end up hidden under other pins. Keep them on top. While TargetPortal's portal map is open, its portal icons stay above the players.",
+          "zh": "避免新画出的其他地图标记遮住玩家。TargetPortal 的传送门选择地图打开时，传送门标记仍位于玩家标记上方。"
+        }
+      }
+    }
+  }
+}

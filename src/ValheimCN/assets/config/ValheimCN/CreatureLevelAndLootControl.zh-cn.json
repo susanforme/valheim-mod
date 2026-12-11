@@ -910,6 +910,56 @@
       }
     }
   },
+  "strings": {
+    "Sector Level: 0": {
+      "src": "Sector Level: 0",
+      "zh": "区域等级：0",
+      "faces": [
+        "api:Text.set_text"
+      ]
+    },
+    "Configuration syntax is valid.": {
+      "src": "Configuration syntax is valid.",
+      "zh": "配置语法有效。",
+      "faces": [
+        "api:GUILayout.Label"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "(?s)^(.*\\n)?CL&LC is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装生物等级与战利品控制（CL&LC）。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?CL&LC may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求生物等级与战利品控制（CL&LC）不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?CL&LC needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求生物等级与战利品控制（CL&LC）至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Server expects you to have CL&LC \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求安装生物等级与战利品控制（CL&LC） $2 版。$3",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ],
   "tokens": {
     "cllc_native_Sturdy": "（强韧）",
     "cllc_native_Godlike": "（神佑）",
