@@ -1353,11 +1353,19 @@
       "replacement": "补种为："
     },
     {
+      "pattern": "\\A(\\r?\\n\\[<color=yellow><b>[^\\r\\n]+</b></color>\\] [^\\r\\n]+) \\(area\\)(\\r?\\n)Replant as: (<color=green>[^\\r\\n]+</color>)\\z",
+      "replacement": "${1} （范围）${2}补种为：${3}",
+      "scope": "local",
+      "homes": [
+        "method:Advize_PlantEasily.HoverTextPatches.Postfix"
+      ]
+    },
+    {
       "pattern": "\\A(\\r?\\n\\[<color=yellow><b>[^\\r\\n]+</b></color>\\] [^\\r\\n]+) \\(area\\)\\z",
       "replacement": "${1} （范围）",
       "scope": "local",
       "homes": [
-        "method:Advize_PlantEasily.HoverTextPatches.BuildAreaHint"
+        "method:Advize_PlantEasily.HoverTextPatches.Postfix"
       ]
     }
   ]

@@ -584,5 +584,15 @@
       "src": "Increases durability by $1",
       "zh": "提高船体耐久度$1"
     }
-  }
+  },
+  "patterns": [
+    {
+      "pattern": "\\A(弩炮|Ballista) disabled( \\([^\\r\\n]*\\)(?:\\r?\\n[\\s\\S]*)?)\\z",
+      "replacement": "${1}（已停用）${2}",
+      "scope": "local",
+      "homes": [
+        "method:LongshipUpgrades.ShipTurret.GetHoverText"
+      ]
+    }
+  ]
 }

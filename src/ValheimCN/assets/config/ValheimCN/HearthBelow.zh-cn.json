@@ -166,7 +166,31 @@
           "src": "Ambience/weather while you are deep inside a cave, applied the same way vanilla dungeons do it (fades in and out like a weather change). Configuration Manager lists the environments available to the vanilla env command and still accepts typed modded environment names. Not case sensitive. Leave empty to keep the outside weather underground. [Not Synced with Server]",
           "zh": "进入深洞后应用的氛围和天气，过渡方式与原版地下城天气一样。配置管理器会列出原版 env 命令可用的环境，也可以手动填写 MOD 环境名。不区分大小写。留空可在地下继续使用外界天气。 [未与服务器同步]"
         },
-        "value:(Outside weather)": "（外界天气）"
+        "value:(Outside weather)": "（室外天气）",
+        "value:Clear": "晴朗",
+        "value:Twilight_Clear": "暮色晴朗",
+        "value:Misty": "迷雾",
+        "value:Darklands_dark": "昏暗的迷雾之地",
+        "value:Heath clear": "北境平原晴朗",
+        "value:DeepForest Mist": "黑暗林山浓雾",
+        "value:Misty DeepForest": "黑暗林山浓雾",
+        "value:Rain": "下雨",
+        "value:LightRain": "小雨",
+        "value:ThunderStorm": "雷暴",
+        "value:SwampRain": "泥泞沼泽降雨",
+        "value:Snow": "下雪",
+        "value:Twilight_Snow": "暮色降雪",
+        "value:Twilight_SnowStorm": "暮色暴风雪",
+        "value:SnowStorm": "暴风雪",
+        "value:Ashrain": "落灰",
+        "value:Ashlands_Ashrain_Clear": "灰烬之地晴朗落灰",
+        "value:Crypt": "墓穴",
+        "value:SunkenCrypt": "地下圣堂",
+        "value:Eikthyr": "赤血灵鹿",
+        "value:GDKing": "古树长老",
+        "value:Bonemass": "邪骨恶灵",
+        "value:Moder": "冰霜龙母",
+        "value:GoblinKing": "亚格鲁斯"
       },
       "3 - Underground::Underground Environment Depth": {
         "name": "地下环境生效深度",
@@ -932,6 +956,451 @@
       ],
       "faces": [
         "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^No local player\\.(?=\\r?$)",
+      "replacement": "当前没有本地玩家。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Voxel Digging: (\\w+), Dig Preview: (\\w+)(?=\\r?$)",
+      "replacement": "体素挖掘：$1，挖掘预览：$2",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Equipped: (.+?) - not a dig tool \\(nothing in the right hand\\)(?=\\r?$)",
+      "replacement": "右手空闲，当前未装备挖掘工具",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Equipped: (.+?) - not a dig tool \\(no m_spawnOnHitTerrain prefab\\)(?=\\r?$)",
+      "replacement": "已装备：$1。没有命中地形时生成的预制体，无法挖掘。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Equipped: (.+?) - not a dig tool \\(m_spawnOnHitTerrain has no TerrainOp\\)(?=\\r?$)",
+      "replacement": "已装备：$1。命中地形时生成的预制体缺少 TerrainOp，无法挖掘。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Equipped: (.+?) - dig tool(?=\\r?$)",
+      "replacement": "已装备挖掘工具：$1",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Blocked by UI: (\\w+), dead: (\\w+), place mode: (\\w+)(?=\\r?$)",
+      "replacement": "界面阻挡：$1，已死亡：$2，放置模式：$3",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Projector: showing at (.+?), normal (.+?), source (.+?), material (.+)(?=\\r?$)",
+      "replacement": "投影已显示，位置：$1，法线：$2，来源：$3，材质：$4",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Projector: hidden at (.+?), normal (.+?), source (.+?), material (.+)(?=\\r?$)",
+      "replacement": "投影已隐藏，位置：$1，法线：$2，来源：$3，材质：$4",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Projector: not created yet(?=\\r?$)",
+      "replacement": "投影尚未创建",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Projector: no usable line material, source (.+)(?=\\r?$)",
+      "replacement": "投影没有可用的线条材质，来源：$1",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Attack: range (\\S+) from height (\\S+), offset (\\S+), rayWidth (\\S+), angle (\\S+), maxYAngle (\\S+)(?=\\r?$)",
+      "replacement": "攻击：范围 $1，起始高度 $2，偏移 $3，射线宽度 $4，角度 $5，Y 轴最大角度 $6",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Aim is (\\S+)m from the attack origin(?=\\r?$)",
+      "replacement": "瞄准点距攻击起点 $1 米",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Last real hit (.+?), preview was off by (\\S+)m(?=\\r?$)",
+      "replacement": "上次实际命中位置：$1，预览偏差：$2 米",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Modifier (.+?) held: (\\w+), bar built: (\\w+)(?=\\r?$)",
+      "replacement": "组合键 $1 已按下：$2，状态栏已创建：$3",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Dig: (\\S+)m across \\(radius (\\S+)m\\) (.+?), admin cap (\\S+)m across, tool tier cap (.+?), customization allowed(?=\\r?$)",
+      "replacement": "挖掘宽度 $1 米（半径 $2 米），$3。管理员上限 $4 米，工具等级上限 $5，可调整。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Dig: (\\S+)m across \\(radius (\\S+)m\\) (.+?), admin cap (\\S+)m across, tool tier cap (.+?), customization locked(?=\\r?$)",
+      "replacement": "挖掘宽度 $1 米（半径 $2 米），$3。管理员上限 $4 米，工具等级上限 $5，已锁定。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^env='([^']*)' forced='([^']*)' psystems=(\\S+) outsideOnly=(\\S+) currentPSystems=(\\S+) weBlocked=(\\S+)(?=\\r?$)",
+      "replacement": "天气环境「$1」，强制天气「$2」，粒子系统 $3，仅室外 $4，当前粒子系统 $5，已阻挡 $6",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^names='([^']*)' matched=NONE - nothing in this environment matches the name list(?=\\r?$)",
+      "replacement": "名称列表「$1」，当前环境没有符合条件的粒子效果",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^names='([^']*)' matched=(.*)(?=\\r?$)",
+      "replacement": "名称列表「$1」，匹配项：$2",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*ps '([^']*)' emitting=(\\w+) alive=(\\w+) playing=(\\w+) active=(\\w+)(?=\\r?$)",
+      "replacement": "  粒子「$1」：发射 $2，存活 $3，播放 $4，启用 $5",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Report"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*(vanilla render|vanilla renderer|HearthBelow rend\\.|HearthBelow chunk #\\d+): null(?=\\r?$)",
+      "replacement": "  $1：空",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*(.+?): shadows=(\\S+) receive=(\\w+) lightProbe=(\\S+) reflProbe=(\\S+) enabled=(\\w+)(?: lodHide=(\\S+))?(?=\\r?$)",
+      "replacement": "  $1：阴影 $2，接收阴影 $3，光照探针 $4，反射探针 $5，启用 $6，LOD 隐藏距离 $7",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Clear$",
+      "replacement": "晴朗",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Twilight_Clear$",
+      "replacement": "暮色晴朗",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Misty$",
+      "replacement": "迷雾",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Darklands_dark$",
+      "replacement": "昏暗的迷雾之地",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Heath\\ clear$",
+      "replacement": "北境平原晴朗",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^DeepForest\\ Mist$",
+      "replacement": "黑暗林山浓雾",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Misty\\ DeepForest$",
+      "replacement": "黑暗林山浓雾",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Rain$",
+      "replacement": "下雨",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^LightRain$",
+      "replacement": "小雨",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^ThunderStorm$",
+      "replacement": "雷暴",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^SwampRain$",
+      "replacement": "泥泞沼泽降雨",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Snow$",
+      "replacement": "下雪",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Twilight_Snow$",
+      "replacement": "暮色降雪",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Twilight_SnowStorm$",
+      "replacement": "暮色暴风雪",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^SnowStorm$",
+      "replacement": "暴风雪",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Ashrain$",
+      "replacement": "落灰",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Ashlands_Ashrain_Clear$",
+      "replacement": "灰烬之地晴朗落灰",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Crypt$",
+      "replacement": "墓穴",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^SunkenCrypt$",
+      "replacement": "地下圣堂",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Eikthyr$",
+      "replacement": "赤血灵鹿",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^GDKing$",
+      "replacement": "古树长老",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Bonemass$",
+      "replacement": "邪骨恶灵",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Moder$",
+      "replacement": "冰霜龙母",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^GoblinKing$",
+      "replacement": "亚格鲁斯",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
       ]
     }
   ],

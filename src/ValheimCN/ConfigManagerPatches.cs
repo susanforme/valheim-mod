@@ -168,6 +168,10 @@ internal static class ConfigManagerPatches
 			string guid = GuidOf(__instance);
 			string section = ((_categoryGetter != null) ? (_categoryGetter.GetValue(__instance, null) as string) : null);
 			string text2 = LocEngine.ConfigNameAtPath(guid, section, text) ?? LocEngine.ConfigName(guid, text);
+			if (text2 == null && guid == SnapPointConfigText.PluginGuid &&
+				_configEntryGetter?.DeclaringType.IsInstanceOfType(__instance) == true &&
+				_configEntryGetter.GetValue(__instance) is ConfigEntryBase entry)
+				text2 = SnapPointConfigText.TryTranslate(entry.Definition);
 			if (string.IsNullOrEmpty(text2) & flag)
 			{
 				text2 = ProbeCached(__instance, text);

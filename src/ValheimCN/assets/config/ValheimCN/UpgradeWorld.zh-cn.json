@@ -1478,6 +1478,13 @@
       "faces": [
         "api:Terminal.AddString"
       ]
+    },
+    "Output written to the log file instead of the console": {
+      "src": "Output written to the log file instead of the console",
+      "zh": "已将输出写入日志文件。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
     }
   },
   "patterns": [
@@ -2218,6 +2225,72 @@
       "scope": "local",
       "faces": [
         "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\AAdd vegetation completed\\. (\\d+) vegetations added\\.\\z",
+      "replacement": "添加植被完成，已添加 $1 处植被。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:UpgradeWorld.AddVegetation.OnEnd"
+      ]
+    },
+    {
+      "pattern": "\\AAdd vegetation completed\\. (\\d+) vegetations added\\. (\\d+) errors\\.\\z",
+      "replacement": "添加植被完成，已添加 $1 处植被。有 $2 个错误。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:UpgradeWorld.AddVegetation.OnEnd"
+      ]
+    },
+    {
+      "pattern": "\\ARemove vegetation completed\\. (\\d+) vegetations removed\\.\\z",
+      "replacement": "移除植被完成，已移除 $1 处植被。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:UpgradeWorld.RemoveVegetation.OnEnd"
+      ]
+    },
+    {
+      "pattern": "\\ARemove vegetation completed\\. (\\d+) vegetations removed\\. (\\d+) errors\\.\\z",
+      "replacement": "移除植被完成，已移除 $1 处植被。有 $2 个错误。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:UpgradeWorld.RemoveVegetation.OnEnd"
+      ]
+    },
+    {
+      "pattern": "\\AReset vegetation completed\\. (\\d+) vegetations removed\\. (\\d+) vegetations added\\.\\z",
+      "replacement": "重置植被完成，已移除 $1 处、新增 $2 处植被。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:UpgradeWorld.ResetVegetation.OnEnd"
+      ]
+    },
+    {
+      "pattern": "\\AReset vegetation completed\\. (\\d+) vegetations removed\\. (\\d+) vegetations added\\. (\\d+) errors\\.\\z",
+      "replacement": "重置植被完成，已移除 $1 处、新增 $2 处植被。有 $3 个错误。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:UpgradeWorld.ResetVegetation.OnEnd"
       ]
     }
   ]

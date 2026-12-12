@@ -286,13 +286,19 @@ function Test-ConfigName([string]$Name) {
     return $Name.Length -gt 0 -and $Name -eq $Name.Trim() -and $Name -notmatch '[=\[\]\\"''\x00-\x1f]'
 }
 
-function Add-JsonProfileConfigs($Configs, [string]$Payload) {
+function Add-JsonProfileConfigs($Configs, [string]$Payload, [string]$ProfileDirectory) {
     if ($null -eq $Configs) { return }
     if ($Configs -isnot [pscustomobject]) { throw 'Profile configs must be a JSON object.' }
 
     foreach ($config in $Configs.PSObject.Properties) {
         $name = $config.Name
         $extension = [IO.Path]::GetExtension($name)
+        if ($extension -eq '.yml' -and $ProfileDirectory -and $config.Value -is [string] -and
+            [IO.Path]::GetExtension($config.Value) -eq '.yml') {
+            $source = Get-SafePath $ProfileDirectory $config.Value
+            Copy-PackFile $source (Get-SafePath $Payload "BepInEx/config/$name")
+            continue
+        }
         if ($extension -in @('.json', '.txt') -and !$name.Contains('\')) {
             $path = Get-SafePath $Payload "BepInEx/config/$name"
             if ($extension -eq '.json') {
@@ -665,7 +671,8 @@ function Build-Modpack {
         }
         if ($zip) { Add-ProfileConfig $zip $payload }
         if ($extension -eq '.json') {
-            Add-JsonProfileConfigs $spec.configs $payload
+            $profileDirectory = if (!$fromRemote) { Split-Path $inputPath }
+            Add-JsonProfileConfigs $spec.configs $payload $profileDirectory
             if ($null -ne $spec.configOwners -and $spec.configOwners -isnot [pscustomobject]) {
                 throw 'Profile configOwners must be a JSON object.'
             }

@@ -9,6 +9,8 @@ namespace ValheimCN;
 internal static class ContainerStorageText
 {
     private const string Storage = "Storage";
+    private const string Cargo = "Cargo";
+    private const string ArmoryGuid = "Therzie.Armory";
     private const string ShipyardGuid = "balrond.astafaraios.BalrondShipyard";
     private const string MyLittleUiGuid = "shudnal.MyLittleUI";
 
@@ -24,7 +26,7 @@ internal static class ContainerStorageText
 
         string parentName = container.transform.parent?.name;
         if (parentName is not ("Armory_TW" or "Armory_TW(Clone)") ||
-            LocEngine.Get("Therzie.Armory") is not { Active: true } dictionary)
+            LocEngine.Get(ArmoryGuid) is not { Active: true } dictionary)
             return null;
 
         return dictionary.GlobalExact.TryGetValue(Storage, out string translation) ? translation : null;
@@ -39,16 +41,22 @@ internal static class ContainerStorageText
         while (start < text.Length && char.IsWhiteSpace(text[start]))
             start++;
 
+        int end;
+        if (container.name is ("CargoCrate_TW" or "CargoCrate_TW(Clone)") && (end = MatchLabel(text, start, Cargo)) >= 0 &&
+            LocEngine.Get(ArmoryGuid) is { Active: true } armory &&
+            armory.DeclaredTokens.TryGetValue("valheimcn_armory_cargo_crate", out string crateName))
+            return text.Substring(0, start) + crateName + text.Substring(end);
+
         string source = null;
-        int end = MatchLabel(text, start, "Shipyard material storage");
+        end = MatchLabel(text, start, "Shipyard material storage");
         if (end >= 0)
             source = "Shipyard material storage";
         else if ((end = MatchLabel(text, start, "Dock Cargo")) >= 0)
             source = "Dock Cargo";
-        else if ((end = MatchLabel(text, start, "Cargo")) >= 0 &&
+        else if ((end = MatchLabel(text, start, Cargo)) >= 0 &&
             (container.name is "piece_chest_cargo" or "piece_chest_cargo(Clone)" or "CargoCrate_0" or "CargoCrate_0(Clone)" ||
                 container.GetComponentInParent<Ship>() != null))
-            source = "Cargo";
+            source = Cargo;
 
         if (source != null && LocEngine.Get(ShipyardGuid) is { Active: true } shipyard &&
             shipyard.PrefabText != null && shipyard.PrefabText.TryGetValue(source, out string cargoName))

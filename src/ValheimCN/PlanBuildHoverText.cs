@@ -2,6 +2,8 @@ using System;
 using System.Text.RegularExpressions;
 using BepInEx.Bootstrap;
 using HarmonyLib;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace ValheimCN;
 
@@ -17,6 +19,8 @@ internal static class PlanBuildHoverText
         @"\A(?:\$" + BuildKey + PlanSuffix + @"|\[" + BuildKey + PlanSuffix + @"[ \t]*\]|\[" + BuildKey + @"\]" + PlanSuffix + @")[ \t]*\z",
         RegexOptions.CultureInvariant);
     private static bool installAttempted;
+    private static Dropdown terrainShape;
+    private static Dropdown terrainPaint;
 
     internal static void TryLateInstall()
     {
@@ -32,6 +36,57 @@ internal static class PlanBuildHoverText
         var odinLevel = assembly.GetType("PlanBuild.Plans.OdinLevel");
         if (odinLevel != null && AccessTools.DeclaredMethod(odinLevel, "GetHoverText") is { } hoverText)
             ValheimCNPlugin.HarmonyInstance.Patch(hoverText, postfix: new HarmonyMethod(typeof(PlanBuildHoverText), nameof(TranslateGridHint)));
+
+        var terrainDialog = assembly.GetType("PlanBuild.Blueprints.TerrainModGUI");
+        if (terrainDialog != null && AccessTools.DeclaredMethod(terrainDialog, "Show") is { } show &&
+            AccessTools.DeclaredField(terrainDialog, "Shape")?.FieldType == typeof(Dropdown) &&
+            AccessTools.DeclaredField(terrainDialog, "Paint")?.FieldType == typeof(Dropdown))
+            ValheimCNPlugin.HarmonyInstance.Patch(show, postfix: new HarmonyMethod(typeof(PlanBuildHoverText), nameof(TranslateTerrainCaptions)));
+    }
+
+    private static void TranslateTerrainCaptions(Dropdown ___Shape, Dropdown ___Paint)
+    {
+        terrainShape = ___Shape;
+        terrainPaint = ___Paint;
+        TranslateTerrainCaption(___Shape);
+        TranslateTerrainCaption(___Paint);
+    }
+
+    private static ModDictionary GetTerrainDictionary(Dropdown dropdown) =>
+        IsTerrainDropdown(dropdown) && LocEngine.ShouldTranslate() &&
+        LocEngine.Get(PluginGuid) is { Active: true } dictionary ? dictionary : null;
+
+    private static bool IsTerrainDropdown(Dropdown dropdown) =>
+        dropdown != null && (dropdown == terrainShape || dropdown == terrainPaint);
+
+    private static void TranslateTerrainCaption(Dropdown dropdown)
+    {
+        // The selected option can still show the serialized prefab caption. Keep option text for blueprint I/O.
+        if (IsTerrainDropdown(dropdown) && dropdown.captionText != null &&
+            dropdown.value >= 0 && dropdown.value < dropdown.options.Count &&
+            dropdown.options[dropdown.value]?.text is { Length: > 0 } source)
+            dropdown.captionText.text = GetTerrainDictionary(dropdown) is { } dictionary &&
+                dictionary.GlobalExact.TryGetValue(source, out string translated) ? translated : source;
+    }
+
+    [HarmonyPatch(typeof(Dropdown), nameof(Dropdown.RefreshShownValue))]
+    private static class TerrainCaption
+    {
+        private static void Postfix(Dropdown __instance) => TranslateTerrainCaption(__instance);
+    }
+
+    [HarmonyPatch(typeof(Dropdown), nameof(Dropdown.Show))]
+    private static class TerrainOptions
+    {
+        private static void Postfix(Dropdown __instance, GameObject ___m_Dropdown)
+        {
+            if (___m_Dropdown == null || GetTerrainDictionary(__instance) is not { } dictionary)
+                return;
+
+            foreach (Text label in ___m_Dropdown.GetComponentsInChildren<Text>())
+                if (!string.IsNullOrEmpty(label.text) && dictionary.GlobalExact.TryGetValue(label.text, out string translated))
+                    label.text = translated;
+        }
     }
 
     private static void TranslateName(ref string __result)

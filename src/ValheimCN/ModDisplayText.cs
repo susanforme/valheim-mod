@@ -14,7 +14,7 @@ internal static class ModDisplayText
 	private const string MyDirtyHoeGuid = "MagicMike.MyDirtyHoe";
 	private const string ExtraSlotsGuid = "shudnal.ExtraSlots";
 	private const string RangeFormat = "Range: {0} to {1}";
-	private static readonly HashSet<string> Attempted = new(StringComparer.Ordinal);
+	private static readonly HashSet<(string Guid, string Method)> Attempted = new();
 	private static string cachedFuzzyTranslation;
 	private static string[] translatedFuzzyPeriods;
 
@@ -23,20 +23,26 @@ internal static class ModDisplayText
 		Patch(MyLittleUiGuid, "MyLittleUI.InfoBlocks", "GetTimeString", nameof(LocalizeFuzzyPeriods));
 		Patch(MyDirtyHoeGuid, "MagicMike.ModSettings.SettingsPanel", "ShowDescription", nameof(LocalizeSettingRange));
 		Patch(ExtraSlotsGuid, "ExtraSlots.Compatibility.PathOfValheimanCompat+SkillsView", "UpdateLabel", nameof(LocalizeSkillLabel));
+		const string taming = "meldurson.LetMeTameYou";
+		const string hover = "LetMeTameYou.BetterTameHover";
+		Patch(taming, hover, "GetTamingText", nameof(TamingDisplayText.LocalizeHover), typeof(TamingDisplayText));
+		Patch(taming, hover, "GetPregStats", nameof(TamingDisplayText.LocalizeHover), typeof(TamingDisplayText));
+		Patch(taming, hover, "GetCloseInstances", nameof(TamingDisplayText.LocalizeHover), typeof(TamingDisplayText));
+		Patch(taming, "LetMeTameYou.TameManager", "SpawnMini", nameof(TamingDisplayText.LocalizeOffspringName), typeof(TamingDisplayText));
 	}
 
-	private static void Patch(string guid, string typeName, string methodName, string transpiler)
+	private static void Patch(string guid, string typeName, string methodName, string transpiler, Type owner = null)
 	{
-		if (Attempted.Contains(guid) ||
+		if (Attempted.Contains((guid, methodName)) ||
 			!Chainloader.PluginInfos.TryGetValue(guid, out var plugin) || plugin.Instance == null)
 			return;
 
-		Attempted.Add(guid);
+		Attempted.Add((guid, methodName));
 		try
 		{
 			var type = plugin.Instance.GetType().Assembly.GetType(typeName);
 			if (type != null && AccessTools.DeclaredMethod(type, methodName) is { } method)
-				ValheimCNPlugin.HarmonyInstance.Patch(method, transpiler: new HarmonyMethod(typeof(ModDisplayText), transpiler));
+				ValheimCNPlugin.HarmonyInstance.Patch(method, transpiler: new HarmonyMethod(owner ?? typeof(ModDisplayText), transpiler));
 		}
 		catch (Exception ex)
 		{

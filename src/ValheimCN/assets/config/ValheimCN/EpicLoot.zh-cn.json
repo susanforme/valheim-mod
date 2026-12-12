@@ -25859,7 +25859,7 @@
     },
     {
       "template": ", +{0} more",
-      "replacement": "",
+      "replacement": "，另有 {0} 项",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26059,7 +26059,7 @@
     },
     {
       "template": "{0} of {1} effects qualify",
-      "replacement": "",
+      "replacement": "{1} 个效果中有 {0} 个符合条件",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26068,7 +26068,7 @@
     },
     {
       "template": "{0} explicit entries differ from the rules",
-      "replacement": "",
+      "replacement": "有 {0} 条明确配置与规则不符",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26131,11 +26131,14 @@
     },
     {
       "template": "{0} · level {1}{2}{3}",
-      "replacement": "",
+      "replacement": "{0} · 等级 {1}{2}{3}",
       "scope": "local",
       "evidence": "scan",
       "homes": [
         "method:BiomeDropTables.Read"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
       ]
     },
     {
@@ -27308,6 +27311,72 @@
       "pattern": "^> Spawned (\\d+) ([^\\r\\n]+) with ([^\\r\\n]+) = ([^\\r\\n]+)\\.$",
       "replacement": "> 已生成 $1 个$2，$3 = $4。",
       "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\A> Forcing every effect to be at least (\\d+) stars? \\((\\d+) of (\\d+) effects qualify\\)\\z",
+      "replacement": "> 已将每个效果的最低星级设为 $1 星（$3 个效果中有 $2 个符合条件）。",
+      "scope": "local",
+      "homes": [
+        "method:EpicLoot.TerminalManager.CheatEffectRarity"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\A> Forcing every effect to be at least (\\d+) stars? \\(no effect in the loaded config qualifies, rolls will fall back to normal weights\\)\\z",
+      "replacement": "> 已将每个效果的最低星级设为 $1 星（当前配置没有符合条件的效果，将按常规权重抽取）。",
+      "scope": "local",
+      "homes": [
+        "method:EpicLoot.TerminalManager.CheatEffectRarity"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\A> Forcing the first effect to be at least (\\d+) stars? \\((\\d+) of (\\d+) effects qualify\\)\\z",
+      "replacement": "> 已将首个效果的最低星级设为 $1 星（$3 个效果中有 $2 个符合条件）。",
+      "scope": "local",
+      "homes": [
+        "method:EpicLoot.TerminalManager.CheatEffectRarity"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\A> Forcing the first effect to be at least (\\d+) stars? \\(no effect in the loaded config qualifies, rolls will fall back to normal weights\\)\\z",
+      "replacement": "> 已将首个效果的最低星级设为 $1 星（当前配置没有符合条件的效果，将按常规权重抽取）。",
+      "scope": "local",
+      "homes": [
+        "method:EpicLoot.TerminalManager.CheatEffectRarity"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\A(?<color><color=#34D399>)?> creaturesort \\(dry run\\): (\\d+) to add, (\\d+) to update, (\\d+) to remove, (\\d+) explicit entries differ from the rules(?<end>(?(color)</color>))\\z",
+      "replacement": "${color}> creaturesort（预演）：待添加 $1 项，待更新 $2 项，待移除 $3 项。有 $4 条明确配置与规则不符。${end}",
+      "scope": "local",
+      "homes": [
+        "method:EpicLoot.TerminalManager.RunCreatureSort"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\A(?<color><color=#34D399>)?> creaturesort: (\\d+) to add, (\\d+) to update, (\\d+) to remove, (\\d+) explicit entries differ from the rules(?<end>(?(color)</color>))\\z",
+      "replacement": "${color}> creaturesort：待添加 $1 项，待更新 $2 项，待移除 $3 项。有 $4 条明确配置与规则不符。${end}",
+      "scope": "local",
+      "homes": [
+        "method:EpicLoot.TerminalManager.RunCreatureSort"
+      ],
       "faces": [
         "api:Terminal.AddString"
       ]

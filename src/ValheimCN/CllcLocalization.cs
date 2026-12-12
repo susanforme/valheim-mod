@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Reflection.Emit;
 using BepInEx.Bootstrap;
 using HarmonyLib;
 
@@ -10,6 +11,15 @@ internal static class CllcLocalization
 {
     private const string PluginGuid = "org.bepinex.plugins.creaturelevelcontrol";
     private const string NativeKeyPrefix = "cllc_native_";
+    private static readonly HashSet<string> EditorHeadings = new(StringComparer.Ordinal)
+    {
+        "There are errors in your ",
+        " config:\n",
+        "Found some warnings while parsing your ",
+        " config. These are not critical, but results may be unexpected.\n",
+        "The syntax of your ",
+        " config is invalid, parsing failed:\n"
+    };
     private static FieldInfo instanceField;
     private static FieldInfo translationsField;
     private static FieldInfo languageField;
@@ -41,6 +51,38 @@ internal static class CllcLocalization
         {
             WarnOnce(ex);
         }
+
+        try
+        {
+            var editor = AccessTools.DeclaredMethod(plugin.Instance.GetType(), "yamlWindowDrawer", new[] { typeof(int) });
+            if (editor != null)
+                ValheimCNPlugin.HarmonyInstance.Patch(editor, transpiler:
+                    new HarmonyMethod(typeof(CllcLocalization), nameof(TranslateEditorHeadings)));
+        }
+        catch (Exception ex)
+        {
+            ValheimCNPlugin.Warn("未能翻译生物等级与战利品控制的配置编辑器提示：" + ex.Message);
+        }
+    }
+
+    private static IEnumerable<CodeInstruction> TranslateEditorHeadings(IEnumerable<CodeInstruction> instructions)
+    {
+        var translate = AccessTools.DeclaredMethod(typeof(CllcLocalization), nameof(TranslateEditorHeading));
+        foreach (var instruction in instructions)
+        {
+            yield return instruction;
+            if (instruction.opcode == OpCodes.Ldstr && instruction.operand is string text && EditorHeadings.Contains(text))
+                yield return new CodeInstruction(OpCodes.Call, translate);
+        }
+    }
+
+    private static string TranslateEditorHeading(string text)
+    {
+        // The editor assembles these headings around literal file names and parser output.
+        if (LocEngine.ShouldTranslate() && LocEngine.Get(PluginGuid) is { Active: true } dictionary &&
+            (dictionary.LocalExact.TryGetValue(text, out string translated) || dictionary.GlobalExact.TryGetValue(text, out translated)))
+            return translated;
+        return text;
     }
 
     private static void FillMissingTranslations()

@@ -24,8 +24,8 @@ public sealed partial class BackupPlugin
     private static readonly (string Name, string Command)[] LocationScopes =
     {
         ("全部", "mwl_allbiomes"), ("青青草原", "mwl_meadows"),
-        ("黑暗林山", "mwl_blackforest"), ("沼泽", "mwl_swamp"),
-        ("雪山", "mwl_mountains"), ("平原", "mwl_plains"),
+        ("黑暗林山", "mwl_blackforest"), ("泥泞沼泽", "mwl_swamp"),
+        ("凛冽雪山", "mwl_mountains"), ("北境平原", "mwl_plains"),
         ("迷雾之地", "mwl_mistlands"), ("灰烬之地", "mwl_ashlands")
     };
 
@@ -33,7 +33,7 @@ public sealed partial class BackupPlugin
     {
         ("世界地点", "补生成所选生态区的遗迹等地点。选择全部时也会补生成港口、地牢和商人。",
             "warpalicious.More_World_Locations_AIO", "mwl_allbiomes"),
-        ("小 Boss 祭坛", "补生成三个小 Boss 的祭坛和指路石，沿用 Upgrade World 的基地保护。",
+        ("小首领祭坛", "补生成三位小首领的祭坛和导向符文石，沿用 Upgrade World 的基地保护。",
             "Therzie.Monstrum", "locations_add " + MonstrumLocations + " start"),
         ("魔法蘑菇", "给已生成的区域补四种野生魔法蘑菇。",
             "Therzie.Wizardry", "vegetation_add " + WizardryPlants + " start"),

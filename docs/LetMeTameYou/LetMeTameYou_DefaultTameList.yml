@@ -1,0 +1,565 @@
+# LetMeTameYou 0.1.1 发布版默认清单（中文注释）
+# 在 BepInEx/config 下编辑同名文件。字段和物品、生物 ID 按原样填写。
+# 基础值、单位和修改示例见同目录 README.md。
+
+# 每种生物可用的字段
+# groups（基础值：无）　填写分组名，以英文逗号分隔。定义时加 group_ 前缀，引用时去掉前缀。
+# tamingTime（基础值：1800 秒）　满足驯养条件时需要累计的时间。1800 秒为 30 分钟。
+# requiredWorldKeys（基础值：空）　世界必须已取得的全部进度标记，例如 defeated_eikthyr。多个标记用英文逗号隔开。
+# removeTameable（基础值：false）　设为 true 可移除该生物的驯服能力。
+# consumeItems（基础值：RawMeat）　接受的物品 ID，用英文逗号分隔，可以包含矿石等材料。
+# fedDuration（基础值：600 秒）　进食后的饱食时间。默认清单覆盖为 300 秒，驯服后还受全局饱食倍率影响。
+# consumeSearchInterval（基础值：10 秒）　饥饿时两次寻找食物之间的间隔。
+# consumeSearchRange（基础值：10 米）　能发现食物的距离。体型分组常会覆盖此值。
+# consumeRange（基础值：2 米）　靠近食物后，最远可在多远的位置吃到它。
+# trade（基础值：空）　每项写成「物品 ID:数量」，不同报价用英文逗号分开，满足其中一项即可招募。例如 BlackCore:10,FishAndBread:5。
+# commandable（基础值：true）　驯服后能否接受跟随、停留指令。
+# followDistMulti（基础值：1）　该生物的跟随距离倍率。全局跟随倍率另见上表。
+# hostileToSelf（基础值：false）　允许已驯服的生物与野生同类交战。
+# specialGroup（基础值：空）　同一阵营组内的生物互不攻击，适合把同阵营的不同变种放在一起。
+# procreation（基础值：true）　该生物能否繁殖。
+# size（基础值：1）　繁殖检测距离倍率。配偶检测半径为 4 米乘以此值，附近数量检测半径为 10 米乘以此值。
+# maxCreatures（基础值：5 只）　附近计数达到上限时停止繁殖。
+# pregnancyChance（基础值：0.33）　每轮获得求偶进度的判定阈值，建议写 0 到 1，数值越低越容易成功。默认清单设为 0.5。
+# pregnancyDuration（基础值：60 秒）　怀孕后到生产的时间。
+# growTime（基础值：3000 秒）　幼崽长到成体所需的时间。
+# offspringOverwrite（基础值：false）　设为 true 可替换原有繁殖组件指定的后代。
+# offspringPrefab（基础值：空）　指定已有幼崽的预制体 ID，例如 Seal_Pup。
+# offspringName（基础值：空）　自定义幼崽显示名，下划线显示为空格。留空时由模组命名。
+# egg（基础值：空）　改为产蛋。格式为 类型(孵化秒数:#颜色:大小倍率)，例如 drake(1200:#00FF00:0.3)。类型可用 drake、chicken、asksvin。
+
+# 全局分组，自动应用于清单中的生物。
+group_Default:
+  fedDuration: 300
+  commandable: true
+  consumeSearchInterval: 10
+  pregnancyChance: 0.5
+
+# 食物分组
+group_RawCarnivore:
+  consumeItems: SerpentMeat,RawMeat,NeckTail,FishRaw,LoxMeat,DeerMeat,WolfMeat,HareMeat
+
+group_CookedCarnivore:
+  consumeItems: CookedMeat,CookedLoxMeat,Sausages,NeckTailGrilled,SerpentMeatCooked,FishCooked,CookedDeerMeat,BoarJerky,WolfJerky,CookedWolfMeat,CookedHareMeat
+
+group_AllCarnivore:
+  consumeItems: SerpentMeat,RawMeat,NeckTail,FishRaw,LoxMeat,DeerMeat,WolfMeat,HareMeat,CookedMeat,CookedLoxMeat,Sausages,NeckTailGrilled,SerpentMeatCooked,FishCooked,CookedDeerMeat,BoarJerky,WolfJerky,CookedWolfMeat,CookedHareMeat
+
+group_Vegetarian:
+  consumeItems: Raspberry,Blueberries,Carrot,Turnip,Mushroom,Cloudberry,OnionSoup,Onion
+
+group_NotPicky:
+  consumeItems: SerpentMeatCooked,NeckTailGrilled,CookedMeat,CookedLoxMeat,Bread,Raspberry,Blueberries,Carrot,Turnip,Mushroom,Cloudberry,Honey,Mushroom,MushroomYellow,MushroomBlue,MinceMeatSauce,DeerStew,CookedDeerMeat,BoarJerky,BlackSoup,WolfMeatSkewer,WolfJerky,CookedWolfMeat,OnionSoup,Onion,CookedHareMeat
+
+group_GoblinGroup:
+  consumeItems: SerpentMeatCooked,CookedLoxMeat,BloodPudding,FishWraps,LoxPie,TurnipStew,SerpentStew,BlackSoup,WolfMeatSkewer,WolfJerky,CookedWolfMeat,CookedHareMeat
+  fedDuration: 500
+  hostileToSelf: true
+
+# 等级分组
+
+group_Tier1:
+  tamingTime: 1500
+  pregnancyDuration: 90
+  growTime: 2100
+  maxCreatures: 7
+
+group_Tier2:
+  tamingTime: 1600
+  pregnancyDuration: 100
+  growTime: 2300
+  maxCreatures: 7
+
+group_Tier3:
+  tamingTime: 1700
+  pregnancyDuration: 110
+  growTime: 2600
+  maxCreatures: 7
+
+group_Tier4:
+  tamingTime: 2000
+  pregnancyDuration: 120
+  growTime: 2900
+  maxCreatures: 7
+
+group_Tier5:
+  tamingTime: 2200
+  pregnancyDuration: 130
+  growTime: 3100
+  maxCreatures: 6
+
+group_Tier6:
+  tamingTime: 2400
+  pregnancyDuration: 140
+  growTime: 3300
+  maxCreatures: 6
+
+group_Tier7:
+  tamingTime: 2700
+  pregnancyDuration: 180
+  growTime: 3300
+  maxCreatures: 6
+  fedDuration: 225
+
+# 体型分组
+
+group_SizeSmall:
+  consumeRange: 1
+  consumeSearchRange: 12
+  size: 1.2
+  maxCreatures: 8
+
+group_SizeMedium:
+  consumeRange: 1.4
+  consumeSearchRange: 15
+  size: 1.5
+
+group_SizeLarge:
+  consumeRange: 2.2
+  consumeSearchRange: 20
+  size: 2.1
+
+group_SizeHuge:
+  consumeRange: 4
+  consumeSearchRange: 30
+  size: 3
+  maxCreatures: 4
+  pregnancyDuration: 200
+  growTime: 4000
+
+# 生物类型分组
+
+group_DvergerGroup:
+  consumeItems: MagicallyStuffedShroom,YggdrasilPorridge,SeekerAspic
+  fedDuration: 450
+  tamingTime: 2400
+  pregnancyDuration: 140
+  growTime: 3300
+  maxCreatures: 5
+  consumeRange: 1.4
+  consumeSearchRange: 15
+  size: 1.5
+
+group_Ashlands:
+  tamingTime: 2700
+  fedDuration: 250
+  consumeItems: SerpentMeatCooked,CookedBugMeat,CookedAsksvinMeat,CookedVoltureMeat
+  maxCreatures: 5
+  pregnancyDuration: 200
+  growTime: 3200
+  consumeRange: 2
+  consumeSearchRange: 20
+  size: 1.7
+
+group_AshlandsT2:
+  tamingTime: 2900
+  fedDuration: 250
+  consumeItems: SerpentMeatCooked,AsksvinEgg,PiquantPie,RoastedCrustPie,CookedBoneMawSerpentMeat
+  maxCreatures: 5
+  pregnancyDuration: 250
+  growTime: 3200
+  consumeRange: 2.5
+  consumeSearchRange: 20
+  size: 2
+
+group_DeepNorth:
+  tamingTime: 3100
+  fedDuration: 250
+  consumeItems: SealBlubber,MooseMeat
+  maxCreatures: 5
+  pregnancyDuration: 250
+  growTime: 3200
+  consumeRange: 2.5
+  consumeSearchRange: 20
+  size: 2
+
+group_DeepNorthT2:
+  tamingTime: 3100
+  fedDuration: 250
+  consumeItems: CookedMooseMeat
+  maxCreatures: 5
+  pregnancyDuration: 250
+  growTime: 3200
+  consumeRange: 2.5
+  consumeSearchRange: 20
+  size: 2
+
+group_Bosses:
+  maxCreatures: 4
+  pregnancyDuration: 200
+  growTime: 4000
+  fedDuration: 200
+
+# 生物条目；从左到右引用分组，生物自身的字段优先。
+
+Deer:
+  groups: Tier1,Vegetarian,SizeMedium
+  offspringName: Fawn
+
+Boar:
+  groups: Tier1,Vegetarian,SizeMedium
+  commandable: true
+
+Greyling:
+  groups: Tier1,NotPicky,SizeMedium
+
+Neck:
+  groups: Tier1,SizeMedium
+  consumeItems: SerpentMeat,FishRaw,Bread,Raspberry,Blueberries,Cloudberry,Carrot,Mushroom,MushroomYellow,MushroomBlue,Turnip
+  egg: drake(1200:#00FF00:0.3)
+
+Bat:
+  groups: Tier1,Vegetarian,SizeMedium
+
+Greydwarf:
+  groups: Tier2,NotPicky,SizeMedium
+
+Skeleton:
+  groups: Tier2,RawCarnivore,SizeMedium
+  specialGroup: skeleton
+
+Surtling:
+  groups: Tier2,SizeMedium
+  consumeItems: Coal,ElderBark
+
+Blob:
+  groups: Tier3,RawCarnivore,SizeMedium
+
+Draugr:
+  groups: Tier3,RawCarnivore,SizeMedium
+
+Ghost:
+  groups: Tier3,RawCarnivore,SizeMedium
+
+Wraith:
+  groups: Tier3,RawCarnivore,SizeMedium
+
+Skeleton_Poison:
+  groups: Tier3,RawCarnivore,SizeMedium
+  specialGroup: skeleton
+
+Greydwarf_Shaman:
+  groups: Tier3,NotPicky,SizeMedium
+
+Leech:
+  groups: Tier3,SizeMedium
+  consumeItems: Bloodbag,SerpentMeat,RawMeat,NeckTail,FishRaw,LoxMeat,DeerMeat,WolfMeat,HareMeat
+  egg: chicken(1200:#B10000:1.5)
+
+Serpent:
+  groups: Tier3,RawCarnivore,SizeLarge
+  egg: drake(1500:#00B1B1:0.7)
+  tamingTime: 1800
+
+Bjorn:
+  groups: Tier3,RawCarnivore,SizeLarge
+  tamingTime: 1800
+
+BlobElite:
+  groups: Tier3,RawCarnivore,SizeMedium
+  tamingTime: 1800
+  maxCreatures: 6
+
+Greydwarf_Elite:
+  groups: Tier3,NotPicky,SizeMedium
+  tamingTime: 1800
+  maxCreatures: 6
+
+Deathsquito:
+  groups: Tier4,SizeSmall
+  consumeItems: Bloodbag,SerpentMeat,RawMeat,NeckTail,FishRaw,DeerMeat,WolfMeat,HareMeat
+  maxCreatures: 15
+  pregnancyDuration: 80
+  growTime: 400
+  egg: chicken(800:#D8DF00:0.6)
+
+Draugr_Elite:
+  groups: Tier4,RawCarnivore,SizeMedium
+
+Abomination:
+  groups: Tier5,RawCarnivore,SizeHuge
+
+Fenring:
+  groups: Tier4,RawCarnivore,SizeMedium
+  offspringName: Fenring_Pup
+
+Goblin:
+  groups: Tier4,GoblinGroup,SizeMedium
+
+Hatchling:
+  groups: Tier4,CookedCarnivore,SizeMedium
+
+#Lox:
+#  groups: Tier4, SizeLarge
+#  consumeItems: Barley,Cloudberry,Flax,Onion
+#  fedDuration: 150
+#  commandable: false
+
+#Wolf:
+#  groups: Tier4,RawCarnivore,SizeMedium
+
+Troll:
+  groups: Tier4,SizeHuge
+  consumeItems: SerpentMeat,RawMeat,NeckTail,FishRaw,LoxMeat,Sausages,CookedMeat,CookedLoxMeat,Sausages,NeckTailGrilled,SerpentMeatCooked,Honey,DeerMeat,WolfMeat,CookedDeerMeat,BoarJerky,WolfJerky,CookedWolfMeat,CookedHareMeat
+  size: 2.5
+
+BlobTar:
+  groups: Tier5,RawCarnivore,SizeMedium
+
+Ulv:
+  groups: Tier5,RawCarnivore,SizeMedium
+  offspringName: Ulv_Pup
+
+Unbjorn:
+  groups: Tier5,RawCarnivore,SizeLarge
+
+Fenring_Cultist:
+  groups: Tier5,RawCarnivore,SizeMedium
+
+GoblinBrute:
+  groups: Tier5,GoblinGroup,SizeLarge
+
+GoblinShaman:
+  groups: Tier5,GoblinGroup,SizeMedium
+
+StoneGolem:
+  groups: Tier6,SizeHuge
+  consumeItems: CopperOre,IronOre,SilverOre,TinOre,Ruby
+  size: 2.3
+
+Dverger:
+  groups: DvergerGroup
+  consumeItems: MushroomOmelette,MisthareSupreme,FishAndBread,HoneyGlazedChicken,MeatPlatter,Salad
+  trade: BlackCore:10,FishAndBread:5
+
+DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerDeepNorth:
+  groups: DvergerGroup
+  trade: BlackCore:10,FishAndBread:5
+
+Seeker:
+  groups: Tier6,SizeMedium
+  consumeItems: Sap,HareMeat,CookedHareMeat,ChickenMeat,CookedChickenMeat,RoyalJelly
+  egg: drake(1600:#AE00A9:0.6)
+  growTime: 1800
+
+SeekerBrute:
+  groups: Tier7, SizeLarge
+  consumeItems: Sap,HareMeat,CookedHareMeat,ChickenMeat,CookedChickenMeat,RoyalJelly
+  egg: drake(1800:#7D0079:0.8)
+  growTime: 1800
+
+Tick:
+  groups: SizeMedium
+  tamingTime: 2100
+  pregnancyDuration: 150
+  maxCreatures: 10
+  consumeItems: BugMeat,CookedBugMeat,HareMeat,CookedHareMeat,Bloodbag,Entrails
+  egg: chicken(1400:#E38600:3)
+  growTime: 1000
+  fedDuration: 150
+
+Gjall:
+  groups: Tier7, SizeHuge
+  size: 2.3
+  egg: chicken(3500:#2C0800:6)
+  growTime: 2400
+  consumeItems: BugMeat,CookedBugMeat,HareMeat,CookedHareMeat,Bloodbag,Entrails
+  fedDuration: 300
+
+Hare:
+  groups: Vegetarian, SizeMedium
+  tamingTime: 2000
+  pregnancyDuration: 60
+  growTime: 2300
+  maxCreatures: 7
+  pregnancyChance: 0.33
+
+#Hen:
+#  groups: SizeSmall
+#  commandable: false
+#  tamingTime: 1800
+#  fedDuration: 600
+#  consumeSearchInterval: 15
+#  pregnancyChance: 0.33
+#  pregnancyDuration: 60
+#  consumeItems: CarrotSeeds,TurnipSeeds,OnionSeeds,BeechSeeds,BirchSeeds,Barley,Dandelion,VineGreenSeeds
+
+Charred_Twitcher,Charred_Twitcher_Summoned:
+  groups: Ashlands
+Charred_Melee,Charred_Melee_Fader:
+  groups: Ashlands
+Charred_Archer,Charred_Archer_Fader:
+  groups: Ashlands
+Charred_Mage:
+  groups: Ashlands
+  consumeItems: MorgenHeart,BlackCore
+
+Volture:
+  groups: Ashlands
+  consumeItems: AsksvinMeat,MorgenHeart,Softtissue,BugMeat
+  growTime: 1800
+  egg: chicken(1600:#A87F4E:2)
+  offspringName: Volture_Chick
+
+#Asksvin:
+#  groups: Ashlands
+#  consumeItems: Vineberry,Fiddleheadfern,MushroomSmokePuff,MushroomJotunPuffs,Salad,ScorchingMedley,SpicyMarmalade
+#  commandable: false
+#  egg: AsksvinEgg(1800:#FFFFFF:1)
+
+BlobLava:
+  groups: Ashlands
+  consumeItems: Tar,Ooze
+
+BonemawSerpent:
+  groups: AshlandsT2
+  consumeItems: SerpentMeatCooked,AsksvinEgg,PiquantPie,RoastedCrustPie
+  growTime: 2200
+  egg: asksvin(1900:#C42B2B:1.5)
+
+Morgen,Morgen_NonSleeping:
+  groups: AshlandsT2
+
+FallenValkyrie:
+  groups: AshlandsT2
+  growTime: 2200
+  egg: chicken(1900:#F1B5A5:3)
+
+# 极北深境
+Seal:
+  groups: Vegetarian, SizeMedium
+  tamingTime: 2000
+  pregnancyDuration: 60
+  growTime: 2300
+  maxCreatures: 7
+  pregnancyChance: 0.33
+  offspringPrefab: Seal_Pup
+
+#Moose:
+#  groups: DeepNorth
+#  commandable: false
+#  consumeItems: Lingonberry
+
+GoblinDeepNorth:
+  groups: Tier4,GoblinGroup,SizeMedium
+
+Elaking:
+  groups: DeepNorth
+  Size: 1.7
+
+ElakingMole:
+  groups: DeepNorth
+
+BlobMorkMini:
+  groups: DeepNorth
+  tamingTime: 4000
+  procreation: false
+
+BlobMork:
+  groups: DeepNorth
+  tamingTime: 4000
+  offspringPrefab: BlobMorkMini
+  growTime: 180
+
+Barka:
+  groups: DeepNorthT2
+  Size: 3
+
+JotunWitch:
+  groups: DeepNorthT2
+
+TrollFrost:
+  groups: DeepNorthT2,SizeHuge
+
+JotunWarriorDualWield:
+  groups: DeepNorthT2
+
+# 小型首领。带 nochest 后缀的变体出现在袭击事件中。
+
+group_MiniBosses:
+  consumeRange: 1.4
+  consumeSearchRange: 15
+  size: 1.5
+  requiredWorldKeys: defeated_eikthyr
+  maxCreatures: 3
+
+Skeleton_Hildir,Skeleton_Hildir_nochest:
+  groups: Tier4,MiniBosses,CookedCarnivore
+
+Fenring_Cultist_Hildir,Fenring_Cultist_Hildir_nochest:
+  groups: Tier6,MiniBosses,RawCarnivore
+
+GoblinShaman_Hildir,GoblinShaman_Hildir_nochest:
+  groups: Tier7,MiniBosses,GoblinGroup
+
+GoblinBruteBros,GoblinBruteBros_nochest:
+  groups: Tier7,MiniBosses,GoblinGroup
+  tamingTime: 2900
+
+Charred_Melee_Dyrnwyn:
+  groups: MiniBosses
+  tamingTime: 3100
+  consumeItems: MorgenHeart,BlackCore
+  fedDuration: 500
+  pregnancyDuration: 200
+  growTime: 4000
+
+# 索恩格通常与同伴一起出现。
+
+BogWitchKvastur:
+  groups: SizeMedium
+  tamingTime: 999999
+  consumeItems: YggdrasilWood
+  fedDuration: 75
+  pregnancyChance: 0.66
+  pregnancyDuration: 250
+  growTime: 3400
+  offspringName: Kvester
+  requiredWorldKeys: defeated_bonemass
+  trade: TrophyKvastur:10
+
+# 首领。默认需要先击败对应首领才能驯服。
+
+Eikthyr:
+  groups: Bosses,SizeLarge
+  consumeItems: Raspberry,Blueberries,Carrot,Turnip,Mushroom,Cloudberry,Onion,Honey,Barley,Bread
+  requiredWorldKeys: defeated_eikthyr
+  tamingTime: 2000
+
+gd_king:
+  groups: Bosses,SizeHuge,CookedCarnivore
+  requiredWorldKeys: defeated_gdking
+  tamingTime: 2200
+
+Bonemass:
+  groups: Bosses,SizeHuge,RawCarnivore
+  requiredWorldKeys: defeated_Bonemass
+  tamingTime: 2400
+
+Dragon:
+  groups: Bosses,SizeHuge,RawCarnivore
+  requiredWorldKeys: defeated_Dragon
+  tamingTime: 2500
+
+GoblinKing:
+  groups: Bosses,SizeHuge,CookedCarnivore
+  requiredWorldKeys: defeated_GoblinKing
+  tamingTime: 2700
+  fedDuration: 100
+
+SeekerQueen:
+  groups: Bosses,SizeHuge
+  requiredWorldKeys: defeated_queen
+  consumeItems: Sap,HareMeat,CookedHareMeat,ChickenMeat,CookedChickenMeat,RoyalJelly
+  tamingTime: 2900
+  egg: drake(2400:#7D00B0:2)
+  growTime: 2500
+
+Fader:
+  groups: Bosses,SizeHuge
+  requiredWorldKeys: defeated_fader
+  tamingTime: 3100
+  fedDuration: 100
+  consumeItems: SerpentMeatCooked,CookedBoneMawSerpentMeat
+  pregnancyDuration: 250
+

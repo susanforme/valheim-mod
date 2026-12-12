@@ -4032,6 +4032,22 @@
       ],
       "seg": "console"
     },
+    "Error: Missing player id/name.": {
+      "src": "Error: Missing player id/name.",
+      "zh": "错误：未指定玩家 ID 或名称。",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
+    "Error: Missing the player parameter.": {
+      "src": "Error: Missing the player parameter.",
+      "zh": "错误：未指定玩家参数。",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ]
+    },
     "Too many arguments.": {
       "src": "Too many arguments.",
       "zh": "参数过多。",
@@ -4961,6 +4977,30 @@
       "scope": "local",
       "faces": [
         "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\AError: No target player found with id/name '([^\\r\\n]+)'\\.\\z",
+      "replacement": "错误：未找到 ID 或名称为“$1”的目标玩家。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ],
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
+      ]
+    },
+    {
+      "pattern": "\\AError: Player ([^\\r\\n]+) not found\\.\\z",
+      "replacement": "错误：找不到玩家“$1”。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString",
+        "api:MessageHud.ShowMessage"
+      ],
+      "homes": [
+        "method:ServerDevcommands.Helper.AddError"
       ]
     }
   ]

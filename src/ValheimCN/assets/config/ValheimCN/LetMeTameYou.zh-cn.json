@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "meldurson.LetMeTameYou",
+    "targetName": "LetMeTameYou",
+    "targetVersion": "0.1.1",
+    "displayName": "LetMeTameYou - 生物驯养",
+    "md5": "9b2f540a00c14a163bbb19a40921246a",
+    "size": 1097216
+  },
+  "objects": {
+    "config_section": {
+      "1:General": "1：常规",
+      "2: Recipes": "2：配方"
+    },
+    "config": {
+      "1:General::Debug Output": {
+        "name": "调试日志",
+        "desc": {
+          "src": "Determines if debug is output to bepinex log [Not Synced with Server]",
+          "zh": "将调试信息写入 BepInEx 日志。 [仅本机]"
+        }
+      },
+      "1:General::Hatchling Egg": {
+        "name": "允许龙蛋孵化",
+        "desc": {
+          "src": "Determines if you want Dragon Eggs to hatch and become hatchlings [Synced with Server]",
+          "zh": "允许龙蛋孵出幼龙。 [与服务器同步]"
+        }
+      },
+      "1:General::Hatching Time": {
+        "name": "龙蛋孵化时间",
+        "desc": {
+          "src": "Determines time it takes for Dragon Egg to hatch [Synced with Server]",
+          "zh": "龙蛋在满足孵化条件后需要的时间，单位为秒。 [与服务器同步]"
+        }
+      },
+      "1:General::useTamingTool": {
+        "name": "启用驯养杖",
+        "desc": {
+          "src": "Use a taming tool to have an overlay when hovering over a creature [Synced with Server]",
+          "zh": "启用驯养杖及其配方。持杖看向生物时显示驯养详情。 [与服务器同步]"
+        }
+      },
+      "1:General::maxTamingLevel": {
+        "name": "可驯服的最高等级",
+        "desc": {
+          "src": "Determines what the maximum wild creature level you can tame is (-1 is no limit) [Synced with Server]",
+          "zh": "允许驯服的野生生物最高等级。-1 表示不限。 [与服务器同步]"
+        }
+      },
+      "1:General::Increased Interact Distance": {
+        "name": "持杖交互距离",
+        "desc": {
+          "src": "When using the taming stick, how far away can you interact with creatures [Synced with Server]",
+          "zh": "手持驯养杖时与生物交互的最大距离。 [与服务器同步]"
+        }
+      },
+      "1:General::Increased Hover Width": {
+        "name": "加宽悬停提示",
+        "desc": {
+          "src": "Increase the width of the hover text box to have less word wrap [Synced with Server]",
+          "zh": "加宽生物悬停提示框，减少文字换行。 [与服务器同步]"
+        }
+      },
+      "1:General::Hover Width Multiplier": {
+        "name": "提示框宽度倍率",
+        "desc": {
+          "src": "Multiplies the tooltip when hoviering over a creature [Synced with Server]",
+          "zh": "开启加宽提示后，提示框宽度乘以此值。 [与服务器同步]"
+        }
+      },
+      "1:General::Follow Distance Multiplier": {
+        "name": "跟随距离倍率",
+        "desc": {
+          "src": "Multiplies the distance that creatures will follow at [Synced with Server]",
+          "zh": "所有驯养生物的跟随距离乘以此值。 [与服务器同步]"
+        }
+      },
+      "1:General::TamedFedMultiplier": {
+        "name": "驯服后饱食时长倍率",
+        "desc": {
+          "src": "Determines if after being tamed how much longer the creature will stay fed [Synced with Server]",
+          "zh": "驯服后每次进食维持饱食的时间乘以此值。 [与服务器同步]"
+        }
+      },
+      "1:General::Can Hand Feed": {
+        "name": "允许手动喂食",
+        "desc": {
+          "src": "Can you hand feed a tamed creature if hungry [Synced with Server]",
+          "zh": "允许用手给饥饿的已驯服生物喂食。 [与服务器同步]"
+        }
+      },
+      "2: Recipes::TamingTool Recipe": {
+        "name": "驯养杖配方",
+        "desc": {
+          "src": "What is the recipe for crafting the Taming Tool, separate initial amount and upgrade amounts with : and different items with , [Synced with Server]",
+          "zh": "每种材料按「物品 ID:数量」填写，各种材料用英文逗号隔开。 [与服务器同步]"
+        }
+      },
+      "2: Recipes::TamingTool Station": {
+        "name": "驯养杖制作台",
+        "desc": {
+          "src": "What is the required Crafting Station and Level, separated by a : such as piece_workbench:3 would be lvl 3 Workbench (vanilla stations are: piece_workbench, forge, piece_cauldron, piece_stonecutter, piece_artisanstation, blackforge, piece_magetable, piece_MeadCauldron, piece_preptable [Synced with Server]",
+          "zh": "格式为「制作台 ID:等级」。例如 piece_workbench:3 表示 3 级工作台。 [与服务器同步]"
+        }
+      }
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "(?s)^(.*\\n)?LetMeTameYou is not installed on the server\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器未安装 LetMeTameYou。$2",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?LetMeTameYou may not be higher than version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 LetMeTameYou 不高于 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?LetMeTameYou needs to be at least version ([^\\r\\n]+)\\. You have version ([^\\r\\n]+)\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求 LetMeTameYou 至少为 $2 版。你当前使用的是 $3 版。$4",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Server expects you to have (?:meldurson\\.)?LetMeTameYou \\(Version: ([^\\r\\n]+)\\) installed\\.(\\r?\\n.*)?$",
+      "replacement": "$1服务器要求安装 LetMeTameYou $2 版。$3",
+      "scope": "local",
+      "homes": [
+        "method:ServerSync.VersionCheck.ShowConnectionError"
+      ]
+    }
+  ]
+}
