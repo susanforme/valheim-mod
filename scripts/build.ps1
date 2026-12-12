@@ -13,7 +13,8 @@ param(
     [switch]$ReportProgress,
     [string]$GameDirectory,
     [string]$WorkDirectory,
-    [string]$SetupFile
+    [string]$SetupFile,
+    [string]$ModSelectionFile
 )
 
 $ErrorActionPreference = 'Stop'
@@ -25,6 +26,7 @@ $installedManifest = '.valheim-modpack/manifest.json'
 $configPathPattern = '^BepInEx/config/'
 $versionPattern = '[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?'
 $packagePattern = '[A-Za-z0-9_]+-[A-Za-z0-9_]+'
+$loaderMod = 'denikson-BepInExPack_Valheim'
 $utf8 = New-Object Text.UTF8Encoding($true)
 $setupPayloadMarker = [Text.Encoding]::ASCII.GetBytes('ValheimPayloadV1')
 $installerBackupLimit = 3
@@ -149,7 +151,7 @@ function Get-InstallPath([string]$Name, [string]$Relative) {
     $parts = $Relative.Replace('\', '/').Split('/')
     $leaf = $parts[-1]
     if ($parts.Count -eq 1 -and $leaf -in @('manifest.json', 'icon.png', 'README.md', 'CHANGELOG.md')) { return }
-    if ($Name -eq 'denikson-BepInExPack_Valheim') {
+    if ($Name -eq $loaderMod) {
         if ($parts[0] -notin (@('BepInEx') + $loaderFiles)) {
             $parts = @($parts | Select-Object -Skip 1)
         }
@@ -174,7 +176,8 @@ function Get-InstallPath([string]$Name, [string]$Relative) {
     return "BepInEx/plugins/$Name/$leaf"
 }
 
-function Add-Package([string]$Path, [string]$Name, [string]$Payload, [string]$Assembly) {
+function Add-Package([string]$Path, $Mod, [string]$Payload, [string]$Assembly, [hashtable]$FileOwners, [string]$ProjectManifest) {
+    $name = $Mod.name
     $directory = $Path -and [IO.Directory]::Exists($Path)
     $assemblyName = [IO.Path]::GetFileName($Assembly)
     $assemblyTarget = $null
@@ -186,6 +189,20 @@ function Add-Package([string]$Path, [string]$Name, [string]$Payload, [string]$As
             $zip = [IO.Compression.ZipFile]::OpenRead($Path)
             $files = @($zip.Entries | Where-Object Name)
         }
+        $metadata = $null
+        if ($zip) {
+            $packageManifest = $files | Where-Object Name -eq 'manifest.json' |
+                Sort-Object { $_.FullName.Length } | Select-Object -First 1
+            if ($packageManifest) { $metadata = (Get-ZipText $zip $packageManifest.FullName) | ConvertFrom-Json }
+        } elseif ($directory -and [IO.File]::Exists((Join-Path $Path 'manifest.json'))) {
+            $metadata = Read-Json (Join-Path $Path 'manifest.json')
+        }
+        if (!$metadata -and $ProjectManifest -and [IO.File]::Exists($ProjectManifest)) {
+            $metadata = Read-Json $ProjectManifest
+        }
+        $Mod.dependencies = @(foreach ($dependency in $metadata.dependencies) {
+            if ($dependency -match "^($packagePattern)-($versionPattern)$") { $Matches[1] }
+        })
         $count = 0
         foreach ($file in $files) {
             if ($directory) { $relative = $file.FullName.Substring($Path.Length + 1) }
@@ -205,6 +222,7 @@ function Add-Package([string]$Path, [string]$Name, [string]$Payload, [string]$As
             }
             if ($directory) { Copy-PackFile $file.FullName $destination }
             else { Write-ZipEntry $file $destination }
+            $FileOwners[$target] = $name
             $count++
         }
         if ($Assembly) {
@@ -212,12 +230,40 @@ function Add-Package([string]$Path, [string]$Name, [string]$Payload, [string]$As
             $destination = Get-SafePath $Payload $assemblyTarget
             if ([IO.File]::Exists($destination)) { throw "Package file collision at $assemblyTarget (package $Name)." }
             Copy-PackFile $Assembly $destination
+            $FileOwners[$assemblyTarget] = $name
             $count++
         }
         if (!$count) { throw "No installable files found for $Name." }
     } finally {
         if ($zip) { $zip.Dispose() }
     }
+}
+
+function Get-InstallMods($Mods, [string]$SelectionFile) {
+    $available = @{}
+    $selected = @{}
+    foreach ($mod in $Mods) {
+        if (!$mod.enabled) { continue }
+        $available[$mod.name] = $mod
+        if ($mod.name -eq $loaderMod -or (!$SelectionFile -and $mod.defaultInstall -ne $false)) {
+            $selected[$mod.name] = $true
+        }
+    }
+    if ($SelectionFile) {
+        foreach ($name in [IO.File]::ReadAllLines($SelectionFile)) {
+            if (!$available.ContainsKey($name)) { throw "整合包中没有可选的 MOD：$name" }
+            $selected[$name] = $true
+        }
+    }
+    do {
+        $count = $selected.Count
+        foreach ($name in @($selected.Keys)) {
+            foreach ($dependency in $available[$name].dependencies) {
+                if ($available.ContainsKey($dependency)) { $selected[$dependency] = $true }
+            }
+        }
+    } while ($selected.Count -gt $count)
+    return $selected
 }
 
 function Add-ProfileConfig($Zip, [string]$Payload) {
@@ -515,6 +561,7 @@ function Build-Modpack {
 
         $mods = @{}
         $downloads = @{}
+        $fileOwners = @{}
         foreach ($entry in $entries) {
             $name = $entry.name
             $source = $entry.source
@@ -539,12 +586,23 @@ function Build-Modpack {
             if ($null -ne $entry.enabled -and $entry.enabled -isnot [bool]) {
                 throw "Invalid enabled value for $name."
             }
+            if ($null -ne $entry.defaultInstall -and $entry.defaultInstall -isnot [bool]) {
+                throw "Invalid defaultInstall value for $name."
+            }
+            if ($name -eq $loaderMod -and $entry.defaultInstall -eq $false) {
+                throw "$loaderMod must be installed by default."
+            }
+            if ($null -ne $entry.installLabel -and ($entry.installLabel -isnot [string] -or $entry.installLabel -match '[|\x00-\x1f]')) {
+                throw "Invalid installLabel value for $name."
+            }
             $mod = [ordered]@{
                 name = $name
                 version = $version
                 source = $source
                 enabled = $entry.enabled -ne $false
+                defaultInstall = $entry.defaultInstall -ne $false
             }
+            if ($entry.installLabel) { $mod.installLabel = $entry.installLabel }
             if ($source -eq 'Local') {
                 if (!$entry.path -and !$entry.project) { throw "Missing repository path or project for $name." }
                 if ($entry.path) { $mod.path = $entry.path }
@@ -568,6 +626,7 @@ function Build-Modpack {
             Write-Host "[$($mod.source)] $($mod.name) $($mod.version)"
             $package = $null
             $assembly = $null
+            $projectManifest = $null
             if ($mod.source -eq 'Local') {
                 if ($mod.path) {
                     $package = Get-SafePath $repo $mod.path
@@ -576,7 +635,9 @@ function Build-Modpack {
                     }
                 }
                 if ($mod.project) {
-                    $assembly = Build-LocalAssembly (Get-SafePath $repo $mod.project) (Join-Path $stage "build/$($mod.name)")
+                    $projectPath = Get-SafePath $repo $mod.project
+                    $projectManifest = Get-SafePath (Split-Path $projectPath) 'package/manifest.json'
+                    $assembly = Build-LocalAssembly $projectPath (Join-Path $stage "build/$($mod.name)")
                 }
             }
             $download = $downloads[$mod.name]
@@ -600,28 +661,52 @@ function Build-Modpack {
                 $mod.url = $url
                 $mod.archiveSha256 = Get-Hash $package
             }
-            Add-Package $package $mod.name $payload $assembly
+            Add-Package $package $mod $payload $assembly $fileOwners $projectManifest
         }
         if ($zip) { Add-ProfileConfig $zip $payload }
-        if ($extension -eq '.json') { Add-JsonProfileConfigs $spec.configs $payload }
+        if ($extension -eq '.json') {
+            Add-JsonProfileConfigs $spec.configs $payload
+            if ($null -ne $spec.configOwners -and $spec.configOwners -isnot [pscustomobject]) {
+                throw 'Profile configOwners must be a JSON object.'
+            }
+            if ($spec.configOwners) {
+                foreach ($owner in $spec.configOwners.PSObject.Properties) {
+                    $path = "BepInEx/config/$($owner.Name)"
+                    if (!$spec.configs -or !$spec.configs.PSObject.Properties[$owner.Name] -or
+                        $owner.Value -isnot [string] -or !$mods.ContainsKey($owner.Value)) {
+                        throw "Invalid config owner for $path."
+                    }
+                    if ([IO.File]::Exists((Get-SafePath $payload $path))) { $fileOwners[$path] = $owner.Value }
+                }
+            }
+        }
         if (!(Test-Path -LiteralPath (Join-Path $payload 'winhttp.dll') -PathType Leaf) -or
             !(Test-Path -LiteralPath (Join-Path $payload 'doorstop_config.ini') -PathType Leaf) -or
             !(Test-Path -LiteralPath (Join-Path $payload 'BepInEx/core') -PathType Container)) {
             throw 'Include an enabled denikson-BepInExPack_Valheim package in the profile.'
         }
 
+        $sortedMods = @($mods.Values | Sort-Object { $_.name })
+        $defaults = Get-InstallMods $sortedMods
+        $optional = @($sortedMods | Where-Object { $_.enabled -and !$_.defaultInstall })
+        foreach ($mod in $optional) {
+            if ($defaults.ContainsKey($mod.name)) { throw "Default MODs require the default-off MOD $($mod.name)." }
+        }
         $files = @(Get-TreeFiles $payload | Sort-Object FullName | ForEach-Object {
-            [ordered]@{
-                path = $_.FullName.Substring($payload.Length + 1).Replace('\', '/')
+            $relative = $_.FullName.Substring($payload.Length + 1).Replace('\', '/')
+            $file = [ordered]@{
+                path = $relative
                 sha256 = Get-Hash $_.FullName
                 size = $_.Length
             }
+            if ($fileOwners.ContainsKey($relative)) { $file.mod = $fileOwners[$relative] }
+            $file
         })
         $manifest = [ordered]@{
             version = $packVersion
             profile = $profileLabel
             commit = $commit
-            mods = @($mods.Values | Sort-Object { $_.name })
+            mods = $sortedMods
             files = $files
         }
         if ($fromRemote) { $manifest.profileSha256 = Get-Hash $inputPath }
@@ -647,12 +732,30 @@ function Build-Modpack {
                 Invoke-WebRequest 'https://raw.githubusercontent.com/jrsoftware/issrc/fa7ef7b755340281c0052f780239d94d4d26438b/Files/Languages/ChineseSimplified.isl' -OutFile $language
             }
             [IO.File]::WriteAllText((Join-Path $stage 'manage.ps1'), [IO.File]::ReadAllText($PSCommandPath), $utf8)
+            $options = @(foreach ($mod in ($sortedMods | Where-Object enabled | Sort-Object { $_.defaultInstall }, { $_.name })) {
+                $state = if ($mod.name -eq $loaderMod) { '2' } elseif ($mod.defaultInstall) { '1' } else { '0' }
+                $label = if ($mod.installLabel) { $mod.installLabel } else { $mod.name }
+                "$state|$($mod.name)|$label"
+            })
+            [IO.File]::WriteAllLines((Join-Path $stage 'mod-options.txt'), [string[]]$options, $utf8)
             & $Compiler "/DStageDir=$stage" "/DPackVersion=$packVersion" "/DChineseMessages=$language" (Join-Path $repo 'installer.iss')
             if ($LASTEXITCODE -ne 0) { throw "Inno Setup exited with code $LASTEXITCODE." }
             $setup = Join-Path $stage 'Valheim-Modpack-Setup.exe'
             Add-SetupPayload $setup $payloadZip
             Copy-PackFile $setup (Join-Path $output 'Valheim-Modpack-Setup.exe')
-            Copy-PackFile $payloadZip (Join-Path $output 'Valheim-Modpack-Manual.zip')
+            $manualZip = $payloadZip
+            $defaultFiles = @($files | Where-Object { !$_.mod -or $defaults.ContainsKey($_.mod) })
+            if ($defaultFiles.Count -ne $files.Count) {
+                $manualZip = Join-Path $stage 'manual.zip'
+                $manual = [IO.Compression.ZipFile]::Open($manualZip, 'Create')
+                try {
+                    foreach ($file in $defaultFiles) {
+                        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($manual,
+                            (Get-SafePath $payload $file.path), $file.path, 'Optimal')
+                    }
+                } finally { $manual.Dispose() }
+            }
+            Copy-PackFile $manualZip (Join-Path $output 'Valheim-Modpack-Manual.zip')
         }
         Copy-PackFile $manifestPath (Join-Path $output 'manifest.json')
     } finally {
@@ -892,6 +995,11 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             $payloadManifest = Join-Path $Work 'manifest.json'
             $manifest = if ([IO.File]::Exists($payloadManifest)) { Read-Json $payloadManifest }
             else { (Get-ZipText $zip 'manifest.json') | ConvertFrom-Json }
+            if ($manifest.mods -or $ModSelectionFile) {
+                $selected = Get-InstallMods $manifest.mods $ModSelectionFile
+                $manifest.files = @($manifest.files | Where-Object { !$_.mod -or $selected.ContainsKey($_.mod) })
+                foreach ($mod in $manifest.mods) { $mod.enabled = $selected.ContainsKey($mod.name) }
+            }
             $seen = @{}
             Write-InstallProgress 'scan' 0
             foreach ($file in $manifest.files) {

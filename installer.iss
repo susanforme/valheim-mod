@@ -37,6 +37,7 @@ Name: skipbackup; Description: "跳过本次安装的存档和旧 MOD 备份"; G
 Source: "{#StageDir}\manage.ps1"; Flags: dontcopy
 Source: "{#StageDir}\manage.ps1"; DestDir: "{app}\.valheim-modpack"; Flags: ignoreversion
 Source: "{#StageDir}\manifest.json"; Flags: dontcopy
+Source: "{#StageDir}\mod-options.txt"; Flags: dontcopy
 
 [Code]
 const
@@ -71,6 +72,8 @@ type
 var
   Deployed, Completed, InstallingPack, AlreadyCurrent: Boolean;
   InstallPage: TOutputProgressWizardPage;
+  ModPage: TInputOptionWizardPage;
+  ModIds: TArrayOfString;
 
 function ShellExecuteProcess(var Info: TShellExecuteInfo): Boolean;
   external 'ShellExecuteExW@shell32.dll stdcall';
@@ -97,8 +100,34 @@ procedure PostQuitMessage(ExitCode: Integer);
   external 'PostQuitMessage@user32.dll stdcall';
 
 procedure InitializeWizard;
+var
+  Options, Parts: TArrayOfString;
+  I: Integer;
+  RequiredMod: Boolean;
 begin
   InstallPage := CreateOutputProgressPage('正在安装整合包', '请等待安装和校验完成。');
+  if WizardSilent then
+    Exit;
+
+  ExtractTemporaryFile('mod-options.txt');
+  if not LoadStringsFromFile(ExpandConstant('{tmp}\mod-options.txt'), Options) then
+    RaiseException('无法读取整合包的 MOD 列表。');
+
+  ModPage := CreateInputOptionPage(wpSelectDir, '选择 MOD',
+    '勾选要安装的 MOD，所需的包内依赖会自动补齐。',
+    '升级时，本次未安装的旧整合包插件会移除。', False, True);
+  SetArrayLength(ModIds, GetArrayLength(Options));
+  for I := 0 to GetArrayLength(Options) - 1 do begin
+    Parts := StringSplit(Options[I], ['|'], stAll);
+    if GetArrayLength(Parts) <> 3 then
+      RaiseException('整合包的 MOD 列表格式有误。');
+    ModIds[I] := Parts[1];
+    RequiredMod := Parts[0] = '2';
+    if RequiredMod then Parts[2] := Parts[2] + '（必需）';
+    ModPage.Add(Parts[2]);
+    ModPage.Values[I] := (Parts[0] = '1') or RequiredMod;
+    ModPage.CheckListBox.ItemEnabled[I] := not RequiredMod;
+  end;
 end;
 
 procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
@@ -239,6 +268,8 @@ begin
       Args := Args + ' -OverwriteConfigs';
     if WizardIsTaskSelected('skipbackup') then
       Args := Args + ' -SkipBackup';
+    if FileExists(Work + '\selected-mods.txt') then
+      Args := Args + ' -ModSelectionFile "' + Work + '\selected-mods.txt"';
   end;
   Executable := ExpandConstant('{sysnative}\WindowsPowerShell\v1.0\powershell.exe');
   ExitCode := -1;
@@ -284,10 +315,27 @@ begin
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Selection: TArrayOfString;
+  I, Count: Integer;
 begin
   Result := '';
-  if not FileExists(ExpandConstant('{app}\valheim.exe')) then
+  if not FileExists(ExpandConstant('{app}\valheim.exe')) then begin
     Result := '请选择包含 valheim.exe 的游戏目录。';
+    Exit;
+  end;
+  if WizardSilent then
+    Exit;
+  SetArrayLength(Selection, GetArrayLength(ModIds));
+  Count := 0;
+  for I := 0 to GetArrayLength(ModIds) - 1 do
+    if ModPage.Values[I] then begin
+      Selection[Count] := ModIds[I];
+      Count := Count + 1;
+    end;
+  SetArrayLength(Selection, Count);
+  if not SaveStringsToUTF8File(ExpandConstant('{tmp}\selected-mods.txt'), Selection, False) then
+    Result := '无法保存 MOD 选择。';
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

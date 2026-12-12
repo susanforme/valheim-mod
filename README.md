@@ -22,7 +22,7 @@ dist-mod/     独立 MOD ZIP
 ```
 
 - `.r2z` 读取 `export.r2x` 中的固定版本、来源、启用状态和包内的 BepInEx 配置。没有来源的条目默认来自 Thunderstore。安装包版本读仓库根目录的 `version.json`。需要附加本地 MOD 时，在同目录放 `local-mods.json`，内容为一个包含 `mods` 数组的 JSON。
-- 项目 JSON 使用 `version` 和 `mods`。每个条目包含 `name`、`version`、`source`，可选 `enabled`。Thunderstore 整合包的 `manifest.json` 也可直接作为输入，使用它的 `version_number` 和 `dependencies`。
+- 项目 JSON 使用 `version` 和 `mods`。每个条目包含 `name`、`version`、`source`，可选 `enabled`。`defaultInstall: false` 将已启用的 MOD 放进安装器供选装，`installLabel` 可指定选装列表里的显示名称。Thunderstore 整合包的 `manifest.json` 也可直接作为输入，使用它的 `version_number` 和 `dependencies`。
 - Thunderstore 和 Hexium 条目的 `name` 使用 `团队-包名`，构建时按 `version` 下载。
 - `Local` 可以用 `path` 读取仓库里的 MOD 包目录或 ZIP，也可以用 `project` 指定单目标的 SDK 风格 `.csproj`。有 `project` 时，Workflow 会构建 Release 版 DLL，额外的翻译、配置等资源由仓库内的 `path` 提供。资源包里若有同名 DLL，构建时用新 DLL 替换打包暂存区里的那份。
 - `Url` 通过 `url` 下载可直接访问的 HTTPS ZIP，目录布局与 Thunderstore 包一致。可以加 `sha256` 锁定 ZIP 内容。输出清单记录来源域名和实际 ZIP 的 SHA-256。
@@ -68,6 +68,8 @@ pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 
 在 `profiles/valheim.json` 的 `configs` 中，`.cfg` 按文件名、分组和键填写。字符串、数字和布尔值都可以直接写，其他选项由 MOD 在加载时补齐。`.json` 和 `.txt` 使用相对于 `BepInEx/config/` 的路径。`.json` 写完整的 JSON 内容，例如 Epic Loot 的掉落补丁。`.txt` 用字符串数组写，每个元素生成一行，例如 ImmersiveTrader 的库存和价格表。安装器对这些文件使用相同的备份和覆盖规则。
 
+可在 `configOwners` 中用同一个配置路径关联对应的 `mods[].name`。只有安装对应 MOD 时，才会分发这些预设。
+
 ```json
 {
   "configs": {
@@ -86,9 +88,13 @@ pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 
 手动解压会按解压工具的提示处理同名文件。已有 MOD 或配置时，请先备份，再由自己决定是否覆盖同名配置、清理旧版 MOD。
 
+手动 ZIP 只包含默认安装的 MOD。VNEI（物品配方图鉴）可以通过 EXE 安装器选装。
+
 ## 使用安装包安装与卸载
 
 关闭 Valheim，双击安装包。向导会扫描 Steam 的库目录，也可手动选择包含 `valheim.exe` 的目录。没有 MOD 或配置需要更改时，向导显示「已是当前版本」并跳过备份。修复缺失文件、更新和卸载时，默认先备份存档和原有 BepInEx 文件。
+
+选好游戏目录后，向导会进入「选择 MOD」。默认清单中的项目已勾选，VNEI 默认不勾选。勾选需要的 MOD 后点击「下一步」。安装器会补齐所选 MOD 在包内声明的依赖。重新安装或升级时，安装器会应用本次选择，移除此前由整合包安装且本次未选的插件。静默安装使用默认清单。
 
 安装会补齐 `BepInEx/config` 中缺少的配置，更新时可以替换安装器写入且内容未修改的配置。勾选「用整合包配置覆盖已有同名配置」，可在本次安装中用包里的版本替换已有同名配置。勾选「跳过本次安装的存档和旧 MOD 备份」后，只暂存回滚所需的文件。两个选项默认都不勾选。
 

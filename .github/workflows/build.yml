@@ -49,6 +49,57 @@ jobs:
           }
 
           $installed = Get-Content "$game/.valheim-modpack/manifest.json" -Raw | ConvertFrom-Json
+          $package = Get-Content ./dist/manifest.json -Raw | ConvertFrom-Json
+          $optionalMods = @($package.mods | Where-Object { $_.enabled -and $_.defaultInstall -eq $false })
+          $optionalFiles = @($package.files | Where-Object { $_.mod -and $_.mod -in $optionalMods.name })
+          $manual = [IO.Compression.ZipFile]::OpenRead((Resolve-Path ./dist/Valheim-Modpack-Manual.zip).Path)
+          try {
+            foreach ($file in $optionalFiles) {
+              if ((Test-Path -LiteralPath (Join-Path $game $file.path)) -or $file.path -in $installed.owned -or $manual.GetEntry($file.path)) {
+                throw "Default installation included an optional file: $($file.path)"
+              }
+            }
+          } finally { $manual.Dispose() }
+
+          if ($optionalMods.Count) {
+            $mod = $optionalMods[0]
+            $customGame = Join-Path $env:RUNNER_TEMP 'Valheim custom installer test'
+            New-Item -ItemType Directory $customGame | Out-Null
+            New-Item -ItemType File (Join-Path $customGame 'valheim.exe') | Out-Null
+            $worker = Join-Path $game '.valheim-modpack/manage.ps1'
+            $setupPath = (Resolve-Path ./dist/Valheim-Modpack-Setup.exe).Path
+            $selectedFiles = @($optionalFiles | Where-Object mod -eq $mod.name)
+            foreach ($names in @($mod.name, 'denikson-BepInExPack_Valheim')) {
+              $work = Join-Path $env:RUNNER_TEMP "Valheim custom $names"
+              New-Item -ItemType Directory $work | Out-Null
+              Copy-Item ./dist/manifest.json $work
+              $selectionFile = Join-Path $work 'selected-mods.txt'
+              [IO.File]::WriteAllLines($selectionFile, [string[]]@($names))
+              & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $worker -Mode Install `
+                -GameDirectory $customGame -WorkDirectory $work -SetupFile $setupPath -ModSelectionFile $selectionFile -SkipBackup
+              if ($LASTEXITCODE) { throw (Get-Content (Join-Path $work 'result.txt') -Raw) }
+              $custom = Get-Content "$customGame/.valheim-modpack/manifest.json" -Raw | ConvertFrom-Json
+              $active = @($custom.mods | Where-Object enabled | ForEach-Object name)
+              if ($names -notin $active -or 'denikson-BepInExPack_Valheim' -notin $active) {
+                throw 'Custom installation omitted the selected MOD or loader.'
+              }
+              if ($names -eq $mod.name) {
+                foreach ($dependency in $mod.dependencies) {
+                  if ($dependency -in $package.mods.name -and $dependency -notin $active) {
+                    throw "Custom installation missed dependency: $dependency"
+                  }
+                }
+              } elseif ($active.Count -ne 1) { throw 'Loader-only installation unexpectedly enabled other MODs.' }
+              foreach ($file in $selectedFiles | Where-Object { $_.path -notlike 'BepInEx/config/*' }) {
+                $shouldExist = $names -eq $mod.name
+                if ((Test-Path -LiteralPath (Join-Path $customGame $file.path)) -ne $shouldExist -or
+                    ($file.path -in $custom.owned) -ne $shouldExist) {
+                  throw "Custom selection did not apply to $($file.path)"
+                }
+              }
+            }
+          }
+
           $customConfig = $installed.owned | Where-Object { $_ -match '^BepInEx/config/.+\.cfg$' } | Select-Object -First 1
           if ($customConfig) {
             Add-Content -LiteralPath (Join-Path $game $customConfig) '# player customization'
