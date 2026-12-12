@@ -742,6 +742,9 @@ function Build-Modpack {
             $options = @(foreach ($mod in ($sortedMods | Where-Object enabled | Sort-Object { $_.defaultInstall }, { $_.name })) {
                 $state = if ($mod.name -eq $loaderMod) { '2' } elseif ($mod.defaultInstall) { '1' } else { '0' }
                 $label = if ($mod.installLabel) { $mod.installLabel } else { $mod.name }
+                if ($profileLabel -eq 'profiles/valheim.json' -and $label -notmatch '[\u4e00-\u9fff]') {
+                    throw "整合包的安装选项缺少中文名：$($mod.name)"
+                }
                 "$state|$($mod.name)|$label"
             })
             [IO.File]::WriteAllLines((Join-Path $stage 'mod-options.txt'), [string[]]$options, $utf8)
