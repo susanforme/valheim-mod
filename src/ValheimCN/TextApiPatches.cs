@@ -116,7 +116,7 @@ internal static class TextApiPatches
 			if (ConsoleDisplayLines.TryGetValue(__0, out _))
 				return;
 			string display = LocEngine.SanitizeOutput(__0, LocEngine.TranslateViaFace(__0, __instance, "api:Terminal.AddString"));
-			RememberConsoleDisplay(__0, display);
+			RememberConsoleDisplay(__0, display == __0 ? GameMenuDisplayText.ConsoleLine(__0) : display);
 		}
 		catch
 		{

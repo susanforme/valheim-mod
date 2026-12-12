@@ -256,7 +256,9 @@ internal static class TextSetTextPatch
 			}
 			LocEngine.ObserveOutlet(host, TextApiPatches.FaceOf(__originalMethod));
 			string text = LocEngine.SanitizeOutput(value, LocEngine.TranslateViaFaceTracked(value, host, TextApiPatches.FaceOf(__originalMethod), out var source));
-			if (source == "miss" || source == "fallback")
+			if (text == value)
+				text = GameMenuDisplayText.Translate(value, host);
+			if (text == value && (source == "miss" || source == "fallback"))
 			{
 				StringCapturer.Record(value, host, source);
 			}
@@ -289,7 +291,9 @@ internal static class TextSetTextPatch
 			}
 			LocEngine.ObserveOutlet(host, TextApiPatches.FaceOf(__originalMethod));
 			string text2 = LocEngine.SanitizeOutput(text, LocEngine.TranslateViaFaceTracked(text, host, TextApiPatches.FaceOf(__originalMethod), out var source));
-			if (source == "miss" || source == "fallback")
+			if (text2 == text)
+				text2 = GameMenuDisplayText.Translate(text, host);
+			if (text2 == text && (source == "miss" || source == "fallback"))
 			{
 				StringCapturer.Record(text, host, source);
 			}
@@ -313,9 +317,11 @@ internal static class TextSetTextPatch
 				if (!TryGetLast(__instance, text, out var translated))
 				{
 					translated = LocEngine.SanitizeOutput(text, LocEngine.TranslateTracked(text, host, out source));
+					if (translated == text)
+						translated = GameMenuDisplayText.Translate(text, host);
 					RememberLast(__instance, text, translated);
 				}
-				if (source == "miss" || source == "fallback")
+				if (translated == text && (source == "miss" || source == "fallback"))
 				{
 					StringCapturer.Record(text, host, source);
 				}

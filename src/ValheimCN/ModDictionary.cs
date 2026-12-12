@@ -102,6 +102,8 @@ internal sealed class ModDictionary
 
 	internal Dictionary<string, string> PrefabText;
 
+	internal Dictionary<string, string> ItemPrefabNames;
+
 	public I18nInject I18n;
 
 	public readonly Dictionary<string, string> I18nMap = new Dictionary<string, string>(StringComparer.Ordinal);

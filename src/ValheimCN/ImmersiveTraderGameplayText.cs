@@ -4,6 +4,7 @@ using System.Reflection.Emit;
 using System.Text.RegularExpressions;
 using BepInEx.Bootstrap;
 using HarmonyLib;
+using UnityEngine;
 
 namespace ValheimCN;
 
@@ -79,14 +80,34 @@ internal static class ImmersiveTraderGameplayText
             ? translated : text;
     }
 
+    // Trader keeps the English name on the prefab. Its native catalogue resolves the
+    // complete name and optional quality tag, including translations installed by players.
+    internal static string TryTranslateCatalogueRow(string text, Component host)
+    {
+        if (translateRootsName == null || text.Length == 0 || text[0] < 'A' || text[0] > 'Z' ||
+            host == null || host.name != "_Template(Clone)" || LocEngine.Get(PluginGuid) is not { Active: true })
+            return null;
+
+        string translated = translateRootsName(text);
+        return translated == text ? null : translated;
+    }
+
     internal static string TranslateHoverName(string text)
     {
-        if (translateRootsName == null || string.IsNullOrEmpty(text) || text[0] == '$' ||
-            (text.IndexOf("$KEY_Use", StringComparison.Ordinal) < 0 &&
-             text.IndexOf("$piece_plant_", StringComparison.Ordinal) < 0 &&
-             text.IndexOf("\n$piece_noaccess", StringComparison.Ordinal) < 0) ||
-            !LocEngine.ShouldTranslate())
+        if (translateRootsName == null || string.IsNullOrEmpty(text) || text[0] == '$')
             return text;
+
+        // VNEI caches the output of Localize before it draws its food entries.
+        bool preparedFood = text.StartsWith("Smoked ", StringComparison.Ordinal) ||
+            text.StartsWith("Dried ", StringComparison.Ordinal) || text.StartsWith("Twice-Smoked ", StringComparison.Ordinal);
+        if (!preparedFood && text.IndexOf("$KEY_Use", StringComparison.Ordinal) < 0 &&
+            text.IndexOf("$piece_plant_", StringComparison.Ordinal) < 0 &&
+            text.IndexOf("\n$piece_noaccess", StringComparison.Ordinal) < 0)
+            return text;
+        if (!LocEngine.ShouldTranslate() || LocEngine.Get(PluginGuid) is not { Active: true })
+            return text;
+        if (preparedFood && text.IndexOf('\n') < 0)
+            return translateRootsName(text);
 
         // RootsNames only translates complete names. Keep the stack, growth status and input prompt for Valheim.
         var name = HoverName.Match(text);

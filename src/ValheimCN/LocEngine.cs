@@ -581,9 +581,11 @@ internal static class LocEngine
 
 	private static void ParseExtras(JObject root, ModDictionary d)
 	{
+		if (root["itemPrefabNames"] is JObject names)
+			d.ItemPrefabNames = names.ToObject<Dictionary<string, string>>();
 		if (root["prefabText"] is JObject prefabText)
 		{
-			d.PrefabText = new Dictionary<string, string>(StringComparer.Ordinal);
+			d.PrefabText ??= new Dictionary<string, string>(StringComparer.Ordinal);
 			foreach (var entry in prefabText)
 			{
 				if (entry.Key.Length > 0 && entry.Value.Type == JTokenType.String && (string?)entry.Value is { Length: > 0 } translated)
@@ -679,12 +681,22 @@ internal static class LocEngine
 			string key = group.Key;
 			foreach (KeyValuePair<string, JToken> item in jObject)
 			{
-				if (key == "config_section")
+				if (key is "config_section" or "prefab_config_section")
 				{
 					string text = ((item.Value is JValue jValue) ? jValue.ToString() : V4SectionZh(item.Value as JObject));
 					if (!string.IsNullOrEmpty(item.Key) && !string.IsNullOrEmpty(text) && !string.Equals(text, item.Key, StringComparison.Ordinal))
 					{
 						d.ConfigSections[item.Key] = text;
+						if (key == "prefab_config_section")
+						{
+							// MVBP also exposes these section IDs as piece names. Valheim brackets unresolved tokens.
+							// Config headings disambiguate duplicate labels by appending the ID.
+							string suffix = "（" + item.Key + "）";
+							string title = text.EndsWith(suffix, StringComparison.Ordinal) ? text.Substring(0, text.Length - suffix.Length) : text;
+							d.PrefabText ??= new Dictionary<string, string>(StringComparer.Ordinal);
+							d.PrefabText[item.Key] = title;
+							d.PrefabText["[" + item.Key + "]"] = title;
+						}
 					}
 				}
 				else
@@ -1814,7 +1826,7 @@ internal static class LocEngine
 		{
 			NoteSilent("LocEngine.TryAttributedTier");
 		}
-		if (PrefabDisplayText.TryTranslate(text) is string prefabText)
+		if ((PrefabDisplayText.TryTranslate(text) ?? ImmersiveTraderGameplayText.TryTranslateCatalogueRow(text, host)) is string prefabText)
 		{
 			_lastHitSource = "attributed";
 			return prefabText;

@@ -21,12 +21,13 @@ internal static class VneiDisplayPatch
 		try
 		{
 			var itemType = assembly.GetType("VNEI.Logic.ItemType");
-			var constructor = itemType == null ? null : assembly.GetType("VNEI.Logic.Item")?.GetConstructor(new[]
+			var item = assembly.GetType("VNEI.Logic.Item");
+			var constructor = itemType == null ? null : item?.GetConstructor(new[]
 			{
 				typeof(string), typeof(string), typeof(string), typeof(Sprite), itemType, typeof(GameObject), typeof(int)
 			});
 			if (constructor != null)
-				ValheimCNPlugin.HarmonyInstance.Patch(constructor, new HarmonyMethod(typeof(VneiDisplayPatch), nameof(ItemNamePrefix)));
+				ValheimCNPlugin.HarmonyInstance.Patch(constructor, new HarmonyMethod(typeof(VneiDisplayPatch), nameof(ItemDisplayPrefix)));
 		}
 		catch (Exception ex)
 		{
@@ -48,6 +49,23 @@ internal static class VneiDisplayPatch
 		}
 	}
 
+	// "spawn" also names a console command. Translate it only in VNEI's rendered item name.
+	private static void TranslateSpawnName(string ___internalName, ref string ___localizedName)
+	{
+		if (___localizedName != "spawn" || !LocEngine.ShouldTranslate() ||
+			LocEngine.Get(PluginGuid) is not { Active: true } dictionary)
+			return;
+
+		string token = ___internalName switch
+		{
+			"ML_LightningStorm_Start" => "valheimcn_vnei_spawn_lightningstorm",
+			"ML_MeteorShower_Start" => "valheimcn_vnei_spawn_meteorshower",
+			_ => "valheimcn_vnei_spawn"
+		};
+		if (dictionary.DeclaredTokens.TryGetValue(token, out string translated))
+			___localizedName = translated;
+	}
+
 	private static void TranslateSelectionTest(Button ___select, Text ___text)
 	{
 		if (!LocEngine.ShouldTranslate() || LocEngine.Get(PluginGuid) is not { Active: true } dictionary)
@@ -63,10 +81,14 @@ internal static class VneiDisplayPatch
 	}
 
 	// VNEI keeps the first argument as the copyable item ID and the second as the display name.
-	private static void ItemNamePrefix(string __0, ref string __1, GameObject __5)
+	private static void ItemDisplayPrefix(string __0, ref string __1, ref string __2, GameObject __5)
 	{
-		if (string.IsNullOrEmpty(__0) || !LocEngine.ShouldTranslate() || !OfficialKeyBridge.Enabled)
+		if (string.IsNullOrEmpty(__0) || !LocEngine.ShouldTranslate())
 			return;
+
+		// Only the real item tooltip has a quality to expand this paragraph. RecipeUI shows the catalog copy directly.
+		if (__2 != null && __0.StartsWith("IT_Ship_", StringComparison.Ordinal))
+			__2 = __2.Replace("\n\n@@IT_LEVEL@@\n\n", "\n\n");
 
 		string displayToken = ResolveItemName(__0, __1, __5);
 		if (displayToken != null)
@@ -75,23 +97,34 @@ internal static class VneiDisplayPatch
 
 	private static string ResolveItemName(string id, string displayName, GameObject prefab)
 	{
+		// VNEI reads MineRock5.m_name directly, bypassing the mining hover text.
+		if (id == "ML_RedCrystal_Mineable" && displayName == "crystal" && OfficialKeyBridge.Enabled &&
+			LocEngine.Get("MonsterLabZ") is { Active: true })
+			return "$item_crystal";
+
 		string rawToken = "$" + id;
-		if (displayName != id && displayName != rawToken && !string.IsNullOrEmpty(displayName))
+		bool missing = string.IsNullOrWhiteSpace(displayName);
+		if (!missing && displayName != id && displayName != rawToken && displayName != "[" + id + "]")
 			return null;
 
 		if (prefab != null && prefab.TryGetComponent<ItemDrop>(out var drop))
 		{
 			string officialToken = drop.m_itemData?.m_shared?.m_name;
-			if (!string.IsNullOrEmpty(officialToken) && officialToken[0] == '$' && officialToken != rawToken)
+			if (PrefabDisplayText.HasShipyardItem(officialToken) || OfficialKeyBridge.Enabled &&
+				!string.IsNullOrEmpty(officialToken) && officialToken[0] == '$' && officialToken != rawToken)
+				return officialToken;
+			if (missing && !string.IsNullOrWhiteSpace(officialToken) && officialToken[0] != '$')
 				return officialToken;
 		}
 
-		return id switch
-		{
-			"chest_hildir1" => "$item_chest_hildir1",
-			"chest_hildir2" => "$item_chest_hildir2",
-			"chest_hildir3" => "$item_chest_hildir3",
-			_ => null
-		};
+		if (OfficialKeyBridge.Enabled && id is ("chest_hildir1" or "chest_hildir2" or "chest_hildir3"))
+			return "$item_" + id;
+
+		// Store a source name so VNEI can localize it again when the language changes.
+		if (prefab != null && prefab.TryGetComponent<Piece>(out var piece) && !string.IsNullOrWhiteSpace(piece.m_name) &&
+			piece.m_name != id && piece.m_name != rawToken)
+			return piece.m_name;
+
+		return missing && PrefabDisplayText.TryTranslate(id) != null ? id : null;
 	}
 }

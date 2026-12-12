@@ -114,6 +114,17 @@ internal static class PlanBuildHoverText
         [HarmonyPriority(Priority.First)]
         private static void Prefix(string text, string[] words)
         {
+            // PlanBuild caches both labels while constructing the planned prefab.
+            if (words is { Length: 1 } && text is ("$item_plan_piece_name" or "$item_plan_piece_description") &&
+                !string.IsNullOrEmpty(words[0]) && LocEngine.ShouldTranslate() &&
+                LocEngine.Get(PluginGuid) is { Active: true } &&
+                LocEngine.Get("p0kahontazz.immersivetrader") is { Active: true, PrefabText: { } pieces } &&
+                pieces.TryGetValue(words[0], out string name))
+            {
+                words[0] = name;
+                return;
+            }
+
             if (words is not { Length: 2 } ||
                 text is not ("$gui_bpmarket_savebp" or "$gui_bpmarket_transferbp" or "$gui_bpmarket_deletebp") ||
                 !LocEngine.ShouldTranslate() || LocEngine.Get(PluginGuid) is not { Active: true } dictionary)

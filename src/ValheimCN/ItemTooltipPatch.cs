@@ -8,11 +8,28 @@ using HarmonyLib;
 
 namespace ValheimCN;
 
+[HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.GetHoverName))]
+internal static class ItemHoverNamePatch
+{
+	// The game returns the raw shared name here; callers need not pass it through Localization.Localize.
+	private static void Postfix(ref string __result)
+	{
+		if (PrefabDisplayText.HasShipyardItem(__result) && LocEngine.ShouldTranslate())
+			__result = PrefabDisplayText.TryTranslate(__result) ?? __result;
+	}
+}
+
 [HarmonyPatch]
 internal static class ItemTooltipPatch
 {
 	private const string RecycleReclaimGuid = "Azumatt.Recycle_N_Reclaim";
 	private const string RecycleTrashHint = "Slot is Trashed and will be a part of the bulk delete";
+	private const string ScrollSuffix = "卷轴";
+	private const string EnhancementScroll = "Enhancement scroll. Read it to call upon a blessing of the old gods.";
+	private const string WardScroll = "Ward scroll. Read it to call upon the protection of the old gods.";
+	private static readonly Regex ScrollEffectLine = new(
+		@"^<color=#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?>(?<effect>[A-Za-z]+(?: [A-Za-z]+)*)</color>\r?$",
+		RegexOptions.Compiled | RegexOptions.Multiline);
 
 	private static readonly ConditionalWeakTable<string, ItemDrop.ItemData> Sources = new();
 	private static readonly Regex RecycleTrashLine = new(
@@ -105,5 +122,33 @@ internal static class ItemTooltipPatch
 	{
 		return tooltip.StartsWith(description, StringComparison.Ordinal) &&
 			(tooltip.Length == description.Length || tooltip[description.Length] is '\r' or '\n');
+	}
+
+	internal static string TryTranslateTraderScrollEffect(string text)
+	{
+		if (string.IsNullOrEmpty(text) || text[0] is not ('强' or '守' or 'E' or 'W') ||
+			text.IndexOf('\n') < 0 || LocEngine.Get("p0kahontazz.immersivetrader") is not { Active: true, PrefabText: { } titles } trader)
+			return null;
+
+		// VNEI can redraw cached scrolls with an already localized description.
+		bool ward = text[0] is 'W' or '守';
+		string english = ward ? WardScroll : EnhancementScroll;
+		string nativeChinese = ward ? "守护卷轴。阅读它可召唤古老诸神的庇护。" : "强化卷轴。阅读它可召唤古老诸神的祝福。";
+		string description = trader.GlobalExact.TryGetValue(english, out var translated) ? translated : nativeChinese;
+		bool rawDescription = StartsWithDescription(text, english);
+		if ((!rawDescription && !StartsWithDescription(text, nativeChinese) && !StartsWithDescription(text, description)) ||
+			!LocEngine.ShouldTranslate())
+			return null;
+
+		foreach (Match line in ScrollEffectLine.Matches(text))
+		{
+			var effect = line.Groups["effect"];
+			if (!titles.TryGetValue(effect.Value + ScrollSuffix, out var title) || !title.EndsWith(ScrollSuffix, StringComparison.Ordinal))
+				continue;
+			string prefix = rawDescription ? description + text.Substring(english.Length, effect.Index - english.Length)
+				: text.Substring(0, effect.Index);
+			return prefix + title.Substring(0, title.Length - ScrollSuffix.Length) + text.Substring(effect.Index + effect.Length);
+		}
+		return null;
 	}
 }

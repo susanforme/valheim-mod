@@ -76,10 +76,11 @@
 | Bone Fragments | 白骨碎片 | 材料名称 |
 | Iron Scrap | 铁碎屑 | 材料名称 |
 | Raspberries | 覆盆子 | 食材名称 |
+| Poteitr | 洋芋儿 | 极北深境作物 |
 
-[游戏指南](https://wiki.biligame.com/valheim/How_to_play) · [建筑](https://wiki.biligame.com/valheim/%E5%BB%BA%E7%AD%91) · [护符](https://wiki.biligame.com/valheim/Trinkets) · [材料索引](https://wiki.biligame.com/valheim/%E7%81%B0%E7%9F%AE%E4%BA%BA%E4%B9%8B%E7%9C%BC)
+[游戏指南](https://wiki.biligame.com/valheim/How_to_play) · [建筑](https://wiki.biligame.com/valheim/%E5%BB%BA%E7%AD%91) · [护符](https://wiki.biligame.com/valheim/Trinkets) · [食物](https://wiki.biligame.com/valheim/%E9%A3%9F%E7%89%A9) · [游戏简中语言表](https://valheim-modding.github.io/Jotunn/data/localization/translations/Chinese.html) · [材料索引](https://wiki.biligame.com/valheim/%E7%81%B0%E7%9F%AE%E4%BA%BA%E4%B9%8B%E7%9C%BC)
 
-Balrond Shipyard 自有船型使用 `Knarr`、`Holk`、`Snekke`，图纸与配置沿用同一名称。 [进度指南](https://wiki.biligame.com/valheim/%E8%BF%9B%E5%BA%A6%E6%8C%87%E5%8D%97) · [符文石](https://wiki.biligame.com/valheim/%E7%AC%A6%E6%96%87%E7%9F%B3) · [Balrond Shipyard 1.8.5](https://thunderstore.io/c/valheim/p/Balrond/balrond_shipyard/v/1.8.5/)
+本整合包将 Balrond Shipyard 的三种自有船型译为「克纳尔商船」（Knarr）、「霍尔克巨船」（Holk）和「斯内克快船」（Snekke）。 [Balrond Shipyard 1.8.5](https://thunderstore.io/c/valheim/p/Balrond/balrond_shipyard/v/1.8.5/)
 
 ## 常见生物和首领
 

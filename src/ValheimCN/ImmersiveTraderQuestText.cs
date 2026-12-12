@@ -68,6 +68,16 @@ internal static class ImmersiveTraderQuestText
                 }
             }
             harmony.Patch(translate, postfix: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateNativeFallback)));
+            if (assembly.GetType("ImmersiveTrader.TreasureRegistry") is { } cargo &&
+                AccessTools.DeclaredMethod(cargo, "Register") is { } register)
+                harmony.Patch(register, transpiler: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateTraderNames)));
+            if (assembly.GetType("ImmersiveTrader.ShipUpgrades") is { } ships)
+            {
+                foreach (var nested in ships.GetNestedTypes(BindingFlags.NonPublic))
+                    foreach (var method in AccessTools.GetDeclaredMethods(nested))
+                        if (method.Name.StartsWith("<TraderNames>", StringComparison.Ordinal) && method.ReturnType == typeof(string))
+                            harmony.Patch(method, transpiler: new HarmonyMethod(typeof(ImmersiveTraderQuestText), nameof(TranslateTraderNames)));
+            }
             foreach (string name in new[] { "AddRow", "ShowDetails", "ShowStrip", "ShowSteps", "ShowStory", "StoryPages",
                 "RefreshPage", "RefreshDungeons", "ShowLog", "RefreshContracts", "AddContractRow", "ContractCancel" })
             {
@@ -231,6 +241,19 @@ internal static class ImmersiveTraderQuestText
 
     private static void SetText(Text label, string text) => label.text = Translate(text);
 
+    // Both the cargo origin and sail instructor list read the raw trader name before formatting.
+    private static IEnumerable<CodeInstruction> TranslateTraderNames(IEnumerable<CodeInstruction> instructions)
+    {
+        var translate = AccessTools.Method(typeof(ImmersiveTraderQuestText), nameof(Translate));
+        foreach (var instruction in instructions)
+        {
+            yield return instruction;
+            if (instruction.opcode == OpCodes.Callvirt && instruction.operand is MethodInfo getter &&
+                getter.DeclaringType?.FullName == TraderDefinitionType && getter.Name == "get_Name")
+                yield return new CodeInstruction(OpCodes.Call, translate);
+        }
+    }
+
     private static void TranslateName(ref string __result) => __result = Translate(__result);
 
     private static string TranslateActivityTitle(string title)
@@ -283,8 +306,14 @@ internal static class ImmersiveTraderQuestText
 
     private static void TranslateNativeFallback(string __0, ref string __result)
     {
-        if (__0 == __result && !string.IsNullOrEmpty(__0) && LocEngine.ShouldTranslate())
+        if (string.IsNullOrEmpty(__0) || string.IsNullOrEmpty(__result) || !LocEngine.ShouldTranslate())
+            return;
+
+        if (__0 == __result)
             __result = FindDictionaryText(__0) ?? __result;
+        // The native Chinese quest dialogue spells two names differently from its own NPC catalog.
+        else if (__result.IndexOf("米德卡", StringComparison.Ordinal) >= 0 || __result.IndexOf("特罗尔达德", StringComparison.Ordinal) >= 0)
+            __result = __result.Replace("米德卡", "米基").Replace("特罗尔达德", "特罗达德");
     }
 
     private static string Translate(string text)

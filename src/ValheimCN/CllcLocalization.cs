@@ -23,8 +23,22 @@ internal static class CllcLocalization
     private static FieldInfo instanceField;
     private static FieldInfo translationsField;
     private static FieldInfo languageField;
+    private static Localization englishAliasTable;
     private static bool installed;
     private static bool warned;
+
+    internal static bool IsEnglishAliasTable(Localization locale, Localization gameLocale)
+    {
+        // CLLC builds its YAML aliases from both the display locale and a separate English table.
+        // Checking the backing singleton avoids starting the game's language loader from this hook.
+        if (ReferenceEquals(locale, gameLocale))
+            return false;
+        if (englishAliasTable == null && Chainloader.PluginInfos.TryGetValue(PluginGuid, out var plugin) &&
+            plugin.Instance != null)
+            englishAliasTable = AccessTools.DeclaredField(plugin.Instance.GetType(), "englishLocalization")
+                ?.GetValue(null) as Localization;
+        return englishAliasTable != null && ReferenceEquals(locale, englishAliasTable);
+    }
 
     internal static void TryLateInstall()
     {

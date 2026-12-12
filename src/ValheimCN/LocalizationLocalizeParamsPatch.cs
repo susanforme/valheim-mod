@@ -10,9 +10,9 @@ namespace ValheimCN;
 })]
 internal static class LocalizationLocalizeParamsPatch
 {
-	private static void Prefix(string text, ref string[] words)
+	private static void Prefix(Localization __instance, Localization ___m_instance, string text, ref string[] words)
 	{
-		if (words == null || words.Length == 0)
+		if (words == null || words.Length == 0 || CllcLocalization.IsEnglishAliasTable(__instance, ___m_instance))
 		{
 			return;
 		}
