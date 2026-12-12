@@ -102,5 +102,18 @@
       "src": "Troubleshooting",
       "zh": "故障排查"
     }
-  }
+  },
+  "patterns": [
+    {
+      "scope": "local",
+      "pattern": "^Skill (.+) = ([-+\\d.,]+)$",
+      "replacement": "技能 $1 = $2",
+      "homes": [
+        "method:Jotunn.Managers.SkillManager.Skills_CheatRaiseSkill"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    }
+  ]
 }

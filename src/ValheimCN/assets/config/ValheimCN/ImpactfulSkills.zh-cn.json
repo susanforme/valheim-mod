@@ -2343,28 +2343,28 @@
         }
       },
       "SkillRates::1744388588SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 1744388588）"
       },
       "SkillRates::975010065SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 975010065）"
       },
       "SkillRates::522010913SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 522010913）"
       },
       "SkillRates::700319743SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 700319743）"
       },
       "SkillRates::1985940930SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 1985940930）"
       },
       "SkillRates::2103787594SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 2103787594）"
       },
       "SkillRates::630859644SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 630859644）"
       },
       "SkillRates::440728224SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 440728224）"
       },
       "SkillRates::SailingSkillGainRate": {
         "name": "航海技能成长速率（原版）",
@@ -2374,10 +2374,10 @@
         }
       },
       "SkillRates::876700693SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 876700693）"
       },
       "SkillRates::2018656253SkillGainRate": {
-        "name": ""
+        "name": "技能经验获取倍率（ID 2018656253）"
       },
       "SkillRates::2073600811SkillGainRate": {
         "name": "2073600811技能经验获取速度"
@@ -5847,6 +5847,14 @@
     }
   },
   "patterns": [
+    {
+      "pattern": "\\A(-?[0-9]+)SkillGainRate\\z",
+      "replacement": "技能经验获取倍率（ID ${1}）"
+    },
+    {
+      "pattern": "\\AHow fast the ([^\\r\\n]+?) skill is gained\\. 1 is the default rate, below 1 slows it down and 0 stops it being gained at all\\.(?:\\s*\\[Synced with Server\\])?\\z",
+      "replacement": "「${1}」的经验获取倍率。1 为默认速率，低于 1 时获得经验更慢，设为 0 时停止获得经验。"
+    },
     {
       "template": "Added plant cache entry: {0} growRadius={1:F2}",
       "replacement": "已添加植物缓存条目: {0} growRadius={1:F2}",

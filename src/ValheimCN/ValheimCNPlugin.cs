@@ -16,7 +16,7 @@ public class ValheimCNPlugin : BaseUnityPlugin
 
 	public const string NAME = "ValheimCN - 英灵汉化";
 
-	public const string VERSION = "1.3.20";
+	public const string VERSION = "1.3.28";
 
 	internal static ValheimCNPlugin Instance;
 
@@ -167,6 +167,11 @@ public class ValheimCNPlugin : BaseUnityPlugin
 			ImmersiveTraderGameplayText.TryLateInstall();
 			CompendiumPatch.TryLateInstall();
 			CllcLocalization.TryLateInstall();
+			PlanBuildHoverText.TryLateInstall();
+			ShipyardGameplayText.TryLateInstall();
+			ModDisplayText.TryLateInstall();
+			SeasonsDiagnosticsText.TryLateInstall();
+			GeneratedDropConfigText.TryLateInstall();
 			JotunnLocalizationTakeover.Tick();
 			PointDirectBridge.Tick();
 			FaceHookInstaller.Tick();

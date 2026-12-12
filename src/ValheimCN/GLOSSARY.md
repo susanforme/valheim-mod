@@ -1,6 +1,6 @@
 # ValheimCN 公共译名表
 
-编写 V4 词典和 MOD 原生语言文件时，可按英文原词查阅本表。原版概念参考仓库指定的 Wiki，MOD 自有术语沿用对应项目的既有译名。此表供开发时查阅。 [英灵神殿 Wiki](https://wiki.biligame.com/valheim/%E9%A6%96%E9%A1%B5)
+编写 V4 词典和 MOD 原生语言文件时，可按英文原词查阅本表。原版概念参考原版简体中文和仓库指定的 Wiki。MOD 专名沿用作者已有的简中译名，缺少来源时保留作者原名。 [英灵神殿 Wiki](https://wiki.biligame.com/valheim/%E9%A6%96%E9%A1%B5)
 
 ## 生物群系
 
@@ -63,14 +63,23 @@
 | Raft | 木筏 | 船只名称 |
 | Karve | 维京船 | 船只名称 |
 | Longship | 维京长船 | 船只名称 |
+| Drakkar / Ashlands Drakkar | 灰烬长船 | 原版灰烬之地船只。Balrond Shipyard 配置中的内部 ID `Drakkar` 指维京长船，`AshlandsDrakkar` 指灰烬长船 |
 | Trinket | 护符 | 装备类型 |
 | Finewood | 细木 | 材料名称 |
+| Coal | 木炭 | 材料名称 |
+| Ashwood (`Blackwood`) | 灰烬之木 | 材料名称 |
+| Yggdrasil Wood | 世界之树木 | 材料名称 |
+| Ceramic Plate | 瓷制胸甲 | 原版材料名称 |
+| Asksvin Hide | 灰烬刚鬣皮 | 材料名称 |
+| Vegvisir | 导向符文石 | 原版指示首领位置的符文石。引用符号图案时用「导向符文图案」 |
 | Leather Scraps | 皮碎片 | 材料名称 |
 | Bone Fragments | 白骨碎片 | 材料名称 |
 | Iron Scrap | 铁碎屑 | 材料名称 |
 | Raspberries | 覆盆子 | 食材名称 |
 
 [游戏指南](https://wiki.biligame.com/valheim/How_to_play) · [建筑](https://wiki.biligame.com/valheim/%E5%BB%BA%E7%AD%91) · [护符](https://wiki.biligame.com/valheim/Trinkets) · [材料索引](https://wiki.biligame.com/valheim/%E7%81%B0%E7%9F%AE%E4%BA%BA%E4%B9%8B%E7%9C%BC)
+
+Balrond Shipyard 自有船型使用 `Knarr`、`Holk`、`Snekke`，图纸与配置沿用同一名称。 [进度指南](https://wiki.biligame.com/valheim/%E8%BF%9B%E5%BA%A6%E6%8C%87%E5%8D%97) · [符文石](https://wiki.biligame.com/valheim/%E7%AC%A6%E6%96%87%E7%9F%B3) · [Balrond Shipyard 1.8.5](https://thunderstore.io/c/valheim/p/Balrond/balrond_shipyard/v/1.8.5/)
 
 ## 常见生物和首领
 

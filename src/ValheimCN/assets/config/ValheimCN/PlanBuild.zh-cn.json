@@ -1581,11 +1581,6 @@
       ]
     },
     {
-      "pattern": "^(\\[<color=yellow><b>[^<>\\r\\n]+</b></color>\\]) Toggle grid$",
-      "replacement": "$1 切换网格",
-      "scope": "global"
-    },
-    {
       "pattern": "^\\+ (.+?) and scroll for rectangle width$",
       "replacement": "+ $1 并滚轮以调整矩形宽度",
       "scope": "global"
@@ -1599,24 +1594,13 @@
       "pattern": "^\\+ (.+?) and scroll to tilt the marker for a slope$",
       "replacement": "+ $1 并滚轮以倾斜标记形成斜坡",
       "scope": "global"
-    },
-    {
-      "pattern": "^(保存|转移|传输|删除) Local 蓝图 (.+)$",
-      "replacement": "$1本地蓝图 $2",
-      "scope": "global"
-    },
-    {
-      "pattern": "^(保存|转移|传输|删除) Temporary 蓝图 (.+)$",
-      "replacement": "$1剪贴板蓝图 $2",
-      "scope": "global"
-    },
-    {
-      "pattern": "^(保存|转移|传输|删除) Server 蓝图 (.+)$",
-      "replacement": "$1服务器蓝图 $2",
-      "scope": "global"
     }
   ],
   "tokens": {
+    "valheimcn_planbuild_toggle_grid": {
+      "src": "Toggle grid",
+      "zh": "切换网格"
+    },
     "hud_snappoint": {
       "src": "Recreated Snappoint",
       "zh": "重建的吸附点"
@@ -1647,7 +1631,7 @@
     },
     "item_plan_hammer_description": {
       "src": "Plan the construction of pieces.",
-      "zh": "规划建造件的施工。"
+      "zh": "先放置建筑规划，之后再补齐材料施工。"
     },
     "plan_piece_hover_hold": {
       "src": "Hold",
@@ -1675,11 +1659,11 @@
     },
     "item_plan_piece_name": {
       "src": "$1 (Plan)",
-      "zh": "$1（规划）"
+      "zh": "$1 （规划）"
     },
     "item_plan_piece_description": {
       "src": "Plan the construction of a $1",
-      "zh": "规划 $1 的施工"
+      "zh": "放置 $1 的建造规划"
     },
     "piece_plan_totem": {
       "src": "Plan Totem",
@@ -1687,11 +1671,11 @@
     },
     "piece_plan_totem_desc": {
       "src": "Builds planned pieces in an area around it",
-      "zh": "在其周围区域内建造已规划的建造件"
+      "zh": "自动建造周围已规划的建造件。"
     },
     "piece_plan_totem_container": {
       "src": "Container",
-      "zh": "货箱"
+      "zh": "材料箱"
     },
     "piece_plan_totem_missing": {
       "src": "Missing crafting stations:",
@@ -1699,7 +1683,7 @@
     },
     "piece_plan_totem_connected": {
       "src": "$1 connected plans ($2 supported)",
-      "zh": "$1 个已连接的规划（$2 个已支撑）"
+      "zh": "连接了 $1 个规划建造件，其中 $2 个有支撑"
     },
     "piece_plan_totem_required": {
       "src": "Required materials:",
@@ -1715,7 +1699,7 @@
     },
     "piece_plan_totem_disabled": {
       "src": "Disabled",
-      "zh": "禁用"
+      "zh": "已禁用"
     },
     "piece_plan_delete": {
       "src": "Delete",
@@ -1783,7 +1767,7 @@
     },
     "piece_blueprint_select_desc": {
       "src": "$1 pieces",
-      "zh": "$1 个部件"
+      "zh": "$1 个建造件"
     },
     "piece_blueprint_select_snappoints_desc": {
       "src": "$1 snap point markers",
@@ -1799,7 +1783,7 @@
     },
     "piece_blueprint_select_add": {
       "src": "Add to blueprint selection",
-      "zh": "添加到蓝图选择"
+      "zh": "将建造件加入选区"
     },
     "piece_blueprint_select_add_desc": {
       "src": "Select the pieces you want to save as a blueprint with this tool. When you are happy with your selection, use the Save tool to create the blueprint.",
@@ -1807,7 +1791,7 @@
     },
     "piece_blueprint_select_remove": {
       "src": "Remove from blueprint selection",
-      "zh": "从蓝图选择中移除"
+      "zh": "将建造件移出选区"
     },
     "piece_blueprint_select_remove_desc": {
       "src": "Remove pieces from your current selection again if you don't want to include them in the blueprint.",
@@ -1819,7 +1803,7 @@
     },
     "piece_blueprint_select_edit_desc": {
       "src": "Copy, save or delete your current selection",
-      "zh": "复制、保存或删除你当前的选项"
+      "zh": "复制、保存或删除当前选中的建造件"
     },
     "msg_select_delete_disabled": {
       "src": "Deletion not allowed",
@@ -1827,7 +1811,7 @@
     },
     "msg_select_cut_disabled": {
       "src": "Cutout not allowed",
-      "zh": "不允许挖空"
+      "zh": "当前不允许剪切选中的建造件"
     },
     "piece_blueprint_snappoint": {
       "src": "Snap point marker",
@@ -1895,7 +1879,7 @@
     },
     "hud_bpcamera": {
       "src": "and scroll for camera distance",
-      "zh": "并滚轮以调整镜头距离"
+      "zh": "并滚动滚轮调整镜头距离"
     },
     "msg_bpcapture_save": {
       "src": "Save Blueprint ($1 pieces captured)",
@@ -1947,7 +1931,7 @@
     },
     "bp_mirrored_view": {
       "src": "$1 (mirrored)",
-      "zh": "$1（已镜像）"
+      "zh": "$1 （已镜像）"
     },
     "hud_bprotatepiece": {
       "src": "Rotate",
@@ -1955,7 +1939,7 @@
     },
     "hud_bpoffsetpiece": {
       "src": "Offset: ",
-      "zh": "偏移："
+      "zh": "位置偏移："
     },
     "msg_direct_build_disabled": {
       "src": "Direct build disabled",
@@ -1975,7 +1959,7 @@
     },
     "hud_bpcapture_vanilla": {
       "src": "Capture vanilla snap points",
-      "zh": "捕获原版吸附点"
+      "zh": "捕捉原版建造件的吸附点"
     },
     "hud_bpcapture_highlight": {
       "src": "Highlight selected pieces",
@@ -1983,7 +1967,7 @@
     },
     "hud_blueprint_select_add": {
       "src": "Add hovered",
-      "zh": "添加悬停项"
+      "zh": "加入光标指向的建造件"
     },
     "hud_blueprint_select_add_switch": {
       "src": "Switch to remove tool",
@@ -1995,7 +1979,7 @@
     },
     "hud_blueprint_select_add_connected": {
       "src": "Add connected",
-      "zh": "添加相连项"
+      "zh": "加入相连的建造件"
     },
     "hud_blueprint_select_add_between": {
       "src": "Select start and end piece",
@@ -2003,7 +1987,7 @@
     },
     "hud_blueprint_select_remove": {
       "src": "Remove hovered",
-      "zh": "移除悬停项"
+      "zh": "移出光标指向的建造件"
     },
     "hud_blueprint_select_remove_switch": {
       "src": "Switch to add tool",
@@ -2015,7 +1999,7 @@
     },
     "hud_blueprint_select_remove_connected": {
       "src": "Remove connected",
-      "zh": "移除相连项"
+      "zh": "移出相连的建造件"
     },
     "hud_blueprint_select_clear": {
       "src": "Clear selection",
@@ -2183,7 +2167,7 @@
     },
     "gui_bpmarket_name": {
       "src": "Name",
-      "zh": "昵称"
+      "zh": "蓝图名称"
     },
     "gui_bpmarket_name_placeholder": {
       "src": "Enter Name...",
@@ -2239,19 +2223,19 @@
     },
     "gui_bpmarket_working": {
       "src": "Working",
-      "zh": "运作中"
+      "zh": "处理中"
     },
     "gui_bpmarket_savebp": {
       "src": "Save $1 Blueprint $2",
-      "zh": "保存 $1 蓝图 $2"
+      "zh": "保存$1蓝图「$2」"
     },
     "gui_bpmarket_transferbp": {
       "src": "Transfer $1 Blueprint $2",
-      "zh": "传输 $1 蓝图 $2"
+      "zh": "传输$1蓝图「$2」"
     },
     "gui_bpmarket_deletebp": {
       "src": "Delete $1 Blueprint $2",
-      "zh": "删除 $1 蓝图 $2"
+      "zh": "删除$1蓝图「$2」"
     },
     "gui_bpmarket_pieces": {
       "src": "$1 pieces",
@@ -2267,7 +2251,7 @@
     },
     "msg_bpmarket_hosting": {
       "src": "You are hosting this world, your local blueprints are the server blueprints",
-      "zh": "你正在主持此世界，你的本地蓝图即为服务器蓝图"
+      "zh": "你是当前世界的房主，服务器蓝图列表和本地蓝图列表相同。"
     },
     "msg_bpmarket_admin_restricted": {
       "src": "Only admins can edit server blueprints",
@@ -2335,7 +2319,7 @@
     },
     "gui_terrainmod_paint": {
       "src": "Paint",
-      "zh": "地表"
+      "zh": "地表涂装"
     },
     "gui_terrainmod_cancel": {
       "src": "Cancel",
@@ -2371,7 +2355,7 @@
     },
     "gui_selection_clear": {
       "src": "Clear",
-      "zh": "清除"
+      "zh": "清空选区"
     },
     "gui_selection_cancel": {
       "src": "Cancel",

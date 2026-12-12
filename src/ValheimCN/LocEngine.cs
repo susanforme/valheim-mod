@@ -125,7 +125,7 @@ internal static class LocEngine
 
 	internal static readonly Dictionary<string, string> PluginNameOverrides = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-	private static readonly Dictionary<string, string> _pendingDictFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+	private static readonly Dictionary<string, (string File, string[] TargetGuids)> _pendingDictFiles = new(StringComparer.OrdinalIgnoreCase);
 
 	private static readonly HashSet<string> _loadedDictBases = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -343,7 +343,7 @@ internal static class LocEngine
 		Stopwatch stopwatch2 = Stopwatch.StartNew();
 		try
 		{
-			EmbeddedAssets.SeedMissing(configPath);
+			EmbeddedAssets.SyncConfigFiles(configPath);
 		}
 		catch (Exception ex)
 		{
@@ -365,7 +365,7 @@ internal static class LocEngine
 				num++;
 			}
 		}
-		LogInfo($"[ValheimCN] 初始化完成：总 {stopwatch.ElapsedMilliseconds} ms " + string.Format("（释放内置词典 {0} ms / 加载 {1} 条词典 {2} ms / 激活 {3} 条 {4} ms）", new object[5] { elapsedMilliseconds, Dicts.Count, elapsedMilliseconds2, num, elapsedMilliseconds3 }));
+		LogInfo($"[ValheimCN] 初始化完成：总 {stopwatch.ElapsedMilliseconds} ms " + string.Format("（准备配置 {0} ms / 加载 {1} 份内置词典 {2} ms / 激活 {3} 份 {4} ms）", new object[5] { elapsedMilliseconds, Dicts.Count, elapsedMilliseconds2, num, elapsedMilliseconds3 }));
 		if (!ValheimCNPlugin.InfoMuted)
 		{
 			try
@@ -386,28 +386,35 @@ internal static class LocEngine
 		_pendingDictFiles.Clear();
 		_loadedDictBases.Clear();
 		Diagnostics.Reset();
-		string[] files;
 		try
 		{
-			files = Directory.GetFiles(DictDir, "*.json", SearchOption.AllDirectories);
+			foreach (string file in EmbeddedAssets.DictionaryNames())
+			{
+				string name = DictFileBaseName(file);
+				if (name != null && !_pendingDictFiles.ContainsKey(name))
+				{
+					string[] targetGuids = Array.Empty<string>();
+					try
+					{
+						targetGuids = SplitGuids(EmbeddedAssets.ReadDictionaryTargetGuid(file));
+					}
+					catch (Exception ex)
+					{
+						_logger?.LogWarning("读取内置词典 " + file + " 的目标插件失败：" + ex.Message);
+					}
+					_pendingDictFiles[name] = (file, targetGuids);
+				}
+			}
 		}
 		catch (Exception ex)
 		{
-			_logger?.LogWarning("读取词典目录失败：" + ex.Message);
+			_logger?.LogWarning("读取 DLL 内置词典目录失败：" + ex.Message);
 			return;
-		}
-		for (int i = 0; i < files.Length; i++)
-		{
-			string text = DictFileBaseName(files[i]);
-			if (text != null && !_pendingDictFiles.ContainsKey(text))
-			{
-				_pendingDictFiles[text] = files[i];
-			}
 		}
 		int count = _pendingDictFiles.Count;
 		SweepPending();
 		Diagnostics.Flush(DictDir);
-		LogInfo("[ValheimCN] 词典硬闸：目录 " + count + " 份，本次装载 " + _loadedDictBases.Count + " 份（其余待其目标 DLL 加载后懒装）。");
+		LogInfo("[ValheimCN] 内置词典 " + count + " 份，本次装载 " + _loadedDictBases.Count + " 份（其余待对应 MOD 加载）。");
 	}
 
 	private static string DictFileBaseName(string file)
@@ -474,27 +481,22 @@ internal static class LocEngine
 		{
 			return 0;
 		}
-		List<KeyValuePair<string, string>> list = null;
-		foreach (KeyValuePair<string, string> pendingDictFile in _pendingDictFiles)
+		List<string> loaded = null;
+		foreach (var pending in _pendingDictFiles)
 		{
-			if (hashSet.Contains(pendingDictFile.Key))
-			{
-				if (list == null)
-				{
-					list = new List<KeyValuePair<string, string>>();
-				}
-				list.Add(pendingDictFile);
-			}
+			if (hashSet.Contains(pending.Key) || Array.Exists(pending.Value.TargetGuids, hashSet.Contains))
+				(loaded ??= new List<string>()).Add(pending.Key);
 		}
-		if (list == null)
+		if (loaded == null)
 		{
 			return 0;
 		}
 		int num = 0;
-		for (int i = 0; i < list.Count; i++)
+		foreach (string name in loaded)
 		{
-			_pendingDictFiles.Remove(list[i].Key);
-			if (LoadOneDict(list[i].Value))
+			string file = _pendingDictFiles[name].File;
+			_pendingDictFiles.Remove(name);
+			if (LoadOneDict(file))
 			{
 				num++;
 			}
@@ -510,7 +512,7 @@ internal static class LocEngine
 	{
 		try
 		{
-			ModDictionary modDictionary = Parse(File.ReadAllText(file, Encoding.UTF8), file);
+			ModDictionary modDictionary = Parse(EmbeddedAssets.ReadDictionary(file), file);
 			if (modDictionary == null)
 			{
 				return false;
@@ -544,34 +546,9 @@ internal static class LocEngine
 		}
 	}
 
-	private static JObject ReadDictionary(string json, string path)
-	{
-		JObject installed = JObject.Parse(json);
-		if (!(installed["meta"] is JObject installedMeta) || (int?)installedMeta["schema"] != 4)
-		{
-			return installed;
-		}
-		string packagedJson = EmbeddedAssets.ReadDictionary(Path.GetFileName(path));
-		if (packagedJson == null || string.Equals(packagedJson, json, StringComparison.Ordinal))
-		{
-			return installed;
-		}
-
-		JObject packaged = JObject.Parse(packagedJson);
-		if (!string.Equals((string?)packaged["meta"]?["targetGuid"], (string?)installedMeta["targetGuid"], StringComparison.OrdinalIgnoreCase))
-		{
-			return installed;
-		}
-
-		// Load new bundled entries even when an earlier DLL already seeded this file.
-		// Installed translations keep precedence, and the file is never rewritten.
-		packaged.Merge(installed, new JsonMergeSettings { MergeArrayHandling = MergeArrayHandling.Union });
-		return packaged;
-	}
-
 	private static ModDictionary Parse(string json, string path)
 	{
-		JObject jObject = ReadDictionary(json, path);
+		JObject jObject = JObject.Parse(json);
 		ModDictionary modDictionary = new ModDictionary
 		{
 			FilePath = path
@@ -594,7 +571,7 @@ internal static class LocEngine
 		int? num = (int?)jObject2["schema"];
 		if (jObject2 == null || num != 4)
 		{
-			LogInfo(Path.GetFileName(path) + "：非 V4 词典（schema≠4）——旧格式已退役，请重导。");
+			LogInfo(Path.GetFileName(path) + "：内置词典的 schema 必须为 4。");
 			return null;
 		}
 		ParseDict(jObject, modDictionary);
@@ -604,6 +581,15 @@ internal static class LocEngine
 
 	private static void ParseExtras(JObject root, ModDictionary d)
 	{
+		if (root["prefabText"] is JObject prefabText)
+		{
+			d.PrefabText = new Dictionary<string, string>(StringComparer.Ordinal);
+			foreach (var entry in prefabText)
+			{
+				if (entry.Key.Length > 0 && entry.Value.Type == JTokenType.String && (string?)entry.Value is { Length: > 0 } translated)
+					d.PrefabText[entry.Key] = translated;
+			}
+		}
 		if (root["patterns"] is JArray arr)
 		{
 			ParseRegexArray(arr, d, d.GlobalRegexes);
@@ -1371,6 +1357,7 @@ internal static class LocEngine
 		_nextActivationCheck = Time.realtimeSinceStartup + (flag5 ? 0.1f : 5f);
 		if (activationChanged || flag4)
 		{
+			PrefabDisplayText.Rebuild(Dicts);
 			ActivationStamp++;
 		}
 	}
@@ -1802,8 +1789,18 @@ internal static class LocEngine
 		{
 			return text;
 		}
-		text = ResolveOfficialTokens(text) ?? text;
 		RefreshActiveStateIfStale();
+		if (text[0] is '$' or '[' && PlanBuildHoverText.TryTranslateTitle(text) is string planTitle)
+		{
+			_lastHitSource = "attributed";
+			return planTitle;
+		}
+		if (text[0] == '$' && PrefabDisplayText.TryTranslate(text) is string prefabTokenText)
+		{
+			_lastHitSource = "attributed";
+			return prefabTokenText;
+		}
+		text = ResolveOfficialTokens(text) ?? text;
 		try
 		{
 			string text2 = TryAttributedTier(text, host);
@@ -1816,6 +1813,11 @@ internal static class LocEngine
 		catch (Exception)
 		{
 			NoteSilent("LocEngine.TryAttributedTier");
+		}
+		if (PrefabDisplayText.TryTranslate(text) is string prefabText)
+		{
+			_lastHitSource = "attributed";
+			return prefabText;
 		}
 		try
 		{
@@ -2740,7 +2742,7 @@ internal static class LocEngine
 		{
 			try
 			{
-				string text5 = TryUnattributedGlobalExact(text);
+				string text5 = PrefabDisplayText.TryTranslate(text) ?? TryUnattributedGlobalExact(text);
 				if (text5 != null)
 				{
 					text3 = text5;
@@ -2811,6 +2813,10 @@ internal static class LocEngine
 		if (string.IsNullOrEmpty(result))
 		{
 			return result;
+		}
+		if (result[0] is '$' or '[' && PlanBuildHoverText.TryTranslateTitle(result) is string planTitle)
+		{
+			return planTitle;
 		}
 		bool flag = DebugMatch(rawInput) || DebugMatch(result);
 		if (flag && DebugLogged.Add("lin|" + rawInput))

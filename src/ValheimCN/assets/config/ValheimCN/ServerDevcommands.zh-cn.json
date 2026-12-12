@@ -4221,6 +4221,17 @@
   },
   "patterns": [
     {
+      "pattern": "(?s)\\A([^:\\r\\n]+): Not saved until the file is fixed\\. (.*)\\z",
+      "replacement": "$1 有错误，修复后才能保存。 $2",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:ServerDevcommands.Yaml.CanSave"
+      ]
+    },
+    {
       "template": "Calmed {0} creatures.",
       "replacement": "已让 {0} 只生物平静下来。",
       "scope": "local",

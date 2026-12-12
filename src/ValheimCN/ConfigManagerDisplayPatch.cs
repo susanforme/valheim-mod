@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using BepInEx.Configuration;
 using HarmonyLib;
+using UnityEngine;
 
 namespace ValheimCN;
 
@@ -58,6 +59,20 @@ internal static class ConfigManagerDisplayPatch
 					ValheimCNPlugin.Warn("配置管理器界面汉化跳过 " + method.Name + "：" + ex.Message);
 				}
 			}
+		}
+
+		var fieldDrawer = managerType.Assembly.GetType("ConfigurationManager.SettingFieldDrawer");
+		var optionContent = fieldDrawer == null ? null : AccessTools.DeclaredMethod(fieldDrawer, "ObjectToGuiContent", new[] { typeof(object) });
+		if (optionContent?.ReturnType == typeof(GUIContent))
+			harmony.Patch(optionContent, postfix: new HarmonyMethod(typeof(ConfigManagerDisplayPatch), nameof(TranslateNullOption)));
+	}
+
+	private static void TranslateNullOption(object __0, GUIContent __result)
+	{
+		if (__0 == null && __result?.text == "NULL" && LocEngine.ConfigUiEnabled &&
+			LocEngine.Get(PluginGuid) is { Active: true } dictionary && dictionary.TranslateGlobal(__result.text) is string text)
+		{
+			__result.text = text;
 		}
 	}
 

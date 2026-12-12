@@ -207,6 +207,11 @@
       }
     }
   },
+  "prefabText": {
+    "Offering": "供品",
+    "Submit Offering": "献上供品",
+    "Surtling Offering": "焰灵供品"
+  },
   "strings": {
     "Meadows": {
       "src": "Meadows",
@@ -3315,6 +3320,18 @@
     }
   },
   "patterns": [
+    {
+      "pattern": "(?s)\\A(.*\\n)?Shipments \\(<color=yellow>([0-9]+)</color>\\):(.*)\\z",
+      "replacement": "${1}托运（<color=yellow>$2</color>）：$3",
+      "scope": "local",
+      "faces": [
+        "api:Text.set_text"
+      ],
+      "homes": [
+        "method:More_World_Locations_AIO.Port/PortInfo.GetTooltip",
+        "method:More_World_Locations_AIO.PortUI/RightPanel.SetBodyText"
+      ]
+    },
     {
       "pattern": "(?s)^(.*\\n)?More_World_Locations_AIO Installed: ([^\\r\\n]+)\\r?\\n Needed: ([^\\r\\n]+)(\\r?\\n.*)?$",
       "replacement": "$1更多世界地点已安装版本：$2\n所需版本：$3$4",

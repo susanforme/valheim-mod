@@ -443,6 +443,14 @@
   },
   "patterns": [
     {
+      "pattern": "\\A((?:\\r?\\n)?\\[<color=yellow><b>[^\\r\\n]+\\+[^\\r\\n]+</b></color>\\])[ \\t]+(?:\\$piece_smelter_add|[\\p{L}]+(?:[ \\t]+[\\p{L}]+)*)[ \\t]+max[ \\t]*\\z",
+      "replacement": "$1 加满",
+      "scope": "local",
+      "homes": [
+        "method:CraftFromContainers.BepInExPlugin/Smelter_OnHoverAddFuel_Patch.Postfix"
+      ]
+    },
+    {
       "template": "String used to show required and available resources. {0} is replaced by how much is available, and {1} is replaced by how much is required. Set to nothing to leave it as default.",
       "replacement": "用于显示所需与现有资源的字符串。{0} 会替换为现有数量，{1} 会替换为所需数量。留空则保持默认。",
       "scope": "local",

@@ -107,6 +107,7 @@ internal static class ConfigManagerPatches
 				_applied = true;
 				CmStaticLocalizer.Install(harmony);
 				ConfigManagerDisplayPatch.Install(harmony, type3);
+				SpawnThatConfigDisplay.Install(harmony, type.Assembly);
 				ValheimCNPlugin.Log("已挂载配置界面汉化补丁（条目名 / 分组标题 / 悬停提示；下拉框值不翻）。");
 			}
 		}

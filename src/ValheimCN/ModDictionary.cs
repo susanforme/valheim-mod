@@ -100,6 +100,8 @@ internal sealed class ModDictionary
 
 	public readonly Dictionary<string, string> DeclaredTokens = new Dictionary<string, string>(StringComparer.Ordinal);
 
+	internal Dictionary<string, string> PrefabText;
+
 	public I18nInject I18n;
 
 	public readonly Dictionary<string, string> I18nMap = new Dictionary<string, string>(StringComparer.Ordinal);

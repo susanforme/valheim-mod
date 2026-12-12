@@ -116,12 +116,17 @@ internal static class TextApiPatches
 			if (ConsoleDisplayLines.TryGetValue(__0, out _))
 				return;
 			string display = LocEngine.SanitizeOutput(__0, LocEngine.TranslateViaFace(__0, __instance, "api:Terminal.AddString"));
-			if (display != __0)
-				ConsoleDisplayLines.Add(__0, display);
+			RememberConsoleDisplay(__0, display);
 		}
 		catch
 		{
 		}
+	}
+
+	internal static void RememberConsoleDisplay(string text, string display)
+	{
+		if (display != text)
+			ConsoleDisplayLines.GetValue(text, _ => display);
 	}
 
 	private static string DisplayConsoleLine(string text, Terminal terminal)

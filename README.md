@@ -58,7 +58,7 @@ dist-mod/     独立 MOD ZIP
 
 ZIP 根目录包含 `manifest.json`、`README.md`、`icon.png` 和 `plugins/`。包里只有项目自身的 DLL。BepInEx 和 ConfigurationManager 的版本写在 `dependencies` 中，由支持 Thunderstore 的 MOD 管理器处理。用整合包 Workflow 的 `Url` 来源导入这个 ZIP 时，依赖版本仍由整合包清单指定。
 
-ValheimCN 的 `assets/` 会嵌入插件 DLL，插件启动时会把缺失的词库和配置补到 BepInEx 的配置目录。升级后会加载 DLL 内新增的词条，磁盘词典中已有的词条优先。项目需要 .NET 10 SDK，编译引用由 NuGet 恢复。本地构建 ZIP 的命令如下。
+ValheimCN 的 `assets/` 嵌入插件 DLL，汉化词典直接从 DLL 加载。对于需要从 BepInEx 配置目录读取语言文件的 MOD，插件会同步随包分发的语言文件。其他配置只在缺失时补齐。项目需要 .NET 10 SDK，编译引用由 NuGet 恢复。本地构建 ZIP 的命令如下。
 
 ```powershell
 pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN

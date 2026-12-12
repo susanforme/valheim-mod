@@ -21709,6 +21709,13 @@
     "Drops from": {
       "src": "Drops from",
       "zh": "掉落来源"
+    },
+    "Level scaling drop amount": {
+      "src": "Level scaling drop amount",
+      "zh": "掉落数量随生物等级增加",
+      "faces": [
+        "api:GUILayout.Toggle"
+      ]
     }
   },
   "patterns": [
@@ -21730,6 +21737,17 @@
       "template": "{0} drops from this creature.",
       "replacement": "此生物可以掉落 {0}。",
       "scope": "local"
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Warfare\\ Installed:\\ 1\\.9\\.6\\r?\\n[ \\t]*Needed:[ \\t]*([^\\r\\n]+)(\\r?\\n.*)?$",
+      "replacement": "$1已安装 Warfare（版本：1.9.6）。\n服务器要求安装 Warfare（版本：$2）。$3",
+      "scope": "local",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "homes": [
+        "method:Warfare.ShowConnectionError.Postfix"
+      ]
     }
   ],
   "tokens": {

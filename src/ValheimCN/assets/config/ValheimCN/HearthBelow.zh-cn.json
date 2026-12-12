@@ -823,6 +823,116 @@
       "faces": [
         "api:Terminal.AddString"
       ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Heightmap at (.+) width=(\\d+) scale=(\\S+)$",
+      "replacement": "高度图位置：$1，宽度：$2，缩放：$3",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*material: (.+) shader: (.+)$",
+      "replacement": "  材质：$1，着色器：$2",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*tex (.+): '([^']*)' wrapU=(\\S+) wrapV=(\\S+)$",
+      "replacement": "  纹理 $1：「$2」，U 轴环绕：$3，V 轴环绕：$4",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*HearthBelow chunk meshes: (\\d+) shown$",
+      "replacement": "  当前显示 $1 个地下家园区块网格",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*(.+): verts=(\\d+) tris=(\\d+)(.*)$",
+      "replacement": "  $1：顶点 $2，三角形 $3$4",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Cross-zone hole check \\(weld (\\S+)\\): (\\d+) zone\\(s\\), (\\d+) welded edge\\(s\\), (\\d+) unclosed edge\\(s\\) within 24m\\.$",
+      "replacement": "跨区域孔洞检查（焊接容差 $1）：24 米内有 $2 个区域、$3 条已焊接边、$4 条未闭合边。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Holes"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*zone (\\S+) @ (.+)$",
+      "replacement": "  区域 $1，位置 $2",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Holes"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^\\s*\\[(\\d+)x zones=(.+?)\\] (.+) -> (.+)$",
+      "replacement": "  [$1 条，区域=$2] $3 → $4",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Holes"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Here: zone voxelized (\\w+), standing on carved ground (\\w+), saved ops in zone (\\d+)$",
+      "replacement": "当前位置：区域已体素化 $1，脚下地面已挖掘 $2，区域内已记录 $3 次改动",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Sharing the terrain pipeline with: (.+)$",
+      "replacement": "同时修改地形处理流程的模组：$1",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
     }
   ],
   "tokens": {
@@ -901,6 +1011,68 @@
       "zh": "hearthbelow - hearthbelow [carve|fill|raise|flatten|smooth|restore|remesh|meshinfo|holes|show|weather|admin|preview|compat|info] - 地下家园挖掘命令",
       "homes": [
         "api:Terminal.AddString"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "(Outside weather)": {
+      "src": "(Outside weather)",
+      "zh": "（室外天气）",
+      "homes": [
+        "method:HearthBelow.HearthBelowPlugin.DrawEnvironment"
+      ]
+    },
+    "  no voxel zone here (this ground is pure vanilla)": {
+      "src": "  no voxel zone here (this ground is pure vanilla)",
+      "zh": "  此处没有体素区域，地形完全使用原版数据。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.MeshInfo"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "HearthBelow 0.7.1 - terrain compatibility": {
+      "src": "HearthBelow 0.7.1 - terrain compatibility",
+      "zh": "地下家园 0.7.1 - 地形兼容性",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "No other mod is patching these. Terrain conflicts are unlikely.": {
+      "src": "No other mod is patching these. Terrain conflicts are unlikely.",
+      "zh": "没有其他模组修改这些方法，发生地形冲突的可能性较低。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "What that means where you are standing:": {
+      "src": "What that means where you are standing:",
+      "zh": "对当前位置的影响：",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Order decides who wins. If digging misbehaves only with the other mod loaded, this list is the short list of suspects.": {
+      "src": "Order decides who wins. If digging misbehaves only with the other mod loaded, this list is the short list of suspects.",
+      "zh": "模组的执行顺序决定哪个修改生效。若挖掘只在加载其他模组时出现异常，可排查以上模组。",
+      "homes": [
+        "method:HearthBelow.Diagnostics.HearthBelowCommand.Run"
       ],
       "faces": [
         "api:Terminal.AddString"

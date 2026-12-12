@@ -2691,7 +2691,7 @@
     },
     "Blackwood": {
       "src": "Blackwood",
-      "zh": "黑木",
+      "zh": "灰烬之木",
       "homes": [
         "method:EnchantingTableUpgrades.EnsureStorageDefaults"
       ],
@@ -10748,7 +10748,7 @@
     },
     "mod_epicloot_bounties_tooltip": {
       "src": "Travel to the <color=#31eb41>$1</color> and locate $2 the <color=#f03232>$3</color>. $4. Return to me when it is done.",
-      "zh": "前往<color=#31eb41>$1</color>并找到$2<color=#f03232>$3</color>。$4。完成后回到我这里。",
+      "zh": "前往<color=#31eb41>$1</color>并找到 $2 <color=#f03232>$3</color>。 $4 。完成后回来见我。",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -10959,7 +10959,7 @@
     },
     "mod_epicloot_merchant_refreshdays": {
       "src": "Every $1 in-game days",
-      "zh": "每$1个游戏日",
+      "zh": "每 $1 个游戏日",
       "zhsrc": "official-token",
       "seg": "tips"
     },
@@ -18013,7 +18013,7 @@
     },
     "mod_epicloot_set_activationkey_gamepad": {
       "src": "Activation key: $1 (gamepad: $2)",
-      "zh": "激活键：$1（手柄：$2）",
+      "zh": "激活键：$1 （手柄：$2 ）",
       "seg": "tips"
     },
     "mod_epicloot_set_activationkey_none": {
@@ -25064,6 +25064,46 @@
       "src": "Logging::Log Level",
       "zh": "日志::日志级别",
       "from": "legacy"
+    },
+    "> Usage: runestone <rarity> <effect> <value> [amount: 1-100]": {
+      "src": "> Usage: runestone <rarity> <effect> <value> [amount: 1-100]",
+      "zh": "> 用法：runestone <rarity> <effect> <value> [amount: 1-100]",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:EpicLoot.TerminalManager.SpawnRunestone"
+      ]
+    },
+    "> Enter a world with a player first.": {
+      "src": "> Enter a world with a player first.",
+      "zh": "> 请先进入世界并载入角色。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:EpicLoot.TerminalManager.SpawnRunestone"
+      ]
+    },
+    "> Value must be a finite number. Use a period for decimals.": {
+      "src": "> Value must be a finite number. Use a period for decimals.",
+      "zh": "> 数值必须是有限数，小数请使用英文句点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:EpicLoot.TerminalManager.SpawnRunestone"
+      ]
+    },
+    "> Amount must be a whole number from 1 to 100.": {
+      "src": "> Amount must be a whole number from 1 to 100.",
+      "zh": "> 数量必须是 1 至 100 之间的整数。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:EpicLoot.TerminalManager.SpawnRunestone"
+      ]
     }
   },
   "patterns": [
@@ -25428,7 +25468,7 @@
     },
     {
       "template": "The level the {0} feature starts at on a new enchanting table. -1 = locked until upgraded.",
-      "replacement": "",
+      "replacement": "新建附魔台上{0}功能的初始等级。设为 -1 时需要升级才会解锁。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -25440,7 +25480,7 @@
     },
     {
       "template": "{0} default level",
-      "replacement": "",
+      "replacement": "{0}的默认等级",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -25452,7 +25492,7 @@
     },
     {
       "template": "The highest level the {0} feature can be upgraded to. The upgrade costs below list one level per step up to it: raising it adds levels that start as a copy of the level below, and their bonus repeats the top level's until UpgradeValues is edited in the file. Lowering it hides the levels above, which stay in the file.",
-      "replacement": "",
+      "replacement": "设置{0}功能可升到的最高等级。下方逐级列出升级消耗。提高上限后，新等级会先复制前一级，在修改文件中的 UpgradeValues 前继续沿用原最高等级的加成。调低上限只会隐藏超出上限的等级，文件仍会保留这些等级。",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -25464,7 +25504,7 @@
     },
     {
       "template": "{0} max level",
-      "replacement": "",
+      "replacement": "{0}的最高等级",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -25476,7 +25516,7 @@
     },
     {
       "template": "Level {0}",
-      "replacement": "",
+      "replacement": "等级 {0}",
       "scope": "local",
       "evidence": "corpus",
       "slotSrc": [
@@ -25488,7 +25528,7 @@
     },
     {
       "template": "<i>... {0} more. Type to filter the list.</i>",
-      "replacement": "",
+      "replacement": "<i>还有 {0} 项。输入文字可筛选。</i>",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -25500,7 +25540,7 @@
     },
     {
       "template": "Epic Loot - {0}  (Page {1} of {2})",
-      "replacement": "",
+      "replacement": "史诗战利品 - {0}（第 {1}/{2} 页）",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -25514,7 +25554,7 @@
     },
     {
       "template": "Total {0}% (should be 100%)",
-      "replacement": "",
+      "replacement": "合计 {0}%（合计应为 100%）",
       "scope": "local",
       "evidence": "scan",
       "slotSrc": [
@@ -26109,7 +26149,7 @@
     },
     {
       "template": "Ability Hotkey {0}",
-      "replacement": "",
+      "replacement": "能力快捷键 {0}",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26118,7 +26158,7 @@
     },
     {
       "template": "{0}: the default level must not exceed the max level.",
-      "replacement": "",
+      "replacement": "{0}的默认等级不得高于最高等级。",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26145,7 +26185,7 @@
     },
     {
       "template": "{0} {1} cost",
-      "replacement": "",
+      "replacement": "{0} {1}的消耗",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26163,7 +26203,7 @@
     },
     {
       "template": "Ability Hotkey {0} must not be empty.",
-      "replacement": "",
+      "replacement": "能力快捷键 {0}不能为空。",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26172,7 +26212,7 @@
     },
     {
       "template": "Ability Hotkey {0}: '{1}' is not a key name the game recognises.",
-      "replacement": "",
+      "replacement": "能力快捷键 {0}中的“{1}”不是游戏可以识别的按键名。",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26199,7 +26239,7 @@
     },
     {
       "template": "{0}: count {1} must be between {2} and {3}.",
-      "replacement": "",
+      "replacement": "{0}的数量 {1} 必须介于 {2} 与 {3} 之间。",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26208,7 +26248,7 @@
     },
     {
       "template": "{0}: count {1} must be {2} or more.",
-      "replacement": "",
+      "replacement": "{0}的数量 {1} 不得少于 {2}。",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -26217,7 +26257,7 @@
     },
     {
       "template": "{0}: count {1} is listed twice.",
-      "replacement": "",
+      "replacement": "{0}的数量 {1} 重复填写。",
       "scope": "local",
       "evidence": "scan",
       "homes": [
@@ -27214,6 +27254,62 @@
       "evidence": "scan",
       "homes": [
         "method:EpicLoot.Config.ELConfig.CreateConfigValues"
+      ]
+    },
+    {
+      "pattern": "^> Unknown rarity '([^'\\r\\n]+)'\\. Use ([^\\r\\n]+)\\.$",
+      "replacement": "> 未知稀有度“$1”。请使用 $2。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^> Unknown effect '([^'\\r\\n]+)'\\. Use Tab to select an effect ID\\.$",
+      "replacement": "> 未知效果“$1”。请按 Tab 选择效果 ID。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^> Effect '([^'\\r\\n]+)' has no numeric strength\\. Use value 1\\.$",
+      "replacement": "> 效果“$1”没有可调强度。请输入 1。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^> Could not find runestone prefab '([^'\\r\\n]+)'\\.$",
+      "replacement": "> 找不到符文石预制件“$1”。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^> Failed to get shard prefab '([^'\\r\\n]+)'\\.$",
+      "replacement": "> 找不到碎片预制件“$1”。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^> Spawned (\\d+) shard\\(s\\)\\.$",
+      "replacement": "> 已生成 $1 块碎片。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "^> Spawned (\\d+) ([^\\r\\n]+) with ([^\\r\\n]+) = ([^\\r\\n]+)\\.$",
+      "replacement": "> 已生成 $1 个$2，$3 = $4。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
       ]
     }
   ],
@@ -29553,7 +29649,7 @@
     },
     "mod_epicloot_set_activationkey_gamepad": {
       "src": "Activation key: $1 (gamepad: $2)",
-      "zh": "激活键：$1（手柄：$2）"
+      "zh": "激活键：$1 （手柄：$2 ）"
     },
     "mod_epicloot_set_activationkey_none": {
       "src": "Activation key: none bound (Abilities config section)",
@@ -32697,6 +32793,10 @@
       "src": "Unidentified Ashlands Gear",
       "zh": "未鉴定的灰烬之地装备"
     },
+    "mod_epicloot_unidentified_ashlands": {
+      "src": "Unidentified Ashlands Gear",
+      "zh": "未鉴定的灰烬之地装备"
+    },
     "mod_epicloot_unidentified_Meadows": {
       "src": "Unidentified Meadows Gear",
       "zh": "未鉴定的青青草原装备"
@@ -34864,7 +34964,7 @@
     },
     "mod_epicloot_bounties_tooltip": {
       "src": "Travel to the <color=#31eb41>$1</color> and locate $2 the <color=#f03232>$3</color>. $4. Return to me when it is done.",
-      "zh": "前往<color=#31eb41>$1</color>并找到$2<color=#f03232>$3</color>。$4。完成后回到我这里。"
+      "zh": "前往<color=#31eb41>$1</color>并找到 $2 <color=#f03232>$3</color>。 $4 。完成后回来见我。"
     },
     "mod_epicloot_bounties_tooltip_available": {
       "src": "Available",
@@ -35009,7 +35109,7 @@
     },
     "mod_epicloot_merchant_refreshdays": {
       "src": "Every $1 in-game days",
-      "zh": "每$1个游戏日"
+      "zh": "每 $1 个游戏日"
     },
     "mod_epicloot_merchant_rollovertime": {
       "src": "Rollover Time: Midnight",

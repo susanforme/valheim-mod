@@ -924,6 +924,126 @@
       "faces": [
         "api:GUILayout.Label"
       ]
+    },
+    "CLLC console commands - use 'cllc' followed by one of the following options": {
+      "src": "CLLC console commands - use 'cllc' followed by one of the following options",
+      "zh": "CLLC 控制台命令。在 cllc 后输入下列子命令。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "killhighstars [stars] - removes all nearby creatures with at least stars. Default stars is 6.": {
+      "src": "killhighstars [stars] - removes all nearby creatures with at least stars. Default stars is 6.",
+      "zh": "killhighstars [stars] - 移除附近所有达到指定星级的生物。默认星级为 6。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "killall - removes all nearby creatures": {
+      "src": "killall - removes all nearby creatures",
+      "zh": "killall - 移除附近的所有生物。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "worldlevel - displays the current world level": {
+      "src": "worldlevel - displays the current world level",
+      "zh": "worldlevel - 显示当前世界等级。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "sectorkills - displays the creatures killed in the current sector": {
+      "src": "sectorkills - displays the creatures killed in the current sector",
+      "zh": "sectorkills - 显示当前区域击杀的生物数量。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "resetsector - resets all nearby creature sectors": {
+      "src": "resetsector - resets all nearby creature sectors",
+      "zh": "resetsector - 重置附近所有生物区域。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "starchance [creature] - displays the current star chances. Optionally for a specific creature.": {
+      "src": "starchance [creature] - displays the current star chances. Optionally for a specific creature.",
+      "zh": "starchance [creature] - 显示当前各星级的生成概率。可指定某种生物。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "spawn [creature] [level] [affix] [extraeffect] [infusion] - spawns a creature with the provided properties.": {
+      "src": "spawn [creature] [level] [affix] [extraeffect] [infusion] - spawns a creature with the provided properties.",
+      "zh": "spawn [creature] [level] [affix] [extraeffect] [infusion] - 按给定属性生成生物。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "You are not allowed to use this command on this server.": {
+      "src": "You are not allowed to use this command on this server.",
+      "zh": "此服务器没有授予你使用该命令的权限。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "Removed all nearby creatures": {
+      "src": "Removed all nearby creatures",
+      "zh": "已移除附近的所有生物。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "Reset all nearby creature sectors": {
+      "src": "Reset all nearby creature sectors",
+      "zh": "已重置附近所有生物区域。",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    "Current star chances:": {
+      "src": "Current star chances:",
+      "zh": "当前各星级的生成概率：",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
     }
   },
   "patterns": [
@@ -958,6 +1078,83 @@
       "homes": [
         "method:ServerSync.VersionCheck.ShowConnectionError"
       ]
+    },
+    {
+      "pattern": "^Removed all nearby creatures with at least (\\d+) stars$",
+      "replacement": "已移除附近所有达到 $1 星的生物。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    {
+      "pattern": "^Current world level: ([^\\r\\n]+)$",
+      "replacement": "当前世界等级：$1",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    {
+      "pattern": "^Kills in the current sector: ([^\\r\\n]+)$",
+      "replacement": "当前区域的击杀数量：$1",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    {
+      "pattern": "^Current star chances for ([^\\r\\n]+):$",
+      "replacement": "$1 当前各星级的生成概率：",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    {
+      "pattern": "^(\\d+) star: ([\\d.,]+)%$",
+      "replacement": "$1 星：$2%",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    {
+      "pattern": "^([^\\r\\n]+) is not a creature$",
+      "replacement": "$1 不是生物。",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
+    },
+    {
+      "pattern": "^Unknown effect ([^\\r\\n]+)$",
+      "replacement": "未知效果：$1",
+      "scope": "local",
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "homes": [
+        "method:CreatureLevelControl.CreatureLevelControl/PatchTerminal.Prefix"
+      ]
     }
   ],
   "tokens": {
@@ -974,5 +1171,8 @@
     "cllc_native_GodlikeQueen": "神佑的{boss}召唤了 {number} 只邪蛛探索者前来助战。",
     "cllc_native_GodlikeFader": "神佑的{boss}召唤了 {number} 名焦炎弓手前来助战。",
     "cllc_native_GodlikeKing": "神佑的{boss}召唤了 {number} 名约顿女巫前来助战。"
+  },
+  "prefabText": {
+    "Sector Level: 0": "区域等级：0"
   }
 }

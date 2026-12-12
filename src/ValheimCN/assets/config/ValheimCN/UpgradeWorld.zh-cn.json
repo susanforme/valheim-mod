@@ -1482,6 +1482,72 @@
   },
   "patterns": [
     {
+      "pattern": "\\AGenerate completed\\. (\\d+) zones generated\\.\\z",
+      "replacement": "已生成 $1 个区块。",
+      "scope": "local",
+      "homes": [
+        "method:UpgradeWorld.Generate.OnEnd"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\AGenerate completed\\. (\\d+) zones generated\\. (\\d+) errors\\.\\z",
+      "replacement": "已生成 $1 个区块，发生 $2 个错误。",
+      "scope": "local",
+      "homes": [
+        "method:UpgradeWorld.Generate.OnEnd"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\AReset locations completed\\. (\\d+) locations reseted\\.\\z",
+      "replacement": "已重置 $1 个地点。",
+      "scope": "local",
+      "homes": [
+        "method:UpgradeWorld.LocationOperation.OnEnd"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\AReset locations completed\\. (\\d+) locations reseted\\. (\\d+) errors\\.\\z",
+      "replacement": "已重置 $1 个地点，发生 $2 个错误。",
+      "scope": "local",
+      "homes": [
+        "method:UpgradeWorld.LocationOperation.OnEnd"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\ASpawn missing locations completed\\. (\\d+) locations spawned to already generated areas\\.\\z",
+      "replacement": "已在现有区块补生成 $1 个缺失地点。",
+      "scope": "local",
+      "homes": [
+        "method:UpgradeWorld.LocationOperation.OnEnd"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "pattern": "\\ASpawn missing locations completed\\. (\\d+) locations spawned to already generated areas\\. (\\d+) errors\\.\\z",
+      "replacement": "已在现有区块补生成 $1 个缺失地点，发生 $2 个错误。",
+      "scope": "local",
+      "homes": [
+        "method:UpgradeWorld.LocationOperation.OnEnd"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
       "pattern": "^(\\d+) border zones reseted\\.$",
       "replacement": "已重置 $1 个边缘区块。",
       "scope": "local",

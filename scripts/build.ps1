@@ -35,12 +35,12 @@ function Get-SafePath([string]$Root, [string]$Relative) {
     $path = $Root
     foreach ($part in ($Relative -split '[/\\]')) {
         if (!$part -or $part -match '[<>:"|?*\x00-\x1f]|[ .]$|^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(\.|$)') {
-            throw "Invalid relative path: $Relative"
+            throw "相对路径无效：$Relative"
         }
         $path = Join-Path $path $part
         $item = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
         if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            throw "Symbolic link or junction: $path"
+            throw "检测到符号链接或目录联接点：$path"
         }
     }
     return $path
@@ -49,7 +49,7 @@ function Get-SafePath([string]$Root, [string]$Relative) {
 function Get-TreeFiles([string]$Directory) {
     foreach ($item in (Get-ChildItem -LiteralPath $Directory -Force)) {
         if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-            throw "Symbolic link or junction: $($item.FullName)"
+            throw "检测到符号链接或目录联接点：$($item.FullName)"
         }
         if ($item.PSIsContainer) { Get-TreeFiles $item.FullName }
         else { $item }
@@ -115,7 +115,7 @@ function Get-Hash([string]$Path) {
 
 function Get-ZipText($Zip, [string]$Name) {
     $entry = $Zip.GetEntry($Name)
-    if (!$entry) { throw "Missing $Name in archive." }
+    if (!$entry) { throw "压缩包内缺少文件：$Name" }
     $reader = New-Object IO.StreamReader($entry.Open())
     try { $reader.ReadToEnd() } finally { $reader.Dispose() }
 }
@@ -829,7 +829,7 @@ function Remove-InstallSnapshot([string]$Path, [string]$Data) {
     try {
         if (![IO.Directory]::Exists($Path)) { return }
         if ((Get-Item -LiteralPath $Path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
-            throw "Symbolic link or junction: $Path"
+            throw "检测到符号链接或目录联接点：$Path"
         }
         Get-TreeFiles $Path | Out-Null
         Remove-Item -LiteralPath $Path -Recurse -Force

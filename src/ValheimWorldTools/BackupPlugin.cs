@@ -11,7 +11,7 @@ using UnityEngine.UI;
 
 namespace ValheimWorldTools;
 
-[BepInPlugin(PluginId, "Valheim World Tools", "1.2.7")]
+[BepInPlugin(PluginId, "Valheim World Tools", "1.2.8")]
 public sealed partial class BackupPlugin : BaseUnityPlugin
 {
     private enum SaveSourceFilter { All, Local, SteamCloud }

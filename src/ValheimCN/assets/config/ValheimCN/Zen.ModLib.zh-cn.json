@@ -430,6 +430,50 @@
     "Repaired Pieces:": {
       "src": "Repaired Pieces:",
       "zh": "已修理建筑部件："
+    },
+    "You are not admin": {
+      "src": "You are not admin",
+      "zh": "你没有管理员权限",
+      "homes": [
+        "method:Zen.Lib.ServerAdmin.Terminal_TryRunCommand"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "You cannot relay commands to yourself": {
+      "src": "You cannot relay commands to yourself",
+      "zh": "不能向自己转发命令",
+      "homes": [
+        "method:Zen.Commands.RelayCmd.Exec"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "Must be logged in as a client player": {
+      "src": "Must be logged in as a client player",
+      "zh": "此命令只能由已登录的客户端玩家执行",
+      "homes": [
+        "method:Zen.Commands.RepairAllCmd.Exec"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
+    },
+    "No active local player": {
+      "src": "No active local player",
+      "zh": "当前没有活动的本地玩家",
+      "homes": [
+        "method:Zen.Commands.RepairAllCmd.Exec"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ],
+      "seg": "console"
     }
   },
   "tokens": {
@@ -481,5 +525,51 @@
       "src": "seconds",
       "zh": "秒"
     }
-  }
+  },
+  "patterns": [
+    {
+      "scope": "local",
+      "pattern": "^Unable to find player: (.+)$",
+      "replacement": "找不到玩家：$1",
+      "homes": [
+        "method:Zen.Commands.RelayCmd.Exec"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Snytax: (.+)$",
+      "replacement": "用法：$1",
+      "homes": [
+        "method:Zen.Commands.RepairAllCmd.Exec"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^Total players online: (\\d+)$",
+      "replacement": "在线玩家总数：$1",
+      "homes": [
+        "method:Zen.Commands.PlayerListCmd.Exec"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    {
+      "scope": "local",
+      "pattern": "^(.+ \\[[^\\]\\r\\n]+\\] @ .+ \\([^)]+\\)) \\(Dungeon\\)$",
+      "replacement": "$1（地下城）",
+      "homes": [
+        "method:Zen.Commands.PlayerListCmd.Exec"
+      ],
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    }
+  ]
 }

@@ -224,6 +224,27 @@
     "Trader Selling": {
       "src": "Trader Selling",
       "zh": "出售此物品的商人"
+    },
+    "monstrum - Generates locations for Monstrum mod to your existing world": {
+      "src": "monstrum - Generates locations for Monstrum mod to your existing world",
+      "zh": "monstrum - 为现有世界生成 Monstrum 的地点。",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "   <color=#888888>monstrum - Generates locations for Monstrum mod to your existing world</color>": {
+      "src": "   <color=#888888>monstrum - Generates locations for Monstrum mod to your existing world</color>",
+      "zh": "   <color=#888888>monstrum - 为现有世界生成 Monstrum 的地点。</color>",
+      "faces": [
+        "api:Terminal.AddString"
+      ]
+    },
+    "Level scaling drop amount": {
+      "src": "Level scaling drop amount",
+      "zh": "掉落数量随生物等级增加",
+      "faces": [
+        "api:GUILayout.Toggle"
+      ]
     }
   },
   "patterns": [
@@ -303,6 +324,17 @@
       "template": "Which traders sell {0}.",
       "replacement": "设置哪些商人出售 {0}。",
       "scope": "local"
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Monstrum\\ Installed:\\ 1\\.6\\.1\\r?\\n[ \\t]*Needed:[ \\t]*([^\\r\\n]+)(\\r?\\n.*)?$",
+      "replacement": "$1已安装 Monstrum（版本：1.6.1）。\n服务器要求安装 Monstrum（版本：$2）。$3",
+      "scope": "local",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "homes": [
+        "method:Monstrum.ShowConnectionError.Postfix"
+      ]
     }
   ],
   "tokens": {
@@ -826,5 +858,8 @@
       "src": "Fills your belly and increases your eitr regeneration.",
       "zh": "填饱肚子，同时加快埃达回复。"
     }
+  },
+  "prefabText": {
+    "Generates locations for Monstrum mod to your existing world": "为现有世界生成 Monstrum 的地点。"
   }
 }

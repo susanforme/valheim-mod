@@ -172,6 +172,46 @@
     "The items the creature consumes to get tame.": {
       "src": "The items the creature consumes to get tame.",
       "zh": "可用于驯服此生物的食物。"
+    },
+    "Can be tamed": {
+      "src": "Can be tamed",
+      "zh": "可驯服"
+    },
+    "Decides if the creature can be tamed.": {
+      "src": "Decides if the creature can be tamed.",
+      "zh": "设置这种生物能否驯服。"
+    },
+    "Spawn": {
+      "src": "Spawn",
+      "zh": "生成"
+    },
+    "Configures the spawn for the creature.": {
+      "src": "Configures the spawn for the creature.",
+      "zh": "设置这种生物的生成规则。"
+    },
+    "Required altitude": {
+      "src": "Required altitude",
+      "zh": "所需海拔"
+    },
+    "Configures the altitude required for the creature to spawn.": {
+      "src": "Configures the altitude required for the creature to spawn.",
+      "zh": "设置这种生物可以生成的海拔范围。"
+    },
+    "Drops": {
+      "src": "Drops",
+      "zh": "掉落物"
+    },
+    "Configures the drops for the creature.": {
+      "src": "Configures the drops for the creature.",
+      "zh": "设置这种生物的掉落物。"
+    },
+    "Drop config": {
+      "src": "Drop config",
+      "zh": "掉落物配置"
+    },
+    "Level scaling drop amount": {
+      "src": "Level scaling drop amount",
+      "zh": "掉落数量随生物等级增加"
     }
   },
   "patterns": [
@@ -251,6 +291,17 @@
       "template": "Which traders sell {0}.",
       "replacement": "设置哪些商人出售 {0}。",
       "scope": "local"
+    },
+    {
+      "pattern": "(?s)^(.*\\n)?Wizardry\\ Installed:\\ 1\\.2\\.3\\r?\\n[ \\t]*Needed:[ \\t]*([^\\r\\n]+)(\\r?\\n.*)?$",
+      "replacement": "$1已安装 Wizardry（版本：1.2.3）。\n服务器要求安装 Wizardry（版本：$2）。$3",
+      "scope": "local",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ],
+      "homes": [
+        "method:WarfareWizardry.ShowConnectionError.Postfix"
+      ]
     }
   ],
   "tokens": {

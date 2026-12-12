@@ -2863,6 +2863,73 @@
     }
   },
   "strings": {
+    "Backpack": {
+      "src": "Backpack",
+      "zh": "背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints",
+        "method:AdventureBackpacks.Features.ContainerTabs.InitializeWithContainer",
+        "method:AdventureBackpacks.Features.ContainerTabs.EnsureTabBar"
+      ],
+      "seg": "tips"
+    },
+    "Open Backpack": {
+      "src": "Open Backpack",
+      "zh": "打开背包",
+      "homes": [
+        "method:AdventureBackpacks.Patches.ItemDropPatches/ItemDataGetTooltipPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Close Backpack": {
+      "src": "Close Backpack",
+      "zh": "关闭背包",
+      "homes": [
+        "method:AdventureBackpacks.Patches.ItemDropPatches/ItemDataGetTooltipPatch.Postfix",
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints"
+      ],
+      "seg": "tips"
+    },
+    "Quickdrop Backpack": {
+      "src": "Quickdrop Backpack",
+      "zh": "快速丢下背包",
+      "homes": [
+        "method:AdventureBackpacks.Patches.ItemDropPatches/ItemDataGetTooltipPatch.Postfix"
+      ],
+      "seg": "tips"
+    },
+    "Drop Backpack": {
+      "src": "Drop Backpack",
+      "zh": "丢下背包",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints"
+      ],
+      "seg": "tips"
+    },
+    "Switch Container": {
+      "src": "Switch Container",
+      "zh": "切换容器",
+      "homes": [
+        "method:AdventureBackpacks.Features.BackpackKeyHints.UpdateHints"
+      ],
+      "seg": "tips"
+    },
+    "Quick dropping backpack.": {
+      "src": "Quick dropping backpack.",
+      "zh": "正在快速丢下背包。",
+      "homes": [
+        "method:AdventureBackpacks.Extensions.PlayerExtensions.QuickDropBackpack"
+      ],
+      "seg": "tips"
+    },
+    "Odin walks away.": {
+      "src": "Odin walks away.",
+      "zh": "奥丁转身离去。",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Items.BackpackItem.InceptionCounterReset"
+      ],
+      "seg": "tips"
+    },
     "Adventure Backpacks": {
       "src": "Adventure Backpacks",
       "zh": "冒险背包",
@@ -4083,6 +4150,14 @@
   },
   "patterns": [
     {
+      "template": "Model Style changed for '{0}' to {1}. A game restart is required for changes to take effect.",
+      "replacement": "已将「{0}」的模型样式改为 {1}。重启游戏后生效。",
+      "scope": "local",
+      "homes": [
+        "method:AdventureBackpacks.Assets.Factories.BackpackFactory/<>c__DisplayClass11_0.<ResolveModelBundle>b__0"
+      ]
+    },
+    {
       "template": "IL_{0}: Opcode: {1} Operand: {2}",
       "replacement": "IL_{0}: 操作码: {1} 操作数: {2}",
       "scope": "local",
@@ -4422,6 +4497,28 @@
       "template": "<color=#64f0fc><b>[ ! ] DATA DISCLOSURE:</b></color>\n<color=#c8dbee>{0}</color>",
       "replacement": "<color=#64f0fc><b>[ ! ] 数据披露：</b></color>\n<color=#c8dbee>{0}</color>",
       "scope": "local",
+      "faces": [
+        "api:TMP_Text.set_text"
+      ]
+    },
+    {
+      "pattern": "\\A<color=#64f0fc>(.*?)</color> <color=#c8d6e5>Back to Mods</color>      <color=#64f0fc>(.*?)</color> <color=#c8d6e5>Scroll Policy</color>\\z",
+      "replacement": "<color=#64f0fc>${1}</color> <color=#c8d6e5>返回模组列表</color>      <color=#64f0fc>${2}</color> <color=#c8d6e5>滚动隐私政策</color>",
+      "scope": "local",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashGamepadController.UpdateLegend"
+      ],
+      "faces": [
+        "api:TMP_Text.set_text"
+      ]
+    },
+    {
+      "pattern": "\\A<color=#64f0fc>(.*?)</color> <color=#c8d6e5>Select / Toggle</color>      <color=#64f0fc>(.*?)</color> <color=#c8d6e5>Close</color>      <color=#64f0fc>(.*?)</color> <color=#c8d6e5>Navigate</color>      <color=#64f0fc>(.*?)</color> <color=#c8d6e5>Scroll</color>\\z",
+      "replacement": "<color=#64f0fc>${1}</color> <color=#c8d6e5>选择／切换</color>      <color=#64f0fc>${2}</color> <color=#c8d6e5>关闭</color>      <color=#64f0fc>${3}</color> <color=#c8d6e5>移动选项</color>      <color=#64f0fc>${4}</color> <color=#c8d6e5>滚动</color>",
+      "scope": "local",
+      "homes": [
+        "method:Vapok.Common.Managers.Splash.SplashGamepadController.UpdateLegend"
+      ],
       "faces": [
         "api:TMP_Text.set_text"
       ]

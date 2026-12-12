@@ -10,6 +10,12 @@ internal static class LocalizationLocalizePatch
 	{
 		try
 		{
+			if (!string.IsNullOrEmpty(text))
+			{
+				// Crafting localizes both the item name and the full tooltip here. Resolve shipyard data before UI attribution.
+				text = PrefabDisplayText.TryTranslateShipyardRecipe(text)
+					?? (text[0] == '$' && LocEngine.ShouldTranslate() ? PrefabDisplayText.TryTranslate(text) : null) ?? text;
+			}
 			text = ItemTooltipPatch.TranslateDescription(text);
 			text = LocEngine.ReplaceDeclaredTokens(ImmersiveTraderGameplayText.TranslateHoverName(text));
 		}
