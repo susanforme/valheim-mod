@@ -32,8 +32,10 @@ internal static class EncyclopediaGrant
 	internal static void Reset()
 	{
 		Connections.Clear();
-		pending = 0;
+		CancelPending();
 	}
+
+	internal static void CancelPending() => pending = 0;
 
 	internal static void Poll()
 	{

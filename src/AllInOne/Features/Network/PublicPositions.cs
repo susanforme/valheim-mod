@@ -58,7 +58,7 @@ internal static class PublicPositions
 			if (sent || tracks.Count != 0 || next != 0) Reset();
 			return;
 		}
-		if (tracks.Count != 0 && now >= expires) tracks.Clear();
+		if (tracks.Count != 0 && (now >= expires || !NetworkSettings.Interpolate)) tracks.Clear();
 		if (!net.IsServer() || now < next) return;
 		next = now + Interval;
 		Snapshot.Clear();
@@ -75,7 +75,7 @@ internal static class PublicPositions
 		}
 		if (!sent && Snapshot.Count == 0) return;
 		sent = Snapshot.Count > 0;
-		if (!Settings.Dedicated) Commit(now);
+		if (NetworkSettings.Interpolate) Commit(now);
 		var packet = NetworkProtocol.CreatePacket();
 		packet.Write(Snapshot.Count);
 		foreach (var pair in Snapshot)
@@ -91,7 +91,7 @@ internal static class PublicPositions
 	internal static void Receive(ZRpc rpc, ZPackage packet)
 	{
 		var net = ZNet.instance;
-		if (!net || net.IsServer() || net.GetServerPeer()?.m_rpc != rpc || !NetworkSettings.Share) return;
+		if (!net || net.IsServer() || net.GetServerPeer()?.m_rpc != rpc || !NetworkSettings.Interpolate) return;
 		if (ReadSnapshot(packet)) Commit(Time.unscaledTime);
 	}
 

@@ -12,7 +12,7 @@ internal static class UnlockMessages
 		private static void Prefix(Skills __instance, Skills.SkillType skillType, out (float level, float factor)? __state)
 		{
 			__state = null;
-			if (PerkConfig.EnableUnlockMessages.Value && PerkConfig.ShowUnlockMessages.Value && !(__instance.m_player == null) && !(__instance.m_player != Player.m_localPlayer) && SkillPerks.BySkill.ContainsKey(skillType))
+			if (PerkConfig.ShowUnlockMessages.Value && !(__instance.m_player == null) && !(__instance.m_player != Player.m_localPlayer) && SkillPerks.BySkill.ContainsKey(skillType))
 			{
 				__state = Read(__instance.m_player, skillType);
 			}

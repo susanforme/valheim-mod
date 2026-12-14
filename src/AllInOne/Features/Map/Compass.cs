@@ -42,26 +42,26 @@ internal static class Compass
 	internal static void Initialize()
 	{
 		string section = "Compass - General", group = Loc.T("Compass.HUD_compass");
-		ConfigEntry<T> Bind<T>(string key, T value, string name, string help, bool local = false, AcceptableValueBase range = null) =>
-			Settings.Module(section, key, value, group, name, help, local, range);
+		ConfigEntry<T> Bind<T>(string key, T value, string name, string help, AcceptableValueBase range = null) =>
+			Settings.Module(section, key, value, group, name, help, local: true, range: range);
 		enabled = Bind("Enabled", true, Loc.T("Compass.Enable_Compass"), Loc.T("config.Compass.Enabled.help"));
-		visible = Bind("Visible", true, Loc.T("Compass.Show_Compass"), Loc.T("Compass.Visible"), true);
-		toggle = Bind("Toggle", new KeyboardShortcut(KeyCode.C, KeyCode.LeftAlt), Loc.T("Compass.Toggle_Compass_Key"), Loc.T("Compass.Toggle"), true);
-		facePlayer = Bind("PlayerDirection", false, Loc.T("Compass.Use_Player_Direction"), Loc.T("config.Compass.PlayerDirection.help"), true);
-		scale = Bind("Scale", .75f, Loc.T("Compass.Compass_Scale"), Loc.T("Compass.Scale"), true, new AcceptableValueRange<float>(.4f, 2f));
-		offset = Bind("OffsetY", 0, Loc.T("Compass.Offset_Y"), Loc.T("Compass.Offset_Y_2"), true, new AcceptableValueRange<int>(0, 1000));
+		visible = Bind("Visible", true, Loc.T("Compass.Show_Compass"), Loc.T("Compass.Visible"));
+		toggle = Bind("Toggle", new KeyboardShortcut(KeyCode.C, KeyCode.LeftAlt), Loc.T("Compass.Toggle_Compass_Key"), Loc.T("Compass.Toggle"));
+		facePlayer = Bind("PlayerDirection", false, Loc.T("Compass.Use_Player_Direction"), Loc.T("config.Compass.PlayerDirection.help"));
+		scale = Bind("Scale", .75f, Loc.T("Compass.Compass_Scale"), Loc.T("Compass.Scale"), new AcceptableValueRange<float>(.4f, 2f));
+		offset = Bind("OffsetY", 0, Loc.T("Compass.Offset_Y"), Loc.T("Compass.Offset_Y_2"), new AcceptableValueRange<int>(0, 1000));
 		min = Bind("MinimumDistance", 1f, Loc.T("Compass.Distance_Minimum"), Loc.T("config.Compass.MinimumDistance.help"), range: new AcceptableValueRange<float>(0, 1000));
 		max = Bind("MaximumDistance", 300f, Loc.T("Compass.Distance_Maximum"), Loc.T("config.Compass.MaximumDistance.help"), range: new AcceptableValueRange<float>(1, 20000));
-		size = Bind("PinScale", 1f, Loc.T("Compass.Pins_Scale"), Loc.T("Compass.Pin_Scale"), true, new AcceptableValueRange<float>(.3f, 3f));
-		smallest = Bind("MinimumPinSize", .25f, Loc.T("Compass.Minimum_Pin_Size"), Loc.T("config.Compass.MinimumPinSize.help"), true, new AcceptableValueRange<float>(.1f, 1f));
-		centerMark = Bind("Center", true, Loc.T("Compass.Show_Center_Mark"), Loc.T("Compass.Center"), true);
-		hideMap = Bind("HideOnMap", true, Loc.T("Compass.Hide_HUD_While_Map_Open"), Loc.T("config.Compass.HideOnMap.help"), true);
+		size = Bind("PinScale", 1f, Loc.T("Compass.Pins_Scale"), Loc.T("Compass.Pin_Scale"), new AcceptableValueRange<float>(.3f, 3f));
+		smallest = Bind("MinimumPinSize", .25f, Loc.T("Compass.Minimum_Pin_Size"), Loc.T("config.Compass.MinimumPinSize.help"), new AcceptableValueRange<float>(.1f, 1f));
+		centerMark = Bind("Center", true, Loc.T("Compass.Show_Center_Mark"), Loc.T("Compass.Center"));
+		hideMap = Bind("HideOnMap", true, Loc.T("Compass.Hide_HUD_While_Map_Open"), Loc.T("config.Compass.HideOnMap.help"));
 		players = Bind("Players", true, Loc.T("Compass.Player_Pin_Visibility"), Loc.T("config.Compass.Players.help"));
-		dynamicHud = Bind("Dynamic", true, Loc.T("Compass.Show_dynamic_pins_on_compass"), Loc.T("config.Compass.Dynamic.help"), true);
-		fullNames = Bind("Names", true, Loc.T("Compass.Names"), Loc.T("config.Compass.Names.help"), true);
-		ink = Bind("Color", new Color(1f,.87f,.62f), Loc.T("Compass.Compass_Color"), Loc.T("Compass.Color"), true);
-		pinColor = Bind("PinColor", Color.white, Loc.T("Compass.Pin_Color"), Loc.T("Compass.Pin_Color_2"), true);
-		needle = Bind("Needle", Color.yellow, Loc.T("Compass.Center_Mark_Color"), Loc.T("Compass.Needle"), true);
+		dynamicHud = Bind("Dynamic", true, Loc.T("Compass.Show_dynamic_pins_on_compass"), Loc.T("config.Compass.Dynamic.help"));
+		fullNames = Bind("Names", true, Loc.T("Compass.Names"), Loc.T("config.Compass.Names.help"));
+		ink = Bind("Color", new Color(1f,.87f,.62f), Loc.T("Compass.Compass_Color"), Loc.T("Compass.Color"));
+		pinColor = Bind("PinColor", Color.white, Loc.T("Compass.Pin_Color"), Loc.T("Compass.Pin_Color_2"));
+		needle = Bind("Needle", Color.yellow, Loc.T("Compass.Center_Mark_Color"), Loc.T("Compass.Needle"));
 		IgnoreNames.Bind("IgnoreNames", Loc.T("Compass.Pin_Names"), "");
 		IgnoreTypes.Bind("IgnoreTypes", Loc.T("Compass.Pin_Types"), "Shout,Ping");
 		FullSize.Bind("FullSize", Loc.T("Compass.Always_Visible"), "");
@@ -71,7 +71,7 @@ internal static class Compass
 		hideIndoors = Bind("HideIndoors", false, Loc.T("Compass.Hide_Compass_Indoors"), Loc.T("Compass.Hide_Indoors"));
 		hideCombat = Bind("HideCombat", false, Loc.T("Compass.Hide_Compass_in_Combat"), Loc.T("Compass.Hide_Combat"));
 		combatDelay = Bind("CombatDelay", 2f, Loc.T("Compass.Hide_Compass_in_Combat_delay"), Loc.T("Compass.Combat_Delay"), range: new AcceptableValueRange<float>(0, 60));
-		removeDeath = Bind("RemoveDeath", false, Loc.T("Compass.Auto_Remove_Death_Pin"), Loc.T("config.Compass.RemoveDeath.help"), true);
+		removeDeath = Bind("RemoveDeath", false, Loc.T("Compass.Auto_Remove_Death_Pin"), Loc.T("config.Compass.RemoveDeath.help"));
 		PortalPins.Bind();
 		VehicleNames.Bind();
 	}

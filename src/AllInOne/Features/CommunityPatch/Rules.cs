@@ -84,12 +84,12 @@ internal static class Rules
 		Flicker = ExtensionSettings.Bind("CommunityPatch", "Client config", "Light Flicker Distance", 45f,
 			new AcceptableValueRange<float>(10f, 200f), local: true);
 
-		ConfigEntry<int> Budget(string key, int value, int min, int max) =>
-			ExtensionSettings.Bind("CommunityPatch", performance, key, value, new AcceptableValueRange<int>(min, max));
+		ConfigEntry<int> Budget(string key, int value, int min, int max, bool local = false) =>
+			ExtensionSettings.Bind("CommunityPatch", performance, key, value, new AcceptableValueRange<int>(min, max), local);
 		UnloadLimit = Budget("Object Unload Frame Budget", 250, 0, 20000);
 		Burst = Budget("Spawn Burst Divisor", 100, 10, 2000);
-		Grass = Budget("Grass Rebuild Budget", 8, 1, 64);
-		Lod = Budget("Distant Terrain Rebuild Budget", 3, 1, 9);
+		Grass = Budget("Grass Rebuild Budget", 8, 1, 64, local: true);
+		Lod = Budget("Distant Terrain Rebuild Budget", 3, 1, 9, local: true);
 		Sweep = Budget("Object Unload Sweep Interval", 100, 0, 1000);
 		Zones = Budget("Zone Generation Frame Budget", 30, 10, 100);
 		Cooldown = Budget("Zone Generation Cooldown Ticks", 2, 0, 10);

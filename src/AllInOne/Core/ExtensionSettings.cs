@@ -24,7 +24,9 @@ internal static class ExtensionSettings
 		Bind("BetterArchery", section, key, defaultValue, null,
 			typeof(T) == typeof(KeyboardShortcut) || typeof(T) == typeof(KeyCode)
 			|| key.StartsWith("Change Quiver Model", StringComparison.Ordinal)
-			|| key is "Enable Crosshair" or "Enable Bow Crosshair" or "Enable Bow Zoom SFX" or "Set Debug Log Level");
+			|| key is "Enable Crosshair" or "Enable Bow Crosshair" or "Enable Bow Zoom SFX" or "Set Debug Log Level"
+				or "Automatic Bow Zoom" or "Zoom Factor" or "Bow Zoom Constant Time" or "Stay In-Zoom Time"
+				or "Bow Draw Cancel Gamepad Button" or "Enable Nocked Arrow" or "Enable Sneak Damage Showing");
 
 	internal static ConfigEntry<T> Bind<T>(string module, string section, string key, T value, AcceptableValueBase range = null, bool local = false)
 	{

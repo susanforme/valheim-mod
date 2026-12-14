@@ -6,13 +6,14 @@ namespace AllInOne.Networking;
 
 internal static class NetworkSettings
 {
-	internal static ConfigEntry<bool> Enabled, Improvements, Report, Adaptive, Larger, Live, Actors, Steam, Markers;
+	internal static ConfigEntry<bool> Enabled, Improvements, Report, Adaptive, Larger, Live, Actors, Steam, PublishPositions, SmoothMarkers;
 	internal static ConfigEntry<int> PeerCap, Batch, Floor, Ceiling, Buffer;
 	internal static ConfigEntry<float> Interval, Timeout, Broadcast, Teleport;
 	internal static bool Compatible = true, OwnScheduler = true;
 	internal static bool Active => Compatible && Settings.Ready && Enabled.Value;
 	internal static bool Enhanced => Active && Improvements.Value;
-	internal static bool Share => Enhanced && Markers.Value;
+	internal static bool Share => Enhanced && PublishPositions.Value;
+	internal static bool Interpolate => Share && !Settings.Dedicated && SmoothMarkers.Value;
 
 	internal static void Initialize()
 	{
@@ -31,9 +32,11 @@ internal static class NetworkSettings
 		Ceiling = ExtensionSettings.Bind("Network", "4 - Steam", "Send Rate Ceiling", 50000000, new AcceptableValueRange<int>(153600, 50000000));
 		Floor = ExtensionSettings.Bind("Network", "4 - Steam", "Send Rate Floor", 153600, new AcceptableValueRange<int>(16384, 50000000));
 		Buffer = ExtensionSettings.Bind("Network", "4 - Steam", "Send Buffer Size", 4194304, new AcceptableValueRange<int>(524288, 16777216));
-		Markers = ExtensionSettings.Bind("Network", "5 - Map Markers", "Smooth Player Markers", true);
+		// Keep the old wire key for the server's opt-out from public position broadcasts.
+		PublishPositions = ExtensionSettings.Bind("Network", "5 - Map Markers", "Smooth Player Markers", true);
+		SmoothMarkers = ExtensionSettings.Bind("Network", "5 - Map Markers", "Interpolate Player Markers", true, local: true);
 		Broadcast = ExtensionSettings.Bind("Network", "5 - Map Markers", "Position Send Interval", 0.5f, new AcceptableValueRange<float>(0.1f, 2));
-		Teleport = ExtensionSettings.Bind("Network", "5 - Map Markers", "Teleport Threshold", 50f, new AcceptableValueRange<float>(10, 500));
+		Teleport = ExtensionSettings.Bind("Network", "5 - Map Markers", "Teleport Threshold", 50f, new AcceptableValueRange<float>(10, 500), local: true);
 	}
 
 	internal static float Finite(float value, float fallback) => float.IsNaN(value) || float.IsInfinity(value) ? fallback : value;

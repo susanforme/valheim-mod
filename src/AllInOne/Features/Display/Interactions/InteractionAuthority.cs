@@ -135,7 +135,7 @@ internal static class InteractionAuthority
 
 	private static bool Approve(long sender, Operation operation, ZDO target, string before, string after)
 	{
-		if (!DisplayModule.Enabled || !ZNetScene.instance || target == null || !target.IsValid() ||
+		if (!Settings.Ready || !ZNetScene.instance || target == null || !target.IsValid() ||
 			!WorldAccess.PlayerFor(sender, out long player, out var pos)) return false;
 		var prefab = ZNetScene.instance.GetPrefab(target.GetPrefab());
 		if (!prefab || prefab.GetComponent<Player>()) return false;
@@ -176,7 +176,7 @@ internal static class InteractionAuthority
 
 	private static bool Commit(ZDO target, long player, string before, string after)
 	{
-		if (!DisplayModule.Enabled || !DisplayModule.chestCustomName.Value || !target.IsValid() ||
+		if (!Settings.Ready || !DisplayModule.chestCustomName.Value || !target.IsValid() ||
 			!target.IsOwner() || AllInOne.MultiUser.ChestRequests.Blocked(target) || before != target.GetString(ZDOVars.s_text) || !ValidName(after)) return false;
 		var instance = ZNetScene.instance.FindInstance(target.m_uid);
 		var box = instance ? instance.GetComponentInChildren<Container>(true) : null;

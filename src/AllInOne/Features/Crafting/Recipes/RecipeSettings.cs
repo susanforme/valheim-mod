@@ -102,7 +102,7 @@ namespace AllInOne.Recipes
 					InventoryGui.instance.UpdateCraftingPanel(false);
 				}
 			};
-			ResetCraftingValueOnRecChange = AllInOne.Settings.Module("BatchCraft - 1 - Crafting Tweaks", "Reset Crafting Value", Toggle.On, Loc.T("BatchCraftSettings.Batch_crafting_and_recipes"), Loc.T("BatchCraftSettings.Reset_Crafting_Value"), Loc.T("config.BatchCraftSettings.Reset_Crafting_Value.help"), local: false);
+			ResetCraftingValueOnRecChange = AllInOne.Settings.Module("BatchCraft - 1 - Crafting Tweaks", "Reset Crafting Value", Toggle.On, Loc.T("BatchCraftSettings.Batch_crafting_and_recipes"), Loc.T("BatchCraftSettings.Reset_Crafting_Value"), Loc.T("config.BatchCraftSettings.Reset_Crafting_Value.help"), local: true);
 			Paginator = AllInOne.Settings.Module("BatchCraft - 1 - Crafting Tweaks", "Paginator", Toggle.On, Loc.T("BatchCraftSettings.Batch_crafting_and_recipes"), Loc.T("BatchCraftSettings.Paginator"), Loc.T("config.BatchCraftSettings.Paginator.help"), local: true);
 			Paginator.SettingChanged += delegate
 			{

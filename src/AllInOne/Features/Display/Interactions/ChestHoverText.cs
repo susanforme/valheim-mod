@@ -89,15 +89,15 @@ internal static class ChestHoverText
 			}
 		}
 
-		private static void AddChestContent(Container container)
+		private static void AddChestContent(Inventory inventory)
 		{
-			if (container.GetInventory().NrOfItems() == 0)
+			if (inventory.NrOfItems() == 0)
 			{
 				return;
 			}
 			result.Append("\n");
 			List<ChestItem> itemsInChest = new List<ChestItem>();
-			foreach (ItemDrop.ItemData itemData in container.GetInventory().GetAllItemsInGridOrder())
+			foreach (ItemDrop.ItemData itemData in inventory.GetAllItemsInGridOrder())
 			{
 				ChestItem chestItem = itemsInChest.Find((ChestItem item) => item.m_name == itemData.m_shared.m_name);
 				if (chestItem == null)
@@ -189,27 +189,44 @@ internal static class ChestHoverText
 
 		private static void Postfix(Container __instance, ref string __result, bool ___m_checkGuardStone, string ___m_name, Inventory ___m_inventory, bool __runOriginal)
 		{
-			if (!__runOriginal || !DisplayModule.Enabled || IsPlanBuildTotem(__instance) || (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.Vanilla && DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.Vanilla) || __instance.m_nview == null || !__instance.m_nview.IsValid() || (___m_checkGuardStone && !PrivateArea.CheckAccess(__instance.transform.position, 0f, flash: false)))
-			{
-				return;
-			}
+			if (!__runOriginal || !DisplayModule.Enabled) return;
+			bool vanilla = DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.Vanilla &&
+				DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.Vanilla;
+			bool preview = DisplayModule.chestContentEnabled.Value;
+			if ((vanilla && !preview) || IsPlanBuildTotem(__instance) ||
+				!__instance.m_nview || !__instance.m_nview.IsValid() || ___m_inventory == null) return;
+
+			// Access can change while the player is still looking at a cached chest.
+			if (___m_checkGuardStone && !PrivateArea.CheckAccess(__instance.transform.position, 0f, flash: false)) return;
+			if (!__instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID())) return;
 			if (previewRevision != Loc.Revision)
 			{
 				ResetHoverCache();
 				previewRevision = Loc.Revision;
 			}
-			string key = __instance.m_nview.GetZDO().ToString();
-			string text = __instance.m_nview.GetZDO().GetString(ZDOVars.s_text);
-			bool canView = __instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID());
-			if (canView && hoverTextCache.TryGetValue(key, out var cached) && cached.Name == text)
+			var record = __instance.m_nview.GetZDO();
+			string source = vanilla ? __result : record.GetString(ZDOVars.s_text);
+			if (hoverTextCache.TryGetValue(record.m_uid, out var cached) && cached.Source == source)
 			{
 				__result = cached.Hover;
 				return;
 			}
+			if (!vanilla) __result = FormatHover(___m_name, source, ___m_inventory);
+			if (preview)
+			{
+				result.Clear();
+				AddChestContent(___m_inventory);
+				__result += result.ToString();
+			}
+			hoverTextCache[record.m_uid] = (source, __result);
+		}
+
+		private static string FormatHover(string name, string text, Inventory inventory)
+		{
 			result.Clear();
 			if (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.Vanilla || !DisplayModule.chestCustomName.Value || text.IsNullOrWhiteSpace())
 			{
-				result.Append(___m_name);
+				result.Append(name);
 			}
 			else if (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.CustomName)
 			{
@@ -217,7 +234,7 @@ internal static class ChestHoverText
 			}
 			else if (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.TypeThenCustomName)
 			{
-				result.Append(___m_name);
+				result.Append(name);
 				result.Append(" (");
 				result.Append(text);
 				result.Append(")");
@@ -226,53 +243,43 @@ internal static class ChestHoverText
 			{
 				result.Append(text);
 				result.Append(" (");
-				result.Append(___m_name);
+				result.Append(name);
 				result.Append(")");
 			}
-			if (canView)
+			result.Append(" ");
+			if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.Percentage)
 			{
-				result.Append(" ");
-				if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.Percentage)
+				result.Append($"{inventory.SlotsUsedPercentage():F0}%");
+			}
+			else if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.FreeSlots)
+			{
+				result.Append($"{inventory.GetEmptySlots()}");
+			}
+			else if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.ItemsMaxRoom)
+			{
+				result.Append($"{inventory.NrOfItems()}/{inventory.GetWidth() * inventory.GetHeight()}");
+			}
+			else if (inventory.NrOfItems() == 0)
+			{
+				result.Append("( $piece_container_empty )");
+			}
+			result.Append("\n[<color=#ffff00ff><b>$KEY_Use</b></color>] $piece_container_open");
+			if (DisplayModule.chestShowHoldToStack.Value)
+			{
+				result.Append(" $msg_stackall_hover");
+			}
+			if (DisplayModule.chestCustomName.Value && DisplayModule.chestShowRename.Value)
+			{
+				if (!ZInput.IsNonClassicFunctionality() || !ZInput.IsGamepadActive())
 				{
-					result.Append($"{___m_inventory.SlotsUsedPercentage():F0}%");
+					result.Append("\n[<color=#ffff00ff><b>$KEY_AltPlace + $KEY_Use</b></color>] $hud_rename");
 				}
-				else if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.FreeSlots)
+				else
 				{
-					result.Append($"{___m_inventory.GetEmptySlots()}");
-				}
-				else if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.ItemsMaxRoom)
-				{
-					result.Append($"{___m_inventory.NrOfItems()}/{___m_inventory.GetWidth() * ___m_inventory.GetHeight()}");
-				}
-				else if (___m_inventory.NrOfItems() == 0)
-				{
-					result.Append("( $piece_container_empty )");
-				}
-				result.Append("\n[<color=#ffff00ff><b>$KEY_Use</b></color>] $piece_container_open");
-				if (DisplayModule.chestShowHoldToStack.Value)
-				{
-					result.Append(" $msg_stackall_hover");
-				}
-				if (DisplayModule.chestCustomName.Value && DisplayModule.chestShowRename.Value)
-				{
-					if (!ZInput.IsNonClassicFunctionality() || !ZInput.IsGamepadActive())
-					{
-						result.Append("\n[<color=#ffff00ff><b>$KEY_AltPlace + $KEY_Use</b></color>] $hud_rename");
-					}
-					else
-					{
-						result.Append("\n[<color=#ffff00ff><b>$KEY_JoyAltKeys + $KEY_Use</b></color>] $hud_rename");
-					}
+					result.Append("\n[<color=#ffff00ff><b>$KEY_JoyAltKeys + $KEY_Use</b></color>] $hud_rename");
 				}
 			}
-			__result = Localization.instance.Localize(result.ToString());
-			if (canView && DisplayModule.chestContentEnabled.Value)
-			{
-				result.Clear();
-				AddChestContent(__instance);
-				__result += result.ToString();
-			}
-			if (canView) hoverTextCache[key] = (text, __result);
+			return Localization.instance.Localize(result.ToString());
 		}
 	}
 
@@ -355,7 +362,7 @@ internal static class ChestHoverText
 	internal static Container textInputForContainer;
 	private static string initialName;
 
-	private static readonly Dictionary<string, (string Name, string Hover)> hoverTextCache = new();
+	private static readonly Dictionary<ZDOID, (string Source, string Hover)> hoverTextCache = new();
 	private static int previewRevision;
 
 	private static bool IsPlanBuildTotem(Container container)
@@ -367,7 +374,7 @@ internal static class ChestHoverText
 	{
 		if (!(container == null) && !(container.m_nview == null) && container.m_nview.IsValid())
 		{
-			hoverTextCache.Remove(container.m_nview.GetZDO().ToString());
+			hoverTextCache.Remove(container.m_nview.GetZDO().m_uid);
 		}
 	}
 

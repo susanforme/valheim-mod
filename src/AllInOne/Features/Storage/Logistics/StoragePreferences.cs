@@ -86,10 +86,10 @@ internal static partial class LogisticsModule
 		return string.IsNullOrWhiteSpace(name) ? record.GetString(SaveKeys.LegacyStorageLabel) : name;
 	}
 
-	private static bool AllowsName(ZDO record) => Enabled && LittleUI.Enabled && LittleUI.chestCustomName.Value &&
+	private static bool AllowsName(ZDO record) => Enabled && LittleUI.chestCustomName.Value &&
 		record.GetPrefab() != "piece_plan_totem".GetStableHashCode();
 
-	internal static bool CanRename(Container box) => Enabled && Access(box, Player.m_localPlayer) &&
+	internal static bool CanRename(Container box) => LittleUI.Enabled && Enabled && Access(box, Player.m_localPlayer) &&
 		!CargoSource(box) && Idle(box) && AllowsName(box.m_nview.GetZDO());
 
 	internal static bool ValidRename(ZDO record, string before, string after) =>

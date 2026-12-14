@@ -158,7 +158,7 @@ internal static class Config
 		PlanBlacklistConfig = AllInOne.Settings.Module("Planning - Server Settings", "Excluded plan prefabs", "AltarPrefab,FloatingIslandMO",
 			Loc.T("Config.PlanBuild_Server_settings"), Loc.T("Config.Excluded_plan_prefabs"), Loc.T("Config.Comma_separated_prefabs_excluded_from_planning_Administrators"));
 		DefaultBuildModeConfig = AllInOne.Settings.Module("Planning - Blueprints", "Default build mode", DefaultBuildMode.Planned,
-			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Default_build_mode"), Loc.T("Config.Planned_places_plans_and_Direct_builds_immediately"));
+			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Default_build_mode"), Loc.T("Config.Planned_places_plans_and_Direct_builds_immediately"), local: true);
 		DefaultBuildModeConfig.SettingChanged += delegate
 		{
 			RecreateKeyHints();
@@ -174,15 +174,15 @@ internal static class Config
 		InvertCameraOffsetScrollConfig = AllInOne.Settings.Module("Planning - Blueprints", "Invert camera offset scroll", false,
 			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Invert_camera_offset_scroll"), Loc.T("Config.Invert_the_direction_of_camera_offset_scrolling"), local: true);
 		PlacementOffsetIncrementConfig = AllInOne.Settings.Module("Planning - Blueprints", "Placement offset increment", 0.1f,
-			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Placement_offset_increment"), Loc.T("Config.Placement_height_change_when_holding_the_modifier"));
+			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Placement_offset_increment"), Loc.T("Config.Placement_height_change_when_holding_the_modifier"), local: true);
 		InvertPlacementOffsetScrollConfig = AllInOne.Settings.Module("Planning - Blueprints", "Invert placement height change scroll", false,
 			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Invert_placement_height_change_scroll"), Loc.T("Config.Invert_the_direction_of_placement_offset_scrolling"), local: true);
 		SelectionIncrementConfig = AllInOne.Settings.Module("Planning - Blueprints", "Selection increment", 1f,
-			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Selection_increment"), Loc.T("Config.Selection_radius_increment_when_scrolling"));
+			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Selection_increment"), Loc.T("Config.Selection_radius_increment_when_scrolling"), local: true);
 		InvertSelectionScrollConfig = AllInOne.Settings.Module("Planning - Blueprints", "Invert selection scroll", false,
 			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Invert_selection_scroll"), Loc.T("Config.Invert_the_direction_of_selection_scrolling"), local: true);
 		RotationIncrementConfig = AllInOne.Settings.Module("Planning - Blueprints", "Rotation increment", 5,
-			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Rotation_increment"), Loc.T("Config.Selection_rotation_increment_when_scrolling"));
+			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Rotation_increment"), Loc.T("Config.Selection_rotation_increment_when_scrolling"), local: true);
 		InvertRotationScrollConfig = AllInOne.Settings.Module("Planning - Blueprints", "Invert rotation scroll", false,
 			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Invert_rotation_scroll"), Loc.T("Config.Invert_the_direction_of_rotation_scrolling"), local: true);
 		SelectionConnectedMarginConfig = AllInOne.Settings.Module("Planning - Blueprints", "Selection connected check margin", 0.01f,
@@ -196,7 +196,7 @@ internal static class Config
 		ShowMaterialCostConfig = AllInOne.Settings.Module("Planning - Blueprints", "Show material cost", true,
 			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Show_material_cost"), Loc.T("Config.Show_the_materials_needed_to_build_a"), local: true);
 		BlueprintUndoQueueNameConfig = AllInOne.Settings.Module("Planning - Blueprints", "Undo queue name", "blueprintqueue",
-			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Undo_queue_name"), Loc.T("Config.Undo_queue_used_by_bp_undo_and"));
+			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Undo_queue_name"), Loc.T("Config.Undo_queue_used_by_bp_undo_and"), local: true);
 		AddPlayerNameConfig = AllInOne.Settings.Module("Planning - Blueprints", "Add player prefix to file name", true,
 			Loc.T("Config.PlanBuild_Blueprints"), Loc.T("Config.Add_player_prefix_to_file_name"), Loc.T("Config.Add_your_current_player_profile_name_to"), local: true);
 		MirrorOverridesConfig = AllInOne.Settings.Module("Planning - Blueprints", "Mirror rotation overrides", "",

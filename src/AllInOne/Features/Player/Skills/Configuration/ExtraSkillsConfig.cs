@@ -437,11 +437,12 @@ internal sealed class ExtraSkillsConfig
 		CatchUpMaximumBonus = SyncedRange("01 - Progression", "Catch-Up Maximum Bonus", 1.5f, 0f, 5f, string.Empty, 893);
 		MasteredSkillProtection = Synced("01 - Progression", "Protect Mastered Skills At 100", v: false, string.Empty, 890);
 		TotalLevelProvider = Local("02 - Total Level", "Progression Provider", TotalLevelProviderMode.Auto, string.Empty, 810);
-		TotalLevelExcludedSkillIds = Synced("02 - Total Level", "Excluded Skill IDs", "", string.Empty, 800);
+		TotalLevelExcludedSkillIds = Local("02 - Total Level", "Excluded Skill IDs", "", string.Empty, 800);
 		ParseExcluded();
 		TotalLevelExcludedSkillIds.SettingChanged += delegate
 		{
 			ParseExcluded();
+			TotalLevelService.Invalidate();
 		};
 		TotalHudEnabled = Local("03 - Total Level HUD", "Enabled", v: true, string.Empty, 800);
 		TotalHudPositionX = Local("03 - Total Level HUD", "Position X", 30f, string.Empty, 790, advanced: true);
@@ -563,9 +564,9 @@ internal sealed class ExtraSkillsConfig
 		ForagingAoeRadiusAt100 = SyncedRange("33 - Vanilla - Farming & Foraging", "Foraging AOE Radius At 100", 5f, 0.5f, 30f, string.Empty, 640);
 		ForagingAoeMaxExtraPickablesAt100 = SyncedInt("33 - Vanilla - Farming & Foraging", "Foraging AOE Max Extra Pickables At 100", 8, 0, 50, string.Empty, 630);
 		ForagingAoeRespawningOnly = Synced("33 - Vanilla - Farming & Foraging", "Foraging AOE Respawning Pickables Only", v: true, string.Empty, 620);
-		FarmingGrowthTimeDisplayEnabled = Synced("33 - Vanilla - Farming & Foraging", "Growth Time Information", v: true, string.Empty, 610);
+		FarmingGrowthTimeDisplayEnabled = Local("33 - Vanilla - Farming & Foraging", "Growth Time Information", v: true, string.Empty, 610);
 		FarmingGrowthTimeDisplayUnlockLevel = SyncedInt("33 - Vanilla - Farming & Foraging", "Growth Time Info Unlock Level", 12, 0, 100, string.Empty, 600);
-		ForagingRespawnInfoEnabled = Synced("33 - Vanilla - Farming & Foraging", "Foraging Respawn Information", v: true, string.Empty, 590);
+		ForagingRespawnInfoEnabled = Local("33 - Vanilla - Farming & Foraging", "Foraging Respawn Information", v: true, string.Empty, 590);
 		ForagingRespawnInfoUnlockLevel = SyncedInt("33 - Vanilla - Farming & Foraging", "Respawn Info Unlock Level", 30, 0, 100, string.Empty, 580);
 		CombatIdentitiesEnabled = Synced("40 - Combat Identities", "Enabled", v: true, string.Empty, 700);
 		CombatIdentityPowerBudgetAt100 = SyncedRange("40 - Combat Identities", "Power Budget At 100", 0.04f, 0f, 0.2f, string.Empty, 690);
@@ -767,7 +768,7 @@ internal sealed class ExtraSkillsConfig
 
 	private ConfigEntry<T> Local<T>(string g, string n, T v, string d, int order, bool advanced = false)
 	{
-		return AllInOne.ExtensionSettings.Bind("BalrondExtraSkills", g, n, v, null, g == "03 - Total Level HUD");
+		return AllInOne.ExtensionSettings.Bind("BalrondExtraSkills", g, n, v, local: true);
 	}
 
 	private ConfigEntry<float> LocalRange(string g, string n, float v, float min, float max, string d, int order)

@@ -254,7 +254,7 @@ internal static partial class LandscapeSettings
 		useScrollWheel = Bind("Hoe Radius Settings", "Use Scroll Wheel", true,
 			Loc.T("MainConfig.Dirty_Hoe_Radius"), Loc.T("MainConfig.Use_Scroll_Wheel"), Loc.T("MainConfig.Use_scroll_wheel_to_modify_radius"), local: true);
 		scrollWheelScale = Bind("Hoe Radius Settings", "Scroll Wheel Scale", 0.3f,
-			Loc.T("MainConfig.Dirty_Hoe_Radius"), Loc.T("MainConfig.Scroll_Wheel_Scale"), Loc.T("MainConfig.Radius_change_per_scroll_step_in_meters"), range: new AcceptableValueRange<float>(0.1f, 1f));
+			Loc.T("MainConfig.Dirty_Hoe_Radius"), Loc.T("MainConfig.Scroll_Wheel_Scale"), Loc.T("MainConfig.Radius_change_per_scroll_step_in_meters"), local: true, range: new AcceptableValueRange<float>(0.1f, 1f));
 		scrollModKey = Bind("Hoe Radius Settings", "Scroll ModKey", KeyCode.LeftAlt,
 			Loc.T("MainConfig.Dirty_Hoe_Radius"), Loc.T("MainConfig.Scroll_ModKey"), Loc.T("MainConfig.Modifer_key_to_allow_scroll_wheel_change"), local: true);
 		increaseHotKey = Bind("Hoe Radius Settings", "Increase HotKey", KeyCode.Equals,
@@ -262,7 +262,7 @@ internal static partial class LandscapeSettings
 		decreaseHotKey = Bind("Hoe Radius Settings", "Decrease HotKey", KeyCode.Minus,
 			Loc.T("MainConfig.Dirty_Hoe_Radius"), Loc.T("MainConfig.Decrease_HotKey"), Loc.T("MainConfig.Hotkey_to_decrease_radius"), local: true);
 		hotkeyScale = Bind("Hoe Radius Settings", "Hotkey Scale", 0.3f,
-			Loc.T("MainConfig.Dirty_Hoe_Radius"), Loc.T("MainConfig.Hotkey_Scale"), Loc.T("MainConfig.Radius_change_per_key_press_in_meters"), range: new AcceptableValueRange<float>(0.1f, 1f));
+			Loc.T("MainConfig.Dirty_Hoe_Radius"), Loc.T("MainConfig.Hotkey_Scale"), Loc.T("MainConfig.Radius_change_per_key_press_in_meters"), local: true, range: new AcceptableValueRange<float>(0.1f, 1f));
 		hotKeyRadius = Bind("Terrain Reset Settings", "Reset Radius", 10f,
 			Loc.T("MainConfig.Dirty_Hoe_Terrain_reset"), Loc.T("MainConfig.Reset_Radius"), Loc.T("MainConfig.Reset_radius_for_the_shortcut_in_meters"), range: new AcceptableValueRange<float>(0f, 256f));
 		toolRadius = Bind("Terrain Reset Settings", "Tool Reset Radius", 0f,

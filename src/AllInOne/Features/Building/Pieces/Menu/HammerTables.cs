@@ -33,7 +33,8 @@ internal static class HammerTables
 		disableRecipes = Rule("Disable Hammer Recipes", true, Loc.T("HammerTables.Disable_Hammer_Recipes"), Loc.T("config.HammerTables.Disable_Hammer_Recipes.help"));
 		excluded = Rule("Excluded Tables", "", Loc.T("HammerTables.Excluded_Tables"), Loc.T("config.HammerTables.Excluded_Tables.help"));
 		included = Rule("Additional Tables", "", Loc.T("HammerTables.Additional_Tables"), Loc.T("config.HammerTables.Additional_Tables.help"));
-		categoryNames = Rule("Combined Categories", "", Loc.T("HammerTables.Combine_Categories"), Loc.T("config.HammerTables.Combined_Categories.help"));
+		categoryNames = Settings.Module(Section, "Combined Categories", "", Group, Loc.T("HammerTables.Combine_Categories"), Loc.T("config.HammerTables.Combined_Categories.help"), local: true);
+		categoryNames.SettingChanged += (_, _) => dirty = true;
 	}
 
 	private static ConfigEntry<T> Rule<T>(string key, T value, string name, string help)

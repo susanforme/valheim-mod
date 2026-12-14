@@ -13,8 +13,6 @@ internal static class PerkConfig
 
 	public static ConfigEntry<KeyboardShortcut> AOEToggleHotkey;
 
-	public static ConfigEntry<bool> EnableUnlockMessages;
-
 	public static ConfigEntry<bool> ShowUnlockMessages;
 
 	public static ConfigEntry<bool> EnableWoodcutting;
@@ -583,7 +581,6 @@ internal static class PerkConfig
 		EnableDebugMode.SettingChanged += Logger.enableDebugLogging;
 		AOEToggleHotkey = BindClientConfig("Client config", "AOEToggleHotkey", new KeyboardShortcut(KeyCode.N), string.Empty);
 		ShowUnlockMessages = BindClientConfig("Client config", "ShowUnlockMessages", value: true, string.Empty);
-		EnableUnlockMessages = BindServerConfig("Notifications", "EnableUnlockMessages", value: true, string.Empty);
 		EnableAnimalWhisper = BindServerConfig("AnimalHandling", "EnableAnimalWhisper", value: true, string.Empty);
 		AnimalTamingSpeedFactor = BindServerConfig("AnimalHandling", "AnimalTamingSpeedFactor", 6f, string.Empty, advanced: false, 1f, 10f);
 		TamedAnimalLootIncreaseFactor = BindServerConfig("AnimalHandling", "TamedAnimalLootIncreaseFactor", 3f, string.Empty, advanced: false, 1f, 10f);

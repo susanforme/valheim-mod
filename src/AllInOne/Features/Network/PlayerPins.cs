@@ -10,7 +10,7 @@ internal static class PlayerPins
 	{
 		var players = __instance.m_tempPlayerInfo;
 		var pins = __instance.m_playerPins;
-		if (pins.Count == 0 || players.Count != pins.Count || !NetworkSettings.Share) return;
+		if (pins.Count == 0 || players.Count != pins.Count || !NetworkSettings.Interpolate) return;
 		float now = Time.unscaledTime;
 		for (int i = 0; i < pins.Count; i++)
 		{

@@ -583,9 +583,11 @@ namespace ServerSync
 						Broadcast(0L, configEntry);
 					}
 				};
-				allConfigs.Add(syncedEntry);
 			}
+			// Local entries keep their scope tag but never enter the snapshot or session restore loop.
 			syncedEntry.SynchronizedConfig = synchronized;
+			if (synchronized) allConfigs.Add(syncedEntry);
+			else allConfigs.Remove(syncedEntry);
 			var id = configEntry.Definition;
 			schema.Register(id.Section, id.Key, syncedEntry, configType(configEntry), synchronized);
 			return syncedEntry;

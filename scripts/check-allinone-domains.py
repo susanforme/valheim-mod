@@ -9,9 +9,70 @@ session = (root / 'Features/Network/Session.cs').read_text()
 display = '\n'.join(file.read_text() for file in (root/'Features/Display').rglob('*.cs'))
 assert 'InventoryGui_SetupRequirement_AddAvailableAmount' not in display, 'two material counts'
 assert 'CraftingModule.MaxCrafts(' in display and 'tempRecipe' not in display, 'duplicate craft capacity'
-# Chest contents follow the server. Automatically opening an allowed storage panel
-# is a local preference and must not start a scan until the player wants it.
-assert re.search(r'chestContentEnabled = .*"Enable chest content", false, .*local: false', display)
+
+
+# Local switches must never determine whether the server or an object owner can
+# process someone else's request. Check the bindings as well as the RPC handlers.
+def check_scope(source, local, synced):
+    for field in local + synced:
+        binding = re.search(rf'\b{field} = (?:(?:AllInOne\.|Aio)?Settings\.Module|ExtensionSettings\.Bind|Bind)\([^;]+;', source)
+        assert binding and ('local: true' in binding[0]) == (field in local), f'Unexpected scope for {field}'
+
+
+check_scope(display, ['modEnabled', 'clockShowTime', 'forecastEnabled', 'craftingFilterEnabled',
+                      'itemTooltip', 'chestContentEnabled', 'chestContentLinesToShow', 'showWeight'],
+            ['chestCustomName', 'inventoryEnableRepairOnHold', 'hoverHoldToMassRepair',
+             'hoverSmelterHoldToAddSeveral', 'showMulticraftButtons'])
+authority = (root / 'Features/Display/Interactions/InteractionAuthority.cs').read_text()
+assert 'DisplayModule.Enabled' not in authority[authority.index('private static bool Approve('):]
+vehicles = (root / 'Features/Map/VehicleNames.cs').read_text()
+assert 'Compass.Enabled' not in vehicles[:vehicles.index('private static class Rename')]
+encyclopedia = root / 'Features/Crafting/Encyclopedia'
+check_scope((encyclopedia / 'EncyclopediaSettings.cs').read_text(), ['Enabled', 'showOnlyKnown'],
+            ['cheating', 'cheatCreatures', 'useBlacklist', 'ExtraBlacklist', 'forceShowOnlyKnown'])
+check_scope((root / 'Features/Crafting/Recipes/Tracking/PinSettings.cs').read_text(),
+            ['EnableMod', 'EnableChestScanning', 'ChestScanInterval'], ['ChestScanRange'])
+check_scope((root / 'Features/Storage/Signs/SignModule.cs').read_text(),
+            ['Search', 'Duration', 'TextColor'], ['Radius', 'Fuel', 'NoTags'])
+module = (encyclopedia / 'EncyclopediaModule.cs').read_text()
+assert 'Plugin.Enabled' not in module[module.index('bool RulesReady'):module.index('bool Active')]
+assert module.index('EncyclopediaGrant.Poll()') < module.index('if (!show)') < module.index('Indexing.IndexAll()')
+skills = (root / 'Features/Player/Skills/Configuration/ExtraSkillsConfig.cs').read_text()
+assert 'FarmingGrowthTimeDisplayEnabled = Local(' in skills and 'FarmingGrowthTimeDisplayUnlockLevel = SyncedInt(' in skills
+assert 'ForagingRespawnInfoEnabled = Local(' in skills and 'ForagingRespawnInfoUnlockLevel = SyncedInt(' in skills
+assert re.search(r'Local<T>\([^{}]+\)\s*\{[^}]+local: true', skills), 'Local skill preferences must stay local outside the HUD'
+
+assert 'TotalLevelExcludedSkillIds = Local(' in skills
+perks = (root / 'Features/Player/Skills/Configuration/PerkConfig.cs').read_text()
+assert 'ShowUnlockMessages = BindClientConfig(' in perks and 'EnableUnlockMessages' not in perks
+local_keys = (root / 'Core/Settings.cs').read_text().split('LocalKeys =', 1)[1].split('};', 1)[0]
+for key in ['FogDensity', 'AutoPinPortals', 'Reset Snaps On New Piece']:
+    assert f'"{key}"' in local_keys, key
+for key in ['WeatherIntensity', 'MapShare', 'AutoPinRadius', 'Extra Snap Points']:
+    assert f'"{key}"' not in local_keys, key
+network = (root / 'Features/Network/NetworkSettings.cs').read_text()
+check_scope(network, ['SmoothMarkers', 'Teleport'], ['PublishPositions', 'Broadcast'])
+assert 'bool Share => Enhanced && PublishPositions.Value;' in network
+assert 'bool Interpolate => Share && !Settings.Dedicated && SmoothMarkers.Value;' in network
+check_scope((root / 'Features/Building/Blueprints/PlanSettings.cs').read_text(),
+            ['DefaultBuildModeConfig', 'PlacementOffsetIncrementConfig', 'SelectionIncrementConfig',
+             'RotationIncrementConfig', 'BlueprintUndoQueueNameConfig'],
+            ['AllowDirectBuildConfig', 'AllowTerrainmodConfig', 'RayDistanceConfig', 'PlanBlacklistConfig'])
+check_scope((root / 'Features/Building/Terrain/LandscapeSettings.cs').read_text(),
+            ['scrollWheelScale', 'hotkeyScale'], ['hotKeyRadius', 'toolRadius', 'staminaUsage'])
+check_scope((root / 'Features/Building/Pieces/Menu/HammerTables.cs').read_text(), ['categoryNames'], [])
+check_scope((root / 'Features/Inventory/Compatibility/CompatibilityHelper.cs').read_text(),
+            ['InventoryChangedBatching'], [])
+
+# A cached preview must not bypass a new ward or a change in chest ownership.
+assert re.search(r'chestContentEnabled = .*"Enable chest content", false, .*local: true', display)
+hover = (root / 'Features/Display/Interactions/ChestHoverText.cs').read_text()
+hover = hover[hover.index('private static void Postfix(Container __instance, ref string __result'):]
+lookup = hover.index('hoverTextCache.TryGetValue')
+assert hover.index('PrivateArea.CheckAccess') < lookup and hover.index('__instance.CheckAccess') < lookup
+assert re.search(r'if \(preview\)\s*\{[^}]*AddChestContent\(', hover)
+assert re.search(r'chestContentEnabled.SettingChanged [^}]+ResetHoverCache\(\)', display)
+# Opening the nearby storage panel is independent of looking at a chest.
 warehouse = (root / 'Features/Storage/Logistics/NearbyStorageWindow.cs').read_text()
 assert re.search(r'autoShow = Settings.Module\(Section, "Auto show", false,[^;]*local: true', warehouse)
 update = warehouse[warehouse.index('private static bool UpdateWarehouse'):]

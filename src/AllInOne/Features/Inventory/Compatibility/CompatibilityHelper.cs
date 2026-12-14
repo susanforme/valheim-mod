@@ -46,7 +46,7 @@ internal static class CompatibilityHelper
 	{
 		if (InventoryChangedBatching == null)
 		{
-			InventoryChangedBatching = AllInOne.Settings.Module("ExtraSlots - Mods compatibility", "Inventory Changed batching", true, Loc.T("CompatibilityHelper.Extra_slots_Mod_compatibility"), Loc.T("CompatibilityHelper.Inventory_Changed_batching"), Loc.T("config.CompatibilityHelper.Inventory_Changed_batching.help"));
+			InventoryChangedBatching = AllInOne.Settings.Module("ExtraSlots - Mods compatibility", "Inventory Changed batching", true, Loc.T("CompatibilityHelper.Extra_slots_Mod_compatibility"), Loc.T("CompatibilityHelper.Inventory_Changed_batching"), Loc.T("config.CompatibilityHelper.Inventory_Changed_batching.help"), local: true);
 		}
 	}
 

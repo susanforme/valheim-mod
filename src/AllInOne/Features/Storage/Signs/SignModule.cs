@@ -62,9 +62,9 @@ internal static class SignModule
 		station = Settings.Module("Signs - Crafting", "Crafting Station", "None", Group, Loc.T("Rules.Crafting_Station"), Loc.T("config.SignModule.Crafting_Station.help"));
 		costs.SettingChanged += (_, _) => recipeChanged = true;
 		station.SettingChanged += (_, _) => recipeChanged = true;
-		Duration = Settings.Module(General, "Highlight Duration", 10f, InputGroup, Loc.T("SignModule.Highlight_Duration"), Loc.T("config.SignModule.Highlight_Duration.help"), range: new AcceptableValueRange<float>(0, 60));
+		Duration = Settings.Module(General, "Highlight Duration", 10f, InputGroup, Loc.T("SignModule.Highlight_Duration"), Loc.T("config.SignModule.Highlight_Duration.help"), local: true, range: new AcceptableValueRange<float>(0, 60));
 		Fuel = Settings.Module("Signs - Fuel", "Fuel Search Range", 25f, InputGroup, Loc.T("SignModule.Fuel_Search_Range"), Loc.T("config.SignModule.Fuel_Search_Range.help"), range: new AcceptableValueRange<float>(0, 50));
-		Search = Settings.Module(Controls, "Inventory Search", true, InputGroup, Loc.T("SignModule.Input_Inventory_Search"), Loc.T("config.SignModule.Inventory_Search.help"));
+		Search = Settings.Module(Controls, "Inventory Search", true, InputGroup, Loc.T("SignModule.Input_Inventory_Search"), Loc.T("config.SignModule.Inventory_Search.help"), local: true);
 		SearchKey = Settings.Module(Controls, "Inventory Search Key", KeyCode.Mouse2, InputGroup, Loc.T("SignModule.Inventory_Search_Key"), Loc.T("config.SignModule.Inventory_Search_Key.help"), local: true);
 		Invert = Settings.Module(Controls, "Focus Camera Toggle", KeyCode.LeftShift, InputGroup, Loc.T("SignModule.Search_Result_Focus_Camera_Toggle"), Loc.T("config.SignModule.Focus_Camera_Toggle.help"), local: true);
 		Focus = Settings.Module(Controls, "Focus Camera", true, InputGroup, Loc.T("SignModule.Search_Result_Focus_Camera_Default"), Loc.T("config.SignModule.Focus_Camera.help"), local: true);

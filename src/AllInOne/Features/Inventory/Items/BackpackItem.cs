@@ -226,7 +226,7 @@ internal abstract class BackpackItem : AssetItem, IBackpackItem, IAssetItem
 
 	internal virtual void RegisterStatusEffectInfo(bool defaultShowStatus = true, string defaultEffectName = "")
 	{
-		ConfigSyncBase.SyncedConfig(_englishSection, "Show Status Effect", defaultShowStatus, new ConfigDescription(string.Empty, null, new ConfigurationManagerAttributes
+		ConfigSyncBase.UnsyncedConfig(_englishSection, "Show Status Effect", defaultShowStatus, new ConfigDescription(string.Empty, null, new ConfigurationManagerAttributes
 		{
 			Category = _localizedCategory,
 			Order = 1
@@ -235,7 +235,7 @@ internal abstract class BackpackItem : AssetItem, IBackpackItem, IAssetItem
 		{
 			ShowBackpackStatusEffect.SettingChanged += Backpacks.UpdateItemDataConfigValues;
 		}
-		ConfigSyncBase.SyncedConfig(_englishSection, "Custom Effect Name", defaultEffectName, new ConfigDescription(string.Empty, null, new ConfigurationManagerAttributes
+		ConfigSyncBase.UnsyncedConfig(_englishSection, "Custom Effect Name", defaultEffectName, new ConfigDescription(string.Empty, null, new ConfigurationManagerAttributes
 		{
 			Category = _localizedCategory,
 			Order = 2

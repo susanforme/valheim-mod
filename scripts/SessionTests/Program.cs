@@ -162,11 +162,16 @@ Console.WriteLine("Peer session tests passed.");
 VehicleTests.Run();
 PortalTests.Run();
 DomainTests.Run();
+PositionTests.Run();
 
 internal sealed class ZNet(bool server)
 {
 	internal static ZNet instance;
 	internal readonly List<ZNetPeer> Peers = new();
+	internal List<ZNetPeer> m_peers => Peers;
+	internal bool m_publicReferencePosition => true;
+	internal ZDOID m_characterID => new(1);
+	internal Vector3 GetReferencePosition() => default;
 	internal int Scans;
 	internal int LinearLookups;
 	internal bool HaveStopped;
@@ -183,7 +188,7 @@ internal sealed class ZNetPeer
 	internal readonly ZRpc m_rpc = new();
 	internal long m_uid = 2;
 	internal ZDOID m_characterID;
-	internal bool Ready = true, m_server;
+	internal bool Ready = true, m_server, m_publicRefPos;
 	internal bool IsReady() => Ready;
 }
 

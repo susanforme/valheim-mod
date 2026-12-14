@@ -40,8 +40,8 @@ internal static class PortalPins
 	internal static void Bind()
 	{
 		string section = "Compass - Dynamic", group = Loc.T("PortalPins.Dynamic_compass_and_map_pins");
-		ships = Settings.Module(section, "Ships", true, group, Loc.T("PortalPins.Show_Ships"), Loc.T("config.PortalPins.Ships.help"));
-		carts = Settings.Module(section, "Carts", true, group, Loc.T("PortalPins.Show_Carts"), Loc.T("config.PortalPins.Carts.help"));
+		ships = Settings.Module(section, "Ships", true, group, Loc.T("PortalPins.Show_Ships"), Loc.T("config.PortalPins.Ships.help"), local: true);
+		carts = Settings.Module(section, "Carts", true, group, Loc.T("PortalPins.Show_Carts"), Loc.T("config.PortalPins.Carts.help"), local: true);
 		mapPins = Settings.Module(section, "OnMap", true, group, Loc.T("PortalPins.Show_dynamic_pins_on_map"), Loc.T("config.PortalPins.OnMap.help"), local: true);
 		names = Settings.Module(section, "Names", true, group, Loc.T("PortalPins.Show_dynamic_names_on_map"), Loc.T("config.PortalPins.Names.help"), local: true);
 		shipColor = Settings.Module(section, "ShipColor", Color.yellow, group, Loc.T("PortalPins.Ship_color"), Loc.T("config.PortalPins.ShipColor.help"), local: true);

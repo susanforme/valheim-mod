@@ -119,9 +119,20 @@ internal sealed class ZPackage
 	private int pos;
 	internal void Write(object value) { fields.Add(value); pos++; }
 	internal void Write(byte[] value) { Write(value.Length); Write((object)value); }
-	internal int Size() => fields.Count * 4;
-	internal void SetPos(int value) => pos = value / 4;
-	internal int GetPos() => pos * 4;
+	private int Bytes(int count)
+	{
+		int bytes = 0;
+		for (int i = 0; i < count; i++) bytes += fields[i] is ZDOID or Vector3 ? 12 : 4;
+		return bytes;
+	}
+	internal int Size() => Bytes(fields.Count);
+	internal void SetPos(int value)
+	{
+		pos = 0;
+		while (pos < fields.Count && GetPos() < value) pos++;
+		if (GetPos() != value) throw new System.ArgumentOutOfRangeException(nameof(value));
+	}
+	internal int GetPos() => Bytes(pos);
 	internal string ReadString() => (string)fields[pos++];
 	internal int ReadInt() => (int)fields[pos++];
 	internal byte ReadByte() => (byte)fields[pos++];
@@ -168,6 +179,12 @@ namespace UnityEngine
 {
 	internal readonly record struct Vector3(float x, float y, float z)
 	{
+		internal float sqrMagnitude => x*x + y*y + z*z;
+		internal static Vector3 Lerp(Vector3 a, Vector3 b, float t)
+		{
+			t = System.Math.Clamp(t, 0, 1);
+			return new(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t);
+		}
 		public static Vector3 operator -(Vector3 a, Vector3 b) => new(a.x - b.x, a.y - b.y, a.z - b.z);
 	}
 	internal readonly record struct Quaternion(float x, float y, float z, float w);

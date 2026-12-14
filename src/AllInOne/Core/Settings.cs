@@ -37,14 +37,19 @@ internal static class Settings
 		"QuickSlotBarHideInInventory", "HighlightRows", "QuickSlotTint", "EquipmentTint", "QualityColors",
 		"DurabilityColors", "HotbarAmmoCount", "ShowClock", "ClockX", "ClockY", "ClockSize",
 		"UiScalePercent",
-		"NoDamageFlash", "NoCameraShake", "CameraFov", "CameraMaxDistance"
+		"NoDamageFlash", "CameraShakePercent", "CameraFov", "CameraMaxDistance", "PlayerNameplateDistance",
+		"FogDensity", "AutoPinPortals", "Reset Snaps On New Piece",
+		"ShowProductionTime", "ShowRegrowTime", "ShowTameInfo", "SkipIntro",
+		"ShowConnections", "ConnectionStartOffset", "ConnectionRemoveDelay", "SwitchPrevent",
+		"Camera Move Speed Multiplier", "Camera Terrain Clearance", "Move With Respect To World"
 	};
 
 	private static bool Local(string section, string key, Type type)
 	{
 		return type == typeof(KeyboardShortcut) || type == typeof(KeyCode)
 			|| section == "0. Menu" || section == "Paths - Hud" || section == "Paths - Strings"
-			|| section == "Camera - Controls" || section == "Camera - HUD" || LocalKeys.Contains(key);
+			|| section == "Camera - Controls" || section == "Camera - HUD" || section == "Camera - Helmet Light"
+			|| LocalKeys.Contains(key);
 	}
 
 	internal static void Begin(ConfigFile file)

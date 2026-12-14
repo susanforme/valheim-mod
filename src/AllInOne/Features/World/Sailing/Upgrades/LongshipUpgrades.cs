@@ -848,7 +848,7 @@ public class LongshipUpgrades
 		lanternRemovable = serverConfig("Lantern", "Make removable", defaultValue: true, string.Empty);
 		lanternAutoSwtich = serverConfig("Lantern", "Light auto enabled and disabled", defaultValue: true, string.Empty);
 		lanternSwitchable = serverConfig("Lantern", "Light switch enabled", defaultValue: true, string.Empty);
-		lanternLightColor = config("Lantern", "Light color", new Color(0.96f, 0.78f, 0.68f, 1f), string.Empty);
+		lanternLightColor = config("Lantern", "Light color", new Color(0.96f, 0.78f, 0.68f, 1f), string.Empty, synchronizedSetting: false);
 		lanternUpgradeRecipe = serverConfig("Lantern", "Recipe", "SurtlingCore:3,BronzeNails:10,FineWood:6,Chain:1", string.Empty);
 		lanternStation = serverConfig("Lantern", "Station name", "$piece_forge", string.Empty);
 		lanternStationLvl = serverConfig("Lantern", "Station level", 4, string.Empty);
@@ -877,8 +877,8 @@ public class LongshipUpgrades
 		turretsStationLvl = serverConfig("Turrets", "Station level", 1, string.Empty);
 		turretsStationRange = serverConfig("Turrets", "Station range", 100, string.Empty);
 		itemStandEnabled = serverConfig("Item stand", "Enabled", defaultValue: true, string.Empty);
-		itemStandDisableSpeaking = config("Item stand", "Trophy speaking disabled", defaultValue: false, string.Empty);
-		itemStandTrophyRescale = config("Item stand", "Trophy rescale", "TrophyBonemass:0,7;TrophyBonemawSerpent:0,7;TrophySeekerQueen:0,7;TrophyGoblinKing:0,7", string.Empty);
+		itemStandDisableSpeaking = config("Item stand", "Trophy speaking disabled", defaultValue: false, string.Empty, synchronizedSetting: false);
+		itemStandTrophyRescale = config("Item stand", "Trophy rescale", "TrophyBonemass:0,7;TrophyBonemawSerpent:0,7;TrophySeekerQueen:0,7;TrophyGoblinKing:0,7", string.Empty, synchronizedSetting: false);
 		itemStandForsakenPower = serverConfig("Item stand", "Forsaken power enabled", defaultValue: true, string.Empty);
 		mapTableEnabled = serverConfig("Map table", "Enable upgrades", defaultValue: true, string.Empty);
 		mapTableUpgradeRecipe = serverConfig("Map table", "Recipe", "FineWood:10,Bronze:2,LeatherScraps:5,Raspberry:4", string.Empty);

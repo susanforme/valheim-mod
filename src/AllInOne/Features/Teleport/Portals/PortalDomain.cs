@@ -34,7 +34,7 @@ internal static class PortalDomain
 		doubleCost = Settings.Module(Section, "DoublePortalCosts", false, Group, Loc.T("PortalListModule.Double_Portal_Costs"),
 			Loc.T("config.PortalListModule.DoublePortalCosts.help"));
 		HideDistance = Settings.Module(Section, "HidePortalDistance", false, Group, Loc.T("PortalListModule.Hide_Portal_Distance"),
-			Loc.T("config.PortalListModule.HidePortalDistance.help"));
+			Loc.T("config.PortalListModule.HidePortalDistance.help"), local: true);
 		Colour = Settings.Module(Section, "DisplayPortalColour", false, Group, Loc.T("PortalListModule.Display_Portal_Colour"),
 			Loc.T("config.PortalListModule.DisplayPortalColour.help"), local: true);
 		defaultPortal = Settings.Module(Section, "DefaultPortal", "", Group, Loc.T("PortalListModule.Default_Portal"),

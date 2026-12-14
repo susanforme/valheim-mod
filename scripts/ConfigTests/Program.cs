@@ -12,6 +12,7 @@ using var profile = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.
 var configs = profile.RootElement.GetProperty("configs");
 Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer must never seed the live user file.");
 var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
+Require(!defaults.GetProperty("Crafting.Encyclopedia").GetProperty("Enabled").GetBoolean(), "The item encyclopedia must be opt-in.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");
 Require(defaults.GetProperty("Production.Kiln").GetProperty("RangeMeters").GetInt32() == 2, "Incorrect kiln range");
 Require(defaults.GetProperty("Death").GetProperty("KeepSkills").GetBoolean(), "Incorrect skill policy");

@@ -37,6 +37,9 @@ public abstract class ConfigSyncBase
 
 	public static void UnsyncedConfig<T>(string group, string configName, T value, ConfigDescription description, ref ConfigEntry<T> configEntry)
 	{
-		SyncedConfig(group, configName, value, description, ref configEntry, configName is "Outward Mode" or "Enable Quick Right Click Item Transfer" || group.StartsWith("Automation", StringComparison.Ordinal));
+		bool automation = group.StartsWith("Automation", StringComparison.Ordinal) &&
+			configName is not ("Display Total Ingredient Count" or "Ingredient Count Match Pattern");
+		SyncedConfig(group, configName, value, description, ref configEntry,
+			automation || configName is "Outward Mode" or "Enable Quick Right Click Item Transfer");
 	}
 }

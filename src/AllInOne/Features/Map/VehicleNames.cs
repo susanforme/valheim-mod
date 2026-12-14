@@ -34,7 +34,7 @@ internal sealed class VehicleNames : TextReceiver
 		modifier = Settings.Module(section, "Modifier", new KeyboardShortcut(KeyCode.LeftShift), group, Loc.T("VehicleNames.Use_Key_Modifier"), Loc.T("config.VehicleNames.Modifier.help"), local:true);
 	}
 
-	private static bool Enabled => Compass.Enabled && allow.Value;
+	private static bool Enabled => Settings.Ready && allow.Value;
 	internal static string Display(ZDO obj) => PortalMapNetwork.FilterTag(obj.GetString(ZDOVars.s_text), obj.GetString(ZDOVars.s_tagauthor)).RemoveRichTextTags();
 	public string GetText() => previous;
 	public void SetText(string text)
@@ -128,7 +128,7 @@ internal sealed class VehicleNames : TextReceiver
 
 		private static bool Prefix(Component __instance, Humanoid __0, bool __1)
 		{
-			if (!Enabled || __0 != Player.m_localPlayer || __1 || modifier.Value.MainKey == KeyCode.None || !modifier.Value.IsPressed()) return true;
+			if (!Compass.Enabled || !Enabled || __0 != Player.m_localPlayer || __1 || modifier.Value.MainKey == KeyCode.None || !modifier.Value.IsPressed()) return true;
 			var vehicle = __instance is ShipControlls control ? (Component)control.m_ship : __instance;
 			var view = vehicle ? vehicle.GetComponent<ZNetView>() : null;
 			if (!view || !view.IsValid() || !TextInput.instance || !PrivateArea.CheckAccess(vehicle.transform.position)) return false;

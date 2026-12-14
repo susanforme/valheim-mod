@@ -91,7 +91,7 @@ QuickStackRange = 39
 TamedFedMultiplier = 15
 """);
 Source("Anonymous.AllInOne", "[1. Death]\nKeepFood = false");
-Source("fresh", "[Death]\nKeepFood = false");
+Source("fresh", "[Death]\nKeepFood = false\n[Skills.Notifications]\nEnableUnlockMessages = false\n[Skills.ClientConfig]\nShowUnlockMessages = true");
 var file = dir.Open();
 var radius = new AcceptableValueRange<float>(1, 50);
 T Import<T>(string section, string key, T preset, AcceptableValueBase range = null)
@@ -101,6 +101,8 @@ T Import<T>(string section, string key, T preset, AcceptableValueBase range = nu
     return file.Bind(dest, preset, new ConfigDescription("", range)).Value;
 }
 LegacyModuleConfig.Begin(file);
+Equal(false, Import("ImpactfulSkills - Client config", "ShowUnlockMessages", true), "old local notification opt-out");
+file[Settings.Definition("ImpactfulSkills - Client config", "ShowUnlockMessages")].BoxedValue = true;
 Equal(12.5f, Import("4. Craft from Containers", "CraftRange", 25f), "renamed range");
 Equal(false, Import("4. Craft from Containers", "CraftFromContainers", true), "renamed master switch");
 Equal(Override.On, Import("Containers - General", "LeaveOne", Override.Inherit), "craft override");
@@ -176,6 +178,7 @@ Equal("[Extra slots]\nSlots progression enabled = true", File.ReadAllText(dir.Pa
 var newFile = dir.PathOf("fresh");
 var saved = File.ReadAllLines(newFile);
 Equal(false, saved.Any(x => x.Contains("private-test-value")), "no orphans");
+Equal(false, saved.Any(x => x.Contains("EnableUnlockMessages")), "retired notification toggle removed");
 string group = "";
 File.WriteAllLines(newFile, saved.Where(line =>
 {
@@ -184,6 +187,7 @@ File.WriteAllLines(newFile, saved.Where(line =>
 }));
 file = dir.Open();
 LegacyModuleConfig.Begin(file);
+Equal(true, Import("ImpactfulSkills - Client config", "ShowUnlockMessages", false), "notification migration only runs once");
 Equal(25f, Import("4. Craft from Containers", "CraftRange", 25f), "deleted key not resurrected");
 Equal(4f, Import("Automation - 10- Kiln", "Radius", 2f, radius), "save and reread");
 LegacyModuleConfig.End();

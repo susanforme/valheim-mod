@@ -122,7 +122,8 @@ public sealed class Plugin
 		Log.Init(AllInOnePlugin.Log);
 		const string section = "Encyclopedia";
 		string group = Loc.T("Plugin.Item_encyclopedia");
-		Enabled = AllInOne.Settings.Module(section, "Enabled", false, group, Loc.T("Plugin.Enabled"), Loc.T("config.Plugin.Enabled.help"));
+		Enabled = AllInOne.Settings.Module(section, "Enabled", false, group, Loc.T("Plugin.Enabled"),
+			Loc.T("config.Plugin.Enabled.help"), local: true);
 		useBlacklist = AllInOne.Settings.Module(section, "Use Item Blacklist", true, group, Loc.T("Plugin.UseItemBlacklist"),
 			Loc.T("config.Plugin.Use_Item_Blacklist.help"));
 		showOnlyKnown = AllInOne.Settings.Module(section, "Show Only Known", false, group, Loc.T("Plugin.Show_Only_Known"),

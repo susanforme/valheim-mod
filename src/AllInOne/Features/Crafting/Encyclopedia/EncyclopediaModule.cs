@@ -25,13 +25,14 @@ internal static class EncyclopediaModule
 	private static float pollFile;
 	private static ZNetScene world;
 	private static InventoryGui inventory;
-	private static bool registered, indexed, failed, attached, knownOnly, filtered;
+	private static bool registered, indexed, clientFailed, attached, knownOnly, filtered;
 	private static string entries, fileContents;
 
-	internal static bool RulesReady => !failed && ZNet.instance && world && world == ZNetScene.instance &&
-		Settings.Ready && Plugin.Enabled.Value && filtered == Plugin.useBlacklist.Value && entries == Plugin.ExtraBlacklist.Value && fileContents == blacklist.Value;
+	internal static bool RulesReady => ZNet.instance && world && world == ZNetScene.instance &&
+		Settings.Ready && filtered == Plugin.useBlacklist.Value && entries == Plugin.ExtraBlacklist.Value &&
+		fileContents != "\n" && fileContents == blacklist.Value;
 
-	internal static bool Active => indexed && RulesReady && inventory && inventory == InventoryGui.instance && Player.m_localPlayer;
+	internal static bool Active => indexed && Plugin.Enabled.Value && RulesReady && inventory && inventory == InventoryGui.instance && Player.m_localPlayer;
 
 	internal static void Initialize()
 	{
@@ -45,7 +46,7 @@ internal static class EncyclopediaModule
 		}
 		Plugin.RegisterClient();
 		KnownRecipesPatches.OnUpdateKnownRecipes += Indexing.UpdateKnown;
-		Localization.OnLanguageChange += Reset;
+		Localization.OnLanguageChange += ResetClient;
 		registered = true;
 	}
 
@@ -66,9 +67,11 @@ internal static class EncyclopediaModule
 
 	internal static void Tick()
 	{
-		if (!ZNet.instance || !ZNetScene.instance || !Settings.Ready || !Plugin.Enabled.Value)
+		bool show = registered && Plugin.Enabled.Value;
+		if (!ZNet.instance || ZNet.instance.HaveStopped || !ZNetScene.instance || !Settings.Ready ||
+			(!show && !ZNet.instance.IsServer()))
 		{
-			if (indexed || failed || !ReferenceEquals(world, null)) Reset();
+			if (!ReferenceEquals(world, null)) Reset();
 			return;
 		}
 		if (Settings.Sync.IsSourceOfTruth && Time.unscaledTime >= pollFile)
@@ -81,31 +84,37 @@ internal static class EncyclopediaModule
 			}
 		}
 		if (world != ZNetScene.instance || entries != Plugin.ExtraBlacklist.Value || fileContents != blacklist.Value ||
-			filtered != Plugin.useBlacklist.Value || knownOnly != Plugin.ShowOnlyKnown ||
-			(registered && (inventory != InventoryGui.instance || attached != Plugin.AttachToCrafting())))
+			filtered != Plugin.useBlacklist.Value)
 		{
-			Reset();
+			if (world != ZNetScene.instance) Reset();
+			else ResetClient();
 			world = ZNetScene.instance;
 			entries = Plugin.ExtraBlacklist.Value;
 			fileContents = blacklist.Value;
 			filtered = Plugin.useBlacklist.Value;
-			knownOnly = Plugin.ShowOnlyKnown;
-			if (registered)
-			{
-				inventory = InventoryGui.instance;
-				attached = Plugin.AttachToCrafting();
-			}
 			if (fileContents == "\n")
 			{
-				failed = true;
 				AllInOnePlugin.Log.LogError(Loc.T("EncyclopediaModule.Encyclopedia_unavailable_Check_the_server_blacklist"));
 				return;
 			}
 			Plugin.LoadBlacklist(fileContents);
 		}
-		if (failed) return;
+		if (!RulesReady) return;
+		// Hosts must still serve other players when their own encyclopedia is closed.
 		EncyclopediaGrant.Poll();
-		if (!registered || !inventory || !Player.m_localPlayer || !ObjectDB.instance || !GUIManager.CustomGUIFront) return;
+		if (!show)
+		{
+			if (indexed || clientFailed) ResetClient();
+			return;
+		}
+		if (inventory != InventoryGui.instance || attached != Plugin.AttachToCrafting() || knownOnly != Plugin.ShowOnlyKnown)
+		{
+			ResetClient();
+			inventory = InventoryGui.instance;
+			attached = Plugin.AttachToCrafting();
+			knownOnly = Plugin.ShowOnlyKnown;
+		}
+		if (clientFailed || !inventory || !Player.m_localPlayer || !ObjectDB.instance || !GUIManager.CustomGUIFront) return;
 		try
 		{
 			if (!indexed)
@@ -122,7 +131,7 @@ internal static class EncyclopediaModule
 		}
 		catch (Exception error)
 		{
-			failed = true;
+			clientFailed = true;
 			Close();
 			AllInOnePlugin.Log.LogError(Loc.T("EncyclopediaModule.Encyclopedia_failed_to_load_Check_versions_and") + error);
 		}
@@ -139,20 +148,26 @@ internal static class EncyclopediaModule
 		Indexing.Reset();
 	}
 
+	private static void ResetClient()
+	{
+		EncyclopediaGrant.CancelPending();
+		if (indexed) Close();
+		inventory = null;
+		clientFailed = false;
+	}
+
 	private static void Reset()
 	{
-		if (indexed) Close();
+		ResetClient();
 		EncyclopediaGrant.Reset();
 		world = null;
-		inventory = null;
-		failed = false;
 	}
 
 	internal static void Shutdown()
 	{
 		Reset();
 		if (!registered) return;
-		Localization.OnLanguageChange -= Reset;
+		Localization.OnLanguageChange -= ResetClient;
 		KnownRecipesPatches.OnUpdateKnownRecipes -= Indexing.UpdateKnown;
 		Plugin.Instance.Shutdown();
 		registered = false;

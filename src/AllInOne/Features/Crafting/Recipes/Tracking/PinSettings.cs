@@ -227,7 +227,7 @@ internal sealed partial class PinModule
 
 	private void BindConfigs()
 	{
-		EnableMod = Settings.Module("BatchCraft - Pins - 01 - General", "EnableMod", true, Loc.T("PinSettings.Recipe_pins_General"), Loc.T("PinSettings.Enable_Recipe_Pinning"), Loc.T("config.PinSettings.EnableMod.help"), local: false);
+		EnableMod = Settings.Module("BatchCraft - Pins - 01 - General", "EnableMod", true, Loc.T("PinSettings.Recipe_pins_General"), Loc.T("PinSettings.Enable_Recipe_Pinning"), Loc.T("config.PinSettings.EnableMod.help"), local: true);
 		LayoutModeConfig = Settings.Module("BatchCraft - Pins - 01 - General", "LayoutMode", PinLayoutMode.Auto, Loc.T("PinSettings.Recipe_pins_General"), Loc.T("PinSettings.Layout_Mode"), Loc.T("config.PinSettings.LayoutMode.help"), local: true);
 		LayoutModeConfig.SettingChanged += delegate
 		{
@@ -260,9 +260,9 @@ internal sealed partial class PinModule
 		HotkeyClearAll = Settings.Module("BatchCraft - Pins - 02 - Controls", "HotkeyClearAll", KeyCode.None, Loc.T("PinSettings.Recipe_pins_Controls"), Loc.T("PinSettings.Hotkey_Clear_All"), Loc.T("config.PinSettings.HotkeyClearAll.help"), local: true);
 		FitKeyHintBar = Settings.Module("BatchCraft - Pins - 02 - Controls", "FitKeyHintBar", true, Loc.T("PinSettings.Recipe_pins_Controls"), Loc.T("PinSettings.Fit_Key_Hint_Bar"), Loc.T("config.PinSettings.FitKeyHintBar.help"), local: true);
 		HotkeyPinCount = Settings.Module("BatchCraft - Pins - 02 - Controls", "HotkeyPinCount", KeyCode.None, Loc.T("PinSettings.Recipe_pins_Controls"), Loc.T("PinSettings.Hotkey_Pin_Count"), Loc.T("config.PinSettings.HotkeyPinCount.help"), local: true);
-		EnableChestScanning = Settings.Module("BatchCraft - Pins - 03 - Chest Scanner", "EnableChestScanning", true, Loc.T("PinSettings.Recipe_pins_Chest_scan"), Loc.T("PinSettings.Enable_Chest_Scanning"), Loc.T("config.PinSettings.EnableChestScanning.help"), local: false);
+		EnableChestScanning = Settings.Module("BatchCraft - Pins - 03 - Chest Scanner", "EnableChestScanning", true, Loc.T("PinSettings.Recipe_pins_Chest_scan"), Loc.T("PinSettings.Enable_Chest_Scanning"), Loc.T("config.PinSettings.EnableChestScanning.help"), local: true);
 		ChestScanRange = Settings.Module("BatchCraft - Pins - 03 - Chest Scanner", "ChestScanRange", 25f, Loc.T("PinSettings.Recipe_pins_Chest_scan"), Loc.T("PinSettings.Chest_Scan_Range"), Loc.T("config.PinSettings.ChestScanRange.help"), local: false, range: new AcceptableValueRange<float>(5f, 100f));
-		ChestScanInterval = Settings.Module("BatchCraft - Pins - 03 - Chest Scanner", "ChestScanInterval", 1f, Loc.T("PinSettings.Recipe_pins_Chest_scan"), Loc.T("PinSettings.Chest_Scan_Interval"), Loc.T("config.PinSettings.ChestScanInterval.help"), local: false, range: new AcceptableValueRange<float>(0.5f, 10f));
+		ChestScanInterval = Settings.Module("BatchCraft - Pins - 03 - Chest Scanner", "ChestScanInterval", 1f, Loc.T("PinSettings.Recipe_pins_Chest_scan"), Loc.T("PinSettings.Chest_Scan_Interval"), Loc.T("config.PinSettings.ChestScanInterval.help"), local: true, range: new AcceptableValueRange<float>(0.5f, 10f));
 		UIScale = Settings.Module("BatchCraft - Pins - 04 - HUD Appearance", "UIScale", 0.75f, Loc.T("PinSettings.Recipe_pins_HUD_appearance"), Loc.T("PinSettings.UIScale"), Loc.T("config.PinSettings.UIScale.help"), local: true, range: new AcceptableValueRange<float>(0.3f, 3f));
 		UIScale.SettingChanged += delegate
 		{

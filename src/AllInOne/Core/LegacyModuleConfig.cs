@@ -91,6 +91,20 @@ internal static class LegacyModuleConfig
 		Read("leka2.unbound", "Unbound");
 		ReadTameList(directory);
 
+		// The old notification master and per-player toggle used to be ANDed.
+		// Fold an explicit local opt-out into the remaining toggle once, before binding.
+		const string notifications = "ImpactfulSkills - Notifications";
+		const string master = "EnableUnlockMessages";
+		var old = Settings.Definition(notifications, master);
+		var current = Settings.Definition("ImpactfulSkills - Client config", "ShowUnlockMessages");
+		bool keepCurrent = saved.ContainsKey(current) && !saved.ContainsKey(old);
+		Seed<bool>(notifications, master, null, old);
+		if (saved.TryGetValue(old, out var previous) && bool.TryParse(previous, out var enabled))
+		{
+			if (!enabled && !keepCurrent) saved[current] = "false";
+			saved.Remove(old);
+		}
+
 		void Read(string id, string module)
 		{
 			var source = new Source(id + ".cfg");
