@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using HarmonyLib;
+using PlanBuild;
+using Splatform;
 using UnityEngine;
 
 namespace AllInOne;
@@ -74,23 +76,42 @@ internal static class BlueprintTool
 	private static Rect _selectRect = new Rect(150f, 150f, 420f, 320f);
 
 	internal static bool IsPasting => _pasting != null;
+	private static Player builder;
+	private static ZNet session;
+	private static float permitRadius;
+	private static bool terrainPermitted;
+
+	internal static void Reset()
+	{
+		builder = null;
+		session = null;
+		terrainPermitted = false;
+		_pasting = _captured = _offsetFor = null;
+		ConfirmOpen = SelectOpen = false;
+		BlueprintPreview.Reset();
+	}
+
+	private static bool Active(Player player) => PlanAuthority.Ready && AllInOnePlugin.BlueprintEnabled.Value &&
+		player && player == Player.m_localPlayer && player.IsOwner() && !player.IsDead();
 
 	internal static void HandleInput()
 	{
-		if (!AllInOnePlugin.BlueprintEnabled.Value)
+		if (!Active(Player.m_localPlayer))
 		{
+			if (IsPasting || SelectOpen || ConfirmOpen) Reset();
 			return;
 		}
 		Player localPlayer = Player.m_localPlayer;
 		if (!(localPlayer == null) && !localPlayer.IsDead() && !GameplayWindows.AnyOpen && !BuildCamera.IsActive && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible())
 		{
-			if (AllInOnePlugin.BlueprintCopyKey.Value.IsDown())
+			if (!IsPasting && AllInOnePlugin.BlueprintCopyKey.Value.IsDown())
 			{
+				BlueprintPreview.Reset();
 				SelectOpen = true;
 				_selectAnchor = localPlayer.transform.position;
 				_selectYaw = SnapYaw(localPlayer.transform.eulerAngles.y, 0f);
 			}
-			if (AllInOnePlugin.BlueprintPasteKey.Value.IsDown() && !PlantingModule.UsesToggleKey(AllInOnePlugin.BlueprintPasteKey.Value))
+			if (AllInOnePlugin.BlueprintPasteKey.Value.IsDown() && !FarmingModule.UsesToggleKey(AllInOnePlugin.BlueprintPasteKey.Value))
 			{
 				OpenConfirm(localPlayer);
 			}
@@ -108,7 +129,7 @@ internal static class BlueprintTool
 			_captured = null;
 			return;
 		}
-		if (AllInOnePlugin.BlueprintCopyTerrain.Value)
+		if (AllInOnePlugin.BlueprintCopyTerrain.Value && PlanAuthority.Terrain)
 		{
 			_captured.Terrain = TerrainCopier.Sample(selectAnchor, selectYaw, AllInOnePlugin.BlueprintRadius.Value, out var size);
 			_captured.TerrainSize = size;
@@ -199,23 +220,49 @@ internal static class BlueprintTool
 
 	internal static void StartPaste(Player player, float extraYaw)
 	{
-		if (_captured != null)
+		if (_captured == null || !Active(player) || IsPasting) return;
+		var blueprint = _captured;
+		var world = ZNet.instance;
+		float radius = AllInOnePlugin.BlueprintRadius.Value;
+		var hashes = new HashSet<int>();
+		foreach (var entry in blueprint.Entries)
 		{
-			_pasting = _captured;
-			_pasteIndex = 0;
-			_pasteFailed = 0;
-			_pasteAnchor = player.transform.position;
-			_pasteYaw = PasteYaw(_captured, player.transform.eulerAngles.y + extraYaw);
-			_pasting.Entries.Sort((Blueprint.Entry a, Blueprint.Entry b) => a.Position.y.CompareTo(b.Position.y));
+			var p = entry.Position;
+			if (!(WorldRange.Near(p.x, 0f, p.z, radius + .0001f) &&
+				p.y <= AllInOnePlugin.BlueprintUp.Value && -p.y <= AllInOnePlugin.BlueprintDown.Value)) return;
+			hashes.Add(entry.PrefabName.GetStableHashCode());
+		}
+		var anchor = player.transform.position;
+		float yaw = PasteYaw(blueprint, player.transform.eulerAngles.y + extraYaw);
+		bool terrain = blueprint.Terrain != null && Blueprint.CanPaste(PlanAuthority.Admin, true);
+		var action = terrain ? PlanAction.AreaPaste | PlanAction.Terrain : PlanAction.AreaPaste;
+		PlanAuthority.Run(action, anchor, () =>
+		{
+			if (!ConfirmOpen || !Active(player) || world != ZNet.instance || blueprint != _captured || IsPasting) return;
+			session = world;
+			builder = player;
+			permitRadius = radius;
+			terrainPermitted = terrain;
+			_pasting = blueprint;
+			_pasteIndex = _pasteFailed = 0;
+			_pasteAnchor = anchor;
+			_pasteYaw = yaw;
+			_pasting.Entries.Sort((a, b) => a.Position.y.CompareTo(b.Position.y));
 			ConfirmOpen = false;
 			player.Message(MessageHud.MessageType.Center, Loc.T("building"));
-		}
+		}, radius, pieces: hashes);
 	}
 
 	internal static void UpdatePaste()
 	{
 		if (_pasting == null)
 		{
+			return;
+		}
+		if (session != ZNet.instance || !Active(builder) || !Blueprint.CanPaste(PlanAuthority.Admin, false) ||
+			AllInOnePlugin.BlueprintRadius.Value < permitRadius)
+		{
+			Reset();
 			return;
 		}
 		int value = AllInOnePlugin.BlueprintPiecesPerFrame.Value;
@@ -234,9 +281,11 @@ internal static class BlueprintTool
 		{
 			int count = _pasting.Entries.Count;
 			int num2 = 0;
-			if (AllInOnePlugin.BlueprintCopyTerrain.Value && _pasting.Terrain != null && _pasting.TerrainSize > 0)
+			if (terrainPermitted && Blueprint.CanPaste(PlanAuthority.Admin, true) && _pasting.Terrain != null && _pasting.TerrainSize > 0 &&
+				_pasting.TerrainSize <= 2 * Mathf.Ceil(permitRadius) + 1 && _pasting.Terrain.Length == _pasting.TerrainSize * _pasting.TerrainSize &&
+				PrivateArea.CheckAccess(_pasteAnchor, permitRadius, false))
 			{
-				num2 = TerrainCopier.Apply(_pasteAnchor, _pasteYaw, _pasting.Terrain, _pasting.TerrainSize);
+				num2 = TerrainCopier.Apply(_pasteAnchor, _pasteYaw, _pasting.Terrain, _pasting.TerrainSize, permitRadius);
 			}
 			_pasting = null;
 			Player localPlayer = Player.m_localPlayer;
@@ -256,12 +305,16 @@ internal static class BlueprintTool
 			return false;
 		}
 		GameObject prefab = ZNetScene.instance.GetPrefab(entry.PrefabName);
-		if (prefab == null)
+		if (!prefab)
 		{
 			AllInOnePlugin.Log.LogWarning("Prefab not found: " + entry.PrefabName);
 			return false;
 		}
+		if (!prefab.GetComponent<Piece>() || !PlanAuthority.Allows(prefab, PlanAuthority.Admin) ||
+			entry.Position.y > AllInOnePlugin.BlueprintUp.Value || -entry.Position.y > AllInOnePlugin.BlueprintDown.Value)
+			return false;
 		Vector3 position = _pasteAnchor + yawRot * entry.Position;
+		if (!PrivateArea.CheckAccess(position, 0f, false) || Location.IsInsideNoBuildLocation(position)) return false;
 		Quaternion rotation = yawRot * entry.Rotation;
 		GameObject gameObject = UnityEngine.Object.Instantiate(prefab, position, rotation);
 		if (gameObject == null)
@@ -269,21 +322,10 @@ internal static class BlueprintTool
 			return false;
 		}
 		ZNetView component = gameObject.GetComponent<ZNetView>();
-		if (component != null && component.IsValid() && entry.ZdoData != null && entry.ZdoData.Length != 0)
+		if (component && component.IsValid() && component.IsOwner())
 		{
-			try
-			{
-				ZPackage pkg = new ZPackage(entry.ZdoData);
-				ZDO zDO = component.GetZDO();
-				zDO.Deserialize(pkg);
-				zDO.SetPosition(position);
-				zDO.SetRotation(rotation);
-				zDO.Set(Patch_WearNTear_HaveSupport.NoSupportHash, value: true);
-			}
-			catch (Exception ex)
-			{
-				AllInOnePlugin.Log.LogWarning("ZDO restore failed (" + entry.PrefabName + "): " + ex.Message);
-			}
+			gameObject.GetComponent<Piece>().SetCreator(Player.m_localPlayer.GetPlayerID(), PlatformUserID.None);
+			component.GetZDO().Set(Patch_WearNTear_HaveSupport.NoSupportHash, value: true);
 		}
 		PrivateArea component2 = gameObject.GetComponent<PrivateArea>();
 		if (component2 != null && Game.instance != null)
@@ -306,6 +348,7 @@ internal static class BlueprintTool
 
 	internal static void Draw()
 	{
+		if (!Active(Player.m_localPlayer)) return;
 		if (SelectOpen)
 		{
 			DrawSelect();
@@ -383,29 +426,14 @@ internal static class BlueprintTool
 		float value = AllInOnePlugin.BlueprintRadius.Value;
 		float value2 = AllInOnePlugin.BlueprintUp.Value;
 		float value3 = AllInOnePlugin.BlueprintDown.Value;
-		List<Piece> list = Blueprint.FindPieces(_selectAnchor, value, value2, value3);
-		int num = 0;
-		float num2 = 0f;
-		for (int i = 0; i < list.Count; i++)
-		{
-			if (list[i].GetComponent<Container>() != null)
-			{
-				num++;
-			}
-			Vector3 vector = list[i].transform.position - _selectAnchor;
-			float magnitude = new Vector2(vector.x, vector.z).magnitude;
-			if (magnitude > num2)
-			{
-				num2 = magnitude;
-			}
-		}
+		var (count, containers, farthest) = BlueprintPreview.Selection;
 		GUILayout.Space(6f);
 		GUILayout.Label("  " + Loc.T("highlighted_pieces_what_gets_copied"), GameplayWindows.DescStyle);
 		GUILayout.Space(6f);
-		GUILayout.Label("  " + Loc.T("pieces") + ": " + list.Count, GameplayWindows.LabelStyle);
-		GUILayout.Label("  " + Loc.T("chests") + ": " + num, GameplayWindows.LabelStyle);
-		GUILayout.Label("  " + Loc.T("blueprint.farthest", num2, value), GameplayWindows.LabelStyle);
-		if (num2 > value - 2f)
+		GUILayout.Label("  " + Loc.T("pieces") + ": " + count, GameplayWindows.LabelStyle);
+		GUILayout.Label("  " + Loc.T("chests") + ": " + containers, GameplayWindows.LabelStyle);
+		GUILayout.Label("  " + Loc.T("blueprint.farthest", farthest, value), GameplayWindows.LabelStyle);
+		if (farthest > value - 2f)
 		{
 			GUILayout.Label("  " + Loc.T("close_edge_raise_radius"), GameplayWindows.DescStyle);
 		}

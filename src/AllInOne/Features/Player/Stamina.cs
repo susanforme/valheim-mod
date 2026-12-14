@@ -11,7 +11,7 @@ internal static class Stamina
 	{
 		get
 		{
-			if (AllInOnePlugin.StaminaCost == null)
+			if (!Settings.Ready || AllInOnePlugin.StaminaCost == null)
 			{
 				return 1f;
 			}
@@ -27,7 +27,7 @@ internal static class Patch_Player_GetBuildStamina
 {
 	private static void Postfix(ref float __result)
 	{
-		if (AllInOnePlugin.BuildStaminaRate != null)
+		if (Settings.Ready && AllInOnePlugin.BuildStaminaRate != null)
 		{
 			__result *= Mathf.Clamp01(AllInOnePlugin.BuildStaminaRate.Value / 100f);
 		}
@@ -43,7 +43,7 @@ internal static class Patch_Attack_GetAttackEitr
 {
 	private static void Postfix(Character character, ref float __result)
 	{
-		if (!(__result <= 0f) && AllInOnePlugin.EitrCost != null && (object)character == Player.m_localPlayer)
+		if (Settings.Ready && __result > 0f && AllInOnePlugin.EitrCost != null && (object)character == Player.m_localPlayer)
 		{
 			__result *= Mathf.Clamp01(AllInOnePlugin.EitrCost.Value / 100f);
 		}

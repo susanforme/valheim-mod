@@ -106,6 +106,9 @@ namespace AllInOne.Sailing
 {
 	internal static class SailingAuthority
 	{
+		internal static int Polls;
+		internal static void Poll(float now) => Polls++;
+		internal static void Reset() { }
 		internal static ZDOID Id;
 		internal static bool IsAnchorPending(ZDOID id) => id == Id;
 	}
@@ -122,6 +125,10 @@ namespace LongshipUpgrades
 {
 	internal static class ShipAuthority
 	{
+		internal static int Polls, Resets;
+		internal static void Poll(float now) => Polls++;
+		internal static void Complete(float now) { }
+		internal static void Reset() => Resets++;
 		internal static ZDOID Id;
 		internal static bool IsReserved(ZDOID id) => id == Id;
 	}

@@ -10,7 +10,8 @@ internal static class WorldAccess
 {
 	private static readonly Dictionary<int, PrivateArea> Wards = new();
 	private static float radius;
-	private static bool loadedPrefabs;
+	private static ZNetScene wardScene;
+	private static int prefabCount, namedCount;
 	// Reuse search buffers on the Unity thread only. FindObjects runs afresh
 	// for every check, so a ward change takes effect even within the same frame.
 	private sealed class Search
@@ -36,33 +37,84 @@ internal static class WorldAccess
 	internal static void Clear()
 	{
 		Wards.Clear();
-		loadedPrefabs = false;
+		wardScene = null;
+		prefabCount = namedCount = 0;
 		radius = 0;
 	}
 
-	internal static bool PlayerFor(long sender, out long id, out Vector3 position, out string author)
+	// Most requests need identity and position only. Name resolution scans the
+	// player list and is reserved for the few operations that display an author.
+	internal static bool PlayerFor(long sender, out long id, out Vector3 position)
 	{
 		id = 0;
 		position = default;
-		author = "";
+		var net = ZNet.instance;
+		if (!Settings.Ready || !net || net.HaveStopped) return false;
 		if (sender == ZNet.GetUID())
 		{
 			if (Settings.Dedicated || !Player.m_localPlayer || Player.m_localPlayer.IsDead()) return false;
 			position = Player.m_localPlayer.transform.position;
 			id = Player.m_localPlayer.GetPlayerID();
+			return id != 0 && WorldRange.Near(position.x, position.y, position.z, 100000f);
+		}
+		var peer = net.GetPeer(sender);
+		if (peer == null || !peer.IsReady() || peer.m_rpc == null || !peer.m_rpc.IsConnected() ||
+			peer.m_characterID.IsNone() || ZDOMan.instance == null || !ZNetScene.instance) return false;
+		var character = ZDOMan.instance.GetZDO(peer.m_characterID);
+		if (character == null || !character.IsValid() || character.GetOwner() != sender) return false;
+		var prefab = ZNetScene.instance.GetPrefab(character.GetPrefab());
+		if (!prefab || !prefab.TryGetComponent<Player>(out _)) return false;
+		float health = character.GetFloat(ZDOVars.s_health, 1f);
+		if (!(health > 0) || !WorldRange.Finite(health)) return false;
+		// A late or stale PlayerID message must not grant the permissions of
+		// a different character. Some peers only populate the character ZDO.
+		long actor = character.GetLong(ZDOVars.s_playerID);
+		long reported = Access.PeerPlayer(peer);
+		if (actor == 0 || reported != 0 && reported != actor) return false;
+		position = character.GetPosition();
+		if (!WorldRange.Near(position.x, position.y, position.z, 100000f)) return false;
+		id = actor;
+		return true;
+	}
+
+	internal static bool PlayerFor(long sender, out long id, out Vector3 position, out string author)
+	{
+		author = "";
+		if (!PlayerFor(sender, out id, out position)) return false;
+		if (sender == ZNet.GetUID())
+		{
 			author = UserInfo.GetLocalUser().UserId.ToString();
 			return true;
 		}
 		var peer = ZNet.instance.GetPeer(sender);
-		if (peer == null || !peer.IsReady() || peer.m_characterID.IsNone()) return false;
-		var character = ZDOMan.instance.GetZDO(peer.m_characterID);
-		if (character == null || !character.IsValid() || character.GetOwner() != sender || character.GetFloat(ZDOVars.s_health, 1f) <= 0) return false;
-		position = character.GetPosition();
-		id = Access.PeerPlayer(peer);
-		if (id == 0L) id = character.GetLong(ZDOVars.s_playerID);
+		if (peer == null) return false;
 		foreach (var info in ZNet.instance.GetPlayerList())
 			if (info.m_characterID == peer.m_characterID) { author = info.m_userInfo.m_id.ToString(); break; }
-		return id != 0;
+		return true;
+	}
+
+	private static void RefreshWards(ZNetScene scene)
+	{
+		if (ReferenceEquals(wardScene, scene) && prefabCount == scene.m_prefabs.Count &&
+			namedCount == scene.m_namedPrefabs.Count) return;
+		Wards.Clear();
+		radius = 0;
+		foreach (var prefab in scene.m_prefabs)
+			if (prefab && prefab.TryGetComponent(out PrivateArea ward))
+				Remember(prefab.name.GetStableHashCode(), ward);
+		// Runtime additions from other modules need not be present in m_prefabs.
+		foreach (var entry in scene.m_namedPrefabs)
+			if (entry.Value && entry.Value.TryGetComponent(out PrivateArea ward))
+				Remember(entry.Key, ward);
+		wardScene = scene;
+		prefabCount = scene.m_prefabs.Count;
+		namedCount = scene.m_namedPrefabs.Count;
+
+		static void Remember(int hash, PrivateArea area)
+		{
+			Wards[hash] = area;
+			radius = Mathf.Max(radius, area.m_radius);
+		}
 	}
 
 	internal static bool CanChange(ZDO record, long playerId) => CanChange(record.GetPosition(), playerId);
@@ -70,16 +122,7 @@ internal static class WorldAccess
 	internal static bool CanChange(Vector3 point, long playerId, float padding = 0f, List<Vector3> footprint = null)
 	{
 		if (!ZNetScene.instance || ZDOMan.instance == null || !WorldRange.Near(point.x, point.y, point.z, 100000f) || !(padding >= 0f && padding <= 256f)) return false;
-		if (!loadedPrefabs)
-		{
-			foreach (var prefab in ZNetScene.instance.m_prefabs)
-			{
-				if (!prefab || !prefab.TryGetComponent(out PrivateArea area)) continue;
-				Wards[prefab.name.GetStableHashCode()] = area;
-				radius = Mathf.Max(radius, area.m_radius);
-			}
-			loadedPrefabs = ZNetScene.instance.m_prefabs.Count != 0;
-		}
+		RefreshWards(ZNetScene.instance);
 		var search = spare ?? new Search();
 		spare = null;
 		try { return Check(search, point, playerId, padding, footprint); }

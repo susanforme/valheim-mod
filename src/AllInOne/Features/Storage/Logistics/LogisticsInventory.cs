@@ -321,7 +321,7 @@ internal static class LogisticsInventory
 			else overflow.Add(item);
 		}
 		var before = sortable.GetAllItems().Select(item => (item, item.m_gridPos, item.m_stack)).ToArray();
-		QuickStackStore.SortModule.SortInternal(sortable);
+		AllInOne.Storage.SortModule.SortInternal(sortable);
 		int moved = before.Count(old => old.item.m_gridPos != old.m_gridPos || old.item.m_stack != old.m_stack);
 		copy.m_inventory.Clear();
 		copy.m_inventory.AddRange(sortable.GetAllItems());

@@ -33,8 +33,8 @@ internal static class Compass
 	private static GUIStyle label;
 	private static float combatUntil, refresh;
 	private static bool hidden;
-	private static Player player;
-	private static Minimap map;
+	private static Player player => MapDomain.Viewer;
+	private static Minimap map => MapDomain.Map;
 
 	internal static bool Enabled => Settings.Ready && enabled?.Value == true;
 	internal static bool HasMap => !Game.m_noMap && ZoneSystem.instance && !ZoneSystem.instance.GetGlobalKey("nomap");
@@ -111,14 +111,6 @@ internal static class Compass
 
 	internal static void Tick()
 	{
-		VehicleNames.Tick();
-		if (Settings.Dedicated) return;
-		if (!ReferenceEquals(player, Player.m_localPlayer) || !ReferenceEquals(map, Minimap.instance) || !Settings.Ready)
-		{
-			Reset();
-			player = Player.m_localPlayer;
-			map = Minimap.instance;
-		}
 		if (!player || !map || !Enabled) return;
 		if (!GameplayWindows.AnyOpen && !InventoryGui.IsVisible() && !TextInput.IsVisible() && (!Chat.instance || !Chat.instance.HasFocus()) &&
 			toggle.Value.IsDown()) visible.Value = !visible.Value;
@@ -226,17 +218,13 @@ internal static class Compass
 		finally { GUI.color = old; }
 	}
 
-	private static void Reset()
+	internal static void Reset()
 	{
 		Marks.Clear();
-		PortalPins.Reset();
 		refresh = combatUntil = 0;
 		hidden = false;
-		map = null;
-		player = null;
 	}
 
-	internal static void Shutdown() { Reset(); VehicleNames.Reset(); }
 
 	[HarmonyPatch(typeof(TombStone), "OnTakeAllSuccess")]
 	private static class Recovered

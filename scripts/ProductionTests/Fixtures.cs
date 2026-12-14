@@ -6,9 +6,14 @@ namespace UnityEngine
     {
         public static Vector3 operator -(Vector3 l, Vector3 r) => new(l.x-r.x);
         public float sqrMagnitude => x*x;
+        public static float Distance(Vector3 a, Vector3 b) => Math.Abs(a.x - b.x);
     }
     class GameObject : Object
     {
+        public Object Component;
+        public GameObject gameObject => this;
+        public bool TryGetComponent<T>(out T value) where T : class => (value = Component as T) != null;
+        public string name;
         public readonly ZNetView View = new();
         public GameObject transform => this;
         public Vector3 position = new(0);
@@ -16,18 +21,22 @@ namespace UnityEngine
         public T GetComponentInParent<T>() where T:class => new Piece() as T;
     }
 }
-static class ZDOVars { public const int s_creator = 1; }
+static class ZDOVars { public const int s_creator = 1, s_fuel = 2, s_tamed = 3, s_tameLastFeeding = 4; }
 class ZDO : UnityEngine.Object
 {
+    public ZDOID m_uid = new(1);
+    public bool Owner = true;
+    public int OwnerRevision;
+    public bool IsOwner() => Owner;
+    public bool GetBool(int key) => true;
+    public void Set(int key, long value) {}
     public long Creator = 42;
     public long GetLong(int key) => Creator;
     public bool IsValid() => true;
 }
 class ZNetView : ZDO
 {
-    public bool Owner = true;
-    public int OwnerRevision;
-    public bool IsOwner() => Owner;
+    public float GetFloat(int key) => 0;
     public ZNetView GetZDO() => this;
     public bool HasOwner() => true;
     public void ClaimOwnership() => throw new Exception("Unexpected claim");
@@ -40,15 +49,20 @@ class Ship : UnityEngine.Object {}
 class Incinerator : UnityEngine.Object {}
 class TombStone : UnityEngine.Object {}
 namespace PlanBuild.Plans { class PlanPiece : UnityEngine.Object {} }
-class Player : UnityEngine.Object
+class Humanoid : UnityEngine.GameObject { public Effects m_consumeItemEffects => null; public Inventory GetInventory() => Carried; private readonly Inventory Carried = new(); }
+class Player : Humanoid
 {
-    public static Player m_localPlayer => throw new Exception("Dedicated server accessed a local player");
-    public long GetPlayerID() => 7;
+    public bool IsDead() => false;
+    public bool IsTeleporting() => false;
+    public static Player Local;
+    public static Player m_localPlayer => Local ?? throw new Exception("Dedicated server accessed a local player");
+    public long GetPlayerID() => 42;
 }
 class ZNet : UnityEngine.Object
 {
     public static ZNet instance = new();
     public bool IsServer() => true;
+    public DateTime GetTime() => DateTime.UtcNow;
     public static bool IsOpenServer() => true;
 }
 static class Game { public const int m_worldLevel = 0; }
@@ -66,6 +80,7 @@ class Container(float x, int count) : UnityEngine.GameObject
     public new UnityEngine.Vector3 position => new(x);
     private readonly Inventory inv = new() { m_inventory = [new() { m_stack=count, m_cheated=true }] };
     public Inventory GetInventory() => inv;
+    public bool IsOwner() => View.Owner;
     public bool m_loading => false;
     public bool CheckAccess(long id) { AccessChecks++; return Access && id == 42; }
     public void Save() => Saves++;
@@ -93,40 +108,55 @@ class Inventory
     public int CountItems(string name) => m_inventory.Where(i => i.m_name == name).Sum(i => i.m_stack);
     public bool HaveItem(string name) => CountItems(name) > 0;
     public ItemDrop.ItemData GetItem(string name) => m_inventory.FirstOrDefault(i => i.m_name == name);
+    public bool RemoveOneItem(ItemDrop.ItemData item) => RemoveItem(item, 1);
     public bool RemoveItem(ItemDrop.ItemData item, int amount)
     {
         if (!m_inventory.Contains(item) || item.m_stack < amount) return false;
         if ((item.m_stack -= amount) == 0) m_inventory.Remove(item);
         return true;
     }
+    public List<ItemDrop.ItemData> GetAllItems() => m_inventory;
+    public bool MoveItemToThis(Inventory from, ItemDrop.ItemData item, int n, int x, int y)
+    {
+        if (!from.RemoveItem(item, n)) return false;
+        m_inventory.Add(new() { m_stack=n }); return true;
+    }
     public void Changed() {}
 }
 namespace AllInOne
 {
     static class SaveKeys { public const string ChestIgnore = "ignore", ChestReceipts = "receipts"; }
-    static class Settings { public static bool Ready = true, Dedicated = true; }
-    static class ResourceTurn { public static bool CanAutomate(Container box) => !box.Busy; }
+    static partial class Settings { public static bool Ready = true, Dedicated = true, StationRules; }
+    static class ResourceTurn { public static void Defer<T>(T target, Action<T> action) => action(target); public static void ManualStation(UnityEngine.Component station) {} public static void Manual(Container box) => box.Busy = true; public static bool CanAutomate(ZDO zdo) => true; public static bool CanAutomate(Container box) => !box.Busy; }
     static class ContainerScanner
     {
         public static List<Container> All = new();
         public static int Searches;
+        public static void Save(Container box) => box.Save();
+        public static ZNetView GetNView(Container box) => box.View;
+        public static void Refresh(Container box) => box.Load();
+        public static List<Container> GetNearby(UnityEngine.Vector3 pos, float radius) => All;
+        public static bool CanAccess(Container box, long actor) => box.Access;
         public static List<Container> Candidates(UnityEngine.Vector3 position, float radius) { Searches++; return All; }
         public static bool IsOpen(Container box) => box.Open;
     }
     static class ChestHandoff
     {
         public static bool Acquire(Container box) { box.Load(); return true; }
-        public static void Prefetch(Container box) => throw new Exception("Unexpected transfer");
+        public static List<(Container Box, ZNetView Source)> Requests = new();
+        public static void Prefetch(Container box, ZNetView source = null) => Requests.Add((box, source));
     }
     namespace Logistics { static class LogisticsModule { public static bool Reserved(ZNetView zdo) => false; } }
     static class WorldAccess
     {
         public static bool Permit = true;
+        public static bool Within(UnityEngine.Vector3 a, UnityEngine.Vector3 b, float radius) => (a-b).sqrMagnitude <= radius*radius;
+        public static bool CanChange(ZDO zdo, long id) => Permit;
         public static bool CanChange(UnityEngine.Vector3 pos, long id) => Permit && id == 42;
     }
     namespace MultiUser
     {
-        static class DrawerRules { public static bool Accepts(Container box, ItemDrop.ItemData item) => true; }
+        static class DrawerRules { public static bool Allowed = true; public static bool Accepts(Container box, ItemDrop.ItemData item) => Allowed; }
         static class ChestOrder
         {
             public const int Any = -1;

@@ -51,6 +51,32 @@ internal sealed class ConfigSchemaSync
 
 	internal const int ChunkSize = 250000;
 
+	// PeerInfo can be canceled by another prefix. A queued sender must also
+	// still belong to the world that produced its snapshot.
+	internal static bool CanPublish(object origin, object current, bool accepted, bool ready) =>
+		origin != null && ReferenceEquals(origin, current) && accepted && ready;
+
+	internal static bool MeetsVersion(string actual, string minimum) =>
+		System.Version.TryParse(actual, out var version) && System.Version.TryParse(minimum, out var required) && version >= required;
+
+	// A peer can repeat or amend its version announcement during the handshake.
+	// Only the last announcement counts, and a single disconnect revokes it.
+	internal sealed class ClientVersions<T>
+	{
+		private readonly HashSet<T> approved = new();
+
+		internal void Update(T peer, string server, string requiredClient, string client, string requiredServer)
+		{
+			if (MeetsVersion(server, requiredServer) && MeetsVersion(client, requiredClient))
+				approved.Add(peer);
+			else approved.Remove(peer);
+		}
+
+		internal bool Contains(T peer) => approved.Contains(peer);
+		internal void Remove(T peer) => approved.Remove(peer);
+		internal void Clear() => approved.Clear();
+	}
+
 	// An unfinished snapshot or fragment sequence must expire even if nothing else arrives.
 	internal sealed class ReceiveTimeout
 	{

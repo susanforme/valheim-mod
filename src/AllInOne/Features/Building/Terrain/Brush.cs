@@ -29,19 +29,6 @@ internal readonly struct Brush(Tool tool, Vector3 point, float radiusDelta, floa
 		return true;
 	}
 
-	internal bool AreaAllowed()
-	{
-		if (Location.IsInsideNoBuildLocation(Point)) return false;
-		float radius = Footprint;
-		if (radius <= 0) return true;
-		for (int i = 0; i < 16; i++)
-		{
-			float a = i * Mathf.PI / 8;
-			if (Location.IsInsideNoBuildLocation(Point + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * radius)) return false;
-		}
-		return true;
-	}
-
 	internal TerrainOp.Settings Make()
 	{
 		var s = (TerrainOp.Settings)Copy.Invoke(Source, null);

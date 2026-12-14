@@ -250,8 +250,6 @@ internal static class PortalMap
 
 	internal static void Poll()
 	{
-		// A local map UI failure must not take down the host's server handler.
-		if (PeerSession.Current) PortalMapNetwork.Poll();
 		PollSafely(PollAction);
 	}
 

@@ -18,8 +18,6 @@ internal static class PatchOrder
 		[typeof(Patch_Fireplace_UpdateFireplace_AutoFuel)] = 1,
 		[typeof(Patch_GameCamera_UpdateCamera_Display)] = 1,
 		[typeof(Patch_Humanoid_EquipItem_AutoShield)] = 1,
-		[typeof(Patch_InventoryGrid_UpdateGui_Lock)] = 1,
-		[typeof(Patch_InventoryGrid_UpdateGui_Styles)] = 2,
 		[typeof(Patch_ObjectDB_Awake_TerrainRadius)] = 1,
 		[typeof(Patch_ObjectDB_CopyOtherDB_TerrainRadius)] = 1,
 		[typeof(Patch_Player_ConsumeItem_MeadDuration)] = 1,

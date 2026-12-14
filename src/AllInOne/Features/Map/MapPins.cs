@@ -15,8 +15,6 @@ internal static class MapPins
 
 	private static FieldInfo _pinsField;
 
-	private static Minimap _importMap;
-
 	private static readonly HashSet<Minimap.PinData> Imported = new HashSet<Minimap.PinData>();
 
 	internal static string FilePath => DataPaths.MapPins;
@@ -43,11 +41,6 @@ internal static class MapPins
 
 	internal static void Poll()
 	{
-		if (_importMap != Minimap.instance)
-		{
-			_importMap = Minimap.instance;
-			Reset();
-		}
 		if (Minimap.instance == null || Player.m_localPlayer == null)
 		{
 			_done = false;

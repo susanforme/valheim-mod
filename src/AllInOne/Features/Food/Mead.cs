@@ -10,9 +10,9 @@ internal static class Patch_Player_ConsumeItem_MeadCooldown
 {
 	private static readonly List<StatusEffect> Expired = new List<StatusEffect>();
 
-	private static void Prefix(Player __instance, ItemDrop.ItemData item)
+	private static void Prefix(Player __instance, ItemDrop.ItemData item, bool __runOriginal)
 	{
-		if (AllInOnePlugin.MeadCooldown == null)
+		if (!__runOriginal || !Settings.Ready || AllInOnePlugin.MeadCooldown == null)
 		{
 			return;
 		}
@@ -40,6 +40,7 @@ internal static class Patch_Player_ConsumeItem_MeadCooldown
 			{
 				if (statusEffect.m_ttl <= 0f || statusEffect.GetDuration() < statusEffect.m_ttl * num)
 				{
+					Expired.Clear();
 					return;
 				}
 				Expired.Add(statusEffect);
@@ -58,7 +59,7 @@ internal static class Patch_Player_ConsumeItem_MeadDuration
 {
 	private static void Postfix(Player __instance, ItemDrop.ItemData item, bool __result)
 	{
-		if (!__result || AllInOnePlugin.MeadDuration == null)
+		if (!__result || !Settings.Ready || AllInOnePlugin.MeadDuration == null)
 		{
 			return;
 		}

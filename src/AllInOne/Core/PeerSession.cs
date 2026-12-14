@@ -71,7 +71,8 @@ internal static class PeerSession
 	// change between scans when a player respawns or switches characters.
 	internal static ZNetPeer GetPeer(ZRpc rpc) =>
 		Current && rpc != null && ready.TryGetValue(rpc, out var peer) &&
-		peer.m_rpc == rpc && peer.IsReady() && rpc.IsConnected() ? peer : null;
+		peer.m_rpc == rpc && peer.IsReady() && rpc.IsConnected() &&
+		(session.IsServer() || (peer.m_server && ReferenceEquals(peer, session.GetServerPeer()))) ? peer : null;
 
 	internal static void Disconnect(ZRpc rpc)
 	{
@@ -136,7 +137,8 @@ internal sealed class PeerChannel<T> : IPeerChannel where T : new()
 
 	private Action<ZRpc, ZPackage> Guard(Action<ZRpc, ZPackage> handler) => handler == null ? null : (rpc, packet) =>
 	{
-		if (PeerSession.Current && Settings.Ready && rpc != null && rpc.IsConnected() && states.ContainsKey(rpc))
+		// The peer can lose readiness or be replaced before the next 200 ms scan.
+		if (Settings.Ready && PeerSession.GetPeer(rpc) != null && states.ContainsKey(rpc))
 			handler(rpc, packet);
 	};
 

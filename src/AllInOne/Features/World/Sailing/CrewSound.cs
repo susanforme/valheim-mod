@@ -68,7 +68,7 @@ internal static partial class RowingCrew
 			if (track.Gear == gear && beat > track.Beat)
 			{
 				string name = track.Count > 1 ? "multiple" : "single";
-				var clip = DirtyHoe.EmbeddedSound.Get("VikingOarsmen.Sounds." + name + ((beat & 1) == 0 ? ".wav" : "2.wav"));
+				var clip = global::AllInOne.EmbeddedSound.Get("VikingOarsmen.Sounds." + name + ((beat & 1) == 0 ? ".wav" : "2.wav"));
 				if (clip && track.Source.outputAudioMixerGroup) track.Source.PlayOneShot(clip, volume.Value);
 			}
 			track.Gear = gear;

@@ -6,8 +6,10 @@ namespace AllInOne;
 [HarmonyPatch(typeof(TeleportWorld), "Teleport")]
 internal static class Patch_TeleportWorld_PortalMap
 {
-	private static bool Prefix(TeleportWorld __instance, Player player)
+	[HarmonyPriority(Priority.Last)]
+	internal static bool Prefix(TeleportWorld __instance, Player player, bool __runOriginal)
 	{
+		if (!__runOriginal) return false;
 		if (!PortalMap.Available || player != Player.m_localPlayer)
 		{
 			return true;

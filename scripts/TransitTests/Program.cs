@@ -66,11 +66,15 @@ TransitDeparture.Prefix(new Player(), default, default, true, out var remote);
 TransitDeparture.Finalizer(player, default, default, remote);
 Check(Calls.Count == 0);
 TransitDeparture.Prefix(player, default, default, true, out var outer);
-TransitDeparture.Prefix(player, default, default, true, out var inner);
+bool nestedAllowed = TransitDeparture.Prefix(player, default, default, true, out var inner);
 TransitDeparture.Finalizer(player, default, default, inner);
 Check(inner == null && Calls.Count == 2);
+Check(!nestedAllowed); // A nested call must not bypass the outer departure's checks.
 TransitDeparture.Finalizer(player, default, default, outer);
 Cancelled();
 TransitDeparture.Finalizer(player, default, default, outer);
 Cancelled();
+Check(!Patch_TeleportWorld_PortalMap.Prefix(new TeleportWorld(), player, false) && PortalMap.Opened == 0);
+Check(!Patch_TeleportWorld_PortalMap.Prefix(new TeleportWorld(), player, true) && PortalMap.Opened == 1);
 Console.WriteLine($"{count} departure checks passed.");
+CreatureAuthorityTests.Run();

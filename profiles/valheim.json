@@ -1,5 +1,5 @@
 {
-  "version": "1.0.23",
+  "version": "1.0.24",
   "configs": {
     "BepInEx.cfg": {
       "Logging.Console": {
@@ -64,8 +64,27 @@
       "Taming.General": {
         "TamedFedMultiplier": 4
       },
-      "Inventory.Slots.ExtraSlots": {
+      "Weight": {
+        "NoWeightLimit": true,
+        "MaxCarryWeight": 600
+      },
+      "Inventory": {
+        "ChestSizeEnabled": true,
+        "ChestRows": "piece_chest_wood=6,piece_chest=12,piece_chest_blackmetal=12,piece_chest_private=6",
+        "InventoryRows": true,
+        "InventoryRowCount": 9,
+        "BigStacks": true,
+        "StackSizeMultiplier": 3,
+        "ItemWeightRules": true,
+        "ItemWeightMultiplier": 0.5
+      },
+      "Inventory.Slots": {
         "SlotsProgressionEnabled": false
+      },
+      "Inventory.Slots.ItemWeightFactor": {
+        "EquipmentSlots": 0,
+        "AmmoSlots": 0,
+        "FoodSlots": 0
       },
       "Crafting.Encyclopedia": {
         "Enabled": false
@@ -764,11 +783,11 @@
       "RequireAll": true,
       "Patches": [
         {
-          "Path": "$.LootTables[?(@.RefObject =~ /^Tier[0-9]+Mob$/ && @.Object =~ /^(?!.*(?:Elite|Boss|Chest|Serpent|Cultist)).+$/i)]",
+          "Path": "$.LootTables[?(@.Object =~ /^(?:Tier[0-9]+(?:Elite)?Mob|Eikthyr|gd_king|Bonemass|Dragon|GoblinKing|SeekerQueen|Fader|FrozenKing_p3)$/)]",
           "Action": "Merge",
           "Value": {
             "Modifiers": {
-              "DropRate": 0.75
+              "DropRate": 1.5
             }
           }
         }
@@ -825,7 +844,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "48.0.0",
+      "version": "48.0.1",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true

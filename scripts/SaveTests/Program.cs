@@ -2,6 +2,9 @@ using AllInOne;
 using AdventureBackpacks.Components;
 using System.Globalization;
 
+GraveTests.Run();
+StackTests.Run();
+WeightTests.Run();
 int checks = 0;
 void Check(bool condition, string scenario)
 {
@@ -9,6 +12,13 @@ void Check(bool condition, string scenario)
 	checks++;
 }
 
+var layout = new InventoryLayout(4, 8, 2, 3);
+Check(layout.QuickRow == 1 && !layout.IsEquipment(1) && layout.IsEquipment(2), "quick and equipment rows cannot share a clamped slot");
+Check(!layout.IsReserved(0) && !layout.IsReserved(4) && !layout.IsReserved(-1), "native hotbar and hidden slots remain outside the reservation");
+Check(new InventoryLayout(1, 1, 1, 1).QuickRow == -1, "no hidden quick slot in one-row inventories");
+Check(!new InventoryLayout(9, 0, 0, 3).IsReserved(8), "disabled features have no reservations");
+Check(new InventoryLayout(6, 1, 1, 2).IsEquipment(4), "secondary gear row survives overlap");
+Check(InventoryLayout.AfterResize(6, 4, 8) == 6 && InventoryLayout.AfterResize(6, 4, 3) == 1, "shrink protection observes extra rows and negative offsets");
 // Fixture keys are literal names from the original plugins, independent of SaveKeys.
 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
 var skills = new Dictionary<string, string>

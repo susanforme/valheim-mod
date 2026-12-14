@@ -32,7 +32,7 @@
 
 ## 安装和服务端控制
 
-- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.0.0。专服无须打开图形菜单。
+- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.0.1。专服无须打开图形菜单。
 - 服务器下发完整配置后，加入者只能查看玩法项。远程管理员仅可通过生物传送的草稿流程提交该模块规则，由服务器验证权限与版本后应用。界面布局、语言、显示和快捷键等偏好保留在本机。离开世界后恢复本机值。
 - 房主可在游戏中修改。专服每两秒检查一次配置文件，写入稳定一秒后重新读取，生效的变更同步到在线客户端。初次创建对象时应用的设置（如高炉额外矿种）需要重新加载对象，角色加载和成就补录设置在下次相应加载时应用。修改 DLL、可选扩展或版本后重启各端。
 - [整合包清单](../../profiles/valheim.json) 只写预设值，其余项由插件首次启动补齐。升级时清理下表的独立 DLL，保留旧配置备份。各模块支持的旧数据导入范围见升级说明。不要同时加载 Unbound。切换前备份角色和世界，尤其是成就模块默认会清除角色及物品的作弊标记，退服不会撤销已经写入的存档变化。
@@ -59,13 +59,21 @@
 | 技能、背包、额外栏位及长船 | 保留可识别的旧字段。技能记录逐项校验，坏记录不应覆盖已迁移进度。更换栏位 MOD 前按对应插件说明转移装备并备份角色 |
 | LetMeTameYou | [旧 YAML 清单](../../docs/LetMeTameYou/README.md)导入服务器维护的规则，客户端按服务器下发的版本生效 |
 
-## 1.0.23 整合包预设对照
+## 1.0.24 整合包预设对照
+
+本版使用 AllInOne 48.0.1。所有端同时更新，避免混用旧的交接、种植、驯养和地图协议。迁移只读取被整合的独立 MOD，配置节按玩法命名。全新安装采用下列预设，已有个人设置和已经导入的独立 MOD 配置优先。联机玩法由服务器决定。
+
+- `Inventory` 使用 9 行物品栏，木箱和私人箱各 6 行，其余两类指定箱子各 12 行，堆叠倍率为 3，物品重量倍率为 0.5。`Inventory.Slots.ItemWeightFactor` 中装备、弹药和食物格的重量系数为 0。`Weight` 中的 `NoWeightLimit` 为 `true`，基础负重取角色原有上限与 `MaxCarryWeight`（600）中的较大值，再应用状态效果和世界倍率。
+- 负重、航行、驯养分别在 `Skills.Hauling`、`Skills.Sailing`、`Skills.Taming` 下配置。任一组规则打开就显示技能。两组都开启时基础规则负责重复的经验与效果，专属效果仍可生效。旧角色同一技能有两份进度时取较高等级，同级取较高进度。
+- 蓝图导入保留布局，可选择地形。为防止复制库存和权限，粘贴不还原容器物品、所有者、标牌文字等对象状态。
+
+### 独立 MOD 预设来源
 
 以整合前的 [valheim.json](../../profiles/valheim.json)（提交 `95ac17d`）为准。移除的 41 个独立包中，以下 10 个在原清单里有自定义设置。下表列出这些来源在当前配置中的位置。整合包预设只分发到 `Anonymous.AllInOne.defaults.cfg`。
 
 | 原模块 | AllInOne 配置节 | 整合包预设与范围 |
 | --- | --- | --- |
-| ExtraSlots | `Inventory.Slots.ExtraSlots` | `SlotsProgressionEnabled = false`，额外栏位不按进度解锁。 |
+| ExtraSlots | `Inventory.Slots` | `SlotsProgressionEnabled = false`，额外栏位不按进度解锁。 |
 | AAABuildMenu | `Building.Menu.Display` | 建造菜单快捷固定、固定标记、已固定标签页均关闭。保留 RecipePinner 独立快捷键和材料追踪。 |
 | CraftFromContainers | `Crafting.Containers` | 原 `ContainerRange` 导入 `RangeMeters`。全新安装为 0，继承公共的 25 米。 |
 | LazyVikings | `Production.Kiln` | 开启按设备独立配置，炭窑半径 2 米，其他设备不受影响。 |
@@ -197,10 +205,10 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 | ishid4-BetterArchery 2.0.5 | 拉弓变焦、取消、准星、箭矢回收和箭袋 | 保留 LeatherQuiver 物品 ID。快捷键使用 ExtraSlots 的前三个可用弹药槽，不再扩展背包行。原有弹药栏需开启。 |
 | Azumatt-Hooked 1.1.3 | 钓鱼小游戏、鱼饵、巨型鱼、水深、宝藏 | 迁移首次钓鱼记录。小游戏开启时优先使用小游戏，关闭后可用原来的立即钓鱼。 |
 | ASharpPen-Spawn_That 1.2.20 | 世界生成规则 | 继承整合包的四条规则。只支持下述世界生成字段，不提供 Spawn That 的外部 API、地牢和局部刷怪器。 |
-| MidnightMods-ImpactfulSkills 0.27.0 | 技能效果、经验倍率、锻造标记 | 保留技能标识符，按物品迁移精工、轻量标记。沿用整合包的搬运技能开关。 |
+| MidnightMods-ImpactfulSkills 0.27.0 | 技能效果、经验倍率、锻造标记 | 旧负重、航行和驯养技能加载到 15006、15007、15008，锻造保留独立 ID。按物品迁移精工、轻量标记。 |
 | Balrond-balrond_extra_skills 0.4.6 | 扩展技能、等级保底、追赶和探索 | 保留技能数值 ID，迁移技能记录、峰值、保底和已知地点。 |
 | shudnal-LongshipUpgrades 1.0.24 | 长船升级、船舱、外观和制图桌 | 已加载的船由当前所有者迁移。核对船舱最右列、最下行及地图。自定义 PNG 首次复制到配置目录下的 AllInOne/LongshipUpgrades。 |
-| Vapok-AdventureBackpacks 2.4.11 | 冒险背包、制作和自动存放 | 首次使用背包时先验证内容再写入新键。禁止背包嵌套，不触发延迟抛物。见[原许可](Features/Inventory/AdventureBackpacks/LICENSE.md)。 |
+| Vapok-AdventureBackpacks 2.4.11 | 冒险背包、制作和自动存放 | 首次使用背包时先验证内容再写入新键。禁止背包嵌套，不触发延迟抛物。见[原许可](Features/Inventory/Compatibility/AdventureBackpacks.LICENSE.md)。 |
 
 ### 升级和回退
 
@@ -221,12 +229,12 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 | 原独立包及版本 | F1 位置 | 功能和迁移注意事项 |
 | --- | --- | --- |
-| shudnal-MyLittleUI 1.2.35 | 10 界面与便利 | [我的小界面](Features/Display/LittleUI)提供天气预报、状态、容器、装备及生产倒计时。搜索和批量制作默认沿用现有制作面板，改用小界面对应功能时自动避让。 |
-| MSchmoecker-MultiUserChest 0.6.2 | 03 背包与制作 | [多人共用箱](Features/Storage/MultiUser)默认开启。箱子所有者确认存取、换位、食用和丢弃。非所有者要回收物品时，先取到背包。 |
-| shudnal-ExtraSlots 1.2.25 | 03 背包与制作 | [额外槽位](Features/Inventory/ExtraSlots)包括装备、快捷栏、扩展行和墓碑恢复。保留旧角色栏位数据。调低容量或卸载前先清空额外栏位。 |
-| Searica-More_Vanilla_Build_Prefabs 1.7.3 | 04 建造与蓝图 | [更多原版建筑部件](Features/Building/MorePrefabs)的「逐件设置」可搜索部件，修改配方和放置规则。只保存改动。已放置部件的舒适度、要塞、基地、床铺、发酵桶和材质更新需重载区域。 |
-| MagicMike-MyDirtyHoe 2.4.7 | 04 建造与蓝图 | [地形锄头](Features/Building/DirtyHoe)保留独立工具、整地、道路、河道、水塘和撤销。工具的本地滚轮选择受服务器范围约束。 |
-| MathiasDecrock-PlanBuild 0.20.0 | 04 建造与蓝图 | [蓝图建造](Features/Building/Planning)包含规划、补料、复制、镜像、撤销和蓝图共享。原 `.blueprint` 和 `.vbuild` 由蓝图符文读取，原有 `.aiobp` 仍由简易蓝图工具读取。 |
+| shudnal-MyLittleUI 1.2.35 | 10 界面与便利 | [我的小界面](Features/Display)提供天气预报、状态、容器、装备及生产倒计时。搜索和批量制作默认沿用现有制作面板，改用小界面对应功能时自动避让。 |
+| MSchmoecker-MultiUserChest 0.6.2 | 03 背包与制作 | [多人共用箱](Features/Storage/Transfers)默认开启。箱子所有者确认存取、换位、食用和丢弃。非所有者要回收物品时，先取到背包。 |
+| shudnal-ExtraSlots 1.2.25 | 03 背包与制作 | [额外槽位](Features/Inventory/Slots)包括装备、快捷栏、扩展行和墓碑恢复。保留旧角色栏位数据。调低容量或卸载前先清空额外栏位。 |
+| Searica-More_Vanilla_Build_Prefabs 1.7.3 | 04 建造与蓝图 | [更多原版建筑部件](Features/Building/Pieces)的「逐件设置」可搜索部件，修改配方和放置规则。只保存改动。已放置部件的舒适度、要塞、基地、床铺、发酵桶和材质更新需重载区域。 |
+| MagicMike-MyDirtyHoe 2.4.7 | 04 建造与蓝图 | [地形锄头](Features/Building/Terrain)保留独立工具、整地、道路、河道、水塘和撤销。工具的本地滚轮选择受服务器范围约束。 |
+| MathiasDecrock-PlanBuild 0.20.0 | 04 建造与蓝图 | [蓝图建造](Features/Building/Blueprints)包含规划、补料、复制、镜像、撤销和蓝图共享。原 `.blueprint` 和 `.vbuild` 由蓝图符文读取，原有 `.aiobp` 仍由简易蓝图工具读取。 |
 | MSchmoecker-VNEI 0.17.6 | 03 背包与制作 | [物品配方图鉴](Features/Crafting/Encyclopedia)保留图鉴、材料用途反查、收藏、历史和导出。原来可选安装，现默认关闭。在 F1 搜索「启用物品配方图鉴」，专服设置 `[Crafting.Encyclopedia] Enabled = true`。默认在背包中按 `左 Alt + H`。 |
 
 首次注册时，如旧配置仍在，可导入 ExtraSlots、MyLittleUI、PlanBuild、MyDirtyHoe 和 VNEI 的匹配项。已有的 AllInOne 值优先，旧配置不会被改写。图鉴收藏与黑名单在新文件不存在时会尝试读取旧文件。独立版建筑部件的个性化配方需要在「逐件设置」里重新核对。切换版本后重启各端。
@@ -288,9 +296,9 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 | 原独立包 | F1 分组与使用方式 |
 | --- | --- |
-| Goldenrevolver-Quick_Stack_Store_Sort_Trash_Restock 1.4.16 | [收纳](Features/Storage/StackTools) 默认 P 存入、L 补货、O 整理、Delete 丢弃。保留手柄、收藏格、物品收藏、标记、全部存取、排序模板及 ExtraSlots 和 MultiUserChest 适配。范围默认 10 米，和容器取材的 25 米独立。 |
-| Azumatt-Recycle_N_Reclaim 1.4.5 | [背包与工作台回收](Features/Crafting/Reclaim) 拖曳回收沿用整合包的左 Alt 加退格键，默认需要管理员权限。支持标记、批量回收、预览、撤销、排除清单和 EpicLoot 联动。多人同时使用箱子时，批量回收须由当前箱子所有者执行。原 AllInOne 长按分解是另一个选项，默认关闭。 |
-| Azumatt-AAA_Crafting 2.1.12 | [批量制作](Features/Crafting/BatchCraft) 支持输入数量、配方搜索、收藏、网格、分页、追踪和手柄操作。右键领取材料受服务器开关、管理员权限和无消耗模式约束。沿用原插件对 MyLittleUI 重复制作及筛选控件、ZenUI 制作面板的处理。 |
+| Goldenrevolver-Quick_Stack_Store_Sort_Trash_Restock 1.4.16 | [收纳](Features/Storage/InventoryUI) 默认 P 存入、L 补货、O 整理、Delete 丢弃。保留手柄、收藏格、物品收藏、标记、全部存取、排序模板及 ExtraSlots 和 MultiUserChest 适配。范围默认 10 米，和容器取材的 25 米独立。 |
+| Azumatt-Recycle_N_Reclaim 1.4.5 | [背包与工作台回收](Features/Crafting/Recycling) 拖曳回收沿用整合包的左 Alt 加退格键，默认需要管理员权限。支持标记、批量回收、预览、撤销、排除清单和 EpicLoot 联动。多人同时使用箱子时，批量回收须由当前箱子所有者执行。原 AllInOne 长按分解是另一个选项，默认关闭。 |
+| Azumatt-AAA_Crafting 2.1.12 | [批量制作](Features/Crafting/Queue) 支持输入数量、配方搜索、收藏、网格、分页、追踪和手柄操作。右键领取材料受服务器开关、管理员权限和无消耗模式约束。沿用原插件对 MyLittleUI 重复制作及筛选控件、ZenUI 制作面板的处理。 |
 | Advize-PlantEasily 2.3.1 | [网格种植](Features/Farming/Planting) 支持预览、间距、吸附、范围采收和[补种](Features/Farming/Harvest.cs)。手持耕耘机时 F8 优先切换种植工具，F10 切换吸附，F6 切换自动补种。 |
 | Advize-PlantEverything 1.21.4 | [扩展种植](Features/Farming/Flora) 支持树苗、采集物、装饰植物、种植条件、单独配方、树种掉落、计时和自定义资源。原版作物跨群系与全局再生倍率仍可单独调整。 |
 | blacks7ar-VikingsDoSwim 1.4.2 | [游泳与潜水](Features/Player/Diving) 按住左 Ctrl 向下看可下潜，空格上浮，左 Shift 冲刺。保留技能成长、静止回耐、氧气效果、水下视觉和王冠配方。保留原王冠预制体名。游泳持装单独控制。 |
@@ -307,7 +315,7 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 ## 按设备自动化
 
-[StationAutomation.cs](Features/Production/StationAutomation.cs) 的 `Production.General` 默认保留每种材料最后一件，默认不要求目标箱已有同类物品。开启 `MustHave` 会优先找已有同类物品的箱子。每类设备有独立启用状态和半径。适用的设备还可选 `Fuel` 进料、`Deposit` 出料、`Both` 双向，默认双向。
+[StationAutomation.cs](Features/Production/Automation/StationAutomation.cs) 的 `Production.General` 默认保留每种材料最后一件，默认不要求目标箱已有同类物品。开启 `MustHave` 会优先找已有同类物品的箱子。每类设备有独立启用状态和半径。适用的设备还可选 `Fuel` 进料、`Deposit` 出料、`Both` 双向，默认双向。
 
 | 设备 | 默认半径 | 特殊设置 |
 | --- | --- | --- |
@@ -328,15 +336,15 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 | 原独立包 | AllInOne 设置与差异 |
 | --- | --- |
-| Azumatt-AzuAreaRepair 1.1.8 | [范围维修](Features/Building/AreaRepair.cs) 默认 15 米，按距离逐件消耗，0 米恢复原版 |
-| UnderHeiz-CraftFromContainers 4.1.0 | [容器取材](Features/Crafting/CraftFromContainers.cs) 默认 25 米，容器过滤、材料、快捷键和连线在 Containers，另有 [PlanBuild 联动](Features/Crafting/PlanBuildBridge.cs) |
+| Azumatt-AzuAreaRepair 1.1.8 | [范围维修](Features/Building/Maintenance/AreaRepair.cs) 默认 15 米，按距离逐件消耗，0 米恢复原版 |
+| UnderHeiz-CraftFromContainers 4.1.0 | [容器取材](Features/Crafting/Materials/CraftFromContainers.cs) 默认 25 米，容器过滤、材料、快捷键和连线在 Containers，另有 [PlanBuild 联动](Features/Crafting/Materials/PlanBuildBridge.cs) |
 | Muindor-DeathTweaks 1.1.0 | [死亡规则](Features/Player/DeathPenalties.cs) 对齐包内保留物品、不降技能的预设，食物不保留。未移植旧插件的自定义出生点和逐物品规则 |
 | Nextek-SpeedyPaths 1.0.9 | [Paths](Features/Player/SurfaceMovement.cs) 分地表和群系设置速度、耐力，状态图标改用程序生成 |
 | blacks7ar-WieldEquipmentWhileSwimming 1.1.4 | [Swimming](Features/Equipment/Swimming.cs) 默认允许持装，锄头在黑名单。可切换工具、武器或自定义列表 |
-| Azumatt-Build_Camera_Custom_Hammers_Edition 1.3.4 | [Camera](Features/Building/Camera/CameraModule.cs) 默认 B 键，支持自定义锤、建造距离、舒适度、灯光和拾取范围 |
-| Searica-Extra_Snap_Points_Made_Easy 2.3.0 | [Snaps](Features/Building/Snapping/SnapModule.cs) 手动、精确、网格和形状吸附。单件排除改用 `ExcludedPrefabs`，逗号分隔预制体名，默认空，避免专服依赖客户端动态列表 |
-| Skarif-FastSwap 1.0.20 | [FastSwap](Features/Equipment/FastSwap.cs) 冲刺切换消耗 0，允许攻击取消和跑动切换，仅装备和消耗品免减速 |
-| blacks7ar-LazyVikings 1.2.5 | [Automation](Features/Production/StationAutomation.cs) 见上表。若安装 OdinSteelWorks，需保持两端扩展一致 |
+| Azumatt-Build_Camera_Custom_Hammers_Edition 1.3.4 | [Camera](Features/Building/Placement/BuildCameraController.cs) 默认 B 键，支持自定义锤、建造距离、舒适度、灯光和拾取范围 |
+| Searica-Extra_Snap_Points_Made_Easy 2.3.0 | [Snaps](Features/Building/Placement/Snapping/SnapModule.cs) 手动、精确、网格和形状吸附。单件排除改用 `ExcludedPrefabs`，逗号分隔预制体名，默认空，避免专服依赖客户端动态列表 |
+| Skarif-FastSwap 1.0.20 | [FastSwap](Features/Equipment/EquipmentModule.cs) 冲刺切换消耗 0，允许攻击取消和跑动切换，仅装备和消耗品免减速 |
+| blacks7ar-LazyVikings 1.2.5 | [Automation](Features/Production/Automation/StationAutomation.cs) 见上表。若安装 OdinSteelWorks，需保持两端扩展一致 |
 | MidnightMods-AchievementEnabler 0.5.2 | [Achievements](Features/Player/AchievementProgress.cs) 开启成就、历史统计补录与最佳记录维护，显示隐藏成就及全部条件默认关闭 |
 
 ## 实机验收

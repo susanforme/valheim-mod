@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace AllInOne;
 
-internal static class Production
+internal static partial class Production
 {
 	private sealed class SmelterBase
 	{
@@ -30,7 +30,9 @@ internal static class Production
 
 	private static readonly Dictionary<(ZDOID Station, string Item), ZDOID> LastChest = new();
 
-	internal static bool IsServerPatch(Type type) => type.Namespace == "LazyVikings.Patches" ||
+	internal static void BindDevices() => Stations.DeviceRules.Bind();
+
+	internal static bool IsServerPatch(Type type) => type.Namespace == typeof(Stations.DeviceRules).Namespace ||
 		type == typeof(Patch_CookingStation_Awake_Speed) ||
 		type == typeof(Patch_CookingStation_UpdateCooking_Speed) || type == typeof(Patch_CookingStation_UpdateCooking_Auto) ||
 		type == typeof(Patch_Beehive_Awake_Production) || type == typeof(Patch_Beehive_UpdateBees_Production) ||

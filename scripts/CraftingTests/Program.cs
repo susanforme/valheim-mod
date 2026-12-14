@@ -7,6 +7,29 @@ static void Require(bool ok, string message)
 	if (!ok) throw new InvalidOperationException(message);
 }
 
+Require(!CraftProgress.OwnsQueue(true, false, true, false), "Display controls own their recipe queue.");
+Require(!CraftProgress.OwnsQueue(true, false, false, true), "Native multi-craft cannot also run the custom queue.");
+Require(CraftProgress.OwnsQueue(false, true, true, false), "Upgrade queue remains available when display handles regular crafts.");
+Require(!CraftProgress.OwnsQueue(false, false, false, false), "Recycling has no craft queue.");
+var progress = new CraftProgress();
+progress.Begin(4);
+Require(progress.Finish() == 0, "A stopped timer without a craft cancels the queue.");
+progress.Begin(4);
+Require(progress.Record(2, 3, false, true) == 0 && progress.Finish() == 0, "A denied craft cannot advance the queue or pins.");
+progress.Begin(4);
+Require(progress.Record(2, 2, true, true) == 0 && progress.Finish() == 0, "No completed craft on inventory failure.");
+progress.Begin(4);
+Require(progress.Record(2, 3, true, false) == 0 && progress.Finish() == 0, "An unsuccessful upgrade cannot advance the queue.");
+progress.Begin(4);
+Require(progress.Record(2, 3, true, true) == 1 && progress.Finish() == 3, "Both the queue and pin list consume one successful craft.");
+Require(progress.Finish() == 0, "A completion cannot advance twice.");
+progress.Begin(4);
+Require(progress.Record(2, 4, true, true) == 2 && progress.Finish() == 2, "Count completed recipes, not timer events.");
+progress.Begin(4);
+progress.Reset();
+Require(progress.Record(1, 2, true, true) == 1 && progress.Finish() == 0, "Independent crafts can unpin after cancelling the queue without restarting it.");
+Require(progress.Record(float.NaN, 2, true, true) == 0, "A missing profile cannot signal success.");
+
 var bag = new Stock(false, 1, 0);
 var first = new Stock(true, 1, 4);
 var second = new Stock(true, 3, 1);
@@ -57,10 +80,73 @@ var late = new CraftPermit(73, 5f);
 Require(!late.Reply(73, true, 6f) && !late.Use(6f), "Timeout cannot authorize a later craft.");
 var denied = new CraftPermit(74, 5f);
 Require(denied.Reply(74, false, 2f) && !denied.Use(3f), "Server denial must stop the craft.");
+// The same physical source cannot fund a second debit in a single operation.
+var aliased = new Stock(false, 1, 0);
+var doubleSpend = new MaterialPlan<Stock>();
+doubleSpend.Require("wood", 2, 2);
+Require(!doubleSpend.Prepare(new() { aliased, aliased }, 1) && !doubleSpend.Commit() && aliased.Low == 1,
+	"An aliased inventory funded the same cost twice.");
+var overflow = new MaterialPlan<Stock>();
+overflow.Require("wood", int.MaxValue, 1);
+overflow.Require("wood", 1, 1);
+Require(!overflow.Prepare(sources, -1), "Overflowing duplicate costs must reject the action.");
+Require(MaterialBudget.Batches(new[] { new[] { int.MaxValue }, new[] { int.MaxValue } }, 2, false) == int.MaxValue,
+	"High stack limits wrapped a valid batch count.");
+var charges = new MaterialCosts();
+charges.Add("wood", 2, 1);
+charges.Add("wood", 3, 1);
+Require(charges.Items["wood"].Amount == 5, "Batch preview must sum repeated ingredients");
+var options = new MaterialCosts();
+options.Add("wood", 2, 1, true);
+options.Add("wood", 3, 1, true);
+Require(options.Items["wood"].Amount == 2, "Alternative ingredients must not count the same stock twice");
+Require(!MaterialBudget.ValidTier(1, 3, -1, 0), "Wildcard tier bypassed quality-specific authorisation");
+Require(!MaterialBudget.ValidTier(1, 3, 2, 1), "Two boxes submitted incompatible tiers");
+Require(MaterialBudget.ValidTier(1, 3, 2, 2) && MaterialBudget.ValidTier(0, 3, -1, 0), "Legitimate tiers rejected");
+var itemSnapshot = new ReclaimSnapshot(8, 2, 1);
+Require(itemSnapshot.Matches(8, 2, 1) && !itemSnapshot.Matches(1, 2, 1) &&
+	!itemSnapshot.Matches(8, 1, 1) && !itemSnapshot.Matches(8, 2, 3), "Stale reclaim preview admitted");
+var inputs = new RecipeInputs<object>();
+object a = new(), b = new();
+var recipes = new List<object>{ a, b };
+inputs.Save(recipes);
+Require(inputs.Matches(recipes), "Unchanged page should be reused");
+recipes[1] = new object();
+Require(!inputs.Matches(recipes), "A different recipe list with the same size reused stale filters");
+inputs.Clear();
+Require(!inputs.Matches(new() { a, b }), "Cache survived close");
+var seeds = new Stock(false, 1, 0);
+var extra = new MaterialPlan<Stock>();
+extra.Require("wood", 2, 2);
+Require(!extra.PayPersonal(seeds) && seeds.Low == 1 && !extra.Paid, "Unfunded extra placement must not spawn");
+seeds.Low++;
+Require(extra.PayPersonal(seeds) && seeds.Low == 0 && extra.Paid, "Paid placement must spend exactly once");
+Require(!extra.Prepare(new() { seeds }, -1) && !extra.Paid, "Old payment status leaked into another placement");
+Require(!MaterialBudget.Refundable(true, true) && !MaterialBudget.Refundable(false, false) &&
+	MaterialBudget.Refundable(true, false), "Reclaim returned all alternatives or used a disabled recipe");
+Require(MaterialBudget.Uncredited(10, 48, 50) == 8 && MaterialBudget.Uncredited(10, 48, 48) == 10 &&
+	MaterialBudget.Uncredited(10, 48, 58) == 0, "Partial inventory merges duplicated a ground refund.");
+var grid = new PlantBudget<string>(12, 2, 10f);
+Require(grid.Add("box1/rev1/seed", 3) && !grid.Add("box1/rev1/seed", 10), "Aliased box inflated a planting allowance");
+grid.Add("box2/rev3/stone", 2);
+var row = new List<(string, int)> { ("box1/rev1/seed", 1), ("box2/rev3/stone", 1) };
+Require(!grid.Reply(11, true, 1) && !grid.Use(row, 2), "Previous request or missing reply allowed planting");
+Require(grid.Reply(12, true, 2) && !grid.Reply(12, true, 2), "Duplicate batch authorization");
+Require(!grid.Use(new() { ("box1/rev1/seed", 2), ("box2/rev4/stone", 1) }, 3), "Ownership change accepted");
+Require(!grid.Use(new() { ("box1/rev1/seed", 4) }, 3), "Overdrawn allowance accepted");
+Require(!grid.Use(new() { ("box1/rev1/seed", 2), ("box1/rev1/seed", 2) }, 3), "Repeated debit overdrawn");
+Require(grid.Use(row, 3) && grid.Use(row, 4) && !grid.Use(row, 4), "A batch must fund precisely two payments");
+var expiry = new PlantBudget<string>(13, 1, 5f);
+expiry.Add("seed", 10);
+Require(expiry.Reply(13, true, 1) && !expiry.Use(new() { ("seed", 1) }, 5), "Expired grid authorization reused");
+var refusal = new PlantBudget<string>(14, 1, 10f);
+refusal.Add("seed", 1);
+Require(refusal.Reply(14, false, 2) && !refusal.Use(new() { ("seed", 1) }, 3), "Denied grid authorization reused");
 Console.WriteLine("Crafting tests passed");
 
 sealed class Stock(bool reserve, int low, int high) : IMaterialSource
 {
+	public object Identity => this;
 	public int Low = low, High = high, Claims;
 	public bool Writable = true;
 	public int Count(string name, int quality) => name == "wood" ? MaterialBudget.Available(

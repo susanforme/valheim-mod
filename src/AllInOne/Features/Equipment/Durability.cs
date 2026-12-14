@@ -33,11 +33,16 @@ internal static class Durability
 
 	internal static void Reset()
 	{
+		RestoreRate();
+		_nextTopUp = 0;
+	}
+
+	internal static void RestoreRate()
+	{
 		if (_overriding && Mathf.Approximately(Game.m_durabilityRate, _appliedRate))
 			Game.m_durabilityRate = _vanillaRate;
 		_rateCaptured = false;
 		_overriding = false;
-		_nextTopUp = 0;
 	}
 
 	internal static void CaptureVanillaRate()
@@ -64,14 +69,13 @@ internal static class Durability
 		}
 		else if (_overriding)
 		{
-			Game.m_durabilityRate = _vanillaRate;
-			_overriding = false;
+			RestoreRate();
 		}
 	}
 
 	internal static void TopUp()
 	{
-		if (!AllInOnePlugin.InfiniteDurability.Value || LossRate > 0f || Time.time < _nextTopUp)
+		if (!Settings.Ready || !AllInOnePlugin.InfiniteDurability.Value || LossRate > 0f || Time.time < _nextTopUp)
 		{
 			return;
 		}

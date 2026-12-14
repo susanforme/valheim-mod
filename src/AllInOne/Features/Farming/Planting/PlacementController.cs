@@ -21,7 +21,7 @@ internal static class PlacementController
 
 	internal static void Start(Player player, Piece piece)
 	{
-		if (IsPlanting || !player.IsOwner()) return;
+		if (IsPlanting || !player.IsOwner() || !PlacementState.PlacementGhost) return;
 		player.StartCoroutine(Plant(player, piece, world));
 	}
 
@@ -30,6 +30,15 @@ internal static class PlacementController
 		IsPlanting = true;
 		var config = ModContext.config;
 		var tool = player.GetRightItem();
+		var root = PlacementState.PlacementGhost;
+		var origin = root.transform.position;
+		bool Current() => session == world && player && player == Player.m_localPlayer && !player.IsDead() && !player.IsTeleporting() &&
+			player.IsOwner() && piece && ModUtils.HoldingCultivator && player.GetRightItem() == tool &&
+			player.GetSelectedPiece() == piece && config.ModActive && !GhostGrid.Rebuilding &&
+			root && root == PlacementState.PlacementGhost && Vector3.Distance(origin, player.m_eye.position) <= player.m_maxPlaceDistance;
+		var cells = new List<(GameObject Ghost, Vector3 Point, Quaternion Rotation)>(GhostGrid.ValidExtraGhosts.Count);
+		foreach (var ghost in GhostGrid.ValidExtraGhosts)
+			if (ghost && ghost.activeSelf) cells.Add((ghost, ghost.transform.position, ghost.transform.rotation));
 		var disabled = new List<Renderer>();
 		try
 		{
@@ -51,16 +60,30 @@ internal static class PlacementController
 			// Vanilla pays for the root after TryPlacePiece returns. Do not borrow that last seed.
 			yield return null;
 			int count = 0;
-			foreach (GameObject ghost in GhostGrid.ValidExtraGhosts)
+			while (count < cells.Count && Current())
 			{
-				if (session != world || !player || player != Player.m_localPlayer || player.IsDead() ||
-					!player.IsOwner() || !ModUtils.HoldingCultivator || player.GetRightItem() != tool ||
-					!piece || !config.ModActive || GhostGrid.Rebuilding || count >= GhostGrid.MaxActiveGhosts) break;
-				if (!ghost || !ghost.activeSelf) continue;
-				if (config.PreventInvalidPlanting && GhostStatus.EvaluateStatus(ghost) != Status.Healthy) continue;
-				if (!Place(player, piece, ghost.transform.position, ghost.transform.rotation, tool)) break;
-				ghost.SetActive(false);
-				if (++count % config.BulkPlantingBatchSize == 0) yield return null;
+				while (CraftFromContainers.PlantingBusy && Current()) yield return null;
+				if (!Current()) yield break;
+				int batch = System.Math.Min(32, System.Math.Min(config.BulkPlantingBatchSize, cells.Count - count));
+				int end = count + batch;
+				try
+				{
+					if (!Free(player, piece)) yield return CraftFromContainers.AuthorizePlanting(player, piece, batch);
+					while (count < end)
+					{
+						if (!Current() || count >= GhostGrid.MaxActiveGhosts) yield break;
+						var (ghost, point, rotation) = cells[count++];
+						if (!ghost || !ghost.activeSelf || ghost.transform.position != point || ghost.transform.rotation != rotation) continue;
+						if (config.PreventInvalidPlanting && GhostStatus.EvaluateStatus(ghost) != Status.Healthy) continue;
+						if (!Place(player, piece, point, rotation, tool)) yield break;
+						ghost.SetActive(false);
+					}
+				}
+				finally
+				{
+					if (session == world) CraftFromContainers.CancelPlanting(player, piece);
+				}
+				if (count < cells.Count) yield return null;
 			}
 		}
 		finally
@@ -76,17 +99,23 @@ internal static class PlacementController
 		}
 	}
 
-	// The local character owner pays once per successful extra placement. Calls into vanilla
-	// also honor FreeBuild and the pack's shared CraftFromContainers implementation.
+	internal static bool Free(Player player, Piece piece) =>
+		player.m_noPlacementCost || ZoneSystem.instance && ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey());
+
+	// Extra ghosts and replanting call PlacePiece directly, bypassing TryPlacePiece.
+	// A positive preview count is not a reservation of the seed in a shared chest.
 	internal static bool Place(Player player, Piece piece, Vector3 position, Quaternion rotation, ItemDrop.ItemData tool = null)
 	{
 		var config = ModContext.config;
-		if (!config.ModActive || !player.IsOwner() || !ZoneSystem.instance || !Allowed(position)) return false;
-		bool free = player.m_noPlacementCost || ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey());
+		if (!config.ModActive || !player || !piece || player != Player.m_localPlayer || player.IsDead() ||
+			!player.IsOwner() || !ZoneSystem.instance || !Allowed(position)) return false;
+		bool free = Free(player, piece);
 		if (!free && !player.HaveRequirements(piece, Player.RequirementMode.CanBuild)) return false;
 		bool wear = tool != null && !player.m_noPlacementCost && config.UseDurability && tool.m_shared.m_useDurability;
 		if (wear && tool.m_durability <= 0) return false;
 		float cost = tool != null && !player.m_noPlacementCost && config.UseStamina ? player.GetBuildStamina() : 0f;
+		if (cost > 0 && player.GetStamina() < cost * (Stamina.Infinite ? Stamina.CostRate : 1f) * Game.m_staminaRate)
+			return false;
 
 		if (config.TryGetScatterRadius(out float radius))
 		{
@@ -100,9 +129,9 @@ internal static class PlacementController
 		bool cheated = (player.NoCostCheat() || player.GetInventory().ItemCheated(piece.m_resources)) &&
 			!PlayerProfile.s_bypassCheatChecks;
 		int oldRotation = player.m_placeRotation;
+		if (!free && !CraftFromContainers.TryPayPlacement(player, piece)) return false;
 		try { player.PlacePiece(piece, position, rotation, doAttack: false, cheated); }
 		finally { player.m_placeRotation = oldRotation; }
-		if (!free) player.ConsumeResources(piece.m_resources, 0);
 		if (cost > 0f) player.UseStamina(cost);
 		if (wear) tool.m_durability -= player.GetPlaceDurability(tool) * Game.m_durabilityRate;
 		Game.instance.IncrementPlayerStat(PlayerStatType.Builds, 1f, cheated);

@@ -61,10 +61,17 @@ internal static class TransportAuthority
 
 	internal static void Request(IReadOnlyList<AllyTransport.PendingCreature> list, TransportTransitionKind kind, PortalContext source, bool mount)
 	{
-		if (ZNet.instance == null || ZNet.instance.IsServer())
+		if (ZNet.instance == null || !TransportModule.IsEnabled || AllInOne.Settings.Dedicated) return;
+		if (ZNet.instance.IsServer())
 		{
+			var local = Player.m_localPlayer;
+			if (!local || local.IsDead() || ZDOMan.instance == null || ZNetScene.instance == null) return;
+			var player = ZDOMan.instance.GetZDO(local.GetZDOID());
+			long sender = ZNet.GetUID();
+			if (!TryContext(player, sender, kind, source?.Source ?? ZDOID.None, mount, out var context)) return;
 			foreach (var creature in list)
-				if (Reserve(creature.Id, ZNet.GetUID())) Grant(creature.Id);
+				if (Check(player, creature.Id, kind, context, mount, creature.IsEnemy) &&
+					Reserve(creature.Id, sender)) Grant(creature.Id);
 			return;
 		}
 		if (router == null) return;
@@ -116,6 +123,29 @@ internal static class TransportAuthority
 		return true;
 	}
 
+	private static bool TryContext(ZDO player, long sender, TransportTransitionKind kind, ZDOID source,
+		bool mount, out PortalContext context)
+	{
+		context = null;
+		if (player == null || !player.IsValid() || player.GetOwner() != sender ||
+			!(player.GetFloat(ZDOVars.s_health, 1f) > 0)) return false;
+		if (kind != TransportTransitionKind.Portal) return true;
+		if (source.IsNone())
+		{
+			// Mounts have no portal context and are validated by their current rider in Check.
+			if (mount) return true;
+			if (!TransportModule.DirectTravelAllowed) return false;
+			context = new PortalContext("AllInOne", "");
+			return true;
+		}
+		var origin = ZDOMan.instance.GetZDO(source);
+		var portal = PortalMapNetwork.Prefab(origin);
+		if (portal == null || !(Vector3.Distance(origin.GetPosition(), player.GetPosition()) <=
+			PortalMapPolicy.SourceRange(portal.m_activationRange))) return false;
+		context = new PortalContext(portal.name, origin.GetString(ZDOVars.s_tag));
+		return true;
+	}
+
 	private static void ReceiveRequest(long sender, ZPackage packet)
 	{
 		if (ZNet.instance == null || !ZNet.instance.IsServer() || !TransportModule.IsEnabled ||
@@ -123,7 +153,6 @@ internal static class TransportAuthority
 		var peer = ZNet.instance.GetPeer(sender);
 		if (peer == null || !peer.IsReady()) return;
 		var player = ZDOMan.instance.GetZDO(peer.m_characterID);
-		if (player == null || !player.IsValid() || player.GetOwner() != sender) return;
 		try
 		{
 			if (!NetworkProtocol.TryReadHeader(packet)) return;
@@ -133,29 +162,20 @@ internal static class TransportAuthority
 			var source = packet.ReadZDOID();
 			bool mount = packet.ReadBool();
 			int count = packet.ReadInt();
-			if (count < 1 || count > MaxBatch || (mount && count != 1)) return;
-			PortalContext context = null;
-			if (kind == TransportTransitionKind.Portal && !source.IsNone())
-			{
-				var origin = ZDOMan.instance.GetZDO(source);
-				var portal = PortalMapNetwork.Prefab(origin);
-				if (portal == null || Vector3.Distance(origin.GetPosition(), player.GetPosition()) >
-					PortalMapPolicy.SourceRange(portal.m_activationRange)) return;
-				context = new PortalContext(portal.name, origin.GetString(ZDOVars.s_tag));
-			}
-			if (kind == TransportTransitionKind.Portal && context == null && !mount)
-			{
-				// Direct AllInOne journeys require at least one enabled direct travel method.
-				if (!TransportModule.DirectTravelAllowed) return;
-				context = new PortalContext("AllInOne", "");
-			}
-			var allowed = new HashSet<ZDOID>();
+			if (token <= 0 || count < 1 || count > MaxBatch || (mount && count != 1)) return;
+			if (!TryContext(player, sender, kind, source, mount, out var context)) return;
+			var requested = new Dictionary<ZDOID, bool>(count);
 			for (int i = 0; i < count; i++)
 			{
 				var id = packet.ReadZDOID();
-				bool enemy = packet.ReadBool();
-				if (Check(player, id, kind, context, mount, enemy) && Reserve(id, sender)) allowed.Add(id);
+				if (id.IsNone() || requested.ContainsKey(id)) return;
+				requested.Add(id, packet.ReadBool());
 			}
+			if (packet.GetPos() != packet.Size()) return;
+			var allowed = new List<ZDOID>(count);
+			foreach (var item in requested)
+				if (Check(player, item.Key, kind, context, mount, item.Value) && Reserve(item.Key, sender))
+					allowed.Add(item.Key);
 			var reply = NetworkProtocol.CreatePacket();
 			reply.Write(token);
 			reply.Write(allowed.Count);
@@ -193,7 +213,7 @@ internal static class TransportAuthority
 
 	private static void ReceiveReply(long sender, ZPackage packet)
 	{
-		if (ZNet.instance == null || ZNet.instance.IsServer() || ZNet.instance.GetPeer(sender)?.m_server != true ||
+		if (!TransportModule.IsEnabled || ZNet.instance == null || ZNet.instance.IsServer() || ZNet.instance.GetPeer(sender)?.m_server != true ||
 			packet == null || packet.Size() > 2048 || Time.unscaledTime > deadline) return;
 		try
 		{
@@ -202,12 +222,16 @@ internal static class TransportAuthority
 			if (!Requests.TryGetValue(token, out var requested)) return;
 			int count = packet.ReadInt();
 			if (count < 0 || count > requested.Count) return;
-			Requests.Remove(token);
+			// Parse the entire approval before claiming any ownership or consuming the request.
+			var approved = new HashSet<ZDOID>();
 			for (int i = 0; i < count; ++i)
 			{
 				var id = packet.ReadZDOID();
-				if (requested.Contains(id)) Grant(id);
+				if (!requested.Contains(id) || !approved.Add(id)) return;
 			}
+			if (packet.GetPos() != packet.Size()) return;
+			Requests.Remove(token);
+			foreach (var id in approved) Grant(id);
 		}
 		catch (Exception error) { TransportModule.LogDiagnostic("Invalid creature approval: " + error.Message); }
 	}

@@ -1,0 +1,155 @@
+// Minimal game objects for the production actor and ward checks.
+using System.Reflection;
+using UnityEngine;
+
+namespace HarmonyLib
+{
+    static class AccessTools
+    {
+        public delegate ref T FieldRef<O,T>(O obj);
+        public static FieldRef<O,T> FieldRefAccess<O,T>(string name)
+        {
+            static ref long Read(ZNetPeer peer) => ref peer.m_playerID;
+            return (FieldRef<O,T>)(object)(FieldRef<ZNetPeer,long>)Read;
+        }
+        public static MethodInfo Method(Type type, string name, Type[] args = null) =>
+            args == null ? type.GetMethod(name) : type.GetMethod(name, args);
+        public static T MethodDelegate<T>(MethodInfo method) where T:Delegate => method.CreateDelegate<T>();
+    }
+}
+
+namespace UnityEngine
+{
+    class Object { public static implicit operator bool(Object value) => value != null; }
+    class Component : Object
+    {
+        public GameObject gameObject = new();
+        public ZNetView View;
+        public bool TryGetComponent<T>(out T value) where T:class => (value = View as T) != null;
+    }
+    class Behaviour : Component { public bool isActiveAndEnabled = true; }
+    class GameObject : Object
+    {
+        public string name = "piece";
+        public PrivateArea Ward;
+        public Player Avatar;
+        public bool TryGetComponent<T>(out T value) where T:class =>
+            (value = GetComponent<T>()) != null;
+        public T GetComponent<T>() where T:class => Ward as T ?? Avatar as T;
+        public bool activeInHierarchy = true;
+    }
+    record struct Vector3(float x, float y, float z)
+    {
+        public static Vector3 operator -(Vector3 a, Vector3 b) => new(a.x-b.x, a.y-b.y, a.z-b.z);
+    }
+    static class Mathf
+    {
+        public static float Max(float a, float b) => MathF.Max(a,b);
+        public static int CeilToInt(float n) => (int)MathF.Ceiling(n);
+    }
+}
+static class Settings { public static bool Ready = true, Dedicated = true; }
+static class Extensions { public static int GetStableHashCode(this string s) => s.GetHashCode(); }
+record struct ZDOID(int Value) { public bool IsNone()=>Value==0; }
+record struct Vector2s(int x,int y);
+static class ZoneSystem
+{
+    public record struct SectorIndex(int Index);
+    public static Vector2s GetZone(Vector3 p) => new(0,0);
+}
+class Piece : UnityEngine.Object { public long GetCreator()=>42; }
+class PrivateArea : UnityEngine.Object
+{
+    public static List<PrivateArea> m_allAreas = new();
+    public float m_radius = 10;
+    public Piece m_piece = new();
+    public bool m_enabledByDefault = true;
+    public bool IsInside(Vector3 p,float padding) => true;
+    public bool IsEnabled() => true;
+    public bool IsPermitted(long id) => id == 77;
+}
+class Player : UnityEngine.Object
+{
+    public static Player m_localPlayer;
+    public Player transform => this;
+    public Vector3 position = default;
+    public long Id = 42;
+    public long GetPlayerID()=>Id;
+    public bool IsDead()=>false;
+}
+class UserInfo
+{
+    public static UserInfo GetLocalUser()=>new();
+    public long UserId => 1;
+    public long m_id => 2;
+}
+class ZNetPeer
+{
+    public ZDOID m_characterID = new(1);
+    public long m_playerID = 42;
+    public long m_uid = 9;
+    public ZRpc m_rpc = new();
+    public UserInfo m_userInfo = new();
+    public bool IsReady()=>true;
+}
+class ZRpc { public bool Connected=true; public bool IsConnected()=>Connected; }
+class ZNet : UnityEngine.Object
+{
+    public static ZNet instance = new();
+    public bool HaveStopped = false;
+    public ZNetPeer Peer = new();
+    public static long GetUID()=>100;
+    public ZNetPeer GetPeer(long uid) => uid==Peer.m_uid ? Peer : null;
+    public int ListReads;
+    public List<ZNetPeer> GetPlayerList() { ListReads++; return [Peer]; }
+}
+class ZNetScene : UnityEngine.Object
+{
+    public static ZNetScene instance = new();
+    public Dictionary<int,GameObject> m_namedPrefabs = new();
+    public List<GameObject> m_prefabs = [new() { name="Player", Avatar=new Player() }];
+    public GameObject FindInstance(ZDOID id)=>null;
+    public GameObject GetPrefab(int hash) => m_prefabs.Find(p=>p.name.GetStableHashCode()==hash);
+}
+static class ZDOVars { public const string s_health="health", s_playerID="id", s_creator="creator", s_enabled="enabled", s_permitted="permitted"; }
+class ZDO
+{
+    public ZDOID m_uid = new(1);
+    public Vector3 Position = default;
+    public long Owner = 9, Id = 42;
+    public int OwnerRevision = 1;
+    public float Health = 10;
+    public string Prefab = "Player";
+    public bool IsValid()=>true;
+    public Vector3 GetPosition()=>Position;
+    public long GetLong(string key) => key == "id" ? Id : key == "creator" ? 808 : 0;
+    public int GetInt(string key)=>0;
+    public float GetFloat(string key,float fallback)=>Health;
+    public int GetPrefab()=>Prefab.GetStableHashCode();
+    public bool GetBool(string key,bool fallback)=>fallback;
+    public long GetOwner()=>Owner;
+}
+class ZDOMan
+{
+    public static ZDOMan instance = new();
+    public ZDO Character = new();
+    public List<ZDO> Objects = new();
+    public ZDO GetZDO(ZDOID id)=>Character;
+    public void FindObjects(Vector2s sector,List<ZDO> objects,HashSet<ZoneSystem.SectorIndex> seen)
+    {
+        if (sector == default) objects.AddRange(Objects);
+    }
+}
+
+class ZNetView : UnityEngine.Object
+{
+    public ZDO State = new();
+    public bool IsValid() => true;
+    public bool IsOwner() => State.Owner == 9;
+    public ZDO GetZDO() => State;
+}
+class Container : Behaviour { public ZNetView m_nview => View; }
+static class VehicleAccess { public static bool Busy(ZDOID id) => false; }
+namespace AllInOne.Logistics { static class LogisticsModule { public static bool Reserved(ZDO state) => false; } }
+static class Loc { public static string T(string key, Exception e) => e.Message; }
+static class AllInOnePlugin { public static class Log { public static void LogWarning(string msg)=>throw new Exception(msg); } }

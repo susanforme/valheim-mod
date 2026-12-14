@@ -152,6 +152,7 @@ namespace ServerSync
 			private static void Postfix(ZNet __instance)
 			{
 				if (serverRpc != null) EndSession(true);
+				else VersionCheck.ClearClients();
 				isServer = __instance.IsServer();
 				foreach (var sync in configSyncs)
 				{
@@ -190,7 +191,11 @@ namespace ServerSync
 		private class ResetConfigsOnShutdown
 		{
 			[HarmonyPostfix]
-			private static void Postfix() => EndSession(true);
+			private static void Postfix(ZNet __instance)
+			{
+				if (ZNet.instance && !ReferenceEquals(__instance, ZNet.instance)) return;
+				EndSession(true);
+			}
 		}
 
 		internal static void DisconnectServer(ZRpc rpc)
@@ -202,6 +207,7 @@ namespace ServerSync
 		{
 			isServer = false;
 			serverRpc = null;
+			VersionCheck.ClearClients();
 			bool wasProcessing = ProcessingServerUpdate;
 			ProcessingServerUpdate = true;
 			try
@@ -365,54 +371,49 @@ namespace ServerSync
 			}
 
 			[HarmonyPostfix]
-			private static void Postfix(Dictionary<Assembly, BufferingSocket> __state, ZNet __instance, ZRpc rpc)
+			private static void Postfix(Dictionary<Assembly, BufferingSocket> __state, ZNet __instance, ZRpc rpc, bool __runOriginal)
 			{
-				if (!__instance.IsServer() && serverRpc == rpc)
+				if (!__instance.IsServer())
 				{
+					if (!__runOriginal || serverRpc != rpc || !ReferenceEquals(__instance, ZNet.instance)) return;
 					// No timer while the user is typing a password. Once PeerInfo
 					// arrives, the server should already have sent its snapshot.
 					foreach (var sync in configSyncs)
 						if (!sync.InitialSyncDone) sync.receiveTimeout.Wait(Time.unscaledTime);
 					return;
 				}
-				ZNetPeer peer;
-				if (__instance.IsServer())
+				if (__state == null || !__state.TryGetValue(Assembly.GetExecutingAssembly(), out var buffered)) return;
+				var peer = AccessTools.DeclaredMethod(typeof(ZNet), "GetPeer", new Type[1] { typeof(ZRpc) }).Invoke(__instance, new object[1] { rpc }) as ZNetPeer;
+				if (!ConfigSchemaSync.CanPublish(__instance, ZNet.instance, __runOriginal, peer?.IsReady() == true))
 				{
-					object obj = AccessTools.DeclaredMethod(typeof(ZNet), "GetPeer", new Type[1] { typeof(ZRpc) }).Invoke(__instance, new object[1] { rpc });
-					peer = obj as ZNetPeer;
-					if (peer == null)
-					{
-						SendBufferedData();
-					}
-					else
-					{
-						__instance.StartCoroutine(sendAsync());
-					}
+					RestoreSocket();
+					return;
+				}
+				__instance.StartCoroutine(sendAsync());
+				void RestoreSocket()
+				{
+					if (ReferenceEquals(rpc.GetSocket(), buffered))
+						AccessTools.DeclaredField(typeof(ZRpc), "m_socket").SetValue(rpc, buffered.Original);
+					if (peer != null && ReferenceEquals(peer.m_socket, buffered))
+						AccessTools.DeclaredField(typeof(ZNetPeer), "m_socket").SetValue(peer, buffered.Original);
+					buffered.finished = true;
 				}
 				void SendBufferedData()
 				{
-					if (rpc.GetSocket() is BufferingSocket bufferingSocket)
+					RestoreSocket();
+					if (!ConfigSchemaSync.CanPublish(__instance, ZNet.instance, isServer, peer.IsReady()) ||
+						__instance.HaveStopped || !buffered.Original.IsConnected()) return;
+					for (int i = 0; i < buffered.Package.Count; i++)
 					{
-						AccessTools.DeclaredField(typeof(ZRpc), "m_socket").SetValue(rpc, bufferingSocket.Original);
-						if (AccessTools.DeclaredMethod(typeof(ZNet), "GetPeer", new Type[1] { typeof(ZRpc) }).Invoke(__instance, new object[1] { rpc }) is ZNetPeer obj2)
+						if (i == buffered.versionMatchQueued)
 						{
-							AccessTools.DeclaredField(typeof(ZNetPeer), "m_socket").SetValue(obj2, bufferingSocket.Original);
+							buffered.Original.VersionMatch();
 						}
+						buffered.Original.Send(buffered.Package[i]);
 					}
-					BufferingSocket bufferingSocket2 = __state[Assembly.GetExecutingAssembly()];
-					bufferingSocket2.finished = true;
-					if (!bufferingSocket2.Original.IsConnected()) return;
-					for (int i = 0; i < bufferingSocket2.Package.Count; i++)
+					if (buffered.Package.Count == buffered.versionMatchQueued)
 					{
-						if (i == bufferingSocket2.versionMatchQueued)
-						{
-							bufferingSocket2.Original.VersionMatch();
-						}
-						bufferingSocket2.Original.Send(bufferingSocket2.Package[i]);
-					}
-					if (bufferingSocket2.Package.Count == bufferingSocket2.versionMatchQueued)
-					{
-						bufferingSocket2.Original.VersionMatch();
+						buffered.Original.VersionMatch();
 					}
 				}
 				IEnumerator sendAsync()
@@ -608,12 +609,16 @@ namespace ServerSync
 			};
 		}
 
-		private void RPC_FromServerConfigSync(ZRpc rpc, ZPackage package)
+		internal static bool AcceptServer(ZRpc rpc)
 		{
 			var net = ZNet.instance;
-			if (isServer || !net || net.HaveStopped || net.IsServer() ||
-				!ConfigSchemaSync.FromServer(rpc, serverRpc, net.GetServerPeer()?.m_rpc) ||
-				!rpc.IsConnected()) return;
+			return !isServer && net && !net.HaveStopped && !net.IsServer() &&
+				ConfigSchemaSync.FromServer(rpc, serverRpc, net.GetServerPeer()?.m_rpc) && rpc.IsConnected();
+		}
+
+		private void RPC_FromServerConfigSync(ZRpc rpc, ZPackage package)
+		{
+			if (!AcceptServer(rpc)) return;
 			IsSourceOfTruth = false;
 			if (HandleConfigSyncRPC(package))
 			{
@@ -802,8 +807,8 @@ namespace ServerSync
 
 		private IEnumerator<bool> distributeConfigToPeers(ZNetPeer peer, ZPackage package)
 		{
-			ZRoutedRpc rpc = ZRoutedRpc.instance;
-			if (rpc == null)
+			var origin = ZNet.instance;
+			if (!origin || !isServer)
 			{
 				yield break;
 			}
@@ -848,20 +853,10 @@ namespace ServerSync
 				yield return item2;
 			}
 			if (Connected()) SendPackage(package);
-			bool Connected() => ZNet.instance && !ZNet.instance.HaveStopped && peer.m_rpc != null &&
+			bool Connected() => origin && ConfigSchemaSync.CanPublish(origin, ZNet.instance, isServer, peer.IsReady()) &&
+				!origin.HaveStopped && peer.m_rpc != null &&
 				peer.m_socket != null && peer.m_socket.IsConnected();
-			void SendPackage(ZPackage pkg)
-			{
-				string text = Name + " ConfigSync";
-				if (isServer)
-				{
-					peer.m_rpc.Invoke(text, pkg);
-				}
-				else
-				{
-					rpc.InvokeRoutedRPC(peer.m_server ? 0 : peer.m_uid, text, pkg);
-				}
-			}
+			void SendPackage(ZPackage pkg) => peer.m_rpc.Invoke(Name + " ConfigSync", pkg);
 			IEnumerable<bool> waitForQueue()
 			{
 				float timeout = Time.unscaledTime + 30f;
@@ -1072,7 +1067,12 @@ namespace ServerSync
 
 		private string? ReceivedMinimumRequiredVersion;
 
-		private readonly List<ZRpc> ValidatedClients = new List<ZRpc>();
+		private readonly ConfigSchemaSync.ClientVersions<ZRpc> ValidatedClients = new();
+
+		internal static void ClearClients()
+		{
+			foreach (var check in versionChecks) check.ValidatedClients.Clear();
+		}
 
 		private ConfigSync? ConfigSync;
 
@@ -1172,9 +1172,8 @@ namespace ServerSync
 			{
 				return !ModRequired;
 			}
-			bool flag = new System.Version(CurrentVersion) >= new System.Version(ReceivedMinimumRequiredVersion);
-			bool flag2 = new System.Version(ReceivedCurrentVersion) >= new System.Version(MinimumRequiredVersion);
-			return flag && flag2;
+			return ConfigSchemaSync.MeetsVersion(CurrentVersion, ReceivedMinimumRequiredVersion) &&
+				ConfigSchemaSync.MeetsVersion(ReceivedCurrentVersion, MinimumRequiredVersion);
 		}
 
 		private string ErrorClient()
@@ -1183,7 +1182,7 @@ namespace ServerSync
 			{
 				return Loc.T("server.missing", DisplayName);
 			}
-			return new System.Version(CurrentVersion) >= new System.Version(ReceivedMinimumRequiredVersion)
+			return ConfigSchemaSync.MeetsVersion(CurrentVersion, ReceivedMinimumRequiredVersion)
 					? Loc.T("server.newer", DisplayName, ReceivedCurrentVersion, CurrentVersion)
 					: Loc.T("server.older", DisplayName, ReceivedMinimumRequiredVersion, CurrentVersion);
 		}
@@ -1232,14 +1231,19 @@ namespace ServerSync
 			bool flag = false;
 			foreach (VersionCheck versionCheck in versionChecks)
 			{
-				if (!(text != versionCheck.Name))
+				if (text == versionCheck.Name)
 				{
+					if (!ZNet.instance || ZNet.instance.HaveStopped || !rpc.IsConnected() ||
+						(!ZNet.instance.IsServer() && !global::ServerSync.ConfigSync.AcceptServer(rpc))) return;
 					UnityEngine.Debug.Log("Received " + versionCheck.DisplayName + " version " + text3 + " and minimum version " + text2 + " from the " + (ZNet.instance.IsServer() ? "client" : "server") + ".");
-					versionCheck.ReceivedMinimumRequiredVersion = text2;
-					versionCheck.ReceivedCurrentVersion = text3;
-					if (ZNet.instance.IsServer() && versionCheck.IsVersionOk())
+					if (ZNet.instance.IsServer())
 					{
-						versionCheck.ValidatedClients.Add(rpc);
+						versionCheck.ValidatedClients.Update(rpc, versionCheck.CurrentVersion, versionCheck.MinimumRequiredVersion, text3, text2);
+					}
+					else
+					{
+						versionCheck.ReceivedMinimumRequiredVersion = text2;
+						versionCheck.ReceivedCurrentVersion = text3;
 					}
 					flag = true;
 				}
@@ -1254,7 +1258,7 @@ namespace ServerSync
 				original(rpc, pkg);
 				if (pkg.GetPos() == 0)
 				{
-					notProcessedNames.Add(text, text3);
+					notProcessedNames[text] = text3;
 				}
 			}
 		}

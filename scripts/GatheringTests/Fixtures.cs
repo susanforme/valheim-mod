@@ -36,12 +36,13 @@ namespace HarmonyLib
         public static Type Inner(Type t, string name) => t.GetNestedType(name);
     }
 }
+class Heightmap { public enum Biome { Meadows, All } }
 class Switch { public bool Value = true; }
 static class Settings { public static bool Ready = true; }
 static class AllInOnePlugin
 {
     public static class Log { public static void LogWarning(string message) => throw new Exception(message); }
-    public static readonly Switch TreeFellLogs = new(), VeinMineOre = new(), VeinMineStone = new();
+    public static readonly Switch CropsAnyBiome = new(), TreeFellLogs = new(), VeinMineOre = new(), VeinMineStone = new();
 }
 class ZNetView
 {

@@ -100,5 +100,7 @@ internal static class NetworkProtocol
 	internal const string LittleRename = "AllInOne.LittleUI.Rename";
 
 	// MultiUser
+	internal const string ChestHandoff = "AllInOne.Chest.Handoff";
+	internal const string ChestHandoffReply = "AllInOne.Chest.HandoffReply";
 	internal const string ChestTransfer = "AllInOne.Chest.Transfer";
 }

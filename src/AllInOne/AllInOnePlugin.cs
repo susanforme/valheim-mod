@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.0";
+	public const string PluginVersion = "48.0.1";
 
 	internal static ManualLogSource Log;
 
@@ -505,6 +505,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	{
 		Log = base.Logger;
 		Settings.Begin(Config);
+		ExtensionSettings.Begin(this);
 		_harmony = new Harmony(PluginGuid);
 		CommunityPatch.Rules.Initialize();
 		Networking.NetworkSettings.Initialize();
@@ -516,65 +517,49 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		BindCharacterSettings();
 		BindWorldSettings();
 		BindDisplayAndComfortSettings();
-		Domestication.TameModule.Initialize();
-		Pantry.PantryModule.Initialize();
-		MultiUser.ChestModule.Initialize();
+		TamingDomain.Initialize();
+		StorageDomain.Initialize();
 		Sailing.SailingModule.Initialize();
-		Sailing.BoatDismantle.Initialize();
-		Logistics.LogisticsModule.Bind();
-		Logistics.GroundStorage.Bind();
-		Logistics.CargoExtras.Bind();
-		Logistics.NearbyStorageWindow.Initialize();
-		Wardrobe.Bind();
-		global::ExtraSlots.ExtraSlots.Initialize(this);
-		global::MyLittleUI.MyLittleUI.Initialize(this);
-		Encyclopedia.EncyclopediaModule.Initialize();
-		global::PlanBuild.PlanningModule.Initialize(this);
-		DirtyHoe.MyDirtyHoeMod.Initialize(this);
-		global::MVBP.MorePrefabs.Initialize();
-		RecipePins.PinModule.Initialize();
-		BuildMenu.MenuModule.Initialize();
-		TerrainTools.TerrainModule.Initialize();
-		Signs.SignModule.Initialize();
-		Redecorate.MoveModule.Initialize();
-		Compass.Initialize();
-		ExtensionSettings.Initialize(this);
+		InventoryModule.Initialize(this, _harmony);
+		Display.DisplayModule.Initialize(this);
+		BuildingDomain.Initialize(this);
+		MapDomain.Initialize();
+		CommunityPatch.WorldBudget.Reset();
+		WorldSpawns.Initialize();
+		Combat.ArcheryModule.Initialize();
+		Angling.FishingModule.Initialize();
+		SkillFeatures.SkillModule.Initialize(this, _harmony);
 		Settings.FinishRegistration();
-		FloraModule.Initialize();
+		FarmingModule.Initialize();
 		Diving.DiveSettings.Initialize();
 		if (!Settings.Dedicated)
 		{
 			ConfigActions.FindManager();
-			StackModule.Initialize();
+			StorageDomain.InitializeClient();
 		}
 		PatchEach();
+		SkillFeatures.PatchDiagnostics.Report(Log);
 		CommunityPatch.ModHooks.Attach(_harmony);
 		Log.LogInfo(Loc.T("AllInOnePlugin.v_loaded", PluginName, PluginVersion, (Settings.Dedicated ? Loc.T("AllInOnePlugin.server") : Loc.T("AllInOnePlugin.player"))));
 	}
 
 	private void Start()
 	{
-		ReclaimModule.Start(gameObject);
+		CraftingModule.Start(gameObject);
 		if (Settings.Dedicated) return;
-		BatchCraftModule.Start();
 		QuickTeleport.QuickTeleportPlugin.CheckConflicts();
 	}
 
 	// Only world and network handlers run on a headless server. Keep all UI and input hooks client-side.
 	private static bool ServerPatch(Type type) =>
-		ExtensionSettings.ServerPatch(type) || Production.IsServerPatch(type)
-		|| Logistics.LogisticsModule.IsServerPatch(type) || InventorySize.IsServerPatch(type)
-		|| type.Namespace is "AllInOne.Flora" or "AllInOne.PortalList" or "AllInOne.BuildMenu.Hammers"
-			or "AllInOne.Pantry" or "AllInOne.Domestication" or "AllInOne.TerrainTools"
-			or "AllInOne.MultiUser" or "AllInOne.DirtyHoe" or "MyLittleUI.Network" or "MVBP"
-		|| type.Namespace?.StartsWith("MVBP.", StringComparison.Ordinal) == true
-		|| type == typeof(Patch_Container_Awake_Register) || type == typeof(Patch_WearNTear_HaveSupport)
+		SkillFeatures.SkillModule.ServerPatch(type) || Production.IsServerPatch(type)
+		|| TamingDomain.IsServerPatch(type) || StorageDomain.IsServerPatch(type) || InventoryModule.ServerPatch(type)
+		|| BuildingDomain.IsServerPatch(type) || FarmingModule.ServerPatch(type) || Combat.ArcheryModule.ServerPatch(type)
+		|| type.Namespace is "AllInOne.Portals" or "AllInOne.Display.Network" or "AllInOne.Angling"
+			or "AllInOne.CommunityPatch" or "AllInOne.Networking" or "LongshipUpgrades"
+		|| type == typeof(WorldSpawns) || type == typeof(ClearWorldSpawns)
 		|| type == typeof(Sailing.BoatDismantle) || type == typeof(Sailing.ShipSenseWind)
-		|| type == typeof(Logistics.CargoExtras)
 		|| type == typeof(Sailing.ShipPhysics) || type == typeof(Sailing.OarNoAttack)
-		|| type == typeof(Redecorate.SyncMovedPiece)
-		|| type == typeof(Patch_Pickable_ShouldRespawn) || type == typeof(Patch_Plant_UpdateHealth_AnyBiome)
-		|| type == typeof(QuickStackStore.ContainerPatch) || type == typeof(Planting.HarvestOwner)
 		|| type == typeof(Diving.Patches.ObjectDBPatch) || type == typeof(Diving.Patches.ZNetScenePatch);
 
 	private void PatchEach()
@@ -584,9 +569,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		foreach (Type type in PatchOrder.ForRegistration(typesFromAssembly))
 		{
 			// These modules manage their own Harmony instances and registration order.
-			if (ExtensionSettings.OwnPatches(type) || type.Namespace is "ServerSync" or "ExtraSlots" or "PlanBuild"
-				|| type.Namespace?.StartsWith("ExtraSlots.", StringComparison.Ordinal) == true
-				|| type.Namespace?.StartsWith("PlanBuild.", StringComparison.Ordinal) == true
+			if (InventoryModule.OwnPatches(type) || BuildingDomain.OwnPatches(type)
+				|| type.Namespace is "ServerSync" or "AllInOne.Angling.Framework"
 				|| (Settings.Dedicated && !ServerPatch(type))) continue;
 			try
 			{
@@ -608,30 +592,16 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	{
 		Settings.PollServerConfig();
 		PeerSession.Tick();
-		AllInOne.CraftFromContainers.PollAuthority();
-		InventorySize.EnsurePrefabs();
-		LongshipUpgrades.ShipAuthority.Tick();
-		MultiUser.ChestModule.Tick();
+		CraftingModule.Tick();
+		InventoryModule.Tick();
+		StorageDomain.Tick();
 		Sailing.SailingModule.Tick();
-		Logistics.GroundStorage.Tick();
-		Logistics.LogisticsModule.Tick();
-		Wardrobe.Tick();
-		Encyclopedia.EncyclopediaModule.Tick();
-		DirtyHoe.MyDirtyHoeMod.Tick();
-		Domestication.TameModule.Tick();
-		Pantry.PantryModule.Tick();
-		RecipePins.PinModule.Tick();
-		BuildMenu.MenuModule.Tick();
-		TerrainTools.TerrainModule.Tick();
-		Signs.SignModule.Tick();
-		Redecorate.MoveModule.Tick();
-		Compass.Tick();
-		PortalListModule.Tick();
-		TransportModule.Tick();
+		BuildingDomain.Tick();
+		TamingDomain.Tick();
+		MapDomain.Tick();
+		PortalDomain.Tick();
 		Vehicles.VehicleModule.Tick();
-		BatchCraftModule.Poll();
-		ReclaimModule.Tick();
-		FloraModule.Tick();
+		FarmingModule.Tick();
 		Networking.Session.Tick();
 		if (Settings.Dedicated)
 		{
@@ -639,50 +609,25 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			return;
 		}
 		Loc.Poll();
-		Logistics.NearbyStorageWindow.Tick();
+		Display.DisplayModule.Tick();
 		if (!Settings.Ready) return;
-		ExtensionSettings.Tick();
-		global::PlanBuild.PlanningModule.Tick();
-		Modules.Tick();
+		Combat.ArcheryModule.Tick();
+		BuildingDomain.TickClient();
+		StorageDomain.TickClient();
 		GameplayWindows.UpdateCursor();
 		ConfigActions.Poll();
 		if (!ZNet.instance || ZNet.instance.HaveStopped) return;
-		AllInOne.BuildTilt.HandleInput();
-		AllInOne.MapShare.Poll();
+		InventoryModule.UpdatePlayer();
 		AllInOne.AutoRepair.Poll();
 		LootTweaksPickup.Apply();
 		VeinMine.Poll();
 		TreeFell.Poll();
-		Diving.DiveSettings.Tick();
-		Movement.ApplySwim();
-		Movement.ApplyLand();
-		Movement.ApplyRegen();
-		SlotLock.HandleInput();
-		AllInOne.AutoDoors.Poll();
-		AllInOne.PassThroughTamed.Poll();
-		MapPins.Poll();
-		AutoPins.Poll();
-		DungeonPins.Poll();
-		PortalMap.Poll();
-		PortalPins.Poll();
-		MistlandsPins.Poll();
-		ChestSizes.Poll();
+		PlayerDomain.Tick();
 		TeleportHome.HandleInput();
 		PlayerListWindow.HandleInput();
-		QuickSlots.HandleInput();
-		BlueprintTool.HandleInput();
-		BlueprintTool.UpdatePaste();
-		BlueprintTool.UpdatePreview();
 		Recycle.HandleInput();
 		TeleportMap.HandleInput();
-		AlwaysRun.HandleInput();
-		AllInOne.AutoEat.HandleInput();
-		AllInOne.AutoEat.Poll();
 		Durability.Enforce();
-		SkillGain.Enforce();
-		GuardianPower.Enforce();
-		InventorySize.EnforceRows();
-		InventorySize.EnforceStackSize();
 		UpgradeSafety.Enforce();
 		Durability.TopUp();
 	}
@@ -694,8 +639,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		{
 			try
 			{
-				Logistics.LogisticsAuthority.LateTick();
-				Pantry.PantryModule.LateTick();
+				StorageDomain.LateTick();
+				TamingDomain.LateTick();
 			}
 			finally { ResourceTurn.Flush(); }
 		}
@@ -703,7 +648,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		if (Settings.Dedicated || !Settings.Ready) return;
 		CommunityPatch.Client.TerrainEdges.Tick();
 		CommunityPatch.Client.BuildingBatch.Tick();
-		global::ExtraSlots.ExtraSlots.Tick();
+		InventoryModule.LateTick();
 		AllInOne.CraftFromContainers.LateUpdate();
 	}
 
@@ -712,21 +657,19 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void OnGUI()
 	{
 		if (Settings.Dedicated || !Settings.Ready) return;
-		QuickSlots.Draw();
+		InventoryModule.DrawBar();
 		UiScale.Begin();
 		try
 		{
-			Compass.Draw();
+			MapDomain.Draw();
 			Sailing.SailingModule.Draw();
-			Logistics.NearbyStorageWindow.Draw();
-			Wardrobe.Draw();
-			TerrainTools.TerrainModule.Draw();
-			BlueprintTool.Draw();
+			StorageDomain.Draw();
+			InventoryModule.DrawWindow();
+			BuildingDomain.Draw();
 			PlayerListWindow.Draw();
 			Recycle.Draw();
 			TeleportMap.Draw();
-			PortalMap.Draw();
-			PortalListModule.Draw();
+			PortalDomain.Draw();
 			DisplayTweaks.DrawClock();
 		}
 		finally
@@ -738,36 +681,23 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void OnDestroy()
 	{
 		Networking.Session.Reset();
-		InventorySize.ResetStackRules();
+		InventoryModule.Shutdown();
 		Sailing.SailingModule.Reset();
-		Logistics.GroundStorage.Reset();
-		Logistics.LogisticsModule.Reset();
-		Logistics.NearbyStorageWindow.Close();
-		Wardrobe.Reset();
-		ExtensionSettings.Shutdown();
-		Compass.Shutdown();
-		Redecorate.MoveModule.Shutdown();
-		Signs.SignModule.Shutdown();
-		TerrainTools.TerrainModule.Shutdown();
-		BuildMenu.MenuModule.Shutdown();
-		RecipePins.PinModule.Shutdown();
-		DirtyHoe.MyDirtyHoeMod.Shutdown();
-		global::PlanBuild.PlanningModule.Shutdown();
-		Encyclopedia.EncyclopediaModule.Shutdown();
-		global::MyLittleUI.MyLittleUI.Shutdown();
-		global::ExtraSlots.ExtraSlots.Shutdown();
-		Pantry.PantryModule.Shutdown();
-		Domestication.TameModule.Shutdown();
-		FloraModule.Shutdown();
-		PortalListModule.Shutdown();
+		StorageDomain.Shutdown();
+		BuildingDomain.Shutdown();
+		CraftingModule.Shutdown();
+		Display.DisplayModule.Shutdown();
+		TamingDomain.Shutdown();
+		FarmingModule.Shutdown();
 		Vehicles.VehicleModule.Shutdown();
-		TransportModule.Shutdown();
+		SkillFeatures.SkillModule.Shutdown();
+		Angling.FishingModule.Shutdown();
+		Combat.ArcheryModule.Shutdown();
+		ExtensionSettings.Shutdown();
 		if (!Settings.Dedicated)
 		{
 			AllInOne.CraftFromContainers.Shutdown();
 			Diving.DiveVisuals.Restore();
-			Modules.Shutdown();
-			PortalMap.Cancel(closeMap: true);
 		}
 		_harmony?.UnpatchSelf();
 	}

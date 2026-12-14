@@ -21,7 +21,11 @@ internal sealed class TransitDeparture
 		out TransitDeparture __state)
 	{
 		__state = null;
-		if (__instance != Player.m_localPlayer || active != null || __instance.IsTeleporting()) return true;
+		if (__instance != Player.m_localPlayer) return true;
+		// Recursion from another patch must not run an unchecked TeleportTo
+		// while the outer call is evaluating the departure or cleaning it up.
+		if (active != null) return false;
+		if (__instance.IsTeleporting()) return true;
 		__state = active = new TransitDeparture();
 		if (!__runOriginal) return true;
 		__state.prepared = CreatureDeparture.Prepare(__instance, out __state.creatures) &&

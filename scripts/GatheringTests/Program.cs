@@ -1,3 +1,6 @@
+using AllInOne.Angling;
+using AllInOne.Combat;
+using AllInOne.Equipment;
 using AllInOne;
 using UnityEngine;
 
@@ -6,6 +9,29 @@ static void Check(bool ok, string failure)
     if (!ok) throw new InvalidOperationException(failure);
 }
 
+Check(!FishingPolicy.Instant(true,true,true) && FishingPolicy.Instant(true,true,false), "Minigame must take priority.");
+Check(!FishingPolicy.Instant(false,true,false) && FishingPolicy.Rate(false,400f)==1f, "Rules not ready.");
+Check(FishingPolicy.Rate(true,float.NaN)==1f && FishingPolicy.Rate(true,200f)==2f, "Reel rate.");
+Check(!RunPolicy.Keep(false,true,false,false,false,true,false), "Unready reload.");
+Check(RunPolicy.Keep(true,true,false,false,false,true,true), "Reload survives alongside hand switching.");
+Check(RunPolicy.Keep(true,false,true,true,false,true,true), "Switch survives alongside reload.");
+Check(!RunPolicy.Keep(true,false,true,false,false,true,true), "Switch only affects hand items.");
+Check(RunPolicy.Keep(true,false,true,false,true,false,false), "Run equip independent of switch.");
+Check(ProjectilePolicy.Accuracy(2f,3f,true)==0 && ProjectilePolicy.Accuracy(2f,-1f,false)==2f && ProjectilePolicy.Accuracy(2f,3f,false)==3f, "Accuracy override.");
+Settings.Ready = false;
+Check(CropRules.Biome(Heightmap.Biome.Meadows) == Heightmap.Biome.Meadows, "Pre-sync crop override.");
+Settings.Ready = true;
+Check(CropRules.Biome(Heightmap.Biome.Meadows) == Heightmap.Biome.All, "Placement and growth must both respect crop rules.");
+AllInOnePlugin.CropsAnyBiome.Value = false;
+Check(CropRules.Biome(Heightmap.Biome.Meadows) == Heightmap.Biome.Meadows, "Stale biome override after live reload.");
+Check(!ProjectilePolicy.ApplyGeneral(true, true, true) && ProjectilePolicy.ApplyGeneral(true, true, false), "Bow and general projectile velocity must not stack.");
+Check(!ProjectilePolicy.ApplyGeneral(false, true, false), "Projectile adjustments before sync.");
+var names = new EquipmentList();
+Check(names.Contains("Hoe, Hammer", "Hammer") && !names.Contains("Hoe, Hammer", "Ham"), "Swimming equipment list exact match.");
+Check(!names.Contains("Hoe", "Hammer"), "Removed equipment remained cached after reload.");
+long start = GC.GetAllocatedBytesForCurrentThread();
+for (int i = 0; i < 10000; i++) Check(names.Contains("Hoe", "Hoe"), "Missing equipment.");
+Check(GC.GetAllocatedBytesForCurrentThread() == start, "Swimming rule lookups allocate per call.");
 TreeFell.Poll();
 VeinMine.Poll();
 long baseline = GC.GetAllocatedBytesForCurrentThread();
@@ -20,6 +46,7 @@ VeinMine.OnAreaBroken(ore, 0);
 VeinMine.OnDamage(stone, hit, stone.m_dropItems, 1);
 VeinMine.OnAreaBroken(stone, 0);
 AllInOnePlugin.VeinMineStone.Value = false;
+Check(!VeinMine.Handles(stone.m_dropItems) && VeinMine.Handles(ore.m_dropItems), "Skill chain must yield only for ores handled by vein mining.");
 VeinMine.Poll();
 Check(stone.m_nview.Sent == 0 && ore.m_nview.Sent == 4, "Disabling stone must only remove stone jobs and preserve the frame limit.");
 AllInOnePlugin.VeinMineStone.Value = true;

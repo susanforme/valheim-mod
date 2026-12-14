@@ -1,6 +1,6 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using BepInEx.Configuration;
-using BalrondExtraSkills;
+using AllInOne.SkillFeatures;
 using UnityEngine;
 
 namespace AllInOne;

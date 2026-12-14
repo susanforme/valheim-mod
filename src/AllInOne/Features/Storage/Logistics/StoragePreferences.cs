@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using LittleUI = MyLittleUI.MyLittleUI;
+using LittleUI = AllInOne.Display.DisplayModule;
 
 namespace AllInOne.Logistics;
 

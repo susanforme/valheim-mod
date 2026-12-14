@@ -20,6 +20,9 @@ internal static class Session
 	private static void StartSession() => NetworkSettings.CheckConflicts();
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "OnDestroy")]
+	private static void OnDestroy(ZNet __instance) => EndSession(__instance);
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "StopAll")]
 	private static void EndSession(ZNet __instance)
 	{
 		if (ReferenceEquals(ZNet.instance, __instance)) Reset();
@@ -72,30 +75,35 @@ internal static class Session
 		PublicPositions.Remove(peer);
 	}
 
-	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "StopAll")]
 	internal static void Reset()
 	{
 		nextCheck = 0;
 		Early.Clear();
 		PeerSession.Reset();
 		ResourceTurn.Reset();
-		ChestHandoff.Reset();
-		ContainerScanner.Reset();
+		Sailing.ShipSession.Reset();
+		MapDomain.Shutdown();
+		PortalDomain.Shutdown();
+		StorageDomain.ResetSession();
+		InventoryModule.ResetSession();
+		Display.DisplayModule.ResetSession();
 		WorldAccess.Clear();
 		SteamLimits.Reset();
 		PublicPositions.Reset();
 		WorldUpdates.Reset();
 		Production.ResetSession();
 		Durability.Reset();
-		SkillGain.Reset();
+		SkillFeatures.SkillModule.ResetSession();
 		if (!Settings.Dedicated)
 		{
-			PortalMap.ResetSession();
 			Movement.Reset();
 			GuardianPower.Reset();
 			UpgradeSafety.Reset();
 			AutoEat.Reset();
-			BetterArchery.NockedArrow.Clear();
+			AllInOne.Combat.NockedArrow.Clear();
+			AllInOne.Angling.FishingModule.ResetSession();
+			AllInOne.Equipment.EquipmentModule.ResetSession();
+			SurfaceMovement.ResetSession();
 			TreeFell.Reset();
 			VeinMine.Reset();
 		}

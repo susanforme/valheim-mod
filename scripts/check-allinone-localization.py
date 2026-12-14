@@ -55,19 +55,19 @@ def references(path, text):
             yield f"CommunityPatch.{section}.{key}.help"
     for token in re.findall(r'\$((?:lu_|hooked_|vapok_mod_|mod_betterarchery_|tag_bes_|aio_|vnei_|aaa_|exsl_|allinone_reclaim_|pe[A-Z])\w+)\b', text):
         yield "token." + token
-    if "BalrondExtraSkills" in path.parts:
-        for skill in re.findall(r': base\(\d+, "(\w+)",', text):
+    if "Skills" in path.parts and "Player" in path.parts:
+        for skill in re.findall(r': base\((?:\d+|SkillPairs\.\w+), "(\w+)",', text):
             yield f"token.tag_skill_{skill}_bal"
             yield f"token.tag_skill_{skill}_bal_description"
             yield f"ImpactfulSkills.SkillRates.{skill}SkillGainRate.name"
             yield f"ImpactfulSkills.SkillRates.{skill}SkillGainRate.help"
-    if "RecipePins" in path.parts:
+    if "Crafting" in path.parts and "Tracking" in path.parts:
         for key in re.findall(r'GetText\("([^"]+)"\s*\)', text):
             yield "pins." + key
-    if "DirtyHoe" in path.parts:
+    if "Building" in path.parts and "Terrain" in path.parts:
         for key in re.findall(r'RampText.Get\("([^"]+)"\s*[,)]', text):
             yield "token." + key
-    if "StackTools" in path.parts:
+    if "Storage" in path.parts:
         for key in re.findall(r'GetRelevantTranslation\([^,]+, "([^"]+)"\)', text):
             yield "token.quickstackstore_" + key.lower()
     if "Transport" in path.parts:

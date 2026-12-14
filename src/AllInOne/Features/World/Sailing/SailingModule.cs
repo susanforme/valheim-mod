@@ -6,6 +6,7 @@ namespace AllInOne.Sailing;
 
 internal static class SailingModule
 {
+	private static readonly global::LongshipUpgrades.LongshipUpgrades Upgrades = new();
 	private const string Section = "Sailing - Ships";
 	internal static ConfigEntry<bool> AnchorEnabled, RowEnabled;
 	internal static ConfigEntry<float> RowSpeed, StaminaCost;
@@ -19,12 +20,14 @@ internal static class SailingModule
 
 	internal static void Initialize()
 	{
+		Upgrades.Initialize();
 		AnchorEnabled = Bind("Anchor", true, Loc.T("sailing.config.anchor"), Loc.T("sailing.config.anchor.help"));
 		RowEnabled = Bind("Rowing", true, Loc.T("sailing.config.row"), Loc.T("sailing.config.row.help"));
 		RowSpeed = Bind("MaxRowSpeed", 7f, Loc.T("sailing.config.speed"), Loc.T("sailing.config.speed.help"), range: new AcceptableValueRange<float>(0f, 15f));
 		StaminaCost = Bind("StaminaPerStroke", 3f, Loc.T("sailing.config.stamina"), Loc.T("sailing.config.stamina.help"), range: new AcceptableValueRange<float>(0f, 40f));
 		anchorShortcut = Bind("AnchorShortcut", new KeyboardShortcut(KeyCode.E, KeyCode.LeftShift), Loc.T("sailing.config.key"), Loc.T("sailing.config.key.help"), local: true);
 		showRudder = Bind("RudderHealth", true, Loc.T("sailing.config.hover"), Loc.T("sailing.config.hover.help"), local: true);
+		BoatDismantle.Initialize();
 		ShipSenseHud.Initialize();
 		ShipSenseWind.Initialize();
 		RowingCrew.Initialize();
@@ -37,9 +40,8 @@ internal static class SailingModule
 	internal static void Reset()
 	{
 		Oars.Shutdown();
-		SailingAuthority.Reset();
-		RowVisuals.Reset();
-		ResetClient();
+		ShipSession.Reset();
+		Upgrades.Shutdown();
 	}
 
 	internal static void ResetClient()
@@ -56,7 +58,7 @@ internal static class SailingModule
 	internal static void Tick()
 	{
 		Oars.RefreshRecipes();
-		SailingAuthority.Tick();
+		ShipSession.Tick();
 		if (Settings.Dedicated) return;
 		RowVisuals.Tick();
 		var player = Player.m_localPlayer;

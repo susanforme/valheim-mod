@@ -114,7 +114,6 @@ internal static class PackAssets
 		}
 		AspectPhase.Reset();
 		Pheromones.Reset();
-		AdventureBackpacks.Extensions.PlayerExtensions.Proxy = null;
 		ModHooks.Reset();
 		CreatureLevels.Reset();
 		prefabOwners = null;

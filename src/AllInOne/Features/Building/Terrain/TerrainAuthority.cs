@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
-using CameraConfig = Valheim_Build_Camera.Valheim_Build_CameraPlugin;
 
 namespace AllInOne.TerrainTools;
 
@@ -93,17 +92,16 @@ internal static class TerrainAuthority
 	private static bool Allowed(long sender, Brush brush)
 	{
 		if (!ZNet.instance || !ZNet.instance.IsServer() || !ZNetScene.instance || ZDOMan.instance == null ||
-			!brush.Valid() || !WorldAccess.PlayerFor(sender, out var id, out var position, out _)) return false;
+			!brush.Valid() || !WorldAccess.PlayerFor(sender, out var id, out var position)) return false;
 		if (sender != ZNet.GetUID())
 		{
 			var character = ZDOMan.instance.GetZDO(ZNet.instance.GetPeer(sender).m_characterID);
 			if (character == null || character.GetOwner() != sender ||
 				character.GetInt(ZDOVars.s_rightItem) != brush.Tool.Item.GetStableHashCode()) return false;
 		}
-		float reach = 7f;
-		if (CameraConfig.Enabled?.Value == true) reach = Mathf.Max(reach, CameraConfig.distanceCanBuildFromAvatar.Value);
+		float reach = PlacementRules.Reach(7f);
 		return (position - brush.Point).sqrMagnitude <= reach * reach &&
-			WorldAccess.CanChange(brush.Point, id, brush.Footprint) && brush.AreaAllowed();
+			PlacementRules.CanChange(brush.Point, id, brush.Footprint);
 	}
 
 	[HarmonyPatch(typeof(Player), "TryPlacePiece"), HarmonyPrefix, HarmonyPriority(Priority.First)]
@@ -117,7 +115,7 @@ internal static class TerrainAuthority
 		if (running != null) return running.Action.Tool == tool;
 		if (__instance.GetPlacementStatus() != Player.PlacementStatus.Valid) return false;
 		var brush = TerrainModule.Current(tool, Ghost(__instance).transform.position);
-		if (!brush.Valid() || !PrivateArea.CheckAccess(brush.Point, brush.Footprint, true) || !brush.AreaAllowed())
+		if (!brush.Valid() || !PrivateArea.CheckAccess(brush.Point, brush.Footprint, true) || !PlacementRules.AreaAllowed(brush.Point, brush.Footprint))
 		{
 			Notice(Loc.T("TerrainAuthority.Cannot_modify_this_area"));
 			return false;
@@ -231,7 +229,7 @@ internal static class TerrainAuthority
 		finally { Tiles.Clear(); running = null; }
 	}
 
-	// Capture only the operation currently authorized. Other mods (in particular MyDirtyHoe)
+	// Capture only the operation currently authorized. Landscape operations
 	// keep their original serialization, ownership and undo implementation.
 	private static bool Ours(TerrainOp operation) => running != null && operation &&
 		Utils.GetPrefabName(operation.gameObject.name) == running.Action.Tool.Id;

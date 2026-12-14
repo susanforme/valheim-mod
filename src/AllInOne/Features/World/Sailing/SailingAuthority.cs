@@ -16,8 +16,6 @@ internal static class SailingAuthority
 	private static readonly Dictionary<(ZDOID, int), (ZDOID Actor, float Until)> Seats = new();
 	private static readonly Dictionary<ZDOID, (bool Desired, float Until, long Sender)> AnchorsPending = new();
 	private static readonly Connection Local = new();
-	private static ZNet session;
-	private static float pollAt;
 	private static int serial;
 
 	internal static void Reset()
@@ -29,35 +27,23 @@ internal static class SailingAuthority
 		AnchorsPending.Clear();
 		Local.AnchorAt = Local.RowAt = Local.WindAt = 0;
 		Local.LastPay = serial = 0;
-		pollAt = 0;
 		ShipPhysics.Reset();
 	}
 
-	internal static void Tick()
+	internal static void Poll(float now)
 	{
-		var net = ZNet.instance;
-		if (!ReferenceEquals(net, session))
-		{
-			Reset();
-			SailingModule.ResetClient();
-			RowVisuals.Reset();
-			session = net;
-		}
-		if (!net || Time.unscaledTime < pollAt) return;
-		float now = Time.unscaledTime;
-		pollAt = now + .3f;
 		Connections.Activate();
-		foreach (long sender in new List<long>(Pending.Keys))
+		if (Pending.Count > 0) foreach (long sender in new List<long>(Pending.Keys))
 		{
 			var stroke = Pending[sender];
 			if (stroke.Expires < now) Pending.Remove(sender);
 			else if (stroke.Paid) CompletePaidRow(sender, stroke);
 		}
-		foreach (var actor in new List<ZDOID>(NextStroke.Keys))
+		if (NextStroke.Count > 0) foreach (var actor in new List<ZDOID>(NextStroke.Keys))
 			if (NextStroke[actor] + 5 < now) NextStroke.Remove(actor);
-		foreach (var seat in new List<(ZDOID, int)>(Seats.Keys))
+		if (Seats.Count > 0) foreach (var seat in new List<(ZDOID, int)>(Seats.Keys))
 			if (Seats[seat].Until < now) Seats.Remove(seat);
-		foreach (var id in new List<ZDOID>(AnchorsPending.Keys))
+		if (AnchorsPending.Count > 0) foreach (var id in new List<ZDOID>(AnchorsPending.Keys))
 		{
 			var pending = AnchorsPending[id];
 			var record = ZDOMan.instance?.GetZDO(id);
@@ -153,7 +139,7 @@ internal static class SailingAuthority
 			var peer = rpc == null ? null : net.GetPeer(rpc);
 			if (rpc != null && (peer == null || !peer.IsReady())) return;
 			long sender = rpc == null ? ZNet.GetUID() : peer.m_uid;
-			if (!WorldAccess.PlayerFor(sender, out long player, out var position, out _)) return;
+			if (!WorldAccess.PlayerFor(sender, out long player, out var position)) return;
 			var actor = rpc == null ? Player.m_localPlayer.GetZDOID() : peer.m_characterID;
 			switch (op)
 			{
@@ -289,7 +275,7 @@ internal static class SailingAuthority
 		var actor = stroke.Actor;
 		var ship = ZDOMan.instance?.GetZDO(stroke.Ship);
 		if (!SailingModule.RowEnabled.Value || !Mathf.Approximately(SailingModule.StrokeCost, stroke.Cost) ||
-			!WorldAccess.PlayerFor(sender, out _, out var position, out _) || !CanRow(actor, position, ship, stroke.Seat, out int side))
+			!WorldAccess.PlayerFor(sender, out _, out var position) || !CanRow(actor, position, ship, stroke.Seat, out int side))
 		{
 			Pending.Remove(sender);
 			return;

@@ -44,9 +44,6 @@ internal static partial class LogisticsModule
 			Loc.T("logistics.ground_items.help"));
 	}
 
-	internal static void Tick() => LogisticsAuthority.Tick();
-	internal static void Reset() => LogisticsAuthority.Reset();
-	internal static bool IsServerPatch(Type type) => type == typeof(LogisticsLocks);
 	internal static bool Reserved(ZDO zdo) => LogisticsAuthority.Reserved(zdo);
 
 	internal static bool CargoSource(Container box) => box &&
@@ -114,9 +111,9 @@ internal static partial class LogisticsModule
 
 	internal static bool ProtectedSlot(Player player, Inventory bag, Vector2i slot, Item item)
 	{
-		var favorites = QuickStackStore.UserConfig.GetPlayerConfig(player.GetPlayerID());
+		var favorites = AllInOne.Storage.UserConfig.GetPlayerConfig(player.GetPlayerID());
 		return slot.y == 0 || favorites.IsSlotFavorited(slot) ||
-			QuickStackStore.CompatibilitySupport.IsEquipOrQuickSlot(bag.GetHeight(), bag.GetWidth(), slot) ||
+			AllInOne.Storage.CompatibilitySupport.IsEquipOrQuickSlot(bag.GetHeight(), bag.GetWidth(), slot) ||
 			item != null && (item.m_equipped || favorites.IsItemNameFavorited(item.m_shared));
 	}
 
@@ -202,25 +199,8 @@ internal static partial class LogisticsModule
 		return ChestTransfers.Start(source, bag, ActionKind.Take, item, amount, ChestOrder.Any, warehouse: true);
 	}
 
-	internal static bool RequestAll(Container box, bool take)
-	{
-		var player = Player.m_localPlayer;
-		if (!Enabled || !Access(box, player) || ChestTransfers.Busy) return false;
-		var bag = player.GetInventory();
-		var from = take ? box.GetInventory() : bag;
-		bool queued = false;
-		// Use StackTools' ordering and exclusions, but submit each stack through
-		// the warehouse transaction even when the requester owns the container.
-		foreach (var expected in QuickStackStore.StoreTakeAllModule.OrderedItems(player, from, take))
-		{
-			// Host commits replace the live chest's item references synchronously.
-			var item = ChestOrder.At(from, expected.m_gridPos);
-			if (!ChestOrder.Equal(item, expected) || item.m_shared.m_questItem) continue;
-			queued |= ChestTransfers.Start(box, bag, take ? ActionKind.Take : ActionKind.Put,
-				item, item.m_stack, ChestOrder.Any, warehouse: true);
-		}
-		return queued;
-	}
+	internal static bool RequestAll(Container box, bool take) =>
+		Enabled && Storage.StorageTransfers.TransferAll(Player.m_localPlayer, box, take, warehouse: true);
 
 	internal static bool RequestStore(Container target, Vector2i playerSlot, int amount)
 	{

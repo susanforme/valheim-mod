@@ -107,6 +107,8 @@ internal static class VeinMine
 	private static bool Enabled(bool ore) => Settings.Ready &&
 		(ore ? AllInOnePlugin.VeinMineOre : AllInOnePlugin.VeinMineStone)?.Value == true;
 
+	internal static bool Handles(DropTable drops) => Enabled(IsOre(drops)) && Init();
+
 	internal static void Reset()
 	{
 		Hits.Clear();

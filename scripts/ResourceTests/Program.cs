@@ -35,7 +35,7 @@ mixed.Set(SaveKeys.SmelterCount, 3);
 WorldSave.ImportHold(mixed);
 Check(mixed.GetInt(SaveKeys.SmelterCount) == 3 && mixed.GetString(SaveKeys.SmelterPrefab) == "Iron", "current hold wins");
 
-var batch = new ResourceBatch<object, int>();
+var batch = new ResourceBatch<object, int, int>();
 var station = new object();
 var other = new object();
 int attempts = 0, accepted = 0, unaffected = 0, errors = 0;
@@ -82,7 +82,7 @@ Check(ResourcePolicy.Reserve(null, true) && !ResourcePolicy.Reserve(false, true)
 
 batch.Defer(station, Feed);
 batch.Defer(other, Feed);
-batch.Flush(Error, target => target != station);
+batch.Flush(Error, (target, _) => target != station);
 Check(attempts == 6, "destroyed stations must be skipped");
 Console.WriteLine("Resource priority, isolation, reentry, cleanup, inheritance and invalid range checks passed.");
 

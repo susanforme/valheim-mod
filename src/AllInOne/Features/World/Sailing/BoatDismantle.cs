@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using AllInOne.Logistics;
 using BepInEx.Configuration;
 using HarmonyLib;
@@ -17,7 +16,7 @@ internal static class BoatDismantle
 	private sealed class Connection { internal int Last; internal float Next; }
 	private sealed record Grant(ZRpc Requester, ZRpc Owner, int Request, int Permit, float Until);
 	private static readonly Dictionary<ZDOID, Grant> Grants = new();
-	private static ConditionalWeakTable<ZRpc, Connection> connections = new();
+	private static readonly PeerChannel<Connection> connections = new(NetworkProtocol.BoatDismantle, Receive);
 	private static ConfigEntry<bool> enabled;
 	private static int serial, waiting;
 	private static float deadline;
@@ -33,28 +32,19 @@ internal static class BoatDismantle
 	internal static bool Pending(ZDOID id) =>
 		Grants.TryGetValue(id, out var grant) && Time.unscaledTime < grant.Until;
 
-	[HarmonyPostfix, HarmonyPatch(typeof(ZNet), nameof(ZNet.OnNewConnection))]
-	private static void Connect(ZNetPeer peer)
-	{
-		if (peer?.m_rpc is not ZRpc rpc || connections.TryGetValue(rpc, out _)) return;
-		connections.Add(rpc, new Connection());
-		rpc.Register<ZPackage>(NetworkProtocol.BoatDismantle, Receive);
-	}
-
-	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), nameof(ZNet.Shutdown))]
-	private static void Reset()
+	internal static void Reset()
 	{
 		Grants.Clear();
-		connections = new();
+		connections.Clear();
 		waiting = serial = 0;
 		actor = null;
 		hammer = null;
 	}
 
-	[HarmonyPostfix, HarmonyPatch(typeof(ZNet), nameof(ZNet.Update))]
-	private static void Expire()
+	internal static void Poll(float now)
 	{
-		if (waiting != 0 && Time.unscaledTime >= deadline)
+		connections.Activate();
+		if (waiting != 0 && now >= deadline)
 		{
 			Notify(Loc.T("sailing.dismantle.timeout"));
 			waiting = 0;
@@ -194,7 +184,7 @@ internal static class BoatDismantle
 		long sender = peer?.m_uid ?? ZNet.GetUID();
 		var record = ZDOMan.instance.GetZDO(id);
 		if (!Settings.Ready || enabled?.Value != true || !ObjectDB.instance ||
-			!WorldAccess.PlayerFor(sender, out var user, out var position, out _) ||
+			!WorldAccess.PlayerFor(sender, out var user, out var position) ||
 			!Available(record, revision) || Pending(id))
 		{
 			Reply(requester, sequence, Result.Denied);

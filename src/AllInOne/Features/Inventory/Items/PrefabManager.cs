@@ -1,0 +1,158 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using UnityEngine;
+
+namespace Vapok.ItemManager;
+
+internal static class PrefabManager
+{
+	private static readonly List<GameObject> prefabs;
+
+	private static readonly List<GameObject> ZnetOnlyPrefabs;
+
+	internal static readonly Dictionary<GameObject, Tuple<Trader, global::Trader.TradeItem>> CustomTradeItems;
+
+	static PrefabManager()
+	{
+		prefabs = new List<GameObject>();
+		ZnetOnlyPrefabs = new List<GameObject>();
+		CustomTradeItems = new Dictionary<GameObject, Tuple<Trader, global::Trader.TradeItem>>();
+	}
+
+	internal static void Install(Harmony harmony)
+	{
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(ObjectDB), "CopyOtherDB"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PrefabManager), "Patch_ObjectDBInit")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(ObjectDB), "Awake"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PrefabManager), "Patch_ObjectDBInit")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(ObjectDB), "CopyOtherDB"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_ObjectDBInit")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(ObjectDB), "Awake"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_ObjectDBInit")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNetScene), "Awake"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_ZNetSceneAwake")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNetScene), "Awake"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PrefabManager), "Patch_ZNetSceneAwake")));
+		if (!AllInOne.Settings.Dedicated)
+		{
+			PatchRecipeDisplay("UpdateRecipe", "Transpile_InventoryGui");
+			PatchRecipeDisplay("SetupRequirementList", "Transpile_SetupRequirementList");
+		}
+		void PatchRecipeDisplay(string name, string patch)
+		{
+			var original = AccessTools.DeclaredMethod(typeof(InventoryGui), name);
+			if (original == null) return;
+			var method = AccessTools.DeclaredMethod(typeof(Item), patch);
+			if (Harmony.GetPatchInfo(original)?.Transpilers.Any(p =>
+				p.PatchMethod == method || p.owner is "vapok.common.ItemManager" or "org.bepinex.helpers.ItemManager") == true) return;
+			harmony.Patch(original, transpiler: new HarmonyMethod(method));
+		}
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(Piece.Requirement), "GetAmount"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_RequirementGetAmount")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(Player), "GetAvailableRecipes"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_GetAvailableRecipesPrefix")), null, null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_GetAvailableRecipesFinalizer")), null);
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(Recipe), "GetRequiredStationLevel"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_MaximumRequiredStationLevel")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(Smelter), "OnAddFuel"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_OnAddSmelterInput")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(Smelter), "OnAddOre"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_OnAddSmelterInput")));
+		harmony.Patch(AccessTools.DeclaredMethod(typeof(global::Trader), "GetAvailableItems"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_TraderGetAvailableItems")));
+	}
+
+	public static AssetBundle? RegisterAssetBundle(string assetBundleFileName, string folderName = "assets") =>
+		AllInOne.CommunityPatch.PackAssets.BackpackBundle(assetBundleFileName, folderName);
+
+	public static GameObject? RegisterPrefab(string assetBundleFileName, string prefabName, string folderName = "assets")
+	{
+		AssetBundle assetBundle = RegisterAssetBundle(assetBundleFileName, folderName);
+		if (!(assetBundle != null))
+		{
+			return null;
+		}
+		return RegisterPrefab(assetBundle, prefabName);
+	}
+
+	public static GameObject? RegisterPrefab(AssetBundle? assets, string prefabName, bool addToObjectDb = false)
+	{
+		if (!(assets != null))
+		{
+			return null;
+		}
+		return RegisterPrefab(assets.LoadAsset<GameObject>(prefabName), addToObjectDb);
+	}
+
+	public static GameObject? RegisterPrefab(GameObject? prefab, bool addToObjectDb = false)
+	{
+		if (prefab == null)
+		{
+			return null;
+		}
+		if (addToObjectDb)
+		{
+			prefabs.Add(prefab);
+		}
+		else
+		{
+			ZnetOnlyPrefabs.Add(prefab);
+		}
+		return prefab;
+	}
+
+	public static void AddItemToTrader(GameObject prefab, Trader trader, uint price, uint stack = 1u, string? requiredGlobalKey = null)
+	{
+		CustomTradeItems[prefab] = new Tuple<Trader, global::Trader.TradeItem>(trader, new global::Trader.TradeItem
+		{
+			m_prefab = prefab.GetComponent<ItemDrop>(),
+			m_price = (int)price,
+			m_stack = (int)stack,
+			m_requiredGlobalKey = (requiredGlobalKey ?? "")
+		});
+	}
+
+	public static void RemoveItemFromTrader(GameObject prefab)
+	{
+		CustomTradeItems.Remove(prefab);
+	}
+
+	[HarmonyPriority(700)]
+	private static void Patch_ObjectDBInit(ObjectDB __instance)
+	{
+		foreach (GameObject prefab in prefabs)
+		{
+			if (!(prefab == null))
+			{
+				if (!__instance.m_items.Contains(prefab))
+				{
+					__instance.m_items.Add(prefab);
+				}
+				ItemDrop component = prefab.GetComponent<ItemDrop>();
+				if (component != null)
+				{
+					ItemDrop.ItemData.SharedData shared = component.m_itemData.m_shared;
+					RegisterStatusEffect(shared.m_attackStatusEffect);
+					RegisterStatusEffect(shared.m_consumeStatusEffect);
+					RegisterStatusEffect(shared.m_equipStatusEffect);
+					RegisterStatusEffect(shared.m_setStatusEffect);
+				}
+			}
+		}
+		__instance.UpdateRegisters();
+		void RegisterStatusEffect(StatusEffect? statusEffect)
+		{
+			if (statusEffect != null && !__instance.GetStatusEffect(statusEffect.name.GetStableHashCode()))
+			{
+				__instance.m_StatusEffects.Add(statusEffect);
+			}
+		}
+	}
+
+	[HarmonyPriority(700)]
+	private static void Patch_ZNetSceneAwake(ZNetScene __instance)
+	{
+		foreach (GameObject item in prefabs.Concat(ZnetOnlyPrefabs))
+		{
+			if (item != null && !__instance.m_prefabs.Contains(item))
+			{
+				__instance.m_prefabs.Add(item);
+			}
+			else if (item != null)
+			{
+				Debug.LogWarning("ZNetScene already contains " + item.name + " it cannot be added twice.");
+			}
+		}
+	}
+}

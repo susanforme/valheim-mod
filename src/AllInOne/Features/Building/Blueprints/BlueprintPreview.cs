@@ -9,6 +9,15 @@ internal static class BlueprintPreview
 	private static readonly List<Piece> Highlighted = new List<Piece>();
 
 	private static float _nextHighlight;
+	internal static (int Count, int Containers, float Farthest) Selection { get; private set; }
+
+	internal static void Reset()
+	{
+		Highlighted.Clear();
+		Selection = default;
+		_nextHighlight = 0;
+		HideBox();
+	}
 
 	private static GameObject _boxRoot;
 
@@ -21,8 +30,8 @@ internal static class BlueprintPreview
 			return;
 		}
 		_nextHighlight = Time.time + 0.25f;
-		Highlighted.Clear();
-		Highlighted.AddRange(Blueprint.FindPieces(anchor, radius, up, down));
+		Blueprint.FindPieces(anchor, radius, up, down, Highlighted, out int containers, out float farthest);
+		Selection = (Highlighted.Count, containers, farthest);
 		for (int i = 0; i < Highlighted.Count; i++)
 		{
 			WearNTear component = Highlighted[i].GetComponent<WearNTear>();
@@ -31,6 +40,7 @@ internal static class BlueprintPreview
 				component.Highlight();
 			}
 		}
+		Highlighted.Clear();
 	}
 
 	internal static void GetBounds(Blueprint bp, out Vector3 min, out Vector3 max)

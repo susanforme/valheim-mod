@@ -20,8 +20,6 @@ internal class Blueprint
 		internal Vector3 Position;
 
 		internal Quaternion Rotation;
-
-		internal byte[] ZdoData;
 	}
 
 	internal string Name;
@@ -36,77 +34,81 @@ internal class Blueprint
 
 	internal int Count => Entries.Count;
 
+	// Restoring a shape creates real pieces without paying materials, like
+	// PlanBuild's direct mode. A permit for pieces does not include earthworks.
+	internal static bool CanPaste(bool admin, bool terrain) =>
+		AllInOnePlugin.BlueprintEnabled.Value && (!terrain || AllInOnePlugin.BlueprintCopyTerrain.Value) &&
+		(admin || PlanBuild.Config.AllowBlueprintRune.Value && PlanBuild.Config.AllowDirectBuildConfig.Value &&
+			(!terrain || PlanBuild.Config.AllowTerrainmodConfig.Value));
+
 	internal string FilePath => Path.Combine(DataPaths.Blueprints, Name + DataPaths.BlueprintExtension);
 
-	internal static List<Piece> FindPieces(Vector3 anchor, float radius, float up, float down)
+	internal static void FindPieces(Vector3 anchor, float radius, float up, float down, List<Piece> list,
+		out int containers, out float farthest)
 	{
-		List<Piece> list = new List<Piece>();
+		list.Clear();
+		containers = 0;
+		farthest = 0;
+		var player = Player.m_localPlayer;
+		if (!player) return;
+		long actor = player.GetPlayerID();
+		var boxes = new List<Container>();
+		int ghost = LayerMask.NameToLayer("ghost");
 		if (_allPiecesRef == null)
 		{
 			_allPiecesRef = AccessTools.StaticFieldRefAccess<List<Piece>>(AccessTools.Field(typeof(Piece), "s_allPieces"));
 		}
 		if (_allPiecesRef == null)
 		{
-			return list;
+			return;
 		}
 		List<Piece> list2 = _allPiecesRef();
 		if (list2 == null)
 		{
-			return list;
+			return;
 		}
 		for (int i = 0; i < list2.Count; i++)
 		{
 			Piece piece = list2[i];
-			if (!(piece == null) && piece.gameObject.layer != LayerMask.NameToLayer("ghost"))
+			if (piece && piece.gameObject.layer != ghost)
 			{
 				Vector3 vector = piece.transform.position - anchor;
-				if (!(new Vector2(vector.x, vector.z).magnitude > radius) && !(vector.y > up) && !(vector.y < 0f - down))
+				if (WorldRange.Near(vector.x, 0f, vector.z, radius) && vector.y <= up && -vector.y <= down)
 				{
+					var view = piece.GetComponent<ZNetView>();
+					if (!view || !view.IsValid() || !PrivateArea.CheckAccess(piece.transform.position, 0f, false)) continue;
+					piece.GetComponentsInChildren(true, boxes);
+					if (!CanCopy(boxes, actor)) continue;
 					list.Add(piece);
+					if (boxes.Count > 0) containers++;
+					farthest = Math.Max(farthest, new Vector2(vector.x, vector.z).magnitude);
 				}
 			}
 		}
-		return list;
+	}
+
+	private static bool CanCopy(List<Container> boxes, long actor)
+	{
+		foreach (var box in boxes)
+			if (!ContainerAccess.AllowsLive(box, actor) || box.IsInUse() ||
+				MultiUser.ChestRequests.Blocked(box.m_nview.GetZDO())) return false;
+		return true;
 	}
 
 	internal static Blueprint Capture(string name, Vector3 anchor, float yaw, float radius, float up, float down, out int statefulCount, out float farthest)
 	{
-		statefulCount = 0;
-		farthest = 0f;
-		Blueprint blueprint = new Blueprint();
-		blueprint.Name = name;
-		Quaternion quaternion = Quaternion.Euler(0f, 0f - yaw, 0f);
-		List<Piece> list = FindPieces(anchor, radius, up, down);
-		for (int i = 0; i < list.Count; i++)
+		var blueprint = new Blueprint { Name = name };
+		var orientation = Quaternion.Euler(0f, -yaw, 0f);
+		var pieces = new List<Piece>();
+		FindPieces(anchor, radius, up, down, pieces, out statefulCount, out farthest);
+		foreach (var piece in pieces)
 		{
-			Piece piece = list[i];
-			ZNetView component = piece.GetComponent<ZNetView>();
-			if (component == null || !component.IsValid())
+			blueprint.Entries.Add(new Entry
 			{
-				continue;
-			}
-			ZDO zDO = component.GetZDO();
-			if (zDO != null)
-			{
-				Entry entry = new Entry();
-				entry.PrefabName = CleanName(piece.gameObject.name);
-				entry.Position = quaternion * (piece.transform.position - anchor);
-				entry.Rotation = quaternion * piece.transform.rotation;
-				ZPackage zPackage = new ZPackage();
-				zDO.Serialize(zPackage);
-				entry.ZdoData = zPackage.GetArray();
-				blueprint.Entries.Add(entry);
-				Vector3 vector = piece.transform.position - anchor;
-				float magnitude = new Vector2(vector.x, vector.z).magnitude;
-				if (magnitude > farthest)
-				{
-					farthest = magnitude;
-				}
-				if (piece.GetComponent<Container>() != null)
-				{
-					statefulCount++;
-				}
-			}
+				PrefabName = CleanName(piece.gameObject.name),
+				Position = orientation * (piece.transform.position - anchor),
+				Rotation = orientation * piece.transform.rotation
+			});
 		}
 		return blueprint;
 	}
@@ -152,8 +154,7 @@ internal class Blueprint
 				.Append(entry.Rotation.z.ToString("R", invariantCulture2))
 				.Append('|')
 				.Append(entry.Rotation.w.ToString("R", invariantCulture2))
-				.Append('|')
-				.Append(Convert.ToBase64String(entry.ZdoData))
+				.Append('|') // Keep v1's final column empty. A blueprint never owns live inventory or identity.
 				.AppendLine();
 		}
 		Directory.CreateDirectory(DataPaths.Blueprints);
@@ -192,7 +193,7 @@ internal class Blueprint
 				entry.PrefabName = array2[0];
 				entry.Position = new Vector3(float.Parse(array2[1], invariantCulture), float.Parse(array2[2], invariantCulture), float.Parse(array2[3], invariantCulture));
 				entry.Rotation = new Quaternion(float.Parse(array2[4], invariantCulture), float.Parse(array2[5], invariantCulture), float.Parse(array2[6], invariantCulture), float.Parse(array2[7], invariantCulture));
-				entry.ZdoData = Convert.FromBase64String(array2[8]);
+				// The last column of legacy files was an arbitrary serialized ZDO. Import geometry only.
 				blueprint.Entries.Add(entry);
 			}
 		}

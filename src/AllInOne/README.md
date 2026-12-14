@@ -4,7 +4,7 @@
 
 [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
-**48.0.0** 使用新的配置键与网络协议。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
+**48.0.1** 使用新的配置键与网络协议。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
 安装前备份角色、世界、配置，移走已经整合的独立插件及相应预加载器，保留待导入的旧配置。请先核对[独立 MOD 迁移说明](Modules.md#从独立-mod-迁移)，特别留意额外槽位、背包、箭袋、长船、技能及[驯养清单](../../docs/LetMeTameYou/README.md)。未发布的 AllInOne 开发版不作为迁移来源。
 

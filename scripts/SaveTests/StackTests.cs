@@ -1,0 +1,85 @@
+using System.Reflection;
+
+static class StackTests
+{
+    internal static void Run()
+    {
+        var patch = typeof(InventoryPreventStackAll).GetNestedType("Inventory_StackAll_PreventStackingItemsFromSlots", BindingFlags.NonPublic);
+        var flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var prefix = patch.GetMethod("Prefix", flags);
+        var postfix = patch.GetMethod("Postfix", flags);
+        var finalizer = patch.GetMethod("Finalizer", flags);
+        foreach (bool interrupted in new[] { true, false })
+        {
+            var locked = new ItemDrop.ItemData { Locked = true };
+            var quick = new ItemDrop.ItemData { Quick = true };
+            var both = new ItemDrop.ItemData { Quick = true, Locked = true };
+            var plain = new ItemDrop.ItemData();
+            var inventory = Slots.PlayerInventory;
+            inventory.m_inventory = [locked, quick, plain, both];
+            var args = Array.ConvertAll(prefix.GetParameters(), p => p.Name switch {
+                "fromInventory" => (object)inventory, "__state" => null, "__runOriginal" => true, _ => throw new Exception(p.Name) });
+            prefix.Invoke(null, args);
+            if (!inventory.m_inventory.SequenceEqual([plain])) throw new Exception("StackAll must protect locked and dedicated slots together");
+            var state = args[Array.FindIndex(prefix.GetParameters(), p => p.Name == "__state")];
+            if (!interrupted)
+            {
+                inventory.m_inventory.Remove(plain);
+                postfix.Invoke(null, [state]);
+            }
+            finalizer.Invoke(null, [state]);
+            if (PlayerInventoryOperations.Depth != 0 || !inventory.m_inventory.SequenceEqual(interrupted ? new[] {locked,quick,plain,both} : new[] {locked,quick,both}))
+                throw new Exception("StackAll must restore excluded items exactly once, even on interruption");
+        }
+        Console.WriteLine("Shared StackAll exclusions and interruption recovery passed.");
+    }
+}
+namespace AllInOne
+{
+    static class SlotLock { public static bool IsLocked(Inventory inventory, ItemDrop.ItemData item) => item.Locked; }
+}
+namespace ExtraSlots
+{
+    class Inventory
+    {
+        public bool m_temoraryInventory { get; set; }
+        public void UpdateTotalWeight() {}
+        public List<ItemDrop.ItemData> m_inventory = [];
+        public List<ItemDrop.ItemData> GetHotbar() => [];
+    }
+    static class ItemDrop { public class ItemData { public bool Locked, Quick; public int m_stack = 2; public (int x,int y) m_gridPos = (0, 3); public float GetWeight() => 0; } }
+    partial class Player
+    {
+        public static Player m_localPlayer = new();
+        public bool IsItemEquiped(ItemDrop.ItemData item) => false;
+        public Inventory GetInventory() => Slots.PlayerInventory;
+    }
+    class PlayerInventoryOperations : IDisposable
+    {
+        public static int Depth;
+        public static IDisposable Batch(Inventory inventory) { Depth++; return new PlayerInventoryOperations(); }
+        public void Dispose() => Depth--;
+    }
+    static class Slots
+    {
+        public static Inventory PlayerInventory = new();
+        public static Slot GetItemSlot(ItemDrop.ItemData item) => item.Quick ? new() : null;
+        public static void ClearCachedItems() {}
+        public class Slot
+        {
+            public bool IsQuickSlot => true;
+            public bool IsEquipmentSlot => false;
+            public bool IsMiscSlot => false;
+            public bool IsAmmoSlot => false;
+            public bool IsFoodSlot => false;
+        }
+    }
+    class ExtraSlots
+    {
+        public static void LogDebug(string message) {}
+        public bool Value => true;
+        public static Weight itemWeightFactorQuickSlots = new(), itemWeightFactorEquipmentSlots = new(), itemWeightFactorAmmoSlots = new(), itemWeightFactorFoodSlots = new(), itemWeightFactorMiscSlots = new();
+        public class Weight { public float Value => .5f; }
+        public static ExtraSlots hotbarPreventStackAll = new(), quickSlotsPreventStackAll = new(), equipmentSlotsPreventStackAll = new(), miscSlotsPreventStackAll = new(), ammoSlotsPreventStackAll = new(), foodSlotsPreventStackAll = new();
+    }
+}

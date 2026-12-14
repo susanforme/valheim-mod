@@ -7,7 +7,7 @@ namespace AllInOne;
 // scheduling hint, never a grant of access or permission to transfer ownership.
 internal static class ResourceTurn
 {
-	private static readonly ResourceBatch<Component, ZDOID> Batch = new();
+	private static readonly ResourceBatch<Component, ZDOID, (ZNetView View, ZDOID Id, int Revision)> Batch = new();
 
 	internal static void Manual(ZDO record)
 	{
@@ -26,14 +26,33 @@ internal static class ResourceTurn
 	internal static bool CanAutomate(Container box) =>
 		box && box.m_nview && box.m_nview.IsValid() && CanAutomate(box.m_nview.GetZDO());
 
+	internal static void ManualStation(Component station)
+	{
+		if (station && station.TryGetComponent(out ZNetView view) && view.IsValid()) Manual(view.GetZDO());
+	}
+
 	internal static void Defer<T>(T station, Action<T> operation) where T : Component
 	{
-		if (station && Settings.Ready) Batch.Defer(station, operation);
+		if (!Settings.Ready || !station || !station.TryGetComponent(out ZNetView view) ||
+			!view.IsValid() || !view.IsOwner()) return;
+		var record = view.GetZDO();
+		Batch.Defer(station, operation, (view, record.m_uid, record.OwnerRevision));
+	}
+
+	// The object may have changed hands and returned to the same peer since
+	// Update. Recheck the ownership epoch, not just the current owner.
+	private static bool Active(Component station, (ZNetView View, ZDOID Id, int Revision) source)
+	{
+		if (!Settings.Ready || !station || !station.gameObject.activeInHierarchy ||
+			station is Behaviour behaviour && !behaviour.isActiveAndEnabled ||
+			!source.View || !source.View.IsValid() || !source.View.IsOwner() ||
+			!Batch.CanAutomate(source.Id)) return false;
+		var current = source.View.GetZDO();
+		return current.m_uid == source.Id && current.OwnerRevision == source.Revision;
 	}
 
 	internal static void Flush() => Batch.Flush(
-		static error => AllInOnePlugin.Log.LogWarning(Loc.T("resources.operationFailed", error)),
-		static station => station && station.gameObject.activeInHierarchy && Settings.Ready);
+		static error => AllInOnePlugin.Log.LogWarning(Loc.T("resources.operationFailed", error)), Active);
 
 	internal static void Reset() => Batch.Reset();
 }

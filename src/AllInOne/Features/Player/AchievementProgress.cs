@@ -9,9 +9,9 @@ using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
-namespace AchievementEnabler;
+namespace AllInOne.PlayerProgress;
 
-public class AchievementEnabler
+internal static class AchievementProgress
 {
 	internal static ManualLogSource Log;
 
@@ -21,7 +21,7 @@ public class AchievementEnabler
 		ValConfig.Init();
 		if (AllInOne.Settings.Dedicated) return;
 		ClearCheatedItemsCommand.Register();
-		global::AchievementEnabler.Logger.LogInfo("Ready.");
+		Logger.LogInfo("Ready.");
 	}
 }
 internal static class AchievementGatePatches
@@ -769,7 +769,7 @@ internal class Logger
 	{
 		if (Level >= LogLevel.Debug)
 		{
-			AchievementEnabler.Log.LogInfo("[DEBUG]" + message);
+			AchievementProgress.Log.LogInfo("[DEBUG]" + message);
 		}
 	}
 
@@ -777,7 +777,7 @@ internal class Logger
 	{
 		if (Level >= LogLevel.Info)
 		{
-			AchievementEnabler.Log.LogInfo(message);
+			AchievementProgress.Log.LogInfo(message);
 		}
 	}
 
@@ -785,7 +785,7 @@ internal class Logger
 	{
 		if (Level >= LogLevel.Warning)
 		{
-			AchievementEnabler.Log.LogWarning(message);
+			AchievementProgress.Log.LogWarning(message);
 		}
 	}
 
@@ -793,7 +793,7 @@ internal class Logger
 	{
 		if (Level >= LogLevel.Error)
 		{
-			AchievementEnabler.Log.LogError(message);
+			AchievementProgress.Log.LogError(message);
 		}
 	}
 }

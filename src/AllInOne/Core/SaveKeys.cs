@@ -12,6 +12,8 @@ internal static class SaveKeys
 	internal const string Repellent = "AllInOne.Community.Repellent.";
 	internal const string LegacyRepellent = "VCP_PheromoneFlee_";
 	internal const string FirstCatch = "AllInOne.Fishing.FirstCatch";
+	internal const string SkillCookLevel = "AllInOne.Skills.CookLevel";
+	internal const string SkillKitchen = "AllInOne.Skills.Kitchen.";
 	internal const string Locations = "AllInOne.Skills.KnownLocations";
 	internal const string LegacyFirstCatch = "Hooked.FirstCatch";
 	internal const string LegacyLocations = "BalrondExtraSkills.Exploration.KnownLocationHashes";

@@ -247,11 +247,7 @@ internal static class TerrainCatalog
 			else if (!tool.Table.m_pieces.Contains(go)) tool.Table.m_pieces.Add(go);
 		}
 		TerrainRadius.Apply();
-		if (!installing && !Settings.Dedicated && Settings.Ready && Player.m_localPlayer)
-		{
-			Player.m_localPlayer.UpdateKnownRecipesList();
-			if (Player.m_localPlayer.InPlaceMode()) Player.m_localPlayer.UpdateAvailablePiecesList();
-		}
+		BuildingCatalog.TablesChanged();
 	}
 
 	internal static void Shutdown()

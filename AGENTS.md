@@ -34,7 +34,7 @@
 
 ## 仓库内参考
 
-- [AllInOne 配置注册](src/AllInOne/Core/Settings.cs) 集中处理 `ConfigSync.AddConfigEntry`、`SynchronizedConfig` 和联机锁定。[按设备自动化](src/AllInOne/Features/Production/StationAutomation.cs) 包含设备与容器的网络对象有效性和所有权检查。原独立插件及版本见[迁移表](src/AllInOne/Modules.md)。
+- [AllInOne 配置注册](src/AllInOne/Core/Settings.cs) 集中处理 `ConfigSync.AddConfigEntry`、`SynchronizedConfig` 和联机锁定。[按设备自动化](src/AllInOne/Features/Production/Automation/StationAutomation.cs) 包含设备与容器的网络对象有效性和所有权检查。原独立插件及版本见[迁移表](src/AllInOne/Modules.md)。
 - [LetMeTameYou 配置说明](docs/LetMeTameYou/README.md) 展示了本地调试项、服务器同步项和服务端维护的 YAML 玩法清单如何区分。
 
 ## 翻译

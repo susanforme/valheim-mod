@@ -72,6 +72,10 @@ Require(received == 0, "A gameplay command ran before the rules arrived.");
 Settings.Ready = true;
 first.m_rpc.Send("inventory");
 Require(received == 1, "A host dispatched a remote command multiple times.");
+first.Ready = false;
+first.m_rpc.Send("inventory");
+Require(received == 1, "An unready peer dispatched a command between scans.");
+first.Ready = true;
 var failedCleanup = new PeerChannel<int>("faulty", Receive, _ => throw new InvalidOperationException());
 var nextCleanup = new PeerChannel<int>("remaining", Receive);
 failedCleanup.Activate();
@@ -108,6 +112,14 @@ terrain.Activate();
 Require(inventory.ContainsKey(host.m_rpc) && !inventory.ContainsKey(other.m_rpc) && !inventory.ContainsKey(rejoined.m_rpc), "Client accepted non-server RPCs or stale peers.");
 Require(host.m_rpc.Has("reply") && host.m_rpc.Has("owner") && !host.m_rpc.Has("request"),
 	"Client installed the wrong set of handlers.");
+var replacement = new ZNetPeer { m_server = true };
+client.Peers.Insert(0, replacement);
+host.m_rpc.Send("reply");
+Require(received == 1 && PeerSession.GetPeer(host.m_rpc) == null,
+	"An old server could issue replies before the next registration scan.");
+client.Peers.Remove(replacement);
+host.m_rpc.Send("reply");
+Require(received == 2, "Current server could not respond.");
 Require(!machine.ContainsKey(host.m_rpc), "Inactive channel was reactivated after reset.");
 machine.Activate();
 Require(machine.ContainsKey(host.m_rpc), "Channel activated late could not register.");
@@ -149,6 +161,7 @@ PeerSession.Reset();
 Console.WriteLine("Peer session tests passed.");
 VehicleTests.Run();
 PortalTests.Run();
+DomainTests.Run();
 
 internal sealed class ZNet(bool server)
 {

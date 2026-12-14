@@ -121,7 +121,7 @@ internal static class SignAuthority
 	{
 		if (!Settings.Ready || !ObjectDB.instance || !ZNetScene.instance || ZDOMan.instance == null ||
 			quick && !SignModule.QuickUse || !quick && !assign || assign && !SignModule.Active ||
-			!WorldAccess.PlayerFor(sender, out var playerId, out var position, out _)) return false;
+			!WorldAccess.PlayerFor(sender, out var playerId, out var position)) return false;
 		var target = ZDOMan.instance.GetZDO(id);
 		if (target == null || !target.IsValid() || !((position - target.GetPosition()).sqrMagnitude <= 36f)) return false;
 		var prefab = ZNetScene.instance.GetPrefab(target.GetPrefab());

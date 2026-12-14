@@ -11,7 +11,7 @@ internal static class FoodDecay
 	{
 		get
 		{
-			if (AllInOnePlugin.NoFoodDecay != null)
+			if (Settings.Ready && AllInOnePlugin.NoFoodDecay != null)
 			{
 				return AllInOnePlugin.NoFoodDecay.Value;
 			}

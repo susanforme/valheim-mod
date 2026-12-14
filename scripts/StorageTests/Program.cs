@@ -68,3 +68,30 @@ foreach (string invalid in new[] { "", "A: {range: NaN}", "A: {range: -1}", "A: 
 	Require(rejected, "Malformed rule accepted: " + invalid);
 }
 Console.WriteLine("Ground rules passed snapshot, radius, override, reset and invalid-input checks.");
+
+// Hotkeys, the nearby warehouse and an open chest must agree on a single scope.
+var both = new TransferScope(open: true, onlyCurrent: false, allowNearby: true, range: 8);
+Require(both.Current && both.Nearby && both.InRange(64f) && !both.InRange(65f), "Area boundary must agree with the server.");
+var explicitBox = new TransferScope(true, true, true, 10);
+Require(explicitBox.Current && !explicitBox.Nearby, "Explicit target expanded to nearby chests.");
+Require(!new TransferScope(false, true, true, 10).Nearby, "Closed target redirected to another box.");
+Require(!new TransferScope(false, false, false, 10).Nearby, "Disabled area transfer accepted.");
+Require(!new TransferScope(false, false, true, float.NaN).Nearby, "Invalid radius accepted.");
+Require(!new TransferScope(false, false, true, float.PositiveInfinity).Nearby, "Infinite radius accepted.");
+Require(!both.InRange(float.NaN), "Invalid chest coordinates accepted.");
+var session = new TransferSession();
+int firstTransfer = session.Begin();
+Require(firstTransfer != 0 && session.Begin() == 0, "Repeated hotkey during an ownership request.");
+session.Reset();
+int nextTransfer = session.Begin();
+session.End(firstTransfer);
+Require(!session.Current(firstTransfer) && session.Current(nextTransfer), "Stale completion cleared a new transfer.");
+session.End(nextTransfer);
+Require(!session.Busy, "Transfer did not release its slot.");
+Require(TransferScope.Refill(20, 15, 18, 6) == (2, 20), "Projected stock lost a simultaneous local addition.");
+Require(TransferScope.Refill(20, 18, 15, 6) == (2, 20), "A delayed owner reply led to double withdrawal.");
+Require(TransferScope.Refill(20, 19, 21, 6) == (0, 21), "Full target requested another item.");
+
+var firstRefill = TransferScope.Refill(20, 12, 15, 2);
+Require(TransferScope.Refill(20, firstRefill.Projected, 15, 8) == (3, 20), "A second box ignored an unsettled refill.");
+Console.WriteLine("Storage transfer scope, late ownership replies and projected refill checks passed.");

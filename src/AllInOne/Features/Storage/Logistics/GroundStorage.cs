@@ -148,7 +148,7 @@ internal static class GroundStorage
 			Notify(Loc.T("ground.invalid", FileName));
 		}
 		if (!Ready || !LogisticsModule.GroundEnabled || now < nextKey || pauseKey.Value.MainKey == KeyCode.None ||
-			!pauseKey.Value.IsDown() || QuickStackStore.KeybindChecker.IgnoreKeyPresses()) return;
+			!pauseKey.Value.IsDown() || AllInOne.Storage.KeybindChecker.IgnoreKeyPresses()) return;
 		nextKey = now + 1;
 		if (net.IsServer()) { ShowResult(Toggle(ZNet.GetUID())); return; }
 		var remote = net.GetServerPeer()?.m_rpc;
@@ -183,7 +183,7 @@ internal static class GroundStorage
 	private static int Toggle(long sender)
 	{
 		if (!Ready || !LogisticsModule.GroundEnabled || pauseSeconds.Value <= 0 ||
-			!WorldAccess.PlayerFor(sender, out var user, out var point, out _)) return 0;
+			!WorldAccess.PlayerFor(sender, out var user, out var point)) return 0;
 		var ids = new HashSet<ZDOID>();
 		foreach (var record in LogisticsWorld.Nearby(point, LogisticsModule.Range))
 		{

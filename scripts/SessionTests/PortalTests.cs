@@ -26,6 +26,11 @@ internal static class PortalTests
 		Settings.Dedicated = true;
 		PeerSession.Tick();
 		PortalMapNetwork.Poll();
+		PortalMapNetwork.Poll();
+		Require(rpc.m_rpc.Has(NetworkProtocol.PortalListRequest) && !rpc.m_rpc.Has(NetworkProtocol.PortalListReply)
+			&& rpc.m_rpc.RegisterCount == 2, "Portal list and selection must share a single server channel.");
+		rpc.m_rpc.Send(NetworkProtocol.PortalListRequest, Packet());
+		Require(AllInOne.Portals.PortalDirectory.Last == rpc.m_uid, "Untrusted portal editor identity.");
 		Require(rpc.m_rpc.Has(NetworkProtocol.PortalRequest) && !rpc.m_rpc.Has(NetworkProtocol.PortalReply),
 			"Dedicated portal server must install a request handler on each actual connection.");
 		rpc.m_rpc.Send(NetworkProtocol.PortalRequest, Packet(malformed: true));
@@ -40,6 +45,8 @@ internal static class PortalTests
 		rpc.m_rpc.Send(NetworkProtocol.PortalRequest, Packet());
 		Require(rpc.m_rpc.Sent == 1, "Portal request replay caused another full scan.");
 		PeerSession.Disconnect(rpc.m_rpc);
+		rpc.m_rpc.Send(NetworkProtocol.PortalListRequest, Packet());
+		Require(AllInOne.Portals.PortalDirectory.Edits == 1, "A disconnected portal editor was accepted.");
 		rpc.m_rpc.Send(NetworkProtocol.PortalRequest, Packet(2));
 		Require(rpc.m_rpc.Sent == 1, "Portal request accepted after disconnect.");
 
@@ -58,13 +65,28 @@ internal static class PortalTests
 		Require(!host.m_rpc.Has(NetworkProtocol.PortalRequest) && host.m_rpc.Has(NetworkProtocol.PortalReply),
 			"Client did not bind replies exclusively.");
 		Settings.Ready = false;
+		host.m_rpc.Send(NetworkProtocol.PortalListReply, Packet());
+		Require(AllInOne.Portals.PortalDirectory.Received == 0, "Directory applied before server rules.");
 		host.m_rpc.Send(NetworkProtocol.PortalReply, response);
 		Require(PortalMap.Received == 1, "Portal reply applied before initial settings.");
 		Settings.Ready = true;
+		host.m_rpc.Send(NetworkProtocol.PortalListReply, Packet());
+		Require(AllInOne.Portals.PortalDirectory.Received == 1, "Directory reply routing failed.");
 		host.m_rpc.Send(NetworkProtocol.PortalReply, response);
 		Require(PortalMap.Received == 2, "Active server response did not reach the current client.");
 		PeerSession.Reset();
 		Console.WriteLine("Portal connection tests passed.");
+	}
+}
+
+namespace AllInOne.Portals
+{
+	internal static class PortalDirectory
+	{
+		internal static long Last;
+		internal static int Edits, Received;
+		internal static void OnRequest(long sender, ZPackage packet, float[] limits) { Last = sender; Edits++; }
+		internal static void OnReply(ZPackage packet) => Received++;
 	}
 }
 
@@ -83,11 +105,10 @@ internal static class PortalMap
 internal static class WorldAccess
 {
 	internal static long Last;
-	internal static bool PlayerFor(long id, out long user, out Vector3 position, out string author)
+	internal static bool PlayerFor(long id, out long user, out Vector3 position)
 	{
 		user = Last = id;
 		position = default;
-		author = "";
 		return true;
 	}
 }
@@ -97,12 +118,16 @@ internal sealed class ZPackage
 	private readonly List<object> fields = new();
 	private int pos;
 	internal void Write(object value) { fields.Add(value); pos++; }
+	internal void Write(byte[] value) { Write(value.Length); Write((object)value); }
 	internal int Size() => fields.Count * 4;
 	internal void SetPos(int value) => pos = value / 4;
 	internal int GetPos() => pos * 4;
 	internal string ReadString() => (string)fields[pos++];
 	internal int ReadInt() => (int)fields[pos++];
+	internal byte ReadByte() => (byte)fields[pos++];
 	internal bool ReadBool() => (bool)fields[pos++];
+	internal byte[] ReadByteArray() { ReadInt(); return (byte[])fields[pos++]; }
+	internal byte[] ReadByteArray(int count) => (byte[])fields[pos++];
 	internal ZDOID ReadZDOID() => (ZDOID)fields[pos++];
 	internal Vector3 ReadVector3() => (Vector3)fields[pos++];
 	internal Quaternion ReadQuaternion() => (Quaternion)fields[pos++];

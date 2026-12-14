@@ -1,13 +1,25 @@
-# AllInOne 48.0.0 整合复核
+# AllInOne 48.0.1 整合复核
 
 本次覆盖现有 18 个功能目录。兼容来源是原独立 MOD。配置对应表、导入顺序和安装路径见[迁移说明](Modules.md#从独立-mod-迁移)。**尚未运行真实 Valheim 角色或世界，联机未验证。**
+
+## 1.0.24 发布复核
+
+| 领域 | 合并后的执行路径 | 回归重点 |
+| --- | --- | --- |
+| [物品栏](Features/Inventory/InventoryModule.cs) | 栏位、背包物品和装备共同处理布局、重量、锁格及刷新。背包配方、存档和格位分别归属相应功能。 | 嵌套重量复原、墓碑有无暂存物品、旧角色格位和未授权转移 |
+| [技能](Features/Player/Skills/SkillModule.cs) | 一次注册，固定技能 ID，经验经过同一路由。重叠的负重、航行和驯养能力各保留一份进度。 | 跨服倍率、旧 ID、推车与负重、驯养和繁殖重复通知 |
+| [制作](Features/Crafting/CraftingModule.cs)和[显示](Features/Display/DisplayModule.cs) | 材料显示、最大数量和成功确认共用。取消或失败后不继续排队。烹饪按实际放入槽位记录技能。 | 批量输入互斥、跨箱扣料、返还上限、额外种植逐株扣料 |
+| [仓储](Features/Storage/StorageDomain.cs)、生产和驯养 | 私有箱、物流占用和操作身份在提交时复核。交接采用独立回包，手动操作优先于同轮自动任务。 | 旧回包、所有权变化、储量跨箱汇总、关闭设备、自动喂食竞争 |
+| [建造](Features/Building/BuildingDomain.cs)、地图和传送 | 建筑表按变化重建，地形与建造分别授权。蓝图仅粘贴布局和经许可的地形。地图共享经服务器转发。 | 禁建边界、合表撤销、地图晚加入、重复出发和断线重连 |
+
+服务端可验证连接、角色与对象归属、距离和允许范围。远程烹饪等技能值来自角色所有者的同步数据，服务端无法独立核实其本地存档。旧角色、世界及联机仍需按下方清单实测。
 
 ## 规则与操作顺序
 
 1. [配置注册](Core/Settings.cs)使用[稳定名称](Core/ConfigSchema.cs)。联机先等服务器完整配置。热改由服务器分发，客户端只保留本地偏好。预设、导入、翻译和服务器同步使用同一项定义。玩法端通过[共享规则](Core/ResourceRules.cs)解析继承和覆盖。
 2. [容器索引](Core/ContainerIndex.cs)只挑选可能在附近的容器。查询结果不能作为授权。实际使用时复核精确距离、[角色和守卫石](Core/WorldAccess.cs)、[容器隐私](Core/ContainerAccess.cs)、占用、当前所有者及对应功能的限制。专服代管的动物只能使用公共且未受守卫石保护的箱子。功能独立设置不能扩大对象权限。
 3. [玩家操作与自动化](Core/ResourceTurn.cs)以本轮已到达执行端的请求为准。自动任务在 LateUpdate 复查同一资源是否已有玩家操作，其他资源可继续工作。已经开始提交的事务不被抢占。不同机器不共享帧号，网络延迟下的跨所有者竞争需要实测。
-4. [制作授权](Features/Crafting/CraftAuthority.cs)覆盖远程跨箱配方、升级、批量及原版建造。服务端校验连接身份、材料上限、品质、距离和箱子所有权版本。回包只允许发起方继续原操作。快捷拉取、PlanBuild 自定义库存及直接给设备供料走各自的箱主校验与同步流程，需要单独验收。
+4. [制作授权](Features/Crafting/Materials/CraftAuthority.cs)覆盖远程跨箱配方、升级、批量及原版建造。服务端校验连接身份、材料上限、品质、距离和箱子所有权版本。回包只允许发起方继续原操作。快捷拉取、PlanBuild 自定义库存及直接给设备供料走各自的箱主校验与同步流程，需要单独验收。
 5. [共享网络会话](Core/PeerSession.cs)按连接维护通道，处理晚加入、断线和重试。各业务仍需独立校验请求。[会话结束](Features/Network/Session.cs)清理排队任务、连接、索引、角色及世界倍率。自定义网络标识和存档键分别见 [NetworkProtocol](Core/NetworkProtocol.cs) 和 [SaveKeys](Core/SaveKeys.cs)。
 
 ## 联动检查
@@ -23,7 +35,7 @@
 
 ## 离线回归与性能
 
-仓库根目录运行 `python3 scripts/test-allinone.py --historical-yaml`。需要 .NET 10 SDK、主项目依赖和历史提交 `95ac17d`。浅克隆可省略历史参数。脚本会检查双语键和预设、构建 Release 主插件与预加载器，再运行 13 个测试项目。历史模式从 Git 读取旧驯养 YAML，在临时目录比较 86 种生物的属性。测试包含真实导入器、部分生产代码及模拟的 Unity 和网络对象。
+仓库根目录运行 `python3 scripts/test-allinone.py --historical-yaml`。需要 .NET 10 SDK、主项目依赖和历史提交 `95ac17d`。浅克隆可省略历史参数。脚本会检查双语键和预设、构建 Release 主插件与预加载器，再运行 20 个测试项目。历史模式从 Git 读取旧驯养 YAML，在临时目录比较 86 种生物的属性。测试包含真实导入器、部分生产代码及模拟的 Unity 和网络对象。
 
 | .NET 10 离线负载 | 观测结果 |
 | --- | --- |
@@ -55,9 +67,9 @@
 
 | 独立插件 | 可使用的能力 | 仍有差异 |
 | --- | --- | --- |
-| CDEV EquipmentSlots 0.1.23 | [ExtraSlots](Features/Inventory/ExtraSlots) 的装备、弹药和 0–6 个快捷槽，默认 3 个。[外观](Features/Inventory/Wardrobe)支持四个部位和隐藏。 | 未覆盖角色模型预览、综合信息页、Alt 分页、独立珠宝槽和全部旧槽位数据迁移。卸下独立插件前先移走额外格物品。 |
-| ItemStacks 1.2.0 | [堆叠与重量规则](Features/Inventory/ItemRules.cs)支持全局和逐预制件设置。沿用已有配置，旧版只导入四个全局值。 | 不会自动按物品生成数百个设置，旧版逐物品键需手工对应预制件。原本不可堆叠的物品保持原样。 |
-| SmartCraftStorage 0.12.2 | [附近制作](Features/Crafting/CraftFromContainers.cs)、[设备自动化](Features/Production/StationAutomation.cs)、喂养、维修和[附近补货](Features/Storage/Restock.cs)已有对应实现。 | 现有补货面向背包中仍有的堆。缺零库存补回、随堆移动的制作锁、成熟作物自动入箱及 Epic Loot 专用献祭保护。制作计数与留一规则存在差异，跨所有者设备可能跳过容器。 |
+| CDEV EquipmentSlots 0.1.23 | [ExtraSlots](Features/Inventory/Slots) 的装备、弹药和 0–6 个快捷槽，默认 3 个。[外观](Features/Inventory/Equipment)支持四个部位和隐藏。 | 未覆盖角色模型预览、综合信息页、Alt 分页、独立珠宝槽和全部旧槽位数据迁移。卸下独立插件前先移走额外格物品。 |
+| ItemStacks 1.2.0 | [堆叠与重量规则](Features/Inventory/Capacity/ItemRules.cs)支持全局和逐预制件设置。沿用已有配置，旧版只导入四个全局值。 | 不会自动按物品生成数百个设置，旧版逐物品键需手工对应预制件。原本不可堆叠的物品保持原样。 |
+| SmartCraftStorage 0.12.2 | [附近制作](Features/Crafting/Materials/CraftFromContainers.cs)、[设备自动化](Features/Production/Automation/StationAutomation.cs)、喂养、维修和[附近补货](Features/Storage/Transfers/Restock.cs)已有对应实现。 | 现有补货面向背包中仍有的堆。缺零库存补回、随堆移动的制作锁、成熟作物自动入箱及 Epic Loot 专用献祭保护。制作计数与留一规则存在差异，跨所有者设备可能跳过容器。 |
 
 ## 航海与仓储此前的离线检查
 

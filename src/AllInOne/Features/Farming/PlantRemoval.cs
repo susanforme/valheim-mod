@@ -114,7 +114,7 @@ internal static class PlantRemovalTarget
 		ZNetView component = pickable.GetComponent<ZNetView>();
 		if (component != null)
 		{
-			return PlantEverything.IsPlantedZdo(component.GetZDO());
+			return FarmingModule.IsPlantedZdo(component.GetZDO());
 		}
 		return false;
 	}
@@ -125,7 +125,7 @@ internal static class PlantRemovalTarget
 		float num = float.PositiveInfinity;
 		foreach (KeyValuePair<ZDO, ZNetView> item in Instances(ZNetScene.instance))
 		{
-			if (!PlantEverything.IsPlantedZdo(item.Key) || item.Value == null)
+			if (!FarmingModule.IsPlantedZdo(item.Key) || item.Value == null)
 			{
 				continue;
 			}

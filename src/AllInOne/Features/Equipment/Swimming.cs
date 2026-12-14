@@ -1,15 +1,14 @@
 // Adapted for AllInOne from blacks7ar-WieldEquipmentWhileSwimming. See Modules.md for provenance.
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
 
-namespace WieldEquipmentWhileSwimming
+namespace AllInOne.Equipment
 {
 
-	public class Plugin
+	internal static class Swimming
 	{
 		private enum UseOptions
 		{
@@ -53,17 +52,20 @@ namespace WieldEquipmentWhileSwimming
 				__result = false;
 			}
 
+			private static readonly EquipmentList Exclusions = new();
+			private static readonly EquipmentList Custom = new();
+
 			private static bool Allowed(ItemDrop.ItemData item)
 			{
 				if (item == null) return true;
 				string name = item.m_dropPrefab ? item.m_dropPrefab.name : "";
-				if (_blackList.Value.Split(',').Contains(name)) return false;
+				if (Exclusions.Contains(_blackList.Value, name)) return false;
 				return _useOptions.Value switch
 				{
 					UseOptions.All => true,
 					UseOptions.ToolsOnly => item.m_shared.m_itemType == ItemDrop.ItemData.ItemType.Tool,
 					UseOptions.WeaponsOnly => item.IsWeapon(),
-					UseOptions.Custom => _useCustom.Value.Split(',').Contains(name),
+					UseOptions.Custom => Custom.Contains(_useCustom.Value, name),
 					_ => false
 				};
 			}
@@ -76,7 +78,7 @@ namespace WieldEquipmentWhileSwimming
 
 		private static ConfigEntry<string> _blackList;
 
-		internal void Initialize()
+		internal static void Bind()
 		{
 			enabled = AllInOne.Settings.Bind("Swimming - 2- General", "Enabled", true, Loc.T("Swimming.Enabled"), Loc.T("config.Swimming.Enabled.help"));
 			_useOptions = AllInOne.Settings.Bind("Swimming - 2- General", "Allow", UseOptions.All, Loc.T("Swimming.Allow"), Loc.T("config.Swimming.Allow.help"));

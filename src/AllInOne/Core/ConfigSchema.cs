@@ -35,6 +35,23 @@ internal static class ConfigSchema
 
 		var parts = section.Split(new[] { " - " }, StringSplitOptions.None);
 		var root = parts[0];
+		// Old config and localization IDs identify the source only. Both skill
+		// imports write to the same feature sections with distinct option keys.
+		if (parts.Length > 1 && root is "BalrondExtraSkills" or "ImpactfulSkills")
+		{
+			string feature = Identifier(parts[parts.Length - 1]) switch
+			{
+				"Voyager" => "Sailing",
+				"AnimalHandling" => "Taming",
+				"Pickaxes" => "Mining",
+				"WoodCutting" => "Woodcutting",
+				"FarmingForaging" => "Farming",
+				"SkillRates" => "Progression.Rates",
+				"XPMultipliers" => "Progression.Multipliers",
+				var other => other
+			};
+			return ("Skills." + feature, Identifier(key));
+		}
 		parts[0] = root switch
 		{
 			"0. Menu" => "Display.Menu",
@@ -65,7 +82,6 @@ internal static class ConfigSchema
 			"42. Mining" => "Gathering.Mining",
 			"AdventureBackpacks" => "Inventory.Backpacks",
 			"Automation" => "Production",
-			"BalrondExtraSkills" => "Skills.Extra",
 			"BatchCraft" => "Crafting.Batch",
 			"BetterArchery" => "Combat.Bows",
 			"BuildMenu" => "Building.Menu",
@@ -80,7 +96,6 @@ internal static class ConfigSchema
 			"FastSwap" => "Equipment.FastSwap",
 			"Flora" => "Farming.Flora",
 			"Hooked" => "Gathering.Angling",
-			"ImpactfulSkills" => "Skills.Effects",
 			"LittleUI" => Interface,
 			"Logistics" => "Storage.Logistics",
 			"LongshipUpgrades" => "Sailing.Upgrades",
@@ -111,6 +126,7 @@ internal static class ConfigSchema
 		for (int i = 1; i < parts.Length; i++)
 		{
 			if (i + 1 < parts.Length && int.TryParse(parts[i], out _)) continue;
+			if (root == "ExtraSlots" && i == 1 && parts[i] == "Extra slots") continue;
 			parts[count++] = Identifier(parts[i]);
 		}
 		string name = (root, key) switch

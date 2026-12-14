@@ -10,7 +10,7 @@ public partial class AllInOnePlugin
 	private void BindProductionSettings()
 	{
 		ResourceRules.Bind();
-		new LazyVikings.Plugin().Initialize();
+		Production.BindDevices();
 		ProductionSpeed = Settings.Bind("36. Production", "ProductionSpeed", 1f, Loc.T("Bindings.Production_Speed"), Loc.T("config.Bindings.ProductionSpeed.help"), new AcceptableValueRange<float>(1f, 10f));
 		ProductionCapacity = Settings.Bind("36. Production", "ProductionCapacity", 1f, Loc.T("Bindings.Production_Capacity"), Loc.T("config.Bindings.ProductionCapacity.help"), new AcceptableValueRange<float>(1f, 10f));
 		AutoDeposit = Settings.Bind("36. Production", "AutoDeposit", false, Loc.T("Bindings.Put_products_into_chests"), Loc.T("config.Bindings.AutoDeposit.help"));
@@ -53,7 +53,7 @@ public partial class AllInOnePlugin
 		ChestSizeEnabled = Settings.Bind("9. Inventory", "ChestSizeEnabled", false, Loc.T("Bindings.Chest_Size_Enabled"), Loc.T("config.Bindings.ChestSizeEnabled.help"));
 		ChestRows = Settings.Bind("9. Inventory", "ChestRows", "", Loc.T("Bindings.Chest_Rows"), Loc.T("config.Bindings.ChestRows.help"));
 
-		StackModule.Bind();
+		StorageDomain.BindInventory();
 
 		QuickSlotsEnabled = Settings.Bind("12. Quick Slots", "QuickSlotsEnabled", false, Loc.T("Bindings.Quick_slots"), Loc.T("config.Bindings.QuickSlotsEnabled.help"));
 		QuickSlotRowFromBottom = Settings.Bind("12. Quick Slots", "QuickSlotRowFromBottom", 1, Loc.T("Bindings.Quick_Slot_Row_From_Bottom"), Loc.T("config.Bindings.QuickSlotRowFromBottom.help"), new AcceptableValueRange<int>(1, 5));
@@ -88,13 +88,12 @@ public partial class AllInOnePlugin
 		DurabilityLossRate = Settings.Bind("6. Durability", "DurabilityLossRate", 0f, Loc.T("Bindings.Durability_Loss_Rate"), Loc.T("config.Bindings.DurabilityLossRate.help"), new AcceptableValueRange<float>(0f, 100f));
 		AutoRepair = Settings.Bind("6. Durability", "AutoRepair", false, Loc.T("Bindings.Auto_repair_at_stations"), Loc.T("config.Bindings.AutoRepair.help"));
 
-		ReclaimModule.Bind();
+		CraftingModule.Bind();
 		RecycleEnabled = Settings.Bind("26. Recycle", "RecycleEnabled", false, Loc.T("Bindings.Break_items_back_into_materials"), Loc.T("config.Bindings.RecycleEnabled.help"));
 		RecycleKey = Settings.Bind("26. Recycle", "RecycleKey", new KeyboardShortcut(KeyCode.R), Loc.T("Bindings.Recycle_Key"), Loc.T("config.Bindings.RecycleKey.help"));
 		RecycleRate = Settings.Bind("26. Recycle", "RecycleRate", 100f, Loc.T("Bindings.Recovery_rate"), Loc.T("config.Bindings.RecycleRate.help"), new AcceptableValueRange<float>(10f, 300f));
 		RecycleHoldSeconds = Settings.Bind("26. Recycle", "RecycleHoldSeconds", 0.5f, Loc.T("Bindings.Recycle_Hold_Seconds"), Loc.T("config.Bindings.RecycleHoldSeconds.help"), new AcceptableValueRange<float>(0.1f, 3f));
 
-		BatchCraftModule.Bind();
 
 		UpgradeNeverBreak = Settings.Bind("24. Reforging", "UpgradeNeverBreak", false, Loc.T("Bindings.Never_destroy_the_item"), Loc.T("config.Bindings.UpgradeNeverBreak.help"));
 		UpgradeAlwaysSucceed = Settings.Bind("24. Reforging", "UpgradeAlwaysSucceed", false, Loc.T("Bindings.Always_succeed"), Loc.T("config.Bindings.UpgradeAlwaysSucceed.help"));
@@ -115,7 +114,6 @@ public partial class AllInOnePlugin
 		TiltResetKey = Settings.Bind("19. Building", "TiltResetKey", new KeyboardShortcut(KeyCode.K), Loc.T("Bindings.Tilt_Reset_Key"), Loc.T("config.Bindings.TiltResetKey.help"));
 		ReturnAllBuildMaterials = Settings.Bind("19. Building", "ReturnAllBuildMaterials", false, Loc.T("Bindings.Return_all_building_ingredients"), Loc.T("config.Bindings.ReturnAllBuildMaterials.help"));
 		TerrainToolRadius.SettingChanged += (_, _) => TerrainRadius.Apply();
-		Modules.InitializeBuilding();
 
 		BlueprintEnabled = Settings.Bind("18. Blueprint", "BlueprintEnabled", false, Loc.T("Bindings.Blueprint_tool"), Loc.T("config.Bindings.BlueprintEnabled.help"));
 		BlueprintCopyKey = Settings.Bind("18. Blueprint", "BlueprintCopyKey", new KeyboardShortcut(KeyCode.F7), Loc.T("Bindings.Blueprint_Copy_Key"), Loc.T("config.Bindings.BlueprintCopyKey.help"));
@@ -172,7 +170,7 @@ public partial class AllInOnePlugin
 		EquipWhileRunning = Settings.Bind("31. Weapon Swap", "EquipWhileRunning", false, Loc.T("Bindings.Swap_weapons_while_running"), Loc.T("config.Bindings.EquipWhileRunning.help"));
 		ReloadWhileRunning = Settings.Bind("31. Weapon Swap", "ReloadWhileRunning", false, Loc.T("Bindings.Reload_while_running"), Loc.T("config.Bindings.ReloadWhileRunning.help"));
 		AutoEquipShield = Settings.Bind("31. Weapon Swap", "AutoEquipShield", false, Loc.T("Bindings.Equip_a_shield_with_one_handed_weapons"), Loc.T("config.Bindings.AutoEquipShield.help"));
-		new BetterSheathingMod.BetterSheathingPlugin().Initialize();
+		Equipment.EquipmentModule.Bind();
 
 		MeleeAimAngle = Settings.Bind("22. Melee", "MeleeAimAngle", 0f, Loc.T("Bindings.Up_down_aim_angle_0_vanilla"), Loc.T("config.Bindings.MeleeAimAngle.help"), new AcceptableValueRange<float>(0f, 90f));
 
@@ -192,8 +190,7 @@ public partial class AllInOnePlugin
 		RunStaminaPercent = Settings.Bind("44. Movement", "RunStaminaPercent", 100f, Loc.T("Bindings.Run_Stamina_Percent"), Loc.T("config.Bindings.RunStaminaPercent.help"), new AcceptableValueRange<float>(0f, 200f));
 		SneakStaminaPercent = Settings.Bind("44. Movement", "SneakStaminaPercent", 100f, Loc.T("Bindings.Sneak_Stamina_Percent"), Loc.T("config.Bindings.SneakStaminaPercent.help"), new AcceptableValueRange<float>(0f, 200f));
 		JumpStaminaPercent = Settings.Bind("44. Movement", "JumpStaminaPercent", 100f, Loc.T("Bindings.Jump_Stamina_Percent"), Loc.T("config.Bindings.JumpStaminaPercent.help"), new AcceptableValueRange<float>(0f, 200f));
-		new SpeedyPaths.SpeedyPathsClientMod().Initialize();
-		new WieldEquipmentWhileSwimming.Plugin().Initialize();
+		SurfaceMovement.Bind();
 
 		AlwaysRunEnabled = Settings.Bind("30. Always Run", "AlwaysRunEnabled", false, Loc.T("Bindings.Always_run"), Loc.T("config.Bindings.AlwaysRunEnabled.help"));
 		AlwaysRunKey = Settings.Bind("30. Always Run", "AlwaysRunKey", new KeyboardShortcut(KeyCode.J), Loc.T("Bindings.Always_Run_Key"), Loc.T("config.Bindings.AlwaysRunKey.help"));
@@ -219,7 +216,7 @@ public partial class AllInOnePlugin
 		UnrestrictedPortals = Settings.Bind("2. Portals", "UnrestrictedPortals", false, Loc.T("Bindings.Unrestricted_portals"), Loc.T("config.Bindings.UnrestrictedPortals.help"));
 		QuickTeleport.QuickTeleportPlugin.Bind();
 
-		PortalListModule.Bind();
+		PortalDomain.Bind();
 		PortalMapEnabled = Settings.Bind("28. Map Teleport", "PortalMapEnabled", false, Loc.T("Bindings.Portal_From_Map"), Loc.T("config.Bindings.PortalMapEnabled.help"));
 		PortalMapRestrictItems = Settings.Bind("28. Map Teleport", "PortalMapRestrictItems", true, Loc.T("Bindings.Apply_portal_item_restrictions"), Loc.T("config.Bindings.PortalMapRestrictItems.help"));
 		TeleportMapEnabled = Settings.Bind("28. Map Teleport", "TeleportMapEnabled", false, Loc.T("Bindings.Teleport_to_explored_places"), Loc.T("config.Bindings.TeleportMapEnabled.help"));
@@ -255,11 +252,10 @@ public partial class AllInOnePlugin
 		AutoPickupRange = Settings.Bind("27. Loot", "AutoPickupRange", 2f, Loc.T("Bindings.Auto_Pickup_Range"), Loc.T("config.Bindings.AutoPickupRange.help"), new AcceptableValueRange<float>(1f, 20f));
 		FloatingItems = Settings.Bind("27. Loot", "FloatingItems", false, Loc.T("Bindings.Items_float_on_water"), Loc.T("config.Bindings.FloatingItems.help"));
 
-		FloraModule.Bind();
+		FarmingModule.Bind();
 		CropsAnyBiome = Settings.Bind("37. Planting", "CropsAnyBiome", false, Loc.T("Bindings.Crops_grow_in_any_biome"), Loc.T("config.Bindings.CropsAnyBiome.help"));
 		PickableRegrowPercent = Settings.Bind("37. Planting", "PickableRegrowPercent", 100f, Loc.T("Bindings.Pickable_Regrow_Percent"), Loc.T("config.Bindings.PickableRegrowPercent.help"), new AcceptableValueRange<float>(10f, 300f));
 		ShowRegrowTime = Settings.Bind("37. Planting", "ShowRegrowTime", false, Loc.T("Bindings.Show_time_until_regrow"), Loc.T("config.Bindings.ShowRegrowTime.help"));
-		PlantingModule.Bind();
 
 		VeinMineOre = Settings.Bind("42. Mining", "VeinMineOre", false, Loc.T("Bindings.Vein_mine_ores"), Loc.T("config.Bindings.VeinMineOre.help"));
 		VeinMineStone = Settings.Bind("42. Mining", "VeinMineStone", false, Loc.T("Bindings.Vein_mine_rocks_and_others"), Loc.T("config.Bindings.VeinMineStone.help"));
@@ -301,6 +297,6 @@ public partial class AllInOnePlugin
 		AutoDoors = Settings.Bind("45. Comfort", "AutoDoors", false, Loc.T("Bindings.Automatic_doors"), Loc.T("config.Bindings.AutoDoors.help"));
 		RestedDelay = Settings.Bind("45. Comfort", "RestedDelay", 20f, Loc.T("Bindings.Rested_Delay"), Loc.T("config.Bindings.RestedDelay.help"), new AcceptableValueRange<float>(0f, 20f));
 		PassThroughTamed = Settings.Bind("45. Comfort", "PassThroughTamed", false, Loc.T("Bindings.Walk_through_tamed_animals_and_summons"), Loc.T("config.Bindings.PassThroughTamed.help"));
-		AchievementEnabler.AchievementEnabler.Initialize();
+		PlayerProgress.AchievementProgress.Initialize();
 	}
 }

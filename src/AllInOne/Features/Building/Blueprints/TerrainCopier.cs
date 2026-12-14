@@ -59,7 +59,7 @@ internal static class TerrainCopier
 		return array;
 	}
 
-	internal static int Apply(Vector3 anchor, float yaw, float[] data, int size)
+	internal static int Apply(Vector3 anchor, float yaw, float[] data, int size, float permittedRadius)
 	{
 		if (data == null || size <= 0)
 		{
@@ -76,7 +76,8 @@ internal static class TerrainCopier
 			return 0;
 		}
 		int num = (size - 1) / 2;
-		float radius = (float)num * 1f;
+		// Samples fill a square, but only the circle approved by the server is writable.
+		float radius = Mathf.Min(num * Step, permittedRadius);
 		Quaternion inv = Quaternion.Inverse(Quaternion.Euler(0f, yaw, 0f));
 		List<Heightmap> list = new List<Heightmap>();
 		Heightmap.FindHeightmap(anchor, radius, list);
@@ -100,6 +101,7 @@ internal static class TerrainCopier
 			if (!zNetView.IsOwner())
 			{
 				zNetView.ClaimOwnership();
+				if (!zNetView.IsOwner()) continue;
 			}
 			int num3 = ApplyTo(andCreateTerrainCompiler, item, anchor, inv, radius, num, data, size);
 			if (num3 > 0)
@@ -141,11 +143,11 @@ internal static class TerrainCopier
 				Vector3 vector = position + new Vector3((float)(j - num3) * scale, 0f, (float)(i - num3) * scale);
 				Vector3 vector2 = inv * (vector - anchor);
 				vector2.y = 0f;
-				float magnitude = vector2.magnitude;
-				if (magnitude > radius)
+				if (!WorldRange.Near(vector2.x, 0f, vector2.z, radius))
 				{
 					continue;
 				}
+				float magnitude = vector2.magnitude;
 				float num5 = anchor.y + Sample(data, size, half, vector2.x / 1f, vector2.z / 1f);
 				float height = hmap.GetHeight(j, i);
 				float num6 = Mathf.Min(2f, radius * 0.25f);
@@ -155,7 +157,7 @@ internal static class TerrainCopier
 					num5 = Mathf.Lerp(height, num5, t);
 				}
 				float num7 = num5 - height;
-				if (Mathf.Abs(num7) < 0.01f)
+				if (!WorldRange.Finite(num7) || Mathf.Abs(num7) < 0.01f || Location.IsInsideNoBuildLocation(vector))
 				{
 					continue;
 				}

@@ -39,7 +39,23 @@ internal static class PlacementPatches
 	[HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
 	private static class PlayerUpdatePlacementGhost
 	{
-		private static void Prefix(Player __instance)
+		private static void Prefix(Player __instance, out (Plant Plant, Heightmap.Biome Original) __state)
+		{
+			__state = default;
+			if (__instance != Player.m_localPlayer) return;
+			PrepareGrid(__instance);
+			if (!CropRules.AnyBiome || !__instance.m_placementGhost ||
+				!__instance.m_placementGhost.TryGetComponent<Plant>(out var plant)) return;
+			__state = (plant, plant.m_biome);
+			plant.m_biome = Heightmap.Biome.All;
+		}
+
+		private static void Finalizer((Plant Plant, Heightmap.Biome Original) __state)
+		{
+			if (__state.Plant) __state.Plant.m_biome = __state.Original;
+		}
+
+		private static void PrepareGrid(Player __instance)
 		{
 			if (__instance != Player.m_localPlayer || PlacementController.IsPlanting || !ModContext.config.ModActive ||
 				!__instance.m_placementGhost || !ModUtils.HoldingCultivator) return;

@@ -10,50 +10,13 @@ namespace AllInOne;
 internal static class ExtensionSettings
 {
 	internal static AllInOnePlugin Host { get; private set; }
-	private static readonly BetterArchery.BetterArchery Bow = new();
-	private static readonly AdventureBackpacks.AdventureBackpacks Bags = new();
-	private static readonly LongshipUpgrades.LongshipUpgrades Ship = new();
-
-	internal static void Initialize(AllInOnePlugin host)
-	{
-		Host = host;
-		CommunityPatch.WorldBudget.Reset();
-		WorldSpawns.Initialize();
-		Bow.Initialize();
-		new Hooked.HookedPlugin().Initialize();
-		Ship.Initialize();
-		Bags.Initialize();
-		BalrondExtraSkills.BesBootstrap.Start(host, AllInOnePlugin.Log);
-		new ImpactfulSkills.ImpactfulSkills().Initialize();
-	}
-
-	internal static void Tick()
-	{
-		Bow.Tick();
-		Bags.Tick();
-	}
+	internal static void Begin(AllInOnePlugin host) => Host = host;
 
 	internal static void Shutdown()
 	{
-		BalrondExtraSkills.BesBootstrap.Stop();
-		Ship.Shutdown();
-		Bags.Shutdown();
-		Bow.Shutdown();
 		CommunityPatch.PackAssets.Reset();
 		Host = null;
 	}
-
-	internal static bool OwnPatches(Type type) =>
-		type.Namespace is "BalrondExtraSkills" or "BalrondExtraSkills.Compatibility" or "Hooked.Framework"
-		|| type.Namespace?.StartsWith("Vapok.", StringComparison.Ordinal) == true;
-
-	internal static bool ServerPatch(Type type) => type == typeof(WorldSpawns) || type == typeof(ClearWorldSpawns) || type.Namespace is
-		"AllInOne.CommunityPatch" or "AllInOne.Networking" or "LongshipUpgrades" or "AdventureBackpacks.Patches" or "AdventureBackpacks.Features"
-		or "ImpactfulSkills.patches" or "ImpactfulSkills.modules" or "Hooked.Fishing"
-		|| type == typeof(BetterArchery.ObjectDB_Awake_Patch)
-		|| type == typeof(BetterArchery.ObjectDB_CopyOtherDB_Patch)
-		|| type == typeof(BetterArchery.ZNetScene_Awake_Patch)
-		|| type == typeof(BetterArchery.Patches);
 
 	internal static ConfigEntry<T> Archery<T>(string section, string key, T defaultValue, string description) =>
 		Bind("BetterArchery", section, key, defaultValue, null,
@@ -132,7 +95,7 @@ internal static class ArcheryRecipes
 	private const string Section = "BetterArchery - Recipes";
 	private const string Filename = "BetterArcheryRecipes.json";
 
-	internal static Common.RecipesConfig Read()
+	internal static Combat.RecipesConfig Read()
 	{
 		using var reader = new StreamReader(typeof(ArcheryRecipes).Assembly.GetManifestResourceStream(Filename));
 		string initial = Newtonsoft.Json.Linq.JObject.Parse(reader.ReadToEnd()).ToString(Newtonsoft.Json.Formatting.None);
@@ -158,22 +121,22 @@ internal static class ArcheryRecipes
 		}
 		var rules = ExtensionSettings.Bind("BetterArchery", "Recipes", "Rules", initial);
 		rules.SettingChanged += (_, _) => Refresh();
-		BetterArchery.BetterArchery.ConfigQuiverEnabled.SettingChanged += (_, _) => Refresh();
-		BetterArchery.BetterArchery.WoodenArrowEverywhereEnabled.SettingChanged += (_, _) => Refresh();
+		Combat.ArcheryModule.ConfigQuiverEnabled.SettingChanged += (_, _) => Refresh();
+		Combat.ArcheryModule.WoodenArrowEverywhereEnabled.SettingChanged += (_, _) => Refresh();
 		return Parse(rules.Value);
 
 		void Refresh()
 		{
-			BetterArchery.BetterArchery.Recipes = Parse(rules.Value);
-			BetterArchery.BetterArchery.TryRegisterRecipes();
+			Combat.ArcheryModule.Recipes = Parse(rules.Value);
+			Combat.ArcheryModule.TryRegisterRecipes();
 		}
 	}
 
-	private static Common.RecipesConfig Parse(string raw)
+	private static Combat.RecipesConfig Parse(string raw)
 	{
 		try
 		{
-			var config = Newtonsoft.Json.JsonConvert.DeserializeObject<Common.RecipesConfig>(raw);
+			var config = Newtonsoft.Json.JsonConvert.DeserializeObject<Combat.RecipesConfig>(raw);
 			var names = new HashSet<string>(StringComparer.Ordinal);
 			foreach (var recipe in config.recipes)
 				if (string.IsNullOrWhiteSpace(recipe.name) || !names.Add(recipe.name) || string.IsNullOrWhiteSpace(recipe.item)
@@ -185,7 +148,7 @@ internal static class ArcheryRecipes
 		catch (Exception error)
 		{
 			AllInOnePlugin.Log.LogError(Loc.T("archery.recipeError", error.Message));
-			return new Common.RecipesConfig();
+			return new Combat.RecipesConfig();
 		}
 	}
 }

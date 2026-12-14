@@ -1,4 +1,5 @@
 // PlantEasily 2.3.1 (Advize) area harvest, with owner-confirmed replanting for AllInOne.
+using System.Collections;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
@@ -56,6 +57,7 @@ internal static class Harvest
 	private sealed class Pending
 	{
 		internal long Owner;
+		internal Player Actor;
 		internal Vector3 Position;
 		internal Quaternion Rotation;
 		internal Piece Plant;
@@ -64,6 +66,9 @@ internal static class Harvest
 
 	private static readonly Dictionary<ZDOID, Pending> pending = new Dictionary<ZDOID, Pending>();
 	private static readonly Queue<(ZDOID Id, float Expires)> deadlines = new Queue<(ZDOID, float)>();
+	private static readonly Queue<Pending> confirmed = new();
+	private static Player worker;
+	private static int world;
 	private static ZRoutedRpc registered;
 
 	internal static void Register()
@@ -76,6 +81,9 @@ internal static class Harvest
 
 	internal static void Clear()
 	{
+		++world;
+		worker = null;
+		confirmed.Clear();
 		pending.Clear();
 		deadlines.Clear();
 	}
@@ -100,7 +108,8 @@ internal static class Harvest
 		float expiry = Time.unscaledTime + 8f;
 		pending[zdo.m_uid] = new Pending
 		{
-			Owner = zdo.GetOwner(), Position = __instance.transform.position, Rotation = __instance.transform.rotation,
+			Owner = zdo.GetOwner(), Actor = Player.m_localPlayer,
+			Position = __instance.transform.position, Rotation = __instance.transform.rotation,
 			Plant = selected.Piece, Expires = expiry
 		};
 		deadlines.Enqueue((zdo.m_uid, expiry));
@@ -112,11 +121,58 @@ internal static class Harvest
 		ZDOID id = reply.ReadZDOID();
 		if (!pending.TryGetValue(id, out var entry) || sender != entry.Owner) return;
 		pending.Remove(id);
-		Player player = Player.m_localPlayer;
-		var config = ModContext.config;
-		if (!player || player.IsDead() || !entry.Plant || entry.Expires < Time.unscaledTime ||
-			!config.ModActive || !config.ReplantOnHarvest ||
-			Vector3.Distance(player.transform.position, entry.Position) > player.m_maxInteractDistance + config.HarvestRadius + 2f) return;
-		PlacementController.Place(player, entry.Plant, entry.Position, entry.Rotation);
+		var player = entry.Actor;
+		if (!Valid(player, entry)) return;
+		if (worker && worker != player) return;
+		confirmed.Enqueue(entry);
+		if (worker) return;
+		worker = player;
+		player.StartCoroutine(Replant(player, world));
+	}
+
+	private static bool Valid(Player player, Pending entry) =>
+		player && player == entry.Actor && player == Player.m_localPlayer && player.IsOwner() && !player.IsDead() && !player.IsTeleporting() &&
+		entry.Plant && entry.Expires >= Time.unscaledTime && ModContext.config.ModActive && ModContext.config.ReplantOnHarvest &&
+		Vector3.Distance(player.transform.position, entry.Position) <= player.m_maxInteractDistance + ModContext.config.HarvestRadius + 2f &&
+		PlacementController.Allowed(entry.Position);
+
+	// A burst of owner confirmations shares one outstanding grant at a time.
+	// Never spend a grant requested by the placement grid, even for the same seed.
+	private static IEnumerator Replant(Player player, int session)
+	{
+		var batch = new List<Pending>(32);
+		try
+		{
+			yield return null;
+			while (session == world && confirmed.Count > 0)
+			{
+				var first = confirmed.Peek();
+				if (!Valid(player, first)) { confirmed.Dequeue(); continue; }
+				if (CraftFromContainers.PlantingBusy) { yield return null; continue; }
+				var piece = first.Plant;
+				batch.Clear();
+				while (confirmed.Count > 0 && confirmed.Peek().Plant == piece && batch.Count < 32)
+					batch.Add(confirmed.Dequeue());
+				try
+				{
+					if (!PlacementController.Free(player, piece))
+						yield return CraftFromContainers.AuthorizePlanting(player, piece, batch.Count);
+					foreach (var crop in batch)
+					{
+						if (session != world) yield break;
+						if (Valid(player, crop)) PlacementController.Place(player, piece, crop.Position, crop.Rotation);
+					}
+				}
+				finally
+				{
+					if (session == world) CraftFromContainers.CancelPlanting(player, piece);
+				}
+				if (confirmed.Count > 0) yield return null;
+			}
+		}
+		finally
+		{
+			if (session == world) worker = null;
+		}
 	}
 }

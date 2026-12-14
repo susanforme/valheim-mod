@@ -59,7 +59,7 @@ internal static class GhostStatus
 		{
 			return Status.NotCultivated;
 		}
-		Heightmap.Biome biome = plant?.m_biome ?? piece.m_onlyInBiome;
+		Heightmap.Biome biome = plant ? CropRules.Biome(plant.m_biome) : piece.m_onlyInBiome;
 		Heightmap.Biome biome2 = heightmap.GetBiome(position);
 		if (biome != Heightmap.Biome.None && (biome2 & biome) == 0)
 		{

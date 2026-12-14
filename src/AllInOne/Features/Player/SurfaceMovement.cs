@@ -6,11 +6,11 @@ using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
-namespace SpeedyPaths
+namespace AllInOne
 {
 
 	[HarmonyPatch]
-	public class SpeedyPathsClientMod
+	internal static class SurfaceMovement
 	{
 		public enum GroundType
 		{
@@ -86,7 +86,17 @@ namespace SpeedyPaths
 
 		private static float _prevModValue = 1f;
 
-		internal void Initialize()
+		internal static void ResetSession()
+		{
+			m_sensorTime = 0;
+			m_cachedGroundType = default;
+			_activeSpeedModifier = _activeStaminaModifier = _prevModValue = 1f;
+			_activeStatusText = null;
+			_activeStatusSprite = null;
+			_pathBuffSEDummy = null;
+		}
+
+		internal static void Bind()
 		{
 			Logger = AllInOne.AllInOnePlugin.Log;
 			enabled = AllInOne.Settings.Bind("Paths - General", "Enabled", true, Loc.T("SurfaceMovement.Enabled"), Loc.T("config.SurfaceMovement.Enabled.help"));
@@ -126,7 +136,7 @@ namespace SpeedyPaths
 			}
 			_groundTypeStrings[GroundType.PathDirt] = AllInOne.Settings.Bind("Paths - Strings", "PathDirt", Loc.T("SurfaceMovement.Dirt_Path"), Loc.T("SurfaceMovement.Path_Dirt"), Loc.T("config.SurfaceMovement.PathDirt.help"));
 			_groundTypeStrings[GroundType.PathStone] = AllInOne.Settings.Bind("Paths - Strings", "PathStone", Loc.T("SurfaceMovement.Stone_Path"), Loc.T("SurfaceMovement.Path_Stone"), Loc.T("config.SurfaceMovement.PathStone.help"));
-			_groundTypeStrings[GroundType.Cultivated] = AllInOne.Settings.Bind("Paths - Strings", Loc.T("SurfaceMovement.Cultivated_2"), Loc.T("SurfaceMovement.Cultivated_2"), Loc.T("SurfaceMovement.Cultivated"), Loc.T("config.SurfaceMovement.Cultivated.help"));
+			_groundTypeStrings[GroundType.Cultivated] = AllInOne.Settings.Bind("Paths - Strings", "Cultivated", Loc.T("SurfaceMovement.Cultivated_2"), Loc.T("SurfaceMovement.Cultivated"), Loc.T("config.SurfaceMovement.Cultivated.help"));
 			_groundTypeStrings[GroundType.StructureWood] = AllInOne.Settings.Bind("Paths - Strings", "StructureWood", Loc.T("SurfaceMovement.Wood"), Loc.T("SurfaceMovement.Structure_Wood"), Loc.T("config.SurfaceMovement.StructureWood.help"));
 			_groundTypeStrings[GroundType.StructureHardWood] = AllInOne.Settings.Bind("Paths - Strings", "StructureHardWood", Loc.T("SurfaceMovement.Hardwood"), Loc.T("SurfaceMovement.Structure_Hard_Wood"), Loc.T("config.SurfaceMovement.StructureHardWood.help"));
 			_groundTypeStrings[GroundType.StructureStone] = AllInOne.Settings.Bind("Paths - Strings", "StructureStone", Loc.T("SurfaceMovement.Stone"), Loc.T("SurfaceMovement.Structure_Stone"), Loc.T("config.SurfaceMovement.StructureStone.help"));

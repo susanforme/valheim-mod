@@ -44,7 +44,7 @@ internal static partial class AutoEat
 		}
 		_next = Time.time + CheckEvery;
 		Player localPlayer = Player.m_localPlayer;
-		if (localPlayer == null || localPlayer.IsDead() || localPlayer.IsTeleporting())
+		if (localPlayer == null || !localPlayer.IsOwner() || localPlayer.IsDead() || localPlayer.IsTeleporting())
 		{
 			return;
 		}

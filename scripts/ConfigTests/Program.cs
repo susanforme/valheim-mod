@@ -44,10 +44,27 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("Achievements - General", "Enabled", "Achievements.General", "Enabled"),
 	("Reclaim - 2 - Inventory Recycle", "DiscardHotkey(s)", "Crafting.Reclaim.InventoryRecycle", "DiscardHotkey"),
 	("Tame - General", "TamedFedMultiplier", "Taming.General", "TamedFedMultiplier"),
-	("ExtraSlots - Extra slots", "Slots progression enabled", "Inventory.Slots.ExtraSlots", "SlotsProgressionEnabled"),
+	("ExtraSlots - Extra slots", "Slots progression enabled", "Inventory.Slots", "SlotsProgressionEnabled"),
+	("9. Inventory", "ChestSizeEnabled", "Inventory", "ChestSizeEnabled"),
+	("9. Inventory", "ChestRows", "Inventory", "ChestRows"),
+	("9. Inventory", "InventoryRows", "Inventory", "InventoryRows"),
+	("9. Inventory", "InventoryRowCount", "Inventory", "InventoryRowCount"),
+	("9. Inventory", "BigStacks", "Inventory", "BigStacks"),
+	("9. Inventory", "StackSizeMultiplier", "Inventory", "StackSizeMultiplier"),
+	("9. Inventory", "ItemWeightRules", "Inventory", "ItemWeightRules"),
+	("9. Inventory", "ItemWeightMultiplier", "Inventory", "ItemWeightMultiplier"),
+	("3. Weight", "MaxCarryWeight", "Weight", "MaxCarryWeight"),
+	("3. Weight", "NoWeightLimit", "Weight", "NoWeightLimit"),
+	("ExtraSlots - Extra slots - Item weight factor", "Equipment slots", "Inventory.Slots.ItemWeightFactor", "EquipmentSlots"),
+	("ExtraSlots - Extra slots - Item weight factor", "Food slots", "Inventory.Slots.ItemWeightFactor", "FoodSlots"),
+	("ExtraSlots - Extra slots - Item weight factor", "Ammo slots", "Inventory.Slots.ItemWeightFactor", "AmmoSlots"),
 	("Encyclopedia", "Enabled", "Crafting.Encyclopedia", "Enabled"),
 	("23. Map", "AutoPinPortals", "Map", "AutoPinPortals")
 };
+foreach (var group in defaults.EnumerateObject())
+    foreach (var option in group.Value.EnumerateObject())
+        Require(Array.Exists(samples, s => s.section == group.Name && s.key == option.Name),
+            $"Untested preset {group.Name}.{option.Name}");
 foreach (var culture in new[] { "tr-TR", "zh-CN", "en-US" })
 {
 	System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(culture);
@@ -66,6 +83,22 @@ Require(AllInOne.ConfigSchema.Resolve("Transport - Server Carts", "Placement.Off
 	AllInOne.ConfigSchema.Resolve("Transport - Player Carts", "Placement.Offset"), "Player and server transport rules overlap");
 Require(AllInOne.ConfigSchema.InGroup("Storage.Stack.General", AllInOne.ConfigSchema.Stack) &&
 	!AllInOne.ConfigSchema.InGroup("Storage.Stacked", AllInOne.ConfigSchema.Stack), "Ambiguous module match");
+// Imported settings keep independent controls but share the feature section.
+foreach (var (extra, effect, group) in new[] {
+    ("15 - BES - Hauling", "Hauling", "Hauling"),
+    ("16 - BES - Sailing", "Voyager", "Sailing"),
+    ("17 - BES - Taming", "AnimalHandling", "Taming"),
+    ("30 - Vanilla - Pickaxes", "Mining", "Mining"),
+    ("31 - Vanilla - Wood Cutting", "Woodcutting", "Woodcutting"),
+    ("32 - Vanilla - Sneak", "Sneak", "Sneak"),
+    ("33 - Vanilla - Farming & Foraging", "Farming", "Farming"),
+    ("50 - Crafting", "Crafting", "Crafting"),
+    ("51 - Cooking", "Cooking", "Cooking")
+})
+{
+    foreach (string old in new[] { "BalrondExtraSkills - " + extra, "ImpactfulSkills - " + effect })
+        Require(AllInOne.ConfigSchema.Resolve(old, "Enabled").Section == "Skills." + group, "Unmerged skill section " + old);
+}
 var groups = new System.Collections.Generic.Dictionary<(string, string), (string, string)>();
 void CheckMapping((string Section, string Key) original)
 {
@@ -118,6 +151,26 @@ Require(AllInOne.ConfigSchemaSync.FromServer(server, server, server), "Current s
 Require(!AllInOne.ConfigSchemaSync.FromServer(staleServer, server, null), "Foreign sender accepted");
 Require(!AllInOne.ConfigSchemaSync.FromServer(staleServer, staleServer, server), "Old server accepted");
 Require(!AllInOne.ConfigSchemaSync.FromServer(server, null, null), "Session cleared but server still accepted");
+Require(AllInOne.ConfigSchemaSync.CanPublish(server, server, true, true), "Successful login did not send a snapshot.");
+Require(!AllInOne.ConfigSchemaSync.CanPublish(server, server, false, true), "Canceled PeerInfo sent a snapshot.");
+Require(!AllInOne.ConfigSchemaSync.CanPublish(server, server, true, false), "Pending PeerInfo sent a snapshot.");
+Require(!AllInOne.ConfigSchemaSync.CanPublish(server, staleServer, true, true), "A queued snapshot reached another world.");
+var versions = new AllInOne.ConfigSchemaSync.ClientVersions<object>();
+versions.Update(server, "4.7.0", "4.7.0", "4.7.0", "4.7.0");
+versions.Update(server, "4.7.0", "4.7.0", "4.7.0", "4.7.0");
+Require(versions.Contains(server), "Repeated valid handshake lost authorization.");
+versions.Remove(server);
+Require(!versions.Contains(server), "A repeated handshake survived disconnect.");
+versions.Update(server, "4.7.0", "4.7.0", "4.7.0", "4.7.0");
+versions.Update(other, "4.7.0", "4.7.0", "4.7.0", "4.7.0");
+versions.Update(server, "4.7.0", "4.7.0", "4.6.0", "4.6.0");
+Require(!versions.Contains(server) && versions.Contains(other), "A peer retained approval after changing to an older version.");
+versions.Update(server, "4.7.0", "4.7.0", "4.8.0", "4.8.0");
+Require(!versions.Contains(server), "A client requiring a newer server was accepted.");
+versions.Update(server, "4.7.0", "4.7.0", "invalid", "4.7.0");
+Require(!versions.Contains(server), "Malformed version accepted.");
+versions.Clear();
+Require(!versions.Contains(other), "Approval survived world switch.");
 for (int n = schema.Count; n < 2400; n++)
 	schema.Register("Registry", n.ToString(), new(), typeof(int), true);
 long before = GC.GetAllocatedBytesForCurrentThread();

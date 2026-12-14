@@ -4,7 +4,7 @@ using System.Linq;
 using AllInOne.MultiUser.Client;
 using BepInEx.Configuration;
 using HarmonyLib;
-using QuickStackStore;
+using AllInOne.Storage;
 using UnityEngine;
 using Item = ItemDrop.ItemData;
 
@@ -289,7 +289,7 @@ internal static partial class NearbyStorageWindow
 
 	private static bool MatchesSearch(string text) => text.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
 	private static bool ReadyForAction => Time.unscaledTime >= nextAction && !ChestTransfers.Busy &&
-		!AreaStackRestockHelper.WaitingForOwner && LogisticsModule.Enabled;
+		!StorageTransfers.WaitingForOwner && LogisticsModule.Enabled;
 
 	private static bool Idle(Container box) => box && box.m_nview && box.m_nview.IsValid() && LogisticsModule.Idle(box);
 	private static bool Stationary(Container box) => Idle(box) && !LogisticsModule.CargoSource(box) &&
@@ -363,18 +363,18 @@ internal static partial class NearbyStorageWindow
 		bool ready = ReadyForAction && gui && gui.m_container && !gui.m_currentContainer &&
 			!InventoryGui.IsVisible() && !KeybindChecker.InputBlocked();
 		bool area = ready && CompatibilitySupport.AllowAreaStackingRestocking();
-		float deposit = QSSConfig.QuickStackConfig.QuickStackToNearbyRange.Value;
-		float restock = QSSConfig.RestockConfig.RestockFromNearbyRange.Value;
+		float deposit = StorageSettings.QuickStackConfig.QuickStackToNearbyRange.Value;
+		float restock = StorageSettings.RestockConfig.RestockFromNearbyRange.Value;
 		float w = (width + 4) / 5;
 		Rect At(int i) => new(14 + w * i, 59, w - 4, 28);
 		if (Button(At(0), Loc.T("logistics.window.quickStack", deposit), area && deposit > 0))
 		{
-			QuickStackModule.DoQuickStack(owner);
+			StorageTransfers.DoQuickStack(owner);
 			Submit(true);
 		}
 		if (Button(At(1), Loc.T("logistics.window.restock", restock), area && restock > 0))
 		{
-			RestockModule.DoRestock(owner);
+			StorageTransfers.DoRestock(owner);
 			Submit(true);
 		}
 		if (Button(At(2), Loc.T("logistics.window.sortBag"), ready))

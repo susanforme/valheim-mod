@@ -244,7 +244,7 @@ internal static class PluginInitUtils
 				}
 			}
 		}
-		PlantEverything.UpdateRemovalTargets(StaticMembers.pieceRefs);
+		FarmingModule.UpdateRemovalTargets(StaticMembers.pieceRefs);
 		StaticMembers.piecesInitialized = true;
 	}
 

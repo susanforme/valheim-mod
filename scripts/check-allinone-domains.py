@@ -1,0 +1,35 @@
+"""Check integration points the isolated C# tests cannot see."""
+from pathlib import Path
+import xml.etree.ElementTree as xml
+
+root = Path(__file__).resolve().parents[1] / 'src/AllInOne'
+entry = (root / 'AllInOnePlugin.cs').read_text()
+session = (root / 'Features/Network/Session.cs').read_text()
+display = '\n'.join(file.read_text() for file in (root/'Features/Display').rglob('*.cs'))
+assert 'InventoryGui_SetupRequirement_AddAvailableAmount' not in display, 'two material counts'
+assert 'CraftingModule.MaxCrafts(' in display and 'tempRecipe' not in display, 'duplicate craft capacity'
+for call in ['InventoryModule.Tick()', 'StorageDomain.Tick()', 'TamingDomain.Tick()',
+             'PortalDomain.Tick()', 'MapDomain.Tick()', 'CraftingModule.Tick()', 'BuildingDomain.Tick()',
+             'Display.DisplayModule.Tick()', 'ResourceTurn.Flush()', 'PeerSession.Tick()']:
+    assert entry.count(call) == 1, f'{call} must run once'
+for call in ['InventoryModule.ResetSession()', 'StorageDomain.ResetSession()', 'SkillFeatures.SkillModule.ResetSession()',
+             'Display.DisplayModule.ResetSession()', 'SurfaceMovement.ResetSession()', 'PeerSession.Reset()']:
+    assert session.count(call) == 1, f'{call} must reset with the world'
+assert 'HarmonyPatch(typeof(ZNet), "StopAll")' in session
+assert session.index('"StopAll"') < session.index('ReferenceEquals(ZNet.instance, __instance)'), 'a stale world can reset the new one'
+inventory = root / 'Features/Inventory'
+assert not any(path.is_dir() and path.name in ('AdventureBackpacks', 'Backpacks', 'ExtraSlots') for path in inventory.rglob('*')), 'organize inventory by operation'
+seen = set()
+for resource in xml.parse(root / 'AllInOne.csproj').iter('EmbeddedResource'):
+    exclusions = set()
+    for pattern in resource.get('Exclude','').split(';'):
+        if pattern:
+            exclusions.update(root.glob(pattern))
+    for pattern in resource.get('Include').split(';'):
+        files = set(root.glob(pattern)) - exclusions
+        assert files, f'Empty resource glob: {pattern}'
+        for file in files:
+            name = resource.get('LogicalName').replace('%(Filename)',file.stem).replace('%(Extension)',file.suffix)
+            assert name not in seen, f'Duplicate resource: {name}'
+            seen.add(name)
+print(f'Shared lifecycle and {len(seen)} embedded resources passed.')

@@ -8,7 +8,6 @@ namespace AllInOne;
 internal static class Upgrade46
 {
 	[HarmonyPriority(Priority.First)]
-	[HarmonyBefore("balrond.astafaraios.BalrondExtraSkills")]
 	private static void Postfix(Player __instance, bool __runOriginal)
 	{
 		if (!__runOriginal) return;

@@ -1,6 +1,7 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using System;
 using System.Collections.Generic;
+using AllInOne.Portals;
 using Splatform;
 using UnityEngine;
 
@@ -13,12 +14,58 @@ internal static class PortalMapNetwork
 		internal string Session;
 		internal int Serial;
 		internal float NextRequest;
+		internal readonly float[] DirectoryLimits = new float[4];
 	}
 
+	private static readonly float[] LocalLimits = new float[4];
 	private static readonly PeerChannel<Connection> Connections = new(
-		NetworkProtocol.PortalRequest, OnRequest, NetworkProtocol.PortalReply, OnReply);
+		NetworkProtocol.PortalRequest, OnRequest, NetworkProtocol.PortalReply, OnReply,
+		NetworkProtocol.PortalListRequest, EditDirectory, NetworkProtocol.PortalListReply, ReceiveDirectory);
 
 	internal static void Poll() => Connections.Activate();
+
+	internal static void Reset() => Array.Clear(LocalLimits, 0, LocalLimits.Length);
+
+	private static void EditDirectory(ZRpc rpc, ZPackage packet)
+	{
+		var peer = PeerSession.GetPeer(rpc);
+		if (peer == null || peer.m_uid == ZNet.GetUID() || !Connections.TryGetValue(rpc, out var state)) return;
+		PortalDirectory.OnRequest(peer.m_uid, packet, state.DirectoryLimits);
+	}
+
+	private static void ReceiveDirectory(ZRpc rpc, ZPackage packet)
+	{
+		if (ZNet.instance.GetServerPeer()?.m_rpc == rpc) PortalDirectory.OnReply(packet);
+	}
+
+	internal static void RequestDirectory(ZPackage packet)
+	{
+		if (!PeerSession.Current || !Settings.Ready || Settings.Dedicated) return;
+		var net = ZNet.instance;
+		if (net.IsServer())
+		{
+			packet.SetPos(0);
+			PortalDirectory.OnRequest(ZNet.GetUID(), packet, LocalLimits);
+			return;
+		}
+		var rpc = net.GetServerPeer()?.m_rpc;
+		if (rpc != null && rpc.IsConnected() && Connections.ContainsKey(rpc))
+			rpc.Invoke(NetworkProtocol.PortalListRequest, packet);
+	}
+
+	internal static void ReplyDirectory(long target, ZPackage packet)
+	{
+		if (!PeerSession.Current || !ZNet.instance.IsServer()) return;
+		foreach (var rpc in Connections.Entries.Keys)
+		{
+			var peer = PeerSession.GetPeer(rpc);
+			if (peer != null && (target == 0 || target == peer.m_uid))
+				rpc.Invoke(NetworkProtocol.PortalListReply, packet);
+		}
+		if (Settings.Dedicated || target != 0 && target != ZNet.GetUID()) return;
+		packet.SetPos(0);
+		PortalDirectory.OnReply(packet);
+	}
 
 	internal static bool Request(string session, int serial, ZDOID source, ZDOID destination)
 	{
@@ -153,7 +200,7 @@ internal static class PortalMapNetwork
 	{
 		entries = new List<PortalMapEntry>();
 		if (ZDOMan.instance == null || WorldBlock() != null ||
-			!WorldAccess.PlayerFor(sender, out _, out var position, out _)) return false;
+			!WorldAccess.PlayerFor(sender, out _, out var position)) return false;
 		var origin = ZDOMan.instance.GetZDO(source);
 		var portal = Prefab(origin);
 		if (portal == null) return false;

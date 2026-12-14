@@ -210,7 +210,7 @@ internal static class VehicleAuthority
 		var live = ZNetScene.instance.FindInstance(id);
 		var obj = live ? live : ZNetScene.instance.GetPrefab(record.GetPrefab());
 		if (!obj) return false;
-		if (!WorldAccess.PlayerFor(sender, out long user, out _, out _) ||
+		if (!WorldAccess.PlayerFor(sender, out long user, out _) ||
 			!WorldAccess.CanChange(record, user)) return false;
 		if (boat)
 		{

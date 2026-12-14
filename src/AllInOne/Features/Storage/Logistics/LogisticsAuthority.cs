@@ -295,7 +295,7 @@ internal static class LogisticsAuthority
 				request.Targets = NearbyTargets(source.Position, LogisticsModule.CargoRange, request.User, source, 12, skipped);
 			if (operation is Operation.SortAll or Operation.Tidy or Operation.Gather)
 			{
-				if (!WorldAccess.PlayerFor(sender, out _, out var position, out _)) { Reply(rpc, -1); return; }
+				if (!WorldAccess.PlayerFor(sender, out _, out var position)) { Reply(rpc, -1); return; }
 				var nearby = NearbyTargets(position, LogisticsModule.Range, request.User, null, LogisticsModule.MaxWarehouse, skipped);
 				// Pin the selected destination and source even if they are farther
 				// away than the default cut-off. Each box must be leased only once.
@@ -325,7 +325,7 @@ internal static class LogisticsAuthority
 				WorldAccess.CanChange(job.Drop.GetPosition(), job.User);
 		}
 
-		if (!WorldAccess.PlayerFor(job.Sender, out job.User, out var position, out _)) return false;
+		if (!WorldAccess.PlayerFor(job.Sender, out job.User, out var position)) return false;
 		if (job.Operation is not (Operation.SortAll or Operation.Tidy) &&
 			(job.Source == null || !job.Source.CanAccess(job.User) || !job.Source.Idle))
 			return false;
@@ -487,7 +487,7 @@ internal static class LogisticsAuthority
 					records[drop.m_nview.GetZDO().m_uid] = drop.m_nview.GetZDO();
 		foreach (var peer in peers)
 		{
-			if (!peer.IsReady() || !WorldAccess.PlayerFor(peer.m_uid, out _, out var position, out _)) continue;
+			if (!peer.IsReady() || !WorldAccess.PlayerFor(peer.m_uid, out _, out var position)) continue;
 			foreach (var obj in LogisticsWorld.Nearby(position, scan))
 				if (WorldAccess.Within(position, obj.GetPosition(), scan) &&
 					obj.GetByteArray(ZDOVars.s_itemData) is { Length: > 2 }) records[obj.m_uid] = obj;

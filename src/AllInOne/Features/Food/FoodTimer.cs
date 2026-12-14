@@ -13,7 +13,7 @@ internal static class FoodTimer
 	{
 		get
 		{
-			if (AllInOnePlugin.FoodTimerSpeed == null)
+			if (!Settings.Ready || AllInOnePlugin.FoodTimerSpeed == null)
 			{
 				return 1f;
 			}
@@ -97,9 +97,9 @@ internal static class FoodTimer
 [HarmonyPatch(typeof(Player), "UpdateFood")]
 internal static class Patch_Player_UpdateFood_Timer
 {
-	private static void Prefix(Player __instance, float dt, bool forceUpdate)
+	private static void Prefix(Player __instance, float dt, bool forceUpdate, bool __runOriginal)
 	{
-		FoodTimer.BeforeTick(__instance, dt, forceUpdate);
+		if (__runOriginal) FoodTimer.BeforeTick(__instance, dt, forceUpdate);
 	}
 }
 
