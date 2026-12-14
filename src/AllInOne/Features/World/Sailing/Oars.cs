@@ -8,12 +8,14 @@ using UnityEngine;
 
 namespace AllInOne.Sailing;
 
+[HarmonyPatch]
 internal static class Oars
 {
 	private const string Standard = "VikingOarsmen_Oar";
 	private const string Long = "VikingOarsmen_DrakkarOar";
 	private const string AshlandsShip = "VikingShip_Ashlands";
 	internal const string RaftSeat = "VikingOarsmen_sit_box";
+	private static readonly Vector3 RaftSeatPosition = new(-1.1f, .48f, 1.9f);
 	private static readonly int StandardHash = Standard.GetStableHashCode();
 	private static readonly int LongHash = Long.GetStableHashCode();
 	private static readonly int AshlandsHash = AshlandsShip.GetStableHashCode();
@@ -76,7 +78,6 @@ internal static class Oars
 			new RequirementConfig { Item = "FineWood", Amount = 6 });
 		Create(Long, "drakkar_oar_icon", "$aio_sailing_long_oar", "$aio_sailing_long_oar_description", 2, 8f,
 			new RequirementConfig { Item = "YggdrasilWood", Amount = 16 }, new RequirementConfig { Item = "Resin", Amount = 8 });
-		AddRaftSeat();
 	}
 
 	private static void Create(string prefab, string icon, string name, string description, int station, float weight,
@@ -110,40 +111,79 @@ internal static class Oars
 
 	private static void ApplyModel(string name, GameObject item)
 	{
-		var source = bundle ? bundle.LoadAsset<GameObject>(name) : null;
+		// Load the mesh and albedo directly. The original prefab pulled in a
+		// platform-specific Standard shader even if we replaced it afterwards.
+		if (!bundle) return;
 		var model = item.transform.Find("attach/model");
-		var asset = source ? source.transform.Find("attach") : null;
-		if (!model || !asset || !asset.TryGetComponent(out MeshFilter mesh) || !asset.TryGetComponent(out MeshRenderer renderer) ||
-			!model.TryGetComponent(out MeshFilter targetMesh) || !model.TryGetComponent(out MeshRenderer targetRenderer)) return;
-		targetMesh.sharedMesh = mesh.sharedMesh;
-		var material = new Material(renderer.sharedMaterial) { shader = targetRenderer.sharedMaterial.shader };
-		targetRenderer.sharedMaterial = material;
-		model.localPosition = new Vector3(0, 0, -.4f);
-		var blade = asset.Find("blade_tip");
-		if (blade)
+		if (!model || !model.TryGetComponent(out MeshFilter targetMesh) ||
+			!model.TryGetComponent(out MeshRenderer renderer)) return;
+		var mesh = bundle.LoadAsset<Mesh>(name == Long ? "drakkaroar" : "oar");
+		if (!mesh) return;
+		targetMesh.sharedMesh = mesh;
+		if (!Settings.Dedicated && renderer.sharedMaterial)
 		{
-			var marker = new GameObject("AllInOne.OarTip").transform;
-			marker.SetParent(model, false);
-			marker.localPosition = blade.localPosition;
+			var texture = bundle.LoadAsset<Texture2D>(name == Long ? "drakkar_oar_d" : "oar_d");
+			if (texture) renderer.sharedMaterial = new Material(renderer.sharedMaterial) { mainTexture = texture };
 		}
+		model.localPosition = new Vector3(0, 0, -.4f);
+		var marker = new GameObject("AllInOne.OarTip").transform;
+		marker.SetParent(model, false);
+		marker.localPosition = new Vector3(0, 0, name == Long ? 4.6666665f : 2.8f);
 		if (model.parent.GetComponentInChildren<BoxCollider>(true) is BoxCollider collider)
 		{
-			collider.center = mesh.sharedMesh.bounds.center + model.localPosition;
-			collider.size = mesh.sharedMesh.bounds.size;
+			collider.center = mesh.bounds.center + model.localPosition;
+			collider.size = mesh.bounds.size;
 		}
 	}
 
-	private static void AddRaftSeat()
+	private static Transform SeatSource() =>
+		ZNetScene.instance?.GetPrefab("VikingShip")?.transform.Find("interactive/sit_box (1)");
+
+	// Unity cannot parent a scene object to the persistent Raft asset.
+	[HarmonyPostfix, HarmonyPatch(typeof(Ship), nameof(Ship.Awake))]
+	private static void AddRaftSeat(Ship __instance)
 	{
-		var raft = PrefabManager.Instance.GetPrefab("Raft");
-		var longship = PrefabManager.Instance.GetPrefab("VikingShip");
-		var parent = raft ? raft.transform.Find("interactive") : null;
-		var source = longship ? longship.transform.Find("interactive/sit_box (1)") : null;
-		if (!parent || !source || parent.Find(RaftSeat)) return;
+		if (!__instance.m_nview || !__instance.m_nview.IsValid() || Utils.GetPrefabName(__instance.gameObject) != "Raft") return;
+		var parent = __instance.transform.Find("interactive");
+		if (!parent || parent.Find(RaftSeat)) return;
+		var source = SeatSource();
+		if (!source) return;
 		var newSeat = UnityEngine.Object.Instantiate(source.gameObject, parent, false);
 		newSeat.name = RaftSeat;
-		newSeat.transform.localPosition = new Vector3(-1.1f, .48f, 1.9f);
+		newSeat.transform.localPosition = RaftSeatPosition;
 		newSeat.transform.localRotation = Quaternion.identity;
+	}
+
+	internal static bool TrySeatPose(Ship live, Ship prefab, int index, out Chair chair, out Vector3 position)
+	{
+		chair = null;
+		position = default;
+		var root = live ? live : prefab;
+		if (index == NetworkProtocol.RaftRowingSeat)
+		{
+			if (Utils.GetPrefabName(prefab.gameObject) != "Raft") return false;
+			var parent = root.transform.Find("interactive");
+			if (!parent) return false;
+			// A server outside the raft's active zone only has the prefab. Rebuild
+			// the same local attach point without spawning or modifying anything.
+			var seat = live ? parent.Find(RaftSeat) : SeatSource();
+			if (!seat || !seat.TryGetComponent(out chair) || !IsBench(chair)) return false;
+			if (!live)
+			{
+				var offset = Vector3.Scale(seat.localScale, seat.InverseTransformPoint(chair.m_attachPoint.position));
+				position = root.transform.InverseTransformPoint(parent.TransformPoint(RaftSeatPosition + offset));
+				return true;
+			}
+		}
+		else
+		{
+			var chairs = Chairs(root);
+			if (index < 0 || index >= chairs.Length) return false;
+			chair = chairs[index];
+			if (!IsBench(chair) || chair.name == RaftSeat) return false;
+		}
+		position = root.transform.InverseTransformPoint(chair.m_attachPoint.position);
+		return true;
 	}
 
 	internal static AnimationClip RowClip(bool mirrored) => mirrored ? mirroredStroke : stroke;
@@ -180,6 +220,7 @@ internal static class Oars
 	{
 		seat = -1;
 		if (!TryGetBench(player, out ship, out var chair) || !HasMatchingOar(player, ship)) return false;
+		if (chair.name == RaftSeat) { seat = NetworkProtocol.RaftRowingSeat; return true; }
 		seat = Array.IndexOf(Chairs(ship), chair);
 		return seat >= 0;
 	}

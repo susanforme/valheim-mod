@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.2";
+	public const string PluginVersion = "48.0.3";
 
 	internal static ManualLogSource Log;
 
@@ -559,7 +559,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			or "AllInOne.CommunityPatch" or "AllInOne.Networking" or "LongshipUpgrades"
 		|| type == typeof(WorldSpawns) || type == typeof(ClearWorldSpawns)
 		|| type == typeof(Sailing.BoatDismantle) || type == typeof(Sailing.ShipSenseWind)
-		|| type == typeof(Sailing.ShipPhysics) || type == typeof(Sailing.OarNoAttack)
+		|| type == typeof(Sailing.ShipPhysics) || type == typeof(Sailing.Oars) || type == typeof(Sailing.OarNoAttack)
 		|| type == typeof(Diving.Patches.ObjectDBPatch) || type == typeof(Diving.Patches.ZNetScenePatch);
 
 	private void PatchEach()

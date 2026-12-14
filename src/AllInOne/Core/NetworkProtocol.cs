@@ -15,6 +15,8 @@ internal static class NetworkProtocol
 	internal const string GroundRules = "AllInOne.Logistics.GroundRules";
 	internal const string GroundPause = "AllInOne.Logistics.GroundPause";
 	internal const string Sailing = "AllInOne.Sailing";
+	// Instance-only seats cannot use a prefab's child index.
+	internal const int RaftRowingSeat = -2;
 	internal const string Logistics = "AllInOne.Logistics.Transfer";
 	internal const string Wardrobe = "AllInOne.Wardrobe";
 	internal const string ShipMapRequest = "AllInOne.Ship.MapRequest";

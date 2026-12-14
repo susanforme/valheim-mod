@@ -20,7 +20,12 @@ assert session.index('"StopAll"') < session.index('ReferenceEquals(ZNet.instance
 inventory = root / 'Features/Inventory'
 assert not any(path.is_dir() and path.name in ('AdventureBackpacks', 'Backpacks', 'ExtraSlots') for path in inventory.rglob('*')), 'organize inventory by operation'
 seen = set()
-for resource in xml.parse(root / 'AllInOne.csproj').iter('EmbeddedResource'):
+project = xml.parse(root / 'AllInOne.csproj')
+# Publicized reference assemblies let these calls compile even if the shipped
+# plugin will fail on Mono at slot initialization and key-map restoration.
+assert project.findtext('PropertyGroup/AllowUnsafeBlocks') == 'true', 'Missing Mono access metadata for publicized game fields'
+assert 'typeof(Sailing.Oars)' in entry, 'Dedicated servers also need the raft seat patch'
+for resource in project.iter('EmbeddedResource'):
     exclusions = set()
     for pattern in resource.get('Exclude','').split(';'):
         if pattern:

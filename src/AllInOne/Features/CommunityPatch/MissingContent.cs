@@ -7,6 +7,22 @@ using UnityEngine;
 
 namespace AllInOne.CommunityPatch;
 
+// MWL ships empty markers for optional Praetoris traders. Only prune the
+// unresolved marker on Jötunn's scene clone, before recursive mock resolution.
+[HarmonyPatch(typeof(Jotunn.PrefabExtension), nameof(Jotunn.PrefabExtension.FixReferences), typeof(GameObject), typeof(bool))]
+internal static class OptionalPortTrader
+{
+	private static void Prefix(GameObject __0, bool __1)
+	{
+		if (!__1 || !__0 || __0.name is not ("MWL_Port1" or "MWL_Port2" or "MWL_Port3" or "MWL_Port4" or "MWL_Port5" or "MWL_Port6")
+			|| !__0.scene.IsValid() || Jotunn.Managers.PrefabManager.Cache.GetPrefab<GameObject>("PraetorisBountyNPC")) return;
+		const string markerName = "JVLmock_PraetorisBountyNPC";
+		var marker = __0.transform.Find(markerName) ?? __0.transform.Find("Blueprint/" + markerName);
+		if (marker && marker.childCount == 0 && marker.GetComponents<Component>().Length == 1)
+			UnityEngine.Object.DestroyImmediate(marker.gameObject);
+	}
+}
+
 // Only the two scene creation loops treat a missing prefab as already handled.
 // Do not claim the ZDO, mark it Created, or suppress any explicit destruction RPC.
 [HarmonyPatch(typeof(ZNetScene))]

@@ -325,11 +325,7 @@ internal static class SailingAuthority
 		if (!prefab || character == null || !character.IsValid() || ShipPhysics.Anchored(ship) ||
 			IsAnchorPending(ship.m_uid) || Vehicles.VehicleAuthority.IsReserved(ship.m_uid) || !Oars.Matches(character.GetInt(ZDOVars.s_rightItem), ship.GetPrefab())) return false;
 		var live = ZNetScene.instance.FindInstance(ship.m_uid)?.GetComponent<Ship>();
-		var chairs = Oars.Chairs(live ? live : prefab);
-		if (index < 0 || index >= chairs.Length || !Oars.IsBench(chairs[index])) return false;
-		var chair = chairs[index];
-		var root = live ? live.transform : prefab.transform;
-		var seatPosition = root.InverseTransformPoint(chair.m_attachPoint.position);
+		if (!Oars.TrySeatPose(live, prefab, index, out var chair, out var seatPosition)) return false;
 		side = seatPosition.x < 0 ? -1 : 1;
 		// Local attach point and the replicated vanilla chair pose are both cross-checked
 		// against the authoritative peer position and actual equipped item.
@@ -341,7 +337,7 @@ internal static class SailingAuthority
 			character.GetConnectionZDOID(ZDOExtraData.ConnectionType.SyncTransform) == ship.m_uid &&
 			character.GetBool(ZSyncAnimation.c_ZDOSalt + ZSyncAnimation.GetHash(chair.m_attachAnimation)) &&
 			(relativePosition - seatPosition).sqrMagnitude <= .36f &&
-			(actorPosition - Point(ship, root, chair.m_attachPoint)).sqrMagnitude <= 36;
+			(actorPosition - (ship.GetPosition() + ship.GetRotation() * seatPosition)).sqrMagnitude <= 36;
 	}
 
 	private static void ReceivePermit(Connection state, ZPackage packet)
