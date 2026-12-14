@@ -80,7 +80,8 @@ internal static class NetworkProtocol
 	internal const string PrefabRemoval = "AllInOne.Prefab.Removal";
 	internal const string PrefabOwner = "AllInOne.Prefab.Owner";
 
-	// Planning
+	// Planning. AreaPaste alone carries the radial, upper and lower bounds before the prefab count.
+	internal const int BlueprintExtentBytes = 3 * sizeof(float);
 	internal const string PlanRequest = "AllInOne.Planning.Request";
 	internal const string PlanReply = "AllInOne.Planning.Reply";
 	internal const string PlanProof = "AllInOne.Planning.Proof";

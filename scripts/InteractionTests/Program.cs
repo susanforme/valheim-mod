@@ -133,3 +133,5 @@ if (Player.m_localPlayer.Log != "") throw new Exception("Confirmation billed a d
 Console.WriteLine("Harvest actor identity test passed");
 
 BuildingTests.Run();
+
+BlueprintFileTests.Run();

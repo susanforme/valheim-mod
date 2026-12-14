@@ -41,7 +41,23 @@ internal class Blueprint
 		(admin || PlanBuild.Config.AllowBlueprintRune.Value && PlanBuild.Config.AllowDirectBuildConfig.Value &&
 			(!terrain || PlanBuild.Config.AllowTerrainmodConfig.Value));
 
-	internal string FilePath => Path.Combine(DataPaths.Blueprints, Name + DataPaths.BlueprintExtension);
+	// The values sent for approval are measured from the placement anchor.
+	internal Vector3 Extents()
+	{
+		float radius = 0, up = 0, down = 0;
+		foreach (var entry in Entries)
+		{
+			var p = entry.Position;
+			radius = Math.Max(radius, new Vector2(p.x, p.z).magnitude);
+			up = Math.Max(up, p.y);
+			down = Math.Max(down, -p.y);
+		}
+		return new Vector3(radius, up, down);
+	}
+
+	internal static bool Fits(Vector3 extents, float radius, float up, float down) =>
+		extents.x >= 0 && extents.x <= radius + .0001f &&
+		extents.y >= 0 && extents.y <= up && extents.z >= 0 && extents.z <= down;
 
 	internal static void FindPieces(Vector3 anchor, float radius, float up, float down, List<Piece> list,
 		out int containers, out float farthest)
@@ -123,7 +139,7 @@ internal class Blueprint
 		return name.Substring(0, num);
 	}
 
-	internal void Save()
+	internal string Save()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.AppendLine(FileHeader);
@@ -157,55 +173,54 @@ internal class Blueprint
 				.Append('|') // Keep v1's final column empty. A blueprint never owns live inventory or identity.
 				.AppendLine();
 		}
-		Directory.CreateDirectory(DataPaths.Blueprints);
-		File.WriteAllText(FilePath, stringBuilder.ToString(), Encoding.UTF8);
+		var directory = Directory.CreateDirectory(DataPaths.Blueprints);
+		if ((directory.Attributes & FileAttributes.ReparsePoint) != 0) throw new IOException();
+		string path = Path.Combine(DataPaths.Blueprints, Name + DataPaths.BlueprintExtension);
+		using (var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+		using (var writer = new StreamWriter(file, Encoding.UTF8))
+			writer.Write(stringBuilder.ToString());
+		return path;
+	}
+
+	private static float Number(string value)
+	{
+		if (!float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float n) ||
+			!WorldRange.Finite(n)) throw new InvalidDataException();
+		return n;
 	}
 
 	internal static Blueprint Load(string path)
 	{
-		string[] array = File.ReadAllLines(path, Encoding.UTF8);
-		if (array.Length == 0 || array[0] != FileHeader && !WorldSave.IsLegacyBlueprint(path, array[0]))
+		using var reader = new StreamReader(path, Encoding.UTF8);
+		string header = reader.ReadLine();
+		if (header != FileHeader && !WorldSave.IsLegacyBlueprint(path, header)) throw new InvalidDataException();
+		var blueprint = new Blueprint { Name = Path.GetFileNameWithoutExtension(path) };
+		while (reader.ReadLine() is string line)
 		{
-			return null;
-		}
-		Blueprint blueprint = new Blueprint();
-		blueprint.Name = Path.GetFileNameWithoutExtension(path);
-		CultureInfo invariantCulture = CultureInfo.InvariantCulture;
-		for (int i = 1; i < array.Length; i++)
-		{
-			if (string.IsNullOrEmpty(array[i]))
+			if (line.Length == 0) continue;
+			var fields = line.Split('|');
+			if (fields[0] == "#terrain")
 			{
+				if (blueprint.Terrain != null || fields.Length < 3 ||
+					!int.TryParse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture, out int size) ||
+					size % 2 != 1 || (long)size * size != fields.Length - 2) throw new InvalidDataException();
+				blueprint.TerrainSize = size;
+				blueprint.Terrain = new float[fields.Length - 2];
+				for (int i = 0; i < blueprint.Terrain.Length; i++) blueprint.Terrain[i] = Number(fields[i + 2]);
 				continue;
 			}
-			string[] array2 = array[i].Split(new char[1] { '|' });
-			if (array2[0] == "#terrain")
+			// Never restore the serialized object state in the last column of older files.
+			if (fields.Length != 9 || string.IsNullOrWhiteSpace(fields[0])) throw new InvalidDataException();
+			var q = new Quaternion(Number(fields[4]), Number(fields[5]), Number(fields[6]), Number(fields[7]));
+			if (Math.Abs(q.x*q.x + q.y*q.y + q.z*q.z + q.w*q.w - 1f) > .01f) throw new InvalidDataException();
+			blueprint.Entries.Add(new Entry
 			{
-				blueprint.TerrainSize = int.Parse(array2[1], invariantCulture);
-				blueprint.Terrain = new float[array2.Length - 2];
-				for (int j = 0; j < blueprint.Terrain.Length; j++)
-				{
-					blueprint.Terrain[j] = float.Parse(array2[j + 2], invariantCulture);
-				}
-			}
-			else if (array2.Length >= 9)
-			{
-				Entry entry = new Entry();
-				entry.PrefabName = array2[0];
-				entry.Position = new Vector3(float.Parse(array2[1], invariantCulture), float.Parse(array2[2], invariantCulture), float.Parse(array2[3], invariantCulture));
-				entry.Rotation = new Quaternion(float.Parse(array2[4], invariantCulture), float.Parse(array2[5], invariantCulture), float.Parse(array2[6], invariantCulture), float.Parse(array2[7], invariantCulture));
-				// The last column of legacy files was an arbitrary serialized ZDO. Import geometry only.
-				blueprint.Entries.Add(entry);
-			}
+				PrefabName = fields[0],
+				Position = new Vector3(Number(fields[1]), Number(fields[2]), Number(fields[3])),
+				Rotation = q
+			});
 		}
+		if (blueprint.Count == 0) throw new InvalidDataException();
 		return blueprint;
-	}
-
-	internal static List<string> ListFiles()
-	{
-		Directory.CreateDirectory(DataPaths.Blueprints);
-		var files = new List<string>(Directory.GetFiles(DataPaths.Blueprints, "*" + DataPaths.BlueprintExtension));
-		if (files.Count == 0 && Directory.Exists(DataPaths.LegacyBlueprints))
-			files.AddRange(Directory.GetFiles(DataPaths.LegacyBlueprints, "*.vtbp"));
-		return files;
 	}
 }

@@ -59,6 +59,11 @@ class ZNetView : UnityObject
 }
 partial class ZDO
 {
+    public bool IsOwner() => true;
+    public bool GetBool(string key) => false;
+    public string GetString(string key) => "";
+    public int GetInt(string key, int fallback = 0) => fallback;
+    public void Set(string key, object value) { }
     public int Serializations;
     public long Creator;
     public bool IsValid() => true;
@@ -90,8 +95,11 @@ namespace AllInOne.MultiUser
 {
     static class ChestRequests { public static bool Busy; public static bool Blocked(ZDO record) => Busy; }
 }
-static class DataPaths { public const string Blueprints = "", LegacyBlueprints = "", BlueprintExtension = ""; }
-static class WorldSave { public static bool IsLegacyBlueprint(string path, string header) => false; }
+static class DataPaths
+{
+    public static string Blueprints, LegacyBlueprints;
+    public const string BlueprintExtension = ".aiobp";
+}
 
 class SwitchSetting { public bool Value = true; }
 namespace PlanBuild

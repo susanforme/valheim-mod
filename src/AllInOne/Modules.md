@@ -30,9 +30,18 @@
 - 包内 [ConfigurationManager](https://github.com/shudnal/ConfigurationManager) 1.1.28 读取插件注册的 BepInEx 配置项。找不到设置时检查搜索、分类折叠和只读项过滤。服务端无需安装可视化管理器。
 - 新增设置时在 [Bindings.cs](Core/Bindings.cs) 或相应模块中使用 [Settings.Bind](Core/Settings.cs)，使用 `Loc.T` 读取[中英文词库](Localization/Translations)中的显示名和说明，在 [ConfigLabels.cs](Localization/ConfigLabels.cs) 中维护一级分类编号和功能分组。注册顺序决定组内排序。配置落盘和同步统一采用 [ConfigSchema.cs](Core/ConfigSchema.cs) 的分节和键名，不随显示语言改变。仅纯本机偏好可加入 `Settings.Local`，新增同步类型需检查 [ServerSync.cs](Core/ServerSync.cs) 的收发类型。
 
+## 简易蓝图
+
+在 **F1 → AllInOne → 04 建造与蓝图** 开启「蓝图工具」（默认关闭）。联机由房主或专服开启。以下是默认快捷键。
+
+- **F7** 以当前位置为中心选择范围，确认复制后保存为本机 `BepInEx/config/AllInOne/Blueprints/*.aiobp`。复制不会带走库存、所有权或标牌文字。
+- **F8** 打开本机列表。第一次打开时选择最近修改且可读取的蓝图，再次打开时优先选择本次会话上次复制或选中的文件。手持耕地钯时，若种植切换也绑定 F8，请先收起工具。
+- 点击文件可查看部件数、范围和旋转预览。可刷新、重命名或二次确认后永久删除本机文件。删除不拆除已放置的建筑，不影响其他玩家。没有 `.aiobp` 时显示只读的 Unbound `.vtbp` 版本 2 文件。蓝图符文的共享库独立管理。
+- **放置** 需要服务器批准。普通加入者还需服务器允许蓝图符文和直接建造。地形需另行授权，超出当前建筑范围时不能放置。48.0.2 新增放置范围校验，客户端、房主和专服均需更新并重启。
+
 ## 安装和服务端控制
 
-- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.0.1。专服无须打开图形菜单。
+- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.0.2。专服无须打开图形菜单。
 - 服务器下发完整配置后，加入者只能查看玩法项。远程管理员仅可通过生物传送的草稿流程提交该模块规则，由服务器验证权限与版本后应用。界面布局、语言、显示和快捷键等偏好保留在本机。离开世界后恢复本机值。
 - 房主可在游戏中修改。专服每两秒检查一次配置文件，写入稳定一秒后重新读取，生效的变更同步到在线客户端。初次创建对象时应用的设置（如高炉额外矿种）需要重新加载对象，角色加载和成就补录设置在下次相应加载时应用。修改 DLL、可选扩展或版本后重启各端。
 - [整合包清单](../../profiles/valheim.json) 只写预设值，其余项由插件首次启动补齐。升级时清理下表的独立 DLL，保留旧配置备份。各模块支持的旧数据导入范围见升级说明。不要同时加载 Unbound。切换前备份角色和世界，尤其是成就模块默认会清除角色及物品的作弊标记，退服不会撤销已经写入的存档变化。

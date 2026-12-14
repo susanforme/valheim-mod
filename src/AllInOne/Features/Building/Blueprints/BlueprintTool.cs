@@ -1,7 +1,6 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using System;
 using System.Collections.Generic;
-using System.IO;
 using HarmonyLib;
 using PlanBuild;
 using Splatform;
@@ -37,17 +36,13 @@ internal static class Patch_WearNTear_HaveSupport
 	}
 }
 
-internal static class BlueprintTool
+internal static partial class BlueprintTool
 {
 	internal static bool ConfirmOpen;
 
 	internal static bool SelectOpen;
 
-	private static Blueprint _captured;
-
-	private static int _capturedStateful;
-
-	private static float _capturedFarthest;
+	private static string preferredPath;
 
 	private static Blueprint _pasting;
 
@@ -63,13 +58,11 @@ internal static class BlueprintTool
 
 	private static float _selectYaw;
 
-	private const float YawStep = 22.5f;
-
 	private static Blueprint _offsetFor;
 
 	private static float _offsetValue;
 
-	private static Rect _rect = new Rect(150f, 150f, 420f, 300f);
+	private static Rect _rect = new Rect(100f, 70f, 500f, 455f);
 
 	private static float _extraYaw;
 
@@ -79,6 +72,7 @@ internal static class BlueprintTool
 	private static Player builder;
 	private static ZNet session;
 	private static float permitRadius;
+	private static Vector3 permittedExtents;
 	private static bool terrainPermitted;
 
 	internal static void Reset()
@@ -86,8 +80,10 @@ internal static class BlueprintTool
 		builder = null;
 		session = null;
 		terrainPermitted = false;
-		_pasting = _captured = _offsetFor = null;
-		ConfirmOpen = SelectOpen = false;
+		_pasting = null;
+		preferredPath = null;
+		SelectOpen = false;
+		CloseLibrary();
 		BlueprintPreview.Reset();
 	}
 
@@ -98,7 +94,7 @@ internal static class BlueprintTool
 	{
 		if (!Active(Player.m_localPlayer))
 		{
-			if (IsPasting || SelectOpen || ConfirmOpen) Reset();
+			if (IsPasting || SelectOpen || ConfirmOpen || preferredPath != null) Reset();
 			return;
 		}
 		Player localPlayer = Player.m_localPlayer;
@@ -111,9 +107,9 @@ internal static class BlueprintTool
 				_selectAnchor = localPlayer.transform.position;
 				_selectYaw = SnapYaw(localPlayer.transform.eulerAngles.y, 0f);
 			}
-			if (AllInOnePlugin.BlueprintPasteKey.Value.IsDown() && !FarmingModule.UsesToggleKey(AllInOnePlugin.BlueprintPasteKey.Value))
+			else if (!IsPasting && AllInOnePlugin.BlueprintPasteKey.Value.IsDown() && !FarmingModule.UsesToggleKey(AllInOnePlugin.BlueprintPasteKey.Value))
 			{
-				OpenConfirm(localPlayer);
+				OpenLibrary();
 			}
 		}
 	}
@@ -122,34 +118,27 @@ internal static class BlueprintTool
 	{
 		Vector3 selectAnchor = _selectAnchor;
 		float selectYaw = _selectYaw;
-		_captured = Blueprint.Capture("bp_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"), selectAnchor, selectYaw, AllInOnePlugin.BlueprintRadius.Value, AllInOnePlugin.BlueprintUp.Value, AllInOnePlugin.BlueprintDown.Value, out _capturedStateful, out _capturedFarthest);
-		if (_captured.Count == 0)
+		var captured = Blueprint.Capture("bp_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff"), selectAnchor,
+			selectYaw, AllInOnePlugin.BlueprintRadius.Value, AllInOnePlugin.BlueprintUp.Value,
+			AllInOnePlugin.BlueprintDown.Value, out _, out _);
+		if (captured.Count == 0)
 		{
 			player.Message(MessageHud.MessageType.Center, Loc.T("nothing_copy_here"));
-			_captured = null;
 			return;
 		}
 		if (AllInOnePlugin.BlueprintCopyTerrain.Value && PlanAuthority.Terrain)
 		{
-			_captured.Terrain = TerrainCopier.Sample(selectAnchor, selectYaw, AllInOnePlugin.BlueprintRadius.Value, out var size);
-			_captured.TerrainSize = size;
+			captured.Terrain = TerrainCopier.Sample(selectAnchor, selectYaw, AllInOnePlugin.BlueprintRadius.Value, out var size);
+			captured.TerrainSize = size;
 		}
-		_captured.Save();
+		try { preferredPath = captured.Save(); }
+		catch (Exception ex) when (BlueprintLibrary.FileError(ex))
+		{
+			player.Message(MessageHud.MessageType.Center, Loc.T("blueprint.files.saveFailed"));
+			return;
+		}
 		SelectOpen = false;
-		player.Message(MessageHud.MessageType.Center, Loc.T("pieces_copied", _captured.Count));
-		AllInOnePlugin.Log.LogInfo("Blueprint saved: " + _captured.Name + " / pieces " + _captured.Count + " / with contents " + _capturedStateful + " / farthest " + _capturedFarthest.ToString("F1") + "m");
-	}
-
-	private static void OpenConfirm(Player player)
-	{
-		if (_captured == null)
-		{
-			player.Message(MessageHud.MessageType.Center, Loc.T("copy_something_first"));
-		}
-		else if (!IsPasting)
-		{
-			ConfirmOpen = true;
-		}
+		player.Message(MessageHud.MessageType.Center, Loc.T("pieces_copied", captured.Count));
 	}
 
 	private static float SnapYaw(float yaw, float offset)
@@ -218,39 +207,43 @@ internal static class BlueprintTool
 		return Mathf.Repeat(num4 + list[list.Count / 2], 22.5f);
 	}
 
-	internal static void StartPaste(Player player, float extraYaw)
+	private static bool Fits(Vector3 extents) => Blueprint.Fits(extents, AllInOnePlugin.BlueprintRadius.Value,
+		AllInOnePlugin.BlueprintUp.Value, AllInOnePlugin.BlueprintDown.Value);
+
+	private static bool IncludeTerrain(Blueprint blueprint) => blueprint.Terrain != null &&
+		Blueprint.CanPaste(PlanAuthority.Admin, true) &&
+		blueprint.TerrainSize <= 2 * Mathf.Ceil(AllInOnePlugin.BlueprintRadius.Value) + 1;
+
+	private static void StartPaste(Player player, float extraYaw)
 	{
-		if (_captured == null || !Active(player) || IsPasting) return;
-		var blueprint = _captured;
+		var blueprint = library?.Current;
+		if (blueprint == null || !Active(player) || IsPasting || !Fits(library.Extents) || !library.CheckSelection()) return;
 		var world = ZNet.instance;
 		float radius = AllInOnePlugin.BlueprintRadius.Value;
 		var hashes = new HashSet<int>();
-		foreach (var entry in blueprint.Entries)
-		{
-			var p = entry.Position;
-			if (!(WorldRange.Near(p.x, 0f, p.z, radius + .0001f) &&
-				p.y <= AllInOnePlugin.BlueprintUp.Value && -p.y <= AllInOnePlugin.BlueprintDown.Value)) return;
-			hashes.Add(entry.PrefabName.GetStableHashCode());
-		}
+		foreach (var entry in blueprint.Entries) hashes.Add(entry.PrefabName.GetStableHashCode());
 		var anchor = player.transform.position;
 		float yaw = PasteYaw(blueprint, player.transform.eulerAngles.y + extraYaw);
-		bool terrain = blueprint.Terrain != null && Blueprint.CanPaste(PlanAuthority.Admin, true);
+		bool terrain = IncludeTerrain(blueprint);
 		var action = terrain ? PlanAction.AreaPaste | PlanAction.Terrain : PlanAction.AreaPaste;
 		PlanAuthority.Run(action, anchor, () =>
 		{
-			if (!ConfirmOpen || !Active(player) || world != ZNet.instance || blueprint != _captured || IsPasting) return;
+			if (!ConfirmOpen || edit != Edit.None || !Active(player) || world != ZNet.instance ||
+				blueprint != library.Current || IsPasting || !Fits(library.Extents) || !library.CheckSelection() ||
+				!Blueprint.CanPaste(PlanAuthority.Admin, false) || radius != AllInOnePlugin.BlueprintRadius.Value) return;
 			session = world;
 			builder = player;
 			permitRadius = radius;
-			terrainPermitted = terrain;
+			terrainPermitted = terrain && IncludeTerrain(blueprint);
+			permittedExtents = library.Extents;
 			_pasting = blueprint;
 			_pasteIndex = _pasteFailed = 0;
 			_pasteAnchor = anchor;
 			_pasteYaw = yaw;
 			_pasting.Entries.Sort((a, b) => a.Position.y.CompareTo(b.Position.y));
-			ConfirmOpen = false;
+			CloseLibrary();
 			player.Message(MessageHud.MessageType.Center, Loc.T("building"));
-		}, radius, pieces: hashes);
+		}, radius, pieces: hashes, extents: library.Extents);
 	}
 
 	internal static void UpdatePaste()
@@ -260,7 +253,7 @@ internal static class BlueprintTool
 			return;
 		}
 		if (session != ZNet.instance || !Active(builder) || !Blueprint.CanPaste(PlanAuthority.Admin, false) ||
-			AllInOnePlugin.BlueprintRadius.Value < permitRadius)
+			AllInOnePlugin.BlueprintRadius.Value < permitRadius || !Fits(permittedExtents))
 		{
 			Reset();
 			return;
@@ -356,59 +349,8 @@ internal static class BlueprintTool
 		if (ConfirmOpen)
 		{
 			GameplayWindows.EnsureStyles();
-			_rect = GUILayout.Window(22102, _rect, DrawContents, Loc.T("paste_blueprint"), GameplayWindows.WindowStyle);
-			if (_rect.Contains(Event.current.mousePosition))
-			{
-				Input.ResetInputAxes();
-			}
+			DrawLibrary();
 		}
-	}
-
-	private static void DrawContents(int id)
-	{
-		if (_captured == null)
-		{
-			ConfirmOpen = false;
-			return;
-		}
-		GUILayout.Space(6f);
-		GUILayout.Label("  " + Loc.T("pieces_2") + ": " + _captured.Count, GameplayWindows.LabelStyle);
-		GUILayout.Label("  " + Loc.T("contents_chests_etc") + ": " + _capturedStateful, GameplayWindows.LabelStyle);
-		GUILayout.Label("  " + Loc.T("blueprint.farthestPiece", _capturedFarthest, AllInOnePlugin.BlueprintRadius.Value), GameplayWindows.LabelStyle);
-		if (_capturedFarthest > AllInOnePlugin.BlueprintRadius.Value - 2f)
-		{
-			GUILayout.Label("  " + Loc.T("close_edge_something_may_be_cut"), GameplayWindows.DescStyle);
-		}
-		if (_captured.Count > 1000)
-		{
-			GUILayout.Label("  " + Loc.T("over_1000_pieces_placing_will_take"), GameplayWindows.DescStyle);
-		}
-		GUILayout.Space(8f);
-		GUILayout.Label("  " + Loc.T("rotation") + ": " + _extraYaw.ToString("F0") + "°", GameplayWindows.LabelStyle);
-		GUILayout.BeginHorizontal();
-		if (GUILayout.Button("↺ 90", GameplayWindows.ButtonStyle))
-		{
-			_extraYaw = (_extraYaw - 90f) % 360f;
-		}
-		if (GUILayout.Button("↻ 90", GameplayWindows.ButtonStyle))
-		{
-			_extraYaw = (_extraYaw + 90f) % 360f;
-		}
-		GUILayout.EndHorizontal();
-		GUILayout.Space(10f);
-		GUILayout.Label("  " + Loc.T("original_left_untouched"), GameplayWindows.DescStyle);
-		GUILayout.Space(6f);
-		GUILayout.BeginHorizontal();
-		if (GUILayout.Button(Loc.T("place_here"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
-		{
-			StartPaste(Player.m_localPlayer, _extraYaw);
-		}
-		if (GUILayout.Button(Loc.T("cancel_2"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
-		{
-			ConfirmOpen = false;
-		}
-		GUILayout.EndHorizontal();
-		GUI.DragWindow(new Rect(0f, 0f, 10000f, 22f));
 	}
 
 	private static void DrawSelect()
@@ -460,51 +402,17 @@ internal static class BlueprintTool
 			BlueprintPreview.HighlightSelection(_selectAnchor, AllInOnePlugin.BlueprintRadius.Value, AllInOnePlugin.BlueprintUp.Value, AllInOnePlugin.BlueprintDown.Value);
 			BlueprintPreview.HideBox();
 		}
-		else if (ConfirmOpen && _captured != null)
+		else if (ConfirmOpen && library.Current is Blueprint selected && Fits(library.Extents))
 		{
 			Player localPlayer = Player.m_localPlayer;
 			if (localPlayer != null)
 			{
-				BlueprintPreview.ShowBox(_captured, localPlayer.transform.position, PasteYaw(_captured, localPlayer.transform.eulerAngles.y + _extraYaw));
+				BlueprintPreview.ShowBox(selected, localPlayer.transform.position, PasteYaw(selected, localPlayer.transform.eulerAngles.y + _extraYaw));
 			}
 		}
 		else
 		{
 			BlueprintPreview.HideBox();
-		}
-	}
-
-	internal static void LoadLatestIfNeeded()
-	{
-		if (_captured != null)
-		{
-			return;
-		}
-		List<string> list = Blueprint.ListFiles();
-		if (list.Count == 0)
-		{
-			return;
-		}
-		string text = null;
-		DateTime dateTime = DateTime.MinValue;
-		for (int i = 0; i < list.Count; i++)
-		{
-			DateTime lastWriteTime = File.GetLastWriteTime(list[i]);
-			if (lastWriteTime > dateTime)
-			{
-				dateTime = lastWriteTime;
-				text = list[i];
-			}
-		}
-		if (text != null)
-		{
-			_captured = Blueprint.Load(text);
-			if (_captured != null)
-			{
-				_capturedStateful = 0;
-				_capturedFarthest = 0f;
-				AllInOnePlugin.Log.LogInfo("Blueprint loaded: " + _captured.Name + " (pieces " + _captured.Count + ")");
-			}
 		}
 	}
 }

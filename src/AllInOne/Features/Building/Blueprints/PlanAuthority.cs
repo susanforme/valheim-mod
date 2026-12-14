@@ -33,6 +33,7 @@ internal static class PlanAuthority
 	private static float deadline;
 	private static Action commit;
 
+	internal static bool Waiting => waiting != 0;
 	internal static bool Ready => Rules.Ready && ZNet.instance && ZNetScene.instance;
 	internal static bool Admin => Ready && (ZNet.instance.IsServer() || SynchronizationManager.Instance.PlayerIsAdmin);
 	internal static bool Rune => Ready && (Config.AllowBlueprintRune.Value || Admin);
@@ -45,13 +46,12 @@ internal static class PlanAuthority
 		else peer.m_rpc.Register<ZPackage>(NetworkProtocol.PlanReply, Reply);
 	}
 
-	[HarmonyPatch(typeof(ZNet), "OnDestroy"), HarmonyPrefix]
 	internal static void Clear()
 	{
 		waiting = 0;
 		commit = null;
 		Leases.Clear();
-		AllInOne.BlueprintTool.Reset();
+		if (!Rules.Dedicated) AllInOne.BlueprintTool.Reset();
 	}
 
 	internal static void Tick()
@@ -68,7 +68,7 @@ internal static class PlanAuthority
 	}
 
 	internal static void Run(PlanAction action, Vector3 point, Action apply, float radius = 0,
-		ZNetView target = null, ZNetView source = null, string prefab = "", HashSet<int> pieces = null)
+		ZNetView target = null, ZNetView source = null, string prefab = "", HashSet<int> pieces = null, Vector3 extents = default)
 	{
 		bool automation = action == PlanAction.Automation;
 		if (!Ready)
@@ -81,7 +81,7 @@ internal static class PlanAuthority
 		var other = source && source.IsValid() ? source.GetZDO().m_uid : ZDOID.None;
 		if (ZNet.instance.IsServer())
 		{
-			if (Allowed(ZNet.GetUID(), action, point, radius, id, other, prefab, true, pieces)) apply?.Invoke();
+			if (Allowed(ZNet.GetUID(), action, point, radius, id, other, prefab, true, pieces, extents)) apply?.Invoke();
 			else if (!automation) Notice(Loc.T("PlanAuthority.Action_denied_Check_permissions_range_and_wards"));
 			return;
 		}
@@ -95,6 +95,7 @@ internal static class PlanAuthority
 		packet.Write(id);
 		packet.Write(other);
 		packet.Write(prefab);
+		if ((action & PlanAction.AreaPaste) != 0) packet.Write(extents);
 		packet.Write(pieces?.Count ?? 0);
 		if (pieces != null) foreach (int hash in pieces) packet.Write(hash);
 		if (!automation)
@@ -146,12 +147,18 @@ internal static class PlanAuthority
 			var id = packet.ReadZDOID();
 			var source = packet.ReadZDOID();
 			string prefab = packet.ReadString();
+			Vector3 extents = default;
+			if ((action & PlanAction.AreaPaste) != 0)
+			{
+				if (packet.Size() - packet.GetPos() < NetworkProtocol.BlueprintExtentBytes + sizeof(int)) return;
+				extents = packet.ReadVector3();
+			}
 			int count = packet.ReadInt();
 			if (count < 0 || count > 16384 || count * sizeof(int) != packet.Size() - packet.GetPos()) return;
 			var pieces = count == 0 ? null : new HashSet<int>();
 			for (int i = 0; i < count; i++) pieces.Add(packet.ReadInt());
 			bool ok = packet.GetPos() == packet.Size() && Allowed(peer.m_uid, action, point, radius, id, source,
-				prefab, ZNet.instance.IsAdmin(rpc.GetSocket().GetHostName()), pieces);
+				prefab, ZNet.instance.IsAdmin(rpc.GetSocket().GetHostName()), pieces, extents);
 			if (action == PlanAction.Automation) return;
 			var result = NetworkProtocol.CreatePacket();
 			result.Write(token);
@@ -173,7 +180,7 @@ internal static class PlanAuthority
 	}
 
 	private static bool Allowed(long sender, PlanAction action, Vector3 point, float radius,
-		ZDOID id, ZDOID source, string name, bool admin, HashSet<int> pieces)
+		ZDOID id, ZDOID source, string name, bool admin, HashSet<int> pieces, Vector3 extents)
 	{
 		if (action == PlanAction.Automation)
 		{
@@ -192,6 +199,8 @@ internal static class PlanAuthority
 		{
 			if (!AllInOne.Blueprint.CanPaste(admin, (action & PlanAction.Terrain) != 0) ||
 				radius != AllInOne.AllInOnePlugin.BlueprintRadius.Value || pieces == null || pieces.Count == 0 ||
+				!AllInOne.Blueprint.Fits(extents, radius, AllInOne.AllInOnePlugin.BlueprintUp.Value,
+					AllInOne.AllInOnePlugin.BlueprintDown.Value) ||
 				!WorldAccess.Within(position, point, 6f) || !AllInOne.PlacementRules.CanChange(point, player, radius)) return false;
 			foreach (int hash in pieces)
 			{

@@ -80,6 +80,7 @@ internal static class Session
 		nextCheck = 0;
 		Early.Clear();
 		PeerSession.Reset();
+		PlanBuild.PlanAuthority.Clear();
 		ResourceTurn.Reset();
 		Sailing.ShipSession.Reset();
 		MapDomain.Shutdown();
