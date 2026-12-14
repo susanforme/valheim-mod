@@ -8,19 +8,6 @@ namespace ValheimCN;
 
 internal sealed class ModDictionary
 {
-	public sealed class I18nInject
-	{
-		public string Assembly;
-
-		public string TypeName;
-
-		public string Field;
-
-		public string Language = "Chinese";
-
-		public string Segment = "tips";
-	}
-
 	private sealed class MaskEntry
 	{
 		public string Template;
@@ -103,18 +90,6 @@ internal sealed class ModDictionary
 	internal Dictionary<string, string> PrefabText;
 
 	internal Dictionary<string, string> ItemPrefabNames;
-
-	public I18nInject I18n;
-
-	public readonly Dictionary<string, string> I18nMap = new Dictionary<string, string>(StringComparer.Ordinal);
-
-	public bool I18nDone;
-
-	public int I18nTries;
-
-	public string I18nNote;
-
-	public readonly List<string> LoadingTips = new List<string>();
 
 	public readonly Dictionary<string, string> TemplateResults = new Dictionary<string, string>(StringComparer.Ordinal);
 
@@ -2988,15 +2963,5 @@ internal sealed class ModDictionary
 			return null;
 		}
 		return text;
-	}
-
-	public string GetLoadingTip(System.Random rng)
-	{
-		if (LoadingTips.Count == 0)
-		{
-			return null;
-		}
-		int index = rng?.Next(LoadingTips.Count) ?? new System.Random().Next(LoadingTips.Count);
-		return LoadingTips[index];
 	}
 }

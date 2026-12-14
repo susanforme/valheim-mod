@@ -6,7 +6,6 @@ internal static class SkillHudText
 {
     private const string SkillToken = "$skill_";
     private const string StandardLevelUp = "$msg_skillup ";
-    private const string FortifiedLevelUp = "Fortified skill improved ";
     private const string ManualLevelUp = "Skill increased ";
 
     internal static string Translate(string text, Func<string, string> localize)
@@ -15,11 +14,6 @@ internal static class SkillHudText
         string translatedPrefix;
         if (text.StartsWith(StandardLevelUp, StringComparison.Ordinal))
             prefix = translatedPrefix = StandardLevelUp;
-        else if (text.StartsWith(FortifiedLevelUp, StringComparison.Ordinal))
-        {
-            prefix = FortifiedLevelUp;
-            translatedPrefix = "强化技能提升 ";
-        }
         else if (text.StartsWith(ManualLevelUp, StringComparison.Ordinal))
         {
             prefix = ManualLevelUp;

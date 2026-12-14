@@ -131,8 +131,6 @@ internal static class LocEngine
 
 	private static readonly Dictionary<string, ModDictionary> _byGuid = new Dictionary<string, ModDictionary>(StringComparer.OrdinalIgnoreCase);
 
-	private const int I18nMaxTries = 40;
-
 	private static string[] _debugSubstrings;
 
 	private static string _debugSubstringsRaw;
@@ -262,9 +260,9 @@ internal static class LocEngine
 
 	private static readonly object LineageSeenLock = new object();
 
-	private static readonly string[] ProxyLibraryNames = new string[11]
+	private static readonly string[] ProxyLibraryNames = new string[]
 	{
-		"BepInEx", "0Harmony", "HarmonyLib", "Harmony", "Jotunn", "ItemManager", "ServerSync", "Vapok.Common", "shudnal.Common", "ConditionalConfigSync",
+		"BepInEx", "0Harmony", "HarmonyLib", "Harmony", "Jotunn", "ItemManager", "ServerSync", "shudnal.Common", "ConditionalConfigSync",
 		"NewtonsoftJsonDetector"
 	};
 
@@ -681,22 +679,12 @@ internal static class LocEngine
 			string key = group.Key;
 			foreach (KeyValuePair<string, JToken> item in jObject)
 			{
-				if (key is "config_section" or "prefab_config_section")
+				if (key == "config_section")
 				{
 					string text = ((item.Value is JValue jValue) ? jValue.ToString() : V4SectionZh(item.Value as JObject));
 					if (!string.IsNullOrEmpty(item.Key) && !string.IsNullOrEmpty(text) && !string.Equals(text, item.Key, StringComparison.Ordinal))
 					{
 						d.ConfigSections[item.Key] = text;
-						if (key == "prefab_config_section")
-						{
-							// MVBP also exposes these section IDs as piece names. Valheim brackets unresolved tokens.
-							// Config headings disambiguate duplicate labels by appending the ID.
-							string suffix = "（" + item.Key + "）";
-							string title = text.EndsWith(suffix, StringComparison.Ordinal) ? text.Substring(0, text.Length - suffix.Length) : text;
-							d.PrefabText ??= new Dictionary<string, string>(StringComparer.Ordinal);
-							d.PrefabText[item.Key] = title;
-							d.PrefabText["[" + item.Key + "]"] = title;
-						}
 					}
 				}
 				else
@@ -1295,10 +1283,6 @@ internal static class LocEngine
 			bool flag3 = (dict.Active = dict.AnyPluginLoaded());
 			activationChanged |= flag2 != flag3;
 			dict.ActiveChecked = true;
-			if (flag3)
-			{
-				ApplyI18n(dict);
-			}
 			if (flag3 && !flag2)
 			{
 				ConfigLocalizer.RequestFor(dict);
@@ -1372,85 +1356,6 @@ internal static class LocEngine
 			PrefabDisplayText.Rebuild(Dicts);
 			ActivationStamp++;
 		}
-	}
-
-	private static void ApplyI18n(ModDictionary d)
-	{
-		if (d?.I18n == null || d.I18nDone || d.I18nMap.Count == 0 || d.I18nTries >= 40)
-		{
-			return;
-		}
-		d.I18nTries++;
-		try
-		{
-			Type type = FindI18nType(d.I18n);
-			if (!(type == null))
-			{
-				FieldInfo field = type.GetField(d.I18n.Field, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-				if (field == null)
-				{
-					d.I18nDone = true;
-					d.I18nNote = "类型 " + d.I18n.TypeName + " 里没有字段 " + d.I18n.Field + "（MOD 可能更新了）";
-					_logger?.LogWarning("[ValheimCN] adapter.i18n 注入失败：" + d.I18nNote);
-				}
-				else if (!(field.GetValue(null) is Dictionary<string, Dictionary<string, string>> dictionary))
-				{
-					d.I18nDone = true;
-					d.I18nNote = "字段 " + d.I18n.Field + " 不是 Dictionary<string, Dictionary<string,string>>";
-					_logger?.LogWarning("[ValheimCN] adapter.i18n 注入失败：" + d.I18nNote);
-				}
-				else
-				{
-					dictionary[d.I18n.Language] = new Dictionary<string, string>(d.I18nMap, StringComparer.Ordinal);
-					d.I18nDone = true;
-					d.I18nNote = $"{d.I18n.Language} {d.I18nMap.Count} 条";
-					LogInfo("[ValheimCN] adapter.i18n：已向 " + d.I18n.TypeName + "." + d.I18n.Field + " " + $"写入 {d.I18n.Language} 文案 {d.I18nMap.Count} 条（{Path.GetFileName(d.FilePath)}）");
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			if (d.I18nTries >= 40)
-			{
-				d.I18nNote = ex.Message;
-				_logger?.LogWarning("[ValheimCN] adapter.i18n 注入异常：" + ex.Message);
-			}
-		}
-	}
-
-	private static Type FindI18nType(ModDictionary.I18nInject spec)
-	{
-		Assembly[] assemblies;
-		if (!string.IsNullOrEmpty(spec.Assembly))
-		{
-			assemblies = AppDomain.CurrentDomain.GetAssemblies();
-			foreach (Assembly assembly in assemblies)
-			{
-				if (string.Equals(assembly.GetName().Name, spec.Assembly, StringComparison.OrdinalIgnoreCase))
-				{
-					return assembly.GetType(spec.TypeName, throwOnError: false);
-				}
-			}
-			return null;
-		}
-		assemblies = AppDomain.CurrentDomain.GetAssemblies();
-		foreach (Assembly assembly2 in assemblies)
-		{
-			Type type;
-			try
-			{
-				type = assembly2.GetType(spec.TypeName, throwOnError: false);
-			}
-			catch (Exception)
-			{
-				continue;
-			}
-			if (type != null)
-			{
-				return type;
-			}
-		}
-		return null;
 	}
 
 	internal static void Tick()

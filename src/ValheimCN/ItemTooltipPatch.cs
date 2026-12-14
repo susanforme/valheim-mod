@@ -22,8 +22,6 @@ internal static class ItemHoverNamePatch
 [HarmonyPatch]
 internal static class ItemTooltipPatch
 {
-	private const string RecycleReclaimGuid = "Azumatt.Recycle_N_Reclaim";
-	private const string RecycleTrashHint = "Slot is Trashed and will be a part of the bulk delete";
 	private const string ScrollSuffix = "卷轴";
 	private const string EnhancementScroll = "Enhancement scroll. Read it to call upon a blessing of the old gods.";
 	private const string WardScroll = "Ward scroll. Read it to call upon the protection of the old gods.";
@@ -32,9 +30,6 @@ internal static class ItemTooltipPatch
 		RegexOptions.Compiled | RegexOptions.Multiline);
 
 	private static readonly ConditionalWeakTable<string, ItemDrop.ItemData> Sources = new();
-	private static readonly Regex RecycleTrashLine = new(
-		@"(?<=\n<color=#[0-9a-fA-F]{6}>)" + RecycleTrashHint + @"(?=</color>)",
-		RegexOptions.Compiled);
 
 	[HarmonyTargetMethods]
 	private static IEnumerable<MethodBase> TargetMethods()
@@ -45,7 +40,7 @@ internal static class ItemTooltipPatch
 	}
 
 	[HarmonyPostfix]
-	[HarmonyAfter("randyknapp.mods.epicloot", RecycleReclaimGuid)]
+	[HarmonyAfter("randyknapp.mods.epicloot")]
 	private static void RememberSource(ItemDrop.ItemData __0, string __result)
 	{
 		if (__0 == null || string.IsNullOrEmpty(__result))
@@ -53,8 +48,7 @@ internal static class ItemTooltipPatch
 			return;
 		}
 		string description = __0.m_shared?.m_description;
-		if ((!string.IsNullOrEmpty(description) && description[0] != '$' && StartsWithDescription(__result, description)) ||
-			__result.IndexOf(RecycleTrashHint, StringComparison.Ordinal) >= 0)
+		if (!string.IsNullOrEmpty(description) && description[0] != '$' && StartsWithDescription(__result, description))
 		{
 			// VNEI caches this string, so leave it in its source language until it is drawn.
 			Sources.GetValue(__result, _ => __0);
@@ -76,15 +70,6 @@ internal static class ItemTooltipPatch
 			{
 				text = LocEngine.SanitizeOutput(description, translated) + text.Substring(description.Length);
 			}
-		}
-
-		// Recycle N Reclaim appends this line to the vanilla tooltip before it is drawn.
-		if (text.IndexOf(RecycleTrashHint, StringComparison.Ordinal) >= 0 &&
-			LocEngine.Get(RecycleReclaimGuid) is { Active: true } recycle &&
-			recycle.GlobalExact.TryGetValue(RecycleTrashHint, out var hint) && !string.IsNullOrEmpty(hint))
-		{
-			string translatedHint = LocEngine.SanitizeOutput(RecycleTrashHint, hint);
-			text = RecycleTrashLine.Replace(text, _ => translatedHint);
 		}
 		return text;
 	}

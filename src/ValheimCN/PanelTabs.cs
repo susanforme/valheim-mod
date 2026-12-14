@@ -16,7 +16,7 @@ internal static class PanelTabs
 
 	private const float RowTop = 33f;
 
-	private static readonly HashSet<string> LibraryGuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "denikson-BepInExPack_Valheim", "BepInEx.Harmony", "BepInEx.Preloader", "com.jotunn.jotunn", "Jotunn", "YamlDotNet", "com.ValheimModding.NewtonsoftJsonDetector", "com.ValheimModding.YamlDotNetDetector", "_shudnal.ConditionalConfigSync", ValheimCNPlugin.GUID };
+	private static readonly HashSet<string> ExcludedFromRequests = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "denikson-BepInExPack_Valheim", "BepInEx.Harmony", "BepInEx.Preloader", "com.jotunn.jotunn", "Jotunn", "YamlDotNet", "com.ValheimModding.NewtonsoftJsonDetector", "com.ValheimModding.YamlDotNetDetector", "_shudnal.ConditionalConfigSync", "Anonymous.AllInOne", "Anonymous.ValheimWorldTools", ValheimCNPlugin.GUID };
 
 	private const string RequestFormUrl = "https://docs.qq.com/form/page/DUHhtbW9RdXF3Z0dJ";
 
@@ -137,7 +137,6 @@ internal static class PanelTabs
 		int num = d.GlobalExact.Count + d.GlobalAnchors.Count + d.DeclaredTokens.Count;
 		int num2 = d.Regexes.Count + d.GlobalRegexes.Count;
 		int num3 = d.ConfigSections.Count + d.ConfigNames.Count + d.ConfigDescriptions.Count + d.ConfigValues.Count;
-		int count = d.LoadingTips.Count;
 		List<string> list = new List<string>();
 		if (num > 0)
 		{
@@ -150,10 +149,6 @@ internal static class PanelTabs
 		if (num3 > 0)
 		{
 			list.Add($"配置说明 {num3}");
-		}
-		if (count > 0)
-		{
-			list.Add($"加载提示 {count}");
 		}
 		UICore.PlaceRight(UICore.Rect(UICore.Label(image.transform, "Count", string.Join(" · ", list), 12, UICore.GrayText, TextAnchor.MiddleLeft).gameObject), 124f, 0f, 300f, 36f);
 		UICore.PlaceRight(UICore.Rect(UICore.Label(text: (!d.Active) ? "未生效" : (flag ? "已生效·有新版" : "已生效"), color: (!d.Active) ? UICore.DimText : (flag ? UICore.WarnColor : UICore.OkColor), parent: image.transform, name: "Status", size: 13, anchor: TextAnchor.MiddleRight).gameObject), 12f, 0f, 104f, 36f);
@@ -353,7 +348,7 @@ internal static class PanelTabs
 			foreach (KeyValuePair<string, PluginInfo> pluginInfo in Chainloader.PluginInfos)
 			{
 				PluginInfo value = pluginInfo.Value;
-				if (value != null && !LibraryGuids.Contains(pluginInfo.Key) && !hashSet.Contains(pluginInfo.Key) && !hashSet.Contains(value.Metadata?.Name ?? ""))
+				if (value != null && !ExcludedFromRequests.Contains(pluginInfo.Key) && !hashSet.Contains(pluginInfo.Key) && !hashSet.Contains(value.Metadata?.Name ?? ""))
 				{
 					string text = value.Metadata?.Name;
 					if (string.IsNullOrEmpty(text))

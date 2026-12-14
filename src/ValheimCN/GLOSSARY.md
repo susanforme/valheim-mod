@@ -117,4 +117,4 @@
 | Mythic | 神话 |
 | Ancient | 远古 |
 
-[Runeforging 语言表](assets/config/Balrond%20Runeforging-translation/Chinese.json) · [EpicLoot 词典](assets/config/ValheimCN/EpicLoot.zh-cn.json)
+[EpicLoot 词典](assets/config/ValheimCN/EpicLoot.zh-cn.json)
